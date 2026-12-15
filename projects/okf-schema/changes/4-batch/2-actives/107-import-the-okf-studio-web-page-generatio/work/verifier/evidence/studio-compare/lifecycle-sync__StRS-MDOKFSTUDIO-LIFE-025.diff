@@ -1,0 +1,56 @@
+--- studio
++++ new
+@@ -1,3 +1,2 @@
+-Markdown OKF-Schema Studio
+-Areas
+-/Lifecycle and sync
++.vs2Areas
++/lifecycle-sync
+@@ -5,8 +3,0 @@
+-Home
+-Contributing
+-How we ship
+-How we test
+-Gallery
+-Videos
+-Performance
+-Requirements
+@@ -19 +10,12 @@
+-[svg:Application Studio Reader Application Studio Reader create with the text, the mode and the files read the files it shows edit a block, tick a box or comment the whole text, after each change a new text, a mode or a theme dispose the last text]
++sequenceDiagram
++participant Reader
++participant Studio
++participant Application
++Application->>Studio: create with the text, the mode and the files
++Studio->>Application: read the files it shows
++Reader->>Studio: edit a block, tick a box or comment
++Studio->>Application: the whole text, after each change
++Application->>Studio: a new text, a mode or a theme
++Application->>Studio: dispose
++Studio->>Application: the last text
++The diagram could not be drawn; its source is shown above.
+@@ -21 +23 @@
+-This use case (StRS) is reached by 4 paths, one per coloured line. A path goes from one situation (circle) to the next; each step (pill) is a behaviour (SwRS) with its own tests.
++This use case (StRS) is reached by 4 paths, one per coloured line. A path goes from one situation (circle) to the next; a step that has a pill is a behaviour (SwRS) with its own tests; a plain line has none yet.
+@@ -48 +50 @@
+-A path is tested by a simulated walk. It is accepted in real VS Code or, for the use cases of the release, the site and the built VSIX, by the test closest to that product. Each marker names the path by its S<n> id.
++A path is tested by a test that walks it and accepted by a test closest to the real product. Each marker names the path by its S<n> id.
+@@ -54 +55,0 @@
+-unit
+@@ -56 +56,0 @@
+-unit
+@@ -62 +61,0 @@
+-unit
+@@ -64 +62,0 @@
+-unit
+@@ -70 +67,0 @@
+-unit
+@@ -72 +68,0 @@
+-unit
+@@ -78 +73,0 @@
+-unit
+@@ -80 +74,0 @@
+-unit
+@@ -108 +102 @@
+-okfreq report generated 2026-12-15T16:33:52.154608+00:00 at commit abe058dd
++okfreq report generated 2026-12-15T16:42:34.839599+00:00 at commit abe058dd

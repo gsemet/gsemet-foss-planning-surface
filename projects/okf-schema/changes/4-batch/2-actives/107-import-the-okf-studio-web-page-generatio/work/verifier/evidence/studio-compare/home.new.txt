@@ -1,0 +1,84 @@
+.vs2Areas
+History
+Search /
+Requirements of .vs2
+Every feature is written down at three levels, each one linked to the next.
+Use caseWhat a user does and gets, from start to end. Written for a person.StRS · 102
+BehaviourOne rule the software follows, small enough to test on its own.SwRS · 562
+Code and testsThe files that implement each behaviour and the tests that check it.100% linked
+Areas
+Requirements are grouped by area; open one to read its use cases.
+AreaUse casesBehaviours
+rendering-core649code-blocks28gfm39myst924diagrams844frontmatter-schema422frontmatter-editing312layout-width310theme-zoom39toolbar-navigation936block-editing973palette-slash962table-editing827review-annotations877lifecycle-sync1169trust-security731
+What the requirements are
+A StRS is a use case: something a person can do and see. A SwRS is one observable behaviour, written with its scenarios (given, when, then, or a table); a rule many behaviours share is written once and cited by the others. They say what the software does today, never what we would like it to do.
+Why we keep them
+The documented behaviour stays equal to the code, a behaviour that looks wrong is written down as a known issue, we know which test checks which behaviour, and a change is reviewed against the requirement, the code and the test together.
+How it works
+A use case is refined into behaviours, and each is anchored by one-line comments holding its identifier: @implements_req where the code produces a behaviour; @tests_req in a test of a scenario or of a path; @accepts_req in a test that accepts a path of a use case.
+[svg:How a requirement is anchored to the code and to its tests A use case (StRS) is refined into SwRS behaviours. Cross-cutting rules are cited by the SwRS that rely on them. Three markers say where a requirement is anchored: one in the code that produces a behaviour, one in each test, and one in the te]
+A real example
+This requirement is read from the report and the repository as they stand: its statement, a scenario, then the two comments that tie it to the code and to the test.
+SwRS-MDOKFSTUDIO-BLOCK-001 · derives from StRS-MDOKFSTUDIO-BLOCK-001, StRS-MDOKFSTUDIO-BLOCK-003 · cites 2 cross-cutting rules
+The Edit button turns edit mode on and off and tidies up on exit
+When a writer clicks the Edit button of a preview, the page SHALL switch edit mode on or off and show the new state on the button as its pressed state and its tooltip, post the new state to the host before it applies it, keep the reading layout unchanged, and on exit save the open block editor, clear the block selection and the hover outline and close the label rename field.
+Scenario: Edit mode turned on
+GIVEN a preview in reading mode
+WHEN the writer clicks the Edit button
+THEN the page posts previewEditModeChanged with editMode true for the shown document and then turns edit mode on: the page element carries data-sphinx-preview-edit-mode on, the button carries data-edit-mode on and aria-pressed true, and its tooltip reads "Exit edit mode"
+In the code, the marker next to the implementation: src/page/features/editMode.ts:73
+// @implements_req SwRS-MDOKFSTUDIO-BLOCK-001
+// @implements_req SwRS-MDOKFSTUDIO-FMEDIT-019
+// @implements_req SwRS-MDOKFSTUDIO-BLOCK-205
+function applyEditMode(enabled: boolean): void {
+if (!enabled) {
+rt.selection.clearBlockSelection();
+rt.parts.labelRename.close();
+In the test, the marker above the test that checks it: test/page/blockReq.requirements.test.ts:96
+// @tests_req SwRS-MDOKFSTUDIO-BLOCK-001#S1
+// @tests_req SwRS-MDOKFSTUDIO-BLOCK-001#S2
+test("turning edit mode off closes the label rename field and posts no rename", () => {
+const harness = createRuntimeHarness();
+const create = harness.document.createElement as (tagName: string) => RuntimeElement & { select?: () => void };
+harness.document.createElement = (tagName: string) => {
+const element = create(tagName);
+What keeps it in sync
+Running okfreq validate checks the files and links, okfreq lint --check the navigation and okfreq update-coverage --check the markers, so a change that moves marked code or tests moves the markers in the same commit.
+The figures
+Counts come from the okfreq generate-report data and cover active requirements only (16 approved, 648 proposed); retired ones are counted below. Report generated 2026-12-15T16:42:34.839599+00:00. A use case reads as covered when the coverage mode of the project says so (see the reference); its retired behaviours do not count.
+102StRS use cases
+562SwRS behaviours
+100%implemented (560 of 560)
+100%tested (560 of 560)
+100%fully traceable (560)
+2SwRS with a marker exemption
+7/175StRS paths testedCounted from the scenarios: markers of the paths each StRS declares.
+27/175StRS paths acceptedPaths with an acceptance marker.
+7/102StRS coveredFollows the coverage mode; retired behaviours do not count.
+2436/3109SwRS scenarios tested
+Per area
+Area | StRS | SwRS | Implemented | Tested | Paths tested | Paths accepted |
+rendering-core | 6 | 49 | 49 / 49 | 49 / 49 | 0 / 8 | 0 / 8 |
+code-blocks | 2 | 8 | 8 / 8 | 8 / 8 | 0 / 3 | 0 / 3 |
+gfm | 3 | 9 | 9 / 9 | 9 / 9 | 1 / 4 | 1 / 4 |
+myst | 9 | 24 | 24 / 24 | 24 / 24 | 3 / 15 | 1 / 15 |
+diagrams | 8 | 44 | 44 / 44 | 44 / 44 | 0 / 18 | 0 / 18 |
+frontmatter-schema | 4 | 22 | 22 / 22 | 22 / 22 | 0 / 7 | 0 / 7 |
+frontmatter-editing | 3 | 12 | 12 / 12 | 12 / 12 | 0 / 4 | 1 / 4 |
+layout-width | 3 | 10 | 10 / 10 | 10 / 10 | 1 / 6 | 0 / 6 |
+theme-zoom | 3 | 9 | 9 / 9 | 9 / 9 | 0 / 4 | 0 / 4 |
+toolbar-navigation | 9 | 36 | 36 / 36 | 36 / 36 | 1 / 13 | 1 / 13 |
+block-editing | 9 | 73 | 73 / 73 | 73 / 73 | 0 / 18 | 3 / 18 |
+palette-slash | 9 | 62 | 62 / 62 | 62 / 62 | 0 / 14 | 1 / 14 |
+table-editing | 8 | 27 | 27 / 27 | 27 / 27 | 0 / 12 | 4 / 12 |
+review-annotations | 8 | 77 | 77 / 77 | 77 / 77 | 1 / 15 | 4 / 15 |
+lifecycle-sync | 11 | 69 | 69 / 69 | 69 / 69 | 0 / 25 | 6 / 25 |
+trust-security | 7 | 31 | 29 / 29 | 29 / 29 | 0 / 9 | 5 / 9 |
+Total | 102 | 562 | 560 / 560 | 560 / 560 | 7 / 175 | 27 / 175 |
+Retired requirements
+Kept for their identifiers, never counted above; the History button shows them.
+Lifecycle | StRS | SwRS |
+deprecated | 2 | 64 |
+superseded | 56 | 550 |
+okfreq report generated 2026-12-15T16:42:34.839599+00:00 at commit abe058dd
+Close

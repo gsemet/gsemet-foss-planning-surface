@@ -40,7 +40,7 @@ Grade: 1. Local and isolated: one new 53-byte file that no runtime code reads. A
 - [x] I have run `just preflight` and all checks pass (at `e8c167e`, on Windows)
 - [ ] I have added tests that prove my fix is effective or my feature works (No behaviour change: no test)
 - [ ] I have updated the documentation accordingly (No documentation affected)
-- [ ] My changes generate no new warnings
+- [x] My changes generate no new warnings
 - [x] Review: approved, committed as `e8c167e`
 - [x] Verified at `e8c167e`
 - [x] CI green at `e8c167e`

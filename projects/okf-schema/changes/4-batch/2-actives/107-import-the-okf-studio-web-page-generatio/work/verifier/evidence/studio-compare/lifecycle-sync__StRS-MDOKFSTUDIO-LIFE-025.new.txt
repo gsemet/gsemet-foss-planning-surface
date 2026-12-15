@@ -1,0 +1,103 @@
+.vs2Areas
+/lifecycle-sync
+/StRS-MDOKFSTUDIO-LIFE-025
+History
+Search /
+Use case StRS-MDOKFSTUDIO-LIFE-025
+Embed the Studio in a web application
+As the developer of a web application (React and Vite, also shipped as an Electron app), I show and edit one Markdown file with the Studio as I would with any text editor: text in, changes out. The files live on a remote server and are read asynchronously, I choose whether the reader may only read, read and tick or comment, or edit, and I save the text myself.
+Use case diagram
+sequenceDiagram
+participant Reader
+participant Studio
+participant Application
+Application->>Studio: create with the text, the mode and the files
+Studio->>Application: read the files it shows
+Reader->>Studio: edit a block, tick a box or comment
+Studio->>Application: the whole text, after each change
+Application->>Studio: a new text, a mode or a theme
+Application->>Studio: dispose
+Studio->>Application: the last text
+The diagram could not be drawn; its source is shown above.
+How it is split
+This use case (StRS) is reached by 4 paths, one per coloured line. A path goes from one situation (circle) to the next; a step that has a pill is a behaviour (SwRS) with its own tests; a plain line has none yet.
+Play path 1Play path 2Play path 3Play path 4path S1: Open, edit, report the change and undo path S2: The application sets a text during an edit path S3: Change the mode at run time path S4: Dispose, then create a new Studio other outcomeone dot = one scenario checked: nominal boundary refusal
+[svg:SwRS-MDOKFSTUDIO-LIFE-204: createStudio shows the given text, loads nothing before the call and reports each change SwRS-MDOKFSTUDIO-LIFE-204 3 tests the application creates the Studio, which shows the text and reports each change the reader makes through onChange SwRS-MDOKFSTUDIO-BLOCK-289: Document undo and redo in the web host, one step per autosave ]
+Path S1: Open, edit, report the change and undo
+The application has a container, a text and its filesSwRS-MDOKFSTUDIO-LIFE-204 options that are not valid are refused and nothing is read from the application
+SwRS-MDOKFSTUDIO-TRUST-100 the Studio asks the application only for files under the project root
+SwRS-MDOKFSTUDIO-LIFE-204 · 3 tests the application creates the Studio, which shows the text and reports each change the reader makes through onChange
+The Studio shows the document and the reader has edited a blockSwRS-MDOKFSTUDIO-LIFE-210 the save key writes the open block, reports the text and is handed back; any other key the Studio does not handle is handed back
+SwRS-MDOKFSTUDIO-BLOCK-289 · 3 tests Ctrl/Cmd+Z outside a text box undoes the last autosave, Ctrl+Y or Cmd+Shift+Z redoes it, and the text is reported again
+The application has the undone or redone text
+Path S2: The application sets a text during an edit
+The Studio shows a document and a block is being editedSwRS-MDOKFSTUDIO-LIFE-205 a text that does not reach the block replaces the document silently, and the same text does nothing
+SwRS-MDOKFSTUDIO-LIFE-205 · 2 tests the application sets a text that reaches the open block; the Studio keeps the typing, holds the text and shows a notice with Reload
+The reader is told the text changed outsideSwRS-MDOKFSTUDIO-LIFE-205 · 2 tests the reader chooses Reload; the held text replaces the document, the editor closes and the undo history is cleared
+The Studio shows the application's text
+Path S3: Change the mode at run time
+The Studio is read-write and a block is being editedSwRS-MDOKFSTUDIO-LIFE-206 · 3 tests the application sets the mode to limited; the Studio first writes the typed text, reports it, then leaves edit mode
+The Studio is limited: no Edit button, and the writes of reading mode still workSwRS-MDOKFSTUDIO-BLOCK-287 a limited or read-only page offers no edit mode, by button, shortcut or stored choice
+SwRS-MDOKFSTUDIO-TRUST-098 · 4 tests the application sets the mode to read-only; the session refuses every write, the reading writes included
+The Studio is read-only: no Edit button, and nothing changes the text
+Path S4: Dispose, then create a new Studio
+A Studio shows a document with a text typed and not yet writtenSwRS-MDOKFSTUDIO-LIFE-211 disposing one Studio never stops the render worker another one uses
+SwRS-MDOKFSTUDIO-LIFE-207 · 2 tests the application disposes the Studio; the typed text is written and reported in the last onChange, then the frame, the listeners and the session go
+The container holds no StudioSwRS-MDOKFSTUDIO-LIFE-204 · 3 tests the application creates a new Studio in the same container
+A new Studio shows the document
+This map has 39 different ways through it in 8 steps or fewer. Instead of testing each one end to end, the 10 behaviours on the map are tested one by one, with 46 scenarios.
+Paths 4
+A path is tested by a test that walks it and accepted by a test closest to the real product. Each marker names the path by its S<n> id.
+S1Open, edit, report the change and undo
+Tested by 0
+None.
+Accepted by 2
+test/embed/editing.test.ts
+test/host-web/studioInChromium.test.ts
+S2The application sets a text during an edit
+Tested by 0
+None.
+Accepted by 2
+test/embed/editing.test.ts
+test/host-web/studioInChromium.test.ts
+S3Change the mode at run time
+Tested by 0
+None.
+Accepted by 2
+test/embed/editing.test.ts
+test/host-web/studioInChromium.test.ts
+S4Dispose, then create a new Studio
+Tested by 0
+None.
+Accepted by 2
+test/embed/editing.test.ts
+test/host-web/studioInChromium.test.ts
+Behaviours of this use case
+SwRS-MDOKFSTUDIO-BLOCK-287A mode other than read-write takes edit mode away from the page 6 tests
+SwRS-MDOKFSTUDIO-BLOCK-288The session flushes the typed text of its own page and reports whether it finished not on the map1 test
+SwRS-MDOKFSTUDIO-BLOCK-289Document undo and redo in the web host, one step per autosave 3 tests
+SwRS-MDOKFSTUDIO-CORE-102An image address comes from the application and is asked again once after a failure not on the map4 tests
+SwRS-MDOKFSTUDIO-CORE-103Without a find function, an include pattern searches only the folder of the document not on the map1 test
+SwRS-MDOKFSTUDIO-CORE-104Copy and paste go through the application's clipboard, and a refusal is shown not on the map3 tests
+SwRS-MDOKFSTUDIO-LIFE-204createStudio shows the given text, loads nothing before the call and reports each change 3 tests
+SwRS-MDOKFSTUDIO-LIFE-205setText replaces the text, or asks first when an open edit would be lost 2 tests
+SwRS-MDOKFSTUDIO-LIFE-206refresh, theme and mode changes of a running Studio reach the page 3 tests
+SwRS-MDOKFSTUDIO-LIFE-207dispose reports the last text and ends, or fails and keeps the Studio 2 tests
+SwRS-MDOKFSTUDIO-LIFE-208A file or URL the page opens is handed to the application not on the map3 tests
+SwRS-MDOKFSTUDIO-LIFE-209Preferences are kept in the browser storage, or in memory when it refuses not on the map3 tests
+SwRS-MDOKFSTUDIO-LIFE-210A key the Studio does not handle is handed back, and the save key writes first 3 tests
+SwRS-MDOKFSTUDIO-LIFE-211One render worker is shared by every Studio of the window 2 tests
+SwRS-MDOKFSTUDIO-LIFE-212The package loads only a thin entry before the first createStudio not on the map1 test
+SwRS-MDOKFSTUDIO-LIFE-213Each engine is a chunk of its own, loaded on need and shared by instances not on the map2 tests
+SwRS-MDOKFSTUDIO-LIFE-214The package loads no file by URL not on the map3 tests
+SwRS-MDOKFSTUDIO-LIFE-215The package works under the desktop application's content policy with no CORS not on the map1 test
+SwRS-MDOKFSTUDIO-LIFE-216The package name and version follow the extension not on the map1 test
+SwRS-MDOKFSTUDIO-LIFE-217A changed API snapshot needs an Embedding API section in the notes of an untagged version not on the map1 test
+SwRS-MDOKFSTUDIO-REVIEW-256The web host never reads review threads and names the comment author not on the map3 tests
+SwRS-MDOKFSTUDIO-TOOLBAR-139The host names the controls the page hides not on the map3 tests
+SwRS-MDOKFSTUDIO-TRUST-098The session refuses, per mode, the page messages that would change the document 4 tests
+SwRS-MDOKFSTUDIO-TRUST-099Notices, confirmations, pickers, keys and image failures travel as checked messages not on the map5 tests
+SwRS-MDOKFSTUDIO-TRUST-100The web host asks the application only for files under its root, and never writes 4 tests
+SwRS-MDOKFSTUDIO-TRUST-101The embedded page is a sandboxed frame whose policy lists the image origins and no self not on the map3 tests
+okfreq report generated 2026-12-15T16:42:34.839599+00:00 at commit abe058dd
+Close

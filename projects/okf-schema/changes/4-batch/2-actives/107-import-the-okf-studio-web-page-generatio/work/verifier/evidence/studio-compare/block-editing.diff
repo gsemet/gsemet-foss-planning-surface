@@ -1,0 +1,23 @@
+--- studio
++++ new
+@@ -1,11 +1,2 @@
+-Markdown OKF-Schema Studio
+-Areas
+-/Block editing
+-Home
+-Contributing
+-How we ship
+-How we test
+-Gallery
+-Videos
+-Performance
+-Requirements
++.vs2Areas
++/block-editing
+@@ -15,2 +6 @@
+-Block editing
+-Edit mode, block editors, keyboard, undo, insert points, move, selection, clipboard
++block-editing
+@@ -30 +20 @@
+-okfreq report generated 2026-12-15T16:33:52.154608+00:00 at commit abe058dd
++okfreq report generated 2026-12-15T16:42:34.839599+00:00 at commit abe058dd

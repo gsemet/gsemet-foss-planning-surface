@@ -1,0 +1,229 @@
+Markdown OKF-Schema Studio
+Areas
+/Block editing
+/StRS-MDOKFSTUDIO-BLOCK-003
+/SwRS-MDOKFSTUDIO-BLOCK-014
+Home
+Contributing
+How we ship
+How we test
+Gallery
+Videos
+Performance
+Requirements
+History
+Search /
+Behaviour SwRS-MDOKFSTUDIO-BLOCK-014
+A click or Enter on a mapped block opens its editor
+When a writer clicks a rendered block in edit mode, or presses Enter or Space on a focused mapped block, the page SHALL open the editor of the mapped block under the click with previewEditOpen for its source lines instead of revealing its source, show in the editor the source text or the error that the host returns in previewEditSource, and give every rendered horizontal rule a box 25 px tall (the 1 px line plus 12 px of transparent padding above and below, with the page spacing unchanged) so that a click within 12 px of the line opens the rule's block editor.
+Step 1 of path 1 in StRS-MDOKFSTUDIO-BLOCK-003
+: from “Edit mode is on” to “The framed editor is open in place of the block”.
+Scenarios 11
+The situations the tests check; open one to read it.
+S1nominalParagraph, image or admonition
+Givenedit mode on, a paragraph mapped to lines 5 to 6, a plain image paragraph, an admonition directive (a `{note}` in a backtick or colon fence) and a GitHub alert (`> [!NOTE]`)
+Whenthe writer clicks the paragraph, the image, the title or the frame of the admonition or of the alert, or a paragraph or a list item of their body
+Thenthe page posts previewEditOpen with the lines of the mapped block (5 and 6 for the paragraph; the complete directive from opening to closing fence for a click on the title or the frame of the admonition; the whole alert from its marker line to its last quoted line for a click on the title or the frame of the alert; the paragraph or the item on its own lines for a click on it in the body of either), hides the block and shows an editor frame after it
+Tested bytest/session/alertBlockEditOpen.test.ts
+unit
+test/visual/alertEditingScenarios.ts
+visual
+S2nominalEnter or Space on a focused block
+Givenedit mode on and a focused paragraph
+Whenthe writer presses Enter
+Thenthe default action is prevented and the editor of the paragraph opens with the caret at the end, like a click
+Tested bytest/page/blockReq.requirements.test.ts
+unit
+test/page/runtimeBlockEditor.test.ts
+unit
+test/page/runtimeStructuralNavigation.test.ts
+unit
+S3nominalLine range and placement per kind of block
+Clicked block in edit mode | Editor |
+an item of a list mapped to lines 5 to 8 with items at lines 5, 6 and 7 (also in a 460 px wide pane with long wrapped items), click on the item at line 6 | previewEditOpen carries the lines of that item only: the range the renderer gives the item, from its first line to the line before the next item (a blank line between two items belongs to the first, as it belongs to the list), whatever the item holds (paragraphs, an inline code span or a comment over several lines, an HTML block, a code block); the editor holds the item and its continuation lines, appears after the hidden item, and the wrapped source is not clipped; in an ordered list the next items keep their numbers while the item is edited |
+an item of a list nested in another list, or the rest of the outer item | the editor holds the nested item only (the nearest item wins); a click elsewhere in the outer item opens the outer item, its nested list included |
+the list itself, outside its items | the editor holds the whole list; from the keyboard, the selected list opens the whole list too (SwRS-MDOKFSTUDIO-BLOCK-254) |
+a wrapped item of a tight list (no blank line between items) | the editor holds every wrapped line of the item |
+another block, while an item editor holds changes, then a click on the first item of a list | once the save is rendered, the first item opens, not the list that starts on the same line |
+a paragraph or a list item in the body of a MyST admonition (`{note}` in a backtick or colon fence) or of a Quarto callout (a `{div}` with a `callout-` class) | previewEditOpen carries the lines of that paragraph or item only, and the editor holds them; the list rows above apply inside the body; a list around the admonition never takes over a block of its body; with nested admonitions the nearest one decides, and the outer one opens only from its own title or frame; the title or the frame of the admonition opens the whole directive, opening fence to closing fence |
+a paragraph or a list item in the body of a GitHub alert, also an alert indented in a list item | previewEditOpen carries the lines of that paragraph or item exactly as in the file, quote markers and list-item indentation included; a list around the alert never takes over a block of its body; the title or the frame of the alert opens the whole alert, marker line to last quoted line, with its indentation (SwRS-MDOKFSTUDIO-GFM-009) |
+a directive in the body of a MyST admonition or a GitHub alert (`{mermaid}`, `{math}`, `{code-block}` with or without a caption, `{code}`, `{code-cell}`, `{list-table}`, `{csv-table}`, a Quarto callout, a nested admonition) or a bare LaTeX environment, also a directive in a list item of that body (Enter on the selected directive) | previewEditOpen carries every line of the directive, opening fence to closing fence (the LaTeX environment, `\begin` to `\end`); no block of a box holds a fence line of a directive around it |
+inside an admonition or an alert, Enter on a block held directly by a list item (the text of an item above a nested directive, a `{figure}` caption or a card body in a list) | previewEditOpen carries that block's lines and no fence line of a directive around it: a block written on one line with a known first line of its own takes also the blank lines under it; one without (the text of a tight item) reaches the line before the next block of the item, or the end of the item; a later paragraph of the item whose first line is not known is no block of its own |
+inside an admonition or an alert: a dollar formula or a LaTeX environment that the renderer cannot place on its own lines (written under text, a quote or a code block with no blank line, in a table row, or with text after it; a formula directly in the body, or at the start of a paragraph of one line there, keeps its line whatever follows it on that line), inline HTML wrapped in a definition written on several lines, an HTML element (a `<details>`) whose closing tag has more HTML right under it, so that its tags are not paired, and a block whose lines would hold one of the two tag lines of an HTML element written on several lines without the other (with everything under such a list or list item), and every block of the body of a directive written with a `---` block of options whose body holds a later `---` line (the renderer maps those blocks one line down) | it is no block of its own: the click or Enter opens the nearest block around it, which holds all its lines |
+inside an admonition or an alert, text written on a directive's opening line (the body of `:::{warning} Text`, a card title, the caption argument of a `{table}`) | it is no block of its own: the click or Enter opens the nearest block around it (the one-line directive itself, the card, or, for the table caption, the admonition) |
+the body of a `{versionadded}`, `{versionchanged}` or `{deprecated}` admonition | previewEditOpen carries the lines the clicked block is written on, after the blank lines and options before it; when those lines cannot be found (an included body, option lines the parser rewrites), the whole directive opens |
+a fenced code block | the frame is a sibling after the pre, the pre carries data-sphinx-preview-editing true, and the text box holds the fence lines exactly as in the file; after the writer adds a line and presses Done, the final save still starts and ends with the fence lines |
+a block that comes from an {include} | previewEditOpen names the lines of the {include} directive in the edited document and the editor holds the directive text; the included block carries data-sphinx-preview-included true |
+the words Diagram source of the collapsed disclosure of a failed Mermaid or PlantUML figure | the default toggle is prevented, the disclosure stays closed and the editor of the figure opens on the lines of the diagram block |
+Tested bytest/core/render/htmlTagLines.test.ts
+unit
+test/page/blockReq.requirements.test.ts
+unit
+test/page/imageFramesShownInChromium.test.ts
+unit
+test/session/alertBlockEditOpen.test.ts
+unit
+test/session/boxBlockSourceLines.test.ts
+unit
+test/session/listItemEditOpen.test.ts
+unit
+test/visual/alertEditingScenarios.ts
+visual
+S4boundaryA link inside a mapped block
+A link here is any link inside a mapped block: a link inside a paragraph, a paragraph made only of a link (the closing "Next: Related" line of a chapter), the title, header, body or footer of a `:link:` card (SwRS-MDOKFSTUDIO-BLOCK-258), a linked image, a same-page anchor, a footnote reference or an external URL.
+Input, edit mode on | Outcome |
+click on a link, no modifier | the default action is prevented, the link is not followed (no previewLink) and the editor of the block that holds the link opens, as a click on the text around it does |
+Enter or Space on a focused link | the same as a click: the default action is prevented and the block's editor opens |
+click on a mapped block that is itself inside a link | the editor of that block opens and the link is not followed |
+click on a link with Cmd or Ctrl held, or Cmd/Ctrl+Enter on a focused link | the link navigation runs (SwRS-MDOKFSTUDIO-TOOLBAR-077) and no editor opens |
+middle click on a link | the link navigation runs and no editor opens |
+click on a link while the editor of another block is open | as a click on any other block (SwRS-MDOKFSTUDIO-BLOCK-041): the open editor is saved first, no other file opens, so the keys typed next never reach the link target |
+the pointer over a link | the block that holds it gets the edit-hover outline (SwRS-MDOKFSTUDIO-BLOCK-017) and the text cursor, like the text around the link; on a `:link:` card only the part under the pointer is outlined; a link whose click keeps its own behaviour (properties table, comment thread, open editor, outside a mapped block) keeps the pointer cursor and gets no outline |
+Input, edit mode off (reading) | Outcome |
+click, Enter or Space on a link | unchanged: the link is followed and no editor opens |
+Tested bytest/core/render/includeMapping.test.ts
+unit
+test/page/blockReq.requirements.test.ts
+unit
+test/page/linkEditModeClick.test.ts
+unit
+test/session/listItemEditOpen.test.ts
+unit
+test/visual/linkEditModeScenarios.ts
+visual
+S5nominalThe tooltip says how to follow a link in edit mode
+Given | When | Then |
+a link inside a mapped block whose tooltip is its target path, its blocked reason or its `link-alt` text | edit mode is turned on | the tooltip keeps that text on its first line and gets the second line "Cmd+click to follow" on macOS, "Ctrl+click to follow" elsewhere; a link without a tooltip shows only that line |
+the same link in edit mode | the host answers a target discovery for it, or the content is rendered again | the new target is the first line and the second line stays |
+the same link | edit mode is turned off | the second line is removed and the tooltip is the text it had without it |
+a link value of the properties table | edit mode is turned on | its tooltip is unchanged |
+Tested bytest/page/blockReq.requirements.test.ts
+unit
+test/page/linkEditModeClick.test.ts
+unit
+test/visual/linkEditModeScenarios.ts
+visual
+test/visual/scenarioDefinitions2.ts
+visual
+S6refusalTargets that open no block editor
+Input in edit mode | Outcome |
+Enter or Space with focus on a text box, a button, a link value of the properties table, a comment chip, an insert point or the Description toggle | no block editor opens |
+click on a comment chip in a paragraph | the chip expands and no editor opens |
+click on the body of an open comment thread | no editor opens |
+click, Enter or Space on a link value of the properties table, in a comment thread or on the anchor icon of a label | the link keeps its own behaviour (field editor, thread, label rename) and no block editor opens |
+click on a cell of the properties table | no block editor opens; the field editor of the cell is specified by SwRS-MDOKFSTUDIO-FMEDIT-001 |
+click on a paragraph below the properties table | its block editor opens as usual |
+Tested bytest/core/render/includeMapping.test.ts
+unit
+test/page/blockReq.requirements.test.ts
+unit
+test/page/linkEditModeClick.test.ts
+unit
+test/page/runtimeContentPatch.test.ts
+unit
+test/visual/capture_list_numbers.py
+visual
+S7refusalReading mode
+Input in reading mode | Outcome |
+click on a paragraph | no previewEditOpen is posted and no editor frame appears |
+click on the words Diagram source of a failed Mermaid figure | the disclosure opens or closes as usual, no editor opens, and the click reveals the source line |
+Tested bytest/page/blockReq.requirements.test.ts
+unit
+test/page/linkEditModeClick.test.ts
+unit
+test/page/runtimeBlockEditor.test.ts
+unit
+S8nominalThe host answers with previewEditSource
+Giventhe page posted previewEditOpen with an edit id and a line range, and no other block is being edited
+Whenthe host answers with previewEditSource for the same render and the same edit id
+Thenthe answer carries line, endLine and originalText, the exact source text of those lines (originalText is "" and insertAfterLine is set for an insertion editor), and the editor of that edit id fills its text box with originalText and remembers its line ending (CRLF, LF, CR or none)
+Tested bytest/visual/capture_list_numbers.py
+visual
+test/visual/scenarioDefinitions2.ts
+visual
+S9refusalAn error or a malformed previewEditSource
+Input | Outcome |
+previewEditSource with an error string for the active edit id | the editor stays, its status line shows the error text, pending navigation and selection are cleared and the editor accepts input again |
+previewEditOpen for lines that no longer exist in the document | the host answers with previewEditSource carrying the error "The preview is stale. Refresh it before editing this block." |
+previewEditOpen while another block is being edited | the host answers with previewEditSource carrying the error "Another Markdown block is already being edited." (see SwRS-MDOKFSTUDIO-BLOCK-041) |
+previewEditSource with an edit id other than the active editor's, or with no active editor | ignored |
+previewEditSource with neither an error string nor a string originalText | ignored |
+previewEditSource that arrives when the text box already exists | ignored |
+Tested bytest/page/blockReq.requirements.test.ts
+unit
+S10nominalClick above the line
+Givena rendered page with a horizontal rule and edit mode on
+Whenthe writer clicks 10 px above or below the line of the rule
+Thenthe click lands on the rule and opens its block editor
+Tested bytest/core/preview/previewStyles.test.ts
+unit
+test/integration/realInput/editorWidgets.ts
+integration
+test/page/blockReq.requirements.test.ts
+unit
+test/page/linkEditModeClick.test.ts
+unit
+test/page/runtimeContentPatch.test.ts
+unit
+test/session/listItemEditOpen.test.ts
+unit
+S11boundarySpacing unchanged
+Giventhe same page
+Whenthe rule is laid out
+Thenits 12 px of padding on each side is taken from its margin, so the distance between the surrounding blocks is the same as with a bare 1 px rule
+Tested bytest/core/preview/previewStyles.test.ts
+unit
+Implemented in 11
+src/core/preview/styles/contentBlockStyles.ts
+src/core/preview/styles/editModeStyles.ts
+src/core/render/mystBlockTransforms.ts
+src/core/render/mystBoxLines.ts
+src/core/render/mystRenderer.ts
+src/page/features/blockEditor.ts
+src/page/features/editMode.ts
+src/page/features/linkEditing.ts
+src/page/features/mappedBlocks.ts
+src/page/features/pageInput.ts
+src/page/modules/linkNavigation.ts
+Tested by 17
+test/core/preview/previewStyles.test.ts
+unit
+test/core/render/htmlTagLines.test.ts
+unit
+test/core/render/includeMapping.test.ts
+unit
+test/integration/realInput/editorWidgets.ts
+integration
+test/page/blockReq.requirements.test.ts
+unit
+test/page/imageFramesShownInChromium.test.ts
+unit
+test/page/linkEditModeClick.test.ts
+unit
+test/page/runtimeBlockEditor.test.ts
+unit
+test/page/runtimeContentPatch.test.ts
+unit
+test/page/runtimeStructuralNavigation.test.ts
+unit
+test/session/alertBlockEditOpen.test.ts
+unit
+test/session/boxBlockSourceLines.test.ts
+unit
+test/session/listItemEditOpen.test.ts
+unit
+test/visual/alertEditingScenarios.ts
+visual
+test/visual/capture_list_numbers.py
+visual
+test/visual/linkEditModeScenarios.ts
+visual
+test/visual/scenarioDefinitions2.ts
+visual
+Replaces
+SwRS-MDOKFSTUDIO-BLOCK-002A horizontal rule has a tall invisible hit area superseded superseded by SwRS-MDOKFSTUDIO-BLOCK-014
+Markdown file
+← SwRS-MDOKFSTUDIO-BLOCK-001: The Edit button turns edit mode on and off and tidies up on exit
+SwRS-MDOKFSTUDIO-BLOCK-017: The hover outline shows what a click would edit →
+okfreq report generated 2026-12-15T16:33:52.154608+00:00 at commit abe058dd
+Close

@@ -1,0 +1,119 @@
+--- studio
++++ new
+@@ -1,2 +1 @@
+-Markdown OKF-Schema StudioAreas
+-HomeContributingHow we shipHow we testGalleryVideosPerformanceRequirements
++.vs2Areas
+@@ -5,2 +4,2 @@
+-Requirements of Markdown OKF-Schema Studio
+-Every feature of Studio is written down at three levels, each one linked to the next.
++Requirements of .vs2
++Every feature is written down at three levels, each one linked to the next.
+@@ -11,3 +10,3 @@
+-Requirements are grouped by product area; open one to read its use cases.
+-AreaCoversUse casesBehaviours
+-Rendering coreCommonMark blocks, inline code, long documents, CJK/RTL text, missing images (admonition colours and layouts belong to `myst`)649Code blocksFenced code, syntax highlighting, diff fences, unknown grammar, copy button28GitHub Flavored MarkdownAutolinks, task lists and toggles, strikethrough, alerts, footnotes, raw HTML, colour spans39MyST syntaxDirectives, roles, admonitions, context tags, math, figures and labels, citations, conf.py checks, label rename924DiagramsMermaid (themes, fallback, errors), PlantUML (built-in engine light/dark, {uml} diagram files and local !include light/dark, unsupported standard-library include; JAR success, unconfigured, executable not found), Excalidraw drawings (fence, {excalidraw} directive, image link to a .excalidraw file, light/dark, a click on a file drawing) and draw.io diagrams (fence, {drawio} directive with a page, image link to a .drawio file, light/dark, a click on a file diagram); Mermaid, PlantUML and chart files drawn by a directive or an image link alone in its paragraph with the shared options (caption, alternative, width, class), and a file that cannot be read shown in one error layout844Frontmatter and OKF schemaProperties table, schema validation and errors, generic YAML, x-okf-link details422Frontmatter editingEditing the properties table: field values, lists, booleans, enum and key suggestions, add/remove/rename, title312Layout and widthFirst-element gap, Margin/Auto/Full width, max content width, overflow, narrow and wide panes310Theme and zoomHost themes, forced white/cream/dark modes, high contrast, zoom 70-200 %39Toolbar and navigationToolbar rows and collapse, sticky headings, TOC, Back/Next, anchor, title-bar and Quick Open entries936Block editingEdit mode, block editors, keyboard, undo, insert points, move, selection, clipboard973Edition palette and slash menuPalette modes, popups, shortcuts, link panel, figure form, slash menu, image pick and paste962Table editingCell editors, cell bar, Tab/Enter navigation, minimal diffs827Review annotationsComment and TODO chips, review threads, sidecar, orphans, incoming changes877Lifecycle and syncOpen, refresh, reload and restore, Open With, scroll sync, incremental patches, status pages, coexistence1169Trust and securityRestricted Mode and standalone previews (editable, restricted reads), refused messages, CSP, resource policy731
++Requirements are grouped by area; open one to read its use cases.
++AreaUse casesBehaviours
++rendering-core649code-blocks28gfm39myst924diagrams844frontmatter-schema422frontmatter-editing312layout-width310theme-zoom39toolbar-navigation936block-editing973palette-slash962table-editing827review-annotations877lifecycle-sync1169trust-security731
+@@ -15 +14 @@
+-A StRS is a use case: something a writer, reviewer or maintainer can do and see in VS Code. A SwRS is one observable behaviour of the extension, written with its scenarios (given, when, then, or a table); a rule many behaviours share is written once and cited by the others. They say what Studio does today, never what we would like it to do.
++A StRS is a use case: something a person can do and see. A SwRS is one observable behaviour, written with its scenarios (given, when, then, or a table); a rule many behaviours share is written once and cited by the others. They say what the software does today, never what we would like it to do.
+@@ -19,2 +18,2 @@
+-A use case is refined into behaviours, and each is anchored by one-line comments holding its identifier: @implements_req where the code produces a behaviour; @tests_req with a SwRS scenario, in a test of any level; @tests_req with a StRS path, in a test that walks it on the simulated VS Code host; @accepts_req with a StRS path, in a test that walks it end to end in real VS Code.
+-[svg:How a requirement is anchored to the code and to its tests A use case (StRS) is refined into SwRS behaviours. Cross-cutting rules are cited by the SwRS that rely on them. Three markers say where a requirement is anchored. In the code, a box points at the SwRS: the source that produces the behaviour ]
++A use case is refined into behaviours, and each is anchored by one-line comments holding its identifier: @implements_req where the code produces a behaviour; @tests_req in a test of a scenario or of a path; @accepts_req in a test that accepts a path of a use case.
++[svg:How a requirement is anchored to the code and to its tests A use case (StRS) is refined into SwRS behaviours. Cross-cutting rules are cited by the SwRS that rely on them. Three markers say where a requirement is anchored: one in the code that produces a behaviour, one in each test, and one in the te]
+@@ -23,17 +22,23 @@
+-SwRS-MDOKFSTUDIO-GFM-021 · derives from StRS-MDOKFSTUDIO-GFM-003 · cites 6 cross-cutting rules
+-Clicking a checkbox toggles one source character
+-When a writer clicks a checkbox in reading or edit mode, the extension SHALL edit only the character between its brackets, without opening a block editor, and revert the checkbox and show the reason next to it for a few seconds (and as its tooltip) when the host refuses the toggle; the host SHALL accept a previewCheckboxToggle message only with a safe non-negative integer column, a boolean checked state and a single line.
+-Scenario: Toggle in reading mode
+-GIVEN a trusted preview with '- [ ] a'
+-WHEN the checkbox is clicked
+-THEN the source becomes '- [x] a' and no block editor opens
+-In the code, the marker next to the implementation: src/core/edits/sourceEdits.ts:57
+-// @implements_req SwRS-MDOKFSTUDIO-GFM-021
+-/**
+-* Gives the task-list marker at 1-based `line`, zero-based `column` (its opening bracket) the
+-* state `checked`: a one-character edit between the brackets.
+-*/
+-export function planCheckboxToggle(text: string, line: number, column: number, checked: boolean): CheckboxTogglePlan {
+-const lines = sourceLines(text);
+-In the test, the marker above the test that checks it: test/core/edits/sourceEdits.test.ts
+-The marker could not be read from this file when the site was built.
++SwRS-MDOKFSTUDIO-BLOCK-001 · derives from StRS-MDOKFSTUDIO-BLOCK-001, StRS-MDOKFSTUDIO-BLOCK-003 · cites 2 cross-cutting rules
++The Edit button turns edit mode on and off and tidies up on exit
++When a writer clicks the Edit button of a preview, the page SHALL switch edit mode on or off and show the new state on the button as its pressed state and its tooltip, post the new state to the host before it applies it, keep the reading layout unchanged, and on exit save the open block editor, clear the block selection and the hover outline and close the label rename field.
++Scenario: Edit mode turned on
++GIVEN a preview in reading mode
++WHEN the writer clicks the Edit button
++THEN the page posts previewEditModeChanged with editMode true for the shown document and then turns edit mode on: the page element carries data-sphinx-preview-edit-mode on, the button carries data-edit-mode on and aria-pressed true, and its tooltip reads "Exit edit mode"
++In the code, the marker next to the implementation: src/page/features/editMode.ts:73
++// @implements_req SwRS-MDOKFSTUDIO-BLOCK-001
++// @implements_req SwRS-MDOKFSTUDIO-FMEDIT-019
++// @implements_req SwRS-MDOKFSTUDIO-BLOCK-205
++function applyEditMode(enabled: boolean): void {
++if (!enabled) {
++rt.selection.clearBlockSelection();
++rt.parts.labelRename.close();
++In the test, the marker above the test that checks it: test/page/blockReq.requirements.test.ts:96
++// @tests_req SwRS-MDOKFSTUDIO-BLOCK-001#S1
++// @tests_req SwRS-MDOKFSTUDIO-BLOCK-001#S2
++test("turning edit mode off closes the label rename field and posts no rename", () => {
++const harness = createRuntimeHarness();
++const create = harness.document.createElement as (tagName: string) => RuntimeElement & { select?: () => void };
++harness.document.createElement = (tagName: string) => {
++const element = create(tagName);
+@@ -41 +46 @@
+-CI runs okfreq validate on the files and links, okfreq lint --check on the navigation and okfreq update-coverage --check on the markers, so a change that moves marked code or tests moves the markers in the same commit.
++Running okfreq validate checks the files and links, okfreq lint --check the navigation and okfreq update-coverage --check the markers, so a change that moves marked code or tests moves the markers in the same commit.
+@@ -43 +48 @@
+-Counts come from the okfreq generate-report JSON and cover active requirements only (16 approved, 648 proposed); retired ones are counted below. Report generated 2026-12-15T16:33:52.154608+00:00.
++Counts come from the okfreq generate-report data and cover active requirements only (16 approved, 648 proposed); retired ones are counted below. Report generated 2026-12-15T16:42:34.839599+00:00. A use case reads as covered when the coverage mode of the project says so (see the reference); its retired behaviours do not count.
+@@ -50,3 +55,3 @@
+-7/175StRS paths testedA path counts as tested only where a simulated walk of it exists; no simulated walk is written for every path.
+-27/175StRS paths acceptedWalked end to end in real VS Code (or on the bench of its product).
+-2/102StRS coveredFollows okfreq's current coverage mode.
++7/175StRS paths testedCounted from the scenarios: markers of the paths each StRS declares.
++27/175StRS paths acceptedPaths with an acceptance marker.
++7/102StRS coveredFollows the coverage mode; retired behaviours do not count.
+@@ -56,16 +61,16 @@
+-Rendering core | 6 | 49 | 49 / 49 | 49 / 49 | 0 / 8 | 0 / 8 |
+-Code blocks | 2 | 8 | 8 / 8 | 8 / 8 | 0 / 3 | 0 / 3 |
+-GitHub Flavored Markdown | 3 | 9 | 9 / 9 | 9 / 9 | 1 / 4 | 1 / 4 |
+-MyST syntax | 9 | 24 | 24 / 24 | 24 / 24 | 3 / 15 | 1 / 15 |
+-Diagrams | 8 | 44 | 44 / 44 | 44 / 44 | 0 / 18 | 0 / 18 |
+-Frontmatter and OKF schema | 4 | 22 | 22 / 22 | 22 / 22 | 0 / 7 | 0 / 7 |
+-Frontmatter editing | 3 | 12 | 12 / 12 | 12 / 12 | 0 / 4 | 1 / 4 |
+-Layout and width | 3 | 10 | 10 / 10 | 10 / 10 | 1 / 6 | 0 / 6 |
+-Theme and zoom | 3 | 9 | 9 / 9 | 9 / 9 | 0 / 4 | 0 / 4 |
+-Toolbar and navigation | 9 | 36 | 36 / 36 | 36 / 36 | 1 / 13 | 1 / 13 |
+-Block editing | 9 | 73 | 73 / 73 | 73 / 73 | 0 / 18 | 3 / 18 |
+-Edition palette and slash menu | 9 | 62 | 62 / 62 | 62 / 62 | 0 / 14 | 1 / 14 |
+-Table editing | 8 | 27 | 27 / 27 | 27 / 27 | 0 / 12 | 4 / 12 |
+-Review annotations | 8 | 77 | 77 / 77 | 77 / 77 | 1 / 15 | 4 / 15 |
+-Lifecycle and sync | 11 | 69 | 69 / 69 | 69 / 69 | 0 / 25 | 6 / 25 |
+-Trust and security | 7 | 31 | 29 / 29 | 29 / 29 | 0 / 9 | 5 / 9 |
++rendering-core | 6 | 49 | 49 / 49 | 49 / 49 | 0 / 8 | 0 / 8 |
++code-blocks | 2 | 8 | 8 / 8 | 8 / 8 | 0 / 3 | 0 / 3 |
++gfm | 3 | 9 | 9 / 9 | 9 / 9 | 1 / 4 | 1 / 4 |
++myst | 9 | 24 | 24 / 24 | 24 / 24 | 3 / 15 | 1 / 15 |
++diagrams | 8 | 44 | 44 / 44 | 44 / 44 | 0 / 18 | 0 / 18 |
++frontmatter-schema | 4 | 22 | 22 / 22 | 22 / 22 | 0 / 7 | 0 / 7 |
++frontmatter-editing | 3 | 12 | 12 / 12 | 12 / 12 | 0 / 4 | 1 / 4 |
++layout-width | 3 | 10 | 10 / 10 | 10 / 10 | 1 / 6 | 0 / 6 |
++theme-zoom | 3 | 9 | 9 / 9 | 9 / 9 | 0 / 4 | 0 / 4 |
++toolbar-navigation | 9 | 36 | 36 / 36 | 36 / 36 | 1 / 13 | 1 / 13 |
++block-editing | 9 | 73 | 73 / 73 | 73 / 73 | 0 / 18 | 3 / 18 |
++palette-slash | 9 | 62 | 62 / 62 | 62 / 62 | 0 / 14 | 1 / 14 |
++table-editing | 8 | 27 | 27 / 27 | 27 / 27 | 0 / 12 | 4 / 12 |
++review-annotations | 8 | 77 | 77 / 77 | 77 / 77 | 1 / 15 | 4 / 15 |
++lifecycle-sync | 11 | 69 | 69 / 69 | 69 / 69 | 0 / 25 | 6 / 25 |
++trust-security | 7 | 31 | 29 / 29 | 29 / 29 | 0 / 9 | 5 / 9 |
+@@ -74 +79 @@
+-Kept for their identifiers, never counted above and exempt from markers; the History button shows them.
++Kept for their identifiers, never counted above; the History button shows them.
+@@ -78 +83 @@
+-okfreq report generated 2026-12-15T16:33:52.154608+00:00 at commit abe058dd
++okfreq report generated 2026-12-15T16:42:34.839599+00:00 at commit abe058dd
