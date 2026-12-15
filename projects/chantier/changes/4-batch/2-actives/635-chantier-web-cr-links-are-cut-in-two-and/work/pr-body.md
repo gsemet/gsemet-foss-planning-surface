@@ -69,8 +69,8 @@ Download buttons and PR, issue and gate labels that are links turn teal.
 - [x] New or changed tests (`test_board_links.py`, 52 passed with `test_board_design.py`)
 - [x] Local gates: the PR's CI is the pre-push gate; long gate `scenario` passed locally at 38cb499 and again at 03d375f
 - [x] Evidence: before at 4933875, after at 38cb499 and 03d375f
-- [x] Review: approved at 4933875 (round 2), committed as 38cb499
-- [ ] Verified at 03d375f
+- [x] Review: approved at 189e68b (round 2), identical to 03d375f by range-diff
+- [x] Verified at 03d375f
 - [x] CI green at 03d375f
 
 </details>
