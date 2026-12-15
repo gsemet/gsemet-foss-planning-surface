@@ -27,10 +27,13 @@ Also in this change: new requirement SwRS-OKFSCHEMA-OKFREQ-016 with real markers
 
 ## Known gaps
 
-- **UNVERIFIED:** the new assertions of `tests/test_acceptance_okfreq.py` (installed wheel, both options) were not run, since that test skips on Windows; they were only checked by hand on a disposable project.
-- **UNVERIFIED:** comparison with the Studio's own site, and rendering in a browser (Search, History, Play, maps, Mermaid diagrams, reading without JavaScript), are not yet shown.
-- **UNVERIFIED:** the single-page diagram's layout (including the link from Tests to Use cases) and the new label in `okfreq-authored-generated.svg` have not been looked at in a browser.
-- The wheel grows from 278,317 to 1,991,488 bytes, mostly `mermaid.min.js`.
+None of these is a failure found; each is a check that was not run here and is left to someone else.
+
+- **Left to the user on this PR:** the browser rendering of the site (Search, History, Play, metro maps, Mermaid diagrams, reading without JavaScript, wide and narrow widths) and the look of the single page (its diagram layout, including the link from Tests to Use cases, and the new label in `okfreq-authored-generated.svg`). The checks that read the files (links, ids, escaping, no private path) pass; nothing was drawn in a browser.
+- No screenshot: none was captured in the environment that built this change, so there is no before/after picture to show; the user looks at the pages on the PR.
+- **Left to the Linux/macOS CI:** `tests/test_acceptance_okfreq.py` (the installed wheel with both options) skips on Windows, where this change was built, so it was not run; it was only checked by hand on a disposable project.
+- The comparison with the Studio's own site was done on six pages by reading the text; the one difference it found that was not named (the order of the "Implemented in" and "Tested by" lists) is fixed: both lists are now sorted, with a test.
+- The wheel grows from 278,317 to 1,992,458 bytes, mostly `mermaid.min.js`.
 
 ## Related Issues
 
