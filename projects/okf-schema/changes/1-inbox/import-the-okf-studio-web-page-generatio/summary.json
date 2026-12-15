@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "okfreq generate-report: one-page and multi-page HTML reports",
-  "summary": "Port OKF Studio's requirements viewer to Python, no Node: generate-report gains --html-single FILE (one page, little detail) and --html-site DIR/ (complete site, Mermaid shipped). Five questions are open, the main ones being what the single page shows and what happens to a folder already in use.",
+  "summary": "Port OKF Studio's requirements pages to Python in okfreq generate-report: --html-single writes one page an auditor can read without knowing okfreq, --html-site the complete site. No option, no HTML. Two questions are open: old files in the site folder, and retired requirements on the single page.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "c82a4dbaf2dd6dae8b1de20b0ec8974c6f807c35cfb7bc26dbe934793bd67cfb",
-    "03-change-spec.md": "fca4d4a3de61f446d3c59403f28e1aa943a8315d3112dbba85d08a24cda7b34c",
+    "02-answers.md": "4a14a882a05b2f68a1e824cdeef85ee3db8b85e8cc0a2dcd2b39eff714ef09b8",
+    "03-change-spec.md": "0d0dad596ef094533cad0cfdf3b170a796ab699d819898597099553b21decef4",
     "intake/request.md": "e7204a3581270067c91fcfd53bd01cd224ad483927f8137190b334dc05275352"
   },
-  "summarized": "2026-12-15T09:06:26Z"
+  "summarized": "2026-12-15T09:24:18Z"
 }

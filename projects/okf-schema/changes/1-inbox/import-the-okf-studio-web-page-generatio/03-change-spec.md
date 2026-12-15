@@ -288,7 +288,7 @@ is pushed.
   StRS (the citing bullets of Main paths, and the `### Use case diagram` section).
   It also says what an existing `DIR` becomes. `docs/source/tutorials/okfreq-traceability.md` shows
   the options once where it runs `generate-report`. `README.md` mentions HTML where it names the
-  generated reports.
+  generated reports, and so does the figure `docs/source/_static/okfreq-authored-generated.svg`.
 - **Agent skills**: `skills/okfreq/references/operations.md` and
   `skills/okfreq-gardening/SKILL.md`, where they run `generate-report`.
 - **Scaffold guidance**: the shipped
@@ -298,8 +298,9 @@ is pushed.
 - **Requirements**: one new SwRS created with `okfreq new swrs` in scope `okfreq`, deriving from
   StRS-OKFSCHEMA-OKFREQ-001, or two if one `SHALL` cannot hold both reports. Numbered scenarios
   cover the single page, the site, an existing site folder, another tier, uncited paths, hostile
-  text, the empty bundle and the unreadable bundle. Real markers in code and tests, an entry in `requirements/tiers/log.md`, new test files
-  added to `scopes.okfreq.test_dirs` in `requirements/config.yml`.
+  text, the empty bundle and the unreadable bundle. Real markers in code and tests, an entry in
+  `requirements/tiers/log.md`, new test files added to `scopes.okfreq.test_dirs` in
+  `requirements/config.yml`.
 - **Examples**: `examples/okfreq-examples/showcase.py` runs both options in its disposable project
   and checks the result. No HTML report is checked in under `examples/okfreq-examples/dist/`, and
   `just refresh-okfreq-examples` writes none (Q17).
@@ -359,8 +360,9 @@ example) reads that file at the head under test, not a copy.
     browser dependency is added to the project. Screenshots show neither the user name nor the home
     folder.
 12. **Single page**: on this repository, the parts come in the order of section 3, every active
-    requirement has exactly one line, and the diagram's counts equal those of the table's total line
-    and of `report(root)`. On prepared bundles: an exempt behaviour, a behaviour without a use case,
+    requirement has exactly one line, and the diagram's counts equal those of `report(root)`, of
+    `marker_scan(root)` for the files, and of the table's total line where it has the same figure.
+    On prepared bundles: an exempt behaviour, a behaviour without a use case,
     and one whose use case is in another area. Once at delivery, pictures of the page at a wide and
     a narrow width go with the delivery report, so that the user judges whether an auditor
     understands it at once.
