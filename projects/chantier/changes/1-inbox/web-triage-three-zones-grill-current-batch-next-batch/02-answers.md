@@ -52,3 +52,4 @@ blocked, waiting for the user.
 - Every new string goes through the i18n keys in every language file; `DESIGN.md` is updated.
 - Overlap to name: `js/triage/columns.js`, `js/model/triage.js`, `js/i18n/*`, `DESIGN.md` with the
   other web CRs (sidebar, to-close stamp, kanban PR panel, old-batches timeline, CR-634).
+Destination: running batch (batch-36), confirmed at "grilled enough" 2026-12-15.
