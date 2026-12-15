@@ -9,6 +9,14 @@ Now an `index.md` holds one maintained zone between `<!-- okf:index:start -->` a
 - Comments that do not form exactly one zone, or an unclosed fenced code block that hides it, leave the file untouched, count it as `skipped` and print one warning. Exit codes and the summary line do not change.
 - The title and introduction are written once, so a later change of the schema `title` or `description` no longer reaches an existing index. The documentation says so.
 
+Also in this change:
+
+- The nine indexes of `examples/ai-llm-knowledge-base` and `examples/okfkb-hw-knowledge-base` now hold the zone in place of their list.
+- The documentation, the agent skills, the scaffolded knowledge-base guideline and `SwRS-OKFSCHEMA-CORE-004` describe the zone.
+- The public specification no longer lists "the body of an index is rewritten" as a known gap.
+
+Verified at 5c4ca03 by running the CLI on scratch bundles (hand-written indexes, CRLF and mixed endings, every warning row, a second run) and on copies of the two example bundles. The full test suite (`just preflight`) passes at 5c4ca03 on Windows.
+
 ## Type of Change
 
 - [ ] Bug fix
@@ -30,7 +38,8 @@ None.
 
 ## Known gaps
 
-- The installed-product acceptance test (`tests/test_acceptance_core.py`) is skipped on Windows; it runs on the POSIX CI jobs only.
+- **UNVERIFIED:** the installed-product acceptance test (`tests/test_acceptance_core.py`) is skipped on Windows and runs on POSIX only. The same steps were run with the editable CLI and passed.
+- This PR is stacked on another branch, so the repository's CI does not run on it. The long gate ran on Windows only; Linux and macOS are covered once the stack reaches the default branch.
 - `okfkb update --check` and `--diff` still write the indexes, as before. This change neither fixes nor relies on it.
 - The box "My changes generate no new warnings" is unchecked on purpose: the command now prints warnings for entries that reach no concept and for broken zone comments.
 - Refreshing a description already written in the zone is left to a separate change.
