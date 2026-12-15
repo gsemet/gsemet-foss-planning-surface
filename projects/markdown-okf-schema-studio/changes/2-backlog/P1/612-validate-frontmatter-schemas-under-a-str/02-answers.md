@@ -25,3 +25,9 @@
 - Formats (critic 4): "per format of `fullFormats`, a passing and a failing value of the format's own type"; section 1 notes that `int32`, `int64`, `float` and `double` apply to numbers.
 - Readers (critic 7): `okfFrontmatter.ts` is the only reader of `errors`; `frontmatterValidate.ts` and `fileLinkAnnotations.ts` read the boolean only.
 - Production tree (critic 8): `ajv` leaves the bundles (metafile check), not the production dependency tree, because `ajv-formats` declares it.
+
+## Settled after the stop (owner, 2026-12-15)
+
+- Option A: an own eval-free validator, derived from the MIT sources of `@cfworker/json-schema`, with exact parity to Ajv on the parity corpus. Option B (stop and list differences) and C (accept differences) are not taken.
+- Decided by the Chief of Staff (routine gaps, recommended): `multipleOf` follows Ajv's float result (parity is the bar); the VSIX gets its own third-party notices file for the MIT sources it derives from.
+- The specification is rewritten for option A: the stop rule stays (the parity corpus first), but the validator it tests is the own interpreter, not cfworker behind a thin layer.
