@@ -1,7 +1,7 @@
 # index: maintain one marked zone, leave the rest of the file alone
 
 Code described: `main` ced5465 (okf-schema 0.19.0 plus the OKF 0.3 change). Decisions:
-`02-answers.md` (index-keep-Q1 to Q10). Points the answers leave open are marked "(open question N)"
+`02-answers.md` (index-keep-Q1 to Q14). Points the answers leave open are marked "(open question N)"
 and listed at the end, each with a proposal. The proposals are not decisions.
 
 ## Goal
@@ -9,7 +9,8 @@ and listed at the end, each with a proposal. The proposals are not decisions.
 A person can write what they want in an `index.md` (title, introduction, sections, their own links)
 and run `okf-schema index` or `okfkb update` without losing any of it. Two HTML comments mark the
 zone that the command maintains. It lists every concept of the folder. Everything outside the zone
-belongs to the author, and the command never changes it.
+belongs to the author, and the command never changes it. The one exception is the first run on an
+index that an earlier version generated: the zone takes the place of its list (section 3).
 
 ## Today
 
@@ -38,15 +39,19 @@ Answers 6 and 10 replace the model of answers 1, 2 and 4. This table gives what 
 | Q6 | HTML comments delimit the zone; a deleted concept's line leaves it at the next `index` | 1, 2 |
 | Q7 | No warning for a web page or an existing file that is not a concept; only a missing file or a folder without concepts warns | 4 |
 | Q8 | One zone per `index.md` | 1 |
-| Q9 (not answered by the user: the Chief of Staff's default, which applies unless the user objects) | An existing index without the comments keeps its text, and the zone is added at the end | 3 |
+| Q9 (not answered by the user: the Chief of Staff's default, which applies unless the user objects), amended by Q11 | An existing index without the comments keeps its text, and the zone is added at the end | 3 |
 | Q10 | The zone lists every concept of the folder, even one the author also links elsewhere | 2 |
+| Q11 | In an index that holds only a title, an optional introduction and a list in the exact generated form, the zone replaces the list | 3 |
+| Q12 | With incomplete, reversed or repeated comments, the file is left untouched and counted as `skipped`, with a warning; the other files go on and exit codes do not change | 5 |
+| Q13 | The comments are `<!-- okf:index:start -->` and `<!-- okf:index:end -->` | 1 |
+| Q14 | The warning of Q3 and Q7 stays, although links outside the zone do not change what the zone lists | 4 |
 
 ## What changes
 
-### 1. The zone (index-keep-Q1, Q5, Q6, Q8)
+### 1. The zone (index-keep-Q1, Q5, Q6, Q8, Q13)
 
 An `index.md` holds one zone. Its two comments follow the form that the generated Links section
-already uses, `<!-- okf:links:start -->` (open question 3 covers the names):
+already uses, `<!-- okf:links:start -->`:
 
 ```markdown
 <!-- okf:index:start -->
@@ -68,8 +73,7 @@ already uses, `<!-- okf:links:start -->` (open question 3 covers the names):
 - Frontmatter in an index other than the root's is text outside the zone, so it is kept. `validate`
   still reports it as E3. Today `index` removes it silently.
 
-A file with only one of the two comments, with the end before the start, or with several zones is
-open question 2.
+Section 5 covers a file whose comments do not form exactly one zone.
 
 ### 2. What the zone lists (index-keep-Q2, Q5, Q6, Q10)
 
@@ -91,22 +95,25 @@ At every run:
 **Empty zone.** With nothing to list, the zone holds today's sentence
 `No concepts or subdirectories found.` Today a folder other than the root that has nothing left to
 list is skipped, so the line of its last deleted concept would stay for ever. If its index has a
-zone, it is now updated. Without a zone, it is still skipped.
+zone, or a list that the zone replaces (section 3), it is now updated. Any other index of such a
+folder is still left alone.
 
 **Descriptions.** This CR does not change which description an entry shows, with one limit: a text
-already written is read inside the zone only. `index-stale-descriptions` then makes every description
+already written is read inside the zone only. A description edited by hand in a list that the zone
+replaces is therefore lost at that first run. `index-stale-descriptions` then makes every description
 follow the concept (index-desc-Q1).
 
 **Introduction of a subfolder.** The parent entry may copy the introduction of `<dir>/index.md`, the
 text before its first list. `_extract_introduction` now also stops at the start of the zone, so that
 the content of an empty zone is never taken for an introduction.
 
-### 3. New and existing files (index-keep-Q9)
+### 3. New and existing files (index-keep-Q9, Q11)
 
 | State of `index.md` | Result |
 |---|---|
 | Missing | Created with the title and introduction that today's command gives (folder name, or schema `title` and `description`), then the zone |
 | Empty body, frontmatter or not (what `okf-schema init` writes) | The same, below the unchanged frontmatter |
+| Generated by an earlier version, without the comments | The zone takes the place of the list. Title, introduction and frontmatter stay as they are |
 | Any other body without the comments (what `okfkb init` writes, or an index arranged by hand) | Text left intact. The zone is added at the end, after one blank line |
 | With a zone | Only the zone is updated |
 
@@ -117,12 +124,24 @@ schema, as today.
 
 If the author deletes the zone with its comments, the next run adds one at the end again.
 
-**Indexes written by an earlier version.** Their list is ordinary text for this rule. The first run
-after the upgrade leaves it and adds the zone below it, so each concept is listed twice until the
-author deletes the old list. This is the literal reading of answer 9. Open question 1 asks whether to
-do better.
+**Indexes generated by an earlier version.** The form has not changed from 0.2.0 to 0.19.0. An index
+counts as generated when its body, below the frontmatter, holds in this order and nothing else:
 
-### 4. Warning for an entry that reaches no concept (index-keep-Q3, Q7)
+1. one `# ` title;
+2. an optional introduction, of one or more paragraphs, with no heading and no list;
+3. one list that runs to the end of the file, whose every item is on one line, starts with `- ` and
+   has one of the two forms of section 2. The description and the type of a concept are optional.
+
+Only the form counts. A link to a concept that no longer exists, or to a `README.md` that earlier
+versions listed, does not prevent the replacement, and that line disappears. One item in another form
+(`* [A](./a.md) - mine`, a line without a link, a description over two lines) makes the whole body
+the author's: the text stays and the zone is added at the end. Each concept is then listed twice until
+the author deletes the old list, and the documentation says so.
+
+An earlier version also wrote a root index with no list at all: the title, then the sentence
+`No concepts or subdirectories found.` That case is open question 1.
+
+### 4. Warning for an entry that reaches no concept (index-keep-Q3, Q7, Q14)
 
 Outside the zone, `index` reads each list item that starts with a link. If the link reaches nothing
 useful, the item stays exactly as written and the command prints one line on standard error:
@@ -145,19 +164,37 @@ Warning: tables/index.md: entry 'Gone' links 'gone.md', which reaches no concept
 - Links in a paragraph, a fenced code block or an HTML comment are not read. For an item with several
   links, only the first one is.
 - The warning is printed at every run, also when the index is `unchanged`, until the author fixes or
-  removes the entry. An index that `index` skips gives none.
+  removes the entry. An index counted as `skipped` (section 5) gives only the warning of that section.
 - It is printed by `okf-schema index`, also with `--quiet`, which hides only the summary line, and by
   `okfkb update`. Exit codes and the line `N updated, N created, N unchanged, N skipped` do not
   change.
 - `IndexUpdate` (`src/okf_schema/_internal/models.py`) gets a field `warnings: list[str]`, empty by
-  default, that holds these messages without the `Warning: ` prefix. `index_bundle` fills it and
-  prints nothing.
+  default, that holds these messages and those of section 5 without the `Warning: ` prefix.
+  `index_bundle` fills it and prints nothing.
 - This adds no validation code. `validate` keeps reporting a link to a missing file as W2.
 
-Answer 10 says that `index` ignores the links added by hand. It is applied to the content of the zone;
-the warning of answers 3, 6 and 7 stays (open question 4).
+### 5. Comments that do not form one zone (index-keep-Q12)
 
-### 5. Stable result
+`index` does not guess where the zone is. It leaves the file byte for byte as it is, returns an
+`IndexUpdate` with the action `skipped`, which the summary line already counts, prints one warning,
+and goes on with the other indexes. Exit codes do not change. The warning names the file, the problem
+and the fix:
+
+| Comments in the file | Warning |
+|---|---|
+| Only the start | `Warning: tables/index.md: skipped: '<!-- okf:index:start -->' has no end comment; add '<!-- okf:index:end -->' or remove the start` |
+| Only the end | `Warning: tables/index.md: skipped: '<!-- okf:index:end -->' has no start comment; add '<!-- okf:index:start -->' or remove the end` |
+| The end before the start | `Warning: tables/index.md: skipped: the okf:index end comment comes before the start; put them in order` |
+| Either comment more than once | `Warning: tables/index.md: skipped: more than one okf:index start or end comment; keep one of each` |
+
+- The last row wins when several apply.
+- It also applies to the index of a folder that has nothing left to list.
+- The warning follows the rules of section 4 for `--quiet`, `okfkb update` and
+  `IndexUpdate.warnings`.
+- A fenced code block that is never closed hides every comment after it, so the file seems to have no
+  zone. That case is open question 2.
+
+### 6. Stable result
 
 A second run with no change in the bundle reports every index `unchanged`, except for the case that
 exists today: the root is processed before its subfolders, so an introduction that did not exist yet
@@ -207,17 +244,18 @@ If `a.md` is then deleted, its line leaves the zone, and `* [A](./a.md) - mine` 
   - `src/okf_schema/cli.py`: the `index` command and its help. `src/okf_schema/okfkb/cli.py`: the
     `update` command and its help.
 - **Human documentation.**
-  - `docs/source/reference/cli.md`, `## okf-schema index`: the zone, what the author owns, the four
-    states of section 3, the warning, and a before/after example. In "Subdirectory summaries", "the
-    summary already written" is the one in the zone.
-  - `docs/source/reference/kb-commands.md`, `## okfkb update`: the zone and the warning.
+  - `docs/source/reference/cli.md`, `## okf-schema index`: the zone, what the author owns, the
+    states of section 3, the two kinds of warning, when an index is `skipped`, and a before/after
+    example. In "Subdirectory summaries", "the summary already written" is the one in the zone.
+  - `docs/source/reference/kb-commands.md`, `## okfkb update`: the zone and the warnings.
   - `docs/source/how-to/write-custom-schema.md`, "Schema metadata for index generation", and
     `README.md`, "Schema-aware index generation": `title` and `description` serve a new index only.
-  - `docs/source/how-to/migrate-existing-docs.md`, step 6: hand-written indexes are kept, and what to
-    do after the upgrade with a list written by an earlier version.
+  - `docs/source/how-to/migrate-existing-docs.md`, step 6: hand-written indexes are kept; after the
+    upgrade, a generated list becomes the zone, and an old list kept as the author's text is to be
+    deleted by hand if it repeats the zone.
 - **Agent skills.** `skills/okf-schema/SKILL.md`, the `index` row: write outside the zone, never
   inside. `skills/okfkb/references/navigation-and-maintenance.md`: the same rule, next to the one on
-  the Links section, and a warning calls for fixing or removing the entry.
+  the Links section, and what each warning calls for: fix or remove the entry, or repair the comments.
 - **Scaffold guidance.** `src/okf_schema/data/kb/guidelines/knowledge-base.guidelines.md`: one
   sentence saying that the zone of an index is generated, next to the one on the Links section.
 - **Requirements.** `requirements/tiers/swrs/core/SwRS-OKFSCHEMA-CORE-004.md`:
@@ -227,15 +265,16 @@ If `a.md` is then deleted, its line leaves the zone, and `* [A](./a.md) - mine` 
     may link such a file elsewhere;
   - S3 names the parent entry in the zone;
   - a new scenario with the next free number (S6 at ced5465), "Keep the text outside the maintained
-    zone": text kept, zone added at the end of an index without one, new and deleted concepts, and
-    the warning;
+    zone": text kept, zone in place of a generated list or at the end of any other index without one,
+    new and deleted concepts, the warning for an entry, and the index skipped for its comments;
   - ID, UUID and other authored fields unchanged, generated fields refreshed by `okfreq`, and an entry
     in `requirements/tiers/log.md`.
 - **Feature map.** `docs/source/explanation/project-feature-coverage.md`: a line for this behaviour
   and its evidence.
 - **Examples.** The nine indexes of `examples/ai-llm-knowledge-base` and
-  `examples/okfkb-hw-knowledge-base` get their zone with `just refresh-all-examples`. The coding agent
-  then removes the old list from each by hand, once, and runs the recipe again to see no change.
+  `examples/okfkb-hw-knowledge-base` have the generated form at ced5465, so
+  `just refresh-all-examples` puts the zone in place of their list. No manual edit is needed, and a
+  second run of the recipe changes none of them.
 - **Test fixture.** `test_index_bundle_returns_index_updates` and
   `test_index_bundle_index_bundle_accepts_string_path` run `index_bundle` on
   `tests/fixtures/bundle/valid` itself. They must not leave the repository modified: they work on a
@@ -279,7 +318,13 @@ Tests in `tests/test_api.py` unless said otherwise, marked with the new scenario
    outside is still listed.
 5. **States of section 3.** Missing file, empty body with and without frontmatter, `# knowledge` only,
    zone moved by hand, zone deleted. For the first two, the title, introduction and entries are those
-   of ced5465.
+   of ced5465. For a generated index:
+   - root and subfolder, with and without an introduction, with an introduction of several paragraphs,
+     with a deleted concept, with every concept deleted: the bytes before the list are unchanged, and
+     the zone replaces the list;
+   - the same index with one thing changed, a case each: an item in another form, a heading after the
+     title, a paragraph after the list, a second list, no title: all the text stays, and the zone
+     follows.
 6. **Schema.** A new index takes the schema `title` and `description`. After both change in the
    schema, the existing index keeps its own, and its entry in the parent's zone shows the new summary.
 7. **Introduction.** A subfolder whose index holds an introduction and an empty zone gives that
@@ -288,10 +333,13 @@ Tests in `tests/test_api.py` unless said otherwise, marked with the new scenario
    name, and an entry in a fenced block. The line is unchanged and `IndexUpdate.warnings` holds the
    message, also when the index is `unchanged`.
 9. **CLI** (`tests/test_cli_remaining.py`, `tests/test_kb_cli.py`). `okf-schema index`, with and
-   without `--quiet`, and `okfkb update` print the warning on standard error, with exit code 0 and the
-   usual summary line.
-10. **Incomplete comments.** One case per form, once open question 2 is answered.
-11. **Stability.** In every case above, a further run reports `unchanged`.
+   without `--quiet`, and `okfkb update` print both kinds of warning on standard error, with exit code 0
+   and the usual summary line (hidden by `--quiet`), where a file of section 5 counts as `skipped`.
+10. **Comments that do not form one zone.** One case per row of the table of section 5, plus one in a
+    folder that has nothing left to list: the file is identical byte for byte, its action is
+    `skipped`, `IndexUpdate.warnings` holds the message, and the other indexes of the bundle are
+    updated.
+11. **Stability.** In every case above, a further run reports `unchanged`, or `skipped` for point 10.
 12. **Shipped examples.** On copies of the two example bundles taken from the repository at the head
     under test, `index_bundle` reports every index `unchanged`, and each index holds one zone and no
     list outside it.
@@ -311,24 +359,17 @@ the existing CI.
 
 ## Questions for the Chief of Staff
 
-1. **What happens to the list that an earlier version wrote?** Answer 9 keeps the text of an index
-   without the comments. Every index generated by 0.19.0 or before is in that case, so each concept
-   is listed twice after the upgrade, and the old list is never updated again.
-   Proposal: when the body holds only a title, an optional introduction without headings, and one
-   final list whose items all have the exact generated form, the zone takes the place of that list.
-   The title and introduction stay. Any other body follows answer 9 as it is. The cost: a description
-   edited by hand in such a list is replaced, which index-desc-Q1 already accepts. If the proposal is
-   refused, the specification stands as written, and the documentation tells users to delete the old
-   list.
-2. **What if the comments are incomplete?** The file may hold only one of them, the end before the
-   start, or several zones. A code block left open would also hide the zone from the command.
-   Proposal: leave that file untouched, count it as `skipped`, print a warning that says what is wrong
-   and how to fix it, and go on with the other indexes. Exit codes do not change. `okfreq lint` stops
-   with an error instead, but `okfkb update` has already rewritten links when it reaches the indexes,
-   so stopping there would leave half the work done.
-3. **What are the comments called?** They stay in users' files, so they are hard to change later.
-   Proposal: `<!-- okf:index:start -->` and `<!-- okf:index:end -->`, like `okf:links`.
-4. **Does "ignore the links I add" also remove the warning?** Answer 10 came after answers 3, 6 and 7,
-   which ask for one.
-   Proposal: no. The links are ignored when the zone is filled, and an entry that reaches no concept
-   still gives the warning.
+Answers 11 to 14 settled the four questions of the previous version. Two edge cases remain.
+
+1. **What happens to the sentence an earlier version wrote in an empty root index?** `okfkb update` on
+   a new knowledge base wrote the title and `No concepts or subdirectories found.`, with no list.
+   Answer 11 speaks of a list, so read literally it keeps that sentence as the author's text, above a
+   zone that lists concepts, until someone deletes it.
+   Proposal: treat that exact sentence, alone below the title, as the generated list: the zone takes
+   its place. The evidence then gains one case in point 5.
+2. **What if a fenced code block is never closed?** Everything after it is code, the zone included, so
+   `index` would add a new zone at every run. Answer 12 names only incomplete, reversed and repeated
+   comments.
+   Proposal: the same treatment as answer 12: file untouched, counted as `skipped`, with the warning
+   `Warning: tables/index.md: skipped: a fenced code block is never closed; close it`. The evidence
+   then gains one case in point 10.
