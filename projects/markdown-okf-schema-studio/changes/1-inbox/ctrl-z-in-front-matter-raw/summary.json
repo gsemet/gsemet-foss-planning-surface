@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Undo and redo work in the raw YAML field of the properties table",
-  "summary": "Specified, four questions open for the Chief of Staff. Ctrl+Z does nothing in a raw front matter field: the page stops the key and leaves the undo to the browser, which likely fails on macOS (not reproduced). The page will apply undo and redo itself, there and in other fields with the defect.",
+  "summary": "Specified, no open question. On macOS, in the custom editor, Cmd+Z does nothing in a raw front matter field: the page leaves the undo to the browser. The page will apply undo and redo itself, there and in every typed-text field with the defect. The owner does two checks on macOS.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "21c316de144e61137190725a13fac28ce25e358c090972b7eb66b9de93f4ec2d",
-    "02-answers.md": "224f13bc476ea0490a8ff45d4397e581a518f909a8625e24b5425505e2639a54",
-    "03-change-spec.md": "b6d72e642d7738e5b006731f32434c8bebd4e3151ec78884437f236c57c3a454"
+    "02-answers.md": "7852bb8b2ec47416044a9481e859d6f6cda2036b15d74c913d7493071e871c38",
+    "03-change-spec.md": "4e5961c9adeca2bf5782744fdda21b4583cdae81b4dc2c291afca31edf1e9e88"
   },
-  "summarized": "2026-12-15T14:02:44Z"
+  "summarized": "2026-12-15T14:29:09Z"
 }

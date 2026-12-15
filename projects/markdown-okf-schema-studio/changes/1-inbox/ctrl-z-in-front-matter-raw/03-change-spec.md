@@ -26,14 +26,16 @@ Proven by reading the code (`main` at abe058dd):
 - No code was found that replaces the field's text while the writer types, so a re-render that drops
   the undo stack is unlikely.
 
-Likely, not reproduced: on macOS the browser does not undo on Cmd+Z by itself. The uncancelled key
-goes to the application's Edit menu, so to VS Code's own undo. In the Studio custom editor, VS Code
-1.150.0 sends that undo to the document before it considers the webview, so the field's typing stays. On Windows
-and Linux the browser's own undo should work today.
+The owner saw the bug on macOS, in the Studio custom editor. That fits the likely cause, which nobody
+has reproduced yet: on macOS the browser does not undo on Cmd+Z by itself. The uncancelled key goes
+to the application's Edit menu, so to VS Code's own undo. In the custom editor, VS Code 1.150.0 sends
+that undo to the document before it considers the webview, so the field's typing stays. On Windows and
+Linux the browser's own undo should work today.
 
-**First step of the coder:** press the keys in the raw YAML field of a real window and record the
-platform and the result. If the field's undo stack turns out to be empty, or the cause is otherwise
-different, stop and report it: the change below would not be the right one.
+**First step of the coder, before any change:** press the keys in the raw YAML field of a real window
+and record the platform, the view and the result. Keys that work on Windows or Linux agree with the
+cause above and are no reason to stop. If the field's undo stack turns out to be empty, or the cause
+is otherwise different, stop and report it: the change below would not be the right one.
 
 ## What changes
 
@@ -49,10 +51,17 @@ different, stop and report it: the change below would not be the right one.
   command. A key pressed during an IME composition runs no command.
 - With nothing left to undo, the key changes nothing and still does not reach the document.
 
-The host, the protocol, the key bindings of `package.json` and the edit lock do not change. The field
-must not post `previewEditOpen`: that also takes the lock that delays renders.
+Block and table-cell boxes also call `keepUndoInControl`, but after `hostEditKey`, which already takes
+their undo and redo keys. Keep that order: their undo does not change.
+
+The host, the protocol, the key bindings of `package.json` and the edit lock do not change, and no
+signal to the host is added. The field must not post `previewEditOpen`: that also takes the lock that
+delays renders. So the fields answer to the default undo and redo keys above, and do not follow keys
+that the writer rebinds in VS Code, as today.
 
 ### Page: the fields that get the fix
+
+The fix covers every typed-text field of the page that has the defect. The two tables list them all.
 
 Through `keepUndoInControl`, with no other edit:
 
@@ -103,15 +112,22 @@ not copied. Each field keeps its other keys (Enter, Escape, Tab, arrows) as they
 
 1. Ctrl+Z, and Ctrl+Shift+Z or Ctrl+Y for redo, act on the typing in the raw field, as in any other
    text field of the page.
-2. The scope is the raw YAML field of the properties table. Other raw text fields of the page that
-   share the defect are listed above and fixed in the same change.
+2. The scope is the raw YAML field of the properties table and every other typed-text field of the page
+   with the defect, comment boxes and find bar included. They are listed above and fixed in the same
+   change.
 3. The cause and the test that fails today are stated in this specification.
 4. P2 bug, no figure to measure.
+5. The bug was seen on macOS, in the Studio custom editor (ctrlz-Q1).
+6. The owner does the two manual macOS checks on their Mac before the merge request. The Verifier gives
+   them the two gestures (ctrlz-Q2).
+7. The fields do not follow undo keys that the writer rebinds in VS Code, as today. No new signal goes
+   to the host (ctrlz-Q3).
 
 ## Out of scope
 
 - The undo of block and table-cell boxes, and of the panels and palette inputs opened from them: they
   keep the VS Code path.
+- Following rebound undo and redo keys in the fields of this change.
 - Select all and delete line in front matter fields.
 - Undoing a saved field: one document undo still reverts one save.
 - When a field saves, closes or discards its text.
@@ -143,7 +159,22 @@ type two chunks, undo twice, redo once. Wait for the effect of each press
 document's text does not change. Run it in the custom editor and in the side preview.
 
 CI runs this on Linux only, where it may pass before the fix. It guards against a regression; it does
-not prove the macOS fix.
+not prove the macOS fix. The owner's two checks prove it.
+
+### The owner's two macOS checks
+
+CI has no macOS machine. The owner does both checks on their Mac, on a VSIX built from the pushed
+head, before the merge request. The Verifier hands over that VSIX and these two gestures:
+
+1. **Studio custom editor.** Open a Markdown file whose front matter has a nested `metadata` block.
+   Open the raw `metadata` field, type a few characters, press Cmd+Z, then Cmd+Shift+Z. Expected: the
+   typing goes, then comes back; the field stays open and focused; the rest of the document does not
+   change.
+2. **Side preview.** The same gesture in the preview beside the text editor. Expected: the same, and
+   the text editor does not change.
+
+The Verifier records the owner's answer for each check. Until the owner answers, the check is
+reported as waiting for the owner. If one fails, the change goes back to the coder.
 
 ### Host matrix
 
@@ -151,8 +182,8 @@ Same steps in each cell: type, undo, redo in a raw YAML field.
 
 | Host | Platform | Evidence |
 | --- | --- | --- |
-| Studio custom editor | macOS | By hand, before and after the fix; the likely failing case |
-| Side preview | macOS | By hand, before and after the fix |
+| Studio custom editor | macOS | Owner's check 1, with the fix; the case the owner saw fail |
+| Side preview | macOS | Owner's check 2, with the fix |
 | Studio custom editor | Windows | Real-input scenario run locally |
 | Side preview | Windows | Real-input scenario run locally |
 | Studio custom editor | Linux | Real-input scenario in CI (heavy jobs) |
@@ -166,15 +197,6 @@ A cell that nobody could run is reported as not run. It is never reported as pas
 `just preflight` passes. The heavy CI jobs run on the branch with
 `gh workflow run ci.yml --ref <branch> -f heavy=true`.
 
-## Questions for the Chief of Staff
+## Open questions
 
-1. On which platform, and in which view (Studio custom editor or side preview), did the owner see the
-   bug? The screenshot looks like macOS, but nothing says so. If it was Windows or Linux, the likely
-   cause above does not explain it.
-2. Who can do the two macOS checks by hand? CI has no macOS machine.
-3. Should these fields follow undo keys that the writer rebinds in VS Code, as block and cell boxes
-   do? This specification assumes not, as today. Following them needs a new "field open" signal to
-   the host, kept apart from the edit lock.
-4. Decision 2 says "raw text fields". This specification reads it as every typed-text field of the
-   page with the defect, comment boxes and find bar included. Is that right, or should the change stop
-   at the properties table?
+None.
