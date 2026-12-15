@@ -22,11 +22,6 @@ The section holds:
 
 Grade: **1**. Two documentation files; a plain `git revert` restores the previous state.
 
-## Known gaps
-
-- `just security-scan` and the full local gate are not shown here yet: they are recorded in the test plan
-  once run at the pushed head.
-
 <details>
 <summary>Details</summary>
 
@@ -42,8 +37,8 @@ No visual change and no product behaviour change. No scanner, allow-list or reci
 ## Test plan
 
 - [x] No behaviour change: documents only; the example already runs in the unit tests
-- [ ] Local gates at `<sha7>`: 
-- [ ] Review: approved at `<sha7>`
+- [x] Local gates at `374c89b`: `just preflight` (Windows: static and security stages) passed, `just security-scan` passed with detect-secrets new 0, `just release-tests` passed (767)
+- [x] Review: approved at `374c89b` (carried from abe058d, same diff)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 

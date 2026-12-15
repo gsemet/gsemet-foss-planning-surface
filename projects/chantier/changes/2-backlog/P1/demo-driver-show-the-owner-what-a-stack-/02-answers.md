@@ -23,3 +23,9 @@ Q6. During the demo, who handles the software?
 A6. A: the user clicks and the agent guides (user, 2026-12-15).
 7. demo-driver-Q7: **Grilled enough?** Yes, after the restatement (user, 2026-12-15).
 Destination: running batch batch-36.
+8. demo-driver-Q8: **When is a stack's demo offered?** A, when the whole stack is ready to merge and no CR is to come, in the same report as the merge ask; the trigger that waits for `ready-to-merge` and never fires for a stack's `stack-ready-to-merge` is corrected (user, 2026-12-15).
+9. demo-driver-Q9: **How does the Release driver get a demo?** It does not start it. The Chief of Staff or the Foreman, near the end of a batch, offers the owner a demo of everything delivered. A test or evaluation environment is needed, as if the top commit were merged (a "merge2"), or another way to test the top commit of the stack (user's words: "le release driver ne lance pas la demo, c'est le chief of staff ou foreman qui se dit: tiens on dirait qu'on arrive à la fin d'un batch, est-ce que la personne ne voudrait pas une demo de tout ce qui a été livré. il faudra ouvrir un environnement de test ou d'évaluation comme si c'était merge2 ou trouve un moyen de faire tester le commit tout en haut", 2026-12-15).
+10. demo-driver-Q10: **Where does the owner talk with the Demo driver?** B, always with the Chief of Staff: the Demo driver prepares, the Chief of Staff guides (user, 2026-12-15).
+11. demo-driver-Q11: **Where is "already demonstrated" recorded?** In the CR at the top of the stack, read back at the close. A long batch may hold several demos, hours apart (user, 2026-12-15).
+13. demo-driver-Q13: **Models.** A, the CR driver's lists, medium effort (user, 2026-12-15).
+14. demo-driver-Q14: **A parallel batch's own demo?** A, no: its CRs are shown before the release by the end-of-batch demo (user, 2026-12-15).
