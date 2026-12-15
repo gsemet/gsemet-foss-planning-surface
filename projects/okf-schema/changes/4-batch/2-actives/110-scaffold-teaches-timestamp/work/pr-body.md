@@ -18,7 +18,7 @@ Deliverables: tests for the schema, the written block, the warning, `--quiet`, a
 
 ## Checklist
 
-- [ ] I have run `just preflight` and all checks pass
+- [x] I have run `just preflight` and all checks pass (at 539bf7b)
 - [x] I have added tests that prove my feature works
 - [x] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
@@ -27,4 +27,8 @@ Deliverables: tests for the schema, the written block, the warning, `--quiet`, a
 
 - Existing bundles keep their current `_base.schema.yaml`; nothing migrates them.
 - The `okfkb` and `okfreq` schemas, the validation codes and `status` checking for types without the base schema are unchanged on purpose.
-- **UNVERIFIED:** the full gate (`just preflight`) and CI have not run at this head yet.
+- **UNVERIFIED:** CI and an independent verification of this head are not done yet; the installed-package acceptance tests are skipped on Windows and rely on CI.
+
+## Related Issues
+
+None.
