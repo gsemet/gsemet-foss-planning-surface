@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Verify once: no re-check after a clean move, one description check",
+  "summary": "No new inspector or verifier after a move that keeps the CR's own lines and their place; the PR description checked once, before ready to merge, with no drifting count; repeat passes judge only the delta; the verifier's brief and card steer it off checks owed to CI or the Driver.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "d904cc93b00b3f1f9bf96ee70f9f806422838fdd6ed636bcd8b158b636b90372",
+    "02-answers.md": "aeda4944299fa348d3a772968fe05ad7772eb0041353179598295f8364bab7e9",
+    "03-change-spec.md": "16703a360b1b22894d997b1203521f4f6124daa206240c974d6ce34e6c04d745",
+    "intake/request.md": "d48ce6411da1bf4301b3a6e6077434f8a5608228e25edb1819388695977fee06"
+  },
+  "summarized": "2026-12-15T22:09:27Z"
+}
