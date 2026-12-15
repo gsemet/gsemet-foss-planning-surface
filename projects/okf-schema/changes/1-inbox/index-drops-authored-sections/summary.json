@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "title": "index: keep the hand-written text of an index, change only its entries",
-  "summary": "Specified, 5 open questions. okf-schema index keeps title, introduction and sections, and changes only entries: filed ones stay, new concepts go to a default section at the end, and a hand-written entry that reaches no concept is kept with a warning.",
+  "title": "index: maintain one marked zone, leave the rest of the file alone",
+  "summary": "Specified, 4 open questions. okf-schema index maintains one zone per index.md, marked by HTML comments, that lists every concept of the folder. All other text is the author's and never changes. An index without a zone gets one at the end. A hand-written entry that reaches no concept gives a warning.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "8a8f1fe234d7eea7cd3d956dd1e2bc54883cb47dd16f56a43c415c254b08ea14",
-    "03-change-spec.md": "5592e895ca46ddb9e40ade6edebf0f8fa97c7986cd185ea3ef1266a72a8262f9",
+    "02-answers.md": "9316e14e915d43776a863d36f8f22d071081e2a432eed3d28afad2bd4c2d0ec3",
+    "03-change-spec.md": "2da38b51a8edfc49f4a7263d782c31d5a36890f45c4fab39d63d79233ec5d04e",
     "intake/request.md": "d7e3bed4c7fdce5604f2ce0b24d8b50d4eaee024d28d4235fe89d8c99eaf23ec"
   },
-  "summarized": "2026-12-15T15:16:16Z"
+  "summarized": "2026-12-15T16:41:51Z"
 }
