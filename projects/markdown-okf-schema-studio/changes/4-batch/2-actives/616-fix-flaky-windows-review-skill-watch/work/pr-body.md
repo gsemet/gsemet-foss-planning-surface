@@ -32,10 +32,10 @@ Grade: 1. Local to the review skill's watcher and its tests; a plain `git revert
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
+- [x] New or changed tests (they fail on the previous code): the new test fails with exit code 3 on the previous watcher, at a66db6d
+- [x] Requirements: SwRS-MDOKFSTUDIO-REVIEW-232 updated with scenario S7, marker in the test, `just requirements-update`
+- [x] Changelog: one `fix:` line under `## Unreleased`
+- [x] Local gates at a66db6d: `just check` passes except one unrelated browser test that timed out under parallel load and passed twice alone; `test/build/test_review_skill.py` 64 passed
 - [ ] Review
 - [ ] CI green
 
