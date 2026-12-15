@@ -344,8 +344,4 @@ All at the head under test, on the shipped files; each command and its output is
 
 ## Questions for the Chief of Staff
 
-1. Approved StRS stamps. This CR's `02-answers.md` Q2 says `approved_by` / `approved_at` are set at
-   the change and the owner reviews before the merge; the restructure CR's Q24 says the rewrite
-   keeps them "without a new request, unless the meaning of a StRS changes" (the PR still lists
-   them). This specification follows this CR's Q2 (section 4). Confirm, or say that Q24's reading
-   (stamps kept, review only on a meaning change) applies.
+None. The stamps of the approved StRS are decided by `02-answers.md` Q4: set at the change (section 4), as Q2.

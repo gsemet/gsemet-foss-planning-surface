@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "title": "GFM spec examples as evidence for the gfm requirements",
-  "summary": "Test a fixed hand-picked set of GFM 0.29 examples against the Studio's render, list known deviations, link via @tests_req. Runs after the restructure CR. Destination: running batch, waiting.",
+  "summary": "Compare the Studio's render with a hand-picked set of GFM 0.29 examples, keep an exact list of known deviations, and link it from the guidelines and the requirements site. No behaviour change. Runs after CR-620, in batch-15, on the owner's word.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "2e88110bee3ca89b0c9b3ce3cbaa4459fb29e399fafce40edb22b2b710e3d740",
     "02-answers.md": "686663b4ecdea1848d85ca6aa777387f686cd2a9e582ae2dff4bbcf64d4287e2",
+    "03-change-spec.md": "1849a854e81a4254e0ced79f622e8ebeb6ba9cb9c827370e63c3bed81b5631e6",
     "intake/request.md": "755df75350ddb672d4cf9d5810723163ac222dbe05c098aef21b39f8cfb6a6ec"
   },
-  "summarized": "2026-12-15T21:17:17Z"
+  "summarized": "2026-12-15T21:23:23Z"
 }

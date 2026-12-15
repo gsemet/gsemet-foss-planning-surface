@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "okfreq: before/after trace check under a mapping",
+  "summary": "New okfreq command: compares two trace --json outputs under an old->new ID mapping file; proves files, marker counts, fragments equal. Grilling.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "5a08f63a355277d0f9b3c8ca236d9996365ad8ee340b22bf2fdc066fc2bb55ca",
+    "02-answers.md": "8053da4eaf614761f2c5daa8ecd4d7db563f021fecdf342d69825a1e685fcce5",
+    "intake/request.md": "bf932ef7f98ff4450e2870e6ab66cf7752479e6178cc481647ade4c448ae5c3c"
+  },
+  "summarized": "2026-12-15T21:21:22Z"
+}

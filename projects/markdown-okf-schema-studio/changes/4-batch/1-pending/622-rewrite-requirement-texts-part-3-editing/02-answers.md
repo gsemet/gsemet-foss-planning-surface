@@ -7,3 +7,4 @@ The relayed answers (Q1, Q2, decisions 3 and 4) are kept in `intake/request.md`,
 3. req-rewrite-3-Q3: **Grilled enough, destination.**
 
 Destination: running batch batch-15.
+4. req-rewrite-3-Q4: **Approval stamps.** `approved_by` and `approved_at` of the 4 reworded approved StRS are set at the change (as Q2), not kept as the restructure CR Q24 reads.

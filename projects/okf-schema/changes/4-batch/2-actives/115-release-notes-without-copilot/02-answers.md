@@ -7,3 +7,6 @@ Short name: `release-notes`
 5. release-notes-Q5: **Check before the tag.** A: `just preflight` and CI fail when the project's current version has no valid notes file (same headings as now); without a version change nothing blocks other PRs.
 6. release-notes-Q6: **Copilot.** A: removed completely: the generation script, `release-notes.yml` (manual run), the `COPILOT_GITHUB_TOKEN` secret and their documentation; manual recovery goes through the same file. The version PR description holds the same notes as the file (release guideline and docs say so).
 Destination: running batch batch-02.
+7. release-notes-Q7: **Secret `COPILOT_GITHUB_TOKEN`.** B: the user deletes it on GitHub themselves after the merge; no session deletes it. The CR only removes its uses and says so in the pull request.
+8. release-notes-Q8: **Release guideline.** A: create `.github/guidelines/release-process.guidelines.md`, short: notes written in the version pull request, the same notes in its description.
+9. release-notes-Q9: **Notes file for the published 0.19.0.** A: add one, taken from the text of the published GitHub release, so the Q5 check passes on every other pull request.

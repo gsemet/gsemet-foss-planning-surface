@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Release from reviewed notes in the version PR, without Copilot",
+  "summary": "Release notes are a file reviewed in the version PR and repeated in its description. Preflight and CI fail without it; after the merge, tag, PyPI and GitHub release run automatically. Copilot generation and its manual workflow go; the user deletes the secret.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "75258b59a276542a3315faac9c1c8339ce9db6d6486267dbab87dbb2e33aec5b",
+    "03-change-spec.md": "af3560611e352f0cb4c885212ca1edf0ac9cbf655b14484fc2d6761c43034614",
+    "intake/request.md": "8e694bad79d05a6133ba91e2023ae1af14681db566d76d6dada7674307a2d121"
+  },
+  "summarized": "2026-12-15T21:22:56Z"
+}

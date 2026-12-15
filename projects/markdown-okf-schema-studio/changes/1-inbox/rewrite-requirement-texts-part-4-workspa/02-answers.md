@@ -10,3 +10,4 @@ Short name: `req-rewrite-4`
 7. req-rewrite-4-Q3: **Dependencies.** Owner: declare `depends.json` on part 3 only (the chain reaches the restructure CR through it).
 8. req-rewrite-4-Q4: **Exception list.** Owner: an entry exempts the requirement from both the blocking and the advisory output of the rule concerned (it no longer appears at all).
 9. req-rewrite-4-Q5: **Wrong-scope requirements.** Owner: no cap; the PR lists them all, the Chief of Staff decides on a follow-up CR.
+10. Grilled enough: yes (owner). Destination: running batch batch-15. (The relayed text says batch-01; the running batch of this surface is batch-15.)

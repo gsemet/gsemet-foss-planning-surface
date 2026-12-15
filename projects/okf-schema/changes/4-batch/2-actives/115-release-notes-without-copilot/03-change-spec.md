@@ -103,10 +103,11 @@ version passes, because the current version already has its file.
 ### 5. Copilot removed
 
 - Delete `.github/workflows/release-notes.yml`.
-- Delete the repository secret `COPILOT_GITHUB_TOKEN` of `gsemet/okf-schema`. It is set at
-  repository level; the `pypi` environment holds no secret. This is not part of the pull request:
-  it comes after the merge, because the workflows on `main` use the secret until then, and it
-  cannot be undone. See question 1.
+- Remove every use of the repository secret `COPILOT_GITHUB_TOKEN` of `gsemet/okf-schema` (areas 2
+  and 4, and the deleted workflow). No session deletes the secret itself: the user does it on GitHub
+  after the merge, because the workflows on `main` use it until then. It is set at repository level,
+  not in the `pypi` environment. The pull request's description says that the secret is now unused
+  and that the user deletes it after the merge.
 - Remove the documentation of the generator, the secret and the manual workflow (area 6).
 
 ### 6. Documentation and guidelines
@@ -121,8 +122,8 @@ version passes, because the current version already has its file.
   the notes committed at the tag. PyPI skips files already uploaded. Do not move the tag or bump
   again just to retry. A tag older than this change has no notes file and is refused before
   publication.
-- New `.github/guidelines/release-process.guidelines.md`, the release guideline named by the
-  answers (this repository has none): where the notes file goes and its format, notes written for
+- New `.github/guidelines/release-process.guidelines.md`, kept short (this repository has no release
+  guideline today): where the notes file goes and its format, notes written for
   users from the commits since the previous release, the version pull request's description holding
   the same notes as the file, the description updated whenever the file changes in review, and the
   user's merge as the act that publishes. It points to `CONTRIBUTING.md` for the commands instead
@@ -154,11 +155,18 @@ only how this repository is released, and none of them describes that. The pull 
    `COPILOT_GITHUB_TOKEN` secret and their documentation; manual recovery goes through the same
    file; the version pull request's description holds the same notes as the file, and the release
    guideline and the docs say so. Areas 2 and 4 to 6.
-7. Destination: the running batch, batch-02.
+7. Q7: the user deletes the secret `COPILOT_GITHUB_TOKEN` on GitHub after the merge; no session
+   deletes it. This change only removes its uses and says so in the pull request. Area 5.
+8. Q8: create `.github/guidelines/release-process.guidelines.md`, short: notes written in the version
+   pull request, the same notes in its description. Area 6.
+9. Q9: add a notes file for the published 0.19.0, taken from the text of its GitHub release, so that
+   the check of Q5 passes on every other pull request. Area 1.
+10. Destination: the running batch, batch-02.
 
 ## Out of scope
 
 - Publishing a release, or bumping the version.
+- Deleting the secret `COPILOT_GITHUB_TOKEN`: the user does it after the merge.
 - Notes files for versions before 0.19.0, and any edit of existing GitHub releases.
 - `scripts/version.py`, the `tag-release` job and the generation of `CHANGELOG.md`.
 - The Studio's title line, images, announcement thread and placeholder notes.
@@ -217,22 +225,17 @@ right to create releases, none of which exists locally. The next release shows t
 by CI ends green, with the version on PyPI and a GitHub release whose text is the committed file.
 This change does not trigger it.
 
-### After the merge
+### In the pull request
 
-`gh secret list --repo gsemet/okf-schema` no longer lists `COPILOT_GITHUB_TOKEN`.
+- Its description says that `COPILOT_GITHUB_TOKEN` is unused and left for the user to delete after
+  the merge. Whether the secret still exists is not evidence for this change.
+- The text of `docs/releases-notes/2026-11-26-v0.19.0/release-notes.md` equals the body printed by
+  `gh release view v0.19.0 --repo gsemet/okf-schema --json body --jq .body`, apart from blank lines
+  at the end.
 
 ## Questions for the Chief of Staff
 
-1. **Secret.** Who deletes `COPILOT_GITHUB_TOKEN` after the merge: the user, or the steering session
-   with the user's yes at that moment? The command is
-   `gh secret delete COPILOT_GITHUB_TOKEN --repo gsemet/okf-schema`. Recommended: the steering
-   session, with that yes.
-2. **Release guideline.** Q6 names a "release guideline", and this repository has none. The
-   specification creates `.github/guidelines/release-process.guidelines.md`. Is that right, or
-   should the rule live only in `CONTRIBUTING.md`? Recommended: create it, kept short.
-3. **0.19.0 notes file.** The specification adds the file of the version already published, so that
-   the check blocks no other pull request. Does the user agree? The alternative, skipping versions
-   already tagged, needs tags that the CI checkout does not fetch. Recommended: add the file.
+None: Q7 to Q9 answered the last three.
 
 For information, outside this change: the last two `main` runs of CI failed because
 `cross-platform (macos-latest)` got no runner (GitHub capacity), so `tag-release` was skipped. If
