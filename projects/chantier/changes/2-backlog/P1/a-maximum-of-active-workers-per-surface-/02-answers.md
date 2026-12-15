@@ -26,3 +26,8 @@ Answer (2026-12-15): by its watcher. When a surface slot frees, a journal line w
 
 ## Q9. Way out of a refusal for an urgent case
 Answer (2026-12-15): only raising the limit. No per-CR exception, no exempt kind: a release, a QA order and a fix all count. The refusal says: surface full (n/limit), wait for a hand-back, or the user raises the surface's limit.
+
+## Restatement validated (2026-12-15)
+The user confirmed the full restatement (Q1 to Q9). Overlap named: CR 638 `timeline-show-project-slots-and-surface` (in 4-batch/1-pending) shows "Surface slots" and reads the limit this CR creates; it must land after this CR or read an absent limit as "no cap".
+
+Destination: running batch (batch-36)

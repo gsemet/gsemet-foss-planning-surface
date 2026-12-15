@@ -53,3 +53,20 @@ blocked, waiting for the user.
 - Overlap to name: `js/triage/columns.js`, `js/model/triage.js`, `js/i18n/*`, `DESIGN.md` with the
   other web CRs (sidebar, to-close stamp, kanban PR panel, old-batches timeline, CR-634).
 Destination: running batch (batch-36), confirmed at "grilled enough" 2026-12-15.
+
+## Q7. Answers to the spec-writer's five open questions (2026-12-15)
+
+1. "Waiting for you" (pause banner and fourth counter): only CRs with an open answer or approval
+   wait. A blocked CR with no such wait is not named in the banner (it stays in the "blocked" counter).
+2. The banner drops "No CR is ready" when a CR is ready to merge or pending, or when every CR has
+   ended; it then says only "batch-N is paused" (plus the CRs waiting for the user).
+3. OVERRIDES the part of Q4 that kept today's server rule: the server's refusal "the grill is not
+   finished: finish it, then drop it here again" (`board/write_api.py`, `running_batch.grilled`) is
+   LIFTED. A CR may be marked "→ batch-N" whatever its grill state, even answered but with no
+   specification started. This is IN THIS CR: it extends to the server and to the CLI's marking
+   (`running_batch`); the spec's scope changes accordingly, and its tests with it. The Chief of
+   Staff runs `order add` only once the specification is final.
+4. The grill dot: "automatable" is violet (blue already means working); the dot comes after the
+   priority chip (DESIGN.md keeps the chip first); the legend and the column counts use the same dot.
+5. A card marked for the batch loses "waiting for its spec…" and "spec written: joins soon"; it
+   shows the "→ batch-N" chip and the grill dot only.

@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Web Triage: grill as a mark, current and next batch, paused banner",
-  "summary": "Specified, with five open questions. A CR's grill is a coloured dot and its card stays in its folder's column; the last column is Current batch (1-pending, four small counters) over Next batch; the Batch page gets a banner when the batch is paused. Web client and docs only. Destination: batch-36.",
+  "summary": "Grill = coloured dot on cards, not a zone; right column = Current batch (1-pending, small stats) over Next batch; drag only marks, and any CR may be marked (server refusal lifted); paused banner in Batch view. Spec being revised for the 5 answers.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "a7c86ae9dc1bdbf31a27b83e2b27d6b45a225011a28226a2672b8e16381b038f",
+    "02-answers.md": "d736da2dbc2a4d4643588bd626efd8f6fbd77b5ed8383b32db5f95705d520561",
     "03-change-spec.md": "bdcdc83acd02a9098289b2d89c899b06374307bc857e161cc69fbbd13db8608d",
     "intake/request.md": "be39914f60c54df2e329be2fd8f0f606bf3e92cefa86491074c205bb9258d985"
   },
-  "summarized": "2026-12-15T21:50:32Z"
+  "summarized": "2026-12-15T21:54:02Z"
 }
