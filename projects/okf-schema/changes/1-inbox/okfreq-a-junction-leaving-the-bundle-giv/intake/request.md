@@ -1,0 +1,3 @@
+# okfreq: a junction leaving the bundle gives exit 1, not the refusal
+
+Seen by the spec-writer of symlink-tests-skip, on Python 3.12 on Windows only. When a directory junction under tiers/ points outside the bundle, okfreq validate and okfreq lint exit 1 with a frontmatter error. With a symbolic link they exit 2 with the 'outside the bundle' refusal decided in okf-03 (Q22 to Q25). Wanted: the same refusal and exit code 2 for a junction (and any other directory link). To check at grill: other Python versions, and other commands sharing the bundle walk.
