@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Rules of a test pruning campaign, in CONTRIBUTING.md",
+  "summary": "Specified. CONTRIBUTING.md gets the rules for removing useless tests of src/core: which tests may go, which stay, how far the score and coverage may fall, the commands. AGENTS.md links to them. Documentation only. Three open questions, none blocking.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "70bf5f4618cb86a86384ca0ce253820ebc436b716cb475c29fced5ad74c053a2",
+    "02-answers.md": "7c85414a4d9a40580520764fea16a6081e33eb93bde270259386113b55c4d6c4",
+    "03-change-spec.md": "095668aff88f69c169184ae661a83d28d509d883ba1f1ff8ab6cc6ef78e8dd95",
+    "intake/request.md": "f192474d1a4f00bf35e211e9c0e4a80257fa8b76b41b5a708595a6c3a8b3d46f"
+  },
+  "summarized": "2026-12-15T21:39:42Z"
+}
