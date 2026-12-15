@@ -1,0 +1,5 @@
+# Board: timeline of an old batch says its record keeps no times
+
+On the web board, the Batch page of an old closed batch (seen on batch-35: 33/33 merged, 58 rounds) shows under the Timeline tab (and, per the user, the time views generally: Timeline, Gantt, Time cards) only: 'This batch's record keeps no times.' The user finds this wrong: they want to review old batches and understand how they unfolded over time.
+To find out at grill: why the record of old batches has no times (events missing, older event format, times stripped at archive or close, or the board reading the wrong file); which batches are affected; whether the times can be rebuilt from what the archive still holds (events.jsonl, summary.json, git or forge dates, CR notes), and what to show when a batch truly has none (partial times, an explicit reason, never a blank view).
+Wanted: every closed batch keeps enough time data to draw its Timeline, Gantt and Time cards; batches closed before the fix are rebuilt where possible. Reported by the user with a screenshot (not attached here), from the okf-schema Chief of Staff session.

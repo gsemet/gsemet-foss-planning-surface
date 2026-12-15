@@ -12,7 +12,7 @@ The code exists: pull request [#706](https://github.com/gsemet/markdown-okf-sche
 
 | Item | Value |
 | --- | --- |
-| Branch | `t3/optimize-studio-rendering-memory`, one commit, head `ad9405e4b10aad5d48289810be5036eb104b42f4` |
+| Branch | `t3/optimize-studio-rendering-memory`, one commit, head `ad9405e4b10aad5d48289810be5036eb104b42f4`. It is not a `chantier/*` branch, so the CR cannot push to it (see section 3) |
 | Base | `abe058dd93f3fa04b51ac3ecaaf9964097066dd0`, which is `origin/main` (0 commits behind) |
 | Size | 41 files, +3175 / -460 |
 | Pull request | open, draft, mergeable |
@@ -48,9 +48,9 @@ The code exists: pull request [#706](https://github.com/gsemet/markdown-okf-sche
 
 ## 3. How the work runs
 
-1. The Driver takes the existing branch and keeps pull request #706. No second pull request.
-2. The branch is rebased on `origin/main` when `main` moves, and pushed with `--force-with-lease`. Never a merge commit.
-3. The heavy CI is dispatched at the start, because it has never run on this code: `gh workflow run ci.yml --ref t3/optimize-studio-rendering-memory -f heavy=true`. It is dispatched again at the final head if the head has changed since the last green heavy run.
+1. The CLI names every CR branch `chantier/<batch>/<cr>-<slug>` and a branch that is not `chantier/*` is never pushed. The CR branch therefore starts at `ad9405e4` (same single commit, author kept). A new pull request from it replaces #706; #706 is closed with a link to the new one, only once the new one exists. Pull request #706 is never pushed to.
+2. The CR branch is rebased on `origin/main` when `main` moves, and pushed with `--force-with-lease`. Never a merge commit.
+3. The heavy CI is dispatched at the start, because it has never run on this code: `gh workflow run ci.yml --ref <the CR branch> -f heavy=true`. It is dispatched again at the final head if the head has changed since the last green heavy run.
 4. Round 1 adds the proofs of section 4 and fixes what they and the heavy CI find.
 5. A fresh Verifier proves section 6 at the pushed head. The owner decides the merge.
 
@@ -67,6 +67,7 @@ Today `test/core/security/incrementalSanitize.test.ts` compares the two paths on
 **To add**: an equality test over a corpus, in `test/core/security/` or `test/security/`. For each document:
 
 1. Clear both caches (`clearIncrementalRenderCache`, `clearIncrementalSanitizeCache`). Render with `renderMyst`, then sanitize with `rewriteSphinxHtmlChunks` and with `rewriteSphinxHtml`, with the same context.
+   Cover the cache key, not only the chunks: `outputRoot`, `sourceFile`, `documentId`, the math flag, and also `policy` and `nonce` of `HtmlRewriteContext`, which a cache hit does not re-check (only `resolveResource` is). Add a case where `policy`, then `nonce`, change between two renders of unchanged chunks, compared with a full sanitization under the new context.
 2. Apply a mid-document edit and repeat **without** clearing the caches, so that unchanged chunks come from the cache and are shifted.
 3. Compare, byte for byte, the page content and its opening tag. Compare also the security diagnostics, the resources and the math styles of both results.
 
@@ -82,7 +83,7 @@ The corpus holds at least:
 | Family | Cases |
 | --- | --- |
 | Known XSS | Those already tested in `test/security/html-policy.test.ts`, `test/security/trustReq.requirements.test.ts`, `test/security/svgSanitizer.test.ts` and `test/core/render/mystRawHtml.test.ts`: scripts, event handlers, `javascript:` and other refused URLs, styles, hostile SVG, linked stylesheets, refused resources |
-| Mid-document edits | Insert, delete and replace lines in a middle chunk; an edit that adds an attack; an edit that removes one; an edit that moves a chunk holding one |
+| Mid-document edits | Insert, delete and replace lines in a middle chunk; an edit that adds an attack; an edit that removes one; an edit that moves a chunk holding one. Note: the incremental path returns `undefined` (falls back to the full path) for the whole document when a chunk holds `<script`, `<style`, `<link`, `<meta`, `<title`, `<body` and similar, and never caches a chunk with a security diagnostic, a refused resource or a stylesheet. The test therefore records, per XSS family, whether the incremental path and a cache hit were taken. The families that must take it: event handlers, refused URLs, SVG without script or style. Cases that assert the fallback itself are added, with case and spacing variants of the guarded tags |
 | Ordinary content | Tabs, radio groups, checkboxes, math, tables, code blocks, diagrams, images, links, comment threads |
 | Suspected differences | The five cases below |
 
@@ -166,7 +167,7 @@ Two different measures. One does not replace the other.
 
 The CI `perf` job measures one commented document only. It does **not** measure the 500k and 2m mixed documents, so a green job says nothing about the main claim of #706.
 
-**No regression in the `perf` job.** The maximums leave a wide margin, so a slower result can still pass. The two medians at the head are therefore compared with those of the `perf` job of `main`, run `49086722846`. Two CI runs never give the same figure: the Driver proposes the tolerance, with its reason, and reports both medians beside the reference.
+**No regression in the `perf` job.** The maximums leave a wide margin, so a slower result can still pass. The two medians at the head are therefore compared with the pooled medians of several `perf` runs of `main` (run `49086722846` and further runs, pooled as `test/shared/perfKpi.ts` does: its recorded runs of `comment-create` vary from 448.1 to 868.7 ms on the same code), or the report states the smallest regression this comparison can detect. Two CI runs never give the same figure: the Driver proposes the tolerance, with its reason, and reports both medians beside the reference.
 
 **Large documents.** The campaign opens real VS Code windows and drives them with real input. It runs on the owner's Windows machine, unlocked, with an idle screen, at a time the owner accepts: the Driver asks for that time through the Chief of Staff and never starts it unannounced. The benchmark behind the figures in the body of #706 (Node with headless Chromium) is not in the repository, so the two sets of figures are not comparable and are never mixed.
 
@@ -190,7 +191,7 @@ The figures are kept in the change's `evidence/` folder with the commit, the mac
 | 8 | No flake is added | `stress` 1 and 2 read in the same run. They are advisory and do not turn `checks` red, so they are read one by one |
 | 9 | No visual change | `visual` 1 to 4 green, with no reference image changed |
 | 10 | Performance gate | `perf` job green, its medians compared with run `49086722846` within the tolerance the Driver proposed. A red `perf` does not turn `checks` red either, so it is read by itself |
-| 11 | Figures for the release notes | `summary.md` and `report.json` of the before and after campaigns in `evidence/`; when they are not taken before the merge, a changelog line with no figure |
+| 11 | Speed and memory on large documents, before and after | `summary.md` and `report.json` of the before and after campaigns in `evidence/`, due before the pull request is marked ready. If the owner has not given a slot by then, the merge request says the main claim of #706 (speed and memory) is unmeasured, and the changelog line makes no speed or memory claim |
 | 12 | Project gates | `just check`, then `just preflight`. On Windows it runs only the static and security stages; CI runs the others |
 | 13 | Requirements | `just requirements-lint` green; each marker of 4.5 present |
 
