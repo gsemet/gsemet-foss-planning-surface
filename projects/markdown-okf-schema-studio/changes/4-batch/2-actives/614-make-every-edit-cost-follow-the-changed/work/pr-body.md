@@ -1,29 +1,68 @@
 ## Summary
 
-Changing one paragraph of a large document still costs close to the whole document. This pull request starts the fix by adding the measures and the equality tests that every later step needs.
+Changing one paragraph of a large document still costs close to the whole document. Before the preview can be made to pay only for the block that changed, two things are missing: figures on documents that hold references, comment actions and edit-mode leaves, and a proof that a page which took an edit is the page a full render gives. This pull request adds both. It changes nothing in `src/`.
 
 ## Deliverables
 
-- Performance campaign: a `references` document, a `thread` journey (reply, resolve, reopen, delete; 500 ms), the `editModeLeave` figure reported apart, and `--profile-commits <n>`.
-- Equality tests (`test/page/` and `test/host-web/`): a page that took an edit is compared with a freshly loaded page, over one shared corpus.
+One document corpus is shared by two Chromium tests, and the campaign gains the journeys the later steps are judged on.
+
+```mermaid
+flowchart LR
+  C[editEqualityCorpus.ts<br/>documents and edits] --> P[page test<br/>preview page]
+  C --> H[host-web test<br/>createStudio, readwrite]
+  P --> Q{edited page equals<br/>freshly loaded page?}
+  H --> Q
+  Q -->|content, highlights,<br/>diagnostics, edit handles| R[green or red]
+```
+
+- Equality tests (`test/page/editEqualityInChromium.test.ts`, `test/host-web/editEqualityInChromium.test.ts`): for each document and each edit, the page that took the edit, with warm caches, is compared with a page freshly loaded with the new text, with edit mode off then on, and again after undo. Each case states whether the incremental path or the full render must be taken, and fails on the other one. The corpus holds blocks, references, included files, diagnostics, math, comment threads (a table cell, a list, resolved, orphaned, two threads on a quote that occurs twice), diagrams and two shipped documents.
+- Both tests are added to `test:breakout`, which CI already runs with Chromium required.
+- Performance campaign (`just perf-campaign`): a `references` document (500 kB with a footnote, a label, a `{ref}`, a link definition and a numbered figure in each tenth section), a `thread` journey (Reply, Resolve, Reopen, Delete; 500 ms limit), the leaving of edit mode reported apart as `editModeLeave`, and `--profile-commits <n>`.
+- The `LIFE-069` requirement gains scenario S13, the equality of an edited page.
+
+## Changes
+
+- `test/page/editEqualityCorpus.ts`: the shared corpus; `test/page/chromiumPage.ts`: reads the diagnostics shown.
+- `test/integration/perfComplex.ts`, `perfCampaign.ts`, `perfCampaignReport.ts`, `test/probe/perfComplexDocument.ts`, `perfComplexMeasure.ts`: the campaign additions. The five existing documents keep their SHA-256.
+- `package.json`, `scripts/visual-scope-paths.txt`, `test/build/test_workflows.py`: the new tests and corpus are listed where the breakout and the visual scope expect them.
+- `CONTRIBUTING.md`: "Performance campaign" describes the additions.
+- `requirements/`: scenario S13 of `LIFE-069`, a dated log entry, refreshed coverage.
+
+## Impacts
+
+No visual change: test and campaign code only, no change under `src/`.
 
 ## Blast radius
 
-Grade: 1. Test and campaign code only so far.
+Grade: 1. Tests, campaign code and a requirement scenario only; a plain `git revert` restores the previous state.
+
+## Autonomous decisions
+
+- Radio-group `aria-owns` is stale after a patch that shifts the group by one or two lines, and the Studio reloads instead of patching for a frontmatter change, an `eq` role and the shipped documents. These 45 cases are kept in the corpus as node:test `todo`, so they are reported and not silenced, rather than failing the build of a change that does not touch `src/`.
+- The comparison normalises three differences that are not visible: hover attributes, random `ge-svg-` ids of draw.io, and whitespace-only text nodes between top-level blocks (a delta patch drops them, a full patch keeps them).
 
 ## Known gaps
 
-- **UNVERIFIED:** the campaign figures (baseline, steps 1 to 3) need machine time on the owner's machine and are not taken yet.
-- 45 equality cases are marked todo because the base already differs (radio group `aria-owns` after a line shift; reload instead of patch for frontmatter, `eq` role and shipped documents).
+- **UNVERIFIED:** the campaign figures (baseline, then each step) need the owner's machine, unlocked and idle, and are not taken yet. The new `thread` and `editModeLeave` journeys were unit-tested only, never run in a real VS Code window.
+- The 45 equality cases marked `todo` (see Autonomous decisions) hide any other failure of those cases until the divergences are fixed.
+- Edits of an included file are not run in the host-web test: its document text does not change, so the test filters them out. The page test runs them.
+- The proof that the equality tests can fail (one deliberate defect per step, with the red output) is not produced yet.
 
 <details>
 <summary>Details</summary>
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [ ] New or changed tests (they fail on the previous code): new tests, no previous behaviour to fail on
+- [ ] Requirements: `LIFE-069` scenario S13, markers in the tests, `just requirements-update` run
+- [x] Changelog: No user-facing change
 - [ ] Local gates at `<sha7>`:
 - [ ] Review: approved at `<sha7>`
 - [ ] Verified at `<sha7>`
+- [ ] CI green at `<sha7>`
 
 </details>
+
+## Internal references
+
+CR-614, part A of three (lot 0 only so far), batch-15.
