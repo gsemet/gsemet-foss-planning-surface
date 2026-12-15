@@ -1,14 +1,14 @@
 | page | width | past the edge | sideways scroll |
 | --- | --- | --- | --- |
 | home | 375 | none | none |
-| project | 375 | code +29px | none |
+| project | 375 | none | none |
 | inbox | 375 | none | none |
 | inbox-all | 375 | none | none |
 | help | 375 | none | none |
 | batch | 375 | none | none |
 | batch-graph | 375 | none | none |
-| batch-timeline | 375 | span.vhint +1100px | none |
-| batch-gantt | 375 | span.vhint +560px | none |
+| batch-timeline | 375 | none | none |
+| batch-gantt | 375 | none | none |
 | batch-kanban | 375 | none | none |
 | batch-cards | 375 | none | none |
 | triage | 375 | none | none |
@@ -17,8 +17,8 @@
 | panel | 375 | none | none |
 | editor | 375 | none | none |
 | new | 375 | none | none |
-| writer | 375 | a +10px | none |
-| picker | 375 | code +29px | none |
+| writer | 375 | none | none |
+| picker | 375 | none | none |
 | triage-selection | 375 | none | none |
 | prs | 375 | none | none |
 | history | 375 | div.lfil +200px | .main 575>375 |
@@ -38,8 +38,8 @@
 | help | 600 | none | none |
 | batch | 600 | none | none |
 | batch-graph | 600 | none | none |
-| batch-timeline | 600 | span.vhint +875px | none |
-| batch-gantt | 600 | span.vhint +335px | none |
+| batch-timeline | 600 | none | none |
+| batch-gantt | 600 | none | none |
 | batch-kanban | 600 | none | none |
 | batch-cards | 600 | none | none |
 | triage | 600 | none | none |
@@ -69,8 +69,8 @@
 | help | 760 | none | none |
 | batch | 760 | none | none |
 | batch-graph | 760 | none | none |
-| batch-timeline | 760 | span.vhint +715px | none |
-| batch-gantt | 760 | span.vhint +175px | none |
+| batch-timeline | 760 | none | none |
+| batch-gantt | 760 | none | none |
 | batch-kanban | 760 | none | none |
 | batch-cards | 760 | none | none |
 | triage | 760 | none | none |
@@ -93,6 +93,37 @@
 | config-timing | 760 | none | none |
 | costs-open | 760 | none | none |
 | batch-closed | 760 | none | none |
+| home | 830 | span.r +13px; span.r +13px; span.r +13px; span.r +13px | .main 595>582 |
+| project | 830 | none | none |
+| inbox | 830 | none | none |
+| inbox-all | 830 | none | none |
+| help | 830 | none | none |
+| batch | 830 | none | none |
+| batch-graph | 830 | none | none |
+| batch-timeline | 830 | none | none |
+| batch-gantt | 830 | none | none |
+| batch-kanban | 830 | none | none |
+| batch-cards | 830 | none | none |
+| triage | 830 | none | none |
+| costs | 830 | div.kpi +11px; div.kpi +135px; div.kpi +260px; div.kpi +369px; (+13 more) | .main 951>582 |
+| config | 830 | none | none |
+| panel | 830 | none | none |
+| editor | 830 | none | none |
+| new | 830 | none | none |
+| writer | 830 | span.r +13px; span.r +13px; span.r +13px; span.r +13px | .main 595>582 |
+| picker | 830 | none | none |
+| triage-selection | 830 | div.selbar +43px | .main 625>582 |
+| prs | 830 | none | none |
+| history | 830 | none | none |
+| history-all | 830 | none | none |
+| dashboard | 830 | none | none |
+| dashboard-spending | 830 | none | none |
+| dashboard-all | 830 | none | none |
+| dashboard-all-spending | 830 | none | none |
+| config-limits | 830 | none | none |
+| config-timing | 830 | none | none |
+| costs-open | 830 | div.kpi +5px; div.kpi +104px; div.kpi +11px; div.kpi +151px; (+3 more) | .main 967>582 |
+| batch-closed | 830 | none | none |
 | home | 900 | none | none |
 | project | 900 | none | none |
 | inbox | 900 | none | none |
@@ -100,8 +131,8 @@
 | help | 900 | none | none |
 | batch | 900 | none | none |
 | batch-graph | 900 | none | none |
-| batch-timeline | 900 | span.vhint +843px | none |
-| batch-gantt | 900 | span.vhint +303px | none |
+| batch-timeline | 900 | none | none |
+| batch-gantt | 900 | none | none |
 | batch-kanban | 900 | none | none |
 | batch-cards | 900 | none | none |
 | triage | 900 | none | none |
@@ -131,8 +162,8 @@
 | help | 1100 | none | none |
 | batch | 1100 | none | none |
 | batch-graph | 1100 | none | none |
-| batch-timeline | 1100 | span.vhint +643px | none |
-| batch-gantt | 1100 | span.vhint +103px | none |
+| batch-timeline | 1100 | none | none |
+| batch-gantt | 1100 | none | none |
 | batch-kanban | 1100 | none | none |
 | batch-cards | 1100 | none | none |
 | triage | 1100 | none | none |
