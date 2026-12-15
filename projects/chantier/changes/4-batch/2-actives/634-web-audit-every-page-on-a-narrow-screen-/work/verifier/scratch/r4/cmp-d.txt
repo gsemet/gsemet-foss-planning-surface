@@ -1,0 +1,35 @@
+batch-cards-pc.png same
+batch-gantt-pc.png same
+batch-gantt-phone.png diff bbox=(352, 739, 375, 783) px>16=74
+batch-graph-pc.png same
+batch-kanban-pc.png same
+batch-kanban-phone.png diff bbox=(352, 739, 375, 783) px>16=74
+batch-pc.png same
+batch-phone.png diff bbox=(211, 18, 375, 783) px>16=74
+batch-timeline-pc.png same
+batch-timeline-phone.png diff bbox=(352, 739, 375, 783) px>16=74
+config-pc.png same
+config-phone.png diff bbox=(12, 18, 375, 783) px>16=52425
+costs-pc.png diff bbox=(290, 135, 1106, 821) px>16=4641
+costs-phone.png diff bbox=(142, 8, 375, 783) px>16=683
+editor-pc.png same
+editor-phone.png same
+help-pc.png same
+help-phone.png diff bbox=(211, 18, 375, 783) px>16=67
+home-pc.png diff bbox=(526, 743, 882, 817) px>16=3533
+home-phone.png diff bbox=(14, 20, 375, 799) px>16=1226
+inbox-pc.png same
+inbox-phone.png diff bbox=(211, 18, 375, 1671) px>16=72
+new-pc.png same
+new-phone.png diff bbox=(211, 18, 375, 783) px>16=58
+panel-pc.png same
+panel-phone.png same
+picker-pc.png same
+picker-phone.png diff bbox=(211, 18, 375, 783) px>16=74
+project-pc.png same
+project-phone.png diff bbox=(211, 18, 375, 783) px>16=74
+triage-pc.png same
+triage-phone.png diff bbox=(211, 18, 375, 783) px>16=139
+triage-selection-phone.png diff bbox=(0, 18, 375, 783) px>16=13176
+writer-pc.png diff bbox=(526, 743, 882, 817) px>16=3533
+writer-phone.png diff bbox=(14, 20, 375, 799) px>16=1226
