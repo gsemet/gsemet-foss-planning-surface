@@ -14,3 +14,4 @@ General word from the user: "no backward compatibility needed, you may renumber 
 9. okf-03-Q9 (spec's Q6): **New checks.** A: a warning when a file cited by a path field is missing, only in bundles that declare 0.3; the Attested Computation rules go in a separate CR.
 10. okf-03-Q10 (spec's Q7): **Moving existing bundles.** By hand, no new command. The skill may recommend updating the bundle's version declaration and may hold a migration guide. Beyond that, `lint` must give every piece of information an agent needs to fix things alone. Example: on `superseded_by` now being a single item, the message must say that to follow OKF 0.3 the list is replaced by one item, the most important, and the others go into `replaced_by`.
 11. okf-03-Q11 (spec's Q8): **Formatter.** B: in this CR, the formatter stops rewriting unchanged values.
+8. okf-03-Q8 (spec's Q5): **Graph.** B: no; path fields do not become graph edges; only Markdown links.
