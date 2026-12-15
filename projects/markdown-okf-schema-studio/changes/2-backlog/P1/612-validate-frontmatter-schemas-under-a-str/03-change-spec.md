@@ -6,321 +6,275 @@ A web application that embeds the Studio under a strict Content Security Policy 
 `unsafe-eval`, for example the desktop application's
 `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'`) sees the document's frontmatter validated
 against its schema, with the same rows, messages and badge as the VS Code extension shows today.
+
 Today it sees the red row "Schema validation failed to run: Evaluating a string as JavaScript
 violates ... 'unsafe-eval'", because Ajv builds each validator with `new Function`. The VS Code
 extension keeps its behaviour: the same results for every schema it accepts. The check that the
 embed package holds no `eval` also covers what the package's own bundle pulls from
 `node_modules`, so this cannot come back unseen.
 
-Order (02-answers.md, "Settled after the spec critic"): this CR waits for CR-609, the last CR
-before the release, so it comes after CR-606 and CR-609 and before the release CR (CR-611). Its
-branch stacks on CR-609's. It therefore starts from a `schemaValidator.ts` that already carries
-CR-606's bounded `pattern` check (SEC-08, under the same SwRS-MDOKFSTUDIO-FMSCHEMA-084) and from
-CR-609's network check of the host bundles (`test/security/builtPackage.test.ts`), whose module
-allowlist names the `ajv` runtime modules. It also turns on the `todo:` scenario CR-597 left in
-`test/embed/rendering.test.ts`.
+**Base.** `main` after release 1.17.0. The answers ask for this CR to come after CR-597, CR-606
+and CR-609; all three are merged and released, and so is the release CR they name (CR-611), so
+nothing is left to wait for. The base therefore holds CR-606's bounded patterns
+(`src/core/frontmatter/patternGuard.ts`), CR-609's network check of the host bundles
+(`test/security/networkScan.ts`, `test/security/builtPackage.test.ts`) and the `todo:` scenario of
+CR-597 (`test/embed/rendering.test.ts`).
 
-## Why Ajv cannot stay as it is
+## Decision: an own eval-free validator, with exact parity to Ajv
 
-- Ajv 8 (`ajv/dist/2020.js`, used in `src/core/frontmatter/schemaValidator.ts`) has no interpreter:
-  `compile` generates JavaScript source and runs it through `new Function`. Under a `script-src`
-  without `unsafe-eval` the browser refuses it, and `okfFrontmatter.ts` (the `catch` around
-  `getCachedValidator`, about line 632) turns the refusal into the red row.
-- A precompiled (standalone) Ajv validator does not solve it: schemas are files of the user's
-  workspace, read and `$ref`-inlined at run time (`schemaRegistry.ts`), so there is nothing to
-  precompile at build time.
-- `@exodus/schemasafe` also compiles with `new Function`.
+Decided by the owner (02-answers.md, "Settled after the stop", option A): the run-time validator
+is the project's own interpreter in `src/core/frontmatter/`, derived from the MIT sources of
+`@cfworker/json-schema`, with exact parity to Ajv on the parity corpus. It serves both the VS Code
+extension and the embed: one validator in both hosts, because two that can disagree are worse than
+one change.
 
-## Decision: one eval-free validator, Ajv's results kept
+Not taken: option B (stop and list the differences), option C (accept differences), and the first
+version of this specification (the `@cfworker/json-schema` package behind a thin layer). The
+investigation (`work/investigator/investigation.md`) measured that the package cannot reach parity
+from outside: it ignores `$dynamicRef`, has a closed table of formats and runs its own unbounded
+regular expressions.
 
-Accepted by the Chief of Staff (02-answers.md, "Settled after the spec"): one validator in both
-hosts, because two validators that can disagree are worse than one change; the parity test
-against Ajv and the stop rule of "Proof first, and the stop rule" guard the extension.
-
-The run-time validator becomes `@cfworker/json-schema` (MIT, no dependency, draft 2020-12, built
-for runtimes without `eval` or `new Function`, checked by its authors against the JSON Schema Test
-Suite), in both the VS Code extension and the embed, behind the existing functions of
-`schemaValidator.ts`. One validator for both hosts, so the embed and the extension cannot drift.
-Ajv's results are kept by a thin layer around it, and proved by a parity test against Ajv itself.
-
-Candidates set aside, and why:
-
-| Candidate | Why not |
-| --- | --- |
-| Ajv standalone (precompiled) | schemas are known only at run time |
-| Ajv kept in the extension, an eval-free validator in the embed only | two validators to keep in step; a schema could pass in one host and fail in the other |
-| `@exodus/schemasafe` 1.3.0 | compiles with `new Function` too |
-| `@hyperjump/json-schema` 1.18.1 | asynchronous API (the analysis is synchronous today), 7 dependencies |
-| `jsonschema` 1.5.0 | no draft 2020-12 (`prefixItems`, `$defs`, `dependentSchemas`, `unevaluated*`) |
-| `json-schema-library` 11.6.16 | 3.2 MB unpacked and 6 dependencies |
-
-Sizes from the npm registry (unpacked, every build format and source map included):
-`@cfworker/json-schema` 4.1.8: 398 kB, no dependency; today `ajv` 8.20.0: 1 033 kB plus
-`fast-deep-equal`, `fast-uri`, `json-schema-traverse`, `require-from-string`. The CR measures and
-reports the real figures (see Evidence).
+Also set aside: Ajv standalone (schemas are workspace files read at run time, so nothing can be
+precompiled), `@exodus/schemasafe` (also compiles with `new Function`), `@hyperjump/json-schema`
+(asynchronous), `jsonschema` (no draft 2020-12) and `json-schema-library` (3.2 MB, 6
+dependencies).
 
 ## Proof first, and the stop rule
 
-02-answers.md ("Settled after the spec critic"): the CR's first evidence is the parity corpus
-(Evidence 1) plus the eval-free run (Evidence 2), both on the new validator alone: the new
-validator, its Ajv-wording layer, its formats and its meta-schema check run from the parity test,
-before `schemaValidator.ts` is switched to it and before sections 2 to 6 are built.
+1. **First**: the interpreter, the parity corpus (Evidence 1) and the eval-free run (Evidence 2).
+   The parity test calls the interpreter directly. `schemaValidator.ts` still uses Ajv, and nothing
+   of sections 2 to 7 is built.
+2. A difference from Ajv is closed in the interpreter. If one cannot be closed, the CR stops
+   there: the coder lists each case (schema, value, Ajv's result, the interpreter's result) for the
+   owner, ships no difference and builds no other section until the owner has answered.
+3. **Then**, with the whole corpus green: `schemaValidator.ts` is switched, and sections 2 to 7
+   follow.
 
-If that first run shows a difference, the CR stops there. A difference is a case where the new
-validator's result (valid or not, the ordered error list, or the thrown message of an invalid
-schema) differs from Ajv's and the layer cannot close it, or a keyword Ajv supports that is in
-`@cfworker/json-schema`'s list of unsupported cases. A difference that narrows what an author can
-write is a question for the owner, not a quiet loss: the coder ships no difference and reports each
-case (schema, value, Ajv's result, the new result) for the owner's decision. No other section is
-built until the owner has answered.
+A difference is any of: valid or not; the ordered list of errors
+(`instancePath`, `keyword`, `message`, `params.missingProperty`); throwing or not, at the same
+moment (compile or validation), with the same message. No case is removed from the corpus to make
+it pass.
 
 ## What changes
 
-### 1. The validator (`src/core/frontmatter/`)
+### 1. The interpreter (`src/core/frontmatter/`)
 
-- `schemaValidator.ts` keeps its exported functions and their meaning: `getCachedValidator`,
+Start from cfworker 4.1.8's `src/validate.ts`, `dereference.ts`, `deep-compare-strict.ts`,
+`ucs2-length.ts` and `pointer.ts` (the unpacked sources are in `work/scratch/cfw/package/src/`).
+Its `format.ts` is not used. The code is split into several files from the start (at most 800
+lines each; names are the coder's). Each derived file carries a header naming the source package,
+its version, its repository and the MIT licence. No code is copied from Ajv. `src/core` imports no
+new layer, and `just check-browser` still builds it for a browser.
+
+The differences to close, each measured against Ajv 8.20.0 configured as at the base:
+
+| Area | What the interpreter does, as Ajv does today |
+| --- | --- |
+| Error shape | one flat error per failing keyword; `instancePath` is a JSON pointer with `~0`/`~1` escapes (`/a~1b~0c`), no `#`; no wrapper error for `properties`, `items`, `$ref` or `patternProperties` |
+| Order | Ajv's order, not the schema's. For an object: `minProperties`, `required`, `additionalProperties`, then the errors of `properties`. For a string: `enum` before `minLength`. The errors of the branches of `anyOf`, `oneOf`, `contains` and `if` come before the error of the keyword itself |
+| All errors | every violation is reported, none is skipped after the first (`allErrors: true`): `{type: "string", minimum: 3}` on `1` gives both errors |
+| Wording | Ajv's messages, for example `must be <= 5`, `must NOT have fewer than 3 characters`, `must match format "uuid"`, `must match "then" schema`, `must have property b when property a is present`, and `should be >= 2020-01-01` (not "must") for the format limits |
+| Parameters | `params.missingProperty` on `required` |
+| `unevaluatedProperties`, `unevaluatedItems` | Ajv's number of errors (one per unevaluated property, each at the parent's path) and Ajv's message |
+| `$dynamicRef`, `$dynamicAnchor` | implemented; cfworker ignores them |
+| References | local `$ref`, `$defs`, `$id`, `$anchor`, and `definitions`; resolved when the validator is built, so a missing one throws at once even if no value reaches it: `can't resolve reference #/$defs/m from id #`. A schema that refers only to itself (`{$ref: "#"}`) throws the same way |
+| `multipleOf` | Ajv's float division: `0.3` is not a multiple of `0.1` (decided: parity is the bar) |
+| `pattern`, `patternProperties` | run only through `boundedRegExp(pattern, "u")` of `patternGuard.ts`, never an unbounded `RegExp`. A refused pattern or a value over 2048 characters counts as matching and is recorded for `takeUncheckedPatterns`, value by value; an invalid pattern throws when the validator is built |
+| Formats | `fullFormats` of `ajv-formats/dist/formats` (regular expressions and functions, no code generation). `int32`, `int64`, `float` and `double` apply to numbers, the others to strings; a value of another type passes |
+| Format limits | `formatMinimum`, `formatMaximum`, `formatExclusiveMinimum`, `formatExclusiveMaximum`, with the `compare` function of the same table. Ajv's errors when the validator is built are kept: no `format` beside it, a format without `compare`, a limit that is not a string |
+| Ajv's own keywords | `nullable` (with `type`), and its error without `type`; `id` refused with `NOT SUPPORTED: keyword "id", use "$id" for schema ID`; `dependencies` applied; `x-okf-link` always passes |
+| `$async: true` | the result is not `true`, as `schemaValidator.holes.test.ts` asserts today |
+| Unknown keyword, unknown format | ignored, as with `strict: false` |
+| JavaScript values | Ajv's answers for `NaN` and infinity against `type: number`, for a `Date` object (YAML dates), for inherited names in `required` (`toString`) and for string length in code points |
+
+**Invalid schemas.** Before a schema is used, the interpreter validates it against the 2020-12
+meta-schema and throws Ajv's text: `schema is invalid: ` followed by each error as
+`data<instancePath> <message>`, joined by `, `, with Ajv's number of repeats (a property that is not
+an object or a boolean repeats `data/properties/a must be object,boolean`). This text reaches the
+user in the row "Schema validation failed to run: ..." (SwRS-MDOKFSTUDIO-FMSCHEMA-023 S8, 024, 026;
+visual scenarios `frontmatter-schema/v08-*` and `v09-*`). A `$schema` of another draft throws
+`no schema with key or ref "http://json-schema.org/draft-07/schema#"`. A retry on the same schema
+fails with the same message.
+
+**The meta-schema.** It is the official one: `schema.json` and the seven files of `meta/`
+(`core`, `applicator`, `unevaluated`, `validation`, `meta-data`, `format-annotation`, `content`)
+of the repository `json-schema-org/json-schema-spec`, at commit
+`add836e705c9a07434c467b6b90946ba45258a73` (tag `draft-bhutton-json-schema-01`). They are copied
+into a committed file of `src/core/frontmatter/` whose header names that source and the licence
+(that repository is under AFL or BSD; the project takes the BSD-3-Clause text,
+"Copyright (c) 2022 JSON Schema Specification Authors"). The key order is kept, since it sets the
+order of the errors. Nothing is read from `node_modules/ajv/`.
+
+### 2. `schemaValidator.ts` switched to the interpreter
+
+- The exported functions keep their names and meaning: `getCachedValidator`,
   `getCachedBranchValidator`, `validateWithCachedValidator`, `releaseSchemaValidators`,
-  `schemaValidatorCacheSizeForTests`. A validator still returns `true` or `false` and exposes
-  `errors`. `okfFrontmatter.ts` is the only reader of `errors` (about line 634): it reads
-  `instancePath`, `keyword`, `message` and `params.missingProperty`, and those four fields keep
-  their values. `frontmatterValidate.ts` (`validateWithCachedValidator`, for `if` conditions) and
-  `fileLinkAnnotations.ts` (`getCachedBranchValidator(...)(value) === true`) read the boolean only.
-  Callers do not change, except the type import from `ajv`.
-- Validation runs `@cfworker/json-schema`'s `Validator` with draft `2020-12` and all errors
-  (`shortCircuit` false), the equivalent of today's `allErrors: true`.
-- **Bounded patterns (CR-606, SEC-08).** The bound CR-606 puts on `pattern` and
-  `patternProperties` stays, with the same bound and the same "not checked" warning on the field:
-  the new validator runs a schema pattern only through the bounded check CR-606 introduced, never
-  through an unbounded `RegExp` of its own. CR-606's SEC-08 test stays green unchanged.
-- **Formats.** The formats are the ones Ajv uses today, taken from `ajv-formats/dist/formats`
-  (`fullFormats`: plain regular expressions and functions, no code generation, no `require`),
-  registered for the new validator: `date`, `time`, `date-time`, `iso-time`, `iso-date-time`,
-  `duration`, `uri`, `uri-reference`, `uri-template`, `url`, `email`, `hostname`, `ipv4`, `ipv6`,
-  `regex`, `uuid`, `json-pointer`, `json-pointer-uri-fragment`, `relative-json-pointer`, `byte`,
-  `int32`, `int64`, `float`, `double`, `password`, `binary`. Each applies to values of its own
-  type, as in Ajv: `int32`, `int64`, `float` and `double` apply to numbers, the others to strings;
-  a value of another type passes the format. A format unknown to both stays ignored, as with
-  `strict: false` today.
-- **Keywords Ajv adds today and the new validator does not have.** `formatMinimum`,
-  `formatMaximum`, `formatExclusiveMinimum`, `formatExclusiveMaximum` (added by `addFormats`, whose
-  `keywords` option is on by default) are checked by the layer, with the compare functions of the
-  same `fullFormats`. `x-okf-link` stays an annotation that always passes; other unknown keywords
-  stay ignored (today's `strict: false`), and so do the older-draft keywords `definitions` and
-  `dependencies` that `strict: false` lets through today, with exactly Ajv's result for each.
-- **Errors in Ajv's shape and wording.** The layer turns the new validator's output into Ajv's:
-  one error per failing keyword at the same `instancePath` (JSON pointer of the value), the same
-  `keyword`, the same `message` text (for example `must be <= 5`, `must match format "date-time"`,
-  `must NOT have additional properties`, `must NOT have fewer than 3 properties`,
-  `must be number`), `params.missingProperty` for `required`, in the same order. The wrapper
-  errors the new validator adds for a parent keyword whose child failed (for example on
-  `properties` or `items`) are dropped when Ajv reports none. Where Ajv reports a combinator error
-  (`must match a schema in anyOf`, `must match exactly one schema in oneOf`, `must match "then"
-  schema`), it is kept with the branch errors Ajv reports with it.
-- **Invalid schema.** Ajv validates a schema against the 2020-12 meta-schema when it compiles, and
-  its message reaches the user as "Schema validation failed to run: schema is invalid: ..."
-  (SwRS-MDOKFSTUDIO-FMSCHEMA-023 S8, 024, 026 and the visual scenarios
-  `frontmatter-schema/v08-schema-compile-error-*` and `v09-...`). The layer does the same: it
-  validates the schema against the 2020-12 meta-schema (with the new validator) before using it,
-  and throws `schema is invalid: ` followed by Ajv's `errorsText` form: each error as
-  `data<instancePath> <message>`, joined by `, `. A `$ref` that resolves to nothing throws as Ajv
-  does (`can't resolve reference <ref> from id <id>`). The same error on every attempt, as
-  `compileOrForget` guarantees today (`schemaRegistry.test.ts`, "an invalid schema reports the
-  same compile error on every analysis"). A `$schema` other than 2020-12 gets exactly Ajv's result
-  today (Evidence 1).
-- **The meta-schema's source and licence** (02-answers.md, critic 2). The meta-schema the layer
-  uses is the official draft 2020-12 meta-schema and its vocabulary meta-schemas (`schema`,
-  `meta/core`, `meta/applicator`, `meta/unevaluated`, `meta/validation`, `meta/meta-data`,
-  `meta/format-annotation`, `meta/content`), copied from the `json-schema-org/json-schema-spec`
-  repository at its `2020-12` release into a committed file of `src/core/frontmatter/` (name the
-  coder's), whose header names the source URL, the release and the licence. That repository's
-  licence is BSD-3-Clause ("Copyright (c) 2022 JSON Schema Specification Authors"). It is not read
-  from `node_modules/ajv/` (Ajv's own copy under `lib/refs/json-schema-2020-12`), so the check of
-  section 2 that no bundle input comes from `node_modules/ajv/` holds. Its licence line goes in
-  the third-party notices: the package ships none for its own bundle today (only `LICENSE.txt`;
-  the notices `scripts/embed-page-assets.mjs` writes cover the engine bundles), so the CR adds one
-  third-party notices file for the package's own bundle, with the BSD-3-Clause text of the
-  meta-schema, shipped in the VSIX (with its line in `scripts/package-content-allowlist.txt`) and
-  in the embed package.
-- **Caches.** The two `WeakMap` caches and the release of every validator of a resolved root
-  (`releaseSchemaValidators`, `expandedBranchesByRoot`) keep their behaviour. The shared Ajv
-  instance and its strong-reference `_cache` go away; `schemaValidatorCacheSizeForTests` reports
-  the number of live entries the module itself holds, so the assertions of
-  `schemaValidator.holes.test.ts` and `schemaRegistry.test.ts` keep their intent (a release frees
-  what it compiled, a failed compile leaves nothing behind).
-- File split, within the 800-line ratchet: `schemaValidator.ts` (caches and the exported
-  functions), plus new files for the Ajv-wording layer, for the formats and format-limit keywords
-  and for the meta-schema (names are the coder's). Each carries
-  `@implements_req SwRS-MDOKFSTUDIO-FMSCHEMA-084` where it produces the behaviour; the marker stays
-  on the validator. `src/core` imports no new layer; `just check-browser` still builds the core for
-  a browser.
+  `schemaValidatorCacheSizeForTests`. A validator is still a function that returns `true` or
+  `false` and exposes `errors`; its type becomes the project's own, not Ajv's `ValidateFunction`.
+- Readers do not change. `okfFrontmatter.ts` (`completeAnalysis`) is the only reader of `errors`;
+  `frontmatterValidate.ts` and `fileLinkAnnotations.ts` read the boolean only. The comments and
+  the variable `ajvError` that name Ajv in `okfFrontmatter.ts`, `patternGuard.ts` and
+  `schemaRegistry.ts` name the validator instead.
+- The two `WeakMap` caches and the release of every validator of a root stay. The shared Ajv
+  instance and its strong `_cache` go. `schemaValidatorCacheSizeForTests` reports the live entries
+  the module itself counts, so `schemaValidator.holes.test.ts` and `schemaRegistry.test.ts` keep
+  their intent: a release frees what it built, and a failed build leaves nothing. The PR says how
+  it counts them.
+- The markers stay with the behaviour: `@implements_req SwRS-MDOKFSTUDIO-FMSCHEMA-084` on the
+  interpreter, and `SwRS-MDOKFSTUDIO-FMSCHEMA-093` where it calls `boundedRegExp`.
 
-### 2. Dependencies (`package.json`, `package-lock.json`)
+### 3. Dependencies (`package.json`, `package-lock.json`)
 
 Allowed by this CR (constitution, section 5):
 
-- add `@cfworker/json-schema` (current release, 4.1.8 at the time of writing) to `dependencies`;
-- move `ajv` from `dependencies` to `devDependencies` (accepted, 02-answers.md): the source no
-  longer imports it outside the parity test, and no bundle holds it;
-- keep `ajv-formats` in `dependencies`, imported only as `ajv-formats/dist/formats` (that file
-  requires nothing, so Ajv is not bundled through it).
+- `ajv` moves from `dependencies` to `devDependencies`: only the parity test imports it.
+- `ajv-formats` stays in `dependencies`, imported in `src/` only as `ajv-formats/dist/formats`,
+  which requires nothing.
+- `@cfworker/json-schema` is not added: its sources are derived, not installed.
 
-`ajv` stays in the production dependency tree, because `ajv-formats` declares it as a dependency
-(02-answers.md, critic 8): the claim is that `ajv` leaves the bundles, not the tree. A bundle check
-proves it: the esbuild metafiles of the extension bundle and of the embed package list no input
-under `node_modules/ajv/`.
+`ajv` leaves the bundles, not the production dependency tree, because `ajv-formats` declares it.
 
-CR-609's module allowlist in `test/security/builtPackage.test.ts` loses its entry for the `ajv`
-runtime modules, since no host bundle requires them any more; if the new validator makes a host
-bundle require a module, that module is named there with its reason, under CR-609's rules (never a
-network module).
+In `test/security/networkScan.ts`, `ALLOWED_PREFIXES` loses `"ajv/dist/runtime/"`, and loses
+`"ajv-formats/dist/formats"` too if no host bundle names it any more. `networkScan.test.ts` uses
+another allowed module as its example (today `require("ajv/dist/runtime/equal")`).
 
-### 3. The "no eval" check of the embed package covers `node_modules`
+### 4. Third-party notices
 
-- `scripts/embed-package.mjs`, `buildChecks`: the scan for `eval(` and `new Function` today reads
-  only the inputs that come from `src/` (`ownSources`). It reads every input of the package's own
-  bundle (host, session, core, worker), its `node_modules/` inputs included.
-- The engine bundles of the page assets (runtime, KaTeX, Mermaid, Vega, PlantUML, draw.io,
-  Excalidraw) are not scanned (02-answers.md, "Settled after the spec"): they stay with the
-  browser check of scenario 3 of `just ci-embed`, as CR-597 decided. `scripts/embed-page-assets.mjs`
-  does not change.
-- The patterns: `eval(`, `new Function`, and `Function(` called without `new` (it evaluates a
-  string too).
-- An occurrence that is never run under the CSP (for example a global-object fallback such as
-  `Function("return this")` behind a `globalThis` test) is listed in a new committed file,
-  `scripts/embed-eval-allowlist.json`: one entry per input path and pattern, with the number of
-  occurrences and the reason it is never run. A hit not listed, or a count that differs from its
-  entry, fails the package build with one line per input. An entry that no longer matches anything
-  fails too, so the list cannot rot. Nothing on the schema validation path may be listed: no
-  entry for the validator, its formats or the code that calls it.
-- The runtime backstop stays scenario 3 of `just ci-embed` (below): no CSP violation at all in the
-  console while every engine draws and the schema is validated.
-- The line the script prints says what it scanned, for example
-  `embed-package: 1234 inputs of the package bundle scanned for eval and new Function (3 listed in
-  scripts/embed-eval-allowlist.json)`.
+- **VSIX** (decided: it gets its own file): a new `THIRD-PARTY-NOTICES.md` at the repository root
+  holds the MIT text of `@cfworker/json-schema` ("Copyright (c) 2020 Jeremy Danyow", from
+  `LICENSE.md` of the `cfworker/cfworker` repository, since the npm package ships none) and the
+  BSD-3-Clause text of the meta-schema. `scripts/package-content-allowlist.txt` gains
+  `extension/THIRD-PARTY-NOTICES.md`; `.vscodeignore` does not exclude a root file of that name.
+- **Embed package**: `scripts/embed-package.mjs` already writes a `THIRD-PARTY-NOTICES.md` from
+  the bundled npm packages. Derived code and the meta-schema are not npm packages, so
+  `thirdPartyNotices` adds the two notices by reading the root file, and the build fails if it is
+  missing.
 
-### 4. CR-597's scenario turned on (`test/embed/rendering.test.ts`)
+### 5. The "no eval" check of the embed package covers `node_modules`
 
-- The test "scenario 3 (open): the properties are validated against the schema under the CSP"
-  loses its `todo:` option and its "Open:" comment: it runs and fails `just ci-embed` when the
-  properties table shows "Schema validation failed to run" or when the badge does not read one
-  error.
-- The active "scenario 3" test no longer tolerates the schema validator's violation: `AJV_EVAL`
-  and its filter go, and the assertion becomes "no policy violation in the console", with none
-  excepted.
+- `buildChecks` in `scripts/embed-package.mjs` scans only the inputs under `src/` today
+  (`ownSources`). It scans every input of the package's own bundle, `node_modules/` included.
+- Patterns: `eval(`, `new Function`, and `Function(` called without `new`.
+- An occurrence that never runs under the CSP (for example a `Function("return this")` fallback
+  behind a `globalThis` test) is listed in a new committed file,
+  `scripts/embed-eval-allowlist.json`: input path, pattern, number of occurrences, and the reason
+  it never runs. An unlisted hit, a wrong count, or an entry that matches nothing fails the
+  package build, one line each. Nothing on the validation path may be listed: not the interpreter,
+  its formats or the code that calls it.
+- The printed line says what was scanned, for example `embed-package: 1234 inputs of the package
+  bundle scanned for eval and new Function (3 listed in scripts/embed-eval-allowlist.json)`.
+- The engine bundles (Mermaid, draw.io, Excalidraw, PlantUML, Vega, KaTeX) are not scanned: the
+  browser check of scenario 3 covers them.
 
-### 5. Requirements
+### 6. CR-597's scenario turned on (`test/embed/rendering.test.ts`)
 
-- SwRS-MDOKFSTUDIO-FMSCHEMA-084 (keywords of 2020-12 with formats, every violation reported, and
-  the bounded pattern CR-606 adds) and the SwRS whose scenarios quote Ajv's messages
-  (FMSCHEMA-023, 024, 026, 035, 041) keep their text: the behaviour does not change. Where a
-  "Known issue" names Ajv by name (FMSCHEMA-023, 024), the wording names "the validator" instead,
-  with the same quoted message. The SwRS CR-606 adds for the bounded pattern check keeps its text.
-- The embed behaviour "the frontmatter is validated under a CSP without `unsafe-eval`" gets a
-  scenario in the SwRS that CR-597 ties to its CSP proof, or a new SwRS with `okfreq new` in the
-  `trust-security` scope if none covers it, per `requirements/guidelines/project.guidelines.md`
-  ("During a change"); the turned-on scenario 3 test carries its `@tests_req` marker.
+- "scenario 3 (open): the properties are validated against the schema under the CSP" loses its
+  `todo:` option, its "Open:" comment and the word "(open)" in its name: it now fails
+  `just ci-embed` when the badge does not read one error or the page shows "Schema validation
+  failed to run".
+- The other "scenario 3" test loses `AJV_EVAL` and its filter: no policy violation is accepted in
+  the console.
+
+### 7. Requirements and documentation
+
+- `SwRS-MDOKFSTUDIO-LIFE-215`: the description, the normative sentence and S1 lose "other than
+  the known schema validator"; S3, today "Known issue: the schema validator evaluates a string as
+  JavaScript", becomes the working behaviour (the properties are validated under the policy and
+  the badge counts the errors); the verification note on the `todo` test goes. The turned-on test
+  carries `@tests_req SwRS-MDOKFSTUDIO-LIFE-215#S3`.
+- `SwRS-MDOKFSTUDIO-FMSCHEMA-084` and `-093` keep their text: the behaviour does not change. In
+  the "Known issue" of `-023` and `-024`, "Ajv refuses" becomes "the validator refuses".
 - `just requirements-update`, and a dated entry in `requirements/tiers/log.md`.
-
-### 6. Documentation
-
-- The embedding documentation that CR-597 adds (the CSP the Studio works under) needs no
-  exception for schema validation; if it states one, the line goes.
-- `CHANGELOG.md`: one line under the unreleased version, naming the pull request: the frontmatter
-  schema is validated without evaluating code, so it works in a page whose policy refuses `eval`.
-- `docs/embed/api.d.ts` does not change (no API change), so no "Embedding API" section is needed
-  for this CR.
-- The writing skill does not change: no rendered syntax changes.
+- `docs/embed/README.md`: the paragraph "Known limit: schema validation under a policy without
+  `'unsafe-eval'`" goes.
+- `CHANGELOG.md`, under "Unreleased", one line naming the pull request: the frontmatter schema is
+  validated without evaluating code, so it works in a page whose policy refuses `eval`.
+- `docs/embed/api.d.ts` and the writing skill do not change.
 
 ## Out of scope
 
-- Any change to what the schema accepts or to the messages: a difference found is a stop and a
-  question, not a fix in this CR (see "Proof first, and the stop rule").
-- A change to CR-606's pattern bound (its value, its means or its warning).
-- `.comments.json` threads in the embed, and every other gap of CR-594 to CR-597.
-- Performance tuning of validation beyond keeping today's performance KPIs green.
-- The Known issues of FMSCHEMA-023 and 024 (the `#/defs/s` fragment): they stay as they are.
-- A static eval scan of the engine bundles (Mermaid, draw.io, Excalidraw, PlantUML, Vega, KaTeX):
-  scenario 3 of `just ci-embed` checks them in the browser, as CR-597 decided.
-- Removing `ajv` from the production dependency tree: `ajv-formats` declares it.
+- Any change to what a schema accepts or to a message, Ajv's oddities included (`multipleOf`,
+  inherited names in `required`).
+- A change to the pattern bound: its limits, its means or its warning.
+- The Known issue of FMSCHEMA-023 and 024 itself (the `#/defs/s` fragment).
+- Notices in the VSIX for the other packages `extension.js` bundles.
+- A static eval scan of the engine bundles.
+- Removing `ajv` from the production dependency tree.
+- Performance work beyond keeping the performance KPIs under their maximums.
 
 ## Evidence
 
-The parity baseline is Ajv as configured at this CR's base, that is after CR-606 and CR-609: the
-same options as today plus CR-606's bounded pattern check. Evidence 1 and 2 come first, on the new
-validator alone (see "Proof first, and the stop rule").
+The baseline is Ajv configured as `schemaValidator.ts` configures it at the base:
+`ajv/dist/2020.js`, `allErrors: true`, `addUsedSchema: false`, `strict: false`,
+`code.regExp: boundedRegExp`, `addFormats`, and the keyword `x-okf-link`. Evidence 1 and 2 come
+first.
 
-1. **Parity test** (new, `test/core/frontmatter/`, for example
-   `schemaValidatorParity.test.ts`): a corpus of schema and value pairs run through Ajv configured
-   exactly as at the base (`ajv/dist/2020.js`, `allErrors: true`, `addUsedSchema: false`,
-   `strict: false`, `addFormats`, `x-okf-link`, and CR-606's pattern bound) and through the new
-   validator; for each pair, the same valid or not, and the same ordered list of
-   `(instancePath, keyword, message, params.missingProperty)`. For an invalid schema, the same
-   thrown message. The first run is on the new validator alone; once `schemaValidator.ts` is
-   switched, the same test runs through it. The corpus holds:
+1. **Parity test** (new, for example `test/core/frontmatter/schemaValidatorParity.test.ts`): each
+   schema and value pair goes through Ajv and through the new validator, and the results are equal
+   as "Proof first" defines. The unchecked patterns recorded are equal too. It calls the
+   interpreter first, then `schemaValidator.ts` once switched. The corpus holds:
    - every schema of `test/core/frontmatter/`, of the test fixtures and of the writing skill's
-     examples, each with the values those tests use;
-   - per keyword of draft 2020-12 that Ajv's 2020 class supports, a passing and a failing value
-     (including `prefixItems`, `items`, `contains`/`minContains`/`maxContains`,
-     `dependentRequired`, `dependentSchemas`, `propertyNames`, `patternProperties`,
-     `additionalProperties`, `unevaluatedProperties`, `unevaluatedItems`, `if`/`then`/`else`,
-     `allOf`/`anyOf`/`oneOf`/`not`, `const`, `enum`, `multipleOf`, the numeric, length and count
-     limits, local `$ref` and `$defs`, `$dynamicRef`);
-   - per format of `fullFormats`, a passing and a failing value of the format's own type (a
-     number for `int32`, `int64`, `float` and `double`, a string for the others), and each
-     format-limit keyword;
-   - the cases the corpus never exercised (02-answers.md, critic 3): a format unknown to both,
-     ignored; an unknown keyword, ignored; `x-okf-link`, passing; a `$schema` other than 2020-12;
-     `$id` and `$anchor` (a `$ref` to an anchor); the older-draft keywords `definitions` (with a
-     `$ref` into it) and `dependencies`, which `strict: false` lets through today;
-   - a pattern past CR-606's bound (`^(a+)+$` against a long run of `a` followed by `!`): the same
-     "not checked" result on both sides, and the other fields still validated;
-   - invalid schemas: an unknown `type` (`type: nope`), a property that is not an object or a
-     boolean, a `$ref` that resolves to nothing.
-   It guards parity, not the fix: it passes on the base's code by construction. The tests that
-   fail on the previous code are the eval-free test below and scenario 3 of `just ci-embed`. To
-   show the parity test bites, the PR body shows one run where a deliberately wrong message
-   mapping fails it (not committed).
-2. **Eval-free in Node** (new unit test): validating every schema of the corpus with
-   `globalThis.Function` and `globalThis.eval` replaced by throwing stubs succeeds; on the previous
-   code it fails (Ajv calls `new Function`).
-3. **Existing tests unchanged in intent**: `okfFrontmatter.test.ts`, `propertiesTable.test.ts`
-   (`must match format "uuid"`), `schemaRegistry.test.ts`, `schemaValidator.holes.test.ts`,
-   `frontmatterValidate` and `fileLinkAnnotations` tests, CR-606's SEC-08 test, the visual
-   scenarios `frontmatter-schema/v08-*` and `v09-*` (screenshots unchanged). An assertion that
-   changes says why in the PR.
-4. **Eval check** (new test in `test/build/`): `buildChecks` on prepared metafiles and inputs (a
-   prepared text, because no shipped file holds the refused case): an unlisted `new Function` in a
-   `node_modules/` input fails with its line; the same input listed with the right count passes;
-   a wrong count fails; an entry that matches nothing fails. Paired with the real check on the
-   shipped package: `npm run package:embed` on the head under test passes, and its output line
-   names the inputs of the package bundle scanned. On the previous code (Ajv in the bundle) the
-   real check fails on `node_modules/ajv/...`.
-5. **No Ajv in the bundles**: the metafile check of section 2, on the extension bundle and the
-   embed package built at the head under test; CR-609's `builtPackage.test.ts` passes at the head
-   under test without its `ajv` entry.
-6. **Meta-schema notices**: the third-party notices file of section 1 is in the VSIX list
-   (`just package` content check) and in the embed package built at the head under test, and holds
-   the meta-schema's BSD-3-Clause text.
-7. **`just ci-embed`** at the head under test: scenario 3 passes with no CSP violation excepted,
-   and "scenario 3 (open)" runs without `todo` and passes (badge `data-okf-errors="1"`, no
-   "Schema validation failed to run"). Scenario 13 (no CSP) still renders the same.
-8. **Sizes**, reported in the PR body, measured, not enforced: the minified and gzipped size of
-   the extension bundle and of the embed package's host and worker chunks before and after (from
-   the build output and `out/reports/embed/size.json`).
-9. **Performance**: the performance KPI jobs (`just ci-perf enforce`, run on a heavy CI run of the
-   branch with `gh workflow run ci.yml --ref <branch> -f heavy=true`) stay under their maximums.
+     examples, with the values those tests use;
+   - a passing and a failing value for each keyword of Ajv's 2020 class: `prefixItems`, `items`,
+     `contains` with `minContains`/`maxContains`, `dependentRequired`, `dependentSchemas`,
+     `propertyNames`, `patternProperties`, `additionalProperties`, `unevaluatedProperties`,
+     `unevaluatedItems`, `if`/`then`/`else`, `allOf`, `anyOf`, `oneOf`, `not`, `const`, `enum`,
+     `type` (one and several), `required`, `uniqueItems`, `multipleOf` (`0.3` against `0.1`
+     included), the number, length and count limits, `$ref`, `$defs`, `$dynamicRef`;
+   - a passing and a failing value for each format of `fullFormats`, of the format's own type (a
+     number for `int32`, `int64`, `float`, `double`), and for each format limit. A format that
+     accepts every value of its type has no failing value: the test names it;
+   - the cases the first corpus missed: an unknown format, an unknown keyword, `x-okf-link`, a
+     `$schema` other than 2020-12, `$id`, `$anchor`, `definitions` with a `$ref` into it, and
+     `dependencies`;
+   - every other row of the table of section 1, with several keywords failing at once on one value
+     so that the order is tested;
+   - the pattern bound: `^(a+)+$` against thirty `a` and `!`, a value of 2049 characters, and a
+     refused key of `patternProperties`;
+   - invalid schemas: `type: nope`, a property that is the number 3, a nested `minLength: -1`, a
+     `$ref` that resolves to nothing, an invalid `pattern`.
+
+   This test guards parity; it does not show the fix. The PR body shows one run where a message is
+   deliberately wrong and the test fails (not committed).
+2. **Eval-free in Node** (new unit test): building and running the validator on the whole corpus
+   succeeds while `globalThis.Function` and `globalThis.eval` are stubs that throw. On the previous
+   code it fails.
+3. **Existing tests**: `okfFrontmatter`, `propertiesTable`, `schemaRegistry`, `schemaValidator`,
+   `schemaValidator.holes`, `patternGuard`, `fileLinks` and the visual scenarios
+   `frontmatter-schema/v08-*` and `v09-*` pass, screenshots unchanged. An assertion that changes
+   says why in the PR.
+4. **Eval check** (`test/build/embedPackageChecks.test.ts`): on prepared inputs, because the
+   shipped package cannot hold the refused cases, an unlisted `new Function` in a `node_modules/`
+   input fails; listed with the right count it passes; a wrong count fails; an entry that matches
+   nothing fails. Paired with the shipped package: `npm run package:embed` passes at the head under
+   test and prints the inputs scanned. With the new check on the previous validator, it fails on
+   `node_modules/ajv/`.
+5. **No Ajv in the bundles** (new test): `esbuild.mjs` writes no metafile for the extension
+   bundle, so the test runs its own builds with `metafile: true, write: false`, from the options
+   the project ships: `extensionBundleOptions()` for the extension and the render worker, and
+   `webHostBundleOptions()` for the embed. No input is under `node_modules/ajv/`.
+   `builtPackage.test.ts` passes with the shorter `ALLOWED_PREFIXES`.
+6. **Notices**: the VSIX built by `just package` and the embed package, both at the head under
+   test, hold the MIT text of cfworker and the BSD-3-Clause text of the meta-schema.
+7. **`just ci-embed`** at the head under test: both scenario 3 tests pass with no policy violation
+   accepted, and scenario 13 (no CSP) renders the same. The PR shows the properties table under the
+   CSP before (red row) and after (one error).
+8. **Sizes**, reported in the PR body, not enforced: the minified and gzipped size of the
+   extension bundle and of the embed package's host and worker chunks, before and after.
+9. **Performance**: `just ci-perf enforce` stays under its maximums, on a heavy CI run of the
+   branch (`gh workflow run ci.yml --ref <branch> -f heavy=true`).
 10. `just preflight` passes.
 
 Host matrix:
 
 | Host | Policy | Before | After |
 | --- | --- | --- | --- |
-| VS Code extension | validation in the extension host (Node), no CSP | validated (Ajv, CR-606's pattern bound) | validated, same rows and messages, same pattern bound (parity test) |
-| Embed, desktop CSP (no `unsafe-eval`) | `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'` | "Schema validation failed to run" | validated, one error badge (scenario 3) |
-| Embed, no CSP (web version) | none | validated (Ajv) | validated, same (scenario 13) |
+| VS Code extension | none (Node) | validated by Ajv | validated by the interpreter, same rows and messages |
+| Embed, desktop CSP | `script-src` without `unsafe-eval` | "Schema validation failed to run" | validated, one error on the sample document |
+| Embed, no CSP | none | validated by Ajv | validated by the interpreter, same rows and messages |
+
+What the evidence cannot show: parity for a schema outside the corpus.
 
 ## Questions for the Chief of Staff
 
-None: the questions of the first version are settled in 02-answers.md ("Settled after the spec",
-2026-12-12), and the eight points of the spec critic in "Settled after the spec critic"
-(2026-12-12).
+None.
