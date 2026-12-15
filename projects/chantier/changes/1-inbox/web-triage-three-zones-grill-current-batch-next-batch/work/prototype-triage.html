@@ -84,4 +84,24 @@ h1{font-size:18px;margin:0 0 4px}h2{font-size:15px;margin:28px 0 4px}p.n{color:v
  <div class="opt" style="width:430px"><h3>3c. No banner: the empty columns say it</h3>
   <div class="kan" style="margin-top:0"><div class="col"><div class="head">Pending <span class="c">0</span></div><div class="empty">batch paused:<br>no CR is ready</div></div><div class="col"><div class="head">Active <span class="c">0</span></div><div class="empty">batch paused</div></div><div class="col"><div class="head">Done <span class="c">3</span></div></div></div></div>
 </div>
+<h2>4. Current batch: which CRs of 4-batch, and the marked ones</h2>
+<p class="n">Same batch-36 state in each: CR-634 active, CR-641 and CR-642 pending, CR-630 done, and two CRs marked "→ batch-36" but still in the Inbox (not ordered yet).</p>
+<div class="row">
+ <div class="opt"><h3>4a. Pending + active, grey line counts the marked <small>(recommended)</small></h3>
+  <div class="col wide"><div class="lane"><div class="head">Current batch <span class="c">3</span></div><div class="sub">batch-36 · running · 2 marked, waiting for order</div>
+   <div class="card g-spec"><div class="top"><span class="tag">CR-634</span><span class="tag">2-actives</span></div><div class="t">Narrow-screen audit</div><div class="m">driver working</div></div>
+   <div class="card"><div class="top"><span class="tag">CR-641</span><span class="tag">1-pending</span></div><div class="t">Sidebar fold state</div><div class="m">waiting for a slot</div></div>
+   <div class="card"><div class="top"><span class="tag">CR-642</span><span class="tag">1-pending</span></div><div class="t">To-close stamp</div><div class="m">waiting for a slot</div></div></div></div></div>
+ <div class="opt"><h3>4b. Everything in 4-batch, done included</h3>
+  <div class="col wide"><div class="lane"><div class="head">Current batch <span class="c">4</span></div><div class="sub">batch-36 · running · 2 marked, waiting for order</div>
+   <div class="card g-spec"><div class="top"><span class="tag">CR-634</span><span class="tag">2-actives</span></div><div class="t">Narrow-screen audit</div><div class="m">driver working</div></div>
+   <div class="card"><div class="top"><span class="tag">CR-641</span><span class="tag">1-pending</span></div><div class="t">Sidebar fold state</div><div class="m">waiting for a slot</div></div>
+   <div class="card"><div class="top"><span class="tag">CR-642</span><span class="tag">1-pending</span></div><div class="t">To-close stamp</div><div class="m">waiting for a slot</div></div>
+   <div class="card" style="opacity:.6"><div class="top"><span class="tag">CR-630</span><span class="tag">3-done</span></div><div class="t">Timeline of old batches</div><div class="m">merged</div></div></div></div></div>
+ <div class="opt"><h3>4c. Pending only</h3>
+  <div class="col wide"><div class="lane"><div class="head">Current batch <span class="c">2</span></div><div class="sub">batch-36 · running · 2 marked, waiting for order</div>
+   <div class="card"><div class="top"><span class="tag">CR-641</span><span class="tag">1-pending</span></div><div class="t">Sidebar fold state</div><div class="m">waiting for a slot</div></div>
+   <div class="card"><div class="top"><span class="tag">CR-642</span><span class="tag">1-pending</span></div><div class="t">To-close stamp</div><div class="m">waiting for a slot</div></div>
+   <div class="drop">active CRs: see the Batch view</div></div></div></div>
+</div>
 </body></html>

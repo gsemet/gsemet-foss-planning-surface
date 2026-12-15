@@ -25,3 +25,30 @@ in 3). Awaiting the user's pick.
 - Paused batch, Batch view: 3b, a banner "batch-N is paused", saying that no CR is ready, and, when
   CRs wait on the user, naming them and why (approval, answer...); with none waiting it says only
   that no CR is ready.
+
+## Q4. Drag onto "Current batch"
+
+Mark only, as today: the drop sets the destination "→ batch-N" and the card stays in its own
+column; the Chief of Staff runs `order add` (the board never edits a batch; the `board@1` journal
+line, action `running-batch`, already carries it). A CR still in grill may be marked, as today.
+(The user first asked whether the card could be moved into the batch's `1-pending`: that is
+`order add`, so declined by choice of the mark-only option.)
+
+## Q5. What "Current batch" shows
+
+Option 4c: only the `1-pending` CRs of the open batch (cards), grey sub-line saying how many are
+marked and waiting for order. Below the cards, in very small type, batch statistics: the number of
+CRs in development, finished, etc. (exact counts: see next answer).
+
+## Q6. The small stats under Current batch
+
+Four counters, in very small type: in development (`2-actives`), finished (`3-done` and merged),
+blocked, waiting for the user.
+
+## Defaults recorded without a question (said in the restatement)
+
+- No open batch: the lanes stay greyed as today ("no running batch").
+- The Batch view's paused banner shows only while the batch is paused; running or closed: none.
+- Every new string goes through the i18n keys in every language file; `DESIGN.md` is updated.
+- Overlap to name: `js/triage/columns.js`, `js/model/triage.js`, `js/i18n/*`, `DESIGN.md` with the
+  other web CRs (sidebar, to-close stamp, kanban PR panel, old-batches timeline, CR-634).

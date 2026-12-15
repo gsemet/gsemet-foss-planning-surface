@@ -15,11 +15,11 @@ This change audits every page of the web board at 375, 600, 760, 830, 900 and 11
 - **Documents.** `DESIGN.md` has a "Layout organisation" section and its passages naming 760, 900 or 1100px are updated; `--phone-max` (used by no sheet) is replaced by `--kpi-min`; `docs/web-board.md` describes the narrow window.
 - **Tests.** `test_board_layout_steps.py` reads the shipped sheets, scripts and `DESIGN.md` and checks the step widths and the menu threshold agree; two existing tests that pinned a changed width are updated.
 
-Before and after pictures are attached below.
+Before and after pictures (base `4933875`, head `368b450`) follow the description.
 
 ## Blast radius
 
-Grade: 2. The change touches the shared shell sheet and most page sheets, so any page could lay out differently. Rollback is a plain revert of the commits; no data, format or API is involved. A window of 1400px is meant to look as before.
+Grade: 2. The change touches the shared shell sheet and most page sheets, so any page could lay out differently. Rollback is a plain revert of the commits; no data, format or API is involved. A window of 1400px looks as before, but for a CR id that the board broke over two lines in Home's feed and Costs' tables and now keeps whole.
 
 ## Autonomous decisions
 
@@ -30,6 +30,7 @@ Grade: 2. The change touches the shared shell sheet and most page sheets, so any
 ## Known gaps
 
 - In French at 375px the language button's label is cut ("Françai"); the button still shows once and works.
+- The Dashboard's ranked table of a project with closed batches is not drawn by the demo, so its CR ids kept whole by a rule were checked on a made-up row only.
 - The menu does not move at 1000px in this change; that belongs to the sidebar change that follows.
 
 <details>
@@ -45,7 +46,7 @@ Grade: 2. The change touches the shared shell sheet and most page sheets, so any
 ## Human decisions
 
 - One change delivers the audit, the organisation and the fixes (2026-12-15).
-- Widths 375, 600, 760, 900 and 1100px.
+- Widths 375, 600, 760, 830, 900 and 1100px (the audit also measured 1000px, the menu threshold).
 - The menu threshold is set from the audit; the merge ask states it and shows a page just above and below.
 - The screenshot script keeps the audit widths and views as an option, its default run unchanged.
 
@@ -55,12 +56,12 @@ Users with a window between 761px and about 1100px see pages that fit instead of
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: none yet
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `368b450`: long gate scenario pass (Windows)
+- [x] Evidence: before at `4933875`, after at `368b450`
+- [x] Review: approved at `47e88bb`, committed as `368b450`
+- [x] Verified at `368b450`
+- [x] CI green at `368b450`
 
 </details>
 

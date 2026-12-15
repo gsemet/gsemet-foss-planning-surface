@@ -11,3 +11,6 @@ The user thought a copy of the planning folder on the other machine would be "a 
 
 ## Q4 Where does the remote Driver's `work/` folder live? (2026-12-15)
 On the other environment, local to the Driver (recommended option taken). Only what the commands carry (summary, PR link) reaches the board. The Driver's own workers (Verifier, Inspector) run there too. The Foreman does not read those files remotely.
+
+## Q5 `push` and `gate` of a remote Driver (2026-12-15)
+The user chose: allow them through the profile (not local runs on the other machine). Today a profile refuses both, because they must run where the worktree is. The spec must say how the command reaches the Driver's machine and keeps the rule that `push` is the one way to publish a branch, by the lease holder, and that no `cli.run` runs in a worktree that is not on the server. To be settled in the spec, with the user.

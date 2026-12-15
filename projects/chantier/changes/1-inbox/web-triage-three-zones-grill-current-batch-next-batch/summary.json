@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Web Triage: grill as a mark, current/next batch zones, paused banner",
+  "summary": "Grilled: grill is a coloured dot on cards, not a zone; right column = Current batch (1-pending only, with small stats) over Next batch (3-ready); drag only marks; Batch view banner when paused. Awaiting the user's go on the restatement.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "eced05fb1d3a000eaf1b34c87828fcdb5872f7fa1e777e1f599c61ab944d0b4e",
+    "intake/request.md": "be39914f60c54df2e329be2fd8f0f606bf3e92cefa86491074c205bb9258d985"
+  },
+  "summarized": "2026-12-15T21:32:53Z"
+}

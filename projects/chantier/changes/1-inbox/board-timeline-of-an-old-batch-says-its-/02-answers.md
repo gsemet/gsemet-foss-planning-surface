@@ -6,3 +6,6 @@ Answer: a compact version. For each CR, the record keeps its state periods (work
 
 ## Q2 Old closed batches (2026-12-15)
 Answer: draw what the record holds (one bar per CR for batch-30 to 35, the batch's opened/closed only before, nothing before batch-17) and show an explicit reason for what is missing. Never a blank view.
+
+## Q3 Catch-up of batches 17 to 35 (2026-12-15)
+Answer: no. Old batches show what their record holds; no rewrite of published records, no forge read.
