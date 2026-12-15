@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Timeline: the project's and the surface's slots over time",
+  "summary": "Specified, for batch-36. Boxes above the lead's line show the slots used over the batch's slots through time. The Surface line is ready but not drawn until a surface limit exists. Three questions are open for the Chief of Staff, the first on where the Surface line is built.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "e5d1438a155b3032545ad4a34a620486a2ede59a08f9a46a817c082acbde4707",
+    "02-answers.md": "8111186fe94c4b7842fcf98b791cc3450304b37178c46e29bb3dac68f36e7701",
+    "03-change-spec.md": "3ba43515f60b9534ed4f2f1e055e1c6f83728f611614368e1964ea89bfa5420f",
+    "intake/request.md": "977e19ba662df2dfc1fdc15fdfa028bc82698b823b92efd8d6c2b1027bfa418f"
+  },
+  "summarized": "2026-12-15T21:51:38Z"
+}

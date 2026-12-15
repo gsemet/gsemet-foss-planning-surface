@@ -7,3 +7,4 @@
 - Q5: zoom and compact mode are remembered per browser.
 - Destination: running batch (batch-36), factory mode, per the Chief of Staff.
 - Overlap to name: CR-634 (narrow-screen audit) touches `css/views/batch-prpanel.css`, `batch-views.css`; this CR touches `batch-prpanel.css`, `batch-prs.css`, `batch-prs.js`, `batch-kanban.js`, `ui/pan.js`; also other web Grillers' CRs (sidebar, Triage zones, timeline of old batches).
+Destination: running batch (batch-36)

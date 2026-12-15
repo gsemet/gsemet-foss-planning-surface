@@ -14,3 +14,6 @@ On the other environment, local to the Driver (recommended option taken). Only w
 
 ## Q5 `push` and `gate` of a remote Driver (2026-12-15)
 The user chose: allow them through the profile (not local runs on the other machine). Today a profile refuses both, because they must run where the worktree is. The spec must say how the command reaches the Driver's machine and keeps the rule that `push` is the one way to publish a branch, by the lease holder, and that no `cli.run` runs in a worktree that is not on the server. To be settled in the spec, with the user.
+
+## Q6 Cost of a remote Driver (2026-12-15)
+Count the environments too: `cost`, `close` and `status` read, read-only, the T3 Code store of each linked environment, so the batch's cost stays complete.

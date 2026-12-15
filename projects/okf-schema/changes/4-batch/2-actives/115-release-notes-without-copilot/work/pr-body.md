@@ -21,7 +21,7 @@ Releases no longer depend on Copilot. The release notes become a file written an
 
 ## Checklist
 
-- [ ] I have run `just preflight` and all checks pass <!-- pending: recorded at the shipped head -->
+- [x] I have run `just preflight` and all checks pass (at `4a2c616`)
 - [x] I have added tests that prove my fix is effective or my feature works (`tests/test_release_notes.py`)
 - [x] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
@@ -45,9 +45,9 @@ The runtime (`src/okf_schema/`), `docs/source/`, `skills/`, the scaffold data, `
 
 ## Test plan
 
-- [ ] New or changed tests (`tests/test_release_notes.py`)
-- [ ] Local gates: <!-- pending -->
-- [ ] Review: <!-- pending -->
+- [x] New or changed tests (`tests/test_release_notes.py`, 32 tests)
+- [x] Local gates at `4a2c616`: `just preflight` passes, with `release-notes: docs/releases-notes/2026-11-26-v0.19.0/release-notes.md ok` in its output
+- [x] Review: approved at `4a2c616` (carried from `5823bda`)
 - [ ] Verified: <!-- pending -->
 
 ## Related Issues

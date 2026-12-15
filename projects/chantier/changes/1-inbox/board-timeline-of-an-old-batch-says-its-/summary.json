@@ -1,13 +1,14 @@
 {
   "schema": 1,
   "title": "Board: closed batches keep and show their times",
-  "summary": "Closed record keeps compact per-CR times; Timeline, Gantt, time cards draw them; older batches show partial times with an explicit reason.",
+  "summary": "At close, the batch record keeps each CR's state periods, rounds and end. The Timeline, Gantt and time cards of a closed batch draw them almost as live; older batches show the times they have, with the reason for what is missing.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "02-answers.md": "5287bb3b6c60eed4d540175805cd478f151852b22d8c960304fade06739de284",
+    "03-change-spec.md": "4cca647b4dcece6b38c8203b9d6b8e57c00ddfb285c43b83eeb673fa8ac47b73",
     "intake/request.md": "21e4f03155b47d09957de48d835f85ae5809ba09abc54ab3745614cc19ec97af"
   },
-  "summarized": "2026-12-15T21:49:33Z"
+  "summarized": "2026-12-15T21:53:17Z"
 }

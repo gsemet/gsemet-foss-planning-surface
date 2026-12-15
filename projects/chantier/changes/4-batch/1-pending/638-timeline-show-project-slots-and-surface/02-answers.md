@@ -15,3 +15,8 @@ slots`). The spec-writer settles the rest and lists what it cannot.
 
 Destination: the running batch (batch-36), as the user asked. Grilled enough on the user's word,
 2026-12-15.
+
+Chief of Staff's decisions on the spec-writer's three questions (the user was not asked; low stakes, the writer's recommendation kept), 2026-12-15:
+- Q1: the Surface line is built and tested on prepared data in this CR; its real data comes with the surface-limit CR.
+- Q2: orange ("held back") is the surface-limit CR's flag; this CR draws what it is given.
+- Q3: `2/?` style figures are acceptable for batch-36's early stretch; later batches record their slots at opening.

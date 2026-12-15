@@ -17,3 +17,12 @@ Answer (2026-12-15): 3 minutes by default, set by a key in the surface's `chanti
 
 ## Q6. What happens to a running batch when the surface's limit is lowered below the workers running?
 Answer (2026-12-15): the running Drivers finish; nothing is stopped or interrupted. While the surface holds more workers than its limit, every `take` is refused with the reason, and the load falls at each hand-back. The UI says the surface is above its limit (for example "5 running, limit 3").
+
+## Q7. Where must a blockage be said in plain words?
+Answer (2026-12-15): the CLI first, as much as possible. The CLI gives the clear instructions: the reason a slot is not filled and what to do, in `status`, `next` and the refusal of `take`. The board shows those same words (one source), per project and per CR, rather than words of its own.
+
+## Q8. How does a waiting project learn that a surface slot freed?
+Answer (2026-12-15): by its watcher. When a surface slot frees, a journal line wakes the project entitled to it (the least served with a CR ready); the other projects are not woken for nothing.
+
+## Q9. Way out of a refusal for an urgent case
+Answer (2026-12-15): only raising the limit. No per-CR exception, no exempt kind: a release, a QA order and a fix all count. The refusal says: surface full (n/limit), wait for a hand-back, or the user raises the surface's limit.

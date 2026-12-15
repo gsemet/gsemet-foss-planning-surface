@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Verify once: no re-check after a clean rebase, one description check",
-  "summary": "From the batch-35 cost study: no inspector or verifier pass after a clean rebase, the PR description checked once before merge, repeat passes judge the interdiff, verifiers run no CI check. Agreed 2026-12-13, not grilled.",
+  "summary": "Verify once: no inspector/verifier after a move whose range-diff is empty; PR description checked once before ready-to-merge, no drifting figures; repeat passes judge the delta; verifier card and CLI guard against re-running CI checks and reopening images.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "d904cc93b00b3f1f9bf96ee70f9f806422838fdd6ed636bcd8b158b636b90372",
-    "02-answers.md": "befae6119f8c6e0ab0de483a6be4b4a2ff58206eb48a8f4345626d345e435700",
+    "02-answers.md": "b897ad687dab521f365e649b068f306ab7fd612172ea3c40d37e87b3fcc8fd06",
     "intake/request.md": "d48ce6411da1bf4301b3a6e6077434f8a5608228e25edb1819388695977fee06"
   },
-  "summarized": "2026-12-15T21:29:34Z"
+  "summarized": "2026-12-15T21:52:55Z"
 }
