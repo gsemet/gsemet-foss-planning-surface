@@ -53,3 +53,11 @@ Grilled with the user in French, 2026-12-15. Answers recorded in English.
   column takes the screen's width and the row snaps to it, the next columns beside it.
 - The page follows the narrow-screen rules of CR-634 (merged in batch-36): no sideways scroll of the
   page itself, only of the row.
+
+## Q8. Order and hiding
+
+- No reorder and no hide: a fixed order, the surface's project order (the project picker's), the
+  batches of one project (if a project ever runs two) in the batch number's order.
+- To add later only if the use asks for it.
+
+Destination: running batch batch-36.
