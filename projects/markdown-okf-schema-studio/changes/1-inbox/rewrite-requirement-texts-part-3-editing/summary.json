@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Rewrite requirement texts, part 3: editing, review",
+  "summary": "Rewrite the editing and review requirements to the new guidelines (form only, splits, markers kept). Grill in progress: size cut in two CRs (editing, then review) decided; spec relayed, to re-judge.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "4605411b402ca2fdef6815c7ca5ed4320183d6ad2a35ad4ee189027838069726",
+    "intake/request.md": "8cc31dfbc1e05bde967c9bc2ff11091c96aef2302516c125f967c4c010e2452f"
+  },
+  "summarized": "2026-12-15T21:11:28Z"
+}

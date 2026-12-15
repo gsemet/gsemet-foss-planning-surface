@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Requirements: pure GFM scope, 13 scopes, one wording",
+  "summary": "Renumber and split the requirements into 13 product-area scopes, gfm pure, guidelines and wording check. Grilled; owner re-approved the 16 approved StRS for this CR and the rewrite CR (Q24). Specification written and critiqued; ready for the destination.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "97752dc7e1deaf46de8111245ca146bbd3c135ce7e41cdd70b5556cf62cf0e24",
+    "02-answers.md": "38367968d73f5de763d4f03d05abfa7fab9f0baf7d94a1f448b7541122cd3756",
+    "intake/request.md": "07d0e120a51ed6003949f469fce898a167012a3fe6bde67e6c8851124c9e01aa"
+  },
+  "summarized": "2026-12-15T21:10:32Z"
+}

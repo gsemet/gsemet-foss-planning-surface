@@ -1,12 +1,14 @@
 {
   "schema": 1,
-  "title": "Release notes without Copilot in publish.yml",
-  "summary": "Not grilled: the publication workflow needs Copilot credit for its notes; the user has none left, so each release ends red until a manual dispatch.",
+  "title": "Release from reviewed notes in the version PR, without Copilot",
+  "summary": "Release notes are a file reviewed in the version PR and repeated in its description. Preflight and CI fail without it; after the merge, tag, PyPI and GitHub release run automatically. Copilot generation, its manual workflow and its secret are removed.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "02-answers.md": "cdcf35a78e84e7a207dcfd4e5b7b136b3f289fab42f389c0e43d93dab35fbb5c",
+    "03-change-spec.md": "19363a7f46ccdb5204384e6ff95eaab2398e50dae0d54d08be295870abfe122e",
     "intake/request.md": "8e694bad79d05a6133ba91e2023ae1af14681db566d76d6dada7674307a2d121"
   },
-  "summarized": "2026-11-26T06:35:57Z"
+  "summarized": "2026-12-15T21:10:52Z"
 }
