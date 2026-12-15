@@ -1,0 +1,7474 @@
+{
+ "pc/en/*/dashboard&dt=spending": {
+  "links": [
+   {
+    "cls": "",
+    "text": "CR-33",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-31",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-32",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-34",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-33",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-33",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-31",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-31",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-32",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-32",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-34",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-34",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "pc/en/shop-api/dashboard&dt=spending": {
+  "links": [],
+  "numbers": [],
+  "visited": 0
+ },
+ "pc/en/mobile-app/dashboard&dt=spending": {
+  "links": [
+   {
+    "cls": "",
+    "text": "CR-33",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-31",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-32",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-34",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-33",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-33",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-31",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-31",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-32",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-32",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-34",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-34",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "pc/en/shop-api/history": {
+  "links": [
+   {
+    "cls": "",
+    "text": "#16",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#15",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#14",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#12",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#12",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": false,
+    "ctx": "#16",
+    "where": "A."
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-143",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": false,
+    "ctx": "#15",
+    "where": "A."
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-142",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": false,
+    "ctx": "#14",
+    "where": "A."
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-141",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": false,
+    "ctx": "#12",
+    "where": "A."
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-141",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": false,
+    "ctx": "#12",
+    "where": "A."
+   }
+  ],
+  "visited": 0
+ },
+ "pc/en/*/history": {
+  "links": [
+   {
+    "cls": "",
+    "text": "#16",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#15",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#14",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#12",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#12",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": false,
+    "ctx": "#16",
+    "where": "A."
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-143",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": false,
+    "ctx": "#15",
+    "where": "A."
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-142",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": false,
+    "ctx": "#14",
+    "where": "A."
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-141",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": false,
+    "ctx": "#12",
+    "where": "A."
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-141",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": false,
+    "ctx": "#12",
+    "where": "A."
+   }
+  ],
+  "visited": 0
+ },
+ "pc/en/shop-api/help": {
+  "links": [],
+  "numbers": [],
+  "visited": 0
+ },
+ "pc/en/shop-api/home": {
+  "links": [
+   {
+    "cls": "x",
+    "text": "PR in draftCR-142The cart keep",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "PR in draftCR-143Product searc",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "workingCR-144Payment webhooks ",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "PR in draftCR-149Fix: stock go",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-142",
+    "where": "B."
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": false,
+    "ctx": "#14",
+    "where": "SPAN.r"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-143",
+    "where": "B."
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": false,
+    "ctx": "#15",
+    "where": "SPAN.r"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144",
+    "where": "B."
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": false,
+    "ctx": "#16",
+    "where": "SPAN.r"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-149",
+    "where": "B."
+   },
+   {
+    "num": "#17",
+    "lines": 1,
+    "own": false,
+    "ctx": "#17",
+    "where": "SPAN.r"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": true,
+    "ctx": "#16",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": true,
+    "ctx": "#15",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": true,
+    "ctx": "#14",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-140",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-140",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-139",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-139",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-138",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-138",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "pc/en/*/home": {
+  "links": [
+   {
+    "cls": "x",
+    "text": "workingSCR-142The cart keeps i",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "workingSCR-143Product search r",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "workingSCR-144Payment webhooks",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "workingSCR-149Fix: stock goes ",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": true,
+    "ctx": "#14",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": true,
+    "ctx": "#15",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": true,
+    "ctx": "#16",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#17",
+    "lines": 1,
+    "own": true,
+    "ctx": "#17",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "pc/en/shop-api/inbox": {
+  "links": [
+   {
+    "cls": "btn small",
+    "text": "Open",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-145 \u00b7 The checkou",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144 \u00b7 Payment web",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-146 \u00b7 Move the pa",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": true,
+    "ctx": "#16",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": true,
+    "ctx": "#15",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": true,
+    "ctx": "#14",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": true,
+    "ctx": "#12",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-148",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-147",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "pc/en/*/inbox": {
+  "links": [
+   {
+    "cls": "btn small",
+    "text": "Open",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-145 \u00b7 The checkou",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144 \u00b7 Payment web",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-146 \u00b7 Move the pa",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": true,
+    "ctx": "#16",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": true,
+    "ctx": "#15",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": true,
+    "ctx": "#14",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": true,
+    "ctx": "#12",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-148",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-147",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "pc/en/mobile-app/costs": {
+  "links": [],
+  "numbers": [
+   {
+    "num": "CR-33",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-33",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-34",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-34",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-33",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-33",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-34",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-34",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-34",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-34",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-33",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-33",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-32",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-32",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-31",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-31",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "pc/en/shop-api/costs": {
+  "links": [],
+  "numbers": [
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-147",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-148",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-147",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-148",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-140",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-140",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-139",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-139",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-138",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-138",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "pc/en/shop-api/prs": {
+  "links": [],
+  "numbers": [],
+  "visited": 0
+ },
+ "pc/en/*/prs": {
+  "links": [],
+  "numbers": [],
+  "visited": 0
+ },
+ "pc/en/shop-api/batch": {
+  "links": [
+   {
+    "cls": "card card-clamp card-draft prc",
+    "text": "2-actives#17CR-149fixFix: stoc",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "card card-clamp card-draft prc",
+    "text": "2-actives#16CR-1443Payment web",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "card card-clamp card-draft prc",
+    "text": "2-actives#15CR-1432Product sea",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "card card-clamp card-draft prc",
+    "text": "2-actives#14CR-1421The cart ke",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-147",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-148",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-142",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-143",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-145",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-146",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-149",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-141",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#17",
+    "lines": 1,
+    "own": false,
+    "ctx": "#17",
+    "where": "B.num"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-149",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": false,
+    "ctx": "#16",
+    "where": "B.num"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": false,
+    "ctx": "#15",
+    "where": "B.num"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-143",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": false,
+    "ctx": "#14",
+    "where": "B.num"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-142",
+    "where": "SPAN.tag cr"
+   }
+  ],
+  "visited": 0
+ },
+ "pc/en/shop-api/triage": {
+  "links": [],
+  "numbers": [
+   {
+    "num": "#58",
+    "lines": 1,
+    "own": false,
+    "ctx": "#58",
+    "where": "SPAN.tag badge origin"
+   },
+   {
+    "num": "#61",
+    "lines": 1,
+    "own": false,
+    "ctx": "#61",
+    "where": "SPAN.tag badge origin"
+   },
+   {
+    "num": "#44",
+    "lines": 1,
+    "own": false,
+    "ctx": "#44",
+    "where": "SPAN.tag badge origin"
+   },
+   {
+    "num": "#33",
+    "lines": 1,
+    "own": false,
+    "ctx": "#33",
+    "where": "SPAN.tag badge origin"
+   },
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-147",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-148",
+    "where": "SPAN.tag cr"
+   }
+  ],
+  "visited": 0
+ },
+ "pc/fr/*/dashboard&dt=spending": {
+  "links": [
+   {
+    "cls": "",
+    "text": "CR-33",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-31",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-32",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-34",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-33",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-33",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-31",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-31",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-32",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-32",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-34",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-34",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "pc/fr/shop-api/dashboard&dt=spending": {
+  "links": [],
+  "numbers": [],
+  "visited": 0
+ },
+ "pc/fr/mobile-app/dashboard&dt=spending": {
+  "links": [
+   {
+    "cls": "",
+    "text": "CR-33",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-31",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-32",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-34",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-33",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-33",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-31",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-31",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-32",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-32",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-34",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-34",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "pc/fr/shop-api/history": {
+  "links": [
+   {
+    "cls": "",
+    "text": "#16",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#15",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#14",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#12",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#12",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": false,
+    "ctx": "#16",
+    "where": "A."
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-143",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": false,
+    "ctx": "#15",
+    "where": "A."
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-142",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": false,
+    "ctx": "#14",
+    "where": "A."
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-141",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": false,
+    "ctx": "#12",
+    "where": "A."
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-141",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": false,
+    "ctx": "#12",
+    "where": "A."
+   }
+  ],
+  "visited": 0
+ },
+ "pc/fr/*/history": {
+  "links": [
+   {
+    "cls": "",
+    "text": "#16",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#15",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#14",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#12",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#12",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": false,
+    "ctx": "#16",
+    "where": "A."
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-143",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": false,
+    "ctx": "#15",
+    "where": "A."
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-142",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": false,
+    "ctx": "#14",
+    "where": "A."
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-141",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": false,
+    "ctx": "#12",
+    "where": "A."
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-141",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": false,
+    "ctx": "#12",
+    "where": "A."
+   }
+  ],
+  "visited": 0
+ },
+ "pc/fr/shop-api/help": {
+  "links": [],
+  "numbers": [],
+  "visited": 0
+ },
+ "pc/fr/shop-api/home": {
+  "links": [
+   {
+    "cls": "x",
+    "text": "PR en draftCR-142The cart keep",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "PR en draftCR-143Product searc",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "en coursCR-144Payment webhooks",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "PR en draftCR-149Fix: stock go",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-142",
+    "where": "B."
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": false,
+    "ctx": "#14",
+    "where": "SPAN.r"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-143",
+    "where": "B."
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": false,
+    "ctx": "#15",
+    "where": "SPAN.r"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144",
+    "where": "B."
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": false,
+    "ctx": "#16",
+    "where": "SPAN.r"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-149",
+    "where": "B."
+   },
+   {
+    "num": "#17",
+    "lines": 1,
+    "own": false,
+    "ctx": "#17",
+    "where": "SPAN.r"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": true,
+    "ctx": "#16",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": true,
+    "ctx": "#15",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": true,
+    "ctx": "#14",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-140",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-140",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-139",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-139",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-138",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-138",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "pc/fr/*/home": {
+  "links": [
+   {
+    "cls": "x",
+    "text": "en coursSCR-142The cart keeps ",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "en coursSCR-143Product search ",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "en coursSCR-144Payment webhook",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "en coursSCR-149Fix: stock goes",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": true,
+    "ctx": "#14",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": true,
+    "ctx": "#15",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": true,
+    "ctx": "#16",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#17",
+    "lines": 1,
+    "own": true,
+    "ctx": "#17",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "pc/fr/shop-api/inbox": {
+  "links": [
+   {
+    "cls": "btn small",
+    "text": "Ouvrir",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-145 \u00b7 The checkou",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144 \u00b7 Payment web",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-146 \u00b7 Move the pa",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": true,
+    "ctx": "#16",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": true,
+    "ctx": "#15",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": true,
+    "ctx": "#14",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": true,
+    "ctx": "#12",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-148",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-147",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "pc/fr/*/inbox": {
+  "links": [
+   {
+    "cls": "btn small",
+    "text": "Ouvrir",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-145 \u00b7 The checkou",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144 \u00b7 Payment web",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-146 \u00b7 Move the pa",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": true,
+    "ctx": "#16",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": true,
+    "ctx": "#15",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": true,
+    "ctx": "#14",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": true,
+    "ctx": "#12",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-148",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-147",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "pc/fr/mobile-app/costs": {
+  "links": [],
+  "numbers": [
+   {
+    "num": "CR-33",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-33",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-34",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-34",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-33",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-33",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-34",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-34",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-34",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-34",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-33",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-33",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-32",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-32",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-31",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-31",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "pc/fr/shop-api/costs": {
+  "links": [],
+  "numbers": [
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-147",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-148",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-147",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-148",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-140",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-140",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-139",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-139",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-138",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-138",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "pc/fr/shop-api/prs": {
+  "links": [],
+  "numbers": [],
+  "visited": 0
+ },
+ "pc/fr/*/prs": {
+  "links": [],
+  "numbers": [],
+  "visited": 0
+ },
+ "pc/fr/shop-api/batch": {
+  "links": [
+   {
+    "cls": "card card-clamp card-draft prc",
+    "text": "2-actives#17CR-149fixFix: stoc",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "card card-clamp card-draft prc",
+    "text": "2-actives#16CR-1443Payment web",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "card card-clamp card-draft prc",
+    "text": "2-actives#15CR-1432Product sea",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "card card-clamp card-draft prc",
+    "text": "2-actives#14CR-1421The cart ke",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-147",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-148",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-142",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-143",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-145",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-146",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-149",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-141",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#17",
+    "lines": 1,
+    "own": false,
+    "ctx": "#17",
+    "where": "B.num"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-149",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": false,
+    "ctx": "#16",
+    "where": "B.num"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": false,
+    "ctx": "#15",
+    "where": "B.num"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-143",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": false,
+    "ctx": "#14",
+    "where": "B.num"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-142",
+    "where": "SPAN.tag cr"
+   }
+  ],
+  "visited": 0
+ },
+ "pc/fr/shop-api/triage": {
+  "links": [],
+  "numbers": [
+   {
+    "num": "#58",
+    "lines": 1,
+    "own": false,
+    "ctx": "#58",
+    "where": "SPAN.tag badge origin"
+   },
+   {
+    "num": "#61",
+    "lines": 1,
+    "own": false,
+    "ctx": "#61",
+    "where": "SPAN.tag badge origin"
+   },
+   {
+    "num": "#44",
+    "lines": 1,
+    "own": false,
+    "ctx": "#44",
+    "where": "SPAN.tag badge origin"
+   },
+   {
+    "num": "#33",
+    "lines": 1,
+    "own": false,
+    "ctx": "#33",
+    "where": "SPAN.tag badge origin"
+   },
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-147",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-148",
+    "where": "SPAN.tag cr"
+   }
+  ],
+  "visited": 0
+ },
+ "phone/en/*/dashboard&dt=spending": {
+  "links": [
+   {
+    "cls": "",
+    "text": "CR-33",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-31",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-32",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-34",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-33",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-33",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-31",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-31",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-32",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-32",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-34",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-34",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "phone/en/shop-api/dashboard&dt=spending": {
+  "links": [],
+  "numbers": [],
+  "visited": 0
+ },
+ "phone/en/mobile-app/dashboard&dt=spending": {
+  "links": [
+   {
+    "cls": "",
+    "text": "CR-33",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-31",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-32",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-34",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-33",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-33",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-31",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-31",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-32",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-32",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-34",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-34",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "phone/en/shop-api/history": {
+  "links": [
+   {
+    "cls": "",
+    "text": "#16",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#15",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#14",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#12",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#12",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": false,
+    "ctx": "#16",
+    "where": "A."
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-143",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": false,
+    "ctx": "#15",
+    "where": "A."
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-142",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": false,
+    "ctx": "#14",
+    "where": "A."
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-141",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": false,
+    "ctx": "#12",
+    "where": "A."
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-141",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": false,
+    "ctx": "#12",
+    "where": "A."
+   }
+  ],
+  "visited": 0
+ },
+ "phone/en/*/history": {
+  "links": [
+   {
+    "cls": "",
+    "text": "#16",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#15",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#14",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#12",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#12",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": false,
+    "ctx": "#16",
+    "where": "A."
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-143",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": false,
+    "ctx": "#15",
+    "where": "A."
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-142",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": false,
+    "ctx": "#14",
+    "where": "A."
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-141",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": false,
+    "ctx": "#12",
+    "where": "A."
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-141",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": false,
+    "ctx": "#12",
+    "where": "A."
+   }
+  ],
+  "visited": 0
+ },
+ "phone/en/shop-api/help": {
+  "links": [],
+  "numbers": [],
+  "visited": 0
+ },
+ "phone/en/shop-api/home": {
+  "links": [
+   {
+    "cls": "x",
+    "text": "PR in draftCR-142The cart keep",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "PR in draftCR-143Product searc",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "workingCR-144Payment webhooks ",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "PR in draftCR-149Fix: stock go",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-142",
+    "where": "B."
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": false,
+    "ctx": "#14",
+    "where": "SPAN.r"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-143",
+    "where": "B."
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": false,
+    "ctx": "#15",
+    "where": "SPAN.r"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144",
+    "where": "B."
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": false,
+    "ctx": "#16",
+    "where": "SPAN.r"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-149",
+    "where": "B."
+   },
+   {
+    "num": "#17",
+    "lines": 1,
+    "own": false,
+    "ctx": "#17",
+    "where": "SPAN.r"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": true,
+    "ctx": "#16",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": true,
+    "ctx": "#15",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": true,
+    "ctx": "#14",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-140",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-140",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-139",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-139",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-138",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-138",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "phone/en/*/home": {
+  "links": [
+   {
+    "cls": "x",
+    "text": "workingSCR-142The cart keeps i",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "workingSCR-143Product search r",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "workingSCR-144Payment webhooks",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "workingSCR-149Fix: stock goes ",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": true,
+    "ctx": "#14",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": true,
+    "ctx": "#15",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": true,
+    "ctx": "#16",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#17",
+    "lines": 1,
+    "own": true,
+    "ctx": "#17",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "phone/en/shop-api/inbox": {
+  "links": [
+   {
+    "cls": "btn small",
+    "text": "Open",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-145 \u00b7 The checkou",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144 \u00b7 Payment web",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-146 \u00b7 Move the pa",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": true,
+    "ctx": "#16",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": true,
+    "ctx": "#15",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": true,
+    "ctx": "#14",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": true,
+    "ctx": "#12",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-148",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-147",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "phone/en/*/inbox": {
+  "links": [
+   {
+    "cls": "btn small",
+    "text": "Open",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-145 \u00b7 The checkou",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144 \u00b7 Payment web",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-146 \u00b7 Move the pa",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": true,
+    "ctx": "#16",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": true,
+    "ctx": "#15",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": true,
+    "ctx": "#14",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": true,
+    "ctx": "#12",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-148",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-147",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "phone/en/mobile-app/costs": {
+  "links": [],
+  "numbers": [
+   {
+    "num": "CR-33",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-33",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-34",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-34",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-33",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-33",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-34",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-34",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-34",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-34",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-33",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-33",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-32",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-32",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-31",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-31",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "phone/en/shop-api/costs": {
+  "links": [],
+  "numbers": [
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-147",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-148",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-147",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-148",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-140",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-140",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-139",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-139",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-138",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-138",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "phone/en/shop-api/prs": {
+  "links": [],
+  "numbers": [],
+  "visited": 0
+ },
+ "phone/en/*/prs": {
+  "links": [],
+  "numbers": [],
+  "visited": 0
+ },
+ "phone/en/shop-api/batch": {
+  "links": [
+   {
+    "cls": "card card-clamp card-draft prc",
+    "text": "2-actives#17CR-149fixFix: stoc",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "card card-clamp card-draft prc",
+    "text": "2-actives#16CR-1443Payment web",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "card card-clamp card-draft prc",
+    "text": "2-actives#15CR-1432Product sea",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "card card-clamp card-draft prc",
+    "text": "2-actives#14CR-1421The cart ke",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-141",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-142",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-146",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-149",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-143",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-145",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-147",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-148",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#17",
+    "lines": 1,
+    "own": false,
+    "ctx": "#17",
+    "where": "B.num"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-149",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": false,
+    "ctx": "#16",
+    "where": "B.num"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": false,
+    "ctx": "#15",
+    "where": "B.num"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-143",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": false,
+    "ctx": "#14",
+    "where": "B.num"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-142",
+    "where": "SPAN.tag cr"
+   }
+  ],
+  "visited": 0
+ },
+ "phone/en/shop-api/triage": {
+  "links": [],
+  "numbers": [
+   {
+    "num": "#58",
+    "lines": 1,
+    "own": false,
+    "ctx": "#58",
+    "where": "SPAN.tag badge origin"
+   },
+   {
+    "num": "#61",
+    "lines": 1,
+    "own": false,
+    "ctx": "#61",
+    "where": "SPAN.tag badge origin"
+   },
+   {
+    "num": "#44",
+    "lines": 1,
+    "own": false,
+    "ctx": "#44",
+    "where": "SPAN.tag badge origin"
+   },
+   {
+    "num": "#33",
+    "lines": 1,
+    "own": false,
+    "ctx": "#33",
+    "where": "SPAN.tag badge origin"
+   },
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-147",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-148",
+    "where": "SPAN.tag cr"
+   }
+  ],
+  "visited": 0
+ },
+ "phone/fr/*/dashboard&dt=spending": {
+  "links": [
+   {
+    "cls": "",
+    "text": "CR-33",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-31",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-32",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-34",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-33",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-33",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-31",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-31",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-32",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-32",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-34",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-34",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "phone/fr/shop-api/dashboard&dt=spending": {
+  "links": [],
+  "numbers": [],
+  "visited": 0
+ },
+ "phone/fr/mobile-app/dashboard&dt=spending": {
+  "links": [
+   {
+    "cls": "",
+    "text": "CR-33",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-31",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-32",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "CR-34",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-33",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-33",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-31",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-31",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-32",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-32",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-34",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-34",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "phone/fr/shop-api/history": {
+  "links": [
+   {
+    "cls": "",
+    "text": "#16",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#15",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#14",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#12",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#12",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": false,
+    "ctx": "#16",
+    "where": "A."
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-143",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": false,
+    "ctx": "#15",
+    "where": "A."
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-142",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": false,
+    "ctx": "#14",
+    "where": "A."
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-141",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": false,
+    "ctx": "#12",
+    "where": "A."
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-141",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": false,
+    "ctx": "#12",
+    "where": "A."
+   }
+  ],
+  "visited": 0
+ },
+ "phone/fr/*/history": {
+  "links": [
+   {
+    "cls": "",
+    "text": "#16",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#15",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#14",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#12",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   },
+   {
+    "cls": "",
+    "text": "#12",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": false,
+    "ctx": "#16",
+    "where": "A."
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-143",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": false,
+    "ctx": "#15",
+    "where": "A."
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-142",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": false,
+    "ctx": "#14",
+    "where": "A."
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-141",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": false,
+    "ctx": "#12",
+    "where": "A."
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-141",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": false,
+    "ctx": "#12",
+    "where": "A."
+   }
+  ],
+  "visited": 0
+ },
+ "phone/fr/shop-api/help": {
+  "links": [],
+  "numbers": [],
+  "visited": 0
+ },
+ "phone/fr/shop-api/home": {
+  "links": [
+   {
+    "cls": "x",
+    "text": "PR en draftCR-142The cart keep",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "PR en draftCR-143Product searc",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "en coursCR-144Payment webhooks",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "PR en draftCR-149Fix: stock go",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-142",
+    "where": "B."
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": false,
+    "ctx": "#14",
+    "where": "SPAN.r"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-143",
+    "where": "B."
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": false,
+    "ctx": "#15",
+    "where": "SPAN.r"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144",
+    "where": "B."
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": false,
+    "ctx": "#16",
+    "where": "SPAN.r"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-149",
+    "where": "B."
+   },
+   {
+    "num": "#17",
+    "lines": 1,
+    "own": false,
+    "ctx": "#17",
+    "where": "SPAN.r"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": true,
+    "ctx": "#16",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": true,
+    "ctx": "#15",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": true,
+    "ctx": "#14",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-140",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-140",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-139",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-139",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-138",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-138",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "phone/fr/*/home": {
+  "links": [
+   {
+    "cls": "x",
+    "text": "en coursSCR-142The cart keeps ",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "en coursSCR-143Product search ",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "en coursSCR-144Payment webhook",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "x",
+    "text": "en coursSCR-149Fix: stock goes",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": true,
+    "ctx": "#14",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": true,
+    "ctx": "#15",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": true,
+    "ctx": "#16",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#17",
+    "lines": 1,
+    "own": true,
+    "ctx": "#17",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "phone/fr/shop-api/inbox": {
+  "links": [
+   {
+    "cls": "btn small",
+    "text": "Ouvrir",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-145 \u00b7 The checkou",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144 \u00b7 Payment web",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-146 \u00b7 Move the pa",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": true,
+    "ctx": "#16",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": true,
+    "ctx": "#15",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": true,
+    "ctx": "#14",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": true,
+    "ctx": "#12",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-148",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-147",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "phone/fr/*/inbox": {
+  "links": [
+   {
+    "cls": "btn small",
+    "text": "Ouvrir",
+    "color": "rgb(29, 92, 99)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-145 \u00b7 The checkou",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144 \u00b7 Payment web",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-146 \u00b7 Move the pa",
+    "where": "DIV.card-title"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": true,
+    "ctx": "#16",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": true,
+    "ctx": "#15",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": true,
+    "ctx": "#14",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#12",
+    "lines": 1,
+    "own": true,
+    "ctx": "#12",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-148",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-147",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "phone/fr/mobile-app/costs": {
+  "links": [],
+  "numbers": [
+   {
+    "num": "CR-33",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-33",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-34",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-34",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-33",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-33",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-34",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-34",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-34",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-34",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-33",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-33",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-32",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-32",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-31",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-31",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "phone/fr/shop-api/costs": {
+  "links": [],
+  "numbers": [
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-147",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-148",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-145",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-144",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-143",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-146",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-149",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-147",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-148",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-141",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-140",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-140",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-139",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-139",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "CR-138",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-138",
+    "where": "SPAN.nw"
+   }
+  ],
+  "visited": 0
+ },
+ "phone/fr/shop-api/prs": {
+  "links": [],
+  "numbers": [],
+  "visited": 0
+ },
+ "phone/fr/*/prs": {
+  "links": [],
+  "numbers": [],
+  "visited": 0
+ },
+ "phone/fr/shop-api/batch": {
+  "links": [
+   {
+    "cls": "card card-clamp card-draft prc",
+    "text": "2-actives#17CR-149fixFix: stoc",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "card card-clamp card-draft prc",
+    "text": "2-actives#16CR-1443Payment web",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "card card-clamp card-draft prc",
+    "text": "2-actives#15CR-1432Product sea",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   },
+   {
+    "cls": "card card-clamp card-draft prc",
+    "text": "2-actives#14CR-1421The cart ke",
+    "color": "rgb(26, 28, 33)",
+    "shown": true
+   }
+  ],
+  "numbers": [
+   {
+    "num": "CR-141",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-141",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-142",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-146",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-146",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-149",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-143",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-145",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-145",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-147",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-148",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#17",
+    "lines": 1,
+    "own": false,
+    "ctx": "#17",
+    "where": "B.num"
+   },
+   {
+    "num": "CR-149",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-149",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#16",
+    "lines": 1,
+    "own": false,
+    "ctx": "#16",
+    "where": "B.num"
+   },
+   {
+    "num": "CR-144",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-144",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "#15",
+    "lines": 1,
+    "own": false,
+    "ctx": "#15",
+    "where": "B.num"
+   },
+   {
+    "num": "CR-143",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-143",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": true,
+    "ctx": "CR-142",
+    "where": "SPAN.nw"
+   },
+   {
+    "num": "#14",
+    "lines": 1,
+    "own": false,
+    "ctx": "#14",
+    "where": "B.num"
+   },
+   {
+    "num": "CR-142",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-142",
+    "where": "SPAN.tag cr"
+   }
+  ],
+  "visited": 0
+ },
+ "phone/fr/shop-api/triage": {
+  "links": [],
+  "numbers": [
+   {
+    "num": "#58",
+    "lines": 1,
+    "own": false,
+    "ctx": "#58",
+    "where": "SPAN.tag badge origin"
+   },
+   {
+    "num": "#61",
+    "lines": 1,
+    "own": false,
+    "ctx": "#61",
+    "where": "SPAN.tag badge origin"
+   },
+   {
+    "num": "#44",
+    "lines": 1,
+    "own": false,
+    "ctx": "#44",
+    "where": "SPAN.tag badge origin"
+   },
+   {
+    "num": "#33",
+    "lines": 1,
+    "own": false,
+    "ctx": "#33",
+    "where": "SPAN.tag badge origin"
+   },
+   {
+    "num": "CR-147",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-147",
+    "where": "SPAN.tag cr"
+   },
+   {
+    "num": "CR-148",
+    "lines": 1,
+    "own": false,
+    "ctx": "CR-148",
+    "where": "SPAN.tag cr"
+   }
+  ],
+  "visited": 0
+ }
+}
