@@ -17,3 +17,6 @@ The user chose: allow them through the profile (not local runs on the other mach
 
 ## Q6 Cost of a remote Driver (2026-12-15)
 Count the environments too: `cost`, `close` and `status` read, read-only, the T3 Code store of each linked environment, so the batch's cost stays complete.
+
+## Q7 How the Foreman chooses an environment, and priority (2026-12-15)
+Not answered: the user asked to put the CR in P2 for now and leave it open (not grilled enough). Candidate criteria offered and not chosen: the load read from each environment, a per-environment cap of Drivers, a CR's needs (system, tools), an allow-list of environments in `chantier.yaml`. Also open: the effect of an environment going offline, the link to the per-surface cap CR (P1), and the models, logins and tools each environment needs.

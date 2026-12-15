@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Run Drivers on other T3 Code environments (Foreman allocates)",
+  "summary": "P2, grill open: whole Driver on a linked environment, Foreman allocates; state via board, work/ local, push/gate via profile, cost counts all environments. Open: allocation rule, offline case, per-env tools.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "d889e57a1480d2a8cc52b2e90c50a9ab3fc20971a85b01a727379f738cf233ef",
+    "02-answers.md": "c6c16b7177d64cc35d558976960aa5227605e6e1273130063c580b4128ad7b51",
+    "intake/request.md": "f5b2770fc937b9a1c411c0ea92763cdcaef1eec7c78072baf5e292b6d825f8a8"
+  },
+  "summarized": "2026-12-15T22:23:02Z"
+}

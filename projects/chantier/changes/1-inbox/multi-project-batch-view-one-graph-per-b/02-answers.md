@@ -38,3 +38,18 @@ Grilled with the user in French, 2026-12-15. Answers recorded in English.
   queued one (the "next") begins.
 - With no queued CR: the bottom of the last finished CR. With no finished CR: the top of the first
   queued CR.
+
+## Q6. Moving around
+
+- Each column scrolls vertically on its own (its own scroll box), so each is centred on its own
+  tasks in progress; the columns' row scrolls horizontally as a whole.
+- A mouse (or pen) drag on a column's background moves that column vertically and scrolls the row
+  horizontally, like the other graph and board views (`ui/pan-drag.js`: not on a card, link or
+  button; a drag that moved opens nothing; a finger scrolls natively).
+
+## Q7. Many columns, narrow screen
+
+- Each column has a fixed reading width; the row overflows and scrolls horizontally. On a phone a
+  column takes the screen's width and the row snaps to it, the next columns beside it.
+- The page follows the narrow-screen rules of CR-634 (merged in batch-36): no sideways scroll of the
+  page itself, only of the row.
