@@ -12,3 +12,6 @@ Destination: running batch batch-02.
 7. public-specs-Q7: **Accepting test points to a test.** A: both tests meet on the same requirement path; no new marker.
 8. public-specs-Q8: **Names.** A: `docs/spec/okf-schema.md`, `okf-kb.md`, `okf-rec.md`; "Specifications" section in `docs/source/specifications/`; OKF-REC is the public name beside `okfreq`.
 Defaults, no question: no version number per specification yet (each names the okf-schema version it describes); no 01-intent.md, the request and these answers are the source.
+9. public-specs-Q9: **Nested lists (E5).** B: a known gap that the code must close (OKF 0.3 says unknown keys must not be rejected); not a deliberate restriction of the target.
+10. public-specs-Q10: **superseded_by in OKF-REC.** A: as OKF-KB: one path, plus `replaced_by` for the list (okfreq requirements follow the same rule; see okf-03).
+11. public-specs-Q11: **Link to OKF 0.3.** A: pinned to an exact upstream commit.
