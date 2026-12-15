@@ -6,3 +6,8 @@ Short name: `okf-03`
 2. okf-03-Q2: **Version policy.** A: target OKF 0.3, still read 0.2 bundles without a blocking error.
 3. okf-03-Q3: **Scope.** The user asked "why not okfreq too?": OKF-schema, OKF-KB and okfreq (requirements) are all in scope, one CR.
 Destination: running batch batch-02.
+4. okf-03-Q4 (spec's Q1): **Stricter errors.** A: soften. E1 (no frontmatter) and E2 (no `type`): warnings only; a `.md` may live in the bundle without being part of its OKF relations (annex and the like). E6 (nested log.md): the error goes. E8 and E9 (missing `resource`, `by`, `at`): warnings. An unparseable frontmatter and a duplicate source id stay errors.
+5. okf-03-Q5 (spec's Q2): **Supersession.** `superseded_by` stays the OKF 0.3 form: ONE path, with `status: deprecated`. For OKF-KB, which replaces a piece of knowledge by several, a separate field `replaced_by` (a list of identifiers or paths) is added beside it, so that agents use it naturally when they migrate.
+6. okf-03-Q6 (spec's Q3): **Unparseable stale_after.** A: `stale: malformed` in `trust`, `[STALE?]` in `list`, a new API field.
+7. okf-03-Q7 (spec's Q4): **Incomplete provenance.** A: a warning only in bundles that declare 0.3; an unreadable date can only lower the trust tier.
+General word from the user: "no backward compatibility needed, you may renumber the codes; we are still experimental and may break with the past." This lifts the earlier constraint of reading 0.2 bundles without a blocking error wherever it costs complexity (okf-03-Q2 stays the target: OKF 0.3).
