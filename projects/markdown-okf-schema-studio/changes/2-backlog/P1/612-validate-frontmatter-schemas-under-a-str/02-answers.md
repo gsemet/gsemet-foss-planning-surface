@@ -31,3 +31,11 @@
 - Option A: an own eval-free validator, derived from the MIT sources of `@cfworker/json-schema`, with exact parity to Ajv on the parity corpus. Option B (stop and list differences) and C (accept differences) are not taken.
 - Decided by the Chief of Staff (routine gaps, recommended): `multipleOf` follows Ajv's float result (parity is the bar); the VSIX gets its own third-party notices file for the MIT sources it derives from.
 - The specification is rewritten for option A: the stop rule stays (the parity corpus first), but the validator it tests is the own interpreter, not cfworker behind a thin layer.
+
+## Spec critic corrections, decided by the Chief of Staff (routine, recommended), 2026-12-15
+
+1. The "no eval" scan covers the host bundle and the render worker, each from its own build's inputs (`src/` and `node_modules/`). The page runtime and the engines stay with the browser check of scenario 3. Evidence 5 adds the browser worker build. The text of section 5 stops saying "every input" and says which builds.
+2. Section 7 names the SwRS scenario (new, or added to an existing SwRS) that states the build's eval check and its allowlist, with `@implements_req` on `buildChecks` and `@tests_req` on the tests of Evidence 4.
+3. The console warning `unknown format "x" ignored in schema at path ...` is not reproduced: the new validator prints nothing; it is listed as the one accepted difference and the pull request says so.
+4. Add to the "References" row and to the corpus: a `$id` of `urn:x` (Ajv throws `URN without nid cannot be serialized`), an absolute-URI `$id` with a `$ref` relative to it, and a missing reference under such an `$id` (the resolved text appears in the message).
+5. Section 1 and 4 say the BSD-3-Clause text is the `LICENSE` file of `json-schema-org/json-schema-spec` at a named commit of `main`; the pinned meta-schema commit carries only the README sentence "licensed under the AFL or BSD license".
