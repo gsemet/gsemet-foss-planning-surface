@@ -1,156 +1,117 @@
-Head: bdf7de3f90d2704535158a92b8719d8cc0393330
+Head: 25fb9127fcaa0b85c4ada4754422ea17f73401f2
 
 # CR-107 verification: okfreq generate-report, one-page and multi-page HTML reports
 
-Judged: PR 80 (draft, base = the CR-106 branch at 69ac145), pushed head bdf7de3f90d2704535158a92b8719d8cc0393330.
-Host: Windows 11; Python 3.12.10 in the worktree `.venv`. No WSL, no docker. The forge lists no check on this head.
-Paths below are shortened: `<proj>` is the project, `<scratch>` is `<CR>/work/scratch` (not published).
-
-Every command ran at the head above unless it names the base 69ac145. The worktree was clean before and after
-my runs (my own throw-away folders were removed before the verdict).
+Judged: PR 80 (draft, base = the CR-106 branch at 69ac145), pushed head 25fb9127fcaa0b85c4ada4754422ea17f73401f2.
+Previous pass: NOT VERIFIED at bdf7de3. The move bdf7de3..25fb912 is two commits (`git diff --stat bdf7de3..25fb912`):
+`CHANGELOG.md` (+21), `src/okf_schema/okfreq/html_model.py` (+4 -2), `tests/test_okfreq_html_report.py` (+25).
+Host: Windows 11; Python 3.12 in the worktree `.venv`. No WSL, no docker. The forge lists no check at this head
+(`gh pr view 80 --json statusCheckRollup` -> `[]`).
+The worktree was clean before and after my runs (`git status --short` empty). My throw-away files are in a
+temp folder outside `writes:` (see the verdict note); no file of mine is in the worktree.
 
 ## Verdict: NOT VERIFIED
 
-Failed, in short: check 11 (browser) and the check-12 pictures were not captured; check 9 (acceptance test) not run;
-check 10 shows a difference that the spec does not name (file lists); the PR text has a wheel size that does not
-match my build and no screenshot line.
+Two faults in the PR text, both for the Driver to fix in the description (no code fault found):
+the wheel size figure does not match my build at this head, and the regenerated CHANGELOG.md is delivered but not mentioned.
+The previous code fault (check 10, the file lists) is fixed and proven below.
 
-## What I could not do (UNVERIFIED, not guessed)
+## Declared gaps (by the user's decision; UNVERIFIED, not failures; the PR says so)
 
-1. **Check 11, in a browser.** The `preview_*` browser tools are not in the Verifier's tool list, and the
-   worker-shell rule says a missing tool is not a reason to use another means. So I did not drive any browser.
-   UNVERIFIED: navigation, Search with `/`, History, Play, maps in a browser, the Mermaid diagram drawn, a
-   diagram Mermaid refuses, a reading without JavaScript, wide (~1280) and narrow (~390) widths.
-   Only static evidence exists (below). No image was captured, so the look for the user name and home folder has
-   nothing to open.
-2. **Check 12, the pictures** of the single page at a wide and a narrow width, for the user to judge, and the
-   diagram layout of the single page, and the label in `docs/source/_static/okfreq-authored-generated.svg`
-   (the PR lists this as UNVERIFIED too). I read the SVG diff only, not rendered.
-3. **Check 9, `tests/test_acceptance_okfreq.py`.** It skips on Windows (`tests/conftest.py:17`). UNVERIFIED as such.
-   Partial substitute: I built the head wheel and listed it; it ships `html_assets/viewer.css`, `viewer.js`,
-   `mermaid.min.js`, `mermaid.LICENSE`, `mermaid.NOTICE` and the six `html_*.py` modules, and a
-   `--html-site` run from the installed head wheel (`<scratch>/venv-head`) on a project with diagram pages wrote them.
-   That is not the acceptance test.
-4. **Base as a detached worktree.** `git worktree add --detach <scratch>/base 69ac145` was refused:
-   `Filename too long`. I used `git archive 69ac145` instead (see `verifier/evidence/before-after.md`).
+- **Check 11, browser pictures** (navigation, Search with `/`, History, Play, maps, the Mermaid diagram drawn, a diagram
+  Mermaid refuses, reading without JavaScript, wide ~1280 and narrow ~390), and the check-12 pictures of the single page and
+  the look of `docs/source/_static/okfreq-authored-generated.svg`: no `preview_*` tool, left to the user on the PR.
+  The PR body "Known gaps" first bullet says "Left to the user on this PR" with the list, and the second says no screenshot
+  was captured and why. I claim none of it. No image of mine exists, so the look for the user name has nothing to open.
+- **Check 9, `tests/test_acceptance_okfreq.py`**: skips on Windows (`tests/conftest.py`). Left to the Linux/macOS CI; the PR
+  third bullet says so. I claim none of it. Note for the Driver: the forge lists no check on PR 80 (base is the CR-106 branch,
+  not main), so the CI that the PR names may not run on this PR; say where it will run if that matters.
 
-## Claims, check by check
+## Claims at 25fb912, run by me
 
-### Check 15, gates (partly the Driver's, partly mine)
-- Gate log `work/gates/20261215-172024.log`: first line `gate CR-107 branch ... head bdf7de3f90d2704535158a92b8719d8cc0393330`; last line
-  `result: pass at bdf7de3f90d2704535158a92b8719d8cc0393330`. It runs `just preflight`: ruff, ty, mypy, `pytest -n 4`
-  (1685 passed, 12 skipped, coverage 96.09% >= 95%), `okfreq lint --check --check-links`, `okfreq update-coverage --check`,
-  refresh of examples. I cite it; I did not rerun the whole preflight.
-- Mine, at the head, with `uv run --no-sync -- okfreq <cmd> requirements`:
-  - `validate` -> `37 requirements, 0 errors, 0 warnings`, exit 0.
-  - `lint --check --check-links` -> `0 indexes would change`, `0 requirement OKF projections would change`, exit 0.
-  - `update-coverage --check` -> `0 files would change`, exit 0.
-- Tests, mine: `uv run --no-sync -- pytest tests/test_okfreq_html_report.py tests/test_okfreq_html_metro.py tests/test_okfreq_html_cli.py tests/test_okfreq.py tests/test_okfreq_boundary.py -n 4 --no-cov -q`
-  -> `281 passed in 35.38s`.
-- Wheel size: base 69ac145 = 278,317 bytes (matches the PR). Head = **1,992,458 bytes** in my build (hatchling, Python 3.12);
-  the PR and the coder say 1,991,488. A difference of 970 bytes I cannot explain. FAILED as a stated fact that my proof does not match.
-  Contents: `mermaid.min.js` is 5,757,583 bytes, sha256 `9b5293fd...20820`, identical to the `mermaid@12.4.1` npm
-  tarball I downloaded (its integrity matches the NOTICE): not modified.
+### Gate (cited, not rerun)
+- `work/gates/20261215-181453.log`: first line `gate CR-107 branch chantier/batch-02/cr-107-okfreq-generate-report-one-page-and-mult head 25fb9127fcaa0b85c4ada4754422ea17f73401f2`;
+  last line `result: pass at 25fb9127fcaa0b85c4ada4754422ea17f73401f2`; inside: `1686 passed, 12 skipped in 161.29s`,
+  `Required test coverage of 95% reached. Total coverage: 96.09%`. `$CHANTIER handoff CR-107` repeats it (`[x] long gate passed`, `last gate log 20261215-181453.log`).
+  The PR body's "1686 passed, 12 skipped (coverage gate 95% met)" matches this log.
 
-### Check 4, options (my own runs, head wheel, clean folders)
-- No option: the same three files as the base wheel on the same project copy (`requirements-report.json`,
-  `.schema.json`, `.md`), no HTML. Schema file byte-identical to the base; json and md differ only by `generated_at` / `Generated:`.
-  The head json has `format_version` 3, exit 0.
-- `--html-single` alone writes only that file (no `dist/`). `--html-site` alone writes 44 files
-  (41 `index.html` = 1 home + 3 areas + 37 requirements, plus `viewer.css`, `viewer.js`, `search-index.js`; no
-  `mermaid.min.js` since this repository has no diagram). Both -> 45 files. All four options -> json, schema, md,
-  single file and site, no `dist/`. `Generated:` lists them in that order. `--output-json` alone -> json + schema only.
-- Overwrite: I edited a title and deleted a requirement in a copy and ran again into the populated folder:
-  only the `Generated:` line was printed, exit 0. Pages changed; `foreign.txt`, `notes/x.md` and the page of the gone
-  requirement are byte-identical (sha256 equal before and after). No link to the gone page in the new site or single page.
-  The renamed title appears in its page, in the single page and in the search index.
-- Existing options' tests: part of the 281 passed above.
+### Check 10 (re-proved): the "Implemented in" / "Tested by" lists
+- Code: `html_model.py` now has `sorted(record["implementation"]["files"])` and `sorted(record["tests"]["files"])`
+  (`git diff bdf7de3..25fb912 -- src`). `update-coverage` writes the Studio's lists with `sorted(scan["implemented"].get(...))`
+  (`core.py:3164`), the same plain `sorted` of strings.
+- New test `test_file_lists_are_sorted_whatever_order_the_scan_gives`: `pytest tests/test_okfreq_html_report.py -k file_lists_are_sorted --no-cov -q`
+  -> `1 passed`. Against the bdf7de3 source (`git archive bdf7de3 src`, `PYTHONPATH` on it, same test file) -> `1 failed`:
+  `At index 0 diff: 'src/z_last.py' != 'src/a_first.py'`. So the test catches the fault and the fix cures it.
+- This repository, `okfreq generate-report requirements --html-site ... --html-single ... --output-json ...` with the worktree at head:
+  222 `<ul class="files">` lists in the 41 pages, **0 unsorted** (the previous pass found 3). `SwRS-OKFSCHEMA-OKFKB-006` "Implemented in"
+  is now `src/okf_schema/formatter.py`, `src/okf_schema/okfkb/derivations.py`, `src/okf_schema/validator.py`.
+- Studio at abe058dd (a clone outside the Studio's repository, nothing written to it), converted as before (606 superseded: `superseded_by` one path,
+  14 with `replaced_by` ids; the two properties in the clone's `_schema/base.schema.yaml`): `okfreq validate` -> `1336 requirements, 0 errors, 52 warnings`;
+  `generate-report` with the head -> 681 pages, **3588 file lists, 0 unsorted**. Compared with the Studio's own generated frontmatter lists
+  (`implemented_in_files`, `tested_in_files`, which its site reads): 1122 lists compared, 1120 identical in content and order, the other 2
+  are my regex reading an empty "Implemented in <small>0</small>" section (SwRS-MDOKFSTUDIO-TRUST-070 and -075 show 0 and a one-file "Tested by"
+  that equals the Studio's list). No list differs in order. The order no longer depends on the host.
+- The other difference the previous pass listed as minor (the map sentence "...a step that has a pill is a behaviour (SwRS) with its own tests; a plain line has none yet."
+  on every use case page) is unchanged; the spec leaves it, nothing to judge again.
 
-### Check 6, failures
-- After breaking one requirement's frontmatter: `Error: <proj>: missing or invalid mapping frontmatter. Every .md file under tiers/ is a requirement...`
-  exit 1; the sha256 list of the HTML tree is identical before and after.
-- Path errors: `Error: --html-single: out\adir is a folder, not a file.` exit 1; `Error: --html-site: out\afile is a file, not a folder.` exit 1;
-  missing parent folders are created, exit 0.
+### Tests, mine, at the head
+- `uv run --no-sync -- pytest tests/test_okfreq_html_report.py tests/test_okfreq_html_metro.py tests/test_okfreq_html_cli.py tests/test_okfreq.py tests/test_okfreq_boundary.py -n 4 --no-cov -q`
+  -> `282 passed in 34.54s` (281 at bdf7de3 + the new test).
+- `okfreq validate requirements` -> `37 requirements, 0 errors, 0 warnings`, exit 0.
+  `okfreq lint --check --check-links requirements` -> `0 indexes would change`, `0 requirement OKF projections would change`, exit 0.
+  `okfreq update-coverage --check requirements` -> `0 files would change`, exit 0.
 
-### Check 3, output as a whole (this repository, run from the worktree with its GitHub origin)
-- 41 pages, 239 internal links, all end at an existing `index.html`; no duplicate id, no missing fragment.
-- External hosts: only `github.com` (402 anchors, none loaded). No script, image, stylesheet or frame loads from the
-  network; no `fetch` or XHR in `viewer.js`; no owner e-mail, absolute path or user name in the 45 files.
-- All 107 entries of `search-index.js` resolve to an `index.html` (File 67, Behaviour 32, Use case 5, Area 3).
-- `single.html`: no duplicate id, no script, no link, no `url()` or `@import`, no other file referred to (14,388 characters).
-  The footer commit link is `.../tree/bdf7de3f90d2704535158a92b8719d8cc0393330`.
+### Check 3 re-run on the new site (this repository, head)
+- 41 pages, 362 internal references (a, link, script, img), 0 broken, 0 missing fragments, 0 pages with a duplicate id; external host: `github.com` only.
+- `single.html` (14,388 characters): no `<script`, no `<link`, no `url(`, no `@import`.
 
-### Check 2, uncited paths
-- On the shipped StRS-OKFSCHEMA-OKFREQ-001: 3 paths (7 circles), 4 plain lines; no two circles share a position, every step has its line.
-  The other four shipped use case maps have no duplicate circle position.
-- Prepared mixed, shared and looping paths: covered by tests I ran (in the 281); I did not build my own prepared paths.
+### Wheel size (FAILED as a stated fact)
+- `uv build --wheel` in the worktree at 25fb912 -> **1,992,466 bytes** (twice, the same). PR text says 1,992,458 (the figure at bdf7de3, which
+  my previous pass also measured with this method); the move changed `html_model.py` and the size moved by 8 bytes.
+- The same commit built from a clean clone (`git clone` + checkout, and `git archive`) gives 2,018,808 bytes (bdf7de3: 2,018,798); same 77 entries, same sizes and CRCs,
+  only the compressed size differs. So the exact figure depends on the build place; base 69ac145 is 278,317 in both. The PR's exact digits are not reproducible
+  from the pushed head.
 
-### Checks 1, 5, 7, 8, 13, 14, from tests only
-- I ran the test files listed above (281 passed). The ones that match the spec: `test_html_single_alone_writes_only_that_file`,
-  `test_existing_site_folder_keeps_foreign_and_stale_files`, `test_retired_behaviours_do_not_decide_a_use_case_in_any_mode`
-  (JSON says missing, HTML says tested, in each mode), `test_supersede_replacements_are_named_and_linked` (1 and 3
-  replacements), `test_pages_show_live_markers_not_the_stale_frontmatter_lists`, `test_this_repository_main_paths_are_laid_out_without_overlap`,
-  `test_diagram_counts_equal_counts_from_the_records_and_the_scan`.
-- I did not rebuild my own prepared bundles for the hostile text, the matrices, the other tiers or each retired lifecycle.
-  The Studio clone of check 10 did give a real bundle with 606 retired requirements and 14 with several replacements
-  (see below), which is the only prepared data I judged myself for check 14's "several replacements".
+## Carried from bdf7de3 (judged there; the move touches no file they depend on)
 
-### Check 12, single page (this repository)
-- Order of parts: diagram, a sentence per box, "By area" table, "Every active requirement", "No requirement is retired.", "How to read this page".
-- Counts I computed on my own from `core.report` and `core.marker_scan`: 5 use cases, 32 behaviours, 31 code files, 39 test files;
-  need markers 31, implemented 31, tested 31, 5 StRS with a test marker. The page shows 5/32/31/31 (links 32/32, 31/31, 31/31, 5/5) and the table's total
-  line has the same. 37 active requirements, one line each.
-- Pictures: not captured (see above). The prepared bundles (exempt, no use case, use case in another area, retired lifecycles) rest on tests only.
+Reason for each: the only source change is the two `sorted(...)` calls on two lists of file names that the pages print; the options, the
+failures, the output of the site and single page, the maps, the counts and the docs do not read those lists for any decision. `git diff --stat bdf7de3..25fb912`
+shows nothing else outside `CHANGELOG.md` and one test.
 
-### Check 10, faithful to the Studio (abe058dd)
-- Setup, as the spec asks: a clone of the Studio at abe058dd, its repository not written to. Studio side: its own site built from the untouched
-  requirements with okf-schema 0.19.0 (664 active requirements, 100 diagrams). New side: a second clone with the 606 superseded
-  requirements converted (592 with one replacement, 14 with several; `superseded_by` one path, rest in `replaced_by`; the two properties in
-  the clone's base schema); `okfreq validate` on it -> 1336 requirements, 0 errors, 52 warnings; built with the head wheel (681 pages).
-- Compared (text after stripping tags; files in `verifier/evidence/studio-compare/`): home, area `block-editing`, use case `lifecycle-sync/StRS-MDOKFSTUDIO-LIFE-025`
-  (4 paths and a diagram), behaviour `block-editing/SwRS-MDOKFSTUDIO-BLOCK-014` (replaces a retired one), and a retired requirement with several replacements
-  (`SwRS-MDOKFSTUDIO-BLOCK-260`, `StRS-MDOKFSTUDIO-BLOCK-001`).
-- Differences that the spec names (accepted): neutral wording instead of Studio, VS Code and CI claims; no site header; areas titled by scope id and
-  no "Covers" column; `StRS covered` 7 of 102 against 2 of 102 (Q20); test-tag words (`unit`, `visual`) removed; the diagram is Mermaid source with
-  "The diagram could not be drawn; its source is shown above." without JavaScript; "Replaces" section naming the retired requirement; the page title
-  is the folder name (30 requirements carry another `project:`); the example behaviour on the home is the first active one with a scenario, code and a test.
-  Figures that must match do: 7/175 and 27/175 path figures, per-area table, the metro SVG structure of LIFE-025 (same tags and classes).
-- **Difference the spec does not name, FAILED:** the "Implemented in" and "Tested by" lists. The Studio lists files alphabetically (it read its
-  generated frontmatter lists, which `update-coverage` sorts). The new pages list them in the scan order of `report()` (`implementation.files`, `tests.files`
-  from `marker_scan`), because `html_model.py:775-776` copies them with no sort and `core.py` walks `location.rglob("*")`
-  (about line 2064) without a sort. Seen on `SwRS-MDOKFSTUDIO-BLOCK-014` and `-260` (for example `src/core/render/...` before `src/core/preview/styles/...`;
-  `test/page...`, `test/session...`, `test/visual...` before `test/core...`), and on 3 of 222 file lists on this repository's own site
-  (`SwRS-OKFSCHEMA-OKFKB-006`: `formatter.py`, `validator.py`, `okfkb/derivations.py`; `SwRS-OKFSCHEMA-OKFREQ-002`; `SwRS-OKFSCHEMA-OKFREQ-008`).
-  The order inside one folder follows the file system (`rglob`), so it can differ between hosts, against "Host: the content does not depend on it".
-  I have not run it on a POSIX host, so the host dependence is a reading of the code, not a measured difference.
-- A second difference, minor, not named in the spec: the map sentence now reads "...a step that has a pill is a behaviour (SwRS) with its own tests; a plain line has none yet."
-  on every use case page, also where every step but the last cites a behaviour. Listed for the Driver to place or name.
+- carried from bdf7de3: check 4, options (no option -> the same three files and no HTML; `--html-single` alone; `--html-site` alone, 44 files; both, 45; all four;
+  `--output-json` alone; overwrite keeps foreign and stale files, nothing deleted). Evidence: previous run (my own runs, head wheel at bdf7de3).
+- carried from bdf7de3: check 6, failures (unreadable bundle leaves the HTML tree sha256-identical, exit 1; `--html-single` on a folder, `--html-site` on a file, exit 1).
+- carried from bdf7de3: check 3 beyond what is re-run above (search index entries all resolve; no network load; no owner e-mail, absolute path or user name; no `fetch` in `viewer.js`).
+- carried from bdf7de3: check 2, uncited paths (StRS-OKFSCHEMA-OKFREQ-001: 3 paths, 7 circles, 4 plain lines).
+- carried from bdf7de3: checks 1, 5, 7, 8, 13, 14, from tests only (they pass again in the 282 above); prepared bundles for hostile text, matrices, other tiers and retired lifecycles were not rebuilt by me, as before.
+- carried from bdf7de3: check 12 counts (5 use cases, 32 behaviours, 31 code files, 39 test files, markers 31/31/31, 5 StRS with a test marker).
+- carried from bdf7de3: the faithfulness comparison to the Studio on six pages (home, area `block-editing`, `lifecycle-sync/StRS-MDOKFSTUDIO-LIFE-025`,
+  `block-editing/SwRS-MDOKFSTUDIO-BLOCK-014`, `-BLOCK-260`, `StRS-MDOKFSTUDIO-BLOCK-001`): every difference except the file-list order is one the spec names
+  (`verifier/evidence/studio-compare/`). The file-list order is now re-proved above.
+- carried from bdf7de3: surfaces review (docs, examples, requirements SwRS-OKFSCHEMA-OKFREQ-016 and log entry, skills, shipped guideline, `showcase.py`, `justfile`, `.gitignore`), by reading the diff.
+- New in the move, read: `CHANGELOG.md` is a regeneration (`cz changelog`, the project's `just changelog`): it adds BREAKING CHANGE, Feat (two entries: this feature and the OKF 0.3 target) and Fix
+  (the sort) under "Unreleased" and a `## v0.19.0 (2026-11-26)` header over the earlier entries. `git diff --stat 69ac145..25fb912 -- CHANGELOG.md` -> 21 insertions, none removed.
 
-### Surfaces (spec section 7), reviewed by reading the diff
-- Docs `docs/source/reference/okfreq-cli.md` (HTML reports section) matches what I ran: no script in the single page, files of the site, `mermaid.min.js` only
-  with a diagram, overwrite without warning and no delete, folder/file errors, folder names refused, missing parents created.
-  No `versionchanged`/`0.20.0` text; `pyproject.toml` is 0.19.0 (nothing to check).
-- `examples/okfreq-examples/dist/` holds only the three report files in git; no HTML is checked in; `.gitignore` adds `dist/requirements-report.html`.
-- New SwRS-OKFSCHEMA-OKFREQ-016 and the log entry are in the diff; `okfreq validate` / `lint --check` / `update-coverage --check` are clean (above).
-- Skills (`skills/okfreq/references/operations.md`, `skills/okfreq-gardening/SKILL.md`), the shipped requirements guideline and its installed copy, `showcase.py`,
-  `justfile`, `requirements/config.yml`, README and the tutorial are in the diff; I read their diff lines, I did not run the skills.
+## The PR description as a claim (PR 80, read from the forge at 25fb912)
 
-## The PR description as a claim (PR 80)
-- It renders (plain Markdown, no image, no table). It matches the diff on the options, the in-memory build, the overwrite rule, the retired-behaviour difference, SwRS-016, docs, skills, guideline, showcase, justfile, `.gitignore` and feature map.
-- **FAILED, a stated fact without proof:** "The wheel grows from 278,317 to 1,991,488 bytes". My build gives 278,317 and 1,992,458.
-- **FAILED, gaps left:** the three `**UNVERIFIED:**` lines are still true after my pass: acceptance test (I could not run it either), Studio comparison and browser
-  rendering, single-page layout and the SVG label. The Studio comparison is now done by me (above); the browser parts are not. The line about the Studio comparison
-  is stale in its first half and must be rewritten.
-- **FAILED, no screenshot line:** the change shows a visible page, there is no image and no `No screenshot: <reason>` line, and no before/after pair listed.
-- Review box: the `Checklist` has no Review box and no Driver note of an approved pass; nothing is checked that should not be. "My changes generate no new warnings" is unchecked, which is consistent with the gate (no warning count shown).
-- No decision is invented or dropped that I could find; no STALE mark is left; the head did not move past this proof.
+- Renders: plain Markdown, `##` sections, bullets, no table, no image. Nothing to resolve. `headRefOid` = 25fb9127fcaa0b85c4ada4754422ea17f73401f2 = my head.
+- Matches the diff on options, in-memory build, overwrite rule, retired-behaviour difference, SwRS-016, docs, skills, shipped guideline, `showcase.py`, `just requirements-report`, `.gitignore`, feature map.
+- **FAILED, delivered change unmentioned:** `CHANGELOG.md` (+21 lines, regenerated at 25fb912) is in the diff and not in the description.
+- **FAILED, stated fact without proof at this head:** "The wheel grows from 278,317 to 1,992,458 bytes". My build at 25fb912 is 1,992,466 (above), and the exact figure moves with the build.
+- Known gaps: truthful and complete as for the two declared gaps (browser and the SVG label, left to the user; acceptance test, left to the Linux/macOS CI), "No screenshot: ..." line present with its reason,
+  the Studio comparison and the now-fixed list order described correctly. No other `UNVERIFIED` claim is left out: the one remaining unrun item of mine is the Mermaid drawing, inside the browser gap.
+- Checkboxes: the checked ones have proof (preflight: gate log above; tests: the new tests and the 282; docs: in the diff). "My changes generate no new warnings" unchecked, consistent with the gate showing no warning count.
+- No Review box in the description; no `STALE` mark; no decision invented or dropped that I found. The head did not move past this proof.
+- No `issue:` line in the CR (STATUS and spec have none); "Related Issues: None." is a "None" section.
 
-Wording: PR 80 "Known gaps": "comparison with the Studio's own site, and rendering in a browser (...), are not yet shown." -> "the browser rendering (Search, History, Play, maps, Mermaid diagrams, reading without JavaScript) is not yet shown; the Studio comparison is in the Verifier's proof." (once the Driver has the proof)
-Wording: PR 80 "Description": "The wheel grows from 278,317 to 1,991,488 bytes" -> "The wheel grows from 278,317 to 1,992,458 bytes" (or the figure the Driver measures again)
+Wording: Description: "The wheel grows from 278,317 to 1,992,458 bytes, mostly `mermaid.min.js`." (Known gaps) -> "The wheel grows from 278,317 bytes to about 2 MB (1,992,466 bytes in the Verifier's build at 25fb912; the exact size moves with the build), mostly `mermaid.min.js`."
+Wording: Description: "Also in this change: new requirement SwRS-OKFSCHEMA-OKFREQ-016 with real markers and tests, docs, both agent skills, ..." -> "Also in this change: ..., the regenerated unreleased section of `CHANGELOG.md`, ..." (add it to the list)
+Wording: Related Issues: "None." -> remove the section (a "None" section)
+Wording: Known gaps: "The comparison with the Studio's own site was done on six pages ..." -> "The comparison with the site of the OKF Studio web application (the project this report was ported from) ..." ("the Studio" is not defined for a reader of this repository)
 
 ## Evidence files
-- `verifier/evidence/before-after.md` (pairs, base SHA, after SHA, how to reproduce, what was not captured).
-- `verifier/evidence/studio-compare/` (unified diffs and stripped texts, six pages).
+- `verifier/evidence/before-after.md` (from the previous pass: pairs, base SHA, how to reproduce, what was not captured).
+- `verifier/evidence/studio-compare/` (unified diffs and stripped texts, six pages, from the previous pass at bdf7de3).
 - No images.
 
 NOT VERIFIED

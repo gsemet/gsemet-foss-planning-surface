@@ -7,7 +7,32 @@ Links on the web board showed the browser's default blue on several pages, and a
 - `a` takes `var(--link)` (the theme's teal) in `base.css`; buttons and labels that are links (`a.btn`, `a.lbl`) and the All projects PR pill take it too. Buttons and labels that are not links keep their colour, as do whole rows and cards that are one link.
 - A shared helper `whole()` in `js/core/dom.js` escapes a text and keeps each `CR-n`, `#n` and `!n` on one line; copied text and search still see the plain number. It is used in the Dashboard, Costs (tables, history, receipt), activity, All projects, Home's backlog, the panel's head, PR rows and cards, and the Batch page.
 - `DESIGN.md` has a "Links" rule; a new test `test_board_links.py` checks the colour rules and the use of the helper.
-- **UNVERIFIED:** computed colours in a browser, line breaks at 1400px and 375px, and before/after screenshots.
+- Measured in a real Chromium on the demo board, at 1400px and 375px, in English and French: before, 72 plain links were the browser blue and 44 numbers were cut in two lines; after, the 72 links are the theme teal and 0 of 900 numbers are cut.
+- Before (4933875) and after (38cb499), light theme, 1400x860, on the demo data. Dashboard Spending, "Most expensive CRs": the CR links turn teal and `CR-33` is no longer cut.
+
+![Dashboard spending before 4933875](https://github.com/user-attachments/assets/277b0be0-8906-4399-b350-2a6941be8bc8)
+
+![Dashboard spending after 38cb499](https://github.com/user-attachments/assets/4aec79e0-fbc3-449a-8082-24f8a10dfdec)
+
+Home, recent activity: `CR-141` was split in two rows and is whole.
+
+![Home activity before 4933875](https://github.com/user-attachments/assets/6c3421e5-61b0-4566-9391-9cd47044850d)
+
+![Home activity after 38cb499](https://github.com/user-attachments/assets/9158e96b-89d3-47d6-9d59-7959dfeadc6b)
+
+Costs, the Per CR table: `CR-33` and `CR-34` were cut and blue, now whole and teal.
+
+![Costs per CR before 4933875](https://github.com/user-attachments/assets/d815e9bf-0ae5-4845-ad98-98a232ea1c9e)
+
+![Costs per CR after 38cb499](https://github.com/user-attachments/assets/d33d8110-e06f-4a40-841a-30f587a22cd1)
+
+History: the PR links turn teal.
+
+![History before 4933875](https://github.com/user-attachments/assets/cf014bdf-9292-4309-97ee-4cf4126741aa)
+
+![History after 38cb499](https://github.com/user-attachments/assets/4584c151-0afb-4529-bb28-322875a78a43)
+
+- No screenshot of Help with a topic open (the capture script opens no topic) or of the CR panel's head (it needs a click into a CR).
 
 ## Blast radius
 
@@ -20,7 +45,8 @@ Grade: 1. Web client styles and text helpers only; a plain `git revert` restores
 
 ## Known gaps
 
-- Computed colours, line breaks and screenshots are not yet proven in a browser.
+- The demo shows no panel-head label, All projects PR pill or download button as a link: their colour was checked on a synthetic element only (contrast 6.84:1 and 7.60:1).
+- Inbox card titles ("CR-144 · title") are not wrapped; none was cut in the probe, but one could break in a narrower cell.
 - Text the board only repeats (titles, reasons, notes, files) is not kept whole.
 
 <details>
@@ -28,7 +54,7 @@ Grade: 1. Web client styles and text helpers only; a plain `git revert` restores
 
 ## Changes
 
-`css/base.css`, `css/components.css`, `css/components/chip.css`, `css/views/overview.css`, `js/core/dom.js` and the views that write numbers, `DESIGN.md`, `tests/test_board_links.py`, `tests/test_board_design.py`.
+`css/base.css`, `css/components.css`, `css/components/chip.css`, `css/views/overview.css`, `js/core/dom.js` and the views that write numbers, `DESIGN.md`, `tests/test_board_links.py`.
 
 ## Human decisions
 
@@ -40,12 +66,12 @@ Download buttons and PR, issue and gate labels that are links turn teal.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: None: the PR's CI is the pre-push gate
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (`test_board_links.py`, 52 passed with `test_board_design.py`)
+- [x] Local gates: the PR's CI is the pre-push gate; long gate `scenario` passed locally at 38cb499
+- [x] Evidence: before at 4933875, after at 38cb499
+- [x] Review: approved at 4933875 (round 2), committed as 38cb499
+- [ ] Verified at 38cb499
+- [x] CI green at 38cb499
 
 </details>
 
