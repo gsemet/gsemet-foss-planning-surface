@@ -7,8 +7,8 @@ Links on the web board showed the browser's default blue on several pages, and a
 - `a` takes `var(--link)` (the theme's teal) in `base.css`; buttons and labels that are links (`a.btn`, `a.lbl`) and the All projects PR pill take it too. Buttons and labels that are not links keep their colour, as do whole rows and cards that are one link.
 - A shared helper `whole()` in `js/core/dom.js` escapes a text and keeps each `CR-n`, `#n` and `!n` on one line; copied text and search still see the plain number. It is used in the Dashboard, Costs (tables, history, receipt), activity, All projects, Home's backlog, the panel's head, PR rows and cards, and the Batch page.
 - `DESIGN.md` has a "Links" rule; a new test `test_board_links.py` checks the colour rules and the use of the helper.
-- Measured in a real Chromium on the demo board, at 1400px and 375px, in English and French: before, 72 plain links were the browser blue and 44 numbers were cut in two lines; after, the 72 links are the theme teal and 0 of 900 numbers are cut.
-- Before (4933875) and after (38cb499), light theme, 1400x860, on the demo data. Dashboard Spending, "Most expensive CRs": the CR links turn teal and `CR-33` is no longer cut.
+- Measured in a real Chromium on the demo board, at 1400px and 375px, in English and French: before, 72 plain links were the browser blue and 44 numbers were cut in two lines; after, the 72 links are the theme teal and 0 of 900 numbers are cut. The 72 links and the 44 cut numbers were measured against 4933875; at the current base (d0fb823, which already holds CR-634's width fixes) the probe still finds the 72 links in browser blue and no cut number, and at the PR's head 03d375f all 72 links are teal and 0 of 900 numbers are cut.
+- Before (4933875) and after (38cb499, identical to 03d375f by range-diff), light theme, 1400x860, on the demo data. Dashboard Spending, "Most expensive CRs": the CR links turn teal and `CR-33` is no longer cut.
 
 ![Dashboard spending before 4933875](https://github.com/user-attachments/assets/277b0be0-8906-4399-b350-2a6941be8bc8)
 
@@ -67,11 +67,11 @@ Download buttons and PR, issue and gate labels that are links turn teal.
 ## Test plan
 
 - [x] New or changed tests (`test_board_links.py`, 52 passed with `test_board_design.py`)
-- [x] Local gates: the PR's CI is the pre-push gate; long gate `scenario` passed locally at 38cb499
-- [x] Evidence: before at 4933875, after at 38cb499
+- [x] Local gates: the PR's CI is the pre-push gate; long gate `scenario` passed locally at 38cb499 and again at 03d375f
+- [x] Evidence: before at 4933875, after at 38cb499 and 03d375f
 - [x] Review: approved at 4933875 (round 2), committed as 38cb499
-- [x] Verified at 38cb499
-- [x] CI green at 38cb499
+- [ ] Verified at 03d375f
+- [x] CI green at 03d375f
 
 </details>
 

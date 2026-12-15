@@ -1,55 +1,48 @@
-Head: 38cb499a3a45d420184ba5bb6ade1a3a2dc4573d
+Head: 03d375f20b0ffadd7bae2e3990a24e5f5cf0a657
 
-# CR-635 verification at 38cb499
+# CR-635 verification at 03d375f (restacked on main d0fb823)
 
-Method: a real Chromium (Playwright) on the demo board (`docs/demo`, clock fixed, loopback server started
-and stopped by the probe, killed with its tree; no port left). Probe scripts and raw results are in
-`verifier/` (`probe.py`, `probe2.py`, `probe3.py`, `evidence/head.json`, `evidence/base.json`,
-`evidence/head2.txt`, `evidence/head3.txt`). Base = detached `4933875` (worktree removed afterwards).
-Probe: 16 page/project pairs (Dashboard Spending x3, History x2, Help, Home x2, Inbox x2, Costs x2, PRs x2,
-Batch, Triage) x 1400 and 375 px x en and fr = 64 page loads, no load error.
+Method: real Chromium (Playwright) on the demo board (`docs/demo`, clock fixed, loopback server started and
+stopped by `verifier/probe.py`; no port left). 16 page/project pairs x 1400 and 375 px x en and fr = 64 loads,
+no load error. Raw: `verifier/evidence/head03d.json`, `base03d.json`, logs `verifier/head03d.log`, `base03d.log`
+(the proactor `ConnectionResetError` at the end is the server's teardown on Windows). Earlier pass at 38cb499
+kept in `verifier/verify-at-38cb499.md`. `git range-diff 38cb499 189e68b 03d375f`: the three commits `=`.
+The CR's own commit is 03d375f alone (7b38d3f and d0fb823 are CR-634's, now in the base).
 
 ## Claims
 
-1. **Links take the theme colour (38cb499).** `uv run python summ.py evidence/head.json`:
-   72 plain links `rgb(29, 92, 99)` (= `--link` #1d5c63), 8 `a.btn.small` `rgb(29, 92, 99)`; the only others are
-   whole-row/card links (`a.x` 32, `a.card...prc` 16) in the text colour `rgb(26, 28, 33)`, which the spec leaves
-   unchanged (proposed point, 2). No link has the browser default. No `:visited` rule exists (0), so a visited link
-   keeps the colour. PASS.
-2. **The probe sees the fault (base 4933875).** Same probe on base: the same 72 plain links are `rgb(0, 0, 238)`
-   (browser blue), `a.btn.small` `rgb(26, 28, 33)`. PASS.
-3. **No number cut in two (38cb499).** 900 CR/PR numbers read through ranges, 1400 and 375 px, en and fr:
-   0 on more than one line. PASS.
-4. **The probe sees a cut number (base).** Same probe on base: 44 numbers on two lines (pc/en 16, pc/fr 14,
-   phone/en 7, phone/fr 7), for instance "CR-33", "CR-141" in Dashboard Spending, Home, Costs. PASS.
-5. **Buttons and labels that are links, measured on synthetic elements added to the Home page at head**
-   (the demo shows no `a.lbl`, no `.prlink` and no download button; `evidence/head3.txt`):
-   `a.lbl` teal on `--chip` 6.84:1; `span.lbl` stays `rgb(84, 88, 98)`; `a.btn` teal on white 7.60:1;
-   `button.btn` stays `rgb(26, 28, 33)`; plain `a` teal. All at least 4.5:1. `.btn.pri` keeps white
-   (`components.css` lines 73-77 set `color: var(--white)` after the `.btn` rule, same or higher specificity).
-   PASS for the cascade; the real panel head and the All projects PR pill were not on screen in the demo
-   (`prlink` count 0 in `evidence/head2.txt`): not seen in place.
-6. **Non-links unchanged.** `button.btn` and `span.lbl` colours equal the base values (claim 5; base `btn small`
-   anchors were `rgb(26, 28, 33)`, buttons unchanged). PASS.
-7. **Copy and search.** `.nw` is a span holding the plain text: `textContent` and `innerText` of the Inbox's
-   first `.nw` is `CR-144` (`evidence/head2.txt`, pc and phone); no character is inserted. Activity filter
-   not run through the UI; the helper changes markup only (`dom.js` `whole`, diff above). Partly proved.
-8. **Tests.** `uv run --no-sync python -m pytest tests/test_board_links.py tests/test_board_design.py -q` in
-   `skills/chantier/scripts/cli` at 38cb499: `52 passed`. Fail-on-base not run by me (the file is new, so on
-   the base it does not exist).
-9. **Gates.** Long gate: `scenario` log 20261215-175523, `result: pass at 38cb499a3a45d420184ba5bb6ade1a3a2dc4573d`
-   (handoff facts); `gh pr checks 663` at 38cb499: all 8 jobs pass (brief's notes).
+1. **Links take the theme colour (03d375f).** `uv run --no-project python summ.py evidence/head03d.json`: 72 plain
+   links `rgb(29, 92, 99)` (= `--link`), 8 `a.btn small` `rgb(29, 92, 99)`; the only others are whole-row/card
+   links (`a.x` 32, `a.card ... prc` 16) in `rgb(26, 28, 33)`, which the spec leaves unchanged. No browser blue.
+   `:visited` rules: 0. PASS.
+2. **The probe sees the fault (base d0fb823, detached, removed after).** Same probe: the same 72 links are
+   `rgb(0, 0, 238)`, `a.btn small` `rgb(26, 28, 33)`. PASS.
+3. **No number cut in two (03d375f).** 900 CR/PR numbers read through ranges: 0 on more than one line. PASS.
+4. **The probe sees a cut number.** On d0fb823 the probe finds 0 cut (CR-634's commit, now in the base, already
+   fixed the demo widths; 624 of the 900 numbers there sit in no `.nw`). On 4933875 (the CR's original base) it
+   found 44 cut, `evidence/base.json` (carried from 4933875: probe unchanged). At head 228 numbers sit in a
+   `.nw`-less element but all are one line (tags, `A.`, card titles). PASS, with that caveat.
+5. **Buttons and labels that are links.** Carried from 38cb499 (synthetic elements, `evidence/head3.txt`;
+   `a.lbl` 6.84:1, `a.btn` 7.60:1, non-links unchanged): the CR's commit is identical to 189e68b by range-diff.
+   The real panel head, All projects PR pill and download button are not in the demo: not seen in place.
+6. **Copy and search.** Carried from 38cb499: `.nw` span holds plain `CR-144` (`evidence/head2.txt`). The
+   activity filter was not run through the UI. Partly proved.
+7. **Tests.** `python -m pytest tests/test_board_links.py tests/test_board_design.py -q` at 03d375f: `52 passed`.
+8. **Gates.** `scenario` log 20261215-230345: `result: pass at 03d375f20b0ffadd7bae2e3990a24e5f5cf0a657`;
+   `gh pr checks 663`: 8 of 8 pass (check x5, eval-dry-run x2, scenario ubuntu) on the PR's head 03d375f.
 
-## Re-check of the PR description at 38cb499 (PR 663 read from the forge)
+## PR description at 03d375f (PR 663 re-read from the forge after the refresh)
 
-Code claims 1-9 above stand (no commit since; judged at 38cb499). Description checks:
-- Renders: sections, details fold, 8 images; `curl -sL` of each user-attachments URL: HTTP 200, image/png. PASS.
-- Images (looked at: after Home, Costs, History, before Costs): only `/home/demo/...` paths, no username or home folder. PASS.
-- Measured numbers (72 teal links, 44 cut before, 0 of 900 after): proofs in claims 1-4. PASS.
-- Known gaps match before-after.md "NOT CAPTURED" (Help topic, CR panel head) and claim 5 (synthetic elements). PASS.
-- Diff vs description: files listed match `git show --stat HEAD` (test_board_design.py no longer claimed). PASS.
-- Review box: "approved at 4933875 (round 2), committed as 38cb499" matches the brief's notes. Verified box left unchecked. PASS.
-- Costs caption re-read from the forge at 38cb499: "CR-33 and CR-34 were cut after the hyphen and are now whole (the rows are whole-row links and keep the text colour)." Matches the before and after images (cut, then whole, black both times). The earlier failure is fixed. PASS.
-- Re-read: no UNVERIFIED, STALE or `<sha7>` left; 8 images; Verified box unchecked.
+headRefOid 03d375f. Checked: sections render; 8 images with names that say 4933875 or 38cb499, the latter said
+"identical to 03d375f by range-diff" (true: range-diff `=`); the 72 links, 44 cut numbers and the d0fb823 result
+(72 blue, none cut) match claims 1-4 and `evidence/base03d.json`; long gate and CI "at 03d375f" match claim 8;
+"Verified at 03d375f" is unchecked until this verdict; Known gaps match claims 5-6; the diff files listed match
+`git diff d0fb823 HEAD --stat`. Images carried from my 38cb499 look (no username or home folder, only
+/home/demo paths). Review box says "approved at 4933875, committed as 38cb499" while the inspector approved
+189e68b, identical by range-diff: a wording point only.
+Wording: Test plan: "Review: approved at 4933875 (round 2), committed as 38cb499" -> "Review: approved at 189e68b, identical to 03d375f by range-diff"
+Wording: Test plan: "[ ] Verified at 03d375f" -> check it after this verdict
+
+Code claims 1-8 stand at 03d375f.
 
 VERIFIED
