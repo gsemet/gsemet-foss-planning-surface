@@ -73,6 +73,29 @@ A simulated 15-minute build took 190 requests (489k fresh and 13.1M cached input
 about $4.75, against about $0.15 to rewrite an expired context once. Not tried: whether an
 instruction (one long timer, no status check) reduces the polling.
 
+## When does a background command wake the model?
+
+Test (T3, native Sonnet subagent): a 60 s background job, then a 150 s foreground wait. The
+job ended at 63 s and its notification reached the session at once, but the model made no
+request until the foreground call returned at 155 s. A background command therefore does not
+wake a model that is inside a foreground command. A wait that ends when the job ends
+(`waitfor.py`) does: the last slice of the 15-minute build lasted 130 s, not 257 s.
+Not tried: a subagent that ends its turn and leaves the command running.
+
+## A command that slices itself (`bench/slicerun.py`)
+
+The worker is only told to run the check. The command starts the job, waits at most 100 s (the
+Bash tool's default limit is 2 minutes), then prints "still running, run the same command
+again". Neither model was told about slicing.
+
+| Model | Calls | Cache read on the last request | Cost of the 8 wake-ups | Cost of one rewrite |
+|---|---|---|---|---|
+| sonnet-5-5 | 10 | 81,291 tokens | about $0.08 | about $0.19 |
+| opus-5-5 | 10 | 81,509 tokens | about $0.17 | about $0.38 |
+
+Both followed the printed instruction every time; no request missed the cache.
+Replay with 105 s slices: net saving $55 (3.1 %), against $78 (4.5 %) with 255 s slices.
+
 ## Not tried
 
 - Copilot; Linux and macOS.
