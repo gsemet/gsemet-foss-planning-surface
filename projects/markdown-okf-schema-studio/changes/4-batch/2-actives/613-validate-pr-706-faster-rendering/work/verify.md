@@ -1,48 +1,37 @@
-# Verify CR-613 (PR #709, draft)
+# Verify CR-613 (PR #709, draft), second pass
 
-Head: 8f988a7ecf12b13af825a74b4106c176e58ead51
+Head: d1e5b1311aaff7509dc9afa22492b372b2e7e188
 
-Judged at 8f988a7 (worktree HEAD = pushed head; `git diff 1daad9f8 HEAD` is the CHANGELOG line only). Compiled with `npm run compile` (exit 0). Tests run one file at a time with `node --import ./scripts/register-myst-patches.mjs --test out/test/<file>.test.js`.
+Judged at d1e5b13 (worktree HEAD = PR head `gh pr view 709`, clean tree, contains origin/main). `npm run compile` exit 0. Tests run one file at a time: `node --import ./scripts/register-myst-patches.mjs --test out/test/<file>.test.js`. First pass kept in `work/scratch/verify-pass1-8f988a7.md`.
 
-## Claims
+## Claims (all at d1e5b13 unless carried)
 
-1. Incremental = full sanitization, incremental path taken: PASS at 8f988a7.
-   `incrementalSanitizeCorpus` 27/27, `incrementalSanitizeAttacks` 33/33, `incrementalSanitizeKey` 26/26 (policy, nonce, navigation covered), 0 fail, 0 skipped.
-2. Corpus test can fail: PASS. `evidence/mutation2-*.log`: Corpus 0/27 pass, Attacks 3/33 pass, Key 17/26 pass (defect `blocks: 0`). Committed tree: `src/core/security/incrementalSanitize.ts:93` is `shiftAttributes(html, { lines: lineDelta, blocks: blockOffset })`, `git status` clean, no mutation. (chunkedRenderEqualsWhole stays green under that mutation, as the coder said: it renders cold; the sanitizer suites carry the claim.)
-3. Security scan: PASS. `gh pr checks 709` at 8f988a7: `security` pass (run 49601459258), and heavy run 49601467846 `security` success.
-4. Chunked = full render incl. `data-line="5"` case: PASS. `chunkedRenderEqualsWhole` 17/17.
-4a. New writer = stock writer: PASS. `fastMystToHtml` 1/1 (+ `attributeShift` 4/4).
-4b. Full sanitizer = sanitizer of `main`: PASS. `work/scratch/oldVsNewSanitizer.cjs` reads `git show abe058dd:src/core/security/html-sanitizer.ts`, transpiles it and loads it as the old sanitizer. I re-ran it at 8f988a7: `old sanitizer (abe058dd) vs new full sanitizer: 72/72 byte-identical (page html and diagnostics)`. Matches `evidence/4b-sanitizer-main-vs-head.txt`.
-5. Delta = full patch, refused delta recovers: PASS. `contentPatchDeltaInChromium` 6/6 (insertion, deletion, replacement, last third, end section; refused delta keeps content and posts `previewContentPatchFailed`); `host/contentPatchDelta` 1/1 follows the refusal to the host loading the whole new content; `hostToPage` 16/16 (malformed delta); `linkEnrichment` 10/10.
-6. Each defect fixed with a test red on ad9405e4: PASS (coder's red logs, authorised by the brief; not re-run on a detached base, the logs were read). `work/scratch/base/out_*.log`: attributeShift red (module absent), chunkedRenderEqualsWhole 6 of 17 red, fastMystToHtml red (`data-footnote-ref=""` vs bare), incrementalSanitizeKey 20 of 26 red (navigation on hit, look-alike text, depth, 17 unbalanced shapes), linkEnrichment red ("the record holds the table the page now shows"), PlantUML old test red (race). Honest non-red guards named in r1.md: Corpus, Attacks, contentPatchDelta, hostToPage, diagramQueue (green on base).
-7. No feature lost in real VS Code: PASS on the forge. Heavy run 49601467846 at 8f988a7ecf12: integration (1), (2), (3) success; `acceptance (trust-security)` success. Only one acceptance group ran: the matrix of `.github/workflows/ci.yml` line 622 is `group: [trust-security]`, commented "Every group with an acceptance file", so it is every acceptance group the repository has. Fits the spec.
-8. Flakes: PASS. `stress (1)` and `stress (2)` success in the same run.
-9. Visual: PASS. `visual`, `visual-2`, `visual-3`, `visual-4` success (also on the PR run 49601459258). No reference image in the diff (not listed among changed files).
-10. Perf gate: PASS for the maximums, with a regression the body does not report. `perf` success, "perf KPI: all 2 KPIs within their maximums". Medians of the three samples (`work/scratch/ci-49601467846.log` vs `ci-49086722846.log`):
-    - comment-selection (selectionRelease): head 17.2 / 16.1 / 16.85 (median 16.85), main 17.2 / 17.75 / 17.55 (median 17.55): no regression.
-    - comment-create: head 397.8 / 338.9 / 364.9 (median 364.9), main 303.9 / 318.4 / 303.2 (median 303.9): +20 %. Every head sample is above every main sample (338.9 > 318.4), so this is not within the run-to-run spread of the three main samples. Within the 30 % the Driver proposed; the Driver's note quotes 357 / 310.3, which I cannot reproduce from the logs.
-    - Also in the same logs, unmentioned anywhere: `commentCreateRestyledElements` 2086 on every head sample vs 58 on every main sample; drag/release longest tasks about 3.2-5.1 ms vs about 2.0-2.6 ms; `reanchorThreads` 2.03 / 10.6 vs 1.74 / 8.44.
-11. Large-document speed and memory: UNVERIFIED, campaign not run (slot withdrawn). Changelog line at 8f988a7: "large Markdown documents render, sanitize and patch faster on edits with lower memory usage ... (CR-613 pr-706, PR #709)", no figure, no "over 90%". Body marks it UNVERIFIED. Spec accepts this, the merge request must say so: it does. (Remark: the line still states "faster ... lower memory" qualitatively, the spec only forbids a speed or memory *claim*; the owner may want it softened. Not a fault by the spec's letter, which forbids "figures".)
-12. Project gates: PASS by the forge: `gh pr checks 709` at 8f988a7: static, static-windows, security, embed, viewer-graph, visual*, report, checks pass; integration/acceptance/perf/stress skipped on the PR run, green in the heavy run. Local `just check` pass reported by the Driver at 1daad9f (identical tree for the code; log `work/check-ad9405e4.log`, `work/coder/r1-gates.log`). `$CHANTIER handoff`: no long gate passed at 8f988a7 (ship note: "no long gate passed at 8f988a7"); the project has no long gate in `chantier.yaml`, so not mine to run.
-13. Requirements: PASS. `just requirements-lint` exit 0 at 8f988a7 ("use case diagrams: 100 StRS checked, all parse"). Markers: TRUST-104 in `attributeShift.ts`, `fragmentDepth.ts`, `incrementalSanitize.ts` (src) and the three sanitizer suites, `attributeShift`, `chunkedRenderEqualsWhole`; LIFE-069 in `contentPatchDelta.ts`, `contentPatch.ts`, `contentMorph.ts`, `rendering.ts`, `page/features/contentPatch.ts`, with `@tests_req LIFE-069#S12` in the host and Chromium delta tests; DIAG-009 in `diagramQueue.ts`, `mermaidPreview.ts`, `mermaidCache.ts` and `diagramQueue.test.ts`. No requirement set to approved (log.md entry says so).
+1. Incremental = full sanitization: PASS at d1e5b13. Corpus 27/27, Attacks 33/33, Key 26/26, 0 fail, 0 skipped.
+2. Corpus test can fail: carried from 8f988a7: mutation logs `work/scratch/mutation2-*.log` (Corpus 0/27, Attacks 3/33, Key 17/26 under `blocks: 0`); `git diff 8f988a7 d1e5b13` does not touch `src/core/security/incrementalSanitize.ts` (delta fix is page side: contentMorph).
+3. Security scan: PASS by the forge: `gh pr checks 709` at d1e5b13: `security` pass (run 49616345829); heavy run 49616332705 `security:success`.
+4. Chunked = full render: `chunkedRenderEqualsWhole` 17/17. 4a. `fastMystToHtml` 1/1, `attributeShift` 4/4. 4b. `oldVsNewSanitizer.cjs` (with the myst-patch loader): "old sanitizer (abe058dd) vs new full sanitizer: 72/72 byte-identical (page html and diagnostics)". PASS.
+5. Delta = full patch, refusal recovers: PASS. `contentPatchDeltaInChromium` 7/7 (insertion, deletion, replacement, last third, end section, "rebuilds only the changed blocks of its chunk and keeps the other ones in place", refused delta keeps content); `host/contentPatchDelta` 1/1; `hostToPage` 16/16; `linkEnrichment` 10/10.
+6. Each defect fixed with a test red on the previous head: carried from 8f988a7 (red logs `work/scratch/base/out_*.log`, coder's, authorised). New test of the delta fix: `contentMorph` 15/15 incl. "applyDelta keeps the unchanged elements of the changed chunk and rebuilds only the changed one", "the insertion bars of kept blocks stay with them" (red-on-previous not re-run; the 2086-vs-44 perf figures below show the defect and its fix).
+7. No feature lost in real VS Code: PASS by forge. Heavy run 49616332705, headSha d1e5b1311aaff7509dc9afa22492b372b2e7e188, conclusion success: integration (1)(2)(3), acceptance (trust-security) success (the only acceptance group, matrix `group: [trust-security]`).
+8. Flakes: `stress (1)`, `stress (2)` success in the same run.
+9. Visual: `visual`, `visual-2`, `visual-3`, `visual-4` success in the run and on the PR run 49616345829.
+10. Perf, (a) the delta fix, PASS. Log `work/scratch/ci-49616332705.log`: "comment-selection: median 17.6 ms ... (met) [42 samples]", "comment-create: median 191 ms, maximum 1170 ms, ratio 0.16 (met) [27 samples]", "perf KPI: all 2 KPIs within their maximums". Base `ci-49086722846.log`: 17.55 and 310.3 ms. `commentCreateRestyledElements` samples 44 / 36 / 36 (median 36) vs base 62 / 57 / 58 (median 58); at 8f988a7 it was 2086. The +20 % regression is gone (191 < 310.3). Note: the body says "44", which is the first sample, not the median (36), against base 58 the median: see Wording.
+11. Large-document speed and memory: UNVERIFIED, campaign not run (slot withdrawn). Body Known gaps carries "**UNVERIFIED:** ... the large-document campaign ... has not run; the speed and memory claims are unmeasured until it does". Changelog line carries no figure. Marked: OK.
+12. Project gates: PASS by forge `gh pr checks 709` at d1e5b13: checks, embed, report, security, static, static-windows, viewer-graph, visual*, visual-scope pass; integration/acceptance/perf/stress skipped on the PR run, success in heavy run 49616332705. Driver note: "r2/r3 approved at 8f988a7, committed as d1e5b131; before push: just check pass (coder, identical tree), lint pass" and `work/coder/r2.md` "all 17 steps passed" (before first push, cited, not mine). `just requirements-lint` run at d1e5b13: "use case diagrams: 100 StRS checked, all parse". No long gate in the project (handoff: none passed at d1e5b13, not mine).
+13. Requirements: PASS. lint as above; markers unchanged by the delta fix (LIFE-069 `@tests_req S12` in the Chromium and host tests).
 
-## Review box
-Body says "Review: approved at `1daad9f`" checked. `$CHANTIER log CR-613`: "r1 approved at ad9405e4 (+LIFE-069 S1 wording from r1b), committed as 1daad9f8" at 17:21:07Z. Recorded. OK.
+## PR description (`gh pr view 709` body vs work/pr-body.md: identical except a trailing blank line)
 
-## PR description (as posted, compared with pr-body.md: identical except trailing blank line)
-Renders (sections, mermaid fenced, tables). Fits the diff (66 files; fixes, tests, requirements, changelog). Faults:
-- STALE: Known gaps, second bullet "**UNVERIFIED:** the heavy CI (integration, acceptance, stress, perf) has not run at this head." False at 8f988a7: run 49601467846 succeeded on those jobs. A stated fact contradicted by the record.
-- Gap left out: the body does not report the `perf` comparison with `main` (run 49086722846) although the spec (4.6 and 5) asks the figures beside the reference; and the comment-create +20 % (364.9 vs 303.9 ms) and 58 -> 2086 restyled elements are not disclosed, nor the 30 % tolerance and its reason. "Perf gate" claim 10 in the body's Test plan is absent.
+(a) Perf comparison reported: yes, Impacts, "Performance gate, heavy run at `d1e5b13`": 191 vs 310.3, 17.6 vs 17.55, 44 vs 58, and the earlier 2086 / 364.9 at 8f988a7 (364.9 matches my pass-1 median). The 2086 and 364.9 are disclosed with their cause. No stale "heavy CI has not run" line: Known gaps bullet now says the heavy CI is read in the Test plan.
+(b) SHA marks: every mark is `d1e5b13` or `8f988a7`; `d1e5b13` = pushed head, CI run headSha, review "approved at d1e5b13": log shows "approved at 8f988a7, committed as d1e5b131" (recorded, covered by "committed as"). "Local gates at d1e5b13: just check (17 steps), just security-scan": `just check` per Driver note and r2.md; security-scan has no local run in round 2, covered by the forge `security` job (which runs `just security-scan`) at d1e5b13. "Verified at" is unchecked, right until this verdict.
+(c) Claim 11 marked UNVERIFIED in Known gaps: yes.
+Fits the diff (delta fix, contentMorph, tests listed under Deliverables and Changes). Decisions: no invented decision; no `issue:` ticket needed. Renders: sections, mermaid fence, table, bullets.
 
-Wording: Known gaps: "- **UNVERIFIED:** the heavy CI (integration, acceptance, stress, perf) has not run at this head." -> "- The heavy CI ran at 8f988a7 (integration, acceptance, stress, visual, perf: success). The `perf` medians stay within the maximums; `comment-create` is 364.9 ms against 303.9 ms on `main` (+20 %, within the 30 % tolerance), with 2086 restyled elements against 58, not explained."
-Wording: Test plan: "- [ ] CI green at `<sha7>`" -> "- [x] CI green at `8f988a7`" (once the failures above are settled; the forge shows pass)
-Wording: Test plan: "- [ ] Verified at `<sha7>`" -> unchanged until a VERIFIED pass.
-Wording: Blast radius: add a Performance line: "" -> "Performance: `comment-create` median 364.9 ms vs 303.9 ms on `main` (run 49086722846), `comment-selection` 16.85 vs 17.55 ms."
+Wording: Impacts: "elements restyled at comment creation 44 (base 58)" -> "elements restyled at comment creation 36 (median of 44, 36, 36; base 58)"
+Wording: Changes: "`src/core/preview/contentPatchDelta.ts`, `src/session/features/frontmatter.ts` (host record of the properties table), `src/page/modules/diagramQueue.ts`." -> add "`src/page/modules/contentMorph.ts` (keyed morph of a delta)" (the Delta fix bullet names it only by effect)
+Wording: Test plan: "- [x] Local gates at `d1e5b13`: `just check` (17 steps), `just security-scan`" -> "- [x] Local gates at `d1e5b13`: `just check` (17 steps); `security` job of CI for the scan"
 
 ## Background tasks
 None started.
 
-NOT VERIFIED
-
-- Failed: PR description: "UNVERIFIED heavy CI has not run at this head" is false at 8f988a7.
-- Failed: PR description / claim 10: the perf comparison (+20 % on comment-create, every head sample above every main sample, restyled elements 58 -> 2086) is not reported in the body.
+VERIFIED

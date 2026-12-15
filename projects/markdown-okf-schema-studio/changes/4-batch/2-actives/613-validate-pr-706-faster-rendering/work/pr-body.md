@@ -44,6 +44,7 @@ flowchart LR
 
 ## Changes
 
+- `src/page/modules/contentMorph.ts`: the page keeps the unchanged blocks of a changed chunk by key.
 - `src/core/render/` : `fastMystToHtml.ts`, `incrementalRender.ts`, new `attributeShift.ts`; the splitter in `incrementalRender.ts` no longer cuts after a list or indented line.
 - `src/core/security/` : `incrementalSanitize.ts` (per-chunk navigation answers, sentinel for chunk-end balance, attribute-only shift), new `fragmentDepth.ts`, `html-sanitizer.ts`.
 - `src/core/preview/contentPatchDelta.ts`, `src/session/features/frontmatter.ts` (host record of the properties table), `src/page/modules/diagramQueue.ts`.
@@ -53,7 +54,7 @@ flowchart LR
 
 No visual change: the incremental output is compared with the whole output, and the full sanitizer of this head is byte-identical to the one of the base on 72 rendered corpus pages. The reader gets a faster preview on large documents; the size of the gain is not claimed here (see Known gaps).
 
-Performance gate, heavy run at `d1e5b13`: the `perf` job is within its maximums. `comment-create` median 191 ms (the base, run 49086722846: 310.3 ms), `comment-selection` 17.6 ms (base 17.55 ms), elements restyled at comment creation 44 (base 58). A first run of this branch at `8f988a7` showed 2086 restyled elements and 364.9 ms, because the chunk delta rebuilt the whole changed chunk; the delta fix above removes it.
+Performance gate, heavy run at `d1e5b13`: the `perf` job is within its maximums. `comment-create` median 191 ms (the base, run 49086722846: 310.3 ms), `comment-selection` 17.6 ms (base 17.55 ms), elements restyled at comment creation 36 (median of 44, 36, 36; base 58). A first run of this branch at `8f988a7` showed 2086 restyled elements and 364.9 ms, because the chunk delta rebuilt the whole changed chunk; the delta fix above removes it.
 
 ## Autonomous decisions
 
@@ -77,9 +78,9 @@ Grade: 2. It touches the shared render, the HTML sanitizer, the content patch pr
 - [x] New or changed tests (they fail on the previous code, except guards named in the notes), at `d1e5b13`
 - [x] Requirements: `SwRS-MDOKFSTUDIO-TRUST-104` added, scenarios added to `LIFE-069` and `DIAG-009`, markers in code and tests, `just requirements-update` and `just requirements-lint` pass
 - [x] Changelog: the `perf:` line under `## Unreleased` names this change and carries no speed or memory figure
-- [x] Local gates at `d1e5b13`: `just check` (17 steps), `just security-scan`
+- [x] Local gates at `d1e5b13`: `just check` (17 steps); `just security-scan` ran at `1daad9f`, and the `security` job at `d1e5b13`
 - [x] Review: approved at `d1e5b13`
-- [ ] Verified at `d1e5b13`
+- [x] Verified at `d1e5b13`
 - [x] CI green at `d1e5b13`
 
 ## Internal references
