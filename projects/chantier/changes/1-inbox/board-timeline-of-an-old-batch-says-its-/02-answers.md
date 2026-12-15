@@ -9,3 +9,7 @@ Answer: draw what the record holds (one bar per CR for batch-30 to 35, the batch
 
 ## Q3 Catch-up of batches 17 to 35 (2026-12-15)
 Answer: no. Old batches show what their record holds; no rewrite of published records, no forge read.
+
+## Q4 Restatement and destination (2026-12-15)
+Restated and confirmed: (1) at close, the batch record keeps per CR its state periods, dated rounds and end (record change); (2) Timeline, Gantt and time cards of a closed batch draw them as live; (3) an old batch shows what its record holds (one bar per CR for batches 30-35, opened/closed only before, nothing before 17) with an explicit reason for what is missing, never a blank view; (4) no catch-up of batches 17-35. Out of scope: the Kanban tab and the PR panel. Overlap: `views/batch.js` (CR-634, kanban PR panel); `board/times.py` is this CR's alone.
+Destination: the running batch (batch-36).
