@@ -1,1 +1,4 @@
 Short name: `public-specs`
+1. public-specs-Q1: **Complete.** A: what OKF-schema adds to OKF 0.2 (why, what, benefit), pointing to OKF 0.2 for the rest.
+2. public-specs-Q2: **Language.** A: English everywhere.
+3. public-specs-Q4: **Humanizer.** The user asked the Chief of Staff to install it: blader/humanizer (MIT) installed as the user skill ~/.claude/skills/humanizer.
