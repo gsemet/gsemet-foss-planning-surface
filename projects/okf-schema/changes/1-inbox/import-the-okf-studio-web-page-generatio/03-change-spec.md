@@ -8,8 +8,10 @@ are open; the questions are at the end.
 OKF Studio generates web pages from the okfreq reports, and it works very well. `okfreq` gets that
 generation, in the command that already writes the reports. `okfreq generate-report` can write two
 HTML reports: a single page with little detail, and a complete multi-page site in which a reader
-goes from areas to use cases, to behaviours, to the code and tests, as in the Studio. Any project
-that uses `okfreq` gets both from the installed Python package, without Node.
+goes from areas to use cases, to behaviours, to the code and tests, as in the Studio. The single
+page is for a reader such as a quality auditor, who understands at once what they see without
+knowing `okfreq`. Any project that uses `okfreq` gets both from the installed Python package,
+without Node.
 
 Code read for this specification: okf-schema `main` at 867ad5b (0.19.0); OKF Studio at abe058dd.
 
@@ -29,6 +31,10 @@ Code read for this specification: okf-schema `main` at 867ad5b (0.19.0); OKF Stu
 | Q11 Areas | The okfreq scope identifier, no new configuration key. |
 | Q12 Paths citing no behaviour | Drawn on the map like the Studio. Section 5 says how piled circles are avoided. |
 | Q13 Implemented in, Tested by | Live markers. |
+| Q14 Single page | First a fixed SVG diagram: the levels StRS, SwRS, code and tests, with named links and counts. Then a sentence per box, the table per area, one line per requirement with its implemented and tested state, and a "how to read this page" panel of about five lines. Goal: a quality auditor understands at once what they see without knowing okfreq. |
+| Q15 Existing site folder | Overwrite everything in the `--html-site` folder, no warning. |
+| Q16 Other tiers | A page like a behaviour's, listed under the tier's name; nothing goes missing silently. |
+| Q17 Defaults | `generate-report` with no option writes no HTML. The example's HTML reports are not checked in under `examples/okfreq-examples/dist/`; `showcase.py` proves the options. |
 
 The answers have no Q7.
 
@@ -64,13 +70,16 @@ writes the JSON Schema, and `--output-summary-md`. With neither, it writes the t
   with each other and with the two existing options. When at least one output option is given, only
   what is asked for is written.
 - `Generated: …` also lists the single file and the site's `index.html`.
-- The existing options, their files, and `format_version` 2 do not change. The run with no option:
-  **(question 3)**.
+- The existing options, their files, and `format_version` 2 do not change. With no option the
+  command writes the same three files as today, and no HTML (Q17).
 - Both HTML reports are built whole in memory before either is written. A bundle that cannot be
   read gives the existing `RequirementError` message and a non-zero exit, and no HTML file is
   written or replaced.
 - A `FILE` that is a folder, or a `DIR` that is a file, is an error that names the path. Missing
-  parent folders are created. A `DIR` that already has files: **(question 2)**.
+  parent folders are created.
+- A `DIR` that already has files is overwritten (Q15): no warning, no confirmation, no refusal.
+  Every generated file replaces the one at the same path. The files in `DIR` that the new site
+  does not generate: **(question 1)**.
 - The help text and the docstring describe the options, with a `versionchanged` note.
 
 ### 2. Generator (`src/okf_schema/okfreq/`)
@@ -92,15 +101,58 @@ writes the JSON Schema, and `--output-summary-md`. With neither, it writes the t
 
 ### 3. Single page (`--html-single`)
 
-One file with little detail, in the Studio's look: stylesheet and any script inline, readable
-offline. What it shows and leaves out: **(question 1)**.
+One file in the Studio's look, with its stylesheet inline, readable offline, without JavaScript and
+when printed. It is written for a reader who does not know `okfreq` (Q14). Under the project's title
+and the date of the report, in this order:
+
+1. **The diagram.** An SVG drawn by the Python code, not by Mermaid, which the single page does not
+   need. Its four boxes and four links are the same for every project; only the counts change. It
+   has a title and a description for screen readers, and stays readable at phone width.
+
+   | Box | Count |
+   |---|---|
+   | Use cases (StRS) | active StRS |
+   | Behaviours (SwRS) | active SwRS |
+   | Code | files that hold an implementation marker of an active SwRS |
+   | Tests | files that hold a test or acceptance marker of an active StRS or SwRS |
+
+   | Link, from → to | Name | Count |
+   |---|---|---|
+   | Behaviours → Use cases | derives from | active SwRS that derive from an active StRS, of all active SwRS |
+   | Code → Behaviours | implements | implemented SwRS, of those that need markers |
+   | Tests → Behaviours | tests | tested SwRS, of those that need markers |
+   | Tests → Use cases | tests | active StRS with at least one test or acceptance marker, of all active StRS |
+
+2. **A sentence per box**, saying what it is in plain words: what a user does and gets, from start
+   to end; one rule the software follows, small enough to test on its own; the files that implement
+   the behaviours; the tests that check them.
+3. **The table per area**: the Studio's columns and total line, without links.
+4. **One line per requirement**, grouped by area: ID, title, implemented, tested. Each use case is
+   followed by its behaviours, indented. A behaviour appears once, under its first active use case.
+   When that use case is in another area, or when there is none, the behaviour is listed after the
+   use cases of its own area, with the IDs it derives from. Requirements of another tier follow,
+   under the tier's name. Retired requirements: **(question 2)**.
+5. **How to read this page**, a panel of about five lines:
+   - each line of the list is one requirement, and a use case is followed by its behaviours;
+   - "implemented" means that a source file names the requirement in a marker;
+   - "tested" means that a test names it; it does not say that the test ran or passed;
+   - when a use case counts as tested, in plain words for the project's coverage mode;
+   - what "exempt" and `n/a` mean.
+
+The states are words, never a colour alone: "yes" or "no", "exempt" for a requirement with a marker
+exemption, and `n/a` where `report(root)` computes none. A use case's implemented state is always
+`n/a`, since its behaviours are what is implemented; its tested state is the report's
+`stakeholder_test_coverage` status.
+
+The page leaves out scenarios, file lists, metro maps, use case diagrams, search, History and Play:
+they are in the site.
 
 ### 4. Site (`--html-site`)
 
 ```text
 DIR/index.html                  home
 DIR/<scope>/index.html          one page per area
-DIR/<scope>/<ID>/index.html     one page per active use case and behaviour
+DIR/<scope>/<ID>/index.html     one page per active requirement, whatever its tier
 DIR/viewer.css, viewer.js, search-index.js
 DIR/mermaid.min.js              only when a use case has a diagram
 ```
@@ -136,8 +188,8 @@ Not carried over, because they belong to the Studio's site: the site header and 
 favicon, the social cards and their pictures, the redirect page, and the "report" or "trace file
 was not generated" messages, since both are always computed.
 
-A linked test is a marker, not proof that the test ran or passed, and the site says so. An empty
-bundle gives readable pages with zero counts and `n/a` percentages.
+In both reports, a linked test is a marker, not proof that the test ran or passed, and the pages say
+so. An empty bundle gives readable pages with zero counts and `n/a` percentages.
 
 ### 5. Where the content differs from the Studio
 
@@ -152,6 +204,24 @@ and the test tags taken from the Studio's folders (`integration`, `visual`, …)
 **Areas (Q11).** An area's title is its scope identifier. There is no description, so the "Covers"
 column goes. Areas follow the order of `scopes:` in `requirements/config.yml`, then any other scope
 by name; they take the Studio's 16 colours in that order.
+
+**Other tiers (Q16).** `requirements/config.yml` can declare tiers besides StRS and SwRS, for example
+an architecture tier between the two. The Studio skips their requirements. Here:
+
+- Each active one has a page like a behaviour's, whose label is its tier's name instead of
+  "Behaviour". The page names what it derives from and what derives from it.
+- The area page lists them after the use cases, one group per tier under the tier's name, and
+  search finds them under that name. The home page gives each tier's count below the three layers.
+  An area that holds only such requirements is still an area.
+- A behaviour that derives from no active use case is listed on its area page too. The Studio's
+  pages reach it only by search.
+- The figures for use cases and behaviours stay those of StRS and SwRS. Another tier has its own
+  line: how many, implemented, tested. `report(root)` computes coverage only for tiers that no other
+  tier derives from, and `marker_scan(root)` lists no file for the others, so those read `n/a`.
+  SwRS follow the same rule in a project that puts a tier below them.
+- The single page names each of these tiers with its count in a line under the diagram, whose four
+  boxes do not change, and lists their requirements as section 3 says.
+- Retired requirements of these tiers are treated like the others.
 
 **Implemented in, Tested by (Q13).** These lists come from the live markers on every page, in the
 search and in the figures, never from the generated frontmatter fields. A page therefore never
@@ -216,8 +286,9 @@ is pushed.
 - **Human documentation**: `docs/source/reference/okfreq-cli.md`, section "Generated coverage and
   reports", gains the two options: output, failures, limits, and the two forms the site reads in a
   StRS (the citing bullets of Main paths, and the `### Use case diagram` section).
-  `docs/source/tutorials/okfreq-traceability.md` shows them once where it runs `generate-report`.
-  `README.md` mentions HTML where it names the generated reports.
+  It also says what an existing `DIR` becomes. `docs/source/tutorials/okfreq-traceability.md` shows
+  the options once where it runs `generate-report`. `README.md` mentions HTML where it names the
+  generated reports.
 - **Agent skills**: `skills/okfreq/references/operations.md` and
   `skills/okfreq-gardening/SKILL.md`, where they run `generate-report`.
 - **Scaffold guidance**: the shipped
@@ -226,11 +297,12 @@ is pushed.
   edited.
 - **Requirements**: one new SwRS created with `okfreq new swrs` in scope `okfreq`, deriving from
   StRS-OKFSCHEMA-OKFREQ-001, or two if one `SHALL` cannot hold both reports. Numbered scenarios
-  cover the single page, the site, uncited paths, hostile text, the empty bundle and the unreadable
-  bundle. Real markers in code and tests, an entry in `requirements/tiers/log.md`, new test files
+  cover the single page, the site, an existing site folder, another tier, uncited paths, hostile
+  text, the empty bundle and the unreadable bundle. Real markers in code and tests, an entry in `requirements/tiers/log.md`, new test files
   added to `scopes.okfreq.test_dirs` in `requirements/config.yml`.
 - **Examples**: `examples/okfreq-examples/showcase.py` runs both options in its disposable project
-  and checks the result. Checked-in output: **(question 4)**.
+  and checks the result. No HTML report is checked in under `examples/okfreq-examples/dist/`, and
+  `just refresh-okfreq-examples` writes none (Q17).
 - **Project tasks and map**: `just requirements-report` also writes this repository's two HTML
   reports under `dist/`. `docs/source/explanation/project-feature-coverage.md` gains HTML in its
   row "JSON, JSON Schema and Markdown reports".
@@ -240,7 +312,8 @@ is pushed.
 - Any change in the OKF Studio repository, including moving its site to the new command.
 - A new `okfreq report` command, or a new configuration key.
 - A server, a hosted or published site, a dark theme.
-- New content in the JSON, JSON Schema or Markdown reports.
+- New content in the JSON, JSON Schema or Markdown reports, or in the files written with no option.
+- HTML reports checked in with the examples.
 - CI workflow files: the HTML reports are not added to the uploaded artifact.
 - Rewriting this repository's main paths so that they cite behaviours.
 - A check of Mermaid fences in `okfreq validate`.
@@ -261,7 +334,10 @@ example) reads that file at the head under test, not a copy.
    target and ends at a file, ids are unique in each page, nothing is loaded from the network, and
    no owner e-mail or absolute path appears. The single page refers to no other file.
 4. **Options**: each HTML option alone, both, and both with the JSON and Markdown options write
-   exactly the files asked for. The tests of the existing options still pass.
+   exactly the files asked for; no option writes the three files of today and no HTML. A second run
+   into the same `DIR`, after a requirement changed, replaces the pages without a message; a
+   foreign file and the page of a requirement that is gone end as question 1 is answered. The
+   tests of the existing options still pass.
 5. **Hostile text**: a title, a scenario and a diagram holding `<script>`, `</script>`, `&` and
    quotes are shown as text; a scope or ID that would leave `DIR` is refused.
 6. **Failures**: an unreadable requirement gives the message and a non-zero exit, and existing HTML
@@ -282,36 +358,37 @@ example) reads that file at the head under test, not a copy.
     cited behaviours, a diagram, a diagram Mermaid refuses, and a reading without JavaScript. No
     browser dependency is added to the project. Screenshots show neither the user name nor the home
     folder.
-12. `okfreq update-coverage --check`, `okfreq validate` and `okfreq lint --check` are clean on
+12. **Single page**: on this repository, the parts come in the order of section 3, every active
+    requirement has exactly one line, and the diagram's counts equal those of the table's total line
+    and of `report(root)`. On prepared bundles: an exempt behaviour, a behaviour without a use case,
+    and one whose use case is in another area. Once at delivery, pictures of the page at a wide and
+    a narrow width go with the delivery report, so that the user judges whether an auditor
+    understands it at once.
+13. **Other tiers**: a prepared bundle with a tier between StRS and SwRS, and one with a tier below
+    SwRS, since no shipped requirement has another tier. Every active requirement has its page, is
+    reached by links from the home page, and has its line in the single page; uncomputed states read
+    `n/a`.
+14. `okfreq update-coverage --check`, `okfreq validate` and `okfreq lint --check` are clean on
     `requirements`, and `just preflight` passes with its 95% coverage threshold. The delivery report
     gives the size of the wheel before and after.
 
 Host: the content does not depend on it; paths in the pages are relative to the project or the
-repository, with `/`. The installed-product tests skip Windows, so checks 1 to 8 also run there, in
-the existing `cross-platform` CI job.
+repository, with `/`. The installed-product tests skip Windows, so checks 1 to 8, and the tests of
+checks 12 and 13, also run there, in the existing `cross-platform` CI job.
 
 ## Questions for the Chief of Staff
 
-1. **What the single page shows.** The answer says "little detail" and no more.
-   Recommended: the project's title and date, the Studio's figures and table per area, then for each
-   area its use cases and, under each, its behaviours, one line each: ID, title, and whether it is
-   implemented and tested. No scenarios, file lists, maps, use case diagrams, search or retired
-   requirements. Without diagrams the file does not need Mermaid; with them, it would grow by
-   5.5 MB.
-2. **A `DIR` that already has files.** A second run must not leave pages of requirements that no
-   longer exist, nor delete files that are not its own.
-   Recommended: the site keeps a small list of the files it wrote; the next run replaces them,
-   removes those no longer generated, and touches nothing else. The alternatives are to overwrite
-   and leave old pages, or to refuse a folder that is not empty.
-3. **`generate-report` with no option.** Today it writes JSON, JSON Schema and Markdown in `dist/`.
-   Does it also write the HTML reports?
-   Recommended: no, they are written only when asked for, so existing uses do not change.
-4. **Example output in the repository.** `examples/okfreq-examples/dist/` holds the JSON and
-   Markdown reports, refreshed by `just refresh-okfreq-examples`. Do the HTML reports go there too?
-   Recommended: no. The site is many files, and its links carry the commit, so every refresh would
-   change them; `showcase.py` proves the options instead.
-5. **Tiers other than StRS and SwRS.** okfreq lets a project configure other tiers; the Studio knows
-   only these two.
-   Recommended: a requirement of another tier gets a page like a behaviour's, listed in its area
-   under its tier's name, so that none is silently missing. The alternative is to leave them out and
-   say so on the home page.
+1. **Does "overwrite everything in the folder" (Q15) also delete?** The answer settles that there is
+   no warning. It does not say what happens to the files in `DIR` that the new site does not
+   generate: pages of requirements that are gone, and files that were never the site's.
+   Recommended: they stay. The command deletes nothing, so `--html-site .` or `--html-site docs/`
+   cannot cost the user a file. An old page is no longer linked from the site, but its address still
+   opens; the documentation says to delete the folder first for a clean site. The alternative is to
+   empty `DIR` before writing: no old page is left, but a wrong `DIR` loses everything in it,
+   without a warning.
+2. **Retired requirements on the single page.** Q14 asks for one line per requirement. The Studio
+   never counts retired requirements, and shows them only with History on, which this page does not
+   have.
+   Recommended: the list holds the active ones, and a sentence under it gives the number of retired
+   ones, so that an auditor knows they exist. The alternative is a last group, "Retired", with a
+   line for each and its replacement.

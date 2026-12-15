@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "docs: public specifications for OKF-schema, OKF-KB and OKF-REC",
-  "summary": "Three public specifications in docs/spec/ for agents, and a Specifications section for human readers in the Sphinx docs. Written for OKF 0.3, after okf-03. They describe the target and list known gaps; no code change. Three questions are open at the end of the specification.",
+  "summary": "Three public specifications in docs/spec/ for agents, and a Specifications section for human readers in the Sphinx docs. Written for OKF 0.3, after okf-03. They describe the target and list known gaps; no code change. One question is open: whether lint still flattens nested lists.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "de7f1ab5b1f075e29410df956985181d6eed9052b9a4c8d8d4aa8006396ee096",
-    "03-change-spec.md": "9a51b3c72ba504f33aa184972cc7ab948258000c683268bf5cce441714dcb277",
+    "02-answers.md": "480b43062f61bea3a956e05133d3a4580dd5f789fb350fa6d11e85973c14aa9b",
+    "03-change-spec.md": "4de3e2bf602dd4eb2767b41dd951a34eb7ec454fe68de5230785b70a7d865ee5",
     "intake/request.md": "94942e29975095d14b181988317416baa4b62ceaab93aba9de14327a0e9ea9bc"
   },
-  "summarized": "2026-12-15T09:18:07Z"
+  "summarized": "2026-12-15T09:22:36Z"
 }
