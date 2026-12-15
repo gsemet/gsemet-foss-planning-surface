@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "validate: W7 and W13 warn on the spec example; W12 message is broken",
+  "summary": "Closed: W12 message and W13 fixed by OKF 0.3 work; W7 on sources is deliberate and documented. Nothing left to change.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "d4f3d837ba0e7b1b6358df0813abae6ccf560194cfaaffa862b24226524ebb5b",
+    "delivery.md": "916420348578d85ecc3c5fd30fbc2f21cd90ba311464e633d7d831ec5e4ca66a",
+    "intake/request.md": "995c71a108b96471e4911eaf8d608e9a2069ff30e6a8621ceaf13de06add51f5"
+  },
+  "summarized": "2026-12-15T21:19:32Z"
+}

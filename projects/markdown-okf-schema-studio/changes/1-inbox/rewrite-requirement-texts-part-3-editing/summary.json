@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "title": "Rewrite requirement texts, part 3: editing",
-  "summary": "Rewrite the editing requirements (about 19 StRS, 133 SwRS) to the new guidelines: form only, splits, markers kept. Review half cut into part 3b. Destination: batch-15; specification being rewritten for editing alone.",
+  "summary": "Rewrite the editing requirements (19 StRS, about 133 SwRS) to the new guidelines: form only, splits with markers kept, BLOCK-047 rationale moved to its StRS. Review is part 3b. Batch-15. Spec written; one question on approved StRS stamps.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "1a7dca1433625aeae4bf55b121be220b53cc0ea4fae7bb4279667c3f017053dd",
     "02-answers.md": "06d9eb49440b4a29559aa60c0c3caaad2138bf13e414794d7c51eba0eb8d3736",
+    "03-change-spec.md": "856c1a1e6211d4b28657b68ec4cc72914a6ae667e80f803c7c57deb22c3c22bc",
     "intake/request.md": "8cc31dfbc1e05bde967c9bc2ff11091c96aef2302516c125f967c4c010e2452f"
   },
-  "summarized": "2026-12-15T21:16:34Z"
+  "summarized": "2026-12-15T21:19:57Z"
 }

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "bundle: refuse symlinks leaving the bundle",
+  "summary": "Closed as done: OKF 0.3 (CR-106) already refuses links leaving the bundle in all commands (CORE-010 S4).",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "e1c6df7ad8be2272b2c59e30ec046c02f410e1328e24f0f81b25368d4397e189",
+    "delivery.md": "7562924827ea8f73dcbdd2f53a58a212e7f56a0cd51f15487ff63aee5ff6891c",
+    "intake/request.md": "90bb43143f7ea44a05353ff5aa20de76ecf3b27707967dca47d6f33bb52592d9"
+  },
+  "summarized": "2026-12-15T21:19:04Z"
+}
