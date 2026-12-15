@@ -1,12 +1,14 @@
 {
   "schema": 1,
-  "title": "Tests: skip symlink tests on hosts that cannot create symlinks",
-  "summary": "Filed, not grilled: on a Windows host without the symlink privilege, 8 tests fail the preflight gate; skip them with a message saying why. The batch-01 host was unblocked by Developer Mode.",
+  "title": "test: skip symlink tests on hosts that refuse symbolic links",
+  "summary": "On a host that refuses symbolic links (Windows without Developer Mode), the tests that need one are skipped, with a message giving the cause and the fix. One shared test helper, with a probe at session start, serves every test file. CI keeps running these tests.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "02-answers.md": "ebeb364f3865dddcdebddad751d0422417ca29ebc817ad095c128828e1492f6d",
+    "03-change-spec.md": "07e42f17fbd1e2838ac476238e5c256078a45d999e489b211420d1cf43a69309",
     "intake/request.md": "c77877e1186c4179251bebe5da7e45c1d366f8c3d315ee7b23161a791058a970"
   },
-  "summarized": "2026-11-25T21:35:04Z"
+  "summarized": "2026-12-15T16:37:29Z"
 }
