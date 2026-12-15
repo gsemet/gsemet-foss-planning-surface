@@ -177,12 +177,15 @@ table of section 7.
 
 ## Beside the other CRs of the batch
 
-Changes 107, 108 and 109 were specified while the project supported Python 3.10.
+Changes 107, 108, 109 and 110 were specified while the project supported Python 3.10.
 
+- 107, read at bdf7de3, adds no mention of Python 3.10 or 3.11, and ruff with the `py312` target
+  reports the same 13 uses there as on `main`. 108 and 110 had no pushed code to read.
 - After each rebase, run check 2 again, since another CR may have added a mention of Python 3.10 or
-  3.11, and `just style-check`, since new code may use `timezone.utc`.
-- The specification of 109 expects CI on Python 3.10 to 3.13. Once this CR is below it in the stack,
-  CI runs on 3.12 and 3.13 only.
+  3.11, and `just style-check`, since new code may use `timezone.utc`. 110 is the likely one: it
+  writes the current UTC time in new files.
+- The specification of 109 expects CI on Python 3.10 to 3.13. That holds while 109 merges before
+  this CR. If this CR is below it in the stack, its CI runs on 3.12 and 3.13 only.
 
 ## Out of scope
 

@@ -17,3 +17,5 @@ Destination: running batch batch-02.
 12. index-keep-Q12: **Incomplete, reversed or repeated comments.** A: the file is left untouched, counted as `skipped`, a warning is printed, the other files go on; exit codes do not change.
 13. index-keep-Q13: **Comment names.** A: `<!-- okf:index:start -->` and `<!-- okf:index:end -->`, like the existing `okf:links`.
 14. index-keep-Q14: **Warning for a dead hand-written link outside the zone.** A: kept: such links do not change what the zone lists, but an entry that reaches no concept still gives the warning (answers 3 and 7).
+15. index-keep-Q15: **The sentence an older version wrote in an empty root index** ("No concepts or subdirectories found."). A: the zone replaces it, as it replaces a generated list.
+16. index-keep-Q16: **An unclosed fenced code block that hides the zone.** A: the same treatment as broken comments (answer 12): the file is left untouched, counted as `skipped`, a warning is printed.

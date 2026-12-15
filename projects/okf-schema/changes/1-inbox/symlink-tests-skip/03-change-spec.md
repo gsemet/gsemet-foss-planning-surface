@@ -1,6 +1,6 @@
 # test: skip symlink tests on hosts that refuse symbolic links
 
-Code described: `origin/main` ced5465. Decisions: `02-answers.md` (symlink-skip-Q1 to Q3).
+Code described: `origin/main` ced5465. Decisions: `02-answers.md` (symlink-skip-Q1 to Q6).
 Short name: `symlink-skip`. Destination: running batch batch-02.
 
 ## Goal
@@ -8,7 +8,7 @@ Short name: `symlink-skip`. Destination: running batch batch-02.
 On a machine that cannot create symbolic links, `just preflight` must not fail because of it. The
 tests that need a symbolic link are skipped there, and the skip message says why and what to do.
 The usual case is Windows without Developer Mode, in a session that is not elevated (`WinError
-1314`).
+1314`). The message is printed by `just test` and `just preflight` themselves, with no extra option.
 
 Everywhere else, the CI jobs included, the same tests keep running.
 
@@ -19,6 +19,9 @@ Everywhere else, the CI jobs included, the same tests keep running.
 | Q1 | Skip only when creating a symlink is refused, found by a probe at the start of the test session. Linux, macOS and Windows CI keep running the tests. | Sections 1 and 2 |
 | Q2 | The message gives the cause and both remedies: on Windows, enable Developer Mode or use an elevated session. | Section 1 |
 | Q3 | One shared helper, used by every test file that creates symlinks. | Sections 1 and 3 |
+| Q4 | Add `-rs` to pytest `addopts` in `pyproject.toml`, so `just test` and `just preflight` print the skip reasons, those of the other skips too. | Section 5 |
+| Q5 | On Windows without the symlink privilege, the tests of `test_okf03_boundary.py` that use a junction keep running through the junction. | Section 3 |
+| Q6 | The okfreq defect seen with a junction under `tiers/` goes to a separate CR. This CR does not depend on it. | Out of scope |
 
 ## The situation today
 
@@ -41,9 +44,12 @@ The 13 failures of `test_okfreq_boundary.py` are new. Its helper falls back to a
 when a symlink is refused, but okfreq on Python 3.12 walks into a junction and not into a symlink,
 so the tests get another result. They need a real symlink.
 
+The skip reasons are not printed today: `just test` runs `pytest -n 4`, whose output only says
+`SKIPPED` and the test's name.
+
 ## What changes
 
-Only files under `tests/` change.
+Only files under `tests/` and one line of `pyproject.toml` change.
 
 ### 1. New shared helper: `tests/symlink_support.py`
 
@@ -92,9 +98,8 @@ under `tests/` but in `tests/symlink_support.py` and, to simulate a refusal, in 
   `pytest.skip` blocks and the two local `import pytest`.
 - `tests/test_api.py`: remove the local `_symlink_or_skip`; its callers use the shared function.
 - `tests/test_okf03_boundary.py`: remove `_make_file_link`; its callers use the shared function.
-  `_make_link` keeps its Windows junction fallback, but takes it only when `symlink_refusal()` is
-  not `None`. In every other case, a failed junction included, it calls `symlink_or_skip`. See
-  question 2.
+  `_make_link` keeps its Windows junction fallback (Q5), but takes it only when `symlink_refusal()`
+  is not `None`. In every other case, a failed junction included, it calls `symlink_or_skip`.
 - `tests/test_okfreq_boundary.py`: `_requirements_with_link` uses `symlink_or_skip` in place of
   `_make_link`, so its tests no longer run through a junction. The link is then always a symlink:
   in `test_okfreq_without_the_link_another_error_exits_1`, the `os.rmdir` branch goes and
@@ -119,20 +124,34 @@ system, with or without the privilege, and leave the cached result alone:
 - When the probe succeeded and the link then fails, `symlink_or_skip` raises the error and does not
   skip.
 
+### 5. Printing the skip reasons: `pyproject.toml`
+
+Add `"-rs"` to the `addopts` list of `[tool.pytest.ini_options]`. `just test`, `just test-fast`,
+`just preflight`, the CI jobs and a direct `pytest` run then end with a `SKIPPED` line for each
+place and reason, with the number of tests. The reasons of the other skips are printed too. The
+`justfile` does not change. Its recipe for the okfreq examples clears `addopts`, so its output stays
+the same.
+
+`-rs` also has an effect on failing runs: see question 1.
+
 ### The pull request's description
 
-`AGENTS.md` asks every change to review the six product surfaces. All but the tests are unaffected:
-no command, API, schema, message or packaged file changes, so no documentation, skill, scaffold,
-requirement or example does.
+`AGENTS.md` asks every change to review the six product surfaces. Only the verification surface
+(tests and pytest settings) is affected. No command, API, schema, product message or packaged file
+changes, so no documentation, skill, scaffold, requirement or example does.
 
 ## Out of scope
 
-- Any change under `src/`, to the CI workflows, the `justfile` or `pyproject.toml` (see question 1).
+- Any change under `src/`, to the CI workflows or the `justfile`, and any other change to
+  `pyproject.toml`.
 - The skips that have another cause: the acceptance tests on Windows, and the Windows-only junction
   test `test_boundary_a_windows_junction_counts_as_a_link`.
 - Splitting a test so that its part without a symlink still runs on a refusing host.
 - A lint rule or a test that forbids `symlink_to` in future test files.
-- How okfreq treats a junction under `tiers/` (see question 3).
+- How okfreq treats a junction under `tiers/` (Q6). When it points outside the bundle, `okfreq
+  validate` and `okfreq lint` exit 1 with a frontmatter error on the linked file; with a symlink
+  they exit 2 with `Concept path is outside the bundle`. Seen on Windows with Python 3.12 only. It
+  is filed as its own CR, `okfreq-a-junction-leaving-the-bundle-giv`, in the inbox.
 
 ## Other work in the batch
 
@@ -142,7 +161,8 @@ CR-107 (pull request 80) also edits `tests/test_okfreq_boundary.py`: it adds a `
 ## Evidence
 
 The design was tried on a disposable clone of ced5465 (Windows, Python 3.12), without the tests of
-section 4. Those add to the passed counts below.
+section 4, which add to the passed counts below, and with `-rs` given on the command line instead of
+in `pyproject.toml`.
 
 | Host | Before | After |
 |---|---|---|
@@ -155,9 +175,10 @@ Coverage there was 95.56%, above the required 95%.
 Checks at the head under test:
 
 1. **Refusing host, simulated.** Put this plugin in a folder outside the repository, set
-   `PYTHONPATH` to that folder, and run
-   `uv run -- pytest -n 4 -p refuse_symlinks -rs`. Nothing fails, the coverage threshold holds, and
-   the summary shows the message of section 1 in full.
+   `PYTHONPATH` to that folder and `PYTEST_ADDOPTS` to `-p refuse_symlinks`, and run `just test`.
+   Do not pass `-rs`: the head's own `pyproject.toml` must supply it. Nothing fails, the coverage
+   threshold holds, and the summary shows the message of section 1 in full. The directory-link tests
+   of `tests/test_okf03_boundary.py` are `PASSED` when this runs on Windows (Q5).
 
    ```python
    # refuse_symlinks.py
@@ -175,33 +196,27 @@ Checks at the head under test:
    pathlib.Path.symlink_to = _refuse
    ```
 
-2. **Allowing host.** `uv run -- pytest -n 4 -rs` on a host that allows symlinks: nothing fails and
-   no skip carries the new message.
+2. **Allowing host.** `just test` on a host that allows symlinks, without the plugin: nothing fails
+   and no skip carries the new message. On Windows, the reason of the skipped acceptance tests,
+   `Acceptance tests run the installed POSIX console scripts`, is printed (Q4).
 3. **One helper.** `git grep -nE "symlink_to\(|os\.symlink" <head> -- tests` lists only
    `tests/symlink_support.py` and, if it names them, `tests/test_symlink_support.py`.
-4. **Scope.** `git diff --name-only origin/main...<head>` lists only files under `tests/`.
+4. **Scope.** `git diff --name-only origin/main...<head>` lists only files under `tests/`
+   and `pyproject.toml`, whose only change is the `addopts` entry of section 5.
 5. **Long gate.** `just preflight` passes.
 6. **CI.** All jobs are green: `preflight` (Linux, Python 3.10 to 3.13) and `cross-platform` (macOS
    and Windows). In each job's log, the tests marked `SKIPPED` are the same as in the latest `main`
-   run. This proves the symlink tests still run there.
+   run, and the new message appears in none. This proves the symlink tests still run there.
 
 The simulation does not prove the behaviour on a real Windows host without the privilege. Nobody
 turns off the user's Developer Mode to test it.
 
 ## Questions for the Chief of Staff
 
-1. **Should `just test` and `just preflight` print the skip message?** Today they do not: with
-   `pytest -n 4`, the output only says `SKIPPED` and the test's name. The reason appears only with
-   `-rs`. A contributor would therefore not see the explanation in the run the request is about.
-   Recommended: yes, add `"-rs"` to `addopts` in `[tool.pytest.ini_options]` of `pyproject.toml`.
-   It also prints the reasons of the other skips, 12 lines on Windows. As written, this
-   specification leaves it out.
-2. **On a refusing Windows host, should the directory-link tests of `test_okf03_boundary.py` keep
-   running through a junction?** They pass that way today. Recommended: yes, as written in section
-   3: they need a link to a directory, not a symlink as such, and skipping them would lose working
-   checks. The other choice is to remove the fallback and skip them too.
-3. **Should a separate change request be filed for okfreq and junctions?** With a Windows junction
-   under `tiers/` that points outside, `okfreq validate` and `okfreq lint` exit 1 with a frontmatter
-   error on the linked file. With a symlink they exit 2 with `Concept path is outside the bundle`.
-   Seen on Python 3.12 only; other versions were not tried. Recommended: yes. Nothing here depends
-   on the answer.
+1. **Should the option be `-rfEs` instead of `-rs`?** `-rs` replaces pytest's default report letters
+   (`fE`) and does not add to them. With `-rs`, the final summary lists the skips but no longer lists
+   the `FAILED` and `ERROR` tests; the tracebacks and the failure count remain. This was seen with
+   the locked pytest 9.1.1 and `-n 2`. `-rfEs` prints the skips and keeps the `FAILED` and `ERROR`
+   lines. Recommended: `-rfEs`, which does what Q4 asks without losing anything. As written, this
+   specification follows Q4 to the letter: `-rs`. A yes changes only the option's text in the Q4
+   row, section 5 and check 1.
