@@ -5,7 +5,8 @@ Each scope of a requirements bundle can now say what it holds. `config.yml` acce
 - `okfreq lint` and `okfreq validate` report `W005` (warning, exit code unchanged) for a described scope that no requirement uses, naming a near match that differs only by letter case. A wrong value (empty title or description, non-boolean `apart`) is an error.
 - The HTML reports (site and one page) show titles, converted descriptions, the separate list and a neutral colour `#78716c` for scopes shown apart. Raw HTML in a description is shown as text; only `http://` and `https://` links become links.
 - The Markdown report gains `Title` and `Description` columns, in file order, only when a scope is described. The JSON report carries the three keys (source text); `format_version` stays 3.
-- Docs, the okfreq skills, the shipped requirements guideline, this repository's own `requirements/config.yml` and requirement (new SwRS-OKFSCHEMA-OKFREQ-017, amended -004, -005, -016), the examples and the showcase follow.
+- Docs, the okfreq skills, the shipped requirements guideline, this repository's own `requirements/config.yml` and requirement (new SwRS-OKFSCHEMA-OKFREQ-017, amended -004, -005, -016), the examples and the showcase follow. The site search also finds an area by its description.
+- `README.md` and `docs/spec/okf-rec.md` are unchanged: neither names the keys of a scope in `config.yml` (the README only routes to the docs, the specification lists `config.yml` as holding scopes without their keys).
 
 ## Type of Change
 
@@ -13,10 +14,18 @@ Each scope of a requirements bundle can now say what it holds. `config.yml` acce
 
 ## Checklist
 
-- [ ] I have run `just preflight` and all checks pass
+- [x] I have run `just preflight` and all checks pass (at 324415a)
 - [x] I have added tests that prove my feature works
 - [x] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
+
+## Deliverables
+
+The site built from this repository's own requirements, with the `core` scope shown apart. Before (f9d4df9) the same pages showed the bare identifiers `core`, `okfkb` and `okfreq` with an empty description cell; after (324415a):
+
+![Home page at 1200 px, after 324415a](./home-1200.png)
+![Home page at 390 px, after 324415a](./home-390.png)
+![Area page at 390 px, after 324415a](./area-390.png)
 
 ## Blast radius
 
@@ -32,4 +41,3 @@ Grade: 2. Shared reporting code (core, HTML, Markdown and JSON reports) and the 
 ## Known gaps
 
 - The acceptance tests are skipped on Windows (they need installed console scripts); they run in CI.
-- Browser screenshots of the home and area pages are not yet produced.
