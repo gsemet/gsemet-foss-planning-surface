@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Foreman fills free slots at once; idle slot alarm",
-  "summary": "The Foreman fills a free slot at once; only the record holds a CR back. next lists every takeable CR, cleared blocked ones first. The stack driver takes no slot, a QA order does. A slot idle 20 minutes wakes the Chief of Staff; retro draft gives the idle time. After CR-642.",
+  "summary": "The Foreman fills a free slot at once: next lists every CR it can take, cleared blocked ones first. Only the record keeps one back; a queued CR can be held. After 20 idle minutes the Chief of Staff is woken; the retro draft shows idle time. After CR-642.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "78bff42335052afa60703e707112ebaac7f477855cf7fa031758bf2c51cf37aa",
     "02-answers.md": "924515304ce7ecb40c23cce854c7f9780ab6abf253980c284a0919e4a19b4b7f",
-    "03-change-spec.md": "e8b2ebfb0b6715fa1887395308e05f93eb8bfebaf9f6243e68c4d5ac87eb3696",
+    "03-change-spec.md": "7f6956e80d7b6c7ffe32f022895d60259b6a8a210c9cda0bead16e960d16b6d3",
     "intake/request.md": "cd2befed60e2bb5b7fa7dff9496ff101630760897f3d84a8e237b37782d1cd70"
   },
-  "summarized": "2026-12-16T11:04:05Z"
+  "summarized": "2026-12-16T11:08:30Z"
 }
