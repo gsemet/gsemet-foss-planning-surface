@@ -60,10 +60,10 @@ Grade: 1. Requirement texts only; the source and test files change by marker, co
 - [x] New or changed tests: none, no behaviour change (the wording test and the markers still pass)
 - [x] Requirements: SwRS reworded, four SwRS added with their markers, `just requirements-update` run
 - [x] Changelog: No user-facing change
-- [x] Local gates at `1413e6c`: `just requirements-lint` (validate, lint, log, coverage, main paths, wording, use case diagrams), `just requirements-ids-check` and `just check-markers`: pass
-- [x] Review: approved at `1413e6c` (carried from `7ec5282`)
-- [x] CI green at `1413e6c`
-- [x] Verified at `1413e6c` (carried from `7ec5282`)
+- [x] Local gates at `7531b8a`: `just requirements-lint` (validate, lint, log, coverage, main paths, wording, use case diagrams), `just requirements-ids-check` and `just check-markers`: pass
+- [x] Review: approved at `7531b8a` (carried from `7ec5282`)
+- [x] CI green at `7531b8a`
+- [x] Verified at `7531b8a` (carried from `7ec5282`)
 
 <details>
 <summary>Details</summary>
