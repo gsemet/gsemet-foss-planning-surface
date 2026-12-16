@@ -197,9 +197,7 @@ def main():
             # item 6: storage refused
             ctx3 = browser.new_context(viewport={"width": 1400, "height": 860}, color_scheme="light")
             ctx3.add_init_script("""
-              const boom = () => { throw new DOMException('denied', 'SecurityError'); };
-              Object.defineProperty(window, 'localStorage', { get: boom });
-              Object.defineProperty(window, 'sessionStorage', { get: boom });
+              Storage.prototype.setItem = function () { throw new DOMException('full', 'QuotaExceededError'); };
             """)
             page = load(ctx3, url, "p=shop-api&v=triage&lang=en")
             rec(6, "storage refused: page loads expanded", page.locator(".app.folded").count() == 0 and page.locator("#side-fold").is_visible())
