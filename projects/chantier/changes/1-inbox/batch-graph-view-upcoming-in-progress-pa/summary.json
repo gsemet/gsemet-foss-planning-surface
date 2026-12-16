@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "title": "Batch Graph: Coming, In progress, Finished, centred on In progress",
-  "summary": "Batch Graph reversed (Coming, In progress, Finished), prototype A chosen, centred once at opening. Waits for CR-644. Full-page multi-project mock D made; user still to say what is missing, then destination.",
+  "title": "Batch Graph: zone bands and centring on In progress, Finished on top",
+  "summary": "Order stays Finished, In progress, Coming (user correction). Wants zone bands (mock A), centring on In progress at load, aligned bands and edge shadows on the Batches page. Waits for CR-644. Scroll together or alone: open.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "8ea28c9e2c900d018d7a9e7b296c7db3ce56c17db24dccb8a4390bd8d3b081ed",
+    "02-answers.md": "da964d1082829d22daeaef55909991fef73f225b564e25bb0033c7b8a175ea91",
     "intake/request.md": "3610f8d7dc113372bf5badbf3e4a39ba7ce42b8a35d72dbe15de74d6514f71ce"
   },
-  "summarized": "2026-12-16T07:54:39Z"
+  "summarized": "2026-12-16T08:24:45Z"
 }

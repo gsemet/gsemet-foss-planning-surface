@@ -249,11 +249,11 @@ function wireHover(g, rows = CRS) {
 
 /* ---------- the shell: toolbar, scroll box, centring on In progress, pan ---------- */
 function boot(cfg) {
-  const S = { axis: cfg.axis, flip: false, follow: true };
+  const S = { axis: cfg.axis, flip: !!cfg.flip, follow: true };
   const root = document.getElementById('app');
   root.innerHTML = `<div class="mock">
     <div class="bar"><h2>${cfg.title}</h2><p class="sub">${cfg.sub}</p>
-      <button class="btn" id="flip">${cfg.flipLabel(false)}</button>
+      <button class="btn" id="flip">${cfg.flipLabel(!!cfg.flip)}</button>
       <button class="btn" id="sim">Simulate: CR-209 starts</button>
       <button class="btn" id="away">Pan away (as the user does)</button>
     </div>
@@ -337,9 +337,10 @@ function boot(cfg) {
 
 const S = boot({
   axis: 'v',
+  flip: true,
   title: 'A · Vertical, full-width background bands',
-  sub: 'Coming on top, In progress in the middle, Finished at the bottom. Each zone is a full-width band: dotted grid (not built yet), teal tint (live), flat grey (done).',
-  flipLabel: (f) => (f ? 'Order: Finished on top (today)' : 'Order: Coming on top (new)'),
+  sub: 'Finished on top, In progress in the middle, Coming at the bottom (the order of today). Each zone is a full-width band: flat grey (done), teal tint (live), dotted grid (not built yet).',
+  flipLabel: (f) => (f ? 'Order: Finished on top' : 'Order: Coming on top'),
   caption: 'Opens centred on the middle of the In progress band. Scroll, wheel or drag the background: it stops following and "Recentre" shows. "Simulate" moves CR-209 into In progress: a following box re-centres, a panned one stays.',
   layout: (zs) => zs.map((z) => `<section class="zone z-${z.id}" data-zone="${z.id}"><div class="zin"><div class="zh"><span class="zt">${z.title}</span><span class="zc">${z.rows.length}</span><span class="zs">${z.sub}</span></div>${z.rows.map(node).join('')}</div></section>`).join(''),
 });

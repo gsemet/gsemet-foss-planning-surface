@@ -248,11 +248,11 @@ function wireHover(g, rows = CRS) {
 
 /* ---------- the shell: toolbar, scroll box, centring on In progress, pan ---------- */
 function boot(cfg) {
-  const S = { axis: cfg.axis, flip: false, follow: true };
+  const S = { axis: cfg.axis, flip: !!cfg.flip, follow: true };
   const root = document.getElementById('app');
   root.innerHTML = `<div class="mock">
     <div class="bar"><h2>${cfg.title}</h2><p class="sub">${cfg.sub}</p>
-      <button class="btn" id="flip">${cfg.flipLabel(false)}</button>
+      <button class="btn" id="flip">${cfg.flipLabel(!!cfg.flip)}</button>
       <button class="btn" id="sim">Simulate: CR-209 starts</button>
       <button class="btn" id="away">Pan away (as the user does)</button>
     </div>

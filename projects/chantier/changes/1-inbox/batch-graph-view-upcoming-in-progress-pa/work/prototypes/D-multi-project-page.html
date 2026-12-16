@@ -124,9 +124,9 @@ html, body { overflow: hidden; background: var(--bg); }
 .zone { position: relative; display: flex; flex-direction: column; padding: 12px 0 16px; }
 .zin { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 0 44px 0 12px; }
 .zn { flex: 1; display: flex; flex-direction: column; gap: 10px; }
-.z-coming .zn { justify-content: flex-end; }   /* the CRs sit against the seam to In progress */
+.z-coming .zn { justify-content: flex-start; }   /* the CRs sit against the seam to In progress */
 .z-progress .zn { justify-content: flex-start; }
-.z-finished .zn { justify-content: flex-start; }
+.z-finished .zn { justify-content: flex-end; }
 .empty { margin: auto 0; padding: 14px; border: 1px dashed var(--accent-line); border-radius: var(--radius-card); color: var(--ink3); font-size: var(--text-small); text-align: center; }
 .zh { display: flex; align-items: baseline; gap: 8px; margin-bottom: 2px; }
 .zt { font-size: var(--text-small); font-weight: 600; letter-spacing: var(--caption-spacing); text-transform: uppercase; color: var(--ink3); }
@@ -288,11 +288,11 @@ function wireHover(g, rows = CRS) {
 
 /* ---------- the shell: toolbar, scroll box, centring on In progress, pan ---------- */
 function boot(cfg) {
-  const S = { axis: cfg.axis, flip: false, follow: true };
+  const S = { axis: cfg.axis, flip: !!cfg.flip, follow: true };
   const root = document.getElementById('app');
   root.innerHTML = `<div class="mock">
     <div class="bar"><h2>${cfg.title}</h2><p class="sub">${cfg.sub}</p>
-      <button class="btn" id="flip">${cfg.flipLabel(false)}</button>
+      <button class="btn" id="flip">${cfg.flipLabel(!!cfg.flip)}</button>
       <button class="btn" id="sim">Simulate: CR-209 starts</button>
       <button class="btn" id="away">Pan away (as the user does)</button>
     </div>
@@ -451,7 +451,7 @@ function alignAll() {
 }
 for (const [i, b] of BATCHES.entries()) {
   const col = row.children[i], gs = col.querySelector('.gscroll'), g = col.querySelector('.graph'), rec = col.querySelector('[data-rec]');
-  const S = { axis: 'v', flip: false, follow: b.follow };
+  const S = { axis: 'v', flip: true, follow: b.follow };   // Finished on top, Coming at the bottom
   let quiet = 0;
   const still = () => (quiet = performance.now() + 200);
   const target = () => {

@@ -95,3 +95,21 @@ full-width background bands; B, vertical with In progress as a raised "stage"; C
 - Not asked for the Batch page's single graph, which scrolls with the page itself. To confirm.
 - The question "do the columns scroll together or each alone" got no direct answer ("very good" on the
   aligned mock): still open, asked again.
+
+## Q8. Correction of the order: Finished on top, Coming at the bottom (supersedes Q1's order, Q3's "new order" and the "Assumed from prototype A" bullet)
+
+- The user, on the mock with Coming on top: "why is Finished at the bottom? take my requests again: I asked
+  for the view to be reversed with the finished ones on top and the to-do ones at the bottom, centred at
+  load on the In progress zone."
+- The order is therefore **Finished on top, In progress in the middle, Coming at the bottom**: the order
+  the Graph has today. It contradicts the intake `request.md` ("Coming first, then in progress, then
+  past"), which the Chief of Staff wrote from the owner's words: the user's own latest words rule, and
+  the intake text is to be corrected.
+- Nothing is reversed any more, so: the order of the CRs inside a zone stays today's (a CR below the CRs
+  it waits for, arrows downward, ties in the record's order), and CR-644's "nothing in progress" table
+  keeps its direction as written. Prototype A is kept with Finished on top (`flip` default).
+- What this CR changes, from the user's requests so far: (a) the view is centred at load on the middle of
+  the In progress zone (today its heading is brought to the top); (b) the three zones are set apart by
+  full-width background bands (prototype A); (c) on the Batches page, the bands are aligned across
+  the columns and each column's scroll box has edge shadows (Q6, Q7).
+- The user's "whether the columns scroll together or each alone" question is still open.
