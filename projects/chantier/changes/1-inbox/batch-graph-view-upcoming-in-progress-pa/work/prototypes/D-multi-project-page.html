@@ -85,6 +85,19 @@ svg.edges .head.hl { fill: var(--accent); }
 svg.edges .head.dim { opacity: .15; }
 
 
+.rowwrap { position: relative; flex: 1; min-height: 0; display: flex; }
+.row { align-items: flex-start; overflow: auto; cursor: grab; }
+.row.panning { cursor: grabbing; user-select: none; }
+.col { overflow: visible; min-height: auto; background: var(--grid-bg); background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px); background-size: 16px 16px; }
+.head { position: sticky; top: 0; z-index: 8; border-radius: var(--radius) var(--radius) 0 0; }
+.graph { position: relative; }
+.zone:last-of-type { border-radius: 0 0 var(--radius) var(--radius); }
+.shade { left: 24px; right: 24px; }
+.shade.bot { bottom: 20px; }
+.crumb .sp { flex: 1; }
+.crumb .recentre { position: static; box-shadow: none; }
+.crumb .recentre[hidden] { display: inline-flex; visibility: hidden; }
+
 html, body { overflow: hidden; background: var(--bg); }
 .app { display: grid; grid-template-columns: 248px minmax(0, 1fr); height: var(--h, 860px); }
 .side { display: flex; flex-direction: column; gap: 4px; padding: 16px 12px; border-right: 1px solid var(--side-line); background: var(--side); }
@@ -418,6 +431,7 @@ const NAV = [
   ['Batches', '<rect x="2" y="3" width="3.6" height="10" rx="1"/><rect x="6.2" y="3" width="3.6" height="10" rx="1"/><rect x="10.4" y="3" width="3.6" height="10" rx="1"/>', '4'],
   ['History', '<circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2 1.3"/>', ''],
 ];
+const EMPTY = { coming: 'Nothing queued', progress: 'Nothing in progress', finished: 'Nothing finished yet' };
 const app = document.getElementById('app');
 /* a page of the board fills the window; inside a framed preview it takes a fixed height */
 const fit = () => document.documentElement.style.setProperty('--h', (window.self !== window.top ? 860 : window.innerHeight) + 'px');
@@ -427,71 +441,73 @@ const cols = BATCHES.map((b, i) => {
   const merged = b.rows.filter((c) => !isOpen(c)).length;
   return `<section class="col" data-i="${i}"><div class="head"><a href="#">${b.project} · ${b.batch}</a>
     <span class="state ${b.state}"><svg viewBox="0 0 14 14">${ICON[b.state]}</svg>${b.state === 'running' ? 'Running' : 'Paused'}</span>
-    <div class="facts"><span><b>${merged}</b> of ${b.rows.length} merged</span><span class="bar2"><i style="width:${(100 * merged) / b.rows.length}%"></i></span><span>$${b.spent.toFixed(2)}</span>
-    <button class="recentre" data-rec hidden style="margin-left:auto">◎ Recentre</button></div></div>
-    <div class="cbody"><div class="gscroll"><div class="graph"></div></div><i class="shade top"></i><i class="shade bot"></i></div></section>`;
+    <div class="facts"><span><b>${merged}</b> of ${b.rows.length} merged</span><span class="bar2"><i style="width:${(100 * merged) / b.rows.length}%"></i></span><span>$${b.spent.toFixed(2)}</span></div></div>
+    <div class="graph"></div></section>`;
 }).join('');
 app.innerHTML = `<div class="app"><aside class="side"><div class="brand">chantier</div>
   <div class="picker"><span>All projects</span><small>4 projects ▾</small></div>${nav}<div class="sp"></div><div class="nav" style="color:var(--ink3)">Settings</div></aside>
-  <main class="main"><header class="crumb"><span class="t">Batches</span><span class="m">4 open batches · 3 running, 1 paused</span></header>
-  <div class="row" id="row">${cols}</div></main></div>
-  <div class="hint"><b>Mock.</b> Each column scrolls alone, the row scrolls sideways. Drag a column's background: it moves the column and the row, and that column stops following. The three bands line up across the columns, a band growing where a column has fewer CRs; docs-site is paused, so its In progress band is empty but still there.</div>`;
+  <main class="main"><header class="crumb"><span class="t">Batches</span><span class="m">4 open batches · 3 running, 1 paused</span><span class="sp"></span>
+    <button class="recentre" id="rec" hidden>◎ Recentre</button></header>
+  <div class="rowwrap"><div class="row" id="row">${cols}</div><i class="shade top" id="shT"></i><i class="shade bot" id="shB"></i></div></main></div>
+  <div class="hint"><b>Mock.</b> One vertical scroll for the whole row, so the three bands stay lined up; the heads stay in view. The row also scrolls sideways. Drag any background: it moves both ways and the page stops following; "Recentre" brings it back. Shadows at the top and bottom say there is more.</div>`;
 
-const row = document.getElementById('row');
-const cfgs = [];
-const EMPTY = { coming: 'Nothing queued', progress: 'Nothing in progress', finished: 'Nothing finished yet' };
+const row = document.getElementById('row'), rec = document.getElementById('rec');
+const shT = document.getElementById('shT'), shB = document.getElementById('shB');
+const S = { axis: 'v', flip: true, follow: true };   // Finished on top, Coming at the bottom
+const graphs = [...row.querySelectorAll('.graph')];
+graphs.forEach((g, i) => {
+  const rows = BATCHES[i].rows;
+  g.innerHTML = zones(S, rows).map((z) => `<section class="zone z-${z.id}" data-zone="${z.id}"><div class="zin"><div class="zh"><span class="zt">${z.title}</span><span class="zc">${z.rows.length}</span></div><div class="zn">${z.rows.length ? z.rows.map(node).join('') : `<div class="empty">${EMPTY[z.id]}</div>`}</div></div></section>`).join('') + '<svg class="edges" aria-hidden="true"></svg>';
+  wireHover(g, rows);
+});
 /* the three bands line up across the columns: a band is as tall as the tallest one of its kind */
 function alignAll() {
-  for (const id of ['coming', 'progress', 'finished']) {
+  for (const id of ['finished', 'progress', 'coming']) {
     const zs = [...row.querySelectorAll(`[data-zone="${id}"]`)];
     zs.forEach((z) => (z.style.minHeight = ''));
     const h = Math.max(...zs.map((z) => z.offsetHeight));
     zs.forEach((z) => (z.style.minHeight = h + 'px'));
   }
 }
-for (const [i, b] of BATCHES.entries()) {
-  const col = row.children[i], gs = col.querySelector('.gscroll'), g = col.querySelector('.graph'), rec = col.querySelector('[data-rec]');
-  const S = { axis: 'v', flip: true, follow: b.follow };   // Finished on top, Coming at the bottom
-  let quiet = 0;
-  const still = () => (quiet = performance.now() + 200);
-  const target = () => {
-    const z = (id) => g.querySelector(`[data-zone="${id}"]`);
-    const sb = gs.getBoundingClientRect();
-    const mid = (y) => y - (sb.top + sb.height / 2);
-    const r = z('progress').getBoundingClientRect();     // always drawn here, empty or not
-    return mid(r.top + r.height / 2);
-  };
-  const shTop = col.querySelector('.shade.top'), shBot = col.querySelector('.shade.bot');
-  /* a shadow at an edge says the column goes on beyond it: scroll that way */
-  const shade = () => { shTop.style.opacity = gs.scrollTop > 2 ? 1 : 0; shBot.style.opacity = gs.scrollTop + gs.clientHeight < gs.scrollHeight - 2 ? 1 : 0; };
-  const centre = () => { still(); gs.scrollTop += target(); shade(); };
-  const sync = () => { rec.hidden = S.follow; };
-  g.innerHTML = zones(S, b.rows).map((z) => `<section class="zone z-${z.id}" data-zone="${z.id}"><div class="zin"><div class="zh"><span class="zt">${z.title}</span><span class="zc">${z.rows.length}</span></div><div class="zn">${z.rows.length ? z.rows.map(node).join('') : `<div class="empty">${EMPTY[z.id]}</div>`}</div></div></section>`).join('') + '<svg class="edges" aria-hidden="true"></svg>';
-  const redraw = () => { drawArrows(g, 'v', b.rows); if (S.follow) centre(); shade(); };
-  cfgs.push(redraw);
-  wireHover(g, b.rows);
-  new ResizeObserver(redraw).observe(gs);
-  cfgs.push(() => { if (!S.follow) { still(); gs.scrollTop = 0; } sync(); });
-  gs.addEventListener('scroll', () => { shade(); if (performance.now() > quiet && S.follow) { S.follow = false; sync(); } }, { passive: true });
-  let pan = null;
-  gs.addEventListener('pointerdown', (ev) => {
-    if (ev.pointerType === 'touch' || ev.button !== 0 || ev.target.closest('.card,button,a')) return;
-    pan = { x: ev.clientX, y: ev.clientY, l: row.scrollLeft, t: gs.scrollTop, moved: false };
-    gs.setPointerCapture(ev.pointerId);
-  });
-  gs.addEventListener('pointermove', (ev) => {
-    if (!pan) return;
-    const dx = ev.clientX - pan.x, dy = ev.clientY - pan.y;
-    if (!pan.moved && Math.hypot(dx, dy) < 4) return;
-    pan.moved = true; gs.classList.add('panning');
-    row.scrollLeft = pan.l - dx; gs.scrollTop = pan.t - dy; S.follow = false; sync();
-  });
-  const end = () => { pan = null; gs.classList.remove('panning'); };
-  gs.addEventListener('pointerup', end); gs.addEventListener('pointercancel', end);
-  rec.addEventListener('click', () => { S.follow = true; centre(); sync(); });
+let quiet = 0;
+const still = () => (quiet = performance.now() + 200);
+const headH = () => row.querySelector('.head').offsetHeight;
+const shade = () => {
+  const top = headH() + 16;
+  shT.style.top = top + 'px';
+  shT.style.opacity = row.scrollTop > 2 ? 1 : 0;
+  shB.style.opacity = row.scrollTop + row.clientHeight < row.scrollHeight - 2 ? 1 : 0;
+  rec.hidden = S.follow;
+};
+/* the middle of the In progress band (the same height in every column) at the middle of the room under the heads */
+function centre() {
+  const z = row.querySelector('[data-zone="progress"]').getBoundingClientRect();
+  const rb = row.getBoundingClientRect(), room = rb.top + headH() + 16;
+  still();
+  row.scrollTop += z.top + z.height / 2 - (room + (rb.bottom - room) / 2);
+  shade();
 }
+const redraw = () => { graphs.forEach((g, i) => drawArrows(g, 'v', BATCHES[i].rows)); if (S.follow) centre(); shade(); };
 alignAll();
-requestAnimationFrame(() => { cfgs.forEach((f) => f()); });
-document.fonts?.ready.then(() => { alignAll(); cfgs.forEach((f) => f()); });
+requestAnimationFrame(redraw);
+document.fonts?.ready.then(() => { alignAll(); redraw(); });
+new ResizeObserver(redraw).observe(row);
+row.addEventListener('scroll', () => { if (performance.now() > quiet && S.follow) S.follow = false; shade(); }, { passive: true });
+let pan = null;
+row.addEventListener('pointerdown', (ev) => {
+  if (ev.pointerType === 'touch' || ev.button !== 0 || ev.target.closest('.card,button,a')) return;
+  pan = { x: ev.clientX, y: ev.clientY, l: row.scrollLeft, t: row.scrollTop, moved: false };
+  row.setPointerCapture(ev.pointerId);
+});
+row.addEventListener('pointermove', (ev) => {
+  if (!pan) return;
+  const dx = ev.clientX - pan.x, dy = ev.clientY - pan.y;
+  if (!pan.moved && Math.hypot(dx, dy) < 4) return;
+  pan.moved = true; row.classList.add('panning');
+  row.scrollLeft = pan.l - dx; row.scrollTop = pan.t - dy; S.follow = false; shade();
+});
+const end = () => { pan = null; row.classList.remove('panning'); };
+row.addEventListener('pointerup', end); row.addEventListener('pointercancel', end);
+rec.addEventListener('click', () => { S.follow = true; centre(); });
 
 </script></body></html>
