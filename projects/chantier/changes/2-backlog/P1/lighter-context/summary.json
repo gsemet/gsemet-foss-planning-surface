@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "title": "Lighter context: short AGENTS.md, notes read by range, lean CLI output",
-  "summary": "AGENTS.md keeps the rules only (guard: 500 lines, 18 KB); the CLI scope moves to CONSTITUTION.md, indexed by theme. Worker notes open with a 15-line head block, read by range. New short status <cr>, shorter context: line. Batch-36, after verify-once.",
+  "title": "Short AGENTS.md: the CLI's scope moves to a root CONSTITUTION.md",
+  "summary": "AGENTS.md keeps the rules only (guard: 500 lines, 18 KB); the CLI's scope and exceptions move to CONSTITUTION.md, same rank, read by section. Host row start-driver gets batch-35's 69.9k tokens; the measuring script is kept. Part 1 of 2, waits for no CR.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "c16160cc7994e832b12f0972016980b0c9a8d6e486622fbceadf69cb785d351d",
-    "02-answers.md": "fbac66cdfcc20a6127d9b2a4ef5c7e5b86cdb7c0e03e04e19a2f3e07dec6fe10",
-    "03-change-spec.md": "8babeff1608f777d1924ba528d16865eab8e38b3529d4fc61b95f404086126a8",
+    "02-answers.md": "16b706f9a9138d6e3fec6f6432171b69e8b52ec31036dd5619efd2b0ff60af7e",
+    "03-change-spec.md": "4815bca85adafb6e019fd5dfa5e26ac66a1f247ce7708d5748569376d93ca236",
     "intake/request.md": "5f6388971aeab6fea2630de323d51c7b011b24896f7e1f0471229d6e88cbfb18"
   },
-  "summarized": "2026-12-16T13:25:45Z"
+  "summarized": "2026-12-16T14:16:33Z"
 }

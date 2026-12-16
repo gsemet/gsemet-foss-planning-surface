@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Lighter context: worker notes open with a verdict, shorter CLI lines",
+  "summary": "Specified, for batch-36 after CR-640. Worker notes open with a block of 15 lines at most (verdict, open points); the Driver reads it, then only the part it needs. status <cr> shows one CR, and the context: line is short on T3 Code and Copilot. Help pages stay for P2.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "f034aac7bac1de95189152ed7caf1f8803aa2b3d33a4ae21fc4df7588f8bb396",
+    "02-answers.md": "fcf5cdd517296d0148a40202ddfc3f2464bce8282939967c57a60a1a33473c63",
+    "03-change-spec.md": "88878ee9c20b88b29504fe09304bdec7a87357b868c4d66013d33e4582018a2f",
+    "intake/request.md": "824b13d66d3a12dfb47d9d170e14d5e1a5e26a3687c713b539fd2e6b7c3a4f48"
+  },
+  "summarized": "2026-12-16T14:16:25Z"
+}
