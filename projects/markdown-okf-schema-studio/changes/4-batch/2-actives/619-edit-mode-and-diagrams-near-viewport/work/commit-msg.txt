@@ -1,0 +1,8 @@
+perf: build edit handles near the view, not for the whole page
+
+Turning edit mode on and opening a block on a long document no longer
+wait for every table, list and insertion bar of the page: they appear
+as their block comes near the viewport, and the first Tab press makes
+them all reachable in the same order as before.
+
+Assisted-by: Claude:Sonnet-5.5
