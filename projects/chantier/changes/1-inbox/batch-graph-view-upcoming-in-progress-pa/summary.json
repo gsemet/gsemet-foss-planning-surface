@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Batch Graph: Coming, In progress, Finished, centred on In progress",
+  "summary": "Owner wants the Graph reversed (Coming first) and centred on In progress. Prototype A chosen (vertical, full-width bands). Open: pan behaviour, overlap with CR-644, destination.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "d405c12dbaf60bb94b105f24cd1f6cc3df676fc0526481886ff6a0bef10ccfd5",
+    "intake/request.md": "3610f8d7dc113372bf5badbf3e4a39ba7ce42b8a35d72dbe15de74d6514f71ce"
+  },
+  "summarized": "2026-12-16T07:50:30Z"
+}
