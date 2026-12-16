@@ -13,13 +13,13 @@ from playwright.sync_api import sync_playwright
 ds.Cfg.root = CO
 
 
-def ctx(browser, w=1400, h=860, touch=False, scale=1):
+def ctx(browser, w=1400, h=860, touch=False, scale=1, clock=False):
     c = browser.new_context(
         viewport={"width": w, "height": h}, locale="en-US", timezone_id="UTC",
         color_scheme="light", reduced_motion="reduce", device_scale_factor=scale,
         is_mobile=touch, has_touch=touch,
     )
-    c.clock.set_fixed_time("2026-06-18T10:30:00Z")
+    if clock: c.clock.set_fixed_time("2026-06-18T10:30:00Z")
     c.route_web_socket("**/api/v1/ws", ds.fix_board_socket)
     c.route("**/api/v1/call/board.get", ds.fix_board_call)
     return c
@@ -71,3 +71,24 @@ def tops(me):
         ts = [t for t, h in v_]; hs = [h for t, h in v_]
         out[k] = (max(ts) - min(ts), max(hs) - min(hs), len(v_))
     return out
+
+def mutate(project, cr, **fields):
+    f = SURFACE / "projects" / project / "changes" / "4-batch" / "batch.json"
+    r = json.loads(f.read_text(encoding="utf-8"))
+    for c in r["crs"]:
+        if c["id"] == cr:
+            c.update(fields)
+    f.write_text(json.dumps(r, indent=2) + "\n", encoding="utf-8")
+
+
+def states(p):
+    return p.evaluate("[...document.querySelectorAll('.bcol')].map(c=>c.dataset.col+': '+[...c.querySelectorAll('.band')].map(b=>b.dataset.band+'='+b.querySelectorAll('.node').length).join(' '))")
+
+BG = """
+() => { const r=document.querySelector('.gbox').getBoundingClientRect(); const hh=(document.querySelector('.bhd')||{offsetHeight:0}).offsetHeight; const out=[];
+ for (let y=r.top+hh+20; y<r.bottom-20; y+=8) for (let x=r.left+10; x<r.right-30; x+=8) { const e=document.elementFromPoint(x,y); if(!e) continue;
+   if (e.closest('.node,a,button,.bhd,.gshade')) continue; out.push([x,y,e.tagName+'.'+e.className]); }
+ return out; }
+"""
+def bgpoints(p): return p.evaluate(BG)
+def cardpoint(p): return p.evaluate("(()=>{const e=[...document.querySelectorAll('.gbox .node')].find(n=>{const r=n.getBoundingClientRect();const b=document.querySelector('.gbox').getBoundingClientRect();return r.top>b.top+150&&r.bottom<b.bottom-40});const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2,e.dataset.id]})()")
