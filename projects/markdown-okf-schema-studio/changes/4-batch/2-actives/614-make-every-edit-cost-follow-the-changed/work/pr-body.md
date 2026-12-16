@@ -58,10 +58,10 @@ Grade: 2. Tests, campaign code, a requirement scenario, and the chunking of the 
 ## Test plan
 
 - [x] New or changed tests: new tests only, no previous behaviour to fail on
-- [ ] Requirements: `LIFE-069` scenario S13, markers in the tests, `just requirements-update` run
+- [x] Requirements: `LIFE-069` scenarios S13 and S14, markers in the tests, `just requirements-update` run
 - [x] Changelog: No user-facing change
-- [x] Local gates at `d0112d4`: `just check` passes (its `unit` step failed once on a preference test of `hostBridgeInChromium` under load, passes alone twice and in a full `just unit` rerun: 7292 pass, 0 fail, 45 todo)
-- [x] Review: approved at `d0112d4`
+- [x] Local gates at `b7a783a`: `just check` passes (its `unit` step failed once on a preference test of `hostBridgeInChromium` under load, passes alone twice and in a full `just unit` rerun: 7292 pass, 0 fail, 45 todo)
+- [x] Review: approved at `b7a783a` (carried from the round 5 review of the same diff)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
