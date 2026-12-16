@@ -8,7 +8,23 @@ On the Batch page's Kanban tab each column scrolls its own cards, but nothing sa
 - The shadow follows scrolling, live updates, window and column resizes (for instance the PR panel opening), the zoom and the small cards switch.
 - It takes no click, hover, touch or wheel, is invisible to a screen reader, and moves no card nor changes the scroll length.
 - Triage's columns (the same component) are unchanged.
-- Screenshots: pending.
+- Screenshots: `2-actives` at the top (bottom shadow) and scrolled to the middle (both shadows), before at `75d163e`, after at `2378f8e`.
+
+Before at `75d163e`, `2-actives` at the top:
+
+![Before at `75d163e`, `2-actives` at the top](https://github.com/user-attachments/assets/9d95c086-bc26-4c9f-9745-6ce75a370b01)
+
+After at `2378f8e`, `2-actives` at the top (bottom shadow):
+
+![After at `2378f8e`, `2-actives` at the top (bottom shadow)](https://github.com/user-attachments/assets/7a3a1c81-bdbe-4fb5-a6c0-b56173aa835f)
+
+Before at `75d163e`, scrolled to the middle:
+
+![Before at `75d163e`, scrolled to the middle](https://github.com/user-attachments/assets/969da470-deb6-4eee-a9a6-e91e2cb975d4)
+
+After at `2378f8e`, scrolled to the middle (both shadows):
+
+![After at `2378f8e`, scrolled to the middle (both shadows)](https://github.com/user-attachments/assets/ba7e2900-a6cc-4045-a34f-241b530dd3ac)
 
 ## Blast radius
 
@@ -21,7 +37,7 @@ Grade: 1. Local to the Batch Kanban tab and the column sheet, off unless the tab
 
 ## Known gaps
 
-- **UNVERIFIED:** the look in a real browser (size, equal scroll length, zoom, touch) is not yet proved.
+- A classic (non-overlay) scroll bar was not exercised in the browser: the headless browser draws overlay scroll bars. The shadow takes no pointer event, so it should not cover one.
 
 <details>
 <summary>Details</summary>
@@ -46,12 +62,12 @@ Users see a soft shadow at the edge of a Kanban column that can still scroll. No
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`:
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): 124 passed at `2378f8e`
+- [x] Local gates at `2378f8e`: `just scenario` pass; the PR's CI is the pre-push gate
+- [x] Evidence: before at `75d163e`, after at `2378f8e`
+- [x] Review: approved at `186ab53`, committed as `2378f8e`
+- [x] Verified at `2378f8e`
+- [x] CI green at `2378f8e`
 
 </details>
 
