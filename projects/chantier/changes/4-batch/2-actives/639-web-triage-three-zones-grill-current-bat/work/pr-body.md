@@ -50,7 +50,7 @@ Users see a marked CR stay where it is, and a paused batch explain itself. `orde
 - [x] Evidence: before and after captures above
 - [x] Review: approved at d3ad37e (carried from 22ba7d1)
 - [x] Verified at d3ad37e (carried from 22ba7d1)
-- [ ] CI green at d3ad37e
+- [x] CI green at d3ad37e
 
 </details>
 
