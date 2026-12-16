@@ -1,0 +1,24 @@
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+lim-5-pc-shop-api lines [('project', [('1/4', 'some'), ('2/4', 'some'), ('3/4 · held back', 'some'), ('4/4', 'full'), ('3/4 · held back', 'some'), ('4/4', 'full'), ('5/4', 'full'), ('4/4', 'full'), ('3/4', 'some'), ('', 'full'), ('3/4', 'some'), ('2/4', 'some')]), ('surface', [('2/5', 'some'), ('4/5', 'some'), ('5/5', 'cap'), ('7/5', 'full'), ('5/5 · full: 2 in other projects', 'cap'), ('6/5', 'full'), ('8/5', 'full'), ('6/5', 'full'), ('5/5', 'cap'), ('', 'full'), ('4/5', 'some'), ('3/5', 'some')])] ['none running', 'some free', 'full', 'surface limit reached']
+lim-5-pc-docs-portal lines [('project', [('1/2', 'some'), ('2/2', 'full'), ('3/2', 'full'), ('2/2', 'full'), ('3/2', 'full'), ('2/2', 'full'), ('1/2', 'some')]), ('surface', [('2/5', 'some'), ('4/5', 'some'), ('5/5', 'full'), ('7/5', 'full'), ('5/5', 'full'), ('6/5', 'full'), ('8/5', 'full'), ('6/5', 'full'), ('5/5', 'full'), ('', 'full'), ('4/5', 'some'), ('3/5', 'some')])] ['none running', 'some free', 'full', 'surface limit reached']
+lim-5-narrow-shop-api lines [('project', [('1/4', 'some'), ('2/4', 'some'), ('3/4 · held back', 'some'), ('4/4', 'full'), ('3/4 · held back', 'some'), ('4/4', 'full'), ('5/4', 'full'), ('4/4', 'full'), ('3/4', 'some'), ('', 'full'), ('3/4', 'some'), ('2/4', 'some')]), ('surface', [('2/5', 'some'), ('4/5', 'some'), ('5/5', 'cap'), ('7/5', 'full'), ('5/5 · full: 2 in other projects', 'cap'), ('6/5', 'full'), ('8/5', 'full'), ('6/5', 'full'), ('5/5', 'cap'), ('', 'full'), ('4/5', 'some'), ('3/5', 'some')])] ['none running', 'some free', 'full', 'surface limit reached']
+lim-5-narrow-docs-portal lines [('project', [('1/2', 'some'), ('2/2', 'full'), ('3/2', 'full'), ('2/2', 'full'), ('3/2', 'full'), ('2/2', 'full'), ('1/2', 'some')]), ('surface', [('2/5', 'some'), ('4/5', 'some'), ('5/5', 'full'), ('7/5', 'full'), ('5/5', 'full'), ('6/5', 'full'), ('8/5', 'full'), ('6/5', 'full'), ('5/5', 'full'), ('', 'full'), ('4/5', 'some'), ('3/5', 'some')])] ['none running', 'some free', 'full', 'surface limit reached']
