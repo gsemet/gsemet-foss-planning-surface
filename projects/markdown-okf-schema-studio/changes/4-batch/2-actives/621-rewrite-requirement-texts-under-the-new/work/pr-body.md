@@ -81,9 +81,9 @@ Grade: **1**. Requirement texts and traceability markers only; no runtime code, 
 - [x] New or changed tests: No behaviour change; marker and comment lines only
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [x] Local gates at `4e20706`: `just check` pass at `0428c49` (before a one-line change of one requirement step); at `4e20706`: wording script 0 lines in the four scopes, `just requirements-lint`, `just check-markers`, `okfreq validate --check-links` 0 errors, `just requirements-ids-check`
-- [x] Evidence: `okfreq trace` before and after at `0428c49` (carried to `4e20706`: only a requirement step label changed): 0 differences for the requirements not split
-- [x] Review: approved at `4e20706` (carried from `0428c49`, plus the review of the one-line change)
+- [x] Local gates at `59ecfe6`: `just check` pass at `0428c49` (before two one-step changes of one requirement); at `59ecfe6`: wording script 0 lines in the four scopes, `just requirements-lint`, `just check-markers`, `okfreq validate --check-links` 0 errors, `just requirements-ids-check`
+- [x] Evidence: `okfreq trace` before and after at `0428c49` (carried to `59ecfe6`: only the requirement GFM-003 changed after it, no marker): 0 differences for the requirements not split
+- [x] Review: approved at `59ecfe6` (carried from `4e20706`, which holds the committed changes of the earlier passes)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 

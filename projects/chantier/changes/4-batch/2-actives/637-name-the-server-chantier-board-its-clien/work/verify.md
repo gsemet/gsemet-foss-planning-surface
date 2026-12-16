@@ -1,0 +1,20 @@
+# Verify CR-637
+
+Head: f06566f58759817c19c2c965204c3a2e485d13dc
+
+All claims judged at f06566f (worktree HEAD == PR 670 head, `gh pr view`).
+
+1. Long gate: `chantier log CR-637` shows `gate result=pass head=f06566f5... name=scenario run=20261216-115857-2720`; facts' last gate log 20261216-115857.log "result: pass at f06566f58759817c19c2c965204c3a2e485d13dc". CI at f06566f green per the Driver's note (windows 2/2 red once on test_open_empty_batch:271, green on rerun; flake, not changed by this CR as far as the log shows).
+2. Greps (`git grep -il` for surface server, forge hub, web board, CR board, CR pane, -w webUI, -w TUI, /chantier-board, 'chantier-board', the command regex; release-notes and evals/results excluded): only test_command_names.py, hooks/register.test.tsx (asserts old pane name absent), and for the command regex AGENTS.md, CONTRIBUTING.md, docs/chantier-web.md:95, allow-rules.md topic, permissions.py, declare/live.py:8, test_allow_rules.py, test_board_names_migration.py. Context read for AGENTS.md:61, CONTRIBUTING.md:110 (P10 text naming old rules on purpose), permissions.py:303 (P10 matcher), declare/live.py:8 and docs/chantier-web.md:95 (the match is "board live"/"board watch" in plain prose "running board live ...", not a command). `-w TUI` hits only PNG bytes. `find . -type d -name hub -o -name writer` (outside .git, .venv, node_modules): none. PASS.
+3. Commands: `chantier serve` and `chantier webui` -> exit 2 `invalid choice` (webui: "maybe you meant 'web'?"); `chantier board watch` -> exit 2 `unrecognized arguments: watch`; `board --help` and `web --help` print usage; command list holds `board`, `web`, `live`. `help planning-sync` and `help board-restart` print their topics. PASS.
+4. Probe on a temp surface (temp git repo, git folder holding only server.json with a key, server.json.lock, hub.lock, writer.lock), `chantier board --seat probe-ver --port 0 --host 127.0.0.1` started and wrote board.json (old key kept, entries board/forge/plansync, port 61255), board.json.lock, board-forge.lock, board-sync.lock. board-sync.wake was NOT created in this probe (wake is created on a change; its migration from writer.wake is covered by test_the_older_wake_and_state_lock_files_are_migrated, passing). The Board ended on its own when the probe's piped launcher closed (PID 22792 gone, port silent, checked); nothing left running; temp surface removed. Chantier Web "opens with the same key": same key kept in board.json (not opened in a browser) -> PARTIAL, wake file not seen live.
+5. Tests: `pytest tests/test_board_names_migration.py tests/test_command_names.py` 33 passed; `tests/test_status_index_services.py` 14 passed; hooks/register.test.tsx holds the old-index and old server.json fall-through tests (not run by me, CI covers).
+6. Docs: every `chantier-web/*.png` linked in docs/chantier-web.md exists (33 files in docs/chantier-web/); the other links in docs/*.md to .png/.svg resolve; `chantier-board.svg` exists; docs/board-mod-*.png (5) still exist, not retaken (named UNVERIFIED in the PR's Known gaps). No image opened for the username look (not captured by me; PR images not viewed individually) -> UNVERIFIED for the look.
+7. UNVERIFIED (named in the PR): /chantier-pane in a real Claude Code session; a run against a real older build's Board and watcher; the five board-mod screenshots.
+8. PR description: renders; matches the diff at the head on what I checked (renames, files, docs moves). Review box unchecked and "Verified" unchecked: fine.
+
+Wording: Test plan: "Local gates at 21955df: `just check-changed`, long gate `scenario`" -> "Local gates at f06566f: `just check-changed`, long gate `scenario`" (the long gate passed at f06566f; 21955df is two heads back)
+Wording: Test plan: "- [ ] Review: approved at `<sha7>`" -> "- [ ] Review: approved at `f06566f`" (Driver's note: inspector approved at f06566f58, move 21955df..f06566f5)
+Wording: Test plan: "- [ ] New or changed tests (they fail on the previous code)..." -> check it: CI green at f06566f and the tests above pass
+
+VERIFIED
