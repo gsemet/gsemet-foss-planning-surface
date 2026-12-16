@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Demo driver: show the owner what a stack or a batch delivers",
+  "summary": "A Demo driver replaces demo-explorer: it prepares a visit and a local environment on the top commit, and the Chief of Staff guides the owner, before a finished stack merges, near a batch's end or when asked. Q1 to Q30 and the critic's findings are folded in; no open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "fae8e2c20a40686ba79a8f4b19979da67ef308728bf4695baa2f3dca4f4b9a1b",
+    "02-answers.md": "3b4486f70014d629225d921c5265d240832b9b9a3da682b90e9a5f82df0731fd",
+    "03-change-spec.md": "3b2aa6ee82f8b6adda7d5e24b84c299fdad0a1af4d4112ad98236d937546cc21",
+    "intake/request.md": "9b2f2b7b50a33442e6ce170f021cf6198d530a7c473623e08a0162bf53e1bce5"
+  },
+  "summarized": "2026-12-16T15:57:06Z"
+}

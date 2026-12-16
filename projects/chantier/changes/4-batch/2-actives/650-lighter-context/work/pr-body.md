@@ -44,11 +44,9 @@ Sessions start about 9k tokens lighter, an expectation and no target. Anyone cha
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: `just check-changed` on the base
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
+- [ ] New or changed tests: the size guard and the rules test (new), six tests re-pointed at `CONSTITUTION.md`
+- [x] Local gates at `34262f1`: `just check-changed <base>`: pass (613 passed)
+- [x] Review: approved at `2378f8e` plus uncommitted changes, committed as `34262f1`
 - [ ] CI green at `<sha7>`
 
 </details>
