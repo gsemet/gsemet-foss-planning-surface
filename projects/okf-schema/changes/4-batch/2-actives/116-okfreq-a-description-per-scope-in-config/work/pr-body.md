@@ -41,4 +41,5 @@ Grade: 2. Shared reporting code (core, HTML, Markdown and JSON reports) and the 
 ## Known gaps
 
 - The acceptance tests are skipped on Windows (they need installed console scripts); they run in CI.
+- The `cross-platform (macos-latest)` job is cancelled by the runner at this head; it is cancelled the same way on `main` at f9d4df9. The Linux and Windows jobs pass.
 
