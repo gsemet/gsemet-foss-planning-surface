@@ -74,3 +74,4 @@ Grilled with the user in French, 2026-12-16. Answers recorded in English.
   the CR's folder (the folder moves with the CR).
 
 Destination: running batch
+- **Q17 (not in this CR).** After the specification was final and the CR was in batch-36 as CR-652, the user asked that a Griller in a session of its own end with a very clear closing message (done, or what remains). Not added here, so the specification in the batch stays as it was; filed as its own inbox item (same area: the Griller's card).

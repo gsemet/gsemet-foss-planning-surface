@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Griller: clear closing message, questions through the tool in batches",
+  "summary": "Not grilled. A Griller ends with 'done, close this session' or what remains, and always asks its questions through the question tool in batches, unasked.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "4054035caf4c3e96f9e775773a06766426c5ef49eec732f98aae1ff6993f1039",
+    "intake/request.md": "24f91317ef10c50463c449865f8f1d4191e8aafca27049f8a29dd448c7432d62"
+  },
+  "summarized": "2026-12-16T15:19:37Z"
+}

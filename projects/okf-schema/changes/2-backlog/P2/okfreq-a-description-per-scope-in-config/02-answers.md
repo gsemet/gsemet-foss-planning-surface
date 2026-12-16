@@ -33,3 +33,5 @@ Third series (2026-12-16, shown as mockups; the user: "A partout", A everywhere)
 14. scope-description-Q12: **Heading of the separate list.** A as asked to the user: "Other areas" (short, true for any project). This is not the spec-writer's recommendation.
 15. scope-description-Q13: **Neutral colour.** A: `#78716c`, which no area uses.
 16. Told to the user with these questions, no objection: in a home page row with a description, the title is the link to the area and not the whole row; a description is readable in full, on narrow screens too.
+
+17. scope-description-Q14 (2026-12-16): **Specification approved.** The user: A. Destination unchanged: running batch batch-02.
