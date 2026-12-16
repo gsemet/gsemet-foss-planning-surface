@@ -20,3 +20,12 @@ Q6 (detail kept): the closed Timeline leaves out the gates, the stack and QA dri
 
 Q7 (CR with an end but no start): draw the end mark alone, with "Start not recorded". Same status as Q6.
 Spec critic: runs (changes the closed batch record's format, costly if wrong).
+
+## Spec critic round (2026-12-16)
+The spec critic returned 6 findings on `03-change-spec.md`. The user said "finalise les specs et met en batch" (2026-12-16); the Chief of Staff's recommendations stand as the decisions, and the user may flip any of them.
+
+Q8 (old batches, dates): for batches 21 to 35, read each CR's archived `STATUS.json` in its CR folder when present, else the batch record; the view says which source it used. Never "never recorded" for a time that an archived `STATUS.json` holds.
+Q9 (Driver runs): keep each step's kind and start for every Driver run, with no note text.
+Q10 (closed batch, project slots line): the "Project slots" line is not drawn in a closed batch; the note above the view names it (it was never recorded).
+Small fixes, no question: add an overlap section naming CR-638 (Timeline slots) and the two inbox items that touch the same files; reason wording "this batch's record does not hold its CRs' times"; add the `docs/server-api.md` item.
+Spec critic: a second pass only if the spec changes much.
