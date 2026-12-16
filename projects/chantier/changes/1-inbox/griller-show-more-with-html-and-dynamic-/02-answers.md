@@ -57,11 +57,20 @@ Grilled with the user in French, 2026-12-16. Answers recorded in English.
   of the app, clearly explained (what each state is, how to switch, what is not real).
 
 - **Trial on T3 Code (2026-12-16, user's word "test what you can test")**: the Griller wrote
-  `work/prototypes/trial-html-render.html` (a Triage card in three grill states, built with the real tokens of
+  `prototypes/01-html-render-trial/trial-html-render.html` (a Triage card in three grill states, built with the real tokens of
   Chantier Web's `tokens.css`), checked it with `html_preview` (PNG 728 x 282, no console message), showed it with
   `html_render`, then asked a question with `AskUserQuestion`. User's answer: the page is visible while the question
   is open and its A/B/C buttons work. Finding: on the dark T3 theme the product's white look sits in a box with its
   own background, as the spec says (`html` and `body` stay transparent). This is the evidence for the `show-visual`
   row's trial (the row can become `proved` for these two points).
+
+- **More trials, T3 Code (2026-12-16, "do all the tests")**: a 1400 px page in the chat's 728 px scrolls sideways
+  (user confirmed; `prototypes/01-html-render-trial/trial-wide.html`); the real Board opens in the T3 browser tab
+  with `preview_open` on its read-only link and `preview_snapshot` captures it (the agent saw the Home page; the tab
+  was closed after).
+- **Q16. One home for mocks and prototypes** (the critic's question, user picked A): `prototypes/NN-<idea>/`, the
+  cards' existing home (one folder per version, a README, the retained version goes in the PR's archive). This
+  **replaces Q11**: no `work/prototypes/`. Paths cited in the specification and in `02-answers.md` are relative to
+  the CR's folder (the folder moves with the CR).
 
 Destination: running batch

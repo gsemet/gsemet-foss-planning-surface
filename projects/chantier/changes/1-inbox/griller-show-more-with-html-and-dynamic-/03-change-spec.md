@@ -2,11 +2,11 @@
 
 ## Goal
 
-In a grill, the user sees what is being discussed instead of only reading about it. When a question is visual, the Griller shows a rendering in the chat without being asked. A mock of a change to an existing interface reads as the real page, in its current look. Before each round of questions a short recap lets a user who left and came back see where the discussion stands.
+In a grill, the user sees what is being discussed instead of only reading about it. When a question is visual, the Griller shows a rendering in the chat without being asked. A mock of a change to an existing interface reads as the real page, in its current look. Before each round of questions a short recap lets a user who left and came back see where the discussion stands. The last question of a grill always comes after a summary of what will be done and the final mock.
 
 This CR changes instructions and host data: cards, host rows, docs and the tests that guard them. It changes no CLI code.
 
-Paths below that start with `references/` are under `skills/chantier/`; tests are under `skills/chantier/scripts/cli/tests/`.
+Paths below that start with `references/` are under `skills/chantier/`; tests are under `skills/chantier/scripts/cli/tests/`. `01-intent.md`, `02-answers.md`, `intake/` and `prototypes/` are in this CR's folder, and their paths are relative to it.
 
 ## What changes
 
@@ -23,6 +23,11 @@ The rules below live in one new help topic, `grill-visuals`, and nowhere else (Q
 - The file recommends favouring visual supports so that the human understands, and leaves the choice of the most effective one to the Griller. It gives no list of uses.
 - The means are the host's: `$CHANTIER host show-visual` (part 2).
 
+**A mock is a prototype (Q15).**
+- The two words mean the same thing in the file.
+- It is a static HTML page, or a dynamic HTML page, reduced, that shows one or several states of the app.
+- It is clearly explained: what each state is, how to switch between them, what is not real.
+
 **Current look by default (Q2, Q10).**
 - A mock of a change to an existing interface starts from the real page. The Griller reads the real client's styles and components (its `DESIGN.md` when it has one, its classes and colours), reuses them as they are, and changes only what the CR changes.
 - Default rule: a mock respects the product's current theme and visual, with the same look and the same components. It never proposes something completely different.
@@ -32,9 +37,10 @@ The rules below live in one new help topic, `grill-visuals`, and nowhere else (Q
 **No way to show it (Q4).**
 - On a host that shows nothing in the chat, the Griller offers the user the options it has there: an HTML file in the CR's folder, given by its path and opened by the user's own means, or text. It does what the user picks, decides neither itself, and invents no host means.
 
-**Keep the mock (Q5, Q11).**
-- Every mock the Griller makes goes in `work/prototypes/`. `intake/` holds only a mock that arrived with the request, and is never edited.
-- The mock's file is kept in the CR's folder and named by its path in `02-answers.md`, with the variant the user chose when there were several.
+**Keep the mock (Q5, Q16).**
+- Every mock the Griller makes goes in `prototypes/NN-<idea>/`, the existing home of prototypes, under its existing rules: one folder per version, with a `README.md`. The retained version is the one that goes in the PR's archive, when the project asks for an archive.
+- `intake/` holds only a mock that arrived with the request, and is never edited.
+- `02-answers.md` names the retained mock by its path, with the variant the user chose when there were several. The path is relative to the CR's folder, because the folder moves with the CR.
 
 **A page too wide for the chat (Q12).**
 - Make it fit the chat's width with horizontal scrolling, or give the file's path. Start no local server for it.
@@ -44,38 +50,61 @@ The rules below live in one new help topic, `grill-visuals`, and nowhere else (Q
 - It comes before the questions' own text, and is sent by the same means as that text (`$CHANTIER host ask-questions`), so that it stays readable above the questions.
 - The full restatement before "grilled enough?" stays as it is. The recap does not replace it.
 
+**The final question (Q14).**
+- The final question ("grilled enough?" and the destination) always follows two things in the chat: a summary of what will be done (the full restatement), then the final version of the mock, when the CR has one.
+- The mock shown there is the one that is kept and that the specification cites, not an earlier version.
+- On a host that shows nothing in the chat, the offer of Q4 applies to the final mock too.
+- `references/topics/grill-options.md` says "'Grilled enough?' follows the complete restatement". That sentence gains the final mock and points to `help grill-visuals`; its options and formats do not change.
+
 ### 2. A new host row, `show-visual`: `references/hosts/*.json`
 
 Add one row, `show-visual`, named "Show a visual in the chat", roles `chief-of-staff` and `griller`, right after `ask-questions` in all three files. `test_host_rows.py` requires every host to hold the same capabilities in the same order. So the answer "Other hosts: no row today" (Q3) becomes a row on those hosts that says no means is recorded and points to the offer of Q4; it names no tool.
 
 | File | What its means say |
 | --- | --- |
-| `t3code.json` | Write the page in the CR's folder, check it with `html_preview` (`path`; it returns a PNG and `contentHeight`), then show it with `html_render` (`path`, `title`, and that `contentHeight` as `height`). Variants: one interactive page with an A/B/C switch, not one page each. The chat is about 728 px wide; a wider page scrolls horizontally, or its path is given; no local server. The T3 browser tab (`preview_*`) is only for a page that already has an address, such as the real Board on localhost. The product's own colours and background go in a box inside the page: `html_render` wants no background on `html` and `body`. |
-| `claude-code.json` | No means to show a page in the chat is recorded on this host. Offer the user an HTML file in the CR's folder, with its path, or text; do what they pick. |
+| `t3code.json` | Write the page in the CR's `prototypes/NN-<idea>/`, check it with `html_preview` (`path`; it returns a PNG and `contentHeight`), then show it with `html_render` (`path`, `title`, and `contentHeight` as `height`, at most 2000). Variants: one interactive page with an A/B/C switch, not one page each. The chat is about 728 px wide; a wider page scrolls horizontally, or its path is given; no local server. The T3 browser tab (`preview_open`, then `preview_snapshot` to capture it) is only for a page that already has an address, such as the real Board on localhost. The product's own colours and background go in a box inside the page: `html_render` wants no background on `html` and `body`. |
+| `claude-code.json` | No means to show a page in the chat is recorded on this host. Offer the user an HTML file in the CR's `prototypes/NN-<idea>/`, with its path, or text; do what they pick. |
 | `copilot.json` | The same as Claude Code. |
 
-Each row has 2 to 4 means of at most 160 characters, with no date, CR number or history. Each is marked `untested`, since no trial is recorded. The T3 Code row becomes `proved` only if the trial in "Evidence" is run and recorded.
+Each row has 2 to 4 means of at most 160 characters, with no date, CR number or history. The T3 Code row is marked `proved`: the trials under "Evidence" exercised each of its means. The Claude Code and Copilot rows are marked `untested`.
 
 ### 3. The Board's headless Griller: `references/griller.md`
 
-A run started from the board follows `## How you grill`, but may run neither `$CHANTIER help`, `$CHANTIER host` nor any command beyond its four. It may read the plugin's skill folder. Add to `## Started from the board`: read `topics/grill-visuals.md` by its path before the first question; this chat shows no page, so for a visual question offer an HTML file in the CR's folder, with its path, or text, and do what the user picks. Its permissions and commands do not change.
+A run started from the board follows `## How you grill`, but may run neither `$CHANTIER help`, `$CHANTIER host` nor any command beyond its four. It may read the plugin's skill folder. Add to `## Started from the board`: read `topics/grill-visuals.md` by its path before the first question; this chat shows no page, so for a visual question, and for the final mock, offer an HTML file in the CR's `prototypes/NN-<idea>/`, with its path, or text, and do what the user picks. Its permissions and commands do not change.
 
 ### 4. From the mock to the specification: `references/spec-writer.md`
 
-Add one rule: when `02-answers.md` names a mock, read it and cite its path in the specification as the visual reference. The evidence section then asks for the result to be compared with it, so that the Coder and the Verifier find it again (Q5). The Coder's and Verifier's cards do not change: both already work from the specification.
+Add one rule: when `02-answers.md` names a mock, read it and cite its path in the specification as the visual reference. The path is relative to the CR's folder, as in `02-answers.md` (Q16). The evidence section then asks for the result to be compared with it, so that the Coder and the Verifier find it again (Q5). The Coder's and Verifier's cards do not change: both already work from the specification.
 
 ### 5. Where mocks live: the pages that describe the CR folder
 
-`references/concepts.md` (the CR folder tree), `references/topics/grill-backlog.md` ("Artifacts") and `docs/planning-folder.md` know only `prototypes/NN-<idea>/`. Add the Griller's mocks and their place, `work/prototypes/`, so that no page contradicts the topic. The rules for `prototypes/NN-<idea>/` stay as they are.
+`prototypes/NN-<idea>/` is the one home of mocks and prototypes (Q16), and its rules stay as they are. No second folder is created. These pages already name it for prototypes; each only gains the few words that say a mock is one:
+
+- `references/concepts.md`: the CR folder tree.
+- `references/topics/grill-backlog.md`: "Artifacts".
+- `references/topics/pr-extras.md`: the retained prototype in the PR's archive.
+- `docs/planning-modes.md`: the same archive.
+- `docs/planning-folder.md`: what a CR's folder may hold.
 
 ### 6. Proof files and tests
 
-- `docs/proofs/claude-code.md`, `copilot.md` and `t3code.md`: a `## show-visual` section right after `## ask-questions`, saying what was tried, or that nothing was.
+- `docs/proofs/claude-code.md`, `copilot.md` and `t3code.md`: a `## show-visual` section right after `## ask-questions`. T3 Code's records the trials listed under "Evidence", with what they leave unproved, and without the Board's link or key. The two others say that nothing was tried.
 - `test_host_rows.py`: `KNOWN` goes from 57 to 58.
 - `test_brief_bytes.py`: raise the figures the new text passes, with the docstring's usual line. Measured today: `griller` 7,214 of 7,300; `chief-of-staff` 11,596 of 11,600; `board-griller` 3,046 of 3,100; `spec-writer` 3,203 of 3,300.
 - `test_help_topics.py`: raise `TOPICS_TOTAL` (370,011 of 370,500 today) and `REFERENCES_TOTAL` (701,396 of 701,500) for the new topic.
 - Re-measure at the CR's base: other CRs of the batch may have moved these figures. Raise each only to its new measure, rounded up as the file says.
-- Add one short test on the shipped cards, read at the head under test. It checks that `grill-visuals.md` points to `host show-visual`, states the current-look default with its one exception, and asks for the recap before each round; that `griller-skill.md` makes the topic mandatory and `chief-of-staff.md` names it; that `griller.md` names the file by its path; and that `spec-writer.md` cites the mock.
+- Add one short test on the shipped cards, read at the head under test. It checks that `grill-visuals.md` points to `host show-visual`, states the current-look default with its one exception, asks for the recap before each round, and puts the summary and the final mock before the final question; that `grill-options.md` points to it; that `griller-skill.md` makes the topic mandatory and `chief-of-staff.md` names it; that `griller.md` names the file by its path; and that `spec-writer.md` cites the mock.
+
+### Files shared with other CRs
+
+No dependency: whichever CR lands second rebases and measures the figures again.
+
+| CR | Shared files |
+| --- | --- |
+| CR-645 | `griller-skill.md`, `griller.md`, `chief-of-staff.md`, `concepts.md`, the figures of `test_help_topics.py` |
+| CR-640 | `test_help_topics.py` |
+| CR-642 | `docs/planning-folder.md`, `concepts.md` |
+| CR-649 | `docs/planning-folder.md` |
 
 ## Decisions
 
@@ -91,9 +120,12 @@ Add one rule: when `02-answers.md` names a mock, read it and cite its path in th
 | Q8 | Short recap in the chat, with a small visual if useful | 1 |
 | Q9 | Grilled enough; running batch (batch-36); CLI code and existing mocks out of scope | Out of scope |
 | Q10 | The current look is the default; a new look only on the user's explicit request; variants keep the style | 1 |
-| Q11 | The Griller's mocks go in `work/prototypes/`; `intake/` only for one that arrived with the request | 1, 5 |
+| Q11 | Replaced by Q16. Still true: `intake/` only for a mock that arrived with the request | 1 |
 | Q12 | Too wide: horizontal scrolling at 728 px, or the path; the browser tab only for a page that already has an address; no local server | 1, 2 |
 | Q13 | The rules in one file: mandatory for the Griller, readable by the Chief of Staff, whose card only points to it | 1, 3 |
+| Q14 | The final question follows a summary of what will be done and the final mock, shown in the chat, the one kept and cited | 1, 3 |
+| Q15 | Mock and prototype are the same: static HTML, or reduced dynamic HTML on one or several states, explained | 1, 5 |
+| Q16 | One home, `prototypes/NN-<idea>/`; paths relative to the CR's folder | 1, 2, 3, 4, 5 |
 
 ## Out of scope
 
@@ -111,10 +143,24 @@ Add one rule: when `02-answers.md` names a mock, read it and cite its path in th
 
 | Cell | Result to show |
 | --- | --- |
-| T3 Code | `chantier host show-visual`, run with that host, prints the row naming `html_preview`, `html_render` and the A/B/C switch |
+| T3 Code | `chantier host show-visual`, run with that host, prints the row, marked `proved`, naming `html_preview`, `html_render` and the A/B/C switch |
 | Claude Code | the same command prints that no means is recorded, then the offer (file with its path, or text) |
 | Copilot | the same as Claude Code |
 | Board's headless Griller | its brief, written by `chantier brief board-griller`, holds the text of part 3 |
 
 5. The diff touches no file under `skills/chantier/scripts/cli/src/`.
-6. **Trial on T3 Code**, needed only to mark the row `proved`. In a real Griller thread, show a mock of a Chantier Web page with an A/B/C switch, then ask a question. Record in `docs/proofs/t3code.md` whether the switch works, whether the page reads as the real one, and whether the page and the recap are visible while the question is open. That last point is uncertain: the tool describes the page as shown "above your final reply". Without this trial the row stays `untested` and the PR's Known gaps say so.
+6. **Trials on T3 Code**, already run (2026-12-16) and recorded in `02-answers.md`; the files are in `prototypes/01-html-render-trial/`. `docs/proofs/t3code.md` carries both lists below.
+
+Proved:
+
+- `trial-html-render.html`, a card in three states built with Chantier Web's real tokens: checked with `html_preview`, shown with `html_render`. The user confirmed that the page is visible while a question is open and that its A/B/C buttons work.
+- On T3 Code's dark theme, the product's white look holds in a box with its own background.
+- `trial-wide.html`, a 1400 px page: it scrolls sideways in the chat's 728 px, as the user confirmed.
+- The real Board opened in the T3 browser tab with `preview_open`, and `preview_snapshot` captured it (seen by the agent).
+
+Not proved:
+
+- The recap staying visible while a question is open was not tested separately.
+- "Reads as the real page" was judged by the user on the trial card only, not on a mock of a whole page.
+
+The proved points are enough for `proved`: they cover every means the row names. The two others are about the recap and a mock's fidelity, which are the Griller's rules and not the row's means. The PR's Known gaps name them.

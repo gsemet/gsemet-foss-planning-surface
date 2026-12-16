@@ -13,3 +13,16 @@ Short name: `scope-description`
 Destination: running batch batch-02.
 
 Spec critic: yes, it changes the public configuration and what every report shows.
+
+6. scope-description-Q5 (2026-12-16): **Order.** A: the order of the entries in the file. The keys sit in the scope's own entry under `scopes`; no `order` key.
+7. scope-description-Q6 (2026-12-16): **Described scope that no requirement uses.** A: a warning that does not change the exit code, except that nothing is reported while the bundle has no requirement at all. A wrong value (an empty title, for example) is an error in every case.
+8. scope-description-Q7 (2026-12-16): **Letter case.** B, against the recommendation: `payments` in `config.yml` and `Payments` in a requirement are two scopes; the warning names the near match so that the author corrects the letter case.
+9. scope-description-Q8 (2026-12-16): **"Apart".** A: a separate list under the others on the home page, with one neutral colour; in the tables the scope keeps its place.
+10. scope-description-Q9 (2026-12-16): **Markdown report.** A: two more columns (title, description) and the file's order, only when at least one scope is described; otherwise the report is unchanged.
+11. scope-description-Q10 (2026-12-16): **Markup in a description.** The user, in their own words: "mais il faut la conversion en html" (but it must be converted to HTML). Neither option as written: a description is inline Markdown (emphasis, code, links); the Markdown report keeps it as Markdown and the HTML reports convert it to HTML. Reading by the Griller, told to the user: a title stays plain text, and raw HTML in a description is never passed through to the pages. The JSON report carries the source text.
+12. studio-share-Q4 (2026-12-16), settled in `okfreq-embeddable-report`: an addition does not change a format number, so the JSON report's `format_version` stays 3.
+
+Fixes from the spec critic (2026-12-16, 5 points; checked by the Griller at `origin/main`), no choice for the user:
+- The example's `config.yml` is generated: the `refresh-okfreq-examples` recipe of the `justfile` rewrites the `Core` scope line, and `just preflight` runs it. The recipe must write the description of `Core`, and the evidence is checked after the recipe has run.
+- `format_version` is decided (12 above), no longer proposed.
+- The spec's statement that descriptions are shown as plain text, and that a project's setup gets early warnings, follow answers 7 and 11.
