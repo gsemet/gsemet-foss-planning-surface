@@ -1,0 +1,146 @@
+tiers/strs/delivery/StRS-MDOKFSTUDIO-DELIV-002.md: StRS-MDOKFSTUDIO-DELIV-002: title-length: 79 characters, at most 70
+tiers/strs/embed/StRS-MDOKFSTUDIO-EMBED-001.md: StRS-MDOKFSTUDIO-EMBED-001: title-imperative: the title starts with the verb Embed
+tiers/strs/workspace/StRS-MDOKFSTUDIO-WORK-001.md: StRS-MDOKFSTUDIO-WORK-001: title-length: 81 characters, at most 70
+tiers/strs/workspace/StRS-MDOKFSTUDIO-WORK-006.md: StRS-MDOKFSTUDIO-WORK-006: title-length: 93 characters, at most 70
+tiers/strs/workspace/StRS-MDOKFSTUDIO-WORK-009.md: StRS-MDOKFSTUDIO-WORK-009: one-shall: the description holds 3 SHALL, expected 1
+tiers/strs/workspace/StRS-MDOKFSTUDIO-WORK-009.md: StRS-MDOKFSTUDIO-WORK-009: description-length: 101 words, at most 60
+tiers/strs/workspace/StRS-MDOKFSTUDIO-WORK-009.md: StRS-MDOKFSTUDIO-WORK-009: title-length: 117 characters, at most 70
+tiers/strs/workspace/StRS-MDOKFSTUDIO-WORK-010.md: StRS-MDOKFSTUDIO-WORK-010: title-length: 101 characters, at most 70
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-001.md: SwRS-MDOKFSTUDIO-DELIV-001: one-shall: the description holds 4 SHALL, expected 1
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-001.md: SwRS-MDOKFSTUDIO-DELIV-001: description-length: 138 words, at most 60
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-001.md: SwRS-MDOKFSTUDIO-DELIV-001: title-length: 78 characters, at most 70
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-003.md: SwRS-MDOKFSTUDIO-DELIV-003: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-003.md: SwRS-MDOKFSTUDIO-DELIV-003: description-length: 72 words, at most 60
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-004.md: SwRS-MDOKFSTUDIO-DELIV-004: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-005.md: SwRS-MDOKFSTUDIO-DELIV-005: one-shall: the description holds 3 SHALL, expected 1
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-005.md: SwRS-MDOKFSTUDIO-DELIV-005: implementation-detail: the description holds ```
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-006.md: SwRS-MDOKFSTUDIO-DELIV-006: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-007.md: SwRS-MDOKFSTUDIO-DELIV-007: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-007.md: SwRS-MDOKFSTUDIO-DELIV-007: description-length: 83 words, at most 60
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-008.md: SwRS-MDOKFSTUDIO-DELIV-008: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-008.md: SwRS-MDOKFSTUDIO-DELIV-008: description-length: 124 words, at most 60
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-008.md: SwRS-MDOKFSTUDIO-DELIV-008: title-length: 76 characters, at most 70
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-009.md: SwRS-MDOKFSTUDIO-DELIV-009: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-009.md: SwRS-MDOKFSTUDIO-DELIV-009: description-length: 74 words, at most 60
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-012.md: SwRS-MDOKFSTUDIO-DELIV-012: description-length: 77 words, at most 60
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-013.md: SwRS-MDOKFSTUDIO-DELIV-013: one-shall: the description holds 4 SHALL, expected 1
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-013.md: SwRS-MDOKFSTUDIO-DELIV-013: description-length: 97 words, at most 60
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-014.md: SwRS-MDOKFSTUDIO-DELIV-014: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-014.md: SwRS-MDOKFSTUDIO-DELIV-014: description-length: 67 words, at most 60
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-015.md: SwRS-MDOKFSTUDIO-DELIV-015: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-016.md: SwRS-MDOKFSTUDIO-DELIV-016: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-016.md: SwRS-MDOKFSTUDIO-DELIV-016: description-length: 64 words, at most 60
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-017.md: SwRS-MDOKFSTUDIO-DELIV-017: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-017.md: SwRS-MDOKFSTUDIO-DELIV-017: description-length: 61 words, at most 60
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-019.md: SwRS-MDOKFSTUDIO-DELIV-019: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-020.md: SwRS-MDOKFSTUDIO-DELIV-020: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-021.md: SwRS-MDOKFSTUDIO-DELIV-021: implementation-detail: the description holds ```
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-022.md: SwRS-MDOKFSTUDIO-DELIV-022: description-length: 105 words, at most 60
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-022.md: SwRS-MDOKFSTUDIO-DELIV-022: title-length: 92 characters, at most 70
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-023.md: SwRS-MDOKFSTUDIO-DELIV-023: description-length: 64 words, at most 60
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-024.md: SwRS-MDOKFSTUDIO-DELIV-024: description-length: 64 words, at most 60
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-024.md: SwRS-MDOKFSTUDIO-DELIV-024: implementation-detail: the title holds ```
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-024.md: SwRS-MDOKFSTUDIO-DELIV-024: implementation-detail: the description holds ```
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-024.md: SwRS-MDOKFSTUDIO-DELIV-024: title-length: 85 characters, at most 70
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-026.md: SwRS-MDOKFSTUDIO-DELIV-026: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-028.md: SwRS-MDOKFSTUDIO-DELIV-028: title-length: 89 characters, at most 70
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-032.md: SwRS-MDOKFSTUDIO-DELIV-032: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-033.md: SwRS-MDOKFSTUDIO-DELIV-033: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-033.md: SwRS-MDOKFSTUDIO-DELIV-033: title-length: 92 characters, at most 70
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-001.md: SwRS-MDOKFSTUDIO-EMBED-001: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-001.md: SwRS-MDOKFSTUDIO-EMBED-001: title-length: 83 characters, at most 70
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-002.md: SwRS-MDOKFSTUDIO-EMBED-002: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-002.md: SwRS-MDOKFSTUDIO-EMBED-002: title-length: 84 characters, at most 70
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-003.md: SwRS-MDOKFSTUDIO-EMBED-003: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-003.md: SwRS-MDOKFSTUDIO-EMBED-003: title-length: 77 characters, at most 70
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-004.md: SwRS-MDOKFSTUDIO-EMBED-004: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-005.md: SwRS-MDOKFSTUDIO-EMBED-005: one-shall: the description holds 4 SHALL, expected 1
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-006.md: SwRS-MDOKFSTUDIO-EMBED-006: title-length: 82 characters, at most 70
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-007.md: SwRS-MDOKFSTUDIO-EMBED-007: one-shall: the description holds 4 SHALL, expected 1
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-008.md: SwRS-MDOKFSTUDIO-EMBED-008: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-009.md: SwRS-MDOKFSTUDIO-EMBED-009: one-shall: the description holds 4 SHALL, expected 1
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-009.md: SwRS-MDOKFSTUDIO-EMBED-009: title-length: 88 characters, at most 70
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-010.md: SwRS-MDOKFSTUDIO-EMBED-010: one-shall: the description holds 3 SHALL, expected 1
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-010.md: SwRS-MDOKFSTUDIO-EMBED-010: title-length: 72 characters, at most 70
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-011.md: SwRS-MDOKFSTUDIO-EMBED-011: one-shall: the description holds 3 SHALL, expected 1
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-012.md: SwRS-MDOKFSTUDIO-EMBED-012: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-013.md: SwRS-MDOKFSTUDIO-EMBED-013: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-014.md: SwRS-MDOKFSTUDIO-EMBED-014: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-014.md: SwRS-MDOKFSTUDIO-EMBED-014: title-length: 73 characters, at most 70
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-015.md: SwRS-MDOKFSTUDIO-EMBED-015: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-015.md: SwRS-MDOKFSTUDIO-EMBED-015: title-length: 78 characters, at most 70
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-017.md: SwRS-MDOKFSTUDIO-EMBED-017: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-018.md: SwRS-MDOKFSTUDIO-EMBED-018: title-length: 73 characters, at most 70
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-019.md: SwRS-MDOKFSTUDIO-EMBED-019: one-shall: the description holds 3 SHALL, expected 1
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-020.md: SwRS-MDOKFSTUDIO-EMBED-020: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-020.md: SwRS-MDOKFSTUDIO-EMBED-020: description-length: 70 words, at most 60
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-020.md: SwRS-MDOKFSTUDIO-EMBED-020: title-length: 77 characters, at most 70
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-021.md: SwRS-MDOKFSTUDIO-EMBED-021: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-021.md: SwRS-MDOKFSTUDIO-EMBED-021: title-length: 79 characters, at most 70
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-022.md: SwRS-MDOKFSTUDIO-EMBED-022: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-022.md: SwRS-MDOKFSTUDIO-EMBED-022: title-length: 83 characters, at most 70
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-023.md: SwRS-MDOKFSTUDIO-EMBED-023: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-023.md: SwRS-MDOKFSTUDIO-EMBED-023: title-length: 81 characters, at most 70
+tiers/swrs/embed/SwRS-MDOKFSTUDIO-EMBED-024.md: SwRS-MDOKFSTUDIO-EMBED-024: title-length: 87 characters, at most 70
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-001.md: SwRS-MDOKFSTUDIO-WORK-001: description-length: 118 words, at most 60
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-003.md: SwRS-MDOKFSTUDIO-WORK-003: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-003.md: SwRS-MDOKFSTUDIO-WORK-003: description-length: 130 words, at most 60
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-004.md: SwRS-MDOKFSTUDIO-WORK-004: title-length: 91 characters, at most 70
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-005.md: SwRS-MDOKFSTUDIO-WORK-005: description-length: 71 words, at most 60
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-007.md: SwRS-MDOKFSTUDIO-WORK-007: description-length: 79 words, at most 60
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-010.md: SwRS-MDOKFSTUDIO-WORK-010: one-shall: the description holds 4 SHALL, expected 1
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-010.md: SwRS-MDOKFSTUDIO-WORK-010: description-length: 150 words, at most 60
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-010.md: SwRS-MDOKFSTUDIO-WORK-010: implementation-detail: the description holds `40 ms`
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-012.md: SwRS-MDOKFSTUDIO-WORK-012: description-length: 77 words, at most 60
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-012.md: SwRS-MDOKFSTUDIO-WORK-012: title-length: 81 characters, at most 70
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-017.md: SwRS-MDOKFSTUDIO-WORK-017: implementation-detail: the description holds `600 ms`
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-018.md: SwRS-MDOKFSTUDIO-WORK-018: description-length: 70 words, at most 60
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-021.md: SwRS-MDOKFSTUDIO-WORK-021: implementation-detail: the description holds `100 ms`
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-023.md: SwRS-MDOKFSTUDIO-WORK-023: description-length: 78 words, at most 60
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-026.md: SwRS-MDOKFSTUDIO-WORK-026: description-length: 66 words, at most 60
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-028.md: SwRS-MDOKFSTUDIO-WORK-028: title-length: 74 characters, at most 70
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-029.md: SwRS-MDOKFSTUDIO-WORK-029: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-030.md: SwRS-MDOKFSTUDIO-WORK-030: description-length: 69 words, at most 60
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-031.md: SwRS-MDOKFSTUDIO-WORK-031: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-032.md: SwRS-MDOKFSTUDIO-WORK-032: description-length: 62 words, at most 60
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-033.md: SwRS-MDOKFSTUDIO-WORK-033: one-shall: the description holds 3 SHALL, expected 1
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-033.md: SwRS-MDOKFSTUDIO-WORK-033: description-length: 137 words, at most 60
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-033.md: SwRS-MDOKFSTUDIO-WORK-033: title-length: 76 characters, at most 70
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-034.md: SwRS-MDOKFSTUDIO-WORK-034: title-length: 107 characters, at most 70
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-035.md: SwRS-MDOKFSTUDIO-WORK-035: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-035.md: SwRS-MDOKFSTUDIO-WORK-035: title-length: 75 characters, at most 70
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-036.md: SwRS-MDOKFSTUDIO-WORK-036: one-shall: the description holds 6 SHALL, expected 1
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-036.md: SwRS-MDOKFSTUDIO-WORK-036: description-length: 110 words, at most 60
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-036.md: SwRS-MDOKFSTUDIO-WORK-036: title-length: 91 characters, at most 70
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-037.md: SwRS-MDOKFSTUDIO-WORK-037: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-037.md: SwRS-MDOKFSTUDIO-WORK-037: description-length: 75 words, at most 60
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-038.md: SwRS-MDOKFSTUDIO-WORK-038: description-length: 61 words, at most 60
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-039.md: SwRS-MDOKFSTUDIO-WORK-039: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-039.md: SwRS-MDOKFSTUDIO-WORK-039: description-length: 65 words, at most 60
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-040.md: SwRS-MDOKFSTUDIO-WORK-040: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-040.md: SwRS-MDOKFSTUDIO-WORK-040: title-length: 87 characters, at most 70
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-042.md: SwRS-MDOKFSTUDIO-WORK-042: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-042.md: SwRS-MDOKFSTUDIO-WORK-042: title-length: 75 characters, at most 70
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-043.md: SwRS-MDOKFSTUDIO-WORK-043: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-043.md: SwRS-MDOKFSTUDIO-WORK-043: description-length: 72 words, at most 60
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-044.md: SwRS-MDOKFSTUDIO-WORK-044: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-044.md: SwRS-MDOKFSTUDIO-WORK-044: description-length: 91 words, at most 60
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-044.md: SwRS-MDOKFSTUDIO-WORK-044: title-length: 81 characters, at most 70
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-045.md: SwRS-MDOKFSTUDIO-WORK-045: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-045.md: SwRS-MDOKFSTUDIO-WORK-045: description-length: 68 words, at most 60
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-046.md: SwRS-MDOKFSTUDIO-WORK-046: title-length: 89 characters, at most 70
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-047.md: SwRS-MDOKFSTUDIO-WORK-047: one-shall: the description holds 3 SHALL, expected 1
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-047.md: SwRS-MDOKFSTUDIO-WORK-047: description-length: 102 words, at most 60
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-047.md: SwRS-MDOKFSTUDIO-WORK-047: title-length: 77 characters, at most 70
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-049.md: SwRS-MDOKFSTUDIO-WORK-049: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-049.md: SwRS-MDOKFSTUDIO-WORK-049: title-length: 89 characters, at most 70
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-051.md: SwRS-MDOKFSTUDIO-WORK-051: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-051.md: SwRS-MDOKFSTUDIO-WORK-051: title-length: 80 characters, at most 70
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-052.md: SwRS-MDOKFSTUDIO-WORK-052: title-length: 75 characters, at most 70
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-053.md: SwRS-MDOKFSTUDIO-WORK-053: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-054.md: SwRS-MDOKFSTUDIO-WORK-054: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-054.md: SwRS-MDOKFSTUDIO-WORK-054: title-length: 76 characters, at most 70
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-055.md: SwRS-MDOKFSTUDIO-WORK-055: one-shall: the description holds 2 SHALL, expected 1
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-055.md: SwRS-MDOKFSTUDIO-WORK-055: description-length: 75 words, at most 60
+tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-055.md: SwRS-MDOKFSTUDIO-WORK-055: title-length: 74 characters, at most 70
+requirement wording: 706 requirements checked, 145 warnings (advisory)

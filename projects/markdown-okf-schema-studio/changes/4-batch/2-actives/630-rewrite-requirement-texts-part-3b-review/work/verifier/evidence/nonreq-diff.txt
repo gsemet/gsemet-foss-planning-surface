@@ -1,0 +1,125 @@
++<!-- @implements_req SwRS-MDOKFSTUDIO-REVIEW-081 -->
++# @implements_req SwRS-MDOKFSTUDIO-REVIEW-080
+-// @implements_req SwRS-MDOKFSTUDIO-REVIEW-015
++// @implements_req SwRS-MDOKFSTUDIO-REVIEW-079
++// @implements_req SwRS-MDOKFSTUDIO-REVIEW-079
+-// @implements_req SwRS-MDOKFSTUDIO-REVIEW-007
++// @implements_req SwRS-MDOKFSTUDIO-REVIEW-078
+-// @implements_req SwRS-MDOKFSTUDIO-REVIEW-007
++// @implements_req SwRS-MDOKFSTUDIO-REVIEW-078
+-// @implements_req SwRS-MDOKFSTUDIO-REVIEW-007
++// @implements_req SwRS-MDOKFSTUDIO-REVIEW-078
+-// @implements_req SwRS-MDOKFSTUDIO-REVIEW-007
++// @implements_req SwRS-MDOKFSTUDIO-REVIEW-078
+-// @implements_req SwRS-MDOKFSTUDIO-REVIEW-007
++// @implements_req SwRS-MDOKFSTUDIO-REVIEW-077
+-// @implements_req SwRS-MDOKFSTUDIO-REVIEW-007
++// @implements_req SwRS-MDOKFSTUDIO-REVIEW-077
+-// @implements_req SwRS-MDOKFSTUDIO-REVIEW-007
++// @implements_req SwRS-MDOKFSTUDIO-REVIEW-077
+-    expected = {"StRS-MDOKFSTUDIO-EMBED-001"} | {f"SwRS-MDOKFSTUDIO-REVIEW-0{n}" for n in (72, 73, 74, 75)}
+-    assert expected <= flagged
++    assert "StRS-MDOKFSTUDIO-EMBED-001" in flagged
++    # The four imperative titles of the review scope were rewritten (CR-630): the case is kept on their former titles.
++    for title in (
++        "Change the frames of an image comment",
++        "Remove a frame of an image comment",
++        "Draw frames on an existing thread",
++        "Write the new image target of a thread",
++    ):
++        assert rules(title, GOOD) == ["title-imperative"], title
+-# @tests_req SwRS-MDOKFSTUDIO-REVIEW-054#S1
++# @tests_req SwRS-MDOKFSTUDIO-REVIEW-081#S1
+-# @tests_req SwRS-MDOKFSTUDIO-REVIEW-053#S3
++# @tests_req SwRS-MDOKFSTUDIO-REVIEW-080#S1
+-# @tests_req SwRS-MDOKFSTUDIO-REVIEW-053#S3
++# @tests_req SwRS-MDOKFSTUDIO-REVIEW-080#S1
+-# @tests_req SwRS-MDOKFSTUDIO-REVIEW-053#S4
++# @tests_req SwRS-MDOKFSTUDIO-REVIEW-080#S2
+-# @tests_req SwRS-MDOKFSTUDIO-REVIEW-053#S4
++# @tests_req SwRS-MDOKFSTUDIO-REVIEW-080#S2
+-# @tests_req SwRS-MDOKFSTUDIO-REVIEW-053#S4
++# @tests_req SwRS-MDOKFSTUDIO-REVIEW-080#S2
+-# @tests_req SwRS-MDOKFSTUDIO-REVIEW-053#S4
++# @tests_req SwRS-MDOKFSTUDIO-REVIEW-080#S2
+-# @tests_req SwRS-MDOKFSTUDIO-REVIEW-053#S4
++# @tests_req SwRS-MDOKFSTUDIO-REVIEW-080#S2
+-# @tests_req SwRS-MDOKFSTUDIO-REVIEW-053#S5
++# @tests_req SwRS-MDOKFSTUDIO-REVIEW-080#S3
+-# @tests_req SwRS-MDOKFSTUDIO-REVIEW-053#S5
++# @tests_req SwRS-MDOKFSTUDIO-REVIEW-080#S3
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-015#S6
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-079#S3
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-015#S4
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-079#S2
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-053#S4
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-080#S2
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-053#S5
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-080#S3
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S8
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-078#S2
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S8
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-078#S2
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S7
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-078#S1
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S7
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-078#S1
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S8
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-078#S2
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S8
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-078#S2
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S7
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-078#S1
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S5
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-077#S1
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S7
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-078#S1
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S5
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S6
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-077#S1
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-077#S2
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S6
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-077#S2
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S5
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-077#S1
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S5
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-077#S1
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S5
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-077#S1
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S5
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S6
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-077#S1
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-077#S2
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S2
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-077#S1
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S6
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-077#S2
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S7
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-078#S1
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-015#S6
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-079#S3
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-015#S3
++    // @tests_req SwRS-MDOKFSTUDIO-REVIEW-079#S1
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-006#S1
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S5
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-077#S1
++    // The Side-by-side button turns the diff on.
++    // @tests_req SwRS-MDOKFSTUDIO-REVIEW-006#S1
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-015#S3
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-015#S6
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-079#S1
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-079#S3
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S5
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-077#S1
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S8
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-078#S2
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S5
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-077#S1
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S6
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-077#S2
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S5
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-077#S1
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-007#S8
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-078#S2
+-// @tests_req SwRS-MDOKFSTUDIO-REVIEW-015#S3
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-079#S1
