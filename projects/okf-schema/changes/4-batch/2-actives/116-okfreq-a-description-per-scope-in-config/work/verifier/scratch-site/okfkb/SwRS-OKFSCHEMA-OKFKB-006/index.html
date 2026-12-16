@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behaviour SwRS-OKFSCHEMA-OKFKB-006: Materialize reciprocal knowledge derivations | okf-schema requirements</title>
+<meta name="description" content="When an OKFKB bundle is maintained or validated, the CLI SHALL deterministically materialize and verify computed reverse derivation links from authored canonical source paths without changing authored derivation fields.">
+<link rel="stylesheet" href="../../viewer.css">
+<noscript><style>#search-open,.play{display:none!important}</style></noscript>
+</head>
+<body style="--c:#c2410c">
+<header class="top"><div class="in"><input type="checkbox" id="history" class="hist" aria-label="Show retired requirements"><script>try{document.getElementById("history").checked=localStorage.getItem("okfreq-history")==="1"}catch(error){}</script><span class="site-brand">okf-schema</span><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Areas</a><span class="sep">/</span><a href="../index.html">Knowledge base</a><span class="sep">/</span><a href="../StRS-OKFSCHEMA-OKFKB-001/index.html">StRS-OKFSCHEMA-OKFKB-001</a><span class="sep">/</span><span aria-current="page">SwRS-OKFSCHEMA-OKFKB-006</span></nav><label class="btn hist-label" for="history" title="Show superseded and deprecated requirements">History</label><button class="btn" id="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button></div></header>
+<main>
+
+<p class="eyebrow"><span class="sw" style="background:#c2410c"></span>Behaviour SwRS-OKFSCHEMA-OKFKB-006</p>
+<h1>Materialize reciprocal knowledge derivations</h1>
+<p class="rule">When an OKFKB bundle is maintained or validated, the CLI <strong>SHALL</strong> deterministically materialize and verify computed reverse derivation links from authored canonical source paths without changing authored derivation fields.</p>
+<div class="where"><p>Part of <a href="../StRS-OKFSCHEMA-OKFKB-001/index.html">StRS-OKFSCHEMA-OKFKB-001</a>, outside the paths drawn on its map.</p></div>
+<h2>Scenarios <small>3</small></h2>
+<p class="hint">The situations the tests check; open one to read it.</p>
+<details class="scn"><summary><span class="sid">S1</span><span class="k nom">nominal</span>Materialize reciprocal derivations <span class="tag missing">missing</span></summary><div class="gwt"><div><b>Given</b>an OKFKB bundle whose documents use canonical extensionless `derived_from` paths</div><div><b>When</b>managed lint or `okfkb update` runs</div><div><b>Then</b>every document contains the deterministic `derives_to` reflection of those authored edges without changing `derived_from`</div></div><div class="scn-tests"><b>Tested by</b><p class="hint">None.</p></div></details><details class="scn"><summary><span class="sid">S2</span><span class="k nom">nominal</span>Project derivations as Markdown links <span class="tag missing">missing</span></summary><div class="gwt"><div><b>Given</b>the shipped `Base.schema.yaml`, whose `derived_from` and `derives_to` carry the `link-projection` labels `Derived from` and `Derives to`</div><div><b>When</b>`okfkb update` runs</div><div><b>Then</b>each document with derivations ends with a generated Links section that a plain OKF consumer reads as edges; the authored body above it is unchanged</div></div><div class="scn-tests"><b>Tested by</b><p class="hint">None.</p></div></details><details class="scn"><summary><span class="sid">S3</span><span class="k nom">nominal</span>Detect stale or invalid computed graph data <span class="tag missing">missing</span></summary><div class="gwt"><div><b>Given</b>an OKFKB document with a missing or stale `derives_to` value, or a non-canonical `derived_from` source</div><div><b>When</b>read-only validation runs</div><div><b>Then</b>validation reports the graph inconsistency without modifying any file</div></div><div class="scn-tests"><b>Tested by</b><p class="hint">None.</p></div></details>
+
+<div class="cols">
+  <section><h2>Implemented in <small>0</small></h2><p class="hint">None.</p></section>
+  <section><h2>Tested by <small>0</small></h2><p class="hint">None.</p></section>
+</div>
+
+
+<nav class="pager" aria-label="Behaviours of StRS-OKFSCHEMA-OKFKB-001"><a href="../SwRS-OKFSCHEMA-OKFKB-005/index.html">← SwRS-OKFSCHEMA-OKFKB-005: Consolidate knowledge findings</a></nav>
+
+</main>
+<footer><div class="in">okfreq report generated 2026-12-16T18:15:56.070316+00:00 at commit <a href="https://github.com/gsemet/gsemet-foss-planning-surface/tree/fa8acfd094e92e571dd489cde25efda7aa446a86">fa8acfd0</a></div></footer>
+<div class="search" id="search" hidden role="dialog" aria-label="Search the requirements"><div class="box"><div class="bar"><input id="q" type="search" placeholder="Search use cases, behaviours, files" autocomplete="off" aria-label="Search"><button class="btn" id="search-close" type="button">Close</button></div><div id="results" class="results"></div></div></div>
+<script src="../../search-index.js"></script>
+<script src="../../viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behaviour SwRS-OKFSCHEMA-CORE-007: Interpret and optionally check schema-declared file references | okf-schema requirements</title>
+<meta name="description" content="When annotated file targets are explicitly checked, the base okf-schema API SHALL resolve applicable x-okf-link string annotations and report invalid or skipped targets without modifying document values.">
+<link rel="stylesheet" href="../../viewer.css">
+<noscript><style>#search-open,.play{display:none!important}</style></noscript>
+</head>
+<body style="--c:#78716c">
+<header class="top"><div class="in"><input type="checkbox" id="history" class="hist" aria-label="Show retired requirements"><script>try{document.getElementById("history").checked=localStorage.getItem("okfreq-history")==="1"}catch(error){}</script><span class="site-brand">okf-schema</span><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Areas</a><span class="sep">/</span><a href="../index.html">Validation and formatting</a><span class="sep">/</span><a href="../StRS-OKFSCHEMA-CORE-003/index.html">StRS-OKFSCHEMA-CORE-003</a><span class="sep">/</span><span aria-current="page">SwRS-OKFSCHEMA-CORE-007</span></nav><label class="btn hist-label" for="history" title="Show superseded and deprecated requirements">History</label><button class="btn" id="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button></div></header>
+<main>
+
+<p class="eyebrow"><span class="sw" style="background:#78716c"></span>Behaviour SwRS-OKFSCHEMA-CORE-007</p>
+<h1>Interpret and optionally check schema-declared file references</h1>
+<p class="rule">When annotated file targets are explicitly checked, the base okf-schema API <strong>SHALL</strong> resolve applicable x-okf-link string annotations and report invalid or skipped targets without modifying document values.</p>
+<div class="where"><p>Part of <a href="../StRS-OKFSCHEMA-CORE-003/index.html">StRS-OKFSCHEMA-CORE-003</a>, outside the paths drawn on its map.</p></div>
+<h2>Scenarios <small>5</small></h2>
+<p class="hint">The situations the tests check; open one to read it.</p>
+<details class="scn"><summary><span class="sid">S1</span><span class="k nom">nominal</span>Resolve scalar and list references through the shared API <span class="tag missing">missing</span></summary><div class="gwt"><div><b>Given</b>a string property or array string `items` schema annotated with `resolution` and `syntax`</div><div><b>When</b>a consumer calls `okf_schema.api.check_file_links` or enables `check_links` on base validation</div><div><b>Then</b>the shared checker resolves the target using document-relative, bundle-relative, project-relative, filename-stem, or bundle-relative-stem semantics independently of plain or wikilink syntax</div></div><div class="scn-tests"><b>Tested by</b><p class="hint">None.</p></div></details><details class="scn"><summary><span class="sid">S2</span><span class="k nom">nominal</span>Reject invalid targets and identify checks that cannot run <span class="tag missing">missing</span></summary><div class="gwt"><div><b>Given</b>a missing exact target, malformed annotation, ambiguous basename, rooted escape, or unavailable root</div><div><b>When</b>file-target checking runs</div><div><b>Then</b>invalid targets produce `E10` and unavailable roots or inaccessible matching candidates produce explicit `W15` skips, without rewriting frontmatter or claiming that skipped targets exist</div></div><div class="scn-tests"><b>Tested by</b><p class="hint">None.</p></div></details><details class="scn"><summary><span class="sid">S3</span><span class="k nom">nominal</span>Preserve ordinary validation and existing bundles <span class="tag missing">missing</span></summary><div class="gwt"><div><b>Given</b>an existing bundle, including schemas without file-link annotations</div><div><b>When</b>ordinary validation runs without opting into target checking</div><div><b>Then</b>validation behavior and authored values remain unchanged, with no schema migration</div></div><div class="scn-tests"><b>Tested by</b><p class="hint">None.</p></div></details><details class="scn"><summary><span class="sid">S4</span><span class="k nom">nominal</span>Inspect composed links without losing field identity <span class="tag missing">missing</span></summary><div class="gwt"><div><b>Given</b>annotations in local references, applicable unions or conditional branches</div><div><b>When</b>a consumer inspects valid and invalid links</div><div><b>Then</b>reference and sibling constraints both apply, only the selected conditional branch contributes links, and each value retains an escaped JSON Pointer identity even when property names contain dots, brackets, slashes or tildes</div></div><div class="scn-tests"><b>Tested by</b><p class="hint">None.</p></div></details><details class="scn"><summary><span class="sid">S5</span><span class="k nom">nominal</span>Bound filesystem work and tolerate malformed targets <span class="tag missing">missing</span></summary><div class="gwt"><div><b>Given</b>several documents that refer to the same filename stems</div><div><b>When</b>one bundle validation runs</div><div><b>Then</b>one stem index is shared across the campaign and a subsequent campaign observes newly created ambiguities<br>a target containing a null character produces E10 without interrupting results for other values</div></div><div class="scn-tests"><b>Tested by</b><p class="hint">None.</p></div></details>
+
+<div class="cols">
+  <section><h2>Implemented in <small>0</small></h2><p class="hint">None.</p></section>
+  <section><h2>Tested by <small>0</small></h2><p class="hint">None.</p></section>
+</div>
+
+
+<nav class="pager" aria-label="Behaviours of StRS-OKFSCHEMA-CORE-003"><span></span></nav>
+
+</main>
+<footer><div class="in">okfreq report generated 2026-12-16T18:15:56.070316+00:00 at commit <a href="https://github.com/gsemet/gsemet-foss-planning-surface/tree/fa8acfd094e92e571dd489cde25efda7aa446a86">fa8acfd0</a></div></footer>
+<div class="search" id="search" hidden role="dialog" aria-label="Search the requirements"><div class="box"><div class="bar"><input id="q" type="search" placeholder="Search use cases, behaviours, files" autocomplete="off" aria-label="Search"><button class="btn" id="search-close" type="button">Close</button></div><div id="results" class="results"></div></div></div>
+<script src="../../search-index.js"></script>
+<script src="../../viewer.js"></script>
+</body>
+</html>

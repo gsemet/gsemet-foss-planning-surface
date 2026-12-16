@@ -16,7 +16,7 @@ Saving, replying to, resolving, reopening or deleting a review comment on a larg
 
 ## Impacts
 
-No visual change. The status region and the Problems panel are updated in place, and the host-to-page message gains an optional field. Creating a comment under a `conf.py` with MyST extensions no longer renders the whole document.
+No visual change. The status region and the Problems panel are updated in place, and the message from the host to the page gains an optional field. Creating a comment under a `conf.py` with MyST extensions no longer renders the whole document.
 
 ## Blast radius
 
@@ -34,8 +34,8 @@ Grade: 2. The placement check is shared by every comment creation; the equality 
 - [x] New or changed tests (they fail on the previous code): counter cases for create and move with extensions, and 12 session cases with a diagnostic below, fail before and pass after; Problems panel test; Chromium status-region equality tests; a diagnostic inside the written lines still renders
 - [x] Requirements: SwRS-MDOKFSTUDIO-REVIEW-076, REVIEW-046, MYST-018, MYST-019 updated, `just requirements-update` run
 - [x] Changelog: one `perf:` line under Unreleased naming both cases, with no figure
-- [ ] Local gates: unit, session and Chromium comment tests pass
-- [ ] Review
-- [x] CI green
+- [x] Local gates: unit, session and Chromium comment tests pass, at 53283d7
+- [x] Review: approved at 53283d7 (carried from 6d8f512)
+- [x] CI green at 53283d7 (pull request run and heavy run)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

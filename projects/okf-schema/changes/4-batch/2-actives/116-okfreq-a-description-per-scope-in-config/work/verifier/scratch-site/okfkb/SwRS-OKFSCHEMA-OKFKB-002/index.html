@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behaviour SwRS-OKFSCHEMA-OKFKB-002: Scaffold and install knowledge bases | okf-schema requirements</title>
+<meta name="description" content="The okfkb layer scaffolds knowledge bases with type-aligned tier folders and installs their supporting guidance.">
+<link rel="stylesheet" href="../../viewer.css">
+<noscript><style>#search-open,.play{display:none!important}</style></noscript>
+</head>
+<body style="--c:#c2410c">
+<header class="top"><div class="in"><input type="checkbox" id="history" class="hist" aria-label="Show retired requirements"><script>try{document.getElementById("history").checked=localStorage.getItem("okfreq-history")==="1"}catch(error){}</script><span class="site-brand">okf-schema</span><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Areas</a><span class="sep">/</span><a href="../index.html">Knowledge base</a><span class="sep">/</span><a href="../StRS-OKFSCHEMA-OKFKB-001/index.html">StRS-OKFSCHEMA-OKFKB-001</a><span class="sep">/</span><span aria-current="page">SwRS-OKFSCHEMA-OKFKB-002</span></nav><label class="btn hist-label" for="history" title="Show superseded and deprecated requirements">History</label><button class="btn" id="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button></div></header>
+<main>
+
+<p class="eyebrow"><span class="sw" style="background:#c2410c"></span>Behaviour SwRS-OKFSCHEMA-OKFKB-002</p>
+<h1>Scaffold and install knowledge bases</h1>
+<p class="rule">The okfkb layer scaffolds knowledge bases with type-aligned tier folders and installs their supporting guidance.</p>
+<div class="where"><p>Part of <a href="../StRS-OKFSCHEMA-OKFKB-001/index.html">StRS-OKFSCHEMA-OKFKB-001</a>, outside the paths drawn on its map.</p></div>
+<h2>Scenarios <small>4</small></h2>
+<p class="hint">The situations the tests check; open one to read it.</p>
+<details class="scn"><summary><span class="sid">S1</span><span class="k nom">nominal</span>Scaffold a new knowledge base <span class="tag missing">missing</span></summary><div class="gwt"><div><b>Given</b>an empty target directory</div><div><b>When</b>the user initializes an `okfkb` knowledge base</div><div><b>Then</b>the target contains the required schemas, type-aligned layer directories, indexes, and guidance needed for subsequent knowledge operations, including `playbooks/` for `Playbook` documents and shared `x-okf-link` annotations: `links`/`backlinks` string items use `bundle-relative`/`plain`, while `derived_from`/`derives_to` string items use `bundle-relative-stem`/`plain`</div></div><div class="scn-tests"><b>Tested by</b><p class="hint">None.</p></div></details><details class="scn"><summary><span class="sid">S2</span><span class="k nom">nominal</span>Install into existing content <span class="tag missing">missing</span></summary><div class="gwt"><div><b>Given</b>a target containing authored files</div><div><b>When</b>supporting `okfkb` guidance is installed</div><div><b>Then</b>existing authored files remain unchanged and only missing managed assets are added</div></div><div class="scn-tests"><b>Tested by</b><p class="hint">None.</p></div></details><details class="scn"><summary><span class="sid">S3</span><span class="k nom">nominal</span>Declare the targeted OKF version <span class="tag missing">missing</span></summary><div class="gwt"><div><b>Given</b>an empty target directory</div><div><b>When</b>the user initializes an `okfkb` knowledge base</div><div><b>Then</b>the root `index.md` declares `okf_version: &quot;0.3&quot;`</div></div><div class="scn-tests"><b>Tested by</b><p class="hint">None.</p></div></details><details class="scn"><summary><span class="sid">S4</span><span class="k nom">nominal</span>Ship schemas that follow OKF 0.3 supersession and provenance <span class="tag missing">missing</span></summary><div class="gwt"><div><b>Given</b>the knowledge-base schemas shipped with the package</div><div><b>When</b>a user scaffolds a knowledge base</div><div><b>Then</b>`superseded_by` is declared as one path (a string) and `replaced_by` as a list, and `generated` and `verified` entries need neither `by` nor `at` from the schema, so an incomplete entry is reported as a warning and never as `E4`</div></div><div class="scn-tests"><b>Tested by</b><p class="hint">None.</p></div></details>
+
+<div class="cols">
+  <section><h2>Implemented in <small>0</small></h2><p class="hint">None.</p></section>
+  <section><h2>Tested by <small>0</small></h2><p class="hint">None.</p></section>
+</div>
+
+
+<nav class="pager" aria-label="Behaviours of StRS-OKFSCHEMA-OKFKB-001"><a href="../SwRS-OKFSCHEMA-OKFKB-001/index.html">← SwRS-OKFSCHEMA-OKFKB-001: Provide deterministic knowledge-base operations</a><a class="next" href="../SwRS-OKFSCHEMA-OKFKB-003/index.html">SwRS-OKFSCHEMA-OKFKB-003: Capture immutable knowledge findings →</a></nav>
+
+</main>
+<footer><div class="in">okfreq report generated 2026-12-16T18:15:56.070316+00:00 at commit <a href="https://github.com/gsemet/gsemet-foss-planning-surface/tree/fa8acfd094e92e571dd489cde25efda7aa446a86">fa8acfd0</a></div></footer>
+<div class="search" id="search" hidden role="dialog" aria-label="Search the requirements"><div class="box"><div class="bar"><input id="q" type="search" placeholder="Search use cases, behaviours, files" autocomplete="off" aria-label="Search"><button class="btn" id="search-close" type="button">Close</button></div><div id="results" class="results"></div></div></div>
+<script src="../../search-index.js"></script>
+<script src="../../viewer.js"></script>
+</body>
+</html>

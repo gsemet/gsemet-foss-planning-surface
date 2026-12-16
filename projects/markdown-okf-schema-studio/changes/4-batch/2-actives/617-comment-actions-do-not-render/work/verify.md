@@ -31,3 +31,9 @@ Wording: Test plan: "- [ ] Local gates: unit, session and Chromium comment tests
 Wording: Impacts: "the host-to-page message gains an optional field" -> "the message from the host to the page gains an optional field"
 
 VERIFIED
+
+## Description pass at 53283d7 (posted body of PR 716, `gh pr view 716 --json body`)
+
+Judged at 53283d78330df4281b743479a409053fcdd8b8ba. Renders; matches the 28-file diff (mystRenderContext, placementContext, threadChangeDiagnostics, movedDiagnostics in hostToPage, DiagnosticsController.republish, CHANGELOG perf line with no figure, 4 SwRS). Known gaps name the four gaps (figures with `just perf-campaign --document 500k,2m,comments`, todo cost test, web host, equality corpus). Boxes: tests/gates backed by claims 1 to 4; requirements by claim 5; changelog by claim 6; CI green by log note "PR run 49863698066 green; heavy run 49863730568 green" and `gh pr checks 716` (all pass or skipping); Review by log note "r4 approved at 53283d7 (carried from 6d8f512...)". No internal reference, no issue ticket needed.
+Wording: 0
+VERIFIED

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behaviour SwRS-OKFSCHEMA-CORE-010: Stay inside the bundle | okf-schema requirements</title>
+<meta name="description" content="When a user shows a concept, prints its trust tier or runs a command that walks the bundle, okf-schema SHALL refuse, without reading it, a concept path whose real path, symbolic links followed, is outside the bundle.">
+<link rel="stylesheet" href="../../viewer.css">
+<noscript><style>#search-open,.play{display:none!important}</style></noscript>
+</head>
+<body style="--c:#78716c">
+<header class="top"><div class="in"><input type="checkbox" id="history" class="hist" aria-label="Show retired requirements"><script>try{document.getElementById("history").checked=localStorage.getItem("okfreq-history")==="1"}catch(error){}</script><span class="site-brand">okf-schema</span><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Areas</a><span class="sep">/</span><a href="../index.html">Validation and formatting</a><span class="sep">/</span><a href="../StRS-OKFSCHEMA-CORE-002/index.html">StRS-OKFSCHEMA-CORE-002</a><span class="sep">/</span><span aria-current="page">SwRS-OKFSCHEMA-CORE-010</span></nav><label class="btn hist-label" for="history" title="Show superseded and deprecated requirements">History</label><button class="btn" id="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button></div></header>
+<main>
+
+<p class="eyebrow"><span class="sw" style="background:#78716c"></span>Behaviour SwRS-OKFSCHEMA-CORE-010</p>
+<h1>Stay inside the bundle</h1>
+<p class="rule">When a user shows a concept, prints its trust tier or runs a command that walks the bundle, okf-schema <strong>SHALL</strong> refuse, without reading it, a concept path whose real path, symbolic links followed, is outside the bundle.</p>
+<div class="where"><p>Part of <a href="../StRS-OKFSCHEMA-CORE-002/index.html">StRS-OKFSCHEMA-CORE-002</a>, outside the paths drawn on its map.</p></div>
+<h2>Scenarios <small>4</small></h2>
+<p class="hint">The situations the tests check; open one to read it.</p>
+<details class="scn"><summary><span class="sid">S1</span><span class="k nom">nominal</span>Refuse a concept path that leaves the bundle <span class="tag missing">missing</span></summary><div class="gwt"><div><b>Given</b>a concept path such as `../outside.md` or `../outside`, a Windows drive path outside the bundle, on Windows a name starting with `\` (a path from the root of the drive) outside the bundle, or `.` when a file named like the bundle folder with `.md` added sits beside the bundle</div><div><b>When</b>the user shows it or prints its trust tier</div><div><b>Then</b>okf-schema reports `Concept path is outside the bundle: PATH (bundle: BUNDLE)`, naming the concept path and the bundle, exits 2 on the CLI, raises `FileNotFoundError` in the API, and reads nothing outside the bundle</div></div><div class="scn-tests"><b>Tested by</b><p class="hint">None.</p></div></details><details class="scn"><summary><span class="sid">S2</span><span class="k nom">nominal</span>Refuse a symbolic link that leaves the bundle <span class="tag missing">missing</span></summary><div class="gwt"><div><b>Given</b>a symlinked file inside the bundle whose target is outside it, or a file reached through a symlinked directory that points outside</div><div><b>When</b>the user shows it or prints its trust tier</div><div><b>Then</b>the same refusal as S1 applies and the target is not read</div></div><div class="scn-tests"><b>Tested by</b><p class="hint">None.</p></div></details><details class="scn"><summary><span class="sid">S3</span><span class="k nom">nominal</span>Keep paths that stay inside <span class="tag missing">missing</span></summary><div class="gwt"><div><b>Given</b>`sub/../concept-a.md`, an absolute disk path inside the bundle, or a symlink inside the bundle whose target is inside</div><div><b>When</b>the user shows it or prints its trust tier</div><div><b>Then</b>the concept is shown as before</div></div><div class="scn-tests"><b>Tested by</b><p class="hint">None.</p></div></details><details class="scn"><summary><span class="sid">S4</span><span class="k nom">nominal</span>Refuse a bundle that links outside itself <span class="tag missing">missing</span></summary><div class="gwt"><div><b>Given</b>a bundle in which a symbolic link, or on Windows a junction, in any folder (`_schema/` included) leads outside the bundle, and a link that leads to a folder inside the bundle</div><div><b>When</b>the user runs `validate` (also `--strict`), `list`, `index`, `backlinks`, `lint` (also `--check` and `--diff`), `stats`, or `okfkb` `update`, `validate`, `search`, `get`, `read` or `query` (also as `okf-schema kb ...`)</div><div><b>Then</b>the command scans the whole bundle first, writes `Concept path is outside the bundle: PATH (bundle: BUNDLE). Copy the content into the bundle, or remove the link.`, exits 2, prints no traceback, reads nothing behind the link and leaves every file unchanged; in the API it raises a `FileNotFoundError`; the link that stays inside is followed as before</div></div><div class="scn-tests"><b>Tested by</b><p class="hint">None.</p></div></details>
+
+<div class="cols">
+  <section><h2>Implemented in <small>0</small></h2><p class="hint">None.</p></section>
+  <section><h2>Tested by <small>0</small></h2><p class="hint">None.</p></section>
+</div>
+
+
+<nav class="pager" aria-label="Behaviours of StRS-OKFSCHEMA-CORE-002"><a href="../SwRS-OKFSCHEMA-CORE-009/index.html">← SwRS-OKFSCHEMA-CORE-009: Project schema-declared metadata for plain OKF consumers</a></nav>
+
+</main>
+<footer><div class="in">okfreq report generated 2026-12-16T18:15:56.070316+00:00 at commit <a href="https://github.com/gsemet/gsemet-foss-planning-surface/tree/fa8acfd094e92e571dd489cde25efda7aa446a86">fa8acfd0</a></div></footer>
+<div class="search" id="search" hidden role="dialog" aria-label="Search the requirements"><div class="box"><div class="bar"><input id="q" type="search" placeholder="Search use cases, behaviours, files" autocomplete="off" aria-label="Search"><button class="btn" id="search-close" type="button">Close</button></div><div id="results" class="results"></div></div></div>
+<script src="../../search-index.js"></script>
+<script src="../../viewer.js"></script>
+</body>
+</html>

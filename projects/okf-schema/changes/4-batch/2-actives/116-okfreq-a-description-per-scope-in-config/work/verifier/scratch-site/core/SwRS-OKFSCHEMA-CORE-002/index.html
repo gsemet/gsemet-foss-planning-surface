@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behaviour SwRS-OKFSCHEMA-CORE-002: Create bundles and concepts | okf-schema requirements</title>
+<meta name="description" content="When a user initializes a bundle or creates a concept, okf-schema SHALL create the requested structure and metadata without overwriting an existing target.">
+<link rel="stylesheet" href="../../viewer.css">
+<noscript><style>#search-open,.play{display:none!important}</style></noscript>
+</head>
+<body style="--c:#78716c">
+<header class="top"><div class="in"><input type="checkbox" id="history" class="hist" aria-label="Show retired requirements"><script>try{document.getElementById("history").checked=localStorage.getItem("okfreq-history")==="1"}catch(error){}</script><span class="site-brand">okf-schema</span><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Areas</a><span class="sep">/</span><a href="../index.html">Validation and formatting</a><span class="sep">/</span><a href="../StRS-OKFSCHEMA-CORE-002/index.html">StRS-OKFSCHEMA-CORE-002</a><span class="sep">/</span><span aria-current="page">SwRS-OKFSCHEMA-CORE-002</span></nav><label class="btn hist-label" for="history" title="Show superseded and deprecated requirements">History</label><button class="btn" id="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button></div></header>
+<main>
+
+<p class="eyebrow"><span class="sw" style="background:#78716c"></span>Behaviour SwRS-OKFSCHEMA-CORE-002</p>
+<h1>Create bundles and concepts</h1>
+<p class="rule">When a user initializes a bundle or creates a concept, okf-schema <strong>SHALL</strong> create the requested structure and metadata without overwriting an existing target.</p>
+<div class="where"><p>Part of <a href="../StRS-OKFSCHEMA-CORE-002/index.html">StRS-OKFSCHEMA-CORE-002</a>, outside the paths drawn on its map.</p></div>
+<h2>Scenarios <small>5</small></h2>
+<p class="hint">The situations the tests check; open one to read it.</p>
+<details class="scn"><summary><span class="sid">S1</span><span class="k nom">nominal</span>Initialize and author content <span class="tag missing">missing</span></summary><div class="gwt"><div><b>Given</b>a target path that does not contain the requested bundle or concept</div><div><b>When</b>the user runs `okf-schema init` or `okf-schema new`</div><div><b>Then</b>the CLI creates valid bundle metadata or a concept document with the requested type, title, and relative location</div></div><div class="scn-tests"><b>Tested by</b><p class="hint">None.</p></div></details><details class="scn"><summary><span class="sid">S2</span><span class="k nom">nominal</span>Reject an existing target <span class="tag missing">missing</span></summary><div class="gwt"><div><b>Given</b>the destination bundle or concept already exists</div><div><b>When</b>the same creation command is requested without an explicit supported overwrite mode</div><div><b>Then</b>the command exits unsuccessfully and preserves the existing target</div></div><div class="scn-tests"><b>Tested by</b><p class="hint">None.</p></div></details><details class="scn"><summary><span class="sid">S3</span><span class="k nom">nominal</span>Declare the targeted OKF version <span class="tag missing">missing</span></summary><div class="gwt"><div><b>Given</b>an empty target for `okf-schema init`</div><div><b>When</b>the command creates the bundle</div><div><b>Then</b>the root `index.md` declares `okf_version: &quot;0.3&quot;`</div></div><div class="scn-tests"><b>Tested by</b><p class="hint">None.</p></div></details><details class="scn"><summary><span class="sid">S4</span><span class="k nom">nominal</span>Offer the OKF 0.3 provenance fields in the starter schema <span class="tag missing">missing</span></summary><div class="gwt"><div><b>Given</b>an empty target for `okf-schema init`</div><div><b>When</b>the command creates the bundle</div><div><b>Then</b>`_schema/_base.schema.yaml` describes `generated` (with `by` and `at`), `verified`, `status`, `stale_after` and `sources`, each with a description, and no longer describes the superseded `timestamp`<br>no key inside these fields is required, a missing or empty `generated.by`, a date without a time and a single mapping in place of a list are accepted, and only `status` is limited to `draft`, `stable` and `deprecated`, so that another value is an error for the types whose schema refers to the base schema</div></div><div class="scn-tests"><b>Tested by</b><p class="hint">None.</p></div></details><details class="scn"><summary><span class="sid">S5</span><span class="k nom">nominal</span>Record the provenance of a new concept and remind the author <span class="tag missing">missing</span></summary><div class="gwt"><div><b>Given</b>a path where `okf-schema new` can create a concept, in a bundle of any declared version</div><div><b>When</b>the user runs the command</div><div><b>Then</b>the concept has a `generated` block whose `at` is the current UTC time as `YYYY-MM-DDTHH:MM:SSZ` and whose `by` is the empty string, never a name<br>the command exits 0 and prints one warning on standard error, with the path, that `generated.by` is empty, which `--quiet` keeps, and which a refusal of an existing file does not print<br>`okf-schema validate` reports W22 for the file in a 0.3 bundle, and no W3, until `by` is set</div></div><div class="scn-tests"><b>Tested by</b><p class="hint">None.</p></div></details>
+
+<div class="cols">
+  <section><h2>Implemented in <small>0</small></h2><p class="hint">None.</p></section>
+  <section><h2>Tested by <small>0</small></h2><p class="hint">None.</p></section>
+</div>
+
+
+<nav class="pager" aria-label="Behaviours of StRS-OKFSCHEMA-CORE-002"><span></span><a class="next" href="../SwRS-OKFSCHEMA-CORE-003/index.html">SwRS-OKFSCHEMA-CORE-003: Normalize bundle formatting →</a></nav>
+
+</main>
+<footer><div class="in">okfreq report generated 2026-12-16T18:15:56.070316+00:00 at commit <a href="https://github.com/gsemet/gsemet-foss-planning-surface/tree/fa8acfd094e92e571dd489cde25efda7aa446a86">fa8acfd0</a></div></footer>
+<div class="search" id="search" hidden role="dialog" aria-label="Search the requirements"><div class="box"><div class="bar"><input id="q" type="search" placeholder="Search use cases, behaviours, files" autocomplete="off" aria-label="Search"><button class="btn" id="search-close" type="button">Close</button></div><div id="results" class="results"></div></div></div>
+<script src="../../search-index.js"></script>
+<script src="../../viewer.js"></script>
+</body>
+</html>
