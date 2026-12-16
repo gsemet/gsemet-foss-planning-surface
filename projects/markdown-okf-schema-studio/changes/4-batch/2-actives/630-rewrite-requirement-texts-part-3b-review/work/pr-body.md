@@ -72,7 +72,7 @@ StRS-REVIEW-001, 002, 004 and 005 are approved. They are reworded under the guid
 
 ## Decisions listed
 
-- **Read for a split:** every SwRS with no SHALL or more than one,, plus 009 and 074, were read. Split: 007 (words marked in a changed card and changed blocks found from line hunks: two code units, two tests), 015 (the per-file write queue is a distinct rule from the refusals), 053 (the list with a code or picture target), 054 (the skill tells which wait to use). One behaviour, clauses made scenarios or Verification notes: 003, 005, 006, 009, 013, 017, 027, 031, 032, 033, 035, 038, 052, 062, 063, 074, 076 and the malformed-message requirements.
+- **Read for a split:** every SwRS with no SHALL or more than one, plus 009 and 074, were read. Split: 007 (words marked in a changed card and changed blocks found from line hunks: two code units, two tests), 015 (the per-file write queue is a distinct rule from the refusals), 053 (the list with a code or picture target), 054 (the skill tells which wait to use). One behaviour, clauses made scenarios or Verification notes: 003, 005, 006, 009, 013, 017, 027, 031, 032, 033, 035, 038, 052, 062, 063, 074, 076 and the malformed-message requirements.
 - **Uncovered scenarios:** none. The new scenarios 077 to 081 carry the moved tests; 081#S1 is checked by the skill test that waits by the agent's tools.
 - **Meaning corrected:** the marker `007#S2` of one test in `wordDiff.test.ts` named the wrong scenario; it now cites 077#S1 (the changed words). In SwRS-REVIEW-079 S1, a create-refusal row already covered by SwRS-REVIEW-015 is not repeated. No StRS meaning changed.
 - **Known issues:** kept as they were in SwRS-REVIEW-043, 044 and 076; none added or removed.
@@ -279,7 +279,7 @@ StRS-REVIEW-001, 002, 004 and 005 are approved. They are reworded under the guid
 
 ## Autonomous decisions
 
-- The subject of the review-skill requirements is "Markdown OKF Studio" (the specification's proposal), a form-only change in StRS-REVIEW-008.
+- The subject of the review-skill requirements is "Markdown OKF Studio" (the choice that matches the rule of one product subject), a form-only change in StRS-REVIEW-008.
 - Requirements that may belong to another scope stay where they are: SwRS-REVIEW-051 (preview performance, seems `preview`), 052 to 054 (watcher, comment command, review skill, could be `delivery`).
 
 ## Known gaps
@@ -297,8 +297,8 @@ StRS-REVIEW-001, 002, 004 and 005 are approved. They are reworded under the guid
 - [x] Changelog: No user-facing change
 - [x] Local gates at `6dea2b4`: `just check` passes (unit: 7253 pass, 0 fail, 15 todo); `just requirements-ids-check` passes; `just check-markers` passes; wording script: 0 warnings in the scope
 - [x] Review: approved at `6dea2b4` (second pass)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `6dea2b4`
+- [x] CI green at `6dea2b4` (pull request checks, and the heavy run of the branch after one rerun of a flaky real-window job)
 
 </details>
 

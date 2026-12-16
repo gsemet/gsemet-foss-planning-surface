@@ -34,4 +34,4 @@ the test suite, `just check` (Driver note: "before first push at 6dea2b48: just 
 Wording: Summary: "Four SwRS that carried two behaviours become two each." -> "Four SwRS that carried two or three behaviours are split: SwRS-REVIEW-007 into three, 015, 053 and 054 into two each."
 Wording: Deliverables: "re-stamped as approved by the owner at the date of the change" -> "listed under Approved requirements changed, with old and new title, description and user need, for the owner's review"
 
-Verdict: NOT VERIFIED (the texts, markers and tests are proven; the posted PR description misses what the project rule and the specification require of it).
+Verdict: superseded, see verify-description.md (VERIFIED at the same head)
