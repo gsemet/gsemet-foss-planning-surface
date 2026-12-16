@@ -1,21 +1,21 @@
-Head: 97dae0b236cb15d2b643ffd714b03b3ceaf2f95a
+Head: 1a953f8e2b5880e0a7f54c0ea13e23d3474c6a36
 
-Judged at 97dae0b (PR 710 draft, restacked from f9358a64 on main onto CR-612 8e9ea334). Scope per CoS A-7/A-9: lot 0, step 1 in part, digest fix.
+Second look at the restacked branch, judged at 1a953f8 (PR 710 draft, base CR-612 branch). Earlier judgment at 97dae0b was NOT VERIFIED (requirements-lint only).
 
-R1. The restack moved only the log's context. `git range-diff cb488e09..f9358a64 8e9ea334..97dae0b2`: commits 1, 2, 3, 5 are `=`; commit 4 (686bdd1c) is `!` and differs only in `requirements/tiers/log.md` hunk context. Own diff by file: same 25 files; blobs differ only in `package.json` (context: CR-612 moved `ajv` to devDependencies, the CR's own `test:equality` lines are identical: `diff` of the `+`/`-` lines = same) and `requirements/tiers/log.md` (`+`/`-` lines differ by the `## 2026-12-16` heading and one blank line). Every `src/` and `test/` blob equals the f9358a64 one. PASS.
+R1 (1a953f8). `git diff 97dae0b 1a953f8`: one file, requirements/tiers/log.md, one added blank line before `### CR-614 step 1: ...` (line 13). Nothing else. PASS.
+R2 (1a953f8). `just requirements-lint` -> `requirements-log: passed`, exit 0 (was FAILED at 97dae0b). PASS.
+C1 (1a953f8, re-run; tree differs from 97dae0b only by the log). `npx tsc -p .`: exit 0, no error. node --test of referenceChunks, incrementalRender, incrementalSanitize*, editEqualitySharding, perfComplexDocument: tests 114, pass 114, fail 0. PASS.
+C2 (1a953f8, re-run). Bail-out on `{ref|numref|eq}` and `[x]: url` definitions injected in the compiled out/ copy of splitIntoRenderChunks: referenceChunks tests 7, pass 2, fail 5. Original compiled file restored: tests 7, pass 7, fail 0; `git status --short` empty. PASS.
+C3 (1a953f8). `gh pr checks 710`: static 7m49 pass, static-windows 9m36 pass, security 3m41 pass, embed 2m28 pass, viewer-graph 2m34 pass, visual 6m1 pass, visual-2 11m19 pass, visual-3 10m19 pass, visual-4 13m35 pass (timeout 15 min), report/checks/visual-scope pass; heavy jobs (integration, acceptance, perf, stress, ...) skipping, as on any branch. Equality tests in visual parts 2-4 proved at the head. PASS.
+Gates: before push at 1a953f8: just check: pass (log note). Log: `r7 approved at 97dae0b, committed as 1a953f8` backs the Review box.
 
-R2. `requirements-lint` at the head. `just requirements-lint` -> `requirements-log: line 13: a heading needs exactly one blank line before it; run just requirements-update` / `requirements-log: FAILED`, exit 1. `requirements/tiers/log.md` at the head: the line before `### CR-614 step 1: ...` (line 13) is the last CR-612 bullet `- Tests: ...`, with no blank line (the rebase merged the CR-614 entry into the existing `## 2026-12-16` section and dropped the blank line). Same script at the base 8e9ea334 log: `passed` (exit 0); at f9358a64 log: `passed` (exit 0). So the fault is introduced by this CR's restacked commit 4 (686bdd1c). `requirements-lint` is a step of `just check`, so job `static` (Linux) will go red at this head. FAIL.
+UNVERIFIED: the perf campaign figures (not run this round, CoS decision); they stay in the PR's Known gaps.
 
-Carried proofs, code identical (R1), re-run at 97dae0b:
-C1. `npx tsc -p .`: no error. `node --import ./scripts/register-myst-patches.mjs --test out/test/core/render/referenceChunks.test.js out/test/core/render/incrementalRender.test.js out/test/core/security/incrementalSanitize*.test.js out/test/page/editEqualitySharding.test.js out/test/build/perfComplexDocument.test.js`: tests 114, pass 114, fail 0. PASS.
-C2. Red proof of step 1's counter test at 97dae0b (compiled out/ copy only: base bail-out on `{ref|numref|eq}` and `[x]: url` definitions added to `splitIntoRenderChunks`): referenceChunks 7 tests, pass 2, fail 5 (per-chunk construct, link definition, figure numbering, 250-vs-1000 characters, two-line label). Recompiled with tsc: 7 pass, `git status` clean. PASS.
-C3. Equality tests in CI visual parts 2-4, carried from f9358a64: reason: the justfile, package.json, `VISUAL_PARTS` and `test_workflows.py` blobs are the same as at f9358a64 (R1) and the job figures at f9358a64 were visual 5m39, visual-2 11m13, visual-3 12m14, visual-4 11m30 (15 min timeout). Not proof at 97dae0b: `gh pr checks 710` at 97dae0b: embed pass, visual-scope pass; static, static-windows, security, viewer-graph, visual, visual-2, visual-3, visual-4 still pending when read. The durations at the new head are not read yet.
-C4. PR body vs diff, carried from f9358a64 (diff of the CR is the same, R1): Summary, Deliverables, Changes, Impacts, Known gaps match. But the body as posted still names `f9358a6` in the four Test plan boxes (the ship record lists them: "not in 97dae0b's history"), and "Measured at the pushed head" is about f9358a6. The log holds `restack: on CR-612 8e9ea33, head 97dae0b` as the move note. These are for the description pass after the fix, once the figures are read at the new head.
+PR body (as posted, read at 1a953f8): the diff of the CR is unchanged (R1), so Summary, Deliverables, Changes, Impacts, Known gaps still match. Only the SHA marks and measured figures are stale; the Driver updates them after this verdict:
+Wording: Deliverables: "Measured at the pushed head: `visual` 5 min 39 s, `visual-2` 11 min 13 s, `visual-3` 12 min 14 s, `visual-4` 11 min 30 s" -> "Measured at `1a953f8`: `visual` 6 min 1 s, `visual-2` 11 min 19 s, `visual-3` 10 min 19 s, `visual-4` 13 min 35 s"
+Wording: Test plan: "Local gates at `f9358a6`: `just check` passes" -> "Local gates at `1a953f8`: `just check` passes"
+Wording: Test plan: "Review: approved at `f9358a6`" -> "Review: approved at `97dae0b`, committed as `1a953f8`"
+Wording: Test plan: "Verified at `f9358a6`" -> "Verified at `1a953f8`"
+Wording: Test plan: "CI green at `f9358a6`" -> "CI green at `1a953f8`"
 
-Wording: Test plan: "Local gates at `f9358a6`: `just check` passes" -> "Local gates at `97dae0b`: `just check` passes" (only after `just check` passes at the new head, with requirements-lint fixed)
-Wording: Test plan: "Review: approved at `f9358a6`" -> "Review: approved at `b7a783a`, carried to `97dae0b` (restack onto CR-612)" (log: `r6 approved at b7a783a, committed as f9358a64`; `restack: on CR-612 8e9ea33, head 97dae0b`)
-Wording: Test plan: "Verified at `f9358a6`" -> "Verified at `97dae0b`" (after a VERIFIED at this head)
-Wording: Test plan: "CI green at `f9358a6`" -> "CI green at `97dae0b`" (after the checks at the new head finish green)
-Wording: Deliverables: "Measured at the pushed head: `visual` 5 min 39 s" -> "Measured at `97dae0b`: `visual` <figure from the run at the new head>" (the figures are those of f9358a6 until the run at the new head ends)
-
-NOT VERIFIED
+VERIFIED
