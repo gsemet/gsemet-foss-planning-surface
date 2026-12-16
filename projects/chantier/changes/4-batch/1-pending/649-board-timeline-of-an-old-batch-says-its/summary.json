@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Board: closed batches keep and show their times",
+  "summary": "A closed batch's Timeline, Gantt and Time cards draw its times: the record keeps them from now on; older batches use their CRs' archived steps or the record's dates, and say what is missing. The live Timeline shows each CR once instead of twice, so lane colours change.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "512f18dcc251f0c92455ca81c1815f21bdb4b03d38b8f1080c86a97cd6719793",
+    "03-change-spec.md": "02ec1175038ca937e6906f5c260bdc00521e4a79c418acb7c41a07b851855938",
+    "intake/request.md": "21e4f03155b47d09957de48d835f85ae5809ba09abc54ab3745614cc19ec97af"
+  },
+  "summarized": "2026-12-16T13:29:24Z"
+}

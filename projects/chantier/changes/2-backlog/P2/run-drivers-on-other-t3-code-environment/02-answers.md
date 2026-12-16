@@ -26,3 +26,6 @@ The user noticed that, with Q3 and Q4, the planning state travels over the netwo
 
 ## Q9 Network exposure of the Board for a remote Driver (2026-12-16)
 Not sure. Left open: whether a trusted local network with the private key in clear is acceptable, or the channel must be protected (VPN, tunnel, allow-list). To settle before any specification.
+
+## Q10 Everything through the Board (2026-12-16)
+The user rejected carrying planning files over the network as a side channel. Their reasoning: the planning surface being open to several people suits the Grillers, who scan other CRs, but a Driver in the middle of an implementation does not need to update it; everything could go through the Board. Finding: writes already go through chantier commands run by `cli.run`; what is missing is reads: the brief (a file in the Board machine's git folder, named by the short prompt), the CR's specification and files, and the role cards (the plugin must be installed on the other machine). So the Board would have to serve those reads whole to a remote Driver, with no planning-folder copy there.

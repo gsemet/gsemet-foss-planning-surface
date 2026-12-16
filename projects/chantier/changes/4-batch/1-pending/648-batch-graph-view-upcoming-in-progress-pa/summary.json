@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Batch Graph: one view for one or many projects, in aligned bands",
+  "summary": "One Graph view for one or many projects: Finished, In progress and Coming bands aligned across columns, loaded centred on In progress, one shared scroll, shadows, drag, width buttons, a legend, every dependency drawn. On a narrow screen the Graph tab keeps today's page. Changes CR-644's page.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "829240fdca792c8e931104e89d95243adc0541caf339512fbba6fb7b669ffe65",
+    "02-answers.md": "0766c21df75e593b1b3100e866dd919f1981a9b3149b6b7aa404a03628b86180",
+    "03-change-spec.md": "cfeae23b7a4e70bec30aaf703134230b8c3cb1ce50af45900e3dc3a3bf066ca9",
+    "intake/request.md": "3610f8d7dc113372bf5badbf3e4a39ba7ce42b8a35d72dbe15de74d6514f71ce"
+  },
+  "summarized": "2026-12-16T13:27:50Z"
+}
