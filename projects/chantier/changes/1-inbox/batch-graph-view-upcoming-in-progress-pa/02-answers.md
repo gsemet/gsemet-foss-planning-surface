@@ -142,3 +142,15 @@ full-width background bands; B, vertical with In progress as a raised "stage"; C
   mock that I can test". A button switches the columns between the reading width and a very narrow one.
 - The mock to try is `work/prototypes/D-multi-project-page.html`. What a narrow card keeps (number, state
   icon, title) is the mock's proposal, to confirm.
+
+## Q13. The arrows' direction is not clear
+
+- The user, on the mock: "I no longer understand the direction of the arrows". Their meaning stays today's:
+  from the CR that must finish first to the CR that waits for it; only dependencies between CRs not yet
+  finished are drawn.
+- Proposed in the mock, to confirm: a ring where an arrow starts, a legend "first o-> then" in the page's
+  head, and on hover the words "before" and "after" on the linked cards.
+- The user then: "aren't these the dependencies? we can put a legend somewhere, at the bottom for example".
+  So: **a legend at the bottom of the view** (it replaces the one in the page's head): the arrow, worded as a
+  dependency ("B depends on A, A finishes first"). The mock also lists the state icons there, since narrow
+  cards lose the state's word: proposed, to confirm.

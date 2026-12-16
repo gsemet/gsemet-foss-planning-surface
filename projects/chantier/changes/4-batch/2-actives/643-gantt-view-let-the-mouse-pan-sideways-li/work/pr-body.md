@@ -29,7 +29,7 @@ Grade: **1**. Tests only; a plain `git revert` removes them.
 - [x] Evidence: no visible change, no screenshot; the test run is in the Verified box.
 - [x] Review: approved at `5eb5398`, committed as `75d163e`
 - [x] Verified at `75d163e`
-- [ ] CI green at `<sha7>`
+- [x] CI green at `75d163e`
 
 </details>
 

@@ -11,7 +11,7 @@ The batch Timeline shows which agents ran and when, but not how full the batch w
 - The lead's line, curves and lanes move down by the height of the lines drawn (none, one or two).
 - English and French words; `DESIGN.md` and the Timeline paragraph of `docs/web-board.md` updated.
 
-No screenshot yet: **UNVERIFIED** until the server's slot series is under this branch.
+Screenshots of the Timeline on the demo folder (before on the base, after at the head) are attached by the verifier.
 
 ## Blast radius
 
@@ -24,9 +24,9 @@ Grade: **1**. Web client only (one new view module and sheet, small offsets in t
 
 ## Known gaps
 
-- The page draws nothing from a real server until the server computes `timeline.slots`; that part is not in this PR.
+- The server's slot series comes from the PR below this one.
 - The Surface line is exercised on prepared data only.
-- **UNVERIFIED:** geometry in a browser (lead's line and curves with none, one and two lines, zoom, folded pause) and `web_narrow_audit.py`.
+- **UNVERIFIED:** zoom and a folded pause with the lines drawn, and `web_narrow_audit.py`; the demo Timeline was seen at laptop and phone size with one line.
 
 <details>
 <summary>Details</summary>

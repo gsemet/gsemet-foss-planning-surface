@@ -159,6 +159,11 @@ html, body { overflow: hidden; background: var(--bg); }
 .col { background: var(--grid-bg) radial-gradient(var(--grid-dot) 1px, transparent 1px) 0 0 / 16px 16px; }
 .head { border-radius: 0; border-top: 1px solid var(--line); margin-top: -1px; }
 .shade, .shade.bot { left: 0; right: 0; } .shade.bot { bottom: 0; }
+svg.edges { z-index: 2; }
+svg.edges .dot { fill: var(--panel); stroke: var(--edge-arrow); stroke-width: 1.6; } svg.edges .dot.hl { fill: var(--accent); stroke: var(--accent); } svg.edges .dot.dim { opacity: .15; }
+.node[data-rel]::after { content: attr(data-rel); position: absolute; right: 6px; bottom: 6px; padding: 0 7px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 600; }
+.legend { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 0 24px 10px; color: var(--ink2); font-size: var(--text-small); }
+.legend .k { display: inline-flex; align-items: center; gap: 6px; } .legend .arr { width: 44px; height: 10px; } .legend .sb { margin: 0; padding: 1px; border: 0; }
 select.picker { width: 100%; font: inherit; font-weight: 500; color: var(--ink); }
 .crumb .m { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .crumb .t, .crumb button { white-space: nowrap; }
@@ -299,7 +304,8 @@ function drawArrows(g, axis, rows = CRS) {
       heads[e.t] = `<path class="head" data-to="${e.t}" d="M${x2},${y2} L${x2 - sg * HEAD},${y2 - 4} L${x2 - sg * HEAD},${y2 + 4} Z"/>`;
     }
   }
-  svg.innerHTML = d + Object.values(heads).join('');
+  const dots = items.map((e) => `<circle class="dot" data-from="${e.f}" data-to="${e.t}" cx="${e.a.right - gb.left}" cy="${e.y1}" r="3.5"/>`).join('');
+  svg.innerHTML = d + Object.values(heads).join('') + (axis === 'v' ? dots : '');
 }
 
 /* hover: light a CR, what it waits for and what waits for it */
@@ -314,8 +320,13 @@ function wireHover(g, rows = CRS) {
       if (c.id === id) c.after.forEach((a) => rel.add(a));
       if (c.after.includes(id)) rel.add(c.id);
     }
-    g.querySelectorAll('.node').forEach((x) => x.classList.toggle('dim', !rel.has(x.dataset.id)));
-    g.querySelectorAll('svg.edges path:not(.head)').forEach((p) => {
+    const me = rows.find((c) => c.id === id);
+    g.querySelectorAll('.node').forEach((x) => {
+      x.classList.toggle('dim', !rel.has(x.dataset.id));
+      const o = rows.find((c) => c.id === x.dataset.id);
+      if (me.after.includes(o.id)) x.dataset.rel = 'before'; else if (o.after.includes(id)) x.dataset.rel = 'after'; else delete x.dataset.rel;
+    });
+    g.querySelectorAll('svg.edges path:not(.head), svg.edges .dot').forEach((p) => {
       const on = p.dataset.from === id || p.dataset.to === id;
       p.classList.toggle('hl', on);
       p.classList.toggle('dim', !on);
@@ -329,6 +340,7 @@ function wireHover(g, rows = CRS) {
   g.addEventListener('pointerout', (ev) => {
     if (!ev.relatedTarget?.closest?.('.node')) {
       g.querySelectorAll('.dim,.hl').forEach((x) => x.classList.remove('dim', 'hl'));
+      g.querySelectorAll('[data-rel]').forEach((x) => delete x.dataset.rel);
     }
   });
 }
@@ -494,6 +506,7 @@ $('#app').innerHTML = `<div class="app"><aside class="side"><div class="brand">c
     <button class="recentre" id="rec">◎ Recentre</button>
     <button class="btn" id="cmp" aria-pressed="false"></button></header>
   <div class="rowwrap"><div class="row" id="row"></div><i class="shade top" id="shT"></i><i class="shade bot" id="shB"></i></div>
+  <div class="legend"><span class="k"><b>A</b><svg class="arr" viewBox="0 0 44 10"><path d="M5 5H36" stroke="#868a94" stroke-width="1.4"/><circle cx="5" cy="5" r="3.2" fill="#fff" stroke="#868a94" stroke-width="1.6"/><path d="M43 5l-8-4v8z" fill="#868a94"/></svg><b>B</b> Dependency: B depends on A, A finishes first</span><span class="sp"></span>${['queued', 'working', 'blocked', 'ready', 'merged'].map((s) => `<span class="k"><span class="sb ${s}">${icon(s)}</span>${WORD[s]}</span>`).join('')}</div>
   <footer class="tools"><b>Maquette</b><button class="btn" id="start">Un CR démarre</button><button class="btn" id="merge">Un CR est mergé</button>
     <button class="btn" id="swap"></button><span id="say">Attrape le fond pour déplacer la vue.</span></footer></main></div>`;
 const row = $('#row');

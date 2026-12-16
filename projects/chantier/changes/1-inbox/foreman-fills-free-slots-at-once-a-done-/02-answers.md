@@ -20,5 +20,6 @@ Short name: `free-slots`
    - **Order:** this CR comes after CR-642 (both edit `status/due.py`, `commands/next_advice.py` and the watcher): `after` CR-642, in batch-36.
    - Kept: the list of every takeable CR in `next`, the sentence in the Foreman card, rule (2) dropped.
    The user also agreed that the specification starts now, with the spec-writer and the critic: grilled enough.
+9. free-slots-Q9: **Holding back a queued CR that waits for no other CR** (critic, point 1: `order hold` refuses a queued CR today, and `park` too). 2026-12-16, the user: this CR lets `order hold` and `order unhold` act on a queued CR. A park stays for a working or blocked CR only.
 
 Spec critic: yes: it changes two roles' contracts (Foreman, Chief of Staff) and what the CLI tells them to start.
