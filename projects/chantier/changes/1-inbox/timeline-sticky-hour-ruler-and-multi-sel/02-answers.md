@@ -19,3 +19,7 @@ Fact found (2026-12-16): today hovering or focusing a block lights its lane's cu
 ## Q4 — What stays stuck at the top
 
 The hours and the lead's (Foreman's) line with its points, about 80px. The lit lines of a selected item therefore always show its start and end on that line; this is the request's "see where it starts and ends", with no range mark added.
+
+## Q5 — What a click keeps lit
+
+The run (one passage of one agent) the clicked block belongs to: its start line and its return line only, not the whole lane as hover does, and not every lane of the CR. This refines Q1: the unit selected is the run, not the CR.

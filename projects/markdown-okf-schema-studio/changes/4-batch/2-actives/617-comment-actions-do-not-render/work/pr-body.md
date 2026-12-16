@@ -36,3 +36,5 @@ Grade: 2. The placement check is shared by every comment creation; the equality 
 - [ ] Local gates: unit, session and Chromium comment tests pass
 - [ ] Review
 - [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
