@@ -6,7 +6,7 @@ The frontmatter is now validated by the project's own interpreter of JSON Schema
 
 ## Deliverables
 
-- **The embed validates under the policy.** The sample document under the desktop application's policy shows one error in the badge instead of the red "failed to run" row. The `embed` job of the heavy CI run at `e2a7c28` (run 49710215476) runs scenario 3 ("the properties are validated against the schema under the CSP") and it passes, with no test skipped. No before/after screenshots were captured (see Known gaps).
+- **The embed validates under the policy.** The sample document under the desktop application's policy shows one error in the badge instead of the red "failed to run" row. The `embed` job of the heavy CI run at `e2a7c28` (run 49710215476) runs the embed rendering test of the validation under the policy ("the properties are validated against the schema under the CSP") and it passes, with no test skipped. No before/after screenshots were captured (see Known gaps).
 - **One validator for both hosts.** `schemaValidator.ts` keeps its exported functions, its caches and the shape of `errors`; only the engine behind it changes.
 
 ```mermaid
@@ -25,12 +25,12 @@ flowchart LR
 - `src/core/frontmatter/jsonSchema/`: the interpreter, split in files of at most 800 lines. It follows Ajv's observable behaviour: flat errors in Ajv's order, all errors reported, Ajv's messages and `params.missingProperty`, `$dynamicRef`, `$async`, format limits, `nullable`, `dependencies`, Ajv's errors for invalid schemas (checked against the official 2020-12 meta-schema, committed in the folder). Patterns run only through `boundedRegExp`; formats are `ajv-formats`' table, which generates no code. Reference resolution follows Ajv's own (a port of `getSchemaRefs`, `addRef` and `json-schema-traverse`), so the resolution and its error texts are identical.
 - `schemaValidator.ts` is switched to the interpreter, with its own type for a validator and its own count of live entries for `schemaValidatorCacheSizeForTests`.
 - `ajv` moves to `devDependencies` (only the parity test imports it). `test/security/networkScan.ts` no longer allows `ajv/dist/runtime/`.
-- Embed scenario 3 of the rendering test is turned on: no `todo`, no policy violation tolerated.
+- The embed rendering test of the validation under the policy is turned on: no `todo`, no policy violation tolerated.
 - Requirements: `SwRS-MDOKFSTUDIO-LIFE-215` (S1, S3, a new S4 for the eval check), the wording of `FMSCHEMA-023`/`-024`; `docs/embed/README.md` loses its known limit.
 
 ## Impacts
 
-- **Embed under a strict policy:** schemas are validated; before, the properties table showed the red row. proved by the CI log of scenario 3, not by screenshots.
+- **Embed under a strict policy:** schemas are validated; before, the properties table showed the red row. proved by the CI log of the embed rendering test, not by screenshots.
 - **VS Code extension:** no visual change; the same rows and messages, proved by the parity test below.
 - The one difference from Ajv, accepted: Ajv prints the console warning `unknown format "x" ignored in schema at path ...` when it builds a validator; the interpreter prints nothing.
 - Performance: `just ci-perf` passes with all its KPIs within their maximums on the heavy CI run at `e2a7c28`. Bundle sizes are not measured, see Known gaps.
@@ -43,7 +43,7 @@ Grade: **2**. Every frontmatter schema of the extension and the embed now runs t
 
 - Parity is proved on the corpus, not for every schema; a schema outside it can differ.
 - The minified and gzipped sizes of the extension bundle and of the embed package chunks, before and after, are not measured in this PR.
-- No before/after screenshots of the properties table under the policy were captured; the proof is scenario 3 in CI.
+- No before/after screenshots of the properties table under the policy were captured; the proof is the embed rendering test in CI.
 - That the new tests fail on the previous code, and the corpus size, were not demonstrated in this PR.
 - A rejected promise of a `$async: true` schema is not handled, as Ajv does not today.
 
@@ -64,11 +64,11 @@ Grade: **2**. Every frontmatter schema of the extension and the embed now runs t
 
 ## Test plan
 
-- [x] New or changed tests: parity (corpus, repository schemas, seeded random cases), eval-free run with `Function` and `eval` stubbed to throw, eval-check cases, no Ajv in the bundles, scenario 3 under the policy
+- [x] New or changed tests: parity (corpus, repository schemas, seeded random cases), eval-free run with `Function` and `eval` stubbed to throw, eval-check cases, no Ajv in the bundles, the embed rendering test under the policy
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one line under `## Unreleased`, naming PR #711
-- [x] Local gates at `e2a7c28`: `just security-scan` passes; at `8e37e18`: `just check` (all steps pass; the unit step hung once under machine load and passed alone: 6981 pass, 0 fail); parity fuzz at 5000 for 10 seeds
-- [x] Review: approved at `e2a7c28` (round 5, the security-scan fix and the changelog line, reviewed at `8e37e18` plus the diff; earlier code approved at `abe058d`, carried over the rebase)
+- [x] Local gates: `just check` passes at `8e9ea33`; `just security-scan` passes at `e2a7c28`; at `8e37e18`: `just check` (all steps pass; the unit step hung once under machine load and passed alone: 6981 pass, 0 fail); parity fuzz at 5000 for 10 seeds
+- [x] Review: approved at `8e9ea33` (the licence notice text, reviewed on top of `e2a7c28`; the security-scan fix and the changelog line approved at `8e37e18` plus the diff; earlier code approved at `abe058d`, carried over the rebase)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
