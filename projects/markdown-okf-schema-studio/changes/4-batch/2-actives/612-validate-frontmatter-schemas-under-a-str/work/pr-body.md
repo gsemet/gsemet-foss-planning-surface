@@ -1,0 +1,78 @@
+## Summary
+
+A web page that embeds the Studio under a strict Content Security Policy (no `unsafe-eval`, for example `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'`) used to show the red row "Schema validation failed to run: Evaluating a string as JavaScript violates ... 'unsafe-eval'" for every document with a frontmatter schema. Ajv builds each validator with `new Function`.
+
+The frontmatter is now validated by the project's own interpreter of JSON Schema draft 2020-12, which builds no code at run time. The VS Code extension and the embed share it and give the same rows, messages and badge as before.
+
+## Deliverables
+
+- **The embed validates under the policy.** The sample document under the desktop application's policy shows one error in the badge instead of the red "failed to run" row. **UNVERIFIED:** before/after screenshots and the `just ci-embed` run are not yet attached.
+- **One validator for both hosts.** `schemaValidator.ts` keeps its exported functions, its caches and the shape of `errors`; only the engine behind it changes.
+
+```mermaid
+flowchart LR
+  OF[okfFrontmatter] --> SV[schemaValidator.ts]
+  SV --> JS[jsonSchema/ interpreter]
+  JS --> PG[patternGuard boundedRegExp]
+  JS --> FM[ajv-formats/dist/formats]
+```
+
+- **The embed package refuses eval.** `scripts/embed-package.mjs` now scans the inputs under `src/` and `node_modules/` of the host bundle and of the render worker for `eval(`, `new Function` and `Function(`. A hit must be listed with its count and the reason it never runs in `scripts/embed-eval-allowlist.json` (5 entries, all false positives: a comment and TextMate grammar text; none on the validation path).
+- **Third-party notices.** A new `THIRD-PARTY-NOTICES.md` carries the licences of the code and data the interpreter derives from. It is shipped in the VSIX and appended to the embed package's notices.
+
+## Changes
+
+- `src/core/frontmatter/jsonSchema/`: the interpreter, split in files of at most 800 lines. It follows Ajv's observable behaviour: flat errors in Ajv's order, all errors reported, Ajv's messages and `params.missingProperty`, `$dynamicRef`, `$async`, format limits, `nullable`, `dependencies`, Ajv's errors for invalid schemas (checked against the official 2020-12 meta-schema, committed in the folder). Patterns run only through `boundedRegExp`; formats are `ajv-formats`' table, which generates no code. Reference resolution follows Ajv's own (a port of `getSchemaRefs`, `addRef` and `json-schema-traverse`), so the resolution and its error texts are identical.
+- `schemaValidator.ts` is switched to the interpreter, with its own type for a validator and its own count of live entries for `schemaValidatorCacheSizeForTests`.
+- `ajv` moves to `devDependencies` (only the parity test imports it). `test/security/networkScan.ts` no longer allows `ajv/dist/runtime/`.
+- Embed scenario 3 of the rendering test is turned on: no `todo`, no policy violation tolerated.
+- Requirements: `SwRS-MDOKFSTUDIO-LIFE-215` (S1, S3, a new S4 for the eval check), the wording of `FMSCHEMA-023`/`-024`; `docs/embed/README.md` loses its known limit.
+
+## Impacts
+
+- **Embed under a strict policy:** schemas are validated; before, the properties table showed the red row. **UNVERIFIED:** screenshots pending.
+- **VS Code extension:** no visual change; the same rows and messages, proved by the parity test below.
+- The one difference from Ajv, accepted: Ajv prints the console warning `unknown format "x" ignored in schema at path ...` when it builds a validator; the interpreter prints nothing.
+- Sizes of the bundles and the performance KPIs: **UNVERIFIED**, see Known gaps.
+
+## Blast radius
+
+Grade: **2**. Every frontmatter schema of the extension and the embed now runs through new code, and the embed package build gets a new check. The parity test (a corpus of 957 schemas of the unit tests, the repository's fixtures and one case per keyword, format and format limit, plus seeded random cases) guards the equality with Ajv. Rollback: `git revert` restores Ajv, the dependency position and the checks together.
+
+## Known gaps
+
+- Parity is proved on the corpus, not for every schema; a schema outside it can differ.
+- **UNVERIFIED:** the minified and gzipped sizes of the extension bundle and of the embed package chunks, before and after, are not measured in this PR.
+- **UNVERIFIED:** `just ci-perf enforce` on a heavy CI run of the branch, until that run is green at the pushed head.
+- A rejected promise of a `$async: true` schema is not handled, as Ajv does not today.
+
+<details>
+<summary>Details</summary>
+
+## Human decisions
+
+- The validator is the project's own interpreter, derived from `@cfworker/json-schema`, with exact parity to Ajv, shared by the extension and the embed.
+- `multipleOf` keeps Ajv's float division (`0.3` is not a multiple of `0.1`): parity is the bar.
+- The VSIX gets its own `THIRD-PARTY-NOTICES.md`.
+- The reference resolution stays a port of Ajv's, with the Ajv and `json-schema-traverse` MIT notices added next to the `@cfworker/json-schema` and meta-schema ones.
+
+## Autonomous decisions
+
+- `ajv-formats`' table is inlined by the bundler; `ALLOWED_PREFIXES` of the network check therefore keeps only `./lazy/`.
+- The eval scan skips the prebuilt page runtime and engine bundles, as the scope says.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code): parity (corpus, repository schemas, seeded random cases), eval-free run with `Function` and `eval` stubbed to throw, eval-check cases, no Ajv in the bundles, scenario 3 under the policy
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [ ] Changelog: one line under `## Unreleased`, PR number to add
+- [ ] Local gates at `8e37e18`: `just check` (all steps pass; the unit step hung once under machine load and passed alone: 6981 pass, 0 fail); parity fuzz at 5000 for 10 seeds
+- [x] Review: approved at `eab630f` (code approved at `abe058d`, carried over the rebase; the log reorder reviewed in the same move)
+- [ ] Verified at `<sha7>`
+- [ ] CI green at `<sha7>`
+
+</details>
+
+## Internal references
+
+- CR-612, batch 15 (stacked after CR-597, CR-606 and CR-609, all merged).
