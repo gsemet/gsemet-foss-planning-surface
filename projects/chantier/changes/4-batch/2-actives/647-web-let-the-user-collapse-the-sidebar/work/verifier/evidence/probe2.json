@@ -143,5 +143,98 @@
    ],
    "text": "Planning sync synced | Since | 12:30 | Last push | — | Changes to commit | 0 | Commits to push | 0 | Sync now"
   }
+ },
+ {
+  "item": 4,
+  "name": "Sync now clickable and panel state after",
+  "ok": true,
+  "detail": "Planning sync synced | Since | 12:30 | Last push | — | Changes to commit | 0 | Commits to push | 0 | Sync now"
+ },
+ {
+  "item": 6,
+  "name": "nothing kept: expanded",
+  "ok": true,
+  "detail": null
+ },
+ {
+  "item": 6,
+  "name": "reload collapsed: collapsed from DOMContentLoaded/first frame",
+  "ok": true,
+  "detail": [
+   [
+    "app folded",
+    60
+   ],
+   [
+    "app",
+    248
+   ]
+  ]
+ },
+ {
+  "item": 6,
+  "name": "reload expanded: expanded",
+  "ok": true,
+  "detail": [
+   [
+    "app",
+    248
+   ],
+   [
+    "app",
+    248
+   ]
+  ]
+ },
+ {
+  "item": 6,
+  "name": "one key, no project in its name",
+  "ok": true,
+  "detail": [
+   [
+    "chantier.sidebar",
+    "open"
+   ],
+   [
+    "chantier.lang",
+    "en"
+   ],
+   [
+    "chantier.project",
+    "shop-api"
+   ],
+   [
+    "chantier.last",
+    "shop-api"
+   ],
+   [
+    "chantier.inbox.first",
+    "{\"shop-api|question:CR-145:w1:2026-06-18T10:22:00Z\":1797452404237,\"docs-portal|approval:CR-144:w1:2026-06-18T10:20:00Z\":1797452404237,\"shop-api|approval:CR-144:w1:2026-06-18T10:20:00Z\":1797452404237,\"docs-portal|blocked:CR-146:2026-06-18T10:11:03Z\":1797452404237,\"shop-api|blocked:CR-146:2026-06-18T10:11:03Z\":1797452404237}"
+   ]
+  ]
+ },
+ {
+  "item": 7,
+  "name": "Tab reaches the control",
+  "ok": true,
+  "detail": {
+   "tabs": 2
+  }
+ },
+ {
+  "item": 7,
+  "name": "Enter collapses, Space expands, focus stays on the control",
+  "ok": true,
+  "detail": [
+   "side-fold",
+   "side-fold",
+   "side-fold"
+  ]
+ },
+ {
+  "item": 6,
+  "name": "storage refused: page loads expanded",
+  "ok": true,
+  "detail": null
  }
 ]
