@@ -82,3 +82,16 @@ full-width background bands; B, vertical with In progress as a raised "stage"; C
   in all columns.
 - Open: a column the user pans leaves the others, so the bands stop lining up. To ask the user whether the
   columns scroll together (one vertical scroll for the whole row) or each alone.
+
+## Q7. Edge shadows on a scrolling column
+
+- The user, on the aligned mock: "very good, you can add a shadow zone at the top and at the bottom to
+  show that the zone goes on beneath the rest of the interface and that one must scroll."
+- Each column's scroll box shows a soft shadow along its top edge when there is more content above it,
+  and along its bottom edge when there is more below; each shadow fades away when the box is scrolled to
+  that end. The shadow takes no pointer events. Done in `work/prototypes/D-multi-project-page.html`
+  (shadow in `--shadow`-like ink, `rgb(16 24 40)` at 18 %: no new colour to add, to be checked against the
+  tokens).
+- Not asked for the Batch page's single graph, which scrolls with the page itself. To confirm.
+- The question "do the columns scroll together or each alone" got no direct answer ("very good" on the
+  aligned mock): still open, asked again.

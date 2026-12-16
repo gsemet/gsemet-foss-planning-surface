@@ -116,6 +116,10 @@ html, body { overflow: hidden; background: var(--bg); }
 .bar2 i { display: block; height: 100%; background: var(--state-merged); }
 .col .recentre { position: static; box-shadow: none; padding: 2px 10px; }
 .col .recentre[hidden] { display: inline-flex; visibility: hidden; }
+.cbody { position: relative; display: flex; flex: 1; min-height: 0; }
+.shade { position: absolute; left: 0; right: 0; z-index: 6; height: 34px; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.shade.top { top: 0; background: linear-gradient(to bottom, rgb(16 24 40 / 18%), rgb(16 24 40 / 6%) 45%, transparent); }
+.shade.bot { bottom: 0; background: linear-gradient(to top, rgb(16 24 40 / 18%), rgb(16 24 40 / 6%) 45%, transparent); }
 .col .gscroll { flex: 1; height: auto; min-height: 0; border: 0; border-radius: 0; }
 .zone { position: relative; display: flex; flex-direction: column; padding: 12px 0 16px; }
 .zin { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 0 44px 0 12px; }
@@ -425,7 +429,7 @@ const cols = BATCHES.map((b, i) => {
     <span class="state ${b.state}"><svg viewBox="0 0 14 14">${ICON[b.state]}</svg>${b.state === 'running' ? 'Running' : 'Paused'}</span>
     <div class="facts"><span><b>${merged}</b> of ${b.rows.length} merged</span><span class="bar2"><i style="width:${(100 * merged) / b.rows.length}%"></i></span><span>$${b.spent.toFixed(2)}</span>
     <button class="recentre" data-rec hidden style="margin-left:auto">◎ Recentre</button></div></div>
-    <div class="gscroll"><div class="graph"></div></div></section>`;
+    <div class="cbody"><div class="gscroll"><div class="graph"></div></div><i class="shade top"></i><i class="shade bot"></i></div></section>`;
 }).join('');
 app.innerHTML = `<div class="app"><aside class="side"><div class="brand">chantier</div>
   <div class="picker"><span>All projects</span><small>4 projects ▾</small></div>${nav}<div class="sp"></div><div class="nav" style="color:var(--ink3)">Settings</div></aside>
@@ -457,15 +461,18 @@ for (const [i, b] of BATCHES.entries()) {
     const r = z('progress').getBoundingClientRect();     // always drawn here, empty or not
     return mid(r.top + r.height / 2);
   };
-  const centre = () => { still(); gs.scrollTop += target(); };
+  const shTop = col.querySelector('.shade.top'), shBot = col.querySelector('.shade.bot');
+  /* a shadow at an edge says the column goes on beyond it: scroll that way */
+  const shade = () => { shTop.style.opacity = gs.scrollTop > 2 ? 1 : 0; shBot.style.opacity = gs.scrollTop + gs.clientHeight < gs.scrollHeight - 2 ? 1 : 0; };
+  const centre = () => { still(); gs.scrollTop += target(); shade(); };
   const sync = () => { rec.hidden = S.follow; };
   g.innerHTML = zones(S, b.rows).map((z) => `<section class="zone z-${z.id}" data-zone="${z.id}"><div class="zin"><div class="zh"><span class="zt">${z.title}</span><span class="zc">${z.rows.length}</span></div><div class="zn">${z.rows.length ? z.rows.map(node).join('') : `<div class="empty">${EMPTY[z.id]}</div>`}</div></div></section>`).join('') + '<svg class="edges" aria-hidden="true"></svg>';
-  const redraw = () => { drawArrows(g, 'v', b.rows); if (S.follow) centre(); };
+  const redraw = () => { drawArrows(g, 'v', b.rows); if (S.follow) centre(); shade(); };
   cfgs.push(redraw);
   wireHover(g, b.rows);
   new ResizeObserver(redraw).observe(gs);
   cfgs.push(() => { if (!S.follow) { still(); gs.scrollTop = 0; } sync(); });
-  gs.addEventListener('scroll', () => { if (performance.now() > quiet && S.follow) { S.follow = false; sync(); } }, { passive: true });
+  gs.addEventListener('scroll', () => { shade(); if (performance.now() > quiet && S.follow) { S.follow = false; sync(); } }, { passive: true });
   let pan = null;
   gs.addEventListener('pointerdown', (ev) => {
     if (ev.pointerType === 'touch' || ev.button !== 0 || ev.target.closest('.card,button,a')) return;
