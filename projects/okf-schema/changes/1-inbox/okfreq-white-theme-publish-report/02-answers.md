@@ -39,3 +39,7 @@ Second series, after the spec critic (2026-12-16, shown as mockups; the user: "A
 Binding from `okfreq-embeddable-report`, studio-share-Q22 (2026-12-16): a host may restyle anything in the bodies, the class names are part of the contract, and a host's plain rule wins over the delivered stylesheet. Its specification is being updated; its `02-answers.md`, item 20, is the authority. The Read the Docs version is the example of this and uses only documented names.
 
 No open question is left.
+
+Binding from `okfreq-embeddable-report`, studio-share-Q23 (2026-12-16): a host's rules for bare elements (Furo's on `h1`, `h2`, `a`, `code`, `table`) do not change the report. Furo's rules with a class or a state, such as `a:visited` and `a:hover`, still reach it: the Read the Docs stylesheet corrects those with rules on the report's classes. The passage of this specification that says Furo's bare-element rules win is corrected accordingly.
+studio-share-Q25: Studio makes its trial after the merge and before 0.20.0 is released; the release waits for it.
+The fade of retired requirements (70 %, secondary text about 3.4:1) stays out of scope.

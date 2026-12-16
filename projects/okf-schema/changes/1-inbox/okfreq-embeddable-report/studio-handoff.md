@@ -1,6 +1,6 @@
 # Hand-off for Markdown OKF Studio
 
-To start once okf-schema has released the version that carries this work (0.20.0, held for it). Nothing here starts work in Studio: its owner decides there.
+Two steps. First a trial, once this work is merged in okf-schema and before 0.20.0 is released: Studio regenerates its present output from the chunks, with the unreleased code, and reports what is missing. Then the real change, once 0.20.0 is released. Nothing here starts work in Studio: its owner decides there.
 
 **What Studio receives**
 - From `okfreq generate-report --html-chunks <dir>`: the page bodies, one file each, in the tree `<scope>/<ID>/index.html`, with map, History, Play, search data, stylesheet and script.

@@ -51,3 +51,12 @@ Fifth exchange (2026-12-16), on the final specification:
     - Griller's check at okf-schema `f9d4df9` and Studio `230f888f`: the rules of the two `viewer.css` that style the report are identical line for line; okf-schema only adds base rules, a page header and about ten rules at the end, and the same class names appear in both generators. The target is realistic; the new specification must not rename these classes.
 
 The specification is updated for this point, then the changed part is shown to the user again.
+
+Sixth series (2026-12-16, the first two shown as mockups; the user: "A partout", A everywhere):
+
+21. studio-share-Q23: **A host's general rule for bare elements** (`ul { margin: 0 }`, a reset on `*`). A: it does not change the report; a host rule that names a class of the report wins.
+    - Limit found by the Griller and told to the user: a host rule on its own class or a state, such as `.content h2` or Furo's `a:visited`, is as strong as a rule on a report class, so it can still reach the report. No order-free stylesheet can avoid this. The documentation and the skill say it and give the correction (a rule on the report's class).
+22. studio-share-Q24: **`!important`.** A: two delivered rules keep it, the one that hides retired requirements while History is off and the one that hides the closed search box. A host can do without them with its own stylesheet.
+23. studio-share-Q25: **When Studio makes its trial.** A: after this work is merged and before 0.20.0 is released, against the merged, unreleased code. What Studio misses is corrected without a new format number. 0.20.0 waits for the result. The user starts the trial.
+
+No open question is left.
