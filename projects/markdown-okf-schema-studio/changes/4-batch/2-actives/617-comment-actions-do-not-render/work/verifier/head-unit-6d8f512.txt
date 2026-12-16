@@ -1,0 +1,93 @@
+✔ CR 617: the check of a create on a chunked document that is already shown does not render the document twice (5166.0284ms)
+⚠ CR 617: the same create costs the same characters on 250 and on 1,000 blocks, both chunked and already shown (124.1009ms) # the chunks after the comment are cut again: cost follows the document until the chunk cuts are stable
+✔ CR 617: an included file that changes between two placements does not refuse the second comment (17.6206ms)
+✔ CR 617: the shown render keeps the MyST extensions it used on its stage, for the placement check (4.1046ms)
+✔ CR 617: the lines an action writes are those it replaces, deletes or inserts into, not those it adds beside (1.1879ms)
+✔ CR 617: a diagnostic moves with the text, stays above the action, and stops the update inside the written lines (0.2173ms)
+✔ every host message type has a rule, and a well-formed message for the page passes it (2.427ms)
+✔ each rule matches the identity it names, and only that (0.3977ms)
+✔ the payload checks refuse what the page used to refuse (15.9284ms)
+✔ previewRevealLine needs a 1-based safe integer line and addresses its render (0.2013ms)
+✔ previewRevealLine accepts the two scroll modes or none and refuses any other value (0.1514ms)
+✔ previewLineMarkerClear is accepted with the render envelope only (0.0884ms)
+✔ values that are not host messages are refused (0.1498ms)
+✔ CR147: a baseline message needs an html string and well-formed hunks (1.1991ms)
+✔ CR579: a baseline message without a boolean available is dropped (0.2265ms)
+✔ the save command names the render and carries nothing else (0.2756ms)
+✔ previewEditSource and previewFrontmatterResult refuse a payload of the wrong shape (17.7246ms)
+✔ the answer to a detached save finds the page after a render moved its identity (0.2008ms)
+✔ previewSourceText carries the document text for its render: a bounded string, nothing else (0.1955ms)
+✔ CR602: previewThreadChange addresses its render and needs a well-formed update (4.2173ms)
+✔ previewContentPatch validates optional surgical delta payloads strictly (0.2554ms)
+✔ previewContentPatch refuses a delta that is incomplete, mistyped, or larger than a page may hold (34.9126ms)
+✔ a reply to a thread renders nothing: one message to the shown render, and the records are true (4938.4486ms)
+✔ the page's confirmation marks the record outdated and the page's next request is not stale (6.5319ms)
+✔ a refusal of the page renders the current text, and the stage is put back first (3.4794ms)
+✔ no confirmation in two seconds renders the current text (10.0405ms)
+✔ a change that arrives while the update waits renders as before, and the late answer does nothing (3.9416ms)
+✔ a change that is not thread-only, and a preview that cannot take the update, render as before (5.8805ms)
+✔ a record the page took a change away from is rendered before it is loaded again (3.5405ms)
+✔ two previews of the document are both updated, and a typed edit afterwards renders (10.2453ms)
+✔ a new thread on a paragraph renders nothing: the markers go to the shown render as an addition (23.2262ms)
+✔ a new thread on a list block is not thread-only: the current text renders as before (6.9742ms)
+✔ the page refusing the markers of a new thread renders the current text (4.3737ms)
+✔ the first reply to a thread of the comments file moves it into the document without a render (8.7714ms)
+✔ a stage with included files takes the update, and so does one whose diagnostics stay where they are (3.3744ms)
+✔ a hidden panel renders the current text (1.3078ms)
+✔ an undo and a redo of a comment action render: no comment action claims them (3.5664ms)
+✔ a page that took content patches and reported the stage ready takes the update; one still patching renders (2.9424ms)
+✔ a diagnostic is kept when it names no line or a line the action does not write, and moves with the text (0.2074ms)
+✔ CR 617: create without a conf.py renders the document 0 times and applies in place (5.2712ms)
+✔ CR 617: reply without a conf.py renders the document 0 times and applies in place (2.134ms)
+✔ CR 617: resolve without a conf.py renders the document 0 times and applies in place (1.5744ms)
+✔ CR 617: reopen without a conf.py renders the document 0 times and applies in place (3.004ms)
+✔ CR 617: delete without a conf.py renders the document 0 times and applies in place (2.5692ms)
+✔ CR 617: move without a conf.py renders the document 0 times and applies in place (3.7381ms)
+✔ CR 617: retarget without a conf.py renders the document 0 times and applies in place (1080.8016ms)
+✔ CR 617: create under a conf.py with extensions renders the document 0 times and applies in place (4.6485ms)
+✔ CR 617: reply under a conf.py with extensions renders the document 0 times and applies in place (1.437ms)
+✔ CR 617: resolve under a conf.py with extensions renders the document 0 times and applies in place (1.5821ms)
+✔ CR 617: reopen under a conf.py with extensions renders the document 0 times and applies in place (2.0115ms)
+✔ CR 617: delete under a conf.py with extensions renders the document 0 times and applies in place (1.3984ms)
+✔ CR 617: move under a conf.py with extensions renders the document 0 times and applies in place (3.7002ms)
+✔ CR 617: retarget under a conf.py with extensions renders the document 0 times and applies in place (3.5092ms)
+✔ CR 617: create without a conf.py, with a diagnostic above and below, renders the document 0 times (4.7818ms)
+✔ CR 617: reply without a conf.py, with a diagnostic above and below, renders the document 0 times (1.825ms)
+✔ CR 617: resolve without a conf.py, with a diagnostic above and below, renders the document 0 times (1.7941ms)
+✔ CR 617: reopen without a conf.py, with a diagnostic above and below, renders the document 0 times (2.2198ms)
+✔ CR 617: delete without a conf.py, with a diagnostic above and below, renders the document 0 times (1.0515ms)
+✔ CR 617: move without a conf.py, with a diagnostic above and below, renders the document 0 times (2.9424ms)
+✔ CR 617: create under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (3.4543ms)
+✔ CR 617: reply under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (1.3755ms)
+✔ CR 617: resolve under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (1.2676ms)
+✔ CR 617: reopen under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (2.1374ms)
+✔ CR 617: delete under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (1.206ms)
+✔ CR 617: move under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (2.6893ms)
+✔ CR 617: the Problems panel holds the line a full render gives a diagnostic below the new comment (3.1908ms)
+✔ CR 617: a diagnostic inside the lines the action writes still renders the current text (2.7564ms)
+✔ CR 617: the placement check renders with the context of the shown page: a conf.py with extensions and the source path (3.3567ms)
+✔ CR 617: a conf.py changed after the render does not change what the placement check renders with (2.311ms)
+ℹ tests 69
+ℹ suites 0
+ℹ pass 68
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 1
+ℹ duration_ms 9536.2004
+
+✖ failing tests:
+
+test at out\test\core\comments\placementCheckCost.test.js:90:22
+⚠ CR 617: the same create costs the same characters on 250 and on 1,000 blocks, both chunked and already shown (124.1009ms) # the chunks after the comment are cut again: cost follows the document until the chunk cuts are stable
+  AssertionError [ERR_ASSERTION]: 16416 characters on 250 blocks, 55812 on 1,000 blocks
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-617\out\test\core\comments\placementCheckCost.test.js:100:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
