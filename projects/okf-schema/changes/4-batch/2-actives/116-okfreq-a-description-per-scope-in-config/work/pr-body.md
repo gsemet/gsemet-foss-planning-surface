@@ -17,15 +17,15 @@ Each scope of a requirements bundle can now say what it holds. `config.yml` acce
 - [x] I have run `just preflight` and all checks pass (at 324415a)
 - [x] I have added tests that prove my feature works
 - [x] I have updated the documentation accordingly
-- [ ] My changes generate no new warnings
+- [x] My changes generate no new warnings
 
 ## Deliverables
 
-The site built from this repository's own requirements, with the `core` scope shown apart. Before (f9d4df9) the same pages showed the bare identifiers `core`, `okfkb` and `okfreq` with an empty description cell; after (324415a):
+The site built from this repository's own requirements, with the `core` scope shown apart in a temporary copy of the configuration (the repository's `requirements/config.yml` does not set `apart`). Before (f9d4df9) the same pages showed the bare identifiers `core`, `okfkb` and `okfreq` with an empty description cell; after (324415a). No screenshot of the before: it only showed bare identifiers and an empty description cell.
 
-![Home page at 1200 px, after 324415a](./home-1200.png)
-![Home page at 390 px, after 324415a](./home-390.png)
-![Area page at 390 px, after 324415a](./area-390.png)
+![Home page at 1200 px, after 324415a](https://github.com/user-attachments/assets/1142a8cc-0bae-4a4e-ae0b-7c999bbfe269)
+![Home page at 390 px, after 324415a](https://github.com/user-attachments/assets/5fe71a47-8f21-4c29-93a8-74bfbcdba9e0)
+![Area page at 390 px, after 324415a](https://github.com/user-attachments/assets/a351d4cc-0998-4a58-bef5-dd17fbf419af)
 
 ## Blast radius
 
@@ -41,3 +41,4 @@ Grade: 2. Shared reporting code (core, HTML, Markdown and JSON reports) and the 
 ## Known gaps
 
 - The acceptance tests are skipped on Windows (they need installed console scripts); they run in CI.
+
