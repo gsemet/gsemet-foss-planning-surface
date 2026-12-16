@@ -18,6 +18,17 @@ Each scope of a requirements bundle can now say what it holds. `config.yml` acce
 - [x] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
 
+## Blast radius
+
+Grade: 2. Shared reporting code (core, HTML, Markdown and JSON reports) and the config reader change, additively; a project that describes no scope gets the same output. Revert is a plain `git revert`.
+
+## Human decisions
+
+- Letter case: `payments` in `config.yml` and `Payments` in a requirement are two scopes; the warning names the near match so the author fixes the case.
+- A described scope no requirement uses is a warning (`W005`) that does not change the exit code, silent while the bundle has no requirement.
+- A scope shown apart goes in an "Other areas" list with the neutral colour `#78716c`.
+- A description is inline Markdown converted to HTML in the HTML reports; a title stays plain text and raw HTML is never passed through.
+
 ## Known gaps
 
 - The acceptance tests are skipped on Windows (they need installed console scripts); they run in CI.
