@@ -10,7 +10,34 @@ On the web board's Batch page, the "PRs to review" block was drawn as two framed
 - **Very small cards.** A toggle in the same bar draws one-line cards: the CR number, the state icon and the first letters of the title (the full title is the tooltip). A click or Enter opens the CR's folder; the open CR stays marked.
 - **Remembered per browser.** The zoom and the toggle are kept through the client's preferences; with the storage off both still work until the page is closed.
 - The two pictures of the Batch page in `docs/web-board/` are made again.
-- No screenshot yet: the before and after captures are added when the change is verified.
+- Screenshots, each pair captioned `before 0e1b3d7` / `after feaaa93`: the Kanban and Graph tabs on a phone (375px) and a laptop, the list scrolled to its end, the Kanban zoomed out and with very small cards
+
+**Kanban, phone, panel open** (before `0e1b3d7`, after `feaaa93`)
+
+![before 0e1b3d7 kanban phone](https://github.com/user-attachments/assets/4306d37a-6e46-4daf-98e5-445ef265889a)
+
+![after feaaa93 kanban phone](https://github.com/user-attachments/assets/25bb3c13-567c-4731-b47a-a82775948ca8)
+
+**Kanban, phone, list scrolled to its end** (before `0e1b3d7`, after `feaaa93`)
+
+![before 0e1b3d7 list end phone](https://github.com/user-attachments/assets/23849ebd-4340-471f-8d32-cf160c6637b4)
+
+![after feaaa93 list end phone](https://github.com/user-attachments/assets/83125e98-10a4-4dcb-8e7e-9ac051341fb2)
+
+**Graph, phone** (before `0e1b3d7`, after `feaaa93`)
+
+![before 0e1b3d7 graph phone](https://github.com/user-attachments/assets/229e527c-ed31-43b4-b97e-37bc2e84b5ca)
+
+![after feaaa93 graph phone](https://github.com/user-attachments/assets/9bbedca0-d664-4645-94fe-9ba65c7b1da8)
+
+**Kanban zoomed out** (after `feaaa93`)
+
+![after feaaa93 kanban zoomed out](https://github.com/user-attachments/assets/913a06aa-4c41-48dd-a438-4ad208332b37)
+
+**Very small cards** (after `feaaa93`)
+
+![after feaaa93 very small cards](https://github.com/user-attachments/assets/7eb5546e-f4c0-4b2a-bae0-578c7b8ea7ba)
+
 
 ## Blast radius
 
@@ -26,9 +53,8 @@ Grade: 1. Web client only (CSS, client modules, two words in two languages, docs
 
 - With the panel open on a short desktop window the kanban board can shrink to about 168px, because the panel keeps its content height up to the cap; the page scrolls and the tab panel keeps its 200px floor.
 - Zoomed out, the columns still fill the board's width (the cards get wider); only 150 % overflows sideways and pans.
-- The sideways scroll snap at 760px and under is not proved never to undo a pan, and the kanban pan was not compared with every Timeline gesture (checked: buttons, arrow keys, Shift + wheel, background drag, at 50 %, 100 % and 150 %).
+- At 760px and under a button or arrow-key pan is kept by the sideways scroll snap at 100 % and 150 %; a background drag shorter than half a column returns to the column start, as before the change.
 - **UNVERIFIED:** a real two-finger pinch on a phone and Safari's gesture events: only emulated touch events were run.
-- **UNVERIFIED:** the Home and overview caps were checked by the narrow-screen audit only, not measured in a browser.
 
 <details>
 <summary>Details</summary>
@@ -56,12 +82,12 @@ Users see one framed PR block that never pushes the page, a zoomable kanban and 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): `test_board_prs_block_web.py`, `test_board_pan_web.py`
-- [ ] Local gates at `feaaa93`: `just check-changed` pass (375 tests) and `web_narrow_audit.py` at 375, 600, 760, 900, 1100 pass (155 pairs, 0 defects), run on the same files before the commit; the long gate is pending
-- [ ] Evidence: before at `0e1b3d7`, after at `feaaa93`: pending the Verifier
+- [x] New or changed tests (they fail on the previous code, 17 of them): `test_board_prs_block_web.py`, `test_board_pan_web.py`
+- [x] Local gates at `feaaa93`: `just check-changed` pass (375 tests), `web_narrow_audit.py` at 375, 600, 760, 900, 1100 pass (155 pairs, 0 defects), long gate pass
+- [x] Evidence: before at `0e1b3d7`, after at `feaaa93`
 - [x] Review: approved at `0e1b3d7`, committed as `feaaa93`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `feaaa93`
+- [x] CI green at `feaaa93`
 
 </details>
 
