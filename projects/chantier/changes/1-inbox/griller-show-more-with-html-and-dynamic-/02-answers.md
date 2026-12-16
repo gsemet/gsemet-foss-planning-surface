@@ -13,3 +13,7 @@ Grilled with the user in French, 2026-12-16. Answers recorded in English.
   PNG, the T3 browser pane with `preview_*`): the Griller shows one interactive page in the chat with an A/B/C
   switch (`html_render`), the file kept in the CR's folder; the T3 browser tab only when the page is too wide for
   the chat's ~728 px. Recommended, taken. Other hosts: no row today.
+- **Q4. Hosts that show nothing in the chat** (Claude Code CLI, Copilot, the Board's headless Griller): the Griller
+  proposes the way to the user ("propose to the user"): it offers the options it has there (an HTML file in the CR's
+  folder with its path, opened by the user's own means, or text) and does what the user picks; it decides none
+  itself and invents no host means.

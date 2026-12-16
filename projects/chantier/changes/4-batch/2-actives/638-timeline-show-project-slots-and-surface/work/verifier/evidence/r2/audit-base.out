@@ -1,0 +1,35 @@
+Installed 2 packages in 103ms
+Using CPython 3.15.2
+Creating virtual environment at: C:\Users\gaeta\Projets\chantier.worktrees\verifier-base-638\.venv
+   Building chantier @ file:///C:/Users/gaeta/Projets/chantier.worktrees/verifier-base-638
+      Built chantier @ file:///C:/Users/gaeta/Projets/chantier.worktrees/verifier-base-638
+Installed 34 packages in 2.84s
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+| page | width | past the edge | sideways scroll | broken id or figure |
+| --- | --- | --- | --- | --- |
+| batch-timeline | 375 | none | none | none |
+| batch-timeline | 600 | none | none | none |
+| batch-timeline | 760 | none | none | none |
+| batch-timeline | 900 | none | none | none |
+| batch-timeline | 1100 | none | none | none |
+
+5 page and width pairs measured, 0 with a defect
