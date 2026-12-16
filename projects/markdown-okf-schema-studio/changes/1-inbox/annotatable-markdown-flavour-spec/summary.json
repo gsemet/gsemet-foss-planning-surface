@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Collaborative Flavored Markdown (CFM): official specification",
+  "summary": "Grill in progress, three series answered: name CFM, from version 0.1, describes what the Studio does today, one page in modules, HTML and .md at twin addresses, every example run by the tests and shown beside its rendering. Open: licence, old versions, cut, social card, destination.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "a16f7b4361ba25e0597e979568c8c38e77737264c15097e9abc860f9f31a1403",
+    "intake/request.md": "a52e9c5743c56e20bb44580592ad3330c4cd0f1008a537098fae9d292ad2c975"
+  },
+  "summarized": "2026-12-16T16:42:30Z"
+}

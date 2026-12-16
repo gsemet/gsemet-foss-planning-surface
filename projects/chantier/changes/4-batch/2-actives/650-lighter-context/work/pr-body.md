@@ -22,7 +22,8 @@ Grade: **1**. Documentation moves and one test; a plain `git revert` restores th
 
 ## Known gaps
 
-- The guard has not been shown failing on an over-limit copy yet. **UNVERIFIED:** pending the verification pass.
+- The long gate `just scenario` was not run locally on Windows: the pipeline's ubuntu job is green at the head, and the local Windows run is owed only by the CR on top of the stack.
+- The `start-driver` row line carries no date, since `test_host_rows.py` forbids one; the dates are in `docs/proofs/t3code.md`.
 - A CR landing after this one that edits the moved text must put its edit in `CONSTITUTION.md`.
 
 <details>
@@ -44,10 +45,12 @@ Sessions start about 9k tokens lighter, an expectation and no target. Anyone cha
 
 ## Test plan
 
-- [ ] New or changed tests: the size guard and the rules test (new), six tests re-pointed at `CONSTITUTION.md`
+- [x] New or changed tests: the size guard and the rules test (new), six tests re-pointed at `CONSTITUTION.md`
 - [x] Local gates at `34262f1`: `just check-changed <base>`: pass (613 passed)
-- [x] Review: approved at `2378f8e` plus uncommitted changes, committed as `34262f1`
-- [ ] CI green at `<sha7>`
+- [x] Evidence: the guard fails on copies of 553 lines and 18,740 bytes; `experiments/context.py` reproduces batch-35's table, at `34262f1`
+- [x] Review: approved at `34262f1`
+- [x] Verified at `34262f1`
+- [ ] CI green at `34262f1`
 
 </details>
 

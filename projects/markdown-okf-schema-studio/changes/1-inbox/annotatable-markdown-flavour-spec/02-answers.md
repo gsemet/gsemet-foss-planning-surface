@@ -15,3 +15,10 @@ Short name: `annotation-spec`
 6. annotation-spec-Q6, what the Studio did not invent (MyST directives, Mermaid, PlantUML, Vega, Excalidraw, draw.io): "Renvoyer et préciser (Recommended)": the specification lists what is supported, with one example each and the deviations, and links to the upstream source for the rest. It defines in full only what the Studio invented (threads, targets, radio lists, colour spans, checkboxes outside lists).
 7. annotation-spec-Q7, partial adoption: "Oui, par modules (Recommended)": one page, divided into modules (annotations, interactive elements, directives, diagrams); a tool may claim "CFM 0.1, Annotations module".
 8. annotation-spec-Q8, raw Markdown: "Deux adresses jumelles (Recommended)": the HTML page and the same text at a neighbouring `.md` address, announced by the page to tools and agents, with "Copy raw text" and "Download .md" buttons. Accepted limit: a plain request to the HTML address still gets HTML. This replaces the request's "when it is pointed to or downloaded it serves the plain Markdown source".
+
+## Series 3 (2026-12-16, the owner)
+
+9. annotation-spec-Q9, specification and Studio disagree: "Un test échoue (Recommended)": every example of the specification is run by the tests; a Studio change that breaks one fixes the code, or changes the specification and its version, in the same pull request. No list of tolerated deviations.
+10. annotation-spec-Q10, how an example is shown: "Source et rendu côte à côte (Recommended)": the Markdown beside what the Studio really displays (highlight, open thread, frames), produced when the site is built. The `.md` keeps the source and one sentence describing the result.
+11. annotation-spec-Q11, legacy formats (`<!-- THREAD`, `.comments.json`): "Ne pas en parler": the specification does not mention them.
+12. annotation-spec-Q12, front matter: "Oui, un module Propriétés": a Properties module (front matter, OKF schemas) is part of CFM. This adds a module to answer 7.
