@@ -33,3 +33,163 @@ Traceback (most recent call last):
     self._sock.shutdown(socket.SHUT_RDWR)
     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
 ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+w= 375  kanban    panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=234/cap=320 tabpanel=200 board=168 lastVis=True scrollX=0
+w= 375  graph     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=2021/cap=320 tabpanel=2072 board=None lastVis=True scrollX=0
+w= 375  timeline  panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=234/cap=320 tabpanel=200 board=None lastVis=True scrollX=0
+w= 375  gantt     panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=234/cap=320 tabpanel=200 board=None lastVis=True scrollX=0
+w= 375  cards     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=2021/cap=320 tabpanel=4722 board=None lastVis=True scrollX=0
+w= 375T kanban    panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=160/cap=320 tabpanel=727 board=647 lastVis=True scrollX=0
+w= 375T graph     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=2021/cap=320 tabpanel=2072 board=None lastVis=True scrollX=0
+w= 375T timeline  panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=160/cap=320 tabpanel=727 board=None lastVis=True scrollX=0
+w= 375T gantt     panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=160/cap=320 tabpanel=727 board=None lastVis=True scrollX=0
+w= 375T cards     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=2021/cap=320 tabpanel=4722 board=None lastVis=True scrollX=0
+w= 600  kanban    panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=247/cap=320 tabpanel=200 board=168 lastVis=True scrollX=0
+w= 600  graph     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=2006/cap=320 tabpanel=2057 board=None lastVis=True scrollX=0
+w= 600  timeline  panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=247/cap=320 tabpanel=200 board=None lastVis=True scrollX=0
+w= 600  gantt     panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=247/cap=320 tabpanel=200 board=None lastVis=True scrollX=0
+w= 600  cards     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=2006/cap=320 tabpanel=2456 board=None lastVis=True scrollX=0
+w= 600T kanban    panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=160/cap=320 tabpanel=727 board=647 lastVis=True scrollX=0
+w= 600T graph     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=2006/cap=320 tabpanel=2057 board=None lastVis=True scrollX=0
+w= 600T timeline  panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=160/cap=320 tabpanel=727 board=None lastVis=True scrollX=0
+w= 600T gantt     panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=160/cap=320 tabpanel=727 board=None lastVis=True scrollX=0
+w= 600T cards     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=2006/cap=320 tabpanel=2456 board=None lastVis=True scrollX=0
+w= 760  kanban    panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=247/cap=320 tabpanel=200 board=168 lastVis=True scrollX=0
+w= 760  graph     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=2006/cap=320 tabpanel=2057 board=None lastVis=True scrollX=0
+w= 760  timeline  panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=247/cap=320 tabpanel=200 board=None lastVis=True scrollX=0
+w= 760  gantt     panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=247/cap=320 tabpanel=200 board=None lastVis=True scrollX=0
+w= 760  cards     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=2006/cap=320 tabpanel=2456 board=None lastVis=True scrollX=0
+w= 760T kanban    panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=160/cap=320 tabpanel=727 board=647 lastVis=True scrollX=0
+w= 760T graph     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=2006/cap=320 tabpanel=2057 board=None lastVis=True scrollX=0
+w= 760T timeline  panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=160/cap=320 tabpanel=727 board=None lastVis=True scrollX=0
+w= 760T gantt     panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=160/cap=320 tabpanel=727 board=None lastVis=True scrollX=0
+w= 760T cards     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=2006/cap=320 tabpanel=2456 board=None lastVis=True scrollX=0
+w= 900  kanban    panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=293/cap=320 tabpanel=200 board=168 lastVis=True scrollX=0
+w= 900  graph     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=2006/cap=320 tabpanel=2784 board=None lastVis=True scrollX=0
+w= 900  timeline  panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=293/cap=320 tabpanel=200 board=None lastVis=True scrollX=0
+w= 900  gantt     panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=293/cap=320 tabpanel=200 board=None lastVis=True scrollX=0
+w= 900  cards     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=2006/cap=320 tabpanel=2456 board=None lastVis=True scrollX=0
+w= 900T kanban    panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=160/cap=320 tabpanel=800 board=720 lastVis=True scrollX=0
+w= 900T graph     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=2006/cap=320 tabpanel=2784 board=None lastVis=True scrollX=0
+w= 900T timeline  panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=160/cap=320 tabpanel=800 board=None lastVis=True scrollX=0
+w= 900T gantt     panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=160/cap=320 tabpanel=800 board=None lastVis=True scrollX=0
+w= 900T cards     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=2006/cap=320 tabpanel=2456 board=None lastVis=True scrollX=0
+w=1100  kanban    panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=294/cap=320 tabpanel=200 board=200 lastVis=True scrollX=0
+w=1100  graph     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=1991/cap=320 tabpanel=2784 board=None lastVis=True scrollX=0
+w=1100  timeline  panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=294/cap=320 tabpanel=200 board=None lastVis=True scrollX=0
+w=1100  gantt     panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=294/cap=320 tabpanel=200 board=None lastVis=True scrollX=0
+w=1100  cards     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=1991/cap=320 tabpanel=2456 board=None lastVis=True scrollX=0
+w=1100T kanban    panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=160/cap=320 tabpanel=800 board=752 lastVis=True scrollX=0
+w=1100T graph     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=1991/cap=320 tabpanel=2784 board=None lastVis=True scrollX=0
+w=1100T timeline  panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=160/cap=320 tabpanel=800 board=None lastVis=True scrollX=0
+w=1100T gantt     panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=160/cap=320 tabpanel=800 board=None lastVis=True scrollX=0
+w=1100T cards     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=1991/cap=320 tabpanel=2456 board=None lastVis=True scrollX=0
+w=1250  kanban    panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=294/cap=320 tabpanel=200 board=200 lastVis=True scrollX=0
+w=1250  graph     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=1991/cap=320 tabpanel=2784 board=None lastVis=True scrollX=0
+w=1250  timeline  panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=294/cap=320 tabpanel=200 board=None lastVis=True scrollX=0
+w=1250  gantt     panel=1 frames=1 drafts=8 out=0 subOut=0 itemH=294/cap=320 tabpanel=200 board=None lastVis=True scrollX=0
+w=1250  cards     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=1991/cap=320 tabpanel=1632 board=None lastVis=True scrollX=0
+w=1400  kanban    panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=537/cap=320 tabpanel=506 board=506 lastVis=True scrollX=0
+w=1400  graph     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=2021/cap=320 tabpanel=2784 board=None lastVis=True scrollX=0
+w=1400  timeline  panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=537/cap=320 tabpanel=506 board=None lastVis=True scrollX=0
+w=1400  gantt     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=537/cap=320 tabpanel=506 board=None lastVis=True scrollX=0
+w=1400  cards     panel=0 frames=1 drafts=8 out=0 subOut=0 itemH=2021/cap=320 tabpanel=2456 board=None lastVis=True scrollX=0

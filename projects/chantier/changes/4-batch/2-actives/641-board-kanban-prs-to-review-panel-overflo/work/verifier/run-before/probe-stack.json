@@ -1,0 +1,1802 @@
+[
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 375,
+  "item": {
+   "t": 281.375,
+   "b": 515,
+   "l": 12,
+   "r": 363,
+   "h": 233.625
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 233.625,
+  "cap": 320,
+  "tabpanelH": 200,
+  "boardH": 168,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 375,
+  "tab": "kanban",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 375,
+  "item": {
+   "t": 1984.6875,
+   "b": 4006.0625,
+   "l": 12,
+   "r": 363,
+   "h": 2021.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 2021.375,
+  "cap": 320,
+  "tabpanelH": 2072.3125,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 375,
+  "tab": "graph",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 375,
+  "item": {
+   "t": 281.375,
+   "b": 515,
+   "l": 12,
+   "r": 363,
+   "h": 233.625
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 233.625,
+  "cap": 320,
+  "tabpanelH": 200,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 375,
+  "tab": "timeline",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 375,
+  "item": {
+   "t": 281.375,
+   "b": 515,
+   "l": 12,
+   "r": 363,
+   "h": 233.625
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 233.625,
+  "cap": 320,
+  "tabpanelH": 200,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 375,
+  "tab": "gantt",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 375,
+  "item": {
+   "t": 5023.375,
+   "b": 7044.75,
+   "l": 12,
+   "r": 363,
+   "h": 2021.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 2021.375,
+  "cap": 320,
+  "tabpanelH": 4722,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 375,
+  "tab": "cards",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 375,
+  "item": {
+   "t": 281.375,
+   "b": 441.375,
+   "l": 12,
+   "r": 363,
+   "h": 160
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 160,
+  "cap": 320,
+  "tabpanelH": 727,
+  "boardH": 647,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 375,
+  "tab": "kanban",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 375,
+  "item": {
+   "t": 1984.6875,
+   "b": 4006.0625,
+   "l": 12,
+   "r": 363,
+   "h": 2021.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 2021.375,
+  "cap": 320,
+  "tabpanelH": 2072.3125,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 375,
+  "tab": "graph",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 375,
+  "item": {
+   "t": 281.375,
+   "b": 441.375,
+   "l": 12,
+   "r": 363,
+   "h": 160
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 160,
+  "cap": 320,
+  "tabpanelH": 727,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 375,
+  "tab": "timeline",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 375,
+  "item": {
+   "t": 281.375,
+   "b": 441.375,
+   "l": 12,
+   "r": 363,
+   "h": 160
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 160,
+  "cap": 320,
+  "tabpanelH": 727,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 375,
+  "tab": "gantt",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 375,
+  "item": {
+   "t": 5023.375,
+   "b": 7044.75,
+   "l": 12,
+   "r": 363,
+   "h": 2021.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 2021.375,
+  "cap": 320,
+  "tabpanelH": 4722,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 375,
+  "tab": "cards",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 600,
+  "item": {
+   "t": 268.1875,
+   "b": 515,
+   "l": 12,
+   "r": 588,
+   "h": 246.8125
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 246.8125,
+  "cap": 320,
+  "tabpanelH": 200,
+  "boardH": 168,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 600,
+  "tab": "kanban",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 600,
+  "item": {
+   "t": 1970.5,
+   "b": 3976.875,
+   "l": 12,
+   "r": 588,
+   "h": 2006.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 2006.375,
+  "cap": 320,
+  "tabpanelH": 2057.3125,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 600,
+  "tab": "graph",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 600,
+  "item": {
+   "t": 268.1875,
+   "b": 515,
+   "l": 12,
+   "r": 588,
+   "h": 246.8125
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 246.8125,
+  "cap": 320,
+  "tabpanelH": 200,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 600,
+  "tab": "timeline",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 600,
+  "item": {
+   "t": 268.1875,
+   "b": 515,
+   "l": 12,
+   "r": 588,
+   "h": 246.8125
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 246.8125,
+  "cap": 320,
+  "tabpanelH": 200,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 600,
+  "tab": "gantt",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 600,
+  "item": {
+   "t": 2744.1875,
+   "b": 4750.5625,
+   "l": 12,
+   "r": 588,
+   "h": 2006.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 2006.375,
+  "cap": 320,
+  "tabpanelH": 2456,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 600,
+  "tab": "cards",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 600,
+  "item": {
+   "t": 268.1875,
+   "b": 428.1875,
+   "l": 12,
+   "r": 588,
+   "h": 160
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 160,
+  "cap": 320,
+  "tabpanelH": 727,
+  "boardH": 647,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 600,
+  "tab": "kanban",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 600,
+  "item": {
+   "t": 1970.5,
+   "b": 3976.875,
+   "l": 12,
+   "r": 588,
+   "h": 2006.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 2006.375,
+  "cap": 320,
+  "tabpanelH": 2057.3125,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 600,
+  "tab": "graph",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 600,
+  "item": {
+   "t": 268.1875,
+   "b": 428.1875,
+   "l": 12,
+   "r": 588,
+   "h": 160
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 160,
+  "cap": 320,
+  "tabpanelH": 727,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 600,
+  "tab": "timeline",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 600,
+  "item": {
+   "t": 268.1875,
+   "b": 428.1875,
+   "l": 12,
+   "r": 588,
+   "h": 160
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 160,
+  "cap": 320,
+  "tabpanelH": 727,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 600,
+  "tab": "gantt",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 600,
+  "item": {
+   "t": 2744.1875,
+   "b": 4750.5625,
+   "l": 12,
+   "r": 588,
+   "h": 2006.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 2006.375,
+  "cap": 320,
+  "tabpanelH": 2456,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 600,
+  "tab": "cards",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 760,
+  "item": {
+   "t": 268.1875,
+   "b": 515,
+   "l": 12,
+   "r": 748,
+   "h": 246.8125
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 246.8125,
+  "cap": 320,
+  "tabpanelH": 200,
+  "boardH": 168,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 760,
+  "tab": "kanban",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 760,
+  "item": {
+   "t": 1970.5,
+   "b": 3976.875,
+   "l": 12,
+   "r": 748,
+   "h": 2006.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 2006.375,
+  "cap": 320,
+  "tabpanelH": 2057.3125,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 760,
+  "tab": "graph",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 760,
+  "item": {
+   "t": 268.1875,
+   "b": 515,
+   "l": 12,
+   "r": 748,
+   "h": 246.8125
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 246.8125,
+  "cap": 320,
+  "tabpanelH": 200,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 760,
+  "tab": "timeline",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 760,
+  "item": {
+   "t": 268.1875,
+   "b": 515,
+   "l": 12,
+   "r": 748,
+   "h": 246.8125
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 246.8125,
+  "cap": 320,
+  "tabpanelH": 200,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 760,
+  "tab": "gantt",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 760,
+  "item": {
+   "t": 2744.1875,
+   "b": 4750.5625,
+   "l": 12,
+   "r": 748,
+   "h": 2006.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 2006.375,
+  "cap": 320,
+  "tabpanelH": 2456,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 760,
+  "tab": "cards",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 760,
+  "item": {
+   "t": 268.1875,
+   "b": 428.1875,
+   "l": 12,
+   "r": 748,
+   "h": 160
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 160,
+  "cap": 320,
+  "tabpanelH": 727,
+  "boardH": 647,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 760,
+  "tab": "kanban",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 760,
+  "item": {
+   "t": 1970.5,
+   "b": 3976.875,
+   "l": 12,
+   "r": 748,
+   "h": 2006.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 2006.375,
+  "cap": 320,
+  "tabpanelH": 2057.3125,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 760,
+  "tab": "graph",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 760,
+  "item": {
+   "t": 268.1875,
+   "b": 428.1875,
+   "l": 12,
+   "r": 748,
+   "h": 160
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 160,
+  "cap": 320,
+  "tabpanelH": 727,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 760,
+  "tab": "timeline",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 760,
+  "item": {
+   "t": 268.1875,
+   "b": 428.1875,
+   "l": 12,
+   "r": 748,
+   "h": 160
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 160,
+  "cap": 320,
+  "tabpanelH": 727,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 760,
+  "tab": "gantt",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 760,
+  "item": {
+   "t": 2744.1875,
+   "b": 4750.5625,
+   "l": 12,
+   "r": 748,
+   "h": 2006.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 2006.375,
+  "cap": 320,
+  "tabpanelH": 2456,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 760,
+  "tab": "cards",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 900,
+  "item": {
+   "t": 295.1875,
+   "b": 588,
+   "l": 280,
+   "r": 868,
+   "h": 292.8125
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 292.8125,
+  "cap": 320,
+  "tabpanelH": 200,
+  "boardH": 168,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 900,
+  "tab": "kanban",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 900,
+  "item": {
+   "t": 2696.5,
+   "b": 4702.875,
+   "l": 280,
+   "r": 868,
+   "h": 2006.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 2006.375,
+  "cap": 320,
+  "tabpanelH": 2784.3125,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 900,
+  "tab": "graph",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 900,
+  "item": {
+   "t": 295.1875,
+   "b": 588,
+   "l": 280,
+   "r": 868,
+   "h": 292.8125
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 292.8125,
+  "cap": 320,
+  "tabpanelH": 200,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 900,
+  "tab": "timeline",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 900,
+  "item": {
+   "t": 295.1875,
+   "b": 588,
+   "l": 280,
+   "r": 868,
+   "h": 292.8125
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 292.8125,
+  "cap": 320,
+  "tabpanelH": 200,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 900,
+  "tab": "gantt",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 900,
+  "item": {
+   "t": 2771.1875,
+   "b": 4777.5625,
+   "l": 280,
+   "r": 868,
+   "h": 2006.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 2006.375,
+  "cap": 320,
+  "tabpanelH": 2456,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 900,
+  "tab": "cards",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 900,
+  "item": {
+   "t": 295.1875,
+   "b": 455.1875,
+   "l": 280,
+   "r": 868,
+   "h": 160
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 160,
+  "cap": 320,
+  "tabpanelH": 800,
+  "boardH": 720,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 900,
+  "tab": "kanban",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 900,
+  "item": {
+   "t": 2696.5,
+   "b": 4702.875,
+   "l": 280,
+   "r": 868,
+   "h": 2006.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 2006.375,
+  "cap": 320,
+  "tabpanelH": 2784.3125,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 900,
+  "tab": "graph",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 900,
+  "item": {
+   "t": 295.1875,
+   "b": 455.1875,
+   "l": 280,
+   "r": 868,
+   "h": 160
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 160,
+  "cap": 320,
+  "tabpanelH": 800,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 900,
+  "tab": "timeline",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 900,
+  "item": {
+   "t": 295.1875,
+   "b": 455.1875,
+   "l": 280,
+   "r": 868,
+   "h": 160
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 160,
+  "cap": 320,
+  "tabpanelH": 800,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 900,
+  "tab": "gantt",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 900,
+  "item": {
+   "t": 2771.1875,
+   "b": 4777.5625,
+   "l": 280,
+   "r": 868,
+   "h": 2006.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 2006.375,
+  "cap": 320,
+  "tabpanelH": 2456,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 900,
+  "tab": "cards",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 1100,
+  "item": {
+   "t": 294,
+   "b": 588,
+   "l": 280,
+   "r": 1068,
+   "h": 294
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 294,
+  "cap": 320,
+  "tabpanelH": 200,
+  "boardH": 200,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 1100,
+  "tab": "kanban",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 1100,
+  "item": {
+   "t": 2696.3125,
+   "b": 4687.6875,
+   "l": 280,
+   "r": 1068,
+   "h": 1991.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 1991.375,
+  "cap": 320,
+  "tabpanelH": 2784.3125,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 1100,
+  "tab": "graph",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 1100,
+  "item": {
+   "t": 294,
+   "b": 588,
+   "l": 280,
+   "r": 1068,
+   "h": 294
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 294,
+  "cap": 320,
+  "tabpanelH": 200,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 1100,
+  "tab": "timeline",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 1100,
+  "item": {
+   "t": 294,
+   "b": 588,
+   "l": 280,
+   "r": 1068,
+   "h": 294
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 294,
+  "cap": 320,
+  "tabpanelH": 200,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 1100,
+  "tab": "gantt",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 1100,
+  "item": {
+   "t": 2770,
+   "b": 4761.375,
+   "l": 280,
+   "r": 1068,
+   "h": 1991.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 1991.375,
+  "cap": 320,
+  "tabpanelH": 2456,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 1100,
+  "tab": "cards",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 1100,
+  "item": {
+   "t": 294,
+   "b": 454,
+   "l": 280,
+   "r": 1068,
+   "h": 160
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 160,
+  "cap": 320,
+  "tabpanelH": 800,
+  "boardH": 752,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 1100,
+  "tab": "kanban",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 1100,
+  "item": {
+   "t": 2696.3125,
+   "b": 4687.6875,
+   "l": 280,
+   "r": 1068,
+   "h": 1991.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 1991.375,
+  "cap": 320,
+  "tabpanelH": 2784.3125,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 1100,
+  "tab": "graph",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 1100,
+  "item": {
+   "t": 294,
+   "b": 454,
+   "l": 280,
+   "r": 1068,
+   "h": 160
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 160,
+  "cap": 320,
+  "tabpanelH": 800,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 1100,
+  "tab": "timeline",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 1100,
+  "item": {
+   "t": 294,
+   "b": 454,
+   "l": 280,
+   "r": 1068,
+   "h": 160
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 160,
+  "cap": 320,
+  "tabpanelH": 800,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 1100,
+  "tab": "gantt",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 1100,
+  "item": {
+   "t": 2770,
+   "b": 4761.375,
+   "l": 280,
+   "r": 1068,
+   "h": 1991.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 1991.375,
+  "cap": 320,
+  "tabpanelH": 2456,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 1100,
+  "tab": "cards",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 1250,
+  "item": {
+   "t": 294,
+   "b": 588,
+   "l": 280,
+   "r": 1218,
+   "h": 294
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 294,
+  "cap": 320,
+  "tabpanelH": 200,
+  "boardH": 200,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 1250,
+  "tab": "kanban",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 1250,
+  "item": {
+   "t": 2696.3125,
+   "b": 4687.6875,
+   "l": 280,
+   "r": 1218,
+   "h": 1991.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 1991.375,
+  "cap": 320,
+  "tabpanelH": 2784.3125,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 1250,
+  "tab": "graph",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 1250,
+  "item": {
+   "t": 294,
+   "b": 588,
+   "l": 280,
+   "r": 1218,
+   "h": 294
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 294,
+  "cap": 320,
+  "tabpanelH": 200,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 1250,
+  "tab": "timeline",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "winw": 1250,
+  "item": {
+   "t": 294,
+   "b": 588,
+   "l": 280,
+   "r": 1218,
+   "h": 294
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 294,
+  "cap": 320,
+  "tabpanelH": 200,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 1250,
+  "tab": "gantt",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 1250,
+  "item": {
+   "t": 1946,
+   "b": 3937.375,
+   "l": 280,
+   "r": 1218,
+   "h": 1991.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 1991.375,
+  "cap": 320,
+  "tabpanelH": 1632,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 1250,
+  "tab": "cards",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 1400,
+  "item": {
+   "t": 263,
+   "b": 800,
+   "l": 988,
+   "r": 1368,
+   "h": 537
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 537,
+  "cap": 320,
+  "tabpanelH": 506,
+  "boardH": 506,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 1400,
+  "tab": "kanban",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 1400,
+  "item": {
+   "t": -139,
+   "b": 1882.375,
+   "l": 988,
+   "r": 1368,
+   "h": 2021.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 2021.375,
+  "cap": 320,
+  "tabpanelH": 2784.3125,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 1400,
+  "tab": "graph",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 1400,
+  "item": {
+   "t": 263,
+   "b": 800,
+   "l": 988,
+   "r": 1368,
+   "h": 537
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 537,
+  "cap": 320,
+  "tabpanelH": 506,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 1400,
+  "tab": "timeline",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 1400,
+  "item": {
+   "t": 263,
+   "b": 800,
+   "l": 988,
+   "r": 1368,
+   "h": 537
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 537,
+  "cap": 320,
+  "tabpanelH": 506,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "prs",
+  "w": 1400,
+  "tab": "gantt",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "winw": 1400,
+  "item": {
+   "t": 263,
+   "b": 2284.375,
+   "l": 988,
+   "r": 1368,
+   "h": 2021.375
+  },
+  "nDrafts": 8,
+  "sub": true,
+  "outside": 0,
+  "subOutside": false,
+  "frames": [
+   "prcol"
+  ],
+  "itemH": 2021.375,
+  "cap": 320,
+  "tabpanelH": 2456,
+  "boardH": null,
+  "pageScrollX": 0,
+  "lastVisible": true,
+  "scroller": "main",
+  "w": 1400,
+  "tab": "cards",
+  "touch": false,
+  "mode": "stack"
+ }
+]
