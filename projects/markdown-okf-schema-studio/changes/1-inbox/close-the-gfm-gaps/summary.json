@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "title": "Close the GFM gaps: rendering, slash commands and icons",
-  "summary": "Grilled, 6 answers; specification being written, then a critic. After CFM and CR-623, next batch: e-mail and xmpp links, single tilde strike, www as http, disallowed HTML as text; Heading 6, inline code, list buttons, alert icons.",
+  "summary": "Specification written, 8 open points for the Chief of Staff, then the spec critic. E-mail and xmpp links, single-tilde strike, www as http, nine disallowed HTML tags shown as text; Heading 6, inline code, list buttons, alert icons. After CFM and CR-623.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "f179ca2dae16376e967365acb168188fd63c4f64b226027b269da275bd4d79bd",
     "02-answers.md": "8ccda0cb1b7260ba42b2bbee7d9943bff304d06c33f9a9dc33ae9ed0727c60ec",
+    "03-change-spec.md": "67e4705424605c52ab1cf8f9ce11253f92f3591d99f47a3fd8fa7a600a515596",
     "intake/request.md": "cfb8f8087e268895fc251f955bc4a45dbd2c071e2b30ad839bbcb1727bfa58ca"
   },
-  "summarized": "2026-12-16T22:11:50Z"
+  "summarized": "2026-12-16T22:18:29Z"
 }
