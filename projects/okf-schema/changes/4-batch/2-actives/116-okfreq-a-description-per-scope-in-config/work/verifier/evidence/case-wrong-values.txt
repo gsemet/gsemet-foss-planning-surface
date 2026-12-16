@@ -1,0 +1,14 @@
+# wrong values, no requirement (bundle c6) and with requirements (c8)
+/usr/bin/bash: line 4: cd: c6: No such file or directory
+--- scopes.default title: ""
+7 requirements, 1 errors, 0 warnings
+Error: config.yml: scopes.default.title must be a non-empty text
+validate exit 1
+--- scopes.default description: ""
+7 requirements, 1 errors, 0 warnings
+Error: config.yml: scopes.default.description must be a non-empty text
+validate exit 1
+--- scopes.default apart: "yes"
+7 requirements, 1 errors, 0 warnings
+Error: config.yml: scopes.default.apart must be true or false
+validate exit 1

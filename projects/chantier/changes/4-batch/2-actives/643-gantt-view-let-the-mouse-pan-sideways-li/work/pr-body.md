@@ -20,16 +20,16 @@ Grade: **1**. Tests only; a plain `git revert` removes them.
 
 ## Changes
 
-- `skills/chantier/scripts/cli/tests/web_pan_drag.mjs`, `test_web_pan_drag.py`: new.
+- `skills/chantier/scripts/cli/tests/web_pan_drag.mjs`, `test_web_pan_drag.py`: new (the harness stubs the `Element` global, so it runs on Node 24).
 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code) No behaviour change: this is a pin test, so it passes on the previous code too.
-- [x] Local gates at `75d163e`: `gate scenario` (local long gate) pass.
+- [x] Local gates at `dc4a3d7`: `gate scenario` (local long gate) pass.
 - [x] Evidence: no visible change, no screenshot; the test run is in the Verified box.
-- [x] Review: approved at `5eb5398`, committed as `75d163e`
-- [x] Verified at `75d163e`
-- [x] CI green at `75d163e`
+- [x] Review: approved at `5eb5398` (round 1); the later commit `dc4a3d7` only gives the Node harness an `Element` global for Node 24
+- [x] Verified at `dc4a3d7`
+- [x] CI green at `dc4a3d7`
 
 </details>
 

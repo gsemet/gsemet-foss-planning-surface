@@ -1,0 +1,21 @@
+# W005 and wrong values, head 324415a (bundle c7: scopes zeta(title) alpha Beta BETA gamma beta(desc) delta(desc) eps(apart) undescribed_unused)
+$ okfreq validate .
+7 requirements, 0 errors, 3 warnings
+W005 config.yml: scopes.beta is described but no requirement has this scope; requirements use BETA, Beta: correct the letter case
+W005 config.yml: scopes.delta is described but no requirement has this scope
+W005 config.yml: scopes.eps is described but no requirement has this scope
+exit 0
+$ okfreq lint .
+W005 config.yml: scopes.beta is described but no requirement has this scope; requirements use BETA, Beta: correct the letter case
+W005 config.yml: scopes.delta is described but no requirement has this scope
+W005 config.yml: scopes.eps is described but no requirement has this scope
+0 indexes updated
+0 requirement OKF projections updated
+exit 0
+$ okfreq lint . --check
+W005 config.yml: scopes.beta is described but no requirement has this scope; requirements use BETA, Beta: correct the letter case
+W005 config.yml: scopes.delta is described but no requirement has this scope
+W005 config.yml: scopes.eps is described but no requirement has this scope
+0 indexes would change
+0 requirement OKF projections would change
+exit 0

@@ -1,0 +1,62 @@
+# case 2: bundle c2 (4 scopes, 6 requirements, none described), base f9d4df9 vs head 324415a, dates replaced by DATE
+SAME      out/r.json
+SAME      out/r.md
+DIFFERENT out/r.schema.json
+DIFFERENT out/single.html
+SAME      out/site/Beta/StRS-BETA-001/index.html
+SAME      out/site/Beta/SwRS-BETA-001/index.html
+SAME      out/site/Beta/index.html
+SAME      out/site/alpha/StRS-ALPHA-001/index.html
+SAME      out/site/alpha/index.html
+SAME      out/site/gamma/StRS-GAMMA-001/index.html
+SAME      out/site/gamma/index.html
+SAME      out/site/index.html
+SAME      out/site/search-index.js
+DIFFERENT out/site/viewer.css
+DIFFERENT out/site/viewer.js
+SAME      out/site/zeta/StRS-ZETA-001/index.html
+SAME      out/site/zeta/SwRS-ZETA-001/index.html
+SAME      out/site/zeta/index.html
+
+=== diff out/r.schema.json (base < > head)
+221a222,232
+>         "title": {
+>           "type": "string",
+>           "minLength": 1
+>         },
+>         "description": {
+>           "type": "string",
+>           "minLength": 1
+>         },
+>         "apart": {
+>           "type": "boolean"
+>         },
+=== diff out/single.html (base < > head)
+27c27,28
+< th{background:#f1ecdd}td.n{text-align:right;white-space:nowrap}
+---
+> th{background:#f1ecdd}th .adesc{font-weight:400;color:var(--soft)}
+> td.n{text-align:right;white-space:nowrap}
+=== diff out/site/viewer.css (base < > head)
+65c65,69
+< .arow .desc{font-size:13.5px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+---
+> .arow .desc{font-size:13.5px;color:var(--soft);overflow-wrap:anywhere}
+> .arow .desc a{color:var(--link)}
+> .arow .name a{text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+> div.arow:hover{background:var(--paper)}
+> .areas+h3{margin-top:22px}
+243c247,252
+<   .arow .desc{display:none}
+---
+>   .arow>:nth-child(1){grid-column:1;grid-row:1}
+>   .arow>:nth-child(2){grid-column:2;grid-row:1}
+>   .arow>:nth-child(3){grid-column:2/-1;grid-row:2}
+>   .arow>:nth-child(4){grid-column:3;grid-row:1}
+>   .arow>:nth-child(5){grid-column:4;grid-row:1}
+>   .arow .desc:empty{display:none}
+=== diff out/site/viewer.js (base < > head)
+40c40
+<     hits = byId.concat(shown.filter(x => !byId.includes(x) && (x.t + " " + x.s).toLowerCase().includes(t))).slice(0, 30);
+---
+>     hits = byId.concat(shown.filter(x => !byId.includes(x) && (x.t + " " + x.s + " " + (x.m || "")).toLowerCase().includes(t))).slice(0, 30);
