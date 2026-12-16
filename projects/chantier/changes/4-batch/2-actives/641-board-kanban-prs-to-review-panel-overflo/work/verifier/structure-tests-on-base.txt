@@ -1,0 +1,15 @@
+FAILED tests\test_board_prs_block_web.py::test_the_cap_is_forty_percent_of_the_window_outside_any_width_condition[css/views/home.css-.home .prlist]
+FAILED tests\test_board_prs_block_web.py::test_home_and_the_overview_scroll_their_open_prs_list[js/views/home-prs.js]
+FAILED tests\test_board_prs_block_web.py::test_home_and_the_overview_scroll_their_open_prs_list[js/views/overview.js]
+FAILED tests\test_board_prs_block_web.py::test_the_kanban_zoom_and_the_small_cards_are_kept_through_the_store
+FAILED tests\test_board_prs_block_web.py::test_the_small_cards_words_are_in_both_languages[batch.tiny_glyph-en]
+FAILED tests\test_board_prs_block_web.py::test_the_small_cards_words_are_in_both_languages[batch.tiny_glyph-fr]
+FAILED tests\test_board_prs_block_web.py::test_the_small_cards_words_are_in_both_languages[batch.tiny_on-en]
+FAILED tests\test_board_prs_block_web.py::test_the_small_cards_words_are_in_both_languages[batch.tiny_on-fr]
+FAILED tests\test_board_prs_block_web.py::test_the_small_cards_words_are_in_both_languages[batch.tiny_off-en]
+FAILED tests\test_board_prs_block_web.py::test_the_small_cards_words_are_in_both_languages[batch.tiny_off-fr]
+FAILED tests\test_board_prs_block_web.py::test_the_toggle_says_what_a_press_does_and_the_card_variant_is_not_the_graph_s
+FAILED tests\test_board_pan_web.py::test_the_box_contains_its_overscroll_and_takes_the_pinch
+FAILED tests\test_board_pan_web.py::test_a_pinch_goes_into_the_zoom_of_the_views_that_have_one
+FAILED tests\test_board_pan_web.py::test_the_design_file_names_the_thin_bar_the_pinch_and_the_query
+17 failed, 45 passed in 0.56s

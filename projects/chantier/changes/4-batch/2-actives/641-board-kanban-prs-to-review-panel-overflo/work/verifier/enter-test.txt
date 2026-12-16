@@ -1,0 +1,5 @@
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+tiny card tag/tabindex/role: ['DIV', '0', 'button']
+ENTER opened folder: True marked: 1
+tooltip of tiny title: Export the orders list as a CSV file
+toggle aria: ['true', 'Draw the cards at their normal size', 'Draw the cards at their normal size']

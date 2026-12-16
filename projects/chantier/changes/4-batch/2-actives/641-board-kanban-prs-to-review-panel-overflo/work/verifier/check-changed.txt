@@ -1,0 +1,25 @@
+uvx ruff@0.17.5 format --check skills scripts
+951 files already formatted
+uvx ruff@0.17.5 check skills scripts
+All checks passed!
+uv run --locked --group dev --with mypy==1.20.0 --with types-psutil mypy
+pyproject.toml: note: unused section(s): module = ['copilot_session_usage']
+Success: no issues found in 687 source files
+uv lock --check
+Resolved 34 packages in 0.72ms
+uvx --from nodejs-wheel==24.19.0 npx --yes @biomejs/biome@2.6.7 check skills/chantier/scripts/cli/src/chantier/clients/web
+Checked 218 files in 90ms. No fixes applied.
+uv run --locked --group dev python scripts/changed_tests.py chantier/batch-36/cr-636-costs-receipt-green-ready-to-close-stamp
+base chantier/batch-36/cr-636-costs-receipt-green-ready-to-close-stamp: 29 of 246 test files selected
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 19%]
+........................................................................ [ 38%]
+........................................................................ [ 57%]
+........................................................................ [ 76%]
+........................................................................ [ 96%]
+...............                                                          [100%]
+375 passed in 6.52s
+uv run --script scripts/release_notes.py --check
+release-notes: docs/release-notes/2026-12-12-v0.18.0/release-notes.md ok
