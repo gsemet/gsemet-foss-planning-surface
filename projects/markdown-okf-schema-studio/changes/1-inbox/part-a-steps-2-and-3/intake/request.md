@@ -1,0 +1,3 @@
+# Part A steps 2 and 3: edit cost follows the change (follow-up of CR-614)
+
+Follow-up of CR-614 (part A of make-every-edit-cost-follow-the-changed-). Steps 2 and 3 were not started in CR-614 (rounds spent): step 2 and step 3 of its specification, step 3 only when keyToPreview or commitToRender misses its target after a measured campaign (needs the owner's machine slot for just perf-campaign). Read CR-614's PR #710, its specification and work/ci-visual.log. Never at the same time as the requirements rework.
