@@ -1,6 +1,6 @@
 # Verify CR-642
 
-Head: 08a70a2b117d74ea61fc68f837a46735d82549c8
+Head: c1e22aeb4ebc407ec84a368c4ea9e9dcb4060291
 
 Judged at 08a70a2b117d74ea61fc68f837a46735d82549c8 (`git rev-parse HEAD` in the worktree; `gh pr view 667 --json headRefOid` gives the same). The earlier pass at 26320f6 is kept in verifier/verify-at-26320f6.md.
 Between 26320f6 and 08a70a2: `git range-diff 4b4ddd2d..26320f6 f06566f..08a70a2` shows the CR's feature commit rebased onto CR-637's f06566f (context-only hunks changed, in docs/chantier-web.md and batch-graph.js), the size-figure and style commits equal (`=`), and one new commit 08a70a2 (tests only, 3 files, 6 lines: clocks moved to 2030-01-01).
@@ -51,3 +51,38 @@ Head: 08a70a2b117d74ea61fc68f837a46735d82549c8 (git rev-parse HEAD; `gh pr view 
 - Wording: Test plan: "[ ] New or changed tests (they fail on the previous code)" -> checked, its proof is Claim 3 and the passing tests above (unchecked box whose proof is recorded).
 
 VERIFIED
+
+---
+# Pass at c1e22aeb4ebc407ec84a368c4ea9e9dcb4060291 (the head above; earlier sections are history at 08a70a2)
+
+Head: c1e22aeb4ebc407ec84a368c4ea9e9dcb4060291
+
+Judged at c1e22aeb4ebc407ec84a368c4ea9e9dcb4060291 (`git rev-parse HEAD` = PR 667 headRefOid). `git range-diff f06566f..08a70a2 d0979f6..c1e22ae`: 4 patches, all `=` (same patches rebased onto main d0979f6). Previous claims carried from 08a70a2 where not re-run, keeping that SHA.
+
+## Claim A: the real flow, at c1e22ae (scratch planning surface, two projects `demo` (real `file`/`open`/`foreman set`/`take`) and `other` (hand-made running batch); worktree build; board over it only for the planning sync, stopped below)
+- No limit (`surface.slots` not set): `take CR-101` -> `took CR-101 (1 of 4 slots held), lease 1 ...`; no surface text in `status`.
+- Limit 2 in the root `chantier.yaml`, full (demo 1 + other 1): `take CR-102` -> `error: no surface slot for CR-102: the surface runs 2 of its 2 workers (demo 1, other 1); wait for a hand-back, or the user raises surface.slots (chantier.yaml or the board's Configuration page)` (exit 2); `order qa --note probe` -> same sentence with `a QA driver`; `access claim CR-102` -> `claim: refused: no surface slot for CR-102: ...`; `status` -> `slots: 1 of 4 held; surface 2 of 2` then `slots held back: ...` (same sentence); `next --epoch 1` prints that sentence.
+- Limit 3, demo hands back CR-102 (`handback CR-102 blocked`) while demo is the least served: `surface-slots.json` holds one reservation for `demo`, no line in any journal (`grep -c surface-slot` demo journal 0).
+- Entitled other project: other's slots set to 10 (1 of 10 least served), demo `handback CR-101 blocked`: reservation for `other` (CR-2, 3 min), exactly one line in other's journal `{"type":"surface-slot@1","source":"cli","audience":["project"],"project":"other","batch":"batch-other","cr":"CR-2","until":"...","from":"demo CR-101"}`, none in demo's. demo `take CR-103` -> `error: no surface slot for CR-103: the free surface slot is reserved for other until 15:02 (less served: 1 of 10 slots held, CR-2 ready); wait for it to take its CR or for the reservation to lapse, or the user raises surface.slots (...)`; `status` and `next --epoch 1` print the same sentence.
+- Lapse: `until` set in the past: `take CR-103` -> `took CR-103 (2 of 4 slots held, surface 3 of 3)`; file `{"schema":1,"reservations":[]}`; other's journal still 1 line (no new reservation, no line).
+- Keys outside the surface layer: `surface: slots: 5` in `projects/demo/chantier.yaml` and in `.repo/chantier.yaml`: `models`/`take` -> `projects/demo/chantier.yaml:1: surface: set in the planning surface's root chantier.yaml (chantier.yaml), not in a project's`.
+- `project.state` (call to the scratch board): `batch.slots` = `{"taken":2,"total":4,"surface":{"running":3,"limit":3,"others":{"other":1},"above":false,...},"reason":"slots idle: no queued CR"}`; `batch.timeline.slots` has `project` and `surface` lists whose last stretch is `used 2 total 4` / total 3, equal to `slots`; earlier stretches 0,1,2,1,2,1,2 follow the takes and hand-backs.
+- Not re-run here, carried from 08a70a2 (cli-v5 logs): resume (`take --note "resume:..."`) and `take stack` unchecked, in-project plan refusal text; covered by passing tests.
+- Cleanup: board stopped with `POST /api/v1/call/board.stop` (`stopping: true`), `board` entry gone from `board.json`, PID 31712 gone (`tasklist` finds none), scratch folder removed.
+
+## Claim B: tests at c1e22ae
+`pytest tests/test_surface_slots.py tests/test_board_slot_series.py tests/test_watch_foreman.py tests/test_limits_surface.py tests/test_board_config_surface.py tests/test_help_topics.py`: `106 passed in 41.54s`.
+
+## Gates and CI at c1e22ae
+- Long gate `scenario`: log `gates/20261216-144058.log`, first line `gate CR-642 branch chantier/batch-36/cr-642-surface-slots-a-cap-on-drivers-across-a- head c1e22aeb4ebc407ec84a368c4ea9e9dcb4060291`; `$CHANTIER log CR-642`: `driver gate result=pass head=c1e22aeb... command=just scenario run=20261216-144058-41148`; the earlier fail at the same head (`a live lease is never named`, a 3 s window on a machine over budget, leases.py untouched) is the Driver's recorded flake, passed on rerun, and CI's `just scenario (ubuntu-latest)` passes at this head.
+- `gh pr checks 667` (run 49801480059): just check ubuntu, macos 1/2 and 2/2, windows 1/2 and 2/2, eval-dry-run ubuntu and windows, scenario ubuntu: all `pass`.
+- Review: `$CHANTIER log CR-642`: `r5 approval ... carried` and `long gate scenario passed locally (Windows) at c1e22ae on rerun; approval carried (range-diff same 4 patches)`.
+
+## The PR description as posted: FAILS (head moved past a proof)
+`gh pr view 667 --json body`: the Test plan names `08a70a2` in four boxes (local gates, review carried to, Verified, CI green); the head is c1e22ae. The PR is a draft based on main; those proofs are for another SHA. Box states otherwise match (Verified is checked: it is the Verifier's box, to follow this verdict).
+Wording: Test plan: "Local gates at `08a70a2`: long gate `scenario` pass; `just check-changed` on the base branch passes" -> "Local gates at `c1e22ae`: long gate `scenario` pass (on its rerun); `just check-changed` on the base branch passes"
+Wording: Test plan: "Review: approved in round 5, carried to `08a70a2` by the rebase onto CR-637 (same patches)" -> "Review: approved in round 5, carried to `c1e22ae` by the rebases onto CR-637 and main (same patches)"
+Wording: Test plan: "Verified at `08a70a2`" -> "Verified at `c1e22ae`"
+Wording: Test plan: "CI green at `08a70a2`: every job passes (`gh pr checks 667`)" -> "CI green at `c1e22ae`: every job passes (`gh pr checks 667`)"
+
+NOT VERIFIED
