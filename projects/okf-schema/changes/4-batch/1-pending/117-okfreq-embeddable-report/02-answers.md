@@ -60,3 +60,13 @@ Sixth series (2026-12-16, the first two shown as mockups; the user: "A partout",
 23. studio-share-Q25: **When Studio makes its trial.** A: after this work is merged and before 0.20.0 is released, against the merged, unreleased code. What Studio misses is corrected without a new format number. 0.20.0 waits for the result. The user starts the trial.
 
 No open question is left.
+
+## Approval (2026-12-16)
+
+- **studio-share-Q26. Is the specification approved, for the running batch batch-02?** A: yes.
+  The user saw the same body in three looks (delivered, Studio's cream, a dark site in two columns)
+  and the known limit. No second critic pass.
+- For the Chief of Staff: after the merge, give Studio the link to the frozen example
+  (`studio-handoff.md`). The user starts Studio's trial, and 0.20.0 waits for its result.
+
+Destination: running batch batch-02.

@@ -29,3 +29,13 @@ Short name: `annotation-spec`
 14. annotation-spec-Q14, licence of the specification text: "CC BY 4.0 (Recommended)".
 15. annotation-spec-Q15, older versions: "Une adresse par version (Recommended)": `/cfm/` shows the latest version, `/cfm/0.1/` stays online for good.
 16. annotation-spec-Q16, delivery: "Un seul changement": one change, version 0.1 with the five modules (Annotations, Interactive elements, Directives, Diagrams, Properties).
+
+## Series 5 (2026-12-16, the owner)
+
+17. annotation-spec-Q17, social card picture: "Source et rendu (Recommended)": a few lines of commented Markdown on the left; on the right the same text highlighted with its thread open. 1200 x 630.
+18. annotation-spec-Q18, social card text: "A, centré commentaires (Recommended)": title "Collaborative Flavored Markdown (CFM)"; description "Comment threads on text, code and images, stored in the Markdown file itself. An open specification, with examples."
+19. annotation-spec-Q19, grilled enough after a full restatement: "Oui, prochain batch (Recommended)". Start the spec-writer and the critic, then mark it ready.
+
+Destination: next batch (3-ready).
+
+Spec critic: yes; a public, versioned format other tools may adopt, and kept addresses, so a mistake lasts.
