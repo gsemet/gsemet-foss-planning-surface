@@ -1,19 +1,19 @@
-# Change Specification: collapse the web board's sidebar to icons
+# Change Specification: collapse Chantier Web's sidebar to icons
 
-Short name: `web-sidebar`. Read at chantier `main` 4933875a (v0.18.0).
+Short name: `web-sidebar`. Read at chantier `main` d0979f60.
 
 ## Goal
 
-The web board's left sidebar is always 248px wide. In a half-screen window it takes about a
-quarter of the width, and the Triage columns beside it are squeezed until card titles are cut
-(`intake/sidebar-triage.png`). The user wants a way to reduce it.
+Chantier Web's left sidebar is always 248px wide. In a half-screen window it takes about a quarter
+of the width, and the page beside it is squeezed (`intake/sidebar-triage.png`, taken on Triage).
+The user wants a way to reduce it.
 
 After this change:
 
-- on a wide screen, a control collapses the sidebar to a thin strip of icons and expands it
-  again. Every view stays one click away, and the page gets the width;
+- on a wide screen, a control collapses the sidebar to a thin strip of icons and expands it again.
+  Every view stays one click away, and the page gets the width;
 - the browser remembers the choice, the same for every project;
-- on a narrower window, the menu moves to the bottom of the screen earlier than today's 760px.
+- on a narrower window, the menu moves to the bottom of the screen at 1000px instead of 760px.
   Nothing collapses by itself.
 
 ## Decisions (from `02-answers.md`, the user, 2026-12-15)
@@ -22,167 +22,202 @@ After this change:
 |---|---|
 | Q1 | Collapsed, the sidebar is a thin strip of icons. The views stay one click away, each with its name as a tooltip. The project switcher and the sync state become small icons. |
 | Q2 | The choice is remembered in the browser, the same for every project. |
-| Q3 | No automatic collapse. The menu moves to the bottom of the screen (the existing narrow layout, `max-width: 760px` in `css/shell.css` and `css/sidebar.css`) at a wider threshold, so it triggers earlier. The collapse control is for wide screens. The exact threshold comes from the narrow-screen audit CR. |
-| Q4 | Grilled enough; destination: the running batch. |
+| Q3 | No automatic collapse. The menu moves to the bottom of the screen (the existing narrow layout) at a wider threshold than 760px. The collapse control is for wide screens. The exact threshold comes from the narrow-screen audit CR. |
+| Q4 | Grilled enough. Destination: the running batch. |
+| Q5 | This CR waits for the audit's threshold; the menu's move (section 4) is not split off. |
+| Q6 | At the new threshold the menu only moves. The pages keep their wide layout; their case is the audit's subject. |
+| Q7 | Screenshots in light only: the board has no dark theme. This replaces "light and dark" in `01-intent.md`. |
+| Q8 | The counts go in the tooltips, with a small mark on Notifications when its count is not zero. The data-age line is hidden, with "unreachable" kept as an icon whose tooltip is the line. The language button is kept as an icon. The control is at the top of the sidebar, by the project switcher. No keyboard shortcut: a button usable with the keyboard. |
 
-From `01-intent.md`: the web client's `DESIGN.md` is kept true, and the PR shows before and after
-screenshots, light and dark (see question 3).
+**The threshold is 1000px.** The audit (CR-634 `web-audit`, merged 2026-12-15 as PR #664) recommends
+it in `work/audit/report.md`, and `DESIGN.md`, "The menu", names `web-sidebar` as the CR that applies
+it. At 1000px of window and below, the menu is at the bottom; from 1001px, it is the sidebar.
+
+From `01-intent.md`: `DESIGN.md` is kept true, and the PR shows before and after screenshots.
 
 ## What changes
 
-Paths are under `skills/chantier/scripts/cli/src/chantier/clients/web/` unless said otherwise.
-File names say where the behaviour lives today; the split of the code is the Coder's.
+Paths are under `skills/chantier/scripts/cli/src/chantier/clients/web/` unless said otherwise. File
+names say where the behaviour lives today; the split of the code is the Coder's. Read `DESIGN.md`
+first.
 
-### 1. The collapsed strip (wide screens)
+### 1. The collapsed strip (1001px of window and more)
 
-Files: `index.html`, `css/shell.css`, `css/sidebar.css`, `css/picker.css`, `css/writer.css`,
-`css/tokens.css`, `js/ui/sidebar.js`, `js/ui/picker.js`, `js/ui/writer.js`, `js/ui/icons.js`,
+Files: `index.html`, `css/tokens.css`, `css/shell.css`, `css/sidebar.css`, `css/picker.css`,
+`css/plansync.css`, `js/ui/sidebar.js`, `js/ui/picker.js`, `js/ui/plansync.js`, `js/ui/icons.js`,
 `js/main.js`.
 
-- **Width.** The first column of `.app` goes from `--side-width` (248px) to a thin strip, a new
-  token of `css/tokens.css`, also listed in `DESIGN.md`'s token table
-  (`tests/test_board_design.py` compares the two). The main area takes the freed width.
-- **Views.** Each button of `#side-nav` shows its icon only, at the same place in the order,
-  with the same click and the same mark on the current view (`aria-current` stays). Its name is
-  its tooltip and its accessible name.
-- **Project switcher.** It shows the project's mark only, with the project's name as tooltip and
-  accessible name. With several projects, a click opens today's menu, whole and readable: the
-  menu is 260px wide, so it extends over the main area and is never clipped by the strip. With
-  one project it stays an image with a name, not a button, as today.
-- **Sync state.** The writer's pill becomes a small icon that keeps the state's colour and names
-  the state in its tooltip and accessible name. The phone bar's `dot` in `js/ui/writer.js`
-  already does this. A click opens today's panel, 300px wide, whole and unclipped, with
-  **Sync now**. On a project with no planning surface there is no pill today, and there is no
-  icon.
+- **Width.** The first column of `.app` goes from `--side-width` (248px) to the strip's width, a
+  new token of `css/tokens.css`, also in `DESIGN.md`'s token table (`test_board_design.py` compares
+  the two). The main area takes the freed width, and the pages lay out by it through their existing
+  container steps.
+- **Views.** Each button of `#side-nav` shows its icon only, in the same order, with the same click
+  and the same mark on the current view (`aria-current` stays). Its tooltip and accessible name are
+  the view's name, with its count when it has one.
+- **Notifications** also carries a small mark on its icon when its count is not zero, and none when
+  it is zero. No other view has a mark.
+- **Project switcher.** It shows the project's mark only (on "All projects", its overview mark),
+  with the name as tooltip and accessible name. With several projects, a click opens today's menu,
+  whole and readable: at least 260px wide, it extends over the main area and is not clipped by the
+  strip. With one project it is not a button, as today.
+- **Sync state.** The planning sync's pill becomes a small icon that keeps the state's colour and
+  names the state in its tooltip and accessible name, as the phone bar's `dot` in
+  `js/ui/plansync.js` already does. A click opens today's panel (300px wide), whole and unclipped,
+  with **Sync now**. A project with no planning surface has no pill today, and has no icon.
+- **The data line** (`#heard`) is hidden. When the Chantier Board is unreachable, an icon stands in
+  its place, with the whole line (`foot.unreachable`) as tooltip and accessible name. It goes when
+  the Board answers again. Question 2 covers the line "Chantier Board upgraded: reload the page".
+- **The language button** shows its icon only. Its tooltip and accessible name are the word it
+  shows today, and a click does what it does today.
 - **The section words** (`#views-label`, `#sync-label`) are not shown. The `nav` keeps its
   accessible name.
+- **New icons** (the control, unreachable) go in `js/ui/icons.js`, which has neither today.
 - **Expanded** is today's sidebar, unchanged but for the control.
 
 ### 2. The control
 
-- One real `<button>` in the sidebar, present expanded and collapsed, reachable and usable with
-  the keyboard like any button. Its tooltip and accessible name say what a press does: collapse
-  the sidebar, or expand it. The pattern to follow is the Batch page's CR column button
-  (`js/ui/cr-column.js`). Focus stays on it after a press.
-- It exists only where the sidebar does: not in the narrow layout.
+- One real `<button>` at the top of the sidebar, by the project switcher, present expanded and
+  collapsed. It is reached and pressed with the keyboard like any button. There is no shortcut.
+- Its tooltip and accessible name say what a press does: collapse the sidebar, or expand it. The
+  pattern to follow is the Batch page's CR column button (`js/ui/cr-column.js`). Focus stays on it
+  after a press.
+- It exists only where the sidebar does: not at 1000px of window and below.
 - Its words, and any other new word, are in both `js/i18n/en.js` and `js/i18n/fr.js`.
 
 ### 3. The remembered choice
 
 - It is kept through `pref` and `setPref` of `js/core/store.js`, under one key that names no
-  project. No other module touches `localStorage` (a test guards this).
+  project. No new module touches `localStorage` (`test_board_key_page.py` guards this).
 - With nothing kept, the sidebar is expanded, as today.
-- It holds through a reload, a change of view and a change of project. The page opens in the kept
-  state, with no visible jump from expanded to collapsed.
+- It holds through a reload, a change of view and a change of project, "All projects" included. The
+  page opens in the kept state, with no visible jump from expanded to collapsed.
 - If the browser refuses storage, the control still works for the life of the page.
-- No window width changes the kept choice. In the narrow layout it has no effect; back on a wide
+- No window width changes the kept choice. At 1000px and below it has no effect; back on a wider
   window, the sidebar returns as the user left it.
 
-### 4. The menu moves to the bottom earlier
+### 4. The menu moves to the bottom at 1000px
 
-- The width at which the sidebar gives way to the bottom bar and the phone bar rises from 760px to
-  the threshold given by the CR `web-audit-every-page-on-a-narrow-screen-and-find-a-layout`
-  (questions 1 and 2). At any width, exactly one of the sidebar and the bottom bar is visible.
-- Every rule that follows the menu's place moves with it, at the same value. At `main` they are:
+At any width, exactly one of the sidebar and the bottom bar is visible. A custom property cannot be
+used in a media query, so the value is written in each rule, and a test keeps them equal (section 7).
 
-| File | Rule at 760px |
+**Rules that follow the menu: `@media (max-width: 760px)` becomes `1000px`**
+
+| File | What the rule does |
 |---|---|
-| `css/shell.css` | one grid column, the sidebar hidden, `.phonebar` and `.bnav` shown, the page's scroller |
-| `css/sidebar.css` | `aside.side` hidden |
-| `css/crumbs.css` | `.crumbs` hidden (the phone bar takes its place) |
-| `css/writer.css` | the phone dot shown and its panel fixed |
+| `css/shell.css` | one grid column, `aside.side` hidden, `.phonebar` and `.bnav` shown, `.crumbs` hidden, the page's scroller (`.app`, `.main`) and the header's place |
+| `css/sidebar.css` | the sidebar's own narrow rules |
+| `css/crumbs.css` | `.crumbs` hidden: the phone bar takes its place |
+| `css/plansync.css` | the phone's sync dot shown, its panel fixed |
 | `css/dialog.css` | `.toast` raised above the bottom bar |
-| `css/views/postit.css` | `.selbar` fixed above the bottom bar |
+| `css/views/batch-views.css` | the nested rule that takes `--bar-height` off the height of the full-page view frame, on a narrow touch screen |
 
-- `css/views/batch-views.css` subtracts `--bar-height` from the height of the full-page view
-  frame inside a 760px rule: where the bottom bar shows, that frame must still end above it.
-- A custom property cannot be used in a media query, so the value is written in each rule. The
-  token `--phone-max: 760px` (used by no sheet today), the comments and `DESIGN.md` must state what
-  is true after the change.
-- The other 760px rules lay out page content (cards, columns, tables, panels), with `defaultTab` in
-  `js/core/store.js` and `PHONE` in `js/ui/cr-column.js`. `css/shell.css` mixes both kinds: its
-  block also sets the phone's title size and paddings. Question 2 decides whether these move.
+`css/shell.css`'s block also holds page layout: `.titlerow`'s padding, the `h1`'s phone size,
+`.notice`'s margin and `.view`'s padding. Those stay at 760px (Q6), so the block is split in two.
+
+**Rules that stay at 760px: page content**
+
+- `css/components/card.css`, `css/components/column.css`, `css/views/batch-nav.css`,
+  `css/views/editor.css`.
+- `css/views/costs-receipt.css` and `css/views/costs-stamp.css`: "Copy as image" inlines them.
+- `defaultTab` in `js/core/store.js` and `PHONE` in `js/ui/cr-column.js`: they choose what a page
+  shows. Their comments, which call 760px the menu's step, are corrected.
+- The file panel and its backdrop (`css/components.css`, `css/panel.css`) and the title row's mode
+  switch (`css/views/batch.css`): see question 1. This specification is written with them at 760px.
+- Every `@container page (...)` rule and `js/core/page-width.js`: untouched.
+
+The comments that tie the page's scroller to 760px (`js/main.js`, `js/views/batch-touch.js`) say
+1000px. The touch screen's own step, `(max-width: 1100px) and (pointer: coarse)`, does not change.
 
 ### 5. `DESIGN.md` and the docs
 
-- `DESIGN.md`: a rule for the collapsed strip, its control and the kept choice; the new token; and
-  each sentence that ties the sidebar, the bottom bar, the phone bar or the language button to
-  760px.
-- `docs/web-board.md` (repository root): "The views" says how to collapse the left bar and that
-  the browser remembers it; "The surface's writer" says the pill becomes an icon there; the
-  sentences on the phone's bottom bar stay true at the new threshold.
+- `DESIGN.md` gains a rule for the strip, its control, its marks and the kept choice, and the new
+  token. "The menu" states **1000px** as the value in force, without the sentences on the state
+  before `web-sidebar`, and its list of what the menu holds and of its sheets matches section 4
+  (`picker.css` has no such rule). Every other sentence that ties the sidebar, the bars, the
+  language button or the page's scroller to 760px, or calls the sidebar always 248px, is corrected:
+  "The shell's height", "The language button", "Layout organisation", "The Batch views" (narrow
+  touch screen), and any other the Coder finds.
+- `docs/chantier-web.md` (repository root) says how to collapse the left bar, that the browser
+  remembers it, and that the planning sync's pill is then an icon. Its passage on a 900px window
+  with the sidebar beside the page is no longer true and is rewritten; "On a phone" stays true at
+  the new threshold.
 
 ### 6. Screenshots
 
-- The technique and the place of the pictures are those of
+- Light only. The technique and the place of the pictures are those of
   `.agents/guidelines/screenshots.guidelines.md`, with `scripts/docs_screenshots.py` and its demo
-  surface. The script has two sizes today (1400x860 and 375x812) and no collapsed state: it gains
-  what the pictures below need.
-- The PR shows, before and after: Triage on a wide window, expanded and collapsed; Triage in a
-  window between 760px and the new threshold; the phone, unchanged.
+  surface. The script has no collapsed state today: it gains one. The text of its `--hide-sidebar`
+  option, which describes the menu at the bottom as still to come, is made true.
+- The PR shows, before and after: Triage in a wide window, expanded and collapsed; Triage at 1000px
+  and at 1001px; the phone (375px), unchanged.
+- The pictures in `docs/chantier-web/` that show the sidebar are retaken, since it has a new control.
 
 ### 7. Tests
 
 In `skills/chantier/scripts/cli/tests/`, few, parametrized, reading the shipped files at the head
 under test, never a copy:
 
-- the control's words exist in both languages, and the control is a real button;
-- the choice goes through the store under one key;
-- the rules of section 4 all carry the same threshold, so none can drift from the others.
+- the control is a real button, and its words exist in both languages;
+- the choice goes through the store, under one key that names no project;
+- every rule of section 4's table carries the number `DESIGN.md` states, so none can drift.
+  `test_board_layout_steps.py::test_the_menu_threshold_is_written_and_above_760`, which pins "moves
+  at **760px" today, is the natural home.
 
-Tests that state 760px for the menu (`test_board_phone.py`, and any other that turns red for it)
-follow the new value. Those that state it for page content change only if question 2 says so.
+`test_board_pan_web.py` pins 760px for the view frame's rule: it follows to 1000px. Tests that pin
+760px for page content (`defaultTab`, `crColumn`, `batch.css`'s mode switch) do not change.
 
 ## Out of scope
 
 - An automatic collapse at any width (Q3).
-- The choice of the threshold, and the fixes to each page on a narrow screen: the audit CR.
+- The choice of the threshold, and any change to a page's layout or to the container steps (CR-634).
 - The Triage page's three zones: `web-triage-three-zones-grill-current-batch-next-batch`.
-- A dark theme.
-- The sidebar's width by drag, a hidden sidebar, a choice per project or kept on the server.
+- A dark theme, and dark screenshots (Q7).
+- A keyboard shortcut (Q8).
+- The sidebar's width by drag, a fully hidden sidebar, a choice per project or kept on the server.
 - The server, its API, the CLI's commands and `chantier live`. No card changes.
 
 ## Evidence
 
-On the real board served from the PR's head, on the demo surface with several projects:
+On the real Chantier Web served from the PR's head, on the demo surface with several projects:
 
-1. Wide window, collapsed: each view opens in one click from the strip. Each icon, the project
-   mark and the sync icon have a tooltip and an accessible name.
-2. Collapsed: the project menu and the sync panel open whole, over the main area, and work.
-3. The main area is wider by the width the sidebar gave up; measured before and after.
-4. The choice, collapsed then expanded, holds after a reload and after a change of project. With
+1. Wide window, collapsed: each view opens in one click from the strip. Each icon, the project's
+   mark, the sync icon and the language icon have a tooltip and an accessible name; the views with a
+   count give it there.
+2. Notifications has its mark with a count above zero, and none at zero.
+3. With the Chantier Board stopped, the unreachable icon shows, with the line as its tooltip; it
+   goes once the Board is back.
+4. Collapsed: the project menu and the sync panel open whole, over the main area, and work.
+5. The main area is wider by the width the sidebar gave up, measured before and after.
+6. The choice, collapsed then expanded, holds after a reload and after a change of project. With
    storage refused, the control still works until the page is closed.
-5. The control works with the keyboard alone, and focus stays on it.
-6. One pixel above the threshold the sidebar shows, with no bottom bar; at the threshold the bottom
-   bar and the phone bar show, with no sidebar and no control, whatever the kept choice. At both
-   widths and at 375px, no page content, toast or selection bar is hidden by the bottom bar.
-7. Going below the threshold and back leaves the kept choice as it was.
-8. English and French both show the new words.
-9. The screenshots of section 6 are in the PR.
+7. The control works with the keyboard alone, and focus stays on it.
+8. At 1001px the sidebar shows, with no bottom bar. At 1000px the bottom bar and the phone bar show,
+   with no sidebar and no control, whatever the kept choice.
+9. At 1000px, 900px, 761px and 375px, the bottom bar hides no page content, toast or open file panel's
+   content, and each page scrolls to its end.
+10. Going to 1000px or less and back leaves the kept choice as it was.
+11. `scripts/web_narrow_audit.py` finds no defect at 900px and 1000px (menu at the bottom), nor at
+    1001px and 1400px, expanded and collapsed.
+12. On a touch screen of 1000px or less, the Batch page's full-page view ends above the bottom bar.
+13. English and French both show the new words.
+14. At 375px nothing changed; at 1400px expanded, nothing but the control.
+15. The screenshots of section 6 are in the PR, and the ask to merge states the threshold, 1000px,
+    with the pages at 1000px and 1001px.
 
-Gates: `just check` (the `check` jobs at the PR's head). The web client ships in the CLI package,
-so the long gate, `just scenario`, applies; the batch is a stack, so its Windows run is owed by the
-CR on top.
+Gates: `just check` (the `check` jobs at the PR's head). The web client ships in the CLI package, so
+the long gate, `just scenario`, applies, with the Windows run owed as the batch's mode asks
+(`AGENTS.md`).
 
 ## Questions for the Chief of Staff
 
-1. **The threshold, and the order with the audit.** Q3 takes the threshold from the audit CR,
-   which is still in the inbox, not grilled and not run. Section 4 cannot be built without the
-   value. Does this CR wait for the audit, or is section 4 split off, so that the collapse ships
-   first and the threshold follows the audit? Proposed: split.
-2. **What moves at the new threshold.** Q3 names the menu and two files. Between 760px and the new
-   value, do the pages keep their wide layout above the bottom bar, or do they also take their
-   phone layout (about 20 sheets and two scripts)? Proposed: the menu only; the pages are the
-   audit's subject.
-3. **Dark screenshots.** The intent asks for light and dark, but the board has no dark theme
-   (`index.html` sets `color-scheme: light`). Is light only accepted?
-4. **What the strip does with the rest of the sidebar.** The answers do not name three things:
-   - the counts beside Notifications, Triage, Batch, PRs and Costs. Proposed: in the tooltip, plus
-     a small mark on Notifications when its count is not zero;
-   - the line that gives the data's age or says the board is unreachable. Proposed: hidden, but
-     unreachable stays visible as an icon with the line as its tooltip;
-   - the language button. Proposed: kept, as its icon.
-5. **Where the control sits.** Proposed: at the top of the sidebar, by the project switcher.
-6. **A keyboard shortcut.** The request left keyboard access to the grill, and no answer covers it.
-   This specification asks only for a button usable with the keyboard. Is a shortcut wanted?
-   Proposed: no.
+1. **Do the file panel and the title row's mode switch move at 1000px too?** Q6 says the menu only,
+   and the pages keep their wide layout. `DESIGN.md`, "The menu", as the audit wrote it, counts as
+   part of the menu "the panel covering the page" and "the title row's mode switch". If they move,
+   between 761px and 1000px an open file fills the screen instead of sliding in from the right over
+   the dimmed page, and the Batch page's title row takes its compact form (the mode and legend pills
+   stay, the small texts beside them go). Proposed: they stay at 760px, as Q6 reads, and
+   `DESIGN.md`'s list is corrected. Sections 4 and 5 are written that way.
+2. **Does "Chantier Board upgraded: reload the page" stay visible when the sidebar is collapsed?**
+   It stands on the same line as the data's age, and Q8 keeps only "unreachable". Hidden, a user who
+   keeps the sidebar collapsed is not told to reload. Proposed: kept as an icon, like "unreachable".
+   "No data yet" would stay hidden.
