@@ -9,7 +9,7 @@ In a running batch a free slot could stand idle for hours while CRs were queued:
 - `order hold` and `unhold` work on a queued CR; a held CR is not takeable and does not keep the batch moving.
 - The slot watcher raises an idle-slot line when a slot has stood free for 20 minutes with a takeable CR, once per episode, and again 20 minutes after the stop of a previous one is seen gone.
 - `retro draft` prints `idle slots:` lines (also with `--write`), from the events, built on `core/idle_slots.py`.
-- Cards, help topics, the docs and `AGENTS.md` follow, and the scenario checks the new lines.
+- Cards, help topics, the docs and `CONSTITUTION.md` follow, and the scenario checks the new lines.
 
 ## Blast radius
 
@@ -22,7 +22,7 @@ Grade: 2. The take advice, the board tag, the watcher and the stack's final chec
 
 ## Known gaps
 
-- **UNVERIFIED:** the long gate on Windows and the Verifier's pass are not yet recorded at this head.
+- **UNVERIFIED:** the Verifier's pass and CI are not yet recorded at this head.
 - A pending hand-off: the web client's field for the tag was checked, not changed.
 
 <details>
@@ -34,7 +34,7 @@ Grade: 2. The take advice, the board tag, the watcher and the stack's final chec
 - `stack_upkeep.py`, `forge/watch_stack.py`, `forge/watch_lines.py`, `declare/watch.py`: the idle-slot check and its line.
 - `commands/retro.py`, `commands/retro_draft.py`, `core/idle_slots.py`: the `idle slots:` lines.
 - `commands/orders_hold.py`, `orders_reorder.py`, `stack_apart.py`, `stacks.py`, `status/now_next.py`: hold on a queued CR.
-- Cards under `skills/chantier/references/`, `docs/`, `AGENTS.md`, `scenario/`.
+- Cards under `skills/chantier/references/`, `docs/`, `CONSTITUTION.md`, `scenario/`.
 
 ## Human decisions
 
@@ -47,9 +47,9 @@ Foremen and the Chief of Staff see one take item listing every takeable CR; a qu
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): `test_takeable*`, `test_watch_idle`, `test_idle_slots`, `test_stack_hold`, `test_retro_draft`, `test_stack_due`, `test_next_stack_upkeep`
-- [ ] Local gates at `9afc054`: `just check-changed origin/main`: pass
+- [x] Local gates at `e5d79bd`: `just check-changed origin/main`: pass; long gate `scenario`: pass
 - [ ] Evidence: no screenshot, the change shows in command output
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `e5d79bd`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
