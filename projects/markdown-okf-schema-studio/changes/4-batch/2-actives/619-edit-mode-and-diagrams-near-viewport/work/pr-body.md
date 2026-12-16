@@ -26,7 +26,7 @@ flowchart LR
 - `applyEditMode` no longer calls the page-wide table, list and insert-point refreshes; blank-line blocks stay placed for the whole page.
 - The open path of a block (`blockEditor.ts`, `mappedBlocks.ts`, `blockSelectionView.ts`) looks at the block and its neighbours instead of calling `topLevelMappedBlocks()` page-wide; the selection anchor is remembered lazily. The footnote case keeps the line-order neighbours of today.
 - Export removes the handle attributes (`src/core/export/exportContent.ts`).
-- SwRS EDIT-134 to EDIT-136 (`proposed`), EDIT-020 and StRS EDIT-007 amended.
+- SwRS EDIT-138 to EDIT-140 (`proposed`), EDIT-020 and StRS EDIT-007 amended.
 
 ## Impacts
 
@@ -48,7 +48,7 @@ Grade: **2**. The edit handles are shared code used by threads, content patches 
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): `test/page/editHandlesNearViewportInChromium.test.ts` (counters red on the previous code; Tab-order and edit-off tests are guards)
-- [ ] Requirements: SwRS EDIT-134 to EDIT-136 added, EDIT-020 amended, markers in code and tests, `just requirements-update`
+- [ ] Requirements: SwRS EDIT-138 to EDIT-140 added, EDIT-020 amended, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one `perf:` line, no figure
 - [ ] Local gates: unit 7428 tests, 0 fail; check:limits, boundaries, markers pass; okfreq validate pass
 - [ ] Review

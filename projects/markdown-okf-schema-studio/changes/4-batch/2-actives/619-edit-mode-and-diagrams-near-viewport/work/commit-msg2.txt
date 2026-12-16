@@ -1,0 +1,7 @@
+docs(requirements): number the edit handle requirements after the others
+
+The requirements for the edit handles built near the viewport no longer
+share their numbers with those of the other requirement rewrites in
+flight.
+
+Assisted-by: Claude:Sonnet-5.5
