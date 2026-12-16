@@ -11,7 +11,7 @@ The Triage page drew a CR that sits in the Inbox inside the "Running batch" lane
 - A CR can be marked for the open batch at any stage of its grill, from the board and from `triage --running-batch`. `order add` still needs a specification.
 - Words in English and French, `DESIGN.md`, `docs/web-board.md`, `docs/server-api.md`, `README.md` and the scenario updated.
 
-Screenshots (made-up demo data, light theme): the Triage page with one CR marked, and the Batch page of a paused batch with CRs waiting, before at 0e1b3d7 and after at 34507ea, attached here. The board images in `docs/web-board/` are retaken.
+Screenshots (made-up demo data, light theme): the Triage page with one CR marked, and the Batch page of a paused batch with CRs waiting, before and after, attached here. The board images in `docs/web-board/` are retaken.
 
 ![Triage before ](https://github.com/user-attachments/assets/d2ec48f9-8a81-4ba1-9f4f-2093d84ea864)
 
