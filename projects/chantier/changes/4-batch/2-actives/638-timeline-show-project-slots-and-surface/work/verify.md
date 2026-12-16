@@ -1,44 +1,65 @@
-Head: df1cebc91448b8ef91302ad65a9af2c07db72b6d
+Head: 77d217243d7f280dcdee1f265da9e1e253454232
 
-# CR-638 verification at df1cebc (PR 674, draft, base: CR-642's branch)
+# CR-638 re-verification at 77d2172 (PR 674, draft, base: CR-642's branch c1e22aeb)
 
-Method: the real board (`chantier board`, the project's own `scripts/docs_screenshots.py` helpers) on a temporary copy of `docs/demo/` (outside the live planning folder), served on loopback, driven in Chromium at 1400 px and 375 px, fixed clock 2026-06-18T10:30Z. Probes: `work/verifier/probe.py`, `probe2.py`, `probe3.py`; outputs and images in `work/verifier/evidence/` (`lim5`, `lim3`, `mutnone`, `mut3`, `*.out`). The board of each run is stopped by its script (`taskkill /T`), temp copy removed.
+Round 1 report (NOT VERIFIED at df1cebc): `work/verifier/verify-r1-df1cebc.md`. Method as then: the real board on a temporary copy of `docs/demo/` outside the live planning folder, Chromium at 1400 px and 375 px, fixed clock 2026-06-18T10:30Z, probes `work/verifier/probe.py`, `probe2.py`, `probe4.py` (probe3 with width and limit arguments); outputs in `work/verifier/evidence/r2/`. Each script stops its own board; no process of mine runs.
 
-## Claims that hold (judged at df1cebc)
+## Round 1 failures, re-judged at 77d2172
 
-1. Tests of the CR: `uv run --no-sync --project skills/chantier/scripts/cli python -m pytest tests/test_board_timeline_slots_web.py tests/test_board_timeline_web.py tests/test_board_design.py tests/test_board_times.py -q` -> `85 passed`.
-2. Gate: `work/gates/20261216-135330.log` first line `gate CR-638 branch ... head df1cebc91448b8ef91302ad65a9af2c07db72b6d`, `result: pass at df1cebc9...` (also in `handoff CR-638`). CI at the head: 8 jobs SUCCESS (`gh pr view 674`, statusCheckRollup).
-3. Project line from the real server, no surface limit: `lim-none` (probe run 1): `project` boxes `1/4 .. 5/4 ..` , legend `['none running','some free','full']` (three entries), no `.slotline.surface`.
-4. Surface line from the real server (`surface.slots: 5` and `3` in the copy's root `chantier.yaml`, other projects' batch of the demo as the other workers): `evidence/lim3.out`: Surface boxes `2/3, 4/3 (cap), ... 3/3 · full: 1 in other projects (cap)`; project boxes of the same moments `2/4 · held back`, legend has four entries (`surface limit reached`). A plain "full" Surface box where the project is full too (docs-portal, `4/3 full`). The orange look is on the cap boxes only (`evidence/lim3/lim-3-pc-shop-api.png`).
-5. Looks and words: `3/2` and `5/2` are `full`; `4/0` and `2/0` are `full`; `x/?` with the tooltip "the total was not recorded" (`evidence/mutnone/mut-pc-boxes.json`); a box too narrow shows no text and keeps its tooltip (`3/2 09:20 -> 09:20 under 1 min`).
-6. Order: axis, Project slots, Surface slots, lead, lanes; no line overlaps another, none overlaps the lead lane, rail y equals every fork/join cy, the lead line is inside the lead lane, first lane below the lead (probe2 `problems` lists hold only the box-overlap item below), at zoom min, zoom max, scroll 0/.33/.66/1, over a folded pause (`pause fold` band, 150 px, mutated data with `pause`/`reopen`, `order slots 2/0/4`), at 1400 px and 375 px.
-7. The labels stick left while scrolling (`LABELS [[0,[5]],[0.5,[5]],[1,[5]]]`, same as the lane head); the hover read-out says the tooltip (`readout on hover: Project slots · 2/? · the total was not recorded · 08:05 -> 08:09 · 3 min`); 40 ArrowRight + 40 ArrowDown visit only `blk` and `lhead`, never a box (`arrow navigation visited classes: ['blk|', 'lhead|']`); a closed batch shows its usual notes, no slot line.
-8. Images: `evidence/lim3/lim-3-pc-shop-api.png`, `lim-3-narrow-shop-api.png`, `mut3/mut-pc-zoommin.png`, `mut-narrow-zoommax.png` opened as images: no user name, no home folder path (the pages show the made-up `/home/demo/...` only).
+F1 (text of a box wider than the window stays in view): HOLDS.
+  Command: `uv run --script work/verifier/probe4.py <worktree> 1400 3` and `... 375 3` (mutated demo with a folded pause, `order slots 2/0/4`, `surface.slots: 3`, zoom max, scroll 0..1 in steps of 1 %, every box wider than the window, text required to lie inside the view whenever the box shows at least text width + 12 px).
+  Output (`evidence/r2/probe4-1400.out`, `probe4-375.out`): `WIDE BOXES: rows 126 not in view []` (1400 px), `rows 229 not in view []` (375 px); boxes seen include Project `4/?`, Surface `4/3`, `2/3`, and at 375 px twelve boxes of both lines. `LABELS [[0,[5,5],[25]],[0.5,[5,5],[5]],[1,[5,5],[5]]]`: both slot labels stick at 5 px like the lane head while scrolling. Round 1 had `False` at 0.28..0.60 (probe3).
+  Same at zoom max with no Surface line: `evidence/r2/probe3.out` (1400 px, limit none): every row `True`.
+  (probe2's own "wide boxes text in view ... False" lines are its old, scroll-blind check of boxes not in the view at that scroll; probe4 is the scroll-aware one.)
+F2 (a box wider than its stretch): HOLDS for what the spec says (no 2 px floor). CSS now `border: 0` + `box-shadow: inset`, `.slot` `box-sizing: border-box`; `evidence/r2/probe3.out` zoom min: the sub-pixel stretch `3/2 09:20 -> 09:20` renders x 374..374.5 (`--w: 0.5px`), round 1: 374..376. Residual, not a visible defect: probe2 still lists `boxes overlap in project: 655.5 > 655.390625` (zoom min) and `3241.6875 > 3241.59375` (zoom max, all scroll positions, 1400 and 375 px): 0.09-0.1 px, the 0.1 px rounding of `--x`/`--w` in `pos()` (`num()`), on the stretch of under 1 minute only. Noted for the Driver, not held against the CR.
+F3 (docs picture retaken): HOLDS. `git diff origin/chantier/batch-36/cr-642-...-a-..HEAD --stat` lists `docs/chantier-web/batch-timeline-pc.png | Bin 215489 -> 212580 bytes`; `cmp docs/chantier-web/batch-timeline-pc.png work/shots/after/batch-timeline-pc.png` -> `IDENTICAL` (my capture at 77d2172). Opened as an image: shows Project slots line, no user name, no home folder.
+F4 (`web_narrow_audit.py`, screenshots): HOLDS.
+  Commands (head, and the detached base worktree at c1e22aeb, since removed): `uv run --script scripts/web_narrow_audit.py --checkout <tree> --views batch-timeline --widths 375,600,760,900,1100 --lang en --report <file>`. Both exit 0, `5 page and width pairs measured, 0 with a defect`; `diff evidence/r2/audit-head.md evidence/r2/audit-base.md` -> identical tables (no defect, none new).
+  Screenshots by `uv run --script scripts/docs_screenshots.py --checkout <tree> --out <dir> --views batch-timeline`: `work/shots/before/` (base c1e22aeb) and `work/shots/after/` (head 77d2172), each `batch-timeline-pc.png` (1400x860) and `batch-timeline-phone.png` (375x812). Both lines: `work/shots/both-lines-pc.png`, `both-lines-phone.png` (from `probe.py`, temporary demo copy, `surface.slots: 3`; Project `3/4 · held back`, Surface `5/3`, `4/3` and `3/3 · full: 1 in other projects` orange, four legend entries). All six opened as images: no user name (`gaeta`), no home folder path; the pages show the made-up demo only.
+
+## The rest of the spec, still holding at 77d2172
+
+1. Tests: `uv run --no-sync --project skills/chantier/scripts/cli python -m pytest tests/test_board_timeline_slots_web.py tests/test_board_timeline_web.py tests/test_board_design.py tests/test_board_times.py -q` -> `85 passed in 4.17s`.
+2. Order, no overlap of lines/lead/lanes, rail y = fork/join cy, first lane below lead, zoom min and max, scroll 0/.33/.66/1, folded pause, 1400 and 375 px: probe2 at head with limit none and 3 (`evidence/r2/limnone.out`, `lim3.out`): the only `problems` entry is the 0.1 px item above; `mut-narrow zoom-min ... []`.
+3. Project line only with no surface limit, Surface line and orange `cap` boxes, `held back`, legend four entries with the limit (`evidence/r2/both.out`: `('3/4 · held back','some')`, `('5/3 · full: 2 in other projects','cap')`; the plain `full` Surface box where the project is full, docs-portal). Unchanged code paths from round 1 (diff since df1cebc: only `batch-timeline-slots.css`, `DESIGN.md` line, docs PNG).
+4. `x/?` with its tooltip, `readout on hover: Project slots · 2/? · the total was not recorded · 08:05 -> 08:09 · 3 min`, `arrow navigation visited classes: ['blk|', 'lhead|']`, closed batch: usual note and no slot line, empty batch: no line (`limnone.out`).
+
+## Gates at the head
+
+- Long gate at 77d2172: running (`work/gates/20261216-144800.log`, first line `gate CR-638 branch ... head 77d217243d7f280dcdee1f265da9e1e253454232`, last line `waiting for the long gate of CR-642 pid 41148`): no pass yet. The pass in `handoff CR-638` is at df1cebc, behind the head.
+- CI at 77d2172 (`gh pr checks 674`): `just eval-dry-run (ubuntu-latest)` pass 3m39s; the five `just check` jobs, `just scenario (ubuntu-latest)` and `just eval-dry-run (windows-latest)` pending.
 
 ## Claims that FAIL
 
-F1. "In a box wider than the window the text stays in view while the view scrolls." (spec, "On the canvas"). `evidence`: probe3, `.slot` at zoom max, box `Project slots · 4/? ...` 1699 px wide in a 686 px window, 51 scroll positions. Command: `uv run --script work/verifier/probe3.py <worktree>`, lines `WIDE BOXES TEXT IN VIEW`:
-   `[0.28, 1699, 685, 844, '...4/?...', False]`, `[0.30, 1699, 688, 758, ..., False]`, `[0.48, 1699, 688, -20, ..., False]`, `[0.50, ..., -106, False]`, `[0.60, ..., -538, False]` (columns: scroll fraction, box width, visible width, text's left edge from the view's left, text inside view). The text is out of the view in most positions where the box fills the view (left edge -20 .. -797 px). Cause in `css/views/batch-timeline-slots.css`: `.slot { overflow: hidden }` makes the box the scroll container of its `span`, so `position: sticky; left: 4px` on the span has no effect. Seen in `evidence/mut3/mut-narrow-zoommax.png`: a full-view box with no text. The tests do not catch it (Node render, no scroll).
-F2. "A box is never made wider than its stretch." A stretch shorter than 2 px renders 2 px (the two 1 px borders; `batch-timeline-slots.js` gives `width = max(span-2, 1)`, `.slot` is `box-sizing: border-box` with a 1 px border). probe3 at zoom min: the stretch `3/2 · 09:20 -> 09:20 · under 1 min` has `--w: 0.5px` and renders x 374..376 while the next box starts at 374.39: overlap 1.6 px; probe2 reports `boxes overlap in project: 657 > 655.39` at every zoom (a stretch in a folded pause stays sub-pixel at all zooms). Also at zoom min with ordinary data a stretch of a few minutes is under 2 px.
-F3. Spec "What changes / Docs": `docs/web-board/batch-timeline-pc.png` (now `docs/chantier-web/batch-timeline-pc.png`) "taken again with the `batch-timeline` view". `git diff origin/chantier/batch-36/cr-642-surface-slots-a-cap-on-drivers-across-a-..HEAD --stat` lists 13 files, no PNG; the docs picture is not retaken.
-F4. Spec evidence 5 and 6: `scripts/web_narrow_audit.py` "finds no new defect against the base" is not shown (the PR itself says **UNVERIFIED:** zoom, a folded pause and `web_narrow_audit.py`); the before/after screenshots (wide and phone) and the picture with both lines are not in the PR (the description says "attached by the verifier"; `work/shots/after` holds the two after pictures only). I did not run `web_narrow_audit.py`.
-F5. PR description (posted): an `**UNVERIFIED:**` gap is left; the Test plan keeps `<sha7>` placeholders ("Local gates at `<sha7>`: ", "Evidence: before at `<sha7>`, after at `<sha7>`", "Review: approved at `<sha7>`", "Verified at `<sha7>`", "CI green at `<sha7>`") and all boxes unchecked although the gate and CI are green at the head.
-
-## Not mine / carried context
-
-- The server series and the Surface data are CR-642's (in the base); the `open` event's `slots` and the series tests were not judged here.
-- Eval of the CI jobs: cited from the forge's check list at df1cebc, not re-run.
+F5. PR description as posted on the forge, at 77d2172:
+  - an `**UNVERIFIED:**` gap is left ("zoom and a folded pause with the lines drawn, and `web_narrow_audit.py`"): proved above;
+  - the Test plan keeps `<sha7>` placeholders on every line and all boxes unchecked;
+  - "Screenshots ... are attached by the verifier" with none attached: the images are in `work/shots/` (before, after, both-lines) for the Driver to attach and caption with SHAs `c1e22ae` and `77d2172`; the both-lines caption must say the Surface data is prepared (a temporary demo copy with `surface.slots: 3`);
+  - "Not drawn today: no server gives this data yet" is untrue on this base: the Surface data and the `surface.slots` setting come from the PR below.
 
 ## Wording
 - Wording: Deliverables: "Not drawn today: no server gives this data yet." -> "Drawn when the server gives `timeline.slots.surface` (the surface-limit setting does, in the PR below)."
 - Wording: Known gaps: "The server's slot series comes from the PR below this one." -> "The server's slot series and the Surface data come from the PR below this one; the Surface line was seen on that server's data."
+- Wording: Known gaps: "- **UNVERIFIED:** zoom and a folded pause with the lines drawn, and `web_narrow_audit.py`; the demo Timeline was seen at laptop and phone size with one line." -> ""
 - Wording: Summary: "as soon as the server gives it data" -> "when `surface.slots` is set"
-- Wording: Test plan: "Local gates at `<sha7>`: " -> "Local gates at df1cebc: long gate pass"
-- Wording: Test plan: "Evidence: before at `<sha7>`, after at `<sha7>`" -> "Evidence: before at <base sha7>, after at df1cebc"
-- Wording: Deliverables: "Screenshots of the Timeline on the demo folder (before on the base, after at the head) are attached by the verifier." -> ""
+- Wording: Deliverables: "`docs/web-board.md`" -> "`docs/chantier-web.md`"
+- Wording: Deliverables: "Screenshots of the Timeline on the demo folder (before on the base, after at the head) are attached by the verifier." -> "Screenshots of the Timeline on the demo folder, before (c1e22ae) and after (77d2172), laptop and phone, and both lines (temporary data copy, `surface.slots: 3`, Surface data prepared)."
+- Wording: Test plan: "Local gates at `<sha7>`: " -> "Local gates at 77d2172: long gate pass (when it ends)"
+- Wording: Test plan: "Evidence: before at `<sha7>`, after at `<sha7>`" -> "Evidence: before at c1e22ae, after at 77d2172"
+- Wording: Test plan: "Review: approved at `<sha7>`" -> "Review: approved at <sha7 of the Driver's approved-pass note>" (the note says `r2 inspector APPROVE at df1cebc (uncommitted diff)`: record the SHA it was committed as)
+- Wording: Test plan: "Verified at `<sha7>`" / "CI green at `<sha7>`" -> the head's SHA once the verdict and the CI are in
 
-## Left behind (for the Driver)
+## Description re-read at 77d2172 (forge, `gh pr view 674 -R gsemet/chantier`, after the Driver's edit)
 
-Temporary copies of the demo, made by my probe scripts under the user's temporary folder, that my shell was not allowed to remove: `C:\Users\gaeta\AppData\Local\Temp\chantier-vq-l0y9kr2j` (a demo surface with a `chantier.yaml`; no process holds it). The `chantier-vp-*` folders there are emptied by the scripts' own cleanup where it ran. No board of mine runs (each script stopped its own board in `finally`; no port of mine is open).
+Fixed: UNVERIFIED gap gone, `<sha7>` placeholders gone, Known gaps and Summary reworded, `docs/chantier-web.md` named, six images attached (links under the body), Verified and CI boxes left unchecked.
+Still wrong (judged at 77d2172):
+- Deliverables, Surface slots bullet still says "Not drawn today: no server gives this data yet." The Surface line is drawn on the base's data when `surface.slots` is set (`evidence/r2/both.out`, `lim3.out`); the sentence contradicts the Summary. Wording below.
+- Deliverables carries six relative image links (`![Before, laptop](./before-pc.png)` and five more) that do not resolve on the forge, and the same six images again as attachments after the Details block: the pictures are shown twice and the first set is broken. Wording below.
+- Review box checked "approved at 77d2172 (round 2 diff approved before it was committed)": the record holds `r2 inspector APPROVE at df1cebc (uncommitted diff ...)` and no `committed as <sha>` or `carried from` note at 77d2172 (`log CR-638`); the box needs that note first.
+- Wording: Deliverables: "Not drawn today: no server gives this data yet." -> "Drawn when the server gives it: the surface-limit setting in the PR below does."
+- Wording: Deliverables: "![Before, laptop](./before-pc.png) ![After, laptop](./after-pc.png)\n![Before, phone](./before-phone.png) ![After, phone](./after-phone.png)\n![Both lines, laptop](./both-lines-pc.png) ![Both lines, phone](./both-lines-phone.png)" -> the six attached images, once, each with its caption (the `user-attachments` links now at the end of the body)
+
+## Left behind
+No board, port or background task of mine runs. The detached base worktree was removed. `C:\Users\gaeta\AppData\Local\Temp\chantier-vq-l0y9kr2j` (a demo copy of round 1 that my shell could not remove) remains; other `chantier-vp-*`, `chantier-vprobe-*` and `chantier-audit-*` folders under the temporary folder are not all mine.
 
 NOT VERIFIED
