@@ -45,10 +45,10 @@ Grade: 2. Shared take and save paths change. With no `surface.slots` set nothing
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (they fail on the previous code)
 - [x] Local gates at `08a70a2`: long gate `scenario` pass; `just check-changed` on the base branch passes
 - [x] Review: approved in round 5, carried to `08a70a2` by the rebase onto CR-637 (same patches)
-- [ ] Verified at `08a70a2`
+- [x] Verified at `08a70a2`
 - [x] CI green at `08a70a2`: every job passes (`gh pr checks 667`)
 
 </details>
