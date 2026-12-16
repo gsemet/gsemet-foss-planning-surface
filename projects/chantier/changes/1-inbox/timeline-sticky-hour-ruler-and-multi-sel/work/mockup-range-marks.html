@@ -1,74 +1,59 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>Mockup: range marks on the Timeline's hour ruler (project tokens)</title>
+<html lang="fr"><head><meta charset="utf-8"><title>Mockup: range marks on the real Timeline</title>
 <style>
-:root{--panel:#fff;--line:#ececef;--accent:#1d5c63;--accent-tint:#e9f1f1;--accent-line:#d2e3e4;--accent-light:#8fb6ba;--ink:#1a1c21;--ink2:#545862;--ink3:#868a94;
---lane-1:#2f5bb5;--lane-1-tint:#e6ecf9;--lane-2:#8a3aa8;--lane-2-tint:#f1e5f5;--lane-3:#9a4a1c;--lane-3-tint:#f7e9df;--lane-6:#17677f;--lane-6-tint:#deecf1}
-body{font:12px/1.4 Inter,system-ui,sans-serif;margin:0;color:var(--ink)}
+:root{--panel:#fff;--line:#ececef;--accent:#1d5c63;--accent-tint:#e9f1f1;--accent-line:#d2e3e4;--ink2:#545862;--ink3:#868a94}
+body{font:11px/1.3 Inter,system-ui,sans-serif;margin:0}
 p.cap{margin:14px 0 6px;font-weight:600;font-size:12px}
 p.sub{margin:0 0 6px;color:var(--ink3);font-size:11px}
-.box{position:relative;height:196px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-/* the ruler: sticky at the top (here the lanes have scrolled: the first lane is cut under it) */
-.axis{position:absolute;top:0;left:0;right:0;height:30px;z-index:6;background:var(--panel);border-bottom:1px solid var(--line)}
-.tk{position:absolute;top:9px;transform:translateX(-50%);font-size:11px;color:var(--ink3);white-space:nowrap}
-.tk.h{color:var(--ink2)}
-.nowp{position:absolute;top:2px;transform:translateX(-50%);padding:1px 8px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;z-index:7;white-space:nowrap}
-.grid{position:absolute;top:30px;bottom:0;border-left:1px solid var(--line);z-index:1}
-.grid.h{border-color:var(--accent-line)}
-.now{position:absolute;top:22px;bottom:0;border-left:1.5px solid var(--accent);z-index:2}
-.blk{position:absolute;height:24px;box-sizing:border-box;border:1px solid currentcolor;border-radius:4px;background:var(--t);color:var(--c);font-size:11px;font-weight:600;line-height:22px;text-align:center;overflow:hidden;white-space:nowrap;z-index:3}
-.blk.sel{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--accent)}
-.lh{position:absolute;left:6px;display:inline-flex;gap:8px;align-items:center;padding:2px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-size:12px;z-index:4;font-weight:600}
-.lh i{width:10px;height:10px;border-radius:2px;background:var(--c)}
-/* range marks */
-.rng{position:absolute;top:0;height:30px;background:var(--accent-tint);border-left:2px solid var(--accent);border-right:2px solid var(--accent);z-index:5;box-sizing:border-box}
-.rng.thin{top:auto;bottom:0;height:5px;background:var(--accent);border:0;border-radius:3px 3px 0 0}
-.pill{position:absolute;top:3px;padding:1px 8px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;z-index:8;white-space:nowrap}
-.lin{position:absolute;top:30px;bottom:0;border-left:2px dashed var(--accent);z-index:2;opacity:.7}
-.fill{position:absolute;top:30px;bottom:0;background:var(--accent-tint);opacity:.55;z-index:0}
+.box{position:relative;width:686px;height:370px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#fff}
+.box img{position:absolute;left:-281px;top:-422px;width:1400px;max-width:none}
+/* sticky ruler, redrawn over the scrolled picture */
+.axis{position:absolute;top:0;left:0;right:0;height:34px;background:#fff;border-bottom:1px solid var(--line);z-index:6}
+.tk{position:absolute;top:11px;transform:translateX(-50%);font-size:11px;color:var(--ink3);white-space:nowrap}
+.tk.h{color:var(--ink2);font-weight:600}
+.nowp{position:absolute;top:4px;right:-8px;padding:1px 8px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;z-index:8;white-space:nowrap}
+.grid{position:absolute;top:0;bottom:0;border-left:1px solid var(--line)}
+.sel{position:absolute;left:3px;right:3px;border:2px solid var(--accent);border-radius:10px;background:rgba(29,92,99,.05);z-index:4;pointer-events:none}
+.rng{position:absolute;top:0;height:34px;background:var(--accent-tint);border-left:2px solid var(--accent);border-right:2px solid var(--accent);z-index:5;box-sizing:border-box}
+.pill{position:absolute;top:5px;padding:1px 7px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;z-index:9;white-space:nowrap}
+.lin{position:absolute;top:34px;bottom:0;border-left:2px dashed var(--accent);z-index:3;opacity:.65}
+.bar{position:absolute;height:5px;background:var(--accent);border-radius:3px;z-index:7}
 </style></head><body>
-<p class="sub">Light theme, tokens of <code>tokens.css</code>. Selected: CR-638 (10:15–11:00) and CR-643 (11:30–12:30). Lanes scrolled: the ruler stays on top, the first lane runs under it.</p>
+<p class="sub">La vue Timeline réelle (capture de la doc), défilée vers le bas : la règle reste collée en haut. Sélection : CR-143 et CR-145.</p>
 
-<p class="cap">A — a range on the ruler: pale band, two edge lines, start and end pills (recommended)</p>
+<p class="cap">A — plage pâle sur la règle, deux bords, heures de début et de fin en pastilles (recommandé)</p>
 <div class="box">
+ <img src="C:/Users/gaeta/Projets/chantier/docs/chantier-web/batch-timeline-pc.png" alt="">
+ <div class="sel" style="top:112px;height:56px"></div><div class="sel" style="top:298px;height:56px"></div>
  <div class="axis">
-  <div class="rng" style="left:140px;width:300px"></div>
-  <span class="tk" style="left:80px">10:00</span><span class="tk h" style="left:200px">11:00</span><span class="tk" style="left:320px">12:00</span><span class="tk" style="left:440px">13:00</span>
+  <div class="rng" style="left:57px;width:582px"></div>
+  <span class="tk" style="left:102px">09:45</span><span class="tk h" style="left:282px">10:00</span><span class="tk" style="left:462px">10:15</span>
+  <span class="pill" style="left:8px">09:41</span>
+  <span class="nowp">now 10:30</span>
  </div>
- <span class="pill" style="left:140px;transform:translateX(-102%)">10:15</span><span class="pill" style="left:440px;transform:translateX(2%)">12:30</span>
- <div class="fill" style="left:140px;width:300px"></div>
- <i class="grid h" style="left:80px"></i><i class="grid h" style="left:200px"></i><i class="grid h" style="left:320px"></i><i class="grid h" style="left:440px"></i>
- <span class="lh" style="top:44px;--c:var(--lane-1)"><i></i>Driver · 638</span>
- <div class="blk sel" style="top:76px;left:140px;width:120px;--c:var(--lane-1);--t:var(--lane-1-tint)">638</div>
- <span class="lh" style="top:110px;--c:var(--lane-2)"><i></i>Driver · 641</span>
- <div class="blk" style="top:142px;left:190px;width:140px;--c:var(--lane-2);--t:var(--lane-2-tint)">641</div>
- <div class="blk sel" style="top:142px;left:340px;width:100px;--c:var(--lane-3);--t:var(--lane-3-tint)">643</div>
 </div>
 
-<p class="cap">B — one thin bar per selected CR under the ruler</p>
+<p class="cap">B — une fine barre par CR sélectionné, sous les heures de la règle</p>
 <div class="box">
+ <img src="C:/Users/gaeta/Projets/chantier/docs/chantier-web/batch-timeline-pc.png" alt="">
+ <div class="sel" style="top:112px;height:56px"></div><div class="sel" style="top:298px;height:56px"></div>
  <div class="axis">
-  <span class="tk" style="left:80px">10:00</span><span class="tk h" style="left:200px">11:00</span><span class="tk" style="left:320px">12:00</span><span class="tk" style="left:440px">13:00</span>
-  <div class="rng thin" style="left:140px;width:120px;bottom:6px"></div><div class="rng thin" style="left:340px;width:100px;bottom:0"></div>
+  <span class="tk" style="left:102px;top:7px">09:45</span><span class="tk h" style="left:282px;top:7px">10:00</span><span class="tk" style="left:462px;top:7px">10:15</span>
+  <div class="bar" style="left:57px;width:289px;bottom:10px"></div>
+  <div class="bar" style="left:151px;width:488px;bottom:3px"></div>
+  <span class="nowp">now 10:30</span>
  </div>
- <i class="grid h" style="left:80px"></i><i class="grid h" style="left:200px"></i><i class="grid h" style="left:320px"></i><i class="grid h" style="left:440px"></i>
- <span class="lh" style="top:44px;--c:var(--lane-1)"><i></i>Driver · 638</span>
- <div class="blk sel" style="top:76px;left:140px;width:120px;--c:var(--lane-1);--t:var(--lane-1-tint)">638</div>
- <span class="lh" style="top:110px;--c:var(--lane-2)"><i></i>Driver · 641</span>
- <div class="blk" style="top:142px;left:190px;width:140px;--c:var(--lane-2);--t:var(--lane-2-tint)">641</div>
- <div class="blk sel" style="top:142px;left:340px;width:100px;--c:var(--lane-3);--t:var(--lane-3-tint)">643</div>
 </div>
 
-<p class="cap">C — two dashed lines down the lanes, times on the ruler</p>
+<p class="cap">C — deux traits pointillés qui descendent dans les pistes, heures sur la règle</p>
 <div class="box">
+ <img src="C:/Users/gaeta/Projets/chantier/docs/chantier-web/batch-timeline-pc.png" alt="">
+ <i class="lin" style="left:57px"></i><i class="lin" style="left:639px"></i>
+ <div class="sel" style="top:112px;height:56px"></div><div class="sel" style="top:298px;height:56px"></div>
  <div class="axis">
-  <span class="tk" style="left:80px">10:00</span><span class="tk h" style="left:200px">11:00</span><span class="tk" style="left:320px">12:00</span><span class="tk" style="left:440px">13:00</span>
+  <span class="tk" style="left:102px">09:45</span><span class="tk h" style="left:282px">10:00</span><span class="tk" style="left:462px">10:15</span>
+  <span class="pill" style="left:57px;transform:translateX(-50%)">09:41</span>
+  <span class="nowp">now 10:30</span>
  </div>
- <span class="pill" style="left:140px;transform:translateX(-50%)">10:15</span><span class="pill" style="left:440px;transform:translateX(-50%)">12:30</span>
- <i class="lin" style="left:140px"></i><i class="lin" style="left:440px"></i>
- <span class="lh" style="top:44px;--c:var(--lane-1)"><i></i>Driver · 638</span>
- <div class="blk sel" style="top:76px;left:140px;width:120px;--c:var(--lane-1);--t:var(--lane-1-tint)">638</div>
- <span class="lh" style="top:110px;--c:var(--lane-2)"><i></i>Driver · 641</span>
- <div class="blk" style="top:142px;left:190px;width:140px;--c:var(--lane-2);--t:var(--lane-2-tint)">641</div>
- <div class="blk sel" style="top:142px;left:340px;width:100px;--c:var(--lane-3);--t:var(--lane-3-tint)">643</div>
 </div>
 </body></html>
