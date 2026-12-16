@@ -161,9 +161,9 @@ html, body { overflow: hidden; background: var(--bg); }
 .shade, .shade.bot { left: 0; right: 0; } .shade.bot { bottom: 0; }
 svg.edges { z-index: 2; }
 svg.edges .dot { fill: var(--panel); stroke: var(--edge-arrow); stroke-width: 1.6; } svg.edges .dot.hl { fill: var(--accent); stroke: var(--accent); } svg.edges .dot.dim { opacity: .15; }
-.node[data-rel]::after { content: attr(data-rel); position: absolute; right: 6px; bottom: 6px; padding: 0 7px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 600; }
 .legend { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 0 24px 10px; color: var(--ink2); font-size: var(--text-small); }
 .legend .k { display: inline-flex; align-items: center; gap: 6px; } .legend .arr { width: 44px; height: 10px; } .legend .sb { margin: 0; padding: 1px; border: 0; }
+svg.edges .met:not(.hl) { opacity: .5; } svg.edges path.met:not(.head):not(.hl) { stroke-dasharray: 3 3; } svg.edges .met.dim { opacity: .12; }
 select.picker { width: 100%; font: inherit; font-weight: 500; color: var(--ink); }
 .crumb .m { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .crumb .t, .crumb button { white-space: nowrap; }
@@ -171,9 +171,11 @@ select.picker { width: 100%; font: inherit; font-weight: 500; color: var(--ink);
 .facts i { font-style: normal; } .facts .sl { display: none; }
 .tools { display: flex; flex: none; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 24px; border-top: 1px dashed var(--card-hover); background: var(--band); color: var(--ink2); font-size: var(--text-small); }
 .row.one .col { flex: 1 1 100%; min-width: 0; }
-.row.one .zin { width: 100%; max-width: 720px; margin: 0 auto; }
+.row.one .zin { width: 100%; max-width: var(--w, 720px); margin: 0 auto; }
 .row.compact { gap: 6px; }
-.compact .col { flex-basis: 124px; min-width: 0; }
+.row:not(.one) .col { flex-basis: var(--w, 400px); min-width: 0; }
+.row.mid .card .np, .row.mid .usd, .row.mid .card .lbl { display: none; } .row.mid .zin { padding-right: 36px; } .row.mid .card-title { white-space: normal; } .row.mid .state span, .row.mid .card-meta span:nth-last-child(2):not(:first-child) { display: none; }
+.vctl { display: inline-flex; gap: 4px; } .vctl .btn { width: 30px; padding-inline: 0; justify-content: center; text-align: center; font-size: 15px; } .vctl .btn:disabled { opacity: .4; cursor: default; }
 .compact .head { padding: 8px; gap: 2px 4px; }
 .compact .head a { font-size: 12px; line-height: 1.3; }
 .compact .head a span { display: block; overflow: hidden; text-overflow: ellipsis; }
@@ -255,9 +257,11 @@ function zones(S, rows = CRS) {
 
 /* ---------- the arrows ---------- */
 const LANE = 9, OUT = 12, CORNER = 6, HEAD = 8;
+/* a dependency whose first CR is finished is met: drawn lighter; ALL_EDGES = false is today's board */
+var ALL_EDGES = true;
 function openEdges(rows = CRS) {
   const e = [];
-  for (const c of rows) if (isOpen(c)) for (const a of c.after) if (isOpen(rows.find((x) => x.id === a))) e.push([a, c.id]);
+  for (const c of rows) for (const a of c.after) if (ALL_EDGES || (isOpen(c) && isOpen(rows.find((x) => x.id === a)))) e.push([a, c.id]);
   return e;
 }
 function laneEdge(r, x1, y1, x2, y2, x) {
@@ -288,23 +292,25 @@ function drawArrows(g, axis, rows = CRS) {
     e.lane = n;
     base[k] = Math.max(base[k] ?? 0, e.a.right - gb.left, e.b.right - gb.left);
   }
+  const met = (e) => !isOpen(rows.find((c) => c.id === e.f)), metAll = (t) => items.filter((e) => e.t === t).every(met);
   let d = '', heads = {};
   for (const e of items) {
     const y1 = e.y1, y2 = e.y2;
     if (same(e)) {
-      const x = base[colKey(e)] + OUT + e.lane * LANE;
+      const nl = lanes[colKey(e)].length, room = gb.width - base[colKey(e)] - OUT - 3;  // the lanes stay inside the column
+      const x = base[colKey(e)] + OUT + e.lane * (axis === 'v' && nl > 1 ? Math.min(LANE, room / (nl - 1)) : LANE);
       const x1 = e.a.right - gb.left, x2 = e.b.right - gb.left;
-      d += `<path data-from="${e.f}" data-to="${e.t}" d="${laneEdge(0, x1, y1, x2, y2, x)}"/>`;
-      heads[e.t] = `<path class="head" data-to="${e.t}" d="M${x2},${y2} L${x2 + HEAD},${y2 - 4} L${x2 + HEAD},${y2 + 4} Z"/>`;
+      d += `<path class="${met(e) ? 'met' : ''}" data-from="${e.f}" data-to="${e.t}" d="${laneEdge(0, x1, y1, x2, y2, x)}"/>`;
+      heads[e.t] = `<path class="head${metAll(e.t) ? ' met' : ''}" data-to="${e.t}" d="M${x2},${y2} L${x2 + HEAD},${y2 - 4} L${x2 + HEAD},${y2 + 4} Z"/>`;
     } else {
       const right = e.b.left > e.a.left;
       const x1 = (right ? e.a.right : e.a.left) - gb.left, x2 = (right ? e.b.left : e.b.right) - gb.left;
       const k = Math.max(30, Math.abs(x2 - x1) / 2), sg = right ? 1 : -1;
-      d += `<path data-from="${e.f}" data-to="${e.t}" d="M${x1},${y1} C${x1 + sg * k},${y1} ${x2 - sg * k},${y2} ${x2},${y2}"/>`;
-      heads[e.t] = `<path class="head" data-to="${e.t}" d="M${x2},${y2} L${x2 - sg * HEAD},${y2 - 4} L${x2 - sg * HEAD},${y2 + 4} Z"/>`;
+      d += `<path class="${met(e) ? 'met' : ''}" data-from="${e.f}" data-to="${e.t}" d="M${x1},${y1} C${x1 + sg * k},${y1} ${x2 - sg * k},${y2} ${x2},${y2}"/>`;
+      heads[e.t] = `<path class="head${metAll(e.t) ? ' met' : ''}" data-to="${e.t}" d="M${x2},${y2} L${x2 - sg * HEAD},${y2 - 4} L${x2 - sg * HEAD},${y2 + 4} Z"/>`;
     }
   }
-  const dots = items.map((e) => `<circle class="dot" data-from="${e.f}" data-to="${e.t}" cx="${e.a.right - gb.left}" cy="${e.y1}" r="3.5"/>`).join('');
+  const dots = items.map((e) => `<circle class="dot${met(e) ? ' met' : ''}" data-from="${e.f}" data-to="${e.t}" cx="${e.a.right - gb.left}" cy="${e.y1}" r="3.5"/>`).join('');
   svg.innerHTML = d + Object.values(heads).join('') + (axis === 'v' ? dots : '');
 }
 
@@ -320,11 +326,8 @@ function wireHover(g, rows = CRS) {
       if (c.id === id) c.after.forEach((a) => rel.add(a));
       if (c.after.includes(id)) rel.add(c.id);
     }
-    const me = rows.find((c) => c.id === id);
     g.querySelectorAll('.node').forEach((x) => {
       x.classList.toggle('dim', !rel.has(x.dataset.id));
-      const o = rows.find((c) => c.id === x.dataset.id);
-      if (me.after.includes(o.id)) x.dataset.rel = 'before'; else if (o.after.includes(id)) x.dataset.rel = 'after'; else delete x.dataset.rel;
     });
     g.querySelectorAll('svg.edges path:not(.head), svg.edges .dot').forEach((p) => {
       const on = p.dataset.from === id || p.dataset.to === id;
@@ -340,7 +343,6 @@ function wireHover(g, rows = CRS) {
   g.addEventListener('pointerout', (ev) => {
     if (!ev.relatedTarget?.closest?.('.node')) {
       g.querySelectorAll('.dim,.hl').forEach((x) => x.classList.remove('dim', 'hl'));
-      g.querySelectorAll('[data-rel]').forEach((x) => delete x.dataset.rel);
     }
   });
 }
@@ -476,7 +478,7 @@ FILL.forEach(([project, batch, state, done, prog, queue], k) => {
   for (let i = 0; i < done + prog + queue; i++) {
     const id = `CR-${(k + 5) * 100 + i + 1}`, t = TITLES[(i * 5 + k * 3) % TITLES.length];
     const st = i < done ? 'merged' : i < done + prog ? ['working', 'ready', 'blocked'][(i + k) % 3] : 'queued';
-    const after = i >= done + prog && i % 2 ? [`CR-${(k + 5) * 100 + i}`] : [];
+    const after = i > 0 && i % 2 ? [`CR-${(k + 5) * 100 + i}`] : [];
     rows.push(mk(id, t.toLowerCase().split(' ').slice(0, 2).join('-'), t, st, st === 'queued' ? 0 : 2 + ((i * 7 + k) % 6), st === 'queued' ? 0 : 1 + (i % 3), after, st === 'merged' ? { ago: 'merged 2 h ago' } : st === 'queued' ? {} : { phase: 'Round ' + (1 + (i % 3)) }));
   }
   BATCHES.push({ project, batch, state, spent: rows.reduce((s, c) => s + c.cost, 0), rows });
@@ -493,7 +495,10 @@ const N = {
 };
 const EMPTY = { coming: 'Nothing queued', progress: 'Nothing in progress', finished: 'Nothing finished yet' };
 const ZS = { flip: true, axis: 'v' };            // Finished on top, Coming at the bottom
-const V = { project: '', compact: false, follow: true };
+const V = { project: '', w: 400, w1: 720, follow: true };
+const STEPS = { many: [124, 180, 260, 400, 540], one: [280, 400, 540, 720, 960] };  // the widths − and + go through
+const isOne = () => shown().length === 1, key = () => (isOne() ? 'w1' : 'w'), steps = () => STEPS[isOne() ? 'one' : 'many'];
+const compact = () => !isOne() && V.w < 240;
 const $ = (s) => document.querySelector(s);
 const framed = window.self !== window.top, H0 = Math.min(1000, Math.max(560, innerHeight || 860));
 const fit = () => document.documentElement.style.setProperty('--h', (framed ? H0 : innerHeight) + 'px');
@@ -504,9 +509,10 @@ $('#app').innerHTML = `<div class="app"><aside class="side"><div class="brand">c
   <div id="nav"></div><div class="sp"></div></aside>
   <main class="main"><header class="crumb"><span class="t" id="ttl"></span><span class="m" id="sub"></span><span class="sp"></span>
     <button class="recentre" id="rec">◎ Recentre</button>
-    <button class="btn" id="cmp" aria-pressed="false"></button></header>
+    <button class="btn" id="cmp" aria-pressed="false"></button>
+    <span class="vctl"><button class="btn" data-pan="-1" title="Pan left" aria-label="Pan left">‹</button><button class="btn" data-pan="1" title="Pan right" aria-label="Pan right">›</button><button class="btn" data-zoom="-1" title="Zoom out" aria-label="Zoom out">−</button><button class="btn" data-zoom="1" title="Zoom in" aria-label="Zoom in">+</button></span></header>
   <div class="rowwrap"><div class="row" id="row"></div><i class="shade top" id="shT"></i><i class="shade bot" id="shB"></i></div>
-  <div class="legend"><span class="k"><b>A</b><svg class="arr" viewBox="0 0 44 10"><path d="M5 5H36" stroke="#868a94" stroke-width="1.4"/><circle cx="5" cy="5" r="3.2" fill="#fff" stroke="#868a94" stroke-width="1.6"/><path d="M43 5l-8-4v8z" fill="#868a94"/></svg><b>B</b> Dependency: B depends on A, A finishes first</span><span class="sp"></span>${['queued', 'working', 'blocked', 'ready', 'merged'].map((s) => `<span class="k"><span class="sb ${s}">${icon(s)}</span>${WORD[s]}</span>`).join('')}</div>
+  <div class="legend"><span class="k"><b>A</b><svg class="arr" viewBox="0 0 44 10"><path d="M5 5H36" stroke="#868a94" stroke-width="1.4"/><circle cx="5" cy="5" r="3.2" fill="#fff" stroke="#868a94" stroke-width="1.6"/><path d="M43 5l-8-4v8z" fill="#868a94"/></svg><b>B</b> Dependency: B depends on A, A finishes first</span><span class="k"><svg class="arr" viewBox="0 0 44 10" opacity=".6"><path d="M8 5H36" stroke="#868a94" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="5" cy="5" r="3.2" fill="#fff" stroke="#868a94" stroke-width="1.6"/><path d="M43 5l-8-4v8z" fill="#868a94"/></svg>A is finished: nothing to wait for</span><span class="sp"></span>${['queued', 'working', 'blocked', 'ready', 'merged'].map((s) => `<span class="k"><span class="sb ${s}">${icon(s)}</span>${WORD[s]}</span>`).join('')}</div>
   <footer class="tools"><b>Maquette</b><button class="btn" id="start">Un CR démarre</button><button class="btn" id="merge">Un CR est mergé</button>
     <button class="btn" id="swap"></button><span id="say">Attrape le fond pour déplacer la vue.</span></footer></main></div>`;
 const row = $('#row');
@@ -533,6 +539,9 @@ function chrome() {
   $('#shT').style.opacity = row.scrollTop > 2 ? 1 : 0;
   $('#shB').style.opacity = row.scrollTop + row.clientHeight < row.scrollHeight - 2 ? 1 : 0;
   $('#rec').hidden = V.follow;
+  const s = steps(), i = s.indexOf(V[key()]);
+  $('[data-zoom="-1"]').disabled = i === 0; $('[data-zoom="1"]').disabled = i === s.length - 1;
+  $('[data-pan="-1"]').disabled = row.scrollLeft < 2; $('[data-pan="1"]').disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 2;
 }
 /* the bands line up: a band is as tall as the tallest one of its kind; then the arrows, then the place */
 function layout() {
@@ -547,7 +556,8 @@ function layout() {
 }
 function paint() {
   const bs = shown(), one = bs.length === 1, had = row.querySelector('.col') && !V.follow ? bandTop() : null, left = row.scrollLeft;
-  row.className = 'row' + (one ? ' one' : V.compact ? ' compact' : '');
+  row.className = 'row' + (one ? ' one' : compact() ? ' compact' : V.w < 300 ? ' mid' : '');
+  row.style.setProperty('--w', V[key()] + 'px');
   row.innerHTML = bs.map(column).join('');
   row.querySelectorAll('.graph').forEach((g, i) => wireHover(g, bs[i].rows));
   layout();
@@ -556,7 +566,7 @@ function paint() {
   const run = BATCHES.filter((b) => b.state === 'running').length;
   $('#ttl').textContent = one ? `Batch · ${bs[0].batch}` : 'Batches';
   $('#sub').textContent = one ? `${bs[0].project}, Graph tab` : `${BATCHES.length} open batches · ${run} running, ${BATCHES.length - run} paused`;
-  $('#cmp').hidden = one; $('#cmp').textContent = V.compact ? '⇔ Wide columns' : '⇥⇤ Narrow columns'; $('#cmp').setAttribute('aria-pressed', V.compact);
+  $('#cmp').hidden = one; $('#cmp').textContent = V.w === 124 ? '⇔ Wide columns' : '⇥⇤ Narrow columns'; $('#cmp').setAttribute('aria-pressed', V.w === 124);
   $('#swap').textContent = one ? 'Voir tous les projets' : 'Voir un seul projet';
   $('#pick').value = V.project;
   $('#nav').innerHTML = (one ? ['Home', 'Notifications', 'Batch', 'History'] : ['Overview', 'Notifications', 'Batches', 'History']).map((w) => `<div class="nav${w.startsWith('Batch') ? ' on' : ''}"><svg viewBox="0 0 16 16">${N[w === 'Batches' ? 'Batch' : w]}</svg>${w}</div>`).join('');
@@ -565,7 +575,21 @@ function paint() {
 const go = (p) => { V.project = p; V.follow = true; row.scrollLeft = 0; paint(); };
 $('#pick').addEventListener('change', (e) => go(e.target.value));
 $('#swap').addEventListener('click', () => go(V.project ? '' : 'chantier'));
-$('#cmp').addEventListener('click', () => { V.compact = !V.compact; paint(); });
+$('#cmp').addEventListener('click', () => width(V.w === 124 ? 400 : 124));
+/* a new width keeps the column at the middle (or under the pointer) where it is */
+function width(w, clientX) {
+  const rb = row.getBoundingClientRect(), x = (clientX ?? rb.left + rb.width / 2) - rb.left, old = row.scrollWidth, at = row.scrollLeft + x;
+  V[key()] = w; paint(); row.scrollLeft = (at * row.scrollWidth) / old - x; chrome();
+}
+function zoom(d, clientX) { const s = steps(), i = s.indexOf(V[key()]) + d; if (s[i]) width(s[i], clientX); }
+document.querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => zoom(+b.dataset.zoom)));
+document.querySelectorAll('[data-pan]').forEach((b) => b.addEventListener('click', () => row.scrollBy({ left: b.dataset.pan * row.clientWidth * 0.6, behavior: 'smooth' })));
+let wheel = 0;
+row.addEventListener('wheel', (e) => {
+  if (!e.ctrlKey) return;
+  e.preventDefault(); wheel += e.deltaY;
+  if (Math.abs(wheel) >= 80) { zoom(wheel > 0 ? -1 : 1, e.clientX); wheel = 0; }
+}, { passive: false });
 $('#rec').addEventListener('click', () => { V.follow = true; centre(); chrome(); });
 row.addEventListener('click', (e) => { const a = e.target.closest('[data-open]'); if (a) { e.preventDefault(); go(a.dataset.open); } });
 
