@@ -1,0 +1,133 @@
+keys ['implemented', 'tested', 'validation_tests', 'accepted', 'scenario_markers', 'duplicates', 'non_leaf', 'missing_ids', 'warnings']
+marker lines base 9602 head 9611
+new requirement ids ['SwRS-MDOKFSTUDIO-FM-035', 'SwRS-MDOKFSTUDIO-FM-036', 'SwRS-MDOKFSTUDIO-FM-037', 'SwRS-MDOKFSTUDIO-PREVIEW-070', 'SwRS-MDOKFSTUDIO-PREVIEW-071', 'SwRS-MDOKFSTUDIO-PREVIEW-072', 'SwRS-MDOKFSTUDIO-PREVIEW-073', 'SwRS-MDOKFSTUDIO-PREVIEW-074', 'SwRS-MDOKFSTUDIO-PREVIEW-075', 'SwRS-MDOKFSTUDIO-TABLE-028', 'SwRS-MDOKFSTUDIO-TABLE-029', 'SwRS-MDOKFSTUDIO-TABLE-030', 'SwRS-MDOKFSTUDIO-TRUST-023', 'SwRS-MDOKFSTUDIO-TRUST-024', 'SwRS-MDOKFSTUDIO-TRUST-025'] removed []
+marker keys differing: 78
+   (('implements_req', 'SwRS-MDOKFSTUDIO-FM-027'), 3, 2)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-FM-032'), 4, 2)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-FM-035'), 0, 2)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-FM-036'), 0, 1)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-FM-037'), 0, 2)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-PREVIEW-036'), 11, 6)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-PREVIEW-064'), 5, 3)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-PREVIEW-070'), 0, 1)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-PREVIEW-071'), 0, 1)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-PREVIEW-072'), 0, 1)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-PREVIEW-073'), 0, 1)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-PREVIEW-074'), 0, 5)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-PREVIEW-075'), 0, 2)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-TABLE-014'), 2, 1)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-TABLE-024'), 4, 2)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-TABLE-028'), 0, 1)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-TABLE-029'), 0, 1)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-TABLE-030'), 0, 3)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-TRUST-005'), 4, 2)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-TRUST-010'), 4, 3)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-TRUST-012'), 8, 7)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-TRUST-023'), 0, 2)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-TRUST-024'), 0, 1)
+   (('implements_req', 'SwRS-MDOKFSTUDIO-TRUST-025'), 0, 1)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-FM-010#S5'), 2, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-FM-010#S6'), 2, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-FM-027#S10'), 1, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-FM-027#S11'), 2, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-FM-027#S9'), 1, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-FM-032#S4'), 2, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-FM-032#S7'), 5, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-FM-035#S1'), 0, 2)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-FM-035#S2'), 0, 2)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-FM-036#S2'), 0, 1)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-FM-036#S3'), 0, 1)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-FM-036#S4'), 0, 2)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-FM-037#S1'), 0, 2)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-FM-037#S4'), 0, 5)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-PREVIEW-012#S4'), 2, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-PREVIEW-013#S1'), 9, 8)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-PREVIEW-013#S3'), 3, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-PREVIEW-023#S3'), 3, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-PREVIEW-036#S5'), 3, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-PREVIEW-036#S6'), 2, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-PREVIEW-036#S7'), 1, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-PREVIEW-064#S2'), 8, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-PREVIEW-070#S1'), 0, 2)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-PREVIEW-071#S1'), 0, 4)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-PREVIEW-073#S1'), 0, 3)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-PREVIEW-074#S1'), 0, 3)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-PREVIEW-074#S2'), 0, 2)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-PREVIEW-074#S3'), 0, 1)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-PREVIEW-075#S1'), 0, 8)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TABLE-011#S9'), 4, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TABLE-014#S10'), 1, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TABLE-014#S11'), 1, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TABLE-014#S12'), 1, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TABLE-014#S13'), 1, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TABLE-014#S14'), 1, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TABLE-024#S2'), 6, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TABLE-028#S1'), 0, 4)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TABLE-029#S1'), 0, 1)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TABLE-029#S2'), 0, 1)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TABLE-029#S3'), 0, 1)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TABLE-029#S4'), 0, 1)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TABLE-029#S5'), 0, 1)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TABLE-030#S1'), 0, 6)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TRUST-005#S3'), 4, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TRUST-010#S5'), 1, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TRUST-010#S6'), 1, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TRUST-012#S2'), 1, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TRUST-014'), 1, 0)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TRUST-014#S1'), 0, 1)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TRUST-014#S2'), 0, 1)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TRUST-023#S1'), 0, 4)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TRUST-024#S1'), 0, 1)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TRUST-024#S2'), 0, 1)
+   (('tests_req', 'SwRS-MDOKFSTUDIO-TRUST-025#S1'), 0, 1)
+trace section implemented base 576 head 591 differing 22
+    SwRS-MDOKFSTUDIO-FM-027 base: ['src/core/edits/frontmatterEdit.ts', 'src/core/protocol/pageToHost.ts'] head: ['src/core/edits/frontmatterEdit.ts']
+    SwRS-MDOKFSTUDIO-FM-032 base: ['src/core/edits/frontmatterEdit.ts', 'src/core/frontmatter/frontmatterSerialize.ts', 'src/page/features/frontmatterEditor.ts', 'src/page/features/frontmatterValueEditor.ts'] head: ['src/core/edits/frontmatterEdit.ts', 'src/core/frontmatter/frontmatterSerialize.ts']
+    SwRS-MDOKFSTUDIO-FM-035 base: None head: ['src/core/frontmatter/okfFrontmatter.ts', 'src/core/frontmatter/propertiesTable.ts']
+    SwRS-MDOKFSTUDIO-FM-036 base: None head: ['src/core/protocol/pageToHost.ts']
+    SwRS-MDOKFSTUDIO-FM-037 base: None head: ['src/page/features/frontmatterEditor.ts', 'src/page/features/frontmatterValueEditor.ts']
+    SwRS-MDOKFSTUDIO-PREVIEW-036 base: ['src/host-vscode/activation.ts', 'src/session/previewManager.ts', 'src/core/preview/previewToolbar.ts', 'src/core/protocol/hostToPage.ts', 'src/core/state/headingFold.ts', 'src/core/preview/styles/contentLayoutStyles.ts', 'src/page/features/hostHandlers.ts', 'src/page/modules/headingFold.ts'] head: ['src/core/state/headingFold.ts', 'src/core/preview/styles/contentLayoutStyles.ts', 'src/page/modules/headingFold.ts']
+    SwRS-MDOKFSTUDIO-PREVIEW-064 base: ['src/core/preview/styles/pageChromeStyles.ts', 'src/core/preview/styles/propertiesStyles.ts', 'src/page/features/scrollCore.ts', 'src/page/modules/toolbarCollapse.ts'] head: ['src/core/preview/styles/pageChromeStyles.ts', 'src/core/preview/styles/propertiesStyles.ts', 'src/page/modules/toolbarCollapse.ts']
+    SwRS-MDOKFSTUDIO-PREVIEW-070 base: None head: ['src/core/render/blockTagTitle.ts']
+    SwRS-MDOKFSTUDIO-PREVIEW-071 base: None head: ['src/core/render/blockTagTitle.ts']
+    SwRS-MDOKFSTUDIO-PREVIEW-072 base: None head: ['src/page/modules/firstClearance.ts']
+    SwRS-MDOKFSTUDIO-PREVIEW-073 base: None head: ['src/core/preview/styles/tableStyles.ts']
+    SwRS-MDOKFSTUDIO-PREVIEW-074 base: None head: ['src/host-vscode/activation.ts', 'src/session/previewManager.ts', 'src/core/preview/previewToolbar.ts', 'src/core/protocol/hostToPage.ts', 'src/page/features/hostHandlers.ts']
+    SwRS-MDOKFSTUDIO-PREVIEW-075 base: None head: ['src/page/features/scrollCore.ts', 'src/page/modules/toolbarCollapse.ts']
+    SwRS-MDOKFSTUDIO-TABLE-028 base: None head: ['src/core/preview/styles/tableEditStyles.ts']
+    SwRS-MDOKFSTUDIO-TABLE-029 base: None head: ['src/page/modules/markdownTable.ts']
+    SwRS-MDOKFSTUDIO-TABLE-030 base: None head: ['src/page/features/tableCellEditor.ts', 'src/page/modules/tableTabRow.ts']
+    SwRS-MDOKFSTUDIO-TRUST-005 base: ['src/session/webview.ts', 'src/session/webviewScripts.ts', 'src/core/security/html-sanitizer.ts', 'src/session/features/rendering.ts'] head: ['src/core/security/html-sanitizer.ts', 'src/session/features/rendering.ts']
+    SwRS-MDOKFSTUDIO-TRUST-010 base: ['src/session/webview.ts', 'src/core/security/html-sanitizer.ts', 'src/session/features/rendering.ts'] head: ['src/session/webview.ts', 'src/core/security/html-sanitizer.ts']
+    SwRS-MDOKFSTUDIO-TRUST-012 base: ['src/page/hostTransport.ts', 'src/core/protocol/hostToPage.ts'] head: ['src/core/protocol/hostToPage.ts']
+    SwRS-MDOKFSTUDIO-TRUST-023 base: None head: ['src/session/webview.ts', 'src/session/webviewScripts.ts']
+    SwRS-MDOKFSTUDIO-TRUST-024 base: None head: ['src/session/features/rendering.ts']
+    SwRS-MDOKFSTUDIO-TRUST-025 base: None head: ['src/page/hostTransport.ts']
+trace section tested base 576 head 590 differing 25
+    SwRS-MDOKFSTUDIO-FM-010 base: ['test/integration/previewEditingSchemaSteps.ts', 'test/page/runtimeScroll.test.ts', 'test/visual/scenarioDefinitions2.ts', 'test/core/frontmatter/diagReq.frontmatter.requirements.test.ts', 'test/core/frontmatter/okfFrontmatter.test.ts', 'test/core/frontmatter/propertiesTable.test.ts'] head: ['test/integration/previewEditingSchemaSteps.ts', 'test/page/runtimeScroll.test.ts', 'test/core/frontmatter/diagReq.frontmatter.requirements.test.ts', 'test/core/frontmatter/propertiesTable.test.ts']
+    SwRS-MDOKFSTUDIO-FM-027 base: ['test/integration/previewEditing.test.ts', 'test/core/edits/frontmatterEdit.test.ts', 'test/core/protocol/pageStateMessages.test.ts', 'test/core/protocol/pageToHost.test.ts'] head: ['test/integration/previewEditing.test.ts', 'test/core/edits/frontmatterEdit.test.ts']
+    SwRS-MDOKFSTUDIO-FM-032 base: ['test/page/runtimeFrontmatterEditor.test.ts', 'test/page/runtimeFrontmatterFields.test.ts', 'test/core/frontmatter/okfFrontmatter.test.ts'] head: ['test/core/frontmatter/okfFrontmatter.test.ts']
+    SwRS-MDOKFSTUDIO-FM-035 base: None head: ['test/visual/scenarioDefinitions2.ts', 'test/core/frontmatter/okfFrontmatter.test.ts']
+    SwRS-MDOKFSTUDIO-FM-036 base: None head: ['test/integration/previewEditing.test.ts', 'test/core/protocol/pageStateMessages.test.ts', 'test/core/protocol/pageToHost.test.ts']
+    SwRS-MDOKFSTUDIO-FM-037 base: None head: ['test/page/runtimeFrontmatterEditor.test.ts', 'test/page/runtimeFrontmatterFields.test.ts', 'test/core/frontmatter/okfFrontmatter.test.ts']
+    SwRS-MDOKFSTUDIO-PREVIEW-012 base: ['test/integration/readmeHtmlWindow.ts', 'test/core/preview/previewStylesGutter.test.ts', 'test/core/render/mystPaletteRendering.test.ts', 'test/core/render/mystRawHtml.test.ts', 'test/core/render/renderReq.gfm.requirements.test.ts', 'test/core/render/renderReq.renderingCore.requirements.test.ts'] head: ['test/integration/readmeHtmlWindow.ts', 'test/core/render/mystPaletteRendering.test.ts', 'test/core/render/mystRawHtml.test.ts', 'test/core/render/renderReq.gfm.requirements.test.ts', 'test/core/render/renderReq.renderingCore.requirements.test.ts']
+    SwRS-MDOKFSTUDIO-PREVIEW-013 base: ['test/integration/tocWindow.ts', 'test/core/render/blockTagTitle.test.ts', 'test/core/render/mystToc.test.ts'] head: ['test/integration/tocWindow.ts', 'test/core/render/mystToc.test.ts']
+    SwRS-MDOKFSTUDIO-PREVIEW-023 base: ['test/page/runtimeScroll.test.ts', 'test/visual/scenarioAssertions.ts', 'test/visual/scenarioDefinitions1.ts', 'test/core/preview/previewStyles.test.ts'] head: ['test/page/runtimeScroll.test.ts', 'test/visual/scenarioDefinitions1.ts', 'test/core/preview/previewStyles.test.ts']
+    SwRS-MDOKFSTUDIO-PREVIEW-036 base: ['test/security/package-contract.test.ts', 'test/session/editCommands.test.ts', 'test/visual/capture_layout_checks.py', 'test/core/preview/previewStyles.test.ts', 'test/core/state/headingFold.test.ts', 'test/page/modules/headingFold.test.ts'] head: ['test/visual/capture_layout_checks.py', 'test/core/preview/previewStyles.test.ts', 'test/core/state/headingFold.test.ts', 'test/page/modules/headingFold.test.ts']
+    SwRS-MDOKFSTUDIO-PREVIEW-064 base: ['test/page/runtimeToolbarHint.test.ts', 'test/core/preview/previewStyles.test.ts', 'test/page/modules/toolbarCollapse.test.ts'] head: ['test/core/preview/previewStyles.test.ts', 'test/page/modules/toolbarCollapse.test.ts']
+    SwRS-MDOKFSTUDIO-PREVIEW-070 base: None head: ['test/core/preview/previewStylesGutter.test.ts', 'test/core/render/mystRawHtml.test.ts']
+    SwRS-MDOKFSTUDIO-PREVIEW-071 base: None head: ['test/integration/tocWindow.ts', 'test/core/render/blockTagTitle.test.ts', 'test/core/render/mystToc.test.ts']
+    SwRS-MDOKFSTUDIO-PREVIEW-073 base: None head: ['test/visual/scenarioAssertions.ts', 'test/visual/scenarioDefinitions1.ts', 'test/core/preview/previewStyles.test.ts']
+    SwRS-MDOKFSTUDIO-PREVIEW-074 base: None head: ['test/security/package-contract.test.ts', 'test/session/editCommands.test.ts', 'test/core/preview/previewStyles.test.ts', 'test/page/modules/headingFold.test.ts']
+    SwRS-MDOKFSTUDIO-PREVIEW-075 base: None head: ['test/page/runtimeToolbarHint.test.ts', 'test/page/modules/toolbarCollapse.test.ts']
+    SwRS-MDOKFSTUDIO-TABLE-024 base: ['test/page/runtimeTableCellTabRow.test.ts', 'test/visual/capture_table_tab_hint.py', 'test/visual/tableTabHintScenarios.ts', 'test/integration/realInput/tableTabRow.ts'] head: ['test/page/runtimeTableCellTabRow.test.ts', 'test/visual/tableTabHintScenarios.ts', 'test/integration/realInput/tableTabRow.ts']
+    SwRS-MDOKFSTUDIO-TABLE-028 base: None head: ['test/build/test_table_bar_flow.py', 'test/visual/capture_table_menu.py', 'test/core/preview/previewStyles.test.ts']
+    SwRS-MDOKFSTUDIO-TABLE-029 base: None head: ['test/page/modules/listTable.test.ts', 'test/page/modules/markdownTable.test.ts']
+    SwRS-MDOKFSTUDIO-TABLE-030 base: None head: ['test/page/runtimeTableCellTabRow.test.ts', 'test/visual/capture_table_tab_hint.py', 'test/visual/tableTabHintScenarios.ts', 'test/integration/realInput/tableTabRow.ts']
+    SwRS-MDOKFSTUDIO-TRUST-005 base: ['test/security/html-policy.test.ts', 'test/security/trustReq.pageBuild.requirements.test.ts'] head: ['test/security/html-policy.test.ts']
+    SwRS-MDOKFSTUDIO-TRUST-010 base: ['test/host/trustReq.requirements.test.ts', 'test/security/trustReq.pageBuild.requirements.test.ts', 'test/security/trustReq.requirements.test.ts', 'test/session/readOnlyImagesSession.test.ts'] head: ['test/security/trustReq.pageBuild.requirements.test.ts', 'test/security/trustReq.requirements.test.ts']
+    SwRS-MDOKFSTUDIO-TRUST-023 base: None head: ['test/security/trustReq.pageBuild.requirements.test.ts']
+    SwRS-MDOKFSTUDIO-TRUST-024 base: None head: ['test/host/trustReq.requirements.test.ts', 'test/session/readOnlyImagesSession.test.ts']
+    SwRS-MDOKFSTUDIO-TRUST-025 base: None head: ['test/page/hostMessages.test.ts']
+trace section validation_tests base 7 head 7 differing 0
+trace section accepted base 22 head 22 differing 0
