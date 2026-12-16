@@ -2,4 +2,8 @@
 
 Short name: `scope-description`
 
-(Grill in progress; first series sent as scope-description-Q1..Q4.)
+(A first series, scope-description-Q1..Q4, was sent on 2026-12-15; no answer to it is recorded here.)
+
+1. studio-share-Q2 (2026-12-16): **Scope names.** A: in the bundle's `config.yml`: title, description, order and "apart" (a scope shown apart, such as Studio's `delivery`). Every project gets it, and Studio drops its own list.
+2. studio-share-Q7 (2026-12-16): **Split.** A: this CR is absorbed in the first of the three CRs of the sharing strategy. It is widened in place: title, order and "apart" join the description.
+3. studio-share-Q8 (2026-12-16): **Version.** 0.20.0 is held to include this work.

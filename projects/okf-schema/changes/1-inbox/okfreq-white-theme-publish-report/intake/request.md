@@ -1,0 +1,3 @@
+# okfreq: white theme, and our report published in two forms
+
+Publish the project's own requirements report twice, to show how simple the integration is: inside the Read the Docs documentation, in the documentation's theme; and as a plain site on GitHub Pages with the built-in theme, close to Markdown OKF Studio's look but on a white background, without the cream. Split from okfreq-embeddable-report on the user's word (studio-share-Q3, Q5, Q6, Q7).

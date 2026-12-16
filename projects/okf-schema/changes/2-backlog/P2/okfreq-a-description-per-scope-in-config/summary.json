@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "okfreq: title, description and order per scope in config.yml",
+  "summary": "config.yml gives each scope a title, a one-sentence description, an order and an 'apart' mark, shown in the reports and the site, so readers know what a scope holds and Studio drops its own list.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "900493ba8daf69afca805e409696ecad290cb20cbb0ced0e05cded1bb022fbae",
+    "02-answers.md": "f50417b58822eddc9c7e2c22341a6928f32f73fd818e849c27556f8b4ecac1f6",
+    "intake/request.md": "f3c5b7d6899bbbfe791ed2b5d1f0ded54c198507d6c8a2227b50d05178ce833e"
+  },
+  "summarized": "2026-12-16T13:41:38Z"
+}

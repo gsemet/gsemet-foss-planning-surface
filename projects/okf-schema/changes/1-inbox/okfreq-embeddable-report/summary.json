@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "okfreq: report pages another site can embed, with a manifest",
+  "summary": "okfreq delivers the report's page bodies and a JSON manifest with a format number, so a site such as Markdown OKF Studio embeds the report in its own frame and colours instead of redeveloping it.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "0c17dba1f8e71c446c868ba956f11111e03f97d6e44e7a1e46011252fca2af54",
+    "02-answers.md": "7ef79d17edaa27f7d4607468acc386d0efce9aec47de4288e6da9d96eaf31a2e",
+    "intake/request.md": "059d46a4ace30e1e1c909b6e24b629c366d493d08fe84eba55bd15be990486ed"
+  },
+  "summarized": "2026-12-16T13:41:37Z"
+}

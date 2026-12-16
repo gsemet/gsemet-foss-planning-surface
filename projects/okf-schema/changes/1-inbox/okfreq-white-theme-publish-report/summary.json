@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "okfreq: white theme, and our report published in two forms",
+  "summary": "okf-schema publishes its own requirements report inside Read the Docs, in the documentation's theme with light and dark, and as a plain white site on GitHub Pages.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "269d44e168bf493dde68cd4795dc47626e7e9c9ba2eb2e8acad62fe173f7ed47",
+    "02-answers.md": "034c530ec810bd83e96104f044a319d8438983531b2604a607fc36c1767b768b",
+    "intake/request.md": "6288237512f54e409e45e6f03d8a388a815966336c6f08164d0fa697364161ea"
+  },
+  "summarized": "2026-12-16T13:41:39Z"
+}
