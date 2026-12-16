@@ -12,12 +12,13 @@ project) and the Batches page (several projects, CR-644) become **one view**, wi
 - Shadows at the top and bottom edges say that there is more to scroll to.
 - Dragging the background moves the view, as in the Gantt.
 - A button makes the columns very narrow, to see many projects at once.
+- The `‹ › − +` buttons of the Timeline and the Gantt are there too.
 - A legend at the bottom says that the arrows are dependencies.
 
 ## Scope
 
 - The web client's Graph, for one project and for several, with its `DESIGN.md`. One implementation is kept.
-- No change to the order of CRs inside a band, to which dependencies are drawn, or to the data read.
+- No change to the order of CRs inside a band or to the data read.
 - Comes after CR-644 (`depends.json`) and changes it: its scroll box, its suspension and its "Recentre" per
   column become the page's.
 

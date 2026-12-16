@@ -27,6 +27,10 @@ user replaced is named under "Replaced". The reference mock is `work/prototypes/
   opening, the user answered: "yes, the view must load on In progress". Decided: it **loads centred on In
   progress**. The answer does not say whether it follows afterwards (see below).
 
+- **Q15. The view has the + and − buttons** ("and where are the + − buttons"): the same group as the Timeline and the
+  Gantt, `‹ › − +`.
+- **Q16. No "before" and "after" words on hover**: "remove the before/after badges when I hover the arrows".
+
 ## In the mock, not yet confirmed by the user (restated at "grilled enough?")
 
 - After loading, the view follows In progress as CRs move, until the user moves it vertically; then it stays and
@@ -36,8 +40,13 @@ user replaced is named under "Replaced". The reference mock is `work/prototypes/
 - In a band taller than its CRs, Finished's CRs sit at the bottom of their band, In progress's and Coming's at the top.
 - The shadows, the drag and the legend also apply with one project.
 - A narrow card keeps the number, the state icon and the title on two lines. The legend lists the state icons.
-- A ring where an arrow starts; on hover, "before" and "after" on the linked cards, the others dimmed. Arrows are
-  always visible.
+- A ring where an arrow starts; on hover, the linked cards and arrows stand out, the others are dimmed. Arrows
+  are always visible.
+- The user asked: "and in the finished CRs the dependencies are not shown?" Today's Graph draws only those between
+  unfinished CRs. The mock now draws them all: one whose first CR is finished is dashed and lighter, and the legend
+  says so ("A is finished: nothing to wait for").
+- − and + change the columns' width in steps, also with Ctrl + wheel; the "Narrow columns" button jumps to the
+  narrowest (Q12). With one project they change the cards' width.
 
 ## Replaced
 
