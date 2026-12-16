@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Griller shows more: HTML mocks close to the real UI, recap each round",
+  "summary": "The Griller shows visual supports in the chat (T3 Code: html_render, A/B/C switch, mock built from the real page), keeps the mock as the spec's reference, and recaps each round.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "37a09a1c5285fef5ff3c01b821c21ce4af3b34297ce0dcc3efa5c385482e7185",
+    "02-answers.md": "8d43d180dfed3446386809f4ea0763c8ff0a479f6dfd07fdd53001667f705086",
+    "intake/request.md": "475dc06e292abcb25d88a8c2947163109001c6353523703613ab5186af55f62f"
+  },
+  "summarized": "2026-12-16T14:12:42Z"
+}

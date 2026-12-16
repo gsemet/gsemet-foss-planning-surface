@@ -1,0 +1,19 @@
+# Griller: show more with HTML and dynamic HTML, close to the current UI
+
+Change the Griller role (its cards and the host rows) so that it uses what the host offers to show, not tell.
+
+- As soon as a question is visual (an interface change, a layout, a flow, a comparison of options, a diagram) the
+  Griller shows a rendering in the chat without waiting to be asked; the card recommends favouring visual supports and
+  lets it choose the most effective, with no list of uses.
+- A mock of a change to an existing interface starts from the real page (the real client's styles and components,
+  its `DESIGN.md`), changing only what the CR changes, so that it reads as the real page.
+- Variants: on T3 Code, one interactive `html_render` page with an A/B/C switch (the T3 browser tab only when the page
+  is too wide for the chat); the file is kept in the CR's folder. A host with no way to show it: the Griller offers
+  the user the options it has (an HTML file with its path, or text) and invents no host means.
+- The mock is kept in the CR's folder (`work/prototypes/` or `intake/`), named in `02-answers.md`; the spec-writer
+  reads it and the specification cites it as the visual reference.
+- Before each round of questions the Griller gives a short recap of the current understanding (decided, open, what the
+  next question settles), with a small visual when useful, so a returning human can reread it; the full restatement
+  before "grilled enough?" stays.
+
+Out of scope: the CLI's code, the mocks already made. Destination: the running batch (batch-36).
