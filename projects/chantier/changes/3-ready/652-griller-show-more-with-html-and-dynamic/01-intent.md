@@ -15,3 +15,5 @@ Change the Griller role (its cards and the host rows) so that it uses what the h
   next question settles), with a small visual when useful, so a returning human can reread it; the final question ("grilled enough?", destination) always follows a summary of what will be done and the final version of the mock; the Griller's rules sit in one help topic it must read and the Chief of Staff can read.
 
 Out of scope: the CLI's code, the mocks already made. Destination: the running batch (batch-36).
+
+formerly CR-652 of batch-36

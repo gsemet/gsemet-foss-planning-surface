@@ -1,8 +1,10 @@
-# Griller shows more: HTML mocks in the current look, recap each round
+# Griller shows more: mocks in the current look, recap, clear ending
 
 ## Goal
 
 In a grill, the user sees what is being discussed instead of only reading about it. When a question is visual, the Griller shows a rendering in the chat without being asked. A mock of a change to an existing interface reads as the real page, in its current look. Before each round of questions a short recap lets a user who left and came back see where the discussion stands. The last question of a grill always comes after a summary of what will be done and the final mock.
+
+The user answers in the host's question form, several questions at once, and never has to type "1.A, 2.B" or ask for the form. When a Griller's own session ends, its last message says plainly whether the session can be closed or what remains first.
 
 This CR changes instructions and host data: cards, host rows, docs and the tests that guard them. It changes no CLI code.
 
@@ -12,7 +14,7 @@ Paths below that start with `references/` are under `skills/chantier/`; tests ar
 
 ### 1. One shared file of rules: `references/topics/grill-visuals.md`
 
-The rules below live in one new help topic, `grill-visuals`, and nowhere else (Q13). The wording is the Coder's, in the cards' short style; every rule must be there.
+The rules below live in one new help topic, `grill-visuals`, and nowhere else (Q13). The two rules of part 7 are not about visuals and live in the Griller's own card. The wording is the Coder's, in the cards' short style; every rule must be there.
 
 - `references/topics.json` declares it with that one reading, the roles `chief-of-staff` and `griller`, and a trigger such as "a visual question in a grill, a mock, the recap before a round".
 - **The Griller must read it.** `references/griller-skill.md`, `## How you grill`, gets one line that makes `$CHANTIER help grill-visuals` mandatory before the first question of a session, not a rare case to look up. The Griller's brief opens with its whole card, so the brief carries the same obligation.

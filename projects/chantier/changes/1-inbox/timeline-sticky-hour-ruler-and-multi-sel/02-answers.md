@@ -51,3 +51,6 @@ The user: "Oui, c'est bon". `work/prototype-timeline.html` is the target for: th
 ## Restatement and destination (2026-12-16): grilled enough
 
 Restated to the user in ten points (they are in `01-intent.md`); answer: "Complet, batch en cours". Destination: batch-36, after CR-638, CR-643 and CR-649, which touch the same view.
+
+Destination: running batch batch-36.
+Spec critic: none. The user approved a working prototype, the change is one view's look and mouse handling, and it is cheap to undo.

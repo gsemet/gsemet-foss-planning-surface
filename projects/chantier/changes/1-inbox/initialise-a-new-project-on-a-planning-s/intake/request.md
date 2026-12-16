@@ -1,0 +1,3 @@
+# Initialise a new project on a planning surface
+
+Theme: initialisation of a new project on a planning surface (the external planning surface, projects/<name>). The user wants a Griller session on it. User words, 2026-12-16 (French): "lance un griller separe sur le theme: initialisation d un nouveau projet surface". Not grilled yet; not specified; destination to be asked. Starting points to check: chantier init, the planning surface layout (projects/<name>, chantier.yaml, the board), how a second project is added to a surface today.

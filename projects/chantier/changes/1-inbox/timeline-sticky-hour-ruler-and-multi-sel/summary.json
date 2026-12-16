@@ -1,13 +1,14 @@
 {
   "schema": 1,
   "title": "Timeline: hours and lead's line stay on top, clicked runs stay lit",
-  "summary": "Being grilled. Hours and lead's line stick to the top; a click outlines a run, lights its start and end lines and tints its span on the ruler; Ctrl or Cmd+click adds one; drag pans every way; vertical lines slightly paler. Prototype v3 shown; awaiting the verdict and the destination.",
+  "summary": "Grilled; specification being written, for batch-36 after CR-638, CR-643 and CR-649. Hours and lead's line stay on top; click selects a run, Ctrl or Cmd+click adds one, its span tinted on the ruler; drag pans every way; paler lines.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "64706fdcb939790cda074e06058f8faeabd42af1a812237a1c7bc96e136d6fdb",
+    "01-intent.md": "1eb99b4953a914d6f697104a688abc3fae461d3da20a1f3fedcc51531657ad13",
+    "02-answers.md": "233d5c0fba682bcac89bbb97215847e4ef66ba3baa761efa1feb627da0fa2857",
     "intake/request.md": "ac051965d70e3dbcd221e56a37276a484b1e04758333d10ecbe1051ce522901b"
   },
-  "summarized": "2026-12-16T15:23:47Z"
+  "summarized": "2026-12-16T15:32:50Z"
 }

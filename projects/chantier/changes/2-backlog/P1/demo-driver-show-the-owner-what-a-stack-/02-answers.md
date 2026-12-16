@@ -39,3 +39,13 @@ Destination: running batch batch-36.
 21. demo-driver-Q21: **Reach of the end-of-batch demo.** Everything since the last release, minus what was already shown (user, 2026-12-15).
 22. demo-driver-Q22: **What counts as demonstrated?** Only the CRs the owner was really shown; skipped or declined ones are offered once more at the batch's end, then only named at the close (user, 2026-12-15).
 Spec critic: runs (a new role's contract, two other cards, the merge ask), on Fable 5.2.
+
+## Second spec critic round (2026-12-16)
+The critic returned 12 findings on the spec. User answers via the ask tool, 2026-12-16:
+23. demo-driver-Q23: **`demo-explorer` models already in a `chantier.yaml`.** Ignored, with a warning that names `demo-driver` (user, recommended).
+24. demo-driver-Q24: **When is the first real demo?** After this CR merges (user, recommended).
+26b. demo-driver-Q27: **A demo outside the two offers.** The owner may ask for one at any time; the Chief of Staff starts it (user, recommended).
+Taken on the user's "finalise les specs" (2026-12-16), the Chief of Staff's recommendations, which the user may flip:
+25. demo-driver-Q25: **Restack.** Only after the owner accepts the demo, never before it is offered (Q16 stands).
+26. demo-driver-Q26: **End-of-batch demo in a factory batch** (no natural end): offered when the owner says the batch is to close, and at the Chief of Staff's end-of-batch summary; never on a timer.
+Findings to apply without a question: add `demo` to `SECTION_POINTERS`; one dated file per demo; the brief carries the kind, the CRs, the commit and the output folder; add `TaskStop` and `stop-own-background-task`; no key, secret, username or home path in `demo.md`; add `docs/demo/README.md`, `docs/protective-rules.md` C21 and `test_card_homes.py`; fold Q15 to Q22 into the decisions D16 to D23.
