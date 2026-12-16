@@ -1,0 +1,7 @@
+files 207
+== template-comment 3
+   SwRS-MDOKFSTUDIO-TABLE-004
+   SwRS-MDOKFSTUDIO-TABLE-014
+   SwRS-MDOKFSTUDIO-TRUST-018
+camelCase words in titles/descriptions:
+   SwRS-MDOKFSTUDIO-PREVIEW-041 macOS
