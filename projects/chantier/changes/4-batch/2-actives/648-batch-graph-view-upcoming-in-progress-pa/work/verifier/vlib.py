@@ -92,3 +92,38 @@ BG = """
 """
 def bgpoints(p): return p.evaluate(BG)
 def cardpoint(p): return p.evaluate("(()=>{const e=[...document.querySelectorAll('.gbox .node')].find(n=>{const r=n.getBoundingClientRect();const b=document.querySelector('.gbox').getBoundingClientRect();return r.top>b.top+150&&r.bottom<b.bottom-40});const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2,e.dataset.id]})()")
+
+GEOM = """
+() => {
+  const out = {cols: [], cut: [], arrowsOff: 0, arrows: 0, lanesOut: 0};
+  const box = document.querySelector('.gbox');
+  for (const col of box.querySelectorAll('.bcol')) {
+    const cr = col.getBoundingClientRect(); const g = col.querySelector('.graph'); const gr = g.getBoundingClientRect();
+    out.cols.push(Math.round(cr.width));
+    for (const n of col.querySelectorAll('.node')) {
+      const r = n.getBoundingClientRect();
+      if (r.right > gr.right + 0.5 || r.left < gr.left - 0.5 || n.scrollWidth > n.clientWidth + 1) out.cut.push([n.dataset.id, Math.round(r.right - gr.right), n.scrollWidth - n.clientWidth]);
+      // text cut: title element overflowing its card vertically? check the node's content clipped
+      for (const el of n.querySelectorAll('*')) { const er = el.getBoundingClientRect(); if (er.width && er.right > r.right + 1) { out.cut.push([n.dataset.id, el.className, Math.round(er.right - r.right)]); break; } }
+    }
+    const svg = col.querySelector('svg.edges:not(.top)'); const sr = svg.getBoundingClientRect();
+    for (const path of svg.querySelectorAll('path[data-from]')) {
+      out.arrows++;
+      const d = path.getAttribute('d'); const mm = d.match(/^M([\d.-]+),([\d.-]+)/); const end = d.match(/H([\d.-]+)$/); const ys = [...d.matchAll(/ ?V?[\d.-]+,([\d.-]+)/g)];
+      const from = col.querySelector(`.node[data-id="${path.dataset.from}"]`).getBoundingClientRect();
+      const to = col.querySelector(`.node[data-id="${path.dataset.to}"]`).getBoundingClientRect();
+      const x1 = +mm[1] + sr.left, y1 = +mm[2] + sr.top;
+      const x2 = +end[1] + sr.left;
+      const ym = d.match(/Q[\d.-]+,[\d.-]+ [\d.-]+,[\d.-]+ V[\d.-]+ Q[\d.-]+,[\d.-]+ [\d.-]+,([\d.-]+) H/);
+      const y2 = ym ? +ym[1] + sr.top : null;
+      const ok = Math.abs(x1 - from.right) <= 1 && y1 >= from.top - 1 && y1 <= from.bottom + 1 && Math.abs(x2 - to.right) <= 1 && (y2 === null || (y2 >= to.top - 1 && y2 <= to.bottom + 1));
+      if (!ok) out.arrowsOff++;
+      if (+d.match(/V|Q([\d.-]+),/)[0] && false) {}
+      const lane = Math.max(...[...d.matchAll(/[HQ ]([\d.-]+)[, ]/g)].map(a => +a[1]));
+      if (lane + sr.left > cr.right + 1) out.lanesOut++;
+    }
+  }
+  return out;
+}
+"""
+def geom(p): return p.evaluate(GEOM)
