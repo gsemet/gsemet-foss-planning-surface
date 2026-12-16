@@ -33,7 +33,7 @@ Grade: 1. Page-only change to key handling in text fields; a `git revert` restor
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: <!-- targets run and their counts -->
+- [x] Local gates: `just check` passed at c2cb57f (17 steps); `just preflight`, heavy CI, the real-window scenario and the macOS checks not run yet
 - [ ] Review
 - [ ] CI green
 
