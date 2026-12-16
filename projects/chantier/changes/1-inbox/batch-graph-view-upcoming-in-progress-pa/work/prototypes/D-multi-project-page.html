@@ -152,6 +152,40 @@ html, body { overflow: hidden; background: var(--bg); }
 .card-meta .hide { display: none; }
 .hint { position: fixed; right: 20px; top: 8px; z-index: 20; max-width: 640px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; background: rgb(255 255 255 / 94%); box-shadow: var(--shadow-card); color: var(--ink2); font-size: var(--text-small); }
 
+/* one view: wide, narrow and single are three widths of the same column */
+.rowwrap { margin: 16px 24px 12px; border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; }
+.row { padding: 0; gap: 12px; overflow: auto; align-items: flex-start; scrollbar-width: auto; }
+.col { overflow: visible; border-radius: 0 0 var(--radius) var(--radius); }
+.col { background: var(--grid-bg) radial-gradient(var(--grid-dot) 1px, transparent 1px) 0 0 / 16px 16px; }
+.head { border-radius: 0; border-top: 1px solid var(--line); margin-top: -1px; }
+.shade, .shade.bot { left: 0; right: 0; } .shade.bot { bottom: 0; }
+select.picker { width: 100%; font: inherit; font-weight: 500; color: var(--ink); }
+.crumb .m { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crumb .t, .crumb button { white-space: nowrap; }
+[hidden] { display: none !important; }
+.facts i { font-style: normal; } .facts .sl { display: none; }
+.tools { display: flex; flex: none; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 24px; border-top: 1px dashed var(--card-hover); background: var(--band); color: var(--ink2); font-size: var(--text-small); }
+.row.one .col { flex: 1 1 100%; min-width: 0; }
+.row.one .zin { width: 100%; max-width: 720px; margin: 0 auto; }
+.row.compact { gap: 6px; }
+.compact .col { flex-basis: 124px; min-width: 0; }
+.compact .head { padding: 8px; gap: 2px 4px; }
+.compact .head a { font-size: 12px; line-height: 1.3; }
+.compact .head a span { display: block; overflow: hidden; text-overflow: ellipsis; }
+.compact .head .d, .compact .state span, .compact .of, .compact .usd { display: none !important; }
+.compact .head .b { color: var(--ink3); font-weight: 400; font-size: 11px; }
+.compact .state { padding: 1px 3px; }
+.compact .facts { gap: 6px; font-size: 11px; } .compact .facts .sl { display: inline; }
+.compact .zone { padding: 8px 0 10px; }
+.compact .zin { padding: 0 24px 0 6px; gap: 6px; } .compact .zn { gap: 6px; }
+.compact .zh { gap: 4px; } .compact .zt { font-size: 10px; letter-spacing: .02em; white-space: nowrap; }
+.compact .card { padding: 5px 6px; border-radius: 8px; }
+.compact .card .lbl, .compact .card .np, .compact .card-meta, .compact .card .sb span { display: none; }
+.compact .tag.cr { font-size: 11px; } .compact .sb { padding: 1px; border: 0; }
+.compact .card-title { margin-top: 2px; font-size: 11px; line-height: 1.25; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.compact .empty { padding: 8px 4px; font-size: 11px; }
+@media (max-width: 900px) { .app { grid-template-columns: minmax(0, 1fr); } .side { display: none; } .crumb { padding: 0 12px; } .rowwrap { margin: 10px 12px 0; } .tools { padding: 8px 12px; } .crumb .m { display: none; } }
+
 </style></head>
 <body><div id="app"></div>
 <script>
@@ -420,94 +454,155 @@ const BATCHES = [
   ] },
 ];
 
-
-const ICON = {
-  running: '<path d="M7 3v4l2.5 1.5"/><circle cx="7" cy="7" r="5"/>',
-  paused: '<path d="M5.2 4.5v5M8.8 4.5v5"/>',
-};
-const NAV = [
-  ['Overview', '<rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/>', ''],
-  ['Notifications', '<path d="M4 11V7a4 4 0 018 0v4l1 1.5H3z"/><path d="M6.5 14h3"/>', '3'],
-  ['Batches', '<rect x="2" y="3" width="3.6" height="10" rx="1"/><rect x="6.2" y="3" width="3.6" height="10" rx="1"/><rect x="10.4" y="3" width="3.6" height="10" rx="1"/>', '4'],
-  ['History', '<circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2 1.3"/>', ''],
+const FILL = [
+  ['billing', 'batch-21', 'running', 4, 2, 5], ['auth-service', 'batch-09', 'running', 2, 1, 3], ['data-pipeline', 'batch-15', 'running', 6, 4, 2],
+  ['design-system', 'batch-05', 'paused', 3, 0, 4], ['infra', 'batch-30', 'running', 1, 3, 6], ['analytics', 'batch-02', 'running', 0, 2, 4],
 ];
-const EMPTY = { coming: 'Nothing queued', progress: 'Nothing in progress', finished: 'Nothing finished yet' };
-const app = document.getElementById('app');
-/* a page of the board fills the window; inside a framed preview it takes a fixed height */
-const fit = () => document.documentElement.style.setProperty('--h', (window.self !== window.top ? 860 : window.innerHeight) + 'px');
-fit(); addEventListener('resize', fit);
-const nav = NAV.map(([w, p, n]) => `<div class="nav${w === 'Batches' ? ' on' : ''}"><svg viewBox="0 0 16 16">${p}</svg>${w}${n ? `<span class="n">${n}</span>` : ''}</div>`).join('');
-const cols = BATCHES.map((b, i) => {
-  const merged = b.rows.filter((c) => !isOpen(c)).length;
-  return `<section class="col" data-i="${i}"><div class="head"><a href="#">${b.project} · ${b.batch}</a>
-    <span class="state ${b.state}"><svg viewBox="0 0 14 14">${ICON[b.state]}</svg>${b.state === 'running' ? 'Running' : 'Paused'}</span>
-    <div class="facts"><span><b>${merged}</b> of ${b.rows.length} merged</span><span class="bar2"><i style="width:${(100 * merged) / b.rows.length}%"></i></span><span>$${b.spent.toFixed(2)}</span></div></div>
-    <div class="graph"></div></section>`;
-}).join('');
-app.innerHTML = `<div class="app"><aside class="side"><div class="brand">chantier</div>
-  <div class="picker"><span>All projects</span><small>4 projects ▾</small></div>${nav}<div class="sp"></div><div class="nav" style="color:var(--ink3)">Settings</div></aside>
-  <main class="main"><header class="crumb"><span class="t">Batches</span><span class="m">4 open batches · 3 running, 1 paused</span><span class="sp"></span>
-    <button class="recentre" id="rec" hidden>◎ Recentre</button></header>
-  <div class="rowwrap"><div class="row" id="row">${cols}</div><i class="shade top" id="shT"></i><i class="shade bot" id="shB"></i></div></main></div>
-  <div class="hint"><b>Mock.</b> One vertical scroll for the whole row, so the three bands stay lined up; the heads stay in view. The row also scrolls sideways. Drag any background: it moves both ways and the page stops following; "Recentre" brings it back. Shadows at the top and bottom say there is more.</div>`;
-
-const row = document.getElementById('row'), rec = document.getElementById('rec');
-const shT = document.getElementById('shT'), shB = document.getElementById('shB');
-const S = { axis: 'v', flip: true, follow: true };   // Finished on top, Coming at the bottom
-const graphs = [...row.querySelectorAll('.graph')];
-graphs.forEach((g, i) => {
-  const rows = BATCHES[i].rows;
-  g.innerHTML = zones(S, rows).map((z) => `<section class="zone z-${z.id}" data-zone="${z.id}"><div class="zin"><div class="zh"><span class="zt">${z.title}</span><span class="zc">${z.rows.length}</span></div><div class="zn">${z.rows.length ? z.rows.map(node).join('') : `<div class="empty">${EMPTY[z.id]}</div>`}</div></div></section>`).join('') + '<svg class="edges" aria-hidden="true"></svg>';
-  wireHover(g, rows);
+const TITLES = ['Split the config loader', 'Retry on a lost connection', 'Faster cold start', 'Drop the legacy endpoint', 'Audit log export', 'Typed errors in the client', 'Nightly backup check', 'Shared date picker', 'Cut the image size', 'Rename the queue', 'Health page', 'Alert on slow queries'];
+FILL.forEach(([project, batch, state, done, prog, queue], k) => {
+  const rows = [];
+  for (let i = 0; i < done + prog + queue; i++) {
+    const id = `CR-${(k + 5) * 100 + i + 1}`, t = TITLES[(i * 5 + k * 3) % TITLES.length];
+    const st = i < done ? 'merged' : i < done + prog ? ['working', 'ready', 'blocked'][(i + k) % 3] : 'queued';
+    const after = i >= done + prog && i % 2 ? [`CR-${(k + 5) * 100 + i}`] : [];
+    rows.push(mk(id, t.toLowerCase().split(' ').slice(0, 2).join('-'), t, st, st === 'queued' ? 0 : 2 + ((i * 7 + k) % 6), st === 'queued' ? 0 : 1 + (i % 3), after, st === 'merged' ? { ago: 'merged 2 h ago' } : st === 'queued' ? {} : { phase: 'Round ' + (1 + (i % 3)) }));
+  }
+  BATCHES.push({ project, batch, state, spent: rows.reduce((s, c) => s + c.cost, 0), rows });
 });
-/* the three bands line up across the columns: a band is as tall as the tallest one of its kind */
-function alignAll() {
+
+
+const ICON = { running: '<path d="M7 3v4l2.5 1.5"/><circle cx="7" cy="7" r="5"/>', paused: '<path d="M5.2 4.5v5M8.8 4.5v5"/>' };
+const N = {
+  Home: '<path d="M2.5 7.5L8 3l5.5 4.5V13h-11z"/>',
+  Overview: '<rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/>',
+  Notifications: '<path d="M4 11V7a4 4 0 018 0v4l1 1.5H3z"/><path d="M6.5 14h3"/>',
+  Batch: '<rect x="2" y="3" width="3.6" height="10" rx="1"/><rect x="6.2" y="3" width="3.6" height="10" rx="1"/><rect x="10.4" y="3" width="3.6" height="10" rx="1"/>',
+  History: '<circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2 1.3"/>',
+};
+const EMPTY = { coming: 'Nothing queued', progress: 'Nothing in progress', finished: 'Nothing finished yet' };
+const ZS = { flip: true, axis: 'v' };            // Finished on top, Coming at the bottom
+const V = { project: '', compact: false, follow: true };
+const $ = (s) => document.querySelector(s);
+const framed = window.self !== window.top, H0 = Math.min(1000, Math.max(560, innerHeight || 860));
+const fit = () => document.documentElement.style.setProperty('--h', (framed ? H0 : innerHeight) + 'px');
+fit(); addEventListener('resize', fit);
+
+$('#app').innerHTML = `<div class="app"><aside class="side"><div class="brand">chantier</div>
+  <select class="picker" id="pick" aria-label="Project"><option value="">All projects</option>${BATCHES.map((b) => `<option>${b.project}</option>`).join('')}</select>
+  <div id="nav"></div><div class="sp"></div></aside>
+  <main class="main"><header class="crumb"><span class="t" id="ttl"></span><span class="m" id="sub"></span><span class="sp"></span>
+    <button class="recentre" id="rec">◎ Recentre</button>
+    <button class="btn" id="cmp" aria-pressed="false"></button></header>
+  <div class="rowwrap"><div class="row" id="row"></div><i class="shade top" id="shT"></i><i class="shade bot" id="shB"></i></div>
+  <footer class="tools"><b>Maquette</b><button class="btn" id="start">Un CR démarre</button><button class="btn" id="merge">Un CR est mergé</button>
+    <button class="btn" id="swap"></button><span id="say">Attrape le fond pour déplacer la vue.</span></footer></main></div>`;
+const row = $('#row');
+
+/* THE view: the same for one batch or many. It takes the list of batches, nothing else differs. */
+const shown = () => BATCHES.filter((b) => !V.project || b.project === V.project);
+const column = (b) => {
+  const merged = b.rows.filter((c) => !isOpen(c)).length;
+  return `<section class="col"><div class="head"><a href="#" data-open="${b.project}" title="${b.project} · ${b.batch}"><span class="p">${b.project}</span><span class="d"> · </span><span class="b">${b.batch}</span></a>
+    <span class="state ${b.state}" title="${b.state}"><svg viewBox="0 0 14 14">${ICON[b.state]}</svg><span>${b.state === 'running' ? 'Running' : 'Paused'}</span></span>
+    <div class="facts"><span><b>${merged}</b><i class="of"> of </i><i class="sl">/</i>${b.rows.length}<i class="of"> merged</i></span><span class="bar2"><i style="width:${(100 * merged) / b.rows.length}%"></i></span><span class="usd">$${b.spent.toFixed(2)}</span></div></div>
+    <div class="graph">${zones(ZS, b.rows).map((z) => `<section class="zone z-${z.id}" data-zone="${z.id}"><div class="zin"><div class="zh"><span class="zt">${z.title}</span><span class="zc">${z.rows.length}</span></div><div class="zn">${z.rows.length ? z.rows.map(node).join('') : `<div class="empty">${EMPTY[z.id]}</div>`}</div></div></section>`).join('')}<svg class="edges" aria-hidden="true"></svg></div></section>`;
+};
+const headH = () => row.querySelector('.head').offsetHeight;
+const bandTop = () => row.querySelector('[data-zone="progress"]').getBoundingClientRect().top;
+let own = 0;   // the place the page itself chose; any other one is the user's
+const move = (dy) => { row.scrollTop += dy; own = row.scrollTop; };
+function centre() {
+  const z = row.querySelector('[data-zone="progress"]').getBoundingClientRect(), rb = row.getBoundingClientRect(), top = rb.top + headH();
+  move(z.top + z.height / 2 - (top + (rb.bottom - top) / 2));
+}
+function chrome() {
+  $('#shT').style.top = headH() + 'px';
+  $('#shT').style.opacity = row.scrollTop > 2 ? 1 : 0;
+  $('#shB').style.opacity = row.scrollTop + row.clientHeight < row.scrollHeight - 2 ? 1 : 0;
+  $('#rec').hidden = V.follow;
+}
+/* the bands line up: a band is as tall as the tallest one of its kind; then the arrows, then the place */
+function layout() {
   for (const id of ['finished', 'progress', 'coming']) {
     const zs = [...row.querySelectorAll(`[data-zone="${id}"]`)];
     zs.forEach((z) => (z.style.minHeight = ''));
     const h = Math.max(...zs.map((z) => z.offsetHeight));
     zs.forEach((z) => (z.style.minHeight = h + 'px'));
   }
+  const bs = shown();
+  row.querySelectorAll('.graph').forEach((g, i) => drawArrows(g, 'v', bs[i].rows));
 }
-let quiet = 0;
-const still = () => (quiet = performance.now() + 200);
-const headH = () => row.querySelector('.head').offsetHeight;
-const shade = () => {
-  const top = headH() + 16;
-  shT.style.top = top + 'px';
-  shT.style.opacity = row.scrollTop > 2 ? 1 : 0;
-  shB.style.opacity = row.scrollTop + row.clientHeight < row.scrollHeight - 2 ? 1 : 0;
-  rec.hidden = S.follow;
-};
-/* the middle of the In progress band (the same height in every column) at the middle of the room under the heads */
-function centre() {
-  const z = row.querySelector('[data-zone="progress"]').getBoundingClientRect();
-  const rb = row.getBoundingClientRect(), room = rb.top + headH() + 16;
-  still();
-  row.scrollTop += z.top + z.height / 2 - (room + (rb.bottom - room) / 2);
-  shade();
+function paint() {
+  const bs = shown(), one = bs.length === 1, had = row.querySelector('.col') && !V.follow ? bandTop() : null, left = row.scrollLeft;
+  row.className = 'row' + (one ? ' one' : V.compact ? ' compact' : '');
+  row.innerHTML = bs.map(column).join('');
+  row.querySelectorAll('.graph').forEach((g, i) => wireHover(g, bs[i].rows));
+  layout();
+  row.scrollLeft = left;
+  if (V.follow) centre(); else if (had != null) move(bandTop() - had);
+  const run = BATCHES.filter((b) => b.state === 'running').length;
+  $('#ttl').textContent = one ? `Batch · ${bs[0].batch}` : 'Batches';
+  $('#sub').textContent = one ? `${bs[0].project}, Graph tab` : `${BATCHES.length} open batches · ${run} running, ${BATCHES.length - run} paused`;
+  $('#cmp').hidden = one; $('#cmp').textContent = V.compact ? '⇔ Wide columns' : '⇥⇤ Narrow columns'; $('#cmp').setAttribute('aria-pressed', V.compact);
+  $('#swap').textContent = one ? 'Voir tous les projets' : 'Voir un seul projet';
+  $('#pick').value = V.project;
+  $('#nav').innerHTML = (one ? ['Home', 'Notifications', 'Batch', 'History'] : ['Overview', 'Notifications', 'Batches', 'History']).map((w) => `<div class="nav${w.startsWith('Batch') ? ' on' : ''}"><svg viewBox="0 0 16 16">${N[w === 'Batches' ? 'Batch' : w]}</svg>${w}</div>`).join('');
+  chrome();
 }
-const redraw = () => { graphs.forEach((g, i) => drawArrows(g, 'v', BATCHES[i].rows)); if (S.follow) centre(); shade(); };
-alignAll();
-requestAnimationFrame(redraw);
-document.fonts?.ready.then(() => { alignAll(); redraw(); });
-new ResizeObserver(redraw).observe(row);
-row.addEventListener('scroll', () => { if (performance.now() > quiet && S.follow) S.follow = false; shade(); }, { passive: true });
+const go = (p) => { V.project = p; V.follow = true; row.scrollLeft = 0; paint(); };
+$('#pick').addEventListener('change', (e) => go(e.target.value));
+$('#swap').addEventListener('click', () => go(V.project ? '' : 'chantier'));
+$('#cmp').addEventListener('click', () => { V.compact = !V.compact; paint(); });
+$('#rec').addEventListener('click', () => { V.follow = true; centre(); chrome(); });
+row.addEventListener('click', (e) => { const a = e.target.closest('[data-open]'); if (a) { e.preventDefault(); go(a.dataset.open); } });
+
+/* simulated life: round robin over the batches shown */
+let turn = 0;
+function live(kind) {
+  const bs = shown();
+  for (let k = 0; k < bs.length; k++) {
+    const b = bs[(turn + k) % bs.length];
+    const ready = (c) => c.after.every((a) => !isOpen(b.rows.find((x) => x.id === a)));
+    const c = kind === 'start' ? b.rows.find((x) => x.state === 'queued' && ready(x)) : b.rows.find((x) => zoneOf(x) === 'progress' && x.state !== 'blocked');
+    if (!c) continue;
+    turn = (turn + k + 1) % bs.length;
+    if (kind === 'start') Object.assign(c, { state: 'working', r: 1, cost: 0.4, phase: 'Round 1: the Coder started' });
+    else Object.assign(c, { state: 'merged', phase: undefined, ago: 'merged just now', pr: true });
+    $('#say').textContent = `${b.project} ${c.id} ${kind === 'start' ? 'démarre' : 'est mergé'}. ${V.follow ? 'La vue reste centrée.' : 'La vue ne bouge pas : tu l’as déplacée.'}`;
+    paint();
+    return;
+  }
+  $('#say').textContent = 'Plus aucun CR à faire avancer ici.';
+}
+$('#start').addEventListener('click', () => live('start'));
+$('#merge').addEventListener('click', () => live('merge'));
+
+/* a vertical move by the user stops the following; a sideways one does not */
+row.addEventListener('scroll', () => {
+  if (Math.abs(row.scrollTop - own) > 2) V.follow = false;
+  chrome();
+}, { passive: true });
 let pan = null;
-row.addEventListener('pointerdown', (ev) => {
-  if (ev.pointerType === 'touch' || ev.button !== 0 || ev.target.closest('.card,button,a')) return;
-  pan = { x: ev.clientX, y: ev.clientY, l: row.scrollLeft, t: row.scrollTop, moved: false };
-  row.setPointerCapture(ev.pointerId);
+row.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'touch' || e.button !== 0 || e.target.closest('.card,button,a')) return;
+  pan = { x: e.clientX, y: e.clientY, l: row.scrollLeft, t: row.scrollTop, moved: false };
+  try { row.setPointerCapture(e.pointerId); } catch {}
+  e.preventDefault();
 });
-row.addEventListener('pointermove', (ev) => {
+row.addEventListener('pointermove', (e) => {
   if (!pan) return;
-  const dx = ev.clientX - pan.x, dy = ev.clientY - pan.y;
+  const dx = e.clientX - pan.x, dy = e.clientY - pan.y;
   if (!pan.moved && Math.hypot(dx, dy) < 4) return;
   pan.moved = true; row.classList.add('panning');
-  row.scrollLeft = pan.l - dx; row.scrollTop = pan.t - dy; S.follow = false; shade();
+  row.scrollLeft = pan.l - dx; row.scrollTop = pan.t - dy;
 });
 const end = () => { pan = null; row.classList.remove('panning'); };
 row.addEventListener('pointerup', end); row.addEventListener('pointercancel', end);
-rec.addEventListener('click', () => { S.follow = true; centre(); });
+
+paint();
+const again = () => { layout(); if (V.follow) centre(); chrome(); };
+requestAnimationFrame(again);
+document.fonts?.ready.then(again);
+new ResizeObserver(again).observe(row);
 
 </script></body></html>

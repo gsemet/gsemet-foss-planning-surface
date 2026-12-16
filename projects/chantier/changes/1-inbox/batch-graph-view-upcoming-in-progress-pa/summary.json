@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "title": "Batch Graph: zone bands and centring on In progress, Finished on top",
-  "summary": "Order stays Finished, In progress, Coming (user correction). Wants zone bands (mock A), centring on In progress at load, aligned bands and edge shadows on the Batches page. Waits for CR-644. Scroll together or alone: open.",
+  "title": "Batch Graph: one view for one or many projects, zone bands",
+  "summary": "One view for the Batch Graph tab and the Batches page: bands Finished, In progress, Coming aligned across columns, one shared scroll centred on In progress, edge shadows, background drag, a button for very narrow columns. Waits for CR-644 and changes it. Grill open.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "da964d1082829d22daeaef55909991fef73f225b564e25bb0033c7b8a175ea91",
+    "02-answers.md": "1101e169614185e009d936d0b3b3cc5efe34e34073fa69e873b7e360efba6977",
     "intake/request.md": "3610f8d7dc113372bf5badbf3e4a39ba7ce42b8a35d72dbe15de74d6514f71ce"
   },
-  "summarized": "2026-12-16T08:24:45Z"
+  "summarized": "2026-12-16T08:36:01Z"
 }

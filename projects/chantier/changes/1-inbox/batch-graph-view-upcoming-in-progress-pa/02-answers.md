@@ -113,3 +113,32 @@ full-width background bands; B, vertical with In progress as a raised "stage"; C
   full-width background bands (prototype A); (c) on the Batches page, the bands are aligned across
   the columns and each column's scroll box has edge shadows (Q6, Q7).
 - The user's "whether the columns scroll together or each alone" question is still open.
+
+## Q9. The columns scroll together (closes the open point of Q6b, Q7 and Q8)
+
+- Asked whether the Batches page's columns scroll together or each alone, the user chose **together**:
+  one vertical scroll for the whole row, so the bands stay lined up at all times, and a single
+  "Recentre" button for the page. The edge shadows (Q7) are the row's, not each column's.
+- This contradicts CR-644 as specified (a scroll box, a suspension and a "Recentre" per column), which is
+  being coded in batch-36 at this date. This CR comes after it (Q4) and changes it.
+
+## Q10. Dragging the background moves the row sideways
+
+- The user: "and I must be able to scroll horizontally by grabbing the background, as in the other zones
+  like the Gantt". A mouse drag that starts on the background moves the row sideways (and vertically, in
+  the same gesture), with the rules of the board's other dragged zones: never from a card, a link or a button.
+
+## Q11. One view to maintain, for one project or several
+
+- The user: "refactor the code well so that only one view like this is maintained, be it single or multi
+  project". The Batch page's Graph tab and the Batches page are one and the same view: the first shows one
+  column, the second several. No second implementation is kept beside it.
+- Open: this view has one centring behaviour, while Q2 (once at opening, no "Recentre") and Q9 (follow,
+  with "Recentre") differ. To ask.
+
+## Q12. A button for very narrow columns, and a mock to try
+
+- The user: "and put a button to reduce the width drastically, to show many columns. Make me a dynamic HTML
+  mock that I can test". A button switches the columns between the reading width and a very narrow one.
+- The mock to try is `work/prototypes/D-multi-project-page.html`. What a narrow card keeps (number, state
+  icon, title) is the mock's proposal, to confirm.
