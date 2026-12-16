@@ -11,6 +11,7 @@ A project's batch has its own slots, but nothing capped the Drivers running at o
 - One sentence says why a slot is held back, in `status`, `next`, the refusal of `take` and the board; the board shows the same words per project and per CR, with the surface's figure ("Surface 5 of 6", or "5 running, limit 3" above the limit).
 - The board's Configuration page has a group for `surface.slots` and `surface.reservation`, saved to the surface root's `chantier.yaml`; a raise frees slots.
 - `board.get` carries `timeline.slots` (the project's and the surface's slots over time, from the projects' events) for the Timeline to draw later; the `open` event records the batch's slots.
+- The cards' size figures in `test_help_topics.py` are raised for the new lines: topics 369,000 → 369,580 bytes, references 700,000 → 701,317 bytes (the least that passes).
 
 ## Blast radius
 
