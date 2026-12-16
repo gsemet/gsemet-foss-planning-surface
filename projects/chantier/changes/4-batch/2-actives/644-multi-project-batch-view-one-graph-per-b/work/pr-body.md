@@ -12,7 +12,7 @@ With several projects running batches on one planning surface, the board had no 
 - A mouse or pen drag on a column's background moves the column vertically and the row horizontally in one gesture. Fixed reading width per column; on a phone one column fills the screen and the row snaps; the page itself never scrolls sideways.
 - `DESIGN.md` and `docs/web-board.md` updated; `scripts/docs_screenshots.py` has a step for the page, with a second open batch added in its own copy of the demo (the published demo is unchanged).
 
-Screenshots: to attach.
+Pictures of the page, wide and at a phone's width, are added to `docs/web-board/` (`batches-pc.png`, `batches-phone.png`), made at f4205e8 from the capture script's own copy of the demo with a second open batch. The menu before this change simply has no such entry.
 
 ## Blast radius
 
@@ -51,11 +51,15 @@ Users with several projects get one page for all open batches. The Batch page's 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: None: the PR's CI is the pre-push gate
+- [x] New or changed tests (they fail on the previous code)
+- [ ] Local gates at `f4205e8`: `just check-changed origin/main` pass; long gate `scenario` pass
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [ ] Review: approved at `4b4ddd2`, committed as `f4205e8`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
 </details>
+
+## Internal references
+
+CR-644, batch-36.
