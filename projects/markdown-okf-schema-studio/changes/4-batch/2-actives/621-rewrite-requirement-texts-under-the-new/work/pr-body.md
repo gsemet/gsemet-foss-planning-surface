@@ -82,11 +82,11 @@ Grade: **1**. Requirement texts and traceability markers, plus the timeout of th
 - [x] New or changed tests: No behaviour change; marker and comment lines only, and the visual jobs' timeout assertion (15 to 20) in `test_workflows.py`, run: pass
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [x] Local gates at `59ecfe6`: `just check` pass at `0428c49` (before two one-step changes of one requirement); at `59ecfe6`: wording script 0 lines in the four scopes, `just requirements-lint`, `just check-markers`, `okfreq validate --check-links` 0 errors, `just requirements-ids-check`
-- [x] Evidence: `okfreq trace` before and after at `0428c49` (carried to `59ecfe6`: only the requirement GFM-003 changed after it, no marker): 0 differences for the requirements not split
-- [x] Review: approved at `96448e3` (round 4, committed as `96448e3`; the earlier passes at `4e20706`)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Local gates at `59ecfe6`, carried to `96448e3` (after it only the CI timeout files changed): `just check` pass at `0428c49` (before two one-step changes of one requirement); at `59ecfe6`: wording script 0 lines in the four scopes, `just requirements-lint`, `just check-markers`, `okfreq validate --check-links` 0 errors, `just requirements-ids-check`
+- [x] Evidence: `okfreq trace` before and after at `0428c49` (carried to `96448e3`: after it only the requirement GFM-003 and the CI timeout files changed, no marker): 0 differences for the requirements not split
+- [x] Review: approved at `96448e3`
+- [x] Verified at `96448e3`
+- [x] CI green at `96448e3`
 
 </details>
 

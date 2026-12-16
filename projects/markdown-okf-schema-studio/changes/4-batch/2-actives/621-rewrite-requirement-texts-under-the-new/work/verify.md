@@ -1,68 +1,53 @@
 # CR-621 verify
 
-Head: 4e207067c7fa3271a5b4bf99f30d158740fc8156
+Head: 96448e326f09291e750d35e9b0345c9b9dc2930d
 
-Base: 230f888f (merge-base with origin/main, the CR-620 content). Head worktree = the CR worktree; base = a detached worktree (removed after).
-All judged at 4e207067.
+Base: 230f888f (merge-base with origin/main). All judged at 96448e32 unless a claim says carried. Worktree is the CR worktree, clean. The previous round (NOT VERIFIED at 4e20706) is superseded.
 
-## Evidence 1: wording script (judged 4e207067)
-Command: `uv run --no-sync --group requirements python scripts/check_requirement_wording.py requirements` (head), same script on the base tree.
-- Head: exit 0, 598 warnings, 0 lines under requirements/tiers/{strs,swrs}/{gfm,markdown-extensions,myst,diagrams}/.
-- Base: 683 warnings, 85 in the four scopes (29 description-length, 20 implementation-detail, 15 one-shall, 21 title-length).
-- Lines outside the four scopes: `diff` of the two outputs differs only in the summary line (671 -> 682 requirements checked): identical. PASS.
-- `just requirements-lint` at head: passes (use case diagrams: 102 StRS parse).
+## Previous findings (re-checked at 96448e32)
+1. StRS-GFM-003 path keeps its three states: FIXED. `git show <rev>:requirements/tiers/strs/gfm/StRS-MDOKFSTUDIO-GFM-003.md`, headings and numbered steps of Main paths:
+   base 230f888f: Path S1 steps 1,2,3; Path S2 steps 1,2,3. Head: Path S1 steps 1,2,3; Path S2 steps 1,2,3 (GFM-019, GFM-020 are cited under state 2 of S1 as sub-lines, not as states). The PR body now says "Its path S1 keeps its three states ... No state is added or removed", and lists the S2 step 1 text change and the scenario S2 title change. Matches the diff (`git diff 230f888f...HEAD -- .../StRS-MDOKFSTUDIO-GFM-003.md`).
+2. Body count claim: FIXED. PR body now says "23 StRS and 93 SwRS read; 104 SwRS after the splits". Proof: file counts without `index.md` at base (`git ls-tree`) and head (`ls`): StRS 3+2+10+8 = 23 both sides; SwRS base 17+6+26+44 = 93, head 20+6+30+48 = 104; 11 files added under requirements/tiers/swrs (GFM-018..020, MYST-027..030, DIAG-045..048) by `git diff --diff-filter=A --name-only 230f888f...HEAD -- requirements`.
+3. Review box cite: FIXED. `chantier log CR-621`: "r4 approved at 59ecfe6, committed as 96448e32", "r3 approved at 4e20706, committed as 59ecfe6", "r2 inspector approved at 0428c499...". The box reads "approved at 96448e3 (round 4, committed as 96448e3; the earlier passes at 4e20706)", consistent with the record.
 
-## Evidence 2: own searches (judged 4e207067)
-Inline Python (ruamel, no file kept) over the 127 files of the eight folders (23 StRS, 104 SwRS):
-- description has "Markdown OKF Studio SHALL" or "the page/host SHALL", exactly one SHALL; none of "the Studio|the extension|the preview SHALL"; page/host subject only in SwRS (MYST-012, DIAG-011): 0 violations.
-- StRS user_need matches "A <glossary actor> needs ... so that ...", no I/me/my/we/our in user_need or Preserved stakeholder intent: 0 violations.
-- 485 scenario headings, all `### Scenario S<n> (<kind>):`; scenarios: declared == body ids; no `### Use case diagram`/`### Rationale` in a SwRS: 0 violations.
-- section order (VN before Known issues / Related requirements; scenarios before VN; StRS order): 0 violations.
-- title == `## ` heading and description == Normative text: 0 violations. PASS.
+## Evidence 1: wording script (judged 96448e32)
+`uv run --no-sync --group requirements python scripts/check_requirement_wording.py requirements`: exit 0, "682 requirements checked, 598 warnings (advisory)"; `grep -cE 'tiers/(strs|swrs)/(gfm|markdown-extensions|myst|diagrams)/'` of its output: 0.
+Base output (carried from 4e20706, base tree unchanged: work/scratch/wording-base.txt): "671 requirements checked, 683 warnings", 85 lines in the four scopes. `diff` of base and head outputs after removing the four scopes and the summary line: identical (598 outside lines both sides). PR claim "0 against 85, 598 lines at the head, identical outside" PROVEN.
 
-## Evidence 3: trace and markers (judged 4e207067)
-`okfreq trace <tree> --json` on base and head.
-- validation_tests and accepted: identical. 4701 scenario markers both sides.
-- implemented/tested differ for 14 ids each, all in the 8 split originals (GFM-011, 014; MYST-004, 018, 020; DIAG-001, 003/016 via 047/048) and the 11 new ids (GFM-018..020, MYST-027..030, DIAG-045..048). Every other requirement of every scope: file sets equal and scenario markers equal. PASS.
-- Scenario markers: 37 only-base, 37 only-head, all on the split ids, followed to the new ids (e.g. DIAG-001 S8/S9 -> DIAG-045 S1/S2; GFM-011 S8..S11 -> GFM-018 S1..S4).
-- `git diff -U0` marker lines: stale markers were dropped or retargeted (MYST-004 S4 sd1 removed; MYST-020 S5 lines removed or set to S1/S3; MYST-004 S4->S2). The PR names these as "never guessed" decisions; a stricter "no marker lost" reading sees these as the only non-mechanical changes. Disclosed, accepted.
-- `just check-markers`: "15 companion file(s), 576 in-force SwRS marked, 12 files on the marker baseline"; scripts/marker-baseline.json unchanged (no diff). PASS.
-- `okfreq validate requirements --check-links --project-root .`: exit 0, 0 errors, 41 W2 warnings, identical count at base. PASS.
-- `just requirements-ids-check`: "passed (11 ids added, 68 refs compared)". PASS.
-- Split spot-check: GFM-018 (host refuses invalid copy request) against src/core/protocol/pageToHost.ts, hostRequests.ts: consistent (`previewCopyText`, userGesture, size limit). MYST-029 against mystUnclosedFences.ts: consistent (unclosed fence swallowing a heading -> opening line as code block + warning). PASS.
+## Evidence 2: requirements checks (judged 96448e32)
+- `just requirements-lint`: "use case diagrams: 102 StRS checked, all parse (Mermaid 12.4.1)", exit 0.
+- `just check-markers`: "15 companion file(s), 576 in-force SwRS marked, 12 files on the marker baseline"; scripts/marker-baseline.json not in `git diff --name-only 230f888f...HEAD`.
+- `okfreq validate requirements --check-links --project-root .`: "682 requirements, 0 errors, 41 warnings" (41 W2 broken-link warnings, same count as at base, carried from 4e20706).
+- `just requirements-ids-check`: "check-requirement-ids: passed (11 ids added, 68 refs compared)".
+- `uv run --no-sync python -m pytest test/build/test_workflows.py -q`: 132 passed (includes the 15 to 20 assertion).
+All PASS.
 
-## Evidence 4: no behaviour change (judged 4e207067)
-`git diff -U0 230f888f...HEAD -- src test docs scripts skills .agents package.json justfile`, lines filtered of `@implements_req|@tests_req` comment lines: 7 left, all comment/doc lines (docs/security-evidence.md citation DIAG-016 -> DIAG-048; JSDoc "(SwRS DIAG-001 S8)" -> "DIAG-045 S1" in three src files and one test header). No code, assertion or test title changed. scripts untouched. Non-requirement files outside requirements/src/test: docs/security-evidence.md only. PASS.
+## Evidence 3: trace and markers (carried from 4e207067: reason below)
+Carried claims: trace before/after (validation_tests and accepted identical; implemented/tested differ only on the 8 split originals and the 11 new ids; 4701 scenario markers both sides; split scenario markers followed to the new ids; marker lines retargeted or dropped only where the PR names them). Reason: `git diff --stat 4e207067..HEAD` touches only StRS-GFM-003.md (round 3), ci.yml, test_workflows.py and ci.guidelines.md (round 4): no marker line, no src, no other requirement file, so the trace is unchanged.
 
-## Evidence 5: splits, decisions (judged 4e207067)
-Eight splits, 11 new SwRS (req_lifecycle proposed, A in diff), relates_to pairs present (GFM-018 -> GFM-011 checked). Log entry in requirements/tiers/log.md lists each split with scenario movement. PR body lists the 8 splits with reasons, and the Meaning corrected / Uncovered / Wrong scope lists. PASS on substance.
+## Evidence 4: no behaviour change (judged 96448e32)
+`git diff -U0 230f888f...HEAD -- src test docs scripts skills .agents package.json justfile .github`, `@implements_req|@tests_req` lines removed: what is left is the 4 `timeout-minutes` 15 -> 20 in ci.yml, rule 11 text in ci.guidelines.md, `assert job["timeout-minutes"] == 20` in test_workflows.py, docs/security-evidence.md citation DIAG-016 -> DIAG-048 (2 lines), 4 JSDoc/test-header comment lines (DIAG-001 S8/S9 -> DIAG-045 S1/S2). No runtime code, assertion (apart from the timeout one), test title or script changed. PR claim "no runtime code change" PROVEN. Only the 4 `visual` jobs changed in ci.yml (lines 203, 270, 324, 378); the others keep their value (diff of 59ecfe6b..HEAD, 3 files, 6+/6-).
 
-## Evidence 6: approved StRS (judged 4e207067)
-GFM-003, MDEXT-001, DIAG-001, DIAG-002 (the 4 approved at base too): approved_by gaetan@xeberon.net, approved_at set 2026-12-16 (+01:00); validate passes. Descriptions/user needs read: meaning preserved. DIAG-001/002 Main paths unchanged.
-Problem: StRS-GFM-003 Main paths changed beyond the PR's account (see Failed 3).
-`gh pr view 715 --json reviewRequests` -> `[]`: no reviewer requested on the forge; the PR is draft and its body states the review is requested before the merge. Note for the Driver, not a fail.
+## Evidence 5: approved StRS and splits
+- GFM-003, MDEXT-001, DIAG-001, DIAG-002 old/new texts in the PR: compared to the diff of GFM-003 (title, description, scenario S2 title, Main path S1/S2, derived_by) and read earlier for the three others (carried from 4e207067; those files unchanged since: `git diff 4e207067..HEAD --stat` lists only GFM-003 among requirements). The path S2 step 1 text change and the S2 title change are both in the PR. PROVEN.
+- 8 splits, 11 new SwRS, table of the PR matches the diff (carried 4e207067; no change since).
 
-## Evidence 7: gate / CI
-No long gate configured (facts: none in chantier.yaml / rules). `gh pr checks 715`: all executed jobs pass at 4e20706 (heavy jobs skipping). Driver note: just check passed at 0428c49; at 4e20706 check-markers and requirements-lint (which I reran: pass).
+## Evidence 6: CI (judged 96448e32)
+`gh pr checks 715`: checks, embed, report, security, static, static-windows, viewer-graph, visual, visual-2 (11m26s), visual-3 (9m44s), visual-4 (15m8s), visual-scope all pass; perf, integration, acceptance, stress, pages, gallery, release* skipping (draft PR, heavy jobs not run). Driver note: "before push at 96448e3: pytest test/build workflow, visual_scope, ci_parts: pass (235)". No long gate configured; PR drafted with `off=[no long gate passed at 96448e3]`.
+CI timeout bullet: PR says visual-4 was cancelled at 15 min in two attempts with no failing test and a healthy run takes 12 to 13.5 min: matches the log notes. visual-4 then passed in 15m8s at the new head (the 20 min was needed).
+Note for the Driver, not a fail: rule 11 of ci.guidelines.md says "Never raise a timeout to make a slow or flaky run pass: find what waits". The raise follows CoS O-66/O-67 and a measured healthy run (15m8s at head, 12 to 13.5 min on main); the PR states it openly. The rule 11 text now reads "15 for the others except the four `visual` jobs (20, ...)". The owner may judge it at review.
 
 ## PR body claims
-- Counts 0 vs 85 warnings, 598 lines: PROVEN (Evidence 1).
-- "18 StRS, 97 SwRS read": NOT PROVEN, contradicted: the four scopes hold 23 StRS and 93 SwRS at the base (104 at head, with the 11 new); the PR's own table sums to 23 and 93. No file in the work folder produces 18 or 97.
-- Table of scopes/splits/new ids: PROVEN.
-- "Form only: no step added or removed" for StRS-GFM-003 Main path: FALSE as a reading of the diff: GFM-003 path S2 became four states (states 4 and 5 added: footnote, pipe table, each citing GFM-019 / GFM-020), the path title "Unsafe content never renders" became "Alerts and raw HTML tables", and the generated SwRS list gained GFM-019, GFM-020. The split of GFM-014 requires citing the new parts (spec section 3), but the PR section "Approved requirements changed", which the owner reviews, does not list these path changes.
-- Citations list (EDIT-008, WORK-011, security-evidence.md, PREVIEW-007/012, StRS-PREVIEW-001): PROVEN by the diff file list.
-- Review box `[x] approved at 4e20706 (carried from 0428c49 ...)`: `chantier log CR-621` has only "r2 inspector approved at 0428c4994e..."; no note of an approved pass or a carry at 4e20706. NOT PROVEN.
-- Spec Evidence 2/3/4 content (per-rule search results, per-split trace table, diff check) is not quoted in the PR as the spec asks; only the log entry and work folder hold them.
-
-## Failed
-1. Review box checked at 4e20706 with no Driver note of an approved pass or carry at that SHA.
-2. "18 StRS, 97 SwRS read" has no proof and contradicts the table (23 StRS, 93 SwRS before the split).
-3. StRS-GFM-003: Main-path states added and path title changed, not listed under "Approved requirements changed"; "no step added or removed" misleads.
+- Counts, 0 vs 85, 598 lines, table, splits, new ids, citations, markers, timeout bullet, the approved-StRS list: PROVEN above.
+- Renders: sections, table, fold (`<details>`), no images.
+- Review box: PROVEN (finding 3). Ticket: no `issue:` line.
+- Unchecked boxes `- [ ] Verified at <sha7>` and `- [ ] CI green at <sha7>`: CI green at 96448e3 is recorded (Evidence 6): wording fault (below). "Verified" box is for after the verdict.
+- No `**UNVERIFIED:**`, no `STALE` mark.
 
 ## Wording
-Wording: Summary/Deliverables: "The four scopes (18 StRS, 97 SwRS read)" -> "The four scopes (23 StRS, 93 SwRS read, 104 SwRS after the splits)"
-Wording: Approved requirements changed: "(form only: no step added or removed)" -> "(form only; the Main path now has states 4 and 5 citing SwRS-GFM-019 and GFM-020, because SwRS-GFM-014 was split)"
-Wording: Test plan: "- [x] Review: approved at `4e20706` (carried from `0428c49`, plus the review of the one-line change)" -> "- [ ] Review: approved at `0428c49`" until the Driver records a pass at 4e20706
-Wording: Deliverables: "" -> add per-split scenario table (old scenarios -> new id and fragment) and the per-rule search results of the spec's Evidence 2 to 4, in the Details fold
+Wording: Details / Test plan: "- [ ] CI green at `<sha7>`" -> "- [x] CI green at `96448e3`"
+Wording: Details / Test plan: "- [ ] Verified at `<sha7>`" -> "- [x] Verified at `96448e3`"
+Wording: Details / Test plan: "- [x] Review: approved at `96448e3` (round 4, committed as `96448e3`; the earlier passes at `4e20706`)" -> "- [x] Review: approved at `96448e3`"
+Wording: Details / Test plan: "(carried to `59ecfe6`: only the requirement GFM-003 changed after it, no marker)" -> "(carried to `96448e3`: after it only the requirement GFM-003 and the CI timeout files changed, no marker)"
 
-NOT VERIFIED
+VERIFIED
