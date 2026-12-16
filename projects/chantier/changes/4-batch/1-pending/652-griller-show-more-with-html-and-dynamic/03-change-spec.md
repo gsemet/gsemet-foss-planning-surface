@@ -56,7 +56,7 @@ The rules below live in one new help topic, `grill-visuals`, and nowhere else (Q
 - The final question ("grilled enough?" and the destination) always follows two things in the chat: a summary of what will be done (the full restatement), then the final version of the mock, when the CR has one.
 - The mock shown there is the one that is kept and that the specification cites, not an earlier version.
 - On a host that shows nothing in the chat, the offer of Q4 applies to the final mock too.
-- `references/topics/grill-options.md` says "'Grilled enough?' follows the complete restatement". That sentence gains the final mock and points to `help grill-visuals`; its options and formats do not change.
+- `references/topics/grill-options.md` says "'Grilled enough?' follows the complete restatement". That sentence gains the final mock and points to `help grill-visuals`; its options and formats do not change. Part 7 edits another line of the same file.
 
 ### 2. A new host row, `show-visual`: `references/hosts/*.json`
 
@@ -72,7 +72,7 @@ Each row has 2 to 4 means of at most 160 characters, with no date, CR number or 
 
 ### 3. The Board's headless Griller: `references/griller.md`
 
-A run started from the board follows `## How you grill`, but may run neither `$CHANTIER help`, `$CHANTIER host` nor any command beyond its four. It may read the plugin's skill folder. Add to `## Started from the board`: read `topics/grill-visuals.md` by its path before the first question; this chat shows no page, so for a visual question, and for the final mock, offer an HTML file in the CR's `prototypes/NN-<idea>/`, with its path, or text, and do what the user picks. Its permissions and commands do not change.
+A run started from the board follows `## How you grill`, but may run neither `$CHANTIER help`, `$CHANTIER host` nor any command beyond its four. It may read the plugin's skill folder. Add to `## Started from the board`: read `topics/grill-visuals.md` by its path before the first question; this chat shows no page, so for a visual question, and for the final mock, offer an HTML file in the CR's `prototypes/NN-<idea>/`, with its path, or text, and do what the user picks. It has no question tool either, so its questions stay in its reply (the exception of part 7). Its closing line `[griller→board] grilled enough: …` does not change. Its permissions and commands do not change.
 
 ### 4. From the mock to the specification: `references/spec-writer.md`
 
@@ -91,11 +91,37 @@ Add one rule: when `02-answers.md` names a mock, read it and cite its path in th
 ### 6. Proof files and tests
 
 - `docs/proofs/claude-code.md`, `copilot.md` and `t3code.md`: a `## show-visual` section right after `## ask-questions`. T3 Code's records the trials listed under "Evidence", with what they leave unproved, and without the Board's link or key. The two others say that nothing was tried.
+- `docs/proofs/t3code.md`, `## ask-questions`: add that `AskUserQuestion` asked one question in a Claude session on T3 Code (2026-12-16) and the user answered it, and that several questions in one call of that tool were not tried.
 - `test_host_rows.py`: `KNOWN` goes from 57 to 58.
 - `test_brief_bytes.py`: raise the figures the new text passes, with the docstring's usual line. Measured today: `griller` 7,214 of 7,300; `chief-of-staff` 11,596 of 11,600; `board-griller` 3,046 of 3,100; `spec-writer` 3,203 of 3,300.
 - `test_help_topics.py`: raise `TOPICS_TOTAL` (370,011 of 370,500 today) and `REFERENCES_TOTAL` (701,396 of 701,500) for the new topic.
 - Re-measure at the CR's base: other CRs of the batch may have moved these figures. Raise each only to its new measure, rounded up as the file says.
-- Add one short test on the shipped cards, read at the head under test. It checks that `grill-visuals.md` points to `host show-visual`, states the current-look default with its one exception, asks for the recap before each round, and puts the summary and the final mock before the final question; that `grill-options.md` points to it; that `griller-skill.md` makes the topic mandatory and `chief-of-staff.md` names it; that `griller.md` names the file by its path; and that `spec-writer.md` cites the mock.
+- Add one short test on the shipped cards, read at the head under test. It checks that `grill-visuals.md` points to `host show-visual`, states the current-look default with its one exception, asks for the recap before each round, and puts the summary and the final mock before the final question; that `grill-options.md` points to it; that `griller-skill.md` makes the topic mandatory and `chief-of-staff.md` names it; that `griller.md` names the file by its path; and that `spec-writer.md` cites the mock. For part 7, it checks that `griller-skill.md`'s `## How you grill` asks through the host's question tool, several questions in one call, and never as a list to answer by reference; that its `## Ending` holds both forms of the closing message and the CR's state; and that `grill-options.md` keeps the answer by reference only for a host with no question tool.
+
+### 7. How the Griller asks and ends: `references/griller-skill.md`
+
+**Ask through the tool (Q18), in `## How you grill`.** The line "One series of questions at a time" gains these rules:
+- Every question to the user goes through the host's question tool (`$CHANTIER host ask-questions`), from the first one, without the user having to ask for it. "Grilled enough?" and the destination are included.
+- Several questions ready at once go in one call, up to the host's figure. The existing limits stay: independent questions only, one CR per call (`help grill-series`).
+- Never a numbered text list that the user answers with "1.A, 2.B".
+
+The text sent before the call stays (`help grill-series`, "Text first"): it carries the recap, the context and the reason for the recommendation. It asks for no typed answer, and the tool call follows it in the same turn.
+
+`references/topics/grill-options.md` has the line "No question tool on the host: the same text, ending with how to answer by reference". It stays as the one exception, worded so that it applies only when the host has no such tool, never by choice.
+
+`references/hosts/t3code.json`, row `ask-questions`, names only `ask_question` today. It gains one mean: in a Claude session the tool is `AskUserQuestion`, at most 4 questions per call. The row keeps its mark.
+
+**End with a clear message (Q17), in `## Ending`.** A Griller in a session of its own ends with a message that the user cannot misread. It is the last thing in the reply, in the user's language, and takes one of two forms:
+- "My work is done, you can close this session."
+- "Careful, before you close this session, X and Y remain", with each thing that remains named, and who does it.
+
+In both forms it names each CR the session worked on and its state, in plain words:
+- grilled;
+- specified;
+- placed: in the next batch, in the running batch with the Chief of Staff told, or left in the backlog;
+- not finished.
+
+The state is the one reached, not the one intended. The first form is used only when nothing remains. For example, these remain: a question with no answer, a spec-writer or spec-critic still running, a `specified` line whose send was refused, a worktree's files the Chief of Staff has not placed yet. The message replaces no existing step of `## Ending`: the `specified` line or `triage --ready` comes first.
 
 ### Files shared with other CRs
 
@@ -107,6 +133,8 @@ No dependency: whichever CR lands second rebases and measures the figures again.
 | CR-640 | `test_help_topics.py` |
 | CR-642 | `docs/planning-folder.md`, `concepts.md` |
 | CR-649 | `docs/planning-folder.md` |
+| CR-650 | `hosts/t3code.json`, `docs/proofs/t3code.md`, `test_host_rows.py`, `test_help_topics.py` |
+| CR-651 | `test_help_topics.py` |
 
 ## Decisions
 
@@ -128,6 +156,8 @@ No dependency: whichever CR lands second rebases and measures the figures again.
 | Q14 | The final question follows a summary of what will be done and the final mock, shown in the chat, the one kept and cited | 1, 3 |
 | Q15 | Mock and prototype are the same: static HTML, or reduced dynamic HTML on one or several states, explained | 1, 5 |
 | Q16 | One home, `prototypes/NN-<idea>/`; paths relative to the CR's folder | 1, 2, 3, 4, 5 |
+| Q17 | A Griller in its own session ends with a clear message: done, close the session, or what remains first; each CR's state in plain words | 7 |
+| Q18 | Always ask through the host's question tool, several questions in one call, unasked; never a text list answered "1.A, 2.B" | 7 |
 
 ## Out of scope
 
@@ -135,17 +165,18 @@ No dependency: whichever CR lands second rebases and measures the figures again.
 - The mocks already made in other CRs: not moved, renamed or redone.
 - The Chief of Staff's card, beyond the topic's name.
 - The Board Griller's permissions, and its hidden Grill button.
+- The closing message for the Board's headless Griller and the issue Griller: each has its own card and its own ending.
 
 ## Evidence
 
 1. `just check` is green on the three systems. The CR changes cards, so it also passes the long gate `scenario`: the pipeline's ubuntu job, and the local Windows run the project's rules ask for.
-2. The Verifier reads the files at the head and finds each rule of parts 1, 3 and 4, with Q10's default and its single exception stated outright and no list of uses.
-3. `chantier help grill-visuals` prints the topic whole, and `help --for` lists it for `griller` and `chief-of-staff`. The brief written by `chantier brief griller` holds the mandatory line.
+2. The Verifier reads the files at the head and finds each rule of parts 1, 3, 4 and 7, with Q10's default and its single exception stated outright and no list of uses. No card or topic still lets a Griller choose a text list where the host has a question tool.
+3. `chantier help grill-visuals` prints the topic whole, and `help --for` lists it for `griller` and `chief-of-staff`. The brief written by `chantier brief griller` holds the mandatory line, the rule on the question tool and both forms of the closing message.
 4. Host matrix, one check per cell. Nothing here depends on a configured value.
 
 | Cell | Result to show |
 | --- | --- |
-| T3 Code | `chantier host show-visual`, run with that host, prints the row, marked `proved`, naming `html_preview`, `html_render` and the A/B/C switch |
+| T3 Code | `chantier host show-visual`, run with that host, prints the row, marked `proved`, naming `html_preview`, `html_render` and the A/B/C switch; `chantier host ask-questions` names both `ask_question` and `AskUserQuestion` |
 | Claude Code | the same command prints that no means is recorded, then the offer (file with its path, or text) |
 | Copilot | the same as Claude Code |
 | Board's headless Griller | its brief, written by `chantier brief board-griller`, holds the text of part 3 |
@@ -164,5 +195,7 @@ Not proved:
 
 - The recap staying visible while a question is open was not tested separately.
 - "Reads as the real page" was judged by the user on the trial card only, not on a mock of a whole page.
+- Several questions in one `AskUserQuestion` call on T3 Code: the trial asked one.
+- The closing message and the unasked use of the question tool: no Griller session has run with the new card. The tests and the Verifier prove the text, not how a Griller behaves.
 
-The proved points are enough for `proved`: they cover every means the row names. The two others are about the recap and a mock's fidelity, which are the Griller's rules and not the row's means. The PR's Known gaps name them.
+The proved points are enough to mark `show-visual` `proved`: they cover every means the row names. The others are not about that row's means. The PR's Known gaps name them.

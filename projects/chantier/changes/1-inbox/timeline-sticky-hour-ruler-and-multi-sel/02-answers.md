@@ -54,3 +54,11 @@ Restated to the user in ten points (they are in `01-intent.md`); answer: "Comple
 
 Destination: running batch batch-36.
 Spec critic: none. The user approved a working prototype, the change is one view's look and mouse handling, and it is cheap to undo.
+
+## Q10 — CR-638's slot lines in the fixed band (spec question 1)
+
+The user, 2026-12-16: "Oui, fixées aussi". The band holds everything from the hours down to the lead's line: 124px high with one slot line, 166px with two.
+
+## Q11 — Escape with something open over the Timeline (spec question 2)
+
+Decided by the Griller, told to the user and not an answer of theirs: the page's present order, innermost first; Escape closes what is open, the next one clears the selection.

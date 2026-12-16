@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Griller shows more: mocks in the current look, recap, clear ending",
+  "summary": "Specified, no open question. The Griller shows visual questions in the chat in the current look, keeps mocks in prototypes/, recaps before each round, always asks through the host's question tool in batches, and ends its session saying: done, you can close it, or what remains.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "2717e3bac565314937a558f4ff6734f6b4e3dae3e5181b48a0ae481930afa5c9",
+    "02-answers.md": "7bc145974efdfe4c00b612e50a2d992e5cd0a324db3e5132494128a1a543d8dc",
+    "03-change-spec.md": "7682715fb86af35dc7e77c0f2c9ed1ad6b578ee89bee624c42b8c34e37afa79b",
+    "intake/request.md": "475dc06e292abcb25d88a8c2947163109001c6353523703613ab5186af55f62f"
+  },
+  "summarized": "2026-12-16T15:35:20Z"
+}

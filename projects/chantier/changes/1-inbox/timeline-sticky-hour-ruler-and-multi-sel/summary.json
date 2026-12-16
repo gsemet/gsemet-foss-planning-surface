@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "title": "Timeline: hours and lead's line stay on top, clicked runs stay lit",
-  "summary": "Grilled; specification being written, for batch-36 after CR-638, CR-643 and CR-649. Hours and lead's line stay on top; click selects a run, Ctrl or Cmd+click adds one, its span tinted on the ruler; drag pans every way; paler lines.",
+  "summary": "Specified, no open question, for batch-36 after CR-638, CR-643 and CR-649. Hours, slot lines and lead's line stay on top; click selects a run, Ctrl or Cmd+click adds one, its span tinted on the ruler; drag pans every way; paler lines.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "1eb99b4953a914d6f697104a688abc3fae461d3da20a1f3fedcc51531657ad13",
-    "02-answers.md": "233d5c0fba682bcac89bbb97215847e4ef66ba3baa761efa1feb627da0fa2857",
+    "02-answers.md": "c511d57335fedd9d03877531955e5972a727cda8f694204d6b3d843ac215e678",
+    "03-change-spec.md": "1458e8a11fc102a817f201ed7c52d7bf38c1846611160b34a30a5d967b4c1abb",
     "intake/request.md": "ac051965d70e3dbcd221e56a37276a484b1e04758333d10ecbe1051ce522901b"
   },
-  "summarized": "2026-12-16T15:32:50Z"
+  "summarized": "2026-12-16T15:37:00Z"
 }

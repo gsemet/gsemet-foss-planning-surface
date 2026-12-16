@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "okfreq: white theme, and our report published in two forms",
-  "summary": "The HTML reports turn white by default. okf-schema publishes its own requirements report inside Read the Docs, in the documentation's light and dark theme, and as a plain white site on GitHub Pages, updated at each merge into main.",
+  "summary": "The HTML reports are white by default. okf-schema publishes its own requirements report inside Read the Docs, in the documentation's light and dark theme, and as a plain white site on GitHub Pages, updated at each merge into main.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "b372bd10d64a8a7aaf44e612ff20a79a51b23a83f5b48e0549111cf7cc0ac722",
     "02-answers.md": "51e36405ad4ae12b902ce4d9883c653acc9161add91376f68a67c67b01e37ddc",
-    "03-change-spec.md": "e4559d077bb6519a99a3d53bb125705768ec520a56129eceb53a9590bd2315c2",
+    "03-change-spec.md": "0cb0f929bc5b841a3287ebaee447def89597d996dab4e8fde60c57f63c23c893",
     "intake/request.md": "6288237512f54e409e45e6f03d8a388a815966336c6f08164d0fa697364161ea"
   },
-  "summarized": "2026-12-16T15:33:13Z"
+  "summarized": "2026-12-16T15:36:09Z"
 }

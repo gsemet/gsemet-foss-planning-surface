@@ -16,7 +16,7 @@ To start once okf-schema has released the version that carries this work (0.20.0
 1. Raise its minimum okf-schema version.
 2. Move the scope list of `test/site/requirementsViewer/scopes.ts` to its `config.yml`.
 3. Wrap each body in its own head, header and footer, and place the History and Search controls.
-4. Set its cream through the replaceable colours.
+4. Set its cream through the replaceable colours, and restyle or transform anything else in the bodies it needs, by the documented class names. Its rules win over the delivered stylesheet. An agent can do this with the chunks and the installed skill `okfreq` (`references/embedding.md`) alone. Target: exactly the present output of Studio.
 5. Delete the custom model, pages, layout, map, viewer script and styles that the report replaces.
 
 **What Studio keeps**: header and navigation, social cards and pictures, the `requirements.html` redirect, footer, links to files at the built commit, home page, drawing of diagrams to SVG at build time, and the performance page reading the manifest.
