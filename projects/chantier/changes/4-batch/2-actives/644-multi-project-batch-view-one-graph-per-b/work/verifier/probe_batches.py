@@ -224,6 +224,17 @@ def main():
             ph.wait_for_timeout(900)
             left = ph.evaluate("() => document.querySelector('.brow').scrollLeft"); cw = geo["cw"]
             check("[5.7] 375px: row settles on a column (snap)", any(abs(c["colLeft"] - 12) <= 2 for c in ph.evaluate(JS_INFO)) and left > 0 , f"left={left} cols={[c['colLeft'] for c in ph.evaluate(JS_INFO)]}")
+            # finger: a touch scroll of the column suspends it (CDP touch gesture)
+            ph.evaluate("() => document.querySelector('.brow').scrollTo({left: 0, behavior: 'instant'})"); ph.wait_for_timeout(500)
+            pi = {c["id"]: c for c in ph.evaluate(JS_INFO)}
+            cdp = pctx.new_cdp_session(ph)
+            box = ph.evaluate("() => { const r = document.querySelector('[data-colbox]').getBoundingClientRect(); return [r.left + r.width/2, r.top + r.height/2]; }")
+            t0 = pi[c0]["top"]
+            print("finger box", box, ph.evaluate("([x,y]) => { const e = document.elementFromPoint(x,y); return e.tagName + '.' + e.className; }", box), pi[c0])
+            cdp.send("Input.synthesizeScrollGesture", {"x": box[0], "y": box[1], "yDistance": 150, "gestureSourceType": "touch", "speed": 800})
+            ph.wait_for_timeout(1200)
+            pj = {c["id"]: c for c in ph.evaluate(JS_INFO)}
+            check("[x] finger scroll moved the column and suspended it", pj[c0]["top"] != t0 and pj[c0]["recentreDisabled"] is False, f"top {t0}->{pj[c0]['top']} max={pj[c0]['max']}")
             pctx.close()
             browser.close()
     finally:

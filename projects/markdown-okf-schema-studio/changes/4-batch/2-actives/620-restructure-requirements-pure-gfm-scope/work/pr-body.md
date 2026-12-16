@@ -7,8 +7,8 @@ The requirements base mixed GitHub Flavored Markdown with the Studio's own synta
 | Before | After |
 | --- | --- |
 | 16 scopes copied from the e2e groups | 13 scopes: `gfm`, `markdown-extensions`, `myst`, `diagrams`, `frontmatter`, `preview`, `editing`, `tables`, `review`, `workspace`, `trust`, `embed`, `delivery` |
-| 1,336 requirement files (672 retired) | 671 in-force requirement files, ids restarted at 001 per tier and scope |
-| `gfm` mixed GitHub and Studio syntax | `gfm` pure; radio lists, colour spans, legacy bold alert markers and checkboxes outside list items are in `markdown-extensions` |
+| 1,337 requirement files (672 retired, 665 in force) | 671 in-force requirement files, ids restarted at 001 per tier and scope |
+| `gfm` mixed GitHub and Studio syntax | `gfm` pure; radio lists, colour spans, legacy bold alert markers and checkboxes outside list items are in `markdown-extensions` (alerts and footnotes stay in `gfm`) |
 | No written rules on how a requirement is worded | Scopes, conformance note, identifiers, structure, statement, user need and title rules, with one StRS and one SwRS example, in `requirements/guidelines/project.guidelines.md` |
 
 - `requirements/id-mapping-2026-12.md` and `.csv`: every old id, scenario and scope mapped to its new one, with the reason; the "Hand changes" section lists everything the script did not do.
@@ -64,7 +64,7 @@ Wording check at the head: 671 requirements, 683 advisory warnings: 261 `descrip
 | SwRS-GFM-016 | task list items (5.3) | none |
 | SwRS-GFM-017 | raw HTML tables (6.6) | the tagfilter is replaced by the sanitizer allow-list |
 
-`markdown-extensions`: StRS-MDEXT-001 (legacy bold markers as admonitions, checkboxes outside list items), StRS-MDEXT-002 (radio choices), SwRS-MDEXT-001 to 006 (legacy bold markers, task markers outside list items, toggling a checkbox in a table cell, colour spans, radio list, choosing an option).
+`markdown-extensions`: StRS-MDEXT-001 (legacy bold alert markers as admonitions, coloured spans with safe colours; reworded in this change, approved, see "Approved requirements changed"), StRS-MDEXT-002 (radio choices), SwRS-MDEXT-001 to 006 (legacy bold markers, task markers outside list items, toggling a checkbox in a table cell, colour spans, radio list, choosing an option).
 
 The `rendering-core` and `code-blocks` moves, the six splits with the old scenario or path and its new place, and the eight `relates_to` entries are in `requirements/id-mapping-2026-12.md` (reasons per row; scenario rows per split) and in the log entry.
 
@@ -76,7 +76,7 @@ The owner decided the 13 scopes, the clean start with a committed mapping, the s
 
 ## Approved requirements changed
 
-The 16 approved StRS keep `approved` with new ids and a new `approved_at`; the owner's review is requested. The two parts of the GFM-002 split change meaning.
+The 16 approved StRS keep `approved` with new ids and a new `approved_at`; the owner's review is requested. The two parts of the GFM-002 split change meaning, and StRS-MDEXT-001 is reworded: it now covers only the Studio's additions (legacy bold alert markers and coloured spans with safe colours), no longer GitHub alerts, footnotes, details, kbd and HTML tables (those are in `gfm`, StRS-GFM-003). It keeps `approved` and its `approved_at`: the owner re-approves it before the merge (the merge stays the owner's word).
 
 | Old id | New id |
 | --- | --- |
