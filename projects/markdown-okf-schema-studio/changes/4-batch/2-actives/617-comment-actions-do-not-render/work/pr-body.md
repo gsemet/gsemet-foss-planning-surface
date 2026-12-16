@@ -5,17 +5,18 @@ Saving, replying to, resolving, reopening or deleting a review comment on a larg
 ## Deliverables
 
 - The placement check of a new comment, of a move into the document and of an image or code target now renders with what the shown page was rendered with (extensions of the `conf.py`, included files, source path), so it applies in place under such a `conf.py`.
-- A diagnostic on or below the changed line is shifted with the text (status region of the page and Problems panel) instead of forcing a render. This part is added by a later commit of this branch.
+- A diagnostic on or below the changed line is shifted with the text (status region of the page and Problems panel) instead of forcing a render; a diagnostic inside the lines the action writes still renders.
 
 ## Changes
 
 - `src/core/render/mystRenderContext.ts` builds the render context once; `renderPreviewSource` and the placement check share it.
 - `planNewThread` takes that context; the held pages are keyed by text, source path and extensions.
 - `src/session/features/placementContext.ts` builds the context from the shown stage; the extension check in `send()` of `threadChanges.ts` is removed.
+- `src/core/comments/threadChangeDiagnostics.ts` shifts the diagnostics with the line map; `previewThreadChange` gains an optional `movedDiagnostics` field applied to the status region of the page; `DiagnosticsController.republish` updates the Problems panel.
 
 ## Impacts
 
-No visual change. Creating a comment under a `conf.py` with MyST extensions no longer renders the whole document.
+No visual change. The status region and the Problems panel are updated in place, and the host-to-page message gains an optional field. Creating a comment under a `conf.py` with MyST extensions no longer renders the whole document.
 
 ## Blast radius
 
@@ -29,7 +30,7 @@ Grade: 2. The placement check is shared by every comment creation; the equality 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): counter cases for create and move with extensions fail before, pass after
+- [ ] New or changed tests (they fail on the previous code): counter cases for create and move with extensions, and 12 session cases with a diagnostic below, fail before and pass after; Problems panel test; Chromium status-region equality tests; a diagnostic inside the written lines still renders
 - [ ] Requirements: SwRS-MDOKFSTUDIO-REVIEW-076, REVIEW-046, MYST-018, MYST-019 updated, `just requirements-update` run
 - [ ] Changelog: one `perf:` line under Unreleased (figures to fill)
 - [ ] Local gates: unit, session and Chromium comment tests pass
