@@ -22,3 +22,9 @@ CoS decisions on the spec-writer's open questions (section 7), 2026-12-16:
 - **Q4 (kept-block check in `applyDelta`):** accept it as a second named exception beside the line shift: it loops over the unchanged blocks with no write and no layout read, so it grows with the document.
 - **Q5 ("moved"):** a block counts as moved only when its order or its line number changes, never when it only slid down the screen.
 - Line numbers are those of `230f888f`: the Driver reads the code again after the earlier CRs merge (already said in the spec).
+
+CoS decisions on the spec-writer's last two questions (2026-12-16), to be written into the specification after the critic's findings (one rewrite):
+
+- **Limit for an edit that adds a line:** the 10 % limit applies to elements added, removed or changed only. The two other counts (elements whose geometry is read, elements returned by queries) are reported without a limit for such an edit; the one-word edit keeps all three at 10 %.
+- **Work that already runs on a condition** (the update glow, the focus given back to a radio option, the block selection and moves resumed after a patch): listed in 3.3 with its conditions, its code unchanged; the counter edit triggers none of them.
+- The three points the writer asked to check are accepted as written (the block list updated from the added and removed blocks; open comment chips in the document-wide table; the edited block of the counter test holds a thread).

@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "The page touches only the blocks an edit changed",
-  "summary": "Step 3 of CR-614: after an edit in a large document, the page handles only the changed blocks and their comment threads. Proved by counters, with no measured campaign. Runs after step 2 and before CR-629. Specification written; five questions wait for the Chief of Staff.",
+  "summary": "Step 3 of CR-614: after an edit in a large document, the page handles only the changed blocks and their comment threads. Proved by three counters, with no measured campaign. Runs after step 2 and before CR-629. Specification written; two questions wait for the Chief of Staff.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "b656a50a34cdc699846a82d1204615346c797a0bf6d7d4d9d315ac57e35cabd2",
-    "02-answers.md": "63233b17fb93df397691822769bc8e5f3acb7e4d891092bba80c64a083ed1252",
-    "03-change-spec.md": "31cc8cfe774b9ee933d2cb8f90612f95c30c1e97516a3f5612ded345356d6c71",
+    "02-answers.md": "6f9c32b9993a6453cb7ff3c124f9f66df5ecc22c0e7e93ccdeab8a2d6ec6638d",
+    "03-change-spec.md": "7ef7b6257e30329bcee949f2031b1dfe3710cf68d493647a6acc4c076014b3bc",
     "intake/request.md": "e43fd5290b7e651ab2d66693dfeb65d3c440d31e72830ed79b41625df3fb163e"
   },
-  "summarized": "2026-12-16T13:36:51Z"
+  "summarized": "2026-12-16T13:40:15Z"
 }
