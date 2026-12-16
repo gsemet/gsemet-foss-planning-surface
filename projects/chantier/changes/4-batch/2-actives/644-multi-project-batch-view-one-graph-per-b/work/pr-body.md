@@ -12,7 +12,7 @@ With several projects running batches on one planning surface, the board had no 
 - A mouse or pen drag on a column's background moves the column vertically and the row horizontally in one gesture. Fixed reading width per column; on a phone one column fills the screen and the row snaps; the page itself never scrolls sideways.
 - `DESIGN.md` and `docs/web-board.md` updated; `scripts/docs_screenshots.py` has a step for the page, with a second open batch added in its own copy of the demo (the published demo is unchanged).
 
-Pictures of the page, wide and at a phone's width, are added to `docs/web-board/` (`batches-pc.png`, `batches-phone.png`), made at f4205e8 from the capture script's own copy of the demo with a second open batch. The menu before this change simply has no such entry.
+Pictures of the page, wide and at a phone's width, are added to `docs/web-board/` (`batches-pc.png`, `batches-phone.png`), after at `f4205e8`, made from the capture script's own copy of the demo with a second open batch. Before, at `4b4ddd2`, the menu of "All projects" has no such entry.
 
 ## Blast radius
 
@@ -26,7 +26,7 @@ Grade: 2. The graph module, the drag helper, the panel and the menu rules are sh
 
 ## Known gaps
 
-- Drag, centring on a live update, suspension and the phone snap are shown only in a real browser run by the Verifier, not by a still.
+- Drag, centring on a live update, suspension and the phone snap are proved in a real browser run, not by a still.
 
 <details>
 <summary>Details</summary>
@@ -38,7 +38,7 @@ Grade: 2. The graph module, the drag helper, the panel and the menu rules are sh
 - `js/ui/pan-drag.js`, `js/ui/pan.js`: one drag can move two boxes and reports that it moved.
 - `js/views/registry.js`, `js/ui/sidebar.js`, `js/core/router.js`, `js/main.js`: an entry with no project module, on "All projects" only, and the title link.
 - `js/panel/panel.js`: the panel of a column's project stays open on this page.
-- English and French words, one token, `DESIGN.md`, `docs/web-board.md`, the capture script.
+- English and French words, one token (`css/tokens.css`), the page's stylesheet link (`index.html`) and the full-height rule (`css/shell.css`), `DESIGN.md`, `docs/web-board.md`, the capture script, and tests (a Node probe of the pure modules and checks in the existing `test_board_*` files).
 
 ## Human decisions
 
@@ -52,11 +52,11 @@ Users with several projects get one page for all open batches. The Batch page's 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `f4205e8`: `just check-changed origin/main` pass; long gate `scenario` pass
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `4b4ddd2`, committed as `f4205e8`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Local gates at `f4205e8`: `just check-changed origin/main` pass; long gate `scenario` pass
+- [x] Evidence: before at `4b4ddd2`, after at `f4205e8`
+- [x] Review: approved at `4b4ddd2`, committed as `f4205e8`
+- [x] Verified at `f4205e8`
+- [x] CI green at `f4205e8`
 
 </details>
 
