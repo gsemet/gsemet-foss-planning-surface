@@ -67,7 +67,7 @@ Grade: **2**. Every frontmatter schema of the extension and the embed now runs t
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one line under `## Unreleased`, PR number to add
 - [ ] Local gates at `8e37e18`: `just check` (all steps pass; the unit step hung once under machine load and passed alone: 6981 pass, 0 fail); parity fuzz at 5000 for 10 seeds
-- [x] Review: approved at `eab630f` (code approved at `abe058d`, carried over the rebase; the log reorder reviewed in the same move)
+- [x] Review: approved at `e2a7c28` (round 5, the security-scan fix and the changelog line, reviewed at `8e37e18` plus the diff; earlier code approved at `abe058d`, carried over the rebase)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
