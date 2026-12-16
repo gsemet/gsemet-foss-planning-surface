@@ -1,0 +1,3 @@
+# Kanban: a soft shadow on each column that can still scroll
+
+In the Batch kanban each column already scrolls vertically. The user wants a small shadow effect that shows when scrolling is possible: a soft shadow at the top edge of a column when content is hidden above, and at the bottom edge when content is hidden below, gone when the column is at that end or fits. User's words, 2026-12-16 (French): 'il y a deja un scroll par colonne, mais il faudrait un petit effet d ombre pour comprendre quand le scroll est possible'. Destination, if the user agrees: the running batch (factory). Not grilled yet; not specified. Related: CR-641 (kanban, merged) and the Graph view's shadows (CR in the inbox).
