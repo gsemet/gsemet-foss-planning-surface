@@ -8,7 +8,9 @@ A project's batch has its own slots, but nothing capped the Drivers running at o
 - `take` and `order qa` are refused when the surface is full, above its limit, or the free slot is reserved for a less served project. `take --note "resume: ..."` and `take stack` are not checked.
 - A slot freed by a hand-back, hold, park, cancel or finished QA order is reserved, for `surface.reservation`, for the least served project with a CR ready. A lapsed reservation is not passed on.
 - A `surface-slot@1` journal line wakes the entitled project's watcher.
-- One sentence says why a slot is held back, in `status`, `next` and the refusal of `take`.
+- One sentence says why a slot is held back, in `status`, `next`, the refusal of `take` and the board; the board shows the same words per project and per CR, with the surface's figure ("Surface 5 of 6", or "5 running, limit 3" above the limit).
+- The board's Configuration page has a group for `surface.slots` and `surface.reservation`, saved to the surface root's `chantier.yaml`; a raise frees slots.
+- `board.get` carries `timeline.slots` (the project's and the surface's slots over time, from the projects' events) for the Timeline to draw later; the `open` event records the batch's slots.
 
 ## Blast radius
 
@@ -21,7 +23,8 @@ Grade: 2. Shared take and save paths change. With no `surface.slots` set nothing
 
 ## Known gaps
 
-- The Timeline's slot series, the board's state and Configuration page, the web client and the docs follow in later commits of this PR.
+- The Timeline's slot lines are not drawn here; this PR serves their data only.
+- No screenshot of the batch head, home card and Configuration page was taken yet; the web changes were run against the web tests only.
 
 <details>
 <summary>Details</summary>
@@ -32,6 +35,9 @@ Grade: 2. Shared take and save paths change. With no `surface.slots` set nothing
 - `commands/take_checks.py`, `commands/orders.py`, `commands/driver.py`: the surface check under the surface lock.
 - `playbook/*`: the two keys and their checks.
 - `hub/schemas*`, `hub/watch_lines.py`: the `surface-slot@1` line.
+- `core/slot_series.py`, `board/times.py`, `board/state.py`: the slots over time and the board's fields.
+- `board/config_api.py`, `playbook/edit*.py`: the surface keys' saves.
+- `clients/web/`, cards, docs and `AGENTS.md`: the figures, the group, and the rules.
 
 ## Test plan
 
