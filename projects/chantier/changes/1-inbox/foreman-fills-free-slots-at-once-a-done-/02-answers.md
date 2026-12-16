@@ -22,5 +22,8 @@ Short name: `free-slots`
    The user also agreed that the specification starts now, with the spec-writer and the critic: grilled enough.
 9. free-slots-Q9: **Holding back a queued CR that waits for no other CR** (critic, point 1: `order hold` refuses a queued CR today, and `park` too). 2026-12-16, the user: this CR lets `order hold` and `order unhold` act on a queued CR. A park stays for a working or blocked CR only.
 10. free-slots-Q10: **Who may hold a queued CR back** (critic, point 2). 2026-12-16, the user: the Chief of Staff records a real dependency (`order after`) on its own; `order hold` needs the user's word.
+11. free-slots-Q11: **The user's chat "hold" for the whole batch** (critic, point 3). 2026-12-16, the user: it is recorded. The Foreman obeys at once and has the Chief of Staff record it as `order slots --note 0`; `next` and the alarm are then silent until the user raises the slots again.
+12. free-slots-Q12: **The user's priority ("CR-103 goes first") against the order `next` prints** (critic, point 10). 2026-12-16, the user: the priority wins, by the note on the CR as today: the Foreman follows it among the takeable CRs; the card and the `next` line say so. No new recorded form; `next` does not sort by it.
+13. free-slots-Q13: **An order written in a CR's own files but not recorded** (critic, point 11: CR-638's answers say "after CR-642", with no `depends.json` and no `after`). 2026-12-16, the user: the Griller catches it: when a CR is specified, it writes the dependency in the CR's `depends.json`; its card says so. Not the Chief of Staff at `order add`.
 
 Spec critic: yes: it changes two roles' contracts (Foreman, Chief of Staff) and what the CLI tells them to start.

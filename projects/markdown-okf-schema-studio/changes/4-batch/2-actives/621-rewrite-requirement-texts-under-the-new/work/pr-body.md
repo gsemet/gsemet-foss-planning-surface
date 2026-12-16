@@ -78,12 +78,12 @@ Grade: **1**. Requirement texts and traceability markers only; no runtime code, 
 
 ## Test plan
 
-- [ ] New or changed tests: No behaviour change; marker and comment lines only
-- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update` (pass, uncommitted head; sha to set at commit)
+- [x] New or changed tests: No behaviour change; marker and comment lines only
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [ ] Local gates at `<sha7>`: wording script on the four scopes 0 lines; `okfreq validate --check-links` 0 errors; `just check-markers`; `just requirements-lint`; `just requirements-ids-check`
-- [ ] Evidence: `okfreq trace` before and after: 0 differences for the requirements not split
-- [ ] Review: approved at `<sha7>`
+- [x] Local gates at `0428c49`: `just check` pass (at `0428c49`, carried from a clean rebase onto main); at `0428c49`: wording script 0 lines in the four scopes, `okfreq validate --check-links` 0 errors, `just check-markers`, `just requirements-ids-check` pass
+- [x] Evidence: `okfreq trace` before and after at `0428c49` (carried from a clean rebase): 0 differences for the requirements not split
+- [x] Review: approved at `0428c49` (carried from a clean rebase)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 

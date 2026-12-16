@@ -57,3 +57,9 @@ user replaced is named under "Replaced". The reference mock is `work/prototypes/
 - Q2 (the Batch page centred once, then free, no "Recentre"), and Q3 (CR-644 keeps its own centring): replaced by
   Q9, Q11 and Q14.
 - The legend in the page's head: replaced by Q13.
+
+## Destination
+
+Asked with the approval; the user chose the open batch.
+
+Destination: running batch batch-36.
