@@ -1,0 +1,3 @@
+# Comment change can leave a stale data-line record in contentMorph
+
+Found by the spec-writer of radio-aria-owns-stale: adding or removing a comment renumbers the page (applyThreadChange) but does not tell the records of contentMorph.ts. If a later full patch brings a block back to its former lines, even an ordinary paragraph keeps a wrong data-line, and an edit writes at that line. Seen only by imitating the renumbering on a small page in Chromium, not in the Studio: reproduce it in the Studio first. Related: part-a-steps-2-and-3 (step 2 fixes the delta after a thread-only change).

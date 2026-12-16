@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Radio group aria-owns follows its options after a line shift",
+  "summary": "After edits above a list that mixes checkboxes and radio options, the radio group can name ids that no longer exist. After any sequence of content patches, the ids and aria-owns will equal those of a freshly loaded page. Tabs get the same correction, and a Chromium test joins CI.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "366ab941671912558f72f42bf8ff330536482a515cbf296240640c89f51024fe",
+    "02-answers.md": "f8e4c13816530aefde351a72929a9d755351bf21833a7c4eb954a2788f263584",
+    "03-change-spec.md": "d7e1d2bf72ed36ae3d5ac07545858a6245a940e11cce9f24684c1b42754dc358",
+    "intake/request.md": "a53706f0282013cc54b23f8349d63308daafc6dc97d6a9b1d804408ebcdfd033"
+  },
+  "summarized": "2026-12-16T13:35:49Z"
+}
