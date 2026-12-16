@@ -28,3 +28,16 @@ CoS decisions on the spec-writer's last two questions (2026-12-16), to be writte
 - **Limit for an edit that adds a line:** the 10 % limit applies to elements added, removed or changed only. The two other counts (elements whose geometry is read, elements returned by queries) are reported without a limit for such an edit; the one-word edit keeps all three at 10 %.
 - **Work that already runs on a condition** (the update glow, the focus given back to a radio option, the block selection and moves resumed after a patch): listed in 3.3 with its conditions, its code unchanged; the counter edit triggers none of them.
 - The three points the writer asked to check are accepted as written (the block list updated from the added and removed blocks; open comment chips in the document-wide table; the edited block of the counter test holds a thread).
+
+CoS decisions on the spec-critic's findings (2026-12-16). Rewrite 03-change-spec.md once, with all of them and with the two decisions on the last questions above:
+
+- **Critic 1 (bars and handles):** option (a). Brought up to date: those of the added and removed blocks, of their direct neighbours and of every moved block; table handles copy the table's line, so they follow. The renumbering of bars and handles joins the line-shift exception of 3.6.
+- **Critic 2 (link hints):** option (a). A new link to a target another link already has shows the known hint at once, as today, from a record of hints kept by target, with a test.
+- **Critic 3 (when a thread is planned again):** option (a). Also when its posted anchor, target or orphaned state differs from the last plan; when a thread sharing its text was added, removed or planned again; and when any block between its two markers (`between`) changed.
+- **Critic 4 (`readContent` and the counters):** name `readContent` (the whole-content walk of `commentPlan.ts`) in 3.5; count the nodes the planning visits, with the same 10 % limit; override the queries on `Element.prototype` too, not only on the document and the content element; add `offsetWidth`, `offsetHeight`, `offsetLeft` to the geometry reads.
+- **Critic 5 (incoming changes):** ranges equal to the last ones do nothing when no marked block changed, and this message is in the counter test.
+- **Critic 6:** write "plans every thread again, and keeps the marks of the kept blocks"; correct the second known issue of `REVIEW-044` as outdated text; the red proof counts planned threads, not replaced marks.
+- **Critic 7:** the requirements to read are every requirement marked (`@implements_req`) in the files of 3.2 and 3.3, as CR-619 does, plus `MDEXT-005` (scenario S4 added by CR-631). Ask for them by that rule, not by a list that goes stale.
+- **Critic 8:** section 2: after CR-626, after step 2 (which itself runs after CR-624), and never at the same time as CR-624.
+- **Critic 9:** name `test/build/test_workflows.py` (exact list of `test:breakout`, lines 380-386) with its reason; measure the `visual` job at the starting head too (CR-631 and step 2 add Chromium tests first); state the 7 min 30 s line.
+- **Critic 10:** write "the cases still marked `todo` at the starting head", without a number.

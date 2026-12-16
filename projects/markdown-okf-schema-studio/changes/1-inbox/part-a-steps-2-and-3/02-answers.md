@@ -39,3 +39,17 @@ CoS decisions on the spec-writer's last questions (2026-12-16):
 - **Which change closes `make-a-page-patch-cost-follow-the-change`:** step 3 (`part-a-step-3-page-touches-only-chang`), as the item is about the cost of a page patch. Q5 above is superseded: this change does not close it.
 - **`01-intent.md`:** cut down to step 2 by the CoS.
 - **Fallback accepted:** if the update of a comment cannot be applied exactly to the record, the record stays marked outdated and today's paths apply. The comment cases of the evidence are not allowed to use it.
+
+CoS decisions on the second spec-critic's findings (2026-12-16). Rewrite 03-change-spec.md once, with all of them:
+
+- **Critic 1 (diagnostics below the comment):** option (a). The record's status region and diagnostics follow the update too (CR-617 merges first and adds shifted diagnostics); add a case with a diagnostic below the comment. Read CR-617's merged code, not its worktree.
+- **Critic 2 (renumbered blocks):** option (a). This CR covers all the blocks `renumber` (`threadChange.ts:207`) moves: their recorded `sources` positions follow. A Chromium test: a comment, then an edit that brings a block back to its former lines. It folds the inbox item `stale-record-after-comment-change` (the CoS closes that item when this CR ships); the Driver first reproduces the defect in the Studio and says so in the pull request body.
+- **Critic 3 (counter):** option (a). Equal within 10 % with the comment and the edit in far-apart chunks.
+- **Critic 4 (cuts):** option (a). Correct the sentence of section 7: the cause is a long stretch without headings, anywhere; report the figures of the critic's table (about 3,100 to 5,000 characters with headings; 122,928 of 122,928 for 1,000 blocks without a heading, comment near the top; 67,920 in the middle) and name it a known limit. Stable cuts are not part of this CR; file them as an inbox item after it ships.
+- **Critic 5 (small documents):** option (a). Every page with a description, small documents included; the fixture of `threadChangeSession.test.ts` gets a real record, so the three assertions are listed with their change.
+- **Critic 6 (order):** this CR runs after CR-626 and after CR-624 (they rewrite the requirements it corrects: map the identifiers to the new ones, `WORK-015`, `WORK-016`, `WORK-020` are in CR-624, `TABLE-027`, `FM-002`, `TRUST-022` in CR-626), and before CR-629.
+- **Critic 7:** add `test/build/test_workflows.py` (exact list of `test:breakout`, lines 380-386) to the table of section 4, with the reason.
+- **Critic 8:** correct the CI figures with their run ids (49773002561, 49643760856, 49622676430, 49622607644, 49086722846): `static` 8:09, 7:42, 6:37, 6:16, 7:16 (over 7:30 twice); `visual` 6:11, 6:11, 6:23, 5:28, 6:20 (room about 1 min 10 s); label the `visual-4` 15:08 as the CR-621 branch run 49794812206, not `main`; CR-631 also adds a Chromium test to `visual`; measure again once CR-631 is merged.
+- **Critic 9:** the path is `src/session/features/pageDocument.ts`.
+- **Critic 10:** empty section 8; record the three decisions (step 3 closes `make-a-page-patch-cost-follow-the-change`, the CoS cut `01-intent.md`, the outdated fallback accepted) in section 2.
+- **Critic 11:** the session test also covers reply, resolve, reopen, move and retarget, and a comment on a passage, not only create and delete.
