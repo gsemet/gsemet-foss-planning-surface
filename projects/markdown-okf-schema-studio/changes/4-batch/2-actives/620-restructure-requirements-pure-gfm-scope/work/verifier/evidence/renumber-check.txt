@@ -1,0 +1,9 @@
+0
+samebase
+samehead
+requirements: 665 in force at the base, 671 at the head, 6 part(s) of splits
+marker lines compared: 9536 at the base, 9556 at the head
+citations: 1976 files, 13418 occurrences compared, 52 hand change(s) matched
+requirements renumber check: passed
+
+[exited with code 0]
