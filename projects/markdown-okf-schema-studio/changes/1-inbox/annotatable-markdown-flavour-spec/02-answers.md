@@ -46,3 +46,10 @@ Spec critic: yes; a public, versioned format other tools may adopt, and kept add
 21. annotation-spec-Q21, what the page says of its GFM base: "liste moi les ecarts". Open: the list is to be shown first.
 22. annotation-spec-Q22, checking what the page draws: "À chaque pull request (Recommended)": every pull request displays every example in a real Chromium, in an existing job.
 23. annotation-spec-Q23, external image: "Fichier à côté (Recommended)": image files beside the document and SVG written in it; a web image is announced as not defined yet.
+
+## Series 7 (2026-12-16, the owner, by message; the question card was closed unanswered)
+
+"fait une CR pour combler le manques du GFM, en y incluant les slash command, icones ... cette CR comblera les écarts identifié juste apres. donc on déclare les écarts et il ne faudra pas oublier de combler apres. attention svg => ca va dans extension non ? pose moi les questions qui te restent"
+
+24. annotation-spec-Q24, modules (closes answer 20): the proposed table was shown and corrected on one point, so it is taken with it: GFM base (raw HTML included); **Annotations**; **Extensions** (replaces Interactive elements: radio lists, checkboxes outside lists, colour spans, GitHub alerts, `[TOC]` and `[[_TOC_]]`, wikilinks, context tags, and **SVG**: the `svg` fence and the raw `<svg>` block); **MyST** (replaces Directives; also footnotes, `{include}`, `{toctree}`, `{contents}`); **Diagrams**; **Properties**.
+25. annotation-spec-Q25 (closes answer 21): CFM 0.1 declares the deviations from GFM: bare e-mail, `mailto:` and `xmpp:` not linked; `~x~` literal; `~~~x~~~` struck with a tilde left on each side; `www.` opened as `https://`; disallowed HTML removed instead of shown as text. A separate change closes them right after.
