@@ -42,6 +42,35 @@ Grade: 3. About 2,600 files change (every marker and citation of an id, 672 dele
 - Every `@implements_req`, `@tests_req`, `@accepts_req` marker and id citation in `src`, `test`, `scripts`, `docs`, `skills` and `.agents`, rewritten under the mapping.
 - `test/site/requirementsViewer/scopes.ts` and the model; fixtures follow.
 
+## Evidence and lists for review
+
+No loss, every citation rewritten (`scripts/requirements_renumber.py --check` on the `okfreq trace` at the base and at the head): 665 requirements in force at the base, 671 at the head (six split parts); marker lines 9,536 to 9,556 (the added lines are the hand markers on split parts); 1,976 files and 13,418 citations compared; 52 hand changes matched, all listed under "Hand changes" of `requirements/id-mapping-2026-12.md`. Not provable by this check: new files of this change (read in review), history files (left as they are by design), ids outside the repository.
+
+Wording check at the head: 671 requirements, 683 advisory warnings: 261 `description-length`, 154 `one-shall`, 197 `title-length`, 65 `implementation-detail`, 6 `title-imperative`. The parts of the six splits get none.
+
+`gfm` after the change, each with what it renders (GFM spec 0.29 section or GitHub page) and its deviation:
+
+| Id | Renders | Deviation |
+| --- | --- | --- |
+| StRS-GFM-001, 002 | fenced code blocks (spec 4.5), diff highlighting and copy of the code | none |
+| StRS-GFM-003 | the GFM constructs as on GitHub | none |
+| SwRS-GFM-001, 002, 003, 005, 006 | CommonMark blocks and inline code (spec 4, 6), wrapping, right-to-left text | none |
+| SwRS-GFM-004 | pipe table tints (spec 4.10, extension) | display setting, see below |
+| SwRS-GFM-007, 008, 009 | fenced code highlighting, diff blocks | none |
+| SwRS-GFM-010, 011 | copy button on code blocks | none |
+| SwRS-GFM-012 | code block background | display setting, see below |
+| SwRS-GFM-013 | autolinks (spec 6.9 extension) | bare e-mail addresses are not linked |
+| SwRS-GFM-014 | strikethrough (6.5), footnotes (GitHub), pipe tables (4.10) | a single `~x~` pair stays literal |
+| SwRS-GFM-015 | GitHub alerts end with their block quote | none |
+| SwRS-GFM-016 | task list items (5.3) | none |
+| SwRS-GFM-017 | raw HTML tables (6.6) | the tagfilter is replaced by the sanitizer allow-list |
+
+`markdown-extensions`: StRS-MDEXT-001 (legacy bold markers as admonitions, checkboxes outside list items), StRS-MDEXT-002 (radio choices), SwRS-MDEXT-001 to 006 (legacy bold markers, task markers outside list items, toggling a checkbox in a table cell, colour spans, radio list, choosing an option).
+
+The `rendering-core` and `code-blocks` moves, the six splits with the old scenario or path and its new place, and the eight `relates_to` entries are in `requirements/id-mapping-2026-12.md` (reasons per row; scenario rows per split) and in the log entry.
+
+Open points for the owner: SwRS-GFM-004 (table tints) and SwRS-GFM-012 (dark code background by a setting) sit in `gfm` as the specification names them, though `gfm` should hold no display setting; the owner decides whether they move to `preview`.
+
 ## Human decisions
 
 The owner decided the 13 scopes, the clean start with a committed mapping, the six splits and the title and statement rules.
