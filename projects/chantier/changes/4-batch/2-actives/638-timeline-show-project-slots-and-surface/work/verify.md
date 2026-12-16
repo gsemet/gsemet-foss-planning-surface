@@ -62,4 +62,13 @@ Still wrong (judged at 77d2172):
 ## Left behind
 No board, port or background task of mine runs. The detached base worktree was removed. `C:\Users\gaeta\AppData\Local\Temp\chantier-vq-l0y9kr2j` (a demo copy of round 1 that my shell could not remove) remains; other `chantier-vp-*`, `chantier-vprobe-*` and `chantier-audit-*` folders under the temporary folder are not all mine.
 
-NOT VERIFIED
+## Description re-read again at 77d2172 (forge, `gh pr view 674 -R gsemet/chantier`): the three faults are fixed
+
+- The "Not drawn today" sentence is gone; the Surface bullet reads "drawn when the server gives `timeline.slots.surface` (the surface-limit setting does, in the PR below)", true on this base (`evidence/r2/both.out`, `lim3.out`).
+- The six images appear once, by their `user-attachments` URLs, with captions naming c1e22ae and 77d2172 and "temporary data copy, `surface.slots: 3`". Downloaded with `curl -L`: six `200 image/png`, and the md5 of each equals my image in `work/shots/` (before/after pc and phone, both-lines pc and phone), which I opened as images: no user name, no home folder. No second set, no relative link.
+- Review box: `log CR-638` now holds `2026-12-16T13:54:31Z driver note r2 inspector APPROVE at df1cebc on the uncommitted diff, committed as 77d2172 after the rebase (carried from df1cebc)`. The diff since df1cebc (CSS sticky/clip, inset shadow, docs PNG) is the one I judged.
+- Facts stated (Summary, Deliverables, Blast radius, Known gaps, `docs/chantier-web.md`) match the diff and my proofs; Verified, CI and gate boxes are unchecked and say why ("long gate running"), no `STALE` mark, no `UNVERIFIED` gap.
+
+For the Driver: the long gate at 77d2172 and the CI jobs were still pending when I judged (the first `eval-dry-run (ubuntu-latest)` had passed); they are not mine to run and the description does not claim them.
+
+VERIFIED
