@@ -1,3 +1,5 @@
+> **Do not merge yet.** The owner's review of the approved StRS this pull request changes (StRS-EDIT-003, 006, 009 and 015, listed under "Approved requirements changed") is pending. Merge only after that review.
+
 ## Summary
 
 Rewrites the requirement texts of the `editing` scope (19 StRS, 133 SwRS, and four new SwRS) under the requirements guidelines: a short third-person title, one statement with one SHALL and "Markdown OKF Studio" as its subject, a third-person user need, the cases of a behaviour as typed scenarios, and the implementation details (message names, setting keys, pixels, milliseconds) in the verification notes. Nothing the extension does changes: only requirement texts, and the marker, comment and test-title lines that follow four splits.

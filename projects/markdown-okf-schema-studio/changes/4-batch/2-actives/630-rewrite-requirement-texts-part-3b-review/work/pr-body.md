@@ -1,3 +1,5 @@
+> **Do not merge yet.** The owner's review of the approved StRS this pull request changes (StRS-REVIEW-001, 002, 004 and 005, listed under "Approved requirements changed") is pending. Merge only after that review.
+
 ## Summary
 
 The requirements of the scope `review` (comment threads, TODO notes, change bars, diffs, picture frames) are reworded under the requirements guidelines: a short third-person title, one statement with one SHALL and "Markdown OKF Studio" as its subject, a third-person user need, typed scenarios, and implementation details in the Verification notes. Four SwRS that carried two or three behaviours are split: SwRS-REVIEW-007 into three, 015, 053 and 054 into two each. Nothing the extension or the review skill does changes.
@@ -81,7 +83,7 @@ StRS-REVIEW-001, 002, 004 and 005 are approved. They are reworded under the guid
 
 ## Evidence
 
-- Wording check, `uv run --no-sync --group requirements python scripts/check_requirement_wording.py requirements`, at `6dea2b4`: exit 0, 145 warnings, none under the `review` folders. At the base `7531b8a`: 269 warnings, 124 in `review` (39 description-length, 5 implementation-detail, 33 one-shall, 4 title-imperative, 43 title-length). The other scopes keep the same count per rule.
+- Wording check, `uv run --no-sync --group requirements python scripts/check_requirement_wording.py requirements`, at `9704551` (carried from `6dea2b4`): exit 0, 145 warnings, none under the `review` folders. At the base `7531b8a`: 269 warnings, 124 in `review` (39 description-length, 5 implementation-detail, 33 one-shall, 4 title-imperative, 43 title-length). The other scopes keep the same count per rule.
 - Markers: `okfreq trace requirements --json` at the base and the head differ only for SwRS-REVIEW-007, 015, 053, 054 and the new 077 to 081 (24 markers moved, plus one `@implements_req` added for each of 079, 080 and 081); `just check-markers` passes with `scripts/marker-baseline.json` unchanged; `okfreq validate --check-links` passes.
 - Outside `requirements/`, the diff holds only marker lines, one comment, and the change to the wording test.
 
@@ -295,10 +297,10 @@ StRS-REVIEW-001, 002, 004 and 005 are approved. They are reworded under the guid
 - [x] New or changed tests: the wording test is adjusted; no behaviour change
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [x] Local gates at `6dea2b4`: `just check` passes (unit: 7253 pass, 0 fail, 15 todo); `just requirements-ids-check` passes; `just check-markers` passes; wording script: 0 warnings in the scope
-- [x] Review: approved at `6dea2b4` (second pass)
-- [x] Verified at `6dea2b4`
-- [x] CI green at `6dea2b4` (pull request checks, and the heavy run of the branch after one rerun of a flaky real-window job)
+- [x] Local gates at `6dea2b4` (carried to `9704551`, clean rebase onto the editing PR): `just check` passes (unit: 7253 pass, 0 fail, 15 todo); `just requirements-ids-check` passes; `just check-markers` passes; wording script: 0 warnings in the scope
+- [x] Review: approved at `9704551` (carried from `6dea2b4`, second pass)
+- [x] Verified at `9704551` (carried from `6dea2b4`)
+- [x] CI green at `6dea2b4`, not yet read at `9704551` (pull request checks, and the heavy run of the branch after one rerun of a flaky real-window job)
 
 </details>
 
