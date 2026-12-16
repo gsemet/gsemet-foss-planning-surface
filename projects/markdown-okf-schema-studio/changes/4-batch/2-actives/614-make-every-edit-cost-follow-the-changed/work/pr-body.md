@@ -54,11 +54,11 @@ Grade: 1. Tests, campaign code and a requirement scenario only; a plain `git rev
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): new tests, no previous behaviour to fail on
+- [x] New or changed tests: new tests only, no previous behaviour to fail on
 - [ ] Requirements: `LIFE-069` scenario S13, markers in the tests, `just requirements-update` run
 - [x] Changelog: No user-facing change
-- [ ] Local gates at `<sha7>`:
-- [ ] Review: approved at `<sha7>`
+- [x] Local gates at `d0112d4`: `just check` passes (its `unit` step failed once on a preference test of `hostBridgeInChromium` under load, passes alone twice and in a full `just unit` rerun: 7292 pass, 0 fail, 45 todo)
+- [x] Review: approved at `d0112d4`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
