@@ -69,3 +69,8 @@ Renders; matches the diff. Two lines are stale now that this proof exists, for t
 Process: the base worktree for the before was detached at 75d163e and removed; no board or browser process of mine is left (the probe stops its board in a `finally`).
 
 VERIFIED
+
+## PR description, short pass (posted text at 2378f8ee321f4d8fceec49e193dc4e21ac2c85c6)
+Read with `gh pr view 676 --json body,headRefOid`: head 2378f8ee..., the stale lines above are settled (screenshots section with four images captioned 75d163e / 2378f8e, boxes checked with the SHAs this proof records, no UNVERIFIED mark, only the classic scroll bar gap kept as Known gaps, matching check 6). Facts match checks 1-10, the 124-passed run, the gate and review notes. Four image URLs fetched: see the run's status lines. Internal references only under Internal references.
+Wording: Changes: "- `docs/web-board.md`: one sentence for the user." -> "- `docs/web-board.md`: one sentence for the user, and `docs/web-board/batch-pc.png` retaken with the shadow."
+VERIFIED

@@ -38,3 +38,16 @@ Fourth series (2026-12-16, shown as mockups; the user: "A partout", A everywhere
 19. Told to the user with these questions, no objection: names and shape as in section 4 of the specification, `manifest.json`, format number starting at 1; the schema sits beside the example and is not written in the folder at each run.
 
 No open question is left from the spec critic or the first specification.
+
+Fifth exchange (2026-12-16), on the final specification:
+
+20. studio-share-Q22: **The user agrees with one change: everything must be easy to override.** The user: "ok mais [...] il faut que tout soit surchargeable facilement (css,...) pour que adapte change directement et facilement (il le fera faire par un agent) les chunk html. ca doit etre decrit dans le skill egalement, normalement avec ces chunks s'ils sont bien faits, n'importe quel agent peut finir la personnalisation tout seul. en gros, tu vas fournir des chunks, et on verra bien dans markdown studio si celui ci est capable de regenerer exactement sa sortie avec juste en customisant les chunks que tu fournis."
+    - A host may restyle anything inside the bodies, not only the colours: fonts, sizes, spacing, borders, corners, layout, hidden parts. This replaces the line of section 7 that says a host does not style the classes inside the bodies.
+    - So the class names of the bodies are part of the contract: each is documented with what it marks, and covered by the format number (added: no change; removed or renamed: raised). The guard test covers them.
+    - A host's plain rule wins over the delivered stylesheet, without `!important`, whatever the order in which the two load. A host may also leave `viewer.css` out and bring its own stylesheet. No appearance is fixed in an inline style that a host stylesheet cannot override.
+    - A host may also transform the HTML of a body at build time: documented as allowed, with what must stay for the script to work.
+    - The installed skill `okfreq` explains the customisation completely, so that an agent in another project can do it alone, with the command, the folder and the skill, without this repository or its documentation site: steps, names, recipes (colours, fonts, a block's layout, hiding a part, own stylesheet, dark mode, diagrams, wrapping in a frame), and how to check the result.
+    - Acceptance target: Markdown OKF Studio regenerates its present output exactly by customising the chunks only. The trial itself is Studio's, started by its owner, not part of this change. In this change, the evidence is an agent that gets only the installed skill and a chunks folder, and restyles and wraps the example bundle's report to a given look.
+    - Griller's check at okf-schema `f9d4df9` and Studio `230f888f`: the rules of the two `viewer.css` that style the report are identical line for line; okf-schema only adds base rules, a page header and about ten rules at the end, and the same class names appear in both generators. The target is realistic; the new specification must not rename these classes.
+
+The specification is updated for this point, then the changed part is shown to the user again.

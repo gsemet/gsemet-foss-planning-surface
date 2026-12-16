@@ -18,3 +18,9 @@ Decided in `okfreq-embeddable-report` on 2026-12-16, and binding here:
 - studio-share-Q14: the bodies come without the Mermaid script. The Read the Docs version draws the diagrams with the documentation's own tool (`sphinxcontrib.mermaid` is already in `docs/source/conf.py`).
 - studio-share-Q15: scope colours are replaceable; the dark version of Read the Docs lightens them.
 - studio-share-Q17: the Read the Docs version turns the report's `/` key off, since Sphinx uses it for its own search; the button opens the report's search.
+
+Fixes from the spec critic (checked by the Griller at `f9d4df9`), no choice for the user:
+- The white values also replace the cream in the site's own frame (page background, top bar), wherever the embeddable report puts those rules; the "no cream value" test covers them.
+- The HTML reports are in no released version (latest tag v0.19.0): the text for the release notes presents them as new, white, with the two public addresses, and does not mention the cream.
+- `docs/source/_ext/okfreq_report.py` joins the `style`, `style-check`, `lint` and `typecheck` recipes of the `justfile`, named in section 4.
+- All 37 requirements are `proposed` and none is approved: adding a diagram to one needs no new approval. The wording of that question is corrected.

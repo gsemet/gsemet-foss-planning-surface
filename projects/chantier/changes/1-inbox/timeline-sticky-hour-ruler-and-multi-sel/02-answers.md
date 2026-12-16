@@ -43,3 +43,11 @@ Still open: the strength of the lines at rest (0.42 proposed) and the destinatio
 ## Q9 — A small highlight on the top bar (added by the user, amends Q2)
 
 The user, 2026-12-16: the selection is now seen; "il faudrait un petit highlight en haut sur la barre du haut". So each selected run also marks its span on the hour ruler. Proposed in prototype v3: a light tint (opacity 0.2) of the run's lane colour behind the hours, from its start to its end; no pill, no text, no frame; two spans that overlap both show. An open run's tint stops at its last block, at now. Awaiting the user's verdict on its look.
+
+## Verdict on prototype v3 (2026-12-16)
+
+The user: "Oui, c'est bon". `work/prototype-timeline.html` is the target for: the outline of the selected run (Q8), no hover lighting while something is selected (Q8), the tint on the hour ruler (Q9), dragging in every direction, from a block too (Q7), and the lines at rest at 0.42 (Q3, the prototype's default). Its page controls are not part of the change.
+
+## Restatement and destination (2026-12-16): grilled enough
+
+Restated to the user in ten points (they are in `01-intent.md`); answer: "Complet, batch en cours". Destination: batch-36, after CR-638, CR-643 and CR-649, which touch the same view.

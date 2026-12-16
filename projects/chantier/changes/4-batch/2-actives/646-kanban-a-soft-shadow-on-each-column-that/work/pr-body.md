@@ -47,7 +47,7 @@ Grade: 1. Local to the Batch Kanban tab and the column sheet, off unless the tab
 - `ui/shade.js` (new): the rule (`shadeOf`) and `bindShade`, which sets `data-shade` on each `.column-body` from a capture-phase scroll listener and a `ResizeObserver` on the columns and their cards, reading all then writing all.
 - `views/batch-kanban.js`: binds it in `mount`, re-sets the states in `after` (a redraw loses them), removes both at cleanup.
 - `css/components/column.css`, `css/tokens.css`, `DESIGN.md`: the shadow, its two tokens and the rule.
-- `docs/web-board.md`: one sentence for the user.
+- `docs/web-board.md`: one sentence for the user; `docs/web-board/batch-pc.png` retaken so the page shows the shadow.
 - Tests: the rule under Node (fits, top, middle, end, 1 px from each end) and the shadow's `pointer-events: none` in the shipped sheet.
 
 ## Human decisions

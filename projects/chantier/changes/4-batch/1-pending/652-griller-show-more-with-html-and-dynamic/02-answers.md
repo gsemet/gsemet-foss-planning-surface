@@ -74,4 +74,16 @@ Grilled with the user in French, 2026-12-16. Answers recorded in English.
   the CR's folder (the folder moves with the CR).
 
 Destination: running batch
-- **Q17 (not in this CR).** After the specification was final and the CR was in batch-36 as CR-652, the user asked that a Griller in a session of its own end with a very clear closing message (done, or what remains). Not added here, so the specification in the batch stays as it was; filed as its own inbox item (same area: the Griller's card).
+- **Q17. A clear closing message** (user, 2026-12-16, after the specification was final; French, summarised): a
+  Griller in a session of its own ends with a very clear message to the user: "my work is done, you can close this
+  session", or "careful, X and Y remain before you close it", naming the CR's state in plain words (grilled /
+  specified / placed: next batch, running batch with the Chief of Staff told, or left in the backlog / not finished)
+  and what remains. Cause: sessions ended as done with no way to tell whether the CR was specified, planned or still
+  being grilled.
+- **Q18. Questions through the tool, in batches, naturally** (user, same time): the Griller always asks through the
+  host's question tool (`AskUserQuestion` on T3 Code), several questions at once in a batch when it has several, never
+  as a numbered text list answered by "1.A, 2.B", and never only after the user asks it to use the tool.
+- **Decision on Q17 and Q18**: the user asked the Chief of Staff to update CR-652 with both, so the specification
+  gains them (part 1's topic or the Griller's card `## Ending` / `## How you grill`, a Decisions row, the card test).
+  The separate inbox item `griller-ends-with-a-clear-closing-messag` then duplicates them and is dropped by the Chief
+  of Staff on the user's word.
