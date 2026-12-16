@@ -1,0 +1,9 @@
+005/134 base(orig) {'implementing files': 11, 'tested files': 17, 'tests_req scenario markers': 39} head(orig+new) {'implementing files': 11, 'tested files': 17, 'tests_req scenario markers': 36}
+031/135 base(orig) {'implementing files': 5, 'tested files': 7, 'tests_req scenario markers': 15} head(orig+new) {'implementing files': 6, 'tested files': 10, 'tests_req scenario markers': 15}
+045/136 base(orig) {'implementing files': 6, 'tested files': 7, 'tests_req scenario markers': 24} head(orig+new) {'implementing files': 8, 'tested files': 11, 'tests_req scenario markers': 23}
+105/137 base(orig) {'implementing files': 3, 'tested files': 8, 'tests_req scenario markers': 15} head(orig+new) {'implementing files': 3, 'tested files': 9, 'tests_req scenario markers': 15}
+accepted equal True
+005/134 impl lost [] impl added [] | tested lost [] tested added []
+031/135 impl lost [] impl added [] | tested lost [] tested added []
+045/136 impl lost [] impl added [] | tested lost [] tested added []
+105/137 impl lost [] impl added [] | tested lost [] tested added []

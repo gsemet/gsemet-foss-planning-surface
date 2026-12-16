@@ -18,6 +18,7 @@ Other Z/Y chords (for example Cmd+Y on macOS) and keys pressed during an IME com
 - New shared `src/page/modules/fieldUndoKey.ts`; `keepUndoInControl` uses it, so the raw YAML box, value, key, list item and custom key inputs get the fix.
 - Same handler on the "New field name" input, the file picker search, label rename, new comment and reply boxes, inline threads and the find bar.
 - Block and table-cell boxes keep their VS Code path (their handler runs first).
+- Tests: page tests for each field, a real-window scenario (custom editor and side preview), and a Chromium test of the embedded Studio (the document's own undo does not run).
 - Requirements, user docs and changelog updated.
 
 ## Impacts
@@ -30,12 +31,12 @@ Grade: 1. Page-only change to key handling in text fields; a `git revert` restor
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed at c2cb57f (17 steps); `just preflight`, heavy CI, the real-window scenario and the macOS checks not run yet
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at c2cb57f (17 steps; 215d894f only changes a test); heavy CI passed at 215d894f (run 49872435908), including the real-window scenario; `just preflight` and the macOS checks not run
+- [x] Review (inspector approved at c2cb57f; the test-only fix committed as 215d894f was approved before its commit)
+- [x] CI green
 
 ## Known gaps
 
