@@ -4,8 +4,8 @@ The requirements of the `frontmatter`, `preview`, `tables` and `trust` scopes st
 
 ## Deliverables
 
-- The wording check (`scripts/check_requirement_wording.py`) reports 0 warnings in the four scopes (189 at the base); the other scopes' counts are unchanged (410 lines left, all in other scopes).
-- 15 SwRS that held two behaviours are split into 15 new SwRS, with their markers moved: frontmatter 035 to 037, preview 070 to 075, tables 028 to 030, trust 023 to 025. Each pair relates to each other and the parent StRS cite the new part in their Main paths.
+- The wording check (`scripts/check_requirement_wording.py`) reports 0 warnings in the four scopes (189 at the base); the other scopes' counts are unchanged (409 warnings left, all in other scopes).
+- 15 SwRS that held two behaviours are split into 15 new SwRS, with their markers moved: frontmatter 035 to 037, preview 070 to 075, tables 028 to 030, trust 023 to 025. Each pair relates to each other and the parent StRS of each cite the new part in their Main paths.
 - Every `tables` SwRS names the table form it covers.
 - The per-requirement tables (old and new title and statement, where each extra clause went, each SwRS read for splitting, uncovered scenarios, meaning corrected, known issues, requirements in the wrong scope) are posted as comments on this pull request, one per scope.
 
@@ -25,7 +25,7 @@ Grade: 1. Documentation and marker lines only; `git revert` restores the previou
 
 ### Approved requirements changed
 
-Five approved StRS are reworded, form only, with the owner's agreement ("yes, form only"). `approved_by` and `approved_at` are set. The owner's review is requested before the merge.
+Five approved StRS are reworded, form only, with the owner's agreement ("yes, form only"). `approved_by` and `approved_at` are set. The owner's review is to be requested before the merge.
 
 <details><summary>Old and new text of the five StRS</summary>
 
@@ -100,16 +100,16 @@ Content added or moved beyond form:
 ### Known gaps
 
 - SwRS-PREVIEW-031 still states its two percentage limits in the statement; they are user-visible limits, not pixel or millisecond values, and are left for the next pass.
-- The wording check stays advisory here; the other nine scopes keep their warnings (410 lines) for the later parts of the rewrite.
+- The wording check stays advisory here; the other nine scopes keep their warnings (409 warnings) for the later parts of the rewrite.
 - A few requirements seem to belong to another scope and stay where they are, listed in the scope comments.
 
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): none; no behaviour change, one test input moved (see Changes)
-- [ ] Requirements: SwRS reworded and split, markers moved, `just requirements-update` run
+- [x] Requirements: SwRS reworded and split, markers moved, `just requirements-update` run
 - [x] Changelog: no user-facing change
-- [ ] Local gates: wording check, `just requirements-lint`, `just check-markers`, `okfreq validate --check-links`, `just requirements-ids-check`, `incrementalSanitizeCorpus` test
-- [ ] Review
-- [ ] CI green
+- [x] Local gates: wording check, `just requirements-lint`, `just check-markers`, `okfreq validate --check-links`, `just requirements-ids-check`, `incrementalSanitizeCorpus` test
+- [x] Review: approved at 5b3923c (carried from 282452d)
+- [x] CI green at 5b3923c
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

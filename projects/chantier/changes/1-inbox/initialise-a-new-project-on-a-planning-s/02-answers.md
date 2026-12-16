@@ -29,3 +29,19 @@ A CLI command (`chantier init --project <surface>/projects/<name> --remote <url>
 ## Q4. After the creation
 
 A check that says what is left to do: clone missing, remote unreachable, no long gate, planning sync, `gh` not logged in.
+
+## Q5. Pure idea, no repository, no remote
+
+The init also creates the repository: it proposes `gh repo create` (private or public, the user's choice), then clones it, on the user's yes (one forge action).
+
+## Q6. Re-running on a half-initialised or complete project
+
+Completes what is missing without overwriting: creates the missing, leaves every existing file as it is, lists `created` / `exists` / `differs` (for instance a `checkout.yml` that does not match the given remote).
+
+## Q7. Migration of a project tracked in `.agents/changes/`
+
+Moves: the CRs leave `.agents/changes/` for the surface's `projects/<name>/changes/`. A running batch blocks the migration.
+
+## Q8. Writing in the surface while the Board (planning sync) is not running
+
+Writes locally, unpublished, says so, and the final check reminds it; published at the next Board (as an isolated Griller does).
