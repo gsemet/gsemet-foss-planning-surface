@@ -27,3 +27,29 @@ Base: chantier/batch-36/cr-646-batch-kanban-a-soft-shadow-where-a-colum. All cla
 Wording: none (no PR description was asked of me).
 
 VERIFIED
+
+## PR description pass (posted body, head 34262f1)
+
+Checked against the diff, this file and `gh pr checks 677` (all 8 jobs pass at 34262f1, macOS rerun green). Figures AGENTS.md 484/51,244 -> 153/15,737 and CONSTITUTION.md 514 lines: match. Fault: the posted "553 lines and 18,740 bytes" pairs two separate copies (claim 2: 553 lines / 16,537 bytes, and 156 lines / 18,740 bytes), so it has no proof. The new bullet is 7 lines (git diff of AGENTS.md; claim 4 says 7-line), not 8.
+
+Wording: Deliverables: "AGENTS.md: ... replaced by one 8-line bullet" -> "replaced by one 7-line bullet"
+Wording: Test plan: "the guard fails on copies of 553 lines and 18,740 bytes" -> "the guard fails on a copy of 553 lines and on a copy of 18,740 bytes"
+
+NOT VERIFIED (description only; the CR's own claims above stay VERIFIED at 34262f1)
+
+## PR description pass 2 (posted body, head 34262f1bc9a925e3caac914e073d5fb0c57f5fd4)
+
+`awk 'NR>=77&&NR<=84' AGENTS.md | wc -l` in the worktree at 34262f1: 8. The bullet starts at line 77 ("The CLI's scope:", kept) and ends at line 84; the diff's added hunk (+78,7) counts only the 7 new lines after the kept first one. So "7-line bullet" is wrong for the bullet. CI: `gh pr checks 677`, 8 jobs pass at 34262f1. Other figures (484/51,244 -> 153/15,737; 514 lines; 553 lines; 18,740 bytes) match claims 1-2.
+
+Wording: Deliverables: "replaced by one 7-line bullet" -> "replaced by one 8-line bullet"
+Wording: Deliverables: "batch-35's measured first call" -> "the measured first call of a Driver in the last batch" (internal reference outside Internal references; also in Human decisions: "batch-35's figure")
+
+NOT VERIFIED (description only)
+
+## PR description pass 3 (posted body, head 34262f1bc9a925e3caac914e073d5fb0c57f5fd4)
+
+Posted body read with `gh pr view 677 --json body`. Bullet: AGENTS.md lines 77-84 = 8 lines (pass 2 count), body says "8-line": match. No batch-35 or other CR/batch mention outside Internal references. Figures 484/51,244 -> 153/15,737, CONSTITUTION.md 514 lines: match (claim 1; wc at head). Guard "a copy of 553 lines and a copy of 18,740 bytes": claim 2. "613 passed": work/scratch/gate5.log line 26 and coder/r2.md. CI: `gh pr checks 677`, 8 jobs pass at 34262f1 (macOS both pass). Files listed in Changes match `git diff --stat` (13 files). Review box: notes "r2 approved at 2378f8e, committed as 34262f1b". Verified box: claims 1-10 above at 34262f1. Host-row figures: claim 8. Details fold and sections render.
+
+Wording: none
+
+VERIFIED (description)

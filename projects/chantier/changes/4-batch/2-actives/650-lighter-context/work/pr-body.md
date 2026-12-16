@@ -8,7 +8,7 @@ Every session of this project loads `AGENTS.md` whole and pays for it at each ca
 - `CONSTITUTION.md` (514 lines): an opening paragraph, an index, one heading per theme, one subheading per command. It is named as code, never linked, so `chantier rules` does not list it and no session loads it at start.
 - Size guard `test_agents_md_stays_short`: fails over 500 lines or 18,000 bytes and tells the reader to move text, never to raise the limit. A second test holds that `rules` does not list `CONSTITUTION.md`.
 - Pointers follow the text: `CONTRIBUTING.md`, `docs/protective-rules.md` (C26), the header of `board/griller.py`, and the tests that pin phrases.
-- Host row `start-driver` and `docs/proofs/t3code.md`: batch-35's measured first call of a Driver (69.9k tokens, 35 Drivers), dated and marked "before the shorter `AGENTS.md`". No figure for the shorter file is written.
+- Host row `start-driver` and `docs/proofs/t3code.md`: the measured first call of a Driver in the last batch (69.9k tokens, 35 Drivers, 10-12 December 2026), dated and marked "before the shorter `AGENTS.md`". No figure for the shorter file is written.
 - No screenshot: nothing visible changes.
 
 ## Blast radius
@@ -37,7 +37,7 @@ Grade: **1**. Documentation moves and one test; a plain `git revert` restores th
 ## Human decisions
 
 - The moved text goes to one root `CONSTITUTION.md`; `AGENTS.md` holds at most 500 lines and 18 KB; the kept rules are not rewritten.
-- The host row carries batch-35's figure only, marked as measured before the shorter file.
+- The host row carries that measured figure only, marked as measured before the shorter file.
 
 ## Impacts
 
@@ -47,10 +47,10 @@ Sessions start about 9k tokens lighter, an expectation and no target. Anyone cha
 
 - [x] New or changed tests: the size guard and the rules test (new), six tests re-pointed at `CONSTITUTION.md`
 - [x] Local gates at `34262f1`: `just check-changed <base>`: pass (613 passed)
-- [x] Evidence: the guard fails on copies of 553 lines and 18,740 bytes; `experiments/context.py` reproduces batch-35's table, at `34262f1`
+- [x] Evidence: the guard fails on a copy of 553 lines and on a copy of 18,740 bytes; `experiments/context.py` reproduces that measure's table, at `34262f1`
 - [x] Review: approved at `34262f1`
 - [x] Verified at `34262f1`
-- [ ] CI green at `34262f1`
+- [x] CI green at `34262f1`
 
 </details>
 
