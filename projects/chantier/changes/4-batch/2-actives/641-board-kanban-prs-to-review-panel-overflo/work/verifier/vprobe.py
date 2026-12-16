@@ -141,7 +141,9 @@ def main():
                         res.update(w=w, tab=tab, touch=touch, mode=a.mode)
                         rows.append(res)
                         if a.shots:
-                            page.evaluate("window.scrollTo(0,0)")
+                            import os
+                            if not os.environ.get("ENDSHOT"): page.evaluate("document.querySelectorAll('.prbody,.prcol,.main,.batch *').forEach(e=>{e.scrollTop=0}); window.scrollTo(0,0)")
+                            else: page.evaluate("(document.querySelector('.prpanel')||document.querySelector('.batch .prcol')).scrollIntoView({block:'start'})")
                             page.screenshot(path=str(out / f"{a.mode}-{tab}-{w}{'t' if touch else ''}.png"), animations="disabled")
                     ctx.close()
             br.close()

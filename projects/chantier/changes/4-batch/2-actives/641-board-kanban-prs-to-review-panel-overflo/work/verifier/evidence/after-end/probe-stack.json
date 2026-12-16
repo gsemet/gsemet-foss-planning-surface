@@ -1,0 +1,118 @@
+[
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 233.625,
+  "tabpanelH": 200,
+  "beside": false,
+  "viewH": 200,
+  "bwrapH": 476.625,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 375,
+  "tab": "kanban",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2072.3125,
+  "beside": false,
+  "viewH": 2072.3125,
+  "bwrapH": 2443.3125,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 375,
+  "tab": "graph",
+  "touch": false,
+  "mode": "stack"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 727,
+  "beside": false,
+  "viewH": 727,
+  "bwrapH": 1090,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 375,
+  "tab": "kanban",
+  "touch": true,
+  "mode": "stack"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2072.3125,
+  "beside": false,
+  "viewH": 2072.3125,
+  "bwrapH": 2443.3125,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 375,
+  "tab": "graph",
+  "touch": true,
+  "mode": "stack"
+ }
+]

@@ -1,0 +1,24 @@
+PASS 100% default, bar shown {'kz': '{"--kz":"1"}', 'colW': 221.328125, 'boardW': 688, 'sw': 688, 'sl': 0, 'cardH': 185.78125, 'fs': 14, 'pressed': 'false', 'tiny': 0, 'cards': 9, 'outV': False, 'inV': False, 'vbarShown': 'flex', 'lsZ': None, 'lsC': None}
+PASS out: 0.667, col narrower, text smaller {'kz': '{"--kz":"0.667"}', 'colW': 221.328125, 'boardW': 688, 'sw': 688, 'sl': 0, 'cardH': 98.109375, 'fs': 14, 'pressed': 'false', 'tiny': 0, 'cards': 9, 'outV': False, 'inV': False, 'vbarShown': 'flex', 'lsZ': '0.6
+PASS out again: 0.5, out disabled {'kz': '{"--kz":"0.5"}', 'colW': 221.328125, 'boardW': 688, 'sw': 688, 'sl': 0, 'cardH': 73.375, 'fs': 14, 'pressed': 'false', 'tiny': 0, 'cards': 9, 'outV': True, 'inV': False, 'vbarShown': 'flex', 'lsZ': '0.5', 'lsC': None}
+PASS in,in: back at 1 (stop), then in {"--kz":"1"}
+PASS max 1.5, in disabled, pans (scrollW > boardW) {'kz': '{"--kz":"1.5"}', 'colW': 300, 'boardW': 688, 'sw': 924, 'sl': 172, 'cardH': 272.171875, 'fs': 14, 'pressed': 'false', 'tiny': 0, 'cards': 9, 'outV': False, 'inV': True, 'vbarShown': 'flex', 'lsZ': '1.5
+PASS ctrl+wheel down zooms out {"--kz":"1.168"}
+PASS pan right button moves (145, 236)
+PASS ArrowLeft moves (236, 0)
+PASS Shift+wheel moves (0, 236)
+PASS background drag moves (236, 36)
+PASS compact on: all tiny, pressed {'kz': '{"--kz":"1.5"}', 'colW': 300, 'boardW': 688, 'sw': 924, 'sl': 36, 'cardH': 39, 'fs': 14, 'pressed': 'true', 'tiny': 9, 'cards': 9, 'outV': False, 'inV': True, 'vbarShown': 'flex', 'lsZ': '1.5', 'lsC': 'on'}
+PASS compact off by Enter false
+PASS compact on again by Space (focus kept) 9
+PASS tiny card opens the folder, stays marked 1
+PASS reload keeps zoom and compact ('{"--kz":"1.5"}', '{"--kz":"1.5"}')
+PASS after a change of project same prefs {"--kz":"1.5"}
+PASS junk stored values give 100% and normal {"--kz":"1"}
+PASS NaN stored gives 100% {"--kz":"1"}
+PASS storage off: both still work {'kz': '{"--kz":"0.667"}', 'tiny': 9}
+PASS phone default 100%, normal {'kz': '{"--kz":"1"}', 'colW': 301.859375, 'boardW': 351, 'sw': 926, 'sl': 0, 'cardH': 145.78125, 'fs': 14, 'pressed': 'false', 'tiny': 0, 'cards': 9, 'outV': False, 'inV': False, 'vbarShown': 'flex', 'lsZ': None, 'lsC': None}
+PASS phone zoom out 0.5: column narrower than at 100% (301.859375, 150.921875)
+PASS phone pinch zooms the kanban ('{"--kz":"0.5"}', '{"--kz":"1"}')
+PASS kanban box touch-action pan-x pan-y pan-x pan-y
+FAILED: 0
