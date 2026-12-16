@@ -1,0 +1,147 @@
+[
+ {
+  "item": 2,
+  "name": "notifications mark by project",
+  "ok": true,
+  "detail": [
+   [
+    "shop-api",
+    {
+     "title": "Notifications (3)",
+     "marks": 1,
+     "vis": [
+      "block"
+     ]
+    }
+   ],
+   [
+    "mobile-app",
+    {
+     "title": "Notifications",
+     "marks": 0,
+     "vis": []
+    }
+   ],
+   [
+    "docs-portal",
+    {
+     "title": "Notifications (2)",
+     "marks": 1,
+     "vis": [
+      "block"
+     ]
+    }
+   ],
+   [
+    "*",
+    {
+     "title": "Notifications (5)",
+     "marks": 1,
+     "vis": [
+      "block"
+     ]
+    }
+   ]
+  ]
+ },
+ {
+  "item": 3,
+  "name": "neither: no icon, no data line (collapsed)",
+  "ok": true,
+  "detail": {
+   "hico": 0,
+   "heardText": "",
+   "heardH": 0
+  }
+ },
+ {
+  "item": 3,
+  "name": "expanded shows the data line (today's)",
+  "ok": true,
+  "detail": "Data: 1 s ago"
+ },
+ {
+  "item": 4,
+  "name": "project menu whole, over main, >=260",
+  "ok": true,
+  "detail": {
+   "what": [
+    "BUTTON.row sfc",
+    "B.",
+    "BUTTON.row on",
+    "BUTTON.row on",
+    "DIV.menu"
+   ],
+   "l": 8,
+   "t": 116,
+   "w": 260,
+   "h": 195,
+   "right": 268,
+   "bottom": 311,
+   "sideRight": 60,
+   "vw": 1400,
+   "vh": 860,
+   "hit": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "rows": [
+    "surface | overview · 3 projects",
+    "D | docs-portal | batch-02 · 25 %",
+    "M | mobile-app",
+    "S | shop-api | batch-03 · 11 %"
+   ],
+   "clipped": false
+  }
+ },
+ {
+  "item": 4,
+  "name": "project menu works (switch to mobile-app) and stays collapsed",
+  "ok": true,
+  "detail": "p=mobile-app&v=triage"
+ },
+ {
+  "item": 6,
+  "name": "change of project keeps collapsed",
+  "ok": true,
+  "detail": null
+ },
+ {
+  "item": 6,
+  "name": "All projects keeps collapsed",
+  "ok": true,
+  "detail": "p=*&v=home"
+ },
+ {
+  "item": 4,
+  "name": "sync panel whole, 300 wide, over main",
+  "ok": true,
+  "detail": {
+   "what": [
+    "DIV.ah",
+    "DIV.ah",
+    "BUTTON.abtn pri",
+    "DIV.aa",
+    "DIV.apop"
+   ],
+   "l": 8,
+   "t": 585.484375,
+   "w": 300,
+   "right": 308,
+   "bottom": 769.8125,
+   "sideRight": 60,
+   "vw": 1400,
+   "hit": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "text": "Planning sync synced | Since | 12:30 | Last push | — | Changes to commit | 0 | Commits to push | 0 | Sync now"
+  }
+ }
+]

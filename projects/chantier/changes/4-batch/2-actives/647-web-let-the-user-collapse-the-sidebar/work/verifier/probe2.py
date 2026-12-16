@@ -81,7 +81,8 @@ def load(ctx, url, q):
 
 
 def collapse(page):
-    page.locator("#side-fold").click()
+    if page.locator(".app.folded").count() == 0:
+        page.locator("#side-fold").click()
     page.wait_for_selector(".app.folded")
 
 
@@ -124,17 +125,16 @@ def main():
 
             # item 4: project menu and sync panel
             page.locator("#project-side [data-menu=toggle]").click()
-            page.wait_for_selector(".menu[role=menu]")
-            geo = page.evaluate("""() => { const m=document.querySelector('.menu[role=menu]'); const r=m.getBoundingClientRect(); const side=document.querySelector('aside.side').getBoundingClientRect(); const pts=[[r.left+4,r.top+4],[r.right-4,r.top+4],[r.left+4,r.bottom-4],[r.right-4,r.bottom-4]]; return {l:r.left,t:r.top,w:r.width,h:r.height,right:r.right,bottom:r.bottom,sideRight:side.right,vw:innerWidth,vh:innerHeight, hit: pts.map(([x,y])=>m.contains(document.elementFromPoint(x,y))), rows:[...m.querySelectorAll('.row')].map(e=>e.innerText.replace(/\\n/g,' | ')), clipped: m.scrollWidth>m.clientWidth} }""")
+            page.wait_for_selector("#project-side .menu[role=menu]")
+            geo = page.evaluate("""() => { const m=document.querySelector('#project-side .menu[role=menu]'); const r=m.getBoundingClientRect(); const side=document.querySelector('aside.side').getBoundingClientRect(); const k=16; const pts=[[r.left+k,r.top+k],[r.right-k,r.top+k],[r.left+k,r.bottom-k],[r.right-k,r.bottom-k],[r.right-2,r.top+r.height/2]]; return {what: pts.map(([x,y])=>{const e=document.elementFromPoint(x,y); return e? e.tagName+'.'+e.className : null}), l:r.left,t:r.top,w:r.width,h:r.height,right:r.right,bottom:r.bottom,sideRight:side.right,vw:innerWidth,vh:innerHeight, hit: pts.map(([x,y])=>m.contains(document.elementFromPoint(x,y))), rows:[...m.querySelectorAll('.row')].map(e=>e.innerText.replace(/\\n/g,' | ')), clipped: m.scrollWidth>m.clientWidth} }""")
             rec(4, "project menu whole, over main, >=260", geo["w"] >= 260 and geo["right"] <= geo["vw"] and geo["bottom"] <= geo["vh"] and geo["right"] > geo["sideRight"] and all(geo["hit"]), geo)
-            page.screenshot(path=str(EV / "_menu_check.png"))
-            page.locator('.menu .row[data-project="mobile-app"]').click()
+            page.locator('#project-side .menu .row[data-project="mobile-app"]').click()
             page.wait_for_function("location.search.includes('p=mobile-app')")
             ds.settle(page)
             rec(4, "project menu works (switch to mobile-app) and stays collapsed", page.locator(".app.folded").count() == 1, page.url.split("?")[-1])
             rec(6, "change of project keeps collapsed", page.locator(".app.folded").count() == 1)
             page.locator("#project-side [data-menu=toggle]").click()
-            page.locator('.menu .row.sfc').click()
+            page.locator('#project-side .menu .row.sfc').click()
             page.wait_for_function("location.search.includes('p=*') || location.search.includes('p=%2A')")
             ds.settle(page)
             rec(6, "All projects keeps collapsed", page.locator(".app.folded").count() == 1, page.url.split("?")[-1])
@@ -142,12 +142,12 @@ def main():
             ds.settle(page)
 
             page.locator("#plansync-side button").click()
-            page.wait_for_selector(".apop")
-            g = page.evaluate("""() => { const m=document.querySelector('#plansync-side .apop, .apop'); const r=m.getBoundingClientRect(); const side=document.querySelector('aside.side').getBoundingClientRect(); const pts=[[r.left+4,r.top+4],[r.right-4,r.top+4],[r.left+4,r.bottom-4],[r.right-4,r.bottom-4]]; return {l:r.left,t:r.top,w:r.width,right:r.right,bottom:r.bottom,sideRight:side.right,vw:innerWidth, hit: pts.map(([x,y])=>m.contains(document.elementFromPoint(x,y))), text:m.innerText.replace(/\\n/g,' | ')} }""")
+            page.wait_for_selector("#plansync-side .apop")
+            g = page.evaluate("""() => { const m=document.querySelector('#plansync-side .apop'); const r=m.getBoundingClientRect(); const side=document.querySelector('aside.side').getBoundingClientRect(); const k=16; const pts=[[r.left+k,r.top+k],[r.right-k,r.top+k],[r.left+k,r.bottom-k],[r.right-k,r.bottom-k],[r.right-2,r.top+r.height/2]]; return {what: pts.map(([x,y])=>{const e=document.elementFromPoint(x,y); return e? e.tagName+'.'+e.className : null}), l:r.left,t:r.top,w:r.width,right:r.right,bottom:r.bottom,sideRight:side.right,vw:innerWidth, hit: pts.map(([x,y])=>m.contains(document.elementFromPoint(x,y))), text:m.innerText.replace(/\\n/g,' | ')} }""")
             rec(4, "sync panel whole, 300 wide, over main", g["w"] == 300 and g["l"] >= 0 and g["right"] <= g["vw"] and g["right"] > g["sideRight"] and all(g["hit"]), g)
-            page.locator("[data-plansync-sync]").click()
+            page.locator("#plansync-side [data-plansync-sync]").click()
             page.wait_for_timeout(1500)
-            rec(4, "Sync now clickable and panel state after", True, page.evaluate("document.querySelector('.apop')?.innerText.replace(/\\n/g,' | ')"))
+            rec(4, "Sync now clickable and panel state after", True, page.evaluate("document.querySelector('#plansync-side .apop')?.innerText.replace(/\\n/g,' | ')"))
             page.keyboard.press("Escape")
             page.close()
 
@@ -239,7 +239,6 @@ def main():
                 collapse(page)
             h = page.evaluate("""() => ({ icons:[...document.querySelectorAll('#heard .hico')].map(e=>({cls:e.className, title:e.title, aria:e.getAttribute('aria-label'), role:e.getAttribute('role'), vis:!!(e.offsetWidth)})), text:document.getElementById('heard').innerText.trim() })""")
             rec(3, "upgraded icon, line as tooltip", len(h["icons"]) == 1 and "upgraded" in h["icons"][0]["cls"] and "reload the page" in h["icons"][0]["title"] and h["icons"][0]["vis"], h)
-            page.locator("#heard").screenshot(path=str(EV / "_heard_upgraded.png"))
             ctx5.close()
 
             ctx6 = browser.new_context(viewport={"width": 1400, "height": 860}, color_scheme="light")
