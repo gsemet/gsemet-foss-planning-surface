@@ -88,6 +88,8 @@ def main(argv: list[str]) -> int:
     folder, start, end = Path(argv[0]), instant(argv[1]), instant(argv[2])
     sessions: dict[str, list[list[int]]] = {}
     for path in sorted(folder.rglob("*.jsonl")):
+        if datetime.fromtimestamp(path.stat().st_mtime, timezone.utc) < start:
+            continue  # last written before the window: no call in it
         role, contexts = read_session(path, start, end)
         if role and contexts:
             sessions.setdefault(role, []).append(contexts)

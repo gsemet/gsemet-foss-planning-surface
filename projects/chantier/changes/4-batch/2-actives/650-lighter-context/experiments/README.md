@@ -13,7 +13,9 @@ python context.py <transcripts folder> <from> <to>
 python context.py <folder> 2026-12-10T10:20:00Z 2026-12-12T19:52:00Z
 ```
 
-`<transcripts folder>` is searched for `*.jsonl`, at any depth (Claude Code keeps a session's
+`<transcripts folder>` is the folder of the project's own transcripts (Claude Code keeps one per
+working folder; give that one, not the folder of all projects, whose sessions of other work and
+other projects would count too). It is searched for `*.jsonl`, at any depth (Claude Code keeps a session's
 transcript in a folder of its project, and its subagents' transcripts beside it). `<from>` and
 `<to>` are UTC instants; a call counts when its timestamp is within them, ends included.
 
@@ -40,6 +42,7 @@ Verifier, Inspector and Coder.
 | Role | Sessions | First call, average | Context, average per session | Context, average per call |
 ```
 
-Batch-35's window (2026-12-10 10:20 UTC to 2026-12-12 19:52 UTC) gave, for a CR Driver, 35 sessions,
+Batch-35's window (2026-12-10 10:20 UTC to 2026-12-12 19:52 UTC), on the transcript folder of the
+project's main checkout, gave (run again by CR-650's Coder, same figures), for a CR Driver, 35 sessions,
 69,888 / 130,417 / 136,991; Verifier 88, 31,127 / 70,202 / 89,902; Inspector 80, 30,851 / 65,331 /
 75,126; Coder 60, 31,663 / 78,527 / 96,080.
