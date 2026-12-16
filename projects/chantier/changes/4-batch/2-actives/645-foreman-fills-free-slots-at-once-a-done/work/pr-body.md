@@ -22,7 +22,7 @@ Grade: 2. The take advice, the board tag, the watcher and the stack's final chec
 
 ## Known gaps
 
-- **UNVERIFIED:** the Verifier's pass and CI are not yet recorded at this head.
+- **UNVERIFIED:** the stack driver's take line (it holds no slot) was proved by the unit tests and the long gate, not by hand against a forge.
 - A pending hand-off: the web client's field for the tag was checked, not changed.
 
 <details>
@@ -50,8 +50,8 @@ Foremen and the Chief of Staff see one take item listing every takeable CR; a qu
 - [x] Local gates at `e5d79bd`: `just check-changed origin/main`: pass; long gate `scenario`: pass
 - [ ] Evidence: no screenshot, the change shows in command output
 - [x] Review: approved at `e5d79bd`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `e5d79bd`
+- [x] CI green at `e5d79bd`
 
 </details>
 
