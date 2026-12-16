@@ -13,13 +13,13 @@ The Triage page drew a CR that sits in the Inbox inside the "Running batch" lane
 
 Screenshots (made-up demo data, light theme): the Triage page with one CR marked, and the Batch page of a paused batch with CRs waiting, before at 0e1b3d7 and after at 34507ea, attached here. The board images in `docs/web-board/` are retaken.
 
-![Triage before (0e1b3d7)](https://github.com/user-attachments/assets/d2ec48f9-8a81-4ba1-9f4f-2093d84ea864)
+![Triage before ](https://github.com/user-attachments/assets/d2ec48f9-8a81-4ba1-9f4f-2093d84ea864)
 
-![Triage after (34507ea, same code as 22ba7d1): CR marked, grill dot, Current and Next batch](https://github.com/user-attachments/assets/f523d0f3-7afb-4e1d-a704-d9dd4aa642ec)
+![Triage after: CR marked, grill dot, Current and Next batch](https://github.com/user-attachments/assets/f523d0f3-7afb-4e1d-a704-d9dd4aa642ec)
 
-![Paused batch before (0e1b3d7)](https://github.com/user-attachments/assets/75b169f3-5f73-48e6-9117-e2ff0d8654ae)
+![Paused batch before ](https://github.com/user-attachments/assets/75b169f3-5f73-48e6-9117-e2ff0d8654ae)
 
-![Paused batch after (34507ea, same code as 22ba7d1): banner](https://github.com/user-attachments/assets/1a2131e4-6829-416e-b6d5-811561928998)
+![Paused batch after: banner](https://github.com/user-attachments/assets/1a2131e4-6829-416e-b6d5-811561928998)
 
 ## Blast radius
 
@@ -45,12 +45,12 @@ Users see a marked CR stay where it is, and a paused batch explain itself. `orde
 
 ## Test plan
 
-- [x] New and changed tests added, passing at 22ba7d1 (not run against the previous code)
-- [x] Local gates at 22ba7d1: `just check-changed` pass (4504 passed, 39 skipped); long gate `scenario` pass on Windows
-- [x] Evidence: before at 0e1b3d7, after at 34507ea
-- [x] Review: approved at 22ba7d1
-- [x] Verified at 22ba7d1 (claims on code carried from 34507ea)
-- [x] CI green at 22ba7d1
+- [x] New and changed tests added, passing at d3ad37e (carried from 22ba7d1) (not run against the previous code)
+- [x] Local gates at d3ad37e (carried from 22ba7d1): `just check-changed` pass (4504 passed, 39 skipped); long gate `scenario` pass on Windows
+- [x] Evidence: before and after captures above
+- [x] Review: approved at d3ad37e (carried from 22ba7d1)
+- [x] Verified at d3ad37e (carried from 22ba7d1)
+- [ ] CI green at d3ad37e
 
 </details>
 
