@@ -1,0 +1,346 @@
+✔ a reply to a thread renders nothing: one message to the shown render, and the records are true (7752.7408ms)
+✔ the page's confirmation marks the record outdated and the page's next request is not stale (10.6661ms)
+✔ a refusal of the page renders the current text, and the stage is put back first (2.9508ms)
+✔ no confirmation in two seconds renders the current text (9.994ms)
+✔ a change that arrives while the update waits renders as before, and the late answer does nothing (4.4715ms)
+✔ a change that is not thread-only, and a preview that cannot take the update, render as before (6.018ms)
+✔ a record the page took a change away from is rendered before it is loaded again (3.2758ms)
+✔ two previews of the document are both updated, and a typed edit afterwards renders (10.6709ms)
+✔ a new thread on a paragraph renders nothing: the markers go to the shown render as an addition (29.2965ms)
+✔ a new thread on a list block is not thread-only: the current text renders as before (16.7744ms)
+✔ the page refusing the markers of a new thread renders the current text (5.3714ms)
+✔ the first reply to a thread of the comments file moves it into the document without a render (10.4876ms)
+✔ a stage with included files takes the update, and so does one whose diagnostics stay where they are (6.9725ms)
+✔ a hidden panel renders the current text (2.3087ms)
+✔ an undo and a redo of a comment action render: no comment action claims them (4.2741ms)
+✔ a page that took content patches and reported the stage ready takes the update; one still patching renders (5.6534ms)
+✖ a diagnostic is kept when it names no line or a line the action does not write, and moves with the text (0.8983ms)
+✔ CR 617: create without a conf.py renders the document 0 times and applies in place (7.7467ms)
+✔ CR 617: reply without a conf.py renders the document 0 times and applies in place (1.9962ms)
+✔ CR 617: resolve without a conf.py renders the document 0 times and applies in place (1.9735ms)
+✔ CR 617: reopen without a conf.py renders the document 0 times and applies in place (3.9895ms)
+✔ CR 617: delete without a conf.py renders the document 0 times and applies in place (4.243ms)
+✔ CR 617: move without a conf.py renders the document 0 times and applies in place (9.4696ms)
+✔ CR 617: retarget without a conf.py renders the document 0 times and applies in place (1826.7211ms)
+✖ CR 617: create under a conf.py with extensions renders the document 0 times and applies in place (18.9288ms)
+✔ CR 617: reply under a conf.py with extensions renders the document 0 times and applies in place (2.387ms)
+✔ CR 617: resolve under a conf.py with extensions renders the document 0 times and applies in place (2.6385ms)
+✔ CR 617: reopen under a conf.py with extensions renders the document 0 times and applies in place (3.2267ms)
+✔ CR 617: delete under a conf.py with extensions renders the document 0 times and applies in place (2.0782ms)
+✖ CR 617: move under a conf.py with extensions renders the document 0 times and applies in place (12.6705ms)
+✔ CR 617: retarget under a conf.py with extensions renders the document 0 times and applies in place (5.77ms)
+✖ CR 617: create without a conf.py, with a diagnostic above and below, renders the document 0 times (20.1399ms)
+✖ CR 617: reply without a conf.py, with a diagnostic above and below, renders the document 0 times (4.0004ms)
+✖ CR 617: resolve without a conf.py, with a diagnostic above and below, renders the document 0 times (3.1246ms)
+✖ CR 617: reopen without a conf.py, with a diagnostic above and below, renders the document 0 times (2.3098ms)
+✖ CR 617: delete without a conf.py, with a diagnostic above and below, renders the document 0 times (2.6291ms)
+✖ CR 617: move without a conf.py, with a diagnostic above and below, renders the document 0 times (5.4293ms)
+✖ CR 617: create under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (6.7552ms)
+✖ CR 617: reply under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (3.1688ms)
+✖ CR 617: resolve under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (3.7716ms)
+✖ CR 617: reopen under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (10.9922ms)
+✖ CR 617: delete under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (2.6704ms)
+✖ CR 617: move under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (6.8138ms)
+✖ CR 617: the Problems panel holds the line a full render gives a diagnostic below the new comment (6.3817ms)
+✔ CR 617: a diagnostic inside the lines the action writes still renders the current text (4.3372ms)
+✖ CR 617: the placement check renders with the context of the shown page: a conf.py with extensions and the source path (6.5892ms)
+✖ CR 617: a conf.py changed after the render does not change what the placement check renders with (4.9275ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 29
+ℹ fail 18
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14226.915
+
+✖ failing tests:
+
+test at out\test\session\threadChangeSession.test.js:458:22
+✖ a diagnostic is kept when it names no line or a line the action does not write, and moves with the text (0.8983ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'length')
+      at diagnosticsStay (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\617-comment-actions-do-not-render\work\scratch\b06\out\src\session\features\threadChanges.js:28:35)
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\617-comment-actions-do-not-render\work\scratch\b06\out\test\session\threadChangeSession.test.js:464:54)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at out\test\session\threadChangeSession.test.js:539:30
+✖ CR 617: create under a conf.py with extensions renders the document 0 times and applies in place (18.9288ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\617-comment-actions-do-not-render\work\scratch\b06\out\test\session\threadChangeSession.test.js:542:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:539:30
+✖ CR 617: move under a conf.py with extensions renders the document 0 times and applies in place (12.6705ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\617-comment-actions-do-not-render\work\scratch\b06\out\test\session\threadChangeSession.test.js:542:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: create without a conf.py, with a diagnostic above and below, renders the document 0 times (20.1399ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\617-comment-actions-do-not-render\work\scratch\b06\out\test\session\threadChangeSession.test.js:561:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: reply without a conf.py, with a diagnostic above and below, renders the document 0 times (4.0004ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\617-comment-actions-do-not-render\work\scratch\b06\out\test\session\threadChangeSession.test.js:561:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: resolve without a conf.py, with a diagnostic above and below, renders the document 0 times (3.1246ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\617-comment-actions-do-not-render\work\scratch\b06\out\test\session\threadChangeSession.test.js:561:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: reopen without a conf.py, with a diagnostic above and below, renders the document 0 times (2.3098ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'newRevision')
+      at perform (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\617-comment-actions-do-not-render\work\scratch\b06\out\test\session\threadChangeSession.test.js:515:72)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\617-comment-actions-do-not-render\work\scratch\b06\out\test\session\threadChangeSession.test.js:559:27)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: delete without a conf.py, with a diagnostic above and below, renders the document 0 times (2.6291ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\617-comment-actions-do-not-render\work\scratch\b06\out\test\session\threadChangeSession.test.js:561:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: move without a conf.py, with a diagnostic above and below, renders the document 0 times (5.4293ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\617-comment-actions-do-not-render\work\scratch\b06\out\test\session\threadChangeSession.test.js:561:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: create under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (6.7552ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\617-comment-actions-do-not-render\work\scratch\b06\out\test\session\threadChangeSession.test.js:561:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: reply under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (3.1688ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\617-comment-actions-do-not-render\work\scratch\b06\out\test\session\threadChangeSession.test.js:561:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: resolve under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (3.7716ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\617-comment-actions-do-not-render\work\scratch\b06\out\test\session\threadChangeSession.test.js:561:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: reopen under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (10.9922ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'newRevision')
+      at perform (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\617-comment-actions-do-not-render\work\scratch\b06\out\test\session\threadChangeSession.test.js:515:72)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\617-comment-actions-do-not-render\work\scratch\b06\out\test\session\threadChangeSession.test.js:559:27)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: delete under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (2.6704ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\617-comment-actions-do-not-render\work\scratch\b06\out\test\session\threadChangeSession.test.js:561:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: move under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (6.8138ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\617-comment-actions-do-not-render\work\scratch\b06\out\test\session\threadChangeSession.test.js:561:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:574:22
+✖ CR 617: the Problems panel holds the line a full render gives a diagnostic below the new comment (6.3817ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\617-comment-actions-do-not-render\work\scratch\b06\out\test\session\threadChangeSession.test.js:586:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:611:22
+✖ CR 617: the placement check renders with the context of the shown page: a conf.py with extensions and the source path (6.5892ms)
+  AssertionError [ERR_ASSERTION]: the source path of the shown render
+  + actual - expected
+  
+  + undefined
+  - 'C:\\Users\\gaeta\\AppData\\Local\\Temp\\okf-thread-change-9xl2vB\\a.md'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\617-comment-actions-do-not-render\work\scratch\b06\out\test\session\threadChangeSession.test.js:620:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'C:\\Users\\gaeta\\AppData\\Local\\Temp\\okf-thread-change-9xl2vB\\a.md',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:625:22
+✖ CR 617: a conf.py changed after the render does not change what the placement check renders with (4.9275ms)
+  AssertionError [ERR_ASSERTION]: the extensions the shown page was rendered with
+  + actual - expected
+  
+  + []
+  - [
+  -   'colon_fence'
+  - ]
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\617-comment-actions-do-not-render\work\scratch\b06\out\test\session\threadChangeSession.test.js:637:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'colon_fence' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
