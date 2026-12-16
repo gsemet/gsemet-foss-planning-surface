@@ -27,6 +27,18 @@ Form only, same meaning: StRS-EDIT-003, 006, 009 and 015. `approved_by` and `app
 - **Requirements in the wrong scope** (left in place): SwRS-EDIT-019 S5, 041 and the raw-copy group SwRS-EDIT-054..069 with StRS-EDIT-010 (`preview`); SwRS-EDIT-107..110 (`workspace`); SwRS-EDIT-114 (`trust`); SwRS-EDIT-132 (`preview`); SwRS-EDIT-128 (weakly `delivery`). StRS-EDIT-011 keeps "a maintainer" as a second actor, which the glossary reserves to `delivery`.
 - **Every SwRS read for a split**: split: 005, 031, 045, 105. One behaviour, clauses made scenarios: all the others, including the candidates 004, 015, 019, 024, 027, 068, 070, 072, 077, 079, 088, 096, 104, 116, 129, 130.
 
+## Changes
+
+- `requirements/tiers/strs/editing/`, `requirements/tiers/swrs/editing/`: all texts; new SwRS-EDIT-134..137.
+- Generated fields, Links blocks and indexes of the bundle (`just requirements-update`); Main paths, `depends_on`, `relates_to` and Related requirements of other scopes that cite a split id.
+- Marker, comment and test-title lines in `src/` and `test/` (27 files, 53 insertions, 51 deletions).
+- `requirements/tiers/log.md`: the dated entry.
+- The wording script and its test are untouched: no `editing` requirement was pinned by the test.
+
+## Impacts
+
+No visual change: the requirement texts are read in the repository and in the requirements viewer; the extension behaves as before.
+
 ## Blast radius
 
 Grade: 1. Requirement texts only; the source and test files change by marker, comment or test-title lines. A plain `git revert` restores the previous texts.
@@ -42,24 +54,17 @@ Grade: 1. Requirement texts only; the source and test files change by marker, co
 - The wrong-scope requirements above stay in `editing`; moving them is a later decision.
 - The scenarios listed as uncovered have no marker; no test is added here.
 
+## Test plan
+
+- [ ] New or changed tests: none, no behaviour change (the wording test and the markers still pass)
+- [ ] Requirements: SwRS reworded, four SwRS added with their markers, `just requirements-update` run
+- [ ] Changelog: No user-facing change
+- [ ] Local gates at `7ec5282`: `just requirements-lint` (validate, lint, log, coverage, main paths, wording, use case diagrams) pass; `just requirements-ids-check` pass; `just check-markers` pass; `test_check_requirement_wording.py` 12 passed
+- [ ] Review: approved at `7ec5282`
+- [ ] CI green
+
 <details>
 <summary>Details</summary>
-
-## Changes
-
-- `requirements/tiers/strs/editing/`, `requirements/tiers/swrs/editing/`: all texts; new SwRS-EDIT-134..137.
-- Generated fields, Links blocks and indexes of the bundle (`just requirements-update`); Main paths, `depends_on`, `relates_to` and Related requirements of other scopes that cite a split id.
-- Marker, comment and test-title lines in `src/` and `test/` (27 files, 53 insertions, 51 deletions).
-- `requirements/tiers/log.md`: the dated entry.
-- The wording script and its test are untouched: no `editing` requirement was pinned by the test.
-
-## Human decisions
-
-The approved StRS are reworded in form only, meaning kept, as agreed with the owner; their stamps are set at this change.
-
-## Impacts
-
-Readers of the requirements find shorter, uniform texts; no behaviour changes.
 
 ### Approved requirements changed, side by side
 
@@ -278,13 +283,5 @@ Readers of the requirements find shorter, uniform texts; no behaviour changes.
 | SwRS-EDIT-137 | (new) | The Edit figure button opens the form of a hovered figure |
 
 The old and new statements of every requirement are in the comments of this pull request.
-
-## Test plan
-
-- [ ] No behaviour change
-- [ ] Local gates at `<sha7>`: <!-- filled before posting -->
-- [ ] Evidence: <!-- filled before posting -->
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
 
 </details>
