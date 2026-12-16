@@ -8,13 +8,14 @@ adds to GFM. The page teaches by example, each example stands beside what the St
 the tests prove that the Studio still renders it. The flavour has its own name, **Collaborative
 Flavored Markdown (CFM)**, and its own version, **0.1**. The page is easy to share on X.
 
-The change describes the format the Studio reads and writes today. It changes neither the format nor
-the Studio.
+The change describes the format the Studio reads and writes today, the places where it differs from
+GFM included. It changes neither the format nor the Studio.
 
 ## Facts this relies on
 
-Read in the repository on 2026-12-16 (`main` at `06ceb671`). Other changes of batch 15 touch the same
-requirements and comment code: the coder checks names and wording again at the head.
+Read in the repository on 2026-12-16 (`main` at `06ceb671`; the pull request job, the web host and the
+theme at `cb459a03`). Other changes of batch 15 touch the same requirements and comment code: the
+coder checks names and wording again at the head.
 
 | Fact | Where |
 | --- | --- |
@@ -22,9 +23,11 @@ requirements and comment code: the coder checks names and wording again at the h
 | Every `docs/**/*.md` becomes a site page, except clip sources and performance reports. | `renderedMarkdownFiles()` |
 | A site page is rendered without the Studio's page script: it shows no highlight, no open thread, no frame and no drawn diagram. | `renderMarkdownBody()` |
 | Social cards (Open Graph and Twitter tags, a 1200 x 630 picture drawn in Chromium) exist for the site's other pages. | `test/site/socialCard.ts`, `siteHead.ts` |
-| The whole Studio runs in a plain Chromium page, without VS Code, over the web host. | `src/host-web/`, `test/host-web/studioInChromium.test.ts` |
-| `npm run site` compiles but does not build the page bundles this needs (`npm run bundle`, `npm run bundle:web-host`). | `package.json` |
+| The whole Studio runs in a plain Chromium page, without VS Code, over the web host. A page with no stored choice shows the Cream theme. | `src/host-web/`, `test/host-web/studioInChromium.test.ts`, `src/core/state/previewTheme.ts` |
+| The helper that opens the web host in the tests imports `after` from `node:test`, so the site build cannot use it as it is. | `test/host-web/hostPage.ts` |
+| `npm run site` compiles but does not build the page bundles this needs: `npm run bundle`, then `npm run bundle:web-host`, which stops if the first has not run. | `package.json`, `scripts/web-host-bundle.mjs` |
 | The site is published at a release tag only. A pull request never builds it: the `gallery` job runs only on a dispatch with `heavy=true`. | `pages.yml`, `ci.yml` |
+| The job `viewer-graph` runs on every pull request, with no path condition, and holds the site's Chromium tests. The `visual` jobs are skipped when only `docs/` changes. | `ci.yml`, `scripts/visual-scope-paths.txt` |
 | A new folder under `docs/` enters the VSIX unless `.vscodeignore` names it, and the package step then refuses it. | `.vscodeignore`, `scripts/package-content-allowlist.txt` |
 | The examples of the writing skill are already rendered by a test; its helpers can be shared. | `test/core/render/writingSkill.test.ts` |
 
@@ -39,53 +42,125 @@ Each answer of `02-answers.md`, and the section that carries it.
 | 3 | A thread on a whole diagram is described as today; a target on an element of a diagram is announced as not defined yet | 2, Annotations |
 | 4 | CFM has its own version, from a 0.1 draft whose format may still break | 1 |
 | 6 | Full definitions for the Studio's inventions only; for the rest, what is supported, one example each, the deviations, a link to the source | 2 |
-| 7, 12, 16 | One page, five modules, one change; a tool may claim one module | 1, 2 |
+| 7, 12, 16 | One page, five modules, one change; a tool may claim one module. The names and contents of the modules are those of answer 24 | 1, 2 |
 | 8 | Twin addresses, HTML and `.md`, announced by the page, with two buttons | 3 |
-| 9 | Every example is run by the tests; no list of tolerated deviations | 5 |
-| 10 | The Markdown beside what the Studio really displays, made when the site is built | 4 |
+| 9 | Every example is run by the tests; no list of tolerated deviations from the specification | 5 |
+| 10, 26 | The Markdown beside a capture of the real Studio page, made again at each site build | 4 |
 | 11 | The legacy comment formats are not mentioned | 2 |
 | 13 | The format alone; nothing on how a reading tool must behave | 2 |
 | 14 | The text is under CC BY 4.0; the repository stays MIT | 1 |
 | 15 | `/cfm/` shows the latest version, `/cfm/0.1/` stays online for good | 3 |
 | 17, 18 | Social card: picture, title and description | 6 |
 | 19 | Grilled enough; next batch; a spec critic reads this | none |
-
-Where the answers leave a point open, the text below follows the recommendation of a question at the
-end and names it, such as (question 2).
+| 20, 24 | A GFM base, raw HTML included, then Annotations, Extensions, MyST, Diagrams, Properties | 2 |
+| 21, 25 | CFM 0.1 declares where it differs from GFM; `close-the-gfm-gaps` closes those gaps right after | 2, GFM base |
+| 22 | Every pull request displays every example in a real Chromium, in an existing job | 5 |
+| 23 | Image files beside the document and SVG written in it; an image from the web is announced as not defined yet | 2, Annotations |
+| 27 (1) | The Markdown is at `/cfm/index.md` and `/cfm/0.1/index.md` | 3 |
+| 27 (2) | A wording fix keeps the version; a changed rule or example result changes it | 1 |
+| 27 (3) | The tests follow the latest version; an older one keeps its frozen pictures | 4, 5 |
+| 27 (4) | The old bold alerts (`> **Note**`) are not mentioned | 2 |
+| 27 (5) | The licence credits "the Markdown OKF-Schema Studio project", no person's name | 1 |
+| 27 (6) | The new StRS "A tool author learns the Studio's Markdown from its specification" is approved by the owner | 5 |
 
 ## 1. The specification text
 
 **One Markdown source per version**, committed: `docs/cfm/0.1/index.md`. The files its examples use
-(pictures, diagram files, a chart's data) sit in `docs/cfm/0.1/files/`. The schema of the Properties
-example sits in `docs/cfm/0.1/_schema/`, beside `index.md`: the Studio looks for `_schema` from the
-document's folder up to the workspace root, never down into a subfolder such as `files/` (FM-006).
-The page, its `.md` twin, the renderings and the tests all read that source; there is no second copy.
+(pictures, diagram files, a chart's data, included documents) sit in `docs/cfm/0.1/files/`. The schema
+of the Properties example sits in `docs/cfm/0.1/_schema/`, beside `index.md`: the Studio looks for
+`_schema` from the document's folder up to the workspace root, never down into a subfolder such as
+`files/` (FM-006). The page, its `.md` twin, the renderings and the tests all read that source; there
+is no second copy.
 
 The page opens with, in this order:
 
 1. The name, "Version 0.1, draft", and one sentence saying that the format may still change before
    1.0 and that this version is not the Studio's version.
 2. A commented sentence and its rendering, so that the idea is understood before any rule.
-3. What CFM is: GFM, plus five modules. A link to the GFM specification for the base.
+3. What CFM is: a GFM base, with its declared differences, plus five modules.
 4. How to claim support: "CFM 0.1", or one module, such as "CFM 0.1, Annotations module".
 5. How to read the examples, and a table of contents.
 
-It ends with the licence notice: CC BY 4.0, with the link to its text and how to credit
-(question 8). The full licence text is committed as `docs/cfm/LICENSE`. The notice covers the
-specification's text, examples and pictures; the repository's `LICENSE` does not change.
+It ends with the licence notice: CC BY 4.0, with the link to its text, and whom to credit: "the
+Markdown OKF-Schema Studio project", with the page's address and no person's name. The full licence
+text is committed as `docs/cfm/LICENSE`. The notice covers the specification's text, examples and
+pictures; the repository's `LICENSE` does not change.
+
+**When the version changes.** A typo or a clearer sentence is corrected in place and keeps the
+version. A changed rule, or a changed result of an example, makes a new version. A version that has
+never been published may still be changed under its number. This rule is written in `CONTRIBUTING.md`.
 
 Writing rules for the text:
 
 - Plain English, short sentences; each rule is followed by an example.
 - Examples are numbered through the page ("Example 12") and each has its own link.
-- No personal data in the text, examples or pictures: first names only, invented (Ada, Bob), no
-  e-mail address, no user name, no path of a machine.
+- No personal data in the text, examples or pictures: first names only, invented (Ada, Bob), no user
+  name, no path of a machine. The only e-mail addresses are invented ones at `example.com`, in the
+  examples that need one.
 - The text stands alone: it names no source file, test or requirement of the repository.
 
-## 2. The five modules
+## 2. The GFM base and the five modules
 
 The facts below are the content to write. The requirements named are where the coder checks each
 rule; they are not cited on the page.
+
+| Part | Holds | Depth |
+| --- | --- | --- |
+| GFM base | GFM, raw HTML, the differences from GFM | A link to GFM; the differences in full |
+| Annotations | Comments and threads | In full |
+| Extensions | Radio lists, checkboxes outside lists, colour spans, GitHub alerts, table of contents markers, wikilinks, context tags, SVG | The Studio's inventions in full, the rest as a supported list |
+| MyST | Directives, roles, footnotes, `{include}`, `{toctree}`, `{contents}` | Supported list |
+| Diagrams | Mermaid, PlantUML, Vega-Lite, Vega, Excalidraw, draw.io | Supported list |
+| Properties | Front matter and OKF schemas | Supported list |
+
+A "supported list" gives what is supported, one example each, the deviations, and a link to the
+source (answer 6).
+
+### GFM base
+
+The section links to the GFM specification and does not repeat it. It then says two things.
+
+**Raw HTML.** Which elements and attributes are kept, from the allow-list (PREVIEW-012, GFM-017), with
+one example each of: a centred `<div>` or `<p>`, an `<img>` with a width, a `<picture>` with a dark and
+a light image, `<details>` with its `<summary>`, `<kbd>`, `<sub>` and `<sup>`, and a table with a cell
+on two columns. Scripts, event handlers and everything else outside the list are removed.
+
+**Where CFM 0.1 differs from GFM.** One table, then one numbered example per row. The list is the one
+of answer 25:
+
+| Written | GFM | CFM 0.1 | Checked in |
+| --- | --- | --- | --- |
+| A bare `ada@example.com` | A link | Text | GFM-013 S3 |
+| `mailto:ada@example.com`, `xmpp:ada@example.com` | A link | Text | GFM-013 S4, by its rule |
+| `~x~` | Struck | Text, tildes shown | GFM-014 S2 |
+| `~~~x~~~` inside a sentence | Text, tildes shown | Struck, with one tilde left on each side | No requirement |
+| `www.example.com` | Opens `http://www.example.com` | Opens `https://www.example.com` | GFM-013 S1 |
+| HTML that GFM disallows, such as `<script>` | Shown as text | Removed | PREVIEW-012 S7 |
+
+- The last row names the nine tags GFM disallows: `title`, `textarea`, `style`, `xmp`, `iframe`,
+  `noembed`, `noframes`, `script`, `plaintext`.
+- The `~~~x~~~` example stands inside a sentence: alone at the start of a line, it opens a code block.
+- These differences are rules of CFM 0.1. They have expected results like any other example, so they are
+  not deviations from the specification, which answer 9 forbids.
+- The page does not announce that they will go away.
+- The coder checks each row at the head. CR-623, if merged, lists the same differences in
+  `test/core/render/gfm-spec-examples/deviations.json`, plus one that answer 25 does not hold: the
+  `<p>` inside a tight task list item, which a reader cannot see. It is not added to the page. Any
+  other difference found is reported to the Chief of Staff, not added without the owner's word.
+
+**What `close-the-gfm-gaps` does to this list.** That change comes right after this one, in the same
+batch, and closes the six rows. Nothing is fixed here. In its pull request, for each gap it closes:
+
+1. it removes the row from the table;
+2. it keeps the example as a plain GFM one, or removes it, and corrects its expected result in
+   `0.1.json` (section 5); the example test fails until this is done, so a closed gap cannot stay
+   declared;
+3. once no row is left, it removes the subsection and corrects the sentence "with its declared
+   differences" of the opening.
+
+While the page has not been published by a release, this is done in `docs/cfm/0.1/` and CFM stays 0.1.
+If a release has published it, the change adds `docs/cfm/0.2/` and leaves 0.1 as it was, with its
+pictures frozen (section 4).
 
 ### Annotations (defined in full)
 
@@ -114,8 +189,8 @@ Then what a thread can be attached to, one example each:
 | Frames of an SVG written in the document | The same with `picture="svg"` and no `src`; the units are those of the `viewBox` |
 | A whole diagram | Markers around the diagram, no target |
 
-The `<target>` comes before the first message, at most once. "Internal or external images" of the
-request is read as an SVG written in the document or an image file beside it (question 1).
+The `<target>` comes before the first message, at most once. The images of 0.1 are the image files
+beside the document and the SVG written in it (answer 23).
 
 For a passage of a code block, the page says what each number counts (REVIEW-057, REVIEW-058 S4):
 
@@ -133,9 +208,12 @@ For a passage of a code block, the page says what each number counts (REVIEW-057
 
 One example holds an emoji before the passage, so that the column count is seen and tested.
 
-Two sentences say what 0.1 does not define: a target on an element of a diagram, and how a tool finds
-a passage again once the code above it has changed. A stored position is the one at the time of
-writing.
+Three sentences say what 0.1 does not define:
+
+- a target on an element of a diagram;
+- a thread on an image from the web;
+- how a tool finds a passage again once the code above it has changed. A stored position is the one at
+  the time of writing.
 
 The first sentence is true at `06ceb671`. The backlog item `comments-on-an-element-of-a-diagram` will
 add `<target kind="diagram">`, and no example would fail. The coder reads the sentence again at the
@@ -147,7 +225,9 @@ without a date, a target after a message). The page says "this is not a valid th
 there: what a tool then displays is the Studio's behaviour, not the format (answer 13). For the same
 reason the Studio's cap of 1000 threads per document and its placement limits are left out.
 
-### Interactive elements (defined in full)
+### Extensions
+
+Defined in full, as the Studio's own:
 
 - **Radio list:** two or more consecutive items of one list, each starting with `( )` or `(x)` and a
   space, bulleted or numbered; at most one `(x)` (MDEXT-005, 006).
@@ -155,37 +235,52 @@ reason the Studio's cap of 1000 threads per document and its placement limits ar
   heading, code, an escaped bracket, a link) (MDEXT-002, 003).
 - **Colour span:** `<span style="color: ...">`, and the background; the colour forms accepted, and
   that a span with any other form has no colour (MDEXT-004).
+- **Context tags:** a lower-case tag alone on its line, with its closing tag, around Markdown; the names
+  accepted, nesting, and the tags that are never context tags (MYST-005).
 
-### Directives (supported list, from MyST)
+Supported, from elsewhere, one example each with the deviations and a link to the source:
 
-One example each, the deviations, a link to the MyST documentation: admonitions and their fold,
-version notes, cards, grids, tabs, figures, code with a caption or line numbers, `list-table` and
-`csv-table`, math, labels and `{ref}`, `{kbd}`, definition lists, the table of contents marker. The
-Studio's own context tags are defined in full here (MYST-005) (question 4).
+- **GitHub alerts:** `> [!NOTE]` and the other types, and where an alert ends (GFM-015). The old bold
+  form is not mentioned (answer 27).
+- **Table of contents markers:** `[TOC]` and `[[_TOC_]]` (PREVIEW-013).
+- **Wikilinks:** the forms accepted, and how a name finds its file (PREVIEW-004, 058).
+- **SVG:** the `svg` fence and the raw `<svg>` block, and what is removed from a drawing (DIAG-024). An
+  `<svg>` inside a sentence is not drawn.
+
+### MyST (supported list)
+
+With a link to the MyST documentation: admonitions and their fold, version notes, cards, grids, tabs,
+figures, code with a caption or line numbers, `list-table` and `csv-table`, math, labels and `{ref}`,
+`{kbd}`, definition lists, footnotes (GFM-019), `{include}` (PREVIEW-005, 006), `{toctree}` (MYST-014)
+and `{contents}` (PREVIEW-013).
+
+The section on `{contents}` and the `[TOC]` marker of Extensions each link to the other.
 
 ### Diagrams (supported list)
 
-One example each, the deviations, a link to each project: Mermaid, PlantUML, Vega-Lite, Vega,
-Excalidraw, draw.io. Then the ways to write one, common to all: a fence, a directive with a body, a
-directive with a file, an image link alone in its paragraph; and the shared options (`:alt:`,
-`:width:`, `:align:`, `:caption:`, `:label:`, and `:page:` for draw.io). The `svg` fence and the raw
-`<svg>` block are here too (question 4).
+With a link to each project: Mermaid, PlantUML, Vega-Lite, Vega, Excalidraw, draw.io. Then the ways to
+write one, common to all: a fence, a directive with a body, a directive with a file, an image link
+alone in its paragraph; and the shared options (`:alt:`, `:width:`, `:align:`, `:caption:`, `:label:`,
+and `:page:` for draw.io).
 
 ### Properties (supported list, from OKF)
 
 Front matter as a YAML mapping at the top of the file; how a document's type names its schema and
 where the schema is found (FM-006); the field links declared by `x-okf-link` (FM-012); a field shown
-in the text with `` `= this.field` `` (question 4). Links to OKF and OKF-Schema. One example without
-a schema, one with.
+in the text with `` `= this.field` `` (PREVIEW-014), here because it reads the front matter. Links to
+OKF and OKF-Schema. One example without a schema, one with.
 
 The example with a schema finds it in `_schema/` beside `index.md` (section 1). That folder applies to
 every example of the page, so an example without a schema declares no `type`: with a type that has no
 file there, the Studio shows "No schema found for type ..." (FM-006 S5).
 
-The lists of the last three modules are taken from "What renders" in
-`skills/writing-for-markdown-okf-schema-studio/SKILL.md` and from the requirements, at the head. The
-legacy comment formats appear nowhere (answer 11). The writing skill does not change: no rendered
-syntax does.
+### Where the lists come from
+
+The supported lists are taken from "What renders" and "Limits" in
+`skills/writing-for-markdown-okf-schema-studio/SKILL.md` and from the requirements, at the head. A
+syntax found there that this section does not name goes to the module of its family; if none fits, the
+coder asks the Chief of Staff. The legacy comment formats appear nowhere (answer 11). The writing skill
+does not change: no rendered syntax does.
 
 ## 3. The pages and their addresses
 
@@ -194,14 +289,14 @@ flowchart LR
   S["docs/cfm/0.1/index.md<br/>one source"] --> H["HTML page"]
   S --> M[".md twin"]
   S --> T["Tests: every example"]
-  S --> R["Renderings made by the Studio"]
+  S --> R["Captures of the real Studio"]
   R --> H
 ```
 
 | Address, under the site's root | Content |
 | --- | --- |
 | `cfm/` | The latest version, HTML |
-| `cfm/index.md` | Its Markdown text (question 3) |
+| `cfm/index.md` | Its Markdown text |
 | `cfm/0.1/` | Version 0.1, HTML, kept for good |
 | `cfm/0.1/index.md` | Its Markdown text |
 
@@ -232,9 +327,9 @@ On the HTML page, each example shows its Markdown on the left and what the Studi
 right; on a narrow screen, one above the other. Under both, the sentence that describes the result.
 In the `.md`, only the Markdown and that sentence.
 
-- The rendering is made during the site build by the real Studio page, opened in Chromium on the
-  example through the web host, then captured as a picture (question 2). Nothing is redrawn by hand
-  or imitated with the site's own styles.
+- The rendering is a picture: the site build opens the example in the real Studio page, in Chromium
+  through the web host, and captures it. Nothing is redrawn by hand or imitated with the site's own
+  styles.
 - The Cream theme, as everything on the site. The picture's alternative text is the sentence.
 - A thread example is captured with its thread open, its highlight visible; a frames example with its
   frames drawn and its thread open.
@@ -242,25 +337,43 @@ In the `.md`, only the Markdown and that sentence.
   for a delay.
 - An example the Studio cannot display, or a Chromium that does not start, stops the build with the
   example's number, as a missing social card does today. No page is published with a hole.
-- The pictures are not committed: each build makes them again.
+- The pictures of the latest version are not committed: each build makes them again.
+- An older version keeps frozen pictures: the change that brings the next version commits those of the
+  version it replaces, and the build copies them. There is no older version today, so nothing is
+  built for this now.
+
+**One capture function, two users.** The site build and the pull request test (section 5) open an
+example with the same code, in a new module without `node:test`, `test/site/cfmCapture.ts`. The part of
+`test/host-web/hostPage.ts` that serves the web host moves to a shared module; the tests that use
+`hostPage.ts` keep working. The capture gives the web host the example as a document of the folder
+`docs/cfm/0.1/`, with its `files/` and `_schema/`: their text, their list, the addresses of the
+pictures, and `find`, which wikilinks and includes need to look beyond the document's folder
+(`docs/embed/README.md`).
 
 The build needs the page bundles. The recipes that build the site (`site-assemble`, `ci-gallery`)
-therefore make them first, in the `justfile`, with no new step in a workflow file.
+therefore run `npm run bundle`, then `npm run bundle:web-host`, before the site, in the `justfile`,
+with no new step in a workflow file.
 
-| Where the site is built | What is there | What is absent |
+| Where the examples are displayed | What is there | What is absent |
 | --- | --- | --- |
-| A developer's machine, `just site-assemble` | Chromium (from `just dev`); Windows, macOS or Linux | Reports of a heavy run, unless downloaded |
-| CI job `gallery`, `just ci-gallery` | Ubuntu, Chromium, plantuml, graphviz, the reports | A VS Code window |
-| `pages.yml`, reports reused | Ubuntu, `npm ci`, Chromium, the reports | Java PlantUML, graphviz, a display |
-| `pages.yml`, fallback | The same, with plantuml, graphviz and `xvfb-run` | Nothing the build needs |
+| A developer's machine, `just site-assemble` and `just ci-viewer-graph` | Chromium (from `just dev`); Windows, macOS or Linux | Reports of a heavy run, unless downloaded |
+| CI job `viewer-graph`, `just ci-viewer-graph`, on every pull request | Ubuntu, Chromium, plantuml, graphviz | A VS Code window, the reports of the heavy jobs; the page bundles, until this change builds them |
+| CI job `gallery`, `just ci-gallery` | Ubuntu, Chromium, plantuml, graphviz, the reports | A VS Code window; the bundles, the same |
+| `pages.yml`, reports reused | Ubuntu, `npm ci`, Chromium, the reports | Java PlantUML, graphviz, a display; the bundles, the same |
+| `pages.yml`, fallback | The same, with plantuml, graphviz and `xvfb-run` | The bundles, the same |
 
-The renderings must work in all four: they use the Studio's built-in PlantUML engine, which needs no
-Java, and a headless Chromium. The examples use no network.
+The renderings must work in all five: they use the Studio's built-in PlantUML engine, which needs no
+Java, and a headless Chromium. The examples use no network. Fonts differ between systems, so no test
+compares a picture with a stored one.
 
 ## 5. Every example is run by the tests
 
-A new test, `test/core/render/cfmSpecExamples.test.ts`, reads the committed
-`docs/cfm/0.1/index.md` at the head under test, takes every numbered example from it and renders it
+Both tests below read the committed source of the latest version at the head under test, today
+`docs/cfm/0.1/index.md`. An older version is no longer run.
+
+### The example test, in `just check`
+
+A new test, `test/core/render/cfmSpecExamples.test.ts`, takes every numbered example and renders it
 with the Studio's own pipeline (`renderPreviewDocument`), as a document of the folder `docs/cfm/0.1/`,
 with the files of `files/` and the schema of `_schema/`.
 
@@ -270,33 +383,65 @@ by number, written by hand from the rule and not copied from the output:
 - for a thread: what is read back (identifier, resolved or not, authors, dates, texts, target), that
   it is anchored, and that no marker shows in the page;
 - for an invalid thread: that it is not accepted;
-- for the others: the elements, their nesting and their text.
+- for the others: the elements, their nesting and their text, and the address of a link.
 
 The test fails, naming the example, when:
 
 - an example gives another result than expected;
 - an example has no expected result, or an expected result has no example;
-- a module has no example;
+- a module, or a row of the differences from GFM, has no example;
 - an example gives a warning or an unresolved directive that is not its subject.
 
 There is no list of tolerated deviations. The failure message gives the two ways out: fix the code,
-or change the specification and its version in the same pull request.
+or change the specification, and its version by the rule of section 1, in the same pull request.
+
+### The display test, in the job `viewer-graph`
+
+The example test does not see what the page script draws. A new Chromium test,
+`test/site/cfmSpec.browser.test.ts`, therefore displays **every** example in the real Studio page, on
+every pull request, with the capture function of section 4. It fails, naming the example, when:
+
+- the page does not report that it is ready, or the capture fails;
+- a thread example has no highlight or its thread does not open, or a frames example does not draw the
+  stated number of frames;
+- a diagram is not drawn, or an image is missing;
+- the page shows an error or a warning that is not the example's subject.
+
+It runs in the existing job `viewer-graph`, through `just ci-viewer-graph`:
+
+- **Why this job:** it runs on every pull request with no path condition, and already has Chromium and
+  the site's browser tests. The `visual` jobs would skip a pull request that changes only the
+  specification.
+- **What must be built there:** `npm run bundle`, then `npm run bundle:web-host`, added to the
+  `ci-viewer-graph` recipe between `npm run compile` and the tests. Today it builds no bundle.
+- **What else changes:** `test:viewer-graph` in `package.json` gets the new file. `ci.yml` gets no new
+  job or step; only its comment on what the job holds is updated. Without the bundles the test fails
+  there (`STUDIO_REQUIRE_CHROMIUM=1`), it is never skipped.
+- **Time:** the job took 1 min 46 s to 2 min 30 s in four recent pull requests, for a limit of 15
+  minutes, which is not raised. The job `embed` builds the same bundles and more in under 3 minutes.
+
+The texts that say what `viewer-graph` runs are updated with it: `docs/how-we-test.md`,
+`CONTRIBUTING.md` and the comment of the recipe.
+
+### What no test sees
 
 The tests do not see a change that breaks no example, such as a new kind of target or a new
 directive. `AGENTS.md` therefore gets one line, in its list of guidelines, for **any** change to the
 comment format or to a rendered syntax, whether or not an example fails: read the specification again,
-what it says is not defined included, and correct in the same pull request what is no longer true. The
-rule on versions (question 5) is written in `CONTRIBUTING.md`.
+what it says is not defined and the differences from GFM included, and correct in the same pull request
+what is no longer true.
 
 If CR-623 (the GFM examples as evidence) is merged first, its comparison helpers are reused. This
 change does not wait for it.
 
-**Requirements.** New SwRS under the `delivery` scope, with ids from `okfreq new`, one for each of:
-the specification's examples give the stated results; the pages, their twins and their versions; the
+### Requirements
+
+New SwRS under the `delivery` scope, with ids from `okfreq new`, one for each of: the specification's
+examples give the stated results and are displayed; the pages, their twins and their versions; the
 rendering beside each example; the social card. They derive from a new StRS, "A tool author learns
-the Studio's Markdown from its specification" (question 7). The example test also carries
-`@tests_req` for the existing format requirements it proves. `just requirements-update` and a dated
-entry in `requirements/tiers/log.md`.
+the Studio's Markdown from its specification", which the owner has approved (answer 27). The tests also
+carry `@tests_req` for the existing format requirements they prove. `just requirements-update` and a
+dated entry in `requirements/tiers/log.md`.
 
 An existing one changes: SwRS-MDOKFSTUDIO-DELIV-013 names the eight links of the site header, in
 order, in its description, its normative text and S1, and says "eight links" in S2. It goes to the nine
@@ -323,9 +468,10 @@ Built with the site's existing card code, for both HTML pages:
 ## Out of scope
 
 - Any change to the format, the renderer, the comments or the extension.
+- Closing a difference from GFM: `close-the-gfm-gaps`, right after.
 - How a reading tool must behave: finding a passage again, orphaned threads, what is displayed.
-- A target on an element of a diagram.
-- The legacy comment formats, even to say that they exist.
+- A target on an element of a diagram, and a thread on an image from the web.
+- The legacy comment formats and the old bold alerts, even to say that they exist.
 - Repeating the GFM, MyST, Mermaid, PlantUML, Vega, Excalidraw, draw.io or OKF documentation.
 - Serving Markdown at the HTML address by content negotiation: GitHub Pages cannot.
 - A check of npm, trademarks or domains for the name; a domain of its own; the post on X.
@@ -333,59 +479,41 @@ Built with the site's existing card code, for both HTML pages:
 
 ## Evidence
 
-In the pull request:
+Before the push, on the coder's machine:
 
-1. `just preflight` passes. On Windows it does not build the site, so `just site-assemble` is also
-   run and its result given.
+1. `just preflight` passes. On Windows it runs neither the site build nor the Chromium tests, so
+   `just site-assemble` and `just ci-viewer-graph` are also run and their results given.
 2. The example test passes, and is shown to fail, with its message, in three cases tried and undone:
    an expected result changed, an example added without its result, a rendering rule broken in the
    code.
-3. Tests on the built pages, in `test/site/`: the four addresses exist; both `.md` files equal the
+3. The display test passes, and is shown to fail, naming the example, in two cases tried and undone: a
+   diagram that cannot be drawn, and the bundles removed while Chromium is required.
+
+In the pull request:
+
+4. The job `viewer-graph` is green, its log shows as many examples displayed as the source holds, and
+   its duration is given beside the 15 minute limit.
+5. Tests on the built pages, in `test/site/`: the four addresses exist; both `.md` files equal the
    source byte for byte; the alternate link and the card tags are right; the navigation leads to
    `cfm/`; no page is made under `docs/cfm/`; every example has its picture; the source names no
    legacy format.
-4. A Chromium test of the page, added to the site's browser tests (`test:viewer-graph`): **Copy raw
-   text** puts the exact source in the clipboard, **Download .md** saves it, and the example layout
-   holds without sideways scrolling on a wide and on a narrow screen.
-5. Screenshots: the top of the page, a text thread, a code passage, image frames, one example of each
-   other module, the narrow layout, and the social picture at full size and at phone size. Checked
-   for personal data.
-6. A dispatch of the CI on the branch with `heavy=true` builds the site in the `gallery` job. Its
+6. A Chromium test of the page, in the same browser test file: **Copy raw text** puts the exact source
+   in the clipboard, **Download .md** saves it, and the example layout holds without sideways scrolling
+   on a wide and on a narrow screen.
+7. Screenshots: the top of the page, the differences from GFM, a text thread, a code passage, image
+   frames, one example of each other module, the narrow layout, and the social picture at full size and
+   at phone size. Checked for personal data.
+8. A dispatch of the CI on the branch with `heavy=true` builds the site in the `gallery` job. Its
    `studio-site` artifact is opened and the four addresses checked. The job's duration is compared
    with the previous one: its limit is 15 minutes and is not raised.
-7. `just package` passes and the VSIX holds no file of `docs/cfm/`.
+9. `just package` passes and the VSIX holds no file of `docs/cfm/`.
 
-Proved only after the release, on the published site: the page at its public address, the content
-type GitHub Pages gives to the `.md` file, and the card as X displays it.
+Only the first CI run can prove the display on Ubuntu, with its fonts and its Chromium, and the time the
+bundles and the examples add to `viewer-graph` and `gallery`.
 
-## Questions for the Chief of Staff
+Proved only after the release, on the published site: the build in `pages.yml`, the page at its public
+address, the content type GitHub Pages gives to the `.md` file, and the card as X displays it.
 
-The text above follows each recommendation. Another answer changes only the section named.
+## Questions
 
-1. **External images (section 2).** The request asks for comments on "internal or external images".
-   The Studio displays no image from the web, so no example of one can be rendered. Does "external"
-   mean an image file beside the document? *Recommended: yes. 0.1 covers image files and SVG written
-   in the document, and says that a thread on an image from the web is not defined yet.*
-2. **Form of the rendering (section 4).** A picture of the real Studio page, or live content the
-   reader can select and press? *Recommended: a picture. It is exactly what the Studio displays, and
-   the page stays light; the text is in the Markdown beside it.*
-3. **Address of the Markdown (section 3).** `/cfm/index.md` and `/cfm/0.1/index.md`, or `/cfm.md` and
-   `/cfm/0.1.md`? It is kept for good. *Recommended: `index.md` in the same folder, so that the
-   links to the example files work in both.*
-4. **Additions no answer names (section 2).** Are these places right: context tags and the table of
-   contents marker in Directives, the `svg` fence in Diagrams, `` `= this.field` `` in Properties?
-   And the old bold alerts (`> **Note**` alone on its line), which the Studio still renders?
-   *Recommended: yes for the places; leave the bold alerts out, as a legacy form, like the legacy
-   comments.*
-5. **When the version changes (section 5).** Does a wording fix need a new version? *Recommended: no.
-   A new version when a rule or the result of an example changes; a typo or a clearer sentence is
-   corrected in place, also in `/cfm/0.1/`.*
-6. **Old versions once a later one exists (sections 3 to 5).** If 0.2 changes a rule, the Studio can
-   no longer render some examples of 0.1, yet 0.1 stays online and no deviation is tolerated.
-   *Recommended: the tests and the renderings then follow the latest version only, and the change
-   that brings 0.2 commits the pictures of 0.1 as they were. Nothing to build now.*
-7. **A new use case requirement (section 5).** A new StRS needs the owner's approval. The other way
-   is to attach the new SwRS to StRS-MDOKFSTUDIO-DELIV-003, "A reviewer reads the published site and
-   its requirements". *Recommended: the new StRS; a tool author is not that reviewer.*
-8. **Credit line of the licence (section 1).** CC BY 4.0 asks whom to credit. *Recommended: "the
-   Markdown OKF-Schema Studio project", with the page's address, and no person's name.*
+None. Answers 20 to 27 closed the eight questions of the previous version.

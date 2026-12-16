@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Collaborative Flavored Markdown (CFM): official specification",
-  "summary": "Grilled, 27 answers; the specification is being updated with the last ones. CFM 0.1: GFM base with its deviations, then Annotations, Extensions, MyST, Diagrams, Properties; one page with checked, pictured examples.",
+  "summary": "Specified, no open question. CFM 0.1 on the site: GFM base with its declared differences, then Annotations, Extensions, MyST, Diagrams, Properties; each example beside a capture of the real Studio, run by the tests and displayed in Chromium on every pull request.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "0c4c2557a22549f5c012e220e22510e4cf8b3a51e0f49d12d60e3883634e270c",
     "02-answers.md": "4f7aef85502d16d9e410c313e6aa49e8f2912b0ba771c281e251e8604b42daa6",
-    "03-change-spec.md": "93bd85a94d32bc14d9ba6d5dff27da1add9cb4cb351847c903b999a4a22434c5",
+    "03-change-spec.md": "ec9941ce406cd4b811aad079e9a6941fcb994bcbb62a1e2ba0b6c6b94dfce23d",
     "intake/request.md": "a52e9c5743c56e20bb44580592ad3330c4cd0f1008a537098fae9d292ad2c975"
   },
-  "summarized": "2026-12-16T22:10:38Z"
+  "summarized": "2026-12-16T22:16:16Z"
 }
