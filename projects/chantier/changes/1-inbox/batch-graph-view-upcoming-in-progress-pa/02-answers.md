@@ -63,3 +63,13 @@ user replaced is named under "Replaced". The reference mock is `work/prototypes/
 Asked with the approval; the user chose the open batch.
 
 Destination: running batch batch-36.
+
+## Spec writer's open questions (2026-12-16, user via the ask tool)
+- Q19 (closed batch, Graph tab): the new view with the Finished band only, opened at its top, its recorded dependencies dashed. Recommended, taken.
+- Q20 (which dependencies): every declared one, as in the approved mock. Recommended, taken.
+- Q21 (phone and narrow screens): the user chose "keep the current page": the Graph tab is NOT made full-screen on a narrow screen; the PR list stays below the graph as today. This is NOT the writer's proposal; the spec's narrow-screen part is rewritten to keep today's page layout for the Graph tab and the Batches page keeps what CR-644 does today.
+- Q22 to Q25 (width kept in the browser after a reload; legend lists the states present and drops today's "Hover a CR…" line; an empty or refused column shows its sentence in the In progress band, no CR yet = three empty bands on the Batches page and today's sentence on the Batch page; no column head with one project): recommended, taken.
+- Q26 (critic, arrow to a cancelled or abandoned CR): solid while the first CR is not merged or done; dashed only once it is merged or done. Recommended, taken.
+- Q27 (critic, hover): only the arrows that start or end at the hovered CR, as in the mock. Recommended, taken.
+- Q28 (critic, one project, the four buttons): − and + skip the widths that change nothing and grey at the real limit; ‹ › are hidden, as on the Timeline. Recommended, taken.
+- Critic fixes without a question: the local Windows gate is owed only by the CR on top of the stack or of its part; correct the CR-643 overlap entry (test-only, its pan-drag test must stay green) and add the sidebar CR and the old-batch CR (the second rebases); name the existing assertions (`test_board_graph_arrows.py`, the `VIEWS` list of `test_board_pan_web.py`) and the two `docs/chantier-web.md` paragraphs to update. Q2 of the critic (what is first on screen on a phone) is moot with Q21 (current page kept).

@@ -1,0 +1,27 @@
+## Summary
+
+Saving, replying to, resolving, reopening or deleting a review comment on a large document should show its result at once. Two cases still forced a render of the whole document: a creation under a `conf.py` that enables MyST extensions, and a diagnostic on or below the changed line. This pull request removes both.
+
+## Deliverables
+
+- The placement check of a new comment, of a move into the document and of an image or code target now renders with what the shown page was rendered with (extensions of the `conf.py`, included files, source path), so it applies in place under such a `conf.py`.
+- A diagnostic on or below the changed line is shifted with the text (status region of the page and Problems panel) instead of forcing a render. This part is added by a later commit of this branch.
+
+## Blast radius
+
+Grade: 2. The placement check is shared by every comment creation; the equality tests compare the in-place page with a full render. Revert is a plain `git revert`.
+
+## Known gaps
+
+- **UNVERIFIED:** the before and after figures of `just perf-campaign` need the owner's machine and are not in this body yet.
+- The cost test of the placement check at 250 and 1,000 blocks is a `todo` test: the chunk cuts shift when a comment adds lines, and the chunk-stability work is not on `main`.
+- The five actions are covered by Chromium equality tests, not by `test/page/editEqualityCorpus.ts`, whose edits are text transformations.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code): counter cases for create and move with extensions fail before, pass after
+- [ ] Requirements: SwRS-MDOKFSTUDIO-REVIEW-076, REVIEW-046, MYST-018, MYST-019 updated, `just requirements-update` run
+- [ ] Changelog: one `perf:` line under Unreleased (figures to fill)
+- [ ] Local gates: unit, session and Chromium comment tests pass
+- [ ] Review
+- [ ] CI green

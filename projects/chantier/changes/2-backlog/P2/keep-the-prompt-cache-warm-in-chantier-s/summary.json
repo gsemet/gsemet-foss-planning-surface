@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Keep the prompt cache warm in chantier's workers",
+  "summary": "Measured: worker cache lives 5 min; a self-slicing check keeps it warm (-3.1% of cost, 10 days); 1 h TTL costs more. P2, grill open: scope, Antigravity polling, other ideas not decided.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "7ce083b1931594d29ef01680d3ca583d3e78ac101c436053f1b51d92d1cd45be",
+    "intake/request.md": "e4ad8f474595017eca712f7cfbcecbe7c63c032817502156168343be9407bbb0"
+  },
+  "summarized": "2026-12-16T13:23:40Z"
+}

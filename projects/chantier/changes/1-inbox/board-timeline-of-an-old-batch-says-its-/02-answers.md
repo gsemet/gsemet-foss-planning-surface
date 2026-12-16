@@ -29,3 +29,10 @@ Q9 (Driver runs): keep each step's kind and start for every Driver run, with no 
 Q10 (closed batch, project slots line): the "Project slots" line is not drawn in a closed batch; the note above the view names it (it was never recorded).
 Small fixes, no question: add an overlap section naming CR-638 (Timeline slots) and the two inbox items that touch the same files; reason wording "this batch's record does not hold its CRs' times"; add the `docs/server-api.md` item.
 Spec critic: a second pass only if the spec changes much.
+
+## Second critic round and the writer's questions (2026-12-16, user via the ask tool)
+Q11 (how to draw an old batch): one bar per CR with a mark at each dated step; no cutting into states. Recommended, taken.
+Q12 (the `STATUS.json` files are not published): on a machine without them, show the record's dates and a line saying the CRs' step files are not on this machine. Recommended, taken.
+Q13 (the 19 dropped CRs of batches 31-32, 17 never started): "Not started" when the record has no round, no cost and no PR; "Start not recorded" only for the others (CR-516 and CR-517). Recommended, taken.
+Q14 (the live Timeline's doubled lanes, 23 lanes on batch-36): the user chose to FIX IT IN THIS CR, not apart (not the recommendation). The live `timeline()` stops returning a second, empty lane for a CR with `agent` events; the lane colours then change, which the spec says; the Verifier accepts the difference.
+Critic fixes without a question: a `Shipped` step is written at every `ship` (the first is the PR's opening, the later ones new pushes), word the marks so; the end of an archived CR is the record's `ended` first, then `Merged`, and say where a step dated after the end is drawn; add the doubled lanes' fix and the lane colours to the accepted differences; add `timeline-sticky-hour-ruler-and-multi-sel` to the overlaps (say whether its selection applies to a closed batch) and correct the state and shared files of the Graph CR (specified) and of the sidebar CR (specified).

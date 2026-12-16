@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Mockup: range marks on the hour ruler</title>
+<style>
+body{font:13px system-ui;margin:0}
+h3{margin:18px 0 6px;font-size:14px}
+.tl{position:relative;height:190px;background:#1b1f26;border:1px solid #2c333d;overflow:hidden;margin-bottom:6px}
+.ruler{position:absolute;top:0;left:0;right:0;height:34px;background:#222831;border-bottom:1px solid #394150;z-index:3}
+.tick{position:absolute;top:18px;font-size:11px;color:#8a95a5;border-left:1px solid #4a5363;height:16px;padding-left:3px}
+.blk{position:absolute;height:26px;border-radius:5px;background:#3b6ea5;color:#fff;font-size:11px;line-height:26px;padding:0 6px;box-sizing:border-box}
+.sel{outline:2px solid #ffd166;background:#4b86c4}
+.band{position:absolute;top:0;height:34px;background:rgba(255,209,102,.28);z-index:4}
+.mark{position:absolute;top:0;height:190px;width:0;border-left:2px dashed #ffd166;z-index:2}
+.flag{position:absolute;top:2px;background:#ffd166;color:#222;font-size:10px;padding:0 4px;border-radius:3px;z-index:5;white-space:nowrap}
+.sub{color:#8a95a5;margin:2px 0 0}
+</style></head><body>
+<p>Yellow = selected CRs (CR-A 10:15–11:00, CR-C 11:30–12:30). The ruler stays at the top while the lanes scroll under it.</p>
+
+<h3>A — one global range (recommended)</h3>
+<div class="tl">
+ <div class="ruler">
+  <div class="band" style="left:120px;width:300px"></div>
+  <div class="flag" style="left:120px">▶ 10:15</div><div class="flag" style="left:376px">12:30 ◀</div>
+  <div class="tick" style="left:60px">10:00</div><div class="tick" style="left:180px">11:00</div><div class="tick" style="left:300px">12:00</div><div class="tick" style="left:420px">13:00</div>
+ </div>
+ <div class="mark" style="left:120px"></div><div class="mark" style="left:420px"></div>
+ <div class="blk sel" style="top:50px;left:120px;width:80px">CR-A</div>
+ <div class="blk" style="top:84px;left:170px;width:110px">CR-B</div>
+ <div class="blk sel" style="top:118px;left:300px;width:120px">CR-C</div>
+</div>
+
+<h3>B — one band per selected CR</h3>
+<div class="tl">
+ <div class="ruler">
+  <div class="band" style="left:120px;width:80px;top:0;height:16px"></div>
+  <div class="band" style="left:300px;width:120px;top:17px;height:16px"></div>
+  <div class="tick" style="left:60px">10:00</div><div class="tick" style="left:180px">11:00</div><div class="tick" style="left:300px">12:00</div><div class="tick" style="left:420px">13:00</div>
+ </div>
+ <div class="blk sel" style="top:50px;left:120px;width:80px">CR-A</div>
+ <div class="blk" style="top:84px;left:170px;width:110px">CR-B</div>
+ <div class="blk sel" style="top:118px;left:300px;width:120px">CR-C</div>
+</div>
+
+<h3>C — two lines only (earliest start, latest end)</h3>
+<div class="tl">
+ <div class="ruler">
+  <div class="tick" style="left:60px">10:00</div><div class="tick" style="left:180px">11:00</div><div class="tick" style="left:300px">12:00</div><div class="tick" style="left:420px">13:00</div>
+  <div class="flag" style="left:124px">10:15</div><div class="flag" style="left:380px">12:30</div>
+ </div>
+ <div class="mark" style="left:120px"></div><div class="mark" style="left:420px"></div>
+ <div class="blk sel" style="top:50px;left:120px;width:80px">CR-A</div>
+ <div class="blk" style="top:84px;left:170px;width:110px">CR-B</div>
+ <div class="blk sel" style="top:118px;left:300px;width:120px">CR-C</div>
+</div>
+</body></html>
