@@ -46,11 +46,11 @@ Drivers owe fewer sessions after a clean rebase and after each description edit.
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): carry cases on real git repositories, recorded state, `handback ready` after a clean move, description drift, delta briefs, the verifier discipline text.
-- [x] Local gates at `06cd0b7`: `just check-changed origin/main` (892 passed, 1 skipped); long gate `just scenario` on Windows: pass.
-- [ ] Evidence: before at `a6a026c`, after at `06cd0b7` (command output, no image)
-- [x] Review: approved at `06cd0b7`
-- [ ] Verified at `06cd0b7`
-- [ ] CI green at `06cd0b7`
+- [x] Local gates at `a9b0c8a`: `just check-changed origin/main` (897 passed, 1 skipped); long gate `just scenario` on Windows: pass.
+- [ ] Evidence: before at `a6a026c`, after at `a9b0c8a` (command output, no image)
+- [x] Review: approved at `a9b0c8a` (round 4, `committed as a9b0c8a`)
+- [ ] Verified at `a9b0c8a`
+- [ ] CI green at `a9b0c8a`
 
 </details>
 
