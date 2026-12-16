@@ -8,3 +8,6 @@ Short name: `scope-description`
 2. studio-share-Q7 (2026-12-16): **Split.** A: this CR is absorbed in the first of the three CRs of the sharing strategy. It is widened in place: title, order and "apart" join the description.
 3. studio-share-Q8 (2026-12-16): **Version.** 0.20.0 is held to include this work.
 4. studio-share-Q10 (2026-12-16): **Scope not described in `config.yml`.** A: no error and no warning; it shows its identifier, after the described scopes. Describing a scope that does not exist is reported by `okfreq lint`.
+5. studio-share-Q11 (2026-12-16): **Grilled enough.** The user: B, specify for the running batch.
+
+Destination: running batch batch-02.

@@ -6,7 +6,7 @@ Change the Griller role (its cards and the host rows) so that it uses what the h
   Griller shows a rendering in the chat without waiting to be asked; the card recommends favouring visual supports and
   lets it choose the most effective, with no list of uses.
 - A mock of a change to an existing interface starts from the real page (the real client's styles and components,
-  its `DESIGN.md`), changing only what the CR changes, so that it reads as the real page.
+  its `DESIGN.md`), changing only what the CR changes, so that it reads as the real page. By default it respects the current theme and visual and never proposes something completely different, unless the user explicitly asks for a new look; variants differ in the change asked, not in the style.
 - Variants: on T3 Code, one interactive `html_render` page with an A/B/C switch (the T3 browser tab only when the page
   is too wide for the chat); the file is kept in the CR's folder. A host with no way to show it: the Griller offers
   the user the options it has (an HTML file with its path, or text) and invents no host means.

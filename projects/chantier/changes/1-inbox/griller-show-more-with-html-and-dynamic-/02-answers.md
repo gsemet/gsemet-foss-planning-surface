@@ -31,5 +31,10 @@ Grilled with the user in French, 2026-12-16. Answers recorded in English.
   useful".
 - **Q9. Grilled enough: yes** (after the full restatement). Destination: the running batch (batch-36). Out of scope:
   the CLI's code and the mocks already made.
+- **Q10. Default is the current look** (user, after the restatement, French, summarised): reinforce that, by default,
+  a mock respects the current theme and visual of the product (same look, same components) and never proposes
+  something completely different, unless the user explicitly asks for a new look. The card states it as the default
+  rule and the exception ("only on the user's explicit request"); a variant of the A/B/C switch differs in the
+  change asked, not in the style.
 
 Destination: running batch
