@@ -1,0 +1,78 @@
+## Summary
+
+The requirements base mixed GitHub Flavored Markdown with the Studio's own syntax inventions, copied the 16 e2e groups as scopes, and carried 672 retired requirement files. This restructures it so a person and an agent can both use it: a `gfm` scope that holds only what GitHub renders or documents, 13 scopes by product area, clean ids, and written guidelines with an advisory wording check.
+
+## Deliverables
+
+| Before | After |
+| --- | --- |
+| 16 scopes copied from the e2e groups | 13 scopes: `gfm`, `markdown-extensions`, `myst`, `diagrams`, `frontmatter`, `preview`, `editing`, `tables`, `review`, `workspace`, `trust`, `embed`, `delivery` |
+| 1,336 requirement files (672 retired) | 671 in-force requirement files, ids restarted at 001 per tier and scope |
+| `gfm` mixed GitHub and Studio syntax | `gfm` pure; radio lists, colour spans, legacy bold alert markers and checkboxes outside list items are in `markdown-extensions` |
+| No written rules on how a requirement is worded | Scopes, conformance note, identifiers, structure, statement, user need and title rules, with one StRS and one SwRS example, in `requirements/guidelines/project.guidelines.md` |
+
+- `requirements/id-mapping-2026-12.md` and `.csv`: every old id, scenario and scope mapped to its new one, with the reason; the "Hand changes" section lists everything the script did not do.
+- `scripts/requirements_renumber.py`: the one-time clean start, plus `--check` (no loss, every citation rewritten) and `--apply-mapping` for a branch already in flight.
+- `scripts/check_requirement_wording.py`, run by `just requirements-lint`: advisory warnings (one SHALL, 60 words, no code or pixel or millisecond value in a title or description, 70-character titles, no imperative title); `--strict` blocks only the first two, for the follow-up that rewords the texts.
+- Six splits: StRS-GFM-002, SwRS-GFM-009, SwRS-GFM-016, SwRS-GFM-021, StRS-CODE-001, SwRS-CODE-039, each part in its own scope, related by `relates_to` links.
+- The requirements site reads its area titles from a committed scope map, shows `delivery` apart from the product area cards.
+
+## Blast radius
+
+Grade: 3. About 2,600 files change (every marker and citation of an id, 672 deleted requirement files), and ids are renumbered, so history (changelog, release notes, issues) is read through the mapping file. A revert restores the previous files, but a branch in flight must use `--apply-mapping` after the merge.
+
+## Autonomous decisions
+
+- SwRS-CORE-090 goes to `delivery` (beyond the named list), as a project requirement.
+- Six `rendering-core` requirements go to `gfm` as CommonMark rendering; SwRS-CORE-077 (table tints) is a borderline case.
+- Retired ids cited in code are resolved by hand to their successor, listed under "Hand changes".
+
+## Known gaps
+
+- Citations of a split id without a scenario fragment (53) or on several parts (18) default to the first part, reviewed by rule rather than one by one.
+- The Verification notes of the split parts are not divided by scenario.
+- The wording check reports hundreds of advisory warnings on the existing texts; the follow-up rewords them.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- `requirements/config.yml`, `requirements/tiers/`, the id mapping, the project guidelines, the glossary, the constitution (a dated one-time exception for the deletion and renumbering), `AGENTS.md`, `CONTRIBUTING.md`, `docs/how-we-test.md`.
+- Every `@implements_req`, `@tests_req`, `@accepts_req` marker and id citation in `src`, `test`, `scripts`, `docs`, `skills` and `.agents`, rewritten under the mapping.
+- `test/site/requirementsViewer/scopes.ts` and the model; fixtures follow.
+
+## Human decisions
+
+The owner decided the 13 scopes, the clean start with a committed mapping, the six splits and the title and statement rules.
+
+## Approved requirements changed
+
+The 16 approved StRS keep `approved` with new ids and a new `approved_at`; the owner's review is requested. The two parts of the GFM-002 split change meaning.
+
+| Old id | New id |
+| --- | --- |
+| StRS-CORE-001 | StRS-PREVIEW-001 |
+| StRS-GFM-002 (split) | StRS-GFM-003 and StRS-MDEXT-001 |
+| StRS-DIAG-001 / DIAG-006 | StRS-DIAG-001 / DIAG-002 |
+| StRS-LAYOUT-001 / LAYOUT-003 | StRS-PREVIEW-004 / PREVIEW-005 |
+| StRS-BLOCK-003 / 011 / 025 | StRS-EDIT-003 / 006 / 009 |
+| StRS-PALETTE-015 | StRS-EDIT-015 |
+| StRS-TABLE-001 | StRS-TABLE-001 |
+| StRS-REVIEW-001 / 003 / 012 / 015 | StRS-REVIEW-001 / 002 / 004 / 005 |
+| StRS-TRUST-015 | StRS-TRUST-007 |
+
+## Impacts
+
+No visual change; the requirements site shows the 13 scopes with `delivery` apart.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code): `test_requirements_renumber.py`, `test_check_requirement_wording.py`, scope-map test
+- [ ] Requirements: bundle restructured, markers followed, `just requirements-update`
+- [ ] Changelog: No user-facing change
+- [ ] Local gates: `just check` passed (17 steps); `requirements_renumber.py --check` passed
+- [ ] Review
+- [ ] CI green
+
+</details>

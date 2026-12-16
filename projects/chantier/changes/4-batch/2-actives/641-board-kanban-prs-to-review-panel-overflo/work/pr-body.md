@@ -61,7 +61,7 @@ Grade: 1. Web client only (CSS, client modules, two words in two languages, docs
 
 ## Changes
 
-- `js/views/batch-prs.js`, `css/views/batch-prs.css`, `css/views/batch-prpanel.css`, `css/views/batch-views.css`: one framed item, the panel is the frame, the header stays while the list scrolls; the cap in every layout.
+- `js/views/batch-prs.js`, `css/views/batch-prs.css`, `css/views/batch-prpanel.css`, `css/views/batch-views.css`, `css/views/batch.css`: one framed item, the panel is the frame, the header stays while the list scrolls; the cap in every layout.
 - `css/views/home.css`, `js/views/home-prs.js`, `js/views/overview.js`: the "Open PRs" list gets the cap.
 - New `js/views/batch-kanban-zoom.js` (zoom model, 50 % to 150 %, preference), `js/ui/pan.js` and `js/views/batch-kanban.js` (the zoom through the existing pan controls), `css/components/column.css`.
 - New `js/views/batch-kanban-compact.js`, `css/components/card-tiny.css`, `js/views/kanban-cards.js`, `js/ui/card.js`, `index.html`, `js/i18n/en-batch.js`, `js/i18n/fr-batch.js`: the toggle and the very small card.
@@ -87,7 +87,7 @@ Users see one framed PR block that never pushes the page, a zoomable kanban and 
 - [x] Evidence: before on the base, after at `dcc8796` (carried from `feaaa93`)
 - [x] Review: approved at `dcc8796` (carried from `feaaa93`)
 - [x] Verified at `dcc8796` (carried from `feaaa93`)
-- [ ] CI green at `dcc8796`
+- [x] CI green at `dcc8796`
 
 </details>
 

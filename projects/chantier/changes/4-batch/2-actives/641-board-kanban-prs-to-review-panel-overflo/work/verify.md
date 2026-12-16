@@ -1,4 +1,4 @@
-Head: feaaa93a3f0fe8d0638bf2a8b6acb3c583179433
+Head: dcc8796410a23ec1ecb3f514e411f4e70c49cccc
 
 Verifier of CR-641, PR 668. Base for the before: `0e1b3d73` (detached worktree, removed at the end). All commands run at feaaa93a unless said.
 Probe scripts and raw outputs are beside this file (`verifier/`, evidence in `verifier/evidence/`).
@@ -37,4 +37,11 @@ Wording: 6, in C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chan
 
 Background tasks: none started; each probe ran in the foreground and stopped its own board (`ds.stop`); no port left. The base worktree was removed.
 
+VERIFIED
+
+## Description pass at dcc8796 (rebased from feaaa93, `git diff feaaa93 dcc8796` empty)
+Judged the posted body (`gh pr view 668 --json body`) against the diff and the claims above (carried from feaaa93: identical tree). Claims, SHAs, carried marks, Known gaps and the Internal references section hold. Image URLs answer 403 without a login (not checkable unauthenticated); they are the uploads of the captures looked at in claim 10.
+Wording: Changes: "- `js/views/batch-prs.js`, `css/views/batch-prs.css`, `css/views/batch-prpanel.css`, `css/views/batch-views.css`:" -> "- `js/views/batch-prs.js`, `css/views/batch-prs.css`, `css/views/batch-prpanel.css`, `css/views/batch-views.css`, `css/views/batch.css`:"
+Wording: Test plan: "- [x] Review: approved at `dcc8796` (carried from `feaaa93`)" -> "- [x] Review: approved at `0e1b3d7`, committed as `feaaa93` (carried to `dcc8796`)"
+Wording: 2, in verify.md
 VERIFIED
