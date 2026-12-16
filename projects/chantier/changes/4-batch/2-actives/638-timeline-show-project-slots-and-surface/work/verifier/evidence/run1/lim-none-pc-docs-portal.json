@@ -1,0 +1,142 @@
+{
+ "lines": [
+  {
+   "kind": "project",
+   "label": "Project slots",
+   "labelRect": [
+    285,
+    357,
+    72.9,
+    16
+   ],
+   "boxes": [
+    {
+     "cls": "slot some",
+     "text": "1/2",
+     "title": "Project slots \u00b7 1/2 \u00b7 07:55 \u2192 08:05 \u00b7 9 min",
+     "rect": [
+      -933,
+      373,
+      116,
+      24
+     ],
+     "bg": "rgb(233, 241, 241)",
+     "fg": "rgb(29, 92, 99)"
+    },
+    {
+     "cls": "slot full",
+     "text": "2/2",
+     "title": "Project slots \u00b7 2/2 \u00b7 08:05 \u2192 08:20 \u00b7 14 min",
+     "rect": [
+      -815,
+      373,
+      176,
+      24
+     ],
+     "bg": "rgb(29, 92, 99)",
+     "fg": "rgb(255, 255, 255)"
+    },
+    {
+     "cls": "slot full",
+     "text": "3/2",
+     "title": "Project slots \u00b7 3/2 \u00b7 08:20 \u2192 09:03 \u00b7 43 min",
+     "rect": [
+      -637,
+      373,
+      514,
+      24
+     ],
+     "bg": "rgb(29, 92, 99)",
+     "fg": "rgb(255, 255, 255)"
+    },
+    {
+     "cls": "slot full",
+     "text": "2/2",
+     "title": "Project slots \u00b7 2/2 \u00b7 09:03 \u2192 09:35 \u00b7 32 min",
+     "rect": [
+      -121,
+      373,
+      382,
+      24
+     ],
+     "bg": "rgb(29, 92, 99)",
+     "fg": "rgb(255, 255, 255)"
+    },
+    {
+     "cls": "slot full",
+     "text": "3/2",
+     "title": "Project slots \u00b7 3/2 \u00b7 09:35 \u2192 09:58 \u00b7 23 min",
+     "rect": [
+      263,
+      373,
+      276.4,
+      24
+     ],
+     "bg": "rgb(29, 92, 99)",
+     "fg": "rgb(255, 255, 255)"
+    },
+    {
+     "cls": "slot full",
+     "text": "2/2",
+     "title": "Project slots \u00b7 2/2 \u00b7 09:58 \u2192 10:11 \u00b7 12 min",
+     "rect": [
+      541.4,
+      373,
+      152.2,
+      24
+     ],
+     "bg": "rgb(29, 92, 99)",
+     "fg": "rgb(255, 255, 255)"
+    },
+    {
+     "cls": "slot some",
+     "text": "1/2",
+     "title": "Project slots \u00b7 1/2 \u00b7 10:11 \u2192 now \u00b7 18 min",
+     "rect": [
+      695.6,
+      373,
+      225.4,
+      24
+     ],
+     "bg": "rgb(233, 241, 241)",
+     "fg": "rgb(29, 92, 99)"
+    }
+   ]
+  }
+ ],
+ "legend": [
+  "none running",
+  "some free",
+  "full"
+ ],
+ "canvas": [
+  -961,
+  327,
+  1928,
+  514
+ ],
+ "lead": [
+  -961,
+  399,
+  1928,
+  52
+ ],
+ "axis": [
+  -961,
+  327,
+  1928,
+  30
+ ],
+ "rail": [
+  110
+ ],
+ "svgH": 372,
+ "firstLane": [
+  -961,
+  451,
+  1928,
+  62
+ ],
+ "scrollW": 1928,
+ "clientW": 686
+}
