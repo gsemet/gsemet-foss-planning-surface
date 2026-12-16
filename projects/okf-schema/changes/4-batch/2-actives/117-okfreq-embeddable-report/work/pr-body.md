@@ -1,36 +1,53 @@
 ## Description
 
-`okfreq generate-report` gains `--html-chunks <dir>`: one HTML body per page of the report, without head, header and footer, plus a `manifest.json` that describes every page. A site such as Markdown OKF Studio can then show the report in its own frame. The stylesheet confinement, the customisation settings, the documentation and the skill are still to come in this change (see Known gaps).
+`okfreq generate-report --html-chunks <dir>` writes one HTML body per page of the requirements report, without head, header and footer, plus a `manifest.json` that describes every page, scope and requirement. A site such as Markdown OKF Studio can place the report in its own frame and restyle it, without keeping its own copy of the map, the views and the script.
+
+A format number (`format_version` of the manifest, 1 to start) tells a host when something it uses has gone: an addition keeps it, a removal or a rename raises it. Projects that do not use the new option get the same reports as before.
 
 ## Type of Change
 
 - [x] New feature
 - [ ] Bug fix
 - [ ] Breaking change
-- [ ] Documentation update
+- [x] Documentation update
 - [ ] Refactoring
 
 ## Deliverables
 
-- `--html-chunks <dir>`, combinable with the other outputs, with the same target checks as `--html-site` and a refusal when both options name the same folder.
-- Page bodies in one wrapper `<div class="okfreq-report area-N">`, built by the same code as the site's pages.
-- `manifest.json` (format 1) with figures, scopes in both description forms, pages with breadcrumbs, the diagram source and every requirement; `manifest_schema()` describes it.
-- `viewer.css` is confined to the wrapper, every colour is an `--okfreq-*` setting, and the site's frame styles move to a site-only `site.css`.
-- `viewer.js` restores the History state, treats every control as optional and can leave the `/` key to the host.
-- A checked-in list of the names of the contract, compared with the live output by a test.
+- `--html-chunks <dir>`: combinable with the other outputs, with the target checks of `--html-site` under its own name, and a refusal when both options name the same folder. `manifest.json` is written last.
+- Bodies in one wrapper `<div class="okfreq-report area-N">`, built by the code that builds the site's pages. The Play button is hidden in the HTML and shown by the script.
+- `manifest.json` with figures, scopes (both forms of the description), pages with breadcrumbs, the diagram source, and every requirement, retired ones included. `manifest_schema()` describes it.
+- `viewer.css` is confined to the wrapper, every colour and font is a replaceable `--okfreq-*` setting (scope colours included), and a host rule that names a class wins in either load order, without `!important`. Two rules keep `!important`: retired entries while History is off, and the closed search box.
+- The frame of `--html-site` moves to a site-only `site.css`; its pages keep their look.
+- `viewer.js` restores the History state itself, treats every control as optional, and leaves the `/` key to the host with `data-okfreq-slash="off"`.
+- The JSON report schema now describes a requirement's `title`, `description` and lifecycle and the scopes in `scan`; its format number stays 3.
+- A reference page, `docs/source/reference/okfreq-report-formats.md`, and the skill reference `skills/okfreq/references/embedding.md` explain the formats and the customisation, so an agent in another project can finish a host alone.
+- The example gains a retired behaviour, a diagram, and the checked-in `requirements-manifest.json` and its schema. Its JSON and Markdown reports now read 2 of 3 behaviours covered because they count the retired one.
 
 ## Checklist
 
-- [x] I have added tests that prove my feature works
-- [ ] I have run `just preflight` and all checks pass
-- [ ] I have updated the documentation accordingly
+- [x] I have run `just preflight` and all checks pass (before the rebase; see the test plan)
+- [x] I have added tests that prove my fix is effective or my feature works
+- [x] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
 
 ## Known gaps
 
-- **UNVERIFIED:** the confined stylesheet and the replaceable colour settings are tested by rules on the files, not yet by a host page in a browser.
-- The documentation, the skill reference, the requirements and the frozen example are not written yet.
+- **UNVERIFIED:** how the report and the site look and behave in a real browser (Play, search, `/`, History, a narrow screen, host rules in both load orders).
+- **UNVERIFIED:** that an agent given only the installed skill and the chunks can finish a host alone.
+- A host rule on a bare SVG shape (`path`, `circle`, `rect`) can still change the paint of the map, because those shapes keep per-instance paint attributes. The documentation says so.
+- Studio's own trial on the merged code is separate work, before 0.20.0 is released.
 
 ## Related Issues
 
 None.
+
+<details>
+<summary>Test plan</summary>
+
+- [x] Local gates before the rebase: `just preflight` green.
+- [ ] Review: not yet recorded for the final head.
+- [ ] Verified: not yet.
+- [ ] CI green: not yet.
+
+</details>
