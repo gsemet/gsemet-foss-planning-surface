@@ -1,0 +1,28 @@
+mut-pc zoom-min 26 ['boxes overlap in project: 657 > 655.390625'] []
+mut-pc zoom-max scroll 0 26 ['boxes overlap in project: 3243.1875 > 3241.59375'] ['1/?', '2/?', '3/?', '4/?', '3/?', '4/2']
+mut-pc zoom-max scroll 0.33 26 ['boxes overlap in project: 1817.1875 > 1815.59375'] ['1/?', '2/?', '3/?', '4/?', '3/?', '4/2']
+mut-pc zoom-max scroll 0.66 26 ['boxes overlap in project: 392.1875 > 390.59375'] ['1/?', '2/?', '3/?', '4/?', '3/?', '4/2']
+mut-pc zoom-max scroll 1.0 26 ['boxes overlap in project: -1076.8125 > -1078.40625'] ['1/?', '2/?', '3/?', '4/?', '3/?', '4/2']
+mut-pc wide boxes text in view: [['Project slots · 4/? · the total was not recorded · 08:20 → 09:03 · 43 min', False], ['Surface slots · 4/3 · 08:20 → 09:03 · 43 min', False], ['Surface slots · 2/3 · 10:14 → now · 15 min', True]]
+readout on hover: Project slots · 2/? · the total was not recorded · 08:05 → 08:09 · 3 min
+arrow navigation visited classes: ['blk|', 'lhead|']
+pc empty batch timeline: {'slotlines': 0, 'legend': 0, 'note': None, 'tl': False}
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+pc closed batch: {'slotlines': 0, 'text': '', 'note': ['Dependencies from the archived CR folders only: those set during the batch were not kept.', "This batch's record keeps no times."]}
+mut-narrow zoom-min 26 ['boxes overlap in project: 187.1875 > 185.6875', 'boxes overlap in project: 294.5 > 293.890625', 'boxes overlap in surface: 294.5 > 293.890625'] []
+mut-narrow zoom-max scroll 0 26 ['boxes overlap in project: 2975.1875 > 2973.59375'] ['1/?', '2/?', '3/?', '4/?', '3/?', '4/2']
+mut-narrow zoom-max scroll 0.33 26 ['boxes overlap in project: 1438.1875 > 1436.59375'] ['1/?', '2/?', '3/?', '4/?', '3/?', '4/2']
+mut-narrow zoom-max scroll 0.66 26 ['boxes overlap in project: -98.8125 > -100.40625'] ['1/?', '2/?', '3/?', '4/?', '3/?', '4/2']
+mut-narrow zoom-max scroll 1.0 26 ['boxes overlap in project: -1681.8125 > -1683.40625'] ['1/?', '2/?', '3/?', '4/?', '3/?', '4/2']
+mut-narrow wide boxes text in view: [['Project slots · 1/? · the total was not recorded · 07:55 → 08:05 · 9 min', False], ['Project slots · 3/? · the total was not recorded · 08:09 → 08:20 · 10 min', False], ['Project slots · 4/? · the total was not recorded · 08:20 → 09:03 · 43 min', False], ['Project slots · 5/2 · 09:35 → 09:58 · 23 min', False], ['Project slots · 4/2 · 09:58 → 10:05 · 7 min', False], ['Project slots · 2/4 · 10:20 → now · 10 min', True], ['Surface slots · 1/3 · 07:55 → 08:05 · 9 min', False], ['Surface slots · 3/3 · 08:09 → 08:20 · 10 min', False], ['Surface slots · 4/3 · 08:20 → 09:03 · 43 min', False], ['Surface slots · 5/3 · 09:35 → 09:58 · 23 min', False], ['Surface slots · 4/3 · 09:58 → 10:05 · 7 min', False], ['Surface slots · 2/3 · 10:14 → now · 15 min', False]]
+narrow empty batch timeline: {'slotlines': 0, 'legend': 0, 'note': None, 'tl': False}
+narrow closed batch: {'slotlines': 0, 'text': '', 'note': ['Dependencies from the archived CR folders only: those set during the batch were not kept.', "This batch's record keeps no times."]}
