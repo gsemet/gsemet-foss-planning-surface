@@ -12,3 +12,11 @@ Short name: `gfm-gaps`
 3. gfm-gaps-Q3, disallowed HTML: "Les neuf balises GFM (Recommended)": exactly the nine tags GFM disallows (`title`, `textarea`, `style`, `xmp`, `iframe`, `noembed`, `noframes`, `script`, `plaintext`) are shown as text, never run. Accepted consequence: a document with a `<style>` block shows its CSS. Every other refused element or attribute is still removed.
 4. gfm-gaps-Q4, palette and `/` menu: all four: Heading 6 (heading list and `/h6`); inline code (button with icon, `/` entry, shortcut, table cells included); palette buttons for the bulleted and numbered lists (this reverses the "no palette button" of SwRS-MDOKFSTUDIO-EDIT-130); one icon per GitHub alert type in the `/` menu.
 5. gfm-gaps-Q5: "Oui, les deux (Recommended)": a click on an e-mail address opens the mail application and an `xmpp:` link opens its associated application, so `xmpp:` becomes an allowed link scheme; and the owner approves the change of StRS-MDOKFSTUDIO-GFM-003: e-mail and `xmpp:` addresses become links too, and unsafe HTML is shown as text or removed, never run.
+
+## Series 3 (2026-12-16, the owner)
+
+6. gfm-gaps-Q6, grilled enough after a full restatement: "Oui, prochain batch (Recommended)": specification, then critic, then ready for the next batch, after CFM.
+
+Destination: next batch (3-ready).
+
+Spec critic: yes; it changes what the Studio does with unsafe HTML, so a mistake would be a security one.
