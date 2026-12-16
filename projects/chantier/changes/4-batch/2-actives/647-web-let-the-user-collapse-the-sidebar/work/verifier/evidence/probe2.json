@@ -209,7 +209,7 @@
    ],
    [
     "chantier.inbox.first",
-    "{\"shop-api|question:CR-145:w1:2026-06-18T10:22:00Z\":1797452404237,\"docs-portal|approval:CR-144:w1:2026-06-18T10:20:00Z\":1797452404237,\"shop-api|approval:CR-144:w1:2026-06-18T10:20:00Z\":1797452404237,\"docs-portal|blocked:CR-146:2026-06-18T10:11:03Z\":1797452404237,\"shop-api|blocked:CR-146:2026-06-18T10:11:03Z\":1797452404237}"
+    "{\"shop-api|question:CR-145:w1:2026-06-18T10:22:00Z\":1797452528355,\"docs-portal|approval:CR-144:w1:2026-06-18T10:20:00Z\":1797452528355,\"shop-api|approval:CR-144:w1:2026-06-18T10:20:00Z\":1797452528355,\"docs-portal|blocked:CR-146:2026-06-18T10:11:03Z\":1797452528355,\"shop-api|blocked:CR-146:2026-06-18T10:11:03Z\":1797452528355}"
    ]
   ]
  },

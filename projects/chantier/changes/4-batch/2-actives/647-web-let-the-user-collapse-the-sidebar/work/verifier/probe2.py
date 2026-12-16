@@ -197,7 +197,9 @@ def main():
             # item 6: storage refused
             ctx3 = browser.new_context(viewport={"width": 1400, "height": 860}, color_scheme="light")
             ctx3.add_init_script("""
-              Storage.prototype.setItem = function () { throw new DOMException('full', 'QuotaExceededError'); };
+              const g = Storage.prototype.getItem, st = Storage.prototype.setItem;
+              Storage.prototype.getItem = function (k) { if (k === 'chantier.sidebar') throw new DOMException('denied', 'SecurityError'); return g.call(this, k); };
+              Storage.prototype.setItem = function (k, v) { if (k === 'chantier.sidebar') throw new DOMException('full', 'QuotaExceededError'); return st.call(this, k, v); };
             """)
             page = load(ctx3, url, "p=shop-api&v=triage&lang=en")
             rec(6, "storage refused: page loads expanded", page.locator(".app.folded").count() == 0 and page.locator("#side-fold").is_visible())

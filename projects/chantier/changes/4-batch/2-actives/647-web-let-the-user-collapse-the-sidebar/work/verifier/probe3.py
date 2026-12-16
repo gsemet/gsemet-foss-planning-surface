@@ -21,10 +21,13 @@ try:
     with sync_playwright() as pw:
         br = pw.chromium.launch()
         ctx = br.new_context(viewport={"width": 1400, "height": 860}, color_scheme="light")
-        ctx.add_init_script("""
-          const boom = () => { throw new DOMException('denied', 'SecurityError'); };
-          Object.defineProperty(window, 'localStorage', { get: boom });
-        """)
+        mode = sys.argv[2]
+        script = {
+            "set": "Storage.prototype.setItem = function () { throw new DOMException('full', 'QuotaExceededError'); };",
+            "get": "Storage.prototype.getItem = function () { throw new DOMException('denied', 'SecurityError'); };",
+            "all": "const boom = () => { throw new DOMException('denied', 'SecurityError'); }; Object.defineProperty(window, 'localStorage', { get: boom });",
+        }[mode]
+        ctx.add_init_script(script)
         page = ctx.new_page()
         errs = []
         page.on("pageerror", lambda e: errs.append(str(e)[:200]))
@@ -34,7 +37,9 @@ try:
         fold = page.locator("#side-fold")
         if fold.count() and page.locator("#side-nav button").count():
             fold.click(); page.wait_for_timeout(800)
-            print("folded after click:", page.locator(".app.folded").count())
+            print("folded after click:", page.locator(".app.folded").count(), errs[:5])
+            fold.click(); page.wait_for_timeout(800)
+            print("after second click:", page.locator(".app.folded").count(), errs[:5])
         br.close()
 finally:
     if proc: ds.stop(proc)
