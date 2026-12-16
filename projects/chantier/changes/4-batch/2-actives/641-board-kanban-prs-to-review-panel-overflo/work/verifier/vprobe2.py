@@ -99,7 +99,7 @@ def main():
             ctx.close()
             # 2. pan vs snap at widths <= 760, zoom 1 and 1.5, buttons/keys/drag(touch emulation by mouse)
             for (w, h, touch) in ((760, 800, False), (760, 800, True), (600, 800, False), (375, 812, True)):
-                for zoomclicks in (0, 3):
+                for zoomclicks in (0, 1):
                     ctx, page = new(w, h, touch); open_k(page)
                     page.locator(".vframe").evaluate("el => el.scrollIntoView({block:'start'})"); page.wait_for_timeout(300)
                     for _ in range(zoomclicks):
