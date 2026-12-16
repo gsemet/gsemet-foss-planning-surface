@@ -1,0 +1,357 @@
+[
+ {
+  "item": 14,
+  "name": "expanded geometry",
+  "ok": true,
+  "detail": {
+   "main": 1152,
+   "side": 248
+  }
+ },
+ {
+  "item": 2,
+  "name": "control present expanded",
+  "ok": true,
+  "detail": {
+   "title": "Collapse the sidebar",
+   "aria": "Collapse the sidebar",
+   "tag": "BUTTON:button"
+  }
+ },
+ {
+  "item": 5,
+  "name": "main wider by the freed width",
+  "ok": true,
+  "detail": {
+   "main_exp": 1152,
+   "main_col": 1340,
+   "side_exp": 248,
+   "side_col": 60,
+   "gain": 188
+  }
+ },
+ {
+  "item": 2,
+  "name": "control after collapse",
+  "ok": true,
+  "detail": {
+   "title": "Expand the sidebar",
+   "aria": "Expand the sidebar",
+   "visible": true
+  }
+ },
+ {
+  "item": 1,
+  "name": "views: tooltip, name, one click (shop-api)",
+  "ok": true,
+  "detail": [
+   {
+    "view": "home",
+    "title": "Home",
+    "aria": "Home",
+    "text": "",
+    "nmark": 0,
+    "current_after_click": true,
+    "url": "p=shop-api&v=home"
+   },
+   {
+    "view": "inbox",
+    "title": "Notifications (3)",
+    "aria": "Notifications (3)",
+    "text": "",
+    "nmark": 1,
+    "current_after_click": true,
+    "url": "p=shop-api&v=inbox"
+   },
+   {
+    "view": "triage",
+    "title": "Triage (11)",
+    "aria": "Triage (11)",
+    "text": "",
+    "nmark": 0,
+    "current_after_click": true,
+    "url": "p=shop-api&v=triage"
+   },
+   {
+    "view": "batch",
+    "title": "Batch (batch-03)",
+    "aria": "Batch (batch-03)",
+    "text": "",
+    "nmark": 0,
+    "current_after_click": true,
+    "url": "p=shop-api&v=batch&t=kanban"
+   },
+   {
+    "view": "prs",
+    "title": "PRs (4)",
+    "aria": "PRs (4)",
+    "text": "",
+    "nmark": 0,
+    "current_after_click": true,
+    "url": "p=shop-api&v=prs"
+   },
+   {
+    "view": "history",
+    "title": "History",
+    "aria": "History",
+    "text": "",
+    "nmark": 0,
+    "current_after_click": true,
+    "url": "p=shop-api&v=history"
+   },
+   {
+    "view": "costs",
+    "title": "Costs ($63.18)",
+    "aria": "Costs ($63.18)",
+    "text": "",
+    "nmark": 0,
+    "current_after_click": true,
+    "url": "p=shop-api&v=costs"
+   },
+   {
+    "view": "dashboard",
+    "title": "Dashboard",
+    "aria": "Dashboard",
+    "text": "",
+    "nmark": 0,
+    "current_after_click": true,
+    "url": "p=shop-api&v=dashboard"
+   },
+   {
+    "view": "config",
+    "title": "Configuration",
+    "aria": "Configuration",
+    "text": "",
+    "nmark": 0,
+    "current_after_click": true,
+    "url": "p=shop-api&v=config"
+   },
+   {
+    "view": "help",
+    "title": "Help",
+    "aria": "Help",
+    "text": "",
+    "nmark": 0,
+    "current_after_click": true,
+    "url": "p=shop-api&v=help"
+   }
+  ]
+ },
+ {
+  "item": 1,
+  "name": "views visible label text hidden",
+  "ok": true,
+  "detail": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ {
+  "item": 1,
+  "name": "nav .nl/.n display none collapsed",
+  "ok": true,
+  "detail": [
+   "none"
+  ]
+ },
+ {
+  "item": 1,
+  "name": "project/sync/lang icons named",
+  "ok": true,
+  "detail": {
+   "project": {
+    "tag": "BUTTON",
+    "title": "shop-api",
+    "aria": "shop-api",
+    "vis": true,
+    "role": null,
+    "text": "S"
+   },
+   "sync": {
+    "tag": "BUTTON",
+    "title": "Planning sync synced",
+    "aria": "Planning sync synced",
+    "vis": true,
+    "role": null,
+    "text": ""
+   },
+   "lang": {
+    "tag": "BUTTON",
+    "title": "English",
+    "aria": "English",
+    "vis": true,
+    "role": null,
+    "text": ""
+   },
+   "heard": {
+    "tag": "DIV",
+    "title": null,
+    "aria": null,
+    "vis": true,
+    "role": null,
+    "text": ""
+   },
+   "nav": {
+    "tag": "NAV",
+    "title": null,
+    "aria": null,
+    "vis": true,
+    "role": null,
+    "text": ""
+   },
+   "viewsLabel": {
+    "tag": "DIV",
+    "title": null,
+    "aria": null,
+    "vis": false,
+    "role": null,
+    "text": "Views"
+   },
+   "syncLabel": {
+    "tag": "DIV",
+    "title": null,
+    "aria": null,
+    "vis": false,
+    "role": null,
+    "text": "Sync"
+   },
+   "navLabel": "views-label",
+   "labelText": "Views"
+  }
+ },
+ {
+  "item": 1,
+  "name": "section labels not shown",
+  "ok": true,
+  "detail": "Views"
+ },
+ {
+  "item": 6,
+  "name": "choice holds across project change/reload (All projects collapsed)",
+  "ok": true,
+  "detail": null
+ },
+ {
+  "item": 1,
+  "name": "All projects mark + name",
+  "ok": true,
+  "detail": {
+   "title": "surface",
+   "aria": "surface",
+   "html": "<span class=\"mark all\"><svg class=\"svgi\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"></rect><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"></rect><rect x=\"3\" y"
+  }
+ },
+ {
+  "item": 1,
+  "name": "All projects views named",
+  "ok": true,
+  "detail": [
+   [
+    "home",
+    "Home",
+    "Home"
+   ],
+   [
+    "inbox",
+    "Notifications (5)",
+    "Notifications (5)"
+   ],
+   [
+    "batches",
+    "Batches",
+    "Batches"
+   ],
+   [
+    "history",
+    "History",
+    "History"
+   ],
+   [
+    "dashboard",
+    "Dashboard",
+    "Dashboard"
+   ],
+   [
+    "help",
+    "Help",
+    "Help"
+   ]
+  ]
+ },
+ {
+  "item": 2,
+  "name": "notifications tooltip",
+  "ok": true,
+  "detail": {
+   "count": 1,
+   "title": "Notifications (3)",
+   "nmark": 1,
+   "nmark_visible": true
+  }
+ },
+ {
+  "item": 2,
+  "name": "marks per view",
+  "ok": true,
+  "detail": [
+   [
+    "home",
+    0,
+    "Home"
+   ],
+   [
+    "inbox",
+    1,
+    "Notifications (3)"
+   ],
+   [
+    "triage",
+    0,
+    "Triage (11)"
+   ],
+   [
+    "batch",
+    0,
+    "Batch (batch-03)"
+   ],
+   [
+    "prs",
+    0,
+    "PRs (4)"
+   ],
+   [
+    "history",
+    0,
+    "History"
+   ],
+   [
+    "costs",
+    0,
+    "Costs ($63.18)"
+   ],
+   [
+    "dashboard",
+    0,
+    "Dashboard"
+   ],
+   [
+    "config",
+    0,
+    "Configuration"
+   ],
+   [
+    "help",
+    0,
+    "Help"
+   ]
+  ]
+ }
+]

@@ -15,6 +15,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(sys.argv[1]) / "scripts"))
 import docs_screenshots as ds
+
+
+def U(url, q):
+    base = url.split("#")[0]
+    return f"{base}{'&' if '?' in base else '?'}{q}"
+
 from playwright.sync_api import sync_playwright
 
 ds.Cfg.root = Path(sys.argv[1]).resolve()
@@ -32,7 +38,7 @@ def rec(item, name, ok, detail=None):
 def open_page(browser, url, w=1400, h=860, view="triage", project="shop-api", lang="en", ctx=None):
     ctx = ctx or browser.new_context(viewport={"width": w, "height": h}, color_scheme="light")
     page = ctx.new_page()
-    page.goto(f"{url.split('#')[0]}?p={project}&v={view}&lang={lang}")
+    page.goto(U(url, f"p={project}&v={view}&lang={lang}"))
     page.wait_for_selector("[data-key]", state="attached")
     ds.settle(page)
     return ctx, page
@@ -92,7 +98,7 @@ def main():
             rec(1, "section labels not shown", not pieces["viewsLabel"]["vis"] and not (pieces["syncLabel"] or {"vis": False})["vis"] and pieces["labelText"] != "", pieces["labelText"])
 
             # All projects view
-            page.goto(f"{url.split('#')[0]}?p=*&v=home&lang=en")
+            page.goto(U(url, "p=*&v=home&lang=en"))
             page.wait_for_selector("[data-key]", state="attached")
             ds.settle(page)
             rec(6, "choice holds across project change/reload (All projects collapsed)", page.locator(".app.folded").count() == 1)
@@ -102,7 +108,7 @@ def main():
             rec(1, "All projects views named", all(v[1] and v[2] for v in allviews), allviews)
 
             # item 2: inbox mark
-            page.goto(f"{url.split('#')[0]}?p=shop-api&v=triage&lang=en")
+            page.goto(U(url, "p=shop-api&v=triage&lang=en"))
             ds.settle(page)
             inbox = page.locator('#side-nav button[data-view="inbox"]')
             rec(2, "notifications tooltip", True, {"count": inbox.count(), "title": inbox.get_attribute("title") if inbox.count() else None, "nmark": page.locator('#side-nav .nmark').count(), "nmark_visible": page.locator('#side-nav .nmark').first.is_visible() if page.locator('#side-nav .nmark').count() else None})

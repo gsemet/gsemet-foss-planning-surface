@@ -4,7 +4,7 @@ Rewrites the requirement texts of the `editing` scope (19 StRS, 133 SwRS, and fo
 
 ## Deliverables
 
-- Wording check on the scope: 141 warnings at the base, 0 at the head (`description-length` 70, `title-length` 43, `one-shall` 20, `implementation-detail` 8, all gone). Whole bundle: 409 warnings at the base, 268 at the head; no other scope's count grows.
+- Wording check on the scope: 141 warnings at the base, 0 at the head (`description-length` 70, `title-length` 43, `one-shall` 20, `implementation-detail` 8, all gone). Whole bundle: 410 warnings at the base, 269 at the head; no other scope's count grows.
 - Four SwRS that carried two behaviours are split, the original keeping its id:
   - SwRS-EDIT-005 (opening the editor) and new SwRS-EDIT-134 (the hit area of a horizontal rule);
   - SwRS-EDIT-031 (the host lock of an open block edit) and new SwRS-EDIT-135 (an outside change ends the edit);
@@ -31,7 +31,7 @@ Form only, same meaning: StRS-EDIT-003, 006, 009 and 015. `approved_by` and `app
 
 - `requirements/tiers/strs/editing/`, `requirements/tiers/swrs/editing/`: all texts; new SwRS-EDIT-134..137.
 - Generated fields, Links blocks and indexes of the bundle (`just requirements-update`); Main paths, `depends_on`, `relates_to` and Related requirements of other scopes that cite a split id.
-- Marker, comment and test-title lines in `src/` and `test/` (marker, comment and test-title lines only).
+- Marker, comment and test-title lines in `src/` and `test/` (marker, comment and test-title lines only, for this change's own commit).
 - `requirements/tiers/log.md`: the dated entry.
 - The wording script and its test are untouched: no `editing` requirement was pinned by the test.
 
@@ -53,6 +53,7 @@ Grade: 1. Requirement texts only; the source and test files change by marker, co
 
 - The wrong-scope requirements above stay in `editing`; moving them is a later decision.
 - The scenarios listed as uncovered have no marker; no test is added here.
+- The diff of this pull request also carries the two commits of the pull request below it in the stack (the raw YAML field undo fix and its test); they leave when it merges.
 - The owner's review of the four approved requirements is not yet requested on the forge (the owner opened this pull request); request it before the merge.
 
 ## Test plan

@@ -1,6 +1,8 @@
 # Verify CR-622 (editing, part 3)
 
-Head: 7ec528292cab7fd0dcab1c5ca726622c147caae5
+Head: 7531b8a5bc0a5aed94c7ed38a0e1096f8c1f94a3
+
+Carried to 7531b8a: the claims below were judged at 7ec5282 and carry to 7531b8a (own diff identical, see verify-2.md). The three fixes of verify-2.md are re-checked: wording script at 7531b8a gives `701 requirements checked, 269 warnings`, editing 0, base 410; the posted body states 410 -> 269, the Known gaps stack line and the Changes wording. VERIFIED at 7531b8a.
 
 All claims judged at 7ec5282 (pushed head, PR 719, draft; `git rev-parse HEAD` and `git ls-remote` agree). Worktree clean. Evidence files are in `verifier/evidence/`; the base is a scratch export of origin/main (06ceb671) under `scratch/verifier-base` (git archive, no worktree).
 
