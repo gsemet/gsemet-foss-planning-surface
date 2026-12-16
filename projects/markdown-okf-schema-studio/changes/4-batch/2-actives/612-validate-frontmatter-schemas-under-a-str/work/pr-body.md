@@ -2,11 +2,11 @@
 
 A web page that embeds the Studio under a strict Content Security Policy (no `unsafe-eval`, for example `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'`) used to show the red row "Schema validation failed to run: Evaluating a string as JavaScript violates ... 'unsafe-eval'" for every document with a frontmatter schema. Ajv builds each validator with `new Function`.
 
-The frontmatter is now validated by the project's own interpreter of JSON Schema draft 2020-12, which builds no code at run time. The VS Code extension and the embed share it and give the same rows, messages and badge as before.
+The frontmatter is now validated by the project's own interpreter of JSON Schema draft 2020-12, which builds no code at run time. Its keyword code derives from the MIT-licensed code of Ajv, and one helper from `@cfworker/json-schema`; the notices are in `THIRD-PARTY-NOTICES.md`. The VS Code extension and the embed share it and give the same rows, messages and badge as before.
 
 ## Deliverables
 
-- **The embed validates under the policy.** The sample document under the desktop application's policy shows one error in the badge instead of the red "failed to run" row. **UNVERIFIED:** before/after screenshots and the `just ci-embed` run are not yet attached.
+- **The embed validates under the policy.** The sample document under the desktop application's policy shows one error in the badge instead of the red "failed to run" row. The `embed` job of the heavy CI run at `e2a7c28` (run 49710215476) runs scenario 3 ("the properties are validated against the schema under the CSP") and it passes, with no test skipped. No before/after screenshots were captured (see Known gaps).
 - **One validator for both hosts.** `schemaValidator.ts` keeps its exported functions, its caches and the shape of `errors`; only the engine behind it changes.
 
 ```mermaid
@@ -30,20 +30,21 @@ flowchart LR
 
 ## Impacts
 
-- **Embed under a strict policy:** schemas are validated; before, the properties table showed the red row. **UNVERIFIED:** screenshots pending.
+- **Embed under a strict policy:** schemas are validated; before, the properties table showed the red row. proved by the CI log of scenario 3, not by screenshots.
 - **VS Code extension:** no visual change; the same rows and messages, proved by the parity test below.
 - The one difference from Ajv, accepted: Ajv prints the console warning `unknown format "x" ignored in schema at path ...` when it builds a validator; the interpreter prints nothing.
-- Sizes of the bundles and the performance KPIs: **UNVERIFIED**, see Known gaps.
+- Performance: `just ci-perf` passes with all its KPIs within their maximums on the heavy CI run at `e2a7c28`. Bundle sizes are not measured, see Known gaps.
 
 ## Blast radius
 
-Grade: **2**. Every frontmatter schema of the extension and the embed now runs through new code, and the embed package build gets a new check. The parity test (a corpus of 957 schemas of the unit tests, the repository's fixtures and one case per keyword, format and format limit, plus seeded random cases) guards the equality with Ajv. Rollback: `git revert` restores Ajv, the dependency position and the checks together.
+Grade: **2**. Every frontmatter schema of the extension and the embed now runs through new code, and the embed package build gets a new check. The parity test (a corpus of the schemas of the unit tests, the repository's fixtures and one case per keyword, format and format limit, plus seeded random cases) guards the equality with Ajv. Rollback: `git revert` restores Ajv, the dependency position and the checks together.
 
 ## Known gaps
 
 - Parity is proved on the corpus, not for every schema; a schema outside it can differ.
-- **UNVERIFIED:** the minified and gzipped sizes of the extension bundle and of the embed package chunks, before and after, are not measured in this PR.
-- **UNVERIFIED:** `just ci-perf enforce` on a heavy CI run of the branch, until that run is green at the pushed head.
+- The minified and gzipped sizes of the extension bundle and of the embed package chunks, before and after, are not measured in this PR.
+- No before/after screenshots of the properties table under the policy were captured; the proof is scenario 3 in CI.
+- That the new tests fail on the previous code, and the corpus size, were not demonstrated in this PR.
 - A rejected promise of a `$async: true` schema is not handled, as Ajv does not today.
 
 <details>
@@ -51,7 +52,7 @@ Grade: **2**. Every frontmatter schema of the extension and the embed now runs t
 
 ## Human decisions
 
-- The validator is the project's own interpreter, derived from `@cfworker/json-schema`, with exact parity to Ajv, shared by the extension and the embed.
+- The validator is the project's own interpreter, derived mainly from the code of Ajv (and `@cfworker/json-schema` for one helper), with exact parity to Ajv, shared by the extension and the embed.
 - `multipleOf` keeps Ajv's float division (`0.3` is not a multiple of `0.1`): parity is the bar.
 - The VSIX gets its own `THIRD-PARTY-NOTICES.md`.
 - The reference resolution stays a port of Ajv's, with the Ajv and `json-schema-traverse` MIT notices added next to the `@cfworker/json-schema` and meta-schema ones.
@@ -63,10 +64,10 @@ Grade: **2**. Every frontmatter schema of the extension and the embed now runs t
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): parity (corpus, repository schemas, seeded random cases), eval-free run with `Function` and `eval` stubbed to throw, eval-check cases, no Ajv in the bundles, scenario 3 under the policy
+- [x] New or changed tests: parity (corpus, repository schemas, seeded random cases), eval-free run with `Function` and `eval` stubbed to throw, eval-check cases, no Ajv in the bundles, scenario 3 under the policy
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one line under `## Unreleased`, PR number to add
-- [ ] Local gates at `8e37e18`: `just check` (all steps pass; the unit step hung once under machine load and passed alone: 6981 pass, 0 fail); parity fuzz at 5000 for 10 seeds
+- [x] Changelog: one line under `## Unreleased`, naming PR #711
+- [x] Local gates at `e2a7c28`: `just security-scan` passes; at `8e37e18`: `just check` (all steps pass; the unit step hung once under machine load and passed alone: 6981 pass, 0 fail); parity fuzz at 5000 for 10 seeds
 - [x] Review: approved at `e2a7c28` (round 5, the security-scan fix and the changelog line, reviewed at `8e37e18` plus the diff; earlier code approved at `abe058d`, carried over the rebase)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
