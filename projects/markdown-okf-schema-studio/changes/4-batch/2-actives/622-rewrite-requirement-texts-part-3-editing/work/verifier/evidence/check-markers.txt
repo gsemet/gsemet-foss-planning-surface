@@ -1,0 +1,5 @@
+
+> markdown-okf-schema-studio@1.17.0 check:markers
+> node scripts/check-marker-companions.mjs
+
+check-markers: 15 companion file(s), 595 in-force SwRS marked, 12 files on the marker baseline

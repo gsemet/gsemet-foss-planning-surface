@@ -1,0 +1,33 @@
+# CR-648 investigation (read-only; WEB = skills/chantier/scripts/cli/src/chantier/clients/web)
+
+## Map
+- `js/views/batches.js` (268 l): today owns per-column `.bbody` boxes, `follow` Map, `targetOf` layout, `suspend/recentre/settle`, intent timer, `bindDrag` two-box (`placeOf`), `bindColumnLight`, `open`. Keep here: `columnsOf`, `sync` (project subscriptions, WATCHED=20), `head`, `open`. Everything else moves to the view.
+- `js/views/batch.js` (297 l): `graphTab` (resize, fonts, bindLight, drawEdges), `openOnProgress/viewTop/viewBottom/opened` (go), `recorded()` (closed graph via `graphBlock(..., true)`), `FILL_TABS = kanban,timeline,gantt` + `drawnNarrow`/`narrow()` (Graph must take `fill` only when wide and not NARROW_TOUCH; today graph never fills). `render()` builds `.batch.fill`; `above` (PR panel folded) stays for the 3 other tabs only.
+- `js/views/batch-graph.js` (284 l): `graphBlock` (filters empty bands: drop the filter, add count + empty words, no `batch.graph_hover` hint), `BANDS`, `ordered`, `node`/`recordedNode`, `drawEdges` (uses `rows.filter(isOpen)` + `reducedEdges`: switch to `edges(rows)` over all found nodes, dashed class when from is merged/done, ring circle at start), `light/lightEdges` (`related()` lights all neighbours: spec Q27 wants only the hovered CR's own arrows; today lightEdges already does `from===id||to===id`, so arrow part mostly exists; add column-scope dimming), `LIT` slot keyed on `data-col`. `badge`, `marker`, `light`, `relight`, `bindLight` are used by `batch-gantt.js` and `batch-timeline-lanes.js`: do not change their behaviour.
+- New `js/views/batch-graph-view.js`: columns[] -> box, heads, bands, band-height alignment (measure tallest per kind, set min-height; recompute on state change/column change/width/ResizeObserver/fonts), centring (one target: middle of In progress), follow/Recentre state (single, per page), shadows, drag, width steps + pref, legend, light binding. Use `ResizeObserver` for box/font changes.
+- `js/model/centring.js` (27 l): drop `targetOf`; keep `signature`, `scrollFor`; maybe add the one-target helper `middleOf(band)`.
+- `js/ui/pan-drag.js`: remove `pair` / `{x,y,key}` mode (`boxesOf` returns an Element only), keep `onDrag` (the view needs "vertical drag stops following"). `js/ui/pan.js`: `panControls` gets the `‹ › − +` + "Narrow columns" variant; `bindPan(root, zoom, {drag:false})` option goes if unused (batches was the only caller with `drag:false`); `zoom` object `{by, atMin, atMax}` fits the width steps (Ctrl+wheel already routed through `wheelZoom`; the view's `by` converts factor to a step). The `‹ ›` hide rule in `syncPan` already hides when nothing scrolls sideways (Q28 with one project).
+- `js/model/semantics.js`: remove `reducedEdges` once unused (`edges` stays, Gantt uses it).
+- Pref: `pref/setPref` of `core/store.js`, see `batch-kanban-zoom.js` (key `kanbanZoom`, String value, storage may throw). Two new keys (one project / several).
+- i18n: `js/i18n/en.js` / `fr.js` (+ `en-batch.js`/`fr-batch.js` per spec; here `batch.arrow` line ~203 and `batch.graph_hover` ~209 live in en.js/fr.js). Add: band empty words, narrow/wide columns, legend strings, project-aware labels; remove `batch.graph_hover`; correct `batch.arrow`.
+- CSS: `css/views/batch-graph.css` (`.gscroll` overflow-x hidden, `.graph` max-width var(--graph-width), `.band`, `.bandh`, edges), `batches.css` (`.brow`, `.bcol` flex-basis var(--batches-col-width), `.bbody`, phone snap at 760px), `batch-views.css` (`.batch.fill` rules, 960/1100 media), `tokens.css` lines 231-232 (`--graph-width`, `--batches-col-width`: both replaced by the step widths; search showed only batch-graph.css:18 and batches.css:31 use them). `DESIGN.md` sections listed in spec 10; `docs/chantier-web.md`.
+- `scripts/docs_screenshots.py:413` waits `.batches .bcol .graph`; keep `.bcol` and `.graph` class names in the new markup, or update that line. Images: batches-*, batch-graph-*, batch-closed-*.
+
+## Smallest change
+One module + two thin pages; delete the old centring table, per-column boxes, `reducedEdges`, two-box drag. Keep class names `.bcol`, `.graph`, `.node`, `.band[data-band]`, `.gscroll` where tests/screenshots read them. Do the width/centring as pure functions (steps list, `fit(steps, boxWidth)`, `middleOf`) so the Node probe tests them without DOM.
+
+## Risks
+- Width values: searching old `720px`/`440px` -> only the two tokens; DESIGN.md token table and `test_board_design.py` token check must be updated together (no new colour).
+- `.gscroll` is shared with the Gantt (`.batch .gscroll[data-scroll="gantt"]` overrides): changing `.gscroll` overflow rules must not leak to the Gantt; prefer a new class for the view's box.
+- Tests that assert old strings (spec Evidence 3 lists them): `test_board_graph_arrows.py` (106-150, 145+), `test_board_web_menu.py` 134-190, `web_batches_probe.mjs` (imports `targetOf` at line 16: breaks), `test_board_pan_web.py:227` (two-box test) and VIEWS list. `test_web_pan_drag.py`/`web_pan_drag.mjs` call `bindDrag(root, () => b)` with an Element: keep that exact path green.
+- `data-pan-box` is also read by CSS `.batch.fill [data-pan-box]` (batch-views.css:235) for the narrow touch frame; the Graph tab must not hit those rules when narrow.
+- Page-scroll centring on narrow Graph tab: needs sticky `.main > .head` bottom and `.bnav` top (as in `viewTop/viewBottom`); the page scroller is `.main` above 760px, `.app` at 760px or less (see `leaveTop`). Following must be tied to the open tab and stop on a user's vertical scroll of the page.
+- Sync live-update vs layout: band-height alignment with ResizeObserver can loop; guard by writing min-heights only when changed.
+- Overlaps (O-27): CR-646 (shadow token), CR-647 sidebar (batch-views.css, docs), old-batch Timeline CR (`recorded()`), CR-643 tests; second to land rebases.
+- The base branch is CR-650's (AGENTS.md moved to CONSTITUTION.md): no file overlap expected.
+
+## Questions for the user
+None needed; spec Q1-Q28 cover it.
+
+## Evidence plan
+Kind: visible web UI change plus logic. Tests: Node probe (`web_batches_probe.mjs`) for bands, steps, target, signature; Python structure tests as spec lists; `just test` / `just check-changed <base>`. Visuals: `.agents/guidelines/screenshots.guidelines.md` technique, `just docs-screenshots` for batches-*, batch-graph-*, batch-closed-*; before/after of Graph tab and Batches page desktop+phone, closed batch, narrow columns (after only), demo data, no username/home path. Real-browser checklist by the Verifier (13 items in spec). Cannot be shown by me: Windows `chantier gate scenario` unless this CR is top of stack or its part; touch behaviour needs a mobile emulation.
