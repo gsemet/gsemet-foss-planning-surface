@@ -28,7 +28,7 @@ None for users.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code) No behaviour change: the test passes on the previous code too.
+- [ ] New or changed tests (they fail on the previous code) No behaviour change: this is a pin test, so it passes on the previous code too.
 - [ ] Local gates at `<sha7>`: None: the PR's CI is the pre-push gate.
 - [ ] Evidence: No screenshot, no visible change.
 - [ ] Review: approved at `<sha7>`
