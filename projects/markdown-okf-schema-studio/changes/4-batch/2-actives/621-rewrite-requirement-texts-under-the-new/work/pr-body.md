@@ -1,6 +1,6 @@
 ## Summary
 
-The requirements of four syntax scopes (GitHub Flavored Markdown, Markdown extensions, MyST, diagrams) are rewritten under the new requirement guidelines: one short third-person title, one EARS sentence with one SHALL whose subject is "Markdown OKF Studio", user needs in the third person, refusals, boundaries and failures written as scenarios with their kind, and implementation details moved into the verification notes. A requirement that carried two behaviours is split into two. Nothing the extension does changes: only requirement texts, and the markers that follow a split.
+The requirements of four syntax scopes (GitHub Flavored Markdown, Markdown extensions, MyST, diagrams) are rewritten under the new requirement guidelines: one short third-person title, one EARS sentence with one SHALL whose subject is "Markdown OKF Studio", user needs in the third person, refusals, boundaries and failures written as scenarios with their kind, and implementation details moved into the verification notes. A requirement that carried two behaviours is split into two. Nothing the extension does changes: only requirement texts, the markers that follow a split, and the timeout of the four visual CI jobs.
 
 This is part 1 of 4; the other scopes follow in later pull requests.
 
@@ -29,6 +29,7 @@ Each split original keeps its id, its main behaviour and the ids of the scenario
 - Markers: `@implements_req` added at the code of each new part; `@tests_req` lines moved to the new id and fragment (comment lines only in `src/` and `test/`). `scripts/marker-baseline.json` is unchanged.
 - Citations that follow a moved behaviour: SwRS-EDIT-008 (DIAG-001 to DIAG-046), SwRS-WORK-011 (MYST-018 to MYST-028), `docs/security-evidence.md` (DIAG-016 to DIAG-048), the Main paths of the StRS of the four scopes; the generated parent titles of SwRS-PREVIEW-007 and PREVIEW-012 and the generated SwRS list of StRS-PREVIEW-001.
 - A dated entry in `requirements/tiers/log.md`.
+- CI: the `timeout-minutes` of the four `visual` jobs goes from 15 to 20 (workflow, its test `test_workflows.py` and rule 11 of `ci.guidelines.md`). `visual-4` was cancelled at 15 min in two attempts with no failing test, while a healthy run takes 12 to 13.5 min.
 
 ### Approved requirements changed (the owner's review is requested before the merge)
 
@@ -48,11 +49,11 @@ Form only, same meaning; `approved_by` and `approved_at` are set on each.
 
 ## Impacts
 
-No behaviour change and no visual change. A reader of the requirements finds shorter titles and statements, and each behaviour in one place; code and tests are untouched apart from marker and comment lines.
+No behaviour change and no visual change. A reader of the requirements finds shorter titles and statements, and each behaviour in one place; code and tests are untouched apart from marker and comment lines and the timeout assertion of the visual jobs in `test/build/test_workflows.py`.
 
 ## Blast radius
 
-Grade: **1**. Requirement texts and traceability markers only; no runtime code, test assertion or UI changes. A plain `git revert` restores the previous texts and markers.
+Grade: **1**. Requirement texts and traceability markers, plus the timeout of the four visual CI jobs (15 to 20 min); no runtime code or UI changes. A plain `git revert` restores the previous texts and markers.
 
 ## Autonomous decisions
 
@@ -78,7 +79,7 @@ Grade: **1**. Requirement texts and traceability markers only; no runtime code, 
 
 ## Test plan
 
-- [x] New or changed tests: No behaviour change; marker and comment lines only
+- [x] New or changed tests: No behaviour change; marker and comment lines only, and the visual jobs' timeout assertion (15 to 20) in `test_workflows.py`, run: pass
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: No user-facing change
 - [x] Local gates at `59ecfe6`: `just check` pass at `0428c49` (before two one-step changes of one requirement); at `59ecfe6`: wording script 0 lines in the four scopes, `just requirements-lint`, `just check-markers`, `okfreq validate --check-links` 0 errors, `just requirements-ids-check`
