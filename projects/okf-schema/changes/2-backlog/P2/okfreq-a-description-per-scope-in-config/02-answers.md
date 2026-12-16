@@ -26,3 +26,10 @@ Fixes from the spec critic (2026-12-16, 5 points; checked by the Griller at `ori
 - The example's `config.yml` is generated: the `refresh-okfreq-examples` recipe of the `justfile` rewrites the `Core` scope line, and `just preflight` runs it. The recipe must write the description of `Core`, and the evidence is checked after the recipe has run.
 - `format_version` is decided (12 above), no longer proposed.
 - The spec's statement that descriptions are shown as plain text, and that a project's setup gets early warnings, follow answers 7 and 11.
+
+Third series (2026-12-16, shown as mockups; the user: "A partout", A everywhere):
+
+13. scope-description-Q11: **Links in a description.** A: only `http://` and `https://` become links; any other link shows its text.
+14. scope-description-Q12: **Heading of the separate list.** A as asked to the user: "Other areas" (short, true for any project). This is not the spec-writer's recommendation.
+15. scope-description-Q13: **Neutral colour.** A: `#78716c`, which no area uses.
+16. Told to the user with these questions, no objection: in a home page row with a description, the title is the link to the area and not the whole row; a description is readable in full, on narrow screens too.

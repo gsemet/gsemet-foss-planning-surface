@@ -3,8 +3,7 @@
 Project: okf-schema. Destination: running batch batch-02. Release: 0.20.0.
 Base: `origin/main` at `f9d4df9` or later (the HTML reports must be there).
 
-Text marked **(open, Qn)** is not decided: it is the recommended answer to question n at the end.
-Everything else is decided, or is a technical consequence of a decision.
+Everything here is decided, or is a technical consequence of a decision. No question is open.
 
 ## Goal
 
@@ -50,6 +49,14 @@ From `02-answers.md`:
     description is never passed through to the pages. The JSON report carries the source text.
 12. **Format number (studio-share-Q4, settled in `okfreq-embeddable-report`).** An addition does not
     change a format number: the JSON report's `format_version` stays 3.
+13. **Links in a description (scope-description-Q11, A).** Only `http://` and `https://` become
+    links. Any other link shows its text.
+14. **Heading of the separate list (scope-description-Q12, A).** "Other areas": short, and true for
+    any project.
+15. **Neutral colour (scope-description-Q13, A).** `#78716c`, which no area uses.
+16. **Home page row and reading (told to the user with Q11 to Q13, no objection).** In a home page
+    row with a description, the title is the link to the area, and not the whole row. A description
+    is readable in full, on narrow screens too.
 
 ## What changes
 
@@ -142,8 +149,8 @@ okfreq has no Markdown renderer and no Markdown library among its dependencies. 
 - An underscore inside a word (`source_dirs`) is not emphasis. A mark that is not closed is text.
 - Line breaks become spaces: a description is one line. Blocks (lists, headings), images and
   reference links are not converted.
-- **Allowed link targets (open, Q1)**: `http://` and `https://`. Any other link shows its text
-  without a link. Whatever the answer, a `javascript:` or `data:` target never becomes a link.
+- **Allowed link targets**: `http://` and `https://` only. Any other link (relative, `mailto:`,
+  `javascript:`, `data:`) shows its text without a link.
 - A second function gives the same description as plain text, without the marks, for the places
   that cannot hold HTML: `<meta name="description">` and the search data.
 
@@ -160,8 +167,8 @@ when absent), `description` and `apart`. `html_pages.py` shows them:
   description keeps today's markup. `viewer.css` cuts that cell to one line and hides it on narrow
   screens: a description must be readable in full at both widths.
 - **Home, scopes shown apart**: they leave the "Areas" list for a second list under it, with the
-  same columns, headed "Apart from the product areas" **(open, Q2)**. The second list is absent
-  when no scope is apart; the first is absent when every scope is.
+  same columns, headed "Other areas". The second list is absent when no scope is apart; the first
+  is absent when every scope is.
 - **Home, "Per area" figures**: the title, in the order of section 2. A scope shown apart keeps its
   place, so the total is right.
 - **Area page**: the title is the heading and the page title. The description is a sentence under
@@ -170,9 +177,9 @@ when absent), `description` and `apart`. `html_pages.py` shows them:
 - **Breadcrumbs** of area, use case and behaviour pages: the title.
 - **Search**: an area is found by its title, its identifier and its description. A requirement is
   found by the title of its scope as well as by the identifier.
-- **Colours**: every scope shown apart takes one neutral colour and does not use up a colour of
-  `AREA_COLOURS`; the others take theirs by position among themselves, so with no scope apart the
-  colours are today's. `AREA_COLOURS` does not change. The neutral is `#78716c` **(open, Q3)**.
+- **Colours**: every scope shown apart takes the neutral colour `#78716c` and does not use up a
+  colour of `AREA_COLOURS`; the others take theirs by position among themselves, so with no scope
+  apart the colours are today's. `AREA_COLOURS` does not change.
 
 `area_dir` is unchanged: addresses stay `<identifier>/index.html`.
 
@@ -278,9 +285,11 @@ Tests, each carrying its requirement marker:
    description still Markdown, and the unchanged Markdown with nothing described.
 2. `tests/test_okfreq_html_report.py`: every place of section 5; addresses still made of
    identifiers; emphasis, code and an `https` link converted; `<script>` and `<b>` in a description,
-   and markup in a title, shown as text; a `javascript:` link never active; no link nested in a
-   link on the home page; no Markdown mark or HTML tag in the meta description and the search data;
-   colours with and without a scope apart.
+   and markup in a title, shown as text; an `http` link converted, and a relative, a `mailto:` and
+   a `javascript:` link each shown as their text only; in a home page row with a description, the
+   title is the link and no link is nested in another; no Markdown mark or HTML tag in the meta
+   description and the search data; the heading "Other areas" present only with a scope apart;
+   `#78716c` for a scope apart, and today's colours with none.
 3. `tests/test_okfreq_cli.py`: `lint` and `validate` give `W005` with its exact text and exit 0, in
    both forms (no near match; `payments` against `Payments`), and nothing in a bundle without
    requirements; `lint --check` stays 0 on an otherwise clean bundle; each wrong value gives its
@@ -300,15 +309,4 @@ Tests, each carrying its requirement marker:
 
 ## Questions for the Chief of Staff
 
-- **Q1. Which links may a description hold?**
-  A (recommended): only `http://` and `https://` addresses; any other link shows its text without a
-  link. A relative link has no fixed base, since the same description appears on pages of different
-  folders and in the Markdown report. B: also `mailto:` and relative links, written as they are; a
-  relative link will be broken on some pages.
-- **Q2. What is the heading of the list of scopes shown apart?**
-  A (recommended): "Apart from the product areas". B: "Other areas", shorter, but it does not say
-  why they are apart.
-- **Q3. Which neutral colour do they take?**
-  A (recommended): `#78716c`, a warm grey that no area uses. B: `#475569`, the one Studio uses, but
-  it is already the 15th colour of `AREA_COLOURS`: with 15 areas or more, an ordinary area would
-  have the same colour.
+None.

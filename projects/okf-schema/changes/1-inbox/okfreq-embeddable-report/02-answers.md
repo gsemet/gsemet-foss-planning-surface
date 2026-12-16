@@ -16,3 +16,25 @@ Short name: `studio-share`
 Destination: running batch batch-02.
 
 Spec critic: yes, it sets a public contract that another project depends on.
+
+Third series, after the spec critic (2026-12-16, shown as mockups; the user: "A partout", A everywhere):
+
+11. studio-share-Q14: **Diagrams of use cases.** A: the host draws them from the source; `mermaid.min.js` (5.8 MB) is not delivered with the bodies. A host that draws nothing shows the text.
+12. studio-share-Q15: **Scope colours.** A: replaceable settings too, like the other colours, so that a host can lighten them on a dark page.
+13. studio-share-Q16: **A scope's description in the manifest.** A: both forms, `description` (the inline Markdown source) and `description_html` (converted, safe to insert as it is).
+14. studio-share-Q17: **The `/` key.** A: it opens the search by default; a documented setting lets the host turn it off, and the button still opens the search. Sphinx uses `/` for its own search. `/` and Escape are documented and covered by the format number.
+
+Fixes from the spec critic (checked by the Griller at `f9d4df9`), no choice for the user:
+- The example's schema is written by the recipe from `manifest_schema()`; test 7 compares the manifest with the command's output and the schema with that function.
+- `refresh-okfreq-examples` recreates the example bundle and `just preflight` runs it: the recipe itself must create the diagram and the retired requirement, with fixed UUIDs; the reports in `dist/` are regenerated; the evidence is checked after the recipe has run.
+- Links from a body to source files stay absolute GitHub addresses at the built commit when `origin` is on GitHub, plain text otherwise; the test of links inside the folder covers links between pages only.
+
+Fourth series (2026-12-16, shown as mockups; the user: "A partout", A everywhere):
+
+15. studio-share-Q18: **A page's `title` and `description` in the manifest.** A: the title alone (`Pay an order`), since `level` and the identifier are given beside it. The description is the user need for a use case and the `config.yml` description for a scope page (`null` when there is none, no fallback to the home page's sentence). The breadcrumb is the site's and starts with `Areas`.
+16. studio-share-Q19: **Retired requirement.** A: its scope, `active: false` and `path: null`.
+17. studio-share-Q20: **What the JSON report's contract covers.** A: what its JSON Schema describes, once the schema also describes the keys a host needs: a requirement's title, description and lifecycle, and the scopes' configuration in `scan`. `marker_coverage` and `legacy` are documented as outside the contract.
+18. studio-share-Q21: **Frozen example.** A: the manifest and its schema, checked in. The Chief of Staff gives Studio the link once this change is merged.
+19. Told to the user with these questions, no objection: names and shape as in section 4 of the specification, `manifest.json`, format number starting at 1; the schema sits beside the example and is not written in the folder at each run.
+
+No open question is left from the spec critic or the first specification.

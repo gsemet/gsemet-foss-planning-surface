@@ -13,3 +13,8 @@ Short name: `publish-report`
 Spec critic: yes, it changes the default look for every user and publishes a public site at each merge.
 
 Destination: running batch batch-02.
+
+Decided in `okfreq-embeddable-report` on 2026-12-16, and binding here:
+- studio-share-Q14: the bodies come without the Mermaid script. The Read the Docs version draws the diagrams with the documentation's own tool (`sphinxcontrib.mermaid` is already in `docs/source/conf.py`).
+- studio-share-Q15: scope colours are replaceable; the dark version of Read the Docs lightens them.
+- studio-share-Q17: the Read the Docs version turns the report's `/` key off, since Sphinx uses it for its own search; the button opens the report's search.
