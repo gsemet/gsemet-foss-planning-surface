@@ -1,6 +1,6 @@
 ## Summary
 
-A web page that embeds the Studio under a strict Content Security Policy (no `unsafe-eval`, for example `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'`) used to show the red row "Schema validation failed to run: Evaluating a string as JavaScript violates ... 'unsafe-eval'" for every document with a frontmatter schema. Ajv builds each validator with `new Function`.
+A web page that embeds the Studio under a strict Content Security Policy (no `unsafe-eval`, for example `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'`) used to show the red row "Schema validation failed to run: Evaluating a string as JavaScript violates ... 'unsafe-eval'" for every document with a frontmatter schema. Ajv, the JSON Schema library the Studio used until now, builds each validator with `new Function`.
 
 The frontmatter is now validated by the project's own interpreter of JSON Schema draft 2020-12, which builds no code at run time. Its keyword code derives from the MIT-licensed code of Ajv, and one helper from `@cfworker/json-schema`; the notices are in `THIRD-PARTY-NOTICES.md`. The VS Code extension and the embed share it and give the same rows, messages and badge as before.
 
@@ -30,7 +30,7 @@ flowchart LR
 
 ## Impacts
 
-- **Embed under a strict policy:** schemas are validated; before, the properties table showed the red row. proved by the CI log of the embed rendering test, not by screenshots.
+- **Embed under a strict policy:** schemas are validated; before, the properties table showed the red row; shown by the CI log of the embed rendering test, not by screenshots.
 - **VS Code extension:** no visual change; the same rows and messages, proved by the parity test below.
 - The one difference from Ajv, accepted: Ajv prints the console warning `unknown format "x" ignored in schema at path ...` when it builds a validator; the interpreter prints nothing.
 - Performance: `just ci-perf` passes with all its KPIs within their maximums on the heavy CI run at `e2a7c28`. Bundle sizes are not measured, see Known gaps.
@@ -67,10 +67,10 @@ Grade: **2**. Every frontmatter schema of the extension and the embed now runs t
 - [x] New or changed tests: parity (corpus, repository schemas, seeded random cases), eval-free run with `Function` and `eval` stubbed to throw, eval-check cases, no Ajv in the bundles, the embed rendering test under the policy
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one line under `## Unreleased`, naming PR #711
-- [x] Local gates: `just check` passes at `8e9ea33`; `just security-scan` passes at `e2a7c28`; at `8e37e18`: `just check` (all steps pass; the unit step hung once under machine load and passed alone: 6981 pass, 0 fail); parity fuzz at 5000 for 10 seeds
+- [x] Local gates: `just check` and `just security-scan` pass at `8e9ea33` (unit step: 6981 pass, 0 fail, 17 skipped); at `8e37e18` the unit step hung once under machine load and passed alone; parity fuzz at 5000 for 10 seeds
 - [x] Review: approved at `8e9ea33` (the licence notice text, reviewed on top of `e2a7c28`; the security-scan fix and the changelog line approved at `8e37e18` plus the diff; earlier code approved at `abe058d`, carried over the rebase)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `8e9ea33`
+- [x] CI green at `8e9ea33` (light jobs; heavy run 49710215476 green at `e2a7c28`, only notice text changed since)
 
 </details>
 
