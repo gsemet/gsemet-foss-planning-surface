@@ -85,4 +85,8 @@ Wording: Test plan: "Review: approved in round 5, carried to `08a70a2` by the re
 Wording: Test plan: "Verified at `08a70a2`" -> "Verified at `c1e22ae`"
 Wording: Test plan: "CI green at `08a70a2`: every job passes (`gh pr checks 667`)" -> "CI green at `c1e22ae`: every job passes (`gh pr checks 667`)"
 
-NOT VERIFIED
+## Re-read of the description at c1e22aeb4ebc407ec84a368c4ea9e9dcb4060291 (second pass)
+Head: c1e22aeb4ebc407ec84a368c4ea9e9dcb4060291
+`gh pr view 667 --json headRefOid,body`: headRefOid c1e22aeb4ebc407ec84a368c4ea9e9dcb4060291 (draft, base main); the only SHA in the body is `c1e22ae`, in the four Test plan boxes (local gates, review carried, Verified, CI green); no `STALE` mark. `gh pr checks 667`: all 8 jobs pass (macos 1/2 and 2/2 included). The gate, review note and rest match Claims A and B above; the earlier Wording lines are applied. The Verified box is checked ahead of this verdict, on the claims above.
+
+VERIFIED
