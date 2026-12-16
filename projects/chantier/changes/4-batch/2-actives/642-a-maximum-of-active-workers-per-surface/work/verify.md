@@ -49,20 +49,15 @@ Three pairs (batch head, project Home card, Configuration Limits) at 11ba166 and
 - `gh pr checks 667`: ubuntu check, macos 1/2 and 2/2, windows 2/2, eval-dry-run ubuntu and windows, scenario ubuntu: pass; windows 1/2: fail, only test_event_types (CR-637's `.gitattributes` miss, red on its base too, not this CR's).
 - Review: `$CHANTIER log CR-642` shows the inspector's approval at 26320f66452ab79862dc432e7a0316a254acbf22 (move fe46a4f..26320f6); the PR's Review box is unchecked, no fault.
 
-## The PR description as posted (claim)
+## The PR description as posted (claim), second pass at 26320f6
 
-NOT VERIFIED on these:
-- A visible change (batch head, Home card, Configuration page) with no screenshots in Deliverables and no `No screenshot:` line; Known gaps says none was taken. Images are in evidence/ for the Driver to upload, captioned `11ba166` and `26320f6`.
-- Deliverables says "`board.get` carries `timeline.slots`": false at the head (cli-board.log); it is `project.state`'s `batch.timeline.slots`.
-- The Test plan keeps `<sha7>` placeholders.
+Read with `gh pr view 667 --json headRefOid,body`: headRefOid 26320f66452ab79862dc432e7a0316a254acbf22 (the judged head). The three earlier failures are cleared:
+- Screenshots: Deliverables carries six images (three before/after pairs: batch head and Slots card, project Home card, Configuration Limits tab), captioned `11ba166` and `26320f6`, all six resolve (curl: HTTP 200, image/png, each downloaded to a scratch folder, since deleted) and open as images: sidebar shows only `shop-api`, `/home/demo/...` paths, `github.com/demo/shop-api`; no login name, no home folder. They match evidence/before-after.md (after: "Surface 2 of 2", the reason sentence, the "The whole surface" group; before: the base's `unknown key "surface"` line). The Known gaps screenshot line is gone.
+- `project.state ... batch.timeline.slots`: matches cli-board.log (claim 4).
+- Test plan: `<sha7>` is `26320f6`; boxes unchecked (closing owes them); "long gate scenario pass" is proved at 26320f6 (gate log, claim above).
+- Card figures (topics 369,000 -> 371,153, references 700,000 -> 703,253): `git show origin/main:.../test_help_topics.py` holds 369_000 and 700_000; the head holds 371_153 and 703_253 (PR base is main, so the description is true against its diff).
+- Render: sections, fold, lists and images in order; Review box unchecked; no STALE mark; internal references only in Internal references.
 
-Wording: Deliverables: "`board.get` carries `timeline.slots` (the project's and the surface's slots over time, from the projects' events) for the Timeline to draw later" -> "`project.state` carries `batch.timeline.slots` (the project's and the surface's slots over time, from the projects' events) for the Timeline to draw later"
-Wording: Deliverables: "(measured on the merged cards, after the rebase onto CR-637)" -> "(measured on the merged cards)"
-Wording: Deliverables: "" -> "Before and after screenshots of the batch head, the project's Home card and the Configuration page's Limits tab, each pair captioned `11ba166` and `26320f6` (the images in evidence/ uploaded with `gh pr edit 667 --attach`)"
-Wording: Known gaps: "- No screenshot of the batch head, home card and Configuration page was taken yet; the web changes were run against the web tests only." -> ""
-Wording: Test plan: "Local gates at `<sha7>`:" -> "Local gates at `26320f6`: long gate `scenario` pass"
-Wording: Test plan: "Review: approved at `<sha7>`" -> "Review: approved at `26320f6`"
-Wording: Test plan: "Verified at `<sha7>`" -> "Verified at `26320f6`" (once VERIFIED)
-Wording: Test plan: "CI green at `<sha7>`" -> "CI green at `26320f6`" (once the Windows 1/2 job is green or CR-637's `.gitattributes` fix lands)
+Wording: Test plan: "- [ ] Local gates at `26320f6`: long gate `scenario` pass" -> "- [ ] Local gates at `26320f6`: long gate `scenario` pass; `just check-changed`: 1 failed, the base's `.gitattributes` path (test_event_types, CRLF), not this diff" (optional: the Driver's note says so; the PR does not)
 
-NOT VERIFIED
+VERIFIED
