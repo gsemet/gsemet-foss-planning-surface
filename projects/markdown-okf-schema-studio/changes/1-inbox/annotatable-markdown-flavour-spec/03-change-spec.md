@@ -125,8 +125,8 @@ one example each of: a centred `<div>` or `<p>`, an `<img>` with a width, a `<pi
 a light image, `<details>` with its `<summary>`, `<kbd>`, `<sub>` and `<sup>`, and a table with a cell
 on two columns. Scripts, event handlers and everything else outside the list are removed.
 
-**Where CFM 0.1 differs from GFM.** One table, then one numbered example per row. The list is the one
-of answer 25:
+**Where CFM 0.1 differs from GFM.** One table, then one numbered example per row, two for the last row.
+The list is the one of answer 25:
 
 | Written | GFM | CFM 0.1 | Checked in |
 | --- | --- | --- | --- |
@@ -135,10 +135,19 @@ of answer 25:
 | `~x~` | Struck | Text, tildes shown | GFM-014 S2 |
 | `~~~x~~~` inside a sentence | Text, tildes shown | Struck, with one tilde left on each side | No requirement |
 | `www.example.com` | Opens `http://www.example.com` | Opens `https://www.example.com` | GFM-013 S1 |
-| HTML that GFM disallows, such as `<script>` | Shown as text | Removed | PREVIEW-012 S7 |
+| HTML that GFM disallows, such as `<script>` | The tags shown as text | Inside a sentence, the tags are removed and their text stays; as a block of its own, the tags and their text are removed | PREVIEW-012 S7, for the block only |
 
 - The last row names the nine tags GFM disallows: `title`, `textarea`, `style`, `xmp`, `iframe`,
-  `noembed`, `noframes`, `script`, `plaintext`.
+  `noembed`, `noframes`, `script`, `plaintext`. Its two examples, whose results were seen for each of
+  the nine at `cb459a03`:
+  - inside a sentence, `a <script>T</script> b` gives `a T b`;
+  - as a block, with the opening tag, `T` and the closing tag each on a line of its own and no blank
+    line between them, nothing is shown.
+- The page defines a block by that form. On one line, `<xmp>T</xmp>`, `<noembed>T</noembed>` and
+  `<plaintext>T</plaintext>` are read as a sentence, so `T` stays, even with nothing else on the line.
+- PREVIEW-012 S7 says that script, style and iframe are dropped with their content, which is not true
+  inside a sentence. This gap needs no separate report: `close-the-gfm-gaps` rewrites that rule right
+  after this change.
 - The `~~~x~~~` example stands inside a sentence: alone at the start of a line, it opens a code block.
 - These differences are rules of CFM 0.1. They have expected results like any other example, so they are
   not deviations from the specification, which answer 9 forbids.
@@ -172,7 +181,7 @@ pictures frozen (section 4).
 | Thread block | An HTML comment of its own at the top level of the document, not in a list, a quote or a paragraph. First line `<!-- COMMENT:<id>:thread`, last line `-->`. |
 | Resolution | The word `resolved` after `thread` on the first line. Without it, the thread is open. |
 | Message | `<comment id="..." name="..." date="...">`, the text on the lines below, `</comment>`. The three attributes are required, once each, and no other is allowed. At most 200 messages, each of at most 10 000 UTF-16 code units, counted once the escapes are undone. |
-| Author and date | `name` is free text. `date` is an ISO 8601 date and time in UTC, such as `2026-12-03T13:00:00.000Z`. |
+| Author and date | `name` is free text. `date` is an ISO 8601 date and time in UTC that names a real day, such as `2026-12-03T13:00:00.000Z`. It must end in `Z`; an offset such as `+00:00` is not valid. The seconds are optional, and so is their fraction, of 1 to 9 digits (`UTC_DATE` in `src/core/comments/inFileThreads.ts`). |
 | Escaping | `&`, `<` and `>` as `&amp;`, `&lt;` and `&gt;` in a text; also `"` as `&quot;` in an attribute. |
 | Where markers go | Around words of a paragraph, heading, list item, quote, note, table cell or link text; just outside a code span, a role, inline math, an image or a web address; on lines of their own around a code block, a diagram, a figure or math. Where a start marker goes when the passage opens a line (REVIEW-046). |
 | Where they do not count | In code, in a code span and in the front matter, the same text is only text. |
@@ -186,7 +195,7 @@ Then what a thread can be attached to, one example each:
 | A passage of a code block | Markers around the block, and `<target kind="code" block="1" start="2:12" end="2:25">` holding the passage's text: rank of the block, line and column from 1, both ends included. The counts are defined below (REVIEW-057, 058) |
 | A whole image | Markers around the image, no target |
 | Frames of an image file | `<target kind="image" image="1" src="...">` with 1 to 20 `<frame x="" y="" width="" height=""/>`, in the image's own pixels from its top-left corner, at most two decimals (REVIEW-065 to 067) |
-| Frames of an SVG written in the document | The same with `picture="svg"` and no `src`; the units are those of the `viewBox` |
+| Frames of an SVG written in the document | The same with `picture="svg"` and no `src`; the units are those of the `viewBox` or, without one, of the SVG's `width` and `height` (REVIEW-067 S3) |
 | A whole diagram | Markers around the diagram, no target |
 
 The `<target>` comes before the first message, at most once. The images of 0.1 are the image files
@@ -229,9 +238,12 @@ reason the Studio's cap of 1000 threads per document and its placement limits ar
 
 Defined in full, as the Studio's own:
 
-- **Radio list:** two or more consecutive items of one list, each starting with `( )` or `(x)` and a
-  space, bulleted or numbered; at most one `(x)` (MDEXT-005, 006).
-- **Checkbox outside a list:** `[ ]` or `[x]` in a paragraph or a table cell; where it stays text (a
+- **Radio list:** two or more consecutive items of one list, bulleted or numbered, each starting with
+  `( )`, `(x)` or `(X)`, then a space or a tab. `(x)` and `(X)` both select the option. A blank line
+  between two items ends the group (MDEXT-005 S2, 006). A group has at most one selected option: two
+  `(x)` in one group is not valid CFM, and the page stops there.
+- **Checkbox outside a list:** `[ ]`, `[x]` or `[X]` in a paragraph, a table cell, the body of a
+  directive or the title of an admonition; `[x]` and `[X]` are both checked. Where it stays text (a
   heading, code, an escaped bracket, a link) (MDEXT-002, 003).
 - **Colour span:** `<span style="color: ...">`, and the background; the colour forms accepted, and
   that a span with any other form has no colour (MDEXT-004).
@@ -443,9 +455,29 @@ the Studio's Markdown from its specification", which the owner has approved (ans
 carry `@tests_req` for the existing format requirements they prove. `just requirements-update` and a
 dated entry in `requirements/tiers/log.md`.
 
+**A new actor.** A StRS names one actor of a closed list, and "tool author" is not in it. The approved
+title is kept, and this change adds "tool author (only in `delivery`)" to both places that hold the
+list: "Actors" in `requirements/guidelines/project.guidelines.md` and the "Actors" entry of
+`.agents/glossary/common.md`. The pull request names it as a rule change.
+
+**Where the new StRS is accepted.** Its product is the published page, not the editor, and
+`just check-markers` refuses an `@accepts_req` under `test/site` for any StRS it does not list. This
+change adds the new id, as given by `okfreq new`, to:
+
+- `ACCEPTANCE_OUTSIDE_VSCODE` in `scripts/check-marker-companions.mjs`, and the `accepts-placement`
+  failure message that lists the exceptions;
+- "Benches" and "Scenario and path markers" in `requirements/guidelines/project.guidelines.md`;
+- the list of use cases whose product is not the editor in `docs/how-we-test.md` (lines 74 to 77 at
+  `cb459a03`).
+
+The test that carries its `@accepts_req <id>#S<n>` is the Chromium test of the built page in
+`test/site/cfmSpec.browser.test.ts` (evidence 6), named "a tool author reads an example beside its
+rendering and takes the page's Markdown".
+
 An existing one changes: SwRS-MDOKFSTUDIO-DELIV-013 names the eight links of the site header, in
 order, in its description, its normative text and S1, and says "eight links" in S2. It goes to the nine
-links of section 3. With it go the two tests that assert the eight: `test/site/siteTheme.test.ts` (the
+links of section 3. S1 also lists, in its GIVEN, the pages it covers: the two CFM pages, `cfm/` and
+`cfm/0.1/`, are added there. With it go the two tests that assert the eight: `test/site/siteTheme.test.ts` (the
 list and the test's title) and `test/site/siteLinks.test.ts` (the requirements page's links). The other
 header tests, in `siteLinks.test.ts` and `test/site/requirementsViewer/write.test.ts`, assert How we
 ship then How we test, and Gallery to Requirements, side by side: the place of CFM leaves them true. The
@@ -493,13 +525,16 @@ In the pull request:
 
 4. The job `viewer-graph` is green, its log shows as many examples displayed as the source holds, and
    its duration is given beside the 15 minute limit.
-5. Tests on the built pages, in `test/site/`: the four addresses exist; both `.md` files equal the
-   source byte for byte; the alternate link and the card tags are right; the navigation leads to
-   `cfm/`; no page is made under `docs/cfm/`; every example has its picture; the source names no
-   legacy format.
-6. A Chromium test of the page, in the same browser test file: **Copy raw text** puts the exact source
-   in the clipboard, **Download .md** saves it, and the example layout holds without sideways scrolling
-   on a wide and on a narrow screen.
+5. Tests on the built pages, in `test/site/cfmSpec.browser.test.ts`, in the job `viewer-graph`. A pull
+   request never builds the site, so these tests build the CFM pages themselves, with
+   `test/site/cfmSpec.ts`, into a temporary folder: the four addresses exist; both `.md` files equal
+   the source byte for byte; the alternate link and the card tags are right; the navigation leads to
+   `cfm/`; `renderedMarkdownFiles()` returns no file of `docs/cfm/`; every example has its picture; the
+   source names no legacy format.
+6. A Chromium test of the page, in the same browser test file and on the same temporary folder: an
+   example shows its Markdown beside its rendering, **Copy raw text** puts the exact source in the
+   clipboard, **Download .md** saves it, and the example layout holds without sideways scrolling on a
+   wide and on a narrow screen.
 7. Screenshots: the top of the page, the differences from GFM, a text thread, a code passage, image
    frames, one example of each other module, the narrow layout, and the social picture at full size and
    at phone size. Checked for personal data.
