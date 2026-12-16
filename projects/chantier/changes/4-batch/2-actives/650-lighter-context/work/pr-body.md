@@ -4,8 +4,8 @@ Every session of this project loads `AGENTS.md` whole and pays for it at each ca
 
 ## Deliverables
 
-- `AGENTS.md`: 484 lines / 51,244 bytes (CRLF as LF) before, 153 lines / 15,737 bytes after. The two removed bullets ("The CLI's scope: …", "The CLI has named git exceptions: …") are replaced by one 8-line bullet that states the principle and names `CONSTITUTION.md` as part of the project's rules, with the same rank.
-- `CONSTITUTION.md` (514 lines): an opening paragraph, an index, one heading per theme, one subheading per command. It is named as code, never linked, so `chantier rules` does not list it and no session loads it at start.
+- `AGENTS.md`: 490 lines / 52,733 bytes (CRLF as LF) before, 153 lines / 16,611 bytes after. The two removed bullets ("The CLI's scope: …", "The CLI has named git exceptions: …") are replaced by one 8-line bullet that states the principle and names `CONSTITUTION.md` as part of the project's rules, with the same rank.
+- `CONSTITUTION.md` (521 lines): an opening paragraph, an index, one heading per theme, one subheading per command. It is named as code, never linked, so `chantier rules` does not list it and no session loads it at start.
 - Size guard `test_agents_md_stays_short`: fails over 500 lines or 18,000 bytes and tells the reader to move text, never to raise the limit. A second test holds that `rules` does not list `CONSTITUTION.md`.
 - Pointers follow the text: `CONTRIBUTING.md`, `docs/protective-rules.md` (C26), the header of `board/griller.py`, and the tests that pin phrases.
 - Host row `start-driver` and `docs/proofs/t3code.md`: the measured first call of a Driver in the last batch (69.9k tokens, 35 Drivers, 10-12 December 2026), dated and marked "before the shorter `AGENTS.md`". No figure for the shorter file is written.
@@ -46,11 +46,11 @@ Sessions start about 9k tokens lighter, an expectation and no target. Anyone cha
 ## Test plan
 
 - [x] New or changed tests: the size guard and the rules test (new), six tests re-pointed at `CONSTITUTION.md`
-- [x] Local gates at `34262f1`: `just check-changed <base>`: pass (613 passed)
-- [x] Evidence: the guard fails on a copy of 553 lines and on a copy of 18,740 bytes; `experiments/context.py` reproduces that measure's table, at `34262f1`
-- [x] Review: approved at `34262f1`
-- [x] Verified at `34262f1`
-- [x] CI green at `34262f1`
+- [x] Local gates at `34262f1` (before the restack onto CR-646's fix; patch unchanged): `just check-changed <base>`: pass (613 passed)
+- [x] Evidence: the guard fails on a copy of 553 lines and on a copy of 18,740 bytes; `experiments/context.py` reproduces that measure's table, at `920569d`
+- [x] Review: approved at `920569d`
+- [x] Verified at `920569d`
+- [ ] CI green at `920569d` (pending)
 
 </details>
 
