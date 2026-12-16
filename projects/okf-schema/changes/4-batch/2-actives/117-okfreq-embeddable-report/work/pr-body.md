@@ -26,7 +26,7 @@ A format number (`format_version` of the manifest, 1 to start) tells a host when
 
 ## Checklist
 
-- [x] I have run `just preflight` and all checks pass (before the rebase; see the test plan)
+- [x] I have run `just preflight` and all checks pass (see the test plan)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
@@ -45,8 +45,8 @@ None.
 <details>
 <summary>Test plan</summary>
 
-- [x] Local gates before the rebase: `just preflight` green.
-- [ ] Review: not yet recorded for the final head.
+- [x] Local gate at 9e9b1f6: `just preflight` green (run with `PYTHONUTF8=1` on Windows).
+- [x] Review: approved at f87e521 (committed as d92dbfa, rebased).
 - [ ] Verified: not yet.
 - [ ] CI green: not yet.
 
