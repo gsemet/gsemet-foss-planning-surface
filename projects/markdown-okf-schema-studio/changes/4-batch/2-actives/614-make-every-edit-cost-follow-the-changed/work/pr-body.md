@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 - Equality tests (`test/page/editEqualityInChromium.test.ts`, `test/host-web/editEqualityInChromium.test.ts`): for each document and each edit, the page that took the edit, with warm caches, is compared with a page freshly loaded with the new text, with edit mode off then on, and again after undo. Each case states whether the incremental path or the full render must be taken, and fails on the other one. The corpus holds blocks, references, included files, diagnostics, math, comment threads (a table cell, a list, resolved, orphaned, two threads on a quote that occurs twice), diagrams and two shipped documents.
-- Both tests run in a new `test:equality` script, not in `test:breakout`: `ci-visual` runs one shard of the corpus (`STUDIO_EQUALITY_SHARD`, with Chromium required) in each of the visual parts 2, 3 and 4, so no job nears its 15 minute timeout (part 1 alone ran them past it). A unit test checks that every corpus document is in exactly one shard. Measured at `1a953f8`: `visual` 6 min 1 s, `visual-2` 11 min 19 s, `visual-3` 10 min 19 s, `visual-4` 13 min 35 s.
+- Both tests run in a new `test:equality` script, not in `test:breakout`: `ci-visual` runs one shard of the corpus (`STUDIO_EQUALITY_SHARD`, with Chromium required) in each of the visual parts 2, 3 and 4, so no job nears its 15 minute timeout (part 1 alone ran them past it). A unit test checks that every corpus document is in exactly one shard. Measured at `ea86851`: `visual` 5 min 44 s, `visual-2` 11 min 41 s, `visual-3` 10 min 3 s, `visual-4` 13 min 36 s.
 - Performance campaign (`just perf-campaign`): a `references` document (500 kB with a footnote, a label, a `{ref}`, a link definition and a numbered figure in each tenth section), a `thread` journey (Reply, Resolve, Reopen, Delete; 500 ms limit), the leaving of edit mode reported apart as `editModeLeave`, and `--profile-commits <n>`.
 - The `LIFE-069` requirement gains scenario S13, the equality of an edited page, and S14, the chunked render of references (`test/core/render/referenceChunks.test.ts`).
 
@@ -60,10 +60,10 @@ Grade: 2. Tests, campaign code, a requirement scenario, and the chunking of the 
 - [x] New or changed tests: new tests only, no previous behaviour to fail on
 - [x] Requirements: `LIFE-069` scenarios S13 and S14, markers in the tests, `just requirements-update` run
 - [x] Changelog: No user-facing change
-- [x] Local gates at `1a953f8`: `just check` passes
-- [x] Review: approved at `97dae0b`, committed as `1a953f8`
-- [x] Verified at `1a953f8`
-- [x] CI green at `1a953f8`
+- [x] Local gates at `1a953f8` (same tree as `ea86851`): `just check` passes
+- [x] Review: approved at `ea86851` (carried from `1a953f8`)
+- [x] Verified at `ea86851`
+- [x] CI green at `ea86851` (heavy jobs skipped)
 
 </details>
 
