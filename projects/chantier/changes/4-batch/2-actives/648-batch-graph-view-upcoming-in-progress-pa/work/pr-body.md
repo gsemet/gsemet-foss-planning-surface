@@ -17,7 +17,8 @@ Grade: 2. The web client's Batches page and Graph tab change together and share 
 
 ## Known gaps
 
-<!-- filled when the review and the proofs are in -->
+- The retaken pictures open on the In progress band, as the view does, so the Finished and Coming headings are out of frame.
+- Under 240px a card title wraps without a two-line clamp, because a design test forbids `line-clamp` on the card title.
 
 <details>
 <summary>Details</summary>
@@ -28,10 +29,10 @@ A new `batch-graph-view.js` holds the bands, their alignment, the centring, the 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: 
+- [x] New or changed tests (they fail on the previous code): a Node probe for bands, widths, centring, met arrows and the sideways-drift rule, and the structure tests
+- [ ] Local gates at `c568883`: None: the PR's CI is the pre-push gate
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `351c21c` (code), `c568883` (pictures)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
