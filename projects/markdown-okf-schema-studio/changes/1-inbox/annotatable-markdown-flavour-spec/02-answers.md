@@ -22,3 +22,10 @@ Short name: `annotation-spec`
 10. annotation-spec-Q10, how an example is shown: "Source et rendu côte à côte (Recommended)": the Markdown beside what the Studio really displays (highlight, open thread, frames), produced when the site is built. The `.md` keeps the source and one sentence describing the result.
 11. annotation-spec-Q11, legacy formats (`<!-- THREAD`, `.comments.json`): "Ne pas en parler": the specification does not mention them.
 12. annotation-spec-Q12, front matter: "Oui, un module Propriétés": a Properties module (front matter, OKF schemas) is part of CFM. This adds a module to answer 7.
+
+## Series 4 (2026-12-16, the owner)
+
+13. annotation-spec-Q13, does the specification also fix what a reading tool must do: "pas compris, de quel deplacement tu parles. je pense que decrire le format seul est suffisant": **the format alone**. The move meant was: lines added above a commented code passage make its stored line and column stale; explained to the owner after this answer.
+14. annotation-spec-Q14, licence of the specification text: "CC BY 4.0 (Recommended)".
+15. annotation-spec-Q15, older versions: "Une adresse par version (Recommended)": `/cfm/` shows the latest version, `/cfm/0.1/` stays online for good.
+16. annotation-spec-Q16, delivery: "Un seul changement": one change, version 0.1 with the five modules (Annotations, Interactive elements, Directives, Diagrams, Properties).
