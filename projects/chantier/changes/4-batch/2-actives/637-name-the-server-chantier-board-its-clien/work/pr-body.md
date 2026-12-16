@@ -53,8 +53,8 @@ Users type `chantier board` and `chantier web`; allow rules naming the old comma
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): migration, guard, `board.stop` and its fallback, old journal sources, `STATUS.json` services, refusals of the old commands, P10 advice, `test_command_names.py`, `hooks/register.test.tsx`
-- [x] Local gates at 21955df: `just check-changed`, long gate `scenario`
-- [ ] Review: approved at `<sha7>`
+- [x] Local gates at f06566f: `just check-changed`, long gate `scenario`
+- [x] Review: approved at 6e4124f (round 5, committed as 6e4124f), move 21955df..f06566f (conflict) approved at f06566f
 - [ ] Verified at `<sha7>`
 
 </details>
