@@ -1,0 +1,8 @@
+docs(requirements): rewrite the editing texts and split four SwRS
+
+Each editing requirement now reads as one short statement with one SHALL,
+a third-person user need and its cases as typed scenarios, with the
+implementation details in the verification notes. Four requirements that
+held two behaviours are split, with their markers moved.
+
+Assisted-by: Claude:Sonnet-5.5
