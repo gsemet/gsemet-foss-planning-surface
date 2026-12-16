@@ -1,6 +1,6 @@
-✔ the Tab list of the page in edit mode is the one of a page that built every handle at once (3187.3876ms)
-✔ with edit mode off no handle is visible, focusable or exported (1427.7088ms)
-✖ the elements a toggle and a block open touch do not grow with the size of the document (3317.7408ms)
+✔ the Tab list of the page in edit mode is the one of a page that built every handle at once (9513.592ms)
+✔ with edit mode off no handle is visible, focusable or exported (2009.6315ms)
+✖ the elements a toggle and a block open touch do not grow with the size of the document (5609.6486ms)
 ℹ tests 3
 ℹ suites 0
 ℹ pass 2
@@ -8,26 +8,26 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 8833.4333
+ℹ duration_ms 18195.3182
 ✖ failing tests:
-test at out\test\page\editHandlesNearViewportInChromium.test.js:160:22
-✖ the elements a toggle and a block open touch do not grow with the size of the document (3317.7408ms)
+test at out\test\page\editHandlesNearViewportInChromium.test.js:165:22
+✖ the elements a toggle and a block open touch do not grow with the size of the document (5609.6486ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
   + actual - expected
   
   + [
   +   'toggle: 1834 against 7257 elements',
   +   'open: 512 against 1998 elements',
-  +   'open: 14822 against 56150 attribute reads'
+  +   'open: 6940 against 27506 mapped block reads'
   + ]
   - []
   
-      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-619\out\test\page\editHandlesNearViewportInChromium.test.js:170:12)
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-619\out\test\page\editHandlesNearViewportInChromium.test.js:175:12)
       at async Test.run (node:internal/test_runner/test:1409:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
     generatedMessage: true,
     code: 'ERR_ASSERTION',
-    actual: [ 'toggle: 1834 against 7257 elements', 'open: 512 against 1998 elements', 'open: 14822 against 56150 attribute reads' ],
+    actual: [ 'toggle: 1834 against 7257 elements', 'open: 512 against 1998 elements', 'open: 6940 against 27506 mapped block reads' ],
     expected: [],
     operator: 'deepStrictEqual',
     diff: 'simple'
