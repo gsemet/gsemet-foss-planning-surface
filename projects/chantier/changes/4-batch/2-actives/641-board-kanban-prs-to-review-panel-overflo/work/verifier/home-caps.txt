@@ -1,0 +1,10 @@
+== batch-36-CR-641
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+ok   home 375x812 {'h': 325, 'cap': 325, 'scrollable': True, 'rows': 18, 'oy': 'auto', 'scrollX': 0}
+ok   overview 375x812 {'h': 325, 'cap': 325, 'scrollable': True, 'rows': 18, 'oy': 'auto', 'scrollX': 0}
+ok   home 760x800 {'h': 320, 'cap': 320, 'scrollable': True, 'rows': 18, 'oy': 'auto', 'scrollX': 0}
+ok   overview 760x800 {'h': 320, 'cap': 320, 'scrollable': True, 'rows': 18, 'oy': 'auto', 'scrollX': 0}
+ok   home 1400x860 {'h': 344, 'cap': 344, 'scrollable': True, 'rows': 18, 'oy': 'auto', 'scrollX': 0}
+ok   overview 1400x860 {'h': 344, 'cap': 344, 'scrollable': True, 'rows': 18, 'oy': 'auto', 'scrollX': 0}
+== verify-base-641
+playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 20000ms exceeded.
