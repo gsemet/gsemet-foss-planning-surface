@@ -110,6 +110,8 @@ with sync_playwright() as pw:
             print(page.evaluate("() => document.querySelector('.bkanban').outerHTML.slice(0,1500)"))
         elif mode == "checks":
             exec(open(Path(__file__).with_name("checks_more.py")).read())
+        elif mode == "x":
+            exec(open(Path(__file__).with_name("checks_x.py")).read())
         elif mode == "shots":
             out.mkdir(parents=True, exist_ok=True)
             show("top", page)

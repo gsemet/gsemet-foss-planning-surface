@@ -336,6 +336,7 @@ html,body{height:auto!important;min-height:0!important;overflow:visible!importan
 /* the proposal */
 .batch .tl .tl-band{position:sticky;top:0;z-index:6;height:82px;background:var(--panel);border-bottom:1px solid var(--line)}
 .batch .tl .tl-band .tl-svg{overflow:hidden}
+.batch .tl .tl-hl{position:absolute;top:0;height:30px;min-width:3px;background:currentcolor;opacity:.2;border-radius:4px;pointer-events:none}
 .batch .tl .blk{cursor:pointer}
 .batch .tl .tl-scroll{cursor:grab}
 .batch .tl-svg .curve{opacity:var(--rest,.42)}
@@ -355,13 +356,24 @@ for(const p of $$('.curve',svg)){const l=p.dataset.lane;
 const band=document.createElement('div');band.className='tl-band';
 const top_=svg.cloneNode(true);top_.setAttribute('height',82);
 const axis=$('.axis',canvas),lead=$('.lane.lead',canvas);
-axis.before(band);band.append(top_,axis,lead);
+const marks=document.createElement('div');
+axis.before(band);band.append(marks,top_,axis,lead);
 const runOf=b=>b.dataset.key.split('-').slice(1,3).join('-');
 let sel=[],hover=null;
 function paint(){const on=sel.length>0||hover!==null;
   for(const s of $$('.tl-svg')){s.classList.toggle('lighting',on);
     for(const p of $$('.curve',s))p.classList.toggle('lit',sel.includes(p.dataset.run)||(!sel.length&&p.dataset.lane===hover));}
-  for(const b of $$('.blk'))b.setAttribute('aria-pressed',sel.includes(runOf(b)));}
+  for(const b of $$('.blk'))b.setAttribute('aria-pressed',sel.includes(runOf(b)));
+  marks.replaceChildren(...sel.map(mark));}
+// the selected run's span, a light tint behind the hours
+function mark(r){const c=$$('.curve',svg).filter(p=>p.dataset.run===r),bs=$$('.blk').filter(b=>runOf(b)===r);
+  const open=c.find(p=>/^M[^ ]+ L/.test(p.getAttribute('d'))),end=c.find(p=>p!==open);
+  const left=canvas.getBoundingClientRect().left,q=bs.map(b=>b.getBoundingClientRect());
+  const x0=open?open.getPointAtLength(0).x:Math.min(...q.map(b=>b.left))-left;
+  const x1=end?end.getPointAtLength(end.getTotalLength()).x:Math.max(...q.map(b=>b.right))-left;
+  const h=document.createElement('i');h.className='tl-hl';h.dataset.run=r;
+  h.style.left=x0+'px';h.style.width=x1-x0+'px';h.style.color=getComputedStyle(c[0]||bs[0])[c[0]?'stroke':'color'];
+  return h;}
 const say=t=>{$('.readout').textContent=t||''};
 box.addEventListener('mouseover',e=>{hover=e.target.closest('[data-lane]')?.dataset.lane??null;
   const b=e.target.closest('.blk');say(b?.title);paint();});

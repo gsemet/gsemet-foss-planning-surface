@@ -39,3 +39,7 @@ The user wants to drag the Timeline with the mouse in all directions, down inclu
 "je n ai pas la selection de l item quand je clique": the hover had already lit the whole lane, so the click changed nothing visible while the pointer stayed on it. Proposed, in prototype v2, not yet confirmed: the selected run's blocks take a 2px outline in their own lane colour, and while something is selected, hovering no longer lights a lane (the read-out still follows the pointer). The outline amends Q2's "no frame added" on the clicked blocks only.
 
 Still open: the strength of the lines at rest (0.42 proposed) and the destination.
+
+## Q9 — A small highlight on the top bar (added by the user, amends Q2)
+
+The user, 2026-12-16: the selection is now seen; "il faudrait un petit highlight en haut sur la barre du haut". So each selected run also marks its span on the hour ruler. Proposed in prototype v3: a light tint (opacity 0.2) of the run's lane colour behind the hours, from its start to its end; no pill, no text, no frame; two spans that overlap both show. An open run's tint stops at its last block, at now. Awaiting the user's verdict on its look.

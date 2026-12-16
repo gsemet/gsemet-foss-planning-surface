@@ -4,9 +4,6 @@ Project: okf-schema. Destination: running batch batch-02. Release: 0.20.0.
 Base: `origin/main` at `f9d4df9` or later, after `okfreq-a-description-per-scope-in-config`, whose
 scope titles, descriptions, order and "apart" this change publishes.
 
-Text marked **(proposed, Qn)** is not decided: it is the recommended answer to question n at the
-end, written out so the work can start as soon as the question is answered.
-
 ## Goal
 
 A site such as Markdown OKF Studio shows the okfreq requirements report inside its own frame and in
@@ -21,7 +18,7 @@ A project that does not use the new option sees the same reports as before.
 
 ## Decisions
 
-From `02-answers.md`:
+From `02-answers.md`. All are made; section numbers point to "What changes".
 
 1. **Form (studio-share-Q1, A and D).** Page bodies without head, header and footer, map included,
    plus a JSON manifest describing each page; the host adds its frame. And in any case, the JSON
@@ -50,6 +47,29 @@ From `02-answers.md`:
 10. **Studio's second answer (no objection).** Overall figures and generation date in the manifest;
     documented names for the History and Search hooks; a frozen example of the manifest before the
     release.
+11. **Diagrams (Q14, A).** The host draws them from the source. `mermaid.min.js` (5.8 MB) is not
+    delivered with the bodies. A host that draws nothing shows the text. Sections 2 and 3.
+12. **Scope colours (Q15, A).** Replaceable settings like the other colours, so that a host can
+    lighten them on a dark page. Section 5.
+13. **A scope's description (Q16, A).** The manifest gives both forms: `description`, the inline
+    Markdown source, and `description_html`, converted and safe to insert as it is. Section 4.
+14. **The `/` key (Q17, A).** It opens the search by default; a documented setting lets the host turn
+    it off, and the button still opens the search. Sphinx uses `/` for its own search. `/` and Escape
+    are documented and covered by the format number. Section 6.
+15. **Title and description of a page (Q18, A).** The title alone (`Pay an order`), since `level` and
+    the identifier are given beside it. The description is the user need for a use case and the
+    `config.yml` description for a scope page: `null` when there is none, with no fallback to the home
+    page's sentence. The breadcrumb is the site's and starts with `Areas`. Section 4.
+16. **Retired requirement (Q19, A).** Its scope, `active: false` and `path: null`. Section 4.
+17. **Contract of the JSON report (Q20, A).** It covers what its JSON Schema describes, once the
+    schema also describes the keys a host needs: a requirement's title, description and lifecycle, and
+    the scopes' configuration in `scan`. `marker_coverage` and `legacy` are documented as outside the
+    contract. Section 7.
+18. **Frozen example (Q21, A).** The manifest and its schema, checked in. The Chief of Staff gives
+    Studio the link once this change is merged. Section 8.
+19. **Names and shape (told to the user, no objection).** As in section 4, with the file name
+    `manifest.json` and a format number starting at 1. The schema sits beside the example and is not
+    written in the folder at each run.
 
 ## What changes
 
@@ -86,8 +106,8 @@ and manifest.json, for another site to embed, to this folder."
 | `viewer.css` | the stylesheet of section 5 |
 | `viewer.js`, `search-index.js` | the script and the search data |
 
-The set of pages is exactly that of `--html-site` for the same bundle. `mermaid.min.js` is not
-written: the decided list does not have it, and the host draws the diagrams **(proposed, Q1)**.
+The set of pages is exactly that of `--html-site` for the same bundle. Neither `mermaid.min.js` nor
+the manifest's schema is written.
 
 `manifest.json` joins `SITE_FILES` in `html_model.py`, the names a scope folder cannot take. A scope
 with that name is refused with today's message for such names.
@@ -95,7 +115,7 @@ with that name is refused with today's message for such names.
 ### 3. The bodies
 
 Each file is one HTML fragment, UTF-8: what `<main>` holds in the site, in one wrapper element
-`<div class="okfreq-report">` that also carries the page's colour **(proposed, Q2)**.
+`<div class="okfreq-report">` that also carries the page's colour.
 
 - There is no doctype, `html`, `head`, `body`, `main`, `header`, `footer`, breadcrumb, `script`,
   `style` or `link` element. The `<h1>` of the page is in the body.
@@ -105,9 +125,11 @@ Each file is one HTML fragment, UTF-8: what `<main>` holds in the site, in one w
 - The metro map is in the use case bodies as SVG. Play works with the delivered script.
 - A use case with a diagram has exactly one `<pre class="mermaid">` in its body. Its text is the
   source given in the manifest, so a host can replace the element with the SVG it drew at build
-  time. Left alone, it reads as text.
+  time, or let a Mermaid script of its own draw it. Left alone, it reads as text.
 - Links between pages are relative and end in `index.html`, as in the site. They hold when the host
   keeps the tree at any address. No link depends on the report being at the root of the host.
+- Links to source and test files are absolute GitHub addresses at the built commit when `origin` is
+  on GitHub, as in the site (`SourceLinks` in `html_model.py`). Otherwise the file name is plain text.
 - With JavaScript off, a body shows no Play button. Today this relies on a `noscript` style in the
   page's head, which a body does not have, so the rule moves into what is delivered.
 - `html_pages.py` builds a page body once, and both outputs use it. The bodies are not a second
@@ -115,8 +137,7 @@ Each file is one HTML fragment, UTF-8: what `<main>` holds in the site, in one w
 
 ### 4. `manifest.json`
 
-A new function builds the manifest from the model and the pages. Example, shortened; names and shape
-are **(proposed, Q3)**, the information is decided:
+A new function builds the manifest from the model and the pages. Example, shortened:
 
 ```json
 {
@@ -139,19 +160,41 @@ are **(proposed, Q3)**, the information is decided:
     "search_index": "search-index.js"
   },
   "scopes": [
-    {"id": "payments", "title": "Payments", "description": "Taking a payment and refunding it.",
-     "apart": false, "colour": "#1d4ed8", "path": "payments"}
+    {
+      "id": "payments",
+      "title": "Payments",
+      "description": "Taking a payment and *refunding* it.",
+      "description_html": "Taking a payment and <em>refunding</em> it.",
+      "apart": false,
+      "colour": "#1d4ed8",
+      "path": "payments"
+    }
   ],
   "pages": [
     {
+      "path": "payments",
+      "level": "scope",
+      "id": null,
+      "title": "Payments",
+      "description": "Taking a payment and refunding it.",
+      "scope": "payments",
+      "colour": "#1d4ed8",
+      "breadcrumb": [
+        {"text": "Areas", "target": ""},
+        {"text": "Payments", "target": null}
+      ],
+      "body": "payments/index.html"
+    },
+    {
       "path": "payments/StRS-PAY-001",
       "level": "use-case",
+      "id": "StRS-PAY-001",
       "title": "Pay an order",
       "description": "A customer pays an order by card.",
       "scope": "payments",
       "colour": "#1d4ed8",
       "breadcrumb": [
-        {"text": "Requirements", "target": ""},
+        {"text": "Areas", "target": ""},
         {"text": "Payments", "target": "payments"},
         {"text": "StRS-PAY-001", "target": null}
       ],
@@ -171,24 +214,37 @@ are **(proposed, Q3)**, the information is decided:
 | `generated_at` | the date of the run, the same value the report's pages show |
 | `figures` | counted as on the report's home page, from active requirements only; `active_requirements` has one entry per tier |
 | `implemented_percent`, `tested_percent` | share of the coverage targets linked to code and to tests, rounded to one decimal; `null` when there is no target |
-| `scopes` | every scope that has a page, in the order of the reports; `title` is the identifier and `description` is `null` when `config.yml` gives none |
+| `scopes` | every scope that has a page, in the order of the reports; `title` is the identifier when `config.yml` gives none |
+| `scopes[].description` | the inline Markdown source of `config.yml`; `null` when there is none |
+| `scopes[].description_html` | the same, converted by the function the HTML reports use, safe to insert as it is; `null` when there is none |
 | `pages` | every page, home page first |
 | `path` | the page's folder, with `/`, relative to the folder of the manifest; `""` for the home page |
 | `level` | `home`, `scope`, `use-case`, `behaviour`, or `other` for a requirement of another tier |
-| `title`, `description` | the page's title and the description the site gives it, as plain text |
-| `scope`, `colour` | the scope's identifier and its colour; `null` on the home page |
-| `breadcrumb` | the site's breadcrumb, in order; `target` is the `path` of a page, `null` for the current page |
+| `pages[].id` | the requirement's identifier; `null` on the home page and on a scope page, whose identifier is `scope` |
+| `pages[].title` | the title alone, without level or identifier: the requirement's title, the scope's title, or `Requirements` for the home page |
+| `pages[].description` | see the next table |
+| `scope`, `colour` | the scope's identifier and its default colour; `null` on the home page |
+| `breadcrumb` | the site's breadcrumb, in order, starting with `Areas`; `target` is the `path` of a page, `null` for the current page |
 | `body` | the body file, relative to the folder of the manifest |
 | `diagram` | the Mermaid source of a use case diagram, unescaped; absent when the page has none |
-| `requirements` | every requirement of the bundle, active or not; `path` is `null` for a retired one, which has no page **(proposed, Q4)** |
+| `requirements` | every requirement of the bundle, active or not; a retired one has its scope, `active: false` and `path: null`, because it has no page |
 
-- Text is plain text, never HTML: the host escapes it.
+| Page | `pages[].description` |
+|---|---|
+| Home | the sentence the site gives its home page today |
+| Scope | the `config.yml` description, as plain text without its Markdown marks, as in the site's meta description; `null` when there is none, never the home page's sentence |
+| Use case | the user need; as in the site today, the requirement's description when it has no user need |
+| Behaviour, other tier | the requirement's description, as in the site |
+
+- Two values are not plain text: `scopes[].description` is Markdown source and
+  `scopes[].description_html` is HTML. Every other value is plain text and the host escapes it.
+- The site's own page titles ("Use case StRS-PAY-001: Pay an order") do not change.
 - The manifest holds no body, no owner e-mail and no absolute path.
 - The figures can differ from the totals of the JSON report, which count differently (retired
   requirements, and 100 % when there is no target). The documentation says so.
 - `manifest_schema()` describes the manifest as a JSON Schema, like `report_schema()` for the JSON
   report. It accepts unknown keys, since an addition keeps the number. It is published beside the
-  frozen example (section 8) and is not written in the folder **(proposed, Q3)**.
+  frozen example (section 8).
 
 ### 5. Stylesheet and replaceable colours
 
@@ -197,18 +253,18 @@ Today `html_assets/viewer.css` styles `*`, `html`, `body`, `a`, `table`, `h1`, `
 puts its colours on `:root`.
 
 - **No effect outside the report.** In the delivered `viewer.css`, every rule applies only inside an
-  element with the class `okfreq-report`, print and reduced-motion rules included. It sets nothing
-  on `:root`, `html` or `body`. The one condition allowed outside the wrapper is the state of
-  `#history`. Keyframe and custom property names start with `okfreq-`.
-- **Colours are settings** **(proposed, Q2)**. Each colour the report uses is a CSS custom property
-  with the prefix `--okfreq-` (`--okfreq-bg`, `--okfreq-paper`, `--okfreq-ink`, `--okfreq-link`,
-  and so on for today's tokens, fonts included). Colours written outside the tokens today (the red
-  of a missing link and of a diagram that failed, the shadows) become settings too.
+  element with the class `okfreq-report`, or to that element, print and reduced-motion rules
+  included. It sets nothing on `:root`, `html` or `body`. The one condition allowed outside the
+  wrapper is the state of `#history`. Keyframe and custom property names start with `okfreq-`.
+- **Colours are settings.** Each colour the report uses is a CSS custom property with the prefix
+  `--okfreq-` (`--okfreq-bg`, `--okfreq-paper`, `--okfreq-ink`, `--okfreq-link`, and so on for
+  today's tokens, fonts included). Colours written outside the tokens today (the red of a missing
+  link and of a diagram that failed, the shadows) become settings too.
 - A host replaces one by setting it on `.okfreq-report` in its own stylesheet, whatever the order in
   which the two stylesheets load, and without `!important`. A value can follow a theme button.
 - **Scope colours** are settings too: one per position of the palette, `--okfreq-area-1` to
-  `--okfreq-area-16`, and `--okfreq-area-apart`. The `colour` of the manifest is the default value
-  **(proposed, Q2)**.
+  `--okfreq-area-16`, and `--okfreq-area-apart` for the scopes set apart. The `colour` of the
+  manifest is the default value, not the host's.
 - The map, inline styles of the bodies and the Play dot use the same settings.
 - `--html-site` uses the same rules for its bodies and keeps its own for its frame. Its pages look
   the same as before. `--html-single` has its own styles and does not change.
@@ -225,6 +281,9 @@ these names, which the format number covers:
 | `#search` | the search box, `hidden` at load |
 | `#search-open`, `#search-close` | the buttons that open and close it |
 | `#q`, `#results` | the search field and the element that receives the results |
+| `/` | opens the search, except while the reader types in a field |
+| Escape | closes the search |
+| `data-okfreq-slash="off"` on `#search` | turns the `/` key off: the script ignores it and the host's own use of `/` works; the button and Escape work as before |
 | `search-index.js` | the search data; sets `window.SEARCH`, with links relative to the folder of `viewer.js` |
 | `okfreq-history` | the `localStorage` key that keeps the state of History |
 | `okfreq-report` | the class of the wrapper; on `#search` too, it gives the results the report's style |
@@ -233,8 +292,10 @@ these names, which the format number covers:
   a host would lose the state at each page. The site may keep its inline script to avoid a flash.
 - The style rule for History no longer needs the class `hist` or a `main` element.
 - Every control is optional. Without `#history`, retired requirements stay hidden. Without the search
-  elements, or with only some of them, there is no search and no script error.
+  elements, or with only some of them, there is no search, `/` is left to the host, and there is no
+  script error.
 - No body uses one of these ids.
+- The `/` key stays on in `--html-site`.
 
 ### 7. The format numbers
 
@@ -242,8 +303,8 @@ The rule is written once in the documentation and holds for two contracts:
 
 | Contract | Number | Covers |
 |---|---|---|
-| Embeddable report | `format_version` of `manifest.json`, starting at 1 | keys of the manifest, files and tree, the wrapper class, names of section 6, names of the colour settings, the `<pre class="mermaid">` rule |
-| JSON report | `format_version` of the report, 3 today | the keys its JSON Schema describes **(proposed, Q5)** |
+| Embeddable report | `format_version` of `manifest.json`, starting at 1 | keys of the manifest, files and tree, the wrapper class, names, keys and setting of section 6, names of the colour settings, the `<pre class="mermaid">` rule |
+| JSON report | `format_version` of the report, 3 today | what its JSON Schema describes |
 
 - An addition keeps the number: hosts ignore what they do not know. A removal or a rename raises it,
   and the release notes of that version say what went and what replaces it.
@@ -251,30 +312,60 @@ The rule is written once in the documentation and holds for two contracts:
   style or parse them.
 - A host that reads another number stops its build. The documentation gives the check and a message
   to copy: `okfreq report manifest: format 2 is not supported by this site (supported: 1).`
+- **JSON report.** `report_schema()` in `core.py` says only "object" today for `frontmatter` and
+  `scan`. It gains descriptions of keys the report already writes:
+  - in a requirement's `frontmatter`: `title`, `description` and the lifecycle. The lifecycle key is
+    `req_lifecycle` by default; a project can rename it with `lifecycle.field` in `config.yml`, so the
+    schema describes the default name without requiring it, and the documentation says this;
+  - in `scan`: `source_and_test_directories`, the scopes as configured, with the `title`,
+    `description` and `apart` of the first change.
+- `marker_coverage` and `legacy` are documented as outside the contract: the report still writes them
+  and they can change without a new number.
 - The number of the JSON report stays 3: this change removes and renames nothing in it.
 - The rule joins `.github/guidelines/product-maintenance.guidelines.md`, so a later change of these
   outputs is checked against it.
 
 ### 8. Frozen example of the manifest
 
-`examples/okfreq-examples/dist/requirements-manifest.json` is the manifest of the example bundle,
-checked in with its schema `requirements-manifest.schema.json` **(proposed, Q6)**. The example recipe
-of the `justfile` writes both, with the fixed date and version it already gives the example reports.
+Two files are checked in, in `examples/okfreq-examples/dist/`:
 
-The example holds a use case with a diagram and a retired requirement, so it shows every key. Where
-the example bundle lacks one, it gains it. Hosts can use the file from the repository as soon as this
-change is merged, before 0.20.0 is released.
+- `requirements-manifest.json`, the manifest of the example bundle as the command writes it, with the
+  fixed date and version the recipe already gives the example reports;
+- `requirements-manifest.schema.json`, written by the recipe from `manifest_schema()`, since the
+  command does not write it.
+
+The recipe `refresh-okfreq-examples` of the `justfile` deletes and recreates the example bundle, and
+`just preflight` runs it. Anything added by hand to the bundle would be lost, so the recipe itself:
+
+- adds a `### Use case diagram` section with a small Mermaid diagram to StRS-CORE-001;
+- creates a third behaviour, SwRS-CORE-003, with `okfreq new swrs`, fills its scenarios like the two
+  others, gives it the fixed UUID `00000000-0000-4000-8000-000000000004`, then retires it with
+  `okfreq supersede SwRS-CORE-003 SwRS-CORE-001 --yes`. (`okfreq retire` would not do: it deletes the
+  file.) No test or source marker names it;
+- keeps the title and description the first change gives the scope `Core`, with at least one Markdown
+  mark in the description (added if it has none), so that its two forms differ;
+- writes the chunks to a temporary folder and keeps only the manifest from it.
+
+The example then shows every key. The reports in `dist/` are regenerated and change: the JSON and
+Markdown reports count the retired behaviour, so their coverage goes down (2 of 3 behaviours, and the
+use case is "missing"), while the manifest, which counts active requirements only, gives 100 %. This
+is today's behaviour of the JSON report, not a fault to fix here. `examples/okfreq-examples/README.md`
+says why.
+
+Hosts can use the two files from the repository as soon as this change is merged, before 0.20.0 is
+released. The Chief of Staff then gives Studio the link.
 
 ### 9. Documentation, skills, scaffold, requirements, examples
 
 - **Docs**: a new page `docs/source/reference/okfreq-report-formats.md`, in the reference index, is
-  the one place for both contracts: manifest keys, files, hooks, colour settings, format numbers, the
-  JSON report, and the page to copy. `docs/source/reference/okfreq-cli.md` (option, messages, HTML
-  section), `docs/source/tutorials/okfreq-traceability.md` and
+  the one place for both contracts: manifest keys, files, hooks, keys and the `/` setting, colour
+  settings, format numbers, diagrams, the JSON report and what is outside its contract, and the page
+  to copy. `docs/source/reference/okfreq-cli.md` (option, messages, HTML section),
+  `docs/source/tutorials/okfreq-traceability.md` and
   `docs/source/explanation/project-feature-coverage.md` follow. `docs/spec/okf-rec.md` names the
   third output in its Report section.
-- **Skills**: `skills/okfreq/references/operations.md` (option, folder, manifest, hooks, colours and
-  format number, enough to embed the report without this repository) and
+- **Skills**: `skills/okfreq/references/operations.md` (option, folder, manifest, hooks, `/` setting,
+  colours, diagrams and format number, enough to embed the report without this repository) and
   `skills/okfreq-gardening/SKILL.md` where it lists the HTML outputs.
 - **Scaffold**: the shipped guideline
   `src/okf_schema/data/requirements/guidelines/requirements.guidelines.md` names the option beside
@@ -287,16 +378,18 @@ change is merged, before 0.20.0 is released.
 - **Examples**: section 8, and `examples/okfreq-examples/showcase.py` writes the chunks, validates
   the manifest and checks that each body exists.
 - `README.md` is reviewed; the change summary says why it changed or not. `CHANGELOG.md` is generated
-  at release and is not edited here. The change summary gives the text the release notes need.
+  by `just changelog`, which `just preflight` runs, and is never edited by hand. The change summary
+  gives the text the release notes need.
 
 ## Out of scope
 
 - Studio's code. `studio-handoff.md` says what Studio may do after the release; its owner decides.
-- Drawing Mermaid to SVG in okf-schema.
+- Drawing Mermaid to SVG in okf-schema, or delivering the Mermaid library with the bodies.
 - A standalone web component, or a page template with placeholders.
 - Scope titles, descriptions, order and "apart" in `config.yml`: the first change of the strategy.
 - The white theme, the report inside Read the Docs, its light/dark colours and GitHub Pages: the
   third change. The default colours stay today's here.
+- How the JSON and Markdown reports count retired requirements.
 - Social cards, redirects, and links to the host's own files.
 - Releasing 0.20.0.
 
@@ -307,41 +400,59 @@ Shipped default against configured or replaced value, one line per case:
 | Case | Expected |
 |---|---|
 | `--html-chunks` not given | JSON, Markdown and one-page reports have the content they had; the site's pages look and behave as before |
-| Scopes not described in `config.yml` | `title` is the identifier, `description` is `null`, `apart` is `false` |
-| Scopes described, one apart | titles, descriptions, order and `apart` in the manifest; titles in breadcrumbs |
+| Scopes not described in `config.yml` | `title` is the identifier; `description`, `description_html` and the scope page's `description` are `null`; `apart` is `false` |
+| Scopes described, one apart | titles, both forms of the description, order and `apart` in the manifest; titles in breadcrumbs |
+| A description holding `<script>` or `<b>` | `description` keeps the source; `description_html` shows it as text |
 | No colour replaced by the host | the report shows today's colours |
 | Host sets `--okfreq-bg` and `--okfreq-area-1`, its stylesheet loaded before or after | the report uses the host's values in both orders |
 | Host places no control, or only some | bodies read in full, retired entries hidden, no script error |
+| `/` pressed, setting absent | the search opens |
+| `/` pressed, `data-okfreq-slash="off"` | the search stays closed and the host's own `/` handler runs; the button opens the search and Escape closes it |
+| Host draws no diagram | the diagram's source reads as text |
+| `origin` on GitHub | links to files are absolute GitHub addresses at the built commit |
+| No `origin`, or not on GitHub | file names are plain text |
 | Bundle with no diagram, or no coverage target | no `diagram` key; percentages are `null` |
+| Lifecycle key renamed in `config.yml` | the JSON report still validates against its schema |
+
+Order: `just refresh-okfreq-examples` runs first, then the evidence is checked on what it left. In
+`just preflight` the tests run before the examples are refreshed, so the recipe is run and its diff
+kept before the long gate. A second run of the recipe leaves no diff.
 
 Tests, each carrying its requirement marker:
 
 1. `tests/test_okfreq_html_cli.py`: the option alone writes only the folder; with the other outputs;
    each message of section 1, word for word, with exit 1 and nothing written; a second run keeps a
-   foreign file; an unreadable bundle writes nothing.
+   foreign file; an unreadable bundle writes nothing; the folder holds no `mermaid.min.js` and no
+   schema.
 2. `tests/test_okfreq_html_report.py`, bodies: the same set of pages as the site; none of the
-   elements section 3 excludes; one `<h1>`; none of the hook ids; every link resolves in the folder;
-   retired entries present; titles holding `<b>` and quotes shown as text.
+   elements section 3 excludes; one `<h1>`; none of the hook ids; every link between pages resolves
+   in the folder; links to files are absolute with a GitHub `origin` and plain text without; retired
+   entries present; titles holding `<b>` and quotes shown as text.
 3. Same file, manifest: valid against `manifest_schema()`; each `body` exists and each body file is
-   listed; each breadcrumb target is a page; `diagram` equals the text of the body's one
-   `<pre class="mermaid">`; figures equal those of the home page; each requirement ID present with
-   its scope, path and state, checked against the JSON report; no owner e-mail or absolute path.
+   listed; each breadcrumb starts with `Areas` and each target is a page; title, identifier and
+   description per level as in section 4, `null` included; `diagram` equals the text of the body's
+   one `<pre class="mermaid">`; figures equal those of the home page; each requirement ID present
+   with its scope, path and state, checked against the JSON report; no owner e-mail or absolute path.
 4. The shipped `viewer.css` and `viewer.js` at the head under test, read from the package and not
    from a copy: every selector is confined as section 5 says; each documented setting exists, and no
-   colour is written outside a setting; the ids the script reads are exactly those of the
-   documentation page.
+   colour is written outside a setting; the ids, and the attribute that turns `/` off, are exactly
+   those of the documentation page.
 5. In a browser, on a small host page with its own header, table, links, heading and colours, served
    from a subfolder: the computed styles of the host's elements are the same with and without
-   `viewer.css`; a replaced colour shows; History hides, shows and is kept on the next page; search
-   opens, finds and follows a result; Play runs; the console has no error; with JavaScript off the
-   body reads and no Play button shows. The Verifier runs this on the output of the command, and
-   keeps the pictures. No picture shows a username or a home folder.
+   `viewer.css`; a replaced colour shows, a scope colour included; History hides, shows and is kept
+   on the next page; search opens by the button and by `/`, finds, follows a result and closes with
+   Escape; `/` turned off as in the table above; Play runs; the console has no error; with JavaScript
+   off the body reads and no Play button shows. The Verifier runs this on the output of the command,
+   and keeps the pictures. No picture shows a username or a home folder.
 6. Compatibility guard: a checked-in list of the names of format 1 of the manifest and format 3 of
-   the JSON report is compared with the live schemas. A name removed or renamed without raising the
-   number fails the test; an added name passes. The list is the past contract, which no shipped file
-   can hold; the schemas compared with it are the live ones.
-7. `tests/test_shipped_files.py`: the checked-in example manifest and schema equal what the command
-   writes from the example bundle at the head under test, the fixed date and version aside.
+   the JSON report, the keys section 7 adds to its schema included, is compared with the live
+   schemas. A name removed or renamed without raising the number fails the test; an added name passes.
+   The list is the past contract, which no shipped file can hold; the schemas compared with it are
+   the live ones. The JSON report of the example validates against `report_schema()`.
+7. `tests/test_shipped_files.py`, on the two checked-in files of section 8 at the head under test:
+   the manifest equals what the command writes from the example bundle, the date and version aside;
+   the schema equals `manifest_schema()`; the manifest holds a diagram, a retired requirement and a
+   scope with both forms of its description.
 8. `tests/test_acceptance_okfreq.py`: from a bundle to a wrapped page, through the command: a short
    host build reads the manifest, wraps each body, and stops with its message when the number is 2.
 9. `examples/okfreq-examples/showcase.py` runs. This repository's own report is written with
@@ -350,30 +461,4 @@ Tests, each carrying its requirement marker:
 
 ## Questions for the Chief of Staff
 
-- **Q1. Is `mermaid.min.js` delivered with the bodies?**
-  A (recommended): no, as in the decided list of files. The host draws the diagrams from the source,
-  as Studio does; the Read the Docs version must then draw them its own way.
-  B: yes, when a diagram exists, with a small loader script. A host gets diagrams without work, but
-  they need JavaScript, and the loader and its colours join the contract.
-- **Q2. How are styles confined and colours replaced?**
-  A (recommended): each body comes in a wrapper `<div class="okfreq-report">`; settings start with
-  `--okfreq-`; scope colours are settings too, so a dark theme can lighten them.
-  B: the same, but scope colours are fixed. Less to document, but the dark version of Read the Docs
-  would show colours chosen for a light page.
-- **Q3. Are the manifest's names and shape right, and where is its schema?**
-  A (recommended): as in section 4, number starting at 1, with the schema published beside the frozen
-  example. B: the same, with the schema also written in the folder at each run, as the JSON report
-  does; this adds a file to the decided list.
-- **Q4. What does the manifest say of a retired requirement?**
-  A (recommended): its scope, `active: false` and `path: null`, because it has no page.
-  B: `path` gives its scope's page, where History can show it. A host always has a link, but must not
-  take it for the requirement's own page.
-- **Q5. What does the JSON report's contract cover?**
-  A (recommended): what its JSON Schema describes. The sections `marker_coverage` and `legacy`, which
-  the schema does not describe, are documented as outside the contract. B: every key written today,
-  those two included; the schema then describes them and they cannot go without a new number.
-- **Q6. What is the frozen example, and who tells Studio?**
-  A (recommended): the manifest and its schema, checked in with the example reports; the Chief of
-  Staff gives Studio the link once this change is merged. B: the whole folder of the example, bodies
-  included. Studio could try its build before the release, but each change of a page then changes
-  many checked-in files.
+None.
