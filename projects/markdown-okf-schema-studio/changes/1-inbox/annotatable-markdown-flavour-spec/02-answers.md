@@ -39,3 +39,10 @@ Short name: `annotation-spec`
 Destination: next batch (3-ready).
 
 Spec critic: yes; a public, versioned format other tools may adopt, and kept addresses, so a mistake lasts.
+
+## Series 6 (2026-12-16, the owner; after the spec critic)
+
+20. annotation-spec-Q20, syntax with no module (GitHub alerts, footnotes, wiki links, `{toctree}`, `{include}`, some HTML): "mais ce sont pas des extensions myst ? notes de bas de page, include je crois que c'est du myst. html aussi. toc je crois que c'est github ou gitlab qui le supporte. liens wiki tu parles des wikilinks? donc je pnse toc => GFM; note de bas de page, include, html => MyST; et les autres => nouveau scope extension. montre moi ce que ca donnerait". Open: the resulting split is to be shown to the owner.
+21. annotation-spec-Q21, what the page says of its GFM base: "liste moi les ecarts". Open: the list is to be shown first.
+22. annotation-spec-Q22, checking what the page draws: "À chaque pull request (Recommended)": every pull request displays every example in a real Chromium, in an existing job.
+23. annotation-spec-Q23, external image: "Fichier à côté (Recommended)": image files beside the document and SVG written in it; a web image is announced as not defined yet.
