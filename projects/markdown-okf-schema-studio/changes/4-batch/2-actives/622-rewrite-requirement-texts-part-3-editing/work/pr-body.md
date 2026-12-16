@@ -17,7 +17,7 @@ Rewrites the requirement texts of the `editing` scope (19 StRS, 133 SwRS, and fo
 
 ### Approved requirements changed (owner review requested before the merge)
 
-Form only, same meaning: StRS-EDIT-003, 006, 009 and 015. `approved_by` and `approved_at` are set at this change. Titles of 003, 006 and 015 are unchanged; StRS-EDIT-006 went from two SHALL to one; StRS-EDIT-009 is retitled "A writer's preview edits land exactly or are refused with a reason". The old and new title, description and user need of each are in Details. The owner's review is requested on this pull request before the merge.
+Form only, same meaning: StRS-EDIT-003, 006, 009 and 015. `approved_by` and `approved_at` are set at this change. Titles of 003, 006 and 015 are unchanged; StRS-EDIT-006 went from two SHALL to one; StRS-EDIT-009 is retitled "A writer's preview edits land exactly or are refused with a reason". The old and new title, description and user need of each are in Details. The owner's review has to be requested on this pull request before the merge.
 
 ### Lists
 
@@ -31,7 +31,7 @@ Form only, same meaning: StRS-EDIT-003, 006, 009 and 015. `approved_by` and `app
 
 - `requirements/tiers/strs/editing/`, `requirements/tiers/swrs/editing/`: all texts; new SwRS-EDIT-134..137.
 - Generated fields, Links blocks and indexes of the bundle (`just requirements-update`); Main paths, `depends_on`, `relates_to` and Related requirements of other scopes that cite a split id.
-- Marker, comment and test-title lines in `src/` and `test/` (27 files, 53 insertions, 51 deletions).
+- Marker, comment and test-title lines in `src/` and `test/` (marker, comment and test-title lines only).
 - `requirements/tiers/log.md`: the dated entry.
 - The wording script and its test are untouched: no `editing` requirement was pinned by the test.
 
@@ -46,23 +46,24 @@ Grade: 1. Requirement texts only; the source and test files change by marker, co
 ## Autonomous decisions
 
 - Splits decided by the rule "two observable behaviours make two SwRS; refusals, boundaries and failures stay scenarios": four splits, the rest one behaviour.
-- A few stale `@tests_req` fragments of the originals (EDIT-005#S10, EDIT-045#S3) pointed at a scenario the test does not check; each test was read and the fragment retargeted to the scenario it checks (about twelve lines: EDIT-005 to S1, S3 and S4; EDIT-045 to S4).
+- A few stale `@tests_req` fragments of the originals (EDIT-005#S10, EDIT-045#S3) pointed at a scenario the test does not check; each test was read and the fragment retargeted to the scenario it checks (ten lines: EDIT-005 to S1 once, S3 four times and S4 once; EDIT-045 to S4 four times).
 - The `title-imperative` warnings on other scopes are untouched.
 
 ## Known gaps
 
 - The wrong-scope requirements above stay in `editing`; moving them is a later decision.
 - The scenarios listed as uncovered have no marker; no test is added here.
+- The owner's review of the four approved requirements is not yet requested on the forge (the owner opened this pull request); request it before the merge.
 
 ## Test plan
 
-- [ ] New or changed tests: none, no behaviour change (the wording test and the markers still pass)
-- [ ] Requirements: SwRS reworded, four SwRS added with their markers, `just requirements-update` run
-- [ ] Changelog: No user-facing change
-- [x] Local gates at `7ec5282`: `just requirements-lint` (validate, lint, log, coverage, main paths, wording, use case diagrams) pass; `just requirements-ids-check` pass; `just check-markers` pass; `test_check_requirement_wording.py` 12 passed
-- [x] Review: approved at `7ec5282`
-- [x] CI green at `7ec5282`
-- [x] Verified at `7ec5282`
+- [x] New or changed tests: none, no behaviour change (the wording test and the markers still pass)
+- [x] Requirements: SwRS reworded, four SwRS added with their markers, `just requirements-update` run
+- [x] Changelog: No user-facing change
+- [x] Local gates at `1413e6c`: `just requirements-lint` (validate, lint, log, coverage, main paths, wording, use case diagrams), `just requirements-ids-check` and `just check-markers`: pass
+- [x] Review: approved at `1413e6c` (carried from `7ec5282`)
+- [x] CI green at `1413e6c`
+- [x] Verified at `1413e6c` (carried from `7ec5282`)
 
 <details>
 <summary>Details</summary>
