@@ -21,7 +21,7 @@ Form only, same meaning: StRS-EDIT-003, 006, 009 and 015. `approved_by` and `app
 
 ### Lists
 
-- **Uncovered scenarios** (no `@tests_req` marker; no test written, by design): SwRS-EDIT-051 S7 and SwRS-EDIT-052 S5 (new scenarios whose tests exist without a marker); already without marker at the base: 076 S1, S3, S4, S5; 072 S4, S5, S8; 077 S7; 080 S6; 083 S1, S3, S5; 090 S2, S4, S5; 102 S4; 105 S4, S6, S8, S9; 108 S1, S2, S6; 109 S4; 112 S2, S4, S5; 129 S2, S3, S8, S9. All scenarios of the four new SwRS carry a marker.
+- **Uncovered scenarios** (no `@tests_req` marker; no test written, by design): SwRS-EDIT-051 S7 and SwRS-EDIT-052 S5 (new scenarios whose tests exist without a marker); the other scenarios without a marker predate this change. All scenarios of the four new SwRS carry a marker.
 - **Meaning corrected** (text found wrong against the code): StRS-EDIT-002 (a read-only file keeps its Edit button and the write is refused with a reason), StRS-EDIT-011 (four sets, not three), StRS-EDIT-012 ("in reach", not "visible"), StRS-EDIT-016 (URL paste and file drop added to the user need), reference fixes to retired ids in SwRS-EDIT-004, 038, 039, scenario headings of SwRS-EDIT-071, SwRS-EDIT-132 (description and body agree). No approved StRS had a meaning correction.
 - **Known issues**: none added; kept SwRS-EDIT-004, 018, 022, 032 and, as a Known issues section, two limits of SwRS-EDIT-056.
 - **Requirements in the wrong scope** (left in place): SwRS-EDIT-019 S5, 041 and the raw-copy group SwRS-EDIT-054..069 with StRS-EDIT-010 (`preview`); SwRS-EDIT-107..110 (`workspace`); SwRS-EDIT-114 (`trust`); SwRS-EDIT-132 (`preview`); SwRS-EDIT-128 (weakly `delivery`). StRS-EDIT-011 keeps "a maintainer" as a second actor, which the glossary reserves to `delivery`.
@@ -46,7 +46,7 @@ Grade: 1. Requirement texts only; the source and test files change by marker, co
 ## Autonomous decisions
 
 - Splits decided by the rule "two observable behaviours make two SwRS; refusals, boundaries and failures stay scenarios": four splits, the rest one behaviour.
-- A few stale `@tests_req` fragments of the originals (EDIT-005#S10, EDIT-045#S3) pointed at a scenario the test does not check; each test was read and the fragment retargeted to the scenario it checks.
+- A few stale `@tests_req` fragments of the originals (EDIT-005#S10, EDIT-045#S3) pointed at a scenario the test does not check; each test was read and the fragment retargeted to the scenario it checks (about twelve lines: EDIT-005 to S1, S3 and S4; EDIT-045 to S4).
 - The `title-imperative` warnings on other scopes are untouched.
 
 ## Known gaps
@@ -59,9 +59,10 @@ Grade: 1. Requirement texts only; the source and test files change by marker, co
 - [ ] New or changed tests: none, no behaviour change (the wording test and the markers still pass)
 - [ ] Requirements: SwRS reworded, four SwRS added with their markers, `just requirements-update` run
 - [ ] Changelog: No user-facing change
-- [ ] Local gates at `7ec5282`: `just requirements-lint` (validate, lint, log, coverage, main paths, wording, use case diagrams) pass; `just requirements-ids-check` pass; `just check-markers` pass; `test_check_requirement_wording.py` 12 passed
-- [ ] Review: approved at `7ec5282`
-- [ ] CI green
+- [x] Local gates at `7ec5282`: `just requirements-lint` (validate, lint, log, coverage, main paths, wording, use case diagrams) pass; `just requirements-ids-check` pass; `just check-markers` pass; `test_check_requirement_wording.py` 12 passed
+- [x] Review: approved at `7ec5282`
+- [x] CI green at `7ec5282`
+- [x] Verified at `7ec5282`
 
 <details>
 <summary>Details</summary>
