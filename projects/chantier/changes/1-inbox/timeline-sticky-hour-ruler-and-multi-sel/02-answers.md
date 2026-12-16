@@ -27,3 +27,15 @@ The run (one passage of one agent) the clicked block belongs to: its start line 
 ## Q6 — Grilled enough? (open)
 
 Full restatement sent 2026-12-16; the user answered "montre moi". An interactive prototype made from the real Timeline of batch-36 is in `work/prototype-timeline.html` (stuck band, click, Ctrl/Cmd+click, Escape, three strengths for the lines at rest: 0.55 today, 0.42, 0.35). Awaiting the user's verdict on it, the strength chosen and the destination.
+
+User's verdict on the first prototype (2026-12-16): "c est bien", with two remarks.
+
+## Q7 — Moving by hand in every direction (added by the user)
+
+The user wants to drag the Timeline with the mouse in all directions, down included, not only sideways. Fact: the prototype's drag was sideways only (its own defect); the board's `js/ui/pan-drag.js` already moves both axes, but refuses a drag that starts on a block or a lane head. Proposed: on the Timeline a drag may start anywhere, a block or a lane head included; under 5px of movement it is a click. Prototype v2 does it for blocks and background.
+
+## Q8 — The selection must be seen at once (reported by the user)
+
+"je n ai pas la selection de l item quand je clique": the hover had already lit the whole lane, so the click changed nothing visible while the pointer stayed on it. Proposed, in prototype v2, not yet confirmed: the selected run's blocks take a 2px outline in their own lane colour, and while something is selected, hovering no longer lights a lane (the read-out still follows the pointer). The outline amends Q2's "no frame added" on the clicked blocks only.
+
+Still open: the strength of the lines at rest (0.42 proposed) and the destination.

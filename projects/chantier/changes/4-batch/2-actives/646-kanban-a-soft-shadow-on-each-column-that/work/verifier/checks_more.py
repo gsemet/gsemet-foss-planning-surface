@@ -36,7 +36,7 @@ page.set_viewport_size({"width": 1400, "height": 860}); page.wait_for_timeout(50
 print("== 4 zoom / compact")
 def zoom(d, n):
     for _ in range(n):
-        page.click(f'[data-zoom="{d}"]'); page.wait_for_timeout(250)
+        if page.locator(f'[data-zoom="{d}"]').is_enabled(): page.click(f'[data-zoom="{d}"]'); page.wait_for_timeout(250)
 for _ in range(1):
     zoom("out", 6); print("zoom pref", page.evaluate("() => document.querySelector('.bkanban .board').style.getPropertyValue('--kz')")); orc("zoom 50% top")
     scroll(page, 1, "end"); orc("zoom 50% end"); scroll(page, 1, 0)
@@ -53,14 +53,27 @@ for _ in range(1):
     zoom("in", 6); orc("zoom ~100%")
 print("== 5 live update")
 scroll(page, 1, idx_mid()); before = st(page)[1]; orc("before update")
+page.evaluate("() => { document.querySelectorAll('.bkanban .column-body')[1].__mark = 1; }")
+bj = surface / "projects/shop-api/changes/4-batch/batch.json"
+orig = bj.read_text(encoding="utf-8")
+data = json.loads(orig)
+for c in data["crs"]:
+    if c["id"] == "CR-149":
+        c["round"] = 2
+        c["title"] = "Change Specification: Fix: stock goes negative after a cancelled order " + "and a very long added tail to make this card taller than before " * 3
+extra = dict(next(c for c in data["crs"] if c["id"] == "CR-149")); extra["id"] = "CR-150"; extra["order"] = 10
 import shutil as sh
 card = surface / "projects/shop-api/changes/4-batch/2-actives"
-sh.copytree(card / "143-search-in-stock-first", card / "150-live-added-card")
-page.wait_for_timeout(6000)
-after = st(page); print("   cards before/after:", before["cards"], after[1]["cards"], "top before/after", before["top"], after[1]["top"])
-orc("after add")
-sh.rmtree(card / "150-live-added-card"); page.wait_for_timeout(6000)
-print("   cards after remove:", st(page)[1]["cards"]); orc("after remove")
+sh.copytree(card / "149-negative-stock-fix", card / "150-live-added-card"); extra["path"] = "4-batch/2-actives/150-live-added-card"
+data["crs"].append(extra)
+bj.write_text(json.dumps(data, indent=2), encoding="utf-8")
+page.wait_for_timeout(8000)
+after = st(page)
+print("   body replaced (redraw):", page.evaluate("() => !document.querySelectorAll('.bkanban .column-body')[1].__mark"))
+print("   cards before/after:", before["cards"], after[1]["cards"], "len", before["len"], after[1]["len"], "top before/after", before["top"], after[1]["top"])
+orc("after live add+resize")
+bj.write_text(orig, encoding="utf-8"); sh.rmtree(card / "150-live-added-card"); page.wait_for_timeout(8000)
+print("   cards after revert:", st(page)[1]["cards"]); orc("after revert")
 print("== 8 scroll length with/without shade")
 scroll(page, 1, idx_mid())
 r = page.evaluate("""() => { const b=document.querySelectorAll('.bkanban .column-body')[1];
@@ -105,3 +118,11 @@ print("scrollLeft", bx['sl'], "->", page.evaluate("() => document.querySelector(
 print("== 10 tab switch")
 tabs = page.evaluate("() => [...document.querySelectorAll('[data-tab], [role=tab], .tabs button, .tab')].map(e=>e.outerHTML.slice(0,100))")
 print(tabs[:8])
+print("== 4b every zoom step, end position")
+zoom("out", 12)
+for k in range(12):
+    scroll(page, 1, "end")
+    kz = page.evaluate("() => document.querySelector('.bkanban .board').style.getPropertyValue('--kz')")
+    r = page.evaluate("() => { const b=document.querySelectorAll('.bkanban .column-body')[1]; return [b.scrollTop, b.scrollHeight-b.clientHeight, b.dataset.shade] }")
+    orc(f"zoom {kz} at end {r}")
+    zoom("in", 1)
