@@ -18,7 +18,7 @@ flowchart LR
 - Equality tests (`test/page/editEqualityInChromium.test.ts`, `test/host-web/editEqualityInChromium.test.ts`): for each document and each edit, the page that took the edit, with warm caches, is compared with a page freshly loaded with the new text, with edit mode off then on, and again after undo. Each case states whether the incremental path or the full render must be taken, and fails on the other one. The corpus holds blocks, references, included files, diagnostics, math, comment threads (a table cell, a list, resolved, orphaned, two threads on a quote that occurs twice), diagrams and two shipped documents.
 - Both tests are added to `test:breakout`, which CI already runs with Chromium required.
 - Performance campaign (`just perf-campaign`): a `references` document (500 kB with a footnote, a label, a `{ref}`, a link definition and a numbered figure in each tenth section), a `thread` journey (Reply, Resolve, Reopen, Delete; 500 ms limit), the leaving of edit mode reported apart as `editModeLeave`, and `--profile-commits <n>`.
-- The `LIFE-069` requirement gains scenario S13, the equality of an edited page.
+- The `LIFE-069` requirement gains scenario S13, the equality of an edited page, and S14, the chunked render of references (`test/core/render/referenceChunks.test.ts`).
 
 ## Changes
 
@@ -27,7 +27,7 @@ flowchart LR
 - `package.json`, `scripts/visual-scope-paths.txt`, `test/build/test_workflows.py`: the new tests and corpus are listed where the breakout and the visual scope expect them.
 - `CONTRIBUTING.md`: "Performance campaign" describes the additions.
 - `src/core/render/incrementalRender.ts`, `mystRenderer.ts`: labels, `{ref}`, `{numref}`, `{eq}` and link definitions stay on the chunked render (per-chunk context in the cache key); footnotes, table-of-contents markers and label targets across chunks keep the full render. `test/core/render/referenceChunks.test.ts`: the counter test.
-- `requirements/`: scenario S13 of `LIFE-069`, a dated log entry, refreshed coverage.
+- `requirements/`: scenarios S13 and S14 (references on the chunked render) of `LIFE-069`, a dated log entry, refreshed coverage.
 
 ## Impacts
 
@@ -44,8 +44,8 @@ Grade: 2. Tests, campaign code, a requirement scenario, and the chunking of the 
 
 ## Known gaps
 
-- Step 1 is partial: footnotes, table-of-contents markers and label targets in another chunk keep the full render, and the `references` campaign document holds a footnote in every tenth section, so the 50 % margin of step 1 on `keyToPreview` cannot be met on it. Steps 2 and 3 are not done.
-- An edit that adds lines in the first section moves every later cut, so no chunk is kept and the whole content is posted; the corpus edit "add a heading (first)" became "(last)" for the `references` documents.
+- Step 1 is partial: footnotes, table-of-contents markers, label targets in another chunk, a reference to no label, a label or definition defined twice, a definition that is not one whole line between blank lines (a definition in a quote keeps the full render; one nested in a list item is not scanned, so it is not covered) keep the full render, and the `references` campaign document holds a footnote in every tenth section, so the 50 % margin of step 1 on `keyToPreview` cannot be met on it. Steps 2 and 3 are not done.
+- An edit that adds lines in the first section moves every later cut, so no chunk is kept and the whole content is posted. This limit of the cut points existed before this change and also hits a document with no reference construct; the corpus edit "add a heading (first)" became "(last)" for the `references` documents. A follow-up item is to be filed.
 - **UNVERIFIED:** the campaign figures (baseline, then each step) need the owner's machine, unlocked and idle, and are not taken yet. The new `thread` and `editModeLeave` journeys were unit-tested only, never run in a real VS Code window.
 - The 45 equality cases marked `todo` (see Autonomous decisions) hide any other failure of those cases until the divergences are fixed.
 - Requirement 0.5 (properties table after a refresh): the test already exists on the base and is green, so nothing changed.
