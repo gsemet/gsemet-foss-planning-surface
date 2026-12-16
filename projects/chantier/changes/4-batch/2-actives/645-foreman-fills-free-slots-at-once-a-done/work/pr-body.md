@@ -1,6 +1,6 @@
 ## Summary
 
-In a running batch a free slot could stand idle for hours while CRs were queued: `next` printed a take line for one CR, the Foreman waited for a go, and blocked CRs that had been cleared (round granted, wait cleared, unheld, out of context) were not offered at all. This change makes the Foreman fill every free slot at once from one list of takeable CRs, lets a hold be recorded on a queued CR, wakes the Chief of Staff once when a slot has stood free for 20 minutes, and shows idle slot time in the retro draft.
+In a running batch a free slot could stand idle for hours while CRs were queued: `next` printed a take line for one CR, the Foreman waited for a go, and blocked CRs that had been cleared (round granted, wait cleared, unheld, out of context) were not offered at all. This change makes the Foreman fill every free slot at once from one list of takeable CRs, lets a hold be recorded on a queued CR, raises an alarm line for the session that steers the batch once when a slot has stood free for 20 minutes, and shows idle slot time in the retro draft.
 
 ## Deliverables
 
@@ -17,13 +17,12 @@ Grade: 2. The take advice, the board tag, the watcher and the stack's final chec
 
 ## Autonomous decisions
 
-- Card figures in the size tests were raised only by the growth of the cards this change edits: `foreman.md` 5,497 to 6,099 bytes (+602), `chief-of-staff.md` 9,282 to 9,596 bytes (+314).
-- `all_free` at the start of an idle window that began before the window is approximate in the retro draft.
+- The card-size totals in the tests were raised only by the growth of the cards this change edits (the Foreman, Chief of Staff and Griller cards) and by the rebase onto main.
+- `all_free` (the share of idle time with every slot free) at the start of an idle window that began before the window is approximate in the retro draft.
 
 ## Known gaps
 
 - **UNVERIFIED:** the stack driver's take line (it holds no slot) was proved by the unit tests and the long gate, not by hand against a forge.
-- A pending hand-off: the web client's field for the tag was checked, not changed.
 
 <details>
 <summary>Details</summary>
@@ -46,9 +45,9 @@ Foremen and the Chief of Staff see one take item listing every takeable CR; a qu
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): `test_takeable*`, `test_watch_idle`, `test_idle_slots`, `test_stack_hold`, `test_retro_draft`, `test_stack_due`, `test_next_stack_upkeep`
+- [x] New or changed tests (they fail on the previous code): `test_takeable*`, `test_watch_idle`, `test_idle_slots`, `test_stack_hold`, `test_retro_draft`, `test_stack_due`, `test_next_stack_upkeep`
 - [x] Local gates at `e5d79bd`: `just check-changed origin/main`: pass; long gate `scenario`: pass
-- [ ] Evidence: no screenshot, the change shows in command output
+- [x] Evidence: no screenshot, the change shows in command output
 - [x] Review: approved at `e5d79bd`
 - [x] Verified at `e5d79bd`
 - [x] CI green at `e5d79bd`
