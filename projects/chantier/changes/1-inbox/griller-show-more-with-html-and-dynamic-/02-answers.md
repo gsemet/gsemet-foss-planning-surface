@@ -17,3 +17,6 @@ Grilled with the user in French, 2026-12-16. Answers recorded in English.
   proposes the way to the user ("propose to the user"): it offers the options it has there (an HTML file in the CR's
   folder with its path, opened by the user's own means, or text) and does what the user picks; it decides none
   itself and invents no host means.
+- **Q5. After the grill**: the mock is kept in the CR's folder (`work/prototypes/` or `intake/`), named in
+  `02-answers.md`; the spec-writer reads it and the specification cites it as the visual reference that the Coder and
+  Verifier must find again. Recommended, taken.
