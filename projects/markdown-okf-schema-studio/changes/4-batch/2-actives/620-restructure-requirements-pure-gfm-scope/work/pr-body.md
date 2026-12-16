@@ -98,9 +98,9 @@ No visual change; the requirements site shows the 13 scopes with `delivery` apar
 
 - [ ] New or changed tests (they fail on the previous code): `test_requirements_renumber.py`, `test_check_requirement_wording.py`, scope-map test
 - [ ] Requirements: bundle restructured, markers followed, `just requirements-update`
-- [ ] Changelog: No user-facing change
+- [x] Changelog: No user-facing change
 - [ ] Local gates at `cbbb791` (carried from `8df179f`, same patch on the new base): `just check` passed (17 steps); `requirements-ids-check` and `check-no-merge-commits` passed; `requirements_renumber.py --check` passed
-- [ ] Review
-- [ ] CI green
+- [x] Review: inspector approved at `4ddfa49` (r5 committed as 4ddfa49)
+- [x] CI green at `4ddfa49`
 
 </details>
