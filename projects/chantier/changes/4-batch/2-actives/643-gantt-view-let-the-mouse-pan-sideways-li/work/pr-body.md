@@ -4,7 +4,7 @@ The batch Gantt was reported not to pan sideways with the mouse while the Timeli
 
 ## Deliverables
 
-- A Node test (`web_pan_drag.mjs`) with a Python wrapper (skipped without Node) driving the real `pan-drag.js` on a stubbed Gantt box: a mouse drag moves the box sideways from the background, a bar, an end mark, a cross and the axis labels; it does not from a CR row or a PR link, nor when the box has nothing to scroll.
+- A Node test (`tests/web_pan_drag.mjs`) with a Python wrapper (skipped without Node) driving the real `pan-drag.js` on a stubbed Gantt box: a mouse drag moves the box sideways from the background, a bar, an end mark, a cross and the axis labels; it does not from a CR row or a PR link, nor when the box has nothing to scroll.
 - No screenshot: no visible change.
 
 ## Blast radius
@@ -22,17 +22,13 @@ Grade: **1**. Tests only; a plain `git revert` removes them.
 
 - `skills/chantier/scripts/cli/tests/web_pan_drag.mjs`, `test_web_pan_drag.py`: new.
 
-## Impacts
-
-None for users.
-
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code) No behaviour change: this is a pin test, so it passes on the previous code too.
-- [ ] Local gates at `<sha7>`: None: the PR's CI is the pre-push gate.
-- [ ] Evidence: No screenshot, no visible change.
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
+- [x] New or changed tests (they fail on the previous code) No behaviour change: this is a pin test, so it passes on the previous code too.
+- [x] Local gates at `75d163e`: `gate scenario` (local long gate) pass.
+- [x] Evidence: no visible change, no screenshot; the test run is in the Verified box.
+- [x] Review: approved at `5eb5398`, committed as `75d163e`
+- [x] Verified at `75d163e`
 - [ ] CI green at `<sha7>`
 
 </details>

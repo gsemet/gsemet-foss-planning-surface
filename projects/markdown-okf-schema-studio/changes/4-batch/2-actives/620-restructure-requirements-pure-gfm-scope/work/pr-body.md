@@ -14,7 +14,7 @@ The requirements base mixed GitHub Flavored Markdown with the Studio's own synta
 - `requirements/id-mapping-2026-12.md` and `.csv`: every old id, scenario and scope mapped to its new one, with the reason; the "Hand changes" section lists everything the script did not do.
 - `scripts/requirements_renumber.py`: the one-time clean start, plus `--check` (no loss, every citation rewritten) and `--apply-mapping` for a branch already in flight.
 - `scripts/check_requirement_wording.py`, run by `just requirements-lint`: advisory warnings (one SHALL, 60 words, no code or pixel or millisecond value in a title or description, 70-character titles, no imperative title); `--strict` blocks only the first two, for the follow-up that rewords the texts.
-- Six splits: StRS-GFM-002, SwRS-GFM-009, SwRS-GFM-016, SwRS-GFM-021, StRS-CODE-001, SwRS-CODE-039, each part in its own scope, related by `relates_to` links.
+- Six splits: StRS-GFM-002, SwRS-GFM-009, SwRS-GFM-016, SwRS-GFM-021, StRS-CODE-001, SwRS-CODE-039, each part in its own scope; the parts of three splits are related by `relates_to` links (eight entries), the others point to their parent in `derives_from`.
 - The requirements site reads its area titles from a committed scope map, shows `delivery` apart from the product area cards.
 
 ## Blast radius
@@ -30,7 +30,7 @@ Grade: 3. About 2,600 files change (every marker and citation of an id, 672 dele
 ## Known gaps
 
 - The wording check reports 683 advisory warnings on the existing texts (the follow-up rewords them and makes two rules blocking).
-- SwRS-GFM-004 (table tints) and SwRS-GFM-012 (dark code background by a setting) stay in `gfm` as the specification names them, though `gfm` should hold no display setting: the owner decides.
+- SwRS-GFM-004 (table tints) and SwRS-GFM-012 (dark code background by a setting) stay in `gfm` as the requirements brief names them, though `gfm` should hold no display setting: the owner decides.
 
 <details>
 <summary>Details</summary>
@@ -68,7 +68,7 @@ Wording check at the head: 671 requirements, 683 advisory warnings: 261 `descrip
 
 The `rendering-core` and `code-blocks` moves, the six splits with the old scenario or path and its new place, and the eight `relates_to` entries are in `requirements/id-mapping-2026-12.md` (reasons per row; scenario rows per split) and in the log entry.
 
-Open points for the owner: SwRS-GFM-004 (table tints) and SwRS-GFM-012 (dark code background by a setting) sit in `gfm` as the specification names them, though `gfm` should hold no display setting; the owner decides whether they move to `preview`.
+Open points for the owner: SwRS-GFM-004 (table tints) and SwRS-GFM-012 (dark code background by a setting) sit in `gfm` as the requirements brief names them, though `gfm` should hold no display setting; the owner decides whether they move to `preview`.
 
 ## Human decisions
 
