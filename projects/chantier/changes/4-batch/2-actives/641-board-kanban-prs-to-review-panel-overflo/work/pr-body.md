@@ -9,7 +9,8 @@ On the web board's Batch page, the "PRs to review" block was drawn as two framed
 - **Kanban zoom.** − and + buttons, Ctrl + wheel and a two-finger pinch scale the whole card, text included, from 50 % to 150 %, on the three columns at once. The control bar is always shown on this tab.
 - **Very small cards.** A toggle in the same bar draws one-line cards: the CR number, the state icon and the first letters of the title (the full title is the tooltip). A click or Enter opens the CR's folder; the open CR stays marked.
 - **Remembered per browser.** The zoom and the toggle are kept through the client's preferences; with the storage off both still work until the page is closed.
-- Screenshots: before and after, Kanban and Graph tabs at phone and laptop widths, and the kanban zoomed out and in very small cards, are attached below as comments. The two pictures in `docs/web-board/` are made again.
+- The two pictures of the Batch page in `docs/web-board/` are made again.
+- No screenshot yet: the before and after captures are added when the change is verified.
 
 ## Blast radius
 
@@ -23,7 +24,7 @@ Grade: 1. Web client only (CSS, client modules, two words in two languages, docs
 
 ## Known gaps
 
-- With the panel open on a short desktop window the kanban board can shrink to about 168px, because the panel keeps its content height up to the cap; the page scrolls and the 200px floor holds.
+- With the panel open on a short desktop window the kanban board can shrink to about 168px, because the panel keeps its content height up to the cap; the page scrolls and the tab panel keeps its 200px floor.
 - Zoomed out, the columns still fill the board's width (the cards get wider); only 150 % overflows sideways and pans.
 - The sideways scroll snap at 760px and under is not proved never to undo a pan, and the kanban pan was not compared with every Timeline gesture (checked: buttons, arrow keys, Shift + wheel, background drag, at 50 %, 100 % and 150 %).
 - **UNVERIFIED:** a real two-finger pinch on a phone and Safari's gesture events: only emulated touch events were run.
@@ -56,9 +57,9 @@ Users see one framed PR block that never pushes the page, a zoomable kanban and 
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): `test_board_prs_block_web.py`, `test_board_pan_web.py`
-- [ ] Local gates at `<sha7>`: 
-- [ ] Evidence: before at `0e1b3d7`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [ ] Local gates at `feaaa93`: `just check-changed` pass (375 tests) and `web_narrow_audit.py` at 375, 600, 760, 900, 1100 pass (155 pairs, 0 defects), run on the same files before the commit; the long gate is pending
+- [ ] Evidence: before at `0e1b3d7`, after at `feaaa93`: pending the Verifier
+- [x] Review: approved at `0e1b3d7`, committed as `feaaa93`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 

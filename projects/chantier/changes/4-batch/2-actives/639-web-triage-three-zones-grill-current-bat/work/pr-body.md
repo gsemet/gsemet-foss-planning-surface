@@ -1,0 +1,51 @@
+## Summary
+
+The Triage page drew a CR that sits in the Inbox inside the "Running batch" lane just because it was marked for the batch, and the Batch page of a paused batch never said why nothing moved. A card now shows only where its folder is, the grill state is a coloured dot, the last column is split into "Current batch" and "Next batch", and a paused batch says so at the top of its page.
+
+## Deliverables
+
+- A round grill dot on every Triage card (grey raw, amber in grill, green specified, violet automatable), also in the legend and column counts. The stage word stays in the card's grey text.
+- A CR marked for the open batch stays in its own column and carries a "→ batch-N" chip. The "waiting for its spec" and "spec written: joins soon" texts are gone.
+- "Current batch" lists only the batch's pending CRs, with a sub-line (how many are marked and wait for an order) and four counters: in development, finished, blocked, waiting for you. "Next batch" is unchanged.
+- A paused batch shows a banner under the figures of the Batch page: "batch-N is paused", whether any CR is ready, and which CRs wait for the user and why.
+- A CR can be marked for the open batch at any stage of its grill, from the board and from `triage --running-batch`. `order add` still needs a specification.
+- Words in English and French, `DESIGN.md`, `docs/web-board.md`, `docs/server-api.md`, `README.md` and the scenario updated.
+
+No screenshot yet: they are taken before the PR is posted.
+
+## Blast radius
+
+Grade: 1. Web client files, one server refusal and one CLI refusal removed; a `git revert` restores the previous behaviour.
+
+## Known gaps
+
+- **UNVERIFIED:** the behaviour in a real browser and the before and after captures, until the Verifier has run.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- `js/triage/` (postit, columns, move, groups, fold, selection), `js/model/triage.js` and `js/model/semantics.js`: the dot, the folder-only placement, one drop rule that also reads the mark, the two lanes, and one function for "waiting for you".
+- `js/views/batch.js` and `batch-paused.js`: the paused banner.
+- `board/write_api.py`, `lifecycle/running_batch.py`, `declare/intake.py`: the "grill is not finished" refusals are removed.
+- Tests: a new Node render test, and edits to the board lane and running-batch tests.
+
+## Impacts
+
+Users see a marked CR stay where it is, and a paused batch explain itself. Chief of Staff sessions run `order add` only once a specification is final.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Local gates at `<sha7>`
+- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [ ] Review: approved at `<sha7>`
+- [ ] Verified at `<sha7>`
+- [ ] CI green at `<sha7>`
+
+</details>
+
+## Internal references
+
+CR-639, batch-36.
