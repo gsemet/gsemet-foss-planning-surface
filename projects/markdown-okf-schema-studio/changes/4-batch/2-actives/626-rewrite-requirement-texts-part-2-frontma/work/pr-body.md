@@ -93,9 +93,15 @@ Content added or moved beyond form:
 - StRS-TRUST-007 gained a "Use case diagram" section (a flowchart: Writer, Extension, no data collected, no network call); Main paths unchanged in meaning.
 - StRS-TABLE-001 moved six clauses from its statement to Rationale and constraints (cell grows to fit while the table keeps its layout; saved shortly after typing stops; commit on Enter, Done or leaving the cell; drop on Escape or Cancel; move between cells without losing a change; the reasons shown when a cell cannot be opened or saved). The user need keeps the core and the old first-person need text moved into the rationale bullets. Related titles in its Links follow the renamed SwRS.
 - StRS-PREVIEW-001 and PREVIEW-004 gained Main path Option steps for the split SwRS (PREVIEW-070, 071 and 073 respectively); PREVIEW-004 also got a new title ("A reader never scrolls the preview page sideways"), the wide-table clause moved from its title to its description.
-- StRS-PREVIEW-005: "writer or team" became "writer" .
+- StRS-PREVIEW-005: "writer or team" became "writer".
 
 </details>
+
+### Known gaps
+
+- SwRS-PREVIEW-031 still states its two percentage limits in the statement; they are user-visible limits, not pixel or millisecond values, and are left for the next pass.
+- The wording check stays advisory here; the other nine scopes keep their warnings (410 lines) for the later parts of the rewrite.
+- A few requirements seem to belong to another scope and stay where they are, listed in the scope comments.
 
 ## Test plan
 
@@ -105,3 +111,5 @@ Content added or moved beyond form:
 - [ ] Local gates: wording check, `just requirements-lint`, `just check-markers`, `okfreq validate --check-links`, `just requirements-ids-check`, `incrementalSanitizeCorpus` test
 - [ ] Review
 - [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
