@@ -1,0 +1,3 @@
+# Part A, step 3: the page touches only the changed blocks
+
+Step 3 of the specification of CR-614 (`4-batch/3-done/614-make-every-edit-cost-follow-the-changed/03-change-spec.md`, section "Step 3. The page touches only the changed blocks"), split from `part-a-steps-2-and-3` on the spec critic's advice. The first specification, `work/draft-from-steps-2-and-3.md` (a copy of the first specification of both steps), already holds a draft of section 3.2 (page) and evidence 3, 6 to 9: read it and the critic's findings below, then write the specification of this step alone. It never runs beside another Driver on `src/page/modules/contentMorph.ts`.

@@ -20,3 +20,16 @@ CoS decisions on the spec-writer's open questions (2026-12-16):
 - **Q3 (a page counter already equal before step 3):** the Driver reports the figures. The test of which threads are planned again is the red proof. A counter that is already green before the step is reported as such, never made red on purpose.
 - **Q4 (beside the requirement rewrites):** keep the ban. This CR runs after CR-619, the radio fix (`radio-aria-owns-stale`), CR-622 and CR-630 (the rewrites of the requirements it reads: `TABLE-127`, `REVIEW-223`, `REVIEW-224`, `LIFE-069`), and before CR-629.
 - **Q5:** yes, the CR closes the inbox item `make-a-page-patch-cost-follow-the-change` with a link to its pull request, as CR-614 said.
+
+CoS decisions on the spec-critic's findings (2026-12-16). THE CR IS SPLIT IN TWO (critic 11, option a): this folder now holds STEP 2 ONLY (the host). Step 3 (the page) moves to `part-a-step-3-page-touches-only-chang`. Rewrite 03-change-spec.md for step 2 only: its own title, intent, counters and evidence; the step 3 rows go to the other folder; keep one commit per step.
+
+- **Critic 1 (delta after a thread-only change refused by the page):** option (a). The next edit after a comment is created or deleted on whole blocks gets a delta the page accepts, proved in Chromium for create and delete, with no page load. Name the page file that fixes `hostElements` for the markers of `threadChange.ts`. This page fix belongs to this CR (step 2) because it is what lets the host send that delta.
+- **Critic 2 (the `outdated` flag):** option (a). The record is brought to the new text with no render at the comment action (`REVIEW-076`: 0 renders per action). A recreated webview and a settings change still show the comment, each with a test. List `src/session/hostEvents.ts` and the three assertions of `threadChangeSession.test.ts` that change, with the reason of each.
+- **Critic 3 (guard on the whole content):** option (a). When an unchanged part holds `nonce=` or `<script`, or the whole content exceeds 20 MiB, the page is still loaded, as `SwRS-MDOKFSTUDIO-WORK-016` S2 says; the check is kept per chunk and tested. Add `WORK-016` to the requirements to read.
+- **Critic 4 (PlantUML JAR diagrams):** without a description the shells are compared by the parse, as today, and the delta is still sent when they are equal. Fix the sentence.
+- **Critic 5 (the counter does not prove step 2):** add two rows, each red on the code before the step: whole-page texts built and full plans run per keystroke are 0; the baseline of a chunked document parses no whole page. State that the refresh counter's red run uses old code modified to count (an exception for the owner to accept in the pull request body).
+- **Critic 6:** the order test calls the shipped decision, or the spec says that only the web host test and a named host test prove the order.
+- **Critic 7 and 8:** belong to step 3 (the other folder).
+- **Critic 9:** add `WORK-016`, `REVIEW-005`, `TRUST-022` to the requirements to read; `REVIEW-009`, `-046`, `-047` go to step 3.
+- **Critic 10:** add the measured duration of the CI job that runs the counter test, against rule 11 of `ci.guidelines.md` (about 7 min 30 s of the 15 minutes).
+- Order of the stack: after CR-619, the radio fix, CR-622, CR-630; before step 3 and CR-629.
