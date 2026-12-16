@@ -11,15 +11,15 @@ The Triage page drew a CR that sits in the Inbox inside the "Running batch" lane
 - A CR can be marked for the open batch at any stage of its grill, from the board and from `triage --running-batch`. `order add` still needs a specification.
 - Words in English and French, `DESIGN.md`, `docs/web-board.md`, `docs/server-api.md`, `README.md` and the scenario updated.
 
-Screenshots (made-up demo data, light theme): the Triage page with one CR marked, and the Batch page of a paused batch with CRs waiting, before at 0e1b3d7 and after at 22ba7d1, attached here. The board images in `docs/web-board/` are retaken.
+Screenshots (made-up demo data, light theme): the Triage page with one CR marked, and the Batch page of a paused batch with CRs waiting, before at 0e1b3d7 and after at 34507ea, attached here. The board images in `docs/web-board/` are retaken.
 
 ![Triage before (0e1b3d7)](https://github.com/user-attachments/assets/d2ec48f9-8a81-4ba1-9f4f-2093d84ea864)
 
-![Triage after (22ba7d1): CR marked, grill dot, Current and Next batch](https://github.com/user-attachments/assets/f523d0f3-7afb-4e1d-a704-d9dd4aa642ec)
+![Triage after (34507ea, same code as 22ba7d1): CR marked, grill dot, Current and Next batch](https://github.com/user-attachments/assets/f523d0f3-7afb-4e1d-a704-d9dd4aa642ec)
 
 ![Paused batch before (0e1b3d7)](https://github.com/user-attachments/assets/75b169f3-5f73-48e6-9117-e2ff0d8654ae)
 
-![Paused batch after (22ba7d1): banner](https://github.com/user-attachments/assets/1a2131e4-6829-416e-b6d5-811561928998)
+![Paused batch after (34507ea, same code as 22ba7d1): banner](https://github.com/user-attachments/assets/1a2131e4-6829-416e-b6d5-811561928998)
 
 ## Blast radius
 
@@ -36,20 +36,20 @@ Grade: 1. Web client files, one server refusal and one CLI refusal removed; a `g
 
 - `js/triage/` (postit, columns, move, groups, fold, selection), `js/model/triage.js` and `js/model/semantics.js`: the dot, the folder-only placement, one drop rule that also reads the mark, the two lanes, and one function for "waiting for you".
 - `js/views/batch.js` and `batch-paused.js`: the paused banner.
-- `board/write_api.py`, `lifecycle/running_batch.py`, `declare/intake.py`: the "grill is not finished" refusals are removed.
+- `board/write_api.py` and `lifecycle/running_batch.py`: the "grill is not finished" refusals are removed; `declare/intake.py`: the help no longer says "grilled".
 - Tests: a new Node render test, and edits to the board lane and running-batch tests.
 
 ## Impacts
 
-Users see a marked CR stay where it is, and a paused batch explain itself. Chief of Staff sessions run `order add` only once a specification is final.
+Users see a marked CR stay where it is, and a paused batch explain itself. `order add` still runs only once a specification is final.
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code)
+- [x] New and changed tests added, passing at 22ba7d1 (not run against the previous code)
 - [x] Local gates at 22ba7d1: `just check-changed` pass (4504 passed, 39 skipped); long gate `scenario` pass on Windows
 - [x] Evidence: before at 0e1b3d7, after at 34507ea
 - [x] Review: approved at 22ba7d1
-- [ ] Verified at `<sha7>`
+- [x] Verified at 22ba7d1 (claims on code carried from 34507ea)
 - [x] CI green at 22ba7d1
 
 </details>
