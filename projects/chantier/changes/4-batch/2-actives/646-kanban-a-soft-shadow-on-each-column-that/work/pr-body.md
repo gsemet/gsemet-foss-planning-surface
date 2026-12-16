@@ -34,6 +34,12 @@ Grade: 1. Local to the Batch Kanban tab and the column sheet, off unless the tab
 - `docs/web-board.md`: one sentence for the user.
 - Tests: the rule under Node (fits, top, middle, end, 1 px from each end) and the shadow's `pointer-events: none` in the shipped sheet.
 
+## Human decisions
+
+- A small shadow shows where a Kanban column can still scroll.
+- Batch Kanban only; Triage's columns keep their look.
+- The "dragged card" case means the drag of the board's background, since no card can be dragged there.
+
 ## Impacts
 
 Users see a soft shadow at the edge of a Kanban column that can still scroll. No change to scrolling, drag, zoom or Triage.
