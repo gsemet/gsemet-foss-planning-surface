@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Batch Graph: one view for one or many projects, zone bands",
-  "summary": "One view for the Batch Graph tab and the Batches page: bands Finished, In progress, Coming aligned across columns, one shared scroll centred on In progress, edge shadows, background drag, a button for very narrow columns. Waits for CR-644 and changes it. Grill open.",
+  "summary": "One Graph view for one or many projects: bands Finished, In progress, Coming aligned across columns, loaded centred on In progress, one shared scroll, edge shadows, background drag, pan and zoom buttons, very narrow columns, legend, all dependencies. Design approved. After CR-644.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "829240fdca792c8e931104e89d95243adc0541caf339512fbba6fb7b669ffe65",
-    "02-answers.md": "19d79ff4398e8aa47ae47a015d82a80321d6a31ff9b3ee9fc62202aba1eb9e4c",
+    "02-answers.md": "f54d650a617a50ed577fc6a69b3fb9feeb18969f335cc4c94abcf6de8e96f3dd",
     "intake/request.md": "3610f8d7dc113372bf5badbf3e4a39ba7ce42b8a35d72dbe15de74d6514f71ce"
   },
-  "summarized": "2026-12-16T10:27:27Z"
+  "summarized": "2026-12-16T10:28:54Z"
 }

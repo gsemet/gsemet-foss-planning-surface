@@ -25,13 +25,16 @@ user replaced is named under "Replaced". The reference mock is `work/prototypes/
   that finishes first to the CR that depends on it.
 - **Q14. Centring, everywhere**: asked whether the view follows In progress until moved, or is centred once at
   opening, the user answered: "yes, the view must load on In progress". Decided: it **loads centred on In
-  progress**. The answer does not say whether it follows afterwards (see below).
+  progress**. What it does afterwards is below, confirmed with the mock.
 
 - **Q15. The view has the + and − buttons** ("and where are the + − buttons"): the same group as the Timeline and the
   Gantt, `‹ › − +`.
 - **Q16. No "before" and "after" words on hover**: "remove the before/after badges when I hover the arrows".
 
-## In the mock, not yet confirmed by the user (restated at "grilled enough?")
+- **Q17. Grilled enough: yes.** On the mock with the points below: "yes, I think the design is done. Keep the mock in
+  the CR's folder and send the spec to the Chief of Staff". The mock stays in `work/prototypes/`.
+
+## Confirmed with the mock (Q17)
 
 - After loading, the view follows In progress as CRs move, until the user moves it vertically; then it stays and
   one "Recentre" button shows for the page. A sideways move does not stop the following.

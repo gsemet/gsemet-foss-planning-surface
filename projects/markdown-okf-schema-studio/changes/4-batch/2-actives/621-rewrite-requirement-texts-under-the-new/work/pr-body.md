@@ -38,10 +38,10 @@ Form only, same meaning; `approved_by` and `approved_at` are set on each.
 | --- | --- | --- |
 | GFM-003 | GitHub Flavored Markdown renders as on GitHub, safely | A reader reads GitHub Flavored Markdown as on GitHub, safely |
 | MDEXT-001 | The Studio's own Markdown additions render safely | A reader reads the Studio's own Markdown additions safely |
-| DIAG-001 | (unchanged) | (unchanged) |
-| DIAG-002 | (unchanged) | (unchanged) |
+| DIAG-001 | A writer reads and inserts Mermaid diagrams that follow the theme | unchanged |
+| DIAG-002 | A writer reads PlantUML diagrams without any setup | unchanged |
 
-- GFM-003: description "the Studio SHALL show them" becomes "Markdown OKF Studio SHALL show them"; user need unchanged.
+- GFM-003: description "the Studio SHALL show them" becomes "Markdown OKF Studio SHALL show them"; user need unchanged (it names "A writer" while the title names the reader, as before).
 - MDEXT-001: description subject "the Studio" becomes "Markdown OKF Studio"; user need "A writer who marks a note with a bold word in a block quote, or colours a word, needs the preview to show an admonition and the colour, and never an unsafe colour." becomes "A writer needs a bold word in a block quote to show as an admonition and a coloured word to show its colour, so that no unsafe colour ever reaches the preview."
 - DIAG-001: description "the Studio SHALL draw the diagram as a picture sized to the content width in the colours of the preview theme, keep its source available when the diagram fails to render, show a message with the parser reason on demand when the syntax is invalid, and insert a starter flowchart fence that renders at once" becomes "Markdown OKF Studio SHALL draw the diagram in the preview theme colours at the content width, keep its source if it fails, show the parser reason on demand, and insert a starter flowchart"; user need "As a writer, I put a Mermaid diagram in my document, or insert one in a single step, and see the drawn diagram in the preview in the colours of my theme." becomes "A writer needs to put a Mermaid diagram in a document, or insert one in a single step, so that the drawn diagram shows in the preview in the colours of the theme."
 - DIAG-002: description subject "the Studio" becomes "Markdown OKF Studio", the sentence is tightened; user need "As a writer, I get PlantUML pictures right after installing the extension, also in Restricted Mode, and learn why a diagram has no picture and what to change instead of seeing a blank block." becomes "A writer needs PlantUML pictures right after installing the extension, also in Restricted Mode, and a cause and a way forward when a diagram has no picture, so that no block stays blank without a reason."
@@ -62,7 +62,7 @@ Grade: **1**. Requirement texts and traceability markers only; no runtime code, 
 
 ## Known gaps
 
-- **Uncovered scenarios:** no test checks these scenarios, and no test is added since the behaviour does not change: GFM-014 S2, GFM-018 S5 and S6, GFM-020 S1 and S2, DIAG-047 S1, and the myst scenarios listed in the log (for example MYST-001 S2, S4; MYST-009 S2, S4, S5, S6; MYST-011 S4, S9, S10).
+- **Uncovered scenarios:** no test checks these scenarios, and no test is added since the behaviour does not change: GFM-014 S2, GFM-018 S5 and S6, GFM-020 S1 and S2, DIAG-047 S1, and, in myst, MYST-001 S2, S4; 002 S3; 003 S2, S7; 004 S1; 005 S5, S7; 006 S4; 009 S2, S4, S5, S6; 010 S3, S4; 011 S4, S9, S10; 012 S5, S6; 015 S1, S6, S7; 016 S6; 017 S2, S4; 018 S1, S2, S4; 019 S3, S5; 024 S4. None of these scenarios is new; they had no test marker before the rewrite.
 - **Requirements in the wrong scope** (left in place): GFM-001 to 004, 006, 008, 010, 011, 012, 018 look like `preview`; MYST-021 `gfm` or `preview`; MYST-026 `embed`; MYST-018, 019, 028 `workspace` or `preview`; MYST-011, 012 `editing`; DIAG-027 `preview`; DIAG-026, 036 `editing`.
 - **Defects left as they are:** StRS-MDEXT-001 and StRS-MYST-001 have an empty "Main paths" section although they declare a scenario; `project: MDOKFSTUDIO` remains on SwRS-MYST-022 and 023.
 - The title of StRS-MYST-002 ("A writer sees constructs a build resolves as labelled placeholders") reads awkwardly.
