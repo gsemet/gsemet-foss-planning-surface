@@ -30,7 +30,7 @@ Under `skills/chantier/scripts/cli/src/chantier/clients/web/`: a new `js/ui/side
 - [ ] New or changed tests (they fail on the previous code): `test_board_sidebar_fold.py`, `test_board_layout_steps.py`, `test_board_pan_web.py`
 - [x] Local gates at `70d6cb0`: `just check-changed origin/main`: 459 passed
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `d773d5f` (rounds 2 and 3 approved on the uncommitted diff, committed as `9d26923`, rebased as `70d6cb0`)
+- [ ] Review: approved at `70d6cb0` (carried from `d773d5f`)
 - [ ] Verified at `<sha7>`
 
 </details>
