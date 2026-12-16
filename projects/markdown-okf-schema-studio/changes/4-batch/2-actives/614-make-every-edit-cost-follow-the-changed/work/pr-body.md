@@ -23,7 +23,7 @@ flowchart LR
 ## Changes
 
 - `test/page/editEqualityCorpus.ts`: the shared corpus; `test/page/chromiumPage.ts`: reads the diagnostics shown.
-- `test/integration/perfComplex.ts`, `perfCampaign.ts`, `perfCampaignReport.ts`, `test/probe/perfComplexDocument.ts`, `perfComplexMeasure.ts`: the campaign additions. The five existing documents keep their SHA-256.
+- `test/integration/perfComplex.ts`, `perfCampaign.ts`, `perfCampaignReport.ts`, `test/probe/perfComplexDocument.ts`, `perfComplexMeasure.ts` and their tests in `test/build/`: the campaign additions. The five existing documents keep their SHA-256.
 - `package.json`, `scripts/visual-scope-paths.txt`, `test/build/test_workflows.py`: the new tests and corpus are listed where the breakout and the visual scope expect them.
 - `CONTRIBUTING.md`: "Performance campaign" describes the additions.
 - `requirements/`: scenario S13 of `LIFE-069`, a dated log entry, refreshed coverage.
@@ -45,6 +45,7 @@ Grade: 1. Tests, campaign code and a requirement scenario only; a plain `git rev
 
 - **UNVERIFIED:** the campaign figures (baseline, then each step) need the owner's machine, unlocked and idle, and are not taken yet. The new `thread` and `editModeLeave` journeys were unit-tested only, never run in a real VS Code window.
 - The 45 equality cases marked `todo` (see Autonomous decisions) hide any other failure of those cases until the divergences are fixed.
+- Requirement 0.5 (properties table after a refresh): the test already exists on the base and is green, so nothing changed.
 - Edits of an included file are not run in the host-web test: its document text does not change, so the test filters them out. The page test runs them.
 - The proof that the equality tests can fail (one deliberate defect per step, with the red output) is not produced yet.
 
