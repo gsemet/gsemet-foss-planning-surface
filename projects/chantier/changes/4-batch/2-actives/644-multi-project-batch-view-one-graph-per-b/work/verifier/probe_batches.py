@@ -78,7 +78,7 @@ def main():
         print("board up")
         with sync_playwright() as pw:
             browser = pw.chromium.launch()
-            ctx = browser.new_context(viewport={"width": 1400, "height": 860}, timezone_id="UTC", color_scheme="light", reduced_motion="reduce")
+            ctx = browser.new_context(viewport={"width": 900, "height": 520}, timezone_id="UTC", color_scheme="light", reduced_motion="reduce")
             page = ctx.new_page()
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
@@ -98,7 +98,7 @@ def main():
                 clamp = c["top"] <= 1 or c["top"] >= c["max"] - 1
                 check(f"[5.1] {cid} centred on In progress", near or (c["off"] is not None and clamp), f"off={c['off']} top={c['top']} max={c['max']}")
             check("recentre hidden at start", all(c["recentreDisabled"] for c in i0.values()))
-            check("no page-level sideways scroll (wide)", page.evaluate(JS_ROW)["doc"] <= 1400)
+            check("no page-level sideways scroll (wide)", page.evaluate(JS_ROW)["doc"] <= 900)
             # --- drag on card moves nothing
             cols = list(i0)
             c0, c1 = cols[0], cols[-1]
@@ -110,23 +110,28 @@ def main():
             after = info(page)[c0]["top"]
             check("[5.4] drag started on a card moves nothing", after == before and page.evaluate(JS_ROW)["left"] == rowb, f"top {before}->{after}")
             # --- diagonal drag on background of c1 (the last column)
+            page.evaluate("() => { const r = document.querySelector('.brow'); r.style.scrollBehavior='auto'; r.scrollLeft = r.scrollWidth - r.clientWidth - 200; }")
+            page.wait_for_timeout(400)
             pt = bg_point(page, c1)
             print("bg point", pt)
             row0 = page.evaluate(JS_ROW)
+            ibd = info(page)
             top0 = info(page)[c1]["top"]
             panel_before = page.evaluate("() => document.getElementById('panel').hasAttribute('inert')")
             url0 = page.url
             x, y = pt
             page.mouse.move(x, y); page.mouse.down()
-            page.mouse.move(x - 80, y - 60, steps=10); page.mouse.move(x - 160, y - 120, steps=10)
+            page.mouse.move(x + 80, y + 60, steps=10); page.mouse.move(x + 160, y + 120, steps=10)
+            print("row during drag", page.evaluate(JS_ROW))
             page.mouse.up()
             page.wait_for_timeout(500)
+            print("row after drag", page.evaluate(JS_ROW), "row before", row0)
             row1 = page.evaluate(JS_ROW)
             i1 = info(page)
             check("[5.3] diagonal drag moved the column (vertical)", i1[c1]["top"] != top0, f"{top0}->{i1[c1]['top']}")
             check("[5.3] diagonal drag moved the row (horizontal)", row1["left"] != row0["left"], f"{row0['left']}->{row1['left']} max={row1['max']}")
             check("[5.3] drag opens nothing (panel inert, url same)", page.evaluate("() => document.getElementById('panel').hasAttribute('inert')") and page.url == url0)
-            check("[5.3] other column unmoved", i1[c0]["top"] == i0[c0]["top"], f"{i0[c0]['top']}->{i1[c0]['top']}")
+            check("[5.3] other column unmoved", i1[c0]["top"] == ibd[c0]["top"], f"{ibd[c0]['top']}->{i1[c0]['top']}")
             check("[5.2] dragged column suspended (Recentre shown)", i1[c1]["recentreDisabled"] is False and i1[c0]["recentreDisabled"] is True)
             page.screenshot(path=str(WT.parent / "unused.png")) if False else None
             # --- live update: change a CR state in each project's record
@@ -162,16 +167,16 @@ def main():
             check("[5.5] Recentre centres the column again", (o is None or abs(o) <= 3) or i3[c1]["top"] in (0, i3[c1]["max"]), f"top {i2[c1]['top']}->{i3[c1]['top']} off={o}")
             check("[5.5] Recentre hidden again", i3[c1]["recentreDisabled"] is True)
             # --- wheel suspends
-            pt = bg_point(page, c0)
+            pt = bg_point(page, c1)
             page.mouse.move(*pt); page.mouse.wheel(0, 120); page.wait_for_timeout(500)
             i4 = info(page)
-            check("[5.x] wheel suspends the column", i4[c0]["recentreDisabled"] is False, f"top {i3[c0]['top']}->{i4[c0]['top']}")
-            page.click(f'[data-recentre="{c0}"]'); page.wait_for_timeout(300)
+            check("[5.x] wheel suspends the column", i4[c1]["recentreDisabled"] is False, f"top {i3[c1]['top']}->{i4[c1]['top']}")
+            page.click(f'[data-recentre="{c1}"]'); page.wait_for_timeout(300)
             # --- keyboard suspends
-            page.focus(f'[data-colbox="{c0}"]'); page.keyboard.press("PageDown"); page.wait_for_timeout(500)
+            page.focus(f'[data-colbox="{c1}"]'); page.keyboard.press("PageDown"); page.wait_for_timeout(500)
             i5 = info(page)
-            check("[5.x] keyboard suspends the column", i5[c0]["recentreDisabled"] is False, f"top {i4[c0]['top']}->{i5[c0]['top']}")
-            page.click(f'[data-recentre="{c0}"]'); page.wait_for_timeout(300)
+            check("[5.x] keyboard suspends the column", i5[c1]["recentreDisabled"] is False, f"top {i4[c1]['top']}->{i5[c1]['top']}")
+            page.click(f'[data-recentre="{c1}"]'); page.wait_for_timeout(300)
             # --- card opens panel of that column's project; stays through update
             px, py, cr = card_point(page, c1)
             page.mouse.click(px, py)
@@ -213,10 +218,12 @@ def main():
             check("[5.7] 375px: row snaps", "x" in geo["snap"] and geo["snap"] != "none", geo["snap"])
             check("[5.7] 375px: page never scrolls sideways", geo["doc"] <= geo["win"], (geo["doc"], geo["win"]))
             # swipe next column via scrolling and see snap
+            geo_left0 = 0
+            print("phone col lefts", [c['colLeft'] for c in ph.evaluate(JS_INFO)])
             ph.evaluate("() => { const r = document.querySelector('.brow'); r.scrollTo({left: r.clientWidth * 0.6, behavior: 'instant'}); }")
             ph.wait_for_timeout(900)
             left = ph.evaluate("() => document.querySelector('.brow').scrollLeft"); cw = geo["cw"]
-            check("[5.7] 375px: row settles on a column (snap)", abs(left - cw) <= 2 or abs(left) <= 2, f"left={left} cw={cw}")
+            check("[5.7] 375px: row settles on a column (snap)", any(abs(left - c["colLeft"] + geo_left0) <= 2 for c in ph.evaluate(JS_INFO)) , f"left={left} cols={[c['colLeft'] for c in ph.evaluate(JS_INFO)]}")
             pctx.close()
             browser.close()
     finally:
