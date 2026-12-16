@@ -42,4 +42,12 @@ Wording: Test plan: "CI green at `26320f6`: all jobs pass but `just check (windo
 
 Cleanup: the scratch surface is removed; the board I started (PID 20900, port 61966) was stopped with `POST /api/v1/call/board.stop` (answered `stopping: true`), the board entry left `board.json`, the port is silent and the PID is gone. The Windows `tasklist` finds no such process.
 
-NOT VERIFIED
+## Re-check of the description at 08a70a2 (second pass)
+Head: 08a70a2b117d74ea61fc68f837a46735d82549c8 (git rev-parse HEAD; `gh pr view 667` headRefOid the same)
+- `gh pr view 667 --json body` re-read: Test plan names `08a70a2` for gates, Review, Verified and CI; no `26320f6`/`11ba166` left; no STALE mark; Deliverables, size figures (371,153 / 703,253, matches `git diff f06566f 08a70a2 -- tests/test_help_topics.py` above), Blast radius, decisions and gap match the diff and claims above; the screenshots are the earlier captures, the body says the rebase changed no screen.
+- CI line: `gh pr checks 667` at 08a70a2 (run 49788377608): all 8 jobs pass, as the body says.
+- Review box: `$CHANTIER log CR-642`: `2026-12-16T12:33:05Z driver note note=r5 approval at 26320f6 carried to 08a70a2: rebase onto CR-637 f06566f, range-diff shows same patches` -> carried note at this SHA exists.
+- Verified box left unchecked until this verdict: correct.
+- Wording: Test plan: "[ ] New or changed tests (they fail on the previous code)" -> checked, its proof is Claim 3 and the passing tests above (unchecked box whose proof is recorded).
+
+VERIFIED
