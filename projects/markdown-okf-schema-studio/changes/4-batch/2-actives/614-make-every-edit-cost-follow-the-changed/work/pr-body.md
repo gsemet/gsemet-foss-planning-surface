@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 - Equality tests (`test/page/editEqualityInChromium.test.ts`, `test/host-web/editEqualityInChromium.test.ts`): for each document and each edit, the page that took the edit, with warm caches, is compared with a page freshly loaded with the new text, with edit mode off then on, and again after undo. Each case states whether the incremental path or the full render must be taken, and fails on the other one. The corpus holds blocks, references, included files, diagnostics, math, comment threads (a table cell, a list, resolved, orphaned, two threads on a quote that occurs twice), diagrams and two shipped documents.
-- Both tests are added to `test:breakout`, which CI already runs with Chromium required.
+- Both tests run in a new `test:equality` script, not in `test:breakout`: `ci-visual` runs one shard of the corpus (`STUDIO_EQUALITY_SHARD`, with Chromium required) in each of the visual parts 2, 3 and 4, so no job nears its 15 minute timeout (part 1 alone ran them past it). A unit test checks that every corpus document is in exactly one shard. Measured at the pushed head: `visual` 5 min 39 s, `visual-2` 11 min 13 s, `visual-3` 12 min 14 s, `visual-4` 11 min 30 s.
 - Performance campaign (`just perf-campaign`): a `references` document (500 kB with a footnote, a label, a `{ref}`, a link definition and a numbered figure in each tenth section), a `thread` journey (Reply, Resolve, Reopen, Delete; 500 ms limit), the leaving of edit mode reported apart as `editModeLeave`, and `--profile-commits <n>`.
 - The `LIFE-069` requirement gains scenario S13, the equality of an edited page, and S14, the chunked render of references (`test/core/render/referenceChunks.test.ts`).
 
@@ -24,7 +24,7 @@ flowchart LR
 
 - `test/page/editEqualityCorpus.ts`: the shared corpus; `test/page/chromiumPage.ts`: reads the diagnostics shown.
 - `test/integration/perfComplex.ts`, `perfCampaign.ts`, `perfCampaignReport.ts`, `test/probe/perfComplexDocument.ts`, `perfComplexMeasure.ts` and their tests in `test/build/`: the campaign additions. The five existing documents keep their SHA-256.
-- `package.json`, `scripts/visual-scope-paths.txt`, `test/build/test_workflows.py`: the new tests and corpus are listed where the breakout and the visual scope expect them.
+- `package.json`, `scripts/visual-scope-paths.txt`, `test/build/test_workflows.py`: the new tests and corpus are listed where the visual scope expects them; `justfile`, `test/visual/capture.py`: the shards run in parts 2 to 4.
 - `CONTRIBUTING.md`: "Performance campaign" describes the additions.
 - `src/core/render/incrementalRender.ts`, `mystRenderer.ts`: labels, `{ref}`, `{numref}`, `{eq}` and link definitions stay on the chunked render (per-chunk context in the cache key); footnotes, table-of-contents markers and label targets across chunks keep the full render. `test/core/render/referenceChunks.test.ts`: the counter test.
 - `requirements/`: scenarios S13 and S14 (references on the chunked render) of `LIFE-069`, a dated log entry, refreshed coverage.
@@ -60,8 +60,8 @@ Grade: 2. Tests, campaign code, a requirement scenario, and the chunking of the 
 - [x] New or changed tests: new tests only, no previous behaviour to fail on
 - [x] Requirements: `LIFE-069` scenarios S13 and S14, markers in the tests, `just requirements-update` run
 - [x] Changelog: No user-facing change
-- [x] Local gates at `b7a783a`: `just check` passes (its `unit` step failed once on a preference test of `hostBridgeInChromium` under load, passes alone twice and in a full `just unit` rerun: 7292 pass, 0 fail, 45 todo)
-- [x] Review: approved at `b7a783a` (carried from the round 5 review of the same diff)
+- [x] Local gates at `f9358a6`: `just check` passes
+- [x] Review: approved at `f9358a6`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
