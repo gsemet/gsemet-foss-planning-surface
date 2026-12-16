@@ -2,8 +2,8 @@
 
 A site such as Markdown OKF Studio can show the okf-schema requirements report inside its own frame, without redeveloping the map and the views.
 
-- `okfreq` can deliver the page bodies without head, header and footer, with the same tree and relative links as today's site.
-- A JSON manifest describes each page: path, level, title, description, scope, colour, breadcrumb (text and target) and body. It also carries the Mermaid source of each use case diagram, so a host can draw it at build time.
+- A third output, `okfreq generate-report --html-chunks <dir>`, delivers one HTML file per page body, without head, header and footer, with the same tree and relative links as today's site.
+- A JSON manifest describes each page: path, level, title, description, scope, colour, breadcrumb (text and target) and the file of its body. It also carries the Mermaid source of each use case diagram, so a host can draw it at build time.
 - The manifest also gives the report's overall figures (active requirements per tier, share linked to code and to tests) and its generation date, for a host's home page.
 - The History and Search controls are outside the bodies: the host places them. The contract names the element ids and files the script expects, under the format number.
 - Retired requirements are in the bodies, hidden until History is on. Links stay valid when the host keeps the tree.

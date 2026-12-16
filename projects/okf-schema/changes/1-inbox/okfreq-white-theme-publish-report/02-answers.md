@@ -7,3 +7,9 @@ Short name: `publish-report`
 3. studio-share-Q6 (2026-12-16): **Dark mode.** A: the Read the Docs version follows the light/dark button, the plain site stays white.
 4. studio-share-Q8 (2026-12-16): **Version.** 0.20.0 is held to include this work.
 5. studio-share-Q9 (2026-12-16): **When GitHub Pages is updated.** B: at each merge into `main`. It may show requirements that are not in a released version yet.
+6. studio-share-Q12 (2026-12-16): the Read the Docs version is built from `okfreq generate-report --html-chunks <dir>` (CR `okfreq-embeddable-report`), as the real example of a host; GitHub Pages uses `--html-site`.
+7. studio-share-Q13 (2026-12-16): **Grilled enough.** The user: A, specify for the running batch.
+
+Spec critic: yes, it changes the default look for every user and publishes a public site at each merge.
+
+Destination: running batch batch-02.

@@ -11,3 +11,5 @@ Short name: `scope-description`
 5. studio-share-Q11 (2026-12-16): **Grilled enough.** The user: B, specify for the running batch.
 
 Destination: running batch batch-02.
+
+Spec critic: yes, it changes the public configuration and what every report shows.

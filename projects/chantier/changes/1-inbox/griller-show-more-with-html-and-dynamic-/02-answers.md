@@ -56,4 +56,12 @@ Grilled with the user in French, 2026-12-16. Answers recorded in English.
   may be a static HTML page, or a dynamic HTML page, vibe-coded and reduced of course, showing one or several states
   of the app, clearly explained (what each state is, how to switch, what is not real).
 
+- **Trial on T3 Code (2026-12-16, user's word "test what you can test")**: the Griller wrote
+  `work/prototypes/trial-html-render.html` (a Triage card in three grill states, built with the real tokens of
+  Chantier Web's `tokens.css`), checked it with `html_preview` (PNG 728 x 282, no console message), showed it with
+  `html_render`, then asked a question with `AskUserQuestion`. User's answer: the page is visible while the question
+  is open and its A/B/C buttons work. Finding: on the dark T3 theme the product's white look sits in a box with its
+  own background, as the spec says (`html` and `body` stay transparent). This is the evidence for the `show-visual`
+  row's trial (the row can become `proved` for these two points).
+
 Destination: running batch

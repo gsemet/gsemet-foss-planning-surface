@@ -3,8 +3,8 @@
 To start once okf-schema has released the version that carries this work (0.20.0, held for it). Nothing here starts work in Studio: its owner decides there.
 
 **What Studio receives**
-- The page bodies in the tree `<scope>/<ID>/index.html`, with map, History, Play, search data, stylesheet and script.
-- A JSON manifest with, per page: path, level, title, description, scope, colour, breadcrumb and body; plus each diagram's Mermaid source, and the scope, path and active state of each requirement ID.
+- From `okfreq generate-report --html-chunks <dir>`: the page bodies, one file each, in the tree `<scope>/<ID>/index.html`, with map, History, Play, search data, stylesheet and script.
+- A JSON manifest with, per page: path, level, title, description, scope, colour, breadcrumb and body file; plus each diagram's Mermaid source, and the scope, path and active state of each requirement ID.
 - Scope titles, descriptions, order and "apart", read from the bundle's `config.yml`.
 - The overall figures and the generation date, for its home page. It picks its own SwRS example from the pages of the manifest.
 - The documented names that the script expects for History and Search (`#history`, `#search`, `#search-open`, `#search-close`, `#q`, `#results`, `search-index.js`).
