@@ -78,7 +78,7 @@ def main():
         print("board up")
         with sync_playwright() as pw:
             browser = pw.chromium.launch()
-            ctx = browser.new_context(viewport={"width": 900, "height": 520}, timezone_id="UTC", color_scheme="light", reduced_motion="reduce")
+            ctx = browser.new_context(viewport={"width": 1160, "height": 520}, timezone_id="UTC", color_scheme="light", reduced_motion="reduce")
             page = ctx.new_page()
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
@@ -98,7 +98,7 @@ def main():
                 clamp = c["top"] <= 1 or c["top"] >= c["max"] - 1
                 check(f"[5.1] {cid} centred on In progress", near or (c["off"] is not None and clamp), f"off={c['off']} top={c['top']} max={c['max']}")
             check("recentre hidden at start", all(c["recentreDisabled"] for c in i0.values()))
-            check("no page-level sideways scroll (wide)", page.evaluate(JS_ROW)["doc"] <= 900)
+            check("no page-level sideways scroll (wide)", page.evaluate(JS_ROW)["doc"] <= 1160)
             # --- drag on card moves nothing
             cols = list(i0)
             c0, c1 = cols[0], cols[-1]
@@ -110,7 +110,7 @@ def main():
             after = info(page)[c0]["top"]
             check("[5.4] drag started on a card moves nothing", after == before and page.evaluate(JS_ROW)["left"] == rowb, f"top {before}->{after}")
             # --- diagonal drag on background of c1 (the last column)
-            page.evaluate("() => { const r = document.querySelector('.brow'); r.style.scrollBehavior='auto'; r.scrollLeft = r.scrollWidth - r.clientWidth - 200; }")
+            page.evaluate("() => { const r = document.querySelector('.brow'); r.style.scrollBehavior='auto'; r.scrollLeft = r.scrollWidth - r.clientWidth - 20; }")
             page.wait_for_timeout(400)
             pt = bg_point(page, c1)
             print("bg point", pt)
@@ -223,7 +223,7 @@ def main():
             ph.evaluate("() => { const r = document.querySelector('.brow'); r.scrollTo({left: r.clientWidth * 0.6, behavior: 'instant'}); }")
             ph.wait_for_timeout(900)
             left = ph.evaluate("() => document.querySelector('.brow').scrollLeft"); cw = geo["cw"]
-            check("[5.7] 375px: row settles on a column (snap)", any(abs(left - c["colLeft"] + geo_left0) <= 2 for c in ph.evaluate(JS_INFO)) , f"left={left} cols={[c['colLeft'] for c in ph.evaluate(JS_INFO)]}")
+            check("[5.7] 375px: row settles on a column (snap)", any(abs(c["colLeft"] - 12) <= 2 for c in ph.evaluate(JS_INFO)) and left > 0 , f"left={left} cols={[c['colLeft'] for c in ph.evaluate(JS_INFO)]}")
             pctx.close()
             browser.close()
     finally:
