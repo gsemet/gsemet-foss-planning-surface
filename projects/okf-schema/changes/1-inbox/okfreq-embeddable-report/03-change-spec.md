@@ -1,4 +1,4 @@
-# okfreq: report pages another site can embed, with a manifest
+# okfreq: report pages another site can embed and restyle
 
 Project: okf-schema. Destination: running batch batch-02. Release: 0.20.0.
 Base: `origin/main` at `f9d4df9` or later, after `okfreq-a-description-per-scope-in-config`, whose
@@ -89,11 +89,20 @@ From `02-answers.md`. All are made; section numbers point to "What changes".
     - Target: Studio regenerates its present output exactly by customising the chunks only. That
       trial is Studio's, started by its owner. The evidence here is an agent that gets only the
       installed skill and a chunks folder (test 11).
+21. **A host's general rule for bare elements (Q23, A).** Such a rule (`ul { margin: 0 }`, a reset on
+    `*`) does not change the report; a host rule that names a class of the report wins. Known limit: a
+    host rule on its own class or on a state, such as `.content h2` or `a:visited`, can still reach
+    the report. The documentation and the skill say so and give the correction. Section 5.
+22. **`!important` (Q24, A).** Two delivered rules keep it: the one that hides retired requirements
+    while History is off, and the one that hides the closed search box. A host can do without them
+    with its own stylesheet. Section 5.
+23. **When Studio makes its trial (Q25, A).** After this change is merged and before 0.20.0 is
+    released, against the merged, unreleased code. What Studio misses is corrected without a new
+    format number. 0.20.0 waits for the result. The user starts the trial. Section 7.
 
 ## What changes
 
-Code is in `src/okf_schema/okfreq/` unless said otherwise. "(proposed, Qn)" marks a point that waits
-for the answer to question n at the end.
+Code is in `src/okf_schema/okfreq/` unless said otherwise.
 
 ### 1. The option `--html-chunks DIR`
 
@@ -292,13 +301,29 @@ puts its colours on `:root`.
 - **A host's rule wins.** A host rule that names a class of the report, such as
   `.brow { padding: 0 }` or `.okfreq-report .brow { padding: 0 }`, wins over the delivered rules in
   both load orders, without `!important`. This includes the delivered rules for narrow screens, hover
-  and print, and the settings on `.okfreq-report`. The delivered rules therefore keep a low, even
-  specificity, and those that rely on specificity against each other today are put in order.
-- A host rule for bare elements that is not written for the report (`ul { margin: 0 }`, a reset on
-  `*`) does not change the report (proposed, Q1).
-- **No `!important`.** Today's uses (reduced motion, print, `noscript`) are rewritten without it. The
-  only ones left hide the retired requirements while History is off, and the closed search box
-  (proposed, Q2).
+  and print, and the settings on `.okfreq-report`. The two `!important` rules below are the only
+  exception.
+- **A host's general rule does not reach the report.** A rule for bare elements that is not written
+  for the report (`ul { margin: 0 }`, `nav ul li a { … }`, a reset on `*`) changes nothing in it, in
+  both load orders. This also holds for a property that today's `viewer.css` leaves unset
+  (`h2 { font-style: italic }`) and for text properties inherited from the host's `body`
+  (`line-height`, `letter-spacing`, `text-transform` and so on): the delivered stylesheet sets them.
+- Both points together fix the specificity of the delivered rules: each weighs less than one class and
+  more than a host's selector made of bare elements only (at least five of them). The rules that rely
+  on specificity against each other today are put in order. Cascade layers (`@layer`) do not fit: a
+  host's bare rule outside the layer would win. One form that works, tried in Chrome in both load
+  orders: `:where(.okfreq-report .brow):not(x-o x-o x-o x-o x-o x-o)`, where `x-o` is an element
+  name that exists nowhere. The Coder may choose another form that passes the tests.
+- **Known limit.** A host rule on its own class, or on a state, such as `.content h2` or
+  `a:visited`, weighs as much as a rule written for the report, so it can still reach it. No
+  stylesheet that works in any load order avoids this. A host rule with `!important` reaches it too.
+  The documentation and the skill say so and give the correction: the host repeats its selector with
+  the report's class in it, with the value the report should have, as in
+  `.content .okfreq-report h2 { … }` or `.okfreq-report a:visited { … }`.
+- **`!important` in two rules only.** One hides the retired requirements while History is off; the
+  other hides the closed search box. So `.brow { display: grid }` in a host does not show retired
+  entries by accident. A host that wants neither rule leaves `viewer.css` out. Today's other uses
+  (reduced motion, print, `noscript`) are rewritten without it.
 - **No appearance in an inline style.** In the bodies and in what `viewer.js` sets, colours and
   visibility come from classes:
   - `area-1` to `area-16` and `area-apart` on the wrapper and on the colour swatches, for the scope;
@@ -362,6 +387,10 @@ The rule is written once in the documentation and holds for two contracts:
 
 - An addition keeps the number: hosts ignore what they do not know. A removal or a rename raises it,
   and the release notes of that version say what went and what replaces it.
+- Format 1 of the embeddable report binds from the release of 0.20.0. Between the merge of this change
+  and that release, Studio makes its trial on the merged code; a correction it calls for keeps the
+  number 1, and changes the list of test 6, the frozen example, the documentation and the skill
+  together.
 - Each class a body can contain is documented with what it marks, classes without a style of their
   own included. The classes of the site's frame (`top`, `crumbs`, `hist` and so on) are not in the
   bodies and not in the contract.
@@ -411,7 +440,8 @@ is today's behaviour of the JSON report, not a fault to fix here. `examples/okfr
 says why.
 
 Hosts can use the two files from the repository as soon as this change is merged, before 0.20.0 is
-released. The Chief of Staff then gives Studio the link.
+released. The Chief of Staff then gives Studio the link. Only a correction from Studio's trial
+(section 7) may still change what the files promise before the release.
 
 ### 9. Documentation, skills, scaffold, requirements, examples
 
@@ -433,6 +463,7 @@ released. The Chief of Staff then gives Studio the link.
   - recipes: colours; fonts; the layout of a block; hiding a part; the host's own stylesheet instead
     of `viewer.css`; dark mode; diagrams; wrapping the bodies in a frame. The layout recipe says that
     a host rule also wins on narrow screens, so it goes in the host's own width condition;
+  - the known limit of section 5 with its correction, and the two rules that keep `!important`;
   - how to check the result: pages compared with the manifest, links, History, Search, Play, diagrams,
     a narrow screen, dark mode, the browser's console.
 - `skills/okfreq/SKILL.md` leads to it from its description, its intent table and its table of
@@ -455,8 +486,11 @@ released. The Chief of Staff then gives Studio the link.
 
 ## Out of scope
 
-- Studio's code. `studio-handoff.md` says what Studio may do after the release; its owner decides.
-- The trial in which Studio regenerates its present output from the chunks: its owner starts it.
+- Studio's code. `studio-handoff.md` says what Studio may do, first as a trial and then after the
+  release; its owner decides.
+- The trial in which Studio regenerates its present output from the chunks. The user starts it after
+  the merge and before 0.20.0 is released. It is not evidence of this change, and its corrections
+  are separate work.
 - Drawing Mermaid to SVG in okf-schema, or delivering the Mermaid library with the bodies.
 - A standalone web component, or a page template with placeholders.
 - Scope titles, descriptions, order and "apart" in `config.yml`: the first change of the strategy.
@@ -464,7 +498,7 @@ released. The Chief of Staff then gives Studio the link.
   third change. The default colours stay today's here.
 - How the JSON and Markdown reports count retired requirements.
 - Social cards, redirects, and links to the host's own files.
-- Releasing 0.20.0.
+- Releasing 0.20.0, which waits for the result of that trial.
 
 ## Evidence
 
@@ -479,8 +513,10 @@ Shipped default against configured or replaced value, one line per case:
 | No colour replaced by the host | the report shows today's colours |
 | Host sets `--okfreq-bg` and `--okfreq-area-1`, its stylesheet loaded before or after | the report uses the host's values in both orders |
 | Host adds a plain rule on a class, its stylesheet loaded before or after | the host's rule wins in both orders, on a wide and a narrow screen and in print |
-| Host has a reset on `*`, `ul` and `a` | the report keeps its look (proposed, Q1) |
-| Host gives `.brow` a `display` while History is off | retired entries stay hidden (proposed, Q2) |
+| Host has a reset on `*`, rules on `ul`, `a`, `h2` and `html body ul li a`, and text properties on `body`, its stylesheet loaded before or after | the report has the same computed styles as without them, in both orders |
+| Host has `.content h2` or `a:visited`, then adds the documented correction | the correction gives the report the value it names, in both orders |
+| Host gives `.brow` a `display` while History is off | retired entries stay hidden |
+| Host gives `.search` a `display` while the search box is closed | the box stays hidden |
 | Host hides a part by its class | the part is gone; the script runs without error |
 | Host leaves `viewer.css` out and brings the rules section 5 lists | no delivered appearance is left; History, Search and Play work |
 | Host wraps and moves elements of a body and keeps what section 5 lists | History, Search and Play work |
@@ -514,7 +550,8 @@ Tests, each carrying its requirement marker:
    with its scope, path and state, checked against the JSON report; no owner e-mail or absolute path.
 4. The shipped `viewer.css` and `viewer.js` at the head under test, read from the package and not
    from a copy: every selector is confined as section 5 says; each documented setting exists, and no
-   colour is written outside a setting; there is no `!important` beyond section 5; no body and no
+   colour is written outside a setting; `!important` is in the two rules of section 5 and nowhere
+   else; every other rule has the specificity section 5 gives; no body and no
    line of `viewer.js` sets an inline style other than a measured custom property. The classes,
    settings, ids, script attributes and the attribute that turns `/` off are exactly those of the
    documentation page and of the shipped `embedding.md`. The classes are collected from the bodies of
@@ -534,6 +571,7 @@ Tests, each carrying its requirement marker:
    section 7 adds to its schema included, is compared with the live schemas, bodies, stylesheet and
    script. A name removed or renamed without raising the number fails the test; an added name passes.
    The list is the past contract, which no shipped file can hold; what is compared with it is live.
+   A correction from Studio's trial, before 0.20.0 is released, edits the list in the same commit.
    It includes every class that the bodies have at the base commit. The JSON report of the example validates against `report_schema()`.
 7. `tests/test_shipped_files.py`, on the two checked-in files of section 8 at the head under test:
    the manifest equals what the command writes from the example bundle, the date and version aside;
@@ -563,17 +601,4 @@ Tests, each carrying its requirement marker:
 
 ## Questions for the Chief of Staff
 
-Both come from answer 20 and concern "a host's plain rule wins".
-
-1. **Does a host's general rule for bare elements change the report?** Example: the host's site has
-   `ul { margin: 0; padding: 0 }` or a theme's style for `h2`, not written for the report.
-   - A (recommended, written above): no. Only a rule that names a class of the report wins. The report
-     looks right as soon as it is inserted, and any part can still be changed by its class.
-   - B: yes, every host rule wins. It is simpler to build, but a common reset or a documentation theme
-     would alter spacing, lists and headings of the report before anyone customises it.
-2. **May two delivered rules keep `!important`?** They hide the retired requirements while History is
-   off, and the closed search box. Example: a host writes `.brow { display: grid }`.
-   - A (recommended, written above): yes, these two only. Retired requirements do not appear by
-     accident; a host that wants them always visible leaves `viewer.css` out or checks `#history`.
-   - B: no exception. The host's rule then also shows the retired entries, and the skill warns to write
-     `.brow:not(.retired)`.
+None. `02-answers.md` (21 to 23) settled the last ones.

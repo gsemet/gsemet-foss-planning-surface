@@ -64,6 +64,13 @@ Decided in the embeddable report, and binding here:
 19. **Everything can be restyled (studio-share-Q22).** A host may restyle anything in the bodies, the
     class names are part of the contract, and a host's plain rule wins over the delivered stylesheet.
     The Read the Docs version is the example of this and uses only documented names. Section 2.
+20. **Rules for bare elements (studio-share-Q23).** A host's rules for bare elements, such as Furo's
+    on `h1`, `h2`, `a`, `code` and `table`, do not change the report. Furo's rules with a class or a
+    state, such as `a:visited` and `a:hover`, still reach it: the Read the Docs stylesheet corrects
+    those with rules on the report's classes. Section 2.
+21. **Studio's trial (studio-share-Q25).** Studio makes its trial after the merge and before 0.20.0 is
+    released; the release waits for it. This change neither runs nor waits for the trial.
+22. **Retired requirements.** Their fade (70 %, secondary text about 3.4:1) stays out of scope.
 
 ## What this change receives
 
@@ -79,10 +86,14 @@ as merged, is the authority on names; where this list differs, that page is righ
   `assets`, and `format_version` (1). Page values are plain text and the host escapes them.
 - Colours and fonts are settings named `--okfreq-…`, replaced by setting them on `.okfreq-report`.
   Scope colours are `--okfreq-area-1` to `--okfreq-area-16` and `--okfreq-area-apart`.
-- The class names of the bodies are documented, each with what it marks. A host's plain rule wins
-  over `viewer.css` without `!important`, whatever the order in which the two load.
+- The class names of the bodies are documented, each with what it marks. A host's plain rule on one of
+  these classes wins over `viewer.css` without `!important`, whatever the order in which the two load.
+- A host's rule for bare elements does not change the report. A host's rule with a class or a state is
+  as strong as a rule on a report class and can still reach it; the host corrects it with a rule on the
+  report's class.
 - The host places the controls `#history`, `#search`, `#search-open`, `#search-close`, `#q` and
-  `#results`. `data-okfreq-slash="off"` on `#search` turns the `/` key off.
+  `#results`. `data-okfreq-slash="off"` on `#search` turns the `/` key off. The class `okfreq-report`
+  on `#search` gives the results the report's style.
 
 ## What changes
 
@@ -144,7 +155,7 @@ For an HTML build it:
 Above the body it shows the manifest's breadcrumb, the History checkbox and the Search button, with
 the names of the contract. The page title comes from the manifest, escaped. `#search` carries
 `data-okfreq-slash="off"`: `/` keeps opening the documentation's search, and the button opens the
-report's.
+report's. It also has the class `okfreq-report`, so its results look like the report.
 
 **The look.** A stylesheet `docs/source/_static/okfreq-report.css`, loaded by the report's pages only.
 Every name it uses, setting or class, is in `okfreq-report-formats.md`, and it uses no `!important`:
@@ -157,9 +168,20 @@ Every name it uses, setting or class, is in `okfreq-report-formats.md`, and it u
   has: `body[data-theme="dark"]`, and `body[data-theme="auto"]` when the system prefers dark;
 - contrast in both modes: at least 4.5:1 for text, 3:1 for the lines and marks of the map;
 - plain rules on documented class names where a colour or font setting is not enough to fit the
-  documentation. A host's plain rules win, and Furo's own rules on `h1`, `a`, `code` or `table` are a
-  host's plain rules too: where one of them breaks a layout of the report, this stylesheet puts the
-  layout right. The rules are few and each has a short comment, since the file is read as an example.
+  documentation;
+- rules on the report's classes that correct the theme's rules with a class or a state. Furo's rules
+  for bare elements (`h1`, `h2`, `a`, `code`, `table`) do not change the report and need no correction.
+  Read in the styles of Furo 2025.12.19 and Sphinx 9.1.0, these can reach it:
+  - Furo's `a:visited`, `a:hover` and `a:visited:hover`, which set the colour and the underline colour
+    of links. A link of the report, the search results included, keeps the report's colours when it is
+    visited or under the pointer;
+  - the margins that Furo and Sphinx's `basic.css` set on the first and last child of a list item or a
+    table cell (`ul li>p:first-child`, `td > :first-child` and so on), corrected only where they move
+    something in the report.
+
+  The list is what was found by reading; the browser check of item 7 decides what needs a correction.
+
+The rules are few and each has a short comment, since the file is read as an example.
 
 **Diagrams.** `sphinxcontrib.mermaid` draws every `.mermaid` element of a page and draws it again when
 the button changes the theme. The extension adds no Mermaid code of its own.
@@ -245,15 +267,15 @@ before merging. No agent changes this setting.
 - A dark mode in the built-in theme, and a choice of themes on the command line.
 - Any change to the contract of the embeddable report. If the host cannot work with it, the Driver
   reports it instead of adding a private path.
-- The fading of retired entries when History is on (`opacity: .7`), which lowers their contrast. It
-  stays as it is today; the contrast checks read entries that are not retired.
-- Studio's site and its colours.
+- The fading of retired entries when History is on (`opacity: .7`), which lowers their secondary text
+  to about 3.4:1. It stays as it is today; the contrast checks read entries that are not retired.
+- Studio's site and its colours, and Studio's trial of the embeddable pages.
 - A custom domain, a version selector or previews per pull request on GitHub Pages.
 - Adding the report's pages to the documentation's search or sidebar tree.
 - A use case diagram in this repository's own requirements.
 - Redrawing a diagram when the system's theme changes with the button on "auto".
 - Packaging the Sphinx extension for other projects. It is an example in this repository.
-- Releasing 0.20.0.
+- Releasing 0.20.0, which waits for Studio's trial.
 
 ## Evidence
 
@@ -269,6 +291,7 @@ Each shipped file is read at the head under test, not from a copy.
 | Read the Docs pages | button on light | Furo's light colours |
 | Read the Docs pages | button on dark | Furo's dark colours, lighter scope colours |
 | Read the Docs pages | button on auto, system light, then dark | light, then dark; a diagram follows after the page is reloaded |
+| Read the Docs pages | a link visited, then under the pointer, light and dark | the report's link colours, not Furo's |
 | `okfreq_report_bundle` as shipped | documentation build | this repository's report |
 | `okfreq_report_bundle` set to the example bundle | documentation build | its report, with its diagram |
 
@@ -281,7 +304,8 @@ Each shipped file is read at the head under test, not from a copy.
 2. A new `tests/test_docs_okfreq_report.py` builds a small Sphinx project with the shipped extension,
    template and stylesheet, on the example bundle, with warnings as errors. It checks one page per
    manifest entry and no other; every link between pages and to assets resolves; one `<h1>`; the
-   contract's control names, once each; `data-okfreq-slash="off"` on `#search`; a title holding `<b>`
+   contract's control names, once each; `data-okfreq-slash="off"` and the class `okfreq-report` on
+   `#search`; a title holding `<b>`
    shown as text; the report's assets and stylesheet absent from an ordinary page; the diagram's
    `<pre class="mermaid">` and the Mermaid script on its page.
 3. Same file: format 2 stops the build with the message of section 2, word for word, and a bundle that
@@ -290,7 +314,8 @@ Each shipped file is read at the head under test, not from a copy.
 4. Same file, on the shipped `okfreq-report.css`: every `--okfreq-…` name it sets exists in the
    shipped `viewer.css`; every setting and class of the report it uses is documented in the shipped
    `okfreq-report-formats.md`; it has no `!important`; all 16 scope colours and "apart" have a value
-   in both dark cases.
+   in both dark cases; it has a rule for visited links and one for links under the pointer, both
+   through a class of the report.
 5. `tests/test_project_contract.py` reads the shipped `ci.yml` and `justfile`: the job runs only on a
    push to `main`, needs `preflight` alone, has exactly the permissions above and publishes the folder
    the command writes; `tag-release` does not need it; the four recipes of section 4 name the
@@ -303,7 +328,11 @@ Each shipped file is read at the head under test, not from a copy.
    changes the colours without a reload; `/` opens the documentation's search and the button the
    report's; a result is followed; History is kept on the next page; Play runs; the console has no
    error. On the example bundle, the diagram is drawn, and drawn again when the button is used; on
-   "auto", it is checked after a reload. An ordinary documentation page looks as before.
+   "auto", it is checked after a reload. An ordinary documentation page looks as before. A followed
+   link keeps the report's colour in the page, in the search results and under the pointer, in light
+   and dark. This is read on a picture, because a browser hides the visited state from computed styles.
+   Headings, lists and tables keep the spacing that the same bodies have with `viewer.css` alone,
+   except where a commented rule of `okfreq-report.css` changes it on purpose.
 8. In a browser, `dist/requirements-site` served under `/okf-schema/`: white in a light and in a dark
    system, every link works. Pictures of items 7 and 8 are kept; none shows a username or a home
    folder.
