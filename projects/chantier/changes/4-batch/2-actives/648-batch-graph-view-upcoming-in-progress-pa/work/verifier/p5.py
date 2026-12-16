@@ -11,9 +11,11 @@ with sync_playwright() as pw:
     goto(p, "batches", "*"); p.wait_for_timeout(3000)
     print("storage keys", p.evaluate("Object.keys(localStorage)"))
     row("start (400)", p)
-    for i in range(5):
+    for i in range(6):
+        if p.is_disabled('[data-zoom=out]'): print("  (− is disabled)"); break
         p.click('[data-zoom=out]'); p.wait_for_timeout(500); row(f"click − #{i+1}", p)
-    for i in range(5):
+    for i in range(7):
+        if p.is_disabled('[data-zoom=in]'): print("  (+ is disabled)"); break
         p.click('[data-zoom=in]'); p.wait_for_timeout(500); row(f"click + #{i+1}", p)
     p.click('[data-narrow]'); p.wait_for_timeout(500); row("Narrow columns", p)
     p.click('[data-narrow]'); p.wait_for_timeout(500); row("Wide columns (again)", p)
@@ -32,7 +34,7 @@ with sync_playwright() as pw:
     # plain wheel scrolls
     t0 = m(p)["scrollTop"]; p.mouse.wheel(0, 100); p.wait_for_timeout(400); print("plain wheel scroll", t0, "->", m(p)["scrollTop"])
     # reload keeps width
-    p.click('[data-zoom=out]'); p.wait_for_timeout(500); wcol = geom(p)["cols"]; print("before reload", wcol)
+    p.click('[data-narrow]'); p.wait_for_timeout(500); wcol = geom(p)["cols"]; print("before reload", wcol)
     p.reload(); p.wait_for_selector(".gbox"); p.wait_for_timeout(3500); print("after reload", geom(p)["cols"], p.evaluate('localStorage.getItem("batchGraphWidthMany")'))
     p.screenshot(path=str(HERE / "p5.png"))
     b.close()
