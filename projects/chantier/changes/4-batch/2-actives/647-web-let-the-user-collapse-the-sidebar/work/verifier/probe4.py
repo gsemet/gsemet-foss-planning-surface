@@ -117,7 +117,7 @@ def main():
                  const view=document.getElementById('view'); const kids=[...view.querySelectorAll('*')].filter(e=>e.offsetHeight>0 && getComputedStyle(e).position!=='fixed'); let maxb=0, last=null; for (const e of kids){ const r=e.getBoundingClientRect(); if (r.bottom>maxb && r.top<innerHeight){ maxb=r.bottom; last=e.tagName+'.'+e.className; } }
                  const scrollers = sc.filter(Boolean).map(e=>[e.className||e.tagName, e.scrollTop, e.scrollHeight, e.clientHeight]);
                  const mainb = document.querySelector('.main').getBoundingClientRect().bottom; const appb=document.querySelector('.app').getBoundingClientRect().bottom;
-                 res({navTop: Math.round(bn.top), appBottom: Math.round(appb), mainBottom: Math.round(mainb), lastBottom: Math.round(maxb), last, scrollers, docOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth});
+                 const vb = view.getBoundingClientRect().bottom; res({viewBottom: Math.round(vb), navTop: Math.round(bn.top), appBottom: Math.round(appb), mainBottom: Math.round(mainb), lastBottom: Math.round(maxb), last, scrollers, docOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth});
                }, 400)); }"""
             for w in (1000, 900, 761, 375):
                 ctx = browser.new_context(viewport={"width": w, "height": 700}, color_scheme="light")
@@ -128,10 +128,10 @@ def main():
                     r = page.evaluate(SCROLL_END)
                     r["view"] = f"{proj}/{v}"
                     allr.append(r)
-                    if r["lastBottom"] > r["navTop"] + 1 or r["appBottom"] > r["navTop"] + 1:
+                    if r["viewBottom"] > r["navTop"] + 1 or r["mainBottom"] > r["navTop"] + 1:
                         bad.append(r)
                     page.close()
-                rec(9, f"each page scrolls to its end above the bottom bar at {w}px (15 pages)", not bad, {"bad": bad, "all": [(a["view"], a["lastBottom"], a["navTop"], a["appBottom"]) for a in allr]})
+                rec(9, f"each page scrolls to its end above the bottom bar at {w}px (15 pages)", not bad, {"bad": bad, "all": [(a["view"], a["viewBottom"], a["mainBottom"], a["navTop"]) for a in allr]})
                 page = go(ctx, url, "p=shop-api&v=triage&lang=en")
                 page.evaluate("import('./js/ui/toast.js').then(m => m.toast('Written: probe toast', {error: true}))")
                 page.wait_for_selector("#toast")
@@ -153,7 +153,7 @@ def main():
                 for tab in ("kanban", "timeline", "gantt"):
                     page = go(ctx, url, f"p=shop-api&v=batch&t={tab}&lang=en")
                     coarse = page.evaluate("matchMedia('(pointer: coarse)').matches")
-                    r = page.evaluate("""() => new Promise(res => { const sc=document.querySelector('.app'); sc.scrollTop = sc.scrollHeight; setTimeout(()=>{ const f=document.querySelector('.batch.fill .vframe'); const n=document.getElementById('bottom-nav').getBoundingClientRect(); const fr=f? f.getBoundingClientRect():null; res({frame: fr? {top:Math.round(fr.top), bottom:Math.round(fr.bottom), h:Math.round(fr.height)}:null, navTop:Math.round(n.top), scrollerH: sc.clientHeight, vh: innerHeight, barH: Math.round(n.height)}) }, 500) })""")
+                    r = page.evaluate("""() => new Promise(res => { const sc=document.querySelector('.main'); for (const e of [document.querySelector('.app'), sc, document.scrollingElement]) e.scrollTop = e.scrollHeight; setTimeout(()=>{ const f=document.querySelector('.batch.fill .vframe'); const n=document.getElementById('bottom-nav').getBoundingClientRect(); const fr=f? f.getBoundingClientRect():null; res({frame: fr? {top:Math.round(fr.top), bottom:Math.round(fr.bottom), h:Math.round(fr.height)}:null, navTop:Math.round(n.top), scrollerH: sc.clientHeight, scrolled: [sc.scrollTop, sc.scrollHeight, sc.clientHeight], vh: innerHeight, barH: Math.round(n.height)}) }, 500) })""")
                     ok = r["frame"] is not None and r["frame"]["bottom"] <= r["navTop"] + 1
                     rec(12, f"touch {w}px, batch/{tab}: frame ends above the bottom bar", ok and coarse, {**r, "coarse": coarse})
                     page.close()

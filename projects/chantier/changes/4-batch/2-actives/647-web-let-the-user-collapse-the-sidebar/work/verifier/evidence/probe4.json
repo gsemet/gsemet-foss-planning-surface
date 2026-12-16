@@ -1,0 +1,2077 @@
+[
+ {
+  "item": 8,
+  "name": "visibility by width, kept=open (exactly one of sidebar / bottom bar, no control <=1000)",
+  "ok": true,
+  "detail": {
+   "1400": {
+    "sidebar": true,
+    "control": true,
+    "bnav": false,
+    "phonebar": false,
+    "crumbs": true,
+    "folded": false,
+    "kept": "open"
+   },
+   "1001": {
+    "sidebar": true,
+    "control": true,
+    "bnav": false,
+    "phonebar": false,
+    "crumbs": true,
+    "folded": false,
+    "kept": "open"
+   },
+   "1000": {
+    "sidebar": false,
+    "control": false,
+    "bnav": true,
+    "phonebar": true,
+    "crumbs": false,
+    "folded": false,
+    "kept": "open"
+   },
+   "900": {
+    "sidebar": false,
+    "control": false,
+    "bnav": true,
+    "phonebar": true,
+    "crumbs": false,
+    "folded": false,
+    "kept": "open"
+   },
+   "761": {
+    "sidebar": false,
+    "control": false,
+    "bnav": true,
+    "phonebar": true,
+    "crumbs": false,
+    "folded": false,
+    "kept": "open"
+   },
+   "760": {
+    "sidebar": false,
+    "control": false,
+    "bnav": true,
+    "phonebar": true,
+    "crumbs": false,
+    "folded": false,
+    "kept": "open"
+   },
+   "375": {
+    "sidebar": false,
+    "control": false,
+    "bnav": true,
+    "phonebar": true,
+    "crumbs": false,
+    "folded": false,
+    "kept": "open"
+   }
+  }
+ },
+ {
+  "item": 10,
+  "name": "down to <=1000 and back to 1400 keeps the choice (kept=open)",
+  "ok": true,
+  "detail": {
+   "folded": false,
+   "kept": "open"
+  }
+ },
+ {
+  "item": 8,
+  "name": "load at 1000 with kept=open: bottom bar and phone bar, no sidebar, no control",
+  "ok": true,
+  "detail": {
+   "sidebar": false,
+   "control": false,
+   "bnav": true,
+   "phonebar": true,
+   "crumbs": false
+  }
+ },
+ {
+  "item": 10,
+  "name": "load at 1000 then widen: choice as left (kept=open)",
+  "ok": true,
+  "detail": null
+ },
+ {
+  "item": 8,
+  "name": "visibility by width, kept=collapsed (exactly one of sidebar / bottom bar, no control <=1000)",
+  "ok": true,
+  "detail": {
+   "1400": {
+    "sidebar": true,
+    "control": true,
+    "bnav": false,
+    "phonebar": false,
+    "crumbs": true,
+    "folded": true,
+    "kept": "collapsed"
+   },
+   "1001": {
+    "sidebar": true,
+    "control": true,
+    "bnav": false,
+    "phonebar": false,
+    "crumbs": true,
+    "folded": true,
+    "kept": "collapsed"
+   },
+   "1000": {
+    "sidebar": false,
+    "control": false,
+    "bnav": true,
+    "phonebar": true,
+    "crumbs": false,
+    "folded": true,
+    "kept": "collapsed"
+   },
+   "900": {
+    "sidebar": false,
+    "control": false,
+    "bnav": true,
+    "phonebar": true,
+    "crumbs": false,
+    "folded": true,
+    "kept": "collapsed"
+   },
+   "761": {
+    "sidebar": false,
+    "control": false,
+    "bnav": true,
+    "phonebar": true,
+    "crumbs": false,
+    "folded": true,
+    "kept": "collapsed"
+   },
+   "760": {
+    "sidebar": false,
+    "control": false,
+    "bnav": true,
+    "phonebar": true,
+    "crumbs": false,
+    "folded": true,
+    "kept": "collapsed"
+   },
+   "375": {
+    "sidebar": false,
+    "control": false,
+    "bnav": true,
+    "phonebar": true,
+    "crumbs": false,
+    "folded": true,
+    "kept": "collapsed"
+   }
+  }
+ },
+ {
+  "item": 10,
+  "name": "down to <=1000 and back to 1400 keeps the choice (kept=collapsed)",
+  "ok": true,
+  "detail": {
+   "folded": true,
+   "kept": "collapsed"
+  }
+ },
+ {
+  "item": 8,
+  "name": "load at 1000 with kept=collapsed: bottom bar and phone bar, no sidebar, no control",
+  "ok": true,
+  "detail": {
+   "sidebar": false,
+   "control": false,
+   "bnav": true,
+   "phonebar": true,
+   "crumbs": false
+  }
+ },
+ {
+  "item": 10,
+  "name": "load at 1000 then widen: choice as left (kept=collapsed)",
+  "ok": true,
+  "detail": null
+ },
+ {
+  "item": 8,
+  "name": "file panel and mode switch at 1000/761/760",
+  "ok": true,
+  "detail": {
+   "1000": {
+    "modeswitch": {
+     "html": "Stack · Foreman | States and arrows | hover for the legend | Stack | Series | Parallel",
+     "ms": [
+      "flex"
+     ],
+     "lghint": [
+      "block"
+     ],
+     "pills": 1
+    },
+    "panel": {
+     "left": 306,
+     "right": 986,
+     "top": 14,
+     "bottom": 846,
+     "width": 680,
+     "vw": 1000,
+     "vh": 860,
+     "pos": "fixed",
+     "backdrop": {
+      "display": "block",
+      "opacity": "1",
+      "bg": "rgba(15, 18, 28, 0.32)"
+     },
+     "bnav": {
+      "display": "flex",
+      "top": 787
+     }
+    }
+   },
+   "761": {
+    "modeswitch": {
+     "html": "Stack · Foreman | States and arrows | hover for the legend | Stack | Series | Parallel",
+     "ms": [
+      "flex"
+     ],
+     "lghint": [
+      "block"
+     ],
+     "pills": 1
+    },
+    "panel": {
+     "left": 67,
+     "right": 747,
+     "top": 14,
+     "bottom": 846,
+     "width": 680,
+     "vw": 761,
+     "vh": 860,
+     "pos": "fixed",
+     "backdrop": {
+      "display": "block",
+      "opacity": "1",
+      "bg": "rgba(15, 18, 28, 0.32)"
+     },
+     "bnav": {
+      "display": "flex",
+      "top": 787
+     }
+    }
+   },
+   "760": {
+    "modeswitch": {
+     "html": "Stack · Foreman | States and arrows",
+     "ms": [
+      "none"
+     ],
+     "lghint": [
+      "none"
+     ],
+     "pills": 1
+    },
+    "panel": {
+     "left": 0,
+     "right": 760,
+     "top": 0,
+     "bottom": 860,
+     "width": 760,
+     "vw": 760,
+     "vh": 860,
+     "pos": "fixed",
+     "backdrop": {
+      "display": "none",
+      "opacity": "1",
+      "bg": "rgba(15, 18, 28, 0.32)"
+     },
+     "bnav": {
+      "display": "flex",
+      "top": 787
+     }
+    }
+   }
+  }
+ },
+ {
+  "item": 9,
+  "name": "each page scrolls to its end above the bottom bar at 1000px (15 pages)",
+  "ok": false,
+  "detail": {
+   "bad": [
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 730,
+     "last": "LI.",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       627,
+       1254,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/home"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 721,
+     "last": "LI.",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       455,
+       1082,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/inbox"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 819,
+     "last": "DIV.card card-pick-up pi",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       0,
+       627,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/triage"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 733,
+     "last": "DIV.card",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       0,
+       627,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/batch&t=kanban"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 1001,
+     "last": "DIV.tl-canvas",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       0,
+       627,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/batch&t=timeline"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 856,
+     "last": "DIV.gt",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       0,
+       627,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/batch&t=gantt"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 913,
+     "last": "DIV.stackrail",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       1162,
+       1789,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/batch&t=graph"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 655,
+     "last": "LI.",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       373,
+       1000,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "*/home"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 1032,
+     "last": "DIV.gscroll",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       0,
+       627,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "*/batches"
+    }
+   ],
+   "all": [
+    [
+     "shop-api/home",
+     730,
+     627,
+     627
+    ],
+    [
+     "shop-api/inbox",
+     721,
+     627,
+     627
+    ],
+    [
+     "shop-api/triage",
+     819,
+     627,
+     627
+    ],
+    [
+     "shop-api/batch&t=kanban",
+     733,
+     627,
+     627
+    ],
+    [
+     "shop-api/batch&t=timeline",
+     1001,
+     627,
+     627
+    ],
+    [
+     "shop-api/batch&t=gantt",
+     856,
+     627,
+     627
+    ],
+    [
+     "shop-api/batch&t=graph",
+     913,
+     627,
+     627
+    ],
+    [
+     "shop-api/prs",
+     228,
+     627,
+     627
+    ],
+    [
+     "shop-api/history",
+     587,
+     627,
+     627
+    ],
+    [
+     "shop-api/costs",
+     603,
+     627,
+     627
+    ],
+    [
+     "shop-api/dashboard",
+     297,
+     627,
+     627
+    ],
+    [
+     "shop-api/config",
+     587,
+     627,
+     627
+    ],
+    [
+     "shop-api/help",
+     603,
+     627,
+     627
+    ],
+    [
+     "*/home",
+     655,
+     627,
+     627
+    ],
+    [
+     "*/batches",
+     1032,
+     627,
+     627
+    ]
+   ]
+  }
+ },
+ {
+  "item": 9,
+  "name": "toast above the bottom bar at 1000px",
+  "ok": true,
+  "detail": {
+   "toastBottom": 615,
+   "navTop": 627,
+   "hit": true
+  }
+ },
+ {
+  "item": 9,
+  "name": "open file panel not covered by the bar at 1000px",
+  "ok": true,
+  "detail": {
+   "panelBottom": 686,
+   "navTop": 627,
+   "vh": 700,
+   "hits": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ {
+  "item": 9,
+  "name": "each page scrolls to its end above the bottom bar at 900px (15 pages)",
+  "ok": false,
+  "detail": {
+   "bad": [
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 730,
+     "last": "LI.",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       762,
+       1389,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/home"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 721,
+     "last": "LI.",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       455,
+       1082,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/inbox"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 854,
+     "last": "DIV.card card-pick-up pi",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       0,
+       627,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/triage"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 771,
+     "last": "DIV.card",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       0,
+       627,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/batch&t=kanban"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 1001,
+     "last": "DIV.tl-canvas",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       0,
+       627,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/batch&t=timeline"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 856,
+     "last": "DIV.gt",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       0,
+       627,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/batch&t=gantt"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 913,
+     "last": "DIV.stackrail",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       1162,
+       1789,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/batch&t=graph"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 655,
+     "last": "LI.",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       407,
+       1034,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "*/home"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 1044,
+     "last": "DIV.gscroll",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       0,
+       627,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "*/batches"
+    }
+   ],
+   "all": [
+    [
+     "shop-api/home",
+     730,
+     627,
+     627
+    ],
+    [
+     "shop-api/inbox",
+     721,
+     627,
+     627
+    ],
+    [
+     "shop-api/triage",
+     854,
+     627,
+     627
+    ],
+    [
+     "shop-api/batch&t=kanban",
+     771,
+     627,
+     627
+    ],
+    [
+     "shop-api/batch&t=timeline",
+     1001,
+     627,
+     627
+    ],
+    [
+     "shop-api/batch&t=gantt",
+     856,
+     627,
+     627
+    ],
+    [
+     "shop-api/batch&t=graph",
+     913,
+     627,
+     627
+    ],
+    [
+     "shop-api/prs",
+     228,
+     627,
+     627
+    ],
+    [
+     "shop-api/history",
+     587,
+     627,
+     627
+    ],
+    [
+     "shop-api/costs",
+     603,
+     627,
+     627
+    ],
+    [
+     "shop-api/dashboard",
+     297,
+     627,
+     627
+    ],
+    [
+     "shop-api/config",
+     587,
+     627,
+     627
+    ],
+    [
+     "shop-api/help",
+     603,
+     627,
+     627
+    ],
+    [
+     "*/home",
+     655,
+     627,
+     627
+    ],
+    [
+     "*/batches",
+     1044,
+     627,
+     627
+    ]
+   ]
+  }
+ },
+ {
+  "item": 9,
+  "name": "toast above the bottom bar at 900px",
+  "ok": true,
+  "detail": {
+   "toastBottom": 615,
+   "navTop": 627,
+   "hit": true
+  }
+ },
+ {
+  "item": 9,
+  "name": "open file panel not covered by the bar at 900px",
+  "ok": true,
+  "detail": {
+   "panelBottom": 686,
+   "navTop": 627,
+   "vh": 700,
+   "hits": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ {
+  "item": 9,
+  "name": "each page scrolls to its end above the bottom bar at 761px (15 pages)",
+  "ok": false,
+  "detail": {
+   "bad": [
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 714,
+     "last": "LI.",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       1294,
+       1921,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/home"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 752,
+     "last": "LI.",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       470,
+       1097,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/inbox"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 780,
+     "last": "DIV.card card-pick-up pi",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       0,
+       627,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/triage"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 703,
+     "last": "DIV.card",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       0,
+       627,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/batch&t=kanban"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 971,
+     "last": "DIV.tl-canvas",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       0,
+       627,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/batch&t=timeline"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 826,
+     "last": "DIV.gt",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       0,
+       627,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/batch&t=gantt"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 914,
+     "last": "DIV.stackrail",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       1132,
+       1759,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/batch&t=graph"
+    },
+    {
+     "navTop": 627,
+     "appBottom": -14918,
+     "mainBottom": -14918,
+     "lastBottom": 762,
+     "last": "TR.",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       25703,
+       26330,
+       627
+      ],
+      [
+       "HTML",
+       15545,
+       16245,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/config"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 1044,
+     "last": "DIV.gscroll",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       0,
+       627,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "*/batches"
+    }
+   ],
+   "all": [
+    [
+     "shop-api/home",
+     714,
+     627,
+     627
+    ],
+    [
+     "shop-api/inbox",
+     752,
+     627,
+     627
+    ],
+    [
+     "shop-api/triage",
+     780,
+     627,
+     627
+    ],
+    [
+     "shop-api/batch&t=kanban",
+     703,
+     627,
+     627
+    ],
+    [
+     "shop-api/batch&t=timeline",
+     971,
+     627,
+     627
+    ],
+    [
+     "shop-api/batch&t=gantt",
+     826,
+     627,
+     627
+    ],
+    [
+     "shop-api/batch&t=graph",
+     914,
+     627,
+     627
+    ],
+    [
+     "shop-api/prs",
+     245,
+     627,
+     627
+    ],
+    [
+     "shop-api/history",
+     595,
+     627,
+     627
+    ],
+    [
+     "shop-api/costs",
+     603,
+     627,
+     627
+    ],
+    [
+     "shop-api/dashboard",
+     297,
+     627,
+     627
+    ],
+    [
+     "shop-api/config",
+     762,
+     627,
+     -14918
+    ],
+    [
+     "shop-api/help",
+     603,
+     627,
+     627
+    ],
+    [
+     "*/home",
+     624,
+     627,
+     627
+    ],
+    [
+     "*/batches",
+     1044,
+     627,
+     627
+    ]
+   ]
+  }
+ },
+ {
+  "item": 9,
+  "name": "toast above the bottom bar at 761px",
+  "ok": true,
+  "detail": {
+   "toastBottom": 615,
+   "navTop": 627,
+   "hit": true
+  }
+ },
+ {
+  "item": 9,
+  "name": "open file panel not covered by the bar at 761px",
+  "ok": true,
+  "detail": {
+   "panelBottom": 686,
+   "navTop": 627,
+   "vh": 700,
+   "hits": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ {
+  "item": 9,
+  "name": "each page scrolls to its end above the bottom bar at 375px (15 pages)",
+  "ok": false,
+  "detail": {
+   "bad": [
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 726,
+     "last": "LI.",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       1387,
+       2014,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/home"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 780,
+     "last": "LI.",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       559,
+       1186,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/inbox"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 832,
+     "last": "DIV.card card-pick-up pi",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       0,
+       627,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/triage"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 728,
+     "last": "DIV.card",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       0,
+       627,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/batch&t=kanban"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 996,
+     "last": "DIV.tl-canvas",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       0,
+       627,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/batch&t=timeline"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 689,
+     "last": "DIV.gt gt-slim",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       0,
+       627,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/batch&t=gantt"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 1020,
+     "last": "DIV.stackrail",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       895,
+       1522,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/batch&t=graph"
+    },
+    {
+     "navTop": 627,
+     "appBottom": -15949,
+     "mainBottom": -15949,
+     "lastBottom": 762,
+     "last": "TR.",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       27502,
+       28129,
+       627
+      ],
+      [
+       "HTML",
+       16576,
+       17276,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "shop-api/config"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 636,
+     "last": "A.x",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       891,
+       1518,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "*/home"
+    },
+    {
+     "navTop": 627,
+     "appBottom": 627,
+     "mainBottom": 627,
+     "lastBottom": 906,
+     "last": "DIV.gscroll",
+     "scrollers": [
+      [
+       "app",
+       0,
+       627,
+       627
+      ],
+      [
+       "main",
+       0,
+       627,
+       627
+      ],
+      [
+       "HTML",
+       0,
+       700,
+       700
+      ]
+     ],
+     "docOverflow": false,
+     "view": "*/batches"
+    }
+   ],
+   "all": [
+    [
+     "shop-api/home",
+     726,
+     627,
+     627
+    ],
+    [
+     "shop-api/inbox",
+     780,
+     627,
+     627
+    ],
+    [
+     "shop-api/triage",
+     832,
+     627,
+     627
+    ],
+    [
+     "shop-api/batch&t=kanban",
+     728,
+     627,
+     627
+    ],
+    [
+     "shop-api/batch&t=timeline",
+     996,
+     627,
+     627
+    ],
+    [
+     "shop-api/batch&t=gantt",
+     689,
+     627,
+     627
+    ],
+    [
+     "shop-api/batch&t=graph",
+     1020,
+     627,
+     627
+    ],
+    [
+     "shop-api/prs",
+     373,
+     627,
+     627
+    ],
+    [
+     "shop-api/history",
+     607,
+     627,
+     627
+    ],
+    [
+     "shop-api/costs",
+     615,
+     627,
+     627
+    ],
+    [
+     "shop-api/dashboard",
+     349,
+     627,
+     627
+    ],
+    [
+     "shop-api/config",
+     762,
+     627,
+     -15949
+    ],
+    [
+     "shop-api/help",
+     615,
+     627,
+     627
+    ],
+    [
+     "*/home",
+     636,
+     627,
+     627
+    ],
+    [
+     "*/batches",
+     906,
+     627,
+     627
+    ]
+   ]
+  }
+ },
+ {
+  "item": 9,
+  "name": "toast above the bottom bar at 375px",
+  "ok": true,
+  "detail": {
+   "toastBottom": 615,
+   "navTop": 627,
+   "hit": true
+  }
+ },
+ {
+  "item": 9,
+  "name": "open file panel not covered by the bar at 375px",
+  "ok": true,
+  "detail": {
+   "panelBottom": 700,
+   "navTop": 627,
+   "vh": 700,
+   "hits": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ {
+  "item": 12,
+  "name": "touch 1000px, batch/kanban: frame ends above the bottom bar",
+  "ok": false,
+  "detail": {
+   "frame": {
+    "top": 340,
+    "bottom": 967,
+    "h": 627
+   },
+   "navTop": 627,
+   "scrollerH": 627,
+   "vh": 700,
+   "barH": 73,
+   "coarse": true
+  }
+ },
+ {
+  "item": 12,
+  "name": "touch 1000px, batch/timeline: frame ends above the bottom bar",
+  "ok": false,
+  "detail": {
+   "frame": {
+    "top": 340,
+    "bottom": 967,
+    "h": 627
+   },
+   "navTop": 627,
+   "scrollerH": 627,
+   "vh": 700,
+   "barH": 73,
+   "coarse": true
+  }
+ },
+ {
+  "item": 12,
+  "name": "touch 1000px, batch/gantt: frame ends above the bottom bar",
+  "ok": false,
+  "detail": {
+   "frame": {
+    "top": 340,
+    "bottom": 967,
+    "h": 627
+   },
+   "navTop": 627,
+   "scrollerH": 627,
+   "vh": 700,
+   "barH": 73,
+   "coarse": true
+  }
+ },
+ {
+  "item": 12,
+  "name": "touch 900px, batch/kanban: frame ends above the bottom bar",
+  "ok": false,
+  "detail": {
+   "frame": {
+    "top": 340,
+    "bottom": 967,
+    "h": 627
+   },
+   "navTop": 627,
+   "scrollerH": 627,
+   "vh": 700,
+   "barH": 73,
+   "coarse": true
+  }
+ },
+ {
+  "item": 12,
+  "name": "touch 900px, batch/timeline: frame ends above the bottom bar",
+  "ok": false,
+  "detail": {
+   "frame": {
+    "top": 340,
+    "bottom": 967,
+    "h": 627
+   },
+   "navTop": 627,
+   "scrollerH": 627,
+   "vh": 700,
+   "barH": 73,
+   "coarse": true
+  }
+ },
+ {
+  "item": 12,
+  "name": "touch 900px, batch/gantt: frame ends above the bottom bar",
+  "ok": false,
+  "detail": {
+   "frame": {
+    "top": 340,
+    "bottom": 967,
+    "h": 627
+   },
+   "navTop": 627,
+   "scrollerH": 627,
+   "vh": 700,
+   "barH": 73,
+   "coarse": true
+  }
+ },
+ {
+  "item": 12,
+  "name": "touch 761px, batch/kanban: frame ends above the bottom bar",
+  "ok": false,
+  "detail": {
+   "frame": {
+    "top": 310,
+    "bottom": 937,
+    "h": 627
+   },
+   "navTop": 627,
+   "scrollerH": 627,
+   "vh": 700,
+   "barH": 73,
+   "coarse": true
+  }
+ },
+ {
+  "item": 12,
+  "name": "touch 761px, batch/timeline: frame ends above the bottom bar",
+  "ok": false,
+  "detail": {
+   "frame": {
+    "top": 310,
+    "bottom": 937,
+    "h": 627
+   },
+   "navTop": 627,
+   "scrollerH": 627,
+   "vh": 700,
+   "barH": 73,
+   "coarse": true
+  }
+ },
+ {
+  "item": 12,
+  "name": "touch 761px, batch/gantt: frame ends above the bottom bar",
+  "ok": false,
+  "detail": {
+   "frame": {
+    "top": 310,
+    "bottom": 937,
+    "h": 627
+   },
+   "navTop": 627,
+   "scrollerH": 627,
+   "vh": 700,
+   "barH": 73,
+   "coarse": true
+  }
+ },
+ {
+  "item": 12,
+  "name": "touch 375px, batch/kanban: frame ends above the bottom bar",
+  "ok": false,
+  "detail": {
+   "frame": {
+    "top": 335,
+    "bottom": 962,
+    "h": 627
+   },
+   "navTop": 627,
+   "scrollerH": 627,
+   "vh": 700,
+   "barH": 73,
+   "coarse": true
+  }
+ },
+ {
+  "item": 12,
+  "name": "touch 375px, batch/timeline: frame ends above the bottom bar",
+  "ok": false,
+  "detail": {
+   "frame": {
+    "top": 335,
+    "bottom": 962,
+    "h": 627
+   },
+   "navTop": 627,
+   "scrollerH": 627,
+   "vh": 700,
+   "barH": 73,
+   "coarse": true
+  }
+ },
+ {
+  "item": 12,
+  "name": "touch 375px, batch/gantt: frame ends above the bottom bar",
+  "ok": false,
+  "detail": {
+   "frame": {
+    "top": 335,
+    "bottom": 962,
+    "h": 627
+   },
+   "navTop": 627,
+   "scrollerH": 627,
+   "vh": 700,
+   "barH": 73,
+   "coarse": true
+  }
+ }
+]
