@@ -55,7 +55,7 @@ MEASURE = """
      region=[h?Math.max(0,h.getBoundingClientRect().bottom):0, bb&&bb.height?Math.min(innerHeight,bb.top):innerHeight]; }
   else region=[br.top+box.clientTop+hh, br.top+box.clientTop+box.clientHeight];
   const mid = prog.top+prog.height/2;
-  const sc = paged ? document.scrollingElement : box;
+  let sc = box; if (paged) { sc = document.scrollingElement; for (let e = box.parentElement; e; e = e.parentElement) { const y = getComputedStyle(e).overflowY; if ((y==='auto'||y==='scroll') && e.scrollHeight > e.clientHeight) { sc = e; break; } } }
   return {paged, bands, region, mid, regionMid:(region[0]+region[1])/2, delta: mid-(region[0]+region[1])/2,
     scrollTop: sc.scrollTop, max: sc.scrollHeight-sc.clientHeight, boxScrollLeft: box.scrollLeft, boxMaxLeft: box.scrollWidth-box.clientWidth,
     shade: document.querySelector('.gframe')?.dataset.shade, following: document.querySelector('[data-recentre]')?.dataset.on,
