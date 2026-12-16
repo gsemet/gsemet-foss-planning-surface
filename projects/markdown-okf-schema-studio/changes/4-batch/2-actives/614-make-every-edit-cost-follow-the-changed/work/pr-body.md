@@ -1,6 +1,6 @@
 ## Summary
 
-Changing one paragraph of a large document still costs close to the whole document. Before the preview can be made to pay only for the block that changed, two things are missing: figures on documents that hold references, comment actions and edit-mode leaves, and a proof that a page which took an edit is the page a full render gives. This pull request adds both. It changes nothing in `src/`.
+Changing one paragraph of a large document still costs close to the whole document. Before the preview can be made to pay only for the block that changed, two things are missing: figures on documents that hold references, comment actions and edit-mode leaves, and a proof that a page which took an edit is the page a full render gives. This pull request adds both, then takes the first step: a reference no longer sends the whole document to the full render (step 1 of 3, in part).
 
 ## Deliverables
 
@@ -26,15 +26,16 @@ flowchart LR
 - `test/integration/perfComplex.ts`, `perfCampaign.ts`, `perfCampaignReport.ts`, `test/probe/perfComplexDocument.ts`, `perfComplexMeasure.ts` and their tests in `test/build/`: the campaign additions. The five existing documents keep their SHA-256.
 - `package.json`, `scripts/visual-scope-paths.txt`, `test/build/test_workflows.py`: the new tests and corpus are listed where the breakout and the visual scope expect them.
 - `CONTRIBUTING.md`: "Performance campaign" describes the additions.
+- `src/core/render/incrementalRender.ts`, `mystRenderer.ts`: labels, `{ref}`, `{numref}`, `{eq}` and link definitions stay on the chunked render (per-chunk context in the cache key); footnotes, table-of-contents markers and label targets across chunks keep the full render. `test/core/render/referenceChunks.test.ts`: the counter test.
 - `requirements/`: scenario S13 of `LIFE-069`, a dated log entry, refreshed coverage.
 
 ## Impacts
 
-No visual change: test and campaign code only, no change under `src/`.
+No visual change intended: the page after an edit must equal the page of a full render, which the equality tests check. Under `src/`, only the render split (`incrementalRender.ts`, `mystRenderer.ts`) changes.
 
 ## Blast radius
 
-Grade: 1. Tests, campaign code and a requirement scenario only; a plain `git revert` restores the previous state.
+Grade: 2. Tests, campaign code, a requirement scenario, and the chunking of the render in `src/core/render/`; a plain `git revert` restores the previous state.
 
 ## Autonomous decisions
 
@@ -43,6 +44,8 @@ Grade: 1. Tests, campaign code and a requirement scenario only; a plain `git rev
 
 ## Known gaps
 
+- Step 1 is partial: footnotes, table-of-contents markers and label targets in another chunk keep the full render, and the `references` campaign document holds a footnote in every tenth section, so the 50 % margin of step 1 on `keyToPreview` cannot be met on it. Steps 2 and 3 are not done.
+- An edit that adds lines in the first section moves every later cut, so no chunk is kept and the whole content is posted; the corpus edit "add a heading (first)" became "(last)" for the `references` documents.
 - **UNVERIFIED:** the campaign figures (baseline, then each step) need the owner's machine, unlocked and idle, and are not taken yet. The new `thread` and `editModeLeave` journeys were unit-tested only, never run in a real VS Code window.
 - The 45 equality cases marked `todo` (see Autonomous decisions) hide any other failure of those cases until the divergences are fixed.
 - Requirement 0.5 (properties table after a refresh): the test already exists on the base and is green, so nothing changed.
