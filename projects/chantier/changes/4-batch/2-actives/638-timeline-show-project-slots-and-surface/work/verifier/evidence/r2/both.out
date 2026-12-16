@@ -1,0 +1,34 @@
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+lim-3-pc-shop-api lines [('project', [('1/4', 'some'), ('2/4', 'some'), ('3/4 · held back', 'some'), ('4/4', 'full'), ('3/4 · held back', 'some'), ('4/4', 'full'), ('5/4', 'full'), ('4/4', 'full'), ('3/4', 'some'), ('', 'full'), ('3/4', 'some'), ('2/4 · held back', 'some')]), ('surface', [('2/3', 'some'), ('4/3', 'cap'), ('5/3', 'cap'), ('7/3', 'full'), ('5/3 · full: 2 in other projects', 'cap'), ('6/3', 'full'), ('8/3', 'full'), ('6/3', 'full'), ('5/3', 'cap'), ('', 'full'), ('4/3', 'cap'), ('3/3 · full: 1 in other projects', 'cap')])] ['none running', 'some free', 'full', 'surface limit reached']
+lim-3-pc-docs-portal lines [('project', [('1/2', 'some'), ('2/2', 'full'), ('3/2', 'full'), ('2/2', 'full'), ('3/2', 'full'), ('2/2', 'full'), ('1/2 · held back', 'some')]), ('surface', [('2/3', 'some'), ('4/3', 'full'), ('5/3', 'full'), ('7/3', 'full'), ('5/3', 'full'), ('6/3', 'full'), ('8/3', 'full'), ('6/3', 'full'), ('5/3', 'full'), ('', 'full'), ('4/3', 'cap'), ('3/3 · full: 2 in other projects', 'cap')])] ['none running', 'some free', 'full', 'surface limit reached']
+lim-3-narrow-shop-api lines [('project', [('1/4', 'some'), ('2/4', 'some'), ('3/4 · held back', 'some'), ('4/4', 'full'), ('3/4 · held back', 'some'), ('4/4', 'full'), ('5/4', 'full'), ('4/4', 'full'), ('3/4', 'some'), ('', 'full'), ('3/4', 'some'), ('2/4 · held back', 'some')]), ('surface', [('2/3', 'some'), ('4/3', 'cap'), ('5/3', 'cap'), ('7/3', 'full'), ('5/3 · full: 2 in other projects', 'cap'), ('6/3', 'full'), ('8/3', 'full'), ('6/3', 'full'), ('5/3', 'cap'), ('', 'full'), ('4/3', 'cap'), ('3/3 · full: 1 in other projects', 'cap')])] ['none running', 'some free', 'full', 'surface limit reached']
+lim-3-narrow-docs-portal lines [('project', [('1/2', 'some'), ('2/2', 'full'), ('3/2', 'full'), ('2/2', 'full'), ('3/2', 'full'), ('2/2', 'full'), ('1/2 · held back', 'some')]), ('surface', [('2/3', 'some'), ('4/3', 'full'), ('5/3', 'full'), ('7/3', 'full'), ('5/3', 'full'), ('6/3', 'full'), ('8/3', 'full'), ('6/3', 'full'), ('5/3', 'full'), ('', 'full'), ('4/3', 'cap'), ('3/3 · full: 2 in other projects', 'cap')])] ['none running', 'some free', 'full', 'surface limit reached']

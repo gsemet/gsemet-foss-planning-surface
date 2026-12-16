@@ -1,0 +1,311 @@
+{
+ "lines": [
+  {
+   "kind": "project",
+   "label": "Project slots",
+   "labelRect": [
+    17,
+    469.4,
+    72.9,
+    16
+   ],
+   "boxes": [
+    {
+     "cls": "slot some",
+     "text": "1/2",
+     "title": "Project slots \u00b7 1/2 \u00b7 07:55 \u2192 08:05 \u00b7 9 min",
+     "rect": [
+      -1538,
+      485.4,
+      116,
+      24
+     ],
+     "bg": "rgb(233, 241, 241)",
+     "fg": "rgb(29, 92, 99)"
+    },
+    {
+     "cls": "slot full",
+     "text": "2/2",
+     "title": "Project slots \u00b7 2/2 \u00b7 08:05 \u2192 08:20 \u00b7 14 min",
+     "rect": [
+      -1420,
+      485.4,
+      176,
+      24
+     ],
+     "bg": "rgb(29, 92, 99)",
+     "fg": "rgb(255, 255, 255)"
+    },
+    {
+     "cls": "slot full",
+     "text": "3/2",
+     "title": "Project slots \u00b7 3/2 \u00b7 08:20 \u2192 09:03 \u00b7 43 min",
+     "rect": [
+      -1242,
+      485.4,
+      514,
+      24
+     ],
+     "bg": "rgb(29, 92, 99)",
+     "fg": "rgb(255, 255, 255)"
+    },
+    {
+     "cls": "slot full",
+     "text": "2/2",
+     "title": "Project slots \u00b7 2/2 \u00b7 09:03 \u2192 09:35 \u00b7 32 min",
+     "rect": [
+      -726,
+      485.4,
+      382,
+      24
+     ],
+     "bg": "rgb(29, 92, 99)",
+     "fg": "rgb(255, 255, 255)"
+    },
+    {
+     "cls": "slot full",
+     "text": "3/2",
+     "title": "Project slots \u00b7 3/2 \u00b7 09:35 \u2192 09:58 \u00b7 23 min",
+     "rect": [
+      -342,
+      485.4,
+      276.4,
+      24
+     ],
+     "bg": "rgb(29, 92, 99)",
+     "fg": "rgb(255, 255, 255)"
+    },
+    {
+     "cls": "slot full",
+     "text": "2/2",
+     "title": "Project slots \u00b7 2/2 \u00b7 09:58 \u2192 10:11 \u00b7 12 min",
+     "rect": [
+      -63.6,
+      485.4,
+      152.2,
+      24
+     ],
+     "bg": "rgb(29, 92, 99)",
+     "fg": "rgb(255, 255, 255)"
+    },
+    {
+     "cls": "slot some",
+     "text": "1/2 \u00b7 held back",
+     "title": "Project slots \u00b7 1/2 \u00b7 held back \u00b7 10:11 \u2192 now \u00b7 18 min",
+     "rect": [
+      90.6,
+      485.4,
+      225.4,
+      24
+     ],
+     "bg": "rgb(233, 241, 241)",
+     "fg": "rgb(29, 92, 99)"
+    }
+   ]
+  },
+  {
+   "kind": "surface",
+   "label": "Surface slots",
+   "labelRect": [
+    17,
+    511.4,
+    77.1,
+    16
+   ],
+   "boxes": [
+    {
+     "cls": "slot some",
+     "text": "2/3",
+     "title": "Surface slots \u00b7 2/3 \u00b7 07:55 \u2192 08:05 \u00b7 9 min",
+     "rect": [
+      -1538,
+      527.4,
+      116,
+      24
+     ],
+     "bg": "rgb(233, 241, 241)",
+     "fg": "rgb(29, 92, 99)"
+    },
+    {
+     "cls": "slot full",
+     "text": "4/3",
+     "title": "Surface slots \u00b7 4/3 \u00b7 08:05 \u2192 08:09 \u00b7 3 min",
+     "rect": [
+      -1420,
+      527.4,
+      45,
+      24
+     ],
+     "bg": "rgb(29, 92, 99)",
+     "fg": "rgb(255, 255, 255)"
+    },
+    {
+     "cls": "slot full",
+     "text": "5/3",
+     "title": "Surface slots \u00b7 5/3 \u00b7 08:09 \u2192 08:20 \u00b7 10 min",
+     "rect": [
+      -1373,
+      527.4,
+      129,
+      24
+     ],
+     "bg": "rgb(29, 92, 99)",
+     "fg": "rgb(255, 255, 255)"
+    },
+    {
+     "cls": "slot full",
+     "text": "7/3",
+     "title": "Surface slots \u00b7 7/3 \u00b7 08:20 \u2192 09:03 \u00b7 43 min",
+     "rect": [
+      -1242,
+      527.4,
+      514,
+      24
+     ],
+     "bg": "rgb(29, 92, 99)",
+     "fg": "rgb(255, 255, 255)"
+    },
+    {
+     "cls": "slot full",
+     "text": "5/3",
+     "title": "Surface slots \u00b7 5/3 \u00b7 09:03 \u2192 09:20 \u00b7 17 min",
+     "rect": [
+      -726,
+      527.4,
+      204,
+      24
+     ],
+     "bg": "rgb(29, 92, 99)",
+     "fg": "rgb(255, 255, 255)"
+    },
+    {
+     "cls": "slot full",
+     "text": "6/3",
+     "title": "Surface slots \u00b7 6/3 \u00b7 09:20 \u2192 09:35 \u00b7 14 min",
+     "rect": [
+      -520,
+      527.4,
+      176,
+      24
+     ],
+     "bg": "rgb(29, 92, 99)",
+     "fg": "rgb(255, 255, 255)"
+    },
+    {
+     "cls": "slot full",
+     "text": "8/3",
+     "title": "Surface slots \u00b7 8/3 \u00b7 09:35 \u2192 09:58 \u00b7 23 min",
+     "rect": [
+      -342,
+      527.4,
+      276.4,
+      24
+     ],
+     "bg": "rgb(29, 92, 99)",
+     "fg": "rgb(255, 255, 255)"
+    },
+    {
+     "cls": "slot full",
+     "text": "6/3",
+     "title": "Surface slots \u00b7 6/3 \u00b7 09:58 \u2192 10:05 \u00b7 7 min",
+     "rect": [
+      -63.6,
+      527.4,
+      85.8,
+      24
+     ],
+     "bg": "rgb(29, 92, 99)",
+     "fg": "rgb(255, 255, 255)"
+    },
+    {
+     "cls": "slot full",
+     "text": "5/3",
+     "title": "Surface slots \u00b7 5/3 \u00b7 10:05 \u2192 10:10 \u00b7 4 min",
+     "rect": [
+      24.2,
+      527.4,
+      51.8,
+      24
+     ],
+     "bg": "rgb(29, 92, 99)",
+     "fg": "rgb(255, 255, 255)"
+    },
+    {
+     "cls": "slot full",
+     "text": "",
+     "title": "Surface slots \u00b7 6/3 \u00b7 10:10 \u2192 10:11 \u00b7 1 min",
+     "rect": [
+      78,
+      527.4,
+      10.6,
+      24
+     ],
+     "bg": "rgb(29, 92, 99)",
+     "fg": "rgb(255, 255, 255)"
+    },
+    {
+     "cls": "slot cap",
+     "text": "4/3",
+     "title": "Surface slots \u00b7 4/3 \u00b7 full: 3 in other projects \u00b7 10:11 \u2192 10:14 \u00b7 3 min",
+     "rect": [
+      90.6,
+      527.4,
+      43,
+      24
+     ],
+     "bg": "rgb(251, 240, 222)",
+     "fg": "rgb(138, 82, 8)"
+    },
+    {
+     "cls": "slot cap",
+     "text": "3/3 \u00b7 full: 2 in other projects",
+     "title": "Surface slots \u00b7 3/3 \u00b7 full: 2 in other projects \u00b7 10:14 \u2192 now \u00b7 15 min",
+     "rect": [
+      135.6,
+      527.4,
+      180.4,
+      24
+     ],
+     "bg": "rgb(251, 240, 222)",
+     "fg": "rgb(138, 82, 8)"
+    }
+   ]
+  }
+ ],
+ "legend": [
+  "none running",
+  "some free",
+  "full",
+  "surface limit reached"
+ ],
+ "canvas": [
+  -1566,
+  439.4,
+  1928,
+  621
+ ],
+ "lead": [
+  -1566,
+  553.4,
+  1928,
+  52
+ ],
+ "axis": [
+  -1566,
+  439.4,
+  1928,
+  30
+ ],
+ "rail": [
+  152
+ ],
+ "svgH": 414,
+ "firstLane": [
+  -1566,
+  605.4,
+  1928,
+  62
+ ],
+ "scrollW": 1928,
+ "clientW": 349
+}
