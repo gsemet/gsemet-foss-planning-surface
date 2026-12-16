@@ -53,7 +53,6 @@ Grade: 1. Requirement texts only; the source and test files change by marker, co
 
 - The wrong-scope requirements above stay in `editing`; moving them is a later decision.
 - The scenarios listed as uncovered have no marker; no test is added here.
-- The diff of this pull request also carries the two commits of the pull request below it in the stack (the raw YAML field undo fix and its test); they leave when it merges.
 - The owner's review of the four approved requirements is not yet requested on the forge (the owner opened this pull request); request it before the merge.
 
 ## Test plan
@@ -61,10 +60,10 @@ Grade: 1. Requirement texts only; the source and test files change by marker, co
 - [x] New or changed tests: none, no behaviour change (the wording test and the markers still pass)
 - [x] Requirements: SwRS reworded, four SwRS added with their markers, `just requirements-update` run
 - [x] Changelog: No user-facing change
-- [x] Local gates at `7531b8a`: `just requirements-lint` (validate, lint, log, coverage, main paths, wording, use case diagrams), `just requirements-ids-check` and `just check-markers`: pass
-- [x] Review: approved at `7531b8a` (carried from `7ec5282`)
-- [x] CI green at `7531b8a`
-- [x] Verified at `7531b8a` (carried from `7ec5282`)
+- [x] Local gates at `250380d`: `just requirements-lint` (validate, lint, log, coverage, main paths, wording, use case diagrams), `just requirements-ids-check` and `just check-markers`: pass
+- [x] Review: approved at `250380d` (carried from `7ec5282`)
+- [x] CI green at `250380d`
+- [x] Verified at `250380d` (carried from `7ec5282`)
 
 <details>
 <summary>Details</summary>
