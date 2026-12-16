@@ -47,10 +47,10 @@ Users of the web board see the Project line once their server sends `slots`; not
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [ ] Local gates at 77d2172: long gate running
+- [x] Local gates at 77d2172: long gate `scenario` pass (a first run failed one timing check of the parallel unit, "a live lease is never named", and passed on the second run at the same head)
 - [x] Evidence: before at c1e22ae, after at 77d2172
 - [x] Review: approved at 77d2172 (round 2 diff approved before it was committed)
-- [ ] Verified at 77d2172
-- [ ] CI green at 77d2172
+- [x] Verified at 77d2172
+- [x] CI green at 77d2172
 
 </details>
