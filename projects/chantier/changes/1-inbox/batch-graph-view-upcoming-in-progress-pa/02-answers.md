@@ -58,3 +58,27 @@ full-width background bands; B, vertical with In progress as a raised "stage"; C
   (its "Recentre" button showing), and the paused batch with nothing in progress, centred on the seam
   between Coming and Finished.
 - Waiting for the user's reaction to this mock.
+
+## Q6. Change asked on the multi-project mock (D): aligned bands
+
+- The user: "the In progress band must be aligned, so enlarge it where there are not enough CRs;
+  start again". In the Batches page the three bands are aligned across the columns: Coming, In progress and
+  Finished each start at the same height in every column, a band being as tall as the tallest one of its
+  kind among the columns; a column with fewer CRs in a band gets blank space in it.
+- Consequence shown in `work/prototypes/D-multi-project-page.html` (rebuilt): the In progress band is
+  drawn in every column, empty or not (a paused batch shows an empty band, "Nothing in progress"), so the
+  centring target is always the middle of that band and CR-644's "nothing in progress" table of boundary
+  cases is no longer needed on that page. To confirm with the user.
+- Placement inside an enlarged band, as in the mock: Coming's CRs sit against the seam to In progress
+  (bottom of their band), In progress's and Finished's CRs sit at the top of their bands.
+- Applies to the Batches page (several columns). The single Batch page has one graph: nothing to align
+  with, an empty band stays undrawn there. To confirm with the user.
+
+## Q6b. Still not aligned: the panned column
+
+- The user looked at the rebuilt mock: "the horizontal In progress zone is still not aligned across the
+  3 columns". Cause: the mock showed one column panned away on purpose (to show "Recentre"), so its band
+  sat at another height. Rebuilt with every column centred: the three bands now sit at the same height
+  in all columns.
+- Open: a column the user pans leaves the others, so the bands stop lining up. To ask the user whether the
+  columns scroll together (one vertical scroll for the whole row) or each alone.

@@ -117,8 +117,13 @@ html, body { overflow: hidden; background: var(--bg); }
 .col .recentre { position: static; box-shadow: none; padding: 2px 10px; }
 .col .recentre[hidden] { display: inline-flex; visibility: hidden; }
 .col .gscroll { flex: 1; height: auto; min-height: 0; border: 0; border-radius: 0; }
-.zone { position: relative; padding: 12px 0 16px; }
-.zin { padding: 0 44px 0 12px; display: flex; flex-direction: column; gap: 10px; }
+.zone { position: relative; display: flex; flex-direction: column; padding: 12px 0 16px; }
+.zin { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 0 44px 0 12px; }
+.zn { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.z-coming .zn { justify-content: flex-end; }   /* the CRs sit against the seam to In progress */
+.z-progress .zn { justify-content: flex-start; }
+.z-finished .zn { justify-content: flex-start; }
+.empty { margin: auto 0; padding: 14px; border: 1px dashed var(--accent-line); border-radius: var(--radius-card); color: var(--ink3); font-size: var(--text-small); text-align: center; }
 .zh { display: flex; align-items: baseline; gap: 8px; margin-bottom: 2px; }
 .zt { font-size: var(--text-small); font-weight: 600; letter-spacing: var(--caption-spacing); text-transform: uppercase; color: var(--ink3); }
 .zc { font-size: var(--text-badge); color: var(--count); }
@@ -379,7 +384,7 @@ const BATCHES = [
     mk('CR-637', 'graph-order', 'Graph: Coming, In progress, Finished', 'queued', 0, 0, ['CR-636']),
     mk('CR-638', 'cache-warm', 'Keep the prompt cache warm in the Foreman', 'queued', 0, 0, []),
   ] },
-  { project: 'shop-api', batch: 'batch-03', state: 'running', spent: 31.0, follow: false, rows: CRS_SHOP },
+  { project: 'shop-api', batch: 'batch-03', state: 'running', spent: 31.0, follow: true, rows: CRS_SHOP },
   { project: 'mobile-app', batch: 'batch-12', state: 'running', spent: 58.7, follow: true, rows: [
     mk('CR-410', 'login-biometric', 'Biometric login', 'merged', 8.1, 3, [], { ago: 'merged 8 h ago' }),
     mk('CR-411', 'push-tokens', 'Refresh push tokens on resume', 'merged', 3.4, 1, [], { ago: 'merged 6 h ago' }),
@@ -426,10 +431,20 @@ app.innerHTML = `<div class="app"><aside class="side"><div class="brand">chantie
   <div class="picker"><span>All projects</span><small>4 projects ▾</small></div>${nav}<div class="sp"></div><div class="nav" style="color:var(--ink3)">Settings</div></aside>
   <main class="main"><header class="crumb"><span class="t">Batches</span><span class="m">4 open batches · 3 running, 1 paused</span></header>
   <div class="row" id="row">${cols}</div></main></div>
-  <div class="hint"><b>Mock.</b> Each column scrolls alone, the row scrolls sideways. Drag a column's background: it moves the column and the row, and that column stops following. docs-site is paused with nothing in progress: it centres on the seam between Coming and Finished.</div>`;
+  <div class="hint"><b>Mock.</b> Each column scrolls alone, the row scrolls sideways. Drag a column's background: it moves the column and the row, and that column stops following. The three bands line up across the columns, a band growing where a column has fewer CRs; docs-site is paused, so its In progress band is empty but still there.</div>`;
 
 const row = document.getElementById('row');
 const cfgs = [];
+const EMPTY = { coming: 'Nothing queued', progress: 'Nothing in progress', finished: 'Nothing finished yet' };
+/* the three bands line up across the columns: a band is as tall as the tallest one of its kind */
+function alignAll() {
+  for (const id of ['coming', 'progress', 'finished']) {
+    const zs = [...row.querySelectorAll(`[data-zone="${id}"]`)];
+    zs.forEach((z) => (z.style.minHeight = ''));
+    const h = Math.max(...zs.map((z) => z.offsetHeight));
+    zs.forEach((z) => (z.style.minHeight = h + 'px'));
+  }
+}
 for (const [i, b] of BATCHES.entries()) {
   const col = row.children[i], gs = col.querySelector('.gscroll'), g = col.querySelector('.graph'), rec = col.querySelector('[data-rec]');
   const S = { axis: 'v', flip: false, follow: b.follow };
@@ -439,18 +454,17 @@ for (const [i, b] of BATCHES.entries()) {
     const z = (id) => g.querySelector(`[data-zone="${id}"]`);
     const sb = gs.getBoundingClientRect();
     const mid = (y) => y - (sb.top + sb.height / 2);
-    if (z('progress')) { const r = z('progress').getBoundingClientRect(); return mid(r.top + r.height / 2); }
-    if (z('coming') && z('finished')) return mid(z('finished').getBoundingClientRect().top);   // the seam
-    if (z('finished')) return mid(z('finished').getBoundingClientRect().top);
-    return mid(z('coming').getBoundingClientRect().bottom);
+    const r = z('progress').getBoundingClientRect();     // always drawn here, empty or not
+    return mid(r.top + r.height / 2);
   };
   const centre = () => { still(); gs.scrollTop += target(); };
   const sync = () => { rec.hidden = S.follow; };
-  g.innerHTML = zones(S, b.rows).map((z) => `<section class="zone z-${z.id}" data-zone="${z.id}"><div class="zin"><div class="zh"><span class="zt">${z.title}</span><span class="zc">${z.rows.length}</span></div>${z.rows.map(node).join('')}</div></section>`).join('') + '<svg class="edges" aria-hidden="true"></svg>';
+  g.innerHTML = zones(S, b.rows).map((z) => `<section class="zone z-${z.id}" data-zone="${z.id}"><div class="zin"><div class="zh"><span class="zt">${z.title}</span><span class="zc">${z.rows.length}</span></div><div class="zn">${z.rows.length ? z.rows.map(node).join('') : `<div class="empty">${EMPTY[z.id]}</div>`}</div></div></section>`).join('') + '<svg class="edges" aria-hidden="true"></svg>';
   const redraw = () => { drawArrows(g, 'v', b.rows); if (S.follow) centre(); };
+  cfgs.push(redraw);
   wireHover(g, b.rows);
   new ResizeObserver(redraw).observe(gs);
-  requestAnimationFrame(() => { drawArrows(g, 'v', b.rows); if (S.follow) centre(); else { still(); gs.scrollTop = 0; } sync(); });
+  cfgs.push(() => { if (!S.follow) { still(); gs.scrollTop = 0; } sync(); });
   gs.addEventListener('scroll', () => { if (performance.now() > quiet && S.follow) { S.follow = false; sync(); } }, { passive: true });
   let pan = null;
   gs.addEventListener('pointerdown', (ev) => {
@@ -469,5 +483,8 @@ for (const [i, b] of BATCHES.entries()) {
   gs.addEventListener('pointerup', end); gs.addEventListener('pointercancel', end);
   rec.addEventListener('click', () => { S.follow = true; centre(); sync(); });
 }
+alignAll();
+requestAnimationFrame(() => { cfgs.forEach((f) => f()); });
+document.fonts?.ready.then(() => { alignAll(); cfgs.forEach((f) => f()); });
 
 </script></body></html>
