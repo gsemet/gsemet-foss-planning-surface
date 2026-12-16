@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Batch Kanban: a soft shadow where a column can still scroll",
+  "summary": "On the Batch page's Kanban, each column shows a small soft shadow at its top or bottom edge while more cards are hidden that way, and none once the end is reached. It follows scroll, zoom, size and live updates, and never blocks a click.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "5e4844cadfbafa78dfb3a12b710abdd0f810417ff3a751f60441301ec7a9316b",
+    "02-answers.md": "67851eec648f5390ccf77ab67b56ace886af8b876e1b530a61db521d7f0e3a9a",
+    "03-change-spec.md": "f0a5a1660439c44a90a00cc890bb0b7238bd8639e3b3588c82f192c9056b018b",
+    "intake/request.md": "28d11c7d4999b227ef942e98a982183ea0879f1aace24f4f1dc8e25f749d137f"
+  },
+  "summarized": "2026-12-16T13:03:43Z"
+}
