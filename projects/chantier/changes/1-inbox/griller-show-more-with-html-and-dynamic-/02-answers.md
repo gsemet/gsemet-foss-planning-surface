@@ -37,4 +37,23 @@ Grilled with the user in French, 2026-12-16. Answers recorded in English.
   rule and the exception ("only on the user's explicit request"); a variant of the A/B/C switch differs in the
   change asked, not in the style.
 
+- **Q11. Folder of a mock**: `work/prototypes/` for every mock the Griller makes (`intake/` is never edited);
+  `intake/` only for one that arrived with the request. Recommended, taken.
+- **Q12. A page too wide for the chat**: the Griller fits it to 728 px with horizontal scrolling, or gives its path;
+  the T3 browser tab stays for pages that already have an address (the real Board on localhost). No local server.
+  Recommended, taken.
+- **Q13. The Chief of Staff**: the rules go in one file that the Chief of Staff can read, and that the Griller must
+  read (mandatory for the Griller). The Chief of Staff's own card is not otherwise changed (it may point to the file).
+  User's words (French): "met ces regles dans un fichier qui pourra etre lu par le CoS, et de maniere obligatoire
+  pour le griller".
+
+- **Q14. The last question comes with the summary and the final mock** (user, after a discussion with an agent,
+  French, summarised): too often the final question ("grilled enough?" and the destination) arrives with no summary
+  of what will be done and no final version of the mock. Rule: the final question is always preceded by a summary of
+  what will be done (the full restatement) and by the final version of the mock or prototype, shown in the chat, the
+  one that will be kept and cited by the spec.
+- **Q15. Mock and prototype are the same thing** (user, summarised): the words are interchangeable in the card. It
+  may be a static HTML page, or a dynamic HTML page, vibe-coded and reduced of course, showing one or several states
+  of the app, clearly explained (what each state is, how to switch, what is not real).
+
 Destination: running batch

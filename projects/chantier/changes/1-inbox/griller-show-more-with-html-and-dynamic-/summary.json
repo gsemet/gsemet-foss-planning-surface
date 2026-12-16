@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Griller shows more: HTML mocks in the current look, recap each round",
-  "summary": "Specified: the Griller shows visual questions in the chat (T3 Code: html_render, A/B/C switch), mocks keep the product's current look unless the user asks for a new one, the kept mock is the spec's visual reference, and a short recap opens each round. Three questions open.",
+  "summary": "Specified, no open question: one shared help topic, mandatory for the Griller, says to show visual questions in the chat (T3 Code: html_render, A/B/C switch), keep the product's current look by default, keep mocks in work/prototypes/ as the spec's reference, and open each round with a short recap.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "2a07c157ee58aa1ae751b9f668f35604f904366854f8cb4fb5eeb36402c14291",
-    "02-answers.md": "b6782dfb52070eedc333cfcc0ba8a20c69d66910cbcd7564010c491ed263b111",
-    "03-change-spec.md": "2848d8366d61283a506e805c86a6e9e918af44552bf33bddce28834d9871975a",
+    "02-answers.md": "b230467e691c4726cd2cb0f7f397062517bc699787ee3998b3540d4c65bc5dba",
+    "03-change-spec.md": "80ebc6075710f45c7acef3edc57189051d9b6fc2fc7c4742cf61b6922dfde42c",
     "intake/request.md": "475dc06e292abcb25d88a8c2947163109001c6353523703613ab5186af55f62f"
   },
-  "summarized": "2026-12-16T14:16:45Z"
+  "summarized": "2026-12-16T14:44:29Z"
 }

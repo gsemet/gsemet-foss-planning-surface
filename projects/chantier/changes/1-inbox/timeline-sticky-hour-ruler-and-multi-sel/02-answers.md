@@ -23,3 +23,7 @@ The hours and the lead's (Foreman's) line with its points, about 80px. The lit l
 ## Q5 — What a click keeps lit
 
 The run (one passage of one agent) the clicked block belongs to: its start line and its return line only, not the whole lane as hover does, and not every lane of the CR. This refines Q1: the unit selected is the run, not the CR.
+
+## Q6 — Grilled enough? (open)
+
+Full restatement sent 2026-12-16; the user answered "montre moi". An interactive prototype made from the real Timeline of batch-36 is in `work/prototype-timeline.html` (stuck band, click, Ctrl/Cmd+click, Escape, three strengths for the lines at rest: 0.55 today, 0.42, 0.35). Awaiting the user's verdict on it, the strength chosen and the destination.

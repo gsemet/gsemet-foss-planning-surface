@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+/* tokens copied as they are from Chantier Web's css/tokens.css; component rules reduced from chip.css / card.css */
+:root{--bg:#fff;--line:#ececef;--card-line:#ebecef;--ink:#1a1c21;--ink2:#545862;--ink3:#868a94;--chip-2:#eceef1;--accent:#1d5c63;--accent-tint:#e9f1f1;--accent-light:#8fb6ba;--pri-1:#1d5c63;--state-waits:#d08a1f;--state-ready:#2f9e6b;--state-queued:#a3a7af;--state-local:#8b6bd8;--col-fill:#fbfbfc}
+html,body{background:none;margin:0}
+.m{font:13px/1.45 system-ui,sans-serif;color:var(--ink)}
+.note{color:var(--ink3);font-size:12px;margin:0 0 8px}
+.sw{display:flex;gap:6px;margin-bottom:10px}
+.sw button{font:inherit;font-size:12px;padding:3px 10px;border-radius:6px;border:1px solid var(--card-line);background:#fff;color:var(--ink2);cursor:pointer}
+.sw button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;max-width:420px}
+.col{background:var(--col-fill);border:1px solid var(--line);border-radius:8px;padding:10px}
+.head{display:flex;gap:7px;align-items:center;font-weight:600;font-size:13px}.head small{font-weight:400;color:var(--ink3)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.card{background:#fff;border:1px solid var(--card-line);border-radius:8px;padding:9px 10px;margin-top:8px}
+.row{display:flex;gap:6px;align-items:center}
+.tag{display:inline-flex;gap:4px;align-items:center;padding:1px 7px;border-radius:5px;background:var(--chip-2);color:var(--ink2);font-size:11px;font-weight:500}
+.tag.p1{background:var(--pri-1);color:#fff}.tag.dest{background:var(--accent-tint);color:var(--accent)}
+.title{margin-top:5px;font-weight:500}.sub{color:var(--ink3);font-size:12px;margin-top:2px}
+.legend{margin-top:10px;color:var(--ink3);font-size:12px}
+</style></head><body><div class="m">
+<p class="note">Trial mock, not the product: one Triage card in three grill states, built from Chantier Web's own tokens. Use the buttons to switch the state.</p>
+<div class="sw" id="sw"><button data-s="0" class="on">A · raw</button><button data-s="1">B · in grill</button><button data-s="2">C · specified</button></div>
+<div class="box"><div class="col"><div class="head"><span class="dot" style="background:var(--accent)"></span>Next batch <small>1</small></div>
+<div class="card"><div class="row"><span class="tag p1">P1</span><span class="dot" id="d"></span><span class="tag dest" id="dest" style="display:none">→ batch-36</span></div>
+<div class="title">Griller shows more: HTML mocks</div><div class="sub" id="sub"></div></div></div>
+<div class="legend">Dot: grey raw · amber in grill · green specified</div></div>
+</div>
+<script>
+const S=[["var(--state-queued)","Raw: not grilled yet",0],["var(--state-waits)","In grill: 10 answers recorded",0],["var(--state-ready)","Specified: waits for the Chief of Staff",1]];
+const b=document.querySelectorAll('#sw button');
+function set(i){b.forEach((x,k)=>x.classList.toggle('on',k==i));d.style.background=S[i][0];sub.textContent=S[i][1];dest.style.display=S[i][2]?'inline-flex':'none'}
+b.forEach((x,k)=>x.onclick=()=>set(k));set(0);
+</script></body></html>
