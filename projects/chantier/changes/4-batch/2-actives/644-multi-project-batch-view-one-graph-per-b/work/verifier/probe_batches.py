@@ -231,7 +231,12 @@ def main():
             box = ph.evaluate("() => { const r = document.querySelector('[data-colbox]').getBoundingClientRect(); return [r.left + r.width/2, r.top + r.height/2]; }")
             t0 = pi[c0]["top"]
             print("finger box", box, ph.evaluate("([x,y]) => { const e = document.elementFromPoint(x,y); return e.tagName + '.' + e.className; }", box), pi[c0])
-            cdp.send("Input.synthesizeScrollGesture", {"x": box[0], "y": box[1], "yDistance": 150, "gestureSourceType": "touch", "speed": 800})
+            x0, y0 = box
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x0, "y": y0}]})
+            for k in range(1, 16):
+                cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x0, "y": y0 + k * 12}]})
+                ph.wait_for_timeout(16)
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
             ph.wait_for_timeout(1200)
             pj = {c["id"]: c for c in ph.evaluate(JS_INFO)}
             check("[x] finger scroll moved the column and suspended it", pj[c0]["top"] != t0 and pj[c0]["recentreDisabled"] is False, f"top {t0}->{pj[c0]['top']} max={pj[c0]['max']}")
