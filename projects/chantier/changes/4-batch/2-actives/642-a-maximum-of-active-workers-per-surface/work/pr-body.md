@@ -10,8 +10,12 @@ A project's batch has its own slots, but nothing capped the Drivers running at o
 - A `surface-slot@1` journal line wakes the entitled project's watcher.
 - One sentence says why a slot is held back, in `status`, `next`, the refusal of `take` and the board; the board shows the same words per project and per CR, with the surface's figure ("Surface 5 of 6", or "5 running, limit 3" above the limit).
 - The board's Configuration page has a group for `surface.slots` and `surface.reservation`, saved to the surface root's `chantier.yaml`; a raise frees slots.
-- `board.get` carries `timeline.slots` (the project's and the surface's slots over time, from the projects' events) for the Timeline to draw later; the `open` event records the batch's slots.
-- The cards' size figures in `test_help_topics.py` are raised for the new lines: topics 369,000 → 371,153 bytes, references 700,000 → 703,253 bytes (measured on the merged cards, after the rebase onto CR-637).
+- `project.state` carries `batch.timeline.slots` (the project's and the surface's slots over time, from the projects' events) for the Timeline to draw later; the `open` event records the batch's slots.
+- Screenshots, on the demo with a surface limit of 2 (before at `11ba166`, after at `26320f6`):
+  - Batch head and Slots card: before ![batch before](https://github.com/user-attachments/assets/5e594e29-1246-49eb-a1d5-52dfe1eb0b9b) after ![batch after](https://github.com/user-attachments/assets/7d2f4c11-db60-4867-b47f-8f50c5b3954c)
+  - The project's Home card: before ![project before](https://github.com/user-attachments/assets/c122e659-f8dc-4210-8621-9e4126c15c04) after ![project after](https://github.com/user-attachments/assets/8cbcab6f-2eac-4015-94be-626b1c2f446a)
+  - Configuration, Limits tab (the new "The whole surface" group; the before shows the base's own `unknown key "surface"` line): before ![config-limits before](https://github.com/user-attachments/assets/42a58696-ee35-497a-ac4d-8c1b85ee1fd8) after ![config-limits after](https://github.com/user-attachments/assets/a6a33854-abfa-4834-a308-d7313009cd97)
+- The cards' size figures in `test_help_topics.py` are raised for the new lines: topics 369,000 → 371,153 bytes, references 700,000 → 703,253 bytes (measured on the merged cards).
 
 ## Blast radius
 
@@ -25,7 +29,6 @@ Grade: 2. Shared take and save paths change. With no `surface.slots` set nothing
 ## Known gaps
 
 - The Timeline's slot lines are not drawn here; this PR serves their data only.
-- No screenshot of the batch head, home card and Configuration page was taken yet; the web changes were run against the web tests only.
 
 <details>
 <summary>Details</summary>
@@ -43,10 +46,10 @@ Grade: 2. Shared take and save paths change. With no `surface.slots` set nothing
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`:
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [ ] Local gates at `26320f6`: long gate `scenario` pass
+- [ ] Review: approved at `26320f6`
+- [ ] Verified at `26320f6`
+- [ ] CI green at `26320f6`
 
 </details>
 
