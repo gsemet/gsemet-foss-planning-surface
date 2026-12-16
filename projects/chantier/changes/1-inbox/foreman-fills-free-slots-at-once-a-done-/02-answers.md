@@ -38,5 +38,17 @@ Short name: `free-slots`
    - Critic, point 6 (fix, checked in `events.jsonl`): the reference episode starts at CR-635's hand-back, 22:47:04, and ends at 04:56:02 UTC: 6 h 09, of which 1 h 22 with both slots free. It replaces the 5 h 45 of Q1 and Q6 (a hand count from 23:09) and the 5 h 48. An earlier episode runs from 21:34:47 to 22:03:23, about 29 minutes.
    - Critic, point 7 (fix): the alarm's 20 minutes restart when the watcher first sees a surface hold-back gone; the specification names the files read for the surface limit, and the `AGENTS.md` sentence on the watcher's reads is kept true.
    - Critic, point 8 (fix): the draft's idle time cannot tell a slot reserved for another project, nor a past hold-back by a project whose batch has since closed; the specification and the function's docstring say so.
+16. free-slots-Q16: **Second critic pass, settled by the Griller.** 2026-12-16, the user: "do everything automatically so that it goes in the current batch". These are the Griller's choices under that word, not the user's own answers:
+   - Point 1: during the user's "hold" (slots 0) the stack driver may still start for CRs already ready: a hold stops new CR work only, and the stack stays up to date. In Q11, "silent" means the take line and the idle-slot alarm.
+   - Point 2: the user's chat "stop" to the Foreman is recorded like "hold": `order slots --note 0` until the user lifts it.
+   - Point 3: `depends.json` still names only a needed result, never a shared file (`concepts.md`, `batch-plan-cut.md` unchanged). Q13 means: the Griller writes there every needed result the CR's files state, and removes or rewords an "after" that rests on shared files only.
+   - Point 4 (fix): the end of a budget or amount stop is treated like the end of a surface hold-back: 20 minutes from when the watcher first sees it gone.
+   - Point 5 (fix): `stack_final.py` (`can_start`, `comes_back`, `moving`) follows the same rules: a held queued CR does not move the batch, a cleared CR does; a test for each.
+   - Point 6 (fix): `words.icon`, `label`, `state_label` and `no_start` show a held queued CR as held.
+   - Point 7 (fix): the Verifier looks for the two reference episodes among those found over the events up to 04:56:02 UTC; a stretch whose slot total is unknown is not idle time.
+   - Point 8 (fix): the alarm also reads the events of projects with a blocked CR; `AGENTS.md`'s `retro draft` bullet names the other files it reads.
+   - Point 9 (fix): only a `rounds exception:` note later than the CR's latest blocked hand-back counts; the case is tested.
+   - Point 10 (fix): "not takeable" is a parked CR with a wait still open.
+   - Point 11, split in two CRs (the critic recommended it): no. The user asked for the alarm and the measure in this CR and for this CR in this batch.
 
 Spec critic: yes: it changes two roles' contracts (Foreman, Chief of Staff) and what the CLI tells them to start.
