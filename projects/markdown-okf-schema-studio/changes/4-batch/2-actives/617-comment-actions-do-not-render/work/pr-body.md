@@ -26,15 +26,17 @@ Grade: 2. The placement check is shared by every comment creation; the equality 
 
 - **UNVERIFIED:** the before and after figures of `just perf-campaign` need the owner's machine and are not in this body yet.
 - The cost test of the placement check at 250 and 1,000 blocks is a `todo` test: the chunk cuts shift when a comment adds lines, and the chunk-stability work is not on `main`.
+- **UNVERIFIED:** the web host has no equality test for these actions, and its host reads no `conf.py`; the web host cells of the hosts table are not proven.
+- The CHANGELOG line still holds the figures placeholder and names only the `conf.py` case; both are fixed when the campaign figures exist.
 - The five actions are covered by Chromium equality tests, not by `test/page/editEqualityCorpus.ts`, whose edits are text transformations.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): counter cases for create and move with extensions, and 12 session cases with a diagnostic below, fail before and pass after; Problems panel test; Chromium status-region equality tests; a diagnostic inside the written lines still renders
-- [ ] Requirements: SwRS-MDOKFSTUDIO-REVIEW-076, REVIEW-046, MYST-018, MYST-019 updated, `just requirements-update` run
+- [x] New or changed tests (they fail on the previous code): counter cases for create and move with extensions, and 12 session cases with a diagnostic below, fail before and pass after; Problems panel test; Chromium status-region equality tests; a diagnostic inside the written lines still renders
+- [x] Requirements: SwRS-MDOKFSTUDIO-REVIEW-076, REVIEW-046, MYST-018, MYST-019 updated, `just requirements-update` run
 - [ ] Changelog: one `perf:` line under Unreleased (figures to fill)
 - [ ] Local gates: unit, session and Chromium comment tests pass
 - [ ] Review
-- [ ] CI green
+- [x] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

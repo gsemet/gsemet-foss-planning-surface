@@ -1,0 +1,346 @@
+✔ a reply to a thread renders nothing: one message to the shown render, and the records are true (401.8208ms)
+✔ the page's confirmation marks the record outdated and the page's next request is not stale (3.9358ms)
+✔ a refusal of the page renders the current text, and the stage is put back first (1.5464ms)
+✔ no confirmation in two seconds renders the current text (6.612ms)
+✔ a change that arrives while the update waits renders as before, and the late answer does nothing (2.0928ms)
+✔ a change that is not thread-only, and a preview that cannot take the update, render as before (2.4167ms)
+✔ a record the page took a change away from is rendered before it is loaded again (2.4255ms)
+✔ two previews of the document are both updated, and a typed edit afterwards renders (3.135ms)
+✔ a new thread on a paragraph renders nothing: the markers go to the shown render as an addition (15.9482ms)
+✔ a new thread on a list block is not thread-only: the current text renders as before (5.2056ms)
+✔ the page refusing the markers of a new thread renders the current text (4.2583ms)
+✔ the first reply to a thread of the comments file moves it into the document without a render (5.9868ms)
+✔ a stage with included files takes the update, and so does one whose diagnostics stay where they are (1.9774ms)
+✔ a hidden panel renders the current text (0.7905ms)
+✔ an undo and a redo of a comment action render: no comment action claims them (2.2988ms)
+✔ a page that took content patches and reported the stage ready takes the update; one still patching renders (2.0528ms)
+✖ a diagnostic is kept when it names no line or a line the action does not write, and moves with the text (0.499ms)
+✔ CR 617: create without a conf.py renders the document 0 times and applies in place (8.1934ms)
+✔ CR 617: reply without a conf.py renders the document 0 times and applies in place (1.3159ms)
+✔ CR 617: resolve without a conf.py renders the document 0 times and applies in place (0.8272ms)
+✔ CR 617: reopen without a conf.py renders the document 0 times and applies in place (1.2591ms)
+✔ CR 617: delete without a conf.py renders the document 0 times and applies in place (1.9548ms)
+✔ CR 617: move without a conf.py renders the document 0 times and applies in place (3.1047ms)
+✔ CR 617: retarget without a conf.py renders the document 0 times and applies in place (355.5223ms)
+✖ CR 617: create under a conf.py with extensions renders the document 0 times and applies in place (4.3544ms)
+✔ CR 617: reply under a conf.py with extensions renders the document 0 times and applies in place (1.2024ms)
+✔ CR 617: resolve under a conf.py with extensions renders the document 0 times and applies in place (0.9312ms)
+✔ CR 617: reopen under a conf.py with extensions renders the document 0 times and applies in place (2.005ms)
+✔ CR 617: delete under a conf.py with extensions renders the document 0 times and applies in place (0.6794ms)
+✖ CR 617: move under a conf.py with extensions renders the document 0 times and applies in place (2.3284ms)
+✔ CR 617: retarget under a conf.py with extensions renders the document 0 times and applies in place (2.6132ms)
+✖ CR 617: create without a conf.py, with a diagnostic above and below, renders the document 0 times (2.487ms)
+✖ CR 617: reply without a conf.py, with a diagnostic above and below, renders the document 0 times (0.8763ms)
+✖ CR 617: resolve without a conf.py, with a diagnostic above and below, renders the document 0 times (0.8395ms)
+✖ CR 617: reopen without a conf.py, with a diagnostic above and below, renders the document 0 times (0.864ms)
+✖ CR 617: delete without a conf.py, with a diagnostic above and below, renders the document 0 times (0.8431ms)
+✖ CR 617: move without a conf.py, with a diagnostic above and below, renders the document 0 times (2.2331ms)
+✖ CR 617: create under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (2.2316ms)
+✖ CR 617: reply under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (0.8225ms)
+✖ CR 617: resolve under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (0.8122ms)
+✖ CR 617: reopen under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (0.9163ms)
+✖ CR 617: delete under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (0.8725ms)
+✖ CR 617: move under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (2.4033ms)
+✖ CR 617: the Problems panel holds the line a full render gives a diagnostic below the new comment (2.3193ms)
+✔ CR 617: a diagnostic inside the lines the action writes still renders the current text (1.4007ms)
+✖ CR 617: the placement check renders with the context of the shown page: a conf.py with extensions and the source path (2.5423ms)
+✖ CR 617: a conf.py changed after the render does not change what the placement check renders with (2.288ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 29
+ℹ fail 18
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3147.7544
+
+✖ failing tests:
+
+test at out\test\session\threadChangeSession.test.js:458:22
+✖ a diagnostic is kept when it names no line or a line the action does not write, and moves with the text (0.499ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'length')
+      at diagnosticsStay (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verif-617-base\out\src\session\features\threadChanges.js:28:35)
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verif-617-base\out\test\session\threadChangeSession.test.js:464:54)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at out\test\session\threadChangeSession.test.js:539:30
+✖ CR 617: create under a conf.py with extensions renders the document 0 times and applies in place (4.3544ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verif-617-base\out\test\session\threadChangeSession.test.js:542:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:539:30
+✖ CR 617: move under a conf.py with extensions renders the document 0 times and applies in place (2.3284ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verif-617-base\out\test\session\threadChangeSession.test.js:542:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: create without a conf.py, with a diagnostic above and below, renders the document 0 times (2.487ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verif-617-base\out\test\session\threadChangeSession.test.js:561:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: reply without a conf.py, with a diagnostic above and below, renders the document 0 times (0.8763ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verif-617-base\out\test\session\threadChangeSession.test.js:561:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: resolve without a conf.py, with a diagnostic above and below, renders the document 0 times (0.8395ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verif-617-base\out\test\session\threadChangeSession.test.js:561:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: reopen without a conf.py, with a diagnostic above and below, renders the document 0 times (0.864ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'newRevision')
+      at perform (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verif-617-base\out\test\session\threadChangeSession.test.js:515:72)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verif-617-base\out\test\session\threadChangeSession.test.js:559:27)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: delete without a conf.py, with a diagnostic above and below, renders the document 0 times (0.8431ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verif-617-base\out\test\session\threadChangeSession.test.js:561:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: move without a conf.py, with a diagnostic above and below, renders the document 0 times (2.2331ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verif-617-base\out\test\session\threadChangeSession.test.js:561:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: create under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (2.2316ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verif-617-base\out\test\session\threadChangeSession.test.js:561:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: reply under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (0.8225ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verif-617-base\out\test\session\threadChangeSession.test.js:561:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: resolve under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (0.8122ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verif-617-base\out\test\session\threadChangeSession.test.js:561:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: reopen under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (0.9163ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'newRevision')
+      at perform (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verif-617-base\out\test\session\threadChangeSession.test.js:515:72)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verif-617-base\out\test\session\threadChangeSession.test.js:559:27)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: delete under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (0.8725ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verif-617-base\out\test\session\threadChangeSession.test.js:561:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:558:30
+✖ CR 617: move under a conf.py with extensions, with a diagnostic above and below, renders the document 0 times (2.4033ms)
+  AssertionError [ERR_ASSERTION]: in place: no render of the document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verif-617-base\out\test\session\threadChangeSession.test.js:561:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:574:22
+✖ CR 617: the Problems panel holds the line a full render gives a diagnostic below the new comment (2.3193ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verif-617-base\out\test\session\threadChangeSession.test.js:586:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:611:22
+✖ CR 617: the placement check renders with the context of the shown page: a conf.py with extensions and the source path (2.5423ms)
+  AssertionError [ERR_ASSERTION]: the source path of the shown render
+  + actual - expected
+  
+  + undefined
+  - 'C:\\Users\\gaeta\\AppData\\Local\\Temp\\okf-thread-change-cYt23F\\a.md'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verif-617-base\out\test\session\threadChangeSession.test.js:620:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'C:\\Users\\gaeta\\AppData\\Local\\Temp\\okf-thread-change-cYt23F\\a.md',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\session\threadChangeSession.test.js:625:22
+✖ CR 617: a conf.py changed after the render does not change what the placement check renders with (2.288ms)
+  AssertionError [ERR_ASSERTION]: the extensions the shown page was rendered with
+  + actual - expected
+  
+  + []
+  - [
+  -   'colon_fence'
+  - ]
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verif-617-base\out\test\session\threadChangeSession.test.js:637:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'colon_fence' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

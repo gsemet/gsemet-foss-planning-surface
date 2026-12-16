@@ -1,0 +1,112 @@
+✔ a reply applied in place gives the page a full load of the new text gives (edit mode false) (2204.3899ms)
+✔ a reply applied in place gives the page a full load of the new text gives (edit mode true) (1555.0602ms)
+✔ a resolve applied in place gives the page a full load of the new text gives (edit mode false) (1362.461ms)
+✔ a resolve applied in place gives the page a full load of the new text gives (edit mode true) (1514.0413ms)
+✔ a delete applied in place gives the page a full load of the new text gives (edit mode false) (1379.2267ms)
+✔ a delete applied in place gives the page a full load of the new text gives (edit mode true) (1534.3794ms)
+✔ a thread change of a document with included files gives the page a full load gives (1398.9527ms)
+✔ a delete of markers around a whole block applied in place gives the page a full load of the new text gives (edit mode false) (718.342ms)
+✔ a delete of markers around a whole block applied in place gives the page a full load of the new text gives (edit mode true) (779.4159ms)
+✔ a delete of markers on lines of their own in a list item applied in place gives the page a full load of the new text gives (edit mode false) (701.5007ms)
+✔ a delete of markers on lines of their own in a list item applied in place gives the page a full load of the new text gives (edit mode true) (817.8357ms)
+✔ a delete of markers around the last block of the page applied in place gives the page a full load of the new text gives (edit mode false) (677.9267ms)
+✔ a delete of markers around the last block of the page applied in place gives the page a full load of the new text gives (edit mode true) (753.9002ms)
+✔ a delete of markers set apart from a heading by blank lines applied in place gives the page a full load of the new text gives (edit mode false) (694.9877ms)
+✔ a delete of markers set apart from a heading by blank lines applied in place gives the page a full load of the new text gives (edit mode true) (733.3567ms)
+✔ a page with an open editor refuses the update and changes nothing (426.4915ms)
+✔ a page that does not find a marker to remove refuses the update and changes nothing (313.416ms)
+✔ a page whose block marker lacks the line break the update names refuses it and changes nothing (303.9792ms)
+✖ a reply with a diagnostic above and below is applied in place and the status region equals a full load (edit mode false) (792.4721ms)
+✖ a reply with a diagnostic above and below is applied in place and the status region equals a full load (edit mode true) (987.5806ms)
+✔ a resolve with a diagnostic above and below is applied in place and the status region equals a full load (edit mode false) (848.9813ms)
+✔ a resolve with a diagnostic above and below is applied in place and the status region equals a full load (edit mode true) (974.4136ms)
+✖ a delete with a diagnostic above and below is applied in place and the status region equals a full load (edit mode false) (809.6442ms)
+✖ a delete with a diagnostic above and below is applied in place and the status region equals a full load (edit mode true) (908.2076ms)
+✔ a diagnostic on a line the action writes takes the render path, not the update (0.4793ms)
+✔ a page whose status region lacks the line the host moves refuses the update and changes nothing (325.7738ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 22
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24112.2588
+
+✖ failing tests:
+
+test at out\test\page\threadChangeInChromium.test.js:292:30
+✖ a reply with a diagnostic above and below is applied in place and the status region equals a full load (edit mode false) (792.4721ms)
+  AssertionError [ERR_ASSERTION]: the status region is the one of a full load
+  + actual - expected
+  
+  + '<aside data-sphinx-preview-status="success" role="status" aria-live="polite"><strong>Preview ready</strong><ul data-sphinx-preview-diagnostics=""><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:1: a warning</li><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:74: a warning</li></ul></aside>'
+  - '<aside data-sphinx-preview-status="success" role="status" aria-live="polite"><strong>Preview ready</strong><ul data-sphinx-preview-diagnostics=""><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:1: a warning</li><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:78: a warning</li></ul></aside>'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-617\out\test\page\threadChangeInChromium.test.js:331:24)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '<aside data-sphinx-preview-status="success" role="status" aria-live="polite"><strong>Preview ready</strong><ul data-sphinx-preview-diagnostics=""><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:1: a warning</li><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:74: a warning</li></ul></aside>',
+    expected: '<aside data-sphinx-preview-status="success" role="status" aria-live="polite"><strong>Preview ready</strong><ul data-sphinx-preview-diagnostics=""><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:1: a warning</li><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:78: a warning</li></ul></aside>',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\page\threadChangeInChromium.test.js:292:30
+✖ a reply with a diagnostic above and below is applied in place and the status region equals a full load (edit mode true) (987.5806ms)
+  AssertionError [ERR_ASSERTION]: the status region is the one of a full load
+  + actual - expected
+  
+  + '<aside data-sphinx-preview-status="success" role="status" aria-live="polite"><strong>Preview ready</strong><ul data-sphinx-preview-diagnostics=""><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:1: a warning</li><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:74: a warning</li></ul></aside>'
+  - '<aside data-sphinx-preview-status="success" role="status" aria-live="polite"><strong>Preview ready</strong><ul data-sphinx-preview-diagnostics=""><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:1: a warning</li><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:78: a warning</li></ul></aside>'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-617\out\test\page\threadChangeInChromium.test.js:331:24)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '<aside data-sphinx-preview-status="success" role="status" aria-live="polite"><strong>Preview ready</strong><ul data-sphinx-preview-diagnostics=""><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:1: a warning</li><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:74: a warning</li></ul></aside>',
+    expected: '<aside data-sphinx-preview-status="success" role="status" aria-live="polite"><strong>Preview ready</strong><ul data-sphinx-preview-diagnostics=""><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:1: a warning</li><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:78: a warning</li></ul></aside>',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\page\threadChangeInChromium.test.js:292:30
+✖ a delete with a diagnostic above and below is applied in place and the status region equals a full load (edit mode false) (809.6442ms)
+  AssertionError [ERR_ASSERTION]: the status region is the one of a full load
+  + actual - expected
+  
+  + '<aside data-sphinx-preview-status="success" role="status" aria-live="polite"><strong>Preview ready</strong><ul data-sphinx-preview-diagnostics=""><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:1: a warning</li><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:74: a warning</li></ul></aside>'
+  - '<aside data-sphinx-preview-status="success" role="status" aria-live="polite"><strong>Preview ready</strong><ul data-sphinx-preview-diagnostics=""><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:1: a warning</li><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:68: a warning</li></ul></aside>'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-617\out\test\page\threadChangeInChromium.test.js:331:24)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '<aside data-sphinx-preview-status="success" role="status" aria-live="polite"><strong>Preview ready</strong><ul data-sphinx-preview-diagnostics=""><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:1: a warning</li><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:74: a warning</li></ul></aside>',
+    expected: '<aside data-sphinx-preview-status="success" role="status" aria-live="polite"><strong>Preview ready</strong><ul data-sphinx-preview-diagnostics=""><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:1: a warning</li><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:68: a warning</li></ul></aside>',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\page\threadChangeInChromium.test.js:292:30
+✖ a delete with a diagnostic above and below is applied in place and the status region equals a full load (edit mode true) (908.2076ms)
+  AssertionError [ERR_ASSERTION]: the status region is the one of a full load
+  + actual - expected
+  
+  + '<aside data-sphinx-preview-status="success" role="status" aria-live="polite"><strong>Preview ready</strong><ul data-sphinx-preview-diagnostics=""><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:1: a warning</li><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:74: a warning</li></ul></aside>'
+  - '<aside data-sphinx-preview-status="success" role="status" aria-live="polite"><strong>Preview ready</strong><ul data-sphinx-preview-diagnostics=""><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:1: a warning</li><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:68: a warning</li></ul></aside>'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-617\out\test\page\threadChangeInChromium.test.js:331:24)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '<aside data-sphinx-preview-status="success" role="status" aria-live="polite"><strong>Preview ready</strong><ul data-sphinx-preview-diagnostics=""><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:1: a warning</li><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:74: a warning</li></ul></aside>',
+    expected: '<aside data-sphinx-preview-status="success" role="status" aria-live="polite"><strong>Preview ready</strong><ul data-sphinx-preview-diagnostics=""><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:1: a warning</li><li data-sphinx-preview-diagnostic-severity="warning" data-sphinx-preview-diagnostic-code="myst-diagnostic">doc.md:68: a warning</li></ul></aside>',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

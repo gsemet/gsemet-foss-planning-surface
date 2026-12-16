@@ -1,0 +1,43 @@
+✔ a reply applied in place gives the page a full load of the new text gives (edit mode false) (2369.3173ms)
+✔ a reply applied in place gives the page a full load of the new text gives (edit mode true) (1812.1694ms)
+✔ a resolve applied in place gives the page a full load of the new text gives (edit mode false) (1445.2944ms)
+✔ a resolve applied in place gives the page a full load of the new text gives (edit mode true) (1616.7788ms)
+✔ a delete applied in place gives the page a full load of the new text gives (edit mode false) (1379.4099ms)
+✔ a delete applied in place gives the page a full load of the new text gives (edit mode true) (1518.291ms)
+✔ a thread change of a document with included files gives the page a full load gives (1434.687ms)
+✔ a delete of markers around a whole block applied in place gives the page a full load of the new text gives (edit mode false) (734.017ms)
+✔ a delete of markers around a whole block applied in place gives the page a full load of the new text gives (edit mode true) (987.3489ms)
+✔ a delete of markers on lines of their own in a list item applied in place gives the page a full load of the new text gives (edit mode false) (707.9999ms)
+✔ a delete of markers on lines of their own in a list item applied in place gives the page a full load of the new text gives (edit mode true) (849.7653ms)
+✔ a delete of markers around the last block of the page applied in place gives the page a full load of the new text gives (edit mode false) (679.0578ms)
+✔ a delete of markers around the last block of the page applied in place gives the page a full load of the new text gives (edit mode true) (799.2137ms)
+✔ a delete of markers set apart from a heading by blank lines applied in place gives the page a full load of the new text gives (edit mode false) (683.4306ms)
+✔ a delete of markers set apart from a heading by blank lines applied in place gives the page a full load of the new text gives (edit mode true) (756.4211ms)
+✔ a page with an open editor refuses the update and changes nothing (428.7672ms)
+✔ a page that does not find a marker to remove refuses the update and changes nothing (321.8973ms)
+✔ a page whose block marker lacks the line break the update names refuses it and changes nothing (302.3462ms)
+✔ a reply with a diagnostic above and below is applied in place and the status region equals a full load (edit mode false) (778.7531ms)
+✔ a reply with a diagnostic above and below is applied in place and the status region equals a full load (edit mode true) (893.6753ms)
+✔ a resolve with a diagnostic above and below is applied in place and the status region equals a full load (edit mode false) (776.5471ms)
+✔ a resolve with a diagnostic above and below is applied in place and the status region equals a full load (edit mode true) (837.0213ms)
+✔ a delete with a diagnostic above and below is applied in place and the status region equals a full load (edit mode false) (746.5812ms)
+✔ a delete with a diagnostic above and below is applied in place and the status region equals a full load (edit mode true) (905.8439ms)
+✔ a diagnostic on a line the action writes takes the render path, not the update (0.4092ms)
+✔ a page whose status region lacks the line the host moves refuses the update and changes nothing (364.4121ms)
+✔ a new thread applied in place gives the page a full load of the new text gives (edit mode false) (10388.8006ms)
+✔ a new thread applied in place gives the page a full load of the new text gives (edit mode true) (10644.3262ms)
+✔ a new thread of a document with included files gives the page a full load gives (1853.5462ms)
+✔ a page that does not hold the place the markers go to refuses the update and changes nothing (683.0963ms)
+✔ a thread moved from the comments file into the document is applied in place (665.7683ms)
+✔ a new passage of a code target is applied in place (615.5841ms)
+✔ a new thread under a conf.py with extensions is applied in place and gives the page a full load gives (1549.8578ms)
+✔ a thread moved into the document under a conf.py with extensions is applied in place (683.0431ms)
+✔ a new passage of a code target under a conf.py with extensions is applied in place (721.2805ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28989.0108
