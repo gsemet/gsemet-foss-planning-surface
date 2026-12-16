@@ -61,3 +61,15 @@ Read with `gh pr view 667 --json headRefOid,body`: headRefOid 26320f66452ab79862
 Wording: Test plan: "- [ ] Local gates at `26320f6`: long gate `scenario` pass" -> "- [ ] Local gates at `26320f6`: long gate `scenario` pass; `just check-changed`: 1 failed, the base's `.gitattributes` path (test_event_types, CRLF), not this diff" (optional: the Driver's note says so; the PR does not)
 
 VERIFIED
+
+## Closing description pass at 26320f66452ab79862dc432e7a0316a254acbf22
+
+Read with `gh pr view 667 --json headRefOid,baseRefName,body`: head 26320f66452ab79862dc432e7a0316a254acbf22, base chantier/batch-36/cr-637-name-the-server-chantier-board-its-clien.
+- Card figures: `git diff <cr-637 branch> HEAD -- skills/chantier/scripts/cli/tests/test_help_topics.py` shows TOPICS_TOTAL 370_500 -> 371_153 and REFERENCES_TOTAL 701_500 -> 703_253: the description's figures are true against the CR-637 base.
+- Test plan boxes: "New or changed tests" unchecked, no recorded proof they fail on the previous code (correct). Local gates box: gate log pass and the check-changed failure are in the Driver's notes. Review box: `$CHANTIER log CR-642` shows the approval at 26320f66 (correct). Verified box: this pass. CI box unchecked on purpose: `gh pr checks 667` shows only `just check (windows-latest, 1/2)` red (test_event_types CRLF, the base's .gitattributes path), the rest pass.
+- Deliverables, Blast radius, decisions, gaps and Details match the diff and claims 1-5 above. No STALE mark, no image beyond the six checked earlier.
+
+Wording: Test plan: "on the CR-637 base" -> "on the base branch"
+Wording: Test plan: "red on the base's `.gitattributes` path (`forge/schemas.json` CRLF)" -> "red on a `.gitattributes` path the base left stale (`forge/schemas.json` CRLF)"
+
+VERIFIED

@@ -15,7 +15,7 @@ A project's batch has its own slots, but nothing capped the Drivers running at o
   - Batch head and Slots card: before ![batch before](https://github.com/user-attachments/assets/5e594e29-1246-49eb-a1d5-52dfe1eb0b9b) after ![batch after](https://github.com/user-attachments/assets/7d2f4c11-db60-4867-b47f-8f50c5b3954c)
   - The project's Home card: before ![project before](https://github.com/user-attachments/assets/c122e659-f8dc-4210-8621-9e4126c15c04) after ![project after](https://github.com/user-attachments/assets/8cbcab6f-2eac-4015-94be-626b1c2f446a)
   - Configuration, Limits tab (the new "The whole surface" group; the before shows the base's own `unknown key "surface"` line): before ![config-limits before](https://github.com/user-attachments/assets/42a58696-ee35-497a-ac4d-8c1b85ee1fd8) after ![config-limits after](https://github.com/user-attachments/assets/a6a33854-abfa-4834-a308-d7313009cd97)
-- The cards' size figures in `test_help_topics.py` are raised for the new lines: topics 369,000 → 371,153 bytes, references 700,000 → 703,253 bytes (measured on the merged cards).
+- The cards' size figures in `test_help_topics.py` are raised for the new lines: topics 370,500 → 371,153 bytes, references 701,500 → 703,253 bytes (measured on the merged cards).
 
 ## Blast radius
 
@@ -46,10 +46,10 @@ Grade: 2. Shared take and save paths change. With no `surface.slots` set nothing
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `26320f6`: long gate `scenario` pass
-- [ ] Review: approved at `26320f6`
-- [ ] Verified at `26320f6`
-- [ ] CI green at `26320f6`
+- [x] Local gates at `26320f6`: long gate `scenario` pass; `just check-changed` on the base branch: one failure, `test_event_types` (CRLF, the base's `.gitattributes` path)
+- [x] Review: approved at `26320f6`
+- [x] Verified at `26320f6`
+- [ ] CI green at `26320f6`: all jobs pass but `just check (windows-latest, 1/2)`, red on a `.gitattributes` path the base left stale (`forge/schemas.json` CRLF)
 
 </details>
 
