@@ -1,0 +1,14 @@
+CTRLWHEEL up x12, down x25, up x4: ['{"--kz":"1.5"}', '{"--kz":"0.5"}', '{"--kz":"1.284"}']
+buttons disabled (out,in) now: [False, False]
+PAN w=760  zoom={"--kz":"1"} scrollW=1919 clientW=736: start=0 right@150ms=643 settled=643 right2=1183 left-key=643 drag=643
+PAN w=760  zoom={"--kz":"1.5"} scrollW=2228 clientW=736: start=0 right@150ms=746 settled=746 right2=1492 left-key=746 drag=746
+PAN w=760T zoom={"--kz":"1"} scrollW=1919 clientW=736: start=0 right@150ms=643 settled=643 right2=1183 left-key=643 drag=643
+PAN w=760T zoom={"--kz":"1.5"} scrollW=2228 clientW=736: start=0 right@150ms=746 settled=746 right2=1492 left-key=746 drag=746
+PAN w=600  zoom={"--kz":"1"} scrollW=1506 clientW=576: start=0 right@150ms=505 settled=505 right2=930 left-key=505 drag=505
+PAN w=600  zoom={"--kz":"1.5"} scrollW=1748 clientW=576: start=0 right@150ms=586 settled=586 right2=1172 left-key=586 drag=586
+PAN w=375T zoom={"--kz":"1"} scrollW=926 clientW=351: start=0 right@150ms=312 settled=312 right2=575 left-key=312 drag=312
+PAN w=375T zoom={"--kz":"1.5"} scrollW=1073 clientW=351: start=0 right@150ms=361 settled=361 right2=722 left-key=361 drag=361
+SHORT w=900x500  panelOpen=True panelBottom=455 board top=499 bottom=667 height=168 win=500
+SHORT w=900x600  panelOpen=True panelBottom=455 board top=499 bottom=667 height=168 win=600
+SHORT w=900x800  panelOpen=True panelBottom=588 board top=632 bottom=800 height=168 win=800
+SHORT w=375x667T panelOpen=True panelBottom=548 board top=632 bottom=1146 height=514 win=667
