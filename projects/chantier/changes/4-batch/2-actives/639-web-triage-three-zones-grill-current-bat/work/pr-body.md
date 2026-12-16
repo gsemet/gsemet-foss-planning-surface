@@ -11,7 +11,7 @@ The Triage page drew a CR that sits in the Inbox inside the "Running batch" lane
 - A CR can be marked for the open batch at any stage of its grill, from the board and from `triage --running-batch`. `order add` still needs a specification.
 - Words in English and French, `DESIGN.md`, `docs/web-board.md`, `docs/server-api.md`, `README.md` and the scenario updated.
 
-No screenshot yet: they are taken before the PR is posted.
+Screenshots (made-up demo data, light theme): the Triage page with one CR marked, and the Batch page of a paused batch with CRs waiting, before at 0e1b3d7 and after at 22ba7d1, attached below. The board images in `docs/web-board/` are retaken.
 
 ## Blast radius
 
@@ -19,7 +19,7 @@ Grade: 1. Web client files, one server refusal and one CLI refusal removed; a `g
 
 ## Known gaps
 
-- **UNVERIFIED:** the behaviour in a real browser and the before and after captures, until the Verifier has run.
+- The banner variant "No CR is ready" (no ready or pending CR) is covered by the render test only, not by a capture.
 
 <details>
 <summary>Details</summary>
@@ -37,10 +37,10 @@ Users see a marked CR stay where it is, and a paused batch explain itself. Chief
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at 22ba7d1: `just check-changed` pass (4504 passed, 39 skipped); long gate `scenario` pass on Windows
+- [x] Evidence: before at 0e1b3d7, after at 34507ea
+- [x] Review: approved at 22ba7d1
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 

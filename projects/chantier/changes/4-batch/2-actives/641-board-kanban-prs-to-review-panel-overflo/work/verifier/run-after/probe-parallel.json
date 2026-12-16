@@ -1,0 +1,2467 @@
+[
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 233.625,
+  "tabpanelH": 200,
+  "beside": false,
+  "viewH": 200,
+  "bwrapH": 476.625,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 375,
+  "tab": "kanban",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2072.3125,
+  "beside": false,
+  "viewH": 2072.3125,
+  "bwrapH": 2443.3125,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 375,
+  "tab": "graph",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 233.625,
+  "tabpanelH": 200,
+  "beside": false,
+  "viewH": 200,
+  "bwrapH": 476.625,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 375,
+  "tab": "timeline",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 233.625,
+  "tabpanelH": 200,
+  "beside": false,
+  "viewH": 200,
+  "bwrapH": 476.625,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 375,
+  "tab": "gantt",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 4722,
+  "beside": false,
+  "viewH": 4722,
+  "bwrapH": 5093,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 375,
+  "tab": "cards",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 727,
+  "beside": false,
+  "viewH": 727,
+  "bwrapH": 1090,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 375,
+  "tab": "kanban",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2072.3125,
+  "beside": false,
+  "viewH": 2072.3125,
+  "bwrapH": 2443.3125,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 375,
+  "tab": "graph",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 727,
+  "beside": false,
+  "viewH": 727,
+  "bwrapH": 1090,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 375,
+  "tab": "timeline",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 727,
+  "beside": false,
+  "viewH": 727,
+  "bwrapH": 1090,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 375,
+  "tab": "gantt",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 4722,
+  "beside": false,
+  "viewH": 4722,
+  "bwrapH": 5093,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 375,
+  "tab": "cards",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 246.8125,
+  "tabpanelH": 200,
+  "beside": false,
+  "viewH": 200,
+  "bwrapH": 489.8125,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 600,
+  "tab": "kanban",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2057.3125,
+  "beside": false,
+  "viewH": 2057.3125,
+  "bwrapH": 2428.3125,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 600,
+  "tab": "graph",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 246.8125,
+  "tabpanelH": 200,
+  "beside": false,
+  "viewH": 200,
+  "bwrapH": 489.8125,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 600,
+  "tab": "timeline",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 246.8125,
+  "tabpanelH": 200,
+  "beside": false,
+  "viewH": 200,
+  "bwrapH": 489.8125,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 600,
+  "tab": "gantt",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2456,
+  "beside": false,
+  "viewH": 2456,
+  "bwrapH": 2827,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 600,
+  "tab": "cards",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 727,
+  "beside": false,
+  "viewH": 727,
+  "bwrapH": 1090,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 600,
+  "tab": "kanban",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2057.3125,
+  "beside": false,
+  "viewH": 2057.3125,
+  "bwrapH": 2428.3125,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 600,
+  "tab": "graph",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 727,
+  "beside": false,
+  "viewH": 727,
+  "bwrapH": 1090,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 600,
+  "tab": "timeline",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 727,
+  "beside": false,
+  "viewH": 727,
+  "bwrapH": 1090,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 600,
+  "tab": "gantt",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2456,
+  "beside": false,
+  "viewH": 2456,
+  "bwrapH": 2827,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 600,
+  "tab": "cards",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 246.8125,
+  "tabpanelH": 200,
+  "beside": false,
+  "viewH": 200,
+  "bwrapH": 489.8125,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 760,
+  "tab": "kanban",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2057.3125,
+  "beside": false,
+  "viewH": 2057.3125,
+  "bwrapH": 2428.3125,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 760,
+  "tab": "graph",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 246.8125,
+  "tabpanelH": 200,
+  "beside": false,
+  "viewH": 200,
+  "bwrapH": 489.8125,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 760,
+  "tab": "timeline",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 246.8125,
+  "tabpanelH": 200,
+  "beside": false,
+  "viewH": 200,
+  "bwrapH": 489.8125,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 760,
+  "tab": "gantt",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2456,
+  "beside": false,
+  "viewH": 2456,
+  "bwrapH": 2827,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 760,
+  "tab": "cards",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 727,
+  "beside": false,
+  "viewH": 727,
+  "bwrapH": 1090,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 760,
+  "tab": "kanban",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2057.3125,
+  "beside": false,
+  "viewH": 2057.3125,
+  "bwrapH": 2428.3125,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 760,
+  "tab": "graph",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 727,
+  "beside": false,
+  "viewH": 727,
+  "bwrapH": 1090,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 760,
+  "tab": "timeline",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 727,
+  "beside": false,
+  "viewH": 727,
+  "bwrapH": 1090,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 760,
+  "tab": "gantt",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2456,
+  "beside": false,
+  "viewH": 2456,
+  "bwrapH": 2827,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 760,
+  "tab": "cards",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 270.625,
+  "tabpanelH": 200,
+  "beside": false,
+  "viewH": 200,
+  "bwrapH": 513.625,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 761,
+  "tab": "kanban",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2784.3125,
+  "beside": false,
+  "viewH": 2784.3125,
+  "bwrapH": 3155.3125,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 761,
+  "tab": "graph",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 270.625,
+  "tabpanelH": 200,
+  "beside": false,
+  "viewH": 200,
+  "bwrapH": 513.625,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 761,
+  "tab": "timeline",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 270.625,
+  "tabpanelH": 200,
+  "beside": false,
+  "viewH": 200,
+  "bwrapH": 513.625,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 761,
+  "tab": "gantt",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 4722,
+  "beside": false,
+  "viewH": 4722,
+  "bwrapH": 5093,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 761,
+  "tab": "cards",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 800,
+  "beside": false,
+  "viewH": 800,
+  "bwrapH": 1163,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 761,
+  "tab": "kanban",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2784.3125,
+  "beside": false,
+  "viewH": 2784.3125,
+  "bwrapH": 3155.3125,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 761,
+  "tab": "graph",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 800,
+  "beside": false,
+  "viewH": 800,
+  "bwrapH": 1163,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 761,
+  "tab": "timeline",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 800,
+  "beside": false,
+  "viewH": 800,
+  "bwrapH": 1163,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 761,
+  "tab": "gantt",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 4722,
+  "beside": false,
+  "viewH": 4722,
+  "bwrapH": 5093,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 761,
+  "tab": "cards",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 292.8125,
+  "tabpanelH": 200,
+  "beside": false,
+  "viewH": 200,
+  "bwrapH": 535.8125,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 900,
+  "tab": "kanban",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2784.3125,
+  "beside": false,
+  "viewH": 2784.3125,
+  "bwrapH": 3155.3125,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 900,
+  "tab": "graph",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 292.8125,
+  "tabpanelH": 200,
+  "beside": false,
+  "viewH": 200,
+  "bwrapH": 535.8125,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 900,
+  "tab": "timeline",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 292.8125,
+  "tabpanelH": 200,
+  "beside": false,
+  "viewH": 200,
+  "bwrapH": 535.8125,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 900,
+  "tab": "gantt",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2456,
+  "beside": false,
+  "viewH": 2456,
+  "bwrapH": 2827,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 900,
+  "tab": "cards",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 800,
+  "beside": false,
+  "viewH": 800,
+  "bwrapH": 1163,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 900,
+  "tab": "kanban",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2784.3125,
+  "beside": false,
+  "viewH": 2784.3125,
+  "bwrapH": 3155.3125,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 900,
+  "tab": "graph",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 800,
+  "beside": false,
+  "viewH": 800,
+  "bwrapH": 1163,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 900,
+  "tab": "timeline",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 800,
+  "beside": false,
+  "viewH": 800,
+  "bwrapH": 1163,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 900,
+  "tab": "gantt",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2456,
+  "beside": false,
+  "viewH": 2456,
+  "bwrapH": 2827,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 900,
+  "tab": "cards",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 203.8125,
+  "beside": false,
+  "viewH": 203.8125,
+  "bwrapH": 566.8125,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 960,
+  "tab": "kanban",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2784.3125,
+  "beside": false,
+  "viewH": 2784.3125,
+  "bwrapH": 3155.3125,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 960,
+  "tab": "graph",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 203.8125,
+  "beside": false,
+  "viewH": 203.8125,
+  "bwrapH": 566.8125,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 960,
+  "tab": "timeline",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 203.8125,
+  "beside": false,
+  "viewH": 203.8125,
+  "bwrapH": 566.8125,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 960,
+  "tab": "gantt",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2456,
+  "beside": false,
+  "viewH": 2456,
+  "bwrapH": 2827,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 960,
+  "tab": "cards",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 800,
+  "beside": false,
+  "viewH": 800,
+  "bwrapH": 1163,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 960,
+  "tab": "kanban",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2784.3125,
+  "beside": false,
+  "viewH": 2784.3125,
+  "bwrapH": 3155.3125,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 960,
+  "tab": "graph",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 800,
+  "beside": false,
+  "viewH": 800,
+  "bwrapH": 1163,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 960,
+  "tab": "timeline",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 800,
+  "beside": false,
+  "viewH": 800,
+  "bwrapH": 1163,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 960,
+  "tab": "gantt",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2456,
+  "beside": false,
+  "viewH": 2456,
+  "bwrapH": 2827,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 960,
+  "tab": "cards",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 203.8125,
+  "beside": false,
+  "viewH": 203.8125,
+  "bwrapH": 566.8125,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 961,
+  "tab": "kanban",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2784.3125,
+  "beside": false,
+  "viewH": 2784.3125,
+  "bwrapH": 3155.3125,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 961,
+  "tab": "graph",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 203.8125,
+  "beside": false,
+  "viewH": 203.8125,
+  "bwrapH": 566.8125,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 961,
+  "tab": "timeline",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 203.8125,
+  "beside": false,
+  "viewH": 203.8125,
+  "bwrapH": 566.8125,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 961,
+  "tab": "gantt",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2456,
+  "beside": false,
+  "viewH": 2456,
+  "bwrapH": 2827,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 961,
+  "tab": "cards",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 800,
+  "beside": false,
+  "viewH": 800,
+  "bwrapH": 1163,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 961,
+  "tab": "kanban",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2784.3125,
+  "beside": false,
+  "viewH": 2784.3125,
+  "bwrapH": 3155.3125,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 961,
+  "tab": "graph",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 800,
+  "beside": false,
+  "viewH": 800,
+  "bwrapH": 1163,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 961,
+  "tab": "timeline",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 800,
+  "beside": false,
+  "viewH": 800,
+  "bwrapH": 1163,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 961,
+  "tab": "gantt",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2456,
+  "beside": false,
+  "viewH": 2456,
+  "bwrapH": 2827,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 961,
+  "tab": "cards",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 265,
+  "tabpanelH": 200,
+  "beside": false,
+  "viewH": 200,
+  "bwrapH": 508,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 1100,
+  "tab": "kanban",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2784.3125,
+  "beside": false,
+  "viewH": 2784.3125,
+  "bwrapH": 3155.3125,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 1100,
+  "tab": "graph",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 265,
+  "tabpanelH": 200,
+  "beside": false,
+  "viewH": 200,
+  "bwrapH": 508,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 1100,
+  "tab": "timeline",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 265,
+  "tabpanelH": 200,
+  "beside": false,
+  "viewH": 200,
+  "bwrapH": 508,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 1100,
+  "tab": "gantt",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2456,
+  "beside": false,
+  "viewH": 2456,
+  "bwrapH": 2827,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 1100,
+  "tab": "cards",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 800,
+  "beside": false,
+  "viewH": 800,
+  "bwrapH": 1163,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 1100,
+  "tab": "kanban",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2784.3125,
+  "beside": false,
+  "viewH": 2784.3125,
+  "bwrapH": 3155.3125,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 1100,
+  "tab": "graph",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 800,
+  "beside": false,
+  "viewH": 800,
+  "bwrapH": 1163,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 1100,
+  "tab": "timeline",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": true,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prpanel open",
+   "prpanel open"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 800,
+  "beside": false,
+  "viewH": 800,
+  "bwrapH": 1163,
+  "scrollers": [
+   "prbody"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 9,
+  "_scroller": "prbody",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 1100,
+  "tab": "gantt",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 320,
+  "tabpanelH": 2456,
+  "beside": false,
+  "viewH": 2456,
+  "bwrapH": 2827,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 1100,
+  "tab": "cards",
+  "touch": true,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 537,
+  "tabpanelH": 506,
+  "beside": true,
+  "viewH": 506,
+  "bwrapH": 537,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 1400,
+  "tab": "kanban",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 800,
+  "tabpanelH": 2784.3125,
+  "beside": true,
+  "viewH": 2784.3125,
+  "bwrapH": 2815.3125,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 1400,
+  "tab": "graph",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 537,
+  "tabpanelH": 506,
+  "beside": true,
+  "viewH": 506,
+  "bwrapH": 537,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 1400,
+  "tab": "timeline",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 537,
+  "tabpanelH": 506,
+  "beside": true,
+  "viewH": 506,
+  "bwrapH": 537,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": true,
+  "w": 1400,
+  "tab": "gantt",
+  "touch": false,
+  "mode": "parallel"
+ },
+ {
+  "panel": false,
+  "win": 800,
+  "nDrafts": 8,
+  "sameFrame": true,
+  "frameCls": [
+   "prcol",
+   "prcol"
+  ],
+  "insideAll": true,
+  "itemH": 800,
+  "tabpanelH": 2456,
+  "beside": true,
+  "viewH": 2456,
+  "bwrapH": 2487,
+  "scrollers": [
+   "prcol"
+  ],
+  "scrollX": 0,
+  "hdrBottomOfItemTop": 1,
+  "_scroller": "prcol",
+  "lastInside": true,
+  "hdrInside": true,
+  "lastVisible": false,
+  "w": 1400,
+  "tab": "cards",
+  "touch": false,
+  "mode": "parallel"
+ }
+]
