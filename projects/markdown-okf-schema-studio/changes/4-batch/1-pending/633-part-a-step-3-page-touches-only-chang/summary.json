@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "The page touches only the blocks an edit changed",
+  "summary": "Step 3 of CR-614: after an edit in a large document, the page handles only the changed blocks and their comment threads. Proved by counters, with no measured campaign. Runs after step 2 and before CR-629. Specification rewritten after the critic; two new questions wait for the Chief of Staff.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "b656a50a34cdc699846a82d1204615346c797a0bf6d7d4d9d315ac57e35cabd2",
+    "02-answers.md": "c4796d738eb548cac7478eef99a2bd4751245a47ca440de062533c08e7fcc03a",
+    "03-change-spec.md": "a8360b9cbd409cf69af7ee2a333bf82047ee5840b9a632e6be167ea4a3854c7a",
+    "intake/request.md": "e43fd5290b7e651ab2d66693dfeb65d3c440d31e72830ed79b41625df3fb163e"
+  },
+  "summarized": "2026-12-16T13:47:19Z"
+}

@@ -1,0 +1,9 @@
+mut-pc zoom-min 14 ['boxes overlap in project: 655.5 > 655.390625'] []
+mut-pc zoom-max scroll 0 14 ['boxes overlap in project: 3241.6875 > 3241.59375'] ['1/?', '2/?', '3/?', '4/?', '3/?', '4/2']
+mut-pc zoom-max scroll 0.33 14 ['boxes overlap in project: 1815.6875 > 1815.59375'] ['1/?', '2/?', '3/?', '4/?', '3/?', '4/2']
+mut-pc zoom-max scroll 0.66 14 ['boxes overlap in project: 390.6875 > 390.59375'] ['1/?', '2/?', '3/?', '4/?', '3/?', '4/2']
+mut-pc zoom-max scroll 1.0 14 ['boxes overlap in project: -1078.3125 > -1078.40625'] ['1/?', '2/?', '3/?', '4/?', '3/?', '4/2']
+mut-pc wide boxes text in view: [['Project slots · 4/? · the total was not recorded · 08:20 → 09:03 · 43 min', False]]
+readout on hover: Project slots · 2/? · the total was not recorded · 08:05 → 08:09 · 3 min
+arrow navigation visited classes: ['blk|', 'lhead|']
+pc empty batch timeline: {'slotlines': 0, 'legend': 0, 'note': None, 'tl': False}

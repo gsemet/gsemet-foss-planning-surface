@@ -41,3 +41,9 @@ CoS decisions on the spec-critic's findings (2026-12-16). Rewrite 03-change-spec
 - **Critic 8:** section 2: after CR-626, after step 2 (which itself runs after CR-624), and never at the same time as CR-624.
 - **Critic 9:** name `test/build/test_workflows.py` (exact list of `test:breakout`, lines 380-386) with its reason; measure the `visual` job at the starting head too (CR-631 and step 2 add Chromium tests first); state the 7 min 30 s line.
 - **Critic 10:** write "the cases still marked `todo` at the starting head", without a number.
+
+CoS decisions on the spec-writer's last two questions (section 7), 2026-12-16:
+
+- **Q1 (edit in a block with an incoming-change mark):** accept it for this step and name it a second known limit (in 3.6 and in the pull request body). No counter test on a marked block.
+- **Q2 (blank-line blocks below an added line):** treat them like the bars: the existing block takes its new line number, no element is made again.
+- The instruction of 6.6 (if the `visual` job ends over 7 min 30 s, the Driver reports it and does not raise the timeout) is accepted.

@@ -1,0 +1,131 @@
+ZOOM MIN
+[
+[
+" 1/? \u00b7 the total was not recorded \u00b7 07:55 \u2192 0",
+28,
+71.8,
+"--x: 28px; --w: 43.8px;",
+"{\"--x\":\"28px\",\"--w\":\"43.8px\"}"
+],
+[
+" 2/? \u00b7 the total was not recorded \u00b7 08:05 \u2192 0",
+73.8,
+89.98,
+"--x: 73.8px; --w: 16.2px;",
+"{\"--x\":\"73.8px\",\"--w\":\"16.2px\"}"
+],
+[
+" 3/? \u00b7 the total was not recorded \u00b7 08:09 \u2192 0",
+92,
+140.8,
+"--x: 92px; --w: 48.8px;",
+"{\"--x\":\"92px\",\"--w\":\"48.8px\"}"
+],
+[
+" 4/? \u00b7 the total was not recorded \u00b7 08:20 \u2192 0",
+142.8,
+325.59,
+"--x: 142.8px; --w: 182.8px;",
+"{\"--x\":\"142.8px\",\"--w\":\"182.8px\"}"
+],
+[
+" 3/? \u00b7 the total was not recorded \u00b7 09:03 \u2192 0",
+327.59,
+371.98,
+"--x: 327.6px; --w: 44.4px;",
+"{\"--x\":\"327.6px\",\"--w\":\"44.4px\"}"
+],
+[
+" 3/2 \u00b7 09:20 \u2192 09:20 \u00b7 under 1 min",
+374,
+374.5,
+"--x: 374px; --w: 0.5px;",
+"{\"--x\":\"374px\",\"--w\":\"0.5px\"}"
+],
+[
+" 4/2 \u00b7 09:20 \u2192 09:35 \u00b7 14 min",
+374.39,
+412.89,
+"--x: 374.4px; --w: 38.5px;",
+"{\"--x\":\"374.4px\",\"--w\":\"38.5px\"}"
+],
+[
+" 5/2 \u00b7 09:35 \u2192 09:58 \u00b7 23 min",
+414.89,
+491.98,
+"--x: 414.9px; --w: 77.1px;",
+"{\"--x\":\"414.9px\",\"--w\":\"77.1px\"}"
+],
+[
+" 4/2 \u00b7 09:58 \u2192 10:05 \u00b7 7 min",
+494,
+526.09,
+"--x: 494px; --w: 32.1px;",
+"{\"--x\":\"494px\",\"--w\":\"32.1px\"}"
+],
+[
+" 3/2 \u00b7 10:05 \u2192 10:10 \u00b7 4 min",
+528,
+546.89,
+"--x: 528px; --w: 18.9px;",
+"{\"--x\":\"528px\",\"--w\":\"18.9px\"}"
+],
+[
+" 4/0 \u00b7 10:10 \u2192 10:11 \u00b7 1 min",
+548.89,
+551.78,
+"--x: 548.9px; --w: 2.9px;",
+"{\"--x\":\"548.9px\",\"--w\":\"2.9px\"}"
+],
+[
+" 3/0 \u00b7 10:11 \u2192 10:14 \u00b7 3 min",
+553.8,
+569.3,
+"--x: 553.8px; --w: 15.5px;",
+"{\"--x\":\"553.8px\",\"--w\":\"15.5px\"}"
+],
+[
+" 2/0 \u00b7 10:14 \u2192 10:20 \u00b7 5 min",
+571.19,
+593.38,
+"--x: 571.2px; --w: 22.2px;",
+"{\"--x\":\"571.2px\",\"--w\":\"22.2px\"}"
+],
+[
+" 2/4 \u00b7 10:20 \u2192 now \u00b7 10 min",
+595.39,
+639.98,
+"--x: 595.4px; --w: 44.6px;",
+"{\"--x\":\"595.4px\",\"--w\":\"44.6px\"}"
+]
+]
+PAUSE BANDS [['pause fold', 305.796875, 150]]
+WIDE BOXES TEXT IN VIEW (scroll fraction, box, text inside view):
+  [0.14, 1699, 80, 666, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.16, 1699, 166, 666, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.18, 1699, 253, 666, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.2, 1699, 339, 666, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.22, 1699, 425, 666, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.24, 1699, 512, 666, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.26, 1699, 598, 666, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.28, 1699, 685, 666, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.3, 1699, 688, 666, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.32, 1699, 688, 666, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.34, 1699, 688, 585, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.36, 1699, 688, 499, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.38, 1699, 688, 412, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.4, 1699, 688, 326, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.42, 1699, 688, 240, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.44, 1699, 688, 153, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.46, 1699, 688, 67, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.48, 1699, 688, 5, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.5, 1699, 688, 5, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.52, 1699, 666, 5, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.54, 1699, 579, 5, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.56, 1699, 493, 5, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.58, 1699, 406, 5, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.6, 1699, 320, 5, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.62, 1699, 234, 5, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.64, 1699, 147, 5, 'Project slots · 4/? · the total was not recorded ·', True]
+  [0.66, 1699, 61, 5, 'Project slots · 4/? · the total was not recorded ·', True]
+LABELS [[0, [5], [25]], [0.5, [5], [5]], [1, [5], [5]]]

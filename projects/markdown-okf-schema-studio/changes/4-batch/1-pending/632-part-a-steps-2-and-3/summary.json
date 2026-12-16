@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "An edit costs the host only what it changes",
+  "summary": "Step 2 of CR-614's part A: after an edit in a large document, the extension host handles only the changed blocks, also right after a comment. Fixes wrong line numbers after a comment. Proved by counters, no campaign. Runs after CR-626 and CR-624, before step 3 and CR-629. Specification complete.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "5c3edab1de4f2591873e957727312c0727dcc1a5e1eb87af316d71c753326148",
+    "02-answers.md": "a7aa62a8e355e7092d268a8072a95dd03d33b987bc1eb93eb0aff0645faf59a7",
+    "03-change-spec.md": "638669406b2b1c600e83ad9fbe298b39e198262958c0dcc89e60dc26494ce938",
+    "intake/request.md": "3e80bb61e26702dc1d111d6e1575bd99ba2912f991141d13a73b6e27150cfb6f"
+  },
+  "summarized": "2026-12-16T13:47:12Z"
+}
