@@ -1,6 +1,6 @@
 # CR-646 verify
 
-Head: 2378f8ee321f4d8fceec49e193dc4e21ac2c85c6
+Head: f064ee8e129e5a3547bf4e90ce83a575a473b19c
 
 Judged at 2378f8e (PR 676 head, worktree clean). Probe: `work/verifier/probe.py` with `checks_more.py`
 and `checks_x.py` (Playwright Chromium, the board served from the worktree on a copy of docs/demo,
@@ -73,4 +73,15 @@ VERIFIED
 ## PR description, short pass (posted text at 2378f8ee321f4d8fceec49e193dc4e21ac2c85c6)
 Read with `gh pr view 676 --json body,headRefOid`: head 2378f8ee..., the stale lines above are settled (screenshots section with four images captioned 75d163e / 2378f8e, boxes checked with the SHAs this proof records, no UNVERIFIED mark, only the classic scroll bar gap kept as Known gaps, matching check 6). Facts match checks 1-10, the 124-passed run, the gate and review notes. Four image URLs fetched: see the run's status lines. Internal references only under Internal references.
 Wording: Changes: "- `docs/web-board.md`: one sentence for the user." -> "- `docs/web-board.md`: one sentence for the user, and `docs/web-board/batch-pc.png` retaken with the shadow."
+VERIFIED
+
+## Restack pass at f064ee8e129e5a3547bf4e90ce83a575a473b19c (restack cdc16d3..f064ee8, base CR-643 dc4a3d7 -> e6de946)
+- Patch equality: `git range-diff e6de946 cdc16d3 f064ee8`: the CR's two commits `912e72e8 = 16102a91` and `cdc16d37 = f064ee8e`; only the two CR-643 base commits drop out. Checks 1-10 and the screenshots carried from 2378f8e (same patches): carried from 2378f8e: restack, patch equal by range-diff.
+- Shipped tests at f064ee8: `uv run --locked pytest tests/test_web_shade.py tests/test_board_design.py tests/test_board_pan_web.py tests/test_web_triage.py -q`: `125 passed in 2.62s`.
+- Long gate (Windows, local) at f064ee8: `gate CR-646 scenario` -> `pass just scenario at f064ee8`; log `work/gates/20261216-193255.log` first line `gate CR-646 branch chantier/batch-36/cr-646-batch-kanban-a-soft-shadow-where-a-colum head f064ee8e129e5a3547bf4e90ce83a575a473b19c`.
+- Forge at f064ee8 (`gh pr checks 676`): all jobs pending at my read; CI is the pipeline's, not rerun here. Not a fault of the CR.
+- Review: `inspector approved at cdc16d3`, restack on e6de946 approved by range-diff equal (record note).
+- PR description: carried from 2378f8e (patches equal).
+No background task of mine left.
+
 VERIFIED
