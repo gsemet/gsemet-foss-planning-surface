@@ -17,7 +17,7 @@ Grade: 2. The take advice, the board tag, the watcher and the stack's final chec
 
 ## Autonomous decisions
 
-- Card figures in the size tests were raised only by the growth of the cards this change edits.
+- Card figures in the size tests were raised only by the growth of the cards this change edits: `foreman.md` 5,497 to 6,099 bytes (+602), `chief-of-staff.md` 9,282 to 9,596 bytes (+314).
 - `all_free` at the start of an idle window that began before the window is approximate in the retro draft.
 
 ## Known gaps
