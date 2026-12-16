@@ -8,3 +8,8 @@ Grilled with the user in French, 2026-12-16. Answers recorded in English.
 - **Q2. Fidelity**: a mock of a change to an existing interface starts from the real page: the Griller reads the
   real client's styles and components (the web client's `DESIGN.md`, its classes and colours) and reuses them as
   they are; the mock changes only what the CR changes. Recommended, taken.
+- **Q3. Variants of a design**: how to show them depends on what the host offers; the card says it per host in the
+  host rows. On T3 Code (the user asked what it offers; answered: `html_render` live inline page, `html_preview`
+  PNG, the T3 browser pane with `preview_*`): the Griller shows one interactive page in the chat with an A/B/C
+  switch (`html_render`), the file kept in the CR's folder; the T3 browser tab only when the page is too wide for
+  the chat's ~728 px. Recommended, taken. Other hosts: no row today.

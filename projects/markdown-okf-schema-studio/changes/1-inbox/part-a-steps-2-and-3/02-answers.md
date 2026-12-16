@@ -33,3 +33,9 @@ CoS decisions on the spec-critic's findings (2026-12-16). THE CR IS SPLIT IN TWO
 - **Critic 9:** add `WORK-016`, `REVIEW-005`, `TRUST-022` to the requirements to read; `REVIEW-009`, `-046`, `-047` go to step 3.
 - **Critic 10:** add the measured duration of the CI job that runs the counter test, against rule 11 of `ci.guidelines.md` (about 7 min 30 s of the 15 minutes).
 - Order of the stack: after CR-619, the radio fix, CR-622, CR-630; before step 3 and CR-629.
+
+CoS decisions on the spec-writer's last questions (2026-12-16):
+
+- **Which change closes `make-a-page-patch-cost-follow-the-change`:** step 3 (`part-a-step-3-page-touches-only-chang`), as the item is about the cost of a page patch. Q5 above is superseded: this change does not close it.
+- **`01-intent.md`:** cut down to step 2 by the CoS.
+- **Fallback accepted:** if the update of a comment cannot be applied exactly to the record, the record stays marked outdated and today's paths apply. The comment cases of the evidence are not allowed to use it.
