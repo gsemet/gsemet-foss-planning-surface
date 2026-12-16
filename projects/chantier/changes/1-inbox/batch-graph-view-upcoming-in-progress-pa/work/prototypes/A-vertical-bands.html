@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A · Vertical, full-width background bands</title>
+<style>
+/* tokens: copied from the board's css/tokens.css (light theme), the subset these mocks use */
+:root {
+  --bg: #fff; --panel: #fff; --line: #ececef; --card-line: #ebecef; --card-hover: #d6d9de;
+  --ink: #1a1c21; --ink2: #545862; --ink3: #868a94; --chip: #f2f3f5; --chip-2: #eceef1;
+  --band: #f6f7f8; --band-line: #eff0f2; --side: #f6f9f9; --side-line: #e3eced; --caption: #8d919a;
+  --count: #a3a7af; --scroll: #cdd1d8;
+  --accent: #1d5c63; --accent-dark: #123d42; --accent-mid: #5f8d93; --accent-light: #8fb6ba;
+  --accent-tint: #e9f1f1; --accent-line: #d2e3e4;
+  --state-blocked: #d14b5e; --state-working: #4a76d9; --state-ready: #2f9e6b; --state-waits: #d08a1f;
+  --state-queued: #a3a7af; --state-merged: #2a7a55; --state-done: #2a7a55;
+  --state-working-tint: #e7eefb; --state-ready-tint: #e4f4ec; --state-blocked-tint: #fbe7ea;
+  --state-waits-tint: #fbf0de; --state-merged-tint: #e3f1ea; --state-queued-tint: #f2f3f5;
+  --edge-line: #c7ccd6; --edge-arrow: #aab1bf; --halo: #dbe5fb; --grid-bg: #fcfcfd; --grid-dot: #dfe2e7;
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 4%), 0 8px 24px -10px rgb(16 24 40 / 14%);
+  --shadow-card-soft: 0 1px 2px rgb(16 24 40 / 3%), 0 6px 18px -10px rgb(16 24 40 / 10%);
+  --shadow-float: 0 10px 30px rgb(0 0 0 / 25%);
+  --font: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --text: 14px; --text-small: 12px; --text-badge: 11px; --caption-spacing: 0.08em;
+  --radius: 16px; --radius-s: 6px; --radius-card: 14px; --radius-pill: 999px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font: var(--text)/1.4 var(--font); color: var(--ink); }
+.mock { padding: 16px; border-radius: var(--radius); background: var(--bg); color: var(--ink); }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.bar h2 { flex: 1 1 100%; margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.bar .sub { flex: 1 1 100%; margin: -4px 0 4px; color: var(--ink2); font-size: var(--text-small); }
+.btn { font: inherit; font-size: var(--text-small); font-weight: 500; padding: 4px 10px; border: 1px solid var(--line);
+  border-radius: var(--radius-s); background: var(--panel); color: var(--ink2); cursor: pointer; }
+.btn:hover { border-color: var(--card-hover); color: var(--ink); }
+.btn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.gwrap { position: relative; }
+.gscroll { height: 580px; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius);
+  background-color: var(--grid-bg); background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 16px 16px; cursor: grab; scrollbar-width: thin; scrollbar-color: var(--scroll) transparent; }
+.gscroll.panning { cursor: grabbing; user-select: none; }
+.graph { position: relative; }
+.recentre { position: absolute; top: 10px; right: 18px; z-index: 5; display: inline-flex; gap: 6px; align-items: center;
+  font: inherit; font-size: var(--text-small); font-weight: 600; padding: 5px 12px; border: 1px solid var(--accent);
+  border-radius: var(--radius-pill); background: var(--accent); color: #fff; box-shadow: var(--shadow-card); cursor: pointer; }
+.recentre[hidden] { display: inline-flex; visibility: hidden; }
+.following { position: absolute; top: 10px; left: 18px; z-index: 4; font-size: var(--text-badge); color: var(--ink3);
+  padding: 5px 10px; border-radius: var(--radius-pill); background: rgb(255 255 255 / 85%); border: 1px solid var(--line); }
+.following.off { visibility: hidden; }
+.cap { margin: 10px 2px 0; color: var(--ink3); font-size: var(--text-small); }
+
+/* the card, as css/components/card.css and chip.css draw it */
+.card { position: relative; z-index: 1; display: block; padding: 10px 12px; overflow: hidden; border: 1px solid var(--card-line);
+  border-radius: var(--radius-card); background: var(--panel); box-shadow: var(--shadow-card);
+  transition: opacity .15s, box-shadow .15s, border-color .15s; cursor: pointer; }
+.card:hover { border-color: var(--card-hover); }
+.card-top { display: flex; align-items: center; gap: 6px; }
+.tag.cr { color: var(--accent); font-size: var(--text-small); font-weight: 500; white-space: nowrap; }
+.lbl { min-width: 0; max-width: 170px; padding: 0 6px; overflow: hidden; border-radius: var(--radius-s); background: var(--chip);
+  color: var(--ink2); font-size: var(--text-small); text-overflow: ellipsis; white-space: nowrap; }
+.sb { display: inline-flex; flex: none; align-items: center; gap: 4px; margin-left: auto; padding: 0 6px; border: 1px solid var(--line);
+  border-radius: var(--radius-s); background: var(--panel); color: var(--c, var(--state-queued)); font-size: var(--text-badge); font-weight: 500; }
+.sb svg { width: 13px; height: 13px; fill: none; stroke: currentcolor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sb.queued { --c: var(--state-queued); background: var(--state-queued-tint); }
+.sb.working { --c: var(--state-working); background: var(--state-working-tint); }
+.sb.blocked { --c: var(--state-blocked); background: var(--state-blocked-tint); }
+.sb.ready { --c: var(--state-ready); background: var(--state-ready-tint); }
+.sb.waits { --c: var(--state-waits); background: var(--state-waits-tint); }
+.sb.merged, .sb.done { --c: var(--state-merged); background: var(--state-merged-tint); }
+.card-title { margin-top: 4px; overflow: hidden; font-weight: 500; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+.np { margin-top: 4px; overflow: hidden; color: var(--ink3); font-size: var(--text-small); text-overflow: ellipsis; white-space: nowrap; }
+.card-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: 10px -12px -10px; padding: 8px 12px;
+  border-top: 1px solid var(--band-line); background: var(--band); color: var(--ink3); font-size: var(--text-small); }
+.card-meta > * { white-space: nowrap; }
+.card-end { margin-left: auto; }
+.card.dim { opacity: .28; }
+.card.lit { box-shadow: var(--shadow-card), 0 0 0 2px var(--halo); }
+
+/* the arrows, as css/views/batch-graph.css */
+svg.edges { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-events: none; width: 100%; height: 100%; }
+svg.edges path { fill: none; stroke: var(--edge-line); stroke-width: 1.4; transition: stroke .15s, opacity .15s; }
+svg.edges path.hl { stroke: var(--accent); stroke-width: 2; }
+svg.edges path.dim { opacity: .15; }
+svg.edges .head { fill: var(--edge-arrow); stroke: none; }
+svg.edges .head.hl { fill: var(--accent); }
+svg.edges .head.dim { opacity: .15; }
+
+
+.zone { position: relative; padding: 14px 0 18px; }
+.zin { max-width: 720px; margin-inline: auto; padding: 0 56px 0 16px; display: flex; flex-direction: column; gap: 12px; }
+.zh { display: flex; align-items: baseline; gap: 8px; margin-bottom: 2px; }
+.zt { font-size: var(--text-small); font-weight: 600; letter-spacing: var(--caption-spacing); text-transform: uppercase; color: var(--ink2); }
+.zc { font-size: var(--text-badge); color: var(--count); }
+.zs { font-size: var(--text-small); color: var(--ink3); }
+.z-coming { background: transparent; }                                   /* the dotted grid shows: not built yet */
+.z-coming .zt { color: var(--ink3); }
+.z-progress { background: var(--accent-tint); border-block: 1px solid var(--accent-line); }
+.z-progress .zt { color: var(--accent); }
+.z-progress .zc { color: var(--accent-mid); }
+.z-finished { background: var(--band); border-top: 1px solid var(--band-line); }
+.z-finished .card { box-shadow: var(--shadow-card-soft); }
+.z-finished .zt { color: var(--ink3); }
+
+</style></head>
+<body><div id="app"></div>
+<script>
+/* Invented but plausible batch data: 5 finished, 3 in progress, 4 coming. */
+const CRS = [
+  { id: 'CR-201', slug: 'idempotency-keys', title: 'Add idempotency keys to checkout', state: 'merged', cost: 4.2, r: 2, pr: true, ago: 'merged 5 h ago', after: [] },
+  { id: 'CR-202', slug: 'split-payments', title: 'Split the payment service from orders', state: 'merged', cost: 7.85, r: 3, pr: true, ago: 'merged 4 h ago', after: ['CR-201'] },
+  { id: 'CR-203', slug: 'decimal-money', title: 'Move invoice amounts to a decimal type', state: 'merged', cost: 3.1, r: 1, pr: true, ago: 'merged 3 h ago', after: [] },
+  { id: 'CR-204', slug: 'webhook-retry', title: 'Retry policy for the shipping webhook', state: 'merged', cost: 2.65, r: 2, pr: true, ago: 'merged 2 h ago', after: [] },
+  { id: 'CR-205', slug: 'study-cache', title: 'Study: cache stampede on the catalog', state: 'done', cost: 5.4, r: 1, pr: false, ago: 'done 1 h ago', after: [] },
+  { id: 'CR-206', slug: 'stock-reservations', title: 'Stock reservations that expire', state: 'working', cost: 3.9, r: 2, pr: true, phase: 'Round 2: the Coder is on the expiry job', after: ['CR-203'] },
+  { id: 'CR-207', slug: 'coupon-stacking', title: 'Coupon stacking rules', state: 'ready', cost: 6.2, r: 3, pr: true, phase: 'Ready to merge, long gate green', after: ['CR-202'] },
+  { id: 'CR-208', slug: 'csv-export', title: 'Admin export to CSV', state: 'blocked', cost: 1.45, r: 1, pr: false, phase: 'Blocked: asks which columns', after: [] },
+  { id: 'CR-209', slug: 'key-rotation', title: 'Rotate webhook signing keys', state: 'queued', cost: 0, r: 0, pr: false, after: ['CR-206'] },
+  { id: 'CR-210', slug: 'search-by-sku', title: 'Order search by SKU', state: 'queued', cost: 0, r: 0, pr: false, after: ['CR-208'] },
+  { id: 'CR-211', slug: 'loyalty-ledger', title: 'Loyalty points ledger', state: 'queued', cost: 0, r: 0, pr: false, after: ['CR-207', 'CR-209'] },
+  { id: 'CR-212', slug: 'api-rate-limits', title: 'Rate limits per API key', state: 'queued', cost: 0, r: 0, pr: false, after: [] },
+];
+const WORD = { merged: 'Merged', done: 'Done', working: 'Working', ready: 'Ready', blocked: 'Blocked', queued: 'Queued', waits: 'Waits' };
+const IC = {
+  merged: '<path d="M3 7.5l2.5 2.5L11 4.5"/>',
+  done: '<path d="M3 7.5l2.5 2.5L11 4.5"/>',
+  working: '<circle cx="7" cy="7" r="5"/><path d="M7 4v3l2 1.2"/>',
+  ready: '<circle cx="7" cy="7" r="5"/><path d="M4.8 7.2l1.6 1.6 3-3.2"/>',
+  blocked: '<circle cx="7" cy="7" r="5"/><path d="M4.4 4.4l5.2 5.2"/>',
+  queued: '<circle cx="7" cy="7" r="5"/>',
+};
+const icon = (s) => `<svg viewBox="0 0 14 14" aria-hidden="true">${IC[s]}</svg>`;
+const isOpen = (c) => c.state !== 'merged' && c.state !== 'done';
+const zoneOf = (c) => (!isOpen(c) ? 'finished' : c.state === 'queued' ? 'coming' : 'progress');
+const ZONES = {
+  coming: { id: 'coming', title: 'Coming', sub: 'queued, not started' },
+  progress: { id: 'progress', title: 'In progress', sub: 'being worked now' },
+  finished: { id: 'finished', title: 'Finished', sub: 'merged or done' },
+};
+
+const node = (c) => `<article class="card node" data-id="${c.id}" tabindex="0">
+  <div class="card-top"><span class="tag cr">${c.id}</span><span class="lbl">${c.slug}</span><span class="sb ${c.state}">${icon(c.state)}<span>${WORD[c.state]}</span></span></div>
+  <div class="card-title">${c.title}</div>${c.phase ? `<div class="np">${c.phase}</div>` : ''}
+  <div class="card-meta">${c.r ? `<span>r${c.r}</span>` : '<span>not started</span>'}${c.after.length ? `<span title="waits for ${c.after.join(', ')}">⛓ ${c.after.length}</span>` : ''}${c.pr ? '<span>PR</span>' : ''}${c.ago ? `<span>${c.ago}</span>` : ''}<span class="card-end">$${c.cost.toFixed(2)}</span></div>
+</article>`;
+
+/* dependency level over all the rows: a CR comes after the CRs it waits for */
+function level(c, memo = {}) {
+  if (memo[c.id] != null) return memo[c.id];
+  memo[c.id] = 0;
+  memo[c.id] = c.after.length ? 1 + Math.max(...c.after.map((a) => level(CRS.find((x) => x.id === a), memo))) : 0;
+  return memo[c.id];
+}
+
+/* zones in display order. flip=false: Coming first (the owner's order); flip=true: Finished first (today's order).
+   `reverseRows`: in a vertical column, put the later CRs above, so that arrows run upward with the zones. */
+function zones(S) {
+  const memo = {};
+  const by = { coming: [], progress: [], finished: [] };
+  for (const c of CRS) by[zoneOf(c)].push(c);
+  const sorted = (rows, rev) => [...rows].sort((a, b) => (level(a, memo) - level(b, memo)) * (rev ? -1 : 1));
+  const rev = S.axis === 'v' && !S.flip;
+  const out = ['coming', 'progress', 'finished'].map((id) => ({ ...ZONES[id], rows: sorted(by[id], rev) }));
+  return S.flip ? out.reverse() : out;
+}
+
+/* ---------- the arrows ---------- */
+const LANE = 9, OUT = 12, CORNER = 6, HEAD = 8;
+function openEdges() {
+  const e = [];
+  for (const c of CRS) if (isOpen(c)) for (const a of c.after) if (isOpen(CRS.find((x) => x.id === a))) e.push([a, c.id]);
+  return e;
+}
+function laneEdge(r, x1, y1, x2, y2, x) {
+  const s = Math.sign(y2 - y1) || 1;
+  const rr = Math.max(0, Math.min(CORNER, Math.abs(y2 - y1) / 2, x - Math.max(x1, x2)));
+  return `M${x1},${y1} H${x - rr} Q${x},${y1} ${x},${y1 + s * rr} V${y2 - s * rr} Q${x},${y2} ${x - rr},${y2} H${x2}`;
+}
+function drawArrows(g, axis) {
+  const svg = g.querySelector('svg.edges');
+  if (!svg) return;
+  const gb = g.getBoundingClientRect();
+  const R = (id) => g.querySelector(`.node[data-id="${id}"]`).getBoundingClientRect();
+  const items = openEdges().map(([f, t]) => {
+    const a = R(f), b = R(t);
+    const up = b.top + b.height / 2 < a.top + a.height / 2;
+    return { f, t, a, b, y1: (up ? a.top + 14 : a.bottom - 12) - gb.top, y2: b.top + b.height / 2 - gb.top };
+  });
+  const same = (e) => axis === 'v' || Math.abs(e.a.left - e.b.left) < 20;
+  const colKey = (e) => (axis === 'v' ? 'all' : Math.round(e.a.left));
+  const lanes = {};
+  const base = {};
+  for (const e of items.filter(same).sort((p, q) => Math.abs(p.y2 - p.y1) - Math.abs(q.y2 - q.y1))) {
+    const k = colKey(e), lo = Math.min(e.y1, e.y2), hi = Math.max(e.y1, e.y2);
+    lanes[k] ??= [];
+    let n = 0;
+    while (lanes[k][n]?.some(([l, h]) => !(hi < l - 2 || lo > h + 2))) n++;
+    (lanes[k][n] ??= []).push([lo, hi]);
+    e.lane = n;
+    base[k] = Math.max(base[k] ?? 0, e.a.right - gb.left, e.b.right - gb.left);
+  }
+  let d = '', heads = {};
+  for (const e of items) {
+    const y1 = e.y1, y2 = e.y2;
+    if (same(e)) {
+      const x = base[colKey(e)] + OUT + e.lane * LANE;
+      const x1 = e.a.right - gb.left, x2 = e.b.right - gb.left;
+      d += `<path data-from="${e.f}" data-to="${e.t}" d="${laneEdge(0, x1, y1, x2, y2, x)}"/>`;
+      heads[e.t] = `<path class="head" data-to="${e.t}" d="M${x2},${y2} L${x2 + HEAD},${y2 - 4} L${x2 + HEAD},${y2 + 4} Z"/>`;
+    } else {
+      const right = e.b.left > e.a.left;
+      const x1 = (right ? e.a.right : e.a.left) - gb.left, x2 = (right ? e.b.left : e.b.right) - gb.left;
+      const k = Math.max(30, Math.abs(x2 - x1) / 2), sg = right ? 1 : -1;
+      d += `<path data-from="${e.f}" data-to="${e.t}" d="M${x1},${y1} C${x1 + sg * k},${y1} ${x2 - sg * k},${y2} ${x2},${y2}"/>`;
+      heads[e.t] = `<path class="head" data-to="${e.t}" d="M${x2},${y2} L${x2 - sg * HEAD},${y2 - 4} L${x2 - sg * HEAD},${y2 + 4} Z"/>`;
+    }
+  }
+  svg.innerHTML = d + Object.values(heads).join('');
+}
+
+/* hover: light a CR, what it waits for and what waits for it */
+function wireHover(g) {
+  const all = openEdges();
+  g.addEventListener('pointerover', (ev) => {
+    const n = ev.target.closest('.node');
+    if (!n) return;
+    const id = n.dataset.id;
+    const rel = new Set([id]);
+    for (const c of CRS) {
+      if (c.id === id) c.after.forEach((a) => rel.add(a));
+      if (c.after.includes(id)) rel.add(c.id);
+    }
+    g.querySelectorAll('.node').forEach((x) => x.classList.toggle('dim', !rel.has(x.dataset.id)));
+    g.querySelectorAll('svg.edges path:not(.head)').forEach((p) => {
+      const on = p.dataset.from === id || p.dataset.to === id;
+      p.classList.toggle('hl', on);
+      p.classList.toggle('dim', !on);
+    });
+    g.querySelectorAll('svg.edges .head').forEach((p) => {
+      const on = all.some(([f, t]) => (f === id || t === id) && t === p.dataset.to);
+      p.classList.toggle('hl', on);
+      p.classList.toggle('dim', !on);
+    });
+  });
+  g.addEventListener('pointerout', (ev) => {
+    if (!ev.relatedTarget?.closest?.('.node')) {
+      g.querySelectorAll('.dim,.hl').forEach((x) => x.classList.remove('dim', 'hl'));
+    }
+  });
+}
+
+/* ---------- the shell: toolbar, scroll box, centring on In progress, pan ---------- */
+function boot(cfg) {
+  const S = { axis: cfg.axis, flip: false, follow: true };
+  const root = document.getElementById('app');
+  root.innerHTML = `<div class="mock">
+    <div class="bar"><h2>${cfg.title}</h2><p class="sub">${cfg.sub}</p>
+      <button class="btn" id="flip">${cfg.flipLabel(false)}</button>
+      <button class="btn" id="sim">Simulate: CR-209 starts</button>
+      <button class="btn" id="away">Pan away (as the user does)</button>
+    </div>
+    <div class="gwrap"><div class="gscroll" id="gs"><div class="graph" id="g"></div></div>
+      <span class="following" id="fol">following In progress</span>
+      <button class="recentre" id="rec" hidden>◎ Recentre</button>${cfg.extra ? cfg.extra : ''}</div>
+    <p class="cap">${cfg.caption}</p></div>`;
+  const gs = root.querySelector('#gs'), g = root.querySelector('#g');
+  const rec = root.querySelector('#rec'), fol = root.querySelector('#fol');
+  let quiet = 0;
+  const still = () => (quiet = performance.now() + 150);
+  const sync = () => {
+    rec.hidden = S.follow;
+    fol.classList.toggle('off', !S.follow);
+    root.querySelector('#sim').classList.toggle('on', CRS.find((c) => c.id === 'CR-209').state === 'working');
+  };
+  function centre() {
+    const z = g.querySelector('[data-zone="progress"]');
+    if (!z) return;
+    const sb = gs.getBoundingClientRect(), zb = z.getBoundingClientRect();
+    still();
+    if (S.axis === 'v') gs.scrollTop += zb.top + zb.height / 2 - (sb.top + sb.height / 2);
+    else gs.scrollLeft += zb.left + zb.width / 2 - (sb.left + sb.width / 2);
+  }
+  function paint() {
+    g.innerHTML = cfg.layout(zones(S), S) + '<svg class="edges" aria-hidden="true"></svg>';
+    drawArrows(g, S.axis);
+    if (cfg.after) cfg.after(g, gs, S);
+    if (S.follow) centre();
+    sync();
+  }
+  const user = () => { if (performance.now() > quiet && S.follow) { S.follow = false; sync(); } };
+  gs.addEventListener('scroll', user, { passive: true });
+  gs.addEventListener('wheel', () => { S.follow = false; sync(); }, { passive: true });
+  /* a mouse drag on the background moves the box both ways, never from a card */
+  let pan = null;
+  gs.addEventListener('pointerdown', (ev) => {
+    if (ev.pointerType === 'touch' || ev.button !== 0 || ev.target.closest('.card,button,a')) return;
+    pan = { x: ev.clientX, y: ev.clientY, l: gs.scrollLeft, t: gs.scrollTop, moved: false };
+    gs.setPointerCapture(ev.pointerId);
+  });
+  gs.addEventListener('pointermove', (ev) => {
+    if (!pan) return;
+    const dx = ev.clientX - pan.x, dy = ev.clientY - pan.y;
+    if (!pan.moved && Math.hypot(dx, dy) < 4) return;
+    pan.moved = true;
+    gs.classList.add('panning');
+    gs.scrollLeft = pan.l - dx;
+    gs.scrollTop = pan.t - dy;
+    S.follow = false; sync();
+  });
+  const end = () => { pan = null; gs.classList.remove('panning'); };
+  gs.addEventListener('pointerup', end);
+  gs.addEventListener('pointercancel', end);
+  rec.addEventListener('click', () => { S.follow = true; paintLight(); });
+  const paintLight = () => { centre(); sync(); };
+  root.querySelector('#flip').addEventListener('click', (ev) => {
+    S.flip = !S.flip; ev.target.textContent = cfg.flipLabel(S.flip); S.follow = true; paint();
+  });
+  root.querySelector('#sim').addEventListener('click', () => {
+    const c = CRS.find((x) => x.id === 'CR-209');
+    c.state = c.state === 'queued' ? 'working' : 'queued';
+    c.phase = c.state === 'working' ? 'Round 1: the Coder started' : undefined;
+    c.r = c.state === 'working' ? 1 : 0;
+    paint();
+  });
+  root.querySelector('#away').addEventListener('click', () => {
+    still();
+    S.follow = false;
+    if (S.axis === 'v') gs.scrollTop = 0; else gs.scrollLeft = 0;
+    sync();
+  });
+  wireHover(g);
+  new ResizeObserver(() => { drawArrows(g, S.axis); if (S.follow) centre(); }).observe(gs);
+  document.fonts?.ready.then(() => { drawArrows(g, S.axis); if (S.follow) centre(); });
+  paint();
+  requestAnimationFrame(() => { drawArrows(g, S.axis); if (S.follow) centre(); });
+  return S;
+}
+
+
+const S = boot({
+  axis: 'v',
+  title: 'A · Vertical, full-width background bands',
+  sub: 'Coming on top, In progress in the middle, Finished at the bottom. Each zone is a full-width band: dotted grid (not built yet), teal tint (live), flat grey (done).',
+  flipLabel: (f) => (f ? 'Order: Finished on top (today)' : 'Order: Coming on top (new)'),
+  caption: 'Opens centred on the middle of the In progress band. Scroll, wheel or drag the background: it stops following and "Recentre" shows. "Simulate" moves CR-209 into In progress: a following box re-centres, a panned one stays.',
+  layout: (zs) => zs.map((z) => `<section class="zone z-${z.id}" data-zone="${z.id}"><div class="zin"><div class="zh"><span class="zt">${z.title}</span><span class="zc">${z.rows.length}</span><span class="zs">${z.sub}</span></div>${z.rows.map(node).join('')}</div></section>`).join(''),
+});
+
+</script></body></html>
