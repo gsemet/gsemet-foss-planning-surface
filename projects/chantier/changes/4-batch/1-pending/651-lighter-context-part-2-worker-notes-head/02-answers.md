@@ -8,3 +8,4 @@ Short name: `lighter-context-2`
 4. lighter-context-2-Q15: **Destination.** The running batch (batch-36), after CR-640 (user's factory mode, 2026-12-16; the Chief of Staff orders it `after CR-640`). Overlaps to name: CR-640, CR-638, CR-642, CR-645.
 Spec critic: the critic's findings 2, 3, 7, 8, 9 are in `work/critic-findings.md`; a second pass is not needed unless the spec changes much.
 Source: the un-split spec is copied in work/source-spec-unsplit.md (read that, not the original, which part 1's writer is cutting down). 
+5. lighter-context-2-Q16: docs/agents-and-models.md lines 258-259 (the context: line 'not measured') stay true until THIS CR shortens the context: line: update them here (from part 1's writer, 2026-12-16).
