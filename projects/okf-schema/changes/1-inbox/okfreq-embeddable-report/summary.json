@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "title": "okfreq: report pages another site can embed, with a manifest",
-  "summary": "okfreq delivers the report's page bodies and a JSON manifest with a format number, so a site such as Markdown OKF Studio embeds the report in its own frame and colours instead of redeveloping it.",
+  "summary": "A new option, --html-chunks, writes the report's page bodies and a JSON manifest with a format number, so a site such as Markdown OKF Studio embeds the report in its own frame and colours instead of redeveloping it.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "dc23d2766334d144ad437949002dbb961c0de262d86373103854ae0292e14e31",
     "02-answers.md": "5690ad0cc3ee9b9b38c14c86333f99bf1468e5f2e8c6c66793316c0a597a3442",
+    "03-change-spec.md": "118da990595b577c1047c8f837ecd7375df936dad1fc7b2cbd7f1f8e605c4d3e",
     "intake/request.md": "059d46a4ace30e1e1c909b6e24b629c366d493d08fe84eba55bd15be990486ed"
   },
-  "summarized": "2026-12-16T14:47:07Z"
+  "summarized": "2026-12-16T14:51:20Z"
 }
