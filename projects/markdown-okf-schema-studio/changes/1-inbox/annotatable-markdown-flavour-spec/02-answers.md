@@ -53,3 +53,10 @@ Spec critic: yes; a public, versioned format other tools may adopt, and kept add
 
 24. annotation-spec-Q24, modules (closes answer 20): the proposed table was shown and corrected on one point, so it is taken with it: GFM base (raw HTML included); **Annotations**; **Extensions** (replaces Interactive elements: radio lists, checkboxes outside lists, colour spans, GitHub alerts, `[TOC]` and `[[_TOC_]]`, wikilinks, context tags, and **SVG**: the `svg` fence and the raw `<svg>` block); **MyST** (replaces Directives; also footnotes, `{include}`, `{toctree}`, `{contents}`); **Diagrams**; **Properties**.
 25. annotation-spec-Q25 (closes answer 21): CFM 0.1 declares the deviations from GFM: bare e-mail, `mailto:` and `xmpp:` not linked; `~x~` literal; `~~~x~~~` struck with a tilde left on each side; `www.` opened as `https://`; disallowed HTML removed instead of shown as text. A separate change closes them right after.
+
+## Series 8 (2026-12-16, the owner)
+
+26. annotation-spec-Q26, rendering beside each example: "Capture du vrai Studio (Recommended)": a capture of the real Studio page, made again at each site build.
+27. annotation-spec-Q27, six minor points: "Oui, les six (Recommended)": (1) the Markdown addresses are `/cfm/index.md` and `/cfm/0.1/index.md`; (2) a wording fix keeps the version, a changed rule or example result changes it; (3) the tests follow the latest version, and an older version keeps its frozen pictures; (4) old bold alerts (`> **Note**`) are not mentioned; (5) the licence credits "the Markdown OKF-Schema Studio project", no person's name; (6) the new StRS "A tool author learns the Studio's Markdown from its specification" is approved by the owner.
+
+Follow-up: `close-the-gfm-gaps` closes the deviations of answer 25 right after this change, in the same next batch (its answers 1 and 2).
