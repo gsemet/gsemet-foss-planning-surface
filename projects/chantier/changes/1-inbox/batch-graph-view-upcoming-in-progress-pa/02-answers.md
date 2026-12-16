@@ -39,3 +39,22 @@ full-width background bands; B, vertical with In progress as a raised "stage"; C
 - Within a zone the order is reversed too, so that the whole column reads in one direction: a CR that
   waits for others sits above them (today it sits below them), and its arrows run upward. Ties stay in
   the record's order.
+
+## Q4. Dependency on CR-644
+
+- The user: "so this CR will depend on 644". It waits for CR-644 (`multi-project-batch-view-one-graph-per-b`,
+  the Batches page): `depends.json` says so. It lands after CR-644, changes the shared graph's order for
+  both pages, and reads CR-644's centring in the new order.
+- Status of "grilled enough?": the user said "not yet" and that something is missing (not named yet);
+  they also asked for a full-page mock of the multi-project view (see Q5).
+
+## Q5. A full-page mock of the multi-project view
+
+- The user asked for a full-page mock of the multi-project view (CR-644's Batches page) with the new
+  order: `work/prototypes/D-multi-project-page.html` (sidebar of "All projects" with Batches under
+  Notifications, four columns: three running, one paused; each column with its head, its graph in
+  prototype A's bands, its own vertical scroll; the row scrolls sideways).
+- It shows the three centring cases in one page: columns following In progress, one column panned away
+  (its "Recentre" button showing), and the paused batch with nothing in progress, centred on the seam
+  between Coming and Finished.
+- Waiting for the user's reaction to this mock.

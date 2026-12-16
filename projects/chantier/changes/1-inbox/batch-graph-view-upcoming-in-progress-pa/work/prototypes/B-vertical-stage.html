@@ -150,20 +150,20 @@ const node = (c) => `<article class="card node" data-id="${c.id}" tabindex="0">
 </article>`;
 
 /* dependency level over all the rows: a CR comes after the CRs it waits for */
-function level(c, memo = {}) {
+function level(c, memo = {}, rows = CRS) {
   if (memo[c.id] != null) return memo[c.id];
   memo[c.id] = 0;
-  memo[c.id] = c.after.length ? 1 + Math.max(...c.after.map((a) => level(CRS.find((x) => x.id === a), memo))) : 0;
+  memo[c.id] = c.after.length ? 1 + Math.max(...c.after.map((a) => level(rows.find((x) => x.id === a), memo, rows))) : 0;
   return memo[c.id];
 }
 
 /* zones in display order. flip=false: Coming first (the owner's order); flip=true: Finished first (today's order).
    `reverseRows`: in a vertical column, put the later CRs above, so that arrows run upward with the zones. */
-function zones(S) {
+function zones(S, rows = CRS) {
   const memo = {};
   const by = { coming: [], progress: [], finished: [] };
-  for (const c of CRS) by[zoneOf(c)].push(c);
-  const sorted = (rows, rev) => [...rows].sort((a, b) => (level(a, memo) - level(b, memo)) * (rev ? -1 : 1));
+  for (const c of rows) by[zoneOf(c)].push(c);
+  const sorted = (zr, rev) => [...zr].sort((a, b) => (level(a, memo, rows) - level(b, memo, rows)) * (rev ? -1 : 1));
   const rev = S.axis === 'v' && !S.flip;
   const out = ['coming', 'progress', 'finished'].map((id) => ({ ...ZONES[id], rows: sorted(by[id], rev) }));
   return S.flip ? out.reverse() : out;
@@ -171,9 +171,9 @@ function zones(S) {
 
 /* ---------- the arrows ---------- */
 const LANE = 9, OUT = 12, CORNER = 6, HEAD = 8;
-function openEdges() {
+function openEdges(rows = CRS) {
   const e = [];
-  for (const c of CRS) if (isOpen(c)) for (const a of c.after) if (isOpen(CRS.find((x) => x.id === a))) e.push([a, c.id]);
+  for (const c of rows) if (isOpen(c)) for (const a of c.after) if (isOpen(rows.find((x) => x.id === a))) e.push([a, c.id]);
   return e;
 }
 function laneEdge(r, x1, y1, x2, y2, x) {
@@ -181,12 +181,12 @@ function laneEdge(r, x1, y1, x2, y2, x) {
   const rr = Math.max(0, Math.min(CORNER, Math.abs(y2 - y1) / 2, x - Math.max(x1, x2)));
   return `M${x1},${y1} H${x - rr} Q${x},${y1} ${x},${y1 + s * rr} V${y2 - s * rr} Q${x},${y2} ${x - rr},${y2} H${x2}`;
 }
-function drawArrows(g, axis) {
+function drawArrows(g, axis, rows = CRS) {
   const svg = g.querySelector('svg.edges');
   if (!svg) return;
   const gb = g.getBoundingClientRect();
   const R = (id) => g.querySelector(`.node[data-id="${id}"]`).getBoundingClientRect();
-  const items = openEdges().map(([f, t]) => {
+  const items = openEdges(rows).map(([f, t]) => {
     const a = R(f), b = R(t);
     const up = b.top + b.height / 2 < a.top + a.height / 2;
     return { f, t, a, b, y1: (up ? a.top + 14 : a.bottom - 12) - gb.top, y2: b.top + b.height / 2 - gb.top };
@@ -224,14 +224,14 @@ function drawArrows(g, axis) {
 }
 
 /* hover: light a CR, what it waits for and what waits for it */
-function wireHover(g) {
-  const all = openEdges();
+function wireHover(g, rows = CRS) {
+  const all = openEdges(rows);
   g.addEventListener('pointerover', (ev) => {
     const n = ev.target.closest('.node');
     if (!n) return;
     const id = n.dataset.id;
     const rel = new Set([id]);
-    for (const c of CRS) {
+    for (const c of rows) {
       if (c.id === id) c.after.forEach((a) => rel.add(a));
       if (c.after.includes(id)) rel.add(c.id);
     }
