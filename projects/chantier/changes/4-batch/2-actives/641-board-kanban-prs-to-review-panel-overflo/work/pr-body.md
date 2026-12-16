@@ -10,7 +10,7 @@ On the web board's Batch page, the "PRs to review" block was drawn as two framed
 - **Very small cards.** A toggle in the same bar draws one-line cards: the CR number, the state icon and the first letters of the title (the full title is the tooltip). A click or Enter opens the CR's folder; the open CR stays marked.
 - **Remembered per browser.** The zoom and the toggle are kept through the client's preferences; with the storage off both still work until the page is closed.
 - The two pictures of the Batch page in `docs/web-board/` are made again.
-- Screenshots, each pair captioned before / after (taken at `feaaa93`, tree identical to `dcc8796`): the Kanban and Graph tabs on a phone (375px) and a laptop, the list scrolled to its end, the Kanban zoomed out and with very small cards
+- Screenshots, each pair captioned before / after: the Kanban and Graph tabs on a phone (375px) and a laptop, the list scrolled to its end, the Kanban zoomed out and with very small cards
 
 **Kanban, phone, panel open** (before, after)
 
