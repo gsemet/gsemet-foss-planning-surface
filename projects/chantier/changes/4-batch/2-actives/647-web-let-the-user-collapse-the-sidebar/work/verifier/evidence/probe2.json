@@ -209,7 +209,7 @@
    ],
    [
     "chantier.inbox.first",
-    "{\"shop-api|question:CR-145:w1:2026-06-18T10:22:00Z\":1797452528355,\"docs-portal|approval:CR-144:w1:2026-06-18T10:20:00Z\":1797452528355,\"shop-api|approval:CR-144:w1:2026-06-18T10:20:00Z\":1797452528355,\"docs-portal|blocked:CR-146:2026-06-18T10:11:03Z\":1797452528355,\"shop-api|blocked:CR-146:2026-06-18T10:11:03Z\":1797452528355}"
+    "{\"shop-api|question:CR-145:w1:2026-06-18T10:22:00Z\":1797452626999,\"docs-portal|approval:CR-144:w1:2026-06-18T10:20:00Z\":1797452626999,\"shop-api|approval:CR-144:w1:2026-06-18T10:20:00Z\":1797452626999,\"docs-portal|blocked:CR-146:2026-06-18T10:11:03Z\":1797452626999,\"shop-api|blocked:CR-146:2026-06-18T10:11:03Z\":1797452626999}"
    ]
   ]
  },
@@ -236,5 +236,82 @@
   "name": "storage refused: page loads expanded",
   "ok": true,
   "detail": null
+ },
+ {
+  "item": 6,
+  "name": "storage refused: control works, holds through a view change (no reload)",
+  "ok": true,
+  "detail": null
+ },
+ {
+  "item": 6,
+  "name": "storage refused: a reload forgets (page life only)",
+  "ok": true,
+  "detail": null
+ },
+ {
+  "item": 13,
+  "name": "French strings",
+  "ok": true,
+  "detail": {
+   "expanded_control": [
+    "Replier la barre latérale",
+    "Replier la barre latérale"
+   ],
+   "collapsed": [
+    "Déplier la barre latérale",
+    "Français",
+    "Planning sync synchronisé",
+    "Notifications (3)",
+    "shop-api"
+   ]
+  }
+ },
+ {
+  "item": 3,
+  "name": "upgraded icon, line as tooltip",
+  "ok": true,
+  "detail": {
+   "icons": [
+    {
+     "cls": "hico upgraded",
+     "title": "Chantier Board upgraded: reload the page",
+     "aria": "Chantier Board upgraded: reload the page",
+     "role": "img",
+     "vis": true
+    }
+   ],
+   "text": ""
+  }
+ },
+ {
+  "item": 3,
+  "name": "board stopped (my own pid)",
+  "ok": true,
+  "detail": {
+   "pid": 32612
+  }
+ },
+ {
+  "item": 3,
+  "name": "unreachable icon shows, line as tooltip",
+  "ok": true,
+  "detail": [
+   {
+    "cls": "hico unreachable",
+    "title": "Chantier Board unreachable: data 5 s ago",
+    "aria": "Chantier Board unreachable: data 5 s ago",
+    "vis": true
+   }
+  ]
+ },
+ {
+  "item": 3,
+  "name": "icon goes once the board is back (same port, restarted)",
+  "ok": true,
+  "detail": {
+   "icons_left": 0,
+   "same_url": true
+  }
  }
 ]
