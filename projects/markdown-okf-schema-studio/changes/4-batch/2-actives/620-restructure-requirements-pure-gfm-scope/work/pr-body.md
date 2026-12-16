@@ -29,9 +29,8 @@ Grade: 3. About 2,600 files change (every marker and citation of an id, 672 dele
 
 ## Known gaps
 
-- Citations of a split id without a scenario fragment (53) or on several parts (18) default to the first part, reviewed by rule rather than one by one.
-- The Verification notes of the split parts are not divided by scenario.
-- The wording check reports hundreds of advisory warnings on the existing texts; the follow-up rewords them.
+- The wording check reports 683 advisory warnings on the existing texts (the follow-up rewords them and makes two rules blocking).
+- SwRS-GFM-004 (table tints) and SwRS-GFM-012 (dark code background by a setting) stay in `gfm` as the specification names them, though `gfm` should hold no display setting: the owner decides.
 
 <details>
 <summary>Details</summary>

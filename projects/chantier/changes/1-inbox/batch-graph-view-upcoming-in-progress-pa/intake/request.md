@@ -1,0 +1,3 @@
+# Batch Graph view: upcoming, in progress, past, centred on in progress
+
+The owner, 2026-12-16: loves the Graph view of a batch but wants it reversed. Order: tasks coming first, then in progress, then past. The view must be centred on the central zone 'in progress', and the background must set the zones apart visually. The owner wants PROTOTYPES (HTML mocks) first, to check what it would look like, before any spec. Not for a batch yet: the owner has not said. Files to read: the batch Graph view of the web client (js/views, css/views, DESIGN.md), and the multi-project batch view CR (1-inbox/multi-project-batch-view-one-graph-per-b, spec 03-change-spec.md, one graph per column centred on running tasks): the two share the centring; name the overlap.
