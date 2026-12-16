@@ -24,9 +24,9 @@ flowchart LR
 
 - `test/page/editEqualityCorpus.ts`: the shared corpus; `test/page/chromiumPage.ts`: reads the diagnostics shown.
 - `test/integration/perfComplex.ts`, `perfCampaign.ts`, `perfCampaignReport.ts`, `test/probe/perfComplexDocument.ts`, `perfComplexMeasure.ts` and their tests in `test/build/`: the campaign additions. The five existing documents keep their SHA-256.
-- `package.json`, `scripts/visual-scope-paths.txt`, `test/build/test_workflows.py`: the new tests and corpus are listed where the visual scope expects them; `justfile`, `test/visual/capture.py`: the shards run in parts 2 to 4.
+- `package.json`: the `test:equality` script; `scripts/visual-scope-paths.txt`: the render corpus the equality tests share; `test/build/test_workflows.py`, `justfile`, `test/visual/capture.py`: the shards run in parts 2 to 4.
 - `CONTRIBUTING.md`: "Performance campaign" describes the additions.
-- `src/core/render/incrementalRender.ts`, `mystRenderer.ts`: labels, `{ref}`, `{numref}`, `{eq}` and link definitions stay on the chunked render (per-chunk context in the cache key); footnotes, table-of-contents markers and label targets across chunks keep the full render. `test/core/render/referenceChunks.test.ts`: the counter test.
+- `src/core/render/incrementalRender.ts`, `mystRenderer.ts`: labels, `{ref}`, `{numref}`, `{eq}` and link definitions stay on the chunked render (per-chunk context in the cache key); footnotes, table-of-contents markers and label targets across chunks keep the full render. `test/core/render/referenceChunks.test.ts`: the counter test; `test/core/render/incrementalRender.test.ts` and `test/core/security/incrementalSanitizeCases.ts`: the render and sanitizer equality cases of the new constructs.
 - `requirements/`: scenarios S13 and S14 (references on the chunked render) of `LIFE-069`, a dated log entry, refreshed coverage.
 
 ## Impacts
@@ -62,8 +62,8 @@ Grade: 2. Tests, campaign code, a requirement scenario, and the chunking of the 
 - [x] Changelog: No user-facing change
 - [x] Local gates at `f9358a6`: `just check` passes
 - [x] Review: approved at `f9358a6`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `f9358a6`
+- [x] CI green at `f9358a6`
 
 </details>
 
