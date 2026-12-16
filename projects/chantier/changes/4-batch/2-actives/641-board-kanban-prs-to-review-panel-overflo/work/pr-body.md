@@ -10,33 +10,33 @@ On the web board's Batch page, the "PRs to review" block was drawn as two framed
 - **Very small cards.** A toggle in the same bar draws one-line cards: the CR number, the state icon and the first letters of the title (the full title is the tooltip). A click or Enter opens the CR's folder; the open CR stays marked.
 - **Remembered per browser.** The zoom and the toggle are kept through the client's preferences; with the storage off both still work until the page is closed.
 - The two pictures of the Batch page in `docs/web-board/` are made again.
-- Screenshots, each pair captioned `before 0e1b3d7` / `after feaaa93`: the Kanban and Graph tabs on a phone (375px) and a laptop, the list scrolled to its end, the Kanban zoomed out and with very small cards
+- Screenshots, each pair captioned before / after (taken at `feaaa93`, tree identical to `dcc8796`): the Kanban and Graph tabs on a phone (375px) and a laptop, the list scrolled to its end, the Kanban zoomed out and with very small cards
 
-**Kanban, phone, panel open** (before `0e1b3d7`, after `feaaa93`)
+**Kanban, phone, panel open** (before, after)
 
-![before 0e1b3d7 kanban phone](https://github.com/user-attachments/assets/4306d37a-6e46-4daf-98e5-445ef265889a)
+![before kanban phone](https://github.com/user-attachments/assets/4306d37a-6e46-4daf-98e5-445ef265889a)
 
-![after feaaa93 kanban phone](https://github.com/user-attachments/assets/25bb3c13-567c-4731-b47a-a82775948ca8)
+![after kanban phone](https://github.com/user-attachments/assets/25bb3c13-567c-4731-b47a-a82775948ca8)
 
-**Kanban, phone, list scrolled to its end** (before `0e1b3d7`, after `feaaa93`)
+**Kanban, phone, list scrolled to its end** (before, after)
 
-![before 0e1b3d7 list end phone](https://github.com/user-attachments/assets/23849ebd-4340-471f-8d32-cf160c6637b4)
+![before list end phone](https://github.com/user-attachments/assets/23849ebd-4340-471f-8d32-cf160c6637b4)
 
-![after feaaa93 list end phone](https://github.com/user-attachments/assets/83125e98-10a4-4dcb-8e7e-9ac051341fb2)
+![after list end phone](https://github.com/user-attachments/assets/83125e98-10a4-4dcb-8e7e-9ac051341fb2)
 
-**Graph, phone** (before `0e1b3d7`, after `feaaa93`)
+**Graph, phone** (before, after)
 
-![before 0e1b3d7 graph phone](https://github.com/user-attachments/assets/229e527c-ed31-43b4-b97e-37bc2e84b5ca)
+![before graph phone](https://github.com/user-attachments/assets/229e527c-ed31-43b4-b97e-37bc2e84b5ca)
 
-![after feaaa93 graph phone](https://github.com/user-attachments/assets/9bbedca0-d664-4645-94fe-9ba65c7b1da8)
+![after graph phone](https://github.com/user-attachments/assets/9bbedca0-d664-4645-94fe-9ba65c7b1da8)
 
-**Kanban zoomed out** (after `feaaa93`)
+**Kanban zoomed out** (after)
 
-![after feaaa93 kanban zoomed out](https://github.com/user-attachments/assets/913a06aa-4c41-48dd-a438-4ad208332b37)
+![after kanban zoomed out](https://github.com/user-attachments/assets/913a06aa-4c41-48dd-a438-4ad208332b37)
 
-**Very small cards** (after `feaaa93`)
+**Very small cards** (after)
 
-![after feaaa93 very small cards](https://github.com/user-attachments/assets/7eb5546e-f4c0-4b2a-bae0-578c7b8ea7ba)
+![after very small cards](https://github.com/user-attachments/assets/7eb5546e-f4c0-4b2a-bae0-578c7b8ea7ba)
 
 
 ## Blast radius
@@ -83,11 +83,11 @@ Users see one framed PR block that never pushes the page, a zoomable kanban and 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code, 17 of them): `test_board_prs_block_web.py`, `test_board_pan_web.py`
-- [x] Local gates at `feaaa93`: `just check-changed` pass (375 tests), `web_narrow_audit.py` at 375, 600, 760, 900, 1100 pass (155 pairs, 0 defects), long gate pass
-- [x] Evidence: before at `0e1b3d7`, after at `feaaa93`
-- [x] Review: approved at `0e1b3d7`, committed as `feaaa93`
-- [x] Verified at `feaaa93`
-- [x] CI green at `feaaa93`
+- [x] Local gates at `dcc8796` (carried from `feaaa93`): `just check-changed` pass (375 tests), `web_narrow_audit.py` at 375, 600, 760, 900, 1100 pass (155 pairs, 0 defects), long gate pass
+- [x] Evidence: before on the base, after at `dcc8796` (carried from `feaaa93`)
+- [x] Review: approved at `dcc8796` (carried from `feaaa93`)
+- [x] Verified at `dcc8796` (carried from `feaaa93`)
+- [ ] CI green at `dcc8796`
 
 </details>
 
