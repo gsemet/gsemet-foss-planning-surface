@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Radio group aria-owns follows its options after a line shift",
+  "summary": "Specification written, two questions open for the Chief of Staff. After a patch that moves lines, a radio group in a mixed list keeps the old ids in aria-owns; the page renumbering leaves that attribute out. Fix, failing tests, a scenario in MDEXT-005 and a changelog line.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "366ab941671912558f72f42bf8ff330536482a515cbf296240640c89f51024fe",
+    "02-answers.md": "12217f864beea52a0bc28087c559998f31cc9da61043dc83f1ab984e5234a736",
+    "03-change-spec.md": "dbb31b1069f41df923f2fb463c78483beadf37cdeef3a0a01894250eee6b8855",
+    "intake/request.md": "a53706f0282013cc54b23f8349d63308daafc6dc97d6a9b1d804408ebcdfd033"
+  },
+  "summarized": "2026-12-16T13:26:20Z"
+}

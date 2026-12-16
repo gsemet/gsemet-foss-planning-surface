@@ -12,3 +12,11 @@ CoS decisions (routine gaps):
 - The stale `aria-owns` defect is a separate CR (`radio-aria-owns-stale`), not part of this one.
 - Requirements: read against the new code `SwRS-MDOKFSTUDIO-LIFE-069`, `LIFE-119`, `REVIEW-223`, `REVIEW-224`, `TABLE-127` as the specification says. They have been renumbered or reworded by the requirements rework (CR-620 and the rewrites before this CR): look the identifiers up in the current `requirements/` tree, never from memory.
 - Never at the same time as another Driver on `src/session/features/rendering.ts`, `contentMorph.ts` or `contentPatch.ts`: CR-619 and CR-629 come before and after it.
+
+CoS decisions on the spec-writer's open questions (2026-12-16):
+
+- **Q1 (characters posted):** count only the `previewContentPatch` messages. The source text of the document that the host also posts after each render is named as a known limit in the specification.
+- **Q2 (red proof for "characters posted" in step 2):** the red proof is the edit that follows a thread-only change (it posts the whole content today). The plain one-word edit stays as a guard test.
+- **Q3 (a page counter already equal before step 3):** the Driver reports the figures. The test of which threads are planned again is the red proof. A counter that is already green before the step is reported as such, never made red on purpose.
+- **Q4 (beside the requirement rewrites):** keep the ban. This CR runs after CR-619, the radio fix (`radio-aria-owns-stale`), CR-622 and CR-630 (the rewrites of the requirements it reads: `TABLE-127`, `REVIEW-223`, `REVIEW-224`, `LIFE-069`), and before CR-629.
+- **Q5:** yes, the CR closes the inbox item `make-a-page-patch-cost-follow-the-change` with a link to its pull request, as CR-614 said.

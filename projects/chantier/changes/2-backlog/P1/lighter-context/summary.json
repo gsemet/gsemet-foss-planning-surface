@@ -1,14 +1,15 @@
 {
   "schema": 1,
-  "title": "Lighter context: a short AGENTS.md, lean Driver threads, terse returns",
-  "summary": "Short AGENTS.md (rules only, guard 500 lines and 18 KB), CLI scope moved to CONSTITUTION.md; worker notes with a 15-line head block read by range; heaviest CLI outputs shortened. Alone in batch-36, after verify-once.",
+  "title": "Lighter context: short AGENTS.md, notes read by range, lean CLI output",
+  "summary": "AGENTS.md keeps the rules only (guard: 500 lines, 18 KB); the CLI scope moves to CONSTITUTION.md, indexed by theme. Worker notes open with a 15-line head block, read by range. New short status <cr>, shorter context: line. Batch-36, after verify-once.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "c16160cc7994e832b12f0972016980b0c9a8d6e486622fbceadf69cb785d351d",
-    "02-answers.md": "4fde6a4a8b92bd7c55de130277f8c4a3e287dec01f47c90adc68c789cc604dae",
+    "02-answers.md": "fbac66cdfcc20a6127d9b2a4ef5c7e5b86cdb7c0e03e04e19a2f3e07dec6fe10",
+    "03-change-spec.md": "8babeff1608f777d1924ba528d16865eab8e38b3529d4fc61b95f404086126a8",
     "intake/request.md": "5f6388971aeab6fea2630de323d51c7b011b24896f7e1f0471229d6e88cbfb18"
   },
-  "summarized": "2026-12-16T10:39:26Z"
+  "summarized": "2026-12-16T13:25:45Z"
 }

@@ -33,9 +33,10 @@ the stack's base, with CR-640's edits in it.
 | Q8 | The moved text goes to one `CONSTITUTION.md` at the repository's root. Replaces Q3's `docs/cli-scope.md`. |
 | Q9 | Three figures are reported by the next real batch's retro, with an expectation and no target. Only the size guard and the frozen eval's audit pass or fail. |
 | Q10 | Grilled enough; running batch, alone, after CR-640. |
-
-The index and headings of `CONSTITUTION.md` (section 1) are the Griller's proposal in Q8, which the
-user has not confirmed: see question 1.
+| Q11 (1) | `CONSTITUTION.md` opens with an index and has one heading per theme, so a pointer names a section (section 1). |
+| Q11 (2) | The baseline of a Driver's first call is 69.9k tokens, measured the same way on batch-35's transcripts. The 62k of Q9 stays as the 2026-12-04 trial's figure. |
+| Q11 (3) | This PR writes batch-35's figure on the host row, dated and marked "before the shorter `AGENTS.md`". The first small CR after the next real batch's retro writes the new one (section 6). |
+| Q11 (4) | `cr-path.md` gets "never `git worktree list`" next to "Never `git branch -a`" (section 4). The CI reads (`gh pr checks`) are filed apart. |
 
 ## What was measured
 
@@ -49,8 +50,8 @@ spec-writer. A context is the sum of a call's input, cache read and cache write 
 | Inspector | 80 | 30,851 | 75,126 |
 | Coder | 60 | 31,663 | 96,080 |
 
-- **The Driver's start.** Q9 gives about 62k tokens, the figure of the 2026-12-04 trial. The same
-  measure on batch-35 itself gives about 70k (question 2).
+- **The Driver's start.** The baseline is batch-35's own 69.9k tokens. The 62k that Q9 gives is the
+  2026-12-04 trial's figure, kept as such (Q11).
 - **Worker replies are already short (Q5's check).** 247 replies, 1,322 characters on average,
   2,956 at most. The study's "13 reports of about 2k tokens each" is not confirmed as replies.
 - **Reads of notes files explain part of it.** In 35 Driver sessions: `r<n>.md` 18 reads, 129.7k
@@ -68,6 +69,10 @@ spec-writer. A context is the sum of a call's input, cache read and cache write 
 | the `context:` line | 291 lines, 39.4k characters | On T3 Code it never changes: "not measured", then the limits. Shortened. |
 | `log` | 13 runs, 11.6k characters | Small. Not shortened. |
 | `rules`, `take`, `verdict`, `lease`, `gate`, `push`, `next` | small | Their long results were files chained in the same call. Not shortened. |
+
+Two larger reads are not CLI outputs. 14 Driver calls that listed the git worktrees returned about
+86k characters, nearly all old worktrees: section 4 stops them. 176 reads of `gh pr checks` results
+returned about 152k: filed apart (Q11).
 
 The "first CLI listing of 37.7 KB" of the study was not found. Bare `help` and `--help` print about
 18 KB today, but no Driver of batch-35 was seen running either.
@@ -163,7 +168,7 @@ The CLI checks nothing here: these are card rules.
 
 | File | Edit | Also edited by CR-640 |
 |---|---|---|
-| `references/topics/cr-path.md` | The read rule of section 3, in "Workers" where the reply's format is checked; `status <cr>` (section 5) | yes |
+| `references/topics/cr-path.md` | The read rule of section 3, in "Workers" where the reply's format is checked; `status <cr>` (section 5); "never `git worktree list`" next to "Never `git branch -a`" | yes |
 | `references/verifier.md` | The head block in the description of `verify.md` | yes |
 | `references/coder.md`, `investigator.md`, `debugger.md`, `conflict-resolver.md` | The head block in the description of their file | no |
 | `references/cr-driver.md` | Only if its "Never take a large output whole" sentence needs to agree | no |
@@ -209,11 +214,15 @@ three: `status <cr>` prints at most 1,500 bytes. The exact short `context:` line
 ### 6. The host row `start-driver`
 
 In `skills/chantier/references/hosts/t3code.json` and in `docs/proofs/t3code.md`, section
-`start-driver`: the row gives the new measured first call of a Driver in chantier's repository, with
-its date, and still says what the host does not allow: no `delegate_task` setting removes the host's
-own text, tools, skills or agents from a Driver's start. The proof page keeps the older figures,
-dated, and adds batch-35's (69.9k on average over 35 Drivers) and the new one. A figure that has not
-been measured is never written as measured; when to measure is question 3.
+`start-driver`: the row gives batch-35's measured first call of a Driver in chantier's repository
+(69.9k tokens on average over 35 Drivers, 2026-12-10 to 2026-12-12), marked "before the shorter
+`AGENTS.md`". It still says what the host does not allow: no `delegate_task` setting removes the
+host's own text, tools, skills or agents from a Driver's start. The proof page keeps the older
+figures, dated, and adds batch-35's with the same mark.
+
+A Driver's start loads the main checkout's `AGENTS.md`, so the figure with the shorter file exists
+only after the merge. This PR does not write it, nor an estimate in its place: the first small CR
+after the next real batch's retro writes it in both files.
 
 ## Out of scope
 
@@ -221,6 +230,8 @@ been measured is never written as measured; when to measure is question 3.
 - The steering sessions' wakes: the watcher's noise, the heartbeats, plain `status`.
 - How a Driver is started, a native `Agent` Driver included.
 - The workers' replies, the length of the notes, and `pr-body.md`.
+- The Driver's CI reads (`gh pr checks`), which the Chief of Staff files as a separate item.
+- The host row's figure with the shorter `AGENTS.md`, written by a later small CR (section 6).
 - `verifier/matrix-r<n>.md`, `before-after.md` and the specification, which Q5 does not name.
 - Rewriting the rules that stay in `AGENTS.md`, or the rules that move.
 - The planning surface's `AGENTS.md`, and those of the eval kit and of users' projects.
@@ -238,6 +249,8 @@ been measured is never written as measured; when to measure is question 3.
 | `verdict` still reads `verify.md` | A test records `VERIFIED` on a `verify.md` whose `Head:` line is inside a head block. |
 | `status <cr>` | Tests: its content on the prepared batch, its size, the refused options, an unknown CR; plain `status` is unchanged. |
 | The `context:` line | Tests: short on T3 Code and Copilot for `round`, `note` and `phase --note`, whole at `take`, unchanged on Claude Code. |
+| The worktree list is ruled out | The Verifier reads "never `git worktree list`" next to "Never `git branch -a`" in `cr-path.md` at the head. |
+| The host row is honest | The Verifier reads batch-35's figure, its dates and its mark in `t3code.json` and `docs/proofs/t3code.md`, and no figure given for the shorter file. |
 | The cards do not grow | `test_the_cards_stay_within_their_totals` passes with neither figure raised. |
 
 Gates: `just check-changed <base>` for each worker; every `just check` and `just eval-dry-run` job
@@ -249,24 +262,9 @@ After the merge, not a condition of it:
   included. It cannot see `AGENTS.md`, so it judges the cards and the CLI only. Its notes files show
   whether the head blocks are written and read.
 - **The next real batch's retro** reports a Driver's first call, a Driver's average context and a
-  worker's start context, measured as in "What was measured", against batch-35. A smaller drop than
-  expected is a retro point, not a failure.
+  worker's start context, measured as in "What was measured", against batch-35's table there (69.9k
+  tokens for a Driver's first call). A smaller drop than expected is a retro point, not a failure.
 
-## Questions for the Chief of Staff
+## Open questions
 
-1. **The shape of `CONSTITUTION.md`.** Q8's index and one heading per theme are the Griller's
-   proposal, not confirmed by the user. The specification assumes yes, because without them the
-   pointer cannot name a part to read. Confirm?
-2. **The baseline.** Q9 says about 62k tokens for a Driver's first call; batch-35's own transcripts
-   give 69.9k. Recommended: compare with 69.9k, measured the same way, and keep 62k as the
-   2026-12-04 trial's figure. Otherwise the retro would understate the drop by about 8k. Agreed?
-3. **When the host row's new figure is measured (Q4).** A Driver's start loads the main checkout's
-   `AGENTS.md`, so the real figure exists only after the merge. Recommended: this PR writes
-   batch-35's figure, dated and marked "before the shorter `AGENTS.md`", and the first small CR after
-   the next real batch's retro writes the new one. The alternative is a trial Driver started on the
-   CR's worktree before the merge, if T3 Code allows it, which has not been tried. Which one?
-4. **Two larger reads that no answer covers.** In batch-35, 14 Driver calls that listed the git
-   worktrees returned about 86k characters, nearly all old worktrees, and reads of
-   `gh pr checks` results about 152k over 176 calls. Neither is a CLI output, so this CR leaves them.
-   Recommended: let this CR add "never `git worktree list`" next to "Never `git branch -a`" in
-   `cr-path.md`, and file the CI reads apart. Add it, or leave both?
+None.

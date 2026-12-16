@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Collapse Chantier Web's sidebar to a strip of icons",
+  "summary": "Specified, no open question. A control collapses the sidebar to a strip of icons on a wide screen, and the browser remembers it for every project. The menu moves to the bottom at 1000px of window instead of 760px, the audit's threshold; the pages keep their layout.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "73d4946784b5bb48eb9dcbaf4d36a3d09f5b8569742ead537005879def68d12d",
+    "02-answers.md": "ff4f18a89f0cbbd498e6d42b50675824d0eaf1fb3e8a05cc5d291ecd381f2140",
+    "03-change-spec.md": "61d914ac444251da98d47aed05dc33370ce0c013af2394e881733d948afa8897",
+    "intake/request.md": "da0c77ffbcb6d074d811ed1e4ef5ae0e51f241b7da0ba7b0acb129787e6ae020"
+  },
+  "summarized": "2026-12-16T13:25:54Z"
+}

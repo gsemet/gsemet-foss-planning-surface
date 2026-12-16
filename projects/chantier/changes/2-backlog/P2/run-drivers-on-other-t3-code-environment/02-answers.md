@@ -20,3 +20,9 @@ Count the environments too: `cost`, `close` and `status` read, read-only, the T3
 
 ## Q7 How the Foreman chooses an environment, and priority (2026-12-15)
 Not answered: the user asked to put the CR in P2 for now and leave it open (not grilled enough). Candidate criteria offered and not chosen: the load read from each environment, a per-environment cap of Drivers, a CR's needs (system, tools), an allow-list of environments in `chantier.yaml`. Also open: the effect of an environment going offline, the link to the per-surface cap CR (P1), and the models, logins and tools each environment needs.
+
+## Q8 Files move over the network, not through git (2026-12-16)
+The user noticed that, with Q3 and Q4, the planning state travels over the network (the Board's `cli.run`) and not through git. Confirmed, with limits: the code still goes through git (the Driver's worktree on the other machine is a clone of the code repository, and `chantier push` publishes its branch to the forge); the planning state goes through the Board; `work/` files do not travel at all. Consequences for the spec: the Board must be reachable from the other machine (`board.host: network`, plain HTTP, the private key in clear on the network); anything that reads a remote Driver's `work/` files (Foreman, Chief of Staff, the web board) cannot; the CLI's names are now Board, Chantier Web, forge reader and planning sync (the older words server, hub and writer are retired in AGENTS.md).
+
+## Q9 Network exposure of the Board for a remote Driver (2026-12-16)
+Not sure. Left open: whether a trusted local network with the private key in clear is acceptable, or the channel must be protected (VPN, tunnel, allow-list). To settle before any specification.

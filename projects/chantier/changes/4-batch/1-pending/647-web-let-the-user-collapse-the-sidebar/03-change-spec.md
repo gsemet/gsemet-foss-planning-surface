@@ -16,7 +16,7 @@ After this change:
 - on a narrower window, the menu moves to the bottom of the screen at 1000px instead of 760px.
   Nothing collapses by itself.
 
-## Decisions (from `02-answers.md`, the user, 2026-12-15)
+## Decisions (from `02-answers.md`, the user, Q1 to Q8 on 2026-12-15, Q9 and Q10 on 2026-12-16)
 
 | # | Decision |
 |---|---|
@@ -28,6 +28,8 @@ After this change:
 | Q6 | At the new threshold the menu only moves. The pages keep their wide layout; their case is the audit's subject. |
 | Q7 | Screenshots in light only: the board has no dark theme. This replaces "light and dark" in `01-intent.md`. |
 | Q8 | The counts go in the tooltips, with a small mark on Notifications when its count is not zero. The data-age line is hidden, with "unreachable" kept as an icon whose tooltip is the line. The language button is kept as an icon. The control is at the top of the sidebar, by the project switcher. No keyboard shortcut: a button usable with the keyboard. |
+| Q9 | The file panel and the title row's mode switch stay at 760px. `DESIGN.md`'s list of what the menu holds is corrected. |
+| Q10 | Collapsed, "Chantier Board upgraded: reload the page" is kept as an icon, like "unreachable", with the text as its tooltip. "No data yet" stays hidden. |
 
 **The threshold is 1000px.** The audit (CR-634 `web-audit`, merged 2026-12-15 as PR #664) recommends
 it in `work/audit/report.md`, and `DESIGN.md`, "The menu", names `web-sidebar` as the CR that applies
@@ -64,14 +66,21 @@ Files: `index.html`, `css/tokens.css`, `css/shell.css`, `css/sidebar.css`, `css/
   names the state in its tooltip and accessible name, as the phone bar's `dot` in
   `js/ui/plansync.js` already does. A click opens today's panel (300px wide), whole and unclipped,
   with **Sync now**. A project with no planning surface has no pill today, and has no icon.
-- **The data line** (`#heard`) is hidden. When the Chantier Board is unreachable, an icon stands in
-  its place, with the whole line (`foot.unreachable`) as tooltip and accessible name. It goes when
-  the Board answers again. Question 2 covers the line "Chantier Board upgraded: reload the page".
+- **The data line** (`#heard`) is hidden, "No data yet" (`foot.never`) included, but for two states,
+  where an icon stands in its place with the whole line as tooltip and accessible name:
+  - the Chantier Board is unreachable (`foot.unreachable`); the icon goes when the Board answers
+    again;
+  - the Chantier Board was upgraded, "Chantier Board upgraded: reload the page" (`foot.upgraded`);
+    the icon stays as long as the line does today.
+
+  One icon at a time: when both are true, the upgraded one, the order `heard` in `js/ui/sidebar.js`
+  already follows.
 - **The language button** shows its icon only. Its tooltip and accessible name are the word it
   shows today, and a click does what it does today.
 - **The section words** (`#views-label`, `#sync-label`) are not shown. The `nav` keeps its
   accessible name.
-- **New icons** (the control, unreachable) go in `js/ui/icons.js`, which has neither today.
+- **New icons** (the control, unreachable, upgraded) go in `js/ui/icons.js` where it has none that
+  fits.
 - **Expanded** is today's sidebar, unchanged but for the control.
 
 ### 2. The control
@@ -122,7 +131,8 @@ used in a media query, so the value is written in each rule, and a test keeps th
 - `defaultTab` in `js/core/store.js` and `PHONE` in `js/ui/cr-column.js`: they choose what a page
   shows. Their comments, which call 760px the menu's step, are corrected.
 - The file panel and its backdrop (`css/components.css`, `css/panel.css`) and the title row's mode
-  switch (`css/views/batch.css`): see question 1. This specification is written with them at 760px.
+  switch (`css/views/batch.css`) (Q9). The comment in `batch.css` that calls 760px the menu's step is
+  corrected.
 - Every `@container page (...)` rule and `js/core/page-width.js`: untouched.
 
 The comments that tie the page's scroller to 760px (`js/main.js`, `js/views/batch-touch.js`) say
@@ -132,8 +142,9 @@ The comments that tie the page's scroller to 760px (`js/main.js`, `js/views/batc
 
 - `DESIGN.md` gains a rule for the strip, its control, its marks and the kept choice, and the new
   token. "The menu" states **1000px** as the value in force, without the sentences on the state
-  before `web-sidebar`, and its list of what the menu holds and of its sheets matches section 4
-  (`picker.css` has no such rule). Every other sentence that ties the sidebar, the bars, the
+  before `web-sidebar`. Its list of what the menu holds and of its sheets matches section 4: "the
+  panel covering the page" and "the title row's mode switch" leave it, stated as page content that
+  stays at 760px (Q9), and so do `panel.css` and `picker.css` (which has no such rule). Every other sentence that ties the sidebar, the bars, the
   language button or the page's scroller to 760px, or calls the sidebar always 248px, is corrected:
   "The shell's height", "The language button", "Layout organisation", "The Batch views" (narrow
   touch screen), and any other the Coder finds.
@@ -185,14 +196,17 @@ On the real Chantier Web served from the PR's head, on the demo surface with sev
    count give it there.
 2. Notifications has its mark with a count above zero, and none at zero.
 3. With the Chantier Board stopped, the unreachable icon shows, with the line as its tooltip; it
-   goes once the Board is back.
+   goes once the Board is back. With the page told that the Board was upgraded, the upgraded icon
+   shows, with its line as tooltip. With neither, no icon and no data line shows.
 4. Collapsed: the project menu and the sync panel open whole, over the main area, and work.
 5. The main area is wider by the width the sidebar gave up, measured before and after.
 6. The choice, collapsed then expanded, holds after a reload and after a change of project. With
    storage refused, the control still works until the page is closed.
 7. The control works with the keyboard alone, and focus stays on it.
 8. At 1001px the sidebar shows, with no bottom bar. At 1000px the bottom bar and the phone bar show,
-   with no sidebar and no control, whatever the kept choice.
+   with no sidebar and no control, whatever the kept choice. At 1000px and 761px an open file still
+   slides in from the right over the dimmed page, and the title row's mode switch keeps the small
+   texts beside its pills; both change at 760px, as today.
 9. At 1000px, 900px, 761px and 375px, the bottom bar hides no page content, toast or open file panel's
    content, and each page scrolls to its end.
 10. Going to 1000px or less and back leaves the kept choice as it was.
@@ -210,14 +224,4 @@ the long gate, `just scenario`, applies, with the Windows run owed as the batch'
 
 ## Questions for the Chief of Staff
 
-1. **Do the file panel and the title row's mode switch move at 1000px too?** Q6 says the menu only,
-   and the pages keep their wide layout. `DESIGN.md`, "The menu", as the audit wrote it, counts as
-   part of the menu "the panel covering the page" and "the title row's mode switch". If they move,
-   between 761px and 1000px an open file fills the screen instead of sliding in from the right over
-   the dimmed page, and the Batch page's title row takes its compact form (the mode and legend pills
-   stay, the small texts beside them go). Proposed: they stay at 760px, as Q6 reads, and
-   `DESIGN.md`'s list is corrected. Sections 4 and 5 are written that way.
-2. **Does "Chantier Board upgraded: reload the page" stay visible when the sidebar is collapsed?**
-   It stands on the same line as the data's age, and Q8 keeps only "unreachable". Hidden, a user who
-   keeps the sidebar collapsed is not told to reload. Proposed: kept as an icon, like "unreachable".
-   "No data yet" would stay hidden.
+None.
