@@ -56,8 +56,10 @@ end and names it, such as (question 2).
 ## 1. The specification text
 
 **One Markdown source per version**, committed: `docs/cfm/0.1/index.md`. The files its examples use
-(pictures, diagram files, a chart's data, a small schema folder) sit in `docs/cfm/0.1/files/`. The
-page, its `.md` twin, the renderings and the tests all read that source; there is no second copy.
+(pictures, diagram files, a chart's data) sit in `docs/cfm/0.1/files/`. The schema of the Properties
+example sits in `docs/cfm/0.1/_schema/`, beside `index.md`: the Studio looks for `_schema` from the
+document's folder up to the workspace root, never down into a subfolder such as `files/` (FM-006).
+The page, its `.md` twin, the renderings and the tests all read that source; there is no second copy.
 
 The page opens with, in this order:
 
@@ -94,7 +96,7 @@ rule; they are not cited on the page.
 | Identifier | 1 to 64 letters, digits, `_` or `-`, for a thread and for a message. One thread block per identifier. |
 | Thread block | An HTML comment of its own at the top level of the document, not in a list, a quote or a paragraph. First line `<!-- COMMENT:<id>:thread`, last line `-->`. |
 | Resolution | The word `resolved` after `thread` on the first line. Without it, the thread is open. |
-| Message | `<comment id="..." name="..." date="...">`, the text on the lines below, `</comment>`. The three attributes are required, once each, and no other is allowed. At most 200 messages, 10 000 characters each. |
+| Message | `<comment id="..." name="..." date="...">`, the text on the lines below, `</comment>`. The three attributes are required, once each, and no other is allowed. At most 200 messages, each of at most 10 000 UTF-16 code units, counted once the escapes are undone. |
 | Author and date | `name` is free text. `date` is an ISO 8601 date and time in UTC, such as `2026-12-03T13:00:00.000Z`. |
 | Escaping | `&`, `<` and `>` as `&amp;`, `&lt;` and `&gt;` in a text; also `"` as `&quot;` in an attribute. |
 | Where markers go | Around words of a paragraph, heading, list item, quote, note, table cell or link text; just outside a code span, a role, inline math, an image or a web address; on lines of their own around a code block, a diagram, a figure or math. Where a start marker goes when the passage opens a line (REVIEW-046). |
@@ -106,7 +108,7 @@ Then what a thread can be attached to, one example each:
 | --- | --- |
 | Words, a link, a table cell, a heading | The two markers, no target |
 | A whole code block | Markers around the block, no target |
-| A passage of a code block | Markers around the block, and `<target kind="code" block="1" start="2:12" end="2:25">` holding the passage's text: rank of the block, line and column from 1, both ends included, columns counted in characters, text of 1 to 10 000 characters (REVIEW-057) |
+| A passage of a code block | Markers around the block, and `<target kind="code" block="1" start="2:12" end="2:25">` holding the passage's text: rank of the block, line and column from 1, both ends included. The counts are defined below (REVIEW-057, 058) |
 | A whole image | Markers around the image, no target |
 | Frames of an image file | `<target kind="image" image="1" src="...">` with 1 to 20 `<frame x="" y="" width="" height=""/>`, in the image's own pixels from its top-left corner, at most two decimals (REVIEW-065 to 067) |
 | Frames of an SVG written in the document | The same with `picture="svg"` and no `src`; the units are those of the `viewBox` |
@@ -115,9 +117,30 @@ Then what a thread can be attached to, one example each:
 The `<target>` comes before the first message, at most once. "Internal or external images" of the
 request is read as an SVG written in the document or an image file beside it (question 1).
 
+For a passage of a code block, the page says what each number counts (REVIEW-057, REVIEW-058 S4):
+
+- **`block`:** the rank, from 1, among the code blocks between the two markers, in the order the page
+  shows them, those inside a list, a quote, a note or another container included. Fenced code,
+  indented code, `{code}`, `{code-block}`, `{sourcecode}` and `{code-cell}` count. A diagram, math and
+  a `{literalinclude}` do not.
+- **Line:** line 1 is the first line of the block's content. The fence, the option lines and the
+  indentation of the container are not counted.
+- **Column:** Unicode code points, so an emoji of one code point is one column
+  (`src/core/comments/codeTarget.ts`).
+- **Length of the text:** 1 to 10 000 UTF-16 code units, once the escapes are undone, so the same
+  emoji counts for two. It is the unit of a message's limit too: both are a `text.length` in the code
+  (`isCodeTarget` in `codeTarget.ts`, `readThreadBlock` in `inFileThreads.ts`).
+
+One example holds an emoji before the passage, so that the column count is seen and tested.
+
 Two sentences say what 0.1 does not define: a target on an element of a diagram, and how a tool finds
 a passage again once the code above it has changed. A stored position is the one at the time of
 writing.
+
+The first sentence is true at `06ceb671`. The backlog item `comments-on-an-element-of-a-diagram` will
+add `<target kind="diagram">`, and no example would fail. The coder reads the sentence again at the
+head: if that item is merged first, the sentence is not written, and the coder asks the Chief of Staff
+what 0.1 says instead, since answer 3 was given before that target existed.
 
 Invalid forms are shown too, a few, each with the rule it breaks (a marker missing, a message
 without a date, a target after a message). The page says "this is not a valid thread" and stops
@@ -155,6 +178,10 @@ where the schema is found (FM-006); the field links declared by `x-okf-link` (FM
 in the text with `` `= this.field` `` (question 4). Links to OKF and OKF-Schema. One example without
 a schema, one with.
 
+The example with a schema finds it in `_schema/` beside `index.md` (section 1). That folder applies to
+every example of the page, so an example without a schema declares no `type`: with a type that has no
+file there, the Studio shows "No schema found for type ..." (FM-006 S5).
+
 The lists of the last three modules are taken from "What renders" in
 `skills/writing-for-markdown-okf-schema-studio/SKILL.md` and from the requirements, at the head. The
 legacy comment formats appear nowhere (answer 11). The writing skill does not change: no rendered
@@ -178,15 +205,18 @@ flowchart LR
 | `cfm/0.1/` | Version 0.1, HTML, kept for good |
 | `cfm/0.1/index.md` | Its Markdown text |
 
-- Each `.md` file is the committed source, byte for byte. The `files/` folder is copied beside it,
-  so its relative links work.
+- Each `.md` file is the committed source, byte for byte. The `files/` and `_schema/` folders are
+  copied beside it, at both addresses, so its relative links work and its schema is found.
 - The HTML page announces its twin in its head:
   `<link rel="alternate" type="text/markdown" href="index.md">`. One visible line at the top says the
   same to a reader or an agent: "This page as Markdown: index.md".
 - Two buttons at the top: **Copy raw text** copies the whole `.md` text and then reads "Copied" (or
   "Copy failed"); **Download .md** saves it as `cfm-0.1.md`.
 - A plain request to the HTML address gets HTML: the accepted limit of answer 8.
-- The site's navigation gets one entry, **CFM**, that leads to `cfm/` (`test/site/siteHeader.ts`).
+- The site's navigation gets one entry, **CFM**, that leads to `cfm/` (`test/site/siteHeader.ts`),
+  between How we test and Gallery. The header then has nine links, in this order: Home, Contributing,
+  How we ship, How we test, CFM, Gallery, Videos, Performance, Requirements. The requirement and the
+  tests that fix the eight links of today change with it (section 5).
 - The two HTML pages name each other's address, so a reader can quote the fixed one.
 - The versions are the folders of `docs/cfm/`; the highest is the latest. A later version adds a
   folder and deletes none.
@@ -231,7 +261,8 @@ Java, and a headless Chromium. The examples use no network.
 
 A new test, `test/core/render/cfmSpecExamples.test.ts`, reads the committed
 `docs/cfm/0.1/index.md` at the head under test, takes every numbered example from it and renders it
-with the Studio's own pipeline (`renderPreviewDocument`), with the files of `docs/cfm/0.1/files/`.
+with the Studio's own pipeline (`renderPreviewDocument`), as a document of the folder `docs/cfm/0.1/`,
+with the files of `files/` and the schema of `_schema/`.
 
 Beside it, `test/core/render/cfm-spec-examples/0.1.json` holds the expected result of each example,
 by number, written by hand from the rule and not copied from the output:
@@ -249,9 +280,13 @@ The test fails, naming the example, when:
 - an example gives a warning or an unresolved directive that is not its subject.
 
 There is no list of tolerated deviations. The failure message gives the two ways out: fix the code,
-or change the specification and its version in the same pull request. `AGENTS.md` gets one line
-saying so, in its list of guidelines, with the rule on versions (question 5) written in
-`CONTRIBUTING.md`.
+or change the specification and its version in the same pull request.
+
+The tests do not see a change that breaks no example, such as a new kind of target or a new
+directive. `AGENTS.md` therefore gets one line, in its list of guidelines, for **any** change to the
+comment format or to a rendered syntax, whether or not an example fails: read the specification again,
+what it says is not defined included, and correct in the same pull request what is no longer true. The
+rule on versions (question 5) is written in `CONTRIBUTING.md`.
 
 If CR-623 (the GFM examples as evidence) is merged first, its comparison helpers are reused. This
 change does not wait for it.
@@ -262,6 +297,16 @@ rendering beside each example; the social card. They derive from a new StRS, "A 
 the Studio's Markdown from its specification" (question 7). The example test also carries
 `@tests_req` for the existing format requirements it proves. `just requirements-update` and a dated
 entry in `requirements/tiers/log.md`.
+
+An existing one changes: SwRS-MDOKFSTUDIO-DELIV-013 names the eight links of the site header, in
+order, in its description, its normative text and S1, and says "eight links" in S2. It goes to the nine
+links of section 3. With it go the two tests that assert the eight: `test/site/siteTheme.test.ts` (the
+list and the test's title) and `test/site/siteLinks.test.ts` (the requirements page's links). The other
+header tests, in `siteLinks.test.ts` and `test/site/requirementsViewer/write.test.ts`, assert How we
+ship then How we test, and Gallery to Requirements, side by side: the place of CFM leaves them true. The
+"Site header" entry of `.agents/glossary/common.md` lists the links too and is updated. CR-624 rewrites
+the same `delivery` requirements: the coder reads the text of DELIV-013 again at the head and changes
+the wording found there.
 
 ## 6. The social card
 
