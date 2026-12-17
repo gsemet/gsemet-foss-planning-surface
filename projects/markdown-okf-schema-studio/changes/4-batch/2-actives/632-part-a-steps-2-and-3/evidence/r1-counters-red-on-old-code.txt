@@ -1,0 +1,67 @@
+COUNTS blocks=250 first-render-parses=1 edit: parsed=1 fullPlans=1 wholePageBuilt=1 delta=true
+✖ a one-word edit of a long document of 250 blocks is shown with no page parse, no full plan and no whole page text (534.2503ms)
+COUNTS blocks=1000 first-render-parses=1 edit: parsed=1 fullPlans=1 wholePageBuilt=1 delta=true
+✖ a one-word edit of a long document of 1000 blocks is shown with no page parse, no full plan and no whole page text (91.9959ms)
+COUNTS frontmatter edit: parsed=1 fullPlans=1 wholePageBuilt=1
+✖ a frontmatter edit of a long document is shown with no page parse (93.7515ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1040.7217
+
+✖ failing tests:
+
+test at out\test\host\editCostCounters.test.js:90:26
+✖ a one-word edit of a long document of 250 blocks is shown with no page parse, no full plan and no whole page text (534.2503ms)
+  AssertionError [ERR_ASSERTION]: no page parse: the unchanged chunks come from the cache, the plan reads the parts
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (<scratch>\out\test\host\editCostCounters.test.js:98:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\editCostCounters.test.js:90:26
+✖ a one-word edit of a long document of 1000 blocks is shown with no page parse, no full plan and no whole page text (91.9959ms)
+  AssertionError [ERR_ASSERTION]: no page parse: the unchanged chunks come from the cache, the plan reads the parts
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (<scratch>\out\test\host\editCostCounters.test.js:98:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\editCostCounters.test.js:110:22
+✖ a frontmatter edit of a long document is shown with no page parse (93.7515ms)
+  AssertionError [ERR_ASSERTION]: the table is replaced in the record's parts, the page is not parsed
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (<scratch>\out\test\host\editCostCounters.test.js:119:12)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
