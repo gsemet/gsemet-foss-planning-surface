@@ -1,36 +1,35 @@
-# CR-647 verify
+# CR-647 verify (round 4)
 
-Head: 70d6cb09a36daca46f251e48ec74648d8986ca30
+Head: 400cb3485859ef3f1e395db4939fc21b01e05452
 
-Judged at the head above (PR #679). Base for before images: f3b9b2b81f7ebdedbd838bd0f8f84f17f81d5abe.
-Method: real Chantier Web served from the head on the demo surface, Playwright/Chromium. Scripts and raw output: verifier/probe1.py, probe2.py, probe4.py, probe5.py and verifier/evidence/*.json, *.md. Images and pairs: verifier/evidence/before-after.md.
-Not run by me (owed to CI/Driver, cited): CI green at the head, long gate `scenario` pass at the head (handoff log 20261216-203521.log), note `before first push at 70d6cb0: just check-changed origin/main: pass`.
+Judged at the head above (PR #679); base f3b9b2b81f7ebdedbd838bd0f8f84f17f81d5abe. Interdiff from 70d6cb0: `git diff 70d6cb09 400cb348` = sidebar.css (`.fold` -> `.sidehead .fold`, 2 selectors) and one test in test_board_sidebar_fold.py; nothing else.
+Not run by me (cited): CI all 8 jobs green at the head (brief note `gh pr checks 679 at 400cb34`), long gate `scenario` pass at 400cb34 (gate log 20261217-004932.log, result: pass at 400cb3485859ef3f1e395db4939fc21b01e05452), `before first push at 400cb348: just check-changed origin/main: pass`.
+Method: real Chantier Web served from the head on the demo surface, Playwright/Chromium (verifier/probe5.py, probe6.py; evidence/geo-base.json, geo-head.json, probe6.json).
 
-## Evidence items
+## Items
 
-1. PASS. 1400 collapsed: every view (10 for shop-api, 6 for All projects) has title and aria-label with its count ("Triage (11)", "Costs ($63.18)"), opens in one click, sets aria-current; project, sync, language and All-projects marks are named. Evidence: probe1.json.
-2. PASS. Mark on Notifications when count > 0 (shop-api 3, docs-portal 2, All 5), none for mobile-app (0), none on other views. probe1.json, probe2.json.
-3. PASS. Neither state: no icon. WS closed with 4426: `.hico.upgraded`, title "Chantier Board upgraded: reload the page". I killed my own board: `.hico.unreachable`, "Chantier Board unreachable: data 5 s ago"; after restart on the same port the icon went away. probe2.json.
-4. PASS. Project menu 260px (left 8..268), sync panel 300px, both whole, hit-tested, usable beside the 60px strip. probe2.json, after-collapsed/picker-pc.png, plansync-pc.png.
-5. PASS. Expanded: sidebar 248, main 1152. Collapsed: sidebar 60, main 1340 (gain 188). probe1.json.
+1. PASS (carried from 70d6cb0: interdiff touches only the scope of `.fold`, nothing this item judges). 1400 collapsed: every view (10 for shop-api, 6 for All projects) has title and aria-label with its count ("Triage (11)", "Costs ($63.18)"), opens in one click, sets aria-current; project, sync, language and All-projects marks are named. Evidence: probe1.json.
+2. PASS (carried from 70d6cb0: interdiff touches only the scope of `.fold`, nothing this item judges). Mark on Notifications when count > 0 (shop-api 3, docs-portal 2, All 5), none for mobile-app (0), none on other views. probe1.json, probe2.json.
+3. PASS (carried from 70d6cb0: interdiff touches only the scope of `.fold`, nothing this item judges). Neither state: no icon. WS closed with 4426: `.hico.upgraded`, title "Chantier Board upgraded: reload the page". I killed my own board: `.hico.unreachable`, "Chantier Board unreachable: data 5 s ago"; after restart on the same port the icon went away. probe2.json.
+4. PASS (carried from 70d6cb0: interdiff touches only the scope of `.fold`, nothing this item judges). Project menu 260px (left 8..268), sync panel 300px, both whole, hit-tested, usable beside the 60px strip. probe2.json, after-collapsed/picker-pc.png, plansync-pc.png.
+5. PASS (carried from 70d6cb0: interdiff touches only the scope of `.fold`, nothing this item judges). Expanded: sidebar 248, main 1152. Collapsed: sidebar 60, main 1340 (gain 188). probe1.json.
 6. PASS for nothing-kept=expanded, reload keeps collapsed (folded at DOMContentLoaded and first frame), project change and All projects keep it, single key `chantier.sidebar`; with only that key refused the control works and the reload forgets. UNVERIFIED: the whole-storage refusal. Refusing all of localStorage stops the whole board from booting at the base f3b9b2b too (pre-existing, not CR-647's), so the CR's path cannot be shown in that form. probe2.json, probe3.py.
-7. PASS. Tab reaches `#side-fold` in 2 tabs; Enter collapses, Space expands; focus stays on it. probe2.json.
-8. PASS. 1400 and 1001: sidebar and control, no bottom bar. 1000, 900, 761, 760, 375: bottom bar and phone bar, no sidebar, no control, for kept open and collapsed, also on a load at 1000. File panel at 1000 and 761 fixed, 680 wide over a dimmed backdrop; at 760 full width, no backdrop, mode switch hidden (page rules stay at 760). probe4.json.
-9. PASS. At 1000, 900, 761 and 375, 15 pages scroll to their end with the view bottom at or above the bar top (627); toast above the bar; open file panel not covered. probe4.json.
-10. PASS. 1400 to 1000 and back, and load at 1000 then widen: the choice is unchanged (open and collapsed). probe4.json.
-11. PASS. `scripts/web_narrow_audit.py` at 900, 1000, 1001, 1400: expanded 128 page-width pairs, 0 defects; collapsed 64 + 64 pairs, 0 defects; all exit 0. evidence/audit-*.md.
-12. PASS. Touch contexts at 1000, 900, 761, 375 on batch kanban, timeline, gantt: after scrolling `.main`, `.vframe` is top 0, bottom 627, nav top 627. probe4.json.
-13. PASS. French control titles "Replier la barre latérale" / "Déplier la barre latérale", collapsed titles "Français", "Planning sync synchronisé", "Notifications (3)"; keys present in en.js and fr.js. probe2.json.
-14. FAIL. "Nothing changes at 1400 expanded or 375 but the control" does not hold. On the Batch page (kanban and graph) at 1400 expanded, the PR column's folder buttons (`fold-open-c:CR-*`) go from 27x17 to 36x36 and the PR column grows (kanban 584 to 597, graph 584 to 660); on Batch Graph at 375 the same buttons also go 27x17 to 36x36. Cause: the new global `.fold` rule in css/sidebar.css (width/height var(--nav-height), place-items center) hits the existing `<span class="fold">` of js/views/batch-pr-card.js:30 (and js/views/prs-row.js:16); css/views/batch-prs.css:119 does not override size. Fix: scope it (`.sidehead .fold`) or rename. Evidence: evidence/geo-head.json vs geo-base.json (probe5.py), before/batch-kanban-pc.png vs after/batch-kanban-pc.png. Other change at 1400 expanded: ws-picker narrows 219 to 179 (the control takes room; subtitle truncates "batch-03 · r..."). web_narrow_audit.py does not catch it.
-15. UNVERIFIED. The PR does not carry before/after screenshots and the PR description's merge ask does not state the 1000px change as I could read it in pr-body.md. My own pairs are in evidence/before-after.md.
+7. PASS (carried from 70d6cb0: interdiff touches only the scope of `.fold`, nothing this item judges). Tab reaches `#side-fold` in 2 tabs; Enter collapses, Space expands; focus stays on it. probe2.json.
+8. PASS (carried from 70d6cb0: interdiff touches only the scope of `.fold`, nothing this item judges). 1400 and 1001: sidebar and control, no bottom bar. 1000, 900, 761, 760, 375: bottom bar and phone bar, no sidebar, no control, for kept open and collapsed, also on a load at 1000. File panel at 1000 and 761 fixed, 680 wide over a dimmed backdrop; at 760 full width, no backdrop, mode switch hidden (page rules stay at 760). probe4.json.
+9. PASS (carried from 70d6cb0: interdiff touches only the scope of `.fold`, nothing this item judges). At 1000, 900, 761 and 375, 15 pages scroll to their end with the view bottom at or above the bar top (627); toast above the bar; open file panel not covered. probe4.json.
+10. PASS (carried from 70d6cb0: interdiff touches only the scope of `.fold`, nothing this item judges). 1400 to 1000 and back, and load at 1000 then widen: the choice is unchanged (open and collapsed). probe4.json.
+11. PASS (carried from 70d6cb0: interdiff touches only the scope of `.fold`, nothing this item judges). `scripts/web_narrow_audit.py` at 900, 1000, 1001, 1400: expanded 128 page-width pairs, 0 defects; collapsed 64 + 64 pairs, 0 defects; all exit 0. evidence/audit-*.md.
+12. PASS (carried from 70d6cb0: interdiff touches only the scope of `.fold`, nothing this item judges). Touch contexts at 1000, 900, 761, 375 on batch kanban, timeline, gantt: after scrolling `.main`, `.vframe` is top 0, bottom 627, nav top 627. probe4.json.
+13. PASS (carried from 70d6cb0: interdiff touches only the scope of `.fold`, nothing this item judges). French control titles "Replier la barre latérale" / "Déplier la barre latérale", collapsed titles "Français", "Planning sync synchronisé", "Notifications (3)"; keys present in en.js and fr.js. probe2.json.
+14. PASS at 400cb34. Geometry of every `[data-key]` element plus `.main` and the scroll heights, 11 views, at 375 and 1400 expanded, base geo-base.json vs head geo-head.json (probe5.py): 0 differences except `ws-picker` at 1400 (219 -> 179 wide). The PR column fold buttons `fold-open-c:CR-*` are 27x17 on the Batch kanban and graph at 1400 expanded and at 375, positions equal to base (PR column 584 on the kanban as in base). Collapsed at 1400 (probe6.json): the same 4 buttons stay 27x17 on kanban and graph. `#side-fold` is 36x36 expanded and collapsed; a click takes the sidebar 248 -> 60 and a second click 60 -> 248 (probe6.json). The new test `test_the_sidebars_fold_rules_are_scoped_to_its_head` pins the scope (CI green, not run by me).
+    ws-picker at 1400 expanded: 179 wide (base 219); the subtitle truncates with an ellipsis ("batch-03 · r..."). My judgment: acceptable, not a defect: the project name stays whole, the control must take room, the full subtitle is the picker's tooltip/menu content and the page below is unaffected. A reviewer who wants the subtitle whole can ask for it; it is the one deliberate expanded-state change besides the control and the PR should say it.
+15. PASS for the images; PR body still owes statements (see below). Pairs regenerated at 400cb34 in verifier/evidence/{after,after-collapsed} (before images kept from the same base), listed with the 6 to attach in evidence/before-after.md. I opened after/triage-pc, after-collapsed/triage-pc, after/batch-kanban-pc, after-collapsed/batch-kanban-pc, after/triage-w1000: no username, no home folder (demo data); the batch kanban shows the PR column's folder buttons at the base size.
 
-## pr-body.md claims I could not prove
-- "UNVERIFIED: not attached yet" and the Known gaps entry are still in the body; no before/after images, no `No screenshot:` line.
-- Test plan boxes unchecked or carrying `<sha7>` placeholders (Evidence/Verified).
-- "the desktop pictures of docs/chantier-web/ are retaken": not checked by me.
-- Any "nothing else changes at 1400/375" claim is disproved by item 14.
+## pr-body.md as it stands (work/pr-body.md; not the posted description: the Driver completes it after me)
+- Still to change: remove "**UNVERIFIED:** not attached yet" and the Known gaps entry once images are attached; attach the 6 images of before-after.md (or a `No screenshot:` line); replace both `<sha7>` placeholders (Evidence: before f3b9b2b, after 400cb34; Verified: 400cb34) and the `70d6cb0` mentions (local gates, Review box: Review is checked only with the Driver's note of an approved pass at its SHA: r4 approved at 70d6cb0, committed as 400cb348); state the 1000px menu move as a change of behaviour (already in Summary) and the ws-picker narrowing 219 -> 179 with its truncated subtitle at 1400 expanded; the body's "the desktop pictures of docs/chantier-web/ are retaken" is true in the diff (project-pc.png, triage-pc.png among others) and I did not otherwise check it.
+- A full pass does not judge the posted description; it is judged on a later pass as posted on the forge.
 
-Wording: 0 (description pass not made; full pass).
+Wording: 0 (description not judged).
 
 ## Processes
-All probe boards started by my scripts were stopped in the scripts (ds.stop); no host background task was started. Detached base worktree batch-36-CR-647-verifier-base removed at the end.
+probe5.py and probe6.py stopped their own boards (ds.stop) and removed their temp surfaces; no host background task and no worktree created by me. Python probe processes ended with the commands (exit 0, output printed).
