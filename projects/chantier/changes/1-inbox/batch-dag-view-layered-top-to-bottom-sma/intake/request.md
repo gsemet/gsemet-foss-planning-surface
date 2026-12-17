@@ -1,0 +1,3 @@
+# Batch DAG view: layered top to bottom, small cards, every dependency
+
+The user asks for one more view in the list of a batch views: a real DAG, drawn from top to bottom, the finished CRs at the top and the in-progress and coming ones below, with small cards (CR number, slug and title, at most about 150 px wide), every declared dependency drawn, in the look and feel of the current Batch graph. The user approved the mock at work/prototypes/dag-mock.html (v3: layers by dependency, nodes ordered to cut crossings, long edges routed around the cards through dummy slots, ports spread along a card edge, CRs with no dependency in a strip on top, hover lights a CR, what it waits for and what waits for it).

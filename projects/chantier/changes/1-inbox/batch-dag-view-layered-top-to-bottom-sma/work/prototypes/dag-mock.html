@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Mock: DAG view v2</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--font:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--mono:ui-monospace,consolas,monospace;
+--ink:#1a1c21;--ink2:#545862;--ink3:#868a94;--line:#ececef;--card-line:#ebecef;--card-hover:#d6d9de;--grid-bg:#fcfcfd;--grid-dot:#dfe2e7;
+--accent:#1d5c63;--accent-tint:#e9f1f1;--edge:#b7bcc6;--chip:#f2f3f5;
+--working:#4a76d9;--working-t:#e7eefb;--merged:#2a7a55;--merged-t:#e3f1ea;--queued:#a3a7af;--waits:#d08a1f;--waits-t:#fbf0de;--blocked:#d14b5e}
+*{box-sizing:border-box}
+body{margin:0;font:12px/1.35 var(--font);color:var(--ink);background:#fff}
+.top{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:8px 2px;color:var(--ink2);font-size:12px}
+.top b{color:var(--ink);font-size:13px}
+.lg{display:inline-flex;gap:5px;align-items:center}
+.box{position:relative;border:1px solid var(--line);border-radius:16px;background-color:var(--grid-bg);background-image:radial-gradient(var(--grid-dot) 1px,transparent 1px);background-size:16px 16px;padding:16px 10px 22px;overflow:auto}
+#stage{position:relative;width:100%}
+.layer{display:flex;gap:14px;justify-content:center;position:relative;margin-bottom:46px}
+.layer.free{flex-wrap:wrap;margin-bottom:30px;padding-bottom:14px;border-bottom:1px dashed var(--grid-dot)}
+.cap{position:absolute;left:4px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.node{width:144px;height:78px;background:#fff;border:1px solid var(--card-line);border-radius:14px;padding:7px 9px 8px;position:relative;transition:opacity .15s,border-color .15s,box-shadow .15s;z-index:2}
+.node:hover,.node.hl{border-color:var(--accent);box-shadow:0 2px 8px rgb(29 92 99/14%)}
+.node .h{display:flex;justify-content:space-between;align-items:center}
+.node .id{font-weight:650;font-size:12px}
+.sb{display:inline-flex;gap:3px;align-items:center;font-size:10px;padding:1px 6px;border-radius:99px;font-weight:550}
+.sb.merged{background:var(--merged-t);color:var(--merged)}
+.sb.working{background:var(--working-t);color:var(--working)}
+.sb.queued{background:var(--chip);color:var(--ink2)}
+.sb.waits{background:var(--waits-t);color:var(--waits)}
+.node .s{font:10.5px/1.2 var(--mono);color:var(--ink3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node .t{margin-top:3px;font-size:11.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.node.working{border-color:#bcd0f4}
+.node.dim{opacity:.28}
+#stage>svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:1}
+path.e{fill:none;stroke:var(--edge);stroke-width:1.4;transition:stroke .15s,opacity .15s}
+path.e.met{stroke-dasharray:3 3;opacity:.8}
+path.e.hl{stroke:var(--accent);stroke-width:2;opacity:1}
+path.e.dim{opacity:.15}
+.ring{fill:var(--edge)} .ring.hl{fill:var(--accent)} .ring.dim{opacity:.15}
+.head{fill:var(--edge)} .head.hl{fill:var(--accent)} .head.dim{opacity:.15}
+.foot{color:var(--ink3);font-size:11.5px;padding:6px 2px 0}
+</style></head><body>
+<div class="top"><b>Graph · DAG</b><span>batch-36, a snapshot of the evening of 2026-12-16 (mock)</span>
+<span class="lg"><span class="sb merged">✓ Merged</span></span><span class="lg"><span class="sb working">● Working</span></span><span class="lg"><span class="sb queued">○ Queued</span></span>
+<span class="lg"><svg width="30" height="8"><circle cx="3" cy="4" r="2.5" fill="#b7bcc6"/><line x1="5" y1="4" x2="30" y2="4" stroke="#b7bcc6" stroke-width="1.4" stroke-dasharray="3 3"/></svg>wait met</span>
+<span class="lg"><svg width="30" height="8"><circle cx="3" cy="4" r="2.5" fill="#b7bcc6"/><line x1="5" y1="4" x2="30" y2="4" stroke="#b7bcc6" stroke-width="1.4"/></svg>still waiting</span></div>
+<div class="box"><div id="stage"></div></div>
+<div class="foot">Every declared dependency is drawn, from the CR that finishes first (a ring) down to the CR that waits for it (an arrow). Hover a CR: it, what it waits for and what waits for it light up.</div>
+<script>
+const C=[
+ [634,'merged','narrow-screens','Every web page works on a narrow screen'],[637,'merged','rename-board','Name the server Chantier Board'],
+ [641,'merged','kanban-prs-panel','Board: PRs-to-review block fixed'],[644,'merged','multi-project-view','Multi-project batch view'],
+ [646,'merged','kanban-shadow','Kanban: shadow where a column scrolls'],[647,'queued','sidebar-collapse','Collapse the sidebar'],[648,'queued','graph-inverted','Batch graph inverted'],
+ [642,'merged','surface-cap','Cap the Drivers across a surface'],[643,'merged','gantt-pan','Gantt: pan with the pointer'],[640,'merged','verify-once','Verify once, cost down'],[650,'merged','short-agents-md','Short AGENTS.md / CONSTITUTION.md'],
+ [638,'working','timeline-slots','Timeline: project and surface slots'],[645,'working','foreman-fills-slots','Foreman fills free slots'],
+ [649,'queued','old-batch-timeline','Timeline of an old batch'],[651,'queued','lighter-context-2','Lighter context, part 2'],[654,'queued','demo-driver','Demo driver'],[653,'queued','timeline-sticky','Timeline: sticky hour ruler'],
+];
+const E=[[642,638],[642,645],[642,649],[638,649],[638,653],[643,653],[649,653],[640,651],[640,654],[650,654]];
+const W={merged:'✓ Merged',working:'● Working',queued:'○ Queued'};
+const by=Object.fromEntries(C.map(c=>[c[0],{id:c[0],st:c[1],slug:c[2],title:c[3],ins:[],outs:[]}]));
+E.forEach(([a,b])=>{by[b].ins.push(a);by[a].outs.push(b)});
+const N=Object.values(by);
+const lvl=n=>n.l??(n.l=n.ins.length?1+Math.max(...n.ins.map(i=>lvl(by[i]))):0);N.forEach(lvl);
+N.forEach(n=>{n.ins=n.ins.map(i=>by[i]);n.outs=n.outs.map(i=>by[i])});
+const free=N.filter(n=>!n.ins.length&&!n.outs.length);
+const conn=N.filter(n=>n.ins.length||n.outs.length);
+const W_=144,H_=78,GAP=20,DW=14,VG=64;
+// layers with dummies for edges that span several layers
+const L=[];conn.forEach(n=>{n.dummy=false;(L[n.l]??=[]).push(n)});
+const chains=E.map(([a,b])=>{const A=by[a],B=by[b],ch=[A];for(let l=A.l+1;l<B.l;l++){const d={dummy:true,l,ins:[ch[ch.length-1]],outs:[]};ch[ch.length-1].outs.push(d);(L[l]??=[]).push(d);ch.push(d)}ch.push(B);ch[ch.length-1].ins.push(ch[ch.length-2]);ch[ch.length-2].outs.push(ch[ch.length-1]);return {a,b,ch}});
+// remove the direct a<->b links that dummies replaced
+chains.forEach(({a,b,ch})=>{if(ch.length>2){by[a].outs=by[a].outs.filter(x=>x!==by[b]);by[b].ins=by[b].ins.filter(x=>x!==by[a])}});
+L.forEach(l=>l.sort((p,q)=>(p.id??9999)-(q.id??9999)).forEach((n,j)=>n.o=j));
+const mean=(n,k)=>{const a=n[k];return a.length?a.reduce((s,x)=>s+x.o,0)/a.length:n.o};
+for(let it=0;it<12;it++){
+ for(let i=1;i<L.length;i++){L[i].sort((p,q)=>mean(p,'ins')-mean(q,'ins')||p.o-q.o).forEach((n,j)=>n.o=j)}
+ for(let i=L.length-2;i>=0;i--){L[i].sort((p,q)=>mean(p,'outs')-mean(q,'outs')||p.o-q.o).forEach((n,j)=>n.o=j)}}
+// x by relaxation: each node tends to the mean centre of its neighbours, order and gap kept
+const w=n=>n.dummy?DW:W_;
+L.forEach(l=>{let x=0;l.forEach(n=>{n.x=x+w(n)/2;x+=w(n)+GAP})});
+const want=n=>{const v=[...n.ins,...n.outs];return v.length?v.reduce((s,m)=>s+m.x,0)/v.length:n.x};
+function pack(l,dw){let prev=-1e9;l.forEach((n,j)=>{n.x=Math.max(dw[j],prev+(j?w(l[j-1])/2+w(n)/2+GAP:-1e9));prev=n.x});
+ let nxt=1e9;for(let j=l.length-1;j>=0;j--){const n=l[j];if(j<l.length-1)n.x=Math.min(n.x,nxt-(w(n)/2+w(l[j+1])/2+GAP));nxt=n.x}
+ let pv=-1e9;l.forEach((n,j)=>{n.x=Math.max(n.x,pv+(j?w(l[j-1])/2+w(n)/2+GAP:-1e9));pv=n.x})}
+for(let it=0;it<40;it++){const seq=it%2?[...L.keys()].reverse():[...L.keys()];seq.forEach(i=>pack(L[i],L[i].map(want)))}
+const minx=Math.min(...L.flat().map(n=>n.x-w(n)/2)),maxx=Math.max(...L.flat().map(n=>n.x+w(n)/2));
+const shift=-minx,dagW=maxx-minx;
+const stage=document.getElementById('stage');
+const mk=n=>{const e=document.createElement('div');e.className='node '+n.st;e.dataset.id=n.id;
+ e.innerHTML=`<div class="h"><span class="id">CR-${n.id}</span><span class="sb ${n.st}">${W[n.st]}</span></div><div class="s">${n.slug}</div><div class="t">${n.title}</div>`;n.el=e;return e};
+const fr=document.createElement('div');fr.className='layer free';free.forEach(n=>fr.appendChild(mk(n)));stage.appendChild(fr);
+const dag=document.createElement('div');dag.style.cssText=`position:relative;height:${L.length*(H_+VG)-VG}px;width:${dagW}px;margin:0 auto`;stage.appendChild(dag);
+L.forEach((l,i)=>l.forEach(n=>{n.y=i*(H_+VG);if(!n.dummy){const e=mk(n);e.style.cssText=`position:absolute;left:${n.x+shift-W_/2}px;top:${n.y}px`;dag.appendChild(e)}}));
+const NS='http://www.w3.org/2000/svg';const svg=document.createElementNS(NS,'svg');dag.appendChild(svg);svg.setAttribute('width',dagW);svg.setAttribute('height',L.length*(H_+VG));const items=[];
+const outc={},inc={};E.forEach(([a,b])=>{(outc[a]??=[]).push(b);(inc[b]??=[]).push(a)});
+function draw(){
+ chains.forEach(({a,b,ch})=>{const A=by[a],B=by[b];
+  const oi=outc[a].sort((p,q)=>by[p].x-by[q].x).indexOf(b),ii=inc[b].sort((p,q)=>by[p].x-by[q].x).indexOf(a);
+  const x0=A.x+shift-W_/2+W_*(oi+1)/(outc[a].length+1),y0=A.y+H_;
+  const x1=B.x+shift-W_/2+W_*(ii+1)/(inc[b].length+1),y1=B.y-1;
+  const pts=[[x0,y0],...ch.slice(1,-1).map(d=>[d.x+shift,d.y+H_/2]),[x1,y1-6]];
+  let d=`M${pts[0][0]},${pts[0][1]}`;
+  for(let k=1;k<pts.length;k++){const [px,py]=pts[k-1],[qx,qy]=pts[k],m=(py+qy)/2;d+=`C${px},${m} ${qx},${m} ${qx},${qy}`}
+  const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('class','e'+(A.st==='merged'?' met':''));
+  const r=document.createElementNS(NS,'circle');r.setAttribute('cx',x0);r.setAttribute('cy',y0+1);r.setAttribute('r',3);r.setAttribute('class','ring');
+  const h=document.createElementNS(NS,'path');h.setAttribute('d',`M${x1-4.5},${y1-8}L${x1},${y1}L${x1+4.5},${y1-8}Z`);h.setAttribute('class','head');
+  [p,r,h].forEach(x=>svg.appendChild(x));items.push({a,b,els:[p,r,h]})})}
+draw();
+const on=id=>{const s=new Set([id]);E.forEach(([a,b])=>{if(a===id||b===id){s.add(a);s.add(b)}});return s};
+stage.addEventListener('mouseover',e=>{const c=e.target.closest('.node');if(!c)return;const id=+c.dataset.id,s=on(id);
+ N.forEach(n=>{n.el.classList.toggle('dim',!s.has(n.id));n.el.classList.toggle('hl',n.id===id)});
+ items.forEach(({a,b,els})=>{const t=a===id||b===id;els.forEach(x=>{x.classList.toggle('hl',t);x.classList.toggle('dim',!t)})})});
+stage.addEventListener('mouseout',e=>{if(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.node'))return;
+ N.forEach(n=>n.el.classList.remove('dim','hl'));items.forEach(({els})=>els.forEach(x=>x.classList.remove('hl','dim')))});
+</script></body></html>
