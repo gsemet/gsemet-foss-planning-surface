@@ -1,0 +1,441 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="CR-632: a comment is created, then a block elsewhere is edited: the page is the loaded page" time="3.394443" classname="test" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\commentThenEditInChromium.test.js"/>
+	<testcase name="CR-632: a comment is created and deleted, then a block elsewhere is edited: the page is the loaded page" time="3.959494" classname="test" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\commentThenEditInChromium.test.js"/>
+	<testcase name="CR-632: a comment is created, then an edit brings the blocks back to their former lines: the page is the loaded page" time="3.302421" classname="test" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\commentThenEditInChromium.test.js"/>
+	<testsuite name="an edited Studio is the loaded Studio: blocks" time="224.679218" disabled="0" errors="0" tests="30" failures="3" skipped="3" timestamp="2026-12-17T14:01:07.137Z" hostname="battlestation">
+		<testcase name="replace a word (first)" time="5.344864" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (first)" time="4.660145" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (first)" time="4.328395" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (middle)" time="5.464887" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a line (middle)" time="5.094589" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="delete a line (middle)" time="4.236128" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (middle)" time="4.544242" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="split a paragraph (middle)" time="5.118995" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="add a heading (middle)" time="4.638304" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="4.376719" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="join a paragraph (middle)" time="5.388496" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="remove a heading (middle)" time="4.269291" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (last)" time="4.828936" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="4.458939" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (last)" time="4.624766" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="32.656994" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js" failure="the Studio loaded a new document instead of patching the page">
+			<skipped type="todo" message="the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)"/>
+			<failure type="testCodeFailure" message="the Studio loaded a new document instead of patching the page">
+Error [ERR_TEST_FAILURE]: the Studio loaded a new document instead of patching the page
+    at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+    at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: Error: the Studio loaded a new document instead of patching the page
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:95:30
+      at async setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:94:5)
+      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+}
+			</failure>
+		</testcase>
+		<testcase name="add a footnote (middle)" time="4.550315" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="remove a footnote (middle)" time="4.584777" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="add a ref role (middle)" time="4.661892" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="remove a ref role (middle)" time="4.524186" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="add a numref role (middle)" time="4.629419" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="remove a numref role (middle)" time="4.367127" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="add a eq role (middle)" time="32.695787" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js" failure="the Studio loaded a new document instead of patching the page">
+			<skipped type="todo" message="the Studio loads a new document when an equation with a label is added or removed (found by CR 614 lot 0)"/>
+			<failure type="testCodeFailure" message="the Studio loaded a new document instead of patching the page">
+Error [ERR_TEST_FAILURE]: the Studio loaded a new document instead of patching the page
+    at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+    at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: Error: the Studio loaded a new document instead of patching the page
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:95:30
+      at async setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:94:5)
+      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+}
+			</failure>
+		</testcase>
+		<testcase name="remove a eq role (middle)" time="32.771556" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js" failure="the Studio loaded a new document instead of patching the page">
+			<skipped type="todo" message="the Studio loads a new document when an equation with a label is added or removed (found by CR 614 lot 0)"/>
+			<failure type="testCodeFailure" message="the Studio loaded a new document instead of patching the page">
+Error [ERR_TEST_FAILURE]: the Studio loaded a new document instead of patching the page
+    at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+    at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: Error: the Studio loaded a new document instead of patching the page
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:95:30
+      at async setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:94:5)
+      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+}
+			</failure>
+		</testcase>
+		<testcase name="add a link definition (middle)" time="4.626906" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="remove a link definition (middle)" time="4.319511" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="add a target label (middle)" time="4.530847" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="remove a target label (middle)" time="4.564739" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="add a table of contents marker (middle)" time="5.090636" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="remove a table of contents marker (middle)" time="4.597872" classname="an edited Studio is the loaded Studio: blocks" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+	</testsuite>
+	<testsuite name="an edited Studio is the loaded Studio: references: footnote" time="22.717562" disabled="0" errors="0" tests="5" failures="0" skipped="1" timestamp="2026-12-17T14:04:51.817Z" hostname="battlestation">
+		<testcase name="replace a word (middle)" time="4.900310" classname="an edited Studio is the loaded Studio: references: footnote" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="4.493804" classname="an edited Studio is the loaded Studio: references: footnote" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="4.297748" classname="an edited Studio is the loaded Studio: references: footnote" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="5.121638" classname="an edited Studio is the loaded Studio: references: footnote" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="3.817773" classname="an edited Studio is the loaded Studio: references: footnote" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js">
+			<skipped type="todo" message="the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)"/>
+		</testcase>
+	</testsuite>
+	<testsuite name="an edited Studio is the loaded Studio: references: ref role" time="21.546446" disabled="0" errors="0" tests="5" failures="1" skipped="1" timestamp="2026-12-17T14:05:14.534Z" hostname="battlestation">
+		<testcase name="replace a word (middle)" time="5.120079" classname="an edited Studio is the loaded Studio: references: ref role" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="4.394582" classname="an edited Studio is the loaded Studio: references: ref role" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="4.346475" classname="an edited Studio is the loaded Studio: references: ref role" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="4.721696" classname="an edited Studio is the loaded Studio: references: ref role" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="2.875508" classname="an edited Studio is the loaded Studio: references: ref role" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js" failure="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+			<skipped type="todo" message="the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)"/>
+			<failure type="testCodeFailure" message="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+Error [ERR_TEST_FAILURE]: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+    at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+    at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+      at setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:96:33)
+      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+    name: 'Error',
+    log: []
+  }
+}
+			</failure>
+		</testcase>
+	</testsuite>
+	<testsuite name="an edited Studio is the loaded Studio: references: numref role" time="20.913786" disabled="0" errors="0" tests="5" failures="1" skipped="1" timestamp="2026-12-17T14:05:36.080Z" hostname="battlestation">
+		<testcase name="replace a word (middle)" time="4.552820" classname="an edited Studio is the loaded Studio: references: numref role" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="4.191990" classname="an edited Studio is the loaded Studio: references: numref role" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="3.972106" classname="an edited Studio is the loaded Studio: references: numref role" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="5.292111" classname="an edited Studio is the loaded Studio: references: numref role" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="2.813174" classname="an edited Studio is the loaded Studio: references: numref role" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js" failure="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+			<skipped type="todo" message="the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)"/>
+			<failure type="testCodeFailure" message="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+Error [ERR_TEST_FAILURE]: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+    at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+    at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+      at setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:96:33)
+      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+    name: 'Error',
+    log: []
+  }
+}
+			</failure>
+		</testcase>
+	</testsuite>
+	<testsuite name="an edited Studio is the loaded Studio: references: eq role" time="51.031414" disabled="0" errors="0" tests="5" failures="1" skipped="1" timestamp="2026-12-17T14:05:56.994Z" hostname="battlestation">
+		<testcase name="replace a word (middle)" time="4.959858" classname="an edited Studio is the loaded Studio: references: eq role" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="4.435914" classname="an edited Studio is the loaded Studio: references: eq role" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="4.270095" classname="an edited Studio is the loaded Studio: references: eq role" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="4.704368" classname="an edited Studio is the loaded Studio: references: eq role" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="32.563787" classname="an edited Studio is the loaded Studio: references: eq role" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js" failure="the Studio loaded a new document instead of patching the page">
+			<skipped type="todo" message="the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)"/>
+			<failure type="testCodeFailure" message="the Studio loaded a new document instead of patching the page">
+Error [ERR_TEST_FAILURE]: the Studio loaded a new document instead of patching the page
+    at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+    at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: Error: the Studio loaded a new document instead of patching the page
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:95:30
+      at async setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:94:5)
+      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+}
+			</failure>
+		</testcase>
+	</testsuite>
+	<testsuite name="an edited Studio is the loaded Studio: references: link definition" time="22.933199" disabled="0" errors="0" tests="5" failures="1" skipped="1" timestamp="2026-12-17T14:06:48.024Z" hostname="battlestation">
+		<testcase name="replace a word (middle)" time="5.005168" classname="an edited Studio is the loaded Studio: references: link definition" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="4.277478" classname="an edited Studio is the loaded Studio: references: link definition" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="4.498738" classname="an edited Studio is the loaded Studio: references: link definition" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="5.508601" classname="an edited Studio is the loaded Studio: references: link definition" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="3.242062" classname="an edited Studio is the loaded Studio: references: link definition" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js" failure="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+			<skipped type="todo" message="the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)"/>
+			<failure type="testCodeFailure" message="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+Error [ERR_TEST_FAILURE]: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+    at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+    at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+      at frames (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:64:33)
+      at setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:97:11)
+      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+    name: 'Error',
+    log: []
+  }
+}
+			</failure>
+		</testcase>
+	</testsuite>
+	<testsuite name="an edited Studio is the loaded Studio: references: target label" time="24.058268" disabled="0" errors="0" tests="5" failures="1" skipped="1" timestamp="2026-12-17T14:07:10.958Z" hostname="battlestation">
+		<testcase name="replace a word (middle)" time="6.358179" classname="an edited Studio is the loaded Studio: references: target label" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="4.436550" classname="an edited Studio is the loaded Studio: references: target label" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="4.170279" classname="an edited Studio is the loaded Studio: references: target label" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="5.362681" classname="an edited Studio is the loaded Studio: references: target label" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="3.594541" classname="an edited Studio is the loaded Studio: references: target label" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js" failure="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+			<skipped type="todo" message="the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)"/>
+			<failure type="testCodeFailure" message="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+Error [ERR_TEST_FAILURE]: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+    at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+    at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+      at frames (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:64:33)
+      at setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:97:11)
+      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+    name: 'Error',
+    log: []
+  }
+}
+			</failure>
+		</testcase>
+	</testsuite>
+	<testsuite name="an edited Studio is the loaded Studio: references: table of contents marker" time="30.531615" disabled="0" errors="0" tests="5" failures="0" skipped="1" timestamp="2026-12-17T14:07:35.018Z" hostname="battlestation">
+		<testcase name="replace a word (middle)" time="4.930156" classname="an edited Studio is the loaded Studio: references: table of contents marker" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="4.503181" classname="an edited Studio is the loaded Studio: references: table of contents marker" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="5.465454" classname="an edited Studio is the loaded Studio: references: table of contents marker" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="5.791987" classname="an edited Studio is the loaded Studio: references: table of contents marker" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="6.550448" classname="an edited Studio is the loaded Studio: references: table of contents marker" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js">
+			<skipped type="todo" message="the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)"/>
+		</testcase>
+	</testsuite>
+	<testsuite name="an edited Studio is the loaded Studio: included files" time="89.316950" disabled="0" errors="0" tests="12" failures="1" skipped="1" timestamp="2026-12-17T14:08:05.546Z" hostname="battlestation">
+		<testcase name="replace a word (middle)" time="12.450936" classname="an edited Studio is the loaded Studio: included files" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (middle)" time="7.288011" classname="an edited Studio is the loaded Studio: included files" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="add a heading (middle)" time="7.319066" classname="an edited Studio is the loaded Studio: included files" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="6.802583" classname="an edited Studio is the loaded Studio: included files" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="7.336064" classname="an edited Studio is the loaded Studio: included files" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (constructs)" time="7.171256" classname="an edited Studio is the loaded Studio: included files" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="add a heading (constructs)" time="7.050461" classname="an edited Studio is the loaded Studio: included files" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (first)" time="7.401796" classname="an edited Studio is the loaded Studio: included files" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="7.161228" classname="an edited Studio is the loaded Studio: included files" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="5.162135" classname="an edited Studio is the loaded Studio: included files" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js" failure="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+			<skipped type="todo" message="the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)"/>
+			<failure type="testCodeFailure" message="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+Error [ERR_TEST_FAILURE]: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+    at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+    at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+      at setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:96:33)
+      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+    name: 'Error',
+    log: []
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="add a footnote (middle)" time="6.881934" classname="an edited Studio is the loaded Studio: included files" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="remove a footnote (middle)" time="6.837512" classname="an edited Studio is the loaded Studio: included files" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+	</testsuite>
+	<testsuite name="an edited Studio is the loaded Studio: diagnostics" time="63.816227" disabled="0" errors="0" tests="12" failures="1" skipped="1" timestamp="2026-12-17T14:09:34.862Z" hostname="battlestation">
+		<testcase name="replace a word (middle)" time="7.436236" classname="an edited Studio is the loaded Studio: diagnostics" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (middle)" time="6.633112" classname="an edited Studio is the loaded Studio: diagnostics" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="add a heading (middle)" time="6.204583" classname="an edited Studio is the loaded Studio: diagnostics" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="5.958373" classname="an edited Studio is the loaded Studio: diagnostics" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="5.431337" classname="an edited Studio is the loaded Studio: diagnostics" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (constructs)" time="4.683375" classname="an edited Studio is the loaded Studio: diagnostics" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="add a heading (constructs)" time="4.569196" classname="an edited Studio is the loaded Studio: diagnostics" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (first)" time="4.824556" classname="an edited Studio is the loaded Studio: diagnostics" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="5.237396" classname="an edited Studio is the loaded Studio: diagnostics" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="3.372294" classname="an edited Studio is the loaded Studio: diagnostics" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js" failure="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+			<skipped type="todo" message="the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)"/>
+			<failure type="testCodeFailure" message="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+Error [ERR_TEST_FAILURE]: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+    at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+    at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+      at setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:96:33)
+      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+    name: 'Error',
+    log: []
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="add a footnote (middle)" time="4.851781" classname="an edited Studio is the loaded Studio: diagnostics" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="remove a footnote (middle)" time="4.347276" classname="an edited Studio is the loaded Studio: diagnostics" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+	</testsuite>
+	<testsuite name="an edited Studio is the loaded Studio: math" time="87.834774" disabled="0" errors="0" tests="12" failures="1" skipped="1" timestamp="2026-12-17T14:10:38.677Z" hostname="battlestation">
+		<testcase name="replace a word (middle)" time="5.164392" classname="an edited Studio is the loaded Studio: math" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (middle)" time="4.869755" classname="an edited Studio is the loaded Studio: math" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="add a heading (middle)" time="4.822993" classname="an edited Studio is the loaded Studio: math" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="4.589800" classname="an edited Studio is the loaded Studio: math" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="5.370412" classname="an edited Studio is the loaded Studio: math" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (constructs)" time="5.150056" classname="an edited Studio is the loaded Studio: math" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="add a heading (constructs)" time="5.312207" classname="an edited Studio is the loaded Studio: math" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (first)" time="5.117198" classname="an edited Studio is the loaded Studio: math" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="4.877171" classname="an edited Studio is the loaded Studio: math" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="32.933692" classname="an edited Studio is the loaded Studio: math" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js" failure="the Studio loaded a new document instead of patching the page">
+			<skipped type="todo" message="the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)"/>
+			<failure type="testCodeFailure" message="the Studio loaded a new document instead of patching the page">
+Error [ERR_TEST_FAILURE]: the Studio loaded a new document instead of patching the page
+    at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+    at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: Error: the Studio loaded a new document instead of patching the page
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:95:30
+      at async setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:94:5)
+      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+}
+			</failure>
+		</testcase>
+		<testcase name="add a footnote (middle)" time="4.894793" classname="an edited Studio is the loaded Studio: math" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="remove a footnote (middle)" time="4.638687" classname="an edited Studio is the loaded Studio: math" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+	</testsuite>
+	<testsuite name="an edited Studio is the loaded Studio: comments" time="54.174589" disabled="0" errors="0" tests="12" failures="1" skipped="1" timestamp="2026-12-17T14:12:06.512Z" hostname="battlestation">
+		<testcase name="replace a word (middle)" time="5.220959" classname="an edited Studio is the loaded Studio: comments" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (middle)" time="4.414344" classname="an edited Studio is the loaded Studio: comments" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="add a heading (middle)" time="4.533983" classname="an edited Studio is the loaded Studio: comments" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="4.465507" classname="an edited Studio is the loaded Studio: comments" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="4.782044" classname="an edited Studio is the loaded Studio: comments" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (constructs)" time="4.464305" classname="an edited Studio is the loaded Studio: comments" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="add a heading (constructs)" time="4.437913" classname="an edited Studio is the loaded Studio: comments" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (first)" time="5.070950" classname="an edited Studio is the loaded Studio: comments" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="4.702597" classname="an edited Studio is the loaded Studio: comments" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="3.075067" classname="an edited Studio is the loaded Studio: comments" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js" failure="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+			<skipped type="todo" message="the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)"/>
+			<failure type="testCodeFailure" message="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+Error [ERR_TEST_FAILURE]: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+    at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+    at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+      at setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:96:33)
+      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+    name: 'Error',
+    log: []
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="add a footnote (middle)" time="4.524488" classname="an edited Studio is the loaded Studio: comments" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="remove a footnote (middle)" time="4.376234" classname="an edited Studio is the loaded Studio: comments" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+	</testsuite>
+	<testsuite name="an edited Studio is the loaded Studio: diagrams" time="243.144175" disabled="0" errors="0" tests="12" failures="1" skipped="1" timestamp="2026-12-17T14:13:00.681Z" hostname="battlestation">
+		<testcase name="replace a word (middle)" time="16.688498" classname="an edited Studio is the loaded Studio: diagrams" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (middle)" time="16.322723" classname="an edited Studio is the loaded Studio: diagrams" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="add a heading (middle)" time="16.748413" classname="an edited Studio is the loaded Studio: diagrams" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="16.555082" classname="an edited Studio is the loaded Studio: diagrams" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="17.456092" classname="an edited Studio is the loaded Studio: diagrams" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (constructs)" time="16.158496" classname="an edited Studio is the loaded Studio: diagrams" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="add a heading (constructs)" time="16.689391" classname="an edited Studio is the loaded Studio: diagrams" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (first)" time="16.657837" classname="an edited Studio is the loaded Studio: diagrams" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="17.930154" classname="an edited Studio is the loaded Studio: diagrams" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="41.294186" classname="an edited Studio is the loaded Studio: diagrams" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js" failure="the Studio loaded a new document instead of patching the page">
+			<skipped type="todo" message="the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)"/>
+			<failure type="testCodeFailure" message="the Studio loaded a new document instead of patching the page">
+Error [ERR_TEST_FAILURE]: the Studio loaded a new document instead of patching the page
+    at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+    at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: Error: the Studio loaded a new document instead of patching the page
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:95:30
+      at async setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:94:5)
+      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.&lt;anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js:162:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+}
+			</failure>
+		</testcase>
+		<testcase name="add a footnote (middle)" time="25.225101" classname="an edited Studio is the loaded Studio: diagrams" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+		<testcase name="remove a footnote (middle)" time="24.975226" classname="an edited Studio is the loaded Studio: diagrams" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+	</testsuite>
+	<testsuite name="an edited Studio is the loaded Studio: docs/how-we-test.md" time="37.535595" disabled="0" errors="0" tests="9" failures="0" skipped="9" timestamp="2026-12-17T14:17:03.826Z" hostname="battlestation">
+		<testcase name="replace a word (first)" time="5.731033" classname="an edited Studio is the loaded Studio: docs/how-we-test.md" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js">
+			<skipped type="todo" message="the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)"/>
+		</testcase>
+		<testcase name="insert a block (first)" time="4.652724" classname="an edited Studio is the loaded Studio: docs/how-we-test.md" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js">
+			<skipped type="todo" message="the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)"/>
+		</testcase>
+		<testcase name="delete a block (first)" time="4.374818" classname="an edited Studio is the loaded Studio: docs/how-we-test.md" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js">
+			<skipped type="todo" message="the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)"/>
+		</testcase>
+		<testcase name="replace a word (middle)" time="4.640370" classname="an edited Studio is the loaded Studio: docs/how-we-test.md" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js">
+			<skipped type="todo" message="the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)"/>
+		</testcase>
+		<testcase name="insert a block (middle)" time="3.836356" classname="an edited Studio is the loaded Studio: docs/how-we-test.md" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js">
+			<skipped type="todo" message="the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)"/>
+		</testcase>
+		<testcase name="delete a block (middle)" time="3.738087" classname="an edited Studio is the loaded Studio: docs/how-we-test.md" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js">
+			<skipped type="todo" message="the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)"/>
+		</testcase>
+		<testcase name="replace a word (last)" time="4.063030" classname="an edited Studio is the loaded Studio: docs/how-we-test.md" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js">
+			<skipped type="todo" message="the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)"/>
+		</testcase>
+		<testcase name="insert a block (last)" time="3.291498" classname="an edited Studio is the loaded Studio: docs/how-we-test.md" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js">
+			<skipped type="todo" message="the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)"/>
+		</testcase>
+		<testcase name="delete a block (last)" time="3.039768" classname="an edited Studio is the loaded Studio: docs/how-we-test.md" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js">
+			<skipped type="todo" message="the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)"/>
+		</testcase>
+	</testsuite>
+	<testcase name="an edited Studio is the loaded Studio: docs/user/review-comments.md" time="0.138628" classname="test" file="C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\editEqualityInChromium.test.js"/>
+	<!-- tests 152 -->
+	<!-- suites 0 -->
+	<!-- pass 128 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 24 -->
+	<!-- duration_ms 995432.246 -->
+</testsuites>
