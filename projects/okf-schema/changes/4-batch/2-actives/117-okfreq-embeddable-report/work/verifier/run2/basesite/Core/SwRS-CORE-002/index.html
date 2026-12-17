@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behaviour SwRS-CORE-002: Format Rust CSV rows | OKFREQXMP requirements</title>
+<meta name="description" content="When Rust export is requested, the service SHALL return the selected row as a newline-terminated CSV record.">
+<link rel="stylesheet" href="../../viewer.css">
+<noscript><style>#search-open,.play{display:none!important}</style></noscript>
+</head>
+<body style="--c:#c2410c">
+<header class="top"><div class="in"><input type="checkbox" id="history" class="hist" aria-label="Show retired requirements"><script>try{document.getElementById("history").checked=localStorage.getItem("okfreq-history")==="1"}catch(error){}</script><span class="site-brand">OKFREQXMP</span><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Areas</a><span class="sep">/</span><a href="../index.html">Report export</a><span class="sep">/</span><a href="../StRS-CORE-001/index.html">StRS-CORE-001</a><span class="sep">/</span><span aria-current="page">SwRS-CORE-002</span></nav><label class="btn hist-label" for="history" title="Show superseded and deprecated requirements">History</label><button class="btn" id="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button></div></header>
+<main>
+
+<p class="eyebrow"><span class="sw" style="background:#c2410c"></span>Behaviour SwRS-CORE-002</p>
+<h1>Format Rust CSV rows</h1>
+<p class="rule">When Rust export is requested, the service <strong>SHALL</strong> return the selected row as a newline-terminated CSV record.</p>
+<div class="where"><p>Part of <a href="../StRS-CORE-001/index.html">StRS-CORE-001</a>, outside the paths drawn on its map.</p></div>
+<h2>Scenarios <small>2</small></h2>
+<p class="hint">The situations the tests check; open one to read it.</p>
+<details class="scn"><summary><span class="sid">S1</span><span class="k nom">nominal</span>Return a Rust CSV row</summary><div class="gwt"><div><b>Given</b>a Rust report row with two fields</div><div><b>When</b>Rust CSV export is requested</div><div><b>Then</b>the service returns the fields as one newline-terminated CSV record</div></div><div class="scn-tests"><b>Tested by</b><ul class="files"><li><a href="https://github.com/gsemet/okf-schema/blob/7074ac8a4b6750c7460b8b6b387678d8f29a3525/examples/okfreq-examples/tests/rust_export_test.rs"><span class="dir">tests/</span>rust_export_test.rs</a></li></ul></div></details><details class="scn"><summary><span class="sid">S2</span><span class="k nom">nominal</span>Export an empty Rust row</summary><div class="gwt"><div><b>Given</b>a Rust report row with two empty fields</div><div><b>When</b>Rust CSV export is requested</div><div><b>Then</b>the service returns a newline-terminated empty CSV record without failing</div></div><div class="scn-tests"><b>Tested by</b><ul class="files"><li><a href="https://github.com/gsemet/okf-schema/blob/7074ac8a4b6750c7460b8b6b387678d8f29a3525/examples/okfreq-examples/tests/rust_export_test.rs"><span class="dir">tests/</span>rust_export_test.rs</a></li></ul></div></details>
+
+<div class="cols">
+  <section><h2>Implemented in <small>1</small></h2><ul class="files"><li><a href="https://github.com/gsemet/okf-schema/blob/7074ac8a4b6750c7460b8b6b387678d8f29a3525/examples/okfreq-examples/src/rust_export.rs"><span class="dir">src/</span>rust_export.rs</a></li></ul></section>
+  <section><h2>Tested by <small>1</small></h2><ul class="files"><li><a href="https://github.com/gsemet/okf-schema/blob/7074ac8a4b6750c7460b8b6b387678d8f29a3525/examples/okfreq-examples/tests/rust_export_test.rs"><span class="dir">tests/</span>rust_export_test.rs</a></li></ul></section>
+</div>
+
+
+<nav class="pager" aria-label="Behaviours of StRS-CORE-001"><a href="../SwRS-CORE-001/index.html">← SwRS-CORE-001: Write CSV output</a></nav>
+
+</main>
+<footer><div class="in">okfreq report generated 2026-12-17T10:57:18.011946+00:00 at commit <a href="https://github.com/gsemet/okf-schema/tree/7074ac8a4b6750c7460b8b6b387678d8f29a3525">7074ac8a</a></div></footer>
+<div class="search" id="search" hidden role="dialog" aria-label="Search the requirements"><div class="box"><div class="bar"><input id="q" type="search" placeholder="Search use cases, behaviours, files" autocomplete="off" aria-label="Search"><button class="btn" id="search-close" type="button">Close</button></div><div id="results" class="results"></div></div></div>
+<script src="../../search-index.js"></script>
+<script src="../../viewer.js"></script>
+</body>
+</html>
