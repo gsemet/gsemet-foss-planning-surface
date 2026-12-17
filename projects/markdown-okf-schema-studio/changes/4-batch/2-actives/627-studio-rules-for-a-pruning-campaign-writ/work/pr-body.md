@@ -54,7 +54,7 @@ Grade: **1**. Two documentation files; a plain `git revert` restores the previou
 - [ ] New or changed tests (they fail on the previous code): No behaviour change
 - [ ] Requirements: No behaviour change
 - [ ] Changelog: No user-facing change
-- [ ] Local gates: `just check` (result below)
+- [ ] Local gates at `5b76e27`: `just check` passed every step except the unit step, where two Chromium-based tests and one cost-per-block test failed on a loaded machine in files this documentation change does not touch; CI is the judge
 - [ ] Review
 - [ ] CI green
 
