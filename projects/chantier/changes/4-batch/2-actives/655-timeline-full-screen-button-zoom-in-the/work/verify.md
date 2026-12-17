@@ -1,16 +1,18 @@
-# Verify CR-655: NOT VERIFIED
-Head: f6e2f36ad3e1407982f8a1e280aacdade8f3d29e
-Result: NOT VERIFIED. Evidence 1-4 and 6 hold; evidence 5 (arrow origins, off screen) fails; the Windows long gate is UNVERIFIED.
-Failed: 5 Arrow origins, off screen: on the demo's scrolled Gantt the pills of arrows that share an x pile on one spot and cannot be read.
-UNVERIFIED: long gate `scenario` locally (Windows) has no pass at this head (`handoff` shows the box unchecked); not run, the head will move; the pipeline's `just scenario (ubuntu-latest)` is pass at f6e2f36.
-UNVERIFIED: macOS `just check` (2) and windows 2/2 were still pending when I read the list.
-open: Failed 5 (pill collision); UNVERIFIED long gate Windows; UNVERIFIED pending CI jobs.
-Notes: the PR body carries no screenshots yet (spec item 7); my images are in verifier/evidence/ with before-after.md. Not judged (full pass never judges the description).
-Browser full screen is requested on the document element, not on the frame the spec wrote: accepted, the brief says it is on purpose and the PR states why.
-Tool: Playwright Chromium (uv script, verifier/*.py) against the demo copy served by the checkout's own board (`docs_screenshots.py` helpers), clock fixed for screenshots only; board stopped by the script at each run, no process left.
+# Verify CR-655: VERIFIED
+Head: fd3abc200147c71d56ee6d6f46c36e820947babe
+Result: VERIFIED. Claim 5 now holds (pills spread, none overlapping, none on a label, none under the CR column); claims 1 and 4 smoke-re-run at this head, 2, 3, 6 carried from f6e2f36 (the delta touches none of them).
+UNVERIFIED (not the CR's, not mine): the forge's check list at fd3abc2 was all pending when read; long gate `scenario` (Windows) has no pass at this head (the Driver's).
+open: none for the claims; CI and the long gate to read by the Driver.
+Notes: PR body screenshots not judged (full pass only). Browser full screen on the document element: accepted (carried).
+Tool: Playwright Chromium (uv scripts, verifier/*.py) against the demo copy served by the checkout's own board; clock fixed for screenshots; board stopped by each script, no process left.
 Wording: none.
 
-## Claim 1: full page, each view, 1400x860 and 375x812 — PASS at f6e2f36
+## Smoke at fd3abc2 (claims 1 and 4)
+- Claim 1: `uv run --script verifier/fp.py <worktree>` (verifier/fp-fd3abc2.out): Timeline and Gantt, 1400x860 and 375x812: button `aria-pressed` false -> true, label "Back to the page", frame rect = window ([0,0,1400,860] and [0,0,375,812]), sidebar and breadcrumbs "covered" at 1400 while on; Escape and the second press -> `fp` false, "VISIBLE" again. Kanban, Graph, Batches also run: same.
+- Claim 4: `uv run --script verifier/misc.py <worktree>` (verifier/misc-fd3abc2.out): reload keeps `z=3.375` (scrollWidth 6336), z clamps as at f6e2f36 (gantt 99 -> 4, timeline 99 -> 4, kanban 400 -> 150, graph 9999 -> 960), no z for default.
+- Claims 2, 3, 6: carried from f6e2f36: the interdiff touches only the pills' placement, DESIGN.md and the probe test.
+
+## Claim 1: full page, each view, 1400x860 and 375x812 — PASS (f6e2f36, smoke at fd3abc2)
 Command: `uv run --script verifier/fp.py <worktree>` (output verifier/fp.out). Per view: zoom in once, scroll the box, click `[data-fullpage]`, probe, Escape, probe, click twice, probe.
 - Desktop and phone, Timeline, Gantt, Kanban, Batch Graph, Batches page: button present (`vctl-fullpage`, last in group, `aria-pressed` false -> true, label "Show the view on the whole page" -> "Back to the page", title the same); frame rect [0,0,W,H] = window (1400x860 and 375x812); `elementFromPoint` at the centre of the sidebar, breadcrumb bar, head, bottom bar, phone bar = inside the frame ("covered") while on; all back "VISIBLE" after Escape and after the second button press. At 375 `bnav` and `phonebar` covered while on.
 - Zoom unchanged: URL `z=` identical before/after (timeline 1.5, gantt 1.5, kanban 150, batches 540, graph default).
@@ -30,11 +32,11 @@ Deviation: request on `document.documentElement`, not the frame (see notes).
 Node probe output verifier/node-probe.json: `read` gives z for timeline/gantt/kanban/graph/batches, null for cards, prs, `abc`, empty; `write` writes z only when given (gantt, batches), none for null, none on cards; `ranges` clamp (timeline 9->4, gantt 0.2->1 and 9->4, kanban 10->0.5, 400->1.5, graph nearest step); `calls` = replace, replace once (same address no second write), push without z after a tab change.
 Browser (verifier/misc.py, misc.out): Timeline default no z; three zoom steps -> z 1.5, 2.25, 3.375 with `history.length` 4 -> 4 (replaceState); reload -> z 3.375, scrollWidth 6336 (default 1928); the copied address in a new tab -> z 3.375, scrollWidth 6336; Back leaves to `v=home` (not a zoom step). Loads: gantt z=99 -> 4, 0.1 -> default (no z), abc -> default; timeline 99 -> 4, 0.0001 -> 0.331 (box least), zzz -> default; kanban 10 -> 50, 400 -> 150, 70 -> 70; graph 1 -> 280, 9999 -> 960, 540; batches z=260 kept. Tab change gantt z=3 -> kanban -> no z, -> timeline no z. Ctrl+wheel x3 on the Gantt -> z=2.117 with no new entry. No console error or page error in the run.
 
-## Claim 5: arrow origins — FAIL at f6e2f36
-Command: `uv run --script verifier/gt.py <worktree> x` (gt.out), `hz.py` (hz.out), `shots.py`.
-Pass parts: the demo's Gantt has 8 arrows and 8 `circle.ring` dots, each `cy` = the origin row's centre (e.g. CR-142>CR-143 cy=96, row CR-142 mid 96; CR-141 46.5 vs 47) and each arrow has a `.gt-pill` with the origin's number and title "CR-143 waits for CR-142". In view, pills sit beside the dot. Scrolled so the origin is above the box, the pill sits at the box's top edge (st=200: y=208 for the top-edge pills; at the bottom: y=325 at the bottom end for CR-144 etc.), inside the box. Horizontally: pills never under the CR column (labels right 521, shown pills L >= 569), hidden when the arrow's x is off screen (hz.out at zoom 4, sl 0..1338).
-Failure: five arrows (from CR-141, 142, 143, 145, 146) enter CR-148 at the same x, and CR-144>CR-147 shares it. With their origins off screen all of them are stuck to the same point: at st=200, six pills at (391, 208); at the bottom, six at (391, 325) (gt.out). In the picture the numbers overprint ("CR-14" with a garbled last digit) and no origin can be read: evidence/gantt-1400x600-scrolled-120-f6e2f36.png, 5x crop gantt-scrolled-120-pills-overlap-crop5x-f6e2f36.png; evidence/gantt-1400x600-scrolled-bottom-f6e2f36.png. The evidence line asks that a scrolled Gantt on the demo shows each arrow's pill; the user's problem is to tell where each arrow comes from, and here it is not possible. Also the in-view pill for an arrow whose waiting CR is on the right edge lands on the open bar's own label of the same CR (CR-142 over CR-142 at x~913 in gantt-1400x860-f6e2f36.png), hard to tell apart.
-The spec says nothing about two pills that meet; the fix is the Coder's (spread the stacked pills along the arrow or stack them in one pill).
+## Claim 5: arrow origins — PASS at fd3abc2 (was FAIL at f6e2f36)
+Command: `uv run --script verifier/gt2.py <worktree>` (verifier/gt2.out): on the demo's Gantt at 1400x600 and 1400x860, scrolled top, 120, 200 and bottom, for every shown `.gt-pill` it tests pill-vs-pill overlap, pill-vs-bar label (`.gt-t`, `.gt-now-t`) overlap, pill outside the box and pill left of the CR column's right edge.
+Output: every one of the 8 scroll places: `pillPill: []`, `pillLabel: []`, `outsideBox: []`, `underColumn: []`. Pills shown 7 or 8 of 8 (the one hidden has its arrow x off screen at that place, as specified). Scrolled 120 at 1400x600: the six arrows into CR-148 and CR-144>CR-147 sit stacked at x=912, y 327, 344, 361, 396, 446, 496, in origin order, each 17px apart, no overlap (before the fix: six pills at one point, f6e2f36).
+Pictures (opened once each): evidence/gantt-1400x600-scrolled-120-fd3abc2.png and the 3x crop gantt-scrolled-120-pills-crop3x-fd3abc2.png: CR-141, CR-142, CR-143 pills stacked and readable, CR-142's over its own hatched bar kept apart from CR-143's label; evidence/gantt-1400x600-scrolled-bottom-fd3abc2.png: CR-141, 142, 143, 144, 145, 146 stacked and readable; evidence/gantt-1400x860-fd3abc2.png (in view): pills beside the dots, none on a bar's label. Two of the stacked pills touch the hatched bars of their own CR (a bar's pattern, not a label); judged readable.
+Interdiff read: only `batch-gantt-pills.js` (`spread`, with the labels as obstacles, in `place`), DESIGN.md and the probe test; the earlier pass's other parts of claim 5 (dots on the origin row's centre, pill title, pill at the box edge, hidden when x off screen) carried from f6e2f36 and re-observed by the positions above.
 
 ## Claim 6: rules kept — PASS (judged on the forge's list and the scoped audit)
 - `gh pr checks 693` at f6e2f36: `just check (ubuntu-latest)` pass 15m21s, `(windows-latest, 1/2)` pass, `just scenario (ubuntu-latest)` pass 12m22s, `just eval-dry-run` ubuntu and Windows pass; macOS 1/2, 2/2 and windows 2/2 pending when read. `tests/test_board_design.py` runs inside `just check`; its result is the ubuntu job's.

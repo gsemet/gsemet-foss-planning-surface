@@ -10,6 +10,24 @@ The new Batch views (Timeline, Gantt, Kanban, Batch graph) zoom, but they cannot
 - **Arrow origins.** Each Gantt dependency arrow starts with a dot on the row it waits for and a pill with that CR's number (`CR-512`), with a tooltip saying the dependency. The pill moves to the visible end of the arrow when its row is off screen.
 - No new colour, size or token; four new labels and the pill's tooltip in English and French; `DESIGN.md` describes the full page, `z=` and the arrow origins.
 
+
+Screenshots on the demo (before at `dfcd170`, after at `fd3abc2`):
+
+Gantt with dependency arrows, before and after (dots and pills at each origin):
+
+![Gantt before](./gantt-1400x860-dfcd170.png)
+![Gantt after](./gantt-1400x860-fd3abc2.png)
+
+Gantt scrolled so the origins are off screen, before and after (the pills stay in view, stacked when several meet):
+
+![Gantt scrolled before](./gantt-1400x600-scrolled-120-dfcd170.png)
+![Gantt scrolled after](./gantt-1400x600-scrolled-120-fd3abc2.png)
+
+Full-page Timeline at `fd3abc2`, on desktop and on a phone:
+
+![Full-page Timeline, desktop](./timeline-fullpage-1400x860-fd3abc2.png)
+![Full-page Timeline, phone](./timeline-fullpage-375x812-fd3abc2.png)
+
 ## Blast radius
 
 The web client's router, the pan controls and four views change; no data format and no CLI command.
@@ -46,11 +64,11 @@ Users get a larger working view, links that keep the zoom, and arrows whose orig
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): a node probe of the router's `z=` and the zoom clamping (`tests/web_zoom_address.mjs`, run by `tests/test_web_zoom_address.py`)
-- [ ] Local gates at `f6e2f36`: `just check-changed origin/main`: pass
-- [ ] Evidence: before at `dfcd170`, after at `f6e2f36`
-- [ ] Review: approved at `f6e2f36` (recorded)
-- [ ] Verified at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): a node probe of the router's `z=` and the zoom clamping (`tests/web_zoom_address.mjs`, run by `tests/test_web_zoom_address.py`)
+- [x] Local gates at `fd3abc2`: `just check-changed origin/main`: pass
+- [x] Evidence: before at `dfcd170`, after at `fd3abc2`
+- [x] Review: approved at `f6e2f36`; the later change to the pills approved at `fd3abc2`
+- [x] Verified at `fd3abc2`
 - [ ] CI green at `<sha7>`
 
 </details>
