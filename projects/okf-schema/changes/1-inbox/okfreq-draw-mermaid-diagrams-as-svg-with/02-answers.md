@@ -13,3 +13,12 @@ Facts from Studio's second trial (relayed by the Chief of Staff, agent data):
 - Studio has no dark mode today. Real samples: Studio's mermaid-samples.md, relayed by the Chief of Staff.
 
 Open points to grill: how the headless browser is provided and what happens without it; same SVG on two machines; Mermaid version pinning; CI cost; the colour technique; the destination and whether 0.20.0 waits.
+
+## Studio's build step (2026-12-17, relayed by the Chief of Staff, agent data, Studio main 235de97b)
+
+- Read-only reference: `test/site/requirementsViewer/useCaseDiagram.ts` (108 lines), called from `write.ts` near line 91; cream colours in `test/site/siteTheme.ts` (SITE_TOKENS).
+- Engine: `playwright-core` `chromium.launch()`, Mermaid ^12.4.1 (12.2.0 installed), `mermaid.min.js` injected with `page.addScriptTag`. One Chromium per build, started only when a diagram exists. `mermaid.initialize({startOnLoad:false, securityLevel:"strict", theme:"base", themeVariables})`, then `await document.fonts.ready`, then `mermaid.render("ucd-<short-id>", text)` per diagram. The SVG is stored as is, with no post-processing.
+- themeVariables (cream): background transparent; primaryColor #fbf8f1; primaryTextColor #2b2a27; primaryBorderColor #d6cdbd; lineColor #5e5850; secondaryColor #efe9dd; tertiaryColor #f5f1e8; fontFamily system-ui,-apple-system,"Segoe UI",Roboto,sans-serif.
+- Failures: a diagram Mermaid cannot draw stops the build ("Cannot draw the use case diagram of <id> (<file>): <mermaid message>"); a Chromium that does not start is a hard error ("run `just dev` to install it").
+- Chromium is installed by the Python `playwright` package of a uv group (`playwright install chromium`, `--with-deps` on Linux CI, a launch smoke check); it works on Windows without admin rights.
+- Source: the first ```mermaid fence of the `### Use case diagram` section.
