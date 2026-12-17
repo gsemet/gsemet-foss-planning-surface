@@ -83,7 +83,7 @@ try:
         go(page, "p=shop-api&v=batch&t=dag")
         page.wait_for_selector(".dagnode")
         res = page.evaluate("""() => [...document.querySelectorAll('.dagnode[data-id]')].map(n => { const g = s => n.querySelector(s); const r = e => { const b = e.getBoundingClientRect(); return [Math.round(b.top - n.getBoundingClientRect().top), Math.round(b.bottom - n.getBoundingClientRect().top), Math.round(b.left-n.getBoundingClientRect().left), Math.round(b.right-n.getBoundingClientRect().left)]; };
-          const t = g('.card-title'); return {id: n.dataset.id, h: n.getBoundingClientRect().height, tag: r(g('.tag')), sb: r(g('.sb')), slug: r(g('.dagslug')), title: r(t), tscroll: t.scrollHeight, tclient: t.clientHeight, sbw: g('.sbw').scrollWidth + '/' + g('.sbw').clientWidth}; })""")
+          const t = g('.card-title'); return {id: n.dataset.id, h: n.getBoundingClientRect().height, tag: r(g('.dagno')), sb: r(g('.sb')), slug: r(g('.dagslug')), title: r(t), tscroll: t.scrollHeight, tclient: t.clientHeight, sbw: g('.sbw').scrollWidth + '/' + g('.sbw').clientWidth}; })""")
         for r in res: print(r)
         page.locator('.dagnode[data-id="CR-634"]').screenshot(path=str(OUT / "c634.png"))
         page.screenshot(path=str(OUT / "dag.png"))
