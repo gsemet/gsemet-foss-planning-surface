@@ -1,4 +1,4 @@
-Head: 0290b0959a4ed674df542018cc6f48cb7ba2d5f1
+Head: 19f85325e3bcf577cb8da2b87abb13a9412e46e5
 
 Judged at 0290b09 (worktree head). CI: forge check list at the head, all 8 jobs pass (brief's note). Long gate `scenario`: pass at 0290b0959a4ed674df542018cc6f48cb7ba2d5f1 (brief's gate log 20261217-025705.log). No test, fast gate or check of CI's run by me.
 
@@ -23,3 +23,10 @@ Judged at 0290b09 (worktree head). CI: forge check list at the head, all 8 jobs 
 
 Wording: 0 (description not judged in this pass).
 No image captured; no background task started.
+
+## Delta pass at 19f85325 (restack onto CR-648's branch 26e8ff6, move 0290b09..19f8532)
+- Claims 1-5 above: carried from 0290b09: the restack's interdiff is only byte ceilings. Command: `diff <(git diff f3b9b2b8 0290b09 -U0 | grep -E '^[+-][^+-]') <(git diff 26e8ff62 HEAD -U0 | grep -E '^[+-][^+-]')` printed changes only in `test_brief_bytes.py` (board-griller 3_579, chief-of-staff 11_938, griller 8_304, foreman 8_172) and `test_help_topics.py` (TOPICS_TOTAL 375_116, REFERENCES_TOTAL 711_951); every card, host row, doc and test line of the CR is identical.
+- Totals correct at 19f85325: a script counting bytes the test's way (CRLF as LF) over `references/topics` and `references` printed `375116 711951`, equal to the figures. `git diff --stat 26e8ff62..HEAD` shows 22 files, none under `scripts/cli/src`.
+- CI at 19f85325 (`gh pr checks 686`): all 8 jobs pass (5 `just check`, 2 `eval-dry-run`, `just scenario (ubuntu-latest)`).
+- Long gate: `chantier gate CR-652 scenario` pass; log work/gates/20261217-043559.log, first line `... head 19f85325e3bcf577cb8da2b87abb13a9412e46e5`; output `pass just scenario at 19f8532`.
+Wording: 0. No image; no background task left (the gate's task ended).
