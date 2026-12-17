@@ -1,6 +1,6 @@
 # Verify CR-634 CFM specification
 Result: VERIFIED, one claim UNVERIFIED (evidence 8, the heavy `gallery` build), no failed claim.
-Head: dea1a81f22f0118e5374d5f8a6567093291409f6
+Head: 854030fbc1194c6939e915103d09231225676f43 (claims carried from dea1a81: clean rebase onto b7f196e9, ids-check pass)
 UNVERIFIED: evidence 8, `studio-site` artifact of the heavy `gallery` job: run 50035254654 at the head ended failure; `gallery`, `pages` skipped (their `report` needs the failed jobs); `integration (1)` ("the echo of our own write is skipped") and `acceptance (trust-security)` (net connect timeout, 0 s) failed, both VS Code jobs on code this CR does not touch (no `src/` or `test/integration` change). The site was built locally instead (claims 1-4).
 open: evidence 8 only (needs a green heavy run; not the CR's failure). Not judged: the PR description (not given).
 Wording: 0, no description given.

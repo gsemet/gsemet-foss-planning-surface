@@ -37,7 +37,7 @@ Grade: **2**. No product code changes, but the site build, the justfile recipes 
 - A thread on a whole code block is not highlighted by the Studio (example 20); a follow-up change is needed.
 - The two console messages above come from the Studio's web host and are filtered, not fixed.
 - `test/host-web/hostBridgeInChromium.test.js` ("a preference the reader sets is still set after the application's page reloads") is intermittently red, also on `main`; it is not changed here.
-- **UNVERIFIED:** the display on Ubuntu (fonts, Chromium), the time the bundles and the examples add to `viewer-graph`, and the published page, the `.md` content type and the card as a social network shows it: they need CI and the release.
+- **UNVERIFIED:** the card at phone size as a separate picture, the site build of the heavy `gallery` job (still running when this was written), the display on Ubuntu (fonts, Chromium), the time the bundles and the examples add to `viewer-graph`, and the published page, the `.md` content type and the card as a social network shows it: they need CI and the release.
 
 <details>
 <summary>Details</summary>
@@ -48,6 +48,7 @@ Grade: **2**. No product code changes, but the site build, the justfile recipes 
 - `test/site/cfmSpec.ts`, `cfmSource.ts`, `cfmCapture.ts`: the page builder (HTML, twins, buttons, cards, alternate link) and the capture of each example in the real Studio page; `buildSite.ts` calls it and no longer publishes `docs/cfm/` a second time; `siteHead.ts` takes the alternate link; `siteHeader.ts` gets the CFM entry.
 - `justfile`, `package.json`, `ci.yml` comment: the bundles are built before the site and before the `viewer-graph` tests, which gain the new file.
 - `.vscodeignore`: the specification is not shipped in the extension.
+- `CHANGELOG.md`: one line under Unreleased.
 - Requirements: StRS-MDOKFSTUDIO-DELIV-004, SwRS-MDOKFSTUDIO-DELIV-038 to 041, DELIV-013 changed to nine links, `check-marker-companions.mjs`, project guidelines, glossary, `how-we-test.md`, `CONTRIBUTING.md` (the version rule), and one line in `AGENTS.md`.
 
 ## Human decisions
@@ -65,8 +66,8 @@ The published site gets the CFM pages at the next release. `viewer-graph` builds
 - [x] New or changed tests (they fail on the previous code): the example test and the display test, each shown to fail in tried-and-undone cases
 - [x] Local gates: `just check` green on the last coder run; `just ci-viewer-graph` 29 tests pass; `just package` passes with no `docs/cfm` file in the VSIX; `just site-assemble` stops on the missing end-to-end review report (only CI has it), its `npm run site` step passes
 - [x] Evidence: screenshots of the page, wide and narrow, and the 1200x630 social card, attached to this pull request
-- [x] Review: inspector approved the last conflict move at dea1a81
-- [x] Verified at dea1a81, carried over a clean rebase to 854030f
+- [x] Review: inspector approved the last conflict move at dea1a81 (carried to 854030f)
+- [x] Verified (carried from dea1a81 at 854030f)
 - [x] CI green at 854030f (checks list of the pull request; the heavy run's jobs green but `gallery`, which was still running)
 
 </details>
