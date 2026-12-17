@@ -1,0 +1,7 @@
+{"unit":"a","renderMs":474,"scanMs":1}
+{"unit":"@","renderMs":2698,"scanMs":1}
+{"unit":"a@","renderMs":1858,"scanMs":1}
+{"unit":"xmpp:a@","renderMs":2045,"scanMs":1}
+{"unit":"www.","renderMs":6,"scanMs":1}
+{"unit":"a@b.","renderMs":1009,"scanMs":3}
+{"unit":"long URL","renderMs":4}
