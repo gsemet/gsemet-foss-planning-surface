@@ -45,16 +45,8 @@ Grade: 1. Requirement texts, one lint recipe and its script. A plain `git revert
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: No user-facing change
 - [x] Local gates: `just check` passed at d6d48aa; `just preflight` (static and security stages, Windows) passed at 5a9c030, before a one-requirement wording fix
-- [x] Review: inspector approved the last round at 5a9c030 (committed as d6d48aa); Verifier VERIFIED at d6d48aa
+- [x] Review: the last round was approved at 5a9c030 (committed as d6d48aa) and verified at d6d48aa
 - [x] CI green: every job that ran passed at d6d48aa
-
-## Approved requirements changed
-
-None.
-
-## Wording exceptions
-
-None: the exception list has no entry.
 
 <details>
 <summary>Details</summary>
@@ -168,7 +160,7 @@ None: the exception list has no entry.
 - SwRS-MDOKFSTUDIO-DELIV-036: (new) The site viewer lists the paths of a use case with their tests
 - SwRS-MDOKFSTUDIO-DELIV-037: (new) The requirements lint refuses a statement of the wrong form
 
-### Splits (section 3): every SwRS read
+### Splits: every SwRS read
 
 Split (10, scenarios moved, ids by `okfreq new`):
 - WORK-001 -> WORK-056 (S4, S5): the Agents window declaration is a manifest fact, apart from the activation behaviour; declarative, exempt.
@@ -195,7 +187,7 @@ New scenarios (a scenario id or title that did not exist in the base file, or a 
 | SwRS-MDOKFSTUDIO-DELIV-030 | S3 | Exact engine version |
 | SwRS-MDOKFSTUDIO-DELIV-030 | S4 | Contract broken |
 
-Checked: every other scenario of the seven workspace splits, EMBED-025 and DELIV-035, 036 and 037 has a scenario marker. WORK-056 is exempt from annotations (a manifest declaration), so S2 has no test marker by design; WORK-058 S2 and DELIV-030 S3 and S4 are the gaps. Besides these, 70 other scenarios of the three scopes have no scenario marker, and none had one at the base: their tests carry a marker without `#S<n>`. The list is `work/scratch/uncovered.txt` (script `scratch/uncovered.py`).
+Checked: every other scenario of the seven workspace splits, EMBED-025 and DELIV-035, 036 and 037 has a scenario marker. WORK-056 is exempt from annotations (a manifest declaration), so S2 has no test marker by design; WORK-058 S2 and DELIV-030 S3 and S4 are the gaps. Besides these, 70 other scenarios of the three scopes have no scenario marker, and none had one at the base: their tests carry a marker without `#S<n>`.
 
 ### Meaning corrected
 
