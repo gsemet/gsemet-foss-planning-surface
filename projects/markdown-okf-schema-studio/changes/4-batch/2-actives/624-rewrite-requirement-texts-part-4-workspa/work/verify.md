@@ -1,6 +1,6 @@
 # CR-624 verify (normal pass)
 
-Head: 5a9c030617555e314a1e4927844b36ff2d2a2f61
+Head: d6d48aaefaa0bcf4729543adc232d3d73342cd73
 
 Base: 8840e0af (detached worktree of my own, removed after). Raw outputs in `verifier/evidence/`
 (w_base.txt, w_head.txt, trace_base.json, trace_head.json, gates.txt, pytest_*.txt, pr_body.md).
@@ -99,5 +99,17 @@ Not judged (full pass: the later description pass).
   introduction) from WORK-009, listed as no better scope. Scope claims plausible. Not listed but same family: none found among WORK-046 (not
   checked as a claim).
 
+
+## Third pass at d6d48aa (interdiff 5a9c030..d6d48aa: EMBED-017.md and embed/index.md only)
+
+- Failed item, EMBED-017 description names createStudio: FIXED at d6d48aa. `git diff 5a9c030 d6d48aa`: description and Normative behavior now
+  "...until the web application first creates a Studio, creating no frame, no worker and no listener at import time."; embed/index.md line identical
+  to the description; `grep -n createStudio` on the file: only scenario titles/steps (lines 23, 42, 46, 49) and `- Entry point: createStudio is the call that
+  first creates the Studio.` in Verification notes (line 55). No identifier in description, Normative behavior, or index line.
+- Evidence 1/5 (d6d48aa): `uv run --no-sync --group requirements python scripts/check_requirement_wording.py --strict requirements`: exit 0,
+  `requirement wording: 720 requirements checked, 2 warnings (...), 0 exceptions applied` (the 2: EDIT-139, EDIT-140 title-length, outside the scopes).
+- Evidence 2 to 4, 6, 7, 8: carried from 5a9c030: the delta changes one description wording, one Verification notes bullet and one index line; no marker, code, scope or lifecycle change.
+- CI: `gh pr checks 727` at d6d48aa: all run jobs pass (checks, embed, report, security, static, static-windows, viewer-graph, visual 1-4, visual-scope); others skipping. Driver note: `before first push at d6d48aa: just check: pass`.
+
 ## Verdict
-NOT VERIFIED: SwRS-EMBED-017's description names `createStudio` (Evidence 2, API names).
+VERIFIED

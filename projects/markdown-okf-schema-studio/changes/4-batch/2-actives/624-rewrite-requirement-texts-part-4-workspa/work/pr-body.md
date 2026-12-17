@@ -41,12 +41,12 @@ Grade: 1. Requirement texts, one lint recipe and its script. A plain `git revert
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): the test that reads the `justfile` and the cases for no SHALL, 60 words, an exception entry and a malformed exception line
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] New or changed tests (they fail on the previous code): the test that reads the `justfile` and the cases for no SHALL, 60 words, an exception entry and a malformed exception line
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [ ] Local gates: pending
-- [ ] Review
-- [ ] CI green
+- [x] Local gates: `just check` passed at d6d48aa; `just preflight` (static and security stages, Windows) passed at 5a9c030, before a one-requirement wording fix
+- [x] Review: inspector approved the last round at 5a9c030 (committed as d6d48aa); Verifier VERIFIED at d6d48aa
+- [x] CI green: every job that ran passed at d6d48aa
 
 ## Approved requirements changed
 
