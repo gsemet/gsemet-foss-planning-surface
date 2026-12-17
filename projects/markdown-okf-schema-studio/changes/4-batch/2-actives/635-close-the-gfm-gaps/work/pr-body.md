@@ -11,7 +11,15 @@ A writer who knows GitHub Flavored Markdown (GFM 0.29) now sees in the Studio wh
 - **Palette and `/` menu:** Heading 6 (`/h6`), an Inline code action (button, `/` entry, Ctrl+E / Cmd+E, text blocks and table cells), buttons for the bulleted and numbered lists, and one icon per GitHub alert type.
 - **Documentation:** the Collaborative Flavored Markdown 0.1 page and its examples no longer declare the closed differences; the GFM examples list of known differences is reduced accordingly; user documentation, the writing skill and the changelog follow.
 
-No screenshot yet: see Known gaps.
+Screenshots, taken by the Verifier in the real preview and palette:
+
+![Addresses, tildes and disallowed tags in the Studio page](./gfm-rendering.png)
+![The same rules on the final sanitized page, more cases](./gfm-probe-rendering.png)
+![Edit palette with Inline code, the list buttons and Heading 6](./palette-buttons-h6.png)
+![Close-up of the Inline code icon](./palette-icon-crop.png)
+![The / menu filtered on h6](./slash-h6.png)
+![The / menu filtered on inline](./slash-inline-code.png)
+![The / menu filtered on alert: one icon per alert type](./slash-alert-icons.png)
 
 ## Blast radius
 
@@ -25,8 +33,6 @@ Grade: 2. The change touches shared rendering code (inline transforms, raw HTML,
 
 ## Known gaps
 
-- **UNVERIFIED:** the Ctrl+E real-window test (Quick Open and find stay closed, one undo) was written but not run locally; it runs in the heavy CI dispatch.
-- No screenshots are attached yet.
 - The MyST citation rule, a third-party dependency, is quadratic on very long runs of `a@`; the address scanner itself is linear.
 - The `<p>` inside a tight task list item remains a known difference from the GFM examples, as agreed.
 
@@ -50,11 +56,11 @@ Existing documents: `www.` links open as `http://`, and a written `<style>` or `
 - [x] New or changed tests (they fail on the previous code); each changed assertion is explained in the pull request thread
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: lines under `## Unreleased`
-- [ ] Local gates: `just check` ran before the first push with every step passing except `unit`, which hangs on the browser tests of this machine only (a local limit; CI runs them); at `b1b1b89` the type check and the touched unit and visual scenarios pass
-- [ ] Evidence: tests and the GFM and CFM example tests
-- [ ] Review: approved
-- [ ] Verified
-- [ ] CI green
+- [x] Local gates: the type check passes; `just check`'s `unit` step hangs on the browser tests of this machine only (a local limit); CI runs it and passes, `static` at `8ec8f4e`
+- [x] Evidence: tests and the GFM and CFM example tests, and the screenshots above
+- [x] Review: approved at `51495a1c` (committed as `8ec8f4e`)
+- [x] Verified at `8ec8f4e`
+- [x] CI green at `8ec8f4e`
 
 </details>
 
