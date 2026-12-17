@@ -33,8 +33,6 @@ A format number (`format_version` of the manifest, 1 to start) tells a host when
 
 ## Known gaps
 
-- **UNVERIFIED:** how the report and the site look and behave in a real browser (Play, search, `/`, History, a narrow screen, host rules in both load orders).
-- **UNVERIFIED:** that an agent given only the installed skill and the chunks can finish a host alone.
 - A host rule on a bare SVG shape (`path`, `circle`, `rect`) can still change the paint of the map, because those shapes keep per-instance paint attributes. The documentation says so.
 - Studio's own trial on the merged code is separate work, before 0.20.0 is released.
 
@@ -47,7 +45,7 @@ None.
 
 - [x] Local gate at 7074ac8: `just preflight` green (run with `PYTHONUTF8=1` on Windows).
 - [x] Review: approved at 707654a, committed as d89eb08.
-- [ ] Verified: not yet.
-- [ ] CI green: not yet.
+- [x] Verified at 7074ac8: browser checks (Play, search, `/`, History, narrow screen, host rules in both load orders, `--html-site` pages against the base) and a host built by an agent from the installed skill. Not checked: `a:visited` computed style (Chromium masks it).
+- [x] CI green at 7074ac8: preflight 3.12 and 3.13, windows, macos.
 
 </details>
