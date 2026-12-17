@@ -5,11 +5,13 @@
 The `gfm` scope holds only how GitHub Flavored Markdown renders. Two SwRS in it describe the
 Studio's own look instead: the table tints (`SwRS-MDOKFSTUDIO-GFM-004`) and the setting that puts
 code blocks on a Dark+ background (`SwRS-MDOKFSTUDIO-GFM-012`). The owner decided they belong to
-`preview` (answer 1). The owner also approved ten approved StRS that the rewrite change requests
-reworded (answers 2 and 3); their approval fields must carry that approval.
+`preview` (answer 1). The owner also approved nine approved StRS that the rewrite change requests
+reworded: `StRS-MDOKFSTUDIO-MDEXT-001` (answer 2) and the eight StRS of CR-622 and CR-630
+(answer 3). Their approval fields must carry that approval.
 
-The change touches the requirements bundle and the traceability markers only: no behaviour, no
-requirement wording and no test logic changes (answer 5).
+The change touches the requirements bundle, the traceability markers, the record of the December
+2026 renumbering and one cell of the project guideline only: no behaviour, no requirement wording
+and no test logic changes (answer 5).
 
 ## What changes
 
@@ -48,7 +50,8 @@ For each of the two SwRS, in `requirements/tiers/swrs/`:
 ### 2. The markers follow the new ids
 
 Every `@implements_req` and `@tests_req` that names one of the two old ids names the new one, with
-the same scenario fragment. No marker stays on a superseded id. At today's `main` they are:
+the same scenario fragment. No marker stays on a superseded id. At today's `main` (`8840e0af`) they
+are:
 
 - `SwRS-MDOKFSTUDIO-GFM-004` to `<NEW-004>`: `src/core/preview/styles/tableStyles.markers.ts`,
   `test/visual/capture_table_row_colours.py`, `test/visual/tableRowColourScenarios.ts`.
@@ -71,13 +74,16 @@ blocks (`derived_by` of `StRS-MDOKFSTUDIO-GFM-001` and `StRS-MDOKFSTUDIO-PREVIEW
 of `requirements/tiers/swrs/gfm/` and `requirements/tiers/swrs/preview/`) are not hand-edited:
 `just requirements-update` regenerates them.
 
-Not changed: `requirements/id-mapping-2026-12.md` and `scripts/requirements_renumber.py`, which
-record the December 2026 renumbering as it was (see the questions).
+The tables and "Hand changes" lines of `requirements/id-mapping-2026-12.md` and
+`requirements/id-mapping-2026-12.csv` record the renumbering as it was and keep the old ids;
+section 5 changes only the "Open points for the owner" of the `.md`.
 
 ### 4. The owner's approvals are recorded
 
-Ten StRS are `approved` today with `approved_by` the owner's email and `approved_at` the time each
-rewording was written, before the owner had read it. The owner's answers give the approval:
+Nine StRS are `approved` today with `approved_by` the owner's email and `approved_at` the time each
+rewording was written, before the owner had read it (MDEXT-001 `2026-12-16T11:13:18+01:00`, the
+four EDIT `2026-12-16T19:22:24+01:00`, the four REVIEW `2026-12-16T21:32:58+01:00`). The owner's
+answers give the approval:
 
 | StRS | Owner's answer | `approved_at` date |
 | --- | --- | --- |
@@ -85,30 +91,58 @@ rewording was written, before the owner had read it. The owner's answers give th
 | `StRS-MDOKFSTUDIO-EDIT-003`, `-006`, `-009`, `-015` (`strs/editing/`) | "Oui, approuvées", answer 3 | 2026-12-17 |
 | `StRS-MDOKFSTUDIO-REVIEW-001`, `-002`, `-004`, `-005` (`strs/review/`) | "Oui, approuvées", answer 3 | 2026-12-17 |
 
-For each (answer 4):
+For each (answer 4 and the CoS answers 1 and 2):
 
-- `approved_by` stays the owner's email already in the file (it is the owner's in all ten today);
-- `approved_at` is the date of the owner's answer, as an ISO 8601 datetime with its UTC offset, the
-  format `okfreq validate` requires (time of day: see the questions);
+- `approved_by` stays the owner's email already in the file (it is the owner's in all nine today);
+- `approved_at` is an ISO 8601 datetime with the local UTC offset, the format `okfreq validate`
+  requires: the date of the table above, and the time of day at which the change is made (for
+  example `2026-12-17T14:05:00+01:00`). The MDEXT-001 date is 2026-12-16, not the 2026-12-17 of
+  `01-intent.md` (CoS answer 2);
 - `verified` is never hand-edited: `just requirements-update` regenerates it as
   `{by: human:<approved_by>, at: <approved_at>}`, which gives it the owner's identity and date;
 - `req_lifecycle` stays `approved`; no other field and no word of the body changes.
 
-### 5. Regeneration and log
+### 5. The open points of the renumbering are closed
+
+In `requirements/id-mapping-2026-12.md`, section "Open points for the owner" (CoS answer 3):
+
+- the first point (SwRS-GFM-004 and SwRS-GFM-012 in `gfm`) is marked resolved: the owner decided on
+  2026-12-16 that they move to `preview`, done as `<NEW-004>` and `<NEW-012>` (named by their
+  ids), see `requirements/tiers/log.md`;
+- the second point (StRS-MDEXT-001 needs the owner's re-approval) is marked resolved: re-approved
+  by the owner on 2026-12-16, see `requirements/tiers/log.md`;
+- the third point (SwRS-CORE-090 moved to `delivery`) stays as it is.
+
+The original sentence of each resolved point stays; the resolution is added to it (for example a
+trailing "Resolved on <date>: ..."). Nothing else in the file changes. `scripts/requirements_renumber.py`
+(the one-time tool that first wrote this file) is not changed.
+
+### 6. The `preview` scope names the Studio's own styling
+
+In `requirements/guidelines/project.guidelines.md`, table of section "Scopes", the "Holds" cell of
+the `preview` row also names the Studio's own styling of the content, with the table tints as the
+example (CoS answer 4). For example: "The preview around the content: layout and width, theme and
+zoom, toolbar, outline, navigation, find, links, export, the Studio's own styling of the content
+(for example the tints of a table) and the display settings of the content (for example the line
+numbers of code blocks by the Studio's setting)". The `gfm` row and the other rows do not change.
+
+### 7. Regeneration and log
 
 - `just requirements-update`, then `just requirements-lint` clean.
 - A dated entry in `requirements/tiers/log.md`, under the `## YYYY-MM-DD` heading of the day of the
   change (newest first, one heading per date) with its own `### ` topic, in the form of the existing
-  entries: the reason (the `gfm` scope holds no Studio display style or setting, owner decision of
+  entries: the reason (the `gfm` scope holds no Studio style or display setting, owner decision of
   2026-12-16); the two supersessions, old id to new id; the markers moved; the citations updated;
-  the ten approvals recorded, naming the owner's agreement and its date for each; "Known issues:
-  none added, none removed"; "Tests: none added; markers moved (comment lines only)".
+  the nine approvals recorded, naming the owner's agreement and its date for each; the two open
+  points of `id-mapping-2026-12.md` closed; the `preview` row of the guideline's scope table;
+  "Known issues: none added, none removed"; "Tests: none added; markers moved (comment lines
+  only)".
 
-### 6. Pull request
+### 8. Pull request
 
 - Commit scope from `.agents/guidelines/git-commit-allowed-scopes.md` (the earlier requirement
   changes used `docs(requirements): ...`).
-- The PR body lists the ten StRS under "Approved requirements changed" and the owner's review is
+- The PR body lists the nine StRS under "Approved requirements changed" and the owner's review is
   requested on the PR, as `requirements/guidelines/project.guidelines.md` ("Approved
   requirements") asks.
 - The PR changes comment lines in `test/visual/`, so the visual jobs run; nothing they capture
@@ -124,6 +158,13 @@ For each (answer 4):
 4. `approved_by` and `verified` carry the owner identity already in each file (`verified` through
    regeneration); `approved_at` is the date of the owner's answer.
 5. No perf campaign, no code change, no wording change.
+6. CoS 1: the time of day of `approved_at` is the time the change is made, on the date of the
+   owner's answer, with the local UTC offset.
+7. CoS 2: the MDEXT-001 approval date is 2026-12-16; the eight EDIT and REVIEW StRS are 2026-12-17.
+8. CoS 3: `requirements/id-mapping-2026-12.md` marks the two SwRS and the MDEXT-001 re-approval as
+   resolved.
+9. CoS 4: the `preview` row of the guideline's "Scopes" table also names the Studio's own styling
+   of the content, the table tints as an example.
 
 ## Out of scope
 
@@ -131,7 +172,10 @@ For each (answer 4):
 - Any code or test behaviour change; any new test.
 - Moving other requirements between scopes (for example the `editing` requirements CR-622 noted as
   candidates for `preview`, `workspace` or `trust`).
-- Approving or re-approving any requirement other than the ten listed.
+- Approving or re-approving any requirement other than the nine listed.
+- The SwRS-CORE-090 open point of `id-mapping-2026-12.md`, the mapping tables and CSV, and
+  `scripts/requirements_renumber.py`.
+- Any guideline text other than the `preview` row's "Holds" cell.
 - A performance campaign.
 
 ## Order
@@ -157,28 +201,21 @@ At the pushed head:
    `implemented_in_files`, `tested_in_files`, Links).
 3. The `implemented_in_files` and `tested_in_files` of each new SwRS list the same files as the old
    one at the base.
-4. The ten StRS have `approved_at` on the date of the table of section 4 and a `verified` event
-   equal to `approved_by` and `approved_at`; `git diff` of each shows only those two fields.
-5. `just requirements-lint` passes, and `just requirements-ids-check` passes against `origin/main`.
-6. The `tiers/log.md` entry is there, under a heading that `scripts/requirements_log.py --check`
+4. The nine StRS have `approved_at` on the date of the table of section 4, with a UTC offset, and a
+   `verified` event equal to `approved_by` and `approved_at`; `git diff` of each shows only those
+   two fields.
+5. `git diff` of `requirements/id-mapping-2026-12.md` shows only the first two lines of "Open
+   points for the owner" changed, each still carrying its original sentence and now marked
+   resolved; `git diff` of `requirements/guidelines/project.guidelines.md` shows only the `preview`
+   row of the "Scopes" table changed.
+6. `just requirements-lint` passes, and `just requirements-ids-check` passes against `origin/main`.
+7. The `tiers/log.md` entry is there, under a heading that `scripts/requirements_log.py --check`
    accepts.
-7. `just check` passes locally; the CI of the PR is green (the visual jobs included, as the PR
-   changes `test/visual/` comments); the PR body lists the ten approved StRS.
+8. `just check` passes locally; the CI of the PR is green (the visual jobs included, as the PR
+   changes `test/visual/` comments); the PR body lists the nine approved StRS.
 
 ## Questions for the Chief of Staff
 
-1. Time of day of `approved_at`. Answer 4 gives the date of the owner's answer, but the field is a
-   datetime with its UTC offset. Which time goes in each: the time of the owner's message, if the
-   CoS has it (one for 2026-12-16, one for 2026-12-17)? Or the time the change is made, on the
-   answer's date?
-2. Date of the MDEXT-001 approval. `02-answers.md` (answer 2) and the request say the owner said
-   "ok" on 2026-12-16, but `01-intent.md` says "approved 2026-12-17". Following answer 4, this
-   specification uses 2026-12-16; please confirm.
-3. Section "Open points for the owner" of `requirements/id-mapping-2026-12.md` still lists the two
-   SwRS and the MDEXT-001 re-approval as open. This specification leaves the mapping file as it is
-   (a record of the renumbering) and lets the log entry close them. Should the change also mark
-   those two points as resolved in the mapping file?
-4. The "Holds" column of `preview` in the project guideline ("Scopes") names the display settings
-   of the content; the table tints are the Studio's own style, not a setting. Should the change add
-   "the Studio's own styling of content (for example the table tints)" to that cell, or does no
-   guideline text change?
+None. The four questions of the earlier draft are answered in `02-answers.md` (CoS answers of
+2026-12-17) and applied above. One correction to the earlier draft: it counted ten StRS; the
+answers name nine (MDEXT-001 and the eight of CR-622 and CR-630).
