@@ -1,0 +1,52 @@
+{
+ "created": [],
+ "banned": [],
+ "onerr": 0,
+ "links": [
+  [
+   "ana@example.com",
+   "mailto:ana@example.com"
+  ],
+  [
+   "mailto:bob@example.com",
+   "mailto:bob@example.com"
+  ],
+  [
+   "xmpp:carol@example.com/room",
+   "xmpp:carol@example.com/room"
+  ],
+  [
+   "www.example.org/guide",
+   "http://www.example.org/guide"
+  ],
+  [
+   "https://user@example.com/path",
+   "https://user@example.com/path"
+  ],
+  [
+   "ana@example.com",
+   "https://example.org"
+  ]
+ ],
+ "dels": [
+  "one",
+  "two"
+ ],
+ "shown": [
+  "title",
+  "textarea",
+  "style",
+  "xmp",
+  "iframe",
+  "noembed",
+  "noframes",
+  "script",
+  "plaintext"
+ ],
+ "mixed": true,
+ "strayText": [
+  "Mismatch one: ~x~~ here.",
+  "Mismatch two: ~~y~ here.",
+  "Still removed:  and  and  done."
+ ]
+}
