@@ -14,8 +14,8 @@ D2. Probe `verifier/p20.py` (demo board served from the worktree head, `serve.py
 D3. Probe `verifier/p30.py` on the closed batch (mobile-app batch-01), at 1400x860 and 375 touch: Graph tab draws 2 cards in the Finished band; at 1400 it fills (`.batch.fill`, page scroll 0), at 375 it does not;
     Timeline and Gantt fill (the record has no times: the base's "does not hold its CRs' times" line shows), Time cards and Kanban do not fill, Kanban says the batch is closed; no page error. PASS.
 D4. Docs/DESIGN.md text: read the interdiff hunks; the Gantt/Timeline/Closed-batches text of the base is kept and the Graph tab text added; consistent with the code. PASS.
-D5. CI at 26e8ff6 (`gh pr checks 680`, read now): `just check (ubuntu)` pass, `eval-dry-run` ubuntu and windows pass, `just scenario (ubuntu-latest)` pass, `just check` macos 1/2, 2/2 and windows 1/2, 2/2 pending when read.
-D6. Long gate: see "Gate" below.
+D5. CI at 26e8ff6 (`gh pr checks 680`, read now): `just check (ubuntu)` pass, `eval-dry-run` ubuntu and windows pass, `just scenario (ubuntu-latest)` pass, `just check` macos 1/2, 2/2 and windows 1/2, 2/2 pass at the end of the pass (all `check` jobs green).
+D6. Long gate (Windows, local): `gate CR-648 scenario` -> "pass just scenario at 26e8ff6", log work/gates/20261217-031228.log, `result: pass at 26e8ff627b0fc05f3e477decdf3d8e918a7640f4`.
 
 ## Carried from ac7b6fe (commits 2 and 3 are identical by range-diff)
 All round 4 claims (dashed arrow class, narrow columns, centring, band tops, following, drag, shades, widths, hover, phone, empty column, Gantt, narrow audit) are carried from ac7b6fe:
