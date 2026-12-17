@@ -1,0 +1,70 @@
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+== tl_default [{"v": "batch", "t": "timeline"}, {"sw": 1928, "cw": 686, "vars": null}]
+== tab_keys ["tab-kanban|Kanban", "tab-graph|Graph", "tab-timeline|Timeline", "tab-gantt|Gantt", "tab-cards|Time cards"]
+== start_url_tab {"v": "batch", "t": "timeline"}
+== zoom_step_1 [{"v": "batch", "t": "timeline", "z": "1.5"}, 4]
+== zoom_step_2 [{"v": "batch", "t": "timeline", "z": "2.25"}, 4]
+== zoom_step_3 [{"v": "batch", "t": "timeline", "z": "3.375"}, 4]
+== hist_len_before_after [4, 4]
+== after_reload [{"v": "batch", "t": "timeline", "z": "3.375"}, {"sw": 6336, "cw": 686, "vars": null}]
+== copied_address_tab [{"v": "batch", "t": "timeline", "z": "3.375"}, {"sw": 6336, "cw": 686, "vars": null}]
+== after_back {"v": "home"}
+== after_back_url "http://127.0.0.1:51710/?p=shop-api&v=home"
+== load batch&t=gantt&z=99 [{"v": "batch", "t": "gantt", "z": "4"}, {"sw": 2024, "cw": 686, "vars": "{\"--z\":\"4\"}"}]
+== load batch&t=gantt&z=0.1 [{"v": "batch", "t": "gantt"}, {"sw": 686, "cw": 686, "vars": "{\"--z\":\"1\"}"}]
+== load batch&t=gantt&z=abc [{"v": "batch", "t": "gantt"}, {"sw": 686, "cw": 686, "vars": "{\"--z\":\"1\"}"}]
+== load batch&t=timeline&z=99 [{"v": "batch", "t": "timeline", "z": "4"}, {"sw": 7496, "cw": 686, "vars": null}]
+== load batch&t=timeline&z=0.0001 [{"v": "batch", "t": "timeline", "z": "0.331"}, {"sw": 686, "cw": 686, "vars": null}]
+== load batch&t=timeline&z=zzz [{"v": "batch", "t": "timeline"}, {"sw": 1928, "cw": 686, "vars": null}]
+== load batch&t=kanban&z=10 [{"v": "batch", "t": "kanban", "z": "50"}, {"sw": 688, "cw": 688, "vars": null}]
+== load batch&t=kanban&z=400 [{"v": "batch", "t": "kanban", "z": "150"}, {"sw": 924, "cw": 688, "vars": null}]
+== load batch&t=kanban&z=70 [{"v": "batch", "t": "kanban", "z": "70"}, {"sw": 688, "cw": 688, "vars": null}]
+== load batch&t=graph&z=1 [{"v": "batch", "t": "graph", "z": "280"}, {"sw": 686, "cw": 686, "vars": null}]
+== load batch&t=graph&z=9999 [{"v": "batch", "t": "graph", "z": "960"}, {"sw": 686, "cw": 686, "vars": null}]
+== load batch&t=graph&z=540 [{"v": "batch", "t": "graph", "z": "540"}, {"sw": 686, "cw": 686, "vars": null}]
+== load batches z=260 [{"v": "batches", "z": "260"}, {"sw": 1086, "cw": 1086, "vars": null}]
+== load batches default [{"v": "batches"}, {"sw": 1086, "cw": 1086, "vars": null}]
+== gantt z=3 [{"v": "batch", "t": "gantt", "z": "3"}, {"sw": 1578, "cw": 686, "vars": "{\"--z\":\"3\"}"}]
+== tabs ["kanban|Kanban", "graph|Graph", "timeline|Timeline", "gantt|Gantt", "cards|Time cards"]
+== after_tab_change_to_kanban {"v": "batch", "t": "kanban"}
+== after_tab_change_to_timeline [{"v": "batch", "t": "timeline"}, {"sw": 1928, "cw": 686, "vars": null}]
+== console []
