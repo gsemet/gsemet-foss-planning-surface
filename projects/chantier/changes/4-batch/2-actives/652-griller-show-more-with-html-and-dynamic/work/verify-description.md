@@ -9,7 +9,10 @@ Checked, ok:
 - Review box: log note "r1 approved at 0290b095, committed as 0290b095".
 - Verified box: verify.md at 0290b09. CI box: closing note, 8 jobs pass. Long gate: gate log pass at 0290b09.
 
-Failed:
-- Test plan, "Local gates at `0290b09`: `just check-changed origin/main` (531 passed)": the only proof is work/coder/r1.md line 15, written for the uncommitted state ("Not committed"), no SHA and no log. No `before first push at <sha7>: <command>: pass` note naming 0290b09 exists, and verify.md does not carry it. The fact "531 passed at 0290b09" has no proof at that head. Fix: record the run at 0290b09 (note and log naming the SHA), or reword to what CI proves ("CI green at 0290b09") and drop "531 passed" and the local-gate claim.
+Repeat pass (failed item only) at 0290b0959a4ed674df542018cc6f48cb7ba2d5f1, posted body read from the forge (gh pr view 686; equals work/pr-body.md bar a trailing blank).
+- Test plan "Local gates at `0290b09`: long gate `scenario` passed (local run); the other checks are CI's, below": proof = work/gates/20261217-025705.log, header names head 0290b0959a4ed674df542018cc6f48cb7ba2d5f1, last line "result: pass at 0290b0959a4ed674df542018cc6f48cb7ba2d5f1" (98/98 and 48/48 units ok). The "531 passed" claim is gone. OK.
+Carried from 0290b09 first pass: everything else.
+
+Failed: none
 
 Wording: 0

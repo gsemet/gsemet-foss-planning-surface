@@ -28,7 +28,7 @@ Grade: 1. Cards, host data, docs and tests only; no CLI code. A plain `git rever
 ## Test plan
 
 - [x] New or changed tests (`test_grill_visuals.py`, the host rows and byte figures)
-- [x] Local gates at `0290b09`: `just check-changed origin/main` (531 passed); long gate `scenario` passed at `0290b09`
+- [x] Local gates at `0290b09`: long gate `scenario` passed (local run); the other checks are CI's, below
 - [x] Review: approved at `0290b09`
 - [x] Verified at `0290b09`
 - [x] CI green at `0290b09`
