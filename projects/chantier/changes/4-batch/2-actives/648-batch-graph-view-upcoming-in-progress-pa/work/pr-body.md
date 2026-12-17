@@ -44,7 +44,7 @@ A new `batch-graph-view.js` holds the bands, their alignment, the centring, the 
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): a Node probe for bands, widths, centring, met arrows and the sideways-drift rule, and the structure tests
+- [x] New or changed tests: a Node probe for bands, widths, centring, met arrows and the sideways-drift rule, and the structure tests
 - [x] Local gates at `ac7b6fe`: none, the PR's CI is the pre-push gate; the long gate `scenario` passed locally at `ac7b6fe`
 - [x] Evidence: before at `f3b9b2b`, after at `ac7b6fe`
 - [x] Review: approved at `351c21c` (code), `c568883` (pictures), `ac7b6fe` (narrow cards and arrows)
