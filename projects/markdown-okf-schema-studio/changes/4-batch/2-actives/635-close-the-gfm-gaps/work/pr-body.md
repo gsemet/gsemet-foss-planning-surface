@@ -11,7 +11,7 @@ A writer who knows GitHub Flavored Markdown (GFM 0.29) now sees in the Studio wh
 - **Palette and `/` menu:** Heading 6 (`/h6`), an Inline code action (button, `/` entry, Ctrl+E / Cmd+E, text blocks and table cells), buttons for the bulleted and numbered lists, and one icon per GitHub alert type.
 - **Documentation:** the Collaborative Flavored Markdown 0.1 page and its examples no longer declare the closed differences; the GFM examples list of known differences is reduced accordingly; user documentation, the writing skill and the changelog follow.
 
-Screenshots, taken by the Verifier in the real preview and palette:
+Screenshots taken in the real preview and palette:
 
 ![Addresses, tildes and disallowed tags in the Studio page](./gfm-rendering.png)
 ![The same rules on the final sanitized page, more cases](./gfm-probe-rendering.png)
@@ -53,7 +53,7 @@ Existing documents: `www.` links open as `http://`, and a written `<style>` or `
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code); each changed assertion is explained in the pull request thread
+- [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: lines under `## Unreleased`
 - [x] Local gates: the type check passes; `just check`'s `unit` step hangs on the browser tests of this machine only (a local limit); CI runs it and passes, `static` at `8ec8f4e`
