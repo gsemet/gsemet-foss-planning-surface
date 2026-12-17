@@ -55,8 +55,10 @@ proposed improvement, before the campaign starts.
 | The report says | Candidate for removal |
 | --- | --- |
 | The test kills nothing ("Tests that kill nothing") | yes |
-| The test is redundant ("Redundant tests"): other tests kill every mutant it kills | yes |
+| The test is redundant ("Redundant tests"): other tests kill every mutant it kills | never: a focused test stays even when a broad test kills the same mutants |
 | The test is not judged ("Tests not judged"), for example because it only reaches code that runs when its file loads | never |
+
+A test is removed only if it kills no mutant. No redundant test is ever removed.
 
 A sample never decides a removal: run the whole sub-folder, for example
 `just mutation-core "src/core/find/**/*.ts"`. The report still calls that run a sample, because it
@@ -64,13 +66,16 @@ leaves out the other sub-folders; for this rule it is a whole run.
 
 **Which test stays, even when it is a candidate.**
 
+(Owner's answer Q3 of 2026-12-15 overrides this spec: the prudent rule of 2026-11-22. The "redundant" row above and the merge rule below follow it; the coder writes them so.)
+
+
 - A regression test (a bug, a change request, a stability fix) and a boundary test (a cap, a limit, an
   exact value, an edge).
 - A test that carries `@tests_req`, unless a test that stays carries the same SwRS in the same commit.
   `just requirements-update` must then show no loss: no SwRS goes from tested to not tested.
 
-**Merging near-duplicates.** The merged test keeps the intent of every assertion, for example as a
-table with one row per input.
+**Merging near-duplicates.** Merging stays allowed when it keeps every assertion: the merged test keeps the intent of each one, for example as a
+table with one row per input. A merge never removes an assertion, so it never counts as removing a redundant test.
 
 **How far the figures may fall.** Measure the mutation score (column "score" of "Score per sub-folder
 of src/core") and the coverage of each touched sub-folder before and after, with the same command:
@@ -115,7 +120,8 @@ files (20c855f2).
 | Q1 | The rules go in `CONTRIBUTING.md`, next to "Mutation testing of src/core"; `AGENTS.md` gets one line that links to them | 1, 2 |
 | Q2 | Sub-folder already under 80 %: no fall of the score or the coverage, only added tests | 1, limits |
 | Q2 | Elsewhere: at most 1 point, never under 80 % without the owner's agreement | 1, limits |
-| Intent | How a candidate is judged: kills nothing, redundant, not judged; the whole sub-folder decides, never a sample | 1, candidates |
+| Q3 | A test is removed only if it kills no mutant; no redundant test is ever removed; a focused test stays when a broad one kills the same mutants | 1, candidates |
+| Intent | How a candidate is judged: kills nothing only; redundant and not judged never; the whole sub-folder decides, never a sample | 1, candidates |
 | Intent | `@tests_req` kept by another test with the same SwRS, in the same commit, and no loss in `just requirements-update` | 1, which test stays |
 | Intent | Regression and boundary tests are kept even when redundant | 1, which test stays |
 | Intent | A merge keeps the intent of every assertion | 1, merging |
