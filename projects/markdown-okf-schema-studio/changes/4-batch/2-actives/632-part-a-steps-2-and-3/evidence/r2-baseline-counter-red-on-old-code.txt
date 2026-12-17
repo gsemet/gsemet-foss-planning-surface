@@ -1,0 +1,32 @@
+# Old code d6d48aae (git archive, scratch copy; counting alone added: wholePageBuiltCount at the builder's page text, nothing else). Test: test/session/baselineDiff.test.ts, the CR632 counter test.
+✔ CR147: the HEAD text is rendered as the content of the page, its blocks numbered by the lines of that text (457.3589ms)
+✔ CR147: raw scripts of the HEAD text never reach the page (25.9531ms)
+✔ CR251: in Restricted Mode the HEAD text shows an image of the workspace folder outside the document folder (23.9349ms)
+✖ CR632: the baseline of a chunked document parses no whole page and puts none together (403.1956ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1180.8195
+
+✖ failing tests:
+
+test at out\test\session\baselineDiff.test.js:115:22
+✖ CR632: the baseline of a chunked document parses no whole page and puts none together (403.1956ms)
+  AssertionError [ERR_ASSERTION]: whole pages put together for the baseline: 0
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\632-part-a-steps-2-and-3\work\scratch\old\out\test\session\baselineDiff.test.js:123:12)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
