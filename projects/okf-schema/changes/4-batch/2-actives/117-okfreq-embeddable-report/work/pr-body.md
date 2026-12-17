@@ -34,11 +34,8 @@ A format number (`format_version` of the manifest, 1 to start) tells a host when
 ## Known gaps
 
 - A host rule on a bare SVG shape (`path`, `circle`, `rect`) can still change the paint of the map, because those shapes keep per-instance paint attributes. The documentation says so.
+- The message shown when the manifest format number is 2 was not checked.
 - Studio's own trial on the merged code is separate work, before 0.20.0 is released.
-
-## Related Issues
-
-None.
 
 <details>
 <summary>Test plan</summary>
