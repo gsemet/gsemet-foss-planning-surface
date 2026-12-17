@@ -1,0 +1,4 @@
+uv run --script scripts/docs_screenshots.py --out <out> --checkout . --views batch-dag
+playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.
+  - waiting for locator(".tl .blk, .gt-svg *, .tcards .card, .graph svg.edges path.head, .bkanban .board")
+exit 1

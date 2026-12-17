@@ -1,0 +1,308 @@
+{
+ "mock": {
+  "strip": [
+   "634",
+   "637",
+   "641",
+   "644",
+   "646",
+   "647",
+   "648"
+  ],
+  "layers": [
+   [
+    "642",
+    "643",
+    "640",
+    "650"
+   ],
+   [
+    "638",
+    "645",
+    "651",
+    "654"
+   ],
+   [
+    "649"
+   ],
+   [
+    "653"
+   ]
+  ],
+  "sizes": [
+   "144x78"
+  ],
+  "n": 17
+ },
+ "dag": {
+  "strip": [
+   "634",
+   "637",
+   "641",
+   "644",
+   "646",
+   "647",
+   "648"
+  ],
+  "layers": [
+   [
+    "642",
+    "643",
+    "640",
+    "650"
+   ],
+   [
+    "638",
+    "645",
+    "651",
+    "654"
+   ],
+   [
+    "649"
+   ],
+   [
+    "653"
+   ]
+  ],
+  "sizes": [
+   "144x78"
+  ],
+  "n": 17
+ },
+ "same_layers": true,
+ "same_strip": true,
+ "card_sample_dag": [
+  {
+   "id": "634",
+   "x": 0,
+   "y": 0,
+   "w": 144,
+   "h": 78,
+   "text": "CR-634 merged narrow-screens Every web page works on a narrow screen"
+  },
+  {
+   "id": "638",
+   "x": 182,
+   "y": 266,
+   "w": 144,
+   "h": 78,
+   "text": "CR-638 working timeline-slots Timeline: project and surface slots"
+  }
+ ],
+ "card_sample_mock": [
+  {
+   "id": "634",
+   "x": 143,
+   "y": 0,
+   "w": 144,
+   "h": 78,
+   "text": "CR-634 \u2713 Merged narrow-screens Every web page works on a narrow screen"
+  },
+  {
+   "id": "638",
+   "x": 302,
+   "y": 265,
+   "w": 144,
+   "h": 78,
+   "text": "CR-638 \u25cf Working timeline-slots Timeline: project and surface slots"
+  }
+ ],
+ "state0": {
+  "rings": 10,
+  "heads": 10,
+  "tabs": [
+   "kanban",
+   "graph",
+   "dag",
+   "timeline",
+   "gantt",
+   "cards"
+  ],
+  "prcol": true,
+  "openable": 17,
+  "cardsN": 17,
+  "z": "1",
+  "search": "?p=shop-api&v=batch&t=dag",
+  "legend": "A\nB\nDependency: B depends on A, A finishes first\nA is finished: nothing to wait for\nworking\nwaits\nqueued\nmerged"
+ },
+ "edges": {
+  "CR-642>CR-638": true,
+  "CR-642>CR-645": true,
+  "CR-642>CR-649": true,
+  "CR-638>CR-649": false,
+  "CR-640>CR-651": true,
+  "CR-640>CR-654": true,
+  "CR-650>CR-654": true,
+  "CR-638>CR-653": false,
+  "CR-643>CR-653": true,
+  "CR-649>CR-653": false
+ },
+ "fills_window": [
+  326,
+  818,
+  860
+ ],
+ "hover638": {
+  "lit": [
+   "CR-638",
+   "CR-642",
+   "CR-649",
+   "CR-653"
+  ],
+  "highlight": [
+   "CR-642",
+   "CR-649",
+   "CR-653"
+  ],
+  "hl_edges": [
+   "CR-638>CR-649",
+   "CR-638>CR-653",
+   "CR-642>CR-638"
+  ],
+  "top": [
+   "CR-638>CR-649",
+   "CR-638>CR-649",
+   "CR-638>CR-649 head",
+   "CR-638>CR-653",
+   "CR-638>CR-653",
+   "CR-638>CR-653 head",
+   "CR-642>CR-638",
+   "CR-642>CR-638",
+   "CR-642>CR-638 head"
+  ],
+  "dim_cards": 13,
+  "dim_edges": 7
+ },
+ "hover_cleared": {
+  "dim": 0,
+  "top": []
+ },
+ "focus649": [
+  "CR-638",
+  "CR-642",
+  "CR-649",
+  "CR-653"
+ ],
+ "blur_cleared": 0,
+ "zoomin": {
+  "search": "?p=shop-api&v=batch&t=dag&z=150",
+  "z": "1.5",
+  "hist_delta": 0
+ },
+ "reload": {
+  "search": "?p=shop-api&v=batch&t=dag&z=150",
+  "z": "1.5"
+ },
+ "fresh_address": {
+  "search": "?p=shop-api&v=batch&t=dag&z=150",
+  "z": "1.5"
+ },
+ "z900": {
+  "search": "?p=shop-api&v=batch&t=dag&z=150",
+  "z": "1.5"
+ },
+ "tab_graph": "?p=shop-api&v=batch&t=graph",
+ "tab_back_dag": "?p=shop-api&v=batch&t=dag",
+ "dag_after_tab_back": "1.5",
+ "kanban_zoom_back": [
+  "?p=shop-api&v=batch&t=kanban&z=67",
+  "?p=shop-api&v=batch&t=kanban"
+ ],
+ "dag_fresh_load_pref": [
+  "?p=shop-api&v=batch&t=dag",
+  "1.5"
+ ],
+ "zoomout2": [
+  "?p=shop-api&v=batch&t=dag&z=67",
+  "0.667"
+ ],
+ "styles": {
+  "w": "143.998px",
+  "h": "77.9844px",
+  "border": "rgb(235, 236, 239)",
+  "met": [
+   "3px, 3px",
+   "0.5"
+  ],
+  "open": [
+   "none",
+   "1"
+  ],
+  "cur": "pointer"
+ },
+ "styles_hover": {
+  "border": "rgb(29, 92, 99)",
+  "dimOpacity": "0.28",
+  "hlCard": "rgb(235, 236, 239)",
+  "hlPath": "rgb(29, 92, 99)",
+  "dimPath": "0.15"
+ },
+ "fullpage": [
+  true,
+  "?p=shop-api&v=batch&t=dag",
+  true
+ ],
+ "fullpage_card_panel": [
+  true,
+  true
+ ],
+ "esc1": [
+  true,
+  false
+ ],
+ "esc2": [
+  false,
+  false
+ ],
+ "click638": [
+  true,
+  "03-change-spec.md\n39 B"
+ ],
+ "enter645": true,
+ "closed": {
+  "cardsN": 2,
+  "openable": 0,
+  "links": 0,
+  "prcol": false,
+  "rings": 1,
+  "heads": 1,
+  "edges": {
+   "CR-31>CR-32": true
+  },
+  "layout": {
+   "strip": [],
+   "layers": [
+    [
+     "31"
+    ],
+    [
+     "32"
+    ]
+   ],
+   "sizes": [
+    "144x78"
+   ],
+   "n": 2
+  }
+ },
+ "closed2": {
+  "cardsN": 2,
+  "openable": 0,
+  "links": 0,
+  "prcol": false,
+  "rings": 0,
+  "heads": 0
+ },
+ "batches_dag": [
+  0,
+  0
+ ],
+ "errors": [],
+ "phone": [
+  1152,
+  349,
+  375,
+  375
+ ],
+ "phone_cards": 17
+}
