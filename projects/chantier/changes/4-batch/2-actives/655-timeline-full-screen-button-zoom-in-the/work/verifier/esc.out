@@ -1,1 +1,61 @@
-Installed 2 packages in 95ms
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+== gantt opener count 9
+== gantt panel open {"panel": true, "fp": true, "above": true}
+== gantt after esc1 {"panel": false, "fp": true}
+== gantt after esc2 {"panel": false, "fp": false}
+== timeline opener count 7
+== tl opener keys []
+== timeline panel open {"panel": true, "fp": true, "above": true}
+== timeline after esc1 {"panel": false, "fp": true}
+== timeline after esc2 {"panel": false, "fp": false}
+== fs normal page buttons {"fp": false, "fsEl": null, "enabled": true, "btns": ["vctl-fullpage:false:Show the view on the whole page"]}
+== fs in fullpage {"fp": true, "fsEl": null, "enabled": true, "btns": ["vctl-fullpage:true:Back to the page", "vctl-browserfs:false:Browser full screen"]}
+== fs entered {"fp": true, "fsEl": "HTML", "enabled": true, "btns": ["vctl-fullpage:true:Back to the page", "vctl-browserfs:true:Leave browser full screen"]}
+== fs left by button {"fp": true, "fsEl": null, "enabled": true, "btns": ["vctl-fullpage:true:Back to the page", "vctl-browserfs:false:Browser full screen"]}
+== fs entered again {"fp": true, "fsEl": "HTML", "enabled": true, "btns": ["vctl-fullpage:true:Back to the page", "vctl-browserfs:true:Leave browser full screen"]}
+== fs left as browser Escape {"fp": true, "fsEl": null, "enabled": true, "btns": ["vctl-fullpage:true:Back to the page", "vctl-browserfs:false:Browser full screen"]}
+== leave fullpage while in browser fs {"fp": false, "fsEl": null, "enabled": true, "btns": ["vctl-fullpage:false:Show the view on the whole page"]}
+== pageerrors []
+== fullscreenEnabled=false {"fp": true, "fsEl": null, "enabled": false, "btns": ["vctl-fullpage:true:Back to the page"]}
+== refused [{"fp": true, "fsEl": null, "enabled": true, "btns": ["vctl-fullpage:true:Back to the page", "vctl-browserfs:false:Browser full screen"]}, [], []]
+== ctrl+wheel [".0.0.1:49708/?p=shop-api&v=batch&t=gantt", "27.0.0.1:49708/?p=shop-api&v=batch&t=gantt&z=2.117", 4, 4]
+== history back in full page [false, "0.0.1:49708/?p=shop-api&v=batch&t=kanban"]

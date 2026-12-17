@@ -22,7 +22,9 @@ def scenario(ds, b, url):
         if tab == "timeline":
             R["tl opener keys"] = page.evaluate("() => [...document.querySelectorAll('.tl [data-key]')].map(e => e.dataset.key).filter(k => /open/.test(k)).slice(0,4)")
             sel = "[data-key*='open']"
-        page.locator(sel).first.click(); page.wait_for_timeout(1200)
+        if tab == "gantt": page.locator(sel).first.click()
+        else: page.evaluate("() => document.querySelector('[data-open]').click()")
+        page.wait_for_timeout(1200)
         R[f"{tab} panel open"] = page.evaluate("() => ({panel: !!document.querySelector('.pbody'), fp: document.querySelector('.app').hasAttribute('data-fullpage'), "
             "above: (() => { const p = document.querySelector('.pbody'); if (!p) return null; const r = p.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width/2, r.top + 40); return p.contains(e); })()})")
         page.keyboard.press("Escape"); page.wait_for_timeout(700)
