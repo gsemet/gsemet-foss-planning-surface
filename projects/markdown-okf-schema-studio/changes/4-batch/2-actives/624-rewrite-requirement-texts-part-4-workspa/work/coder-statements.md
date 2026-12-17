@@ -435,7 +435,7 @@ Old: `git show <base>:<path>`; new: the worktree. Descriptions only; a requireme
 ### SwRS-MDOKFSTUDIO-EMBED-008
 
 - Old: When the web host runs, it SHALL read no comment file and answer none from the application, and SHALL name the author of a comment from the user name the application gave, or Anonymous.
-- New: When the host runs, it SHALL read no comment file and answer none from the application, naming the author of a comment from the user name the application gave, or Anonymous.
+- New: When the Studio runs, the host SHALL read no comment file and answer none from the application, naming the author of a comment from the user name the application gave, or Anonymous.
 
 ### SwRS-MDOKFSTUDIO-EMBED-009
 
@@ -510,12 +510,12 @@ Old: `git show <base>:<path>`; new: the worktree. Descriptions only; a requireme
 ### SwRS-MDOKFSTUDIO-EMBED-023
 
 - Old: When the web host reads, lists, finds or addresses a file, it SHALL ask the application only for a path under the project root, never for a comment file, and SHALL refuse every write, rename and delete.
-- New: When the host reads, lists, finds or addresses a file, it SHALL ask the application only for a path under the project root and never for a comment file, and refuse every write, rename and delete.
+- New: When a file is read, listed, found or addressed, the host SHALL ask the application only for a path under the project root and never for a comment file, and refuse every write, rename and delete.
 
 ### SwRS-MDOKFSTUDIO-EMBED-024
 
 - Old: When the web host loads the page, it SHALL load it as the srcdoc of an iframe sandboxed with allow-scripts only, with a content policy that lists the origins of the image and media addresses the application gave, and no self origin.
-- New: When the host loads the page, it SHALL load it as the srcdoc of an iframe sandboxed with allow-scripts only, under a content policy that lists the origins of the image and media addresses the application gave and no self origin.
+- New: When the page is loaded, the host SHALL load it as the srcdoc of an iframe sandboxed with allow-scripts only, under a content policy that lists the origins of the image and media addresses the application gave and no self origin.
 
 ### SwRS-MDOKFSTUDIO-EMBED-025
 
