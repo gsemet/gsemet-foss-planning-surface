@@ -19,10 +19,6 @@ Grade: 1. Card text, one new optional argument of `status`, and a shorter line o
 
 - The card edits are paid for by cuts in the cards edited (an overflow clause, small trims, one duplicated bullet), with no rule lost.
 
-## Known gaps
-
-- None known.
-
 <details>
 <summary>Details</summary>
 
@@ -43,12 +39,12 @@ A Driver reads less of each worker file and of `status`; a Driver on T3 Code or 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: 
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `c4d0f62` (round 4 diff): `just check-changed` pass; long gate `scenario` (Windows) pass at `31dc1d6`
+- [x] Evidence: after at `31dc1d6`, `work/verify.md` (claims 1-6); no before run: card text and a short CLI line
+- [x] Review: approved at `c4d0f62`, committed as `31dc1d6`
+- [x] Verified at `31dc1d6`
+- [x] CI green at `31dc1d6`: 8 of 8 jobs pass
 
 </details>
 
