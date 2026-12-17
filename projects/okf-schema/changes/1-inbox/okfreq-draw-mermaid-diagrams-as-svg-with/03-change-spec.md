@@ -98,10 +98,17 @@ neutral colours are the drawing's defaults and whose guide receives the diagram 
   docs build always passes `--require-diagrams`, on Read the Docs and in a local `just docs`
   alike. A contributor who builds the docs needs the `diagrams` extra and Chromium.
 - mermaid-svg-Q15 (A): if the branch's first Read the Docs build shows that Read the Docs
-  cannot run Chromium at all, this CR still ships. GitHub Pages shows the SVG, Read the Docs
-  keeps today's drawing in the reader's browser (`mermaid.min.js`), and a follow-up CR is
-  filed for Read the Docs; 0.20.0 does not wait for it. In that case only the Read the Docs
-  build stops passing `--require-diagrams` (otherwise it fails); `just docs` keeps it.
+  cannot run Chromium at all, this CR still ships. GitHub Pages shows the SVG, a follow-up CR
+  is filed for the SVG on Read the Docs, and 0.20.0 does not wait for it. In that case only
+  the Read the Docs build stops passing `--require-diagrams` (otherwise it fails); `just docs`
+  keeps it. Correction recorded in `02-answers.md`: the docs report view is built from
+  `--html-chunks`, which never writes `mermaid.min.js`, so there is no reader-side drawing of
+  today to keep there.
+- mermaid-svg-Q16 (the user chose B over the recommended A): in the Q15 case, this CR makes
+  the Read the Docs report view draw in the reader's browser: the docs extension copies
+  `mermaid.min.js` and loads it on the report pages, so a reader sees a drawing, not the
+  Mermaid source, even without Chromium at build time. The follow-up CR still owns the SVG on
+  Read the Docs.
 - Fixtures: Studio's 104 use case diagrams (74 `sequenceDiagram`, 21 `stateDiagram-v2`,
   9 `flowchart LR`) are in `references/studio-use-case-diagrams.md` (one `## <StRS id>` per
   diagram), and the largest of each kind in `references/studio-mermaid-samples.md`.
@@ -235,14 +242,29 @@ neutral colours are the drawing's defaults and whose guide receives the diagram 
   `okfreq report: okfreq generate-report failed: â€¦` message instead of showing the source.
   This holds for Read the Docs and for `just docs`, which `just preflight` runs (line 36 of
   the `justfile`), so every CI job that runs `just preflight` needs Chromium, as above.
-- Read the Docs without Chromium (Q15): only if the branch's first Read the Docs build proves
-  that Chromium cannot run there, the extension leaves `--require-diagrams` out when Read the
-  Docs builds (its `READTHEDOCS` environment variable is set) and keeps it everywhere else;
-  the Read the Docs report view then keeps today's behaviour for an undrawn diagram
-  (`02-answers.md` calls it the reader-side drawing with `mermaid.min.js`; see question 1).
-  The PR
-  description says so, with the link to the failing build, and a follow-up CR is filed for
-  Read the Docs. If Read the Docs runs Chromium, the extension has no such exception.
+- Read the Docs without Chromium (Q15, Q16): only if the branch's first Read the Docs build
+  proves that Chromium cannot run there, the extension (`docs/source/_ext/okfreq_report.py`
+  and `docs/source/_templates/okfreq-report.html`) gets both of these changes, and only then:
+  - `run_okfreq` leaves `--require-diagrams` out when Read the Docs builds (its `READTHEDOCS`
+    environment variable is set) and keeps it everywhere else.
+  - Reader-side drawing (Q16): when at least one body of the manifest holds a
+    `<pre class="mermaid">` (an undrawn diagram), `copy_assets` also copies `mermaid.min.js`
+    into `requirements-report/`, and the template loads it on the report pages, followed by a
+    small loader equivalent to okfreq's site loader (`MERMAID_LOADER` in `html_pages.py`):
+    `mermaid.initialize({startOnLoad:false, securityLevel:"strict", theme:"base",
+    suppressErrorRendering:true, themeVariables})` with the neutral values of
+    `MERMAID_THEME`, then `mermaid.run({querySelector:".ucd .mermaid"})`, showing the body's
+    `.ucd-fail` note when drawing fails. The extension still imports no okfreq code: it takes
+    the packaged file `okf_schema/okfreq/html_assets/mermaid.min.js` of the installed
+    `okf-schema` as a file (for example `importlib.resources.files("okf_schema")`), as the
+    report formats reference tells a host to bring its own Mermaid script. With every body
+    drawn as SVG, nothing is copied and no Mermaid script is added. A report page loads
+    Mermaid once: if `sphinxcontrib.mermaid` (in `docs/source/conf.py`) also injects its own
+    script on these collected pages (they have no doctree), the coder prevents the double
+    load and says how in the PR.
+  The PR description says this case happened, with the link to the failing build, and a
+  follow-up CR is filed for the SVG on Read the Docs. If Read the Docs runs Chromium, the
+  extension has neither change.
 - `mermaid.NOTICE`: its last line says how Mermaid is used now: drawn at generation, and
   written beside a site when it could not be drawn.
 
@@ -391,14 +413,24 @@ Run each check at the head under test against the shipped files (`html_assets/â€
     its page holds an `<svg role="img">`; the merge into main publishes it on GitHub Pages
     (the job log shows the option); a Read the Docs build of the branch shows the SVG in
     the report view (link to the build in the PR). Q15 case only: the PR links the first
-    Read the Docs build that failed for lack of Chromium, the later green build shows the
-    report view without the SVG, and the follow-up CR is named in the PR.
-17. Docs build strictness (Q14): a test of `docs/source/_ext/okfreq_report.py` (with
+    Read the Docs build that failed for lack of Chromium; in the later green build, the
+    report page of `StRS-OKFSCHEMA-OKFREQ-001` opened in a browser shows the diagram drawn
+    by the reader's browser (an `<svg>` inside `figure.ucd`, no Mermaid source shown as
+    text, `.ucd-fail` hidden), with a screenshot in the PR; the follow-up CR is named in the
+    PR.
+16. Docs build strictness (Q14): a test of `docs/source/_ext/okfreq_report.py` (with
     `subprocess.run` replaced) shows that `run_okfreq` passes `--require-diagrams`, and that
     a failure of the command with okfreq's `--require-diagrams` error stops the build with
     an `ExtensionError` holding that text. Locally, `just docs` with Chromium removed from
     reach fails with that error. In the Q15 case, the same test shows that the option is
     left out when `READTHEDOCS` is set and kept when it is not.
+17. Reader-side drawing on Read the Docs (Q16), Q15 case only: a test of the extension with
+    a chunks folder whose use case body holds `<pre class="mermaid">` shows that
+    `copy_assets` writes `requirements-report/mermaid.min.js`, byte-identical to the shipped
+    `src/okf_schema/okfreq/html_assets/mermaid.min.js`, and that the rendered report page
+    loads it once, followed by the loader; with a body holding the SVG, no `mermaid.min.js`
+    is written and the page loads no Mermaid script. The page loads no Mermaid script from
+    the network.
 18. CI: `preflight`, `cross-platform` and `publish-requirements-site` are green with
     Chromium installed (their `just preflight` runs `just docs` with `--require-diagrams`).
     Locally, the publishing job's command with the browser absent fails as check 8 says.
@@ -419,19 +451,10 @@ Host and default matrix:
 - a diagram Mermaid refuses, browser present: exit 1 with the message, nothing written.
 - no diagram in the bundle: no browser, no warning, even without the extra.
 - docs build (`just docs`, Read the Docs) without Chromium: fails with okfreq's error (Q14);
-  Read the Docs alone is exempt, only in the Q15 case.
+  Read the Docs alone is exempt, only in the Q15 case, and its report view then draws in the
+  reader's browser with the copied `mermaid.min.js` (Q16).
 
 ## Questions for the Chief of Staff
 
-1. Read the Docs fallback of Q15: `02-answers.md` says Read the Docs "keeps the reader-side
-   drawing of today (`mermaid.min.js`)". But the documentation's report view is built from
-   `--html-chunks`, which never writes `mermaid.min.js`, and its page template
-   (`docs/source/_templates/okfreq-report.html`) loads only the report's search index and
-   script; whether the `sphinxcontrib.mermaid` extension of `docs/source/conf.py` draws a
-   `<pre class="mermaid">` in those collected pages is not known, and `requirements/` has
-   had no diagram to show it. In the Q15 case, is the Read the Docs view acceptable as
-   (A) whatever today's chunks give, possibly the Mermaid source as text, recorded in the
-   follow-up CR; or (B) must this CR make that view draw in the reader's browser (the
-   extension copies `mermaid.min.js` and loads it on the report pages)? A is recommended:
-   it adds no work for a case that may not occur, and the follow-up CR owns Read the Docs.
-   The question matters only if the branch's first Read the Docs build cannot run Chromium.
+None. The previous version's only question (what the Read the Docs view shows in the Q15
+case) is settled by mermaid-svg-Q16 B.
