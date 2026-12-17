@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "okfreq: draw Mermaid diagrams as SVG with themable colours",
-  "summary": "Spec revised with Q7-Q13: byte-identical SVG on Linux only, six --okfreq-diagram-* vars with fallbacks, site keeps browser drawing without Chromium, --require-diagrams, own StRS diagram on Pages and RTD, single-page section, accTitle. 2 open: RTD strictness.",
+  "summary": "Spec revised with Q14-Q15: docs build always passes --require-diagrams (local and RTD, CI preflight needs Chromium); if RTD cannot run Chromium, RTD alone drops the flag, PR links the build, follow-up CR. 1 open: what the RTD fallback view shows.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "0359a0e7f480dfc6ae30a9efb5e6338f1117d5f0df6eb4831a96c7d2e3ceb1fe",
-    "02-answers.md": "84c6f56a19ca165d2494e3daf7d6157d093e2590e15da318b8588827a0aa9a1d",
-    "03-change-spec.md": "0824c950e4b466740e0cacdd839912d49f9f185c2552802a24a6e2218f4e9059",
+    "02-answers.md": "249046b0ff4f2e20d52e3ef2fe32b51c4998e421e36b4eb90cb57eb4e2eaea67",
+    "03-change-spec.md": "6ab30e96feabc72f09f56c34c0561314ee0cebc8af6d55cf6e9c6e32829c44b2",
     "intake/request.md": "cdb4b65764ccecff9c8a7d5af1f2afbaefd52cc11ccc867bd1f3b096b2f067d5"
   },
-  "summarized": "2026-12-17T21:32:49Z"
+  "summarized": "2026-12-17T22:26:44Z"
 }

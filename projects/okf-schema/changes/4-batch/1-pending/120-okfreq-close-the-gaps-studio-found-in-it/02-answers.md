@@ -46,3 +46,8 @@ Recheck on main 48d40f0: 1, 2, 3, 4, 5, 7 and 8 still open; 6, 9 and 10 not rech
 - Rounding, request 7 (Studio CoS, agent data): Studio's earlier wording was reversed. Studio writes the larger value at a tie and its output is the contract: StRS-MDOKFSTUDIO-DIAG-001, first scenario dot of a step, raw cx exactly 200.5 gives Studio `cx="201"` (`layout.ts:289` `toFixed(0)`) where okf-schema writes `cx="200"` (`html_metro.py:300` `f"{cx:.0f}"`). Other ties on that page: 211.5, 222.5, 233.5. Same pattern for the pill text x (`html_metro.py:283` / `layout.ts:279`), tspan x (`layout.ts:267`) and the min-width (`html_metro.py:651` `round()` / `Math.round` `layout.ts:451`). Fix: half up everywhere, `floor(v + 0.5)`.
 - Request 6 (Studio CoS, agent data): keep the `:where(.okfreq-report path)` reset; Studio needs nothing removed. Studio injected `path,circle,rect{stroke-dasharray:none;stroke-width:1px;stroke-linecap:butt;stroke:red;fill:blue;opacity:.2}` on REVIEW-002: opacity, stroke and fill stayed shielded; only the dash of `.opt .pill` (4px,3px) went to none, because the dash is a presentation attribute on the rect. Fix: a class rule for that dash on the pill.
 - Focus ring: `okfreq-neutral-default-theme-and-a-guide` wires every `:focus-visible` ring to `--okfreq-focus` (studio-share-Q38). This CR keeps that and only removes the `outline:0` on `#q` so its ring shows.
+
+## Approval (2026-12-17)
+
+- close-gaps-Q1 A: the user approved the Change Specification (`03-change-spec.md`, run 2)
+  as written.

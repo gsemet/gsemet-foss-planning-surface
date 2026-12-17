@@ -9,3 +9,6 @@ Q5. Batches page (no tabs)? Answer: no DAG on the Batches page for now (this ove
 Q6. Does the DAG zoom? Answer: yes, with `z=` in the address; so the view depends on CR-655 (full page and zoom address): it goes after CR-655 (this overrides default (e)).
 Q7. Free strip order? Answer: finished first, then in progress, then coming.
 Q8. Click on a card? Default taken, to confirm: opens the CR's folder as on the Graph and the Kanban (the user did not answer this one: the five questions were cut to four).
+
+## Q9 - Click on a DAG card
+Answer (owner, 2026-12-17): a click opens the CR's folder (the default the specification already holds).

@@ -1,0 +1,3 @@
+# Gantt: the mouse pan fails in a case of the owner (to reproduce)
+
+CR-643 (merged, PR #673) let the mouse pan the Gantt sideways like the Timeline. The owner still sees it fail in a case that was never reproduced; the exact case (window size, file panel, zoom, gesture, what happens, running or old batch) is not known yet. A Driver reproduces it first by trying the Gantt in several window sizes, with the file panel open and closed, at several zoom levels, with a drag started on a bar, on the background and on an arrow, in a running batch and in a closed one; then fixes what fails, with a test. If nothing fails, it says so and asks the owner for the case.

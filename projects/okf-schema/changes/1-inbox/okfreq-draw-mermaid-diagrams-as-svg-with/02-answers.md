@@ -46,3 +46,21 @@ The user, relayed by the Chief of Staff: 0.20.0 contains everything, the SVG dia
 - mermaid-svg-Q12 (single page, question 6): A. A "Use case diagrams" section after the table of every active requirement, one figure per use case headed by its ID and title.
 - mermaid-svg-Q13 (text alternative, question 7): A. The diagram's own `accTitle`/`accDescr` when the source has one; otherwise "Use case diagram of <ID>: <title>".
 - Fixtures (question 8): Studio's 104 use case diagrams (74 sequence, 21 state, 9 flowchart) are copied to `references/studio-use-case-diagrams.md` (one `## <StRS id>` per diagram); the largest of each kind is in `references/studio-mermaid-samples.md`.
+
+## Read the Docs and the docs build (2026-12-17)
+
+- mermaid-svg-Q14 B (the user chose "always", not the recommended "Read the Docs only"): the
+  docs build always passes `--require-diagrams`, on Read the Docs and in local `just docs`
+  alike, so a contributor building the docs needs the `diagrams` extra and Chromium.
+- mermaid-svg-Q15 A: if the branch's first Read the Docs build shows that Read the Docs cannot
+  run Chromium at all, this CR still ships: GitHub Pages shows the SVG, Read the Docs keeps the
+  reader-side drawing of today (`mermaid.min.js`), and a follow-up CR is filed for Read the Docs.
+  0.20.0 does not wait for it. Under Q14 B that case needs the Read the Docs build alone to stop
+  passing `--require-diagrams` (otherwise it fails); the local `just docs` keeps it.
+- Correction to Q15: the docs report view is built from `--html-chunks`, which never writes
+  `mermaid.min.js`, so "keeps the reader-side drawing of today" was wrong for Read the Docs.
+- mermaid-svg-Q16 B (the user chose it over the recommended A, "accept whatever today's chunks
+  give"): in the Q15 case, this CR makes the Read the Docs report view draw in the reader's
+  browser: the docs extension copies `mermaid.min.js` and loads it on the report pages, so a
+  reader sees a drawing, not the Mermaid source, even without Chromium at build time. The
+  follow-up CR still owns the SVG on Read the Docs.
