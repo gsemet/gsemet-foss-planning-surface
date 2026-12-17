@@ -32,7 +32,7 @@ sequenceDiagram
 - `src/page/modules/contentMorph.ts`: `aria-owns` in the renumbering, and a recorded source text, kept only for blocks that hold tab or radio identifiers, renumbered and re-hashed on a shift.
 - `src/core/render/attributeShift.ts`: the identifier-list renumbering is exported (`shiftIdentifierList`) so the page and the key use the same rule.
 - Tests: unit tests of both paths and of the key; two sequences in a rendered long document; the edit equality to-dos removed; the test file added to `test:breakout` and to the workflow test that lists it (the suite gains a file).
-- Requirement `SwRS-MDOKFSTUDIO-MDEXT-005` gains scenario S4, with its markers.
+- The requirement on radio groups gains a scenario for the identifiers of a patched radio group, with its markers.
 
 ## Impacts
 
@@ -44,12 +44,12 @@ Grade: 1. Local to the in-place patching of the preview page; a plain `git rever
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: provisional
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code): unit tests of both paths and of the key, and two sequences in a rendered long document; on the previous code the first patch already fails, and with only the `aria-owns` renumbering the second patch of the second sequence fails (verified at 17f83ec)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`: scenario S4 added to `SwRS-MDOKFSTUDIO-MDEXT-005`, `just requirements-lint` green
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: unit tests of the page module (23), the rendered-page tests of the file (9), the edit equality run (332 pass, 24 to-dos left, none of them radio ones); the long local gate was not run, CI covers it
+- [x] Review: approved at 2a58100, committed as 17f83ec (the commit adds only the changelog reference)
+- [x] CI green: every non-skipped check passes at 17f83ec, the `visual` job runs the new Chromium tests (5m40s before, 5m24s after, limit 15m)
 
 ## Autonomous decisions
 
@@ -57,4 +57,4 @@ Grade: 1. Local to the in-place patching of the preview page; a plain `git rever
 
 ## Known gaps
 
-- A comment change (`applyThreadChange`) still does not tell the page's records; this change covers sequences of content patches without a comment change between them, and a separate change request will cover the other.
+- A comment change (`applyThreadChange`) still does not tell the page's records; this change covers sequences of content patches without a comment change between them, and a separate follow-up will cover the other.

@@ -406,11 +406,11 @@ Web host built: out/embed/host/
 test at out\test\host-web\editEqualityInChromium.test.js:151:21
 ⚠ change the frontmatter (4964.885ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
   frame.evaluate: Execution context was destroyed, most likely because of a navigation
-      at frames (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:64:33)
-      at setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:97:11)
-      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
-      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
-      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+      at frames (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:64:33)
+      at setText (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:97:11)
+      at async runCase (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9) {
     name: 'Error',
     log: []
   }
@@ -418,34 +418,34 @@ test at out\test\host-web\editEqualityInChromium.test.js:151:21
 test at out\test\host-web\editEqualityInChromium.test.js:151:21
 ⚠ add a eq role (middle) (33125.3464ms) # the Studio loads a new document when an equation with a label is added or removed (found by CR 614 lot 0)
   Error: the Studio loaded a new document instead of patching the page
-      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:95:30
-      at async setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:94:5)
-      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at <home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:95:30
+      at async setText (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:94:5)
+      at async runCase (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
       at async Test.run (node:internal/test_runner/test:1409:7)
-      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
-      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9)
+      at async runDocument (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9)
       at async Test.run (node:internal/test_runner/test:1409:7)
       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
 
 test at out\test\host-web\editEqualityInChromium.test.js:151:21
 ⚠ remove a eq role (middle) (33038.2148ms) # the Studio loads a new document when an equation with a label is added or removed (found by CR 614 lot 0)
   Error: the Studio loaded a new document instead of patching the page
-      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:95:30
-      at async setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:94:5)
-      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at <home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:95:30
+      at async setText (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:94:5)
+      at async runCase (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
       at async Test.run (node:internal/test_runner/test:1409:7)
-      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
-      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9)
+      at async runDocument (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9)
       at async Test.run (node:internal/test_runner/test:1409:7)
       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
 
 test at out\test\host-web\editEqualityInChromium.test.js:151:21
 ⚠ change the frontmatter (3591.2202ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
   frame.evaluate: Execution context was destroyed, most likely because of a navigation
-      at setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:96:33)
-      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
-      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
-      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+      at setText (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:96:33)
+      at async runCase (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9) {
     name: 'Error',
     log: []
   }
@@ -453,10 +453,10 @@ test at out\test\host-web\editEqualityInChromium.test.js:151:21
 test at out\test\host-web\editEqualityInChromium.test.js:151:21
 ⚠ change the frontmatter (3266.9476ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
   frame.evaluate: Execution context was destroyed, most likely because of a navigation
-      at setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:96:33)
-      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
-      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
-      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+      at setText (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:96:33)
+      at async runCase (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9) {
     name: 'Error',
     log: []
   }
@@ -464,10 +464,10 @@ test at out\test\host-web\editEqualityInChromium.test.js:151:21
 test at out\test\host-web\editEqualityInChromium.test.js:151:21
 ⚠ change the frontmatter (3343.5338ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
   frame.evaluate: Execution context was destroyed, most likely because of a navigation
-      at setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:96:33)
-      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
-      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
-      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+      at setText (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:96:33)
+      at async runCase (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9) {
     name: 'Error',
     log: []
   }
@@ -475,10 +475,10 @@ test at out\test\host-web\editEqualityInChromium.test.js:151:21
 test at out\test\host-web\editEqualityInChromium.test.js:151:21
 ⚠ change the frontmatter (3226.3982ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
   frame.evaluate: Execution context was destroyed, most likely because of a navigation
-      at setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:96:33)
-      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
-      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
-      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+      at setText (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:96:33)
+      at async runCase (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9) {
     name: 'Error',
     log: []
   }
@@ -486,22 +486,22 @@ test at out\test\host-web\editEqualityInChromium.test.js:151:21
 test at out\test\host-web\editEqualityInChromium.test.js:151:21
 ⚠ change the frontmatter (33049.7139ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
   Error: the Studio loaded a new document instead of patching the page
-      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:95:30
-      at async setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:94:5)
-      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at <home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:95:30
+      at async setText (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:94:5)
+      at async runCase (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
       at async Test.run (node:internal/test_runner/test:1409:7)
-      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
-      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9)
+      at async runDocument (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9)
       at async Test.run (node:internal/test_runner/test:1409:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
 
 test at out\test\host-web\editEqualityInChromium.test.js:151:21
 ⚠ change the frontmatter (2967.8392ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
   frame.evaluate: Execution context was destroyed, most likely because of a navigation
-      at setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:96:33)
-      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
-      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
-      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+      at setText (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:96:33)
+      at async runCase (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9) {
     name: 'Error',
     log: []
   }
@@ -509,22 +509,22 @@ test at out\test\host-web\editEqualityInChromium.test.js:151:21
 test at out\test\host-web\editEqualityInChromium.test.js:151:21
 ⚠ change the frontmatter (32721.5667ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
   Error: the Studio loaded a new document instead of patching the page
-      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:95:30
-      at async setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:94:5)
-      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at <home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:95:30
+      at async setText (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:94:5)
+      at async runCase (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
       at async Test.run (node:internal/test_runner/test:1409:7)
-      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
-      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9)
+      at async runDocument (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9)
       at async Test.run (node:internal/test_runner/test:1409:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
 
 test at out\test\host-web\editEqualityInChromium.test.js:151:21
 ⚠ change the frontmatter (3993.3862ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
   frame.evaluate: Execution context was destroyed, most likely because of a navigation
-      at setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:96:33)
-      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
-      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
-      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+      at setText (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:96:33)
+      at async runCase (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9) {
     name: 'Error',
     log: []
   }
@@ -532,10 +532,10 @@ test at out\test\host-web\editEqualityInChromium.test.js:151:21
 test at out\test\host-web\editEqualityInChromium.test.js:151:21
 ⚠ change the frontmatter (3183.359ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
   frame.evaluate: Execution context was destroyed, most likely because of a navigation
-      at setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:96:33)
-      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
-      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
-      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+      at setText (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:96:33)
+      at async runCase (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9) {
     name: 'Error',
     log: []
   }
@@ -543,11 +543,11 @@ test at out\test\host-web\editEqualityInChromium.test.js:151:21
 test at out\test\host-web\editEqualityInChromium.test.js:151:21
 ⚠ change the frontmatter (40595.6355ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
   Error: the Studio loaded a new document instead of patching the page
-      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:95:30
-      at async setText (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:94:5)
-      at async runCase (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at <home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:95:30
+      at async setText (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:94:5)
+      at async runCase (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:109:23)
       at async Test.run (node:internal/test_runner/test:1409:7)
-      at async runDocument (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
-      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9)
+      at async runDocument (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-631\out\test\host-web\editEqualityInChromium.test.js:162:9)
       at async Test.run (node:internal/test_runner/test:1409:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
