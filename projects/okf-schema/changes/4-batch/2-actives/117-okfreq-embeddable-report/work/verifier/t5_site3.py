@@ -21,7 +21,7 @@ with sync_playwright() as p:
                     items=[x for x in items if not x[0].startswith("DIV.okfreq-report")]
                     # first LINK extra: remove one LINK. entry (no class)
                     idx=[k for k,x in enumerate(items) if x[0]=="LINK."]
-                    items.pop(idx[-1]) if len(idx)==3 else None
+                    items.pop(idx[-1])
                 res[site]=items; ctx.close()
             a,bb=res["basesite"],res["site"]
             d=diff(a,bb,skip=())
