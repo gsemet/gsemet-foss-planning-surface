@@ -1,0 +1,181 @@
+✔ PERF-05: unchanged blocks are kept in place, changed and new ones come from the patch (1.6885ms)
+✔ PERF-05: equal blocks pair in document order and each kept node is used once (0.1303ms)
+✔ PERF-05: nodes without a recorded key (text, nodes the page added) are never kept (0.1334ms)
+✔ PERF-05: the first page and a patch give a block with a link the same key (0.3567ms)
+✔ PERF-05: a link title the host wrote itself stays part of the key (0.2997ms)
+✔ P-07: the key leaves out the source-position attributes and a hash replaces the HTML (1.7729ms)
+✔ P-07: a line inserted above keeps every block below it and moves its line attributes in place (9.902ms)
+✔ P-07: the insertion bars of kept blocks stay with them and bars of dropped blocks go (0.3706ms)
+✔ a block the page rewrote is rebuilt by the next patch, even when its host HTML is unchanged (0.3754ms)
+✔ invalidating a node outside the recorded blocks changes nothing (0.3089ms)
+✔ a moved block keeps its node and gets every line number, past the elements the page added in it (1.4234ms)
+✔ a moved block whose line numbers are no longer where the host wrote them is rebuilt (0.6077ms)
+✔ text that reads like a line attribute stays part of the key (0.1138ms)
+✔ applyDelta splices only changed middle elements, shifts suffix positions, and refuses invalidated blocks (1.1285ms)
+✔ applyDelta keeps the unchanged elements of the changed chunk and rebuilds only the changed one (1.0147ms)
+✖ a kept radio group names the ids of its options after a line is added above it, then removed (2.3737ms)
+✖ a list that mixes checkboxes and radio options: a patch that carries it at its first lines after a line was added gives the page a load gives (0.795ms)
+✖ a list that mixes checkboxes and radio options: a patch that carries it at its new lines after a line was added keeps its node (0.5614ms)
+✖ a list of radio options: a patch that carries it at its first lines after a line was added gives the page a load gives (1.0935ms)
+✖ a list of radio options: a patch that carries it at its new lines after a line was added keeps its node (0.4077ms)
+✖ a tab set: a patch that carries it at its first lines after a line was added gives the page a load gives (0.5493ms)
+✖ a tab set: a patch that carries it at its new lines after a line was added keeps its node (0.3335ms)
+✔ a block with no identifier made from a line keeps its key when it moves (0.2699ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 16
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 182.0082
+
+✖ failing tests:
+
+test at out\test\page\modules\contentMorph.test.js:607:22
+✖ a kept radio group names the ids of its options after a line is added above it, then removed (2.3737ms)
+  AssertionError [ERR_ASSERTION]: aria-owns names the options it owns now
+  + actual - expected
+  
+    [
+  +   'myst-radio-6 myst-radio-7'
+  -   'myst-radio-7 myst-radio-8'
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\631-radio-aria-owns-stale\work\scratch\headcopy\out\test\page\modules\contentMorph.test.js:615:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'myst-radio-6 myst-radio-7' ],
+    expected: [ 'myst-radio-7 myst-radio-8' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\page\modules\contentMorph.test.js:625:26
+✖ a list that mixes checkboxes and radio options: a patch that carries it at its first lines after a line was added gives the page a load gives (0.795ms)
+  AssertionError [ERR_ASSERTION]: after the added line
+  + actual - expected
+  
+  + '<ul data-line="6" data-sphinx-source-line="6" data-sphinx-source-end-line="8" data-sphinx-preview-block="source-block-3"><li data-line="6"><p data-sphinx-source-line="6"><span class="task" data-myst-checkbox-line="6"></span><span>a task; the text says myst-radio-5 and myst-tab-5-0</span></p></li><li data-line="7"><p id="myst-radio-7-label" data-sphinx-source-line="7"><span class="myst-radio-group" role="radiogroup" data-myst-radio-group="myst-radio-group-7" aria-owns="myst-radio-6 myst-radio-7"></span><span class="myst-radio" role="radio" id="myst-radio-7" aria-labelledby="myst-radio-7-label" data-myst-radio-group="myst-radio-group-7" data-myst-radio-line="7"></span><span>option</span></p></li><li data-line="8"><p id="myst-radio-8-label" data-sphinx-source-line="8"><span class="myst-radio" role="radio" id="myst-radio-8" aria-labelledby="myst-radio-8-label" data-myst-radio-group="myst-radio-group-7" data-myst-radio-line="8"></span><span>option</span></p></li></ul>'
+  - '<ul data-line="6" data-sphinx-source-line="6" data-sphinx-source-end-line="8" data-sphinx-preview-block="source-block-3"><li data-line="6"><p data-sphinx-source-line="6"><span class="task" data-myst-checkbox-line="6"></span><span>a task; the text says myst-radio-5 and myst-tab-5-0</span></p></li><li data-line="7"><p id="myst-radio-7-label" data-sphinx-source-line="7"><span class="myst-radio-group" role="radiogroup" data-myst-radio-group="myst-radio-group-7" aria-owns="myst-radio-7 myst-radio-8"></span><span class="myst-radio" role="radio" id="myst-radio-7" aria-labelledby="myst-radio-7-label" data-myst-radio-group="myst-radio-group-7" data-myst-radio-line="7"></span><span>option</span></p></li><li data-line="8"><p id="myst-radio-8-label" data-sphinx-source-line="8"><span class="myst-radio" role="radio" id="myst-radio-8" aria-labelledby="myst-radio-8-label" data-myst-radio-group="myst-radio-group-7" data-myst-radio-line="8"></span><span>option</span></p></li></ul>'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\631-radio-aria-owns-stale\work\scratch\headcopy\out\test\page\modules\contentMorph.test.js:629:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '<ul data-line="6" data-sphinx-source-line="6" data-sphinx-source-end-line="8" data-sphinx-preview-block="source-block-3"><li data-line="6"><p data-sphinx-source-line="6"><span class="task" data-myst-checkbox-line="6"></span><span>a task; the text says myst-radio-5 and myst-tab-5-0</span></p></li><li data-line="7"><p id="myst-radio-7-label" data-sphinx-source-line="7"><span class="myst-radio-group" role="radiogroup" data-myst-radio-group="myst-radio-group-7" aria-owns="myst-radio-6 myst-radio-7"></span><span class="myst-radio" role="radio" id="myst-radio-7" aria-labelledby="myst-radio-7-label" data-myst-radio-group="myst-radio-group-7" data-myst-radio-line="7"></span><span>option</span></p></li><li data-line="8"><p id="myst-radio-8-label" data-sphinx-source-line="8"><span class="myst-radio" role="radio" id="myst-radio-8" aria-labelledby="myst-radio-8-label" data-myst-radio-group="myst-radio-group-7" data-myst-radio-line="8"></span><span>option</span></p></li></ul>',
+    expected: '<ul data-line="6" data-sphinx-source-line="6" data-sphinx-source-end-line="8" data-sphinx-preview-block="source-block-3"><li data-line="6"><p data-sphinx-source-line="6"><span class="task" data-myst-checkbox-line="6"></span><span>a task; the text says myst-radio-5 and myst-tab-5-0</span></p></li><li data-line="7"><p id="myst-radio-7-label" data-sphinx-source-line="7"><span class="myst-radio-group" role="radiogroup" data-myst-radio-group="myst-radio-group-7" aria-owns="myst-radio-7 myst-radio-8"></span><span class="myst-radio" role="radio" id="myst-radio-7" aria-labelledby="myst-radio-7-label" data-myst-radio-group="myst-radio-group-7" data-myst-radio-line="7"></span><span>option</span></p></li><li data-line="8"><p id="myst-radio-8-label" data-sphinx-source-line="8"><span class="myst-radio" role="radio" id="myst-radio-8" aria-labelledby="myst-radio-8-label" data-myst-radio-group="myst-radio-group-7" data-myst-radio-line="8"></span><span>option</span></p></li></ul>',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\page\modules\contentMorph.test.js:638:26
+✖ a list that mixes checkboxes and radio options: a patch that carries it at its new lines after a line was added keeps its node (0.5614ms)
+  AssertionError [ERR_ASSERTION]: the key of the list follows its identifiers: the node is kept
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\631-radio-aria-owns-stale\work\scratch\headcopy\out\test\page\modules\contentMorph.test.js:643:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\page\modules\contentMorph.test.js:625:26
+✖ a list of radio options: a patch that carries it at its first lines after a line was added gives the page a load gives (1.0935ms)
+  AssertionError [ERR_ASSERTION]: ids and aria-owns are those of the lines the patch carries
+  + actual - expected
+  
+  + '<ul role="radiogroup" data-myst-radio-group="myst-radio-group-6" data-line="5" data-sphinx-source-line="5" data-sphinx-source-end-line="6" data-sphinx-preview-block="source-block-3"><li data-line="5"><p id="myst-radio-6-label" data-sphinx-source-line="5"><span class="myst-radio" role="radio" id="myst-radio-6" aria-labelledby="myst-radio-6-label" data-myst-radio-group="myst-radio-group-6" data-myst-radio-line="5"></span><span>option</span></p></li><li data-line="6"><p id="myst-radio-7-label" data-sphinx-source-line="6"><span class="myst-radio" role="radio" id="myst-radio-7" aria-labelledby="myst-radio-7-label" data-myst-radio-group="myst-radio-group-6" data-myst-radio-line="6"></span><span>option</span></p></li></ul>'
+  - '<ul role="radiogroup" data-myst-radio-group="myst-radio-group-5" data-line="5" data-sphinx-source-line="5" data-sphinx-source-end-line="6" data-sphinx-preview-block="source-block-3"><li data-line="5"><p id="myst-radio-5-label" data-sphinx-source-line="5"><span class="myst-radio" role="radio" id="myst-radio-5" aria-labelledby="myst-radio-5-label" data-myst-radio-group="myst-radio-group-5" data-myst-radio-line="5"></span><span>option</span></p></li><li data-line="6"><p id="myst-radio-6-label" data-sphinx-source-line="6"><span class="myst-radio" role="radio" id="myst-radio-6" aria-labelledby="myst-radio-6-label" data-myst-radio-group="myst-radio-group-5" data-myst-radio-line="6"></span><span>option</span></p></li></ul>'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\631-radio-aria-owns-stale\work\scratch\headcopy\out\test\page\modules\contentMorph.test.js:633:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '<ul role="radiogroup" data-myst-radio-group="myst-radio-group-6" data-line="5" data-sphinx-source-line="5" data-sphinx-source-end-line="6" data-sphinx-preview-block="source-block-3"><li data-line="5"><p id="myst-radio-6-label" data-sphinx-source-line="5"><span class="myst-radio" role="radio" id="myst-radio-6" aria-labelledby="myst-radio-6-label" data-myst-radio-group="myst-radio-group-6" data-myst-radio-line="5"></span><span>option</span></p></li><li data-line="6"><p id="myst-radio-7-label" data-sphinx-source-line="6"><span class="myst-radio" role="radio" id="myst-radio-7" aria-labelledby="myst-radio-7-label" data-myst-radio-group="myst-radio-group-6" data-myst-radio-line="6"></span><span>option</span></p></li></ul>',
+    expected: '<ul role="radiogroup" data-myst-radio-group="myst-radio-group-5" data-line="5" data-sphinx-source-line="5" data-sphinx-source-end-line="6" data-sphinx-preview-block="source-block-3"><li data-line="5"><p id="myst-radio-5-label" data-sphinx-source-line="5"><span class="myst-radio" role="radio" id="myst-radio-5" aria-labelledby="myst-radio-5-label" data-myst-radio-group="myst-radio-group-5" data-myst-radio-line="5"></span><span>option</span></p></li><li data-line="6"><p id="myst-radio-6-label" data-sphinx-source-line="6"><span class="myst-radio" role="radio" id="myst-radio-6" aria-labelledby="myst-radio-6-label" data-myst-radio-group="myst-radio-group-5" data-myst-radio-line="6"></span><span>option</span></p></li></ul>',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\page\modules\contentMorph.test.js:638:26
+✖ a list of radio options: a patch that carries it at its new lines after a line was added keeps its node (0.4077ms)
+  AssertionError [ERR_ASSERTION]: the key of the list follows its identifiers: the node is kept
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\631-radio-aria-owns-stale\work\scratch\headcopy\out\test\page\modules\contentMorph.test.js:643:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\page\modules\contentMorph.test.js:625:26
+✖ a tab set: a patch that carries it at its first lines after a line was added gives the page a load gives (0.5493ms)
+  AssertionError [ERR_ASSERTION]: ids and aria-owns are those of the lines the patch carries
+  + actual - expected
+  
+  + '<div class="myst-tabs" data-line="5" data-sphinx-source-line="5" data-sphinx-source-end-line="8" data-sphinx-preview-block="source-block-3"><div role="tablist"><button role="tab" id="myst-tab-6-0" aria-controls="myst-tabpanel-6-0" data-line="6"></button></div><div role="tabpanel" id="myst-tabpanel-6-0" aria-labelledby="myst-tab-6-0" data-line="7"></div></div>'
+  - '<div class="myst-tabs" data-line="5" data-sphinx-source-line="5" data-sphinx-source-end-line="8" data-sphinx-preview-block="source-block-3"><div role="tablist"><button role="tab" id="myst-tab-5-0" aria-controls="myst-tabpanel-5-0" data-line="6"></button></div><div role="tabpanel" id="myst-tabpanel-5-0" aria-labelledby="myst-tab-5-0" data-line="7"></div></div>'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\631-radio-aria-owns-stale\work\scratch\headcopy\out\test\page\modules\contentMorph.test.js:633:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '<div class="myst-tabs" data-line="5" data-sphinx-source-line="5" data-sphinx-source-end-line="8" data-sphinx-preview-block="source-block-3"><div role="tablist"><button role="tab" id="myst-tab-6-0" aria-controls="myst-tabpanel-6-0" data-line="6"></button></div><div role="tabpanel" id="myst-tabpanel-6-0" aria-labelledby="myst-tab-6-0" data-line="7"></div></div>',
+    expected: '<div class="myst-tabs" data-line="5" data-sphinx-source-line="5" data-sphinx-source-end-line="8" data-sphinx-preview-block="source-block-3"><div role="tablist"><button role="tab" id="myst-tab-5-0" aria-controls="myst-tabpanel-5-0" data-line="6"></button></div><div role="tabpanel" id="myst-tabpanel-5-0" aria-labelledby="myst-tab-5-0" data-line="7"></div></div>',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\page\modules\contentMorph.test.js:638:26
+✖ a tab set: a patch that carries it at its new lines after a line was added keeps its node (0.3335ms)
+  AssertionError [ERR_ASSERTION]: the key of the list follows its identifiers: the node is kept
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\631-radio-aria-owns-stale\work\scratch\headcopy\out\test\page\modules\contentMorph.test.js:643:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

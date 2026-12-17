@@ -1,0 +1,63 @@
+✔ a delta gives the page a full patch gives: an insertion (3652.5383ms)
+✔ a delta gives the page a full patch gives: a deletion (1759.7685ms)
+✔ a delta gives the page a full patch gives: a replacement (1634.3941ms)
+✔ a delta gives the page a full patch gives: an insertion in the last third (1741.8821ms)
+✔ a delta gives the page a full patch gives: a section added at the end (1791.5023ms)
+✔ a delta rebuilds only the changed blocks of its chunk and keeps the other ones in place (1049.1216ms)
+✔ a delta the page cannot apply is refused: the page reports a failure and keeps its content (1140.7359ms)
+✖ a radio group keeps naming its options when a line is added above it and then removed (1582.2354ms)
+✖ a radio group a patch carries again after a line was added above it names the ids of its new lines (1405.4517ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 7
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16658.894
+
+✖ failing tests:
+
+test at out\test\page\contentPatchDeltaInChromium.test.js:228:22
+✖ a radio group keeps naming its options when a line is added above it and then removed (1582.2354ms)
+  AssertionError [ERR_ASSERTION]: after patch 1, aria-owns names the ids of the options
+  + actual - expected
+  
+    [
+  +   'myst-radio-812 myst-radio-813'
+  -   'myst-radio-814 myst-radio-815'
+    ]
+  
+      at patchesOneAfterTheOther (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\631-radio-aria-owns-stale\work\scratch\headcopy\out\test\page\contentPatchDeltaInChromium.test.js:217:20)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\631-radio-aria-owns-stale\work\scratch\headcopy\out\test\page\contentPatchDeltaInChromium.test.js:230:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'myst-radio-812 myst-radio-813' ],
+    expected: [ 'myst-radio-814 myst-radio-815' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\page\contentPatchDeltaInChromium.test.js:233:22
+✖ a radio group a patch carries again after a line was added above it names the ids of its new lines (1405.4517ms)
+  AssertionError [ERR_ASSERTION]: after patch 1, aria-owns names the ids of the options
+  + actual - expected
+  
+    [
+  +   'myst-radio-812 myst-radio-813'
+  -   'myst-radio-814 myst-radio-815'
+    ]
+  
+      at patchesOneAfterTheOther (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\631-radio-aria-owns-stale\work\scratch\headcopy\out\test\page\contentPatchDeltaInChromium.test.js:217:20)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\631-radio-aria-owns-stale\work\scratch\headcopy\out\test\page\contentPatchDeltaInChromium.test.js:235:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'myst-radio-812 myst-radio-813' ],
+    expected: [ 'myst-radio-814 myst-radio-815' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

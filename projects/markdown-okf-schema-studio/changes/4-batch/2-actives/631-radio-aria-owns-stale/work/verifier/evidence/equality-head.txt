@@ -1,0 +1,18 @@
+
+> markdown-okf-schema-studio@1.17.0 test:equality
+> npm run bundle:web-host && node scripts/node-test.mjs equality out/test/page/editEqualityInChromium.test.js out/test/host-web/editEqualityInChromium.test.js
+
+
+> markdown-okf-schema-studio@1.17.0 bundle:web-host
+> node scripts/web-host-bundle.mjs
+
+Web host built: out/embed/host/
+▶ an edited Studio is the loaded Studio: blocks
+  ✔ replace a word (first) (7602.4673ms)
+  ✔ insert a block (first) (7104.8364ms)
+  ✔ delete a block (first) (6941.8424ms)
+  ✔ replace a word (middle) (7480.7074ms)
+  ✔ insert a line (middle) (7162.4566ms)
+  ✔ delete a line (middle) (6682.1802ms)
+  ✔ insert a block (middle) (7335.9309ms)
+  ✔ split a paragraph (middle) (7553.6382ms)
