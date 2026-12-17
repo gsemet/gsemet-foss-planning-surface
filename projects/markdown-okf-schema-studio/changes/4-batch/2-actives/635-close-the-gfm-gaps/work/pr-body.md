@@ -20,14 +20,14 @@ Grade: 2. The change touches shared rendering code (inline transforms, raw HTML,
 ## Autonomous decisions
 
 - Example 657 of the GFM specification stays in the list of known differences: an unclosed strong or emphasis ends with its paragraph in the Studio, while the specification lets it run on. This is a different cause from the one this change closes.
-- The linear-time tests allow 3 seconds, not 1, so a loaded CI runner does not fail them; a quadratic run would still take far longer.
+- The address scan test asserts the 1 s that SwRS GFM-013 states (it first allowed 3 s). The scan takes 1 to 9 ms on 100 000 characters on a development machine, so the requirement stays as written.
+- The visual checks now expect `http://www.example.org/guide` and the three new palette buttons (inline code, bulleted list, numbered list). The `change the frontmatter` case of the visual-4 equality test is a known divergence marked `todo`, present on main and unchanged by this change.
 
 ## Known gaps
 
 - **UNVERIFIED:** the Ctrl+E real-window test (Quick Open and find stay closed, one undo) was written but not run locally; it runs in the heavy CI dispatch.
 - No screenshots are attached yet.
 - The MyST citation rule, a third-party dependency, is quadratic on very long runs of `a@`; the address scanner itself is linear.
-- SwRS GFM-013 still says "under 1 s" for the time limit of the address scan, one of its tests now allows 3 s.
 - The `<p>` inside a tight task list item remains a known difference from the GFM examples, as agreed.
 
 <details>
@@ -50,7 +50,7 @@ Existing documents: `www.` links open as `http://`, and a written `<style>` or `
 - [x] New or changed tests (they fail on the previous code); each changed assertion is explained in the pull request thread
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: lines under `## Unreleased`
-- [ ] Local gates at `b332ee6`: `just check`: every step passes except `unit`, which hangs on the browser tests of this machine; the unit tests of the other directories pass
+- [ ] Local gates: `just check` ran before the first push with every step passing except `unit`, which hangs on the browser tests of this machine only (a local limit; CI runs them); at `b1b1b89` the type check and the touched unit and visual scenarios pass
 - [ ] Evidence: tests and the GFM and CFM example tests
 - [ ] Review: approved
 - [ ] Verified
