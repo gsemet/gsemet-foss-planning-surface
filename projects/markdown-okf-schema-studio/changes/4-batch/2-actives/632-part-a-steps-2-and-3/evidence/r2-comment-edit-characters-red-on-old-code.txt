@@ -1,0 +1,95 @@
+Red run of test/host/commentEditCost.test.ts with the record after a comment replaced by the outdated mark of the code before the step
+(src/session/features/threadChanges.ts: `this.recordAfter(preview, update) ??` replaced by `undefined ??`, so the next edit posts the whole content).
+The guard (a plain one-word edit) stays green: it is a delta already. Restored afterwards.
+
+✔ a one-word edit of a document of 250 blocks posts a delta (534.5287ms)
+✖ the edit after a comment above the edit, in a document of 250 blocks, posts a delta as small as the edit alone (114.4101ms)
+✖ the edit after a comment below the edit, in a document of 250 blocks, posts a delta as small as the edit alone (82.0456ms)
+✔ a one-word edit of a document of 1000 blocks posts a delta (92.6709ms)
+✖ the edit after a comment above the edit, in a document of 1000 blocks, posts a delta as small as the edit alone (153.9141ms)
+✖ the edit after a comment below the edit, in a document of 1000 blocks, posts a delta as small as the edit alone (141.2737ms)
+✖ the characters posted do not grow with the size of the document: 250 and 1,000 blocks, within 10 % (0.1805ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 2
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1459.2306
+
+✖ failing tests:
+
+test at out\test\host\commentEditCost.test.js:116:30
+✖ the edit after a comment above the edit, in a document of 250 blocks, posts a delta as small as the edit alone (114.4101ms)
+  AssertionError [ERR_ASSERTION]: the edit after a comment is a delta
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host\commentEditCost.test.js:133:20)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\host\commentEditCost.test.js:116:30
+✖ the edit after a comment below the edit, in a document of 250 blocks, posts a delta as small as the edit alone (82.0456ms)
+  AssertionError [ERR_ASSERTION]: the edit after a comment is a delta
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host\commentEditCost.test.js:133:20)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\host\commentEditCost.test.js:116:30
+✖ the edit after a comment above the edit, in a document of 1000 blocks, posts a delta as small as the edit alone (153.9141ms)
+  AssertionError [ERR_ASSERTION]: the edit after a comment is a delta
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host\commentEditCost.test.js:133:20)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\host\commentEditCost.test.js:116:30
+✖ the edit after a comment below the edit, in a document of 1000 blocks, posts a delta as small as the edit alone (141.2737ms)
+  AssertionError [ERR_ASSERTION]: the edit after a comment is a delta
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host\commentEditCost.test.js:133:20)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\host\commentEditCost.test.js:142:22
+✖ the characters posted do not grow with the size of the document: 250 and 1,000 blocks, within 10 % (0.1805ms)
+  AssertionError [ERR_ASSERTION]: above: both sizes were measured
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host\commentEditCost.test.js:145:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
