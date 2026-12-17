@@ -1,0 +1,3 @@
+# Timeline: full-screen button, zoom in the URL, clear arrow origins
+
+The user, testing the new Chantier Web views after batch-36 (2026-12-17), asks for three things on the Timeline and graph views. (1) A button to enlarge the view to full screen. (2) The zoom level is not kept in the URL, so a reload or a shared link loses it. (3) Where several vertical dependency arrows cross the page, it is hard to see where each one comes from: the arrow rises along a long vertical line to the start of the dependent bar, but its origin (the bar it depends on) is far below or off screen and not marked. Screenshot attached by the user in the CoS session; not yet grilled.
