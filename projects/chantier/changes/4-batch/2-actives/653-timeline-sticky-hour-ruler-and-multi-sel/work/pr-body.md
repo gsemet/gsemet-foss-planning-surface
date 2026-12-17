@@ -45,3 +45,13 @@ Grade: 1. The web client's Timeline view, its styles and the shared drag option 
 CR-653, batch-36.
 
 </details>
+
+![Before: scrolled, hours gone](https://github.com/user-attachments/assets/aafc8871-120d-46b0-99de-403dcae19f08)
+
+![After: band pinned](https://github.com/user-attachments/assets/82cdc3de-3ec3-44f1-bd8d-1505740e3aaf)
+
+![After: two runs selected](https://github.com/user-attachments/assets/228407a9-dd97-470d-8985-a7e92491917d)
+
+![Before: phone](https://github.com/user-attachments/assets/71bf733f-7dfb-48b6-93cc-06fdd51f1ec0)
+
+![After: phone](https://github.com/user-attachments/assets/ccac14b6-6bfd-4965-b162-90d935b301ae)
