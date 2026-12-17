@@ -1,0 +1,308 @@
+[
+ {
+  "name": "1280-light",
+  "theme": "light",
+  "openBtn": "ok",
+  "hiddenAfter": false,
+  "rect": {
+   "x": 320,
+   "y": 108,
+   "w": 640,
+   "h": 110.6875,
+   "z": "60",
+   "sb": {
+    "x": 0,
+    "w": 344,
+    "z": "30"
+   },
+   "vw": 1280
+  },
+  "points": {
+   "edge+2": {
+    "tag": "DIV.results",
+    "inSearch": true,
+    "inSidebar": false
+   },
+   "24in": {
+    "tag": "DIV.results",
+    "inSearch": true,
+    "inSidebar": false
+   },
+   "centre": {
+    "tag": "DIV.results",
+    "inSearch": true,
+    "inSidebar": false
+   },
+   "topleft+24": {
+    "tag": "INPUT.",
+    "inSearch": true,
+    "inSidebar": false
+   }
+  },
+  "left": 320,
+  "results": 1,
+  "afterClick": {
+   "hidden": false,
+   "active": "BODY#.",
+   "url": "/requirements-report/okfreq/StRS-OKFSCHEMA-OKFREQ-001/index.html"
+  },
+  "errors": [
+   "{\"entry\":{\"source\":\"network\",\"level\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found)\",\"timestamp\":1797510219570.018,\"url\":\"http://127.0.0.1:8104/fav"
+  ]
+ },
+ {
+  "name": "1280-dark",
+  "theme": "dark",
+  "openBtn": "ok",
+  "hiddenAfter": false,
+  "rect": {
+   "x": 320,
+   "y": 108,
+   "w": 640,
+   "h": 110.6875,
+   "z": "60",
+   "sb": {
+    "x": 0,
+    "w": 344,
+    "z": "30"
+   },
+   "vw": 1280
+  },
+  "points": {
+   "edge+2": {
+    "tag": "DIV.results",
+    "inSearch": true,
+    "inSidebar": false
+   },
+   "24in": {
+    "tag": "DIV.results",
+    "inSearch": true,
+    "inSidebar": false
+   },
+   "centre": {
+    "tag": "DIV.results",
+    "inSearch": true,
+    "inSidebar": false
+   },
+   "topleft+24": {
+    "tag": "INPUT.",
+    "inSearch": true,
+    "inSidebar": false
+   }
+  },
+  "left": 320,
+  "results": 1,
+  "afterClick": {
+   "hidden": false,
+   "active": "BODY#.",
+   "url": "/requirements-report/okfreq/StRS-OKFSCHEMA-OKFREQ-001/index.html"
+  },
+  "errors": []
+ },
+ {
+  "name": "1100-light",
+  "theme": "light",
+  "openBtn": "ok",
+  "hiddenAfter": false,
+  "rect": {
+   "x": 230,
+   "y": 108,
+   "w": 640,
+   "h": 110.6875,
+   "z": "60",
+   "sb": {
+    "x": 0,
+    "w": 254,
+    "z": "30"
+   },
+   "vw": 1100
+  },
+  "points": {
+   "edge+2": {
+    "tag": "DIV.results",
+    "inSearch": true,
+    "inSidebar": false
+   },
+   "24in": {
+    "tag": "DIV.results",
+    "inSearch": true,
+    "inSidebar": false
+   },
+   "centre": {
+    "tag": "DIV.results",
+    "inSearch": true,
+    "inSidebar": false
+   },
+   "topleft+24": {
+    "tag": "INPUT.",
+    "inSearch": true,
+    "inSidebar": false
+   }
+  },
+  "left": 230,
+  "results": 1,
+  "afterClick": {
+   "hidden": false,
+   "active": "BODY#.",
+   "url": "/requirements-report/okfreq/StRS-OKFSCHEMA-OKFREQ-001/index.html"
+  },
+  "errors": []
+ },
+ {
+  "name": "1100-dark",
+  "theme": "dark",
+  "openBtn": "ok",
+  "hiddenAfter": false,
+  "rect": {
+   "x": 230,
+   "y": 108,
+   "w": 640,
+   "h": 110.6875,
+   "z": "60",
+   "sb": {
+    "x": 0,
+    "w": 254,
+    "z": "30"
+   },
+   "vw": 1100
+  },
+  "points": {
+   "edge+2": {
+    "tag": "DIV.results",
+    "inSearch": true,
+    "inSidebar": false
+   },
+   "24in": {
+    "tag": "DIV.results",
+    "inSearch": true,
+    "inSidebar": false
+   },
+   "centre": {
+    "tag": "DIV.results",
+    "inSearch": true,
+    "inSidebar": false
+   },
+   "topleft+24": {
+    "tag": "INPUT.",
+    "inSearch": true,
+    "inSidebar": false
+   }
+  },
+  "left": 230,
+  "results": 1,
+  "afterClick": {
+   "hidden": false,
+   "active": "BODY#.",
+   "url": "/requirements-report/okfreq/StRS-OKFSCHEMA-OKFREQ-001/index.html"
+  },
+  "errors": []
+ },
+ {
+  "name": "390-light",
+  "theme": "light",
+  "openBtn": "ok",
+  "hiddenAfter": false,
+  "rect": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 900,
+   "z": "60",
+   "sb": {
+    "x": -240,
+    "w": 240,
+    "z": "30"
+   },
+   "vw": 390
+  },
+  "points": {
+   "edge+2": {
+    "tag": "DIV.box",
+    "inSearch": true,
+    "inSidebar": false
+   },
+   "24in": {
+    "tag": "DIV.box",
+    "inSearch": true,
+    "inSidebar": false
+   },
+   "centre": {
+    "tag": "DIV.box",
+    "inSearch": true,
+    "inSidebar": false
+   },
+   "topleft+24": {
+    "tag": "INPUT.",
+    "inSearch": true,
+    "inSidebar": false
+   }
+  },
+  "left": 0,
+  "results": 1,
+  "afterClick": {
+   "hidden": false,
+   "active": "BODY#.",
+   "url": "/requirements-report/okfreq/StRS-OKFSCHEMA-OKFREQ-001/index.html"
+  },
+  "errors": []
+ },
+ {
+  "name": "390-dark",
+  "theme": "dark",
+  "openBtn": "ok",
+  "hiddenAfter": false,
+  "rect": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 900,
+   "z": "60",
+   "sb": {
+    "x": -240,
+    "w": 240,
+    "z": "30"
+   },
+   "vw": 390
+  },
+  "points": {
+   "edge+2": {
+    "tag": "DIV.box",
+    "inSearch": true,
+    "inSidebar": false
+   },
+   "24in": {
+    "tag": "DIV.box",
+    "inSearch": true,
+    "inSidebar": false
+   },
+   "centre": {
+    "tag": "DIV.box",
+    "inSearch": true,
+    "inSidebar": false
+   },
+   "topleft+24": {
+    "tag": "INPUT.",
+    "inSearch": true,
+    "inSidebar": false
+   }
+  },
+  "left": 0,
+  "results": 1,
+  "afterClick": {
+   "hidden": false,
+   "active": "BODY#.",
+   "url": "/requirements-report/okfreq/StRS-OKFSCHEMA-OKFREQ-001/index.html"
+  },
+  "errors": []
+ },
+ {
+  "name": "slash-docs",
+  "active": "INPUT#.sidebar-search",
+  "errors": 0
+ },
+ {
+  "name": "slash-report",
+  "active": "INPUT#.sidebar-search",
+  "reportSearchHidden": true
+ }
+]

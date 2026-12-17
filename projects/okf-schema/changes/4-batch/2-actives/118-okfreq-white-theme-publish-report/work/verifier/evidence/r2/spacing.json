@@ -1,0 +1,140 @@
+[
+ {
+  "w": 1280,
+  "page": "requirements-report/okfreq/StRS-OKFSCHEMA-OKFREQ-001/index.html",
+  "docsOnly": 0,
+  "compared": 34,
+  "tags": {
+   "P": 7,
+   "H1": 1,
+   "BLOCKQUOTE": 1,
+   "H2": 3,
+   "H3": 6,
+   "OL": 3,
+   "LI": 10,
+   "UL": 3
+  },
+  "ndiff": 0,
+  "diffs": []
+ },
+ {
+  "w": 1280,
+  "page": "requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-016/index.html",
+  "docsOnly": 0,
+  "compared": 26,
+  "tags": {
+   "P": 4,
+   "H1": 1,
+   "H2": 3,
+   "UL": 6,
+   "LI": 12
+  },
+  "ndiff": 0,
+  "diffs": []
+ },
+ {
+  "w": 1280,
+  "page": "requirements-report/index.html",
+  "docsOnly": 0,
+  "compared": 67,
+  "tags": {
+   "H1": 1,
+   "P": 14,
+   "OL": 1,
+   "LI": 6,
+   "H2": 5,
+   "H3": 4,
+   "UL": 1,
+   "PRE": 2,
+   "TABLE": 2,
+   "TH": 8,
+   "TD": 23
+  },
+  "ndiff": 0,
+  "diffs": []
+ },
+ {
+  "w": 1280,
+  "page": "requirements-report/okfreq/index.html",
+  "docsOnly": 0,
+  "compared": 8,
+  "tags": {
+   "P": 4,
+   "H1": 1,
+   "H2": 1,
+   "OL": 1,
+   "LI": 1
+  },
+  "ndiff": 0,
+  "diffs": []
+ },
+ {
+  "w": 390,
+  "page": "requirements-report/okfreq/StRS-OKFSCHEMA-OKFREQ-001/index.html",
+  "docsOnly": 0,
+  "compared": 34,
+  "tags": {
+   "P": 7,
+   "H1": 1,
+   "BLOCKQUOTE": 1,
+   "H2": 3,
+   "H3": 6,
+   "OL": 3,
+   "LI": 10,
+   "UL": 3
+  },
+  "ndiff": 0,
+  "diffs": []
+ },
+ {
+  "w": 390,
+  "page": "requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-016/index.html",
+  "docsOnly": 0,
+  "compared": 26,
+  "tags": {
+   "P": 4,
+   "H1": 1,
+   "H2": 3,
+   "UL": 6,
+   "LI": 12
+  },
+  "ndiff": 0,
+  "diffs": []
+ },
+ {
+  "w": 390,
+  "page": "requirements-report/index.html",
+  "docsOnly": 0,
+  "compared": 67,
+  "tags": {
+   "H1": 1,
+   "P": 14,
+   "OL": 1,
+   "LI": 6,
+   "H2": 5,
+   "H3": 4,
+   "UL": 1,
+   "PRE": 2,
+   "TABLE": 2,
+   "TH": 8,
+   "TD": 23
+  },
+  "ndiff": 0,
+  "diffs": []
+ },
+ {
+  "w": 390,
+  "page": "requirements-report/okfreq/index.html",
+  "docsOnly": 0,
+  "compared": 8,
+  "tags": {
+   "P": 4,
+   "H1": 1,
+   "H2": 1,
+   "OL": 1,
+   "LI": 1
+  },
+  "ndiff": 0,
+  "diffs": []
+ }
+]
