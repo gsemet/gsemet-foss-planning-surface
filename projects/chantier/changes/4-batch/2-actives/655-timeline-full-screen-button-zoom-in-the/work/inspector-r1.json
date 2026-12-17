@@ -1,0 +1,1 @@
+{"verdict":"FIX-REQUIRED","head":"dfcd1706b5d34e798da44a8974244b3b66f72887","blocking":["batch-fullpage.css: position fixed inside .view (shell.css:125 container: page / inline-size => layout containment) and sticky .main (stacking context): frame won't cover the window, z-index 8 confined"],"minor":[]}

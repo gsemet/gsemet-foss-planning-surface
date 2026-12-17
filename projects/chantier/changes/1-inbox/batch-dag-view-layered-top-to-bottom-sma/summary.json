@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Batch DAG view: layered top to bottom, small cards, every wait",
+  "summary": "Specified: a new DAG tab (t=dag) beside the Graph, pure layout module (layers, barycentre order, dummy routes, spread ports), small 144px cards, hover lights waits; closed record too; full page/z= only if CR-655 merges first. 5 open questions.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "b23777a8efd4bed55ffb94e094500c3c7946e73a64bbf7f011368faeed741e94",
+    "02-answers.md": "3ee42d0d16e1270900ebd77e68eba0d02b570c388fede8e6e2e69f36ce8abca0",
+    "03-change-spec.md": "43bd0d268219a3914ca8e19ffd5790f8a2835bea50a60af1e69af888de36b81b",
+    "intake/request.md": "b6afaf0ad6398b7f9417ec27e3901687c7f8f88a26b26b9ab4c853aced0ec915"
+  },
+  "summarized": "2026-12-17T18:18:43Z"
+}
