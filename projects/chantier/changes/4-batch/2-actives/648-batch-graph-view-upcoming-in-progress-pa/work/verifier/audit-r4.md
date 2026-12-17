@@ -1,0 +1,22 @@
+| page | width | past the edge | sideways scroll | broken id or figure |
+| --- | --- | --- | --- | --- |
+| batches | 375 | none | none | none |
+| batch | 375 | none | none | none |
+| batch-graph | 375 | none | none | none |
+| batch-closed | 375 | none | none | none |
+| batches | 600 | none | none | none |
+| batch | 600 | none | none | none |
+| batch-graph | 600 | none | none | none |
+| batch-closed | 600 | none | none | none |
+| batches | 760 | none | none | none |
+| batch | 760 | none | none | none |
+| batch-graph | 760 | none | none | none |
+| batch-closed | 760 | none | none | none |
+| batches | 900 | none | none | none |
+| batch | 900 | none | none | none |
+| batch-graph | 900 | none | none | none |
+| batch-closed | 900 | none | none | none |
+| batches | 1100 | none | none | none |
+| batch | 1100 | none | none | none |
+| batch-graph | 1100 | none | none | none |
+| batch-closed | 1100 | none | none | none |
