@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Move the table tints and dark code SwRS to preview; record approvals",
+  "summary": "Specified: GFM-004 and GFM-012 move to preview by okfreq new + supersede (new ids), markers and citations follow; approved_at of MDEXT-001, EDIT-003/006/009/015, REVIEW-001/002/004/005 set to the owner's answer dates; log entry. 4 open questions for the CoS.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "42d7342f2e06d693c16cecd349f89f38747e6461cac9f483922fef568a8262f2",
+    "02-answers.md": "aac16b5facac927b26f54ed9659475c4fba64afce110070ddd78e518f5ff4684",
+    "03-change-spec.md": "2b97bfafe3ae7854ea1750a3499ff70a10d7891527740333a7d67876ef05ebf0",
+    "intake/request.md": "d9ef3919a15c4ddc71a63f4a55ffcd3284b57af9a61c3230f5eebc7a34491632"
+  },
+  "summarized": "2026-12-17T06:31:14Z"
+}
