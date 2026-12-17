@@ -41,10 +41,10 @@ No visual change except the link on the `gfm` area page. No user-facing change.
 
 ## Test plan
 
-- [x] New or changed tests: `gfmSpecExamples.test.ts` (19 tests) and `gfmEvidence.test.ts`, run at `5ead340`
+- [x] New or changed tests: `gfmSpecExamples.test.ts` (19 tests) and `gfmEvidence.test.ts`, run at `5c7ea8f` (carried from `5ead340`, same tree)
 - [x] Requirements: SwRS verification notes updated, markers in tests, `just requirements-update` run
 - [x] Changelog: No user-facing change
-- [x] Local gates at `5ead340`: `just check` passes; `just requirements-lint` and `just check-markers` pass
+- [x] Local gates at `5c7ea8f` (carried from `5ead340`, same tree): `just check` passes; `just requirements-lint` and `just check-markers` pass
 - [ ] Review: approved at <pending>
 - [ ] CI green at <pending>
 

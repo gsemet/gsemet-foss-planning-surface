@@ -1,0 +1,9 @@
+hosts:
+  t3code:
+    roles:
+      coder:
+        model:
+          - claude-sonnet-5-5
+          - gemini-4-carbon
+          - gpt-6.1-sol
+          - claude-opus-5-5

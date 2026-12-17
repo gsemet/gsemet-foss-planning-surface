@@ -1,0 +1,1 @@
+✔ CR-632: a comment is created, then a block elsewhere is edited: the page is the loaded page (3350.2089ms)
