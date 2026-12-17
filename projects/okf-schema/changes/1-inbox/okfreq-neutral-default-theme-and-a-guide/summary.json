@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "okfreq: neutral default theme and a guide to embedding the chunks",
-  "summary": "Specified: neutral defaults (ink #000, link and focus #333, neutral apart grey) in viewer.css, site.css, single page, Mermaid theme and RTD dark; new docs how-to okfreq-embed-report; embedding.md updated; SwRS-016/017/019 and tests. Open: p1 colour, unused focus setting, apart value.",
+  "summary": "Specified: neutral defaults (ink #000, link/focus #333, p1 #555, apart #737373; RTD dark p1/apart grey), focus ring wired to --okfreq-focus, new how-to okfreq-embed-report, embedding.md, SwRS-016/017/019, tests. Open: frame focus ring colour, RTD dark apart vs alt.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "04b716ba790ec26322483b08f1015d34f2c35d310d60a5c2031e0a8312d9b451",
     "02-answers.md": "86de5b71e86c36029bb80b21dd58133b77d8a671793c5a319234331f3bb922e3",
-    "03-change-spec.md": "f93c9f0246119df3ee7804a651815c452794de4e6392160d2764e246a166f777",
+    "03-change-spec.md": "76e162eab9a9195a61f4e76f077cb464485c127b528c54b590159200a4803b92",
     "intake/request.md": "b1304fb8063dd3b6290d821026d46d81465a6440ace6f70e6df93826f332f608"
   },
-  "summarized": "2026-12-17T21:15:26Z"
+  "summarized": "2026-12-17T21:17:28Z"
 }
