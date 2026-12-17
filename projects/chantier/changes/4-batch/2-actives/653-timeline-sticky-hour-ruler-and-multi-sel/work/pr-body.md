@@ -11,7 +11,7 @@ The hours and the lead's lane now stay at the top of the Timeline, and a click k
 - A selected run has outlined blocks, lit start and end lines, and a light tint of its lane's colour on the hour ruler between those lines (an open run's stops at now).
 - The mouse drags the Timeline from a block or a lane's head too; under 5px it is still a click. The Gantt, the Kanban and the Batches page keep their rule.
 - Lines at rest are slightly paler (0.42).
-- No screenshot yet: **UNVERIFIED** until the Verifier's pass.
+- Screenshots (Chromium, demo board): before at `da98f24`, after at `1487427`, attached below: the Timeline scrolled down, two runs selected, and scrolled down on a phone. The picture in the docs is retaken.
 
 ## Blast radius
 
@@ -19,7 +19,8 @@ Grade: 1. The web client's Timeline view, its styles and the shared drag option 
 
 ## Known gaps
 
-- The picture `docs/chantier-web/batch-timeline-pc.png` is retaken after review.
+- Firefox and WebKit were not run: **UNVERIFIED** there.
+- The checks ran on the demo board, not on a live batch's board; the 0 and 2 slot-line bands were driven in the browser with patched board data.
 
 <details>
 <summary>Details</summary>
@@ -32,11 +33,12 @@ Grade: 1. The web client's Timeline view, its styles and the shared drag option 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: none yet
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): Timeline render, selection, keyboard and drag cases
+- [x] Local gates at `1487427`: `just check-changed` pass (4797 passed); long gate `scenario` pass on Windows
+- [x] Evidence: before at `da98f24`, after at `1487427`
+- [x] Review: approved at `8478b20` (first round) and at `1487427` (fix of Ctrl or Cmd+Enter)
+- [x] Verified at `1487427`
+- [x] CI green at `1487427`
 
 ## Internal references
 

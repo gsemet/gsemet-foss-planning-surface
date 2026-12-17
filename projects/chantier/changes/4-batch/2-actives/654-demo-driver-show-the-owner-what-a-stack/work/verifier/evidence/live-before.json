@@ -9,8 +9,8 @@
    "port": 8765,
    "version": "0.18.0",
    "started": "2026-12-16T22:21:30Z",
-   "source": "C:/Users/gaeta/Projets/chantier/skills/chantier/scripts/cli/src/chantier",
-   "served": "C:/Users/gaeta/Projets/gsemet-foss-planning-surface"
+   "source": "<home>/Projets/chantier/skills/chantier/scripts/cli/src/chantier",
+   "served": "<home>/Projets/gsemet-foss-planning-surface"
   }
  },
  "clone": {
@@ -33,6 +33,6 @@
  "clone_worktrees": 78,
  "surface_head": "2917e5fddaf05a105bc691c2c6f475a0a2e53f18",
  "surface_branch": "main",
- "config_C:\\Users\\gaeta\\AppData\\Local": null,
- "config_C:\\Users\\gaeta\\AppData\\Roaming": null
+ "config_<home>\\AppData\\Local": null,
+ "config_<home>\\AppData\\Roaming": null
 }
