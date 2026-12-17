@@ -1,0 +1,63 @@
+✔ a delta gives the page a full patch gives: an insertion (2731.5754ms)
+✔ a delta gives the page a full patch gives: a deletion (1552.0245ms)
+✔ a delta gives the page a full patch gives: a replacement (1514.3069ms)
+✔ a delta gives the page a full patch gives: an insertion in the last third (1540.0043ms)
+✔ a delta gives the page a full patch gives: a section added at the end (1499.9842ms)
+✔ a delta rebuilds only the changed blocks of its chunk and keeps the other ones in place (600.809ms)
+✔ a delta the page cannot apply is refused: the page reports a failure and keeps its content (657.9646ms)
+✖ a radio group keeps naming its options when a line is added above it and then removed (1228.3557ms)
+✖ a radio group a patch carries again after a line was added above it names the ids of its new lines (1243.2351ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 7
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13286.4611
+
+✖ failing tests:
+
+test at out\test\page\contentPatchDeltaInChromium.test.js:228:22
+✖ a radio group keeps naming its options when a line is added above it and then removed (1228.3557ms)
+  AssertionError [ERR_ASSERTION]: after patch 1, aria-owns names the ids of the options
+  + actual - expected
+  
+    [
+  +   'myst-radio-812 myst-radio-813'
+  -   'myst-radio-814 myst-radio-815'
+    ]
+  
+      at patchesOneAfterTheOther (<worktree>\out\test\page\contentPatchDeltaInChromium.test.js:217:20)
+      at async TestContext.<anonymous> (<worktree>\out\test\page\contentPatchDeltaInChromium.test.js:230:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'myst-radio-812 myst-radio-813' ],
+    expected: [ 'myst-radio-814 myst-radio-815' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\page\contentPatchDeltaInChromium.test.js:233:22
+✖ a radio group a patch carries again after a line was added above it names the ids of its new lines (1243.2351ms)
+  AssertionError [ERR_ASSERTION]: after patch 1, aria-owns names the ids of the options
+  + actual - expected
+  
+    [
+  +   'myst-radio-812 myst-radio-813'
+  -   'myst-radio-814 myst-radio-815'
+    ]
+  
+      at patchesOneAfterTheOther (<worktree>\out\test\page\contentPatchDeltaInChromium.test.js:217:20)
+      at async TestContext.<anonymous> (<worktree>\out\test\page\contentPatchDeltaInChromium.test.js:235:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'myst-radio-812 myst-radio-813' ],
+    expected: [ 'myst-radio-814 myst-radio-815' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

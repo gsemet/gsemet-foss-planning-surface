@@ -1,0 +1,17 @@
+✔ a delta gives the page a full patch gives: an insertion (3893.491ms)
+✔ a delta gives the page a full patch gives: a deletion (2052.8598ms)
+✔ a delta gives the page a full patch gives: a replacement (2602.8847ms)
+✔ a delta gives the page a full patch gives: an insertion in the last third (6256.9468ms)
+✔ a delta gives the page a full patch gives: a section added at the end (2322.155ms)
+✔ a delta rebuilds only the changed blocks of its chunk and keeps the other ones in place (995.2501ms)
+✔ a delta the page cannot apply is refused: the page reports a failure and keeps its content (1001.4621ms)
+✔ a radio group keeps naming its options when a line is added above it and then removed (2422.1405ms)
+✔ a radio group a patch carries again after a line was added above it names the ids of its new lines (2305.6109ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24812.7453

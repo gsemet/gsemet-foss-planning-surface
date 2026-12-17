@@ -1,0 +1,49 @@
+✔ a delta gives the page a full patch gives: an insertion (2713.5293ms)
+✔ a delta gives the page a full patch gives: a deletion (1611.3412ms)
+✔ a delta gives the page a full patch gives: a replacement (1541.7964ms)
+✔ a delta gives the page a full patch gives: an insertion in the last third (1499.9742ms)
+✔ a delta gives the page a full patch gives: a section added at the end (1453.5265ms)
+✔ a delta rebuilds only the changed blocks of its chunk and keeps the other ones in place (627.342ms)
+✔ a delta the page cannot apply is refused: the page reports a failure and keeps its content (659.8983ms)
+✔ a radio group keeps naming its options when a line is added above it and then removed (1694.1129ms)
+✖ a radio group a patch carries again after a line was added above it names the ids of its new lines (1805.6219ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14348.3302
+
+✖ failing tests:
+
+test at out\test\page\contentPatchDeltaInChromium.test.js:233:22
+✖ a radio group a patch carries again after a line was added above it names the ids of its new lines (1805.6219ms)
+  AssertionError [ERR_ASSERTION]: after patch 2, the radios are those of a load
+  + actual - expected
+  
+    {
+      groups: [
+  +     'myst-radio-814 myst-radio-815'
+  -     'myst-radio-812 myst-radio-813'
+      ],
+      ids: [
+  +     'myst-radio-814',
+  +     'myst-radio-815'
+  -     'myst-radio-812',
+  -     'myst-radio-813'
+      ]
+    }
+  
+      at patchesOneAfterTheOther (<worktree>\out\test\page\contentPatchDeltaInChromium.test.js:218:20)
+      at async TestContext.<anonymous> (<worktree>\out\test\page\contentPatchDeltaInChromium.test.js:235:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { groups: [ 'myst-radio-814 myst-radio-815' ], ids: [ 'myst-radio-814', 'myst-radio-815' ] },
+    expected: { groups: [ 'myst-radio-812 myst-radio-813' ], ids: [ 'myst-radio-812', 'myst-radio-813' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,610 @@
+
+> markdown-okf-schema-studio@1.17.0 bundle
+> node esbuild.mjs
+
+
+  out\bundle\extension.js      1.7mb
+  out\bundle\extension.js.map  6.7mb
+
+Done in 342ms
+
+  out\test\bundle\mystRenderer.js  4.7mb
+
+Done in 241ms
+
+  out\bundle\renderWorker.js      1.0mb
+  out\bundle\renderWorker.js.map  4.2mb
+
+Done in 257ms
+
+  out\bundle\lazy\highlight.js        2.4mb
+  out\bundle\lazy\katex.js          262.1kb
+  out\bundle\lazy\highlight.js.map    3.8mb
+  out\bundle\lazy\katex.js.map      979.8kb
+
+Done in 143ms
+
+  out\bundle\mermaid-chunks\elk-O5DQBFGD-Z3SXFSH7.js    1.5mb
+  out\bundle\mermaid-chunks\chunk-GZMU6YTR.js         619.2kb
+  out\bundle\mermaid-chunks\chunk-HXTS3G4B.js         433.4kb
+  out\bundle\mermaid-chunks\katex-BFZFNELX.js         261.8kb
+  out\bundle\mermaid-chunks\chunk-J6PUSGSL.js         242.3kb
+  ...and 107 more output files...
+
+Done in 3824ms
+
+  out\bundle\vegaPreview.js  875.9kb
+
+Done in 757ms
+
+  out\bundle\plantumlPreview.js  3.2mb
+
+Done in 1452ms
+
+  out\bundle\excalidrawPreview.js  1.6mb
+
+Done in 804ms
+
+  out\bundle\preview.js  606.0kb
+
+Done in 93ms
+
+  out\bundle\mermaidPreview.js  5.3mb
+
+Done in 983ms
+
+> markdown-okf-schema-studio@1.17.0 test:equality
+> npm run bundle:web-host && node scripts/node-test.mjs equality out/test/page/editEqualityInChromium.test.js out/test/host-web/editEqualityInChromium.test.js
+
+
+> markdown-okf-schema-studio@1.17.0 bundle:web-host
+> node scripts/web-host-bundle.mjs
+
+Web host built: out/embed/host/
+▶ an edited Studio is the loaded Studio: blocks
+  ✔ replace a word (first) (7500.4854ms)
+  ✔ insert a block (first) (7182.3478ms)
+  ✔ delete a block (first) (6924.1534ms)
+  ✔ replace a word (middle) (7366.5505ms)
+  ✔ insert a line (middle) (7573.9574ms)
+  ✔ delete a line (middle) (7392.277ms)
+  ✔ insert a block (middle) (7371.3799ms)
+  ✔ split a paragraph (middle) (7742.8039ms)
+  ✔ add a heading (middle) (7360.3342ms)
+  ✔ delete a block (middle) (7089.2075ms)
+  ✔ join a paragraph (middle) (7580.5246ms)
+  ✔ remove a heading (middle) (7145.3605ms)
+  ✔ replace a word (last) (7684.5364ms)
+  ✔ insert a block (last) (7419.3621ms)
+  ✔ delete a block (last) (7011.7173ms)
+  ⚠ change the frontmatter (5587.816ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+  ✔ add a footnote (middle) (7488.1088ms)
+  ✔ remove a footnote (middle) (7503.3297ms)
+  ✔ add a ref role (middle) (7464.8761ms)
+  ✔ remove a ref role (middle) (7272.9985ms)
+  ✔ add a numref role (middle) (7372.8489ms)
+  ✔ remove a numref role (middle) (7026.894ms)
+  ⚠ add a eq role (middle) (34831.7409ms) # the Studio loads a new document when an equation with a label is added or removed (found by CR 614 lot 0)
+  ⚠ remove a eq role (middle) (34709.1419ms) # the Studio loads a new document when an equation with a label is added or removed (found by CR 614 lot 0)
+  ✔ add a link definition (middle) (7253.6252ms)
+  ✔ remove a link definition (middle) (6969.8392ms)
+  ✔ add a target label (middle) (7193.2311ms)
+  ✔ remove a target label (middle) (7000.2919ms)
+  ✔ add a table of contents marker (middle) (7369.3352ms)
+  ✔ remove a table of contents marker (middle) (6952.7601ms)
+✔ an edited Studio is the loaded Studio: blocks (285700.8973ms)
+▶ an edited Studio is the loaded Studio: references: footnote
+  ✔ replace a word (middle) (7155.9437ms)
+  ✔ insert a block (last) (7001.98ms)
+  ✔ delete a block (middle) (6867.8484ms)
+  ✔ replace a word (constructs) (7307.2986ms)
+  ✔ change the frontmatter (6164.5566ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+✔ an edited Studio is the loaded Studio: references: footnote (39434.7558ms)
+▶ an edited Studio is the loaded Studio: references: ref role
+  ✔ replace a word (middle) (7059.223ms)
+  ✔ insert a block (last) (6658.311ms)
+  ✔ delete a block (middle) (6466.7574ms)
+  ✔ replace a word (constructs) (7031.7836ms)
+  ⚠ change the frontmatter (4864.7675ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+✔ an edited Studio is the loaded Studio: references: ref role (46822.8358ms)
+▶ an edited Studio is the loaded Studio: references: numref role
+  ✔ replace a word (middle) (6993.3915ms)
+  ✔ insert a block (last) (8504.6233ms)
+  ✔ delete a block (middle) (6330.2804ms)
+  ✔ replace a word (constructs) (6927.2172ms)
+  ⚠ change the frontmatter (4801.2888ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+✔ an edited Studio is the loaded Studio: references: numref role (37153.128ms)
+▶ an edited Studio is the loaded Studio: references: eq role
+  ✔ replace a word (middle) (9206.9561ms)
+  ✔ insert a block (last) (7067.3382ms)
+  ✔ delete a block (middle) (6836.3678ms)
+  ✔ replace a word (constructs) (7382.5408ms)
+  ⚠ change the frontmatter (34801.0783ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+✔ an edited Studio is the loaded Studio: references: eq role (67479.6004ms)
+▶ an edited Studio is the loaded Studio: references: link definition
+  ✔ replace a word (middle) (8300.6487ms)
+  ✔ insert a block (last) (7610.7623ms)
+  ✔ delete a block (middle) (6928.0241ms)
+  ✔ replace a word (constructs) (8051.4376ms)
+  ⚠ change the frontmatter (5427.8467ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+✔ an edited Studio is the loaded Studio: references: link definition (44076.4453ms)
+▶ an edited Studio is the loaded Studio: references: target label
+  ✔ replace a word (middle) (8729.6694ms)
+  ✔ insert a block (last) (8626.8478ms)
+  ✔ delete a block (middle) (7353.6624ms)
+  ✔ replace a word (constructs) (7493.3476ms)
+  ⚠ change the frontmatter (34754.336ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+✔ an edited Studio is the loaded Studio: references: target label (74301.797ms)
+▶ an edited Studio is the loaded Studio: references: table of contents marker
+  ✔ replace a word (middle) (7629.6688ms)
+  ✔ insert a block (last) (6841.1811ms)
+  ✔ delete a block (middle) (7181.1862ms)
+  ✔ replace a word (constructs) (7972.0964ms)
+  ✔ change the frontmatter (6223.4639ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+✔ an edited Studio is the loaded Studio: references: table of contents marker (45233.7105ms)
+▶ an edited Studio is the loaded Studio: included files
+  ✔ replace a word (middle) (8368.2963ms)
+  ✔ insert a block (middle) (6916.2351ms)
+  ✔ add a heading (middle) (6887.9111ms)
+  ✔ delete a block (middle) (6631.4328ms)
+  ✔ replace a word (constructs) (7366.6699ms)
+  ✔ insert a block (constructs) (7508.8329ms)
+  ✔ add a heading (constructs) (6776.4734ms)
+  ✔ replace a word (first) (7206.4676ms)
+  ✔ insert a block (last) (7545.0208ms)
+  ⚠ change the frontmatter (5818.8802ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+  ✔ add a footnote (middle) (7705.6624ms)
+  ✔ remove a footnote (middle) (7167.0622ms)
+✔ an edited Studio is the loaded Studio: included files (103697.4607ms)
+▶ an edited Studio is the loaded Studio: diagnostics
+  ✔ replace a word (middle) (7762.7782ms)
+  ✔ insert a block (middle) (7105.5756ms)
+  ✔ add a heading (middle) (7343.6502ms)
+  ✔ delete a block (middle) (7209.2549ms)
+  ✔ replace a word (constructs) (7171.5537ms)
+  ✔ insert a block (constructs) (6995.8629ms)
+  ✔ add a heading (constructs) (7700.7757ms)
+  ✔ replace a word (first) (7403.8325ms)
+  ✔ insert a block (last) (8212.1804ms)
+  ⚠ change the frontmatter (5360.9427ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+  ✔ add a footnote (middle) (7704.6815ms)
+  ✔ remove a footnote (middle) (7439.7111ms)
+✔ an edited Studio is the loaded Studio: diagnostics (88027.1484ms)
+▶ an edited Studio is the loaded Studio: math
+  ✔ replace a word (middle) (9385.6014ms)
+  ✔ insert a block (middle) (8308.7054ms)
+  ✔ add a heading (middle) (8770.2291ms)
+  ✔ delete a block (middle) (8070.0422ms)
+  ✔ replace a word (constructs) (8507.2871ms)
+  ✔ insert a block (constructs) (8056.3157ms)
+  ✔ add a heading (constructs) (8349.5954ms)
+  ✔ replace a word (first) (8211.7818ms)
+  ✔ insert a block (last) (8228.5657ms)
+  ⚠ change the frontmatter (5864.4454ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+  ✔ add a footnote (middle) (8159.5515ms)
+  ✔ remove a footnote (middle) (7624.4855ms)
+✔ an edited Studio is the loaded Studio: math (115405.5983ms)
+▶ an edited Studio is the loaded Studio: comments
+  ✔ replace a word (middle) (7821.1552ms)
+  ✔ insert a block (middle) (6943.632ms)
+  ✔ add a heading (middle) (7555.3619ms)
+  ✔ delete a block (middle) (6762.4159ms)
+  ✔ replace a word (constructs) (7070.4996ms)
+  ✔ insert a block (constructs) (7079.5458ms)
+  ✔ add a heading (constructs) (6535.077ms)
+  ✔ replace a word (first) (5942.5079ms)
+  ✔ insert a block (last) (5978.2411ms)
+  ⚠ change the frontmatter (3685.5118ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+  ✔ add a footnote (middle) (6641.4855ms)
+  ✔ remove a footnote (middle) (4974.9145ms)
+✔ an edited Studio is the loaded Studio: comments (77767.0989ms)
+▶ an edited Studio is the loaded Studio: diagrams
+  ✔ replace a word (middle) (25125.4815ms)
+  ✔ insert a block (middle) (20919.0123ms)
+  ✔ add a heading (middle) (19694.7946ms)
+  ✔ delete a block (middle) (20192.7479ms)
+  ✔ replace a word (constructs) (21706.6424ms)
+  ✔ insert a block (constructs) (20639.2145ms)
+  ✔ add a heading (constructs) (20839.9336ms)
+  ✔ replace a word (first) (20910.7334ms)
+  ✔ insert a block (last) (20906.0114ms)
+  ⚠ change the frontmatter (40741.4565ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+  ✔ add a footnote (middle) (21872.2268ms)
+  ✔ remove a footnote (middle) (21796.4224ms)
+✔ an edited Studio is the loaded Studio: diagrams (275465.579ms)
+▶ an edited Studio is the loaded Studio: docs/how-we-test.md
+  ✔ replace a word (first) (3990.7647ms) # the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)
+  ✔ insert a block (first) (3717.4826ms) # the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)
+  ✔ delete a block (first) (3562.5767ms) # the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)
+  ✔ replace a word (middle) (4255.6378ms) # the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)
+  ✔ insert a block (middle) (3720.0858ms) # the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)
+  ✔ delete a block (middle) (3638.9645ms) # the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)
+  ✔ replace a word (last) (4159.2256ms) # the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)
+  ✔ insert a block (last) (4078.8521ms) # the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)
+  ✔ delete a block (last) (3848.5203ms) # the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)
+✔ an edited Studio is the loaded Studio: docs/how-we-test.md (35078.4108ms)
+✔ an edited Studio is the loaded Studio: docs/user/review-comments.md (163.958ms)
+▶ an edited page is the loaded page: blocks
+  ✔ replace a word (first) (5739.1365ms)
+  ✔ insert a line (first) (3362.8204ms)
+  ✔ delete a line (first) (3881.5988ms)
+  ✔ insert a block (first) (3317.0765ms)
+  ✔ split a paragraph (first) (2997.9739ms)
+  ✔ add a heading (first) (3052.5335ms)
+  ✔ delete a block (first) (3061.0014ms)
+  ✔ join a paragraph (first) (3376.1924ms)
+  ✔ remove a heading (first) (3495.1621ms)
+  ✔ replace a word (middle) (3359.3416ms)
+  ✔ insert a line (middle) (3312.9902ms)
+  ✔ delete a line (middle) (3667.2024ms)
+  ✔ insert a block (middle) (3221.9006ms)
+  ✔ split a paragraph (middle) (3668.9375ms)
+  ✔ add a heading (middle) (3353.0858ms)
+  ✔ delete a block (middle) (3544.3739ms)
+  ✔ join a paragraph (middle) (3119.7564ms)
+  ✔ remove a heading (middle) (3468.1586ms)
+  ✔ replace a word (last) (3400.1758ms)
+  ✔ insert a line (last) (3230.0483ms)
+  ✔ delete a line (last) (3182.323ms)
+  ✔ insert a block (last) (3948.9982ms)
+  ✔ split a paragraph (last) (3268.9904ms)
+  ✔ add a heading (last) (3097.6352ms)
+  ✔ delete a block (last) (3268.9869ms)
+  ✔ join a paragraph (last) (3716.2529ms)
+  ✔ remove a heading (last) (3380.4271ms)
+  ✔ change the frontmatter (3231.6047ms)
+  ✔ add a footnote (first) (4549.8825ms)
+  ✔ remove a footnote (first) (3987.3035ms)
+  ✔ add a ref role (first) (3279.8263ms)
+  ✔ remove a ref role (first) (3269.558ms)
+  ✔ add a numref role (first) (3612.0138ms)
+  ✔ remove a numref role (first) (3936.0787ms)
+  ✔ add a eq role (first) (3567.7227ms)
+  ✔ remove a eq role (first) (3637.0026ms)
+  ✔ add a link definition (first) (3609.5648ms)
+  ✔ remove a link definition (first) (3273.0282ms)
+  ✔ add a target label (first) (3728.4462ms)
+  ✔ remove a target label (first) (3965.9895ms)
+  ✔ add a table of contents marker (first) (4014.9192ms)
+  ✔ remove a table of contents marker (first) (3599.6861ms)
+  ✔ add a footnote (middle) (3995.8991ms)
+  ✔ remove a footnote (middle) (4307.4149ms)
+  ✔ add a ref role (middle) (3382.9409ms)
+  ✔ remove a ref role (middle) (3698.5561ms)
+  ✔ add a numref role (middle) (3449.5771ms)
+  ✔ remove a numref role (middle) (3135.2107ms)
+  ✔ add a eq role (middle) (3228.0324ms)
+  ✔ remove a eq role (middle) (3319.0646ms)
+  ✔ add a link definition (middle) (3578.2708ms)
+  ✔ remove a link definition (middle) (3482.9296ms)
+  ✔ add a target label (middle) (3283.9745ms)
+  ✔ remove a target label (middle) (3055.3472ms)
+  ✔ add a table of contents marker (middle) (3492.6058ms)
+  ✔ remove a table of contents marker (middle) (3629.1439ms)
+  ✔ add a footnote (last) (4387.2195ms)
+  ✔ remove a footnote (last) (4202.5448ms)
+  ✔ add a ref role (last) (3483.5088ms)
+  ✔ remove a ref role (last) (3464.2072ms)
+  ✔ add a numref role (last) (3483.3188ms)
+  ✔ remove a numref role (last) (3849.5552ms)
+  ✔ add a eq role (last) (3832.6828ms)
+  ✔ remove a eq role (last) (3229.7271ms)
+  ✔ add a link definition (last) (3756.9978ms)
+  ✔ remove a link definition (last) (3025.5968ms)
+  ✔ add a target label (last) (3108.9842ms)
+  ✔ remove a target label (last) (3247.7874ms)
+  ✔ add a table of contents marker (last) (3434.6995ms)
+  ✔ remove a table of contents marker (last) (3682.9645ms)
+✔ an edited page is the loaded page: blocks (256152.6836ms)
+▶ an edited page is the loaded page: references: footnote
+  ✔ replace a word (middle) (4366.1041ms)
+  ✔ insert a block (last) (4906.2007ms)
+  ✔ add a heading (last) (4662.0198ms)
+  ✔ delete a block (middle) (4449.6828ms)
+  ✔ replace a word (constructs) (4335.2257ms)
+  ✔ change the frontmatter (4217.5602ms)
+✔ an edited page is the loaded page: references: footnote (31509.9016ms)
+▶ an edited page is the loaded page: references: ref role
+  ✔ replace a word (middle) (3323.4306ms)
+  ✔ insert a block (last) (3242.146ms)
+  ✔ add a heading (last) (3280.2825ms)
+  ✔ delete a block (middle) (3279.3253ms)
+  ✔ replace a word (constructs) (3239.764ms)
+  ✔ change the frontmatter (3801.4732ms)
+✔ an edited page is the loaded page: references: ref role (30562.3409ms)
+▶ an edited page is the loaded page: references: numref role
+  ✔ replace a word (middle) (3303.2649ms)
+  ✔ insert a block (last) (3134.595ms)
+  ✔ add a heading (last) (3277.3359ms)
+  ✔ delete a block (middle) (3286.6745ms)
+  ✔ replace a word (constructs) (3080.5979ms)
+  ✔ change the frontmatter (3392.0839ms)
+✔ an edited page is the loaded page: references: numref role (31837.8254ms)
+▶ an edited page is the loaded page: references: eq role
+  ✔ replace a word (middle) (3044.8516ms)
+  ✔ insert a block (last) (3584.329ms)
+  ✔ add a heading (last) (3232.4335ms)
+  ✔ delete a block (middle) (3082.6919ms)
+  ✔ replace a word (constructs) (2982.2282ms)
+  ✔ change the frontmatter (3206.6026ms)
+✔ an edited page is the loaded page: references: eq role (26795.8036ms)
+▶ an edited page is the loaded page: references: link definition
+  ✔ replace a word (middle) (3093.3772ms)
+  ✔ insert a block (last) (2987.0175ms)
+  ✔ add a heading (last) (3118.7437ms)
+  ✔ delete a block (middle) (3430.3569ms)
+  ✔ replace a word (constructs) (3382.3183ms)
+  ✔ change the frontmatter (3545.0794ms)
+✔ an edited page is the loaded page: references: link definition (34381.4305ms)
+▶ an edited page is the loaded page: references: target label
+  ✔ replace a word (middle) (3292.7562ms)
+  ✔ insert a block (last) (3354.0769ms)
+  ✔ add a heading (last) (3115.9691ms)
+  ✔ delete a block (middle) (3418.2408ms)
+  ✔ replace a word (constructs) (3546.8464ms)
+  ✔ change the frontmatter (3466.3968ms)
+✔ an edited page is the loaded page: references: target label (30470.2205ms)
+▶ an edited page is the loaded page: references: table of contents marker
+  ✔ replace a word (middle) (5091.6543ms)
+  ✔ insert a block (last) (5850.9598ms)
+  ✔ add a heading (last) (4320.2497ms)
+  ✔ delete a block (middle) (4697.7391ms)
+  ✔ replace a word (constructs) (5117.2395ms)
+  ✔ change the frontmatter (4602.6922ms)
+✔ an edited page is the loaded page: references: table of contents marker (34594.4964ms)
+▶ an edited page is the loaded page: included files
+  ✔ replace a word (middle) (10905.9832ms)
+  ✔ insert a block (middle) (12836.1923ms)
+  ✔ add a heading (middle) (8746.2118ms)
+  ✔ delete a block (middle) (10181.4127ms)
+  ✔ replace a word (constructs) (8099.9115ms)
+  ✔ insert a block (constructs) (8869.3999ms)
+  ✔ add a heading (constructs) (7200.056ms)
+  ✔ replace a word (first) (6662.5856ms)
+  ✔ insert a block (last) (9629.5137ms)
+  ✔ change the frontmatter (7867.2227ms)
+  ✔ add a footnote (middle) (9921.9564ms)
+  ✔ remove a footnote (middle) (7411.4134ms)
+  ✔ replace a word in an included file (6652.8522ms)
+  ✔ insert a block in an included file (6864.5376ms)
+✔ an edited page is the loaded page: included files (140084.1867ms)
+▶ an edited page is the loaded page: diagnostics
+  ✔ replace a word (middle) (6142.5289ms)
+  ✔ insert a block (middle) (4725.9238ms)
+  ✔ add a heading (middle) (5881.0502ms)
+  ✔ delete a block (middle) (4514.4731ms)
+  ✔ replace a word (constructs) (5492.327ms)
+  ✔ insert a block (constructs) (4623.6489ms)
+  ✔ add a heading (constructs) (4354.3918ms)
+  ✔ replace a word (first) (3968.0384ms)
+  ✔ insert a block (last) (4991.1632ms)
+  ✔ change the frontmatter (4190.3888ms)
+  ✔ add a footnote (middle) (4959.7091ms)
+  ✔ remove a footnote (middle) (5275.196ms)
+✔ an edited page is the loaded page: diagnostics (60770.2528ms)
+▶ an edited page is the loaded page: math
+  ✔ replace a word (middle) (5381.1564ms)
+  ✔ insert a block (middle) (4820.5123ms)
+  ✔ add a heading (middle) (3925.2476ms)
+  ✔ delete a block (middle) (4207.0383ms)
+  ✔ replace a word (constructs) (3867.5918ms)
+  ✔ insert a block (constructs) (5025.9178ms)
+  ✔ add a heading (constructs) (4679.3607ms)
+  ✔ replace a word (first) (5773.7767ms)
+  ✔ insert a block (last) (4248.0583ms)
+  ✔ change the frontmatter (4590.4752ms)
+  ✔ add a footnote (middle) (5329.3875ms)
+  ✔ remove a footnote (middle) (4769.643ms)
+✔ an edited page is the loaded page: math (75249.6343ms)
+▶ an edited page is the loaded page: comments
+  ✔ replace a word (middle) (4345.4229ms)
+  ✔ insert a block (middle) (4061.8049ms)
+  ✔ add a heading (middle) (4359.6668ms)
+  ✔ delete a block (middle) (4386.434ms)
+  ✔ replace a word (constructs) (4382.878ms)
+  ✔ insert a block (constructs) (3675.2779ms)
+  ✔ add a heading (constructs) (4076.236ms)
+  ✔ replace a word (first) (3862.0638ms)
+  ✔ insert a block (last) (4077.0718ms)
+  ✔ change the frontmatter (4106.1416ms)
+  ✔ add a footnote (middle) (5136.8369ms)
+  ✔ remove a footnote (middle) (5161.9879ms)
+✔ an edited page is the loaded page: comments (52051.3718ms)
+▶ an edited page is the loaded page: diagrams
+  ✔ replace a word (middle) (5371.8742ms)
+  ✔ insert a block (middle) (4400.8662ms)
+  ✔ add a heading (middle) (4576.5937ms)
+  ✔ delete a block (middle) (4293.9419ms)
+  ✔ replace a word (constructs) (5374.6095ms)
+  ✔ insert a block (constructs) (4183.3433ms)
+  ✔ add a heading (constructs) (4115.2332ms)
+  ✔ replace a word (first) (3900.1569ms)
+  ✔ insert a block (last) (4553.0502ms)
+  ✔ change the frontmatter (5331.5212ms)
+  ✔ add a footnote (middle) (4766.3449ms)
+  ✔ remove a footnote (middle) (5378.4632ms)
+✔ an edited page is the loaded page: diagrams (57108.8398ms)
+▶ an edited page is the loaded page: docs/how-we-test.md
+  ✔ replace a word (first) (4160.1188ms)
+  ✔ insert a block (first) (4399.2357ms)
+  ✔ delete a block (first) (3554.6221ms)
+  ✔ replace a word (middle) (4295.0875ms)
+  ✔ insert a block (middle) (3233.9607ms)
+  ✔ delete a block (middle) (3780.0223ms)
+  ✔ replace a word (last) (3302.4805ms)
+  ✔ insert a block (last) (3977.1634ms)
+  ✔ delete a block (last) (3687.5821ms)
+✔ an edited page is the loaded page: docs/how-we-test.md (34880.299ms)
+▶ an edited page is the loaded page: docs/user/review-comments.md
+  ✔ replace a word (first) (3290.8468ms)
+  ✔ insert a block (first) (3278.3708ms)
+  ✔ delete a block (first) (3625.9779ms)
+  ✔ replace a word (middle) (3205.0648ms)
+  ✔ insert a block (middle) (3306.2096ms)
+  ✔ delete a block (middle) (3750.4527ms)
+  ✔ replace a word (last) (3208.1908ms)
+  ✔ insert a block (last) (3243.0522ms)
+  ✔ delete a block (last) (4054.0398ms)
+✔ an edited page is the loaded page: docs/user/review-comments.md (44062.9974ms)
+ℹ tests 356
+ℹ suites 0
+ℹ pass 332
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 24
+ℹ duration_ms 1336958.7762
+
+✖ failing tests:
+
+test at out\test\host-web\editEqualityInChromium.test.js:151:21
+⚠ change the frontmatter (5587.816ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+  frame.evaluate: Execution context was destroyed, most likely because of a navigation
+      at setText (<worktree>\out\test\host-web\editEqualityInChromium.test.js:96:33)
+      at async runCase (<worktree>\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (<worktree>\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<worktree>\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+    name: 'Error',
+    log: []
+  }
+
+test at out\test\host-web\editEqualityInChromium.test.js:151:21
+⚠ add a eq role (middle) (34831.7409ms) # the Studio loads a new document when an equation with a label is added or removed (found by CR 614 lot 0)
+  Error: the Studio loaded a new document instead of patching the page
+      at <worktree>\out\test\host-web\editEqualityInChromium.test.js:95:30
+      at async setText (<worktree>\out\test\host-web\editEqualityInChromium.test.js:94:5)
+      at async runCase (<worktree>\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async runDocument (<worktree>\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<worktree>\out\test\host-web\editEqualityInChromium.test.js:162:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at out\test\host-web\editEqualityInChromium.test.js:151:21
+⚠ remove a eq role (middle) (34709.1419ms) # the Studio loads a new document when an equation with a label is added or removed (found by CR 614 lot 0)
+  Error: the Studio loaded a new document instead of patching the page
+      at <worktree>\out\test\host-web\editEqualityInChromium.test.js:95:30
+      at async setText (<worktree>\out\test\host-web\editEqualityInChromium.test.js:94:5)
+      at async runCase (<worktree>\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async runDocument (<worktree>\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<worktree>\out\test\host-web\editEqualityInChromium.test.js:162:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at out\test\host-web\editEqualityInChromium.test.js:151:21
+⚠ change the frontmatter (4864.7675ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+  frame.evaluate: Execution context was destroyed, most likely because of a navigation
+      at setText (<worktree>\out\test\host-web\editEqualityInChromium.test.js:96:33)
+      at async runCase (<worktree>\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (<worktree>\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<worktree>\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+    name: 'Error',
+    log: []
+  }
+
+test at out\test\host-web\editEqualityInChromium.test.js:151:21
+⚠ change the frontmatter (4801.2888ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+  frame.evaluate: Execution context was destroyed, most likely because of a navigation
+      at setText (<worktree>\out\test\host-web\editEqualityInChromium.test.js:96:33)
+      at async runCase (<worktree>\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (<worktree>\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<worktree>\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+    name: 'Error',
+    log: []
+  }
+
+test at out\test\host-web\editEqualityInChromium.test.js:151:21
+⚠ change the frontmatter (34801.0783ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+  Error: the Studio loaded a new document instead of patching the page
+      at <worktree>\out\test\host-web\editEqualityInChromium.test.js:95:30
+      at async setText (<worktree>\out\test\host-web\editEqualityInChromium.test.js:94:5)
+      at async runCase (<worktree>\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async runDocument (<worktree>\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<worktree>\out\test\host-web\editEqualityInChromium.test.js:162:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at out\test\host-web\editEqualityInChromium.test.js:151:21
+⚠ change the frontmatter (5427.8467ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+  frame.evaluate: Execution context was destroyed, most likely because of a navigation
+      at setText (<worktree>\out\test\host-web\editEqualityInChromium.test.js:96:33)
+      at async runCase (<worktree>\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (<worktree>\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<worktree>\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+    name: 'Error',
+    log: []
+  }
+
+test at out\test\host-web\editEqualityInChromium.test.js:151:21
+⚠ change the frontmatter (34754.336ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+  Error: the Studio loaded a new document instead of patching the page
+      at <worktree>\out\test\host-web\editEqualityInChromium.test.js:95:30
+      at async setText (<worktree>\out\test\host-web\editEqualityInChromium.test.js:94:5)
+      at async runCase (<worktree>\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async runDocument (<worktree>\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<worktree>\out\test\host-web\editEqualityInChromium.test.js:162:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at out\test\host-web\editEqualityInChromium.test.js:151:21
+⚠ change the frontmatter (5818.8802ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+  frame.evaluate: Execution context was destroyed, most likely because of a navigation
+      at setText (<worktree>\out\test\host-web\editEqualityInChromium.test.js:96:33)
+      at async runCase (<worktree>\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (<worktree>\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<worktree>\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+    name: 'Error',
+    log: []
+  }
+
+test at out\test\host-web\editEqualityInChromium.test.js:151:21
+⚠ change the frontmatter (5360.9427ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+  frame.evaluate: Execution context was destroyed, most likely because of a navigation
+      at setText (<worktree>\out\test\host-web\editEqualityInChromium.test.js:96:33)
+      at async runCase (<worktree>\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (<worktree>\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<worktree>\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+    name: 'Error',
+    log: []
+  }
+
+test at out\test\host-web\editEqualityInChromium.test.js:151:21
+⚠ change the frontmatter (5864.4454ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+  frame.evaluate: Execution context was destroyed, most likely because of a navigation
+      at setText (<worktree>\out\test\host-web\editEqualityInChromium.test.js:96:33)
+      at async runCase (<worktree>\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (<worktree>\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<worktree>\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+    name: 'Error',
+    log: []
+  }
+
+test at out\test\host-web\editEqualityInChromium.test.js:151:21
+⚠ change the frontmatter (3685.5118ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+  frame.evaluate: Execution context was destroyed, most likely because of a navigation
+      at setText (<worktree>\out\test\host-web\editEqualityInChromium.test.js:96:33)
+      at async runCase (<worktree>\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async runDocument (<worktree>\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<worktree>\out\test\host-web\editEqualityInChromium.test.js:162:9) {
+    name: 'Error',
+    log: []
+  }
+
+test at out\test\host-web\editEqualityInChromium.test.js:151:21
+⚠ change the frontmatter (40741.4565ms) # the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)
+  Error: the Studio loaded a new document instead of patching the page
+      at <worktree>\out\test\host-web\editEqualityInChromium.test.js:95:30
+      at async setText (<worktree>\out\test\host-web\editEqualityInChromium.test.js:94:5)
+      at async runCase (<worktree>\out\test\host-web\editEqualityInChromium.test.js:109:23)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async runDocument (<worktree>\out\test\host-web\editEqualityInChromium.test.js:151:13)
+      at async TestContext.<anonymous> (<worktree>\out\test\host-web\editEqualityInChromium.test.js:162:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+real	22m35.175s
+user	0m0.030s
+sys	0m0.000s
