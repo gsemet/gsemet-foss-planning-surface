@@ -44,7 +44,7 @@ Users see a sixth tab on a batch's page. The Batches page is unchanged.
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: 
+- [x] Local gates at `72f1ff6`: `just scenario` pass (Windows); the PR's CI is the pre-push gate
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
 - [ ] Review: approved at `<sha7>`
 - [ ] Verified at `<sha7>`
