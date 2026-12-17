@@ -35,3 +35,14 @@ The user, relayed by the Chief of Staff: 0.20.0 contains everything, the SVG dia
 - mermaid-svg-Q4: A. The same diagram gives the same SVG on two machines: internal ids come from the requirement ID; a test compares with an example checked into the repository.
 - mermaid-svg-Q5: A, settled by the user through the Chief of Staff (running batch, 0.20.0 waits).
 - mermaid-svg-Q6: A. A diagram Mermaid refuses stops generation, as in Studio: "Cannot draw the use case diagram of <id> (<file>): <mermaid message>".
+
+## Answers to the spec-writer's questions (2026-12-17, the user in this session)
+
+- mermaid-svg-Q7 (same SVG, question 1): A. Byte-identical on Linux (CI and publishing); on Windows and macOS the test checks the structure only (kinds, ids, no literal colour). Studio's font and look stay.
+- mermaid-svg-Q8 (variable names, question 2): A. Dedicated names such as `--okfreq-diagram-fill`, `-text`, `-border`, `-line`, `-alt`, `-note`, each falling back to an existing `--okfreq-*` name and then its neutral default, for example `var(--okfreq-diagram-fill, var(--okfreq-bg, #ffffff))`.
+- mermaid-svg-Q9 (site without a browser, question 3): A. Keep today's behaviour: the reader's browser draws with `mermaid.min.js` beside the site.
+- mermaid-svg-Q10 (publishing job, question 4): A. A new `okfreq generate-report` option `--require-diagrams` that turns the warning into an error, documented in `okfreq-cli.md`; the publishing job uses it.
+- mermaid-svg-Q11 (own report, question 5): A. Add a use case diagram to `StRS-OKFSCHEMA-OKFREQ-001`; GitHub Pages and Read the Docs both draw it as SVG, so `.readthedocs.yaml` installs the extra and Chromium.
+- mermaid-svg-Q12 (single page, question 6): A. A "Use case diagrams" section after the table of every active requirement, one figure per use case headed by its ID and title.
+- mermaid-svg-Q13 (text alternative, question 7): A. The diagram's own `accTitle`/`accDescr` when the source has one; otherwise "Use case diagram of <ID>: <title>".
+- Fixtures (question 8): Studio's 104 use case diagrams (74 sequence, 21 state, 9 flowchart) are copied to `references/studio-use-case-diagrams.md` (one `## <StRS id>` per diagram); the largest of each kind is in `references/studio-mermaid-samples.md`.

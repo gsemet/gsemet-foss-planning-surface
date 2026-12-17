@@ -44,7 +44,7 @@ the home page cannot disagree:
 | `stakeholder_test_coverage` | `{"mode", "covered", "total", "percent"}`: StRS covered under the project's coverage mode, active StRS, two-decimal share or `null` | `model.mode`, `stats.strs_covered`, `stats.active_strs` |
 | `lifecycles` | active requirements by lifecycle value | `stats.lifecycles` |
 | `retired` | `{"total": n, "by_lifecycle": {lifecycle: {tier: n}}}` | `stats.retired_total`, `stats.retired` |
-| `known_issues` | the known-limit items listed on the pages of active requirements (see question Q2) | `req.known_issues` |
+| `known_issues` | the number of known-limit items of active requirements: the sum of the per-requirement lists of section 2 | `req.known_issues` |
 
 `fully_traceable_percent` is the home page's "fully traceable" share, the figure Studio
 reads today from the JSON report as `totals.combined_coverage_percent`. The reference page says
@@ -59,13 +59,25 @@ keys. `Stats` gains what it does not count per scope today: `ScopeStats` gets
 `lifecycles`, `retired`, `known_issues`, filled in `html_model._figures()` in the same loop as the
 overall figures. A scope with no coverage target has `null` percentages.
 
-### 2. Code and test files of each requirement (`html_manifest._requirements`)
+### 2. Files and known limits of each requirement (`html_manifest._requirements`)
 
-Each entry of `requirements` gains `implemented_in_files` and `tested_in_files`: the
-project-relative files, with `/`, sorted, that the requirement's own page lists (`Req.implemented_in`
-and `Req.tested_in`). A use case, whose evidence is per path on its page, has empty lists, as its
-page has; a retired requirement has the lists the model holds for it. The manifest stays free of
-snippets: Studio opens the files and cuts the marker lines itself. No absolute path is added.
+Each entry of `requirements` (active and retired, today `scope`, `path`, `active`) gains:
+
+- `file`: the project-relative path of the requirement's Markdown file, with `/`
+  (studio-share-Q41, answer A). A host can link a retired requirement without reading a body.
+- `implemented_in_files` and `tested_in_files`: the project-relative files, with `/`, sorted,
+  that the requirement's own page lists (`Req.implemented_in` and `Req.tested_in`). A use case,
+  whose evidence is per path on its page, has empty lists, as its page has; a retired
+  requirement has the lists the model holds for it.
+- `known_issues`: the list of its `- Known issue:` lines (`Req.known_issues`), each written as
+  the "Known limits (n)" list of its page writes it (without the dash and without the
+  `Known issue:` prefix that `html_pages._KNOWN` strips), in file order; an empty list when it
+  has none. Studio's site shows a `<details class="known">` "Known limits (N)" per behaviour page
+  from these lines; its home page shows no known-issue number. The counts of section 1 are the
+  sums of these lists.
+
+The manifest stays free of snippets: Studio opens the files and cuts the marker lines itself.
+No absolute path is added.
 
 ### 3. A retired requirement shows its file (`html_pages._retired_note`)
 
@@ -86,22 +98,25 @@ its own, does the same.
 - Request 5: the scope identifier in the eyebrow of a scope page (`area_page`, today
   `<code>{scope}</code>` after "Area") becomes `<code class="scope-id">`.
 
-### 5. The map drawn by classes (`html_metro.py`, `html_assets/viewer.css`)
+### 5. The dash of an option's pill is set by a class rule (`html_metro.py`, `viewer.css`)
 
-Request 6. Every SVG element of the map that `viewer.css` styles carries a class of its own, and
-the map rules of `viewer.css` select those classes instead of element names under a class:
+Request 6. Studio injected
+`path,circle,rect{stroke-dasharray:none;stroke-width:1px;stroke-linecap:butt;stroke:red;fill:blue;opacity:.2}`
+on a page with a map (its REVIEW-002): opacity, stroke and fill stayed shielded by the rules of
+`viewer.css`; only the dash of an option's pill (`.opt .pill`, 4 3) went to none, because
+`_pill(…, dashed=True)` writes it as the presentation attribute `stroke-dasharray="4 3"` on the
+`<rect>`, which any host rule beats.
 
-| Element (`html_metro.py`) | New class | Rule that changes |
-|---|---|---|
-| the first `<circle>` of a state (`<g class="st …">`) | `dot` | `.metro .st circle`, `.metro .st.join circle`, `.metro .st.goal circle` → `.dot` |
-| the `<text>` of a state's name | `sname` | `.metro .st text` → `.metro .sname` |
-| the `<circle>` of a path badge (`<g class="badge">`) | `bdot` (beside its `path-N`) | `.metro .badge circle` → `.metro .bdot` |
-| the `<text>` of a path badge | `bnum` | `.metro .badge text` → `.metro .bnum` |
-
-The tone ring already has `tone` and its rule becomes `.metro .tone`. The element resets near
-`viewer.css` line 70-77 (`text`, `tspan`, `g`, `path`, `circle`, `rect`) stay: they are what keeps a
-host's bare-element rule out of the report (SwRS-OKFSCHEMA-OKFREQ-019 S2). See question Q4 on
-line 75.
+- `viewer.css` gains a map rule in the form of the others,
+  `:where(.okfreq-report .metro .opt .pill):not(x-o x-o x-o x-o x-o x-o){stroke-dasharray:4 3}`,
+  so the dash holds against a host's bare-element rule as the other map rules do.
+- `_pill()` stops writing the `stroke-dasharray` attribute (the rule draws it; the drawing does
+  not change). Its `dashed` argument goes if nothing else needs it.
+- The `:where(.okfreq-report path)` reset (`viewer.css` line 75 at the baseline) stays, and so do
+  the other element resets (`text`, `tspan`, `g`, `circle`, `rect`): they keep a host's
+  bare-element rule out of the report (SwRS-OKFSCHEMA-OKFREQ-019 S2). Studio needs nothing removed.
+- No new class is added to the map's elements: Studio's injection shows the existing class rules
+  already hold.
 
 ### 6. No underline on the map's text (`viewer.css`)
 
@@ -112,22 +127,28 @@ text is underlined. Links outside the map keep their underline.
 
 ### 7. Map numbers written as Studio writes them (`html_metro.py`)
 
-Request 7. Studio's layout writes the map's numbers with JavaScript; okfreq writes them with
-Python formats that differ on halves and on whole floats. Every number `html_metro.py` writes
-into the SVG goes through one helper each, so the rule is in one place:
+Request 7. Studio's output is the contract, and it writes the **larger value at a tie**. The
+real case: on StRS-MDOKFSTUDIO-DIAG-001, the first scenario dot of a step has a raw `cx` of
+exactly 200.5; Studio writes `cx="201"` (`layout.ts:289`, `toFixed(0)`) where okfreq writes
+`cx="200"` (`html_metro.py:300`, `f"{cx:.0f}"`, half to even). The same page has other ties at
+211.5, 222.5 and 233.5. (Studio's earlier "220 not 221" wording was reversed.)
 
-- a coordinate or size written today with `:.0f` (`_lines` tspans, `_pill`, scenario dots,
-  `stroke-dashoffset`): rounded **half up**, as `Number.prototype.toFixed(0)` does for a
-  positive value, written without a decimal point;
-- the dash lengths written today with `:.1f`: one decimal, half up, as `toFixed(1)`;
-- the map's `min-width` (today `round(full * 0.85)`, half to even): half up, as `Math.round`;
-- the full width (today `int(max(width, right + 16) + 0.999)`): the ceiling, as `Math.ceil`;
+The fix is **half up everywhere, `floor(v + 0.5)`**, through one helper so the rule is in one
+place. Every number `html_metro.py` rounds goes through it:
+
+- the coordinates and sizes written today with `:.0f`: scenario dots (`_dots`, `cx` and `cy`),
+  the pill's text `x` and `y` and its `<rect>` `x`, `y`, `width` (`_pill`, Studio's
+  `layout.ts:279`), the wrapped-text tspans (`_lines`, Studio's `layout.ts:267`) and the tone's
+  `stroke-dashoffset`; written without a decimal point;
+- the map's `min-width` (`html_metro.py:651`, today `round(full * 0.85)`, half to even; Studio's
+  `Math.round`, `layout.ts:451`): half up;
+- the dash lengths written today with `:.1f`: one decimal, half up (`floor(v * 10 + 0.5) / 10`);
 - a value written today without a format (`{stem + 22}`, `{row_at}`, `{stem + 16}`, …) or with
-  `:g`: an integral value with no decimal point (`91`, never `91.0`), another value as
-  JavaScript's number-to-string writes it.
+  `:g`: an integral value is written with no decimal point (`91`, never `91.0`).
 
-The helpers have docstrings with doctests of a half (`220.5`), a whole float (`91.0`) and an
-ordinary value. Question Q3 asks to confirm the direction of Studio's "220 not 221" example.
+The full width (`int(max(width, right + 16) + 0.999)`) is not a rounding Studio reported and
+does not change. The helper has a docstring with doctests of a tie (`200.5` gives `201`), a whole
+float (`91.0` gives `91`) and an ordinary value.
 
 ### 8. The count next to a heading (`viewer.css`)
 
@@ -146,10 +167,11 @@ studio-share-Q34, answer A. A new colour setting **`--okfreq-count`**, set in th
     query; default `Nothing matches “{q}”.`
   The script reads them with `getAttribute` and escapes the query as today; a missing or empty
   attribute gives the default.
-- studio-share-Q35, answer A. The field `#q` keeps a **visible focus ring** for keyboard users:
-  the rule `.okfreq-report.search input` no longer removes the outline for `:focus-visible`,
-  and the ring is `2px solid var(--okfreq-focus)`. `--okfreq-focus` is already a documented
-  setting ("the focus ring") that `viewer.css` never uses today. The native clear button stays.
+- studio-share-Q35, answer A. The field `#q` keeps a **visible focus ring** for keyboard users.
+  `okfreq-neutral-default-theme-and-a-guide`, which lands first, wires every `:focus-visible`
+  ring to `--okfreq-focus` (studio-share-Q38); this CR keeps that and only removes the
+  `outline:0` of the rule `.okfreq-report.search input` (`viewer.css` line 267 at the baseline),
+  so that ring shows on the field. The native clear button stays.
 - The guide and the skill show how a host hides the clear button with a rule of its own:
 
   ```css
@@ -162,12 +184,18 @@ Request 10, in this CR (studio-share-Q27). Today every link between bodies (`pag
 every link of `search-index.js` and the breadcrumb of the site end with `index.html`, so the
 pages open from disk. A host served by a web server can ask for links to the folder instead:
 `core/SwRS-A-1/` instead of `core/SwRS-A-1/index.html`, `../../` instead of
-`../../index.html`, `./` for the same page. The default does not change, and `--html-single` and
-`--html-site` keep `index.html`. The way the host asks is question Q1; the proposal is an option
-`--folder-links` of `okfreq generate-report`, accepted only with `--html-chunks` (with
-`--html-site` alone it is refused with a message that names both options, exit 1), and the
-manifest records the choice in a new key `links` (`"index"` or `"folder"`). Body files stay
-`index.html` (`pages[].body` does not change).
+`../../index.html`, `./` for the same page. studio-share-Q40, answer A:
+
+- A new option **`--folder-links`** of `okfreq generate-report`, valid only with
+  `--html-chunks`. Given without `--html-chunks` it is refused with a message that names both
+  options, exit 1, and nothing is written.
+- With it, every link of the chunk bodies and of the chunks' `search-index.js` leaves out
+  `index.html`. Without it, the chunks are written as today.
+- The manifest records the choice in a new key **`links`**: `"index"` (the default) or
+  `"folder"`.
+- The site (`--html-site`) and the single page (`--html-single`) do not change, even in a run
+  that also writes chunks with `--folder-links`. Body files stay `index.html` (`pages[].body`
+  does not change).
 
 ### 11. A test of the "format 2" message
 
@@ -185,20 +213,23 @@ as they are in the checkout, runs each in a temporary folder on chunks whose `fo
 Each addition is documented where a host and an agent read it:
 
 - `docs/source/reference/okfreq-report-formats.md`: the manifest example and key table
-  (two decimals, every new `figures` key, `scopes[].figures`, `requirements[].implemented_in_files`
-  and `tested_in_files`, `links` if Q1 keeps it); the class tables (`paths-hint`, `scope-id`,
-  `dot`, `sname`, `bdot`, `bnum`; `src` now names the file path of a retired requirement); the
-  colour settings and default values (`--okfreq-count`, `--okfreq-focus` now on the search field);
-  the hooks (`data-okfreq-hint`, `data-okfreq-nothing`); the option of Q1.
+  (two decimals, every new `figures` key, `scopes[].figures`, `requirements[].file`,
+  `implemented_in_files`, `tested_in_files` and `known_issues`, `links`); the class tables
+  (`paths-hint`, `scope-id`; `src` now names the file path of a retired requirement; the dash
+  of `.opt .pill` now set by a rule); the colour settings and default values (`--okfreq-count`;
+  the search field now shows the `--okfreq-focus` ring); the hooks (`data-okfreq-hint`,
+  `data-okfreq-nothing`); the map's numbers rounded half up as Studio writes them; the option
+  `--folder-links`.
 - The how-to guide added under `docs/source/how-to/` by `okfreq-neutral-default-theme-and-a-guide`:
-  a short part per addition: the home-page figures from the manifest, the files of a
-  requirement, the search texts in another language, the count colour, the focus ring and
+  a short part per addition: the home-page figures from the manifest, the files and known limits
+  of a requirement, the search texts in another language, the count colour, the focus ring and
   hiding the clear button, links without `index.html`.
 - `skills/okfreq/references/embedding.md`: the same facts in its sections "Manifest keys",
   "Class names", "Colour settings", "Hooks: History and Search" and "Recipes", so an agent
   works from the installed skill alone. `SKILL.md` routing does not change.
 - `docs/source/reference/okfreq-cli.md` and the `generate-report` docstring in
-  `src/okf_schema/okfreq/cli.py`: the option of Q1.
+  `src/okf_schema/okfreq/cli.py` (its `versionchanged:: 0.20.0` notes): `--folder-links`,
+  valid only with `--html-chunks`.
 - `CHANGELOG.md` under Unreleased: one Feat line for okfreq.
 
 ### 13. The other surfaces
@@ -212,9 +243,9 @@ Each addition is documented where a host and an agent read it:
 - Requirements, following `src/okf_schema/data/requirements/guidelines/requirements.guidelines.md`
   and `requirements/guidelines/project.guidelines.md`, IDs kept:
   - SwRS-OKFSCHEMA-OKFREQ-018: S2 names the new figures, the per-scope figures and the
-    per-requirement file lists; a new scenario for the links of Q1.
+    per-requirement file, file lists and known limits; a new scenario for `--folder-links`.
   - SwRS-OKFSCHEMA-OKFREQ-019: S1 names `--okfreq-count` and the search focus ring; S4 or S5 the
-    search attributes and the map classes.
+    search attributes and the pill's dash held against a host rule.
   - SwRS-OKFSCHEMA-OKFREQ-016: a retired requirement shows its file path (S4 or a new
     scenario), and the map's numbers.
   - New `@implements_req`/`@tests_req` markers on the changed code and tests; `okfreq lint
@@ -238,7 +269,19 @@ Each addition is documented where a host and an agent read it:
 - studio-share-Q34 A: `--okfreq-count`, default the secondary text colour, documented in the
   guide and the skill.
 - studio-share-Q35 A: keep the visible focus ring and the native clear button; the ring's colour
-  is a variable; the guide shows how to hide the clear button.
+  is a variable; the guide shows how to hide the clear button. The theme CR wires every
+  `:focus-visible` ring to `--okfreq-focus` (studio-share-Q38); this CR only removes the
+  `outline:0` of `#q`.
+- studio-share-Q40 A: `--folder-links`, valid only with `--html-chunks`, and the manifest key
+  `links: "index" | "folder"`; the site and the single page do not change.
+- studio-share-Q41 A: each manifest requirement also carries the path of its Markdown `file`
+  (an addition; format 1 kept).
+- Known issues: Studio's home shows no number; the manifest gives, per requirement, the list
+  of its known-limit lines; counts are optional (kept here as the sums of those lists).
+- Request 7: Studio's output is the contract; half up everywhere, `floor(v + 0.5)` (200.5 gives
+  201).
+- Request 6: keep the `:where(.okfreq-report path)` reset; the fix is a class rule for the dash
+  of the option's pill.
 - No snippets in the manifest: Studio cuts marker lines from the files itself.
 
 ## Out of scope
@@ -260,32 +303,44 @@ Run in the CR's worktree at the head under test. Each check reads the shipped fi
    scopes, an exemption, StRS paths, SwRS scenarios, a known limit and a retired requirement,
    `--html-chunks` writes a manifest whose `figures` and each `scopes[].figures` equal the
    counts of `Stats`, whose percentages have two decimals (a case such as 1 of 3 gives `33.33`),
-   whose percentages are `null` with no target, and whose `requirements` entries list
-   `implemented_in_files` and `tested_in_files` equal to what each page lists; the manifest is
-   valid against `manifest_schema()`; the home page body still shows one decimal (`33.3%`).
+   whose percentages are `null` with no target, and whose `requirements` entries (active and
+   retired) give `file` as the project-relative path of the Markdown file, `implemented_in_files`
+   and `tested_in_files` equal to what each page lists, and `known_issues` equal to the items of
+   the page's "Known limits (n)" list (an empty list where there are none); `figures.known_issues`
+   equals the sum of those lists for active requirements; the manifest is valid against
+   `manifest_schema()`; the home page body still shows one decimal (`33.3%`).
 3. `tests/test_okfreq_format_names.py` passes with the grown fixture, and `format_version` is 1.
 4. A retired requirement shows its path: with a GitHub `origin` (as the existing link tests
    set up), the note holds `<a class="src" href="https://github.com/…/blob/<commit>/…">` with the
    path; with no remote, `<span class="src">` with the same path and no `href`.
 5. The bodies hold `class="hint paths-hint"` under Paths and `<code class="scope-id">` in a scope
-   page eyebrow; the map holds `dot`, `sname`, `bdot`, `bnum`; `tests/test_okfreq_html_stylesheet.py`
-   finds no map rule of `viewer.css` that selects `circle` or `text` under `.metro`, every
-   documented class and setting in both documents (its existing "Document every name" check),
-   a rule that removes the underline under `.metro .tr`, `--okfreq-count` set to
-   `var(--okfreq-soft)` and used by `h2 small`, and `var(--okfreq-focus)` in the search field's
-   focus rule with no `outline:0` left for `:focus-visible`.
-6. `tests/test_okfreq_html_metro.py`: the helpers write `220.5` as `221`, `91.0` as `91`, `0.5` as
-   `1`, and a map whose full width is fractional has `width` equal to its ceiling and
-   `min-width` equal to `Math.round(width * 0.85)`; no number in a generated map ends in `.0`.
+   page eyebrow; `tests/test_okfreq_html_stylesheet.py`, reading the shipped `viewer.css`, finds
+   every documented class and setting in both documents (its existing "Document every name"
+   check), the `:where(.okfreq-report path)` reset still present, a `.metro .opt .pill` rule
+   with `stroke-dasharray:4 3`, a rule that removes the underline under `.metro .tr`,
+   `--okfreq-count` set to `var(--okfreq-soft)` and used by `h2 small`, and no `outline:0` left in
+   the `.okfreq-report.search input` rule; a generated map's option pill `<rect>` carries no
+   `stroke-dasharray` attribute.
+6. `tests/test_okfreq_html_metro.py`: the rounding helper gives `201` for `200.5` (and `212`,
+   `223`, `234` for 211.5, 222.5, 233.5), `91` for `91.0`, `1` for `0.5`; a map whose scenario
+   dot falls on a tie writes the larger value; `min-width` of a map whose `full * 0.85` ends in
+   `.5` is rounded up; no number in a generated map ends in `.0`.
 7. `viewer.js`: a test in the existing style (`tests/test_okfreq_html_stylesheet.py` or
    `tests/test_okfreq_format_names.py` read the script as text) finds both attributes read with
    `getAttribute` and the two default texts; a check in a browser is not automated here (as the
    coverage map says for search), so the Verifier opens a generated chunk page with
-   `data-okfreq-hint` and `data-okfreq-nothing` set and records the two texts shown, and that
-   Tab onto the field shows the ring.
-8. Q1 as answered: the option writes folder links in every body and in `search-index.js` and the
-   manifest says so; without it nothing changes byte for byte (the checked-in example manifest
-   compares equal except for the added keys); a refused combination exits 1 with its message.
+   `data-okfreq-hint` and `data-okfreq-nothing` set and records the two texts shown, that
+   Tab onto the field shows the `--okfreq-focus` ring, and, with the host rule
+   `path,circle,rect{stroke-dasharray:none;stroke-width:1px;stroke-linecap:butt;stroke:red;fill:blue;opacity:.2}`
+   injected on a page with an option pill, that the pill stays dashed and the map keeps its
+   colours (Studio's REVIEW-002 check).
+8. `--folder-links`: with `--html-chunks`, no link of any body nor of the chunks'
+   `search-index.js` ends in `index.html`, every one resolves to an existing body folder, and the
+   manifest has `links: "folder"`; without it, the bodies and `search-index.js` are byte for byte
+   as at the baseline and the manifest has `links: "index"`; a run with `--html-site` and
+   `--html-chunks --folder-links` writes a site whose links still end in `index.html`;
+   `--folder-links` without `--html-chunks` exits 1 with a message naming both options and writes
+   nothing.
 9. The new test of section 11 runs the "page to copy" of both documents and gets the exact
    message.
 10. `okfreq lint requirements` and `okfreq validate requirements` pass; SwRS-018, -019 and -016
@@ -295,21 +350,5 @@ Run in the CR's worktree at the head under test. Each check reads the shipped fi
 
 ## Questions for the Chief of Staff
 
-- **Q1 (request 10).** How does a host ask for links without `index.html`? Proposal: an option
-  `--folder-links` of `okfreq generate-report`, only with `--html-chunks`, recorded in the
-  manifest as `links: "index" | "folder"`. Alternatives: always write folder links in the chunks
-  (changes the default output of format 1), or a key in `requirements/config.yml`.
-- **Q2 (known issues).** Which number does Studio's home page show for "known issues"? The
-  proposal counts the known-limit items of active requirements' pages (the "Known limits (n)"
-  of each behaviour). Is it instead the number of requirements that have at least one, or should
-  each requirement entry also list its items?
-- **Q3 (request 7).** Studio's report says it "expects 220 not 221". With Studio's own JavaScript
-  (`toFixed`, `Math.round`, `Math.ceil`) a half rounds up, which would give 221 where Python's
-  half-to-even gives 220. Can Studio give one map input with the number it expects, so the
-  direction of the rule is fixed by a real case before the coder starts?
-- **Q4 (request 6).** Studio named `viewer.css` line 75, the bare `path` reset
-  (`opacity:1;visibility:visible`). The spec keeps it, because it is what keeps a host's
-  bare-element rule out of the report. Does Studio need it gone, and for what element?
-- **Q5 (request 2, manifest).** Should `requirements` entries also carry the Markdown file of the
-  requirement (`file`, project-relative), so a host can link a retired requirement without
-  reading its body? The answers ask for it on the pages only.
+None open. Q1 to Q5 of the previous draft are answered in `02-answers.md` (studio-share-Q40,
+studio-share-Q41, the known issues, request 7 and request 6) and applied above.

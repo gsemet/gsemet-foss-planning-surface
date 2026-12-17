@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "okfreq: neutral default theme and a guide to embedding the chunks",
-  "summary": "Specified: neutral defaults (ink #000, link/focus #333, p1 #555, apart #737373; RTD dark p1/apart grey), focus ring wired to --okfreq-focus, new how-to okfreq-embed-report, embedding.md, SwRS-016/017/019, tests. Open: frame focus ring colour, RTD dark apart vs alt.",
+  "summary": "Specified: neutral defaults (ink #000, link/focus #333, p1 #555, apart #737373; RTD dark p1/apart greys, e.g. #a6a6a6), focus ring on --okfreq-focus, site frame rings #333, how-to okfreq-embed-report, embedding.md, SwRS-016/017/019, tests. No open questions.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "04b716ba790ec26322483b08f1015d34f2c35d310d60a5c2031e0a8312d9b451",
-    "02-answers.md": "86de5b71e86c36029bb80b21dd58133b77d8a671793c5a319234331f3bb922e3",
-    "03-change-spec.md": "76e162eab9a9195a61f4e76f077cb464485c127b528c54b590159200a4803b92",
+    "02-answers.md": "dba3bd89d11d1282a6fe2ceee4d3a9913022462abfe019488a9d9472df221f4b",
+    "03-change-spec.md": "d741abf357561aed6af0fadab0543ec76af66ebd31c4aa2ae649344c846e0ab8",
     "intake/request.md": "b1304fb8063dd3b6290d821026d46d81465a6440ace6f70e6df93826f332f608"
   },
-  "summarized": "2026-12-17T21:17:28Z"
+  "summarized": "2026-12-17T21:31:15Z"
 }

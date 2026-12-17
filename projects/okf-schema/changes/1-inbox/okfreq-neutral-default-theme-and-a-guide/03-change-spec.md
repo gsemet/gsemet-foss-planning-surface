@@ -31,6 +31,12 @@ defaults (studio-share-Q33).
 - studio-share-Q39, answer A: the apart colour is any neutral grey meeting the constraints
   (R = G = B, at least 4.5:1, distinct from the other greys). `#737373` on the light pages and
   a grey such as `#8f8f8f` in the Read the Docs dark mode are fine.
+- Dark apart grey (second spec-writer run): the rule of Q39 wins over its example. `#8f8f8f`
+  is too close to the dark optional-step grey `#8e8e8e`, so the coder picks a grey that meets
+  every constraint, such as `#a6a6a6`.
+- studio-share-Q42, answer A: the focus ring of okf-schema's own site header and footer
+  (`site.css`, outside `.okfreq-report`) also becomes `#333333`, so the whole page has one
+  ring colour.
 - A human how-to guide in `docs/source/` covers the chunks, the manifest, the variables and
   classes, and how a host embeds and overrides. The skill's `references/embedding.md` is
   complete, shipped and routed from `SKILL.md`.
@@ -88,9 +94,16 @@ host that sets `--okfreq-focus` on `.okfreq-report` changes it. The search dialo
 `outline:0` inside the box as today.
 
 Both reference tables already say that `--okfreq-focus` sets "the focus ring"; after this CR that
-is true. The frame of okf-schema's own site (`site.css`, `.top :focus-visible`,
-`footer :focus-visible` and `.hist-label`, outside `.okfreq-report`) is not a host setting; see
-question Q1.
+is true.
+
+The frame of okf-schema's own site follows (Q42 A). In `site.css`, outside `.okfreq-report`,
+two rules draw their ring with the scope colour `var(--c)` today: line 26,
+`.top :focus-visible,footer :focus-visible`, and line 44,
+`.top:has(.hist:focus-visible) .hist-label`. Both draw `outline:2px solid #333333` instead
+(written directly or through a frame variable of `site.css`'s `:root`), with the same weight
+and `outline-offset:2px`. The header, the footer, the History label and the report body of an
+`--html-site` page then show one ring colour, `#333333`, on every scope. The frame is not a
+host setting: `--html-chunks` does not ship `site.css`, so no `--okfreq-*` name is added.
 
 In okf-schema's Read the Docs view, `docs/source/_static/okfreq-report.css` already sets
 `--okfreq-focus: var(--color-brand-primary)`, so the ring there becomes Furo's brand colour
@@ -116,9 +129,9 @@ change the same way:
 - `--okfreq-area-apart:#938d89` becomes a neutral grey (R = G = B) of at least 4.5:1 on Furo's
   dark background (`#131416`) and secondary background (`#1a1c1e`), with `--okfreq-kt`
   (`#131416`) on it at 4.5:1 or more, and distinct from that block's `--okfreq-alt`
-  (`#8e8e8e`) and the new dark p1. Q39 gives `#8f8f8f` as an example; it is one step from the
-  dark `--okfreq-alt` `#8e8e8e`, so it fails "distinct from the other greys" (see Q2). A
-  lighter grey such as `#a6a6a6` (7.57 and 7.02:1) meets every constraint.
+  (`#8e8e8e`) and the new dark p1. Q39's example `#8f8f8f` is one step from the dark
+  `--okfreq-alt` `#8e8e8e`, so it fails "distinct from the other greys"; the constraint wins.
+  A lighter grey such as `#a6a6a6` (7.57 and 7.02:1) meets every constraint.
 - `--okfreq-p1:#bb806b` becomes a neutral grey (Q37 B) of at least 4.5:1 on both dark
   backgrounds, clearly distinct from the dark `--okfreq-alt` and the dark apart grey, for
   example `#c4c4c4` (10.57 and 9.80:1).
@@ -206,7 +219,8 @@ Follow `src/okf_schema/data/requirements/guidelines/requirements.guidelines.md` 
 
 - `SwRS-OKFSCHEMA-OKFREQ-016` scenario S13: add that the default text colour is black, links and
   the focus setting `#333333`, path 1 a dark neutral grey distinct from the optional-step grey,
-  the apart colour a neutral grey, that the focus ring is drawn with `--okfreq-focus`, and that
+  the apart colour a neutral grey, that the focus ring is drawn with `--okfreq-focus`, that the
+  `--html-site` frame's header, footer and History rings are `#333333` too, and that
   no warm value of the earlier defaults is left (`#2b2a27`, `#a14e32`, `#b05a3c`, `#78716c`) in
   the stylesheet, the frame, the diagram theme or the one-page report.
 - `SwRS-OKFSCHEMA-OKFREQ-017` scenario S2: the new apart grey replaces `#78716c`.
@@ -235,6 +249,9 @@ In `tests/test_okfreq_html_report.py`:
   and `code-bg` and differs from `alt` and `area-apart`.
 - New test: the `:focus-visible` rule of the shipped `viewer.css` draws its outline with
   `var(--okfreq-focus)` and no other rule draws a focus outline with `var(--okfreq-c)`.
+- New test: in the shipped `site.css`, the `.top :focus-visible,footer :focus-visible` rule
+  and the `.hist-label` focus rule draw their outline in `#333333` (directly or through the
+  frame variable they read), and no outline in `site.css` reads `var(--c)`.
 - New test: in the shipped `docs/source/_static/okfreq-report.css`, both dark blocks set
   `--okfreq-area-apart` and `--okfreq-p1` to greys with R = G = B, each at least 4.5:1 on
   `#131416` and `#1a1c1e`, different from each other and from that block's `--okfreq-alt`; and
@@ -299,7 +316,8 @@ Mark the new and changed tests `@tests_req` against the scenarios above (016#S13
    - `just requirements-report`: the `--html-site` home page and one use case page with a map.
      Text is black, links are dark grey, path 1 and the bold rule words are dark grey and
      distinct from the dashed optional steps. Nothing else moves.
-   - Keyboard focus (Tab) on a link inside a scope-coloured page: the ring is `#333`, not the
+   - Keyboard focus (Tab) on a scope-coloured page: on a link in the report body, on a header
+     link, on the History control and on a footer link, the ring is `#333` every time, not the
      scope colour.
    - The Read the Docs view (local `just docs`) of the report, light and dark. Ink, link and
      focus follow Furo; in dark, path 1 and the apart grey are neutral and distinct from the
@@ -315,12 +333,6 @@ Mark the new and changed tests `@tests_req` against the scenarios above (016#S13
 
 ## Questions for the Chief of Staff
 
-- Q1. The frame of okf-schema's own site (`site.css`: `.top :focus-visible`,
-  `footer :focus-visible`, `.top:has(.hist:focus-visible) .hist-label`) draws its focus ring with
-  the scope colour `--c`. It is outside `.okfreq-report`, so no host setting reaches it and Q38
-  does not cover it. Should it also become `#333`, so the whole page has one ring colour? As
-  written, it stays the scope colour.
-- Q2. Q39 gives `#8f8f8f` as the apart grey of the Read the Docs dark mode, but that file's dark
-  `--okfreq-alt` is `#8e8e8e`, one step away, so it fails Q39's own "distinct from the other
-  greys". As written, the constraint wins and the coder picks a lighter grey such as `#a6a6a6`.
-  Is that right?
+None. The two questions of the second run are answered in `02-answers.md` (Q42 A, and the
+dark apart grey under the rule of Q39). Both are folded into sections 2, 4, 8 and 9 and the
+evidence.
