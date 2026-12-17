@@ -16,16 +16,18 @@ CARDS = """
       const r = n.getBoundingClientRect();
       for (const el of n.querySelectorAll('.card-top > *')) {
         const er = el.getBoundingClientRect();
-        if (!er.width) continue;
+        if (!er.width || !er.height) continue;
         if (er.right > r.right - 1 || er.left < r.left + 1) out.cut.push([n.dataset.id, el.className, Math.round(er.right - r.right)]);
       }
-      const kids = [...n.querySelectorAll('.card-top > *')].filter((e) => e.getBoundingClientRect().width);
+      const kids = [...n.querySelectorAll('.card-top > *')].filter((e) => e.getBoundingClientRect().width && e.getBoundingClientRect().height);
+      const lb = n.querySelector('.lbl'); if (lb) { const q = lb.getBoundingClientRect(); out.lbl = out.lbl || new Set(); out.lbl.add(`${Math.round(q.width)}x${Math.round(q.height)}`); }
       const lines = new Set(kids.map((e) => Math.round(e.getBoundingClientRect().top))).size;
       out.tops[lines] = (out.tops[lines] || 0) + 1;
       const t = n.querySelector('.card-title');
       if (t) { const lh = parseFloat(getComputedStyle(t).lineHeight); const k = Math.round(t.getBoundingClientRect().height / lh); out.titles[k] = (out.titles[k] || 0) + 1; }
     }
   }
+  if (out.lbl) out.lbl = [...out.lbl];
   return out;
 }
 """
