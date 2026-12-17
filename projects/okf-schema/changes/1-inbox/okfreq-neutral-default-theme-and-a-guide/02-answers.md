@@ -16,3 +16,9 @@
 ## Answers (2026-12-17, the user in this session)
 
 - studio-share-Q36: B. Text black, links and focus ring dark grey #333. (Option A was near-black text with blue #1d4ed8 links and focus.) Following studio-share-Q33, every other warm default, such as the map apart colour, becomes neutral too.
+
+## Answers to the spec-writer's questions (2026-12-17, the user in this session)
+
+- studio-share-Q37 (path 1 colour): B. `--okfreq-p1` (`#a14e32`) becomes a neutral grey too: no warm default is left. It must stay clearly distinct from `--okfreq-alt` (`#8c8c8c`, dashed optional steps), for example a darker grey such as `#555555`, and keep the contrast the map needs. (Option A kept it terracotta as a colour with a meaning.)
+- studio-share-Q38 (focus setting): A. This CR wires the focus ring to `--okfreq-focus` (no rule reads it today; the ring uses the scope colour `var(--okfreq-c)`), default `#333333`, so a host's focus setting applies (promised by studio-share-Q35).
+- studio-share-Q39 (apart grey): A. Any neutral grey meeting the constraints (R = G = B, at least 4.5:1, distinct from the other greys); `#737373` on the light pages and a grey such as `#8f8f8f` in the Read the Docs dark mode are fine.
