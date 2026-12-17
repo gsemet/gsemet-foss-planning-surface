@@ -26,3 +26,12 @@ Open points to grill: how the headless browser is provided and what happens with
 ## Destination (2026-12-17)
 
 The user, relayed by the Chief of Staff: 0.20.0 contains everything, the SVG diagrams included (settles mermaid-svg-Q5: running batch batch-02, and 0.20.0 waits for this CR). Order: after the neutral theme and guide CR (its default colours are the drawing's defaults, and the guide receives the diagram variables), and last of the three.
+
+## Answers (2026-12-17, the user in this session)
+
+- mermaid-svg-Q1: A. The headless browser comes from an optional extra (`okf-schema[diagrams]`, Python `playwright` plus `playwright install chromium`). Without it, the diagram keeps its Mermaid source and okfreq prints a warning that says what to install; the CI job that publishes okf-schema's own report fails instead. The user asked why a browser is needed: Mermaid lays out its drawing by measuring text in a browser; no Python port exists, Node without a browser cannot measure text, mermaid-cli itself launches Chromium, and an online service would send the requirements outside.
+- mermaid-svg-Q2: A. Mermaid 12, the same major version as Studio, pinned and shipped in the package: no network, the same drawing everywhere.
+- mermaid-svg-Q3: A. Sentinel colours: each colour role gets a unique sentinel in themeVariables (every role set, so Mermaid derives none), each sentinel in the style block and attributes is replaced exactly by `var(--okfreq-<name>, <neutral default>)`, plus CSS rules on Mermaid's classes; a test fails on any literal colour left in a drawing.
+- mermaid-svg-Q4: A. The same diagram gives the same SVG on two machines: internal ids come from the requirement ID; a test compares with an example checked into the repository.
+- mermaid-svg-Q5: A, settled by the user through the Chief of Staff (running batch, 0.20.0 waits).
+- mermaid-svg-Q6: A. A diagram Mermaid refuses stops generation, as in Studio: "Cannot draw the use case diagram of <id> (<file>): <mermaid message>".

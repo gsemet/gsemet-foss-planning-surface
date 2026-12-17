@@ -43,3 +43,7 @@ No open question is left.
 Binding from `okfreq-embeddable-report`, studio-share-Q23 (2026-12-16): a host's rules for bare elements (Furo's on `h1`, `h2`, `a`, `code`, `table`) do not change the report. Furo's rules with a class or a state, such as `a:visited` and `a:hover`, still reach it: the Read the Docs stylesheet corrects those with rules on the report's classes. The passage of this specification that says Furo's bare-element rules win is corrected accordingly.
 studio-share-Q25: Studio makes its trial after the merge and before 0.20.0 is released; the release waits for it.
 The fade of retired requirements (70 %, secondary text about 3.4:1) stays out of scope.
+
+## Approval (2026-12-17)
+
+publish-report-Q8: A. The user approves this specification after the fact: it was coded and merged before the approval was given. The neutral default theme of `okfreq-neutral-default-theme-and-a-guide` changes its warm ink, link and focus colours.

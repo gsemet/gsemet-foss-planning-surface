@@ -31,6 +31,9 @@ Recheck on main 48d40f0: 1, 2, 3, 4, 5, 7 and 8 still open; 6, 9 and 10 not rech
 - `h2 small` count now uses `--okfreq-soft` (CR-118) where Studio shows `--okfreq-faint`; Studio asks for a documented variable (open: studio-share-Q34).
 - Search box: a visible focus ring on `#q` and the native clear button differ from Studio (open: studio-share-Q35).
 
-## Open
+## Answers (2026-12-17, the user in this session)
 
-studio-share-Q28, Q29, Q34, Q35.
+- studio-share-Q28: B. Two decimals in the manifest only (97.92); the pages keep one decimal (97.9 %). A host that wants two decimals on its pages formats them from the manifest.
+- studio-share-Q29: A. A retired requirement shows its file path, plus a GitHub link at the commit when one exists, like the code and test links.
+- studio-share-Q34: A. The count next to a heading gets its own variable, `--okfreq-count`, defaulting to the secondary text colour and documented in the guide and the skill; Studio sets it to its paler colour.
+- studio-share-Q35: A. The search box keeps its visible focus ring (keyboard users) and the native clear button; the ring's colour is a variable, and the guide shows how a host hides the clear button.

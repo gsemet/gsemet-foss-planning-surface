@@ -13,6 +13,6 @@
 - Studio's trial on 48d40f0 (agent data): Studio sets eight variables on `.okfreq-report` and `.okfreq-report.search` (bg, paper, soft, line, faint, code-bg, quote-bg, alt) and gets 0 to 0.68% screenshot differences. With neutral ink, link and focus it will also set those three. Its dark settings must come after its cream block.
 - `docs/source/reference/okfreq-report-formats.md`, `requirements-report.md`, `okfreq-cli.md` and the tutorial mention `--html-chunks`; no how-to guide covers an embedding. `skills/okfreq/references/embedding.md` (519 lines) exists and `SKILL.md` routes to it.
 
-## Open
+## Answers (2026-12-17, the user in this session)
 
-- studio-share-Q36: the neutral values of text, links and focus.
+- studio-share-Q36: B. Text black, links and focus ring dark grey #333. (Option A was near-black text with blue #1d4ed8 links and focus.) Following studio-share-Q33, every other warm default, such as the map apart colour, becomes neutral too.

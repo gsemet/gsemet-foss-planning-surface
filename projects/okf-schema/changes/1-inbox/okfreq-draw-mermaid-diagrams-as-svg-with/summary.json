@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "okfreq: draw Mermaid diagrams as SVG with themable colours",
-  "summary": "Decided: okfreq draws the three Mermaid kinds as SVG at generation, Studio's way, every colour a CSS variable. Part of 0.20.0, running batch, last. Open: mermaid-svg-Q1 to Q4 and Q6.",
+  "summary": "okfreq draws the three Mermaid kinds as SVG at generation (optional Playwright extra, pinned Mermaid 12, sentinel colours to CSS variables, same SVG everywhere, warning without browser, stop on a bad diagram). 0.20.0, last. Grill done.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "0359a0e7f480dfc6ae30a9efb5e6338f1117d5f0df6eb4831a96c7d2e3ceb1fe",
-    "02-answers.md": "d152890088ca43c058aa0e3334665584a6eb802517bcf5efd6d831b1fff354bd",
+    "02-answers.md": "80adfe07ce59c590397d27031fef665b37bce224f52e3e5bd12a93491d0173ea",
     "intake/request.md": "cdb4b65764ccecff9c8a7d5af1f2afbaefd52cc11ccc867bd1f3b096b2f067d5"
   },
-  "summarized": "2026-12-17T20:16:52Z"
+  "summarized": "2026-12-17T20:35:17Z"
 }
