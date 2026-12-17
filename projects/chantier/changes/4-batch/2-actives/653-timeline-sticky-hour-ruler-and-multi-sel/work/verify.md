@@ -1,5 +1,5 @@
 # CR-653 verify
-Head: 14874272c4d9162e7c1603f2e6b362af49a29403
+Head: 0125b4cab925ec224a31eb41ff1981723115aece
 Judged SHA: 14874272 for the claims marked 14874272; the rest `carried from 8478b20: the interdiff 8478b203..14874272 touches only press() in batch-timeline.js, its tests and docs/chantier-web/batch-timeline-pc.png`. Before SHA for images: da98f242.
 
 Method: board started from the head on a copy of the fictional demo (docs/demo, shop-api batch-03, fixed clock), not on the live batch-36 surface; driven by Playwright Chromium (1400x860 and 375 phone touch). Scripts: work/scratch/drive/t1..t17.py, lib.py, serve_demo.py. Firefox, WebKit not installed.
@@ -49,3 +49,13 @@ Each opened once; no username or home folder in any. After-two-selected is the r
 
 ## Left over
 Detached base worktree .../scratchpad/base653 (da98f242, with .venv) from the first pass, still there. This pass's demo board (127.0.0.1:60539) stopped via stop.txt, port silent (only TIME_WAIT). No other background task.
+
+## Restack delta pass at 0125b4c (rebase onto CR-652 head 19f8532; old head 1487427, old base da98f24)
+Interdiff: `git range-diff da98f24..1487427 19f8532..0125b4c`: commit 2 (Ctrl/Cmd+Enter) is `=` (identical). Commit 1 differs only where the new base reshaped ui/pan-drag.js: `bindDrag(root, boxesOf, onDrag, {grab})` became `bindDrag(root, boxOf, {grab})`, one box instead of a pair; pan.js, DESIGN.md wording, test_web_pan_drag/web_pan_drag.mjs and test_board_pan_web.py (assertion dropped) adapted. Everything else carried.
+- 0125b4c: Browser re-run on a board served from the head (fictional demo copy, Playwright Chromium; scratch/drive t1,t2,t5,t21,t22,t23): band sticky and aligned (t1 PASS but the known 285 vs 280 lead offset script FAIL, as carried from 14874272, 4px design offset); selection click/replace/toggle/Ctrl/Meta/Esc/Enter/Ctrl+Enter/Meta+Enter, tint and lit/dim look (t2 all PASS); drag from block and lane head pans both axes, selects nothing, keeps selection, <5px click, 8px drag, background drag (t5 all PASS); Ctrl/Cmd+Enter raw key events toggle once (t21); Escape order (t22); 0/1/2 slot-line bands 82/124/166, sticky, 2 tints (t23 PASS). The adapted drag works on one box.
+- t6: "first Escape closes the panel" FAIL is the stale `.panel` count selector noted at 14874272 (t22 shows the real order: panel closes, selection kept, next Esc clears). "live redraw happened" FAIL: the appended heartbeat event produced no DOM replacement within 20 s in this run (twice), so the redraw check was not exercised; the selection-survives-zoom check (which re-renders) PASS. UNVERIFIED at this head: selection across a live redraw.
+- t6's Gantt drag part (segment drag refused, background drag works) timed out in the script's locator (`.gt-svg [data-nav]` absent); not re-proved at this head. UNVERIFIED: Gantt drag after the bindDrag signature change (the unit test web_pan_drag.mjs is CI's).
+- CI at 0125b4c: `gh pr checks 688`: all 8 jobs pending when read; not a pass yet.
+- Images: docs/chantier-web/batch-timeline-pc.png is unchanged by the interdiff (carried from 14874272, opened once there).
+- Wording: none noted.
+- Demo board (127.0.0.1:57795, started by a shell subshell, not as a host background task) stopped via stop.txt; port silent (TIME_WAIT only).
