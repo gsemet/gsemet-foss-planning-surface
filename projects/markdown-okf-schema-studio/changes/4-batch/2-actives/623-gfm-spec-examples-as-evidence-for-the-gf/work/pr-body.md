@@ -23,7 +23,7 @@ Grade: 1. Tests, requirement notes and one link on a site page; nothing under `s
 ## Known gaps
 
 - Deviations are listed, not fixed; each would need its own change.
-- The `gfm` area page screenshot and the CI-only real-window jobs are not part of the local proof.
+- **UNVERIFIED:** the screenshot of the `gfm` area page and `just ci-viewer-graph` are not yet shown.
 
 <details>
 <summary>Details</summary>
@@ -41,11 +41,11 @@ No visual change except the link on the `gfm` area page. No user-facing change.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS verification notes updated, markers in tests, `just requirements-update` run
+- [x] New or changed tests: `gfmSpecExamples.test.ts` (19 tests) and `gfmEvidence.test.ts`, run at `5ead340`
+- [x] Requirements: SwRS verification notes updated, markers in tests, `just requirements-update` run
 - [x] Changelog: No user-facing change
-- [ ] Local gates:
-- [ ] Review
-- [ ] CI green
+- [x] Local gates at `5ead340`: `just check` passes; `just requirements-lint` and `just check-markers` pass
+- [ ] Review: approved at <pending>
+- [ ] CI green at <pending>
 
 </details>
