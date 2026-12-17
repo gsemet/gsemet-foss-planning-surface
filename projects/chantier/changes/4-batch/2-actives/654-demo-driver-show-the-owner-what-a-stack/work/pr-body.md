@@ -43,9 +43,9 @@ Owners are offered a demo at the end of a stack or a batch. Users who set `demo-
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `3f45837`: `just check-changed`: pass (4844 passed); the PR's CI is the pre-push gate
+- [x] Local gates at `4fb0ef0`: `just check-changed`: pass (4866 passed); the long gate `scenario` on Windows: pass
 - [ ] Evidence: command output and tests
-- [x] Review: approved at `3f45837` (round 2 at `0290b09`, the rebase move at `3f45837`)
+- [x] Review: approved in round 4 (4 rounds); the head `4fb0ef0` is a clean rebase move of the approved diff
 - [ ] Verified at `<sha7>`
 
 </details>
