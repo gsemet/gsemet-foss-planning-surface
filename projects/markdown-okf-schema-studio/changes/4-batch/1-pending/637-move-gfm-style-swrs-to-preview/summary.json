@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Move the table tints and dark code SwRS to preview; record approvals",
+  "summary": "Specified: GFM-004/012 move to preview by okfreq new + supersede, markers and citations follow; 17 StRS approved (MDEXT-001 2026-12-16T17:40:40, 16 others 12-17 at change time); id-mapping points closed; preview scope row and site holds name Studio styling; GFM-001/008 stay; docs: commits.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "d131a2bfefd92b3871462ea021ad29d31de9163c8983a0c6893b0a4486bed53a",
+    "02-answers.md": "3e21fd3d41d3e35dc1085c87eb53ea6d94b8838c1d19b4dbfb5a5cd6210014ed",
+    "03-change-spec.md": "6fbd0fe57fcc0958e5ffce4dd72b5ddb3a8404729b3138a057dbaa0eca53ef39",
+    "intake/request.md": "44c6cffad6be2dadbe9dc8f1c6a0266ae0484158b5961f581c8a3cf125a7270d"
+  },
+  "summarized": "2026-12-17T08:46:37Z"
+}
