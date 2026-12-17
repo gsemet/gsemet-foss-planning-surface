@@ -6,15 +6,23 @@ Once the bundle reads that way, the two wording checks `one-shall` and `descript
 
 ## Deliverables
 
+The old and new statement of each requirement is in the diff of its file.
+
 - Every in-force requirement of the three scopes reworded; ten SwRS split in two where one description held two behaviours (new ids by `okfreq new`, markers moved with the code and tests). No StRS is split.
 - New SwRS `SwRS-MDOKFSTUDIO-DELIV-037` (parent `StRS-MDOKFSTUDIO-DELIV-002`, the check that gates a release, next to the marker check and `just check`): the requirements lint refuses a statement of the wrong form, unless the exception list names it.
 - `scripts/requirement-wording-exceptions.txt`: one `<id> <rule> <reason>` line per exception, empty today. The script reads it by default (`--exceptions PATH` for another list); an entry hides its warning in both runs; a line that cannot stand (bad shape, unknown or out-of-force id, another rule, a requirement that already passes) exits 1 with `<file>:<line>: <detail>`.
 - `justfile`: `requirements-lint` passes `--strict`; the summary line says which two rules block and which three warn.
 - Two `editing` SwRS (`EDIT-020`, `EDIT-138`) shortened to 60 words, the only other blocking failures at the base.
 
-| Rule (whole bundle) | Base | Head |
+Warnings of the wording script on the whole bundle:
+
+| Rule | Base | Head |
 | --- | --- | --- |
-| `one-shall`, `description-length` | see Evidence below | 0 |
+| `one-shall` | 59 | 0 |
+| `description-length` | 38 | 0 |
+| `implementation-detail` | 7 | 0 |
+| `title-imperative` | 1 | 0 |
+| `title-length` | 44 | 2 (two `editing` titles, advisory) |
 
 ## Changes
 
@@ -54,7 +62,7 @@ None: the exception list has no entry.
 ### Per-scope old and new titles (changed only)
 
 
-#### strs workspace
+### strs workspace
 
 - StRS-MDOKFSTUDIO-WORK-001: "A writer opens previews beside the editor or as tabs, beside the built-in" -> "A writer opens previews beside the editor or as tabs"
 - StRS-MDOKFSTUDIO-WORK-002: "The side preview follows the active file and refreshes on demand" -> "A writer follows the active file in the side preview and refreshes it"
@@ -67,15 +75,15 @@ None: the exception list has no entry.
 - StRS-MDOKFSTUDIO-WORK-009: "A reader sees the line of a jump marked in the side preview, opens Studio" -> "A reader sees a jump marked and opens Studio at a line or the raw text"
 - StRS-MDOKFSTUDIO-WORK-010: "A writer splits a Studio tab into source and Studio, and both panes" -> "A writer splits a Studio tab into source and Studio panes"
 
-#### strs embed
+### strs embed
 
 - StRS-MDOKFSTUDIO-EMBED-001: "Embed the Studio in a web application" -> "A web application embeds the Studio and owns its text, mode and theme"
 
-#### strs delivery
+### strs delivery
 
 - StRS-MDOKFSTUDIO-DELIV-002: "A maintainer ships a version only after green checks and reviewed release" -> "A maintainer ships a version after green checks and reviewed notes"
 
-#### swrs workspace
+### swrs workspace
 
 - SwRS-MDOKFSTUDIO-WORK-001: "The extension activates only on its own entry points" -> "Markdown OKF Studio activates only on its own entry points"
 - SwRS-MDOKFSTUDIO-WORK-002: "A background failure is logged to the extension output channel" -> "A background failure is logged to the output channel"
@@ -118,7 +126,7 @@ None: the exception list has no entry.
 - SwRS-MDOKFSTUDIO-WORK-061: (new) Markdown OKF Studio reads an unset setting as its default
 - SwRS-MDOKFSTUDIO-WORK-062: (new) Markdown OKF Studio switches to edit mode when E is pressed
 
-#### swrs embed
+### swrs embed
 
 - SwRS-MDOKFSTUDIO-EMBED-001: "An image address comes from the application and is asked again once after" -> "The host asks the application for image addresses"
 - SwRS-MDOKFSTUDIO-EMBED-002: "Without a find function, an include pattern searches only the folder of" -> "The host searches only the document folder without a find function"
@@ -129,8 +137,8 @@ None: the exception list has no entry.
 - SwRS-MDOKFSTUDIO-EMBED-008: "The web host never reads review threads and names the comment author" -> "The host reads no review thread and names the comment author"
 - SwRS-MDOKFSTUDIO-EMBED-009: "createStudio shows the given text, loads nothing before the call and" -> "Markdown OKF Studio shows the document an application gives it"
 - SwRS-MDOKFSTUDIO-EMBED-010: "setText replaces the text, or asks first when an open edit would be lost" -> "Markdown OKF Studio replaces a set text, or asks before losing an edit"
-- SwRS-MDOKFSTUDIO-EMBED-011: "refresh, theme and mode changes of a running Studio reach the page" -> "Markdown OKF Studio applies refresh, theme and mode changes in place"
-- SwRS-MDOKFSTUDIO-EMBED-012: "dispose reports the last text and ends, or fails and keeps the Studio" -> "Markdown OKF Studio ends on dispose or rejects and stays usable"
+- SwRS-MDOKFSTUDIO-EMBED-011: "refresh, theme and mode changes of a running Studio reach the page" -> "Markdown OKF Studio applies new files, theme and mode in place"
+- SwRS-MDOKFSTUDIO-EMBED-012: "dispose reports the last text and ends, or fails and keeps the Studio" -> "Markdown OKF Studio ends on request or stays usable on failure"
 - SwRS-MDOKFSTUDIO-EMBED-013: "A file or URL the page opens is handed to the application" -> "Markdown OKF Studio hands the targets of followed links over"
 - SwRS-MDOKFSTUDIO-EMBED-014: "Preferences are kept in the browser storage, or in memory when it refuses" -> "Markdown OKF Studio keeps preferences in browser storage or memory"
 - SwRS-MDOKFSTUDIO-EMBED-015: "A key the Studio does not handle is handed back, and the save key writes" -> "Markdown OKF Studio hands back unhandled keys and writes on save"
@@ -145,7 +153,7 @@ None: the exception list has no entry.
 - SwRS-MDOKFSTUDIO-EMBED-024: "The embedded page is a sandboxed frame whose policy lists the image" -> "The host loads the page in a sandboxed frame with an image policy"
 - SwRS-MDOKFSTUDIO-EMBED-025: (new) Markdown OKF Studio fails its build on an unlisted string evaluation
 
-#### swrs delivery
+### swrs delivery
 
 - SwRS-MDOKFSTUDIO-DELIV-001: "The site Requirements home shows the requirements chain and the report" -> "The site Requirements home shows the chain and the report figures"
 - SwRS-MDOKFSTUDIO-DELIV-005: "CI tags a version change only after a green heavy run of the commit" -> "CI tags a version change only after a green heavy run"
@@ -178,7 +186,16 @@ One behaviour: clauses made scenarios: all other SwRS of the three scopes with s
 
 ### Uncovered scenarios
 
-None added by this round. DELIV-030 had no scenario ids; it now has S1 to S4 and its test markers cite S1 and S2 (S3 and S4 remain without a test marker: to check).
+New scenarios (a scenario id or title that did not exist in the base file, or a file made by a split) with no `@tests_req <id>#S<n>` marker, from `okfreq trace --json` (`scenario_markers`) against the scenarios of the files:
+
+| Requirement | Scenario | Title |
+| --- | --- | --- |
+| SwRS-MDOKFSTUDIO-WORK-056 | S2 | What VS Code reads |
+| SwRS-MDOKFSTUDIO-WORK-058 | S2 | One restored panel |
+| SwRS-MDOKFSTUDIO-DELIV-030 | S3 | Exact engine version |
+| SwRS-MDOKFSTUDIO-DELIV-030 | S4 | Contract broken |
+
+Checked: every other scenario of the seven workspace splits, EMBED-025 and DELIV-035, 036 and 037 has a scenario marker. WORK-056 is exempt from annotations (a manifest declaration), so S2 has no test marker by design; WORK-058 S2 and DELIV-030 S3 and S4 are the gaps. Besides these, 70 other scenarios of the three scopes have no scenario marker, and none had one at the base: their tests carry a marker without `#S<n>`. The list is `work/scratch/uncovered.txt` (script `scratch/uncovered.py`).
 
 ### Meaning corrected
 
@@ -190,9 +207,10 @@ None added, none removed.
 
 ### Requirements in the wrong scope (listed, not moved)
 
-- WORK-029 and WORK-062 (the E key): belong to `editing` (derives from an editing StRS).
-- Line marker, glow and live region items of `workspace`: belong to `preview`.
-- WORK-031 (a feature introduction): a feature, not a workspace behaviour.
+- To `editing`: WORK-029 and WORK-062 (the E key; derive from StRS EDIT-002), WORK-027 and WORK-028 (the view choice of the page; derive from StRS EDIT-002 and WORK-006), WORK-030 (the save key; derives from StRS EDIT-005).
+- To `preview`: the line marker, WORK-033, 034, 035, 036, 037, 038, 039, 040, 041, 042, 044 and 047 to 049 (navigation to a line from a jump, a link or the caret); WORK-017 (the glow of blocks changed by another tool; derives from StRS PREVIEW-001); WORK-013 (the polite live region of the status).
+- To `tables`: WORK-043 (the line marker on a table row). To `frontmatter`: WORK-045 (the line marker on a front matter property row).
+- WORK-031 (a feature introduction shown once): no better scope seems to exist; a feature, not a workspace behaviour (`preview` by its toolbar if one is wanted).
 
 ### Reworded outside the three scopes
 
