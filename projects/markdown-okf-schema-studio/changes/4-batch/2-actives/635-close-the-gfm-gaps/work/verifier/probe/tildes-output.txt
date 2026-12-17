@@ -1,0 +1,8 @@
+"~x~ and ~~y~~" => <p><del>x</del> and <del>y</del></p>
+"a ~~~z~~~ b" => <p>a ~~~z~~~ b</p>
+"~x~~ here" => <p>~x~~ here</p>
+"~~x~ here" => <p>~~x~ here</p>
+"H{sub}`2`O and ~x~" => <p>H<sub>2</sub>O and <del>x</del></p>
+"~~~\ncode\n~~~" => <pre><code>code</code></pre>
+"x{sub}`1` ~~~z~~~ and ~~y~~" => <p>x<sub>1</sub> ~~~z~~~ and <del>y</del></p>
+"x{sub}`1` ~x~~ and ~~y~" => <p>x<sub>1</sub> <del>x~~ and ~~y</del></p>

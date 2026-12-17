@@ -1,0 +1,3 @@
+"<div class=\"okf-comment\"><span class=\"okf-chip\" role=\"button\" tabindex=\"0\" title=\"<script>x</script>\" aria-expanded=\"false\">comment</span><div class=\"okf-comment-body\" hidden>&#x3C;script>x&#x3C;/script></div></div>"
+"<div class=\"myst-raw-html-table\"><table><tbody><tr><td>&#x3C;SCRIPT a=b>hi&#x3C;/SCRIPT></td></tr></tbody></table></div>"
+"<p>&#x3C;ScRiPt>x&#x3C;/ScRiPt></p>"

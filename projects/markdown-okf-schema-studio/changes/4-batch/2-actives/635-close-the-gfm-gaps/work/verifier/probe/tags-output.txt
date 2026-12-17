@@ -1,0 +1,42 @@
+title alone                live elements: [] escaped tags shown: 1
+title closed+attr          live elements: [] escaped tags shown: 0
+title in table cell        live elements: [] escaped tags shown: 1
+title in details           live elements: [] escaped tags shown: 1
+textarea alone             live elements: [] escaped tags shown: 1
+textarea closed+attr       live elements: [] escaped tags shown: 0
+textarea in table cell     live elements: [] escaped tags shown: 1
+textarea in details        live elements: [] escaped tags shown: 1
+style alone                live elements: [] escaped tags shown: 1
+style closed+attr          live elements: [] escaped tags shown: 0
+style in table cell        live elements: [] escaped tags shown: 1
+style in details           live elements: [] escaped tags shown: 1
+xmp alone                  live elements: [] escaped tags shown: 1
+xmp closed+attr            live elements: [] escaped tags shown: 0
+xmp in table cell          live elements: [] escaped tags shown: 1
+xmp in details             live elements: [] escaped tags shown: 1
+iframe alone               live elements: [] escaped tags shown: 1
+iframe closed+attr         live elements: [] escaped tags shown: 0
+iframe in table cell       live elements: [] escaped tags shown: 1
+iframe in details          live elements: [] escaped tags shown: 1
+noembed alone              live elements: [] escaped tags shown: 1
+noembed closed+attr        live elements: [] escaped tags shown: 0
+noembed in table cell      live elements: [] escaped tags shown: 1
+noembed in details         live elements: [] escaped tags shown: 1
+noframes alone             live elements: [] escaped tags shown: 1
+noframes closed+attr       live elements: [] escaped tags shown: 0
+noframes in table cell     live elements: [] escaped tags shown: 1
+noframes in details        live elements: [] escaped tags shown: 1
+script alone               live elements: [] escaped tags shown: 1
+script closed+attr         live elements: [] escaped tags shown: 0
+script in table cell       live elements: [] escaped tags shown: 1
+script in details          live elements: [] escaped tags shown: 1
+plaintext alone            live elements: [] escaped tags shown: 1
+plaintext closed+attr      live elements: [] escaped tags shown: 0
+plaintext in table cell    live elements: [] escaped tags shown: 1
+plaintext in details       live elements: [] escaped tags shown: 1
+nested                     live elements: [] escaped tags shown: 3
+100k unclosed              live elements: [] escaped tags shown: 0
+100k unclosed ms 606
+comment holds tag          live elements: ["script"] escaped tags shown: 1
+svg title                  live elements: ["title"] escaped tags shown: 0
+FAILS 2
