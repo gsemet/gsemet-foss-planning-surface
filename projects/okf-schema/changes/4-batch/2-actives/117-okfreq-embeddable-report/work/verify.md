@@ -1,48 +1,53 @@
-# CR-117 verification, first full pass
+# CR-117 verification, second pass (delta 707654a -> 7074ac8)
 
-Head: 707654a7078129ebb08b94089aec97084113e7f9
+Head: 7074ac8a4b6750c7460b8b6b387678d8f29a3525
 
-Verdict: NOT VERIFIED (one claim fails: the `--html-site` pages do not look the same as before).
+Verdict: VERIFIED. F1 (pre / code look differs from base) is fixed.
+- Computed styles, head vs base be821d7, 5 pages, 1280 and 500 px, History 0 and 1: 0 differences on 4 pages; the 5th (use case page) differs only on Mermaid-generated ids and path data.
+- Chunk bodies match base on `pre`, `pre code`, inline `code`, `blockquote`.
+- Host tests, token overrides, class rules: unchanged PASS. `--okfreq-paper` colours code blocks and is documented.
+- Test 11: code blocks follow the agent's dark and light themes; no regression, one note below.
+open: none
+Note: the agent's `python http.server` (PID 33604, port 18417) was no longer listening when I started this pass (not stopped by me). Mine (18652) are stopped.
 
-Judged at 707654a (PR 92). Base: be821d7 (detached worktree `okf-schema.worktrees/batch-02-CR-117-base`, created by me, left in place).
-Not run by design: the test suite and the long gate. Cited instead: `gh pr checks 92` at 707654a shows preflight 3.12/3.13, windows and macos all pass (macos after an infra re-run); the long gate passed (`work/gates/20261217-004440.log`, "result: pass at 707654a7078129ebb08b94089aec97084113e7f9").
-Tools: Playwright driving Chromium on 127.0.0.1 static servers; scripts and outputs in `work/verifier/` (`run/`, `evidence/`).
+Judged at 7074ac8 (PR 92), base be821d7 (detached worktree `okf-schema.worktrees/batch-02-CR-117-base`, left in place).
+Interdiff 707654a..7074ac8: `viewer.css` (pre rule, blockquote margin), `tests/test_okfreq_html_stylesheet.py`, 2 doc rows, CHANGELOG. CI at 7074ac8 (Driver's note, `gh pr checks 92`): preflight 3.12/3.13, windows, macos pass; long gate pass (`work/gates/20261217-113955.log`, "result: pass at 7074ac8a4b6750c7460b8b6b387678d8f29a3525"). Test suite not run by me (CI owns it).
+Tools: Playwright on Chromium, 127.0.0.1 static server on 18652 (stopped); scripts in `work/verifier/` (`t5_site3.py`, `t5_site4.py`, `t5_chunks.py`, `t5_general.py`, `t5_custom.py`, `t5_hover.py`, `t5_some.py`, `t5_paper.py`, `t5_btn.py`, `t5_js.py`, `t5_beh.py`, `t11_pre.py`), outputs under `run2/` and `run/`.
 
-## FAIL
+## F1 fixed: `--html-site` pages look the same as before (test 5)
+Commands: base `PYTHONPATH=<base>/src` and head, `okfreq generate-report examples/okfreq-examples --html-site run2/basesite|run2/site`, then `t5_site3.py` (all computed styles of `html, html *`, `--*` custom properties ignored, `site.css` link and wrapper div dropped).
+Output (1280 and 500 px, History 0 and 1, every combination):
+- `index.html`, `Core/index.html`, `SwRS-CORE-001`, `SwRS-CORE-002`: `style diffs 0`, same element counts (237, 52, 112, 99).
+- `Core/StRS-CORE-001/index.html`: 14 diffs, all `stroke` (9), `marker-end` (3), `d` (2): `url("#mermaid-<timestamp>...")` ids and bezier path data. `t5_site4.py` lists them: no other property. Noise (Mermaid renders new ids and path curves per load).
+- Before (707654a): 58 diffs on the home page and 119/125 on the use case page, including every `pre`; now 0 there. `pre`, `pre.mermaid` and `code` in `pre` therefore match base on font-size, line-height, padding, margin, background (they were in the 0-diff set; sampled in the chunk run below: 12.5px, 18.75px, padding 10px 12px, margin 12.5px, rgb(251,248,241)).
+Chunk bodies (`--html-chunks run2/chunks`, base has no such option, so compared to the base site pages): `viewer.css` of chunks equals that of the site. Body inserted in a bare page with `viewer.css`, `t5_chunks.py`, selectors `pre`, `pre:not(.mermaid) code`, `:not(pre) > code`, `blockquote`, 2 pages, 1280 and 500 px: `diffs 0` on the home page (18 elements) and on the use case page (3) once `mermaid.min.js` is loaded as on the site; without Mermaid loaded, only `line-height` and `color` of the unrendered `pre.mermaid` differ (Mermaid's own stylesheet; noise).
 
-### F1. `--html-site` pages look the same as before (spec section 5, Evidence row; test 5)
-Command: `okfreq generate-report examples/okfreq-examples/ --html-site <dir>` with base code (PYTHONPATH base/src) and head code, same bundle (`run/basesite`, `run/site`), then computed styles compared on 5 pages, 1280 and 500 px, History 0 and 1 (`t5_site*.py`).
-Output:
-- `Core/index.html`, `SwRS-CORE-001`, `SwRS-CORE-002`: 0 differences.
-- `index.html`: 58 differences. `Core/StRS-CORE-001/index.html`: 119 (1280) and 125 (500); part is Mermaid-generated ids and path data (noise).
-- Real regression, on every `pre` (home example card, `pre.mermaid` frame around the diagram) and `code` in `pre`:
-  base font-size 12.5px, line-height 18.75px, padding 10px 12px, margin 12.5px, background rgb(251,248,241);
-  head font-size 16px, line-height 24.8px, padding 16px, margin 16px, background rgb(237,230,218).
-- Cause: head `viewer.css` merges the `pre` rule into `.okfreq-report pre` (about line 91) and lacks the base's later `pre{...}` rule (base line 210) and `code{font:.92em var(--mono)}`.
-- Pictures: `evidence/home-example-{basesite,site}.png`, `evidence/ucd-{basesite,site}.png` (larger, darker code blocks and diagram frame).
-- The same rule change reaches the chunk bodies. CI has no browser test, so it does not catch this.
+## Items re-run (the CSS change could touch them), head 7074ac8
+Hosts rebuilt from the new chunks (`host_build.py`, 31 hosts).
+- Host elements with and without `viewer.css`, both load orders, 4 pages, wide and narrow: only BODY height (content size) differs (`t5_general.py`).
+- General host rules (`*`, `ul`, `a`, `h2`, `html body ul li a`, body text): both orders, 4 pages: 0 report diffs except `font-family` on invisible SVG elements (title, desc, rect, g, path), as at first pass; `t5_paper.py` shows no non-`font-family` diff on the home and use case pages.
+- Token overrides: wrapper `--okfreq-bg`, `.sw` colour, search box colours replaced, both orders. `--okfreq-paper: #654321` now gives every `pre` `rgb(101, 67, 33)` (`t5_paper.py`, both orders, both pages); inline `code` keeps `rgb(237,230,218)` (its own `--okfreq-code-bg`). Documented: `docs/source/reference/okfreq-report-formats.md:346` and `skills/okfreq/references/embedding.md:246`, "`--okfreq-paper` | the background of cards, rows, tables and code blocks".
+- Class rules win in both orders (`.brow`, `.eyebrow`, `.lead`, `.hint`, print, narrow, hover). Limit (`.content h2`, `a:visited`) and its documented correction: same results. `.btn:hover` rule: wide OK; the 500 px "hover fail" is the Search button being hidden in the narrow header (as at first pass).
+- Display rules: retired entries hidden with History off, shown on; closed search stays `display:none`. Hidden hint / map read / legend: no error. `a:hover` analogue: `limit` 21px, `corr` inherit 16px (`t5_hover.py`).
+- Behaviour (`t5_beh.py`): History on/off persists across pages, Search by button and `/` opens, Escape closes, results follow, Play moves the token and resets, `data-okfreq-slash` off leaves `/` to the host; no JS error (only `/favicon.ico` 404). Script step `somectl_btn` timed out because `/` had already opened the search box over the button (script assumption); redone by hand in `t5_btn.py`: button click works, no error, Escape closes.
+- JS off (`t5_js.py`): text readable, Play hidden, Mermaid source readable, retired hidden with `viewer.css`; `viewer.css` left out: svg at 1200, list at 500.
+- Not re-run, unaffected by the change (carried from 707654a): C checks (manifest schema, `--html-chunks` writes only its folder), `a:visited` UNVERIFIED (Chromium masks it).
 
-## PASS (head 707654a)
-- Host elements with and without `viewer.css`, both load orders, 4 pages, wide and narrow: only body height differs (content size).
-- General host rules (`*`, `ul`, `a`, `h2`, `html body ul li a`, body text): the report is unchanged in both orders. Only `font-family` on invisible SVG graphic elements differs. Minor: with `font-family:monospace` on `*`, Chrome shrinks the root to 13px so rem-based `pre`/`code` padding shrinks.
-- Tokens `--okfreq-bg`, `--okfreq-paper`, `--okfreq-area-1`, `--okfreq-link` replace colours on wrapper, swatch and search box, both orders.
-- Class rules win in both orders (`.brow`, `.eyebrow`, `.lead`, `.hint`, print, narrow, hover). Known limit shown and the documented correction works (`.content h2`, hover rule).
-- `.brow{display:grid}` keeps retired entries hidden with History off; `.search{display:flex}` keeps the closed search hidden.
-- Hidden hint, map read and legend: script runs without error, Play works. Wrapped and moved report: History, Search, Play work.
-- `viewer.css` left out plus the documented rules: History, Search, Play, `/` and Escape work; svg at 1200 px, list at 500 px.
-- Behaviour: History hides/shows and persists (`okfreq-history`); Search opens by button and `/`, finds "export", follows a result, Escape closes; Play moves `.tok` and resets; no console errors (only `/favicon.ico` 404). `data-okfreq-slash="off"` leaves `/` to the host. No controls, some controls, no box, no results: no error.
-- JS off: body reads, Play hidden, Mermaid source readable, retired entries hidden with `viewer.css`.
-- C checks: `manifest.json` validates against `manifest_schema()`; checked-in `requirements-manifest.schema.json` equals `manifest_schema()`; checked-in manifest equals the command output (date and version aside) and holds a diagram, a retired requirement and a scope whose `description` differs from `description_html`; `--html-chunks` run from a scratch cwd writes only its folder, worktree stays clean; no `mermaid.min.js` or schema in the folder.
+## Test 11, the agent's site, against the head `viewer.css`
+The agent's `host/viewer.css` was a copy of the old chunks. I copied the host to `run/agent11head` (head `viewer.css`, `viewer.js`, `search-index.js`) and `run/agent11orig` (as delivered) and compared with `t11_pre.py`, dark and light, 3 pages, 1280 px; no page error.
+- `pre`, `pre code`: font-size 16 -> 12.5px, line-height 24.8 -> 18.75px, padding 16 -> 10px 12px, margin 16 -> 12.5px: the base's look, wanted.
+- Background of `pre`: dark `rgb(38,42,50)` (`--okfreq-code-bg`) -> `rgb(28,31,37)` (the agent's `--okfreq-paper` #1c1f25), light `rgb(237,230,218)` -> `rgb(255,255,255)`; text colour unchanged (dark `rgb(232,230,225)`, light `rgb(36,34,31)`). So the blocks still follow the agent's themes and stay readable. Consequence, not a bug: the base's pre background is the paper colour, so the agent's `--okfreq-code-bg` no longer drives `pre` (still drives inline `code`); in the dark theme the code block is the card colour, outlined by the border.
+- The agent's own overrides (fonts, square corners, 2-column lists, header, footer) untouched by this change; no other element differs.
+- Pictures looked at once each, no username or home folder visible: `evidence/a11-head-dark-index.png`, `evidence/a11-head-dark-Core_StRS-CORE-001_index.png`, `evidence/a11-head-light-index.png` (code blocks readable, dark and light).
+- Delivered-files identity (first pass) is not repeated: only `viewer.css` changed in the interdiff.
 
-## Test 11, the agent's site (`work/scratch/agent11/host`, served by me)
-All request points met: own header and footer on all 5 manifest pages with History and Search in the header; Georgia serif body with mono for code; dark theme with lighter scope colours and a light theme kept across pages; `.blist` 2 columns at 1280, 1 at 500, no horizontal overflow at 500 on home, scope, use case and behaviour pages; no visible link to a test file (residual: the home example card shows `tests/test_export.py:14` as text, search results list test file names as text); square corners (only an invisible Mermaid tooltip has 2px); diagram drawn (4 nodes) in both themes; `/` opens the site's menu, the button opens the report search; 5 pages return 200, 0 broken internal links, no console errors; no `!important` in the host stylesheet or scripts; delivered files (`viewer.css`, `viewer.js`, `search-index.js`, manifest, 5 bodies) identical to a fresh generation.
-Agent gaps judged: (1) test-file lists keyed on heading text by regex, no stable class: works but fragile, a contract gap worth noting; (2) Mermaid not shipped: by design (spec decision 11); (3) no radius setting, solved with rules: fine; (4) narrow screen and Core scope page unchecked by the agent: I checked, they pass.
-Evidence: `evidence/agent11-*.png`.
+## Earlier results carried (from 707654a)
+Hidden-element tests, wrapped/moved report, no-controls cases, spec points of test 11 (header/footer on 5 pages, serif, dark/light, 2 columns, no horizontal overflow at 500, no `!important`, 0 broken links), C checks. The agent gaps listed at first pass stand (fragile regex on heading text, Mermaid not shipped by design).
+`evidence/home-example-*.png` and `evidence/ucd-*.png` are the F1 failure pictures of 707654a, kept as before-fix proof only.
 
 ## UNVERIFIED
-- `a:visited` computed style: Chromium masks it for privacy. The same-specificity `a:hover` analogue was tested and passes.
+- `a:visited` computed style (Chromium masks it); the same-specificity `a:hover` analogue passes.
 - The message when the manifest format number is 2: outside my brief.
 
 ## Housekeeping
-- Pictures kept in `evidence/` were each looked at once; none shows a username or home folder. Unlooked pictures were deleted.
-- My servers (18652, 18653) are stopped and silent. The agent's `python http.server` on 127.0.0.1:18417 (PID 33604) is still listening; not mine, not stopped.
+Servers: mine on 18652 (twice) stopped, confirmed no listener (only TimeWait entries). PID 33604 on 18417 not listening at start of this pass, not started or stopped by me.

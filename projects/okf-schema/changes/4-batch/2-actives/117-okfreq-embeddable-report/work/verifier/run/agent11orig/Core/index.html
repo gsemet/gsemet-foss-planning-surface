@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report export | Requirements site</title>
+<meta name="description" content="Selecting rows and writing them as a CSV report for offline review.">
+<link rel="icon" href="data:,">
+<script src="../theme-init.js"></script>
+<link rel="stylesheet" href="../viewer.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="site-brand" href="../index.html">OKFREQXMP</a>
+  <nav class="site-crumbs" aria-label="Breadcrumb"><a href="../index.html">Areas</a> / Report export</nav>
+  <div class="site-tools">
+    <label><input type="checkbox" id="history" aria-label="Show retired requirements">History</label>
+    <button type="button" id="search-open">Search</button>
+    <details class="site-menu" id="site-menu">
+      <summary>Pages <kbd>/</kbd></summary>
+      <ul>
+        <li><a href="../index.html">Requirements</a></li>
+        <li><a href="../Core/index.html" aria-current="page">Report export</a></li>
+        <li><a href="../Core/StRS-CORE-001/index.html">StRS-CORE-001: Export a report</a></li>
+        <li><a href="../Core/SwRS-CORE-001/index.html">SwRS-CORE-001: Write CSV output</a></li>
+        <li><a href="../Core/SwRS-CORE-002/index.html">SwRS-CORE-002: Format Rust CSV rows</a></li>
+      </ul>
+    </details>
+    <button type="button" id="theme-toggle">Light theme</button>
+  </div>
+</header>
+<main>
+<div class="okfreq-report area-1">
+<p class="eyebrow"><span class="sw area-1"></span>Area <code>Core</code></p>
+<h1>Report export</h1>
+<p class="lead">Selecting rows and writing them as a <em>CSV</em> report for offline review.</p>
+<p class="facts"><b>1</b> use cases · <b>2</b> behaviours · <b>100%</b> linked to code and tests</p>
+<h2>Use cases</h2>
+<p class="hint">Each stop is a use case; open one to see how it is split into behaviours.</p>
+<ol class="line"><li><a class="stop" href="StRS-CORE-001/index.html"><span class="id">StRS-CORE-001</span><span class="t">Export a report</span><span class="need">Users need a portable report for offline review.</span><span class="meta">2 behaviours</span></a></li></ol>
+</div>
+
+</main>
+<footer class="site-footer">OKFREQXMP &middot; requirements generated 2026-12-17 by okfreq 0.19.0 &middot; <a href="../index.html">Home</a></footer>
+<div class="search okfreq-report" id="search" data-okfreq-slash="off" hidden role="dialog" aria-label="Search the requirements">
+  <div class="box">
+    <div class="bar">
+      <input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+      <button type="button" id="search-close" class="btn">Close</button>
+    </div>
+    <div id="results" class="results"></div>
+  </div>
+</div>
+<script src="../search-index.js"></script>
+<script src="../viewer.js"></script>
+<script src="../vendor/mermaid.min.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

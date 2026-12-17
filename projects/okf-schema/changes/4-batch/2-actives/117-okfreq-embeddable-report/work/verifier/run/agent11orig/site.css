@@ -1,0 +1,202 @@
+/* The host's own stylesheet. Loaded after viewer.css, which is not edited. No important flag anywhere:
+   the delivered rules weigh one type selector, so a rule naming .okfreq-report and a class wins. */
+
+/* ---- site palette: dark by default, light under [data-theme="light"] on <html> ---- */
+:root {
+  --site-bg: #14161a;
+  --site-surface: #1c1f25;
+  --site-ink: #e8e6e1;
+  --site-soft: #a9a59c;
+  --site-line: #343841;
+  --site-link: #f0a072;
+  --site-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --site-bg: #f6f3ec;
+  --site-surface: #ffffff;
+  --site-ink: #24221f;
+  --site-soft: #5c574f;
+  --site-line: #d3cdbf;
+  --site-link: #9a3f1a;
+  color-scheme: light;
+}
+
+/* ---- site frame ---- */
+html { background: var(--site-bg); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--site-bg);
+  color: var(--site-ink);
+  font-family: var(--site-serif);
+  line-height: 1.5;
+}
+.site-header, .site-footer {
+  background: var(--site-surface);
+  border-color: var(--site-line);
+  border-style: solid;
+  border-width: 0;
+  padding: .6rem 1.25rem;
+}
+.site-header {
+  border-bottom-width: 1px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.25rem;
+  position: relative;
+}
+.site-footer {
+  border-top-width: 1px;
+  margin-top: 2rem;
+  color: var(--site-soft);
+  font-size: .9rem;
+}
+.site-brand { font-size: 1.15rem; font-weight: 700; color: var(--site-ink); text-decoration: none; }
+.site-crumbs { flex: 1 1 14rem; color: var(--site-soft); font-size: .92rem; }
+.site-crumbs a, .site-footer a { color: var(--site-link); }
+.site-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.site-tools label { display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; }
+.site-header button, .site-header summary {
+  font: inherit;
+  font-size: .92rem;
+  color: var(--site-ink);
+  background: var(--site-bg);
+  border: 1px solid var(--site-line);
+  border-radius: 0;
+  padding: .3rem .75rem;
+  cursor: pointer;
+}
+.site-header button:hover, .site-header summary:hover { border-color: var(--site-link); }
+.site-header input[type="checkbox"] { border-radius: 0; }
+.site-menu { position: relative; }
+.site-menu summary { list-style: none; }
+.site-menu summary::-webkit-details-marker { display: none; }
+.site-menu kbd { font: inherit; font-size: .8rem; border: 1px solid var(--site-line); padding: 0 .3rem; margin-left: .3rem; color: var(--site-soft); }
+.site-menu ul {
+  position: absolute;
+  right: 0;
+  z-index: 10;
+  margin: .3rem 0 0;
+  padding: .5rem 0;
+  list-style: none;
+  min-width: 18rem;
+  background: var(--site-surface);
+  border: 1px solid var(--site-line);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+}
+.site-menu li a { display: block; padding: .25rem 1rem; color: var(--site-ink); text-decoration: none; }
+.site-menu li a:hover, .site-menu li a:focus { background: var(--site-bg); color: var(--site-link); }
+.site-menu li a[aria-current="page"] { font-weight: 700; }
+main { flex: 1 0 auto; width: 100%; max-width: 70rem; margin: 0 auto; padding: 1.25rem 1.25rem 0; box-sizing: border-box; }
+
+/* ---- the report: serif, dark palette with lighter scope colours ---- */
+.okfreq-report {
+  --okfreq-serif: var(--site-serif);
+  --okfreq-sans: var(--site-serif);
+  --okfreq-bg: #14161a;
+  --okfreq-paper: #1c1f25;
+  --okfreq-ink: #e8e6e1;
+  --okfreq-soft: #a9a59c;
+  --okfreq-line: #343841;
+  --okfreq-faint: #4a4f5a;
+  --okfreq-link: #f0a072;
+  --okfreq-focus: #f0a072;
+  --okfreq-code-bg: #262a32;
+  --okfreq-quote-bg: #20242b;
+  --okfreq-p1: #f0a072;
+  --okfreq-p2: #c4a6ee;
+  --okfreq-p3: #e2c15a;
+  --okfreq-nom: #6fcf8a;
+  --okfreq-bnd: #6db3ec;
+  --okfreq-ref: #f38b83;
+  --okfreq-alt: #8a8478;
+  --okfreq-kt: #101216;
+  --okfreq-missing: #ff8a80;
+  --okfreq-shadow: rgba(0, 0, 0, .5);
+  --okfreq-shade: rgba(0, 0, 0, .6);
+  --okfreq-area-1: #fb923c;
+  --okfreq-area-2: #f472b6;
+  --okfreq-area-3: #a78bfa;
+  --okfreq-area-4: #818cf8;
+  --okfreq-area-5: #60a5fa;
+  --okfreq-area-6: #38bdf8;
+  --okfreq-area-7: #2dd4bf;
+  --okfreq-area-8: #34d399;
+  --okfreq-area-9: #a3e635;
+  --okfreq-area-10: #facc15;
+  --okfreq-area-11: #fbbf24;
+  --okfreq-area-12: #f87171;
+  --okfreq-area-13: #c084fc;
+  --okfreq-area-14: #22d3ee;
+  --okfreq-area-15: #94a3b8;
+  --okfreq-area-16: #fb7185;
+  --okfreq-area-apart: #a8a29e;
+}
+/* light version, behind the theme button (also applies to #search, which carries .okfreq-report) */
+:root[data-theme="light"] .okfreq-report {
+  --okfreq-bg: #f6f3ec;
+  --okfreq-paper: #ffffff;
+  --okfreq-ink: #24221f;
+  --okfreq-soft: #5c574f;
+  --okfreq-line: #d3cdbf;
+  --okfreq-faint: #cfc5b2;
+  --okfreq-link: #9a3f1a;
+  --okfreq-focus: #b05a3c;
+  --okfreq-code-bg: #ede6da;
+  --okfreq-quote-bg: #efe9dd;
+  --okfreq-p1: #a14e32;
+  --okfreq-p2: #6b4a8a;
+  --okfreq-p3: #7d5500;
+  --okfreq-nom: #34703f;
+  --okfreq-bnd: #2f6690;
+  --okfreq-ref: #b3261e;
+  --okfreq-alt: #a89d89;
+  --okfreq-kt: #ffffff;
+  --okfreq-missing: #b91c1c;
+  --okfreq-shadow: rgba(0, 0, 0, .12);
+  --okfreq-shade: rgba(0, 0, 0, .18);
+  --okfreq-area-1: #c2410c;
+  --okfreq-area-2: #be185d;
+  --okfreq-area-3: #7c3aed;
+  --okfreq-area-4: #4338ca;
+  --okfreq-area-5: #1d4ed8;
+  --okfreq-area-6: #0369a1;
+  --okfreq-area-7: #0f766e;
+  --okfreq-area-8: #047857;
+  --okfreq-area-9: #4d7c0f;
+  --okfreq-area-10: #a16207;
+  --okfreq-area-11: #b45309;
+  --okfreq-area-12: #b91c1c;
+  --okfreq-area-13: #9333ea;
+  --okfreq-area-14: #0e7490;
+  --okfreq-area-15: #475569;
+  --okfreq-area-16: #9d174d;
+  --okfreq-area-apart: #78716c;
+}
+
+/* ---- square corners (CSS boxes; the rx of the home diagram's SVG boxes is a geometry property) ---- */
+.okfreq-report, .okfreq-report *, .okfreq-report *::before, .okfreq-report *::after { border-radius: 0; }
+.okfreq-report svg rect { rx: 0; ry: 0; }
+
+/* ---- links to test files hidden (build.py marks the Tested by and Accepted by blocks) ---- */
+.okfreq-report .scn-tests, .okfreq-report .site-tests { display: none; }
+
+/* ---- the diagram, drawn by the host's Mermaid ---- */
+.okfreq-report .ucd .mermaid[data-processed] { display: flex; justify-content: center; }
+.okfreq-report .ucd .mermaid svg { max-width: 100%; height: auto; }
+
+/* ---- list of behaviours: two columns on a wide screen, one on a narrow one ---- */
+.okfreq-report .blist { display: block; }
+@media (min-width: 60rem) {
+  .okfreq-report .blist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+  }
+  .okfreq-report .blist .brow { grid-template-columns: 1fr auto auto; }
+  .okfreq-report .blist .brow .id { grid-column: 1 / -1; }
+}
