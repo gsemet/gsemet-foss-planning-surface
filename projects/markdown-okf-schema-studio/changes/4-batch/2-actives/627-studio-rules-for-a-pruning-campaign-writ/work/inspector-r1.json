@@ -1,0 +1,1 @@
+{"verdict":"APPROVE","head":"3cc4a4c8addb591569014399cf8b8a04d7c5713c","blocking":[],"minor":["gates not run by inspector","head is base: uncommitted diff","isolation test run directly, exit 0"],"confidence":0.9}
