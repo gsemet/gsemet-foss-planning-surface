@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "title": "okfreq: close the gaps Studio found in its trial of the chunks",
-  "summary": "Studio's 10 trial requests, complete manifest figures and per-requirement file lists, two decimals in the manifest, retired file links, --okfreq-count, search focus kept. Format 1 kept. Part of 0.20.0, after the theme CR. Grill done.",
+  "summary": "Spec written: manifest figures overall and per scope (2 decimals), per-requirement file lists, retired file path, new classes, --okfreq-count, search texts and focus ring, JS-style map numbers, format 2 test, folder links. Format 1 kept. 5 open questions (Q1 links option).",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "0fff15518fa3af9c95e6d90b8bacf949840ffe1f84ee82dfa8156e0c61699041",
     "02-answers.md": "27925440aa6e742a88693ba23a8c3e088791b4c446cbd6e95b08a3885a93405d",
+    "03-change-spec.md": "d43910d1c642a26fee71849a40cf9847ccc6e0941794dc684356b88e9a67440a",
     "intake/request.md": "87c3916c16f48097fbe2f2803474954b7a420c4a67a8866371eb51e6080e808a"
   },
-  "summarized": "2026-12-17T20:35:16Z"
+  "summarized": "2026-12-17T20:43:46Z"
 }
