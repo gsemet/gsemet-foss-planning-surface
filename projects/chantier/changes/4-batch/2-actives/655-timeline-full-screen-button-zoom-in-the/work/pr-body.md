@@ -69,7 +69,7 @@ Users get a larger working view, links that keep the zoom, and arrows whose orig
 - [x] Evidence: before at `dfcd170`, after at `fd3abc2`
 - [x] Review: approved at `f6e2f36`; the later change to the pills approved at `fd3abc2`
 - [x] Verified at `fd3abc2`
-- [ ] CI green at `<sha7>`
+- [x] CI green at `fd3abc2`
 
 </details>
 
