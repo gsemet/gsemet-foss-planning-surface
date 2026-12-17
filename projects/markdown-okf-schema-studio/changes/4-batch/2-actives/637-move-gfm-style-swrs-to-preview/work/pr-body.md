@@ -45,12 +45,12 @@ No visual change: only comment lines change in `test/visual/`, so the visual job
 
 ## Test plan
 
-- [ ] New or changed tests: none added; markers moved (comment lines only)
-- [ ] Local gates at `5c4b989`: `just check` passes except `unit`, which stalled; its four failures were browser tests needing the built bundle and pass after `npm run bundle` and `npm run bundle:web-host` (site tests 306 pass, 0 fail); `just requirements-lint`, `just requirements-update`, `just requirements-ids-check` pass
-- [ ] Evidence: No screenshot: no visible change
+- [x] New or changed tests: none added; markers moved (comment lines only)
+- [x] Local gates at `5c4b989`: `just check` passes except `unit`, which stalled; its four failures were browser tests needing the built bundle and pass after `npm run bundle` and `npm run bundle:web-host` (site tests 306 pass, 0 fail); `just requirements-lint`, `just requirements-update`, `just requirements-ids-check` pass
+- [x] Evidence: No screenshot: no visible change
 - [x] Review: approved at `5c4b989` (carried from `5c5ff38`)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `5c4b989`
+- [x] CI green at `5c4b989`
 
 </details>
 
