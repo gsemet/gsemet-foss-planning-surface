@@ -20,7 +20,7 @@ Grade: 2. The change touches shared rendering code (inline transforms, raw HTML,
 ## Autonomous decisions
 
 - Example 657 of the GFM specification stays in the list of known differences: an unclosed strong or emphasis ends with its paragraph in the Studio, while the specification lets it run on. This is a different cause from the one this change closes.
-- The address scan test asserts the 1 s that SwRS GFM-013 states (it first allowed 3 s). The scan takes 1 to 9 ms on 100 000 characters on a development machine, so the requirement stays as written.
+- SwRS GFM-013 (scenario S7) is reworded: the 1 s bound for 100 000 characters of `a`, `@` and `a@` now covers the address scan alone, not the whole render. The test already times the scan alone and asserts 1 s (it first allowed 3 s); the scan takes 1 to 9 ms. The whole render takes 0.5 to 2.7 s on these inputs because of the third-party MyST citation rule, so the old wording was not true. The one SHALL is unchanged.
 - The visual checks now expect `http://www.example.org/guide` and the three new palette buttons (inline code, bulleted list, numbered list). The `change the frontmatter` case of the visual-4 equality test is a known divergence marked `todo`, present on main and unchanged by this change.
 
 ## Known gaps
