@@ -57,12 +57,12 @@ cannot be applied exactly to the record leaves it marked outdated and the previo
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code): red outputs on the previous code in the evidence folder; verified at c1ae903
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update` (`just requirements-lint` passes at c1ae903)
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passes at c1ae903; `just preflight` runs only its static stage on Windows, the other stages ran in CI
+- [x] Review: approved at c1ae903 (code approved at 953437e3, then the rebase onto the merged stack)
+- [x] CI green at c1ae903: pull request run and the heavy run (`workflow_dispatch`, `heavy=true`) both pass; the `static` job of the heavy run passed on its second attempt after a failure in the security step that the first run's identical job did not show
 
 ## Known gaps
 

@@ -1,6 +1,6 @@
-# CR-632 verify: VERIFIED
+# CR-632 verify: VERIFIED (second pass, rebased head c1ae903)
 Result: VERIFIED. Every claim of the specification proved at the head; no performance gain is claimed.
-Head: 031f9f8ba59077a111448a0a1191e1eaa8bc0c75
+Head: c1ae90326e9be8d7dabf4401a4133211de2c88f4
 open: none
 UNVERIFIED by design (Known gaps of the PR, not a failure): the 20 % margins of the campaign (`just perf-campaign`).
 Not run by me (owned by CI): `just check`, `requirements-lint`, `security-scan`, the full suite; cited below.
@@ -27,3 +27,12 @@ Judged SHA 031f9f8. `git diff origin/main...HEAD -- CHANGELOG.md`: one line adde
 
 ## Background tasks
 One background task of mine (Chromium run, id bjvvbgl38) ended with exit 0 before the verdict; nothing left running.
+
+## Second pass at c1ae903 (rebase onto origin/main 3cc4a4c8)
+Judged SHA c1ae903. `git range-diff origin/main 031f9f8b HEAD`: only context moves in package.json (test:viewer-graph line of main) and CHANGELOG.md; the changelog-citation commit folded in; code unchanged.
+- Sections 1 and 3 rerun. `npx tsc -p .` exit 0; the host/session command of section 1: `tests 99, pass 99, fail 0`. Chromium command of section 3 (`STUDIO_REQUIRE_CHROMIUM=1 node scripts/node-test.mjs verify out/test/host-web/commentThenEditInChromium.test.js out/test/host-web/editEqualityInChromium.test.js`): `tests 152, pass 128, fail 0, todo 24` (the todo cases are PR #710's, not failures); "CR-632: a comment is created, then an edit brings the blocks back to their former lines" passes.
+- Section 5 changelog: `git diff origin/main...HEAD -- CHANGELOG.md` adds exactly one line, "(CR-632, PR #735)"; main's CFM line kept untouched.
+- Section 4 markers: SwRS and test files unchanged by the range-diff; carried from 031f9f8.
+- Section 6: `gh pr checks 735` at c1ae903: static, static-windows, security, visual 1-4, embed, viewer-graph all pass (run 50079792056); heavy run 50079802967 pass after one rerun of static (flake, same job green in the PR run; recorded in notes).
+- PR body (work/pr-body.md): claims match section 1-5 proofs and the diff; counters, Known gaps (UNVERIFIED margins) stated; unchanged since first pass. Test-plan boxes unchecked.
+- Background: my Chromium run (bfaq9srup) ended exit 0; nothing left running.
