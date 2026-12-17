@@ -1,65 +1,266 @@
 [
  {
-  "name": "diagram-light",
-  "eval:(()=>{const m=document.querySelector(\".m": "svg 669x500 fillSample=rgb(211, 211, 211),rgb(211, 211, 211),rgb(211, 211, 211) len=55107 bg=rgb(19, 20, 22)",
-  "click:.theme-toggle": "ok",
+  "name": "site-light-1280",
   "overflow": {
    "sw": 1280,
    "iw": 1280,
    "bw": 1280
   },
-  "title": "Export a report - okf-schema 0.19.0 documentation",
+  "title": "Use case StRS-OKFSCHEMA-OKFREQ-001: Maintain auditable software requirements | okf-schema requirements",
   "hasMap": true,
-  "theme": "dark bg=rgb(19, 20, 22)",
+  "theme": "undefined bg=rgb(255, 255, 255)",
+  "contrast": {
+   "textNodes": 141,
+   "minText": 6.26,
+   "bad": [],
+   "nBad": 0,
+   "marks": 73,
+   "lowMarks": 7,
+   "lowSample": [
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    }
+   ]
+  },
   "errors": [
-   "{\"entry\":{\"source\":\"network\",\"level\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found)\",\"timestamp\":1797508728202.984,\"url\":\"http://127.0.0.1:8103/favicon.ico\",\"networkRequestId\":\"34828.60\"}}"
+   "{\"entry\":{\"source\":\"network\",\"level\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found)\",\"timestamp\":1797508770038.162,\"url\":\"http://127.0.0.1:8101/favicon.ico\",\"networkRequestId\":\"33772.10\"}}"
   ]
  },
  {
-  "name": "diagram-auto-dark-reload",
-  "eval:(()=>{const m=document.querySelector(\".m": "svg 669x500 fillSample=rgb(211, 211, 211),rgb(211, 211, 211),rgb(211, 211, 211) len=55132 bg=rgb(19, 20, 22)",
+  "name": "site-light-390",
   "overflow": {
-   "sw": 1280,
-   "iw": 1280,
-   "bw": 1280
+   "sw": 390,
+   "iw": 390,
+   "bw": 390
   },
-  "title": "Export a report - okf-schema 0.19.0 documentation",
+  "title": "Use case StRS-OKFSCHEMA-OKFREQ-001: Maintain auditable software requirements | okf-schema requirements",
   "hasMap": true,
-  "theme": "auto bg=rgb(19, 20, 22)",
-  "errors": []
- },
- {
-  "name": "diagram-auto-light",
-  "eval:(()=>{const m=document.querySelector(\".m": "svg 669x500 fillSample=rgb(51, 51, 51),rgb(51, 51, 51),rgb(51, 51, 51) len=54988 bg=rgb(255, 255, 255)",
-  "overflow": {
-   "sw": 1280,
-   "iw": 1280,
-   "bw": 1280
-  },
-  "title": "Export a report - okf-schema 0.19.0 documentation",
-  "hasMap": true,
-  "theme": "auto bg=rgb(255, 255, 255)",
-  "errors": []
- },
- {
-  "name": "ex-home",
-  "overflow": {
-   "sw": 1280,
-   "iw": 1280,
-   "bw": 1280
-  },
-  "title": "Requirements - okf-schema 0.19.0 documentation",
-  "hasMap": false,
-  "theme": "light bg=rgb(255, 255, 255)",
+  "theme": "undefined bg=rgb(255, 255, 255)",
   "contrast": {
-   "textNodes": 123,
-   "minText": 6.34,
+   "textNodes": 129,
+   "minText": 5.51,
+   "bad": [],
+   "nBad": 0,
+   "marks": 73,
+   "lowMarks": 7,
+   "lowSample": [
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    }
+   ]
+  },
+  "errors": []
+ },
+ {
+  "name": "site-dark-1280",
+  "overflow": {
+   "sw": 1280,
+   "iw": 1280,
+   "bw": 1280
+  },
+  "title": "Use case StRS-OKFSCHEMA-OKFREQ-001: Maintain auditable software requirements | okf-schema requirements",
+  "hasMap": true,
+  "theme": "undefined bg=rgb(255, 255, 255)",
+  "contrast": {
+   "textNodes": 141,
+   "minText": 6.26,
+   "bad": [],
+   "nBad": 0,
+   "marks": 73,
+   "lowMarks": 7,
+   "lowSample": [
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    }
+   ]
+  },
+  "errors": []
+ },
+ {
+  "name": "site-dark-390",
+  "overflow": {
+   "sw": 390,
+   "iw": 390,
+   "bw": 390
+  },
+  "title": "Use case StRS-OKFSCHEMA-OKFREQ-001: Maintain auditable software requirements | okf-schema requirements",
+  "hasMap": true,
+  "theme": "undefined bg=rgb(255, 255, 255)",
+  "contrast": {
+   "textNodes": 129,
+   "minText": 5.51,
+   "bad": [],
+   "nBad": 0,
+   "marks": 73,
+   "lowMarks": 7,
+   "lowSample": [
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    },
+    {
+     "tag": "circle",
+     "prop": "fill",
+     "k": 1
+    }
+   ]
+  },
+  "errors": []
+ },
+ {
+  "name": "site-home-dark",
+  "overflow": {
+   "sw": 1280,
+   "iw": 1280,
+   "bw": 1280
+  },
+  "title": "Requirements | okf-schema requirements",
+  "hasMap": false,
+  "theme": "undefined bg=rgb(255, 255, 255)",
+  "contrast": {
+   "textNodes": 144,
+   "minText": 6.26,
    "bad": [],
    "nBad": 0,
    "marks": 0,
    "lowMarks": 0,
    "lowSample": []
   },
+  "errors": []
+ },
+ {
+  "name": "site-search",
+  "eval:document.getElementById(\"search\").hidden": false,
+  "overflow": {
+   "sw": 1280,
+   "iw": 1280,
+   "bw": 1280
+  },
+  "title": "Requirements | okf-schema requirements",
+  "hasMap": false,
+  "theme": "undefined bg=rgb(255, 255, 255)",
   "errors": []
  }
 ]
