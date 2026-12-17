@@ -1,6 +1,7 @@
 from common import *
 S="http://127.0.0.1:18652/"
 pages=["index.html","Core/index.html","Core/StRS-CORE-001/index.html","Core/SwRS-CORE-001/index.html","Core/SwRS-CORE-002/index.html"]
+def nocp(items): return [(t,{k:v for k,v in o.items() if not k.startswith('--')}) for t,o in items]
 def drop(items, site):
     out=[]
     for i,(t,o) in enumerate(items):
@@ -22,9 +23,10 @@ with sync_playwright() as p:
                     # first LINK extra: remove one LINK. entry (no class)
                     idx=[k for k,x in enumerate(items) if x[0]=="LINK."]
                     items.pop(idx[-1])
-                res[site]=items; ctx.close()
+                res[site]=nocp(items); ctx.close()
             a,bb=res["basesite"],res["site"]
             d=diff(a,bb,skip=())
+            from collections import Counter
             # ignore ids of mermaid / label differences
-            print(vw,"hist",hist,pgname,len(a),len(bb),"style diffs",len(d), d[:4])
+            print(vw,"hist",hist,pgname,len(a),len(bb),"style diffs",len(d), Counter(x[1] for x in d).most_common(6), [x for x in d if x[1]!='perspective-origin'][:3])
     b.close()
