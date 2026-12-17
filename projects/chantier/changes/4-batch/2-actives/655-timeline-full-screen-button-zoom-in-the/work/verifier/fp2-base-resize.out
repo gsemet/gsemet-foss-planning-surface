@@ -1,0 +1,55 @@
+Using CPython 3.15.2
+Creating virtual environment at: C:\Users\gaeta\Projets\chantier.worktrees\verifier-base-655\.venv
+   Building chantier @ file:///C:/Users/gaeta/Projets/chantier.worktrees/verifier-base-655
+      Built chantier @ file:///C:/Users/gaeta/Projets/chantier.worktrees/verifier-base-655
+Installed 34 packages in 2.15s
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+1400x860 timeline {"start": {"sl": 30, "st": 20, "sw": 1928, "sh": 628, "cw": 686, "ch": 514}, "on": {"sl": 30, "st": 14, "sw": 1928, "sh": 628, "cw": 686, "ch": 614}, "back": {"sl": 30, "st": 20, "sw": 1928, "sh": 628, "cw": 686, "ch": 514}}
+1400x860 gantt {"start": {"sl": 0, "st": 0, "sw": 686, "sh": 532, "cw": 686, "ch": 532}, "on": {"sl": 0, "st": 0, "sw": 686, "sh": 632, "cw": 686, "ch": 632}, "back": {"sl": 0, "st": 0, "sw": 686, "sh": 532, "cw": 686, "ch": 532}}
+1400x860 kanban {"start": {"sl": 0, "st": 0, "sw": 688, "sh": 534, "cw": 688, "ch": 534}, "on": {"sl": 0, "st": 0, "sw": 688, "sh": 634, "cw": 688, "ch": 634}, "back": {"sl": 0, "st": 0, "sw": 688, "sh": 534, "cw": 688, "ch": 534}}
+1400x860 graph {"start": {"sl": 0, "st": 20, "sw": 686, "sh": 1133, "cw": 686, "ch": 490}, "on": {"sl": 0, "st": 229, "sw": 686, "sh": 1133, "cw": 686, "ch": 590}, "back": {"sl": 0, "st": 279, "sw": 686, "sh": 1133, "cw": 686, "ch": 490}}
+1400x860 batches {"start": {"sl": 0, "st": 20, "sw": 1086, "sh": 1204, "cw": 1086, "ch": 652}, "on": {"sl": 0, "st": 184, "sw": 1086, "sh": 1204, "cw": 1086, "ch": 752}, "back": {"sl": 0, "st": 234, "sw": 1086, "sh": 1204, "cw": 1086, "ch": 652}}
+375x812 timeline {"start": {"sl": 30, "st": 0, "sw": 1928, "sh": 639, "cw": 349, "ch": 639}, "on": {"sl": 30, "st": 0, "sw": 1928, "sh": 739, "cw": 349, "ch": 739}, "back": {"sl": 30, "st": 0, "sw": 1928, "sh": 639, "cw": 349, "ch": 639}}
+375x812 gantt {"start": {"sl": 30, "st": 0, "sw": 492, "sh": 657, "cw": 349, "ch": 657}, "on": {"sl": 30, "st": 0, "sw": 492, "sh": 757, "cw": 349, "ch": 757}, "back": {"sl": 30, "st": 0, "sw": 492, "sh": 657, "cw": 349, "ch": 657}}
+375x812 kanban {"start": {"sl": 0, "st": 0, "sw": 926, "sh": 659, "cw": 351, "ch": 659}, "on": {"sl": 0, "st": 0, "sw": 926, "sh": 759, "cw": 351, "ch": 759}, "back": {"sl": 0, "st": 0, "sw": 926, "sh": 659, "cw": 351, "ch": 659}}
+375x812 graph {"start": {"sl": 0, "st": 0, "sw": 349, "sh": 868, "cw": 349, "ch": 868}, "on": {"sl": 0, "st": 0, "sw": 349, "sh": 868, "cw": 349, "ch": 868}, "back": {"sl": 0, "st": 0, "sw": 349, "sh": 868, "cw": 349, "ch": 868}}
+375x812 batches {"start": {"sl": 0, "st": 20, "sw": 698, "sh": 939, "cw": 349, "ch": 461}, "on": {"sl": 0, "st": 179, "sw": 698, "sh": 939, "cw": 349, "ch": 561}, "back": {"sl": 0, "st": 229, "sw": 698, "sh": 939, "cw": 349, "ch": 461}}

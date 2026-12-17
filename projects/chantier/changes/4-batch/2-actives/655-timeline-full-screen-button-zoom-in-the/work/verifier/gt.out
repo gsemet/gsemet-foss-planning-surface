@@ -1,0 +1,163 @@
+Installed 2 packages in 94ms
+AT TOP {
+"rowsN": 9,
+"rows": [
+{
+"k": "gantt-open-c:CR-141",
+"mid": 47
+},
+{
+"k": "gantt-open-c:CR-142",
+"mid": 96
+},
+{
+"k": "gantt-open-c:CR-143",
+"mid": 146
+},
+{
+"k": "gantt-open-c:CR-144",
+"mid": 196
+},
+{
+"k": "gantt-open-c:CR-145",
+"mid": 246
+},
+{
+"k": "gantt-open-c:CR-146",
+"mid": 296
+},
+{
+"k": "gantt-open-c:CR-147",
+"mid": 346
+},
+{
+"k": "gantt-open-c:CR-148",
+"mid": 396
+},
+{
+"k": "gantt-open-c:CR-149",
+"mid": 446
+}
+],
+"paths": [
+"CR-142>CR-143 M71.52830188679245,96 L71.52830188679245,137",
+"CR-143>CR-145 M260.4250248262165,146 L260.4250248262165,237",
+"CR-144>CR-147 M445,196 L445,337",
+"CR-141>CR-148 M445,46.5 L445,387",
+"CR-142>CR-148 M445,96 L445,387",
+"CR-143>CR-148 M445,146 L445,387",
+"CR-145>CR-148 M445,246 L445,387",
+"CR-146>CR-148 M445,296 L445,387"
+],
+"dots": [
+"CR-142>CR-143 cx=71.52830188679245 cy=96",
+"CR-143>CR-145 cx=260.4250248262165 cy=146",
+"CR-144>CR-147 cx=445 cy=196",
+"CR-141>CR-148 cx=445 cy=46.5",
+"CR-142>CR-148 cx=445 cy=96",
+"CR-143>CR-148 cx=445 cy=146",
+"CR-145>CR-148 cx=445 cy=246",
+"CR-146>CR-148 cx=445 cy=296"
+],
+"pills": [
+{
+"text": "CR-142",
+"from": "CR-142",
+"to": "CR-143",
+"hidden": false,
+"title": "CR-143 waits for CR-142",
+"y": 96,
+"x": 78,
+"inBox": true,
+"styleAttr": "--pill-x: 77.52830188679245px; --pill-y: 96px;"
+},
+{
+"text": "CR-143",
+"from": "CR-143",
+"to": "CR-145",
+"hidden": false,
+"title": "CR-145 waits for CR-143",
+"y": 146,
+"x": 266,
+"inBox": true,
+"styleAttr": "--pill-x: 266.4250248262165px; --pill-y: 146px;"
+},
+{
+"text": "CR-144",
+"from": "CR-144",
+"to": "CR-147",
+"hidden": true,
+"title": "CR-147 waits for CR-144",
+"y": -327,
+"x": -521,
+"inBox": false,
+"styleAttr": null
+},
+{
+"text": "CR-141",
+"from": "CR-141",
+"to": "CR-148",
+"hidden": false,
+"title": "CR-148 waits for CR-141",
+"y": 47,
+"x": 391,
+"inBox": true,
+"styleAttr": "--pill-x: 391px; --pill-y: 46.5px;"
+},
+{
+"text": "CR-142",
+"from": "CR-142",
+"to": "CR-148",
+"hidden": false,
+"title": "CR-148 waits for CR-142",
+"y": 96,
+"x": 391,
+"inBox": true,
+"styleAttr": "--pill-x: 391px; --pill-y: 96px;"
+},
+{
+"text": "CR-143",
+"from": "CR-143",
+"to": "CR-148",
+"hidden": false,
+"title": "CR-148 waits for CR-143",
+"y": 146,
+"x": 391,
+"inBox": true,
+"styleAttr": "--pill-x: 391px; --pill-y: 146px;"
+},
+{
+"text": "CR-145",
+"from": "CR-145",
+"to": "CR-148",
+"hidden": true,
+"title": "CR-148 waits for CR-145",
+"y": -327,
+"x": -521,
+"inBox": false,
+"styleAttr": null
+},
+{
+"text": "CR-146",
+"from": "CR-146",
+"to": "CR-148",
+"hidden": true,
+"title": "CR-148 waits for CR-146",
+"y": -327,
+"x": -521,
+"inBox": false,
+"styleAttr": null
+}
+],
+"box": {
+"st": 0,
+"sl": 0,
+"ch": 166,
+"sh": 483,
+"top": -1,
+"cw": 686
+},
+"areaTop": 327
+}
+SCROLLED None {"box": {"st": 317, "sl": 0, "ch": 166, "sh": 483, "top": 316, "cw": 686}, "pills": [{"text": "CR-142", "from": "CR-142", "to": "CR-143", "hidden": true, "title": "CR-143 waits for CR-142", "y": -10, "x": -521, "inBox": false, "styleAttr": "--pill-x: 77.52830188679245px; --pill-y: 96px;"}, {"text": "CR-143", "from": "CR-143", "to": "CR-145", "hidden": true, "title": "CR-145 waits for CR-143", "y": -10, "x": -521, "inBox": false, "styleAttr": "--pill-x: 266.4250248262165px; --pill-y: 146px;"}, {"text": "CR-144", "from": "CR-144", "to": "CR-147", "hidden": false, "title": "CR-147 waits for CR-144", "y": 325, "x": 391, "inBox": true, "styleAttr": "--pill-x: 391px; --pill-y: 324.5px;"}, {"text": "CR-141", "from": "CR-141", "to": "CR-148", "hidden": false, "title": "CR-148 waits for CR-141", "y": 325, "x": 391, "inBox": true, "styleAttr": "--pill-x: 391px; --pill-y: 324.5px;"}, {"text": "CR-142", "from": "CR-142", "to": "CR-148", "hidden": false, "title": "CR-148 waits for CR-142", "y": 325, "x": 391, "inBox": true, "styleAttr": "--pill-x: 391px; --pill-y: 324.5px;"}, {"text": "CR-143", "from": "CR-143", "to": "CR-148", "hidden": false, "title": "CR-148 waits for CR-143", "y": 325, "x": 391, "inBox": true, "styleAttr": "--pill-x: 391px; --pill-y: 324.5px;"}, {"text": "CR-145", "from": "CR-145", "to": "CR-148", "hidden": false, "title": "CR-148 waits for CR-145", "y": 325, "x": 391, "inBox": true, "styleAttr": "--pill-x: 391px; --pill-y: 324.5px;"}, {"text": "CR-146", "from": "CR-146", "to": "CR-148", "hidden": false, "title": "CR-148 waits for CR-146", "y": 325, "x": 391, "inBox": true, "styleAttr": "--pill-x: 391px; --pill-y: 324.5px;"}]}
+SCROLLED 200 {"box": {"st": 200, "sl": 0, "ch": 166, "sh": 483, "top": 199, "cw": 686}, "pills": [{"text": "CR-142", "from": "CR-142", "to": "CR-143", "hidden": true, "title": "CR-143 waits for CR-142", "y": -127, "x": -521, "inBox": false, "styleAttr": "--pill-x: 77.52830188679245px; --pill-y: 96px;"}, {"text": "CR-143", "from": "CR-143", "to": "CR-145", "hidden": false, "title": "CR-145 waits for CR-143", "y": 208, "x": 266, "inBox": true, "styleAttr": "--pill-x: 266.4250248262165px; --pill-y: 207.5px;"}, {"text": "CR-144", "from": "CR-144", "to": "CR-147", "hidden": false, "title": "CR-147 waits for CR-144", "y": 208, "x": 391, "inBox": true, "styleAttr": "--pill-x: 391px; --pill-y: 207.5px;"}, {"text": "CR-141", "from": "CR-141", "to": "CR-148", "hidden": false, "title": "CR-148 waits for CR-141", "y": 208, "x": 391, "inBox": true, "styleAttr": "--pill-x: 391px; --pill-y: 207.5px;"}, {"text": "CR-142", "from": "CR-142", "to": "CR-148", "hidden": false, "title": "CR-148 waits for CR-142", "y": 208, "x": 391, "inBox": true, "styleAttr": "--pill-x: 391px; --pill-y: 207.5px;"}, {"text": "CR-143", "from": "CR-143", "to": "CR-148", "hidden": false, "title": "CR-148 waits for CR-143", "y": 208, "x": 391, "inBox": true, "styleAttr": "--pill-x: 391px; --pill-y: 207.5px;"}, {"text": "CR-145", "from": "CR-145", "to": "CR-148", "hidden": false, "title": "CR-148 waits for CR-145", "y": 246, "x": 391, "inBox": true, "styleAttr": "--pill-x: 391px; --pill-y: 246px;"}, {"text": "CR-146", "from": "CR-146", "to": "CR-148", "hidden": false, "title": "CR-148 waits for CR-146", "y": 296, "x": 391, "inBox": true, "styleAttr": "--pill-x: 391px; --pill-y: 296px;"}]}
