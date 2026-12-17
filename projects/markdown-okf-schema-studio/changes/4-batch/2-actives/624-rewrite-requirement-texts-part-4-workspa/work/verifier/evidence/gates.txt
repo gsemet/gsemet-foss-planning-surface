@@ -10,3 +10,29 @@ W2 C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\r
 W2 C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\requirements\tiers\swrs\review\SwRS-MDOKFSTUDIO-REVIEW-046.md: Broken cross-link 'b.md' in 'C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\requirements\tiers\swrs\review\SwRS-MDOKFSTUDIO-REVIEW-046.md'
 W2 C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\requirements\tiers\swrs\review\SwRS-MDOKFSTUDIO-REVIEW-046.md: Broken cross-link 'a.png' in 'C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\requirements\tiers\swrs\review\SwRS-MDOKFSTUDIO-REVIEW-046.md'
 validate exit 0
+W2 C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\requirements\tiers\swrs\editing\SwRS-MDOKFSTUDIO-EDIT-122.md: Broken cross-link 'url' in 'C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\requirements\tiers\swrs\editing\SwRS-MDOKFSTUDIO-EDIT-122.md'
+W2 C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\requirements\tiers\swrs\editing\SwRS-MDOKFSTUDIO-EDIT-122.md: Broken cross-link '<url>' in 'C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\requirements\tiers\swrs\editing\SwRS-MDOKFSTUDIO-EDIT-122.md'
+W2 C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\requirements\tiers\swrs\editing\SwRS-MDOKFSTUDIO-EDIT-122.md: Broken cross-link 'url' in 'C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\requirements\tiers\swrs\editing\SwRS-MDOKFSTUDIO-EDIT-122.md'
+W2 C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\requirements\tiers\swrs\editing\SwRS-MDOKFSTUDIO-EDIT-122.md: Broken cross-link 'url' in 'C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\requirements\tiers\swrs\editing\SwRS-MDOKFSTUDIO-EDIT-122.md'
+W2 C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\requirements\tiers\swrs\gfm\SwRS-MDOKFSTUDIO-GFM-016.md: Broken cross-link 'url' in 'C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\requirements\tiers\swrs\gfm\SwRS-MDOKFSTUDIO-GFM-016.md'
+W2 C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\requirements\tiers\swrs\markdown-extensions\SwRS-MDOKFSTUDIO-MDEXT-002.md: Broken cross-link 'url' in 'C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\requirements\tiers\swrs\markdown-extensions\SwRS-MDOKFSTUDIO-MDEXT-002.md'
+W2 C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\requirements\tiers\swrs\myst\SwRS-MDOKFSTUDIO-MYST-001.md: Broken cross-link 'a.md' in 'C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\requirements\tiers\swrs\myst\SwRS-MDOKFSTUDIO-MYST-001.md'
+W2 C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\requirements\tiers\swrs\review\SwRS-MDOKFSTUDIO-REVIEW-046.md: Broken cross-link 'b.md' in 'C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\requirements\tiers\swrs\review\SwRS-MDOKFSTUDIO-REVIEW-046.md'
+W2 C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\requirements\tiers\swrs\review\SwRS-MDOKFSTUDIO-REVIEW-046.md: Broken cross-link 'a.png' in 'C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-624\requirements\tiers\swrs\review\SwRS-MDOKFSTUDIO-REVIEW-046.md'
+0 indexes would change
+0 requirement OKF projections would change
+uv run --no-sync --group requirements okfreq update-coverage requirements --check
+0 files would change
+uv run --no-sync --group requirements python scripts/check_main_paths.py requirements
+main paths: 104 StRS checked, 727 SwRS citations, all valid
+uv run --no-sync --group requirements python scripts/check_requirement_wording.py --strict requirements
+tiers/swrs/editing/SwRS-MDOKFSTUDIO-EDIT-139.md: SwRS-MDOKFSTUDIO-EDIT-139: title-length: 78 characters, at most 70
+tiers/swrs/editing/SwRS-MDOKFSTUDIO-EDIT-140.md: SwRS-MDOKFSTUDIO-EDIT-140: title-length: 80 characters, at most 70
+requirement wording: 720 requirements checked, 2 warnings (one-shall and description-length block, the other rules warn), 0 exceptions applied
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ run check:diagrams
+
+> markdown-okf-schema-studio@1.17.0 check:diagrams
+> node scripts/check-use-case-diagrams.mjs requirements
+
+use case diagrams: 104 StRS checked, all parse (Mermaid 12.4.1)
+lint exit 0
