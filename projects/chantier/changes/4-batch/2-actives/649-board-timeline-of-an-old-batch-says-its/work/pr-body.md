@@ -29,6 +29,7 @@ Grade: 2. Shared derivation moves between `board/` and `core/`, the batch record
 - A batch that mixes `record` and `record_dates` CRs shows only the `record_dates` line above the view.
 - The Gantt and Time cards modules have no DOM test; the model has Node tests.
 - In English the "closed" label touches the last hour tick by a few pixels on the closed Gantt.
+- **UNVERIFIED:** the lead's started/returned counts on a running batch were not measured; they follow from the single lanes.
 - `close` itself was not run for the evidence: a record was built with the same function on a scratch copy of the planning folder.
 
 <details>
@@ -41,15 +42,15 @@ Grade: 2. Shared derivation moves between `board/` and `core/`, the batch record
 
 ## Impacts
 
-- On a running batch: one lane per CR, other lane colours on the Timeline and the Gantt, the lead's started/returned counts no longer inflated.
+- On a running batch: one lane per CR, other lane colours on the Timeline and the Gantt.
 - Batches 17 to 35 are not rewritten; they show what their archived steps or record dates hold.
 
 ## Test plan
 
 - [x] New or changed tests (the new modules and the op do not exist on the previous code)
 - [x] Local gates at `daadf41`: the long gate `scenario` on Windows: pass; the PR's CI is the pre-push gate
-- [x] Evidence: before at `f3b9b2b`, after at `daadf41` (the first four pairs at `5a5d76b`, the labels fixed since)
-- [x] Review: approved at `daadf41` (committed as `daadf41`; the earlier rounds at `90de810`, `5a5d76b`)
+- [x] Evidence: before at `f3b9b2b`, after at `daadf41` (the first five images at `5a5d76b`, the closed Gantt at `daadf41`, after the labels fix)
+- [x] Review: approved at `5a5d76b` (committed as `daadf41`; the earlier round at `90de810`)
 - [x] Verified at `daadf41`
 - [x] CI green at `daadf41`
 
@@ -58,3 +59,15 @@ Grade: 2. Shared derivation moves between `board/` and `core/`, the batch record
 ## Internal references
 
 CR-649, batch-36.
+
+![Before (f3b9b2b): batch-35 Timeline shows only a note](https://github.com/user-attachments/assets/10bdcd33-0eff-47ce-8ceb-ca6e1bb5bf6b)
+
+![After (5a5d76b): batch-35 Timeline from the archived steps](https://github.com/user-attachments/assets/3eaa1898-f4b3-4c4a-b408-f0965e7f4422)
+
+![Before (f3b9b2b): running Timeline, CRs twice](https://github.com/user-attachments/assets/15fad1e8-c259-42c5-a7b7-036d3c63f3c3)
+
+![After (5a5d76b): running Timeline, each CR once](https://github.com/user-attachments/assets/2a7baf8b-29c2-46d7-b848-7eca5e3098d3)
+
+![After (5a5d76b): a batch closed with this build, Timeline](https://github.com/user-attachments/assets/e63fbc68-34de-45c6-af5e-3ee71e8cb05e)
+
+![After (daadf41): closed Gantt](https://github.com/user-attachments/assets/4add0205-78d5-4750-901e-0ae947fb2401)
