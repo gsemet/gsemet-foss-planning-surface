@@ -23,7 +23,7 @@ Grade: 1. Tests, requirement notes and one link on a site page; nothing under `s
 ## Known gaps
 
 - Deviations are listed, not fixed; each would need its own change.
-- **UNVERIFIED:** the screenshot of the `gfm` area page and `just ci-viewer-graph` are not yet shown.
+- The local `just preflight` static stage reports id collisions with another open branch, not caused by this change; CI `static` passes.
 
 <details>
 <summary>Details</summary>
@@ -37,7 +37,7 @@ Grade: 1. Tests, requirement notes and one link on a site page; nothing under `s
 
 ## Impacts
 
-No visual change except the link on the `gfm` area page. No user-facing change.
+No visual change except the link on the `gfm` area page (No screenshot: the forge CLI cannot attach images). No user-facing change.
 
 ## Test plan
 
@@ -45,7 +45,8 @@ No visual change except the link on the `gfm` area page. No user-facing change.
 - [x] Requirements: SwRS verification notes updated, markers in tests, `just requirements-update` run
 - [x] Changelog: No user-facing change
 - [x] Local gates at `5c7ea8f` (carried from `5ead340`, same tree): `just check` passes; `just requirements-lint` and `just check-markers` pass
-- [ ] Review: approved at <pending>
-- [ ] CI green at <pending>
+- [x] Review: approved at `d6d48aa` (committed as `5ead340`, carried to `5c7ea8f`)
+- [x] Verified at `5c7ea8f` (carried from `5ead340`, same tree)
+- [x] CI green at `5c7ea8f`
 
 </details>
