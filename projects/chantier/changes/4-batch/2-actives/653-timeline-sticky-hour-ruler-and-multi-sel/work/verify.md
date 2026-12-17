@@ -1,5 +1,5 @@
 # CR-653 verify
-Head: 0125b4cab925ec224a31eb41ff1981723115aece
+Head: 02cc50a52cfcb3426de79d18af3bd226004cf4e1
 Judged SHA: 14874272 for the claims marked 14874272; the rest `carried from 8478b20: the interdiff 8478b203..14874272 touches only press() in batch-timeline.js, its tests and docs/chantier-web/batch-timeline-pc.png`. Before SHA for images: da98f242.
 
 Method: board started from the head on a copy of the fictional demo (docs/demo, shop-api batch-03, fixed clock), not on the live batch-36 surface; driven by Playwright Chromium (1400x860 and 375 phone touch). Scripts: work/scratch/drive/t1..t17.py, lib.py, serve_demo.py. Firefox, WebKit not installed.
@@ -59,3 +59,10 @@ Interdiff: `git range-diff da98f24..1487427 19f8532..0125b4c`: commit 2 (Ctrl/Cm
 - Images: docs/chantier-web/batch-timeline-pc.png is unchanged by the interdiff (carried from 14874272, opened once there).
 - Wording: none noted.
 - Demo board (127.0.0.1:57795, started by a shell subshell, not as a host background task) stopped via stop.txt; port silent (TIME_WAIT only).
+
+## Restack pass at 02cc50a (rebase onto origin/main 0075102 after CR-652 merged; old head 0125b4c)
+- 02cc50a: `git diff 0125b4c 02cc50a --quiet` exits 0 (identical trees); `git range-diff 19f8532..0125b4c 0075102..02cc50a`: both commits `=`. Every browser, drag, selection, look and image claim above is carried from 0125b4c (and earlier SHAs as marked): the code and the image are byte-identical.
+- 02cc50a: long gate: `gate CR-653 scenario` -> `pass just scenario at 02cc50a`, log gates/20261217-072459.log.
+- CI at 02cc50a: `gh pr checks 688`: all 8 jobs pending when read; not a pass yet (the PR's checks are the Driver's read).
+- Still UNVERIFIED (carried): Firefox, WebKit, live board, selection across live redraw and Gantt drag after the bindDrag change at 0125b4c (CI unit test web_pan_drag.mjs covers).
+- Wording: none noted. No background task of mine running.
