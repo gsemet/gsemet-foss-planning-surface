@@ -45,7 +45,7 @@ Owners are offered a demo at the end of a stack or a batch. Users who set `demo-
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Local gates at `3f45837`: `just check-changed`: pass (4844 passed); the PR's CI is the pre-push gate
 - [ ] Evidence: command output and tests
-- [ ] Review: approved at `0290b09`, before a rebase that changed two test files only
+- [x] Review: approved at `3f45837` (round 2 at `0290b09`, the rebase move at `3f45837`)
 - [ ] Verified at `<sha7>`
 
 </details>
