@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "A block's line stays right after a comment change and a patch",
+  "summary": "Specified: reproduce in the VS Code Studio (delta and whole patch, create and delete, edit mode) after CR-633 merges; CR-632's followThreadChange likely already fixes it. Not reproduced: pin with tests only. Reproduced: fix the records. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "b1082ebe0b7f71a44ef2cf64c5c0764af73a8f3c158859e2114b420471e77262",
+    "02-answers.md": "0bc55959d1c1db221d8adb8b98fdfcfdd61bfae48fe9ee70b63a373bd039febf",
+    "03-change-spec.md": "45335efdb983e043235e8993438a45f9af26b1c39d6f43ab66f60ba844423d0d",
+    "intake/request.md": "b124728c172cffcd67718124ce6cc226d36ff15e4eb00e826ff64529c3cb65bb"
+  },
+  "summarized": "2026-12-17T22:34:05Z"
+}

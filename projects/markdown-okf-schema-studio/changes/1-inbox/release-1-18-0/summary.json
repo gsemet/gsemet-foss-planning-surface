@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Release 1.18.0, the work of batch-15",
+  "summary": "Specified: version PR 1.18.0 (agreed, minor) on top of the batch-15 stack; CRs not ready by morning leave the stack, named in the body; perf figures only from before/after reports; heavy run green before ready; tag, publication and re-runs on the owner's approval. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "169a1063396ebc54755a4fe364d7439195ee6e5be1564b8570b1e72c40cd0bf6",
+    "02-answers.md": "a90405749fd6a0949f8356e5ccbf3bd794012e1d630840ed3f92f70d034d6a3c",
+    "03-change-spec.md": "42d22916a9fe794a749908f59920bdb56f791079fa0a36fde8eab52cf4f3c4c8",
+    "intake/request.md": "ddd5a85a2c40247df2b23e38b12ea290eec3a3180a7bc1b1f046a65926ad6571"
+  },
+  "summarized": "2026-12-17T22:34:07Z"
+}
