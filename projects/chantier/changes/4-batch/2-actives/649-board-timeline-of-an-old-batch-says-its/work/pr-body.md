@@ -12,7 +12,7 @@ Now a batch closed with this build keeps its CRs' times in its record and the th
 - **One lane per CR on the running Timeline.** Lanes built from `agent` events are only the stack driver's and the QA orders'; lane colours follow the lane's place, the Gantt reads the same place.
 - Docs: `docs/server-api.md`, `docs/chantier-web.md`, `docs/planning-folder.md`, and the web client's `DESIGN.md`.
 
-No screenshot yet: they are taken by the verifier's pass on the three tabs.
+Screenshots, each pair with its before (`f3b9b2b`) and after (`daadf41`) captions, are attached below: the batch-35 Timeline (old note, then bars from the archived steps), the running Timeline (CRs twice, then once), a batch closed with this build, and the closed Gantt in English.
 
 ## Blast radius
 
@@ -28,6 +28,8 @@ Grade: 2. Shared derivation moves between `board/` and `core/`, the batch record
 - The Gantt's dependency arrows are not drawn for a closed batch.
 - A batch that mixes `record` and `record_dates` CRs shows only the `record_dates` line above the view.
 - The Gantt and Time cards modules have no DOM test; the model has Node tests.
+- In English the "closed" label touches the last hour tick by a few pixels on the closed Gantt.
+- `close` itself was not run for the evidence: a record was built with the same function on a scratch copy of the planning folder.
 
 <details>
 <summary>Details</summary>
@@ -44,12 +46,12 @@ Grade: 2. Shared derivation moves between `board/` and `core/`, the batch record
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: 
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (the new modules and the op do not exist on the previous code)
+- [x] Local gates at `daadf41`: the long gate `scenario` on Windows: pass; the PR's CI is the pre-push gate
+- [x] Evidence: before at `f3b9b2b`, after at `daadf41` (the first four pairs at `5a5d76b`, the labels fixed since)
+- [x] Review: approved at `daadf41` (committed as `daadf41`; the earlier rounds at `90de810`, `5a5d76b`)
+- [x] Verified at `daadf41`
+- [x] CI green at `daadf41`
 
 </details>
 
