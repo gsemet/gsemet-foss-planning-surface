@@ -1,0 +1,9 @@
+test: check the gfm scope against examples of the GFM spec
+
+The gfm scope now rests on evidence: a hand-picked set of examples from
+the GFM spec 0.29-gfm is rendered and compared by structure with the
+expected HTML. The requirements guidelines and the requirements site say
+the parser is checked against representative examples, with the known
+deviations listed in one file the gfm area page links to.
+
+Assisted-by: Claude:Sonnet-5.5
