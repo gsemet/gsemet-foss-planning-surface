@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Write CSV output | Host</title>
+<link rel="stylesheet" href="../../viewer.css"><link rel="stylesheet" href="../../host.css">
+</head><body>
+<header class="site-header"><a href="../../index.html">Host site</a><nav><a href="../../index.html">Areas</a> / <a href="../../Core/index.html">Report export</a> / <a href="../../Core/StRS-CORE-001/index.html">StRS-CORE-001</a> / SwRS-CORE-001</nav>
+<input type="checkbox" id="history" aria-label="History"><label for="history">History</label>
+</header>
+<div class="hostbox"><h2>Host heading</h2><table><tr><th>A</th><th>B</th></tr><tr><td>1</td><td>2</td></tr></table>
+<ul><li><a href="#x">host link one</a></li><li><a href="#y">two</a></li></ul><p id="hostp">host paragraph <a href="#z">link</a></p></div>
+<main class="content">
+<div class="okfreq-report area-1">
+<p class="eyebrow"><span class="sw area-1"></span>Behaviour SwRS-CORE-001</p>
+<h1>Write CSV output</h1>
+<p class="rule">When export is requested, the service <strong>SHALL</strong> write the report as CSV output.</p>
+<div class="where"><p>Part of <a href="../StRS-CORE-001/index.html">StRS-CORE-001</a>, outside the paths drawn on its map.</p></div>
+<h2>Scenarios <small>2</small></h2>
+<p class="hint">The situations the tests check; open one to read it.</p>
+<details class="scn"><summary><span class="sid">S1</span><span class="k nom">nominal</span>Export selected rows</summary><div class="gwt"><div><b>Given</b>a report containing selected rows</div><div><b>When</b>CSV export is requested</div><div><b>Then</b>the service returns UTF-8 CSV with one record per selected row</div></div><div class="scn-tests"><b>Tested by</b><ul class="files"><li><a href="https://github.com/gsemet/okf-schema/blob/707654a7078129ebb08b94089aec97084113e7f9/examples/okfreq-examples/tests/test_export.py"><span class="dir">tests/</span>test_export.py</a></li></ul></div></details><details class="scn"><summary><span class="sid">S2</span><span class="k nom">nominal</span>Export an empty selection</summary><div class="gwt"><div><b>Given</b>a report with no selected rows</div><div><b>When</b>CSV export is requested</div><div><b>Then</b>the service returns an empty CSV document without failing</div></div><div class="scn-tests"><b>Tested by</b><ul class="files"><li><a href="https://github.com/gsemet/okf-schema/blob/707654a7078129ebb08b94089aec97084113e7f9/examples/okfreq-examples/tests/test_export.py"><span class="dir">tests/</span>test_export.py</a></li></ul></div></details>
+
+<div class="cols">
+  <section><h2>Implemented in <small>1</small></h2><ul class="files"><li><a href="https://github.com/gsemet/okf-schema/blob/707654a7078129ebb08b94089aec97084113e7f9/examples/okfreq-examples/src/export.py"><span class="dir">src/</span>export.py</a></li></ul></section>
+  <section><h2>Tested by <small>1</small></h2><ul class="files"><li><a href="https://github.com/gsemet/okf-schema/blob/707654a7078129ebb08b94089aec97084113e7f9/examples/okfreq-examples/tests/test_export.py"><span class="dir">tests/</span>test_export.py</a></li></ul></section>
+</div>
+
+<div class="retired"><h2>Replaces</h2><div class="blist"><div class="brow retired"><span class="id">SwRS-CORE-003</span><span class="t">Write TSV output <span class="tag">superseded</span> <span class="by">superseded by <a href="index.html">SwRS-CORE-001</a></span> <a class="src" href="https://github.com/gsemet/okf-schema/blob/707654a7078129ebb08b94089aec97084113e7f9/examples/okfreq-examples/requirements/tiers/swrs/SwRS-CORE-003.md">Markdown file</a></span><span class="m"></span><span class="m"></span></div></div></div>
+<nav class="pager" aria-label="Behaviours of StRS-CORE-001"><span></span><a class="next" href="../SwRS-CORE-002/index.html">SwRS-CORE-002: Format Rust CSV rows →</a></nav>
+</div>
+
+</main>
+<footer class="site-footer">Host footer</footer>
+
+<script src="../../search-index.js"></script><script src="../../viewer.js"></script>
+<script>window.hostSlash=0;addEventListener("keydown",e=>{if(e.key==="/")window.hostSlash++})</script>
+</body></html>

@@ -1,0 +1,20 @@
+
+body{font-family:Georgia,serif;background:#fdf6e3;color:#073642;margin:0}
+.site-header{background:#002b36;color:#eee8d5;padding:12px 20px;display:flex;gap:16px;align-items:center}
+.site-header a{color:#b58900;font-weight:bold}
+.hostbox{margin:10px 20px}
+.hostbox table{border-collapse:collapse;width:60%}
+.hostbox td,.hostbox th{border:2px solid #268bd2;padding:6px}
+.hostbox h2{color:#d33682;font-size:30px}
+.hostbox ul{padding-left:40px}
+.hostbox li a{color:#cb4b16}
+.content{margin:0 20px}
+.site-footer{background:#002b36;color:#93a1a1;padding:10px 20px}
+
+.brow{padding:30px}
+.okfreq-report .eyebrow{font-size:40px}
+.okfreq-report .lead{font-size:33px}
+.hint{border:5px solid red}
+.okfreq-report .btn:hover{background:#0f0}
+@media (max-width:760px){.okfreq-report .brow{padding:31px}.hint{font-size:35px}}
+@media print{.okfreq-report .hint{font-size:36px}.okfreq-report .brow{padding:32px}}

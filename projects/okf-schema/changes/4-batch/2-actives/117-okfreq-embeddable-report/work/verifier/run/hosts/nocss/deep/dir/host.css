@@ -1,0 +1,18 @@
+
+body{font-family:Georgia,serif;background:#fdf6e3;color:#073642;margin:0}
+.site-header{background:#002b36;color:#eee8d5;padding:12px 20px;display:flex;gap:16px;align-items:center}
+.site-header a{color:#b58900;font-weight:bold}
+.hostbox{margin:10px 20px}
+.hostbox table{border-collapse:collapse;width:60%}
+.hostbox td,.hostbox th{border:2px solid #268bd2;padding:6px}
+.hostbox h2{color:#d33682;font-size:30px}
+.hostbox ul{padding-left:40px}
+.hostbox li a{color:#cb4b16}
+.content{margin:0 20px}
+.site-footer{background:#002b36;color:#93a1a1;padding:10px 20px}
+
+[hidden]{display:none}
+:root:not(:has(#history:checked)) .retired{display:none}
+svg.metro{display:block}.metro-list{display:none}
+@media (max-width:760px){svg.metro{display:none}.metro-list{display:block}}
+.hit{stroke:transparent;fill:none}

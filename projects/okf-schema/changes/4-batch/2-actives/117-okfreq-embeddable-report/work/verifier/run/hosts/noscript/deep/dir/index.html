@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Requirements | Host</title>
+<link rel="stylesheet" href="viewer.css"><link rel="stylesheet" href="host.css">
+</head><body>
+<header class="site-header"><a href="index.html">Host site</a><nav>Areas</nav>
+<input type="checkbox" id="history" aria-label="History"><label for="history">History</label>
+<button type="button" id="search-open">Search</button>
+</header>
+<div class="hostbox"><h2>Host heading</h2><table><tr><th>A</th><th>B</th></tr><tr><td>1</td><td>2</td></tr></table>
+<ul><li><a href="#x">host link one</a></li><li><a href="#y">two</a></li></ul><p id="hostp">host paragraph <a href="#z">link</a></p></div>
+<main class="content">
+<div class="okfreq-report">
+<h1>Requirements of OKFREQXMP</h1>
+<p class="lead">Every feature is written down at three levels, each one linked to the next.</p>
+<ol class="layers">
+  <li><b>Use case</b><span>What a user does and gets, from start to end. Written for a person.</span><code>StRS · 1</code></li>
+  <li><b>Behaviour</b><span>One rule the software follows, small enough to test on its own.</span><code>SwRS · 2</code></li>
+  <li><b>Code and tests</b><span>The files that implement each behaviour and the tests that check it.</span><code>100% linked</code></li>
+</ol>
+<h2>Areas</h2>
+<p class="hint">Requirements are grouped by area; open one to read its use cases.</p>
+<div class="areas"><div class="arow head"><span></span><span class="name">Area</span><span class="desc"></span><span class="num">Use cases</span><span class="num">Behaviours</span></div><div class="arow"><span class="sw area-1"></span><span class="name"><a href="Core/index.html">Report export</a></span><span class="desc">Selecting rows and writing them as a <em>CSV</em> report for offline review.</span><span class="num">1</span><span class="num">2</span></div></div>
+<h2>What the requirements are</h2>
+<p class="hint">A <strong>StRS</strong> is a use case: something a person can do and see. A <strong>SwRS</strong> is one observable behaviour, written with its scenarios (given, when, then, or a table); a rule many behaviours share is written once and cited by the others. They say what the software does today, never what we would like it to do.</p>
+<h2>Why we keep them</h2>
+<p class="hint">The documented behaviour stays equal to the code, a behaviour that looks wrong is written down as a known issue, we know which test checks which behaviour, and a change is reviewed against the requirement, the code and the test together.</p>
+<h2>How it works</h2>
+<p class="hint">A use case is refined into behaviours, and each is anchored by one-line comments holding its identifier: <code>@implements_req</code> where the code produces a behaviour; <code>@tests_req</code> in a test of a scenario or of a path; <code>@accepts_req</code> in a test that accepts a path of a use case.</p>
+<div class="req-diagram"><svg viewBox="0 0 960 536" role="img" aria-labelledby="req-diagram-title req-diagram-desc"><title id="req-diagram-title">How a requirement is anchored to the code and to its tests</title><desc id="req-diagram-desc">A use case (StRS) is refined into SwRS behaviours. Cross-cutting rules are cited by the SwRS that rely on them. Three markers say where a requirement is anchored: one in the code that produces a behaviour, one in each test, and one in the test that accepts a path of a use case.</desc><rect class="box" x="50" y="20" width="290" height="128" rx="10"/><text class="name" x="66" y="50">StRS</text><text class="note" x="66" y="88">A use case a person can</text><text class="note" x="66" y="106">observe from the outside</text><text class="note" x="66" y="124">(user need)</text><rect class="box" x="400" y="20" width="290" height="128" rx="10"/><text class="name" x="416" y="50">SwRS</text><text class="note" x="416" y="88">One behaviour with its scenarios</text><text class="note" x="416" y="106">(nominal, refusal, boundary),</text><text class="note" x="416" y="124">derived from the StRS</text><rect class="box box-marker" x="740" y="20" width="200" height="128" rx="10"/><text class="name" x="756" y="46">Code</text><text class="mono" x="756" y="66">@implements_req</text><text class="note" x="756" y="88">The source that produces</text><text class="note" x="756" y="106">the behaviour carries the</text><text class="note" x="756" y="124">marker, next to it</text><rect class="box box-marker" x="400" y="204" width="290" height="128" rx="10"/><text class="name" x="416" y="230">Test</text><text class="mono" x="416" y="250">@tests_req</text><text class="note" x="416" y="272">A test of any level checks</text><text class="note" x="416" y="290">one scenario of the</text><text class="note" x="416" y="308">behaviour</text><rect class="box box-marker" x="50" y="204" width="290" height="128" rx="10"/><text class="name" x="66" y="230">Test</text><text class="mono" x="66" y="250">@tests_req</text><text class="note" x="66" y="272">A test walks a path of</text><text class="note" x="66" y="290">the use case</text><text class="note" x="66" y="308">through its behaviours</text><rect class="box box-marker" x="50" y="388" width="290" height="128" rx="10"/><text class="name" x="66" y="414">Acceptance test</text><text class="mono" x="66" y="434">@accepts_req</text><text class="note" x="66" y="456">A test walks a path of the</text><text class="note" x="66" y="474">use case end to end</text><text class="note" x="66" y="492">in the real product</text><path class="arrow" d="M344 84 H390"/><path class="arrow-head" d="M398 84 l-10 -5 v10 z"/><path class="arrow" d="M736 84 H702"/><path class="arrow-head" d="M692 84 l10 -5 v10 z"/><path class="arrow" d="M545 200 V160"/><path class="arrow-head" d="M545 148 l-5 10 h10 z"/><path class="arrow" d="M195 200 V160"/><path class="arrow-head" d="M195 148 l-5 10 h10 z"/><path class="arrow" d="M46 452 H26 V84 H38"/><path class="arrow-head" d="M48 84 l-10 -5 v10 z"/><rect class="box-cross" x="740" y="204" width="200" height="84" rx="10"/><text class="note" x="756" y="232">Cross-cutting rules,</text><text class="note" x="756" y="250">written once, cited with</text><text class="note" x="756" y="268">depends_on</text><path class="arrow-cross" d="M736 246 H716 V124 H700"/><path class="arrow-head cross" d="M692 124 l10 -5 v10 z"/></svg></div>
+<h3>A real example</h3>
+<p>This requirement is read from the report and the repository as they stand: its statement, a scenario, then the two comments that tie it to the code and to the test.</p>
+<article class="req-example">
+<p class="req-kind"><a href="Core/SwRS-CORE-001/index.html"><code>SwRS-CORE-001</code></a> &middot; derives from <code>StRS-CORE-001</code></p>
+<h4>Write CSV output</h4>
+<p>When export is requested, the service SHALL write the report as CSV output.</p>
+<p class="req-kind">Scenario: Export selected rows</p><ul><li>GIVEN a report containing selected rows</li><li>WHEN CSV export is requested</li><li>THEN the service returns UTF-8 CSV with one record per selected row</li></ul>
+<p class="req-kind">In the code, the marker next to the implementation: <code>src/export.py:14</code></p><pre tabindex="0" role="region" aria-label="Marker in src/export.py"><code>
+# @implements_req SwRS-CORE-001
+def export_rows(rows: list[list[str]]) -&gt; str:
+    r&quot;&quot;&quot;Return rows as comma-separated values (CSV) with Unix line endings.
+
+    Args:
+        rows:
+            String-valued rows to serialize.</code></pre><p class="req-kind">In the test, the marker above the test that checks it: <code>tests/test_export.py:14</code></p><pre tabindex="0" role="region" aria-label="Marker in tests/test_export.py"><code># StRS marker; the acceptance test in test_acceptance_export.py proves it.
+# @tests_req SwRS-CORE-001#S1
+# @tests_req StRS-CORE-001#S1
+def test_export_rows() -&gt; None:
+    assert export_rows([[&quot;name&quot;, &quot;note&quot;], [&quot;Ada&quot;, &quot;uses, commas&quot;]]) == (
+        &#x27;name,note\nAda,&quot;uses, commas&quot;\n&#x27;
+    )
+</code></pre></article>
+<h3>What keeps it in sync</h3>
+<p class="hint">Running <code>okfreq validate</code> checks the files and links, <code>okfreq lint --check</code> the navigation and <code>okfreq update-coverage --check</code> the markers, so a change that moves marked code or tests moves the markers in the same commit.</p>
+<h2>The figures</h2>
+<p class="hint">Counts come from the <code>okfreq generate-report</code> data and cover active requirements only (3 proposed); retired ones are counted below. Report generated 2026-12-17T00:20:03.961756+00:00. A use case reads as covered when the coverage mode of the project says so (see the reference); its retired behaviours do not count.</p>
+<div class="req-stats">
+<div class="req-stat"><strong>1</strong><span>StRS use cases</span></div><div class="req-stat"><strong>2</strong><span>SwRS behaviours</span></div><div class="req-stat"><strong>100%</strong><span>implemented (2 of 2)</span></div><div class="req-stat"><strong>100%</strong><span>tested (2 of 2)</span></div><div class="req-stat"><strong>100%</strong><span>fully traceable (2)</span></div><div class="req-stat"><strong>0</strong><span>SwRS with a marker exemption</span></div><div class="req-stat"><strong>1/1</strong><span>StRS paths tested</span><small>Counted from the scenarios: markers of the paths each StRS declares.</small></div><div class="req-stat"><strong>1/1</strong><span>StRS paths accepted</span><small>Paths with an acceptance marker.</small></div><div class="req-stat"><strong>1/1</strong><span>StRS covered</span><small>Follows the coverage mode; retired behaviours do not count.</small></div><div class="req-stat"><strong>4/4</strong><span>SwRS scenarios tested</span></div></div>
+<h3>Per area</h3>
+<div class="req-table-wrap"><table class="req-table short-labels"><thead><tr><th>Area</th><th>StRS</th><th>SwRS</th><th>Implemented</th><th>Tested</th><th>Paths tested</th><th>Paths accepted</th></tr></thead><tbody><tr><td><a href="Core/index.html">Report export</a></td><td>1</td><td>2</td><td>2 / 2</td><td>2 / 2</td><td>1 / 1</td><td>1 / 1</td></tr></tbody><tfoot><tr><td>Total</td><td>1</td><td>2</td><td>2 / 2</td><td>2 / 2</td><td>1 / 1</td><td>1 / 1</td></tr></tfoot></table></div>
+<h3>Retired requirements</h3>
+<p class="hint">Kept for their identifiers, never counted above; the History button shows them.</p>
+<div class="req-table-wrap"><table class="req-table short-labels"><thead><tr><th>Lifecycle</th><th>StRS</th><th>SwRS</th></tr></thead><tbody><tr><td>superseded</td><td>0</td><td>1</td></tr></tbody></table></div>
+</div>
+
+</main>
+<footer class="site-footer">Host footer</footer>
+<div class="search okfreq-report" id="search" hidden role="dialog"><div class="box"><div class="bar"><input id="q" type="search" placeholder="Search" aria-label="Search"><button type="button" id="search-close">Close</button></div><div id="results" class="results"></div></div></div>
+
+<script>window.hostSlash=0;addEventListener("keydown",e=>{if(e.key==="/")window.hostSlash++})</script>
+</body></html>
