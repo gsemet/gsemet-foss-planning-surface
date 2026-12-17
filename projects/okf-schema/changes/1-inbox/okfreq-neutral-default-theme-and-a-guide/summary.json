@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "okfreq: neutral default theme and a guide to embedding the chunks",
+  "summary": "Decided: neutral default colours (no warm tint), a docs/source how-to for embedding the chunks, the skill reference complete and routed. Part of 0.20.0, running batch, first. Open: the neutral values (Q36).",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "04b716ba790ec26322483b08f1015d34f2c35d310d60a5c2031e0a8312d9b451",
+    "02-answers.md": "86256913905fae5b9256a4b1e856a2484cf3d66beaff48d3617175ae9815e73d",
+    "intake/request.md": "b1304fb8063dd3b6290d821026d46d81465a6440ace6f70e6df93826f332f608"
+  },
+  "summarized": "2026-12-17T20:16:50Z"
+}

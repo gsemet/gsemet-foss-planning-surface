@@ -11,4 +11,4 @@ okfreq draws the requirements' Mermaid diagrams as SVG when it generates the rep
 Acceptance: Studio draws none of its 104 diagrams itself and gets the same cream look as today by setting variables only.
 
 Out of scope: an in-house drawing engine for Mermaid; changing Studio's code.
-Needs: the manifest of `okfreq-embeddable-report` (merged).
+Needs: the manifest of `okfreq-embeddable-report` (merged); the neutral defaults and the guide of `okfreq-neutral-default-theme-and-a-guide`.

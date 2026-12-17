@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Highlight a thread on a whole code block; fix hostBridgeInChromium",
+  "summary": "A thread on a whole code block highlights the block and shows its badge instead of being orphaned; line threads keep their passage; three other orphan cases get a badge; CFM example 20 is fixed; export, hidden comments covered. Flaky hostBridgeInChromium proved, then fixed. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "91e119473f1098a48c6a6794e8d6fdbeac8e1bcc24985c1594387b3a4f6fe1e4",
+    "02-answers.md": "12b9a5a18bdb95f24860a18e2bb6a623a78cef591faf328004ae9038af699b11",
+    "03-change-spec.md": "ab2093ff69af375936c018291435d533373b4275042ad0e2b03b8ac20756aa81",
+    "intake/request.md": "c730b7ed088f54422620a8f5a2fd175bf641837914822a8ff252977f1fcc81ae"
+  },
+  "summarized": "2026-12-17T20:17:48Z"
+}

@@ -22,3 +22,7 @@ Open points to grill: how the headless browser is provided and what happens with
 - Failures: a diagram Mermaid cannot draw stops the build ("Cannot draw the use case diagram of <id> (<file>): <mermaid message>"); a Chromium that does not start is a hard error ("run `just dev` to install it").
 - Chromium is installed by the Python `playwright` package of a uv group (`playwright install chromium`, `--with-deps` on Linux CI, a launch smoke check); it works on Windows without admin rights.
 - Source: the first ```mermaid fence of the `### Use case diagram` section.
+
+## Destination (2026-12-17)
+
+The user, relayed by the Chief of Staff: 0.20.0 contains everything, the SVG diagrams included (settles mermaid-svg-Q5: running batch batch-02, and 0.20.0 waits for this CR). Order: after the neutral theme and guide CR (its default colours are the drawing's defaults, and the guide receives the diagram variables), and last of the three.

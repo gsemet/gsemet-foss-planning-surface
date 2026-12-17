@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "okfreq: draw Mermaid diagrams as SVG with themable colours",
-  "summary": "The user decided okfreq draws the three Mermaid kinds as SVG at generation time, Studio's way, with every colour a CSS variable (black and white by default, cream for Studio). Grill open: browser dependency, determinism, pinning, destination.",
+  "summary": "Decided: okfreq draws the three Mermaid kinds as SVG at generation, Studio's way, every colour a CSS variable. Part of 0.20.0, running batch, last. Open: mermaid-svg-Q1 to Q4 and Q6.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "01-intent.md": "894582afcf70e7aad0827f6e037e4ac964279fcfc0eb88c76256db5c67b0ca22",
-    "02-answers.md": "e5f67d7b4edf04dabd85e9f493118edac5c50bcd4ee7755e8320ddaa9214d25f",
+    "01-intent.md": "0359a0e7f480dfc6ae30a9efb5e6338f1117d5f0df6eb4831a96c7d2e3ceb1fe",
+    "02-answers.md": "d152890088ca43c058aa0e3334665584a6eb802517bcf5efd6d831b1fff354bd",
     "intake/request.md": "cdb4b65764ccecff9c8a7d5af1f2afbaefd52cc11ccc867bd1f3b096b2f067d5"
   },
-  "summarized": "2026-12-17T12:09:17Z"
+  "summarized": "2026-12-17T20:16:52Z"
 }
