@@ -1,1 +1,50 @@
-✔ CR-632: a comment is created, then a block elsewhere is edited: the page is the loaded page (3350.2089ms)
+✔ CR-632: a comment is created, then a block elsewhere is edited: the page is the loaded page (3348.4309ms)
+✖ CR-632: a comment is created and deleted, then a block elsewhere is edited: the page is the loaded page (10890.0935ms)
+✖ CR-632: a comment is created, then an edit brings the blocks back to their former lines: the page is the loaded page (2432.0831ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17165.2515
+
+✖ failing tests:
+
+test at out\test\host-web\commentThenEditInChromium.test.js:152:26
+✖ CR-632: a comment is created and deleted, then a block elsewhere is edited: the page is the loaded page (10890.0935ms)
+  AssertionError [ERR_ASSERTION]: a comment is created and deleted, then a block elsewhere is edited: the edited Studio is not the loaded one: content, token 525: ["</button>Heading 30","<span data-okf-comment-start=\"t_0a212d0d\" hidden=\"\">","</span>"] <> ["</button>Heading 30","</h2>","<p data-end-line=\"235\" data-line=\"235\" data-sphinx-preview-block=\"source-block-89\" data-sphinx-preview-document=\"file:///project/doc.md\" data-sphinx-source-end-line=\"235\" data-sphinx-source-file=\"/project/doc.md\" data-sphinx-source-line=\"235\" dir=\"auto\" tabindex=\"0\">Body paragraph 30 with a "]
+  + actual - expected
+  
+  + 'content, token 525: ["</button>Heading 30","<span data-okf-comment-start=\\"t_0a212d0d\\" hidden=\\"\\">","</span>"] <> ["</button>Heading 30","</h2>","<p data-end-line=\\"235\\" data-line=\\"235\\" data-sphinx-preview-block=\\"source-block-89\\" data-sphinx-preview-document=\\"file:///project/doc.md\\" data-sphinx-source-end-line=\\"235\\" data-sphinx-source-file=\\"/project/doc.md\\" data-sphinx-source-line=\\"235\\" dir=\\"auto\\" tabindex=\\"0\\">Body paragraph 30 with a "]'
+  - undefined
+  
+      at sameAsLoaded (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\commentThenEditInChromium.test.js:111:16)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\commentThenEditInChromium.test.js:173:17)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'content, token 525: ["</button>Heading 30","<span data-okf-comment-start=\\"t_0a212d0d\\" hidden=\\"\\">","</span>"] <> ["</button>Heading 30","</h2>","<p data-end-line=\\"235\\" data-line=\\"235\\" data-sphinx-preview-block=\\"source-block-89\\" data-sphinx-preview-document=\\"file:///project/doc.md\\" data-sphinx-source-end-line=\\"235\\" data-sphinx-source-file=\\"/project/doc.md\\" data-sphinx-source-line=\\"235\\" dir=\\"auto\\" tabindex=\\"0\\">Body paragraph 30 with a "]',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host-web\commentThenEditInChromium.test.js:152:26
+✖ CR-632: a comment is created, then an edit brings the blocks back to their former lines: the page is the loaded page (2432.0831ms)
+  AssertionError [ERR_ASSERTION]: the block says the line it has in the text
+  
+  '481' !== '475'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-632\out\test\host-web\commentThenEditInChromium.test.js:172:24)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '481',
+    expected: '475',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
