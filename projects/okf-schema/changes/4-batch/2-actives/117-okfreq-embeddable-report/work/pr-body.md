@@ -45,8 +45,8 @@ None.
 <details>
 <summary>Test plan</summary>
 
-- [x] Local gate at 9e9b1f6: `just preflight` green (run with `PYTHONUTF8=1` on Windows).
-- [x] Review: approved at 9e9b1f6 (carried from f87e521, committed as d92dbfa).
+- [x] Local gate at 7074ac8: `just preflight` green (run with `PYTHONUTF8=1` on Windows).
+- [x] Review: approved at 707654a, committed as d89eb08.
 - [ ] Verified: not yet.
 - [ ] CI green: not yet.
 
