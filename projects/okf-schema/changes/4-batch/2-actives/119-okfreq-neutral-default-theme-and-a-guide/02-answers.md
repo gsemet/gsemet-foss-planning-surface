@@ -27,3 +27,8 @@
 
 - studio-share-Q42 (the user): A. The focus ring of okf-schema's own site header and footer (`site.css`, outside `.okfreq-report`) also becomes `#333333`, so the whole page has one ring colour.
 - Dark apart grey: the rule of studio-share-Q39 wins. `#8f8f8f` is too close to the dark optional-step grey `#8e8e8e`, so the coder picks a grey that meets every constraint, such as `#a6a6a6`. No new question: Q39 A already said "any neutral grey meeting the constraints".
+
+## Approval (2026-12-17)
+
+- neutral-theme-Q1 A: the user approved the Change Specification (`03-change-spec.md`, run 3)
+  as written.

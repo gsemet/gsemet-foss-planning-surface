@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "okfreq: draw Mermaid diagrams as SVG with themable colours",
-  "summary": "Spec written: okfreq draws the 3 Mermaid kinds as SVG at generation (Playwright extra, shipped Mermaid 12.4.1, sentinel colours to --okfreq-* vars, ids from req ID, warning without browser, stop on bad diagram). 8 open questions: fonts across OSes, var names, site fallback, CI fail, own diagram.",
+  "summary": "Spec revised with Q7-Q13: byte-identical SVG on Linux only, six --okfreq-diagram-* vars with fallbacks, site keeps browser drawing without Chromium, --require-diagrams, own StRS diagram on Pages and RTD, single-page section, accTitle. 2 open: RTD strictness.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "0359a0e7f480dfc6ae30a9efb5e6338f1117d5f0df6eb4831a96c7d2e3ceb1fe",
     "02-answers.md": "84c6f56a19ca165d2494e3daf7d6157d093e2590e15da318b8588827a0aa9a1d",
-    "03-change-spec.md": "a6421f1b760289612aacfb4c64c85ad7b9c0d795c8425967a618f7d33e5e0e5a",
+    "03-change-spec.md": "0824c950e4b466740e0cacdd839912d49f9f185c2552802a24a6e2218f4e9059",
     "intake/request.md": "cdb4b65764ccecff9c8a7d5af1f2afbaefd52cc11ccc867bd1f3b096b2f067d5"
   },
-  "summarized": "2026-12-17T21:30:06Z"
+  "summarized": "2026-12-17T21:32:49Z"
 }
