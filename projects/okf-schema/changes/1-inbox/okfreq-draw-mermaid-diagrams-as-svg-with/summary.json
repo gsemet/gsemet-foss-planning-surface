@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "title": "okfreq: draw Mermaid diagrams as SVG with themable colours",
-  "summary": "okfreq draws the three Mermaid kinds as SVG at generation (optional Playwright extra, pinned Mermaid 12, sentinel colours to CSS variables, same SVG everywhere, warning without browser, stop on a bad diagram). 0.20.0, last. Grill done.",
+  "summary": "Spec written: okfreq draws the 3 Mermaid kinds as SVG at generation (Playwright extra, shipped Mermaid 12.4.1, sentinel colours to --okfreq-* vars, ids from req ID, warning without browser, stop on bad diagram). 8 open questions: fonts across OSes, var names, site fallback, CI fail, own diagram.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "0359a0e7f480dfc6ae30a9efb5e6338f1117d5f0df6eb4831a96c7d2e3ceb1fe",
     "02-answers.md": "80adfe07ce59c590397d27031fef665b37bce224f52e3e5bd12a93491d0173ea",
+    "03-change-spec.md": "a6421f1b760289612aacfb4c64c85ad7b9c0d795c8425967a618f7d33e5e0e5a",
     "intake/request.md": "cdb4b65764ccecff9c8a7d5af1f2afbaefd52cc11ccc867bd1f3b096b2f067d5"
   },
-  "summarized": "2026-12-17T20:35:17Z"
+  "summarized": "2026-12-17T20:40:46Z"
 }

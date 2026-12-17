@@ -20,3 +20,12 @@ Short name: `gfm-gaps`
 Destination: next batch (3-ready).
 
 Spec critic: yes; it changes what the Studio does with unsafe HTML, so a mistake would be a security one.
+
+## Series 4 (2026-12-17, the owner; recorded after the CR had joined batch-15)
+
+7. gfm-gaps-Q7, e-mail autolink before a version number (spec question 1): "Plus prudent": stricter than GitHub. No e-mail link when the address does not end in a letter, and also never when a version number follows the `@`: `lodash@4.17.21`, `react@19.0.0-rc` and `pkg@1.x` all stay text. A declared deviation from GitHub, written in the CFM page.
+8. gfm-gaps-Q8, single tildes inside words (spec question 6 area): "Non, garder ces plages": a tilde glued between two characters does not strike, so "5~10 and 20~30" stays as written, while `~x~` is struck. A declared deviation from GFM, written in the CFM page.
+
+Settled by the Griller on the recommendations (no behaviour choice left to the owner): the inline code shortcut also works in a table cell; one of the nine tags inside a removed container goes with its container; one of the nine tags directly in a raw `<table>`, outside any cell, shows its text above the table; the specification's questions 2 to 6 and 8 follow their recommendations (Ctrl+E / Cmd+E).
+
+The spec critic's first pass (11 findings) is in `work/spec-critique-1.md`; the specification was not rewritten for it nor for answers 7 and 8 before the CR joined the batch.
