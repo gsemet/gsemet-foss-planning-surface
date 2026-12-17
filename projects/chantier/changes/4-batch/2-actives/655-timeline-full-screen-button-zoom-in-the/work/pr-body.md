@@ -36,12 +36,12 @@ Grade: 2
 
 ## Autonomous decisions
 
-- Browser full screen is requested on `document.documentElement`, not on the view's frame as the specification wrote it: only a full-screen element's descendants render, so the frame would have hidden the file panel and the tooltips.
+- Browser full screen is requested on `document.documentElement`, not on the view's frame as first planned: only a full-screen element's descendants render, so the frame would have hidden the file panel and the tooltips.
 - To let the fixed frame cover the window, the full page switches off the page's size container (`.view`) and the sticky `.main` while it is on; the frame becomes the size container for its own contents.
 
 ## Known gaps
 
-- The full page and the browser's full screen are not kept in the address or across a reload, as decided.
+- The full page and the browser's full screen are not kept in the address or across a reload, by design.
 - iPhone Safari offers no browser full screen, so only the full page is there.
 
 <details>
@@ -65,7 +65,7 @@ Users get a larger working view, links that keep the zoom, and arrows whose orig
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): a node probe of the router's `z=` and the zoom clamping (`tests/web_zoom_address.mjs`, run by `tests/test_web_zoom_address.py`)
-- [x] Local gates at `fd3abc2`: `just check-changed origin/main`: pass
+- [x] Local gates before the commit that became `fd3abc2`: `just check-changed origin/main`: pass
 - [x] Evidence: before at `dfcd170`, after at `fd3abc2`
 - [x] Review: approved at `f6e2f36`; the later change to the pills approved at `fd3abc2`
 - [x] Verified at `fd3abc2`
