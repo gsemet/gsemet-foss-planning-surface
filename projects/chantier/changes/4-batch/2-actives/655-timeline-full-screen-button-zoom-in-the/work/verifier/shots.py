@@ -21,7 +21,7 @@ def scenario(ds, b, url):
     page.evaluate("() => { const b = document.querySelector('[data-scroll=gantt]'); b.scrollTop = 120; }"); page.wait_for_timeout(500)
     snap(page, "gantt-1400x600-scrolled-120")
     c.close()
-    if TAG.startswith("f6e2f36"):
+    if True:
         for (w, h, n) in ((1400, 860, "desktop"), (375, 812, "phone")):
             c = ctx(ds, b, w, h); page = c.new_page()
             ds.goto(page, url, "batch&t=timeline", "shop-api"); ds.settle(page)
