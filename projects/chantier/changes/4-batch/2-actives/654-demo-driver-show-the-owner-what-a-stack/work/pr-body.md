@@ -42,10 +42,10 @@ Owners are offered a demo at the end of a stack or a batch. Users who set `demo-
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (they fail on the previous code)
 - [x] Local gates at `4fb0ef0`: `just check-changed`: pass (4866 passed); the long gate `scenario` on Windows: pass
-- [ ] Evidence: command output and tests
+- [x] Evidence: command output and tests, recorded in the verification at `4fb0ef0`
 - [x] Review: approved in round 4 (4 rounds); the head `4fb0ef0` is a clean rebase move of the approved diff
-- [ ] Verified at `<sha7>`
+- [x] Verified at `4fb0ef0`
 
 </details>
