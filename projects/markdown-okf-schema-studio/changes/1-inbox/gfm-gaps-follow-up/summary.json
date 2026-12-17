@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Finish the GFM gaps: version numbers after @, glued tildes, docs",
+  "summary": "Specified for batch-15. No mail link when a digit follows @; a single tilde between letters or digits stays text; tests for points 4-6 and table alignment; CFM 0.1, changelog, skill and SwRS updated. One question: owner agreement to correct approved StRS GFM-003.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "c7546140df5b16d5f486255d65a78a9eec0a6bb579e63c30265e8e66e2134572",
+    "02-answers.md": "aef56215afe12bbaa21e872feac7d90275168eb210ed16806f2fe81113b93500",
+    "03-change-spec.md": "3f4f5e8b9937ef1c012040d6aa633abad8813ef4b75597a8144908e4bd6de7bf",
+    "intake/request.md": "2ea792775aea8da0526902f3190e1cc0f1785df85322c179ac8c07dad286c60b"
+  },
+  "summarized": "2026-12-17T22:39:52Z"
+}
