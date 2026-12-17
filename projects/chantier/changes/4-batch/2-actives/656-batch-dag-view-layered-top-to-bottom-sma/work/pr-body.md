@@ -11,11 +11,11 @@ A batch's page gets one more view, a **DAG** tab: a real dependency graph drawn 
 - The DAG zooms (buttons, Ctrl and wheel, pinch), keeps its zoom in the address as `z=`, and has the full-page button.
 - `DESIGN.md` ("The Batch DAG" and a component row) and `docs/chantier-web.md` describe the view.
 
-No screenshot: the docs image is not captured yet; `scripts/docs_screenshots.py` gains the `batch-dag` step for it.
+No screenshot: the forge's command line cannot attach an image, and the docs image is not committed (see Known gaps).
 
 ## Blast radius
 
-Grade: **1**. A new tab and new files; shared code touched is a card variant, a one-line head-lighting rule and the tab and zoom lists. A plain `git revert` restores the previous behaviour.
+Grade: **1**. A new tab and new files; shared code touched is a card variant, the Graph's hover-lighting code (refactored so the DAG's heads share it), the Graph legend's export and the tab and zoom lists. A plain `git revert` restores the previous behaviour.
 
 ## Autonomous decisions
 
@@ -25,7 +25,7 @@ Grade: **1**. A new tab and new files; shared code touched is a card variant, a 
 
 ## Known gaps
 
-- The docs image of the DAG tab is not taken yet.
+- The docs image `docs/chantier-web/batch-dag-pc.png` is not committed, so `docs/chantier-web.md` shows no DAG image. `scripts/docs_screenshots.py` has the `batch-dag` step and `just docs-screenshots` produces the image.
 
 <details>
 <summary>Details</summary>
@@ -35,6 +35,7 @@ Grade: **1**. A new tab and new files; shared code touched is a card variant, a 
 - `js/model/dag-layout.js`, `dag-order.js`, `dag-route.js`: the pure layout.
 - `js/views/batch-dag.js`, `batch-dag-zoom.js`: the view and its zoom; `batch.js`, `router.js`, `router-keys.js`: the tab, fill rule and `z=`.
 - `css/components/card-dag.css`, `css/views/batch-dag.css`, a `card-lines` variant in `card.css`.
+- `js/views/batch-graph.js`: the hover-lighting helpers also light a head that names both its ends; `batch-graph-view.js` exports `legend()`.
 - `tests/web_dag_probe.mjs` and `test_board_dag_web.py`.
 
 ## Impacts
@@ -43,12 +44,12 @@ Users see a sixth tab on a batch's page. The Batches page is unchanged.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [x] Local gates at `72f1ff6`: `just scenario` pass (Windows); the PR's CI is the pre-push gate
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): `test_board_dag_web.py` and `web_dag_probe.mjs`
+- [x] Local gates at `6335606`: `just scenario` pass (Windows); the PR's CI is the pre-push gate
+- [x] Evidence: after at `6335606`: 17 cards of 144x78 with number and badge on one row, layers and strip as the design, hover, click, zoom with `z=`, full page, closed batch
+- [x] Review: approved at `72f1ff6` (round 2 diff, committed as `6335606`)
+- [x] Verified at `6335606`
+- [x] CI green at `6335606`: `check` on all three systems, `scenario`, `eval-dry-run`
 
 </details>
 
