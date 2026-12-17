@@ -1,0 +1,3 @@
+tiers/swrs/editing/SwRS-MDOKFSTUDIO-EDIT-139.md: SwRS-MDOKFSTUDIO-EDIT-139: title-length: 78 characters, at most 70
+tiers/swrs/editing/SwRS-MDOKFSTUDIO-EDIT-140.md: SwRS-MDOKFSTUDIO-EDIT-140: title-length: 80 characters, at most 70
+requirement wording: 720 requirements checked, 2 warnings (advisory), 0 exceptions applied
