@@ -26,6 +26,7 @@ flowchart LR
 - `applyEditMode` no longer calls the page-wide table, list and insert-point refreshes; blank-line blocks stay placed for the whole page.
 - The open path of a block (`blockEditor.ts`, `mappedBlocks.ts`, `blockSelectionView.ts`) looks at the block and its neighbours instead of calling `topLevelMappedBlocks()` page-wide; the selection anchor is remembered lazily. The footnote case keeps the line-order neighbours of today.
 - Export removes the handle attributes (`src/core/export/exportContent.ts`).
+- When handles are built for a table after the width mode measured it, `handleZone.ts` measures the width again, so breakout table column handles stay on their columns.
 - SwRS EDIT-138 to EDIT-140 (`proposed`), EDIT-020 and StRS EDIT-007 amended.
 
 ## Impacts
@@ -38,18 +39,19 @@ Grade: **2**. The edit handles are shared code used by threads, content patches 
 
 ## Known gaps
 
-- No figure: no `just perf-campaign` run was made for this change, so no speed or memory gain is claimed. To measure later: `just perf-campaign --document 500k,2m,diagrams` before and after, with the stop rule of the specification.
+- No figure: no `just perf-campaign` run was made for this change, so no speed or memory gain is claimed. To measure later: `just perf-campaign --document 500k,2m,diagrams` before and after, with the stop rule of the change specification, which was not measured.
 - Turning edit mode off drops the handles built so far instead of hiding them by CSS; the cost follows the handles built, not the document.
 - The first Tab press builds every handle once, so a keyboard user pays the full cost once.
 - On a page with a footnote, each block reads its neighbours page-wide, as before, so no saving applies there.
 - `syncLinkFollowHints`, `setFrontmatterEditCells`, `markWideTables` and `blankLines.refresh` stay page-wide.
+- The changelog line ends with an internal change request number instead of this pull request's number.
 - The step that explains the 14 to 32 s edit-mode exit and the diagram step were not run (they need profiles on the campaign machine).
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): `test/page/editHandlesNearViewportInChromium.test.ts` (counters red on the previous code; Tab-order and edit-off tests are guards)
-- [ ] Requirements: SwRS EDIT-138 to EDIT-140 added, EDIT-020 amended, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one `perf:` line, no figure
-- [ ] Local gates: unit 7428 tests, 0 fail; check:limits, boundaries, markers pass; okfreq validate pass
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code): `test/page/editHandlesNearViewportInChromium.test.ts`; 2 of its 5 tests fail on the previous code (the growth counters and the first Tab building the rest), the Tab-order and edit-off tests are guards (verified at 4b7f927 by running them on the base and at the head)
+- [x] Requirements: SwRS EDIT-138 to EDIT-140 added, EDIT-020 amended, markers in code and tests, `just requirements-update`
+- [x] Changelog: one `perf:` line, no figure
+- [x] Local gates: `just check` passes at 4b7f927
+- [x] Review: inspector approved the last round at 6eafad8e (committed as 4b7f9274)
+- [x] CI green: all pull request checks at 4b7f927, and the heavy run (integration, acceptance, stress, perf, visual) 49952365696, after one re-run each of two jobs that failed for infrastructure reasons (a Python worker crash, a VS Code download timeout)

@@ -1,0 +1,42 @@
+# CR-653 investigation
+
+Web root `W` = `skills/chantier/scripts/cli/src/chantier/clients/web/`. Base already holds CR-638 (slots: `batch-timeline-slots.js`, `slots.height`) and CR-649 (closed batch drawn by the same view, `draw.closed`, `lane.span`/`lane.none`). CR-643's drag tests (`tests/test_web_pan_drag.py`, `tests/web_pan_drag.mjs`) are present.
+
+## What exists
+
+- `W/js/views/batch-timeline.js`: `render()` builds one `.tl-canvas` = bands (pauses), one SVG (grid, now, rails, curves, points), `.axis`, slot rows, lead lane, lanes. Module state `lit`, `stop`, `reading` is put back in `after()`. `light()` toggles `.lighting` on the svg and `.lit` on `.curve[data-lane]`.
+- The box `.tl-scroll` already scrolls both ways (`overflow:auto`, `batch-views.css:156`), so a `position:sticky; top:0` band inside the canvas works (the prototype does exactly this: `.tl-band{position:sticky;top:0;z-index:6;height:82px;background:var(--panel);border-bottom:1px solid var(--line)}`, `.tl-hl` the 0.2 tint, 30px high).
+- `batch-timeline-lanes.js`: `runParts(lane,n,i,ctx)` makes blocks (`block()`, key `tlb-i-n-b`) and curves (`curves()`, `data-lane=i`, no run id). Constants `AXIS=30`, `LEAD_H=52`, `RAIL_Y=68`; the SVG height is `AXIS + slots.height + leadH + lanes*LANE_H`. `batch-timeline-lane.js`: `spanParts` (closed batch's one bar `.blk.spn`, dots `.mk`, key `tlb-i-0-n`); `laneOf`.
+- `W/js/ui/pan-drag.js`: `OWN` selector (`.blk, .lhead, [data-nav], [data-open]...`) refuses a drag start; `bindDrag(root, boxesOf, onDrag)`; `swallowClick()` after a moved drag. `pan.js` `bindPan(root, zoom, {drag})` calls `bindDrag(root, boxOf)`. Users: Timeline, Gantt, Kanban (`bindPan`), Batches page (own `bindDrag`).
+- `W/js/main.js` `closeInnermost()` order: menu, journal, page `selection` (the Triage's slugs, not ours), panel, help topic. Escape handler is on `document`.
+
+## Smallest change
+
+1. Band: render the axis, the slot rows and the lead lane inside one `<div class="tl-band">` (sticky, opaque, bottom border), height computed `AXIS + slots.height + LEAD_H` (82/124/166; closed batch has no lead: `AXIS + slots.height`, no band at all if only the axis is wanted still sticky). Lanes keep their `top` offsets (they are inside the canvas, below a band in flow, or keep absolute coordinates via a `margin-top`; keep `yc` math in `runParts` consistent: today `yc = AXIS+offset+LEAD_H+i*LANE_H+TRACK_Y`, unchanged if the band stays in flow at the top). The SVG overlaps the canvas from `top:0`; the lines pass under the band (z-index) so the band must repeat the SVG's top part (rails, forks, curve starts, hour grid) as in the prototype: a second SVG of band height clipped to the band, sharing the same drawn elements, with `data-key` only on one copy (lighting must toggle `.lit` in both: `light()` uses `$$('.curve', svg)` on one svg, change to the whole root). Set `scroll-padding-top` on `.tl-scroll` from the band height (a `data-vars` on the box) so arrow-key focus never hides behind the band. Do not use `overflow:hidden` on the band (the `.lhead` sticks to the left edge). Existing hours `.tk`/lead head keep working: `.lhead` is `position:sticky;left` inside `.hrow`; sticky inside a sticky parent is fine.
+2. Selection: module state `picked` = list of run ids `${batchKey}|${unit}|${run.start}` (not lane index). `block()`/`curves()`/`spanParts` get `data-run`, blocks get `aria-pressed`. A delegated click on `.blk, .mk` (existing click delegation at `bind()`) replaces/adds/removes per the spec's table; click on `.lhead` and `.slot` leave it; click on the canvas background (not `OWN`) clears; Enter/Ctrl+Enter work through the button's native click (Ctrl/Meta read from the click event, Enter on a button fires `click` with `ctrlKey`). `after()` re-applies: classes `.sel` on blocks (re-render already sets `aria-pressed` from `picked` in `render`), `.lit` on curves, and the tint spans in the band (`.tl-hl` per run: x from start-line x to end-line x, or `scale.xNow` when open; colour class of its lane). Drop ids that no longer match any run (a redraw with another batch: store the batch id with the selection, reset when it differs). `light()` returns early when `picked.length`.
+3. Escape: the Timeline exports `clearPicked()`/`hasPicked()`; `closeInnermost()` gets a last `else if` calling it. Must only act when the Timeline is mounted (module state is reset in the `mount` cleanup).
+4. Drag: `bindDrag(root, boxesOf, onDrag, { own })`/`bindPan(root, zoom, { grab: true })`: when set, the `OWN` test ignores `.blk, .mk, .lhead` (and their `[data-nav]`/`[role=link]`), still refuses `a, button...` that are not those. Only `batch-timeline.js` passes it. `onMouseDown` calls `preventDefault()` and focuses the box: the press from a block that does not move must still focus the block and click (so with the option do not preventDefault until moved, or refocus the pressed element). `swallowClick` stays; `DRAG=5` as is.
+5. CSS: `.blk.sel`/`.mk.sel` outline 2px in `currentcolor` (pip: `outline-offset`/`box-shadow 0 0 0 1px var(--panel)` then outline); `.curve` opacity .55 -> .42, `.lighting` .18, `.lit` 1 unchanged; `.tl-hl` tint opacity .2; cursors (pointer on a block, `grab` elsewhere, `grabbing` under `.panning`). All positions via `data-vars` (CSP bans `style`).
+6. i18n: `batch.tl_hint` in `W/js/i18n/en-batch.js` and `fr-batch.js` (the closed hint `tl_hint_closed` too, since selection applies there; the spec names only `tl_hint`, check with the card-size/i18n parity tests).
+7. Docs: `W/DESIGN.md` "The Batch Timeline" and "Navigation"; `docs/chantier-web.md` Timeline and Moving-around paragraphs; retake `docs/chantier-web/batch-timeline-pc.png` (`just docs-screenshots`, view `batch-timeline`).
+
+## Risks
+
+- Hard-coded 62/52/30/38 numbers in CSS and JS (`.lane{height:62px}`, `.lane.lead{height:52px}`, `.axis{height:30px}`, `.blk{top:31px}`, `RAIL_Y`, `.slot` rows): the band must not change them; search for `82`, `RAIL_Y`, `AXIS`, `LEAD_H` in `batch-timeline*.js`, `batch-timeline-slots.js/css`, `model/timeline.js`, `test_board_timeline*.py` before editing.
+- Duplicated SVG top part: ids and `data-key` must not repeat (test 1); `light()` and the tint must reach both copies. `pointer-events:none` on both svgs.
+- A run's id by start: two runs of one lane are two ids; the live redraw replaces the markup, so the selection must be re-applied in `after()` as `lit` is. A closed batch's span lane has `lane.runs[0]` with start/end (bar), no curve; a CR with only `ended` and `none` lanes have nothing to select (no `data-run`).
+- Drag on a block: `mousedown` preventDefault today removes focus from the pressed block; keep click+focus when not moved. Gantt/Kanban/Batches must keep `OWN` (default off; tests of CR-643 stay green).
+- Escape order in `main.js`: `selection` there is Triage's; do not confuse. Shift of lanes during a batch (CR-649 `lane` order) is why the id is not the index.
+- Touch/phone: the band is sticky in the box which `touch-action: pan-x pan-y`; check the phone (`.batch.fill [data-pan-box]`).
+- Card-size/i18n parity tests (`test_*` over `i18n`) must see both languages for the changed key.
+
+## Questions only the user can answer
+
+None. (Spec's `tl_hint` only vs `tl_hint_closed`: I would update both, no question needed.)
+
+## Evidence plan
+
+Kind: visible web change plus tests.
+- Tests (few, parametrized): extend `tests/web_timeline_slots_render.mjs` style with a new `.mjs` that renders the shipped Timeline module (band height for 0/1/2 slot lines, no repeated `data-key`, selection cases, redraw with shifted lanes, tint start/end/open) and extend `tests/web_pan_drag.mjs`/`test_web_pan_drag.py` for the `grab` option (block press >=5px drags, <5px clicks; without option no drag). Existing `test_board_timeline*.py`, `test_board_pan_web.py`, DESIGN tests stay green.
+- Screenshots by `.agents/guidelines/screenshots.guidelines.md`: `just docs-screenshots-pr <out> <checkout> batch-timeline` on the detached base (before) and the worktree (after), clock fixed, demo data; the batch must be tall enough to scroll (else a scripted Playwright scroll of the box on the demo); with no selection, with two runs selected (one open), scrolled down, plus the phone width. Compare with `work/prototype-timeline.html`.
+- Cannot be shown by a still: the drag, Ctrl+Enter, live redraw keeping the selection, Firefox behaviour; the Verifier checks these by hand with a mouse.
