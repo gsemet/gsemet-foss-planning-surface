@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Batch views: full page, zoom in the address, arrow origins",
+  "summary": "Specified, 4 open questions: a full-page then browser full-screen button and a z= zoom key for every view that zooms (Timeline, Gantt, Kanban, Batch graph); a dot and an origin CR pill, kept in view, on each Gantt vertical arrow.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "e1bf260e28ddd3e46585f6bbdf2870cb112bbd015378a4a62a60eb8daebfd153",
+    "02-answers.md": "d48842484d5d94b765420bff61c336d95b0d11b949153d5ae14ea1a3fe6847ef",
+    "03-change-spec.md": "8a5d8db8d3489fd5089eec493945b13b7b3e44e553475fde4f2590a2bbc612cb",
+    "intake/request.md": "85999522295dff44a749553448d6d4274514b7f792fe4fd1c35a3d3c982da9bb"
+  },
+  "summarized": "2026-12-17T17:27:10Z"
+}
