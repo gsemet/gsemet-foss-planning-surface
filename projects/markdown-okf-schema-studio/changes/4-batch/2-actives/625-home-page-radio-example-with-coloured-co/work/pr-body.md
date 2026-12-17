@@ -31,9 +31,9 @@ Grade: **1**. The change is confined to the site generator under `test/site/` an
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: No user-facing change (the site is not part of the shipped extension)
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates at `4bffc55`: `just check` passed (unit, contracts, security, boundaries, requirements lint); `just ci-viewer-graph` passed on the working tree before the commit
+- [x] Review: approved at `b7f196e` (round 2), committed as `4bffc55`
 - [ ] CI green
