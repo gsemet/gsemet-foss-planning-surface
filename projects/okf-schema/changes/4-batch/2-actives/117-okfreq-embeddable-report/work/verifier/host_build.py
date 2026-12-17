@@ -72,9 +72,10 @@ PAGE = """<!doctype html>
 HIST = '<input type="checkbox" id="history" aria-label="History"><label for="history">History</label>\n'
 SBTN = '<button type="button" id="search-open">Search</button>\n'
 SEARCH = '<div class="search okfreq-report" id="search" hidden@SLASH@ role="dialog"><div class="box"><div class="bar"><input id="q" type="search" placeholder="Search" aria-label="Search"><button type="button" id="search-close">Close</button></div><div id="results" class="results"></div></div></div>'
+PARTIAL = {"nobox": "", "noresults": '<div class="search okfreq-report" id="search" hidden><div class="box"><input id="q"></div></div>'}
 SLASH_PROBE = '<script>window.hostSlash=0;addEventListener("keydown",e=>{if(e.key==="/")window.hostSlash++})</script>'
 
-def build(name, extra_css="", order="after", viewer=True, hist=True, search=True, slash_off=False, wrap=False, scripts=True, body_tweak=None, js_off_note=False):
+def build(name, extra_css="", order="after", viewer=True, hist=True, search=True, slash_off=False, wrap=False, scripts=True, body_tweak=None, js_off_note=False, partial=None):
     root = OUT / name / "deep" / "dir"
     if root.parent.parent.exists():
         shutil.rmtree(root.parent.parent)
@@ -100,7 +101,7 @@ def build(name, extra_css="", order="after", viewer=True, hist=True, search=True
         html = (PAGE.replace("@TITLE@", page["title"]).replace("@LINKS@", links).replace("@ROOT@", r)
                 .replace("@CRUMBS@", crumbs).replace("@HIST@", HIST if hist else "")
                 .replace("@SEARCHBTN@", SBTN if search else "")
-                .replace("@SEARCH@", SEARCH.replace("@SLASH@", ' data-okfreq-slash="off"' if slash_off else "") if search else "")
+                .replace("@SEARCH@", (SEARCH.replace("@SLASH@", ' data-okfreq-slash="off"' if slash_off else "") if partial is None else PARTIAL[partial]) if search else "")
                 .replace("@SCRIPTS@", sc).replace("@EXTRA@", SLASH_PROBE)
                 .replace("@BODY@", body))
         t = root / page["body"]; t.parent.mkdir(parents=True, exist_ok=True); t.write_text(html, encoding="utf-8")
@@ -123,5 +124,7 @@ build("noctl", "", hist=False, search=False)
 build("somectl_hist", "", search=False)
 build("somectl_btn", "", hist=False)
 build("slashoff", "", slash_off=True)
+build("some_nobox", "", partial="nobox")
+build("some_noresults", "", partial="noresults")
 build("noscript", "", scripts=False)
 print("ok", sorted(p.name for p in OUT.iterdir()))

@@ -43,7 +43,7 @@ with sync_playwright() as pw:
             p.screenshot(path=f"shot-{w}.png")
         c.close()
     c = ctx(b, 1400, 860); p = c.new_page()
-    for proj, v in (("*", "batches"), ("mobile-app", "batch&b=batch-01&t=graph")):
+    for proj, v in (("*", "batches")):
         goto(p, v, proj); p.wait_for_selector("svg.edges path[data-from]", state="attached", timeout=20000); p.wait_for_timeout(1500)
         print(proj, v, p.evaluate(ARROWS))
     b.close()

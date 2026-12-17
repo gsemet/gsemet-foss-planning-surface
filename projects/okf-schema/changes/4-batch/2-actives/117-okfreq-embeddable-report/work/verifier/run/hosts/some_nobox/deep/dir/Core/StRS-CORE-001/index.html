@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Export a report | Host</title>
+<link rel="stylesheet" href="../../viewer.css"><link rel="stylesheet" href="../../host.css">
+</head><body>
+<header class="site-header"><a href="../../index.html">Host site</a><nav><a href="../../index.html">Areas</a> / <a href="../../Core/index.html">Report export</a> / StRS-CORE-001</nav>
+<input type="checkbox" id="history" aria-label="History"><label for="history">History</label>
+<button type="button" id="search-open">Search</button>
+</header>
+<div class="hostbox"><h2>Host heading</h2><table><tr><th>A</th><th>B</th></tr><tr><td>1</td><td>2</td></tr></table>
+<ul><li><a href="#x">host link one</a></li><li><a href="#y">two</a></li></ul><p id="hostp">host paragraph <a href="#z">link</a></p></div>
+<main class="content">
+<div class="okfreq-report area-1">
+<p class="eyebrow"><span class="sw area-1"></span>Use case StRS-CORE-001</p>
+<h1>Export a report</h1>
+<blockquote class="need">Users need a portable report for offline review.</blockquote>
+<h2>Use case diagram</h2>
+<figure class="ucd"><pre class="mermaid">flowchart LR
+  user([User]) --&gt; select[Select rows]
+  select --&gt; export[Request the export]
+  export --&gt; report[CSV report]</pre><p class="ucd-fail" hidden>The diagram could not be drawn; its source is shown above.</p></figure>
+<h2>How it is split</h2>
+<div class="map">
+  <p class="mapread">This use case <span class="soft">(StRS)</span> is reached by one <b>path</b> (the coloured line). A path goes from one <b>situation</b> (circle) to the next; a <b>step</b> that has a pill is a behaviour <span class="soft">(SwRS)</span> with its own tests; a plain line has none yet.</p>
+  <div class="maptools"><button class="btn play" type="button" data-play="0" hidden>Play path 1</button><span class="legend"><span><span><i class="lp1"></i>path S1: Export selected rows for offline review</span> <span><i class="lalt"></i>other outcome</span></span><span class="legend-dots">one dot = one scenario checked: <span class="dots"><i class="nom"></i></span>nominal <span class="dots"><i class="bnd"></i></span>boundary <span class="dots"><i class="ref"></i></span>refusal</span></span></div>
+  <svg class="metro" width="430" viewBox="0 0 430 169" style="--okfreq-map-width:366px" role="group" aria-label="Map of the use case: states joined by steps, the paths joining at shared states; each cited behaviour is a link"><g class="tr plain" data-paths="0" data-step-0="0"><title>The user selects the rows to review and requests the export. to The user opens the resulting CSV report offline and finds exactly the selected rows.</title><path class="ln path-1" d="M100,125.0 L330,125.0" stroke-width="7" stroke-linecap="round" fill="none"/><path class="hit" d="M100,125.0 L330,125.0"/></g><g class="st" data-state="The user selects the rows to review and requests the export."><title>The user selects the rows to review and requests the export.</title><circle cx="100" cy="125" r="10"/><text text-anchor="middle"><tspan x="100" y="69">The user selects the</tspan><tspan x="100" y="86">rows to review and</tspan><tspan x="100" y="103">requests the export.</tspan></text></g><g class="st goal" data-state="The user opens the resulting CSV report offline and finds exactly the selected rows."><title>The user opens the resulting CSV report offline and finds exactly the selected rows.</title><circle cx="330" cy="125" r="13" class="path-1"/><text text-anchor="middle"><tspan x="330" y="35">The user opens the</tspan><tspan x="330" y="52">resulting CSV report</tspan><tspan x="330" y="69">offline and finds</tspan><tspan x="330" y="86">exactly the selected</tspan><tspan x="330" y="103">rows.</tspan></text></g></svg>
+  <div class="metro-list"><h3 class="pname path-1">Path S1: Export selected rows for offline review</h3><ol class="vline path-1"><li class=""><span class="vstate">The user selects the rows to review and requests the export.</span></li><li class="goal"><span class="vstate">The user opens the resulting CSV report offline and finds exactly the selected rows.</span></li></ol></div>
+</div>
+<p class="facts">This map has 1 different ways through it in 8 steps or fewer.</p>
+<h2>Paths <small>1</small></h2>
+<p class="hint">A path is tested by a test that walks it and accepted by a test closest to the real product. Each marker names the path by its <code>S&lt;n&gt;</code> id.</p>
+<div class="path-row"><p class="path-name"><span class="sid">S1</span>Export selected rows for offline review</p><div class="cols"><section><h3>Tested by <small>1</small></h3><ul class="files"><li><a href="https://github.com/gsemet/okf-schema/blob/707654a7078129ebb08b94089aec97084113e7f9/examples/okfreq-examples/tests/test_export.py"><span class="dir">tests/</span>test_export.py</a></li></ul></section><section><h3>Accepted by <small>1</small></h3><ul class="files"><li><a href="https://github.com/gsemet/okf-schema/blob/707654a7078129ebb08b94089aec97084113e7f9/examples/okfreq-examples/tests/test_acceptance_export.py"><span class="dir">tests/</span>test_acceptance_export.py</a></li></ul></section></div></div>
+<h2>Behaviours of this use case</h2>
+<div class="blist"><a class="brow" href="../SwRS-CORE-001/index.html"><span class="id">SwRS-CORE-001</span><span class="t">Write CSV output <span class="tag">not on the map</span></span><span class="m"><span class="dots"><i class="nom" title="S1 nominal: Export selected rows"></i><i class="nom" title="S2 nominal: Export an empty selection"></i></span></span><span class="m">1 test</span></a><a class="brow" href="../SwRS-CORE-002/index.html"><span class="id">SwRS-CORE-002</span><span class="t">Format Rust CSV rows <span class="tag">not on the map</span></span><span class="m"><span class="dots"><i class="nom" title="S1 nominal: Return a Rust CSV row"></i><i class="nom" title="S2 nominal: Export an empty Rust row"></i></span></span><span class="m">1 test</span></a><div class="brow retired"><span class="id">SwRS-CORE-003</span><span class="t">Write TSV output <span class="tag">superseded</span> <span class="by">superseded by <a href="../SwRS-CORE-001/index.html">SwRS-CORE-001</a></span> <a class="src" href="https://github.com/gsemet/okf-schema/blob/707654a7078129ebb08b94089aec97084113e7f9/examples/okfreq-examples/requirements/tiers/swrs/SwRS-CORE-003.md">Markdown file</a></span><span class="m"></span><span class="m"></span></div></div>
+</div>
+
+</main>
+<footer class="site-footer">Host footer</footer>
+
+<script src="../../search-index.js"></script><script src="../../viewer.js"></script>
+<script>window.hostSlash=0;addEventListener("keydown",e=>{if(e.key==="/")window.hostSlash++})</script>
+</body></html>
