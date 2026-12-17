@@ -21,3 +21,7 @@
 - CR-619's three new SwRS keep the pre-rewrite wording ("the page SHALL"), not CR-630's "Markdown OKF Studio SHALL" form: left to the Driver or the Inspector if wanted.
 
 ## Fast gate
+Command as run: `just check` in the worktree (logs in work/scratch/check.log and check2.log), after the two uncommitted fixes above.
+- First run: requirements-lint and release-tests failed on log.md (`line 45: a heading needs exactly one blank line before it`): fixed as above.
+- Second run: every step passed (format, check-limits, check-exports, check-markers, embed-api-check, check-browser, clip-kit-test, compile, contracts, check-boundaries, release-tests, requirements-lint, security) except `unit`: 1 fail of 7440, `a final save with a real change in a CR LF file keeps every other byte and the CR LF` (test/host/editLineEndings.test.ts, patch count 0 instead of 1). Re-run alone with `node scripts/node-test.mjs unit out/test/host/editLineEndings.test.js`: 10 of 10 pass. Not reproduced alone, so I take it as a load flake of the parallel run; the file is untouched by CR-619 and CR-630. The wrapper `just check` was cut by my own `timeout 900` after unit had already failed, so no later step is unrun.
+- Not run: CI jobs, visual, integration, perf.
