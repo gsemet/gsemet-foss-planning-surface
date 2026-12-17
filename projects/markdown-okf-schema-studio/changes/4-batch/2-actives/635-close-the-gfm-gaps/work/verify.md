@@ -1,15 +1,25 @@
-# Verify CR-635 at b1b1b899: NOT VERIFIED (1 failed claim, 1 unverified)
-Head: b1b1b8998de14523b1956dc36b2af4330e7906d0
-Result: every behaviour of the specification is proved in the rendered page and the editor; one SwRS sentence is not true as worded.
-Failed: GFM-013 S7 time limit: the SwRS row says "rendering completes in under 1 s" for 100 000 characters of a, @ or a@; rendering takes 0.5 to 2.7 s here, and the test times only the scanner.
-UNVERIFIED: evidence 12, "CI green on a head that contains origin/main": origin/main is now aefe9a05 (docs only), the head is based on ed97ce35.
-Wording: 4, in this file (section "Wording").
-open: the two items above. Everything else proved below, with images in `verifier/evidence/`.
-Images (PNG, page only, no username or home folder, each opened once): see "Screenshots" for the caption of each.
-CI at b1b1b89 (`gh pr checks 736`): all checks pass; heavy dispatch 50146179886 at b1b1b89: integration (1)(2)(3), acceptance, stress (1)(2), perf, visual 1-4, static, static-windows, security, embed, viewer-graph, report success; only gallery still running when read.
-Long gate: none in chantier.yaml (facts line), not run.
+# Verify CR-635 at 8ec8f4e4: VERIFIED
+Head: 8ec8f4e4c79284136573692aeffc4d1506c7d675
+Result: the two open items of b1b1b89 are closed; every other claim is carried.
+open: none
+CI at 8ec8f4e (`gh pr checks 736`, run 50152686314): static, static-windows, security, embed, viewer-graph, visual 1-4, visual-scope, checks, report pass; heavy jobs skipped in that run.
+Heavy dispatch 50155734864 at 8ec8f4e: in progress when read (not a claim of this pass); the one at b1b1b89 (50146179886) was green.
+Long gate: none in chantier.yaml, not run.
+Images: the 7 of the earlier pass stand (no username or home folder), no new image.
+Wording: 4, in this file (section "Wording"; the two Known gaps lines and the screenshot lines are for the Driver to update; the Autonomous decisions line needs the new wording).
 
-## Claims
+## Delta claims at 8ec8f4e4
+
+### C5 GFM-013 S7 1 s claim - PASS at 8ec8f4e4
+Command: `git show 8ec8f4e4 -- requirements test`. Output: S7 row split: "a 100 000-character URL" renders under 1 s; "100 000 characters of a, of @ or of a@" -> "the address scan alone (`bareAddresses.ts`, not the whole render) completes in under 1 s". Method and Criteria lines say the same. The test `bareAddresses.test.ts:78-86` times only `bareAddresses(text)` (< 1000 ms; my earlier measure 1 to 9 ms), now with the comment "The 1 s bound covers the address scan alone". The claim is true and tested as worded. The earlier stale Criteria wording ("e-mail addresses" none linked) is unchanged and not a spec claim here (carried, not judged). A log entry exists in `requirements/tiers/log.md`.
+
+### C7 Head contains origin/main - PASS
+`git merge-base HEAD origin/main` = aefe9a05190f7149362e7f1f920b42e418305175 = `git rev-parse origin/main`. CI green at the head (above).
+
+## Carried claims
+C1, C2, C3, C4, C6: carried from b1b1b89: the interdiff (`git diff b1b1b89 8ec8f4e4`) touches only a SwRS file, the log, one test comment, and the docs from origin/main (AGENTS.md, CONTRIBUTING.md); no `src/` change. Their proofs stand as below.
+
+## Earlier claims (judged at b1b1b899)
 
 ### C1 Addresses become links (spec section 1) - judged at b1b1b899
 Command: `node --import ./scripts/register-myst-patches.mjs verifier/probe/render.mjs <worktree> verifier/probe/out`, then `check.py` (final sanitized page in Chromium), output `verifier/probe/check-output.txt`.
@@ -30,17 +40,8 @@ Command: `uv run --no-sync --group docs python -I verifier/probe/slash.py <workt
 Output: palette order `... bold, italic, strikethrough, inlineCode, color ... codeFence, bulletList, numberedList, quote ...`; inline code title `Inline code (Ctrl+E)`; `/h6` lists exactly `heading:6` "Heading 6"; `/inline` lists `inlineCode` "Inline code ... Ctrl+E"; `/code` lists `codeFence` first, then `inlineCode`. The Heading list ends with Heading 6 (image palette-buttons-h6). Inline code icon differs from the two code block icons (image palette-icon-crop). Alert icons: Note (circle i), Tip (bulb), Important (star), Warning (triangle), Caution (circle !) in image slash-alert-icons; the generic "Alert" entry uses the same icon as Caution (pre-existing entry, not in the spec). PASS.
 Ctrl+E in a real window: `scenarioShortcuts` (`test/integration/realInput/textEditing.ts:452`, asserts the backticks, one undo, Quick Open and find closed) is in the heavy run 50146179886 at b1b1b899: integration (2) success, its artifact `e2e-integration-2-attempt-1` holds the captured `palette-slash/r03-shortcuts-bold-todo` of that run (`work/scratch/heavy/int2/...`). The PR body still says UNVERIFIED for it: the Driver can now cite this.
 
-### C5 Round 4 item 3, GFM-013 "under 1 s" vs the 1000 ms test - FAILED at b1b1b899
-Command: `node --import ... verifier/probe/timing.mjs <worktree>`, output `verifier/probe/timing-output.txt` (main build: `timing-main-output.txt`, an old build of the clone, only an order of magnitude).
-Output: `test/core/render/bareAddresses.test.ts:83` asserts `< 1000` ms and the number matches the SwRS. But the test times `bareAddresses(text)`, the scanner (1 to 3 ms), while `requirements/tiers/swrs/gfm/SwRS-MDOKFSTUDIO-GFM-013.md` S7 (line 111) and its Criteria (line 135) say "rendering completes in under 1 s" for "100 000 characters of a, of @ or of a@". Measured rendering at HEAD: a 474 ms, @ 2698 ms, a@ 1858 ms, xmpp:a@ 2045 ms, a@b. 1009 ms (long URL 4 ms). The slow part is the third-party citation rule, as the PR body says (the old build shows the same order, 1.8 to 3.7 s). So the SwRS states something that is false here and the evidence does not test it.
-Fix (one of): reword S7 row and the Criteria line to "the address scan completes in under 1 s" and keep the test; or time the render too and make it pass. Do not loosen the number silently.
-Also stale wording in the same Criteria line (not judged): "none in ... e-mail addresses" no longer holds, e-mail addresses are now linked.
-
 ### C6 Screenshots (evidence 11) - b1b1b899
 Each image opened once, no username, no home folder, no window title or path (page content only): PASS for all seven.
-
-### C7 Evidence 12, head contains origin/main - UNVERIFIED
-`git -C <worktree> merge-base HEAD origin/main` = ed97ce35; `git log HEAD..origin/main` = `aefe9a05 docs: write the rules of a test pruning campaign`. The head lacks it. CI is green at b1b1b89 only. Rebase (force-with-lease on the CR branch) and wait for CI.
 
 ## Screenshots (for the PR; caption each)
 In `work/verifier/evidence/`:
