@@ -55,7 +55,7 @@ Grade: **1**. Two documentation files; a plain `git revert` restores the previou
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
 - [x] Local gates at `5b76e27`: `just check` passed every step except the unit step, where two Chromium-based tests and one cost-per-block test failed on a loaded machine in files this documentation change does not touch; CI is the judge
-- [x] Review: approved at `54e94cb` (carried to `5b76e27` over a clean rebase)
+- [x] Review: approved at `5b76e27` (carried from `54e94cb`)
 - [x] Verified at `5b76e27`
 - [x] CI green at `5b76e27`
 
