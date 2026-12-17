@@ -1,0 +1,3 @@
+STOPPED just scenario at 7006439: no pass
+log C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\654-demo-driver-show-the-owner-what-a-stack\work\gates\20261217-064415.log
+next: the long gate failed at 7006439: fix it in a new round (`round CR-654 --lease 1`)

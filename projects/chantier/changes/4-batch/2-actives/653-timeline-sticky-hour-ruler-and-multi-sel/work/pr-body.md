@@ -11,7 +11,7 @@ The hours and the lead's lane now stay at the top of the Timeline, and a click k
 - A selected run has outlined blocks, lit start and end lines, and a light tint of its lane's colour on the hour ruler between those lines (an open run's stops at now).
 - The mouse drags the Timeline from a block or a lane's head too; under 5px it is still a click. The Gantt, the Kanban and the Batches page keep their rule.
 - Lines at rest are slightly paler (0.42).
-- Screenshots (Chromium, demo board): before at `da98f24`, after at `1487427`, attached below: the Timeline scrolled down, two runs selected, and scrolled down on a phone. The picture in the docs is retaken.
+- Screenshots (Chromium, demo board): before at `da98f24`, after at `8478b20` (the later commit changes a key handler, not the look), attached below: the Timeline scrolled down, two runs selected, and scrolled down on a phone. The picture in the docs is retaken.
 
 ## Blast radius
 
@@ -33,9 +33,9 @@ Grade: 1. The web client's Timeline view, its styles and the shared drag option 
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): Timeline render, selection, keyboard and drag cases
+- [ ] New or changed tests (they fail on the previous code): Timeline render, selection, keyboard and drag cases; **UNVERIFIED** that they fail on the previous code
 - [x] Local gates at `1487427`: `just check-changed` pass (4797 passed); long gate `scenario` pass on Windows
-- [x] Evidence: before at `da98f24`, after at `1487427`
+- [x] Evidence: before at `da98f24`, after at `8478b20`
 - [x] Review: approved at `8478b20` (first round) and at `1487427` (fix of Ctrl or Cmd+Enter)
 - [x] Verified at `1487427`
 - [x] CI green at `1487427`
