@@ -20,7 +20,7 @@ body{font-family:Georgia,serif;background:#fdf6e3;color:#073642;margin:0}
 .site-footer{background:#002b36;color:#93a1a1;padding:10px 20px}
 """
 GENERAL = """
-*{margin:0;padding:0;box-sizing:content-box;font-family:monospace}
+*{margin:0;padding:0;box-sizing:content-box;font-family:Arial,sans-serif}
 ul{margin:0;list-style:none}
 a{color:#ff0000;text-decoration:underline overline}
 h2{font-style:italic;font-size:44px;font-weight:300}
@@ -39,8 +39,8 @@ CLASSRULES = """
 @media (max-width:760px){.okfreq-report .brow{padding:31px}.hint{font-size:35px}}
 @media print{.okfreq-report .hint{font-size:36px}.okfreq-report .brow{padding:32px}}
 """
-LIMIT = ".content h2{font-size:55px;color:#f00}\na:visited{color:#0f0;font-size:21px}\n"
-CORR = ".content .okfreq-report h2{font-size:1.5rem;color:#abcdef}\n.okfreq-report a:visited{color:#fedcba;font-size:inherit}\n"
+LIMIT = ".content h2{font-size:55px;color:#f00}\na:visited{color:#0f0;font-size:21px}\na:hover{color:#0f0;font-size:21px}\n"
+CORR = ".content .okfreq-report h2{font-size:1.5rem;color:#abcdef}\n.okfreq-report a:visited{color:#fedcba;font-size:inherit}\n.okfreq-report a:hover{color:#fedcba;font-size:inherit}\n"
 DISPLAY = ".brow{display:grid}\n.okfreq-report .brow{display:grid}\n.search{display:flex}\n.okfreq-report .search{display:flex}\n"
 HIDE = ".okfreq-report .hint,.okfreq-report .mapread,.okfreq-report .legend{display:none}\n"
 NOVIEWER_RULES = """

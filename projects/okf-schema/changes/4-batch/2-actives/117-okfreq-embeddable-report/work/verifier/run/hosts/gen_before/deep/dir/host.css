@@ -11,7 +11,7 @@ body{font-family:Georgia,serif;background:#fdf6e3;color:#073642;margin:0}
 .content{margin:0 20px}
 .site-footer{background:#002b36;color:#93a1a1;padding:10px 20px}
 
-*{margin:0;padding:0;box-sizing:content-box;font-family:monospace}
+*{margin:0;padding:0;box-sizing:content-box;font-family:Arial,sans-serif}
 ul{margin:0;list-style:none}
 a{color:#ff0000;text-decoration:underline overline}
 h2{font-style:italic;font-size:44px;font-weight:300}

@@ -17,7 +17,7 @@ svg.metro{display:block}.metro-list{display:none}
 @media (max-width:760px){svg.metro{display:none}.metro-list{display:block}}
 .hit{stroke:transparent;fill:none}
 
-*{margin:0;padding:0;box-sizing:content-box;font-family:monospace}
+*{margin:0;padding:0;box-sizing:content-box;font-family:Arial,sans-serif}
 ul{margin:0;list-style:none}
 a{color:#ff0000;text-decoration:underline overline}
 h2{font-style:italic;font-size:44px;font-weight:300}

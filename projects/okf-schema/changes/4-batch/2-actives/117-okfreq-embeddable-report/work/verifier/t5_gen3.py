@@ -10,6 +10,6 @@ with sync_playwright() as p:
         seen=set()
         for t,k,a,bb in d:
             if k in GEOM or (t,k) in seen: continue
-            if k.startswith("padding-") and k not in ("padding-top",): continue
+            if k.startswith("padding-") or k.startswith("block") : continue
             seen.add((t,k)); print(page, t, k, "|", a[:70], "|", bb[:70])
     b.close()

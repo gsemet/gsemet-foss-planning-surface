@@ -37,13 +37,13 @@ with sync_playwright() as pw:
         c = ctx(b, 1400, 860)
         c.add_init_script(f"localStorage.setItem('chantier.batchGraphWidthMany', '{w}')")
         p = c.new_page()
-        goto(p, "batches", "shop-api"); p.wait_for_timeout(2500)
+        goto(p, "batches", "*"); p.wait_for_selector(".gbox .node", timeout=20000); p.wait_for_timeout(2500)
         print(w, p.evaluate(CARDS))
         if len(sys.argv) > 1 and sys.argv[1] == "shot":
             p.screenshot(path=f"shot-{w}.png")
         c.close()
     c = ctx(b, 1400, 860); p = c.new_page()
-    for proj, v in (("shop-api", "batches"), ("mobile-app", "batch&b=batch-01&t=graph")):
-        goto(p, v, proj); p.wait_for_timeout(3000)
+    for proj, v in (("*", "batches"), ("mobile-app", "batch&b=batch-01&t=graph")):
+        goto(p, v, proj); p.wait_for_selector("svg.edges path[data-from]", state="attached", timeout=20000); p.wait_for_timeout(1500)
         print(proj, v, p.evaluate(ARROWS))
     b.close()
