@@ -18,6 +18,7 @@ Grade: 2. Colour values of generated reports, a documentation build step and one
 - GitHub Pages must be turned on (Settings > Pages > Source "GitHub Actions") before the merge, or the first deployment fails. Only the first runs on GitHub and Read the Docs can prove the deployment itself.
 - With the button on "auto", a diagram already drawn changes colour only at the next load.
 - **UNVERIFIED:** an ordinary documentation page compared with a build of the base, and heading, list and table spacing measured in dark.
+- **UNVERIFIED:** that the new tests fail on the previous code, and the look before the change (no before capture).
 
 <details>
 <summary>Details</summary>
@@ -35,9 +36,9 @@ Reports written by okfreq look different (white). The documentation gains a Refe
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code)
+- [ ] New or changed tests. **UNVERIFIED:** that they fail on the previous code; they were not run against it.
 - [x] Local gates at `65dd0e3`: `just preflight`: pass
-- [x] Evidence: before at `26b8d71`, after at `65dd0e3`. No screenshot: the checks ran in a headless browser (light and dark, 1280, 1100 and 390 px) and the pictures are not attached.
+- [ ] Evidence: after at `65dd0e3` only, no before capture. **UNVERIFIED:** the look before the change. No screenshot: the checks ran in a headless browser (light and dark, 1280, 1100 and 390 px) and the pictures are not attached.
 - [x] Review: approved at `65dd0e3`
 - [x] Verified at `65dd0e3`
 - [x] CI green at `65dd0e3`: preflight (3.12, 3.13) and cross-platform (macOS, Windows) pass; the Pages job is skipped on a pull request
