@@ -37,7 +37,6 @@ Grade: **2**. Shared report code and the manifest contract change, but only by a
 ## Autonomous decisions
 
 - `manifest_schema()` lists the new keys (`links`, `scopes[].figures`, the new requirement keys) as required, because the producer always writes them. A manifest written before this change does not validate against the new schema, although the format number stays 1.
-- The Feat commit subject is shorter than the one the first draft used, to fit the 71-character limit of the commit guideline.
 
 ## Known gaps
 
