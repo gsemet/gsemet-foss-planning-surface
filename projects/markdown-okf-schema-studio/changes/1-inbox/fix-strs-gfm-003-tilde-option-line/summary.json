@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Fix the stale tilde option line of StRS-MDOKFSTUDIO-GFM-003",
+  "summary": "Specified: replace the GFM-014 option line of approved StRS-GFM-003 Path S1 with the CR-635/639 tilde rule, restamp approved_at (owner agreed 2026-12-18), add a log entry naming the ana@163.com limit. Requirements only, no CHANGELOG line. No open questions.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "28d25c7fb86b22f7692a3aa2c25116d077d3cfcb4b0f99daf9d4e58456be512c",
+    "02-answers.md": "4c4b5fe063792e9cf6dcacf3ac4f253534220c854854f8359bdfb470984daef0",
+    "03-change-spec.md": "6d140d729624f08b9513a67ff9237365f33f39eb89a0f4da0bc3fbf5bb7e5fde",
+    "intake/request.md": "950bbbf79d6c2d217e9d46547e301b5c7b8f37a4226b985cda488a4635113a3a"
+  },
+  "summarized": "2026-12-18T13:20:14Z"
+}
