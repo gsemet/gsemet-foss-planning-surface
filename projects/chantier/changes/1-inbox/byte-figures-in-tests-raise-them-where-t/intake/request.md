@@ -1,0 +1,3 @@
+# Byte figures in tests: raise them where text grows
+
+Retro of batch-36, second batch with it (batch-34 kept the same): the fixed byte figures in test_brief_bytes and test_help_topics go red whenever a CR grows a card, a brief or a topic. CR-642, CR-640 and CR-651 each stopped at their round limit on them and CR-654 stood on a red base. Raise the figures in the CR that grows the text, or give the tests headroom, so a card change does not block an unrelated CR; and make the fast gate scripts/changed_tests.py select both byte tests on a card edit, so the red shows before CI. Evidence: asks A-3, A-10, A-17, A-21 in batch-36 STATUS.md.
