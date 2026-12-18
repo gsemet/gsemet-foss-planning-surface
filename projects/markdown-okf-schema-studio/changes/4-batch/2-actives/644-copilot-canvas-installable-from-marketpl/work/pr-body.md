@@ -69,10 +69,10 @@ Grade: 2. The change touches the release workflow and the plugin manifests, but 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates at `0945a77`: `just check` steps all pass except `unit`, which does not finish on this machine under load; the build, site and node-services unit subset: 667 pass, 0 fail, 4 skipped; the local install proof with Copilot CLI 1.0.107 against a local bare repository passes. The full `unit` step is left to CI.
 - [ ] Review
 - [ ] CI green
 
