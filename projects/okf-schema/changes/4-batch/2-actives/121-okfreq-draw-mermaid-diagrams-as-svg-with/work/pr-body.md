@@ -22,8 +22,8 @@ Grade: 2. The report generator, CI jobs, the docs build and Read the Docs setup 
 
 ## Autonomous decisions
 
-- The ink default follows the current `viewer.css` value rather than the older value in the specification's table.
-- The drawing seeds `Math.random` and maps the named colours `black` and `white`, both needed for identical output and not named in the specification.
+- The ink default follows the current `viewer.css` value rather than the older value in the change specification's table.
+- The drawing replaces every CSS named colour Mermaid writes by the closest drawing variable, and seeds `Math.random`; both are needed for no literal colour and identical output, and the specification does not name them.
 - Each diagram is drawn in its own fresh page, for identical output.
 
 ## Known gaps
@@ -38,6 +38,7 @@ Grade: 2. The report generator, CI jobs, the docs build and Read the Docs setup 
 ## Changes
 
 - `src/okf_schema/okfreq/html_diagrams.py`: draws every active diagram once, replaces colour sentinels by variables, sets role and text alternative.
+- `src/okf_schema/okfreq/css_colours.py`: the CSS named colours and the closest-variable match.
 - `html_report.py`, `html_pages.py`, `html_single.py`, `html_manifest.py`, `html_assets/viewer.css`, the `generate-report` command.
 - `pyproject.toml`, `uv.lock`, `justfile`, `.github/workflows/ci.yml`, `.readthedocs.yaml`, `docs/source/_ext/okfreq_report.py`.
 - `requirements/`, `docs/source/`, `skills/okfreq/`, `examples/okfreq-examples/`, test fixtures.
