@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Switch the requirements site to okf-schema 0.20 chunks",
+  "summary": "Spec written: replace Studio's requirements viewer by okfreq 0.20 --html-chunks wrapped in the site layout, cream via --okfreq-* overrides, SVG diagrams, scopes in config.yml, 10-page light diff. Waits for 0.20.0 on PyPI (not there on 2026-12-18). 3 open questions for the CoS.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "3a5040e0ae7ec09cd8c8a30e012d56715270289e8c9e2fffaf07ac2174d545bc",
+    "02-answers.md": "16c47199f1379a97b1c3df0d384a26d322c49c06ce492f98195c830d23b94a90",
+    "03-change-spec.md": "31a108bbfc806c06c7b58e23f2ac7947865e8e14b4bbd11b129c8d2c0a1edc27",
+    "intake/request.md": "d6153801aa8a773096be05351b9c32fea76f6e854df6f24cea80ba7179d9d1b0"
+  },
+  "summarized": "2026-12-18T13:23:58Z"
+}
