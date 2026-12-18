@@ -8,12 +8,13 @@
 - New option `okfreq generate-report --require-diagrams` turns that warning into an error (exit 1, nothing written).
 - Site, chunks and single page hold `<figure class="ucd">` with an `<svg role="img">`. The single page gets a "Use case diagrams" section. The manifest `pages[].diagram` keeps the Mermaid source; `format_version` is unchanged.
 - Seven variables `--okfreq-diagram-fill|text|border|line|alt|note|sticky`, each falling back to an existing `--okfreq-*` name and then to its neutral default. No literal colour is left in a drawing.
+- A seventh variable, `--okfreq-diagram-sticky`, styles the note of a sequence diagram, because Mermaid hard-codes that yellow. With only the six set and sticky unset, the sequence sample differs from Studio's by 2.37%; a host that wants Studio's look sets sticky too.
 - Same source gives the same SVG: ids come from the requirement ID and the random generator is seeded. A checked-in example is compared byte for byte on Linux, structurally elsewhere.
 - A diagram Mermaid refuses stops generation with `Cannot draw the use case diagram of <id> (<file>): <message>`.
 - okf-schema's own requirements gain a use case diagram and a new SwRS, the docs build always passes `--require-diagrams`, CI and `.readthedocs.yaml` install Chromium.
 - Docs, agent skill, examples and the feature map are updated.
 
-No screenshot is attached yet: evidence pictures of the default, cream and dark variable sets of one figure are produced for the verification.
+No screenshot: the figures are checked by pixel comparison against Studio's own drawing (0.040% state, 0.244% sequence, 0.808% flowchart, with the cream values set) and by the dark and default variable sets in the tests, not by attached pictures.
 
 ## Blast radius
 
@@ -23,12 +24,12 @@ Grade: 2. The report generator, CI jobs, the docs build and Read the Docs setup 
 
 - The ink default follows the current `viewer.css` value rather than the older value in the specification's table.
 - The drawing seeds `Math.random` and maps the named colours `black` and `white`, both needed for identical output and not named in the specification.
-- The Studio cream comparison test adds the note and signal colours that Studio derives itself to its reference theme.
+- Each diagram is drawn in its own fresh page, for identical output.
 
 ## Known gaps
 
-- **UNVERIFIED:** byte equality of the checked-in SVG on Linux. It was drawn on Windows; CI is the first Linux run.
-- **UNVERIFIED:** Chromium installation on CI runners and on Read the Docs, until their first runs.
+- **UNVERIFIED:** the GitHub Pages publication and the Read the Docs build of the branch (the publishing job is skipped on pull requests).
+- **UNVERIFIED:** Chromium on Read the Docs, until its first build of this branch.
 - Read the Docs without Chromium (draw in the reader's browser, `READTHEDOCS` exemption) is not implemented; it is only needed if the first Read the Docs build shows Chromium cannot run there.
 
 <details>
@@ -52,12 +53,12 @@ Users of `okfreq generate-report` with HTML output see drawn diagrams when the e
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `78dcfae`: `just preflight` pass
+- [x] Evidence: after at `78dcfae` (pixel comparison and colour scans above); no before, the feature is new
+- [x] Review: approved at `78dcfae`
+- [x] Verified at `78dcfae`
+- [x] CI green at `78dcfae`: preflight 3.12 and 3.13 (Linux, byte comparison of the checked-in SVG), macOS, Windows
 
 </details>
 
