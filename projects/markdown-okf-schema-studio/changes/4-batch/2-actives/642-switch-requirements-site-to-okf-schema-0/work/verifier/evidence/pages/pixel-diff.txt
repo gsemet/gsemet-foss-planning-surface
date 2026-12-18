@@ -1,0 +1,10 @@
+01-home	before 1280x4666	after 1280x4690	diff 9.13 %
+02-scope-gfm	before 1280x1030	after 1280x1001	diff 6.37 %
+03-scope-delivery-apart	before 1280x1479	after 1280x1481	diff 6.64 %
+04-embed-001	before 1280x4843	after 1280x4819	diff 4.51 %
+05-usecase-diagram-gfm-001	before 1280x2716	after 1280x2716	diff 0.29 %
+06-usecase-shared-state-edit-007	before 1280x3183	after 1280x3183	diff 0.3 %
+07-usecase-no-paths-mdext-001	before 1280x1497	after 1280x1497	diff 0.35 %
+08-behaviour-table-diag-001	before 1280x1592	after 1280x1553	diff 2.3 %
+09-behaviour-exempt-work-056	before 1280x999	after 1280x999	diff 0.25 %
+10-behaviour-retired-preview-076-history	before 1280x1178	after 1280x1172	diff 2.26 %

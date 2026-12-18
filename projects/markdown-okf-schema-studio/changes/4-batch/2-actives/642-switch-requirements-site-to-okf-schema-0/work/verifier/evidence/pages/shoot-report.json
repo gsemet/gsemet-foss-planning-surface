@@ -1,0 +1,182 @@
+[
+ {
+  "side": "before",
+  "name": "01-home",
+  "url": "requirements/",
+  "errors": [],
+  "h": 4666,
+  "sw": 1280,
+  "cw": 1280
+ },
+ {
+  "side": "before",
+  "name": "02-scope-gfm",
+  "url": "requirements/gfm/",
+  "errors": [],
+  "h": 1030,
+  "sw": 1280,
+  "cw": 1280
+ },
+ {
+  "side": "before",
+  "name": "03-scope-delivery-apart",
+  "url": "requirements/delivery/",
+  "errors": [],
+  "h": 1479,
+  "sw": 1280,
+  "cw": 1280
+ },
+ {
+  "side": "before",
+  "name": "04-embed-001",
+  "url": "requirements/embed/StRS-MDOKFSTUDIO-EMBED-001/",
+  "errors": [],
+  "h": 4843,
+  "sw": 1280,
+  "cw": 1280
+ },
+ {
+  "side": "before",
+  "name": "05-usecase-diagram-gfm-001",
+  "url": "requirements/gfm/StRS-MDOKFSTUDIO-GFM-001/",
+  "errors": [],
+  "h": 2716,
+  "sw": 1280,
+  "cw": 1280
+ },
+ {
+  "side": "before",
+  "name": "06-usecase-shared-state-edit-007",
+  "url": "requirements/editing/StRS-MDOKFSTUDIO-EDIT-007/",
+  "errors": [],
+  "h": 3183,
+  "sw": 1280,
+  "cw": 1280
+ },
+ {
+  "side": "before",
+  "name": "07-usecase-no-paths-mdext-001",
+  "url": "requirements/markdown-extensions/StRS-MDOKFSTUDIO-MDEXT-001/",
+  "errors": [],
+  "h": 1497,
+  "sw": 1280,
+  "cw": 1280
+ },
+ {
+  "side": "before",
+  "name": "08-behaviour-table-diag-001",
+  "url": "requirements/diagrams/SwRS-MDOKFSTUDIO-DIAG-001/",
+  "errors": [],
+  "h": 1592,
+  "sw": 1280,
+  "cw": 1280
+ },
+ {
+  "side": "before",
+  "name": "09-behaviour-exempt-work-056",
+  "url": "requirements/workspace/SwRS-MDOKFSTUDIO-WORK-056/",
+  "errors": [],
+  "h": 999,
+  "sw": 1280,
+  "cw": 1280
+ },
+ {
+  "side": "before",
+  "name": "10-behaviour-retired-preview-076-history",
+  "url": "requirements/preview/SwRS-MDOKFSTUDIO-PREVIEW-076/",
+  "errors": [],
+  "h": 1178,
+  "sw": 1280,
+  "cw": 1280
+ },
+ {
+  "side": "after",
+  "name": "01-home",
+  "url": "requirements/",
+  "errors": [],
+  "h": 4690,
+  "sw": 1280,
+  "cw": 1280
+ },
+ {
+  "side": "after",
+  "name": "02-scope-gfm",
+  "url": "requirements/gfm/",
+  "errors": [],
+  "h": 1001,
+  "sw": 1280,
+  "cw": 1280
+ },
+ {
+  "side": "after",
+  "name": "03-scope-delivery-apart",
+  "url": "requirements/delivery/",
+  "errors": [],
+  "h": 1481,
+  "sw": 1280,
+  "cw": 1280
+ },
+ {
+  "side": "after",
+  "name": "04-embed-001",
+  "url": "requirements/embed/StRS-MDOKFSTUDIO-EMBED-001/",
+  "errors": [],
+  "h": 4819,
+  "sw": 1280,
+  "cw": 1280
+ },
+ {
+  "side": "after",
+  "name": "05-usecase-diagram-gfm-001",
+  "url": "requirements/gfm/StRS-MDOKFSTUDIO-GFM-001/",
+  "errors": [],
+  "h": 2716,
+  "sw": 1280,
+  "cw": 1280
+ },
+ {
+  "side": "after",
+  "name": "06-usecase-shared-state-edit-007",
+  "url": "requirements/editing/StRS-MDOKFSTUDIO-EDIT-007/",
+  "errors": [],
+  "h": 3183,
+  "sw": 1280,
+  "cw": 1280
+ },
+ {
+  "side": "after",
+  "name": "07-usecase-no-paths-mdext-001",
+  "url": "requirements/markdown-extensions/StRS-MDOKFSTUDIO-MDEXT-001/",
+  "errors": [],
+  "h": 1497,
+  "sw": 1280,
+  "cw": 1280
+ },
+ {
+  "side": "after",
+  "name": "08-behaviour-table-diag-001",
+  "url": "requirements/diagrams/SwRS-MDOKFSTUDIO-DIAG-001/",
+  "errors": [],
+  "h": 1553,
+  "sw": 1280,
+  "cw": 1280
+ },
+ {
+  "side": "after",
+  "name": "09-behaviour-exempt-work-056",
+  "url": "requirements/workspace/SwRS-MDOKFSTUDIO-WORK-056/",
+  "errors": [],
+  "h": 999,
+  "sw": 1280,
+  "cw": 1280
+ },
+ {
+  "side": "after",
+  "name": "10-behaviour-retired-preview-076-history",
+  "url": "requirements/preview/SwRS-MDOKFSTUDIO-PREVIEW-076/",
+  "errors": [],
+  "h": 1172,
+  "sw": 1280,
+  "cw": 1280
+ }
+]
