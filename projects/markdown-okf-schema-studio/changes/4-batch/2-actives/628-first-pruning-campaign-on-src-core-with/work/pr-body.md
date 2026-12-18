@@ -31,13 +31,13 @@ Grade: **1**. A documentation change and one Stryker option that only affects th
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
 - [x] Local gates at `3d5a93a`: `just check`: every step passed except `unit`, which stalled on a loaded machine with no failed test; the Stryker config loads with the new option
-- [x] Review: approved at `3d5a93a` (carried from `bac6130`)
+- [x] Review: approved at `3d5a93a`
 - [x] Verified at `3d5a93a`
 - [x] CI green at `3d5a93a`
 
 ## Known gaps
 
-- No removal and no mutation or coverage run in this PR: the campaign's long runs wait for a free machine, so no before or after figure exists yet. The planned scope (`src/core/edits`) and its steps are in the campaign plan.
+- No removal and no mutation or coverage run in this PR: the campaign's long runs wait for a free machine, so no before or after figure exists yet. The first campaign is planned on `src/core/edits`.
 - A coverage command with a failing threshold, a reset target between measures and a per-sub-folder time are left to follow-up changes.
 
 ## Internal references
