@@ -22,7 +22,7 @@ from it by `just requirements-update`. The log of `requirements/tiers/log.md` ha
 ## Approved requirements changed
 
 - StRS-MDOKFSTUDIO-GFM-003 (`approved`, owner: the maintainer). The owner agreed on 2026-12-18 before
-  the change started; the agreement is recorded in the change specification. Old line: "a single
+  the change started; the agreement is recorded in the entry of `requirements/tiers/log.md`. Old line: "a single
   tilde pair and tildes in code stay literal"; new line: "three or more tildes, a single tilde
   between letters or digits, and tildes in code stay literal". The owner opened this pull request,
   so GitHub cannot list them as a requested reviewer; their review is the one that counts.
