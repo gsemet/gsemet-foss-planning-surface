@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Validate PR 742: Markdown Studio canvas for GitHub Copilot App",
+  "summary": "Specified: validation only of the owner's PR #742 (Verifier at the head, CI, requirements, CHANGELOG, body). Gaps reported, not fixed; no PR opened. Held until the owner says ready; sits before CR-640. Five open questions: heavy CI, live Copilot App walk, issue #605, CR item, morning cut-off.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "07bd1e88cb02967aee5831943bcbc1040e32cf678e6f80208e82d4368481a614",
+    "02-answers.md": "bc219e61ce9a2baa519114b4f910b68e59150a2a18f7132355eba497dd64e78a",
+    "03-change-spec.md": "8daf04e759bcc8a334907e404de7d4f4b6c3ac71093b13e214beff56338396a4",
+    "intake/request.md": "133824924ce331d4acab327cdc5c70a7c1ee54982b4cffbf6feeda0172ed81f0"
+  },
+  "summarized": "2026-12-18T14:12:22Z"
+}
