@@ -1,0 +1,2 @@
+# Intent
+Measure again, on the head just below release 1.18.0, the performance of very complex documents with the same method as the 2026-12-11 study, and compare. Study CR (study-driver), docs-only PR in the stack before the release. Exclusive use of the machine during the campaign.
