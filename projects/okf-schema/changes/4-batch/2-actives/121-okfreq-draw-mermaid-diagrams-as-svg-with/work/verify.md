@@ -1,18 +1,48 @@
-# Verify CR-121: NOT VERIFIED
-Result: NOT VERIFIED (2 failed claims, 4 UNVERIFIED)
-Head: 3982c381fbef971cbed73e18ed7017323afa2939
-Failed: check 3 (no literal colour): every state diagram keeps `.statediagram .edgeLabel{color:red;}` (21 of Studio's 104)
-Failed: check 12 (Studio's cream by variables only): sequence sample differs 3.06% of pixels (limit 1%) against Studio's own themeVariables
-UNVERIFIED: check 4 on Linux (byte comparison): CI only; on this Windows host the example SVG matched anyway
+# Verify CR-121: VERIFIED (second pass)
+Result: VERIFIED at 78dcfae; checks 3 and 12 now pass; no failed claim
+Head: 78dcfaeb196910fccf448629b10a22f45222efa9
+UNVERIFIED: check 4 Linux byte comparison: CI only (preflight 3.12/3.13 pass at 78dcfae); here the example SVG matches byte for byte on Windows
+UNVERIFIED: forge `cross-platform (macos-latest)` and `(windows-latest)` at 78dcfae: `pending` when read, not judged
 UNVERIFIED: check 15 (GitHub Pages merge, Read the Docs build) and check 18 beyond the forge list: not runnable here
-UNVERIFIED: check 17 (Q15/Q16 case): deliberately not implemented, so n/a unless Read the Docs fails
-Note: check 10 passes on its security half (no `<script`); Mermaid keeps `<b>` as bold markup and drops the script text
-open: the two failed claims above
+UNVERIFIED: check 17 (Q15/Q16 case): deliberately not implemented
+Note: check 12 with the sticky variable unset: sequence 2.367% (limit 1%); the seventh variable is what makes Studio's note yellow reachable; with it set, 0.244%
+Note: check 10 security half passes (no `<script`); Mermaid keeps `<b>` as bold markup
+open: none
 Wording: not judged (no PR description pass requested)
 
-All runs below: worktree at 3982c38, real Chromium via Playwright 1.66, Windows host, `uv run --no-sync`; scratch files in `work/scratch`.
+Second pass, worktree at 78dcfae, real Chromium (Playwright 1.66), Windows host, `uv run --no-sync`; scratch in `work/scratch`. Interdiff 3982c38..78dcfae judged; checks not touched by it carry their 3982c38 claim below.
 
-## Claims
+## Second pass claims
+
+### Check 3 no literal colour: PASS at 78dcfae (was FAILED at 3982c38)
+`scratch/all104.py` on Studio's 104: `drawn 104`, `hex/rgb literals {}`, `named colour in colour position {}`, `diagrams with color:red 0`. Broader scan `scratch/broad.py` over every colour property (`color`, `fill`, `stroke`, `stop-color`, `background*`, `border*-color`, `outline-color`) for values not `var(...)`/`none`/`transparent`/`currentColor`/`url(`: only `stroke: revert` (9, a CSS keyword) and `background-color: color-mix(in srgb, var(--okfreq-diagram-alt, ...) 50%, transparent)` (9, built from a variable). Source: `map_sentinels` now rewrites named colours in colour properties to the closest variable.
+
+### Check 12 Studio's cream by variables: PASS at 78dcfae (was FAILED at 3982c38)
+`scratch/cream2.py` (asserts `STUDIO_THEME` equals the 8 themeVariables of `02-answers.md`: background transparent, primaryColor #fbf8f1, primaryTextColor #2b2a27, primaryBorderColor #d6cdbd, lineColor #5e5850, secondaryColor #efe9dd, tertiaryColor #f5f1e8, fontFamily) draws Studio's way in Chromium and as okfreq with the variables on the page, same screenshot diff as the repository test:
+- six variables at cream + `--okfreq-diagram-sticky:#fff5ad` (Mermaid's note yellow, which Studio's drawing has): stateDiagram 62/154800 = 0.040%; sequenceDiagram 1770/725400 = 0.244%; flowchart 1192/147600 = 0.808% (all under 1%).
+- sticky unset: stateDiagram 0.040%; sequenceDiagram 17173/725400 = 2.367% (fails 1%); flowchart 0.808%.
+The seventh variable is spec-allowed when a role cannot share one (Mermaid hard-codes the sequence note yellow); the test's Studio side now uses only Studio's 8 keys.
+Look: `verifier/evidence/r2-StRS-MDOKFSTUDIO-EDIT-016-okfreq.png` opened once: cream actors, dark arrows, yellow note; no username or home folder.
+
+### Checks 1, 5, 14 at 78dcfae: PASS
+`okfreq generate-report b3 --html-site --html-chunks --html-single` rc=0; `an.py`: site and chunks each 3 pages `figs 1 role=img 1 pre.mermaid 0 literal []`; single `figs 3 pre.mermaid 0 literal []`; no `mermaid*` file in the output; 0 `mermaid.run(` in site pages. Single page: one `<h2>Use case diagrams</h2>`, h3 `StRS-CORE-001`, `-002`, `-003` in order, `<script` 0, 75 ids 0 duplicates; two runs give the same page.
+
+### Check 4 same SVG: PASS here at 78dcfae, Linux UNVERIFIED
+`generate-report examples/okfreq-examples/requirements --html-chunks ex2 --require-diagrams` rc=0: the drawing of StRS-CORE-001 equals `examples/okfreq-examples/dist/requirements-use-case-diagram.svg` (`equals example: True`, 58658 chars both); the interdiff touches no `examples/` file. Linux: forge `preflight (3.12)` and `(3.13)` pass at 78dcfae.
+
+### Checks 7, 8, 9 at 78dcfae: PASS
+7 (no Playwright via `nopw.py`): rc=0, one warning line, 3 site pages with `<pre class="mermaid">`, `mermaid.min.js` in the site, none in chunks or single; single keeps the source in `<pre>` (flowchart, sequenceDiagram, stateDiagram-v2). 8 (`--require-diagrams` without Playwright): rc=1, `Error: okfreq: --require-diagrams: the use case diagrams are left as Mermaid source: install okf-schema[diagrams] ...`, output folder not created. 9 (bad fence): rc=1, `Error: Cannot draw the use case diagram of StRS-CORE-001 (b9/tiers/strs/StRS-CORE-001.md): Parse error on line 3: ...`, folder not created.
+
+### Check 15 own report: PARTLY PASS at 78dcfae
+`okfreq generate-report requirements --html-site own2 --require-diagrams` rc=0; `StRS-OKFSCHEMA-OKFREQ-001/index.html` holds one `<figure class="ucd"><svg`; `okfreq lint requirements --prose --check-links --project-root .`: `0 indexes updated`, `0 requirement OKF projections updated`. GitHub Pages and Read the Docs: UNVERIFIED.
+
+### Checks 19, 20 at 78dcfae: PASS
+Gate log `work/gates/20261218-095411.log`, first line `gate CR-121 branch ... head 78dcfaeb196910fccf448629b10a22f45222efa9`, last line `result: pass at 78dcfaeb196910fccf448629b10a22f45222efa9`; pytest `2261 passed, 16 skipped`. Forge list at 78dcfae (`gh pr checks 97`): `preflight (3.12)` pass, `preflight (3.13)` pass, `cross-platform (macos-latest)` pending, `cross-platform (windows-latest)` pending, `publish-requirements-site` skipping.
+
+## Carried claims (first pass)
+Checks 2, 6, 10, 11, 13, 16, 17, 18 carried from 3982c38: the interdiff does not touch what they cover (drawing count and kinds re-confirmed by check 3's run: 104 drawn, 74 sequence, 21 state, 9 flowchart; the docs and skill edits are in the green gate). Check 13 (`-k "cream or dark"`) is covered by the gate pass above.
+
+## First pass record (superseded where above)
 
 ### Check 1 three kinds: PASS at 3982c38
 Bundle `work/scratch/b3` (flowchart with `[(db)]`, `{{decision}}`, labelled and dotted links; a sequence and a state sample of `studio_mermaid_samples.md`), command `okfreq generate-report b3 --html-site --html-chunks --html-single`, exit 0; `an.py` output: site, chunks each 3 pages `figs 1 role=img 1 pre.mermaid 0`; single page `figs 3 pre.mermaid 0`; no `mermaid.min.js` anywhere (`find o3 -name 'mermaid*'` empty); site pages hold no `mermaid.run(`.
