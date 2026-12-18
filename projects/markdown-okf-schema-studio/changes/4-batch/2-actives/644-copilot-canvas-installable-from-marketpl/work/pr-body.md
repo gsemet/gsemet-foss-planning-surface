@@ -31,7 +31,7 @@ gh workflow run release.yml --ref main -f tag=vX.Y.Z -f publish=copilot-plugin
 
 ## Changes
 
-- New publication script and its tests (`test/build/test_copilot_plugin_publish.py`, 15 tests on temporary repositories, plus one on the real package that skips when it was not built).
+- New publication script and its tests (`test/build/test_copilot_plugin_publish.py`, on temporary repositories, plus one on the real package that skips when it was not built).
 - Release workflow job and input, with their tests in `test/build/test_release_copilot_plugin_job.py` (`test_workflows.py` was already at the file size limit).
 - `plugin.json` and the Copilot catalog entry: the description names the canvas. The Claude and Codex manifests are unchanged.
 - `test/build/test_plugin_manifests.py`: the Copilot catalog test accepts the documented `github` source object with `ref: copilot-plugin`, and a new test checks that no file of the canvas build is tracked and that `.gitignore` still excludes it.
