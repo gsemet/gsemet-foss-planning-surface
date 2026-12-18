@@ -20,11 +20,11 @@ Cost of one word changed in a block that holds a thread, with edit mode on and 1
 
 | Counter | Before, 250 / 1,000 blocks | After, 250 / 1,000 blocks |
 | --- | --- | --- |
-| Elements added, removed or changed | 66 / 216 | 24 / 24 |
-| Elements returned by queries | 285 / 1,110 | 216 / 216 |
-| Nodes the planning of threads visits | 1,632 / 4,182 | 113 / 113 |
+| Elements added, removed or changed | 120 / 420 | 24 / 24 |
+| Elements returned by queries | 315 / 1,215 | 216 / 216 |
+| Nodes the page walks under the content | 1,698 / 4,473 | 113 / 113 |
 
-The figures come from `evidence/counter-test-red-on-base.log` and `evidence/counter-test-green-after.log`. The "before" column is re-measured by the Verifier at the base.
+The "before" column is the same test run on the base.
 
 ## Changes
 
@@ -37,7 +37,7 @@ The figures come from `evidence/counter-test-red-on-base.log` and `evidence/coun
 
 ## Impacts
 
-No visual change: the page after a delta equals the page of a full render (both edit-equality tests in Chromium, one deliberate defect turns six ordinary cases red: `evidence/deliberate-defect-equality-red.log`). No reference image changed.
+No visual change: the page after a delta equals the page of a full render (both edit-equality tests in Chromium, one deliberate defect turns four ordinary cases red). No reference image changed.
 
 ## Blast radius
 
@@ -56,14 +56,16 @@ Grade: 2. The change touches the shared patch path and many page features; each 
 - An edit that adds or removes lines still reads and shifts the blocks below it (the line shift), and the check of the kept blocks in `applyDelta` still loops over the unchanged blocks; neither reads layout for a one-word edit.
 - A blank-line block inside the changed span, next to a change, or with its editor open still places the blank lines again with a read of the whole content.
 - An edit in a block with an incoming-change mark may cost a whole-document query.
-- **UNVERIFIED:** the duration of the CI job `visual` against the 7 min 30 s line, until CI has run at the final head.
+- The CI job `visual` took 5 min 39 s at the final head, under the 7 min 30 s line. `visual-4` took 15 min 7 s (12 min 15 s on the starting head).
+- **UNVERIFIED:** that the tests of the threads planned again and of the tabs and chips state fail or pass on the code before this step: they need the new change set, which the base does not have.
+- The verification text of the requirements SwRS-MDOKFSTUDIO-REVIEW-044 (S6) and SwRS-MDOKFSTUDIO-WORK-015 (S17) names a test hook (`window.__okfPlanVisit`) that no longer exists and says the counter test has five counters where it has four; it is to be corrected before the PR is ready.
 
 <details>
 <summary>Details</summary>
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): the Chromium counter test and the threads-planned test (red outputs in `evidence/`)
+- [ ] New or changed tests (they fail on the previous code): the Chromium counter test and the threads-planned test
 - [ ] Requirements: REVIEW-044 corrected, `just requirements-update` run
 - [ ] Changelog: one line under `## Unreleased`
 - [ ] Local gates at `<sha7>`:
