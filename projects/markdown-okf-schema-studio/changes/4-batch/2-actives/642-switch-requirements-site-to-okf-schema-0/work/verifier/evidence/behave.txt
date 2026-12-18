@@ -1,0 +1,38 @@
+PASS history: retired row present 
+PASS history off: retired row hidden 
+PASS history on: retired row visible 
+PASS history on: stored under okfreq-history [["okfreq-history","1"]]
+PASS history on survives a reload 
+PASS history off again hides it 
+PASS history off survives a reload 
+PASS search opens by button 
+PASS Escape closes search 
+PASS search opens by / and finds a full ID first http://127.0.0.1:63322/requirements/delivery/SwRS-MDOKFSTUDIO-DELIV-017/
+PASS search short ID DELIV-17: use case then behaviour http://127.0.0.1:63322/requirements/delivery/SwRS-MDOKFSTUDIO-DELIV-017/
+PASS search bare number 017 lists number-17 requirements first http://127.0.0.1:63322/requirements/editing/StRS-MDOKFSTUDIO-EDIT-017/ | http://127.0.0.1:63322/requirements/preview/StRS-MDOKFSTUDIO-PREVIEW-017/ | http://127.0.0.1:63322/requirements/delivery/SwRS-MDOKFSTUDIO-DELIV-017/
+PASS Enter follows the first result http://127.0.0.1:63322/requirements/editing/StRS-MDOKFSTUDIO-EDIT-017/
+PASS Play walks a path (steps lit, token shown) lit=3
+PASS diagram boxes take the cream background (#f5f1e8 = rgb(245, 241, 232)) {"fill":"rgb(245, 241, 232)","stroke":"rgb(214, 205, 189)","text":"rgb(43, 42, 39)","bg":"#f5f1e8"}
+PASS reduced motion: Play lights nothing, no token lit=0 token=false
+PASS no horizontal scroll at 800px: delivery/StRS-MDOKFSTUDIO-DELIV-003/ sideways=0
+PASS no horizontal scroll at 800px: delivery/SwRS-MDOKFSTUDIO-DELIV-001/ sideways=0
+PASS no horizontal scroll at 800px: delivery/ sideways=0
+PASS no horizontal scroll at 800px: home sideways=0
+PASS no horizontal scroll at 390px: delivery/StRS-MDOKFSTUDIO-DELIV-003/ sideways=0
+PASS below 760px the map becomes a list {"svg":0,"list":true}
+PASS no horizontal scroll at 390px: delivery/SwRS-MDOKFSTUDIO-DELIV-001/ sideways=0
+PASS no horizontal scroll at 390px: delivery/ sideways=0
+PASS no horizontal scroll at 390px: home sideways=0
+PASS social tags on requirements/ {"t":"Requirements of Markdown OKF-Schema Studio","i":"https://gsemet.github.io/markdown-okf-schema-studio/requirements/og/areas-card.png","tw":"summary_large_image"}
+PASS   og:image resolves (areas-card.png) 200
+PASS social tags on requirements/gfm/ {"t":"GitHub Flavored Markdown: a feature category of Markdown OKF-Schema Studio","i":"https://gsemet.github.io/markdown-okf-schema-studio/requirements/og/area-gfm.png","tw":"summary_large_image"}
+PASS   og:image resolves (area-gfm.png) 200
+PASS social tags on requirements/gfm/StRS-MDOKFSTUDIO-GFM-001/ {"t":"Use case StRS-MDOKFSTUDIO-GFM-001: A reader reads highlighted and diff code","i":"https://gsemet.github.io/markdown-okf-schema-studio/requirements/og/area-gfm.png","tw":"summary_large_image"}
+PASS   og:image resolves (area-gfm.png) 200
+PASS social tags on requirements/delivery/SwRS-MDOKFSTUDIO-DELIV-001/ {"t":"Behaviour SwRS-MDOKFSTUDIO-DELIV-001: The site Requirements home shows the chain and the report figures","i":"https://gsemet.github.io/markdown-okf-schema-studio/requirements/og/area-delivery.png","tw":"summary_large_image"}
+PASS   og:image resolves (area-delivery.png) 200
+PASS social tags on requirements/delivery/ {"t":"Delivery: a feature category of Markdown OKF-Schema Studio","i":"https://gsemet.github.io/markdown-okf-schema-studio/requirements/og/area-delivery.png","tw":"summary_large_image"}
+PASS   og:image resolves (area-delivery.png) 200
+PASS requirements.html redirect has og tags 
+
+36/36 passed

@@ -1,0 +1,21 @@
+✔ a manifest of the format this site reads is accepted (0.5828ms)
+✔ a manifest of another format version is refused with the message of the okfreq embedding guide (0.452ms)
+✔ a file that is not a manifest, or whose links are not folder links, is refused (0.1385ms)
+✔ missing chunks stop the build and say how to write them; the lenient reader returns nothing (2.1056ms)
+✔ the chunks of a folder are read: the manifest, the body of a page and the page of a requirement (4.9766ms)
+✔ every site token equals its variable in the cream block of the extension (1.1765ms)
+✔ every setting of the requirements bodies equals its site token, its font or its scope colour (0.2839ms)
+✔ no page or stylesheet has a dark mode, a theme switch or a former palette (1.5401ms)
+✔ a main page and a viewer page carry the same brand and the nine links, only the viewer has a breadcrumb (0.5003ms)
+✔ the main page stylesheet uses the site tokens and the viewer's typography (0.2368ms)
+✔ the social card documents are cream (0.2822ms)
+✔ the stylesheet keeps wide content and the breadcrumb inside the page (0.1157ms)
+✔ tables span their column, with left headers, and only short first-column labels do not wrap (5.1271ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 381.6831

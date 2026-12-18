@@ -47,22 +47,22 @@
  {
   "name": "search opens by / and finds a full ID first",
   "ok": true,
-  "detail": "http://127.0.0.1:53758/requirements/delivery/SwRS-MDOKFSTUDIO-DELIV-017/"
+  "detail": "http://127.0.0.1:63322/requirements/delivery/SwRS-MDOKFSTUDIO-DELIV-017/"
  },
  {
   "name": "search short ID DELIV-17: use case then behaviour",
   "ok": true,
-  "detail": "http://127.0.0.1:53758/requirements/delivery/SwRS-MDOKFSTUDIO-DELIV-017/"
+  "detail": "http://127.0.0.1:63322/requirements/delivery/SwRS-MDOKFSTUDIO-DELIV-017/"
  },
  {
   "name": "search bare number 017 lists number-17 requirements first",
   "ok": true,
-  "detail": "http://127.0.0.1:53758/requirements/editing/StRS-MDOKFSTUDIO-EDIT-017/ | http://127.0.0.1:53758/requirements/preview/StRS-MDOKFSTUDIO-PREVIEW-017/ | http://127.0.0.1:53758/requirements/delivery/SwRS-MDOKFSTUDIO-DELIV-017/"
+  "detail": "http://127.0.0.1:63322/requirements/editing/StRS-MDOKFSTUDIO-EDIT-017/ | http://127.0.0.1:63322/requirements/preview/StRS-MDOKFSTUDIO-PREVIEW-017/ | http://127.0.0.1:63322/requirements/delivery/SwRS-MDOKFSTUDIO-DELIV-017/"
  },
  {
   "name": "Enter follows the first result",
   "ok": true,
-  "detail": "http://127.0.0.1:53758/requirements/editing/StRS-MDOKFSTUDIO-EDIT-017/"
+  "detail": "http://127.0.0.1:63322/requirements/editing/StRS-MDOKFSTUDIO-EDIT-017/"
  },
  {
   "name": "Play walks a path (steps lit, token shown)",

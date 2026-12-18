@@ -1,0 +1,5 @@
+PASS 009 S3: a table scenario shows its table, no empty Given/When/Then tables=1 th=PICTURE|OUTCOME gwt-empty=0
+PASS 008 S2: shared states drawn once, line says N paths {"circles":8,"paths":3,"shared":2,"text":"3 paths, one per coloured line. A path goes from one situation (circle) to the next; a step that has a pill is a behaviour (SwRS) with its own tests; a plain line has none yet. Where paths meet, they share the circle or the step."}
+PASS 008 S3: no Main paths: says not written yet, lists behaviours, no map {"map":0,"text":true,"behaviours":2}
+PASS 010 S1: retired SwRS has no page (GFM-004) 
+PASS 010 S1: retired row has class retired, superseded-by link, full replacement ID SwRS-MDOKFSTUDIO-GFM-012A setting puts code blocks on a Dark+ background in any theme superseded superseded by SwRS-MDOKFSTUDIO-PREVIEW-077 requirements/tiers/s
