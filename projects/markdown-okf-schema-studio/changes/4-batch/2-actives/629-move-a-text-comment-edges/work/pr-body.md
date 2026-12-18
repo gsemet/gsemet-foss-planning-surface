@@ -24,7 +24,7 @@ sequenceDiagram
 - New page module for the grips and the limits inside a block, sharing the drag code of the code-block grips.
 - New host planner that re-places the two markers with the placement rules of a new comment, and a rule that applies the move without a full render.
 - Protocol: `retarget: "text"` on posted threads and a text target on the retarget message, behind the same mode gate.
-- Documentation (`docs/user/review-comments.md`, glossary), changelog, two new requirements and four reworded ones.
+- Documentation (`docs/user/review-comments.md`, glossary), changelog, two new requirements, four reworded ones and several others corrected.
 
 ## Impacts
 
@@ -39,7 +39,7 @@ Grade: 2. It touches the comment placement code and the thread-only update path 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: every step of `just check` but `unit` passed; `unit` was run per directory without host-web and the CFM browser test (7199 passed, one Chromium test timed out under load and passed alone). CI judges `unit` and the host-web tests.
+- [x] Local gates: every step of `just check` but `unit` passed on the author machine; `unit` was run per directory without host-web and the CFM browser test (7199 passed, one Chromium test, "a drawing follows the page's theme", failed on a 64 s timeout under load and was not re-run alone). CI judges `unit` and the host-web tests, and it is green at 62b5e66.
 - [x] Review: inspector approved at db4e180 (carried to 62b5e66, a blank line in a requirements log); verified at 62b5e66 with 223 targeted tests and light and dark screenshots of the grips
 - [x] CI green at 62b5e66 (static, static-windows, security, embed, viewer-graph, visual x4, checks)
 
