@@ -11,7 +11,7 @@ In the embedded Studio (`readwrite` and `limited` modes) and in the Copilot App 
 ## Changes
 
 - `src/host-web/webPanel.ts`: the longest-prefix lookup of `retry()` becomes one helper; `onFrame` uses it to rewrite the `src` of an image target of `previewCommentCreate` and `previewCommentRetarget` into the placeholder address plus the rest of the original `src`. The forwarded message is a copy; the frame's object is not mutated.
-- New SwRS `SwRS-MDOKFSTUDIO-EMBED-026` with its markers, index and log entry; `CHANGELOG.md` line.
+- New SwRS `SwRS-MDOKFSTUDIO-EMBED-026` with its markers, index entry, a link from `StRS-MDOKFSTUDIO-EMBED-001` and log entry; `CHANGELOG.md` line.
 
 ## Impacts
 
@@ -31,10 +31,10 @@ Grade: **1**. One function of the web host's panel; `git revert` restores the pr
 - [x] New or changed tests (they fail on the previous code): the new `webStudio` and `webPanel` tests failed on the base with "The document changed meanwhile" and an unmapped address.
 - [x] Requirements: SwRS-MDOKFSTUDIO-EMBED-026, markers in code and tests
 - [x] Changelog: one line under `## Unreleased`
-- [x] Local gates at `0c7d697`: type check, `webStudio` and `webPanel` tests 42/42.
+- [x] Local gates at `0c7d697` (the later commit only fills the changelog PR number): type check, `webStudio` and `webPanel` tests 42/42.
 - [x] Review: approved at `4d98eed` (committed as `0c7d697`)
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `77a1f1e`
+- [x] CI green at `77a1f1e`
 
 ## Internal references
 
