@@ -9,7 +9,7 @@ The published requirements site was drawn by a home-made viewer in this reposito
 - The build stops on any manifest that is not `okfreq-report-manifest` format 1, with `okfreq report manifest: format <n> is not supported by this site (supported: 1).`
 - The cream look is a generated block of `--okfreq-*` settings (from the site's tokens and font stacks), so the existing drift test still catches a token that drifts from the extension.
 - The use case diagrams are the SVG okf-schema draws at generation time (`--require-diagrams`); the site no longer draws them with Mermaid.
-- `test/site/requirementsViewer/` is deleted with its tests (37 files). The 13 scopes of `requirements/config.yml` carry their `title` and `description`, and `delivery` is `apart`.
+- `test/site/requirementsViewer/` is deleted with its tests. The 13 scopes of `requirements/config.yml` carry their `title` and `description`, and `delivery` is `apart`.
 
 Before and after screenshots, the address comparison and the browser checks are attached below once proven (see Test plan).
 
