@@ -1,0 +1,3 @@
+264 entries
+com.github.copilot/copilot-canvas/.studio-recovery paths: ['extension/skills/review/references/copilot-canvas.md', 'extension/skills/writing-for-markdown-okf-schema-studio/references/copilot-canvas.md']
+['extension/skills/review/SKILL.md', 'extension/skills/writing-for-markdown-okf-schema-studio/SKILL.md', 'extension/skills/review/scripts/comment.py', 'extension/skills/review/scripts/watch.py', 'extension/skills/review/references/copilot-canvas.md', 'extension/skills/writing-for-markdown-okf-schema-studio/references/copilot-canvas.md', 'extension/skills/writing-for-markdown-okf-schema-studio/references/examples.md', 'extension/skills/writing-for-markdown-okf-schema-studio/references/svg.md']

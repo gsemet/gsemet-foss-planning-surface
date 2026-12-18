@@ -1,2 +1,4 @@
 ci-embed exit 0
 check exit 1
+security-scan exit 0
+package exit 0
