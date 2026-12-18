@@ -1,0 +1,6 @@
+test: keep the site layout test paths clear of the secret scan
+
+The security scan passes on the site layout browser test, with no
+allowance added to the baseline.
+
+Assisted-by: Claude:Sonnet-5.5

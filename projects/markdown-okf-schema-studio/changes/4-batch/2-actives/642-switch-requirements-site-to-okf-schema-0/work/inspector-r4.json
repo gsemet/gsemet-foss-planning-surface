@@ -1,0 +1,1 @@
+{"verdict":"APPROVE","head":"00df816482e544af110eaf3aba7d7fdc51f226b9","blocking":[],"minor":["playwright-core pinned exactly 1.66.0 must move with uv.lock python playwright"],"confidence":0.9}

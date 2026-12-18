@@ -1,0 +1,6 @@
+build: pin node Playwright to the Chromium the Python one installs
+
+The embed and visual checks run again: the browser the node tooling asks
+for is the one the locked Python tooling installs.
+
+Assisted-by: Claude:Sonnet-5.5
