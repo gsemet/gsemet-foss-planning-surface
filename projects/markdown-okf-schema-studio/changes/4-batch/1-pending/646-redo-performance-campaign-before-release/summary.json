@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Redo the performance campaign of 2026-12-11 before release 1.18.0",
+  "summary": "Specified: study with a docs-only PR between CR-645 and CR-640; reruns just perf-kpi and just perf-campaign on an exclusive machine and compares every figure with 2026-12-11. Four questions open for the CoS (profiles, 'same' rule, CR 636, study Driver).",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "f40807294c7da151a0ec88fb9b911c018b8afe673d7307e5b1ebbd01e0e0b7fd",
+    "02-answers.md": "5a138dbad8b62b25e14e5c90bcdd0ddc639263f38f842565b7bfdc138aca39af",
+    "03-change-spec.md": "d9d5a1a69dcdea1baa1e8a089f149d338ae0f17fc92974d16f2e47a41eeb9b04",
+    "intake/request.md": "0671f99cc22fd59b062c473aba0a911595d047bd66616179e895569ec0144485"
+  },
+  "summarized": "2026-12-18T22:03:37Z"
+}
