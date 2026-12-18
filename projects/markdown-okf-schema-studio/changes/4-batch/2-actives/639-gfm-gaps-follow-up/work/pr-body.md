@@ -65,11 +65,12 @@ restores the previous behaviour.
   `rawCopyInline.ts`, `inlineEditActions.ts`: the glued single tilde rule, one test compares the patch
   with the module.
 - `disallowedHtml.ts`: the comment states the observable rule.
-- `docs/cfm/0.1/index.md`, `CHANGELOG.md`, the writing skill and the requirements.
+- `docs/cfm/0.1/index.md`, `CHANGELOG.md`, `CONTRIBUTING.md` (the strikethrough patch sentence), the writing skill and the
+  requirements.
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (the behaviour tests fail on the previous code; the tests-only ones pass on it, by design)
 - [x] Requirements: SwRS-MDOKFSTUDIO-GFM-013, GFM-014, GFM-017, GFM-020, PREVIEW-012 and TABLE-012
       updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: the Unreleased entry is corrected in place
@@ -78,7 +79,7 @@ restores the previous behaviour.
 - [x] Evidence: none, no visual change (the proof is the tests)
 - [x] Review: approved at `fe343cd` (carried from `ceb7f54`)
 - [ ] Verified at `fe343cd`
-- [ ] CI green at `fe343cd`
+- [x] CI green at `fe343cd` (the `visual` job passed on one rerun of an unrelated embed reload test)
 
 </details>
 
