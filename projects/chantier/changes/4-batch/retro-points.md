@@ -1,0 +1,57 @@
+# batch-36 retro points (draft, before the critic)
+
+- [project] Fixed byte figures in tests (test_brief_bytes, test_help_topics) went red whenever a CR grew a card, a brief or a topic: CR-642, CR-640 and CR-651 each stopped at its round limit on them, and CR-654 stood on a red base: raise the figures in the CR that grows the text, or give the tests headroom, so a card change does not block an unrelated CR.
+  - evidence: asks A-3, A-10, A-17, A-21 in 4-batch/STATUS.md; events 409, 949, 1036, 1802, 2115; CR-654 work/debugger/diagnosis.md (a fourth red test, test_cli_runs copilot, owned by CR-651)
+  - home: test
+  - count: 4 CRs, 4 asks, one 4th round (CR-651)
+  - why not code: the figures are a deliberate size guard; the cost is in who raises them and when
+- [project] A test fixed its clock (tests/test_surface_slots.py, NOW=2026-12-16T10:00:00Z) and failed every CI run after that hour, red on CR-642 and on CR-638's PR, which is CR-642's test and not its own: tests use a clock relative to the run, or a fixed clock far in the future.
+  - evidence: asks A-7; events 803, 808, 839; CR-637 round 5 moved clocks to 2030-01-01 in 3 test files
+  - home: test
+  - count: 2 CRs blocked, 1 extra round on CR-637
+  - why not code: a test fix, owned by the project
+- [chantier] The surface's writer was not running, so a CLI write was refused or a Driver was cancelled: CR-634 refused its round 2 ("the surface's writer is not running"), CR-635 had 2 Driver restarts (T3 server restarts, surface writer down), and the Foreman's watcher ended twice on "no Chantier Board runs": the refusal could name the one command that restarts it, and `next` could say so.
+  - evidence: events 23, 57, 63; the watcher end lines of 2026-12-17 and 2026-12-18 in the Foreman's session
+  - home: refusal
+  - count: 3 CRs touched, 2 watcher ends
+  - why not code: the board is started by the Chief of Staff only, by design
+- [chantier] A Driver ended with no hand-back recorded, or showed "lease not confirmed" while it waited on a helper, and the Foreman could not tell a lost Driver from a waiting one without the host: CR-640 twice, CR-647 once, and several "lease not confirmed" lines on CR-655 and CR-656 that were not losses: `next` could say what the host shows before it advises `take --reclaim`.
+  - evidence: events 1199, 1311, 1487; `next` lines on CR-656 (round 3)
+  - home: next: or state line
+  - count: 3 restarts, about 4 false alarms
+  - why not code: only the host knows whether a Driver is running
+- [chantier] A rounds note sent as a thread message arrived after the Coder had already run on the default model (CR-647's 4th round ran on Sonnet before the "escalate: rounds" note arrived); only `take --note` is read at the start: the card names `take --note` as the one route for a model change.
+  - evidence: CR-647 round 4 in 4-batch/STATUS.md, A-13 and O-55 notes
+  - home: card line
+  - count: 1
+  - why not code: a wording of the Foreman card, not a command
+- [chantier] The stack driver was started with the brief of a lease before `brief stack-driver` was re-run after `take stack`, and was refused with `claim lost`: after `take stack` the CLI could print the exact `brief` command with the new lease as its next step, as it does for a CR.
+  - evidence: the stack driver's refusal at lease 8 on 2026-12-16 (events of the CR-647 restack)
+  - home: next: or state line
+  - count: 1
+  - why not code: the brief file is rewritten at each run by design; the fix is to say so at `take stack`
+- [chantier] The long gate failed once on a timing flake on a loaded machine (CR-647 failed at 146558d and passed on rerun at the same head), and a gate started as a background command with the default 30 min limit was killed while it waited behind other gates (CR-647's first rerun): 7 CRs had a first long-gate failure in the batch; `gate` could print the time it needs and the background timeout to ask for.
+  - evidence: events 240, 348, 905, 1000, 1044, 1369, 1745; CR-647 note on its rerun
+  - home: CLI
+  - count: 7 first failures, 1 killed run, 1 flake
+  - why not code: the gate queues behind other batches' gates by design; the cost is lost time and a rerun
+- [chantier] The Verifier found real defects in web client CRs at the last round, so each needed a round beyond the three: CR-647 (a global .fold rule hit other buttons), CR-648 (batch-graph.js wrote the class "met" with quotes, so the dashed arrows were never drawn) and CR-654 (the live-demo recipe's fixed --clock made `chantier web` fail): the Coder's card could ask for a check in the browser of each stated behaviour before round 1 ends.
+  - evidence: asks A-13, A-14, A-20; each CR's work/verify.md; O-55, O-61 (rounds 4)
+  - home: card line
+  - count: 3 CRs, 3 granted 4th rounds
+  - why not code: the cost is in the Coder's own check, not in a rail
+- [chantier] Three CRs cost 2.2 to 2.6 times the median CR, from their extra rounds: CR-642 $17.61, CR-648 $17.19, CR-654 $14.72 against a median of $6.80: the byte figures, the fixed clock and the Verifier's late defects above are the causes; no separate fix.
+  - evidence: `cost --explain`; events 237, 986, 1184
+  - home: none (follows from the points above)
+  - count: 3 CRs
+  - why not code: a consequence, not a cause
+- [chantier] `forge-stack rebuild` dissolved stack #691 and left the merged #688 as a plain PR, and after the restack CR-651's pr-body.md named two commits that were no longer in its pushed head, so `ship` printed `off:` lines on the description check: the restack could rewrite the commit names in the PR body, or say that the check will notice.
+  - evidence: the stack driver's hand-back on #692; CR-651's work/pr-body.md
+  - home: CLI
+  - count: 1
+  - why not code: the PR body is written by the Driver, the restack moves the commits
+- [chantier] The slots stood idle 10 h 12 in the batch, 1 h 30 with every slot free, 6 h 09 of it on the night of 2026-12-15 while CR-637 to CR-644 waited on the user's merge or round grant: a blocked CR at its round limit waits for the user by rule, so the wait could be shortened by asking the user for the mechanical rounds (a byte figure, a clock) with the ask itself.
+  - evidence: the `idle slots:` lines of `retro draft`; asks A-3 to A-21
+  - home: card line
+  - count: 10 episodes, one of 6 h 09
+  - why not code: only the user grants rounds, by design
