@@ -1,0 +1,3 @@
+.agents/glossary/common.md
+CHANGELOG.md
+requirements/tiers/log.md
