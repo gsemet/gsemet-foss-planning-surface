@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Install the Copilot canvas from the marketplace without a build",
+  "summary": "Spec written: built plugin published to an append-only copilot-plugin branch (tag per version) by an owner-dispatched release.yml job; Copilot catalog points there. Waits for PR #742 on main. 3 open questions for the Chief of Staff.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "4fb80b09249ed1872b1afff6f7eb98938eefcb4ce84e2cefca289103ddb730ba",
+    "02-answers.md": "8b5a57ee3c1a42cca0843c4150b0933cdf24176c38b346ed6950bc26e07a7a0b",
+    "03-change-spec.md": "a0a9e0fec4b978991748b715ab9df8d2c8d5cb9b3229b84e53fa6ea21dbc077b",
+    "intake/request.md": "d2d0862c400f4810a3829c26971968bed2d179e41e5d5c1e698c74753e04f16e"
+  },
+  "summarized": "2026-12-18T16:07:47Z"
+}
