@@ -1,8 +1,13 @@
-# Verify CR-656 (PR 694), second pass: VERIFIED
-Result: VERIFIED (the two failed claims fixed; the rest re-proved)
-Head: 633560677f5e48a9d6a868e582dad03b9bfbd2ea
+# Verify CR-656 (PR 694), third pass (delta): VERIFIED
+Result: VERIFIED (delta 6335606..4882e3e: screenshot and one docs line only; the rest carried)
+Head: 4882e3ea136dd526dce80cad3cf118fd60d16725
 open: none
 Wording: 0
+
+## Delta 6335606..4882e3e (proved at 4882e3e)
+Command: `git diff 6335606 4882e3e --stat`; `git ls-files docs/chantier-web/batch-dag-pc.png`; `grep -n batch-dag docs/chantier-web.md`.
+Output: 2 files changed, 2 insertions: docs/chantier-web.md (+2) and docs/chantier-web/batch-dag-pc.png (new, 204909 bytes); no code touched. File committed; docs line 56 `![...](chantier-web/batch-dag-pc.png)` resolves to it (docs/chantier-web/). Image look passed: demo project shop-api, demo CRs only; no username, no home folder.
+Everything below: carried from 6335606 (code unchanged since).
 
 ## Card, number and badge on one row (proved at 6335606)
 Command: board over the 17-CR fixture of the mock (`verifier/fixture.py`, `verifier/measure.py`), Chromium 1400x860, DAG tab, default zoom; boxes measured in the page (`verifier/live-run-2.json`).

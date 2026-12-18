@@ -11,7 +11,7 @@ A batch's page gets one more view, a **DAG** tab: a real dependency graph drawn 
 - The DAG zooms (buttons, Ctrl and wheel, pinch), keeps its zoom in the address as `z=`, and has the full-page button.
 - `DESIGN.md` ("The Batch DAG" and a component row) and `docs/chantier-web.md` describe the view.
 
-No screenshot: the forge's command line cannot attach an image, and the docs image is not committed (see Known gaps).
+The DAG tab's screenshot is committed as `docs/chantier-web/batch-dag-pc.png` and shown in `docs/chantier-web.md` (verified at 4882e3e).
 
 ## Blast radius
 
@@ -25,7 +25,7 @@ Grade: **1**. A new tab and new files; shared code touched is a card variant, th
 
 ## Known gaps
 
-- The docs image `docs/chantier-web/batch-dag-pc.png` is not committed, so `docs/chantier-web.md` shows no DAG image. `scripts/docs_screenshots.py` has the `batch-dag` step and `just docs-screenshots` produces the image.
+None.
 
 <details>
 <summary>Details</summary>
