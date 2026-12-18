@@ -57,6 +57,7 @@ Grade: 2. The change touches the release workflow and the plugin manifests, but 
 - The `copilot-plugin` job and its push with `GITHUB_TOKEN` have never run on GitHub. **UNVERIFIED:** whether the repository's rules let that token create the branch and the tag.
 - The local install proof ran on Windows with Copilot CLI 1.0.107 against a local bare repository. Not done: macOS and Linux, installation from github.com, `copilot plugin update`, and the Copilot App.
 - Publication of later releases stays a manual dispatch by the owner.
+- The script refuses a symlink in the package folder, but no test covers that refusal.
 
 <details>
 <summary>Details</summary>
@@ -73,8 +74,9 @@ Grade: 2. The change touches the release workflow and the plugin manifests, but 
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates at `0945a77`: `just check` steps all pass except `unit`, which does not finish on this machine under load; the build, site and node-services unit subset: 667 pass, 0 fail, 4 skipped; the local install proof with Copilot CLI 1.0.107 against a local bare repository passes. The full `unit` step is left to CI.
-- [ ] Review
-- [ ] CI green
+- [x] Review: approved at `0945a77` (the later commit changes only the changelog line and one docs sentence, approved at `0945a77` too)
+- [x] Verified at `57141c4`
+- [x] CI green at `57141c4`
 
 </details>
 
