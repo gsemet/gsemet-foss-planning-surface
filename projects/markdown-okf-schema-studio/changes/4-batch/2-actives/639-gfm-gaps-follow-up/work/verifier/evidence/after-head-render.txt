@@ -1,0 +1,53 @@
+"react@19.0.0-rc"
+  -> <p data-line="1" data-end-line="1">react@19.0.0-rc</p>
+"pkg@1.x"
+  -> <p data-line="1" data-end-line="1">pkg@1.x</p>
+"lodash@4.17.21"
+  -> <p data-line="1" data-end-line="1">lodash@4.17.21</p>
+"ada@example.com"
+  -> <p data-line="1" data-end-line="1"><a href="mailto:ada@example.com">ada@example.com</a></p>
+"pkg@v2.x"
+  -> <p data-line="1" data-end-line="1"><a href="mailto:pkg@v2.x">pkg@v2.x</a></p>
+"ana@163.com"
+  -> <p data-line="1" data-end-line="1">ana@163.com</p>
+"mailto:pkg@1.x"
+  -> <p data-line="1" data-end-line="1">mailto:pkg@1.x</p>
+"xmpp:pkg@1.x"
+  -> <p data-line="1" data-end-line="1">xmpp:pkg@1.x</p>
+"xmpp:ana@example.com/laptop2"
+  -> <p data-line="1" data-end-line="1"><a href="xmpp:ana@example.com/laptop2">xmpp:ana@example.com/laptop2</a></p>
+"mailto:ana@example.com"
+  -> <p data-line="1" data-end-line="1"><a href="mailto:ana@example.com">mailto:ana@example.com</a></p>
+"[x](mailto:pkg@1.x)"
+  -> <p data-line="1" data-end-line="1"><a href="mailto:pkg@1.x">x</a></p>
+"<mailto:pkg@1.x>"
+  -> <p data-line="1" data-end-line="1"><a href="mailto:pkg@1.x">mailto:pkg@1.x</a></p>
+"5~10 and 20~30"
+  -> <p data-line="1" data-end-line="1">5~10 and 20~30</p>
+"a~b~c"
+  -> <p data-line="1" data-end-line="1">a~b~c</p>
+"H~2~O"
+  -> <p data-line="1" data-end-line="1">H~2~O</p>
+"5~10 and ~x~"
+  -> <p data-line="1" data-end-line="1">5~10 and <del>x</del></p>
+"~x~"
+  -> <p data-line="1" data-end-line="1"><del>x</del></p>
+"This ~x~ text"
+  -> <p data-line="1" data-end-line="1">This <del>x</del> text</p>
+"(~x~)"
+  -> <p data-line="1" data-end-line="1">(<del>x</del>)</p>
+"**~x~**"
+  -> <p data-line="1" data-end-line="1"><strong><del>x</del></strong></p>
+"~*y*~"
+  -> <p data-line="1" data-end-line="1"><del><em>y</em></del></p>
+"a~~b~~c"
+  -> <p data-line="1" data-end-line="1">a<del>b</del>c</p>
+"~~~x~~~"
+  -> <pre><code class="language-x~~~" data-line="1" data-end-line="1"></code></pre>
+  !! stock path differs: <pre><code class="language-x~~~" data-line="1" data-end-line="3" data-myst-auto-numbers="true"><span class="myst-code-line" data-line-number="1">
+"~x~~"
+  -> <p data-line="1" data-end-line="1">~x~~</p>
+"`5~10 and ~x~`"
+  -> <p data-line="1" data-end-line="1"><code>5~10 and ~x~</code></p>
+"git@github.com:org/repo.git"
+  -> <p data-line="1" data-end-line="1"><a href="mailto:git@github.com">git@github.com</a>:org/repo.git</p>

@@ -1,0 +1,502 @@
+node:internal/modules/cjs/loader:1564
+  const err = new Error(message);
+              ^
+
+Error: Cannot find module '../../src/core/syntax/gluedTilde'
+Require stack:
+- C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\639-gfm-gaps-follow-up\work\scratch\base\out\test\build\mystStrikethroughPatch.test.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    at Module._load (node:internal/modules/cjs/loader:1341:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1674:12)
+    at require (node:internal/modules/helpers:157:16)
+    at Object.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\639-gfm-gaps-follow-up\work\scratch\base\out\test\build\mystStrikethroughPatch.test.js:42:22)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\639-gfm-gaps-follow-up\\work\\scratch\\base\\out\\test\\build\\mystStrikethroughPatch.test.js'
+  ]
+}
+
+Node.js v24.22.2
+✖ out\test\build\mystStrikethroughPatch.test.js (146.2246ms)
+✔ a comment on the address itself keeps the e-mail, mailto and xmpp link whole (902.029ms)
+✔ a comment that starts or ends inside an address moves outside it and the link stays whole (18.2584ms)
+✔ a comment beside an address in a list item and a table cell keeps the link whole (13.7828ms)
+✖ a comment on the words around a version number is placed as around plain text (1.8575ms)
+✔ a single-tilde pair cut at its start gets its missing tilde, like a double one (849.4184ms)
+✔ tilde runs of different lengths are not a pair: nothing is added (1.9761ms)
+✖ a single tilde glued between two letters or digits is no strike: the copy is the text as written (2.5617ms)
+✔ each written form of an address becomes a link with its target (832.929ms)
+✔ addresses in a list item and a table cell are links (39.2975ms)
+✔ text that is not an address stays plain (13.5405ms)
+✖ a version number after the @ keeps an address from being a link, a letter keeps it (12.0671ms)
+✖ the scanner refuses an address whose part after the @ starts with a digit (0.406ms)
+✔ addresses in code, math, links, images and raw HTML attributes are not linked again (505.7869ms)
+✔ the address scanner reads in linear time (15.6382ms)
+✔ bare http(s) and www URLs render as links with GFM trailing-punctuation rules (830.4613ms)
+✔ bare URLs in list items and table cells are links (4.0932ms)
+✔ code, links, autolinks, math, package versions and non-URLs stay as they are (561.8593ms)
+✖ version numbers after the @ are text, every other address stays a link (4.2574ms)
+✔ javascript-looking and other non-http text is never linkified (1.0449ms)
+✔ generated links pass through the same sanitizer and navigation routing as Markdown links (3.4789ms)
+✔ the source text sent to the editor keeps the raw URL (10.2816ms)
+✔ pathological URLs render in linear time (24.2355ms)
+✔ prose contexts are linkified while directive option text stays literal (11.6263ms)
+▶ the examples of the CFM specification
+  ✔ 0.1: every example has a stated result and every stated result has an example (2.0417ms)
+  ✖ 0.1: every module has an example, and every declared difference from GFM has one (0.7876ms)
+  ✔ 0.1: example 1 gives its stated result (846.5789ms)
+  ✔ 0.1: example 2 gives its stated result (8.2581ms)
+  ✔ 0.1: example 3 gives its stated result (5.7725ms)
+  ✔ 0.1: example 4 gives its stated result (5.6252ms)
+  ✔ 0.1: example 5 gives its stated result (4.0553ms)
+  ✔ 0.1: example 6 gives its stated result (4.917ms)
+  ✔ 0.1: example 7 gives its stated result (8.454ms)
+  ✔ 0.1: example 8 gives its stated result (3.4689ms)
+  ✖ 0.1: example 9 gives its stated result (7.4975ms)
+  ✔ 0.1: example 10 gives its stated result (11.761ms)
+  ✖ 0.1: example 11 gives its stated result (5.823ms)
+  ✔ 0.1: example 12 gives its stated result (7.443ms)
+  ✔ 0.1: example 13 gives its stated result (7.2551ms)
+  ✔ 0.1: example 14 gives its stated result (3.406ms)
+  ✔ 0.1: example 15 gives its stated result (2.6827ms)
+  ✔ 0.1: example 16 gives its stated result (4.3615ms)
+  ✔ 0.1: example 17 gives its stated result (3.0738ms)
+  ✔ 0.1: example 18 gives its stated result (4.0306ms)
+  ✔ 0.1: example 19 gives its stated result (4.5622ms)
+  ✔ 0.1: example 20 gives its stated result (509.0661ms)
+  ✔ 0.1: example 21 gives its stated result (9.5203ms)
+  ✔ 0.1: example 22 gives its stated result (3.5005ms)
+  ✔ 0.1: example 23 gives its stated result (3.3656ms)
+  ✔ 0.1: example 24 gives its stated result (3.9317ms)
+  ✔ 0.1: example 25 gives its stated result (3.4851ms)
+  ✔ 0.1: example 26 gives its stated result (2.5958ms)
+  ✔ 0.1: example 27 gives its stated result (1.3581ms)
+  ✔ 0.1: example 28 gives its stated result (1.3739ms)
+  ✔ 0.1: example 29 gives its stated result (2.3738ms)
+  ✔ 0.1: example 30 gives its stated result (2.7587ms)
+  ✔ 0.1: example 31 gives its stated result (1.3661ms)
+  ✔ 0.1: example 32 gives its stated result (1.9914ms)
+  ✔ 0.1: example 33 gives its stated result (2.972ms)
+  ✔ 0.1: example 34 gives its stated result (3.0692ms)
+  ✔ 0.1: example 35 gives its stated result (1.8701ms)
+  ✔ 0.1: example 36 gives its stated result (1.2616ms)
+  ✔ 0.1: example 37 gives its stated result (1.7405ms)
+  ✔ 0.1: example 38 gives its stated result (1.1881ms)
+  ✔ 0.1: example 39 gives its stated result (6.2752ms)
+  ✔ 0.1: example 40 gives its stated result (2.4231ms)
+  ✔ 0.1: example 41 gives its stated result (1.5174ms)
+  ✔ 0.1: example 42 gives its stated result (1.2594ms)
+  ✔ 0.1: example 43 gives its stated result (1.9142ms)
+  ✔ 0.1: example 44 gives its stated result (1.5705ms)
+  ✔ 0.1: example 45 gives its stated result (4.9872ms)
+  ✔ 0.1: example 46 gives its stated result (3.0548ms)
+  ✔ 0.1: example 47 gives its stated result (3.0629ms)
+  ✔ 0.1: example 48 gives its stated result (3.5685ms)
+  ✔ 0.1: example 49 gives its stated result (1.7642ms)
+  ✔ 0.1: example 50 gives its stated result (3.4609ms)
+  ✔ 0.1: example 51 gives its stated result (2.1483ms)
+  ✔ 0.1: example 52 gives its stated result (8.1576ms)
+  ✔ 0.1: example 53 gives its stated result (7.5918ms)
+  ✔ 0.1: example 54 gives its stated result (1.7623ms)
+  ✔ 0.1: example 55 gives its stated result (1.1854ms)
+  ✔ 0.1: example 56 gives its stated result (1.2866ms)
+  ✔ 0.1: example 57 gives its stated result (8.0676ms)
+  ✔ 0.1: example 58 gives its stated result (11.9097ms)
+  ✔ 0.1: example 59 gives its stated result (6.5795ms)
+  ✔ 0.1: example 60 gives its stated result (25.9375ms)
+  ✔ 0.1: example 61 gives its stated result (19.8141ms)
+  ✔ 0.1: example 62 gives its stated result (3.5118ms)
+  ✔ 0.1: example 63 gives its stated result (13.9574ms)
+✖ the examples of the CFM specification (1661.5334ms)
+✔ the shared list holds the nine names of the GFM tagfilter (1.7332ms)
+✔ each of the nine tags is shown as text alone in a block, in a sentence and in nested form (942.8025ms)
+✔ mixed case, attributes and a lone unclosed tag are shown as text and keep the text after them (20.2749ms)
+✔ the nine tags are shown as text in a details element and in an included file (35.3876ms)
+✔ the nine tags are shown as text in a raw table cell and the rest of the table stays (13.3615ms)
+✔ one of the nine tags inside a raw block removed with its content goes with it, the text after stays (42.473ms)
+✔ one of the nine tags inside an SVG picture is removed from it, except the SVG title that names the picture (15.107ms)
+✔ one of the nine tags inside a raw table element that is removed with its content goes with it (16.3305ms)
+✔ a raw embed element in a table cell is removed, and as a void element it holds nothing: the nine tags after it show as text (5.8051ms)
+✔ one of the nine tags directly in a raw table, outside any cell, shows its text above the table (5.6279ms)
+✔ a table written inside one of the nine tags does not shift the alignment of the tables after it (13.4983ms)
+✔ the other refused elements are still removed with their content (6.2766ms)
+✔ the shown tags keep their source line and the HTML export holds no such element (5.9944ms)
+✔ an incremental update of a large document shows the tags as text, as a whole render does (53.9652ms)
+✔ 100 000 characters of unclosed tags stay linear: under 3 seconds (1456.5907ms)
+✔ every example of examples.json has its test and every deviation names an example (16.3906ms)
+✔ GFM 0.29 example 198 (tables) (845.4015ms)
+✔ GFM 0.29 example 199 (tables) (4.0392ms)
+✔ GFM 0.29 example 200 (tables) (140.1846ms)
+✔ GFM 0.29 example 201 (tables) (3.0339ms)
+✔ GFM 0.29 example 204 (tables) (1.7706ms)
+✔ GFM 0.29 example 205 (tables) (1.143ms)
+✔ GFM 0.29 example 491 (strikethrough) (1.9998ms)
+✔ GFM 0.29 example 492 (strikethrough) (1.1211ms)
+✔ GFM 0.29 example 493 (strikethrough) (1.0101ms)
+✔ GFM 0.29 example 622 (autolinks) (2.5331ms)
+✔ GFM 0.29 example 623 (autolinks) (2.0702ms)
+✔ GFM 0.29 example 624 (autolinks) (1.2261ms)
+✔ GFM 0.29 example 629 (autolinks) (1.2071ms)
+✔ GFM 0.29 example 630 (autolinks) (0.9732ms)
+✔ GFM 0.29 example 633 (autolinks) (1.2003ms)
+✔ GFM 0.29 example 279 (task lists) (3.1985ms)
+✔ GFM 0.29 example 280 (task lists) (2.2695ms)
+✔ GFM 0.29 example 657 (tagfilter) (5.6836ms)
+✔ one or two matching tildes strike the text between them, on both parser paths (1016.5662ms)
+✔ three or more tildes and runs of different lengths never strike (13.374ms)
+✔ tildes in code, in a code fence and in a ~~~ fence stay literal (388.2428ms)
+✔ strikethrough works in list items and table cells, and subscript braces are unaffected (5.7752ms)
+✖ a single tilde glued between two letters or digits stays text, on both parser paths (2.6773ms)
+✔ a glued single tilde in a list item and a table cell stays text, a pair beside it strikes (1.347ms)
+✔ the writing skill is a self-contained folder of the expected shape (37.915ms)
+✔ every example of the writing skill renders without a diagnostic or an unresolved directive (1508.4285ms)
+✔ the examples of the writing skill cover every syntax family it lists, each rendered as its own element (62.925ms)
+✔ the review thread example of the writing skill shows its passage with hidden markers and no chip (5.1978ms)
+✔ every review thread example of the writing skill reads back anchored and shows no marker, in a table and a list too (18.4038ms)
+✔ the code target example of the writing skill and of the user guide is found at its start, the code unchanged (11.1088ms)
+✔ the image target example of the writing skill and of the user guide is found, the picture unchanged (5.4826ms)
+✔ the examples that show charts and diagrams in theme colours name no colour (0.7422ms)
+✔ SKILL.md states the Sankey ASCII-only limit and points to the chart and diagram examples (0.3943ms)
+✔ the radio group example of SKILL.md renders as one labelled group (3.1898ms)
+✔ SKILL.md says how to write a radio group (0.6418ms)
+✔ every syntax the sentence of SKILL.md names has an example in references/examples.md (16.4423ms)
+✔ the radio group section of SKILL.md stays at 100 columns (0.2239ms)
+✔ an example with an unknown directive is caught by the same check (1.9658ms)
+✔ the way the skill shows the front matter form itself renders plain code, with no value and no warning (2.8994ms)
+✔ inline marks become elements and the previous content is replaced (1.569ms)
+✔ a link keeps its href only for https, http, mailto, fragment and relative targets (0.3756ms)
+✔ backslash escapes give the literal character and <br> gives a line break (0.1931ms)
+✔ markup characters inside words or around spaces stay plain text (0.1995ms)
+✔ HTML in the text is never parsed (0.367ms)
+✔ one or two matching tildes strike, three or more and unequal runs stay text (0.2493ms)
+✖ a single tilde glued between two letters or digits stays text, ~x~ still strikes (0.9703ms)
+✔ the strikethrough button removes a single tilde pair instead of adding two more (1.8355ms)
+✔ the strikethrough button still wraps three tildes and unequal runs, with the written pair (0.1645ms)
+✖ the strikethrough button does not remove single tildes glued between two letters or digits (1.4115ms)
+✔ T28: the MyST buttons show in MyST mode only (930.4458ms)
+✔ T30: the editor stays open while the host's file dialog has the focus, and the answer is inserted (5.9623ms)
+✔ T30: a cancelled file dialog inserts nothing and the blur saves again (5.6044ms)
+✔ T31: Image keeps the editor open while the file dialog has the focus, then inserts the reference (4.9298ms)
+✔ T31: a stale image answer, a refusal and a cancel insert nothing (6.7088ms)
+✔ an out-of-date answer to a list request is shown in the popover at once, without the timeout (17.517ms)
+✔ closing the editor forgets a pending list request, and a PlantUML include request is still answered (8.3309ms)
+✔ T31: Done saves while the file dialog is still open, so the editor is never stuck (5.7402ms)
+✔ T32: the Figure button with the caret inside a figure opens the form, not the file dialog (6.8242ms)
+✔ T32: the Figure button outside any figure still picks an image (4.7003ms)
+✔ CR117: inserting a figure from a picked image opens the figure form on its caption (8.9393ms)
+✔ T32: Apply rewrites the directive in one edit and keeps untouched options byte for byte (7.4973ms)
+✔ T32: Apply without a change writes nothing (4.9966ms)
+✔ T32: an invalid width shows an inline error and keeps the form open without editing (5.3454ms)
+✔ T32: focus moves inside the editor frame keep the editor open; leaving it saves (10.7978ms)
+✔ T32: Escape in the form closes it and gives the focus back to the text box (5.9221ms)
+✔ T32: Browse asks the host for an image, keeps the editor open, and fills Source (6.4636ms)
+✔ T32: typing in the text box closes the form (3.0648ms)
+✔ T32: a Markdown image alone in its paragraph converts to a figure (3.1806ms)
+✔ T32: hovering a figure in edit mode shows Edit figure; outside edit mode it does not (14.2229ms)
+✔ T32: Edit figure opens the block editor and, once the source arrives, the form (5.9633ms)
+✔ T34: the code swatch appears and disappears as the caret moves into and out of a colour code (7.8597ms)
+✔ T34: the picker edits the text box as one undo step and keeps the editor open (12.1543ms)
+✔ T34: the hex field takes the focus without saving, and the code swatch replaces a code in place (4.9273ms)
+✔ T35: the cell bar keeps the table operations and adds the inline group after a separator (6.59ms)
+✔ T35: every inline cell button keeps the focus in the cell on mousedown (4.5345ms)
+✔ T35: Bold in a cell is one native edit, keeps the cell open and Enter still saves it (6.2341ms)
+✔ T35: the bold shortcut works in a cell and stays out of the browser (5.0523ms)
+✔ T35: the inline code shortcut (Ctrl+E) works in an open cell editor and stays out of the browser (5.4377ms)
+✔ T35: the inline code shortcut (Cmd+E) works in an open cell editor and stays out of the browser (4.6346ms)
+✔ T35: block-only shortcuts do nothing in a cell (4.3955ms)
+✔ T35: link text and URL with a pipe are escaped and newlines become spaces in a cell (4.7994ms)
+✔ T35: already escaped pipes stay single and a colour span has no pipe to break (4.6248ms)
+✔ T35: a popover opened from the cell bar keeps the editor open, outside focus still commits (5.7347ms)
+✔ T35: the link panel opened from the cell keeps the editor open and clicking outside commits (4.8574ms)
+✔ T35: table operations keep the inline group in the rebuilt bar (4.8561ms)
+✔ T35: the cell group leaves with the editor (3.5261ms)
+✔ T38: pasting an image posts it to the host with the selection remembered (13.4048ms)
+✔ T38: text on the clipboard wins over an image, and other items are ignored (7.27ms)
+✔ T38: an image over 10 MB is refused in the editor without a message to the host (5.9288ms)
+✔ T38: a reply for another edit is ignored and a refusal shows its reason (4.2071ms)
+✔ T1: pasting rich text asks the host for Markdown and inserts the answer over the selection (3.3864ms)
+✔ T1: a failed or empty conversion inserts the plain text of the clipboard (2.9156ms)
+✔ T1: Cmd+Shift+V, an image paste and a clipboard without HTML stay untouched (3.2522ms)
+✔ CR 145: a pasted URL makes a link over a selection, an autolink alone and an image for a picture (3.8044ms)
+✔ CR 145: Ctrl+Shift+V, other schemes, other text and rich text keep their own paste (3.8199ms)
+✔ CR245: the Card button opens the card form and Insert writes the directive (4.7121ms)
+✔ CR245: Escape closes the card form and leaves the text unchanged (3.9049ms)
+✔ CR245: the Grid button opens the grid form; a bad value keeps it open, a good one writes the grid (3.2768ms)
+✔ CR245: the slash menu opens the card and the grid forms and removes the typed query (11.9897ms)
+✔ CR245: the grid form has per-card header, footer and link fields; too many entries keep it open (4.2684ms)
+ℹ tests 205
+ℹ suites 1
+ℹ pass 193
+ℹ fail 12
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3055.628
+
+✖ failing tests:
+
+test at out\test\build\mystStrikethroughPatch.test.js:1:1
+✖ out\test\build\mystStrikethroughPatch.test.js (146.2246ms)
+  'test failed'
+
+test at out\test\core\comments\inFileAddresses.test.js:118:22
+✖ a comment on the words around a version number is placed as around plain text (1.8575ms)
+  AssertionError [ERR_ASSERTION]: Install react@19.0.0-rc today.
+  
+  + actual - expected
+  
+  + [
+  +   'mailto:react@19.0.0-rc'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\639-gfm-gaps-follow-up\work\scratch\base\out\test\core\comments\inFileAddresses.test.js:121:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'mailto:react@19.0.0-rc' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\mapping\rawCopyTildes.test.js:15:22
+✖ a single tilde glued between two letters or digits is no strike: the copy is the text as written (2.5617ms)
+  AssertionError [ERR_ASSERTION]: setting on
+  + actual - expected
+  
+  + '~0 and 20~30 and *n*'
+  - '0 and 20~30 and *n*'
+  
+      at assertCopy (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\639-gfm-gaps-follow-up\work\scratch\base\out\test\core\mapping\rawCopyBalanceSupport.js:49:12)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\639-gfm-gaps-follow-up\work\scratch\base\out\test\core\mapping\rawCopyTildes.test.js:16:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '~0 and 20~30 and *n*',
+    expected: '0 and 20~30 and *n*',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\bareAddresses.test.js:90:22
+✖ a version number after the @ keeps an address from being a link, a letter keeps it (12.0671ms)
+  AssertionError [ERR_ASSERTION]: react@19.0.0-rc
+  + actual - expected
+  
+  + [
+  +   'react@19.0.0-rc -> mailto:react@19.0.0-rc'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\639-gfm-gaps-follow-up\work\scratch\base\out\test\core\render\bareAddresses.test.js:107:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'react@19.0.0-rc -> mailto:react@19.0.0-rc' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\bareAddresses.test.js:111:22
+✖ the scanner refuses an address whose part after the @ starts with a digit (0.406ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'react@19.0.0-rc',
+  +   'pkg@1.x',
+  +   'ana@163.com'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\639-gfm-gaps-follow-up\work\scratch\base\out\test\core\render\bareAddresses.test.js:113:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'react@19.0.0-rc', 'pkg@1.x', 'ana@163.com' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\bareUrlAutolink.test.js:111:22
+✖ version numbers after the @ are text, every other address stays a link (4.2574ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'ada@example.com -> mailto:ada@example.com',
+  +   'react@19.0.0-rc -> mailto:react@19.0.0-rc',
+  +   'pkg@1.x -> mailto:pkg@1.x',
+  +   'ana@163.com -> mailto:ana@163.com',
+      'pkg@v2.x -> mailto:pkg@v2.x',
+  +   'mailto:pkg@1.x -> mailto:pkg@1.x',
+  +   'xmpp:pkg@1.x -> xmpp:pkg@1.x',
+      'xmpp:ana@example.com/laptop2 -> xmpp:ana@example.com/laptop2',
+      'x -> mailto:pkg@1.x',
+      'mailto:pkg@1.x -> mailto:pkg@1.x'
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\639-gfm-gaps-follow-up\work\scratch\base\out\test\core\render\bareUrlAutolink.test.js:120:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'ada@example.com -> mailto:ada@example.com', 'react@19.0.0-rc -> mailto:react@19.0.0-rc', 'pkg@1.x -> mailto:pkg@1.x', 'ana@163.com -> mailto:ana@163.com', 'pkg@v2.x -> mailto:pkg@v2.x', 'mailto:pkg@1.x -> mailto:pkg@1.x', 'xmpp:pkg@1.x -> xmpp:pkg@1.x', 'xmpp:ana@example.com/laptop2 -> xmpp:ana@example.com/laptop2', 'x -> mailto:pkg@1.x', 'mailto:pkg@1.x -> mailto:pkg@1.x' ],
+    expected: [ 'ada@example.com -> mailto:ada@example.com', 'pkg@v2.x -> mailto:pkg@v2.x', 'xmpp:ana@example.com/laptop2 -> xmpp:ana@example.com/laptop2', 'x -> mailto:pkg@1.x', 'mailto:pkg@1.x -> mailto:pkg@1.x' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\cfmSpecExamples.test.js:216:30
+✖ 0.1: every module has an example, and every declared difference from GFM has one (0.7876ms)
+  AssertionError [ERR_ASSERTION]: An example states the difference number 3, which is not in the table. Either the rendering is wrong: fix the code. Or the specification changed: change the example, its stated result in the JSON file and, when a rule or a result changed, the version, in this same pull request.
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\639-gfm-gaps-follow-up\work\scratch\base\out\test\core\render\cfmSpecExamples.test.js:225:24)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1905:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\cfmSpecExamples.test.js:232:34
+✖ 0.1: example 9 gives its stated result (7.4975ms)
+  AssertionError [ERR_ASSERTION]: Example 9 of the specification: the text of "p" differs from the stated result
+  Either the rendering is wrong: fix the code. Or the specification changed: change the example, its stated result in the JSON file and, when a rule or a result changed, the version, in this same pull request.
+  The example:
+  Write to ada@example.com today, but not to lodash@4.17.21.
+  + actual - expected
+  
+  + 'Write to ada@example.com today, but not to lodash@4.17.21.'
+  - 'Write to ada@example.com today, but not to lodash@4.17.21, react@19.0.0-rc or pkg@1.x.'
+  
+      at checkPage (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\639-gfm-gaps-follow-up\work\scratch\base\out\test\core\render\cfmSpecExamples.test.js:147:20)
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\639-gfm-gaps-follow-up\work\scratch\base\out\test\core\render\cfmSpecExamples.test.js:240:17)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Write to ada@example.com today, but not to lodash@4.17.21.',
+    expected: 'Write to ada@example.com today, but not to lodash@4.17.21, react@19.0.0-rc or pkg@1.x.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\cfmSpecExamples.test.js:232:34
+✖ 0.1: example 11 gives its stated result (5.823ms)
+  AssertionError [ERR_ASSERTION]: Example 11 of the specification: the text of "p" differs from the stated result
+  Either the rendering is wrong: fix the code. Or the specification changed: change the example, its stated result in the JSON file and, when a rule or a result changed, the version, in this same pull request.
+  The example:
+  This is ~x~ here.
+  + actual - expected
+  
+  + 'This is x here.'
+  - 'This is x here, from 5~10 and 20~30.'
+                   ^
+  
+      at checkPage (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\639-gfm-gaps-follow-up\work\scratch\base\out\test\core\render\cfmSpecExamples.test.js:147:20)
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\639-gfm-gaps-follow-up\work\scratch\base\out\test\core\render\cfmSpecExamples.test.js:240:17)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'This is x here.',
+    expected: 'This is x here, from 5~10 and 20~30.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\strikethrough.test.js:89:22
+✖ a single tilde glued between two letters or digits stays text, on both parser paths (2.6773ms)
+  AssertionError [ERR_ASSERTION]: 5~10 and 20~30
+  + actual - expected
+  
+    {
+  +   del: [
+  +     '10 and 20'
+  +   ],
+  +   text: '510 and 2030'
+  -   del: [],
+  -   text: '5~10 and 20~30'
+    }
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\639-gfm-gaps-follow-up\work\scratch\base\out\test\core\render\strikethrough.test.js:107:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { del: [ '10 and 20' ], text: '510 and 2030' },
+    expected: { del: [], text: '5~10 and 20~30' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\page\cellInlineMarkdown.test.js:113:22
+✖ a single tilde glued between two letters or digits stays text, ~x~ still strikes (0.9703ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '5<del>10 and 20</del>30'
+  - '5~10 and 20~30'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\639-gfm-gaps-follow-up\work\scratch\base\out\test\page\cellInlineMarkdown.test.js:114:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '5<del>10 and 20</del>30',
+    expected: '5~10 and 20~30',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\page\modules\toggleStrikethrough.test.js:73:22
+✖ the strikethrough button does not remove single tildes glued between two letters or digits (1.4115ms)
+  AssertionError [ERR_ASSERTION]: 5~1|0~20
+  + actual - expected
+  
+  + '51|020'
+  - '5~1~~|~~0~20'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\639-gfm-gaps-follow-up\work\scratch\base\out\test\page\modules\toggleStrikethrough.test.js:80:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '51|020',
+    expected: '5~1~~|~~0~20',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
