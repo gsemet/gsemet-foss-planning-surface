@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "64e322e7cdc60ff5ab048bb1b7414fd2e014c323", "blocking": [], "minor": ["CRLF working copy normalized at commit", "preflight and requirements-update not run by inspector"], "confidence": 0.93}
