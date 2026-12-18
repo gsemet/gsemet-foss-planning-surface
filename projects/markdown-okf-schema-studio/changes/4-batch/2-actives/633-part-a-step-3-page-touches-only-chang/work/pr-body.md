@@ -47,7 +47,7 @@ Grade: 2. The change touches the shared patch path and many page features; each 
 
 - An edit inside a block that carries an incoming-change mark may still cost a whole-document query. This is accepted as a second known limit and has no counter test.
 - Blank-line blocks below an added line are treated like the insertion bars.
-- The duration of the CI job that runs the new Chromium test is reported, and its timeout is not raised.
+- The duration of the CI job that runs the new Chromium test (`editCostInChromium`) is reported, and its timeout is not raised.
 
 ## Known gaps
 
@@ -56,7 +56,7 @@ Grade: 2. The change touches the shared patch path and many page features; each 
 - An edit that adds or removes lines still reads and shifts the blocks below it (the line shift), and the check of the kept blocks in `applyDelta` still loops over the unchanged blocks; neither reads layout for a one-word edit.
 - A blank-line block inside the changed span, next to a change, or with its editor open still places the blank lines again with a read of the whole content.
 - An edit in a block with an incoming-change mark may cost a whole-document query.
-- The CI job `visual` took 5 min 39 s at the final head, under the 7 min 30 s line. `visual-4` took 15 min 7 s (12 min 15 s on the starting head).
+- The CI job `visual` took 5 min 50 s at the final head, under the 7 min 30 s line. `visual-4` took 13 min 56 s (12 min 15 s on the starting head).
 - **UNVERIFIED:** that the tests of the threads planned again and of the tabs and chips state fail or pass on the code before this step: they need the new change set, which the base does not have.
 
 <details>
@@ -64,10 +64,10 @@ Grade: 2. The change touches the shared patch path and many page features; each 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): the Chromium counter test and the threads-planned test
+- [x] New or changed tests (the Chromium counter test fails on the base; see the UNVERIFIED gap for the thread test): the Chromium counter test and the threads-planned test
 - [x] Requirements: REVIEW-044 S6 and WORK-015 S17 corrected, `just requirements-update` run
-- [ ] Changelog: one line under `## Unreleased`
-- [ ] Local gates at `<sha7>`:
+- [x] Changelog: one line under `## Unreleased`
+- [ ] Local gates at `a66d259`: just check, all steps but unit (cut at 10 min; unit passed at 4a3c1f9)
 - [x] Review: approved at `e8ddb24` (committed as `a66d259`)
 - [ ] Verified at `<sha7>`
 - [x] CI green at `a66d259`
