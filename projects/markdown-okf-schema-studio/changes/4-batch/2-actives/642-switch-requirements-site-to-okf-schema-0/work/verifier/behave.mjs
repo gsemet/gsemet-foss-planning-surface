@@ -50,12 +50,11 @@ try {
   check("search opens by button", await page.locator("#q").isVisible());
   await page.keyboard.press("Escape");
   check("Escape closes search", !(await page.locator("#q").isVisible()));
+  await page.reload({ waitUntil: "networkidle" });
   const full = await hits("SwRS-MDOKFSTUDIO-DELIV-017");
   check("search opens by / and finds a full ID first", /\/delivery\/SwRS-MDOKFSTUDIO-DELIV-017\/$/.test(full[0] ?? ""), full[0]);
-  await page.keyboard.press("Escape");
   const short = await hits("deliv-17");
   check("search short ID DELIV-17: use case then behaviour", /StRS-MDOKFSTUDIO-DELIV-017\/$/.test(short[0] ?? "") || /SwRS-MDOKFSTUDIO-DELIV-017\/$/.test(short[0] ?? ""), short.slice(0, 3).join(" | "));
-  await page.keyboard.press("Escape");
   const bare = await hits("017");
   check("search bare number 017 lists number-17 requirements first", /-017\/$/.test(bare[0] ?? "") && /-017\/$/.test(bare[1] ?? ""), bare.slice(0, 3).join(" | "));
   await page.keyboard.press("Enter");
@@ -70,11 +69,9 @@ try {
   await page.waitForFunction(() => document.querySelector("svg.metro .tok.show") !== null, undefined, { timeout: 15000 });
   const lit = await page.evaluate(() => document.querySelectorAll("svg.metro .tr.on, svg.metro .st.on").length);
   check("Play walks a path (steps lit, token shown)", lit > 0, `lit=${lit}`);
-  // cream diagram colours
-  const dia = await page.evaluate(() => { const s = getComputedStyle(document.querySelector(".okfreq-report") ?? document.body); return ["--okfreq-diagram-fill", "--okfreq-diagram-stroke", "--okfreq-diagram-text", "--okfreq-bg"].map((k) => `${k}=${s.getPropertyValue(k).trim()}`); });
-  check("diagram colours: --okfreq-diagram-* set", dia.slice(0, 3).every((d) => !d.endsWith("=")), dia.join(" "));
-  const svgFill = await page.evaluate(() => { const r = document.querySelector("figure.ucd svg rect, figure.ucd svg .node rect, figure.ucd svg path"); return r ? getComputedStyle(r).fill : "none"; });
-  check("use case diagram drawn as SVG with a fill", svgFill !== "none", svgFill);
+  // cream diagram colours: okfreq falls back from --okfreq-diagram-* to --okfreq-bg / --okfreq-line / --okfreq-ink, which site.css sets to the cream values
+  const dia = await page.evaluate(() => { const n = document.querySelector("figure.ucd svg .node rect, figure.ucd svg .actor"); const t = document.querySelector("figure.ucd svg .label text, figure.ucd svg .nodeLabel, figure.ucd svg text"); return { fill: n ? getComputedStyle(n).fill : "none", stroke: n ? getComputedStyle(n).stroke : "none", text: t ? getComputedStyle(t).fill : "none", bg: getComputedStyle(document.querySelector(".okfreq-report")).getPropertyValue("--okfreq-bg").trim() }; });
+  check("diagram boxes take the cream background (#f5f1e8 = rgb(245, 241, 232))", dia.fill === "rgb(245, 241, 232)" && dia.stroke === "rgb(214, 205, 189)", JSON.stringify(dia));
   await page.close();
   const rm = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
   page = await rm.newPage();

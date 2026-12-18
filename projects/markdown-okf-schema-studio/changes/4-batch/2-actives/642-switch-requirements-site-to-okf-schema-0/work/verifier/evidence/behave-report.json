@@ -1,0 +1,182 @@
+[
+ {
+  "name": "history: retired row present",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "history off: retired row hidden",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "history on: retired row visible",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "history on: stored under okfreq-history",
+  "ok": true,
+  "detail": "[[\"okfreq-history\",\"1\"]]"
+ },
+ {
+  "name": "history on survives a reload",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "history off again hides it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "history off survives a reload",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "search opens by button",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Escape closes search",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "search opens by / and finds a full ID first",
+  "ok": true,
+  "detail": "http://127.0.0.1:53758/requirements/delivery/SwRS-MDOKFSTUDIO-DELIV-017/"
+ },
+ {
+  "name": "search short ID DELIV-17: use case then behaviour",
+  "ok": true,
+  "detail": "http://127.0.0.1:53758/requirements/delivery/SwRS-MDOKFSTUDIO-DELIV-017/"
+ },
+ {
+  "name": "search bare number 017 lists number-17 requirements first",
+  "ok": true,
+  "detail": "http://127.0.0.1:53758/requirements/editing/StRS-MDOKFSTUDIO-EDIT-017/ | http://127.0.0.1:53758/requirements/preview/StRS-MDOKFSTUDIO-PREVIEW-017/ | http://127.0.0.1:53758/requirements/delivery/SwRS-MDOKFSTUDIO-DELIV-017/"
+ },
+ {
+  "name": "Enter follows the first result",
+  "ok": true,
+  "detail": "http://127.0.0.1:53758/requirements/editing/StRS-MDOKFSTUDIO-EDIT-017/"
+ },
+ {
+  "name": "Play walks a path (steps lit, token shown)",
+  "ok": true,
+  "detail": "lit=3"
+ },
+ {
+  "name": "diagram boxes take the cream background (#f5f1e8 = rgb(245, 241, 232))",
+  "ok": true,
+  "detail": "{\"fill\":\"rgb(245, 241, 232)\",\"stroke\":\"rgb(214, 205, 189)\",\"text\":\"rgb(43, 42, 39)\",\"bg\":\"#f5f1e8\"}"
+ },
+ {
+  "name": "reduced motion: Play lights nothing, no token",
+  "ok": true,
+  "detail": "lit=0 token=false"
+ },
+ {
+  "name": "no horizontal scroll at 800px: delivery/StRS-MDOKFSTUDIO-DELIV-003/",
+  "ok": true,
+  "detail": "sideways=0"
+ },
+ {
+  "name": "no horizontal scroll at 800px: delivery/SwRS-MDOKFSTUDIO-DELIV-001/",
+  "ok": true,
+  "detail": "sideways=0"
+ },
+ {
+  "name": "no horizontal scroll at 800px: delivery/",
+  "ok": true,
+  "detail": "sideways=0"
+ },
+ {
+  "name": "no horizontal scroll at 800px: home",
+  "ok": true,
+  "detail": "sideways=0"
+ },
+ {
+  "name": "no horizontal scroll at 390px: delivery/StRS-MDOKFSTUDIO-DELIV-003/",
+  "ok": true,
+  "detail": "sideways=0"
+ },
+ {
+  "name": "below 760px the map becomes a list",
+  "ok": true,
+  "detail": "{\"svg\":0,\"list\":true}"
+ },
+ {
+  "name": "no horizontal scroll at 390px: delivery/SwRS-MDOKFSTUDIO-DELIV-001/",
+  "ok": true,
+  "detail": "sideways=0"
+ },
+ {
+  "name": "no horizontal scroll at 390px: delivery/",
+  "ok": true,
+  "detail": "sideways=0"
+ },
+ {
+  "name": "no horizontal scroll at 390px: home",
+  "ok": true,
+  "detail": "sideways=0"
+ },
+ {
+  "name": "social tags on requirements/",
+  "ok": true,
+  "detail": "{\"t\":\"Requirements of Markdown OKF-Schema Studio\",\"i\":\"https://gsemet.github.io/markdown-okf-schema-studio/requirements/og/areas-card.png\",\"tw\":\"summary_large_image\"}"
+ },
+ {
+  "name": "  og:image resolves (areas-card.png)",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "name": "social tags on requirements/gfm/",
+  "ok": true,
+  "detail": "{\"t\":\"GitHub Flavored Markdown: a feature category of Markdown OKF-Schema Studio\",\"i\":\"https://gsemet.github.io/markdown-okf-schema-studio/requirements/og/area-gfm.png\",\"tw\":\"summary_large_image\"}"
+ },
+ {
+  "name": "  og:image resolves (area-gfm.png)",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "name": "social tags on requirements/gfm/StRS-MDOKFSTUDIO-GFM-001/",
+  "ok": true,
+  "detail": "{\"t\":\"Use case StRS-MDOKFSTUDIO-GFM-001: A reader reads highlighted and diff code\",\"i\":\"https://gsemet.github.io/markdown-okf-schema-studio/requirements/og/area-gfm.png\",\"tw\":\"summary_large_image\"}"
+ },
+ {
+  "name": "  og:image resolves (area-gfm.png)",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "name": "social tags on requirements/delivery/SwRS-MDOKFSTUDIO-DELIV-001/",
+  "ok": true,
+  "detail": "{\"t\":\"Behaviour SwRS-MDOKFSTUDIO-DELIV-001: The site Requirements home shows the chain and the report figures\",\"i\":\"https://gsemet.github.io/markdown-okf-schema-studio/requirements/og/area-delivery.png\",\"tw\":\"summary_large_image\"}"
+ },
+ {
+  "name": "  og:image resolves (area-delivery.png)",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "name": "social tags on requirements/delivery/",
+  "ok": true,
+  "detail": "{\"t\":\"Delivery: a feature category of Markdown OKF-Schema Studio\",\"i\":\"https://gsemet.github.io/markdown-okf-schema-studio/requirements/og/area-delivery.png\",\"tw\":\"summary_large_image\"}"
+ },
+ {
+  "name": "  og:image resolves (area-delivery.png)",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "name": "requirements.html redirect has og tags",
+  "ok": true,
+  "detail": ""
+ }
+]
