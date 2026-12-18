@@ -74,8 +74,10 @@ restores the previous behaviour.
 - [x] Requirements: SwRS-MDOKFSTUDIO-GFM-013, GFM-014, GFM-017, GFM-020, PREVIEW-012 and TABLE-012
       updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: the Unreleased entry is corrected in place
-- [x] Local gates at `fe343cd` (carried from the same changes before a rebase onto a docs-only commit): `just check` (every step
-      but unit), `npm run test:unit` (7700 tests, 0 fail, 4 skipped) and `just security-scan`
+- [x] Local gates at `fe343cd` (carried: `just check` and `npm run test:unit` from before the last commit,
+      `just security-scan` from the commit before the rebase; the test-only change and the rebase onto a
+      commit that touches CONTRIBUTING.md and a Stryker setting are covered by the CI jobs `static` and
+      `security` at `fe343cd`)
 - [x] Evidence: none, no visual change (the proof is the tests)
 - [x] Review: approved at `fe343cd` (carried from `ceb7f54`)
 - [ ] Verified at `fe343cd`
