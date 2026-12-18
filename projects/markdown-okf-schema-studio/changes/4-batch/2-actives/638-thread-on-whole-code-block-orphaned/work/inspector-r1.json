@@ -1,0 +1,1 @@
+{"verdict":"FIX-REQUIRED","head":"3968e8c4","note":"r1: missing caption/text+code real-render assertions (answer 7); minors: drag from closed, Enter/Space, badge hidden when comments off, docs rank-gone sentence, literalinclude gap in requirements, withCodes perf"}
