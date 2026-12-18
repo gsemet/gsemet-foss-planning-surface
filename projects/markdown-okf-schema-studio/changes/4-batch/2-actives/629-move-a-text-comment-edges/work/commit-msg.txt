@@ -1,0 +1,9 @@
+feat(render): drag the start or end of a comment on text
+
+Reviewers can fix a comment that covers the wrong words by dragging the
+grip at its start or its end, instead of deleting the thread and writing
+it again. The thread, its messages and its state stay, one undo puts the
+former passage back, and the page updates without a full render.
+Read-only previews show no grip.
+
+Assisted-by: Claude:Sonnet-5.5
