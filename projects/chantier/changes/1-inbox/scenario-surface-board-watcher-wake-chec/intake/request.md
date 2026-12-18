@@ -1,0 +1,3 @@
+# Scenario: surface-board watcher-wake checks exceed budgets
+
+Retro of the v0.19.0 release (kept by the retro critic). On a loaded machine the scenario gate exceeded its time budgets about twofold and surface-board failed three checks (gate log 20261218-073722); the check "two merges within the quiet" also failed on CR-630 and CR-636 after CR-591 fixed it, each costing a 30-minute gate rerun. The unit passed in a second full run. Make the watcher-wake checks wait on the event, not on a fixed delay or budget. No open item covers it.

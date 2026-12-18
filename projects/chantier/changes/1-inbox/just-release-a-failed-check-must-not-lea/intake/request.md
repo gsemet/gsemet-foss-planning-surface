@@ -1,0 +1,3 @@
+# just release: a failed check must not leave a bumped tree
+
+Retro of the v0.19.0 release (kept by the retro critic). The justfile release recipe bumps the version before check and commits last, so any stop of check (a shell timeout, bad notes) leaves a bumped tree with no commit, and a rerun bumps again. It recurs at every release. Make the recipe safe to rerun: bump idempotent, or check before the bump, and say in the release card that the shell timeout must not wrap it (the whole suite inside it takes over 12 minutes).
