@@ -64,3 +64,10 @@ The user, relayed by the Chief of Staff: 0.20.0 contains everything, the SVG dia
   browser: the docs extension copies `mermaid.min.js` and loads it on the report pages, so a
   reader sees a drawing, not the Mermaid source, even without Chromium at build time. The
   follow-up CR still owns the SVG on Read the Docs.
+
+## Approval (2026-12-18)
+
+- mermaid-svg-Q17 A: the user approved the Change Specification (`03-change-spec.md`, run 4)
+  as written, including the spec-writer's two additions for the Q15 case: the docs extension
+  reads `mermaid.min.js` from the installed okf-schema package (no network), and the coder
+  prevents a second Mermaid load.
