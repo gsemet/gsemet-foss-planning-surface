@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Image-frame comments save in the web host with real image addresses",
+  "summary": "Spec written: WebPanel maps an image target's src back to its placeholder before the session, fixing create and retarget in embed and Copilot canvas; failing-first webStudio test, EMBED SwRS, CHANGELOG; 1.18.0 below CR-640. Open: EMBED-001 S5 or new SwRS; Chromium test.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "b920f026db150284d6249bf57a7bbaefd3b216211ab689418cb5a038fb56281b",
+    "02-answers.md": "302376db253e59c6c32b8dfaaaa715141452af4e3ef36cc370a0ba5272942b81",
+    "03-change-spec.md": "18bbe4353a14f4215f8dfb4116e9301007e17ad10790abbdff327e9e74fdb9d4",
+    "intake/request.md": "4e4934f917f94a17c7401b98a64d92e6c975835650cc276cf9165b219fd88cc4"
+  },
+  "summarized": "2026-12-18T21:03:26Z"
+}
