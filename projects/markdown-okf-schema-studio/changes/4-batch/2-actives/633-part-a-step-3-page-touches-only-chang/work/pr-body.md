@@ -58,7 +58,6 @@ Grade: 2. The change touches the shared patch path and many page features; each 
 - An edit in a block with an incoming-change mark may cost a whole-document query.
 - The CI job `visual` took 5 min 39 s at the final head, under the 7 min 30 s line. `visual-4` took 15 min 7 s (12 min 15 s on the starting head).
 - **UNVERIFIED:** that the tests of the threads planned again and of the tabs and chips state fail or pass on the code before this step: they need the new change set, which the base does not have.
-- The verification text of the requirements SwRS-MDOKFSTUDIO-REVIEW-044 (S6) and SwRS-MDOKFSTUDIO-WORK-015 (S17) names a test hook (`window.__okfPlanVisit`) that no longer exists and says the counter test has five counters where it has four; it is to be corrected before the PR is ready.
 
 <details>
 <summary>Details</summary>
