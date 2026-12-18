@@ -1,0 +1,4 @@
+- [chantier] `just release` runs the whole suite inside its recipe, which takes over 12 minutes, so a shell tool's timeout kills the test workers and leaves a bumped tree with no commit; rerunning it would bump again: split the recipe or make its bump idempotent, and say in the release card that the shell's timeout must not wrap it.
+- [chantier] The `scenario` gate exceeded its time budgets about twofold and `surface-board` failed three checks on a loaded machine, then passed alone: make the watcher-wake checks wait on the event instead of a fixed delay.
+- [chantier] The release notes check only said the "Not exercised" bullet was missing when the closing `</details>` was missing: name the unclosed block in the message.
+- [chantier] The release CR folder had no `report.md` or `conversation.md` when the Driver began: the Chief of Staff writes them at join; the Driver cannot tell a forgotten file from an unwanted one.
