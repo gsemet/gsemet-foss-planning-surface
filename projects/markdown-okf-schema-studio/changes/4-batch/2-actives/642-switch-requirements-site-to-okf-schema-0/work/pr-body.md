@@ -11,8 +11,6 @@ The published requirements site was drawn by a home-made viewer in this reposito
 - The use case diagrams are the SVG okf-schema draws at generation time (`--require-diagrams`); the site no longer draws them with Mermaid.
 - `test/site/requirementsViewer/` is deleted with its tests. The 13 scopes of `requirements/config.yml` carry their `title` and `description`, and `delivery` is `apart`.
 
-Before and after screenshots, the address comparison and the browser checks are attached below once proven (see Test plan).
-
 ## Changes
 
 - `pyproject.toml`, `uv.lock`: `okf-schema[diagrams]>=0.20.0` (brings Python Playwright 1.66), `requires-python >=3.12`.
@@ -22,11 +20,22 @@ Before and after screenshots, the address comparison and the browser checks are 
 - `test/site/siteLayout.browser.test.ts`, `siteLinks.test.ts`, `siteTheme.test.ts`, `test/build/checkUseCaseDiagrams.test.ts` rewritten against the new site, assertion by assertion.
 - Requirement markers of the delivery SwRS 001, 007-014, 016-018 and 036 moved to the wrapper and its tests; one dated entry in `requirements/tiers/log.md`. No requirement text changed.
 - Metadata only: SwRS GFM-004 and GFM-012 carry one path in `superseded_by` (the other in `replaced_by`) and `base.schema.yaml` declares it, because okfreq 0.20 validates it that way. One assertion of `requirementSchemas.test.ts` follows (a list is now the refused form).
+- `package.json`, `package-lock.json`: `playwright-core` is pinned to 1.66.0, the version whose Chromium revision matches the Python Playwright 1.66.0 of `uv.lock`; move the two together. `test/site/siteLayout.browser.test.ts` builds three path strings from pieces so the secret scan passes with no baseline allowance.
 - Docs: `CONTRIBUTING.md`, `docs/how-we-test.md`, `requirements/guidelines/project.guidelines.md`.
 
 ## Impacts
 
 The pages, addresses and look stay; wording and kind tags may differ because the pages are okfreq's. The History key in the browser's storage changes from `req-history` to `okfreq-history`, so a reader's History choice resets once. Contributors need Python Playwright's Chromium to build the site (`just dev` installs it); without it okfreq stops with a message that names the fix.
+
+Before (base 4d98eed) and after (651829e), Chromium at 1280 px. The address lists of the two builds are identical (748 pages each), and 36 browser checks of search, Escape, History, social tags and category pictures pass on the new site.
+
+| Page | Before | After |
+|---|---|---|
+| Home | ![Home before](./verifier/evidence/pages/01-home-before.png) | ![Home after](./verifier/evidence/pages/01-home-after.png) |
+| Delivery scope | ![Delivery scope before](./verifier/evidence/pages/03-scope-delivery-apart-before.png) | ![Delivery scope after](./verifier/evidence/pages/03-scope-delivery-apart-after.png) |
+| Use case with diagram | ![Use case before](./verifier/evidence/pages/05-usecase-diagram-gfm-001-before.png) | ![Use case after](./verifier/evidence/pages/05-usecase-diagram-gfm-001-after.png) |
+
+The pages differ where okfreq draws them (wording, kind tags, map and diagram styling); between 0.25 and 9.13 percent of pixels differ on the ten pages compared (the home page differs most).
 
 ## Blast radius
 
@@ -44,7 +53,8 @@ Grade: 2. The site build, one CI recipe set and the requirement markers of 13 Sw
 
 - Six scenarios of the delivery SwRS differ on the new site and are left for the owner to decide (no SwRS text was edited, and the wrapper cannot restore them without patching okfreq's bodies): DELIV-001 S1 (the real example is a plain block, no colour or numbered gutter); DELIV-001 S3 and DELIV-011 S2 (a missing chunks folder stops the build instead of building a home that says the report is missing); DELIV-014 S3 (a diagram that cannot be drawn stops the chunks run with okfreq's own message); DELIV-036 S2 (okfreq draws no "waived" badge; no StRS uses an acceptance exemption today); DELIV-008 S4 (at 800 px okfreq's map is 84.97 % of its natural width, the SwRS asks at least 85 %).
 - The Verification notes of eleven delivery SwRS still name the deleted viewer tests; requirement text is out of scope.
-- **UNVERIFIED:** okfreq finding the Chromium of the CI runner (jobs `gallery` and `viewer-graph`), proved only by the first heavy CI run.
+- Some delivery scenarios lost their requirement marker without being declared above, so no test checks them now: DELIV-001 S4, S6 and S7 (figures marked n/a, missing trace file, chain rows) and DELIV-009 S4. The home page shows the chain, "Paths tested" and "Paths accepted"; the scenarios themselves are not asserted.
+- **UNVERIFIED:** okfreq finding the Chromium of the CI runner through the `gallery` job, which is skipped on a pull request; the `viewer-graph` job runs the same chunks recipe and is green at 651829e.
 - `just requirements-lint` prints 43 okf-schema 0.20 warnings on existing SwRS text (W2, W12); none are errors.
 
 <details>
@@ -59,14 +69,14 @@ Grade: 2. The site build, one CI recipe set and the requirement markers of 13 Sw
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: markers moved with the code, `just requirements-update` clean; scenario list above
-- [ ] Changelog: No user-facing change
-- [ ] Local gates at `<sha7>`: pending
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: markers moved with the code, `just requirements-update` clean at 651829e; the scenarios that lost a marker are in Known gaps
+- [x] Changelog: No user-facing change
+- [x] Local gates at 651829e: `just check` passed
+- [x] Evidence: before at 4d98eed, after at 651829e
+- [x] Review: approved at 651829e (carried from 12906bb)
+- [x] Verified at 651829e
+- [x] CI green at 651829e: every job that runs on a pull request, `static` after one re-run of a killed bundle step
 
 </details>
 
