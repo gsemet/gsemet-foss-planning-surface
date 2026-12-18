@@ -7,7 +7,7 @@
 - New optional extra `okf-schema[diagrams]` (Playwright, then `playwright install chromium`). Without it the diagram keeps its Mermaid source and okfreq prints one warning that says what to install.
 - New option `okfreq generate-report --require-diagrams` turns that warning into an error (exit 1, nothing written).
 - Site, chunks and single page hold `<figure class="ucd">` with an `<svg role="img">`. The single page gets a "Use case diagrams" section. The manifest `pages[].diagram` keeps the Mermaid source; `format_version` is unchanged.
-- Six variables `--okfreq-diagram-fill|text|border|line|alt|note`, each falling back to an existing `--okfreq-*` name and then to its neutral default. No literal colour is left in a drawing.
+- Seven variables `--okfreq-diagram-fill|text|border|line|alt|note|sticky`, each falling back to an existing `--okfreq-*` name and then to its neutral default. No literal colour is left in a drawing.
 - Same source gives the same SVG: ids come from the requirement ID and the random generator is seeded. A checked-in example is compared byte for byte on Linux, structurally elsewhere.
 - A diagram Mermaid refuses stops generation with `Cannot draw the use case diagram of <id> (<file>): <message>`.
 - okf-schema's own requirements gain a use case diagram and a new SwRS, the docs build always passes `--require-diagrams`, CI and `.readthedocs.yaml` install Chromium.
