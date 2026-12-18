@@ -1,0 +1,10 @@
+fix(okfreq): match Studio's cream and leave no named colour in diagrams
+
+A drawn diagram no longer keeps a literal colour name such as red, so
+every colour in it follows the report variables. A new
+--okfreq-diagram-sticky variable styles the note of a sequence diagram,
+which Mermaid colours yellow on its own. With the cream values set, a
+drawing now stays within 1% of pixels of Studio's own.
+
+Assisted-by: Claude:Sonnet-5.5
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
