@@ -36,17 +36,17 @@ Grade: 2. It touches the comment placement code and the thread-only update path 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: every step of `just check` but `unit` passed; `unit` was run per directory without host-web and the CFM browser test (7199 passed, one Chromium test timed out under load and passed alone). CI judges `unit` and the host-web tests.
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: every step of `just check` but `unit` passed; `unit` was run per directory without host-web and the CFM browser test (7199 passed, one Chromium test timed out under load and passed alone). CI judges `unit` and the host-web tests.
+- [x] Review: inspector approved at db4e180 (carried to 62b5e66, a blank line in a requirements log); verified at 62b5e66 with 223 targeted tests and light and dark screenshots of the grips
+- [x] CI green at 62b5e66 (static, static-windows, security, embed, viewer-graph, visual x4, checks)
 
 ## Known gaps
 
 - The unit step of `just check` could not finish on the author machine; CI judges it.
-- The real-window scenario for the drag is compiled but not run locally; the integration job of CI runs it.
+- The real-window scenario for the drag is compiled but not run locally; the integration job runs only on pushes to `main` or with `heavy=true`, so it is not proved on this pull request.
 
 ## Internal references
 
