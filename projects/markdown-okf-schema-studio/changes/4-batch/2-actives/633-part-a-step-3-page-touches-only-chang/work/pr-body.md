@@ -65,11 +65,11 @@ Grade: 2. The change touches the shared patch path and many page features; each 
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): the Chromium counter test and the threads-planned test
-- [ ] Requirements: REVIEW-044 corrected, `just requirements-update` run
+- [x] Requirements: REVIEW-044 S6 and WORK-015 S17 corrected, `just requirements-update` run
 - [ ] Changelog: one line under `## Unreleased`
 - [ ] Local gates at `<sha7>`:
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `e8ddb24` (committed as `a66d259`)
 - [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] CI green at `a66d259`
 
 </details>
