@@ -1,0 +1,7 @@
+build: draw the requirements site from okf-schema 0.20 chunks
+
+The published requirements site keeps its pages and addresses but is now
+built from the report chunks that okfreq 0.20 writes, so its map, search,
+History and use case diagrams follow the requirements tooling.
+
+Assisted-by: Claude:Sonnet-5.5
