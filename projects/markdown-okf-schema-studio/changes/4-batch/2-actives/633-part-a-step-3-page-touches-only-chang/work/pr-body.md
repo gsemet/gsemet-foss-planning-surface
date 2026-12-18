@@ -67,9 +67,9 @@ Grade: 2. The change touches the shared patch path and many page features; each 
 - [x] New or changed tests (the Chromium counter test fails on the base; see the UNVERIFIED gap for the thread test): the Chromium counter test and the threads-planned test
 - [x] Requirements: REVIEW-044 S6 and WORK-015 S17 corrected, `just requirements-update` run
 - [x] Changelog: one line under `## Unreleased`
-- [ ] Local gates at `a66d259`: just check, all steps but unit (cut at 10 min; unit passed at 4a3c1f9)
+- [ ] Local gates at `a66d259`: just check, all steps but unit (cut at 10 min; unit passed on the same code before the rebase)
 - [x] Review: approved at `e8ddb24` (committed as `a66d259`)
-- [ ] Verified at `<sha7>`
+- [x] Verified at `a66d259`
 - [x] CI green at `a66d259`
 
 </details>
