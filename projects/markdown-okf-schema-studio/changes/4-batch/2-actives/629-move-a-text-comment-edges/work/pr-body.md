@@ -39,7 +39,7 @@ Grade: 2. It touches the comment placement code and the thread-only update path 
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check`
+- [ ] Local gates: every step of `just check` but `unit` passed; `unit` was run per directory without host-web and the CFM browser test (7199 passed, one Chromium test timed out under load and passed alone). CI judges `unit` and the host-web tests.
 - [ ] Review
 - [ ] CI green
 

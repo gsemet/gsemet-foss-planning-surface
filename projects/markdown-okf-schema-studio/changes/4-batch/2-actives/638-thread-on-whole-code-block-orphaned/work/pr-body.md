@@ -30,7 +30,24 @@ CFM 0.1 example 20 now states the highlighted block, and "What a thread can be a
 
 ## Impacts
 
-User-visible: a thread on a whole code block is seen on the block. Screenshots of the real Studio will be added here.
+User-visible: a thread on a whole code block is seen on the block. Screenshots are the real preview page rendered in Chromium (light theme), before at `56fb156` and after at `7cdbc1a`.
+
+CFM example 20 before (orphaned), after, and after with the popover open:
+
+![before: orphaned](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/133b721ae0e0eff05c09b859a6fecf0cf744d71d/before-e20-white.png)
+![after: block outlined, badge below](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/133b721ae0e0eff05c09b859a6fecf0cf744d71d/after-e20-white.png)
+![after: popover open](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/133b721ae0e0eff05c09b859a6fecf0cf744d71d/after-e20-white-popover.png)
+
+Dark theme, a resolved thread, and the block inside surrounding content:
+
+![after, dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/133b721ae0e0eff05c09b859a6fecf0cf744d71d/after-e20-dark.png)
+![resolved](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/133b721ae0e0eff05c09b859a6fecf0cf744d71d/after-block-resolved-white.png)
+![in context](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/133b721ae0e0eff05c09b859a6fecf0cf744d71d/after-block-in-context-white.png)
+
+A thread on lines of code (CFM example 21), before and after, unchanged:
+
+![before](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/133b721ae0e0eff05c09b859a6fecf0cf744d71d/before-e21-white-popover.png)
+![after](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/133b721ae0e0eff05c09b859a6fecf0cf744d71d/after-e21-white-popover.png)
 
 ## Blast radius
 
@@ -43,6 +60,7 @@ Grade: 2. The planner, placement and click handling of comment threads are share
 
 ## Known gaps
 
+- **UNVERIFIED:** the screenshots come from the Chromium render of the preview page, not from a real VS Code window.
 - **UNVERIFIED:** a `literalinclude` between the markers under the Sphinx engine was not tested.
 - A document whose threads surround text only still pays the code-block search on the children skipped during the page walk; no figure was measured.
 
@@ -61,11 +79,11 @@ Grade: 2. The planner, placement and click handling of comment threads are share
 - [ ] New or changed tests (they fail on the previous code): real-render Chromium cases in `commentHighlightBlocksInChromium`, the planner unit tests, the export test, the CFM display capture
 - [ ] Requirements: SwRS-MDOKFSTUDIO-REVIEW-047 (S3, S7), -060 (S3), -010 (S8), -027 (S7) updated, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one line under `## Unreleased`
-- [ ] Local gates at `5d94de1`: `just check` (see the closing)
-- [ ] Evidence: before at `3968e8c`, after at `5d94de1`
-- [ ] Review: approved at `5d94de1` (conflict move; rounds approved at `3968e8c`)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Local gates at `5d94de1`: `just check` pass (before the first push)
+- [x] Evidence: before at `56fb156`, after at `7cdbc1a`
+- [x] Review: approved at `5d94de1` (conflict move), `3968e8c` (rounds); the later commits changed a baseline hash and one changelog line only
+- [x] Verified at `7cdbc1a`; the next commit changes one changelog line
+- [ ] CI green at `64e322e`
 
 </details>
 
