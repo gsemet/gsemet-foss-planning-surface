@@ -2,16 +2,4259 @@
   "schema": 1,
   "batch": "batch-36",
   "number": 36,
-  "state": "running",
+  "state": "closed",
   "opened": "2026-12-15T13:33:24Z",
-  "closed": null,
+  "closed": "2026-12-18T09:00:21Z",
   "mode": "stack",
   "steering": "foreman",
   "host": "t3code",
   "budget_usd": null,
-  "cost_usd": null,
+  "cost_usd": 240.6962,
   "cost_unpriced": {},
-  "crs": [],
-  "cost_receipt": null,
-  "report": null
+  "crs": [
+    {
+      "cr": "CR-634",
+      "title": "every web board page works on a narrow screen",
+      "result": "merged",
+      "archive": "5-archives/261215-2137-634-web-audit-every-page-on-a-narrow-screen-",
+      "pr": "https://github.com/gsemet/chantier/pull/664",
+      "rounds": 3,
+      "cost_usd": 10.0295,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-15T21:37:55Z",
+      "shipped": "2026-12-15T18:13:44Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-15T13:59:10Z",
+            "to": "2026-12-15T16:12:01Z"
+          },
+          {
+            "state": "blocked",
+            "from": "2026-12-15T16:12:01Z",
+            "to": "2026-12-15T16:54:48Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-15T16:54:48Z",
+            "to": "2026-12-15T21:33:30Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-15T21:33:30Z",
+            "to": "2026-12-15T21:37:55Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-15T14:00:52Z",
+            "inspector_at": "2026-12-15T16:11:09Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-15T16:55:12Z",
+            "inspector_at": "2026-12-15T18:08:12Z"
+          },
+          {
+            "n": 3,
+            "coder_at": "2026-12-15T19:24:23Z",
+            "inspector_at": "2026-12-15T20:06:59Z"
+          }
+        ],
+        "verifier_at": "2026-12-15T21:32:11Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-15T21:33:02Z",
+        "runs": [
+          {
+            "start": "2026-12-15T13:59:10Z",
+            "end": "2026-12-15T16:12:01Z",
+            "result": "blocked",
+            "steps": [
+              {
+                "kind": "investigator",
+                "round": null,
+                "start": "2026-12-15T13:59:43Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-15T14:00:52Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-15T16:11:09Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-15T16:54:48Z",
+            "end": "2026-12-15T21:33:30Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-15T16:55:12Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-15T18:08:12Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-15T18:13:23Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-15T18:13:32Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-15T18:13:44Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-15T18:33:21Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-15T18:52:51Z"
+              },
+              {
+                "kind": "coder",
+                "round": 3,
+                "start": "2026-12-15T19:24:23Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-15T20:06:59Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-15T20:07:24Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-15T20:07:26Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-15T20:07:36Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-15T20:27:17Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-15T20:50:54Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-15T21:06:39Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-15T21:32:11Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-15T21:33:17Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-635",
+      "title": "web links in the theme colour, numbers whole",
+      "result": "merged",
+      "archive": "5-archives/261216-0627-635-chantier-web-cr-links-are-cut-in-two-and",
+      "pr": "https://github.com/gsemet/chantier/pull/663",
+      "rounds": 2,
+      "cost_usd": 6.7497,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-16T06:27:01Z",
+      "shipped": "2026-12-15T16:00:55Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-15T14:18:33Z",
+            "to": "2026-12-15T17:33:24Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-15T17:33:24Z",
+            "to": "2026-12-15T22:03:23Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-15T22:03:23Z",
+            "to": "2026-12-15T22:47:04Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-15T22:47:04Z",
+            "to": "2026-12-15T23:09:12Z"
+          },
+          {
+            "state": "ready",
+            "from": "2026-12-15T23:09:12Z",
+            "to": "2026-12-16T06:27:01Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-15T14:22:47Z",
+            "inspector_at": null
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-15T14:55:41Z",
+            "inspector_at": null
+          }
+        ],
+        "verifier_at": null,
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-15T22:46:58Z",
+        "runs": [
+          {
+            "start": "2026-12-15T14:18:33Z",
+            "end": "2026-12-15T14:53:32Z",
+            "result": null,
+            "steps": [
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-15T14:22:47Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-15T14:53:32Z",
+            "end": "2026-12-15T16:54:43Z",
+            "result": null,
+            "steps": [
+              {
+                "kind": "review",
+                "round": null,
+                "start": "2026-12-15T14:54:35Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-15T14:55:41Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-15T14:57:59Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-15T14:58:15Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-15T15:35:49Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-15T15:54:50Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-15T15:59:00Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-15T16:00:55Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-15T16:54:43Z",
+            "end": "2026-12-15T17:33:24Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-15T16:55:23Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-15T22:03:23Z",
+            "end": "2026-12-15T22:47:04Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-15T22:03:46Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-638",
+      "title": "Timeline: the project's and the surface's slots over time",
+      "result": "merged",
+      "archive": "5-archives/261216-1933-638-timeline-show-project-slots-and-surface",
+      "pr": "https://github.com/gsemet/chantier/pull/674",
+      "rounds": 2,
+      "cost_usd": 7.1618,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-16T19:33:13Z",
+      "shipped": "2026-12-16T10:11:43Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-16T09:40:28Z",
+            "to": "2026-12-16T09:52:10Z"
+          },
+          {
+            "state": "blocked",
+            "from": "2026-12-16T09:52:10Z",
+            "to": "2026-12-16T09:52:23Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-16T09:52:23Z",
+            "to": "2026-12-16T10:34:24Z"
+          },
+          {
+            "state": "blocked",
+            "from": "2026-12-16T10:34:24Z",
+            "to": "2026-12-16T10:34:56Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-16T10:34:56Z",
+            "to": "2026-12-16T10:36:29Z"
+          },
+          {
+            "state": "blocked",
+            "from": "2026-12-16T10:36:29Z",
+            "to": "2026-12-16T12:37:07Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-16T12:37:07Z",
+            "to": "2026-12-16T14:41:08Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-16T14:41:08Z",
+            "to": "2026-12-16T19:22:36Z"
+          },
+          {
+            "state": "ready",
+            "from": "2026-12-16T19:22:36Z",
+            "to": "2026-12-16T19:33:13Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-16T09:42:11Z",
+            "inspector_at": "2026-12-16T09:51:14Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-16T13:25:48Z",
+            "inspector_at": null
+          }
+        ],
+        "verifier_at": null,
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-16T13:55:24Z",
+        "runs": [
+          {
+            "start": "2026-12-16T09:40:28Z",
+            "end": "2026-12-16T09:52:10Z",
+            "result": "blocked",
+            "steps": [
+              {
+                "kind": "investigator",
+                "round": null,
+                "start": "2026-12-16T09:41:04Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-16T09:42:11Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T09:51:14Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T09:52:00Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-16T09:52:23Z",
+            "end": "2026-12-16T10:34:24Z",
+            "result": "blocked",
+            "steps": [
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T09:58:33Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T09:58:50Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T10:11:43Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-16T10:34:56Z",
+            "end": "2026-12-16T10:36:29Z",
+            "result": "blocked",
+            "steps": []
+          },
+          {
+            "start": "2026-12-16T12:37:07Z",
+            "end": "2026-12-16T14:41:08Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T12:37:28Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T12:37:35Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T12:53:38Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T13:13:55Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-16T13:25:48Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T13:47:52Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T13:48:02Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T14:19:05Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T14:41:01Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-639",
+      "title": "Web Triage: grill as a mark, current and next batch, paused banner",
+      "result": "merged",
+      "archive": "5-archives/261216-1042-639-web-triage-three-zones-grill-current-bat",
+      "pr": "https://github.com/gsemet/chantier/pull/669",
+      "rounds": 2,
+      "cost_usd": 5.2125,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-16T10:42:32Z",
+      "shipped": "2026-12-16T05:50:34Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-16T04:56:01Z",
+            "to": "2026-12-16T07:08:17Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-16T07:08:17Z",
+            "to": "2026-12-16T10:42:32Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-16T04:56:31Z",
+            "inspector_at": "2026-12-16T05:25:30Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-16T05:56:48Z",
+            "inspector_at": "2026-12-16T06:05:11Z"
+          }
+        ],
+        "verifier_at": "2026-12-16T06:45:11Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-16T06:45:36Z",
+        "runs": [
+          {
+            "start": "2026-12-16T04:56:01Z",
+            "end": "2026-12-16T07:08:17Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "coder",
+                "round": null,
+                "start": "2026-12-16T04:56:30Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-16T04:56:31Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T05:25:30Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T05:30:39Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T05:30:46Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T05:50:20Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T05:50:34Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T05:50:41Z"
+              },
+              {
+                "kind": "coder",
+                "round": null,
+                "start": "2026-12-16T05:56:47Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-16T05:56:48Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T06:05:11Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T06:05:32Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T06:05:38Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T06:17:42Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T06:17:48Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T06:35:38Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T06:44:24Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T06:45:11Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T06:45:51Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T06:46:14Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T06:46:17Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T06:46:25Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T06:46:31Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T07:08:14Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-645",
+      "title": "Foreman fills free slots at once; idle slot alarm",
+      "result": "merged",
+      "archive": "5-archives/261217-0622-645-foreman-fills-free-slots-at-once-a-done",
+      "pr": "https://github.com/gsemet/chantier/pull/682",
+      "rounds": 4,
+      "cost_usd": 10.734,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [
+        "CR-642"
+      ],
+      "kind": "change",
+      "ended": "2026-12-17T06:22:17Z",
+      "shipped": "2026-12-16T23:03:17Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-16T14:41:21Z",
+            "to": "2026-12-16T19:05:20Z"
+          },
+          {
+            "state": "blocked",
+            "from": "2026-12-16T19:05:20Z",
+            "to": "2026-12-16T21:29:52Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-16T21:29:52Z",
+            "to": "2026-12-16T23:29:56Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-16T23:29:56Z",
+            "to": "2026-12-17T06:22:17Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-16T14:44:41Z",
+            "inspector_at": null
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-16T15:18:26Z",
+            "inspector_at": "2026-12-16T18:36:17Z"
+          },
+          {
+            "n": 3,
+            "coder_at": "2026-12-16T18:39:07Z",
+            "inspector_at": "2026-12-16T18:41:31Z"
+          },
+          {
+            "n": 4,
+            "coder_at": "2026-12-16T21:30:10Z",
+            "inspector_at": "2026-12-16T21:49:43Z"
+          }
+        ],
+        "verifier_at": "2026-12-16T23:21:36Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-16T23:29:35Z",
+        "runs": [
+          {
+            "start": "2026-12-16T14:41:21Z",
+            "end": "2026-12-16T18:28:25Z",
+            "result": null,
+            "steps": [
+              {
+                "kind": "investigator",
+                "round": null,
+                "start": "2026-12-16T14:41:47Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-16T14:44:41Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-16T15:18:26Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-16T18:28:25Z",
+            "end": "2026-12-16T19:05:20Z",
+            "result": "blocked",
+            "steps": [
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T18:36:17Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T18:37:01Z"
+              },
+              {
+                "kind": "coder",
+                "round": 3,
+                "start": "2026-12-16T18:39:07Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T18:41:31Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T18:43:41Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T18:43:48Z"
+              },
+              {
+                "kind": "debugger",
+                "round": null,
+                "start": "2026-12-16T19:04:23Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-16T21:29:52Z",
+            "end": "2026-12-16T23:29:56Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "coder",
+                "round": 4,
+                "start": "2026-12-16T21:30:10Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T21:49:43Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T21:51:00Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T22:14:21Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T22:16:37Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T22:30:19Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T22:49:30Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T23:02:52Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T23:03:17Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T23:21:36Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T23:29:51Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-651",
+      "title": "Lighter context: worker notes open with a verdict, shorter CLI lines",
+      "result": "merged",
+      "archive": "5-archives/261217-1022-651-lighter-context-part-2-worker-notes-head",
+      "pr": "https://github.com/gsemet/chantier/pull/684",
+      "rounds": 4,
+      "cost_usd": 6.3512,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [
+        "CR-640"
+      ],
+      "kind": "change",
+      "ended": "2026-12-17T10:22:21Z",
+      "shipped": "2026-12-17T01:25:56Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-17T00:52:14Z",
+            "to": "2026-12-17T01:49:42Z"
+          },
+          {
+            "state": "blocked",
+            "from": "2026-12-17T01:49:42Z",
+            "to": "2026-12-17T06:58:45Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-17T06:58:45Z",
+            "to": "2026-12-17T07:55:31Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-17T07:55:31Z",
+            "to": "2026-12-17T09:26:13Z"
+          },
+          {
+            "state": "ready",
+            "from": "2026-12-17T09:26:13Z",
+            "to": "2026-12-17T10:22:21Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-17T00:52:55Z",
+            "inspector_at": "2026-12-17T01:12:27Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-17T01:13:46Z",
+            "inspector_at": null
+          },
+          {
+            "n": 3,
+            "coder_at": "2026-12-17T01:21:54Z",
+            "inspector_at": null
+          },
+          {
+            "n": 4,
+            "coder_at": "2026-12-17T07:01:31Z",
+            "inspector_at": "2026-12-17T07:08:24Z"
+          }
+        ],
+        "verifier_at": "2026-12-17T07:54:43Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-17T07:55:09Z",
+        "runs": [
+          {
+            "start": "2026-12-17T00:52:14Z",
+            "end": "2026-12-17T01:49:42Z",
+            "result": "blocked",
+            "steps": [
+              {
+                "kind": "coder",
+                "round": null,
+                "start": "2026-12-17T00:52:54Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-17T00:52:55Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-17T01:12:27Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-17T01:13:46Z"
+              },
+              {
+                "kind": "coder",
+                "round": 3,
+                "start": "2026-12-17T01:21:54Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-17T01:25:29Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-17T01:25:35Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T01:25:56Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-17T01:26:05Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-17T06:58:45Z",
+            "end": "2026-12-17T07:55:31Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "coder",
+                "round": 4,
+                "start": "2026-12-17T07:01:31Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-17T07:08:24Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-17T07:12:40Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-17T07:12:44Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T07:12:56Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-17T07:34:28Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-17T07:53:29Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-17T07:54:43Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T07:55:27Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-636",
+      "title": "Costs receipt: green READY TO CLOSE stamp when all CRs ended",
+      "result": "merged",
+      "archive": "5-archives/261216-0627-636-show-to-close-when-every-cr-of-a-paused-",
+      "pr": "https://github.com/gsemet/chantier/pull/665",
+      "rounds": 1,
+      "cost_usd": 2.6199,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-16T06:27:09Z",
+      "shipped": "2026-12-15T21:07:19Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-15T21:04:12Z",
+            "to": "2026-12-15T23:07:39Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-15T23:07:39Z",
+            "to": "2026-12-15T23:09:12Z"
+          },
+          {
+            "state": "ready",
+            "from": "2026-12-15T23:09:12Z",
+            "to": "2026-12-16T06:27:09Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-15T21:04:38Z",
+            "inspector_at": "2026-12-15T21:06:40Z"
+          }
+        ],
+        "verifier_at": "2026-12-15T23:06:53Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-15T23:07:23Z",
+        "runs": [
+          {
+            "start": "2026-12-15T21:04:12Z",
+            "end": "2026-12-15T23:07:39Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "coder",
+                "round": null,
+                "start": "2026-12-15T21:04:37Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-15T21:04:38Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-15T21:06:40Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-15T21:07:04Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-15T21:07:06Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-15T21:07:19Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-15T21:26:35Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-15T21:36:51Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-15T21:37:16Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-15T21:56:51Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-15T22:20:42Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-15T22:21:18Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-15T22:21:24Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-15T22:47:43Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-15T23:00:28Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-15T23:05:51Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-15T23:06:53Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-15T23:07:38Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-640",
+      "title": "Verify once: no re-check after a clean move, one description check",
+      "result": "merged",
+      "archive": "5-archives/261216-1933-640-verify-once",
+      "pr": "https://github.com/gsemet/chantier/pull/675",
+      "rounds": 4,
+      "cost_usd": 9.6087,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-16T19:33:14Z",
+      "shipped": "2026-12-16T12:34:41Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-16T11:07:45Z",
+            "to": "2026-12-16T12:47:12Z"
+          },
+          {
+            "state": "blocked",
+            "from": "2026-12-16T12:47:12Z",
+            "to": "2026-12-16T14:09:11Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-16T14:09:11Z",
+            "to": "2026-12-16T14:10:51Z"
+          },
+          {
+            "state": "blocked",
+            "from": "2026-12-16T14:10:51Z",
+            "to": "2026-12-16T15:53:15Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-16T15:53:15Z",
+            "to": "2026-12-16T18:28:01Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-16T18:28:01Z",
+            "to": "2026-12-16T19:22:36Z"
+          },
+          {
+            "state": "ready",
+            "from": "2026-12-16T19:22:36Z",
+            "to": "2026-12-16T19:33:14Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-16T11:09:22Z",
+            "inspector_at": "2026-12-16T11:34:39Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-16T11:39:12Z",
+            "inspector_at": "2026-12-16T11:45:17Z"
+          },
+          {
+            "n": 3,
+            "coder_at": "2026-12-16T11:58:57Z",
+            "inspector_at": "2026-12-16T12:14:48Z"
+          },
+          {
+            "n": 4,
+            "coder_at": "2026-12-16T15:53:47Z",
+            "inspector_at": null
+          }
+        ],
+        "verifier_at": "2026-12-16T17:36:19Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-16T17:43:42Z",
+        "runs": [
+          {
+            "start": "2026-12-16T11:07:45Z",
+            "end": "2026-12-16T12:47:12Z",
+            "result": "blocked",
+            "steps": [
+              {
+                "kind": "investigator",
+                "round": null,
+                "start": "2026-12-16T11:08:07Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-16T11:09:22Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T11:34:39Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-16T11:39:12Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T11:45:17Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T11:46:44Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T11:46:50Z"
+              },
+              {
+                "kind": "coder",
+                "round": 3,
+                "start": "2026-12-16T11:58:57Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T12:14:48Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T12:15:05Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T12:15:14Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T12:34:01Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T12:34:41Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T12:41:29Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-16T14:09:11Z",
+            "end": "2026-12-16T14:10:51Z",
+            "result": "blocked",
+            "steps": []
+          },
+          {
+            "start": "2026-12-16T15:53:15Z",
+            "end": "2026-12-16T16:27:19Z",
+            "result": null,
+            "steps": [
+              {
+                "kind": "coder",
+                "round": 4,
+                "start": "2026-12-16T15:53:47Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-16T16:27:19Z",
+            "end": "2026-12-16T18:27:21Z",
+            "result": null,
+            "steps": [
+              {
+                "kind": "review",
+                "round": null,
+                "start": "2026-12-16T16:33:16Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T16:33:58Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T16:34:07Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T16:34:11Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T16:34:15Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T17:36:19Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-16T18:27:21Z",
+            "end": "2026-12-16T18:28:01Z",
+            "result": "ready",
+            "steps": []
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-641",
+      "title": "Board: PRs-to-review block fixed and capped; kanban zoom and compact",
+      "result": "merged",
+      "archive": "5-archives/261216-1042-641-board-kanban-prs-to-review-panel-overflo",
+      "pr": "https://github.com/gsemet/chantier/pull/668",
+      "rounds": 1,
+      "cost_usd": 5.7792,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-16T10:42:33Z",
+      "shipped": "2026-12-16T05:26:29Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-16T04:56:02Z",
+            "to": "2026-12-16T07:01:33Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-16T07:01:33Z",
+            "to": "2026-12-16T10:42:33Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-16T04:57:46Z",
+            "inspector_at": "2026-12-16T05:24:30Z"
+          }
+        ],
+        "verifier_at": "2026-12-16T07:00:38Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-16T07:01:07Z",
+        "runs": [
+          {
+            "start": "2026-12-16T04:56:02Z",
+            "end": "2026-12-16T07:01:33Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "investigator",
+                "round": null,
+                "start": "2026-12-16T04:56:28Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-16T04:57:46Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T05:24:30Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T05:25:54Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T05:26:00Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T05:26:06Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T05:26:29Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T05:45:45Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T06:04:48Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T06:40:15Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T06:40:35Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T06:41:08Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T06:41:43Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T07:00:37Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T07:00:38Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T07:01:27Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-649",
+      "title": "closed batches keep and show their times",
+      "result": "merged",
+      "archive": "5-archives/261217-0622-649-board-timeline-of-an-old-batch-says-its",
+      "pr": "https://github.com/gsemet/chantier/pull/681",
+      "rounds": 3,
+      "cost_usd": 10.3778,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [
+        "CR-638",
+        "CR-642"
+      ],
+      "kind": "change",
+      "ended": "2026-12-17T06:22:18Z",
+      "shipped": "2026-12-16T22:48:56Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-16T20:59:13Z",
+            "to": "2026-12-17T00:18:52Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-17T00:18:52Z",
+            "to": "2026-12-17T06:22:18Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-16T21:01:23Z",
+            "inspector_at": "2026-12-16T21:16:02Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-16T21:19:09Z",
+            "inspector_at": "2026-12-16T22:14:03Z"
+          },
+          {
+            "n": 3,
+            "coder_at": "2026-12-16T23:29:25Z",
+            "inspector_at": "2026-12-16T23:41:24Z"
+          }
+        ],
+        "verifier_at": "2026-12-17T00:18:08Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-17T00:18:25Z",
+        "runs": [
+          {
+            "start": "2026-12-16T20:59:13Z",
+            "end": "2026-12-17T00:18:52Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "investigator",
+                "round": null,
+                "start": "2026-12-16T20:59:52Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-16T21:01:23Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T21:16:02Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-16T21:19:09Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T22:14:03Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T22:29:33Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T22:29:51Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T22:48:37Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T22:48:56Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T23:10:45Z"
+              },
+              {
+                "kind": "coder",
+                "round": 3,
+                "start": "2026-12-16T23:29:25Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T23:41:24Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T23:42:00Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T23:42:07Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T23:42:20Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T23:42:26Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-17T00:08:54Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-17T00:16:47Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-17T00:18:08Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T00:18:42Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-654",
+      "title": "Demo driver: show the owner what a stack or a batch delivers",
+      "result": "merged",
+      "archive": "5-archives/261217-1022-654-demo-driver-show-the-owner-what-a-stack",
+      "pr": "https://github.com/gsemet/chantier/pull/689",
+      "rounds": 4,
+      "cost_usd": 14.7227,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [
+        "CR-640",
+        "CR-650"
+      ],
+      "kind": "change",
+      "ended": "2026-12-17T10:22:22Z",
+      "shipped": "2026-12-17T04:43:13Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-17T02:53:22Z",
+            "to": "2026-12-17T05:54:56Z"
+          },
+          {
+            "state": "blocked",
+            "from": "2026-12-17T05:54:56Z",
+            "to": "2026-12-17T06:23:35Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-17T06:23:35Z",
+            "to": "2026-12-17T06:58:29Z"
+          },
+          {
+            "state": "blocked",
+            "from": "2026-12-17T06:58:29Z",
+            "to": "2026-12-17T07:55:44Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-17T07:55:44Z",
+            "to": "2026-12-17T09:24:25Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-17T09:24:25Z",
+            "to": "2026-12-17T09:26:13Z"
+          },
+          {
+            "state": "ready",
+            "from": "2026-12-17T09:26:13Z",
+            "to": "2026-12-17T10:22:22Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-17T02:58:13Z",
+            "inspector_at": "2026-12-17T04:13:45Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-17T04:16:08Z",
+            "inspector_at": "2026-12-17T04:28:11Z"
+          },
+          {
+            "n": 3,
+            "coder_at": "2026-12-17T04:53:49Z",
+            "inspector_at": "2026-12-17T05:13:16Z"
+          },
+          {
+            "n": 4,
+            "coder_at": "2026-12-17T06:24:06Z",
+            "inspector_at": "2026-12-17T06:43:04Z"
+          }
+        ],
+        "verifier_at": null,
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-17T09:24:05Z",
+        "runs": [
+          {
+            "start": "2026-12-17T02:53:22Z",
+            "end": "2026-12-17T05:54:56Z",
+            "result": "blocked",
+            "steps": [
+              {
+                "kind": "investigator",
+                "round": null,
+                "start": "2026-12-17T02:53:47Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-17T02:58:13Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-17T04:13:45Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-17T04:16:08Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-17T04:28:11Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-17T04:28:50Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-17T04:42:54Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T04:43:13Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-17T04:43:17Z"
+              },
+              {
+                "kind": "coder",
+                "round": 3,
+                "start": "2026-12-17T04:53:49Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-17T05:13:16Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-17T05:24:28Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T05:24:45Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-17T05:44:13Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-17T05:44:17Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-17T06:23:35Z",
+            "end": "2026-12-17T06:58:29Z",
+            "result": "blocked",
+            "steps": [
+              {
+                "kind": "coder",
+                "round": 4,
+                "start": "2026-12-17T06:24:06Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-17T06:43:04Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-17T06:43:33Z"
+              },
+              {
+                "kind": "debugger",
+                "round": null,
+                "start": "2026-12-17T06:52:34Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-17T07:55:44Z",
+            "end": "2026-12-17T09:24:25Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-17T08:05:25Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-17T08:35:16Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-17T08:56:07Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-17T08:56:16Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T09:12:48Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T09:13:04Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-637",
+      "title": "Name the server Chantier Board, its clients Chantier Web and Live",
+      "result": "merged",
+      "archive": "5-archives/261216-1241-637-name-the-server-chantier-board-its-clien",
+      "pr": "https://github.com/gsemet/chantier/pull/670",
+      "rounds": 4,
+      "cost_usd": 5.5115,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-16T12:41:02Z",
+      "shipped": "2026-12-16T07:27:25Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-15T23:09:41Z",
+            "to": "2026-12-16T01:45:15Z"
+          },
+          {
+            "state": "blocked",
+            "from": "2026-12-16T01:45:15Z",
+            "to": "2026-12-16T01:45:33Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-16T01:45:33Z",
+            "to": "2026-12-16T01:45:52Z"
+          },
+          {
+            "state": "blocked",
+            "from": "2026-12-16T01:45:52Z",
+            "to": "2026-12-16T07:02:01Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-16T07:02:01Z",
+            "to": "2026-12-16T07:52:04Z"
+          },
+          {
+            "state": "blocked",
+            "from": "2026-12-16T07:52:04Z",
+            "to": "2026-12-16T10:41:23Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-16T10:41:23Z",
+            "to": "2026-12-16T11:38:12Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-16T11:38:12Z",
+            "to": "2026-12-16T12:41:02Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-15T23:11:19Z",
+            "inspector_at": "2026-12-16T00:21:38Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-16T00:23:22Z",
+            "inspector_at": "2026-12-16T01:09:18Z"
+          },
+          {
+            "n": 3,
+            "coder_at": "2026-12-16T01:10:10Z",
+            "inspector_at": "2026-12-16T01:31:29Z"
+          },
+          {
+            "n": 4,
+            "coder_at": "2026-12-16T07:02:19Z",
+            "inspector_at": "2026-12-16T10:50:11Z"
+          }
+        ],
+        "verifier_at": "2026-12-16T11:35:44Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-16T11:37:47Z",
+        "runs": [
+          {
+            "start": "2026-12-15T23:09:41Z",
+            "end": "2026-12-16T01:45:15Z",
+            "result": "blocked",
+            "steps": [
+              {
+                "kind": "investigator",
+                "round": null,
+                "start": "2026-12-15T23:10:15Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-15T23:11:19Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T00:21:38Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-16T00:23:22Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T01:09:18Z"
+              },
+              {
+                "kind": "coder",
+                "round": 3,
+                "start": "2026-12-16T01:10:10Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T01:31:29Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T01:33:53Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T01:33:57Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T01:33:59Z"
+              },
+              {
+                "kind": "debugger",
+                "round": null,
+                "start": "2026-12-16T01:44:34Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-16T01:45:33Z",
+            "end": "2026-12-16T01:45:52Z",
+            "result": "blocked",
+            "steps": []
+          },
+          {
+            "start": "2026-12-16T07:02:01Z",
+            "end": "2026-12-16T07:52:04Z",
+            "result": "blocked",
+            "steps": [
+              {
+                "kind": "coder",
+                "round": 4,
+                "start": "2026-12-16T07:02:19Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T07:14:26Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T07:27:06Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T07:27:25Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-16T10:41:23Z",
+            "end": "2026-12-16T11:38:12Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T10:50:11Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T10:50:28Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T10:58:34Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T10:58:43Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T10:58:49Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T10:58:58Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T11:35:44Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T11:37:59Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-643",
+      "title": "Gantt view: let the mouse pan sideways like the Timeline",
+      "result": "merged",
+      "archive": "5-archives/261216-1933-643-gantt-view-let-the-mouse-pan-sideways-li",
+      "pr": "https://github.com/gsemet/chantier/pull/673",
+      "rounds": 1,
+      "cost_usd": 2.485,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-16T19:33:15Z",
+      "shipped": "2026-12-16T09:45:59Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-16T09:22:00Z",
+            "to": "2026-12-16T10:09:56Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-16T10:09:56Z",
+            "to": "2026-12-16T17:03:21Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-16T17:03:21Z",
+            "to": "2026-12-16T18:12:33Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-16T18:12:33Z",
+            "to": "2026-12-16T19:22:36Z"
+          },
+          {
+            "state": "ready",
+            "from": "2026-12-16T19:22:36Z",
+            "to": "2026-12-16T19:33:15Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-16T09:23:14Z",
+            "inspector_at": "2026-12-16T09:29:24Z"
+          }
+        ],
+        "verifier_at": "2026-12-16T10:04:45Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-16T18:12:21Z",
+        "runs": [
+          {
+            "start": "2026-12-16T09:22:00Z",
+            "end": "2026-12-16T10:09:56Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "investigator",
+                "round": null,
+                "start": "2026-12-16T09:22:21Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-16T09:23:14Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T09:29:24Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T09:30:43Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T09:30:56Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T09:45:40Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T09:45:47Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T09:45:59Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T10:04:45Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-16T17:03:21Z",
+            "end": "2026-12-16T18:12:33Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T17:10:14Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T17:38:04Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T17:38:15Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-647",
+      "title": "collapse Chantier Web's sidebar to icons",
+      "result": "merged",
+      "archive": "5-archives/261217-0622-647-web-let-the-user-collapse-the-sidebar",
+      "pr": "https://github.com/gsemet/chantier/pull/679",
+      "rounds": 4,
+      "cost_usd": 6.7958,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-17T06:22:20Z",
+      "shipped": "2026-12-16T19:36:11Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-16T19:05:31Z",
+            "to": "2026-12-16T20:58:55Z"
+          },
+          {
+            "state": "blocked",
+            "from": "2026-12-16T20:58:55Z",
+            "to": "2026-12-16T23:30:04Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-16T23:30:04Z",
+            "to": "2026-12-17T00:48:45Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-17T00:48:45Z",
+            "to": "2026-12-17T06:22:20Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-16T19:05:59Z",
+            "inspector_at": "2026-12-16T19:13:50Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-16T19:15:47Z",
+            "inspector_at": "2026-12-16T19:18:14Z"
+          },
+          {
+            "n": 3,
+            "coder_at": "2026-12-16T19:18:47Z",
+            "inspector_at": "2026-12-16T19:34:26Z"
+          },
+          {
+            "n": 4,
+            "coder_at": "2026-12-16T23:30:39Z",
+            "inspector_at": "2026-12-16T23:35:08Z"
+          }
+        ],
+        "verifier_at": "2026-12-17T00:46:02Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-17T00:47:18Z",
+        "runs": [
+          {
+            "start": "2026-12-16T19:05:31Z",
+            "end": "2026-12-16T20:58:16Z",
+            "result": null,
+            "steps": [
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-16T19:05:59Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T19:13:50Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T19:15:12Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T19:15:38Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-16T19:15:47Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T19:18:14Z"
+              },
+              {
+                "kind": "coder",
+                "round": 3,
+                "start": "2026-12-16T19:18:47Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T19:34:26Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T19:34:47Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T19:35:12Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T19:35:23Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T19:36:11Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T19:48:46Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T20:06:46Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-16T20:58:16Z",
+            "end": "2026-12-16T20:58:55Z",
+            "result": "blocked",
+            "steps": []
+          },
+          {
+            "start": "2026-12-16T23:30:04Z",
+            "end": "2026-12-17T00:48:45Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "coder",
+                "round": 4,
+                "start": "2026-12-16T23:30:39Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T23:35:08Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T23:38:20Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T23:39:10Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T23:39:23Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T23:49:34Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-17T00:17:15Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T00:17:26Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-17T00:39:54Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-17T00:46:02Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T00:48:40Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-642",
+      "title": "Surface slots: a cap on Drivers across a planning surface",
+      "result": "merged",
+      "archive": "5-archives/261216-1539-642-a-maximum-of-active-workers-per-surface",
+      "pr": "https://github.com/gsemet/chantier/pull/667",
+      "rounds": 5,
+      "cost_usd": 17.6145,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 4,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-16T15:39:36Z",
+      "shipped": "2026-12-16T03:26:52Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-16T01:46:47Z",
+            "to": "2026-12-16T03:37:16Z"
+          },
+          {
+            "state": "blocked",
+            "from": "2026-12-16T03:37:16Z",
+            "to": "2026-12-16T07:08:32Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-16T07:08:32Z",
+            "to": "2026-12-16T09:40:13Z"
+          },
+          {
+            "state": "blocked",
+            "from": "2026-12-16T09:40:13Z",
+            "to": "2026-12-16T10:41:30Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-16T10:41:30Z",
+            "to": "2026-12-16T10:50:34Z"
+          },
+          {
+            "state": "blocked",
+            "from": "2026-12-16T10:50:34Z",
+            "to": "2026-12-16T11:38:26Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-16T11:38:26Z",
+            "to": "2026-12-16T12:36:58Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-16T12:36:58Z",
+            "to": "2026-12-16T12:47:25Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-16T12:47:25Z",
+            "to": "2026-12-16T14:08:52Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-16T14:08:52Z",
+            "to": "2026-12-16T15:39:36Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-16T01:48:04Z",
+            "inspector_at": null
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-16T02:22:17Z",
+            "inspector_at": null
+          },
+          {
+            "n": 3,
+            "coder_at": "2026-12-16T02:50:29Z",
+            "inspector_at": null
+          },
+          {
+            "n": 4,
+            "coder_at": "2026-12-16T07:09:05Z",
+            "inspector_at": "2026-12-16T07:10:48Z"
+          },
+          {
+            "n": 5,
+            "coder_at": "2026-12-16T10:42:20Z",
+            "inspector_at": null
+          }
+        ],
+        "verifier_at": "2026-12-16T09:38:42Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-16T14:08:39Z",
+        "runs": [
+          {
+            "start": "2026-12-16T01:46:47Z",
+            "end": "2026-12-16T03:37:16Z",
+            "result": "blocked",
+            "steps": [
+              {
+                "kind": "investigator",
+                "round": null,
+                "start": "2026-12-16T01:47:12Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-16T01:48:04Z"
+              },
+              {
+                "kind": "review",
+                "round": null,
+                "start": "2026-12-16T02:18:42Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-16T02:22:17Z"
+              },
+              {
+                "kind": "review",
+                "round": null,
+                "start": "2026-12-16T02:48:02Z"
+              },
+              {
+                "kind": "coder",
+                "round": 3,
+                "start": "2026-12-16T02:50:29Z"
+              },
+              {
+                "kind": "review",
+                "round": null,
+                "start": "2026-12-16T03:00:25Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T03:02:44Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T03:02:49Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T03:02:54Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T03:12:48Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T03:26:41Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T03:26:52Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-16T07:08:32Z",
+            "end": "2026-12-16T09:40:13Z",
+            "result": "blocked",
+            "steps": [
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T07:08:59Z"
+              },
+              {
+                "kind": "coder",
+                "round": 4,
+                "start": "2026-12-16T07:09:05Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T07:10:48Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T07:16:38Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T07:16:41Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T07:43:57Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T07:44:19Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T08:09:39Z"
+              },
+              {
+                "kind": "conflict-resolver",
+                "round": null,
+                "start": "2026-12-16T08:09:44Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T08:17:56Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T08:29:30Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T08:29:33Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T08:58:38Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T09:23:40Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T09:36:58Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T09:38:42Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-16T10:41:30Z",
+            "end": "2026-12-16T10:50:34Z",
+            "result": "blocked",
+            "steps": [
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T10:42:01Z"
+              },
+              {
+                "kind": "coder",
+                "round": 5,
+                "start": "2026-12-16T10:42:20Z"
+              },
+              {
+                "kind": "review",
+                "round": null,
+                "start": "2026-12-16T10:49:41Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-16T11:38:26Z",
+            "end": "2026-12-16T12:36:58Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T11:41:55Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T12:08:35Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T12:33:09Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T12:33:21Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-16T12:47:25Z",
+            "end": "2026-12-16T14:08:52Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T12:54:43Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T13:14:43Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T13:41:00Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T14:08:45Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-646",
+      "title": "Batch Kanban: a soft shadow where a column can still scroll",
+      "result": "merged",
+      "archive": "5-archives/261216-1933-646-kanban-a-soft-shadow-on-each-column-that",
+      "pr": "https://github.com/gsemet/chantier/pull/676",
+      "rounds": 2,
+      "cost_usd": 3.7361,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 4,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-16T19:33:16Z",
+      "shipped": "2026-12-16T14:56:29Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-16T14:11:11Z",
+            "to": "2026-12-16T15:30:28Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-16T15:30:28Z",
+            "to": "2026-12-16T19:22:36Z"
+          },
+          {
+            "state": "ready",
+            "from": "2026-12-16T19:22:36Z",
+            "to": "2026-12-16T19:33:16Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-16T14:12:01Z",
+            "inspector_at": "2026-12-16T14:23:36Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-16T14:24:37Z",
+            "inspector_at": "2026-12-16T14:35:31Z"
+          }
+        ],
+        "verifier_at": "2026-12-16T15:28:44Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-16T18:52:13Z",
+        "runs": [
+          {
+            "start": "2026-12-16T14:11:11Z",
+            "end": "2026-12-16T15:30:28Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-16T14:12:01Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T14:23:36Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-16T14:24:37Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T14:35:31Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T14:35:57Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T14:36:06Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T14:56:13Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T14:56:29Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T15:16:29Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T15:28:44Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T15:30:18Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-648",
+      "title": "Batch Graph: one view for one or many projects, in aligned bands",
+      "result": "merged",
+      "archive": "5-archives/261217-0622-648-batch-graph-view-upcoming-in-progress-pa",
+      "pr": "https://github.com/gsemet/chantier/pull/680",
+      "rounds": 4,
+      "cost_usd": 17.1874,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 4,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-17T06:22:22Z",
+      "shipped": "2026-12-16T20:45:22Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-16T19:23:06Z",
+            "to": "2026-12-16T21:29:40Z"
+          },
+          {
+            "state": "blocked",
+            "from": "2026-12-16T21:29:40Z",
+            "to": "2026-12-17T00:19:05Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-17T00:19:05Z",
+            "to": "2026-12-17T01:44:08Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-17T01:44:08Z",
+            "to": "2026-12-17T06:22:22Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-16T19:32:55Z",
+            "inspector_at": "2026-12-16T20:02:59Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-16T20:05:44Z",
+            "inspector_at": "2026-12-16T20:24:20Z"
+          },
+          {
+            "n": 3,
+            "coder_at": "2026-12-16T20:32:34Z",
+            "inspector_at": "2026-12-16T20:43:50Z"
+          },
+          {
+            "n": 4,
+            "coder_at": "2026-12-17T00:19:34Z",
+            "inspector_at": "2026-12-17T00:46:43Z"
+          }
+        ],
+        "verifier_at": "2026-12-17T01:42:23Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-17T02:59:30Z",
+        "runs": [
+          {
+            "start": "2026-12-16T19:23:06Z",
+            "end": "2026-12-16T21:29:40Z",
+            "result": "blocked",
+            "steps": [
+              {
+                "kind": "investigator",
+                "round": null,
+                "start": "2026-12-16T19:23:29Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-16T19:32:55Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T20:02:59Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-16T20:05:44Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T20:24:20Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T20:32:15Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T20:32:25Z"
+              },
+              {
+                "kind": "coder",
+                "round": 3,
+                "start": "2026-12-16T20:32:34Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T20:43:50Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T20:44:27Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T20:45:22Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T20:45:38Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T21:05:30Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-17T00:19:05Z",
+            "end": "2026-12-17T01:44:08Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "coder",
+                "round": null,
+                "start": "2026-12-17T00:19:32Z"
+              },
+              {
+                "kind": "coder",
+                "round": 4,
+                "start": "2026-12-17T00:19:34Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-17T00:46:43Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-17T00:48:45Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-17T00:48:51Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T00:49:02Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-17T01:09:01Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-17T01:30:11Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-17T01:42:23Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T01:43:59Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-650",
+      "title": "Short AGENTS.md: the CLI's scope moves to a root CONSTITUTION.md",
+      "result": "merged",
+      "archive": "5-archives/261216-1933-650-lighter-context",
+      "pr": "https://github.com/gsemet/chantier/pull/677",
+      "rounds": 2,
+      "cost_usd": 5.4149,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 5,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-16T19:33:18Z",
+      "shipped": "2026-12-16T15:57:15Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-16T15:30:47Z",
+            "to": "2026-12-16T16:52:20Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-16T16:52:20Z",
+            "to": "2026-12-16T19:22:36Z"
+          },
+          {
+            "state": "ready",
+            "from": "2026-12-16T19:22:36Z",
+            "to": "2026-12-16T19:33:18Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-16T15:32:29Z",
+            "inspector_at": "2026-12-16T15:51:29Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-16T15:54:03Z",
+            "inspector_at": "2026-12-16T15:55:08Z"
+          }
+        ],
+        "verifier_at": "2026-12-16T16:51:27Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-16T18:36:58Z",
+        "runs": [
+          {
+            "start": "2026-12-16T15:30:47Z",
+            "end": "2026-12-16T16:52:20Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "coder",
+                "round": null,
+                "start": "2026-12-16T15:32:24Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-16T15:32:29Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T15:51:29Z"
+              },
+              {
+                "kind": "coder",
+                "round": null,
+                "start": "2026-12-16T15:54:02Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-16T15:54:03Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T15:55:08Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T15:56:56Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T15:56:57Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T15:57:15Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T16:29:23Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T16:49:57Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T16:50:45Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T16:51:27Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T16:52:14Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-652",
+      "title": "Griller shows more: mocks in the current look, recap, clear ending",
+      "result": "merged",
+      "archive": "5-archives/261217-0622-652-griller-show-more-with-html-and-dynamic",
+      "pr": "https://github.com/gsemet/chantier/pull/686",
+      "rounds": 1,
+      "cost_usd": 2.6959,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 5,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-17T06:22:23Z",
+      "shipped": "2026-12-17T02:24:28Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-17T01:44:26Z",
+            "to": "2026-12-17T02:53:01Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-17T02:53:01Z",
+            "to": "2026-12-17T06:22:23Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-17T01:44:47Z",
+            "inspector_at": "2026-12-17T01:51:11Z"
+          }
+        ],
+        "verifier_at": "2026-12-17T02:51:20Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-17T03:57:42Z",
+        "runs": [
+          {
+            "start": "2026-12-17T01:44:26Z",
+            "end": "2026-12-17T02:53:01Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "coder",
+                "round": null,
+                "start": "2026-12-17T01:44:46Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-17T01:44:47Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-17T01:51:11Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-17T01:56:52Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-17T01:57:09Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-17T02:24:09Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T02:24:28Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-17T02:44:03Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-17T02:48:37Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-17T02:51:20Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T02:52:54Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-653",
+      "title": "Timeline: hours and lead's line stay on top, clicked runs stay lit",
+      "result": "merged",
+      "archive": "5-archives/261217-0813-653-timeline-sticky-hour-ruler-and-multi-sel",
+      "pr": "https://github.com/gsemet/chantier/pull/688",
+      "rounds": 2,
+      "cost_usd": 8.7781,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 6,
+      "after": [
+        "CR-638",
+        "CR-643",
+        "CR-649"
+      ],
+      "kind": "change",
+      "ended": "2026-12-17T08:13:23Z",
+      "shipped": "2026-12-17T03:37:02Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-17T02:22:24Z",
+            "to": "2026-12-17T05:56:38Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-17T05:56:38Z",
+            "to": "2026-12-17T07:14:37Z"
+          },
+          {
+            "state": "ready",
+            "from": "2026-12-17T07:14:37Z",
+            "to": "2026-12-17T08:13:23Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-17T02:25:56Z",
+            "inspector_at": "2026-12-17T02:55:27Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-17T04:45:24Z",
+            "inspector_at": "2026-12-17T04:55:31Z"
+          }
+        ],
+        "verifier_at": "2026-12-17T05:51:16Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-17T06:43:54Z",
+        "runs": [
+          {
+            "start": "2026-12-17T02:22:24Z",
+            "end": "2026-12-17T05:56:38Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "investigator",
+                "round": null,
+                "start": "2026-12-17T02:22:52Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-17T02:25:56Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-17T02:55:27Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-17T03:00:45Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-17T03:36:29Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-17T03:36:31Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T03:37:02Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-17T04:07:24Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-17T04:07:29Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-17T04:30:29Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-17T04:45:24Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-17T04:55:31Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-17T04:59:11Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-17T04:59:13Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T04:59:27Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-17T05:21:21Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-17T05:21:25Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-17T05:40:50Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-17T05:51:16Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T05:56:32Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-644",
+      "title": "Web: Batches page, one graph column per running batch",
+      "result": "merged",
+      "archive": "5-archives/261216-1042-644-multi-project-batch-view-one-graph-per-b",
+      "pr": "https://github.com/gsemet/chantier/pull/672",
+      "rounds": 2,
+      "cost_usd": 5.5654,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 8,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-16T10:42:34Z",
+      "shipped": "2026-12-16T08:38:31Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-16T08:00:26Z",
+            "to": "2026-12-16T09:21:47Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-16T09:21:47Z",
+            "to": "2026-12-16T10:42:34Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-16T08:01:57Z",
+            "inspector_at": "2026-12-16T08:13:47Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-16T08:14:20Z",
+            "inspector_at": "2026-12-16T08:24:47Z"
+          }
+        ],
+        "verifier_at": "2026-12-16T09:20:43Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-16T09:21:20Z",
+        "runs": [
+          {
+            "start": "2026-12-16T08:00:26Z",
+            "end": "2026-12-16T09:21:47Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "investigator",
+                "round": null,
+                "start": "2026-12-16T08:00:51Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-16T08:01:57Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T08:13:47Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-16T08:14:20Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-16T08:24:47Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-16T08:25:42Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T08:25:53Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-16T08:25:55Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-16T08:38:11Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T08:38:31Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T08:38:34Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T09:08:36Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-16T09:20:43Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-16T09:21:38Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-655",
+      "title": "Batch views: full page, zoom in the address, arrow origins",
+      "result": "merged",
+      "archive": "5-archives/261217-2025-655-timeline-full-screen-button-zoom-in-the",
+      "pr": "https://github.com/gsemet/chantier/pull/693",
+      "rounds": 3,
+      "cost_usd": 6.9887,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 9,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-17T20:25:29Z",
+      "shipped": "2026-12-17T18:36:00Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-17T17:28:23Z",
+            "to": "2026-12-17T20:02:19Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-17T20:02:19Z",
+            "to": "2026-12-17T20:25:29Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-17T17:30:47Z",
+            "inspector_at": "2026-12-17T18:17:53Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-17T18:18:34Z",
+            "inspector_at": "2026-12-17T18:34:31Z"
+          },
+          {
+            "n": 3,
+            "coder_at": "2026-12-17T18:58:39Z",
+            "inspector_at": "2026-12-17T19:14:41Z"
+          }
+        ],
+        "verifier_at": "2026-12-17T19:29:20Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-17T19:30:15Z",
+        "runs": [
+          {
+            "start": "2026-12-17T17:28:23Z",
+            "end": "2026-12-17T20:02:19Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "investigator",
+                "round": null,
+                "start": "2026-12-17T17:29:11Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-17T17:30:47Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-17T18:17:53Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-17T18:18:34Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-17T18:34:31Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-17T18:35:14Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-17T18:35:42Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T18:36:00Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-17T18:46:15Z"
+              },
+              {
+                "kind": "coder",
+                "round": 3,
+                "start": "2026-12-17T18:58:39Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-17T19:14:41Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-17T19:15:22Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-17T19:15:24Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T19:15:39Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-17T19:15:44Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-17T19:29:20Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T19:45:20Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-17T19:45:33Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-656",
+      "title": "Batch DAG view: layered top to bottom, small cards, every wait",
+      "result": "merged",
+      "archive": "5-archives/261218-0630-656-batch-dag-view-layered-top-to-bottom-sma",
+      "pr": "https://github.com/gsemet/chantier/pull/694",
+      "rounds": 3,
+      "cost_usd": 8.943,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 10,
+      "after": [
+        "CR-655"
+      ],
+      "kind": "change",
+      "ended": "2026-12-18T06:30:04Z",
+      "shipped": "2026-12-17T21:36:40Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-17T20:25:37Z",
+            "to": "2026-12-17T23:47:54Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-17T23:47:54Z",
+            "to": "2026-12-17T23:48:58Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-17T23:48:58Z",
+            "to": "2026-12-18T00:28:10Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-18T00:28:10Z",
+            "to": "2026-12-18T06:30:04Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-17T20:27:34Z",
+            "inspector_at": "2026-12-17T21:14:20Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-17T22:17:17Z",
+            "inspector_at": "2026-12-17T23:11:27Z"
+          },
+          {
+            "n": 3,
+            "coder_at": "2026-12-17T23:49:53Z",
+            "inspector_at": "2026-12-18T00:00:14Z"
+          }
+        ],
+        "verifier_at": "2026-12-18T00:27:14Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-18T00:27:49Z",
+        "runs": [
+          {
+            "start": "2026-12-17T20:25:37Z",
+            "end": "2026-12-17T23:47:54Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "investigator",
+                "round": null,
+                "start": "2026-12-17T20:26:13Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-17T20:27:34Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-17T21:14:20Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-17T21:16:11Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-17T21:16:19Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-17T21:36:20Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T21:36:40Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-17T22:03:14Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-17T22:17:17Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-17T23:11:27Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-17T23:14:47Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-17T23:15:00Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T23:15:43Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-17T23:15:57Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-17T23:42:07Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-17T23:45:32Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-17T23:47:40Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-17T23:48:58Z",
+            "end": "2026-12-18T00:28:10Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "coder",
+                "round": 3,
+                "start": "2026-12-17T23:49:53Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-18T00:00:14Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-18T00:00:41Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-18T00:00:48Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-18T00:01:04Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-18T00:01:08Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-18T00:27:14Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-18T00:27:56Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-657",
+      "title": "release of batch-36",
+      "result": "abandoned",
+      "archive": "5-archives/261218-0900-657-release-v0-19-batch-36-after-the-closing",
+      "abandoned": {
+        "words": "owner 2026-12-18: tu peux tagger et cloturer le batch. PR #696 merged (1c95153), tag v0.19.0 pushed by the steering session; the GitHub release is not published: the owner did not say publish yet.",
+        "actions": [
+          "merged: https://github.com/gsemet/chantier/pull/696"
+        ]
+      },
+      "pr": "https://github.com/gsemet/chantier/pull/696",
+      "rounds": 0,
+      "cost_usd": 1.3147,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 11,
+      "after": [],
+      "kind": "release",
+      "ended": "2026-12-18T08:59:41Z",
+      "shipped": "2026-12-18T08:24:45Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-18T06:34:58Z",
+            "to": "2026-12-18T08:53:53Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-18T08:53:53Z",
+            "to": "2026-12-18T08:59:41Z"
+          }
+        ],
+        "rounds": [],
+        "verifier_at": null,
+        "verdict": null,
+        "verdict_at": null,
+        "runs": [
+          {
+            "start": "2026-12-18T06:34:58Z",
+            "end": "2026-12-18T08:53:53Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "release",
+                "round": null,
+                "start": "2026-12-18T06:36:45Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-18T06:37:24Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-18T07:35:30Z"
+              },
+              {
+                "kind": "release",
+                "round": null,
+                "start": "2026-12-18T08:00:05Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-18T08:23:55Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-18T08:24:45Z"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "cost_receipt": {
+    "steering": {
+      "label": "Foreman",
+      "usd": 33.19,
+      "calls": 1457,
+      "unpriced": {},
+      "wakes": 499,
+      "context_avg": 168818
+    },
+    "drivers": [
+      {
+        "type": "T3 Code task",
+        "usd": 207.5042,
+        "calls": 8274,
+        "unpriced": {}
+      }
+    ],
+    "split": [
+      {
+        "part": "steering",
+        "usd": 33.19,
+        "calls": 1457,
+        "unpriced": {}
+      },
+      {
+        "part": "drivers",
+        "usd": 57.79,
+        "calls": 2365,
+        "unpriced": {}
+      },
+      {
+        "part": "workers",
+        "usd": 149.72,
+        "calls": 5909,
+        "unpriced": {}
+      }
+    ],
+    "models": [
+      {
+        "model": "claude-sonnet-5-5",
+        "calls": 9589,
+        "usd": 232.34,
+        "unpriced": 0
+      },
+      {
+        "model": "claude-opus-5-5",
+        "calls": 122,
+        "usd": 6.22,
+        "unpriced": 0
+      },
+      {
+        "model": "claude-fable-5-2",
+        "calls": 20,
+        "usd": 2.14,
+        "unpriced": 0
+      }
+    ],
+    "outside": {
+      "grill": {
+        "usd": 8.1323,
+        "calls": 255,
+        "unpriced": {}
+      },
+      "steering": {
+        "usd": 16.2708,
+        "calls": 330,
+        "unpriced": {}
+      }
+    },
+    "shares": {
+      "orchestration": {
+        "pct": 33,
+        "floor": true,
+        "cause": "agents not tied to a CR may hold a Driver's spend"
+      },
+      "chief": {
+        "pct": 10,
+        "floor": false,
+        "cause": null
+      }
+    }
+  },
+  "report": "batch-36.md"
 }
