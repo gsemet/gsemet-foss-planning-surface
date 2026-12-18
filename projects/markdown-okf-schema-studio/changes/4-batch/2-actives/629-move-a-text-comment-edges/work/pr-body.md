@@ -45,6 +45,7 @@ Grade: 2. It touches the comment placement code and the thread-only update path 
 
 ## Known gaps
 
+- The unit step of `just check` could not finish on the author machine; CI judges it.
 - The real-window scenario for the drag is compiled but not run locally; the integration job of CI runs it.
 
 ## Internal references
