@@ -76,14 +76,14 @@ Grade: 2. The planner, placement and click handling of comment threads are share
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): real-render Chromium cases in `commentHighlightBlocksInChromium`, the planner unit tests, the export test, the CFM display capture
-- [ ] Requirements: SwRS-MDOKFSTUDIO-REVIEW-047 (S3, S7), -060 (S3), -010 (S8), -027 (S7) updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one line under `## Unreleased`
+- [x] New or changed tests (they fail on the previous code): real-render Chromium cases in `commentHighlightBlocksInChromium`, the planner unit tests, the export test, the CFM display capture
+- [x] Requirements: SwRS-MDOKFSTUDIO-REVIEW-047 (S3, S7), -060 (S3), -010 (S8), -027 (S7) updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one line under `## Unreleased`, with its PR
 - [x] Local gates at `5d94de1`: `just check` pass (before the first push)
 - [x] Evidence: before at `56fb156`, after at `7cdbc1a`
 - [x] Review: approved at `5d94de1` (conflict move), `3968e8c` (rounds); the later commits changed a baseline hash and one changelog line only
-- [x] Verified at `7cdbc1a`; the next commit changes one changelog line
-- [ ] CI green at `64e322e`
+- [x] Verified at `64e322e`
+- [x] CI green at `64e322e`
 
 </details>
 

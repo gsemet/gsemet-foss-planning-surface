@@ -1,6 +1,7 @@
-# CR-638 verify: VERIFIED (full pass)
+# CR-638 verify: VERIFIED (full pass at 7cdbc1a, delta pass at 64e322e)
 Result: VERIFIED. The whole-block, CFM display, export and hostBridge claims are proven by a before and after run at the head.
-Head: 7cdbc1a42e4d92c7efc8de1512ecb8392e6adcfd
+Head: 64e322e7cdc60ff5ab048bb1b7414fd2e014c323
+Delta: 7cdbc1a..64e322e is one changelog line (section 9); every other claim below is carried from 7cdbc1a
 Base: 56fb1560d5bacfefc2e55c9637f3abaeff3da8da (origin/main, also the merge base; the PR head contains it)
 UNVERIFIED: literalinclude alone under the Sphinx engine (builtin render only: text highlight, not orphaned)
 UNVERIFIED: screenshots from a real VS Code window (none available; the Chromium render of the real preview page stands in)
@@ -56,3 +57,10 @@ Facts counted by the script: head e20 `{"pre":1,"badges":1,"orphans":0}`, e21 `{
 
 ## 8. Checks owed to CI, cited, not run
 `gh pr checks 743` at the head 7cdbc1a: checks, embed, report, security, static (which runs `just check-markers`, `just requirements-lint` and `just requirements-ids-check`), static-windows, viewer-graph, visual, visual-2, visual-3, visual-4, visual-scope: pass; acceptance, gallery, integration, pages, perf, release, release-check, stress, tag-release, toc-loop: skipping (heavy jobs are for `main` or a `heavy=true` run). Before the first push at 5d94de1: `just check` pass, `work/check-prepush.log` ends `check: passed` (total 1055.5 s, unit, contracts, security passed). The earlier security failure at 5d94de1 was the stale allowance in `.secrets.baseline`, fixed at 7cdbc1a (CI security pass there).
+
+## 9. Delta pass 7cdbc1a..64e322e (judged at 64e322e)
+- `git diff --stat 7cdbc1a..64e322e`: `CHANGELOG.md | 2 +-`, 1 insertion, 1 deletion. The line only gains its references: `(CR-638)` becomes `(CR-638 thread-on-whole-code-block-orphaned, PR #743)`, the format of "CHANGELOG line" in pull-request.guidelines.md (CR item, then PR item; the same shape as the neighbouring lines). Pass.
+- carried from 7cdbc1a: only a changelog line changed (claims 1 to 8; no source, test or doc outside CHANGELOG.md in the interdiff).
+- CI at 64e322e: `gh pr checks 743`: embed, checks, report, security, static, static-windows, viewer-graph, visual, visual-2, visual-3, visual-4, visual-scope pass; acceptance, gallery, integration, pages, perf, release, release-check, stress, tag-release, toc-loop skipping. The visual job's first red (copy-button click timeout in hostBridgeInChromium, run 50307303030) passed on `gh run rerun --failed`; the interdiff holds no code, so it is an infra flake, as the log note says. `$CHANTIER log`: "CI: gh pr checks 743 at 64e322e: all non-skipped pass (after infra re-run)".
+- `gh pr view 743` headRefOid: 64e322e7cdc60ff5ab048bb1b7414fd2e014c323.
+- Description pass: result in `work/verify-description.md` (VERIFIED, Wording lines only).
