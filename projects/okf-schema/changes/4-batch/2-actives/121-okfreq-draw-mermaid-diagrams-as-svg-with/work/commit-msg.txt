@@ -1,0 +1,16 @@
+feat(okfreq): draw use case diagrams as SVG with themable colours
+
+Reports now show each use case diagram already drawn, so GitHub Pages,
+Read the Docs and any host that embeds the chunks show the same picture
+without loading Mermaid. A host restyles the drawing by setting six
+--okfreq-diagram-* variables; the defaults are neutral.
+
+Install okf-schema[diagrams] and run "playwright install chromium" to
+draw diagrams. Without them the Mermaid source is kept and okfreq warns
+once. Pass --require-diagrams to turn that warning into an error. A
+diagram Mermaid refuses now stops generation with a clear message.
+
+The single page gains a "Use case diagrams" section.
+
+Assisted-by: Claude:Sonnet-5.5
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
