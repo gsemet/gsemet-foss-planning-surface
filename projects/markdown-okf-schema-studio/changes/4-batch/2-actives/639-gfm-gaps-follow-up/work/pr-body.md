@@ -73,12 +73,12 @@ restores the previous behaviour.
 - [x] Requirements: SwRS-MDOKFSTUDIO-GFM-013, GFM-014, GFM-017, GFM-020, PREVIEW-012 and TABLE-012
       updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: the Unreleased entry is corrected in place
-- [x] Local gates at `d8a3dcf`: `just check` (every step but unit) pass; `npm run test:unit` pass
-      (7700 tests, 0 fail, 4 skipped)
+- [x] Local gates at `fe343cd` (carried from the same changes before a rebase onto a docs-only commit): `just check` (every step
+      but unit), `npm run test:unit` (7700 tests, 0 fail, 4 skipped) and `just security-scan`
 - [x] Evidence: none, no visual change (the proof is the tests)
-- [x] Review: approved at `d8a3dcf` (carried from `f533946`)
-- [ ] Verified at `d8a3dcf`
-- [ ] CI green at `d8a3dcf`
+- [x] Review: approved at `fe343cd` (carried from `ceb7f54`)
+- [ ] Verified at `fe343cd`
+- [ ] CI green at `fe343cd`
 
 </details>
 
