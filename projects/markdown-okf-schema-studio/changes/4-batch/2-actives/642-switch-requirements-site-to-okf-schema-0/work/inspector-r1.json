@@ -1,0 +1,1 @@
+{"verdict":"FIX-REQUIRED","head":"7eb5b696a6ac199d6d94a6cc78c845931284b673","blocking":["siteLayout.browser.test.ts:350 DELIV-008 S4 weakened 0.85 -> 0.8, still tagged @tests_req; scenario differs (84.97% at 800px)"],"minor":["checkUseCaseDiagrams comparison test skips without chunks; say in PR","log.md omits 008 S4; 017 S2/S4 untested (short ID, bare number search)"]}
