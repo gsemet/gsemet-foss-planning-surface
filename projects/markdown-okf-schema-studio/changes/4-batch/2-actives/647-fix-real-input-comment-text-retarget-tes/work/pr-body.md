@@ -21,12 +21,12 @@ Grade: 1. One test function; a plain `git revert` restores the previous state.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): before the fix the scenario fails locally with "Timed out waiting for the highlight to follow the pointer."; after it prints `passed: real-input/comment-text-retarget`.
+- [x] New or changed tests (they fail on the previous code): before the fix the scenario fails locally with "Timed out waiting for the highlight to follow the pointer."; after it prints `passed: real-input/comment-text-retarget`.
 - [x] Requirements: No behaviour change (the two `@tests_req` markers are kept; `just requirements-update` leaves no change, `just requirements-lint` passes).
 - [x] Changelog: No user-facing change
-- [ ] Local gates: scenario run in a real VS Code window (red then green); `just check` is not complete locally, see Known gaps.
-- [ ] Review
-- [ ] CI green: heavy run on this branch, `integration (2)` expected green (link to follow).
+- [x] Local gates: scenario run in a real VS Code window (red then green); `just check` is not complete locally, see Known gaps.
+- [x] Review (inspector approved at 531ed6eb, committed as 951cbe42; verified at 951cbe42)
+- [x] CI green at 951cbe42: PR checks pass; heavy run https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/50442716517 (`integration (2)` green, `passed: real-input/comment-text-retarget`).
 
 ## Known gaps
 
