@@ -42,7 +42,15 @@ load are given, so the noise can be read. No code was changed: this study fixes 
   content 978 to 862.5 ms (-12 %), edit-mode toggle 345 to 310 ms (-10.1 %); 500 kB compose box
   -48 %; compose box on the diagrams, nesting and comments variants -47, -35 and -24 %; Save on
   the `comments` variant -31 %; CPU of the renderer in the `comment` journey on 2 MB 75.1 to 33 %.
-  Against 2026-12-11 every editing figure is better (compose box -19 to -46 %, Save, block open, block commit and keystrokes -67 to -95 %), except the 500 kB keystroke in the preview editor (same).
+  Against 2026-12-11 every editing figure is better (compose box -19 to -46 %, Save -57 to -84 %,
+  edit-mode toggle -47 to -80 %, block open -67 to -83 %, block commit -82 to -95 %, source-editor
+  keystroke -88 to -95 %, preview-editor keystroke at 2 MB -45 %), except the 500 kB keystroke in the
+  preview editor (same).
+- **Same as 2026-12-19** (within 10 %): 500 kB Save (369 to 333 ms), edit-mode toggle and leave, first
+  readable content and complete; 2 MB block open (219.9 ms), block commit (318.8 ms), source-editor
+  keystroke (242.2 ms), edit-mode leave, complete (8388 ms) and wheel scroll; the variants' Save on
+  `diagrams` and `nesting`, block open, live keystroke; the CI KPIs; the memory after opening; the
+  heap and RSS of the extension host and the webview during the work session.
 - **Worse than 2026-12-19** (more than 10 %, one run, see "Limits"): on 500 kB the block commit 114 to
   155.9 ms (+37 %, under its 500 ms limit), the source-editor keystroke 90 to 108.5 ms (+21 %; **now
   over its 100 ms limit by median**), block open 63 to 75.9 ms (+21 %, p95 259 ms over the limit),
@@ -52,8 +60,10 @@ load are given, so the noise can be read. No code was changed: this study fixes 
   edit-mode toggle and leave 159 to 179 ms and 136 to 152 ms (+13 and +12 %). The 2 MB renderer CPU
   of the `type` journey 36.5 to 48.5 % and of the extension host in the `comment` journey 24.0 to
   29.6 %. The extension host CPU at rest and the renderer memory after the work session (see
-  below) also rose by 10 % or more. Against 2026-12-11 only the selection to Comment button
-  (10 to 13.3 ms and 17 to 21.3 ms, far under its limit), the CPU at rest and the thread index are worse.
+  below) also rose by 10 % or more. Against 2026-12-11 the latency figures that are worse are the
+  selection to Comment button (10 to 13.3 ms and 17 to 21.3 ms, far under its limit); also worse: the
+  CPU at rest, the thread index (4.35 ms against 3.9 ms) and the renderer memory in the work session
+  (c8 1194 to 1334.3 MB, +11.8 %; at rest 1123 to 1282.4 MB, +14.2 %).
 - **Newly over a limit** (by median, compared with 2026-12-19): the 500 kB source-editor keystroke
   (108.5 ms) and the rows of the `thread` journey, which were not measured: first action 515.7 ms
   (500 kB), 2174.7 ms (2 MB mix), 2009.2 ms (`comments`) and 522.9 ms (`nesting`) against 500 ms;
@@ -189,6 +199,8 @@ cell is `12-11 / 12-19 / now`. **Bold**: over the threshold now.
 
 | Journey | mix | diagrams | nesting | comments | Words (vs 12-19; vs 12-11) |
 |---|---|---|---|---|---|
+| first readable content | 2003 / 978 / 862.5 | 1631 / not measured | 1786 / not measured | 1460 / not measured | mix better (-12 %), better; the variants are not measured now |
+| complete with every diagram | 11122 / 8619 / 8388 | 9339 / not measured | 2634 / not measured | 2305 / not measured | mix same (-3 %), better; the variants are not measured now |
 | compose box | 420 / 487 / **227.2** | 325 / 340 / **179.9** | 251 / 223 / **145.9** | 139 / 149 / **113.1** | better in all four; better in all four |
 | Save to highlight | 5707 / 2950 / **1739.5** | 4180 / 675 / **688.7** | 5392 / 792 / **851.4** | 4312 / 2670 / **1850.4** | mix and comments better (-41, -31 %), diagrams and nesting same; better in all four |
 | edit-mode toggle | 695 / 345 / **310** | 772 / 148 / **153** | 741 / 298 / **309.5** | 604 / 159 / **179** | mix better (-10.1 %), diagrams and nesting same, **comments worse (+12.6 %)**; better in all four |
@@ -203,8 +215,8 @@ thread, 1739.5 and 1850.4 ms on the two with 400 threads (675 and 792, 2950 and 
 
 | `thread` row (limit 500 ms) | 500 kB | 2 MB mix | diagrams | nesting | comments |
 |---|---|---|---|---|---|
-| first action to the reply shown | **515.7 / 698** | **2174.7 / 2581** | 453.8 / 570.5 | **522.9 / 583** | **2009.2 / 2543.3** |
-| Reply | 174.9 / 220 | **546.9 / 592.5** | 337.7 / 363.1 | 377.8 / 506 | **529.4 / 663.9** |
+| first action to the reply shown | **515.7 / 698** | **2174.7 / 2581** | 453.8 / **570.5** | **522.9 / 583** | **2009.2 / 2543.3** |
+| Reply | 174.9 / 220 | **546.9 / 592.5** | 337.7 / 363.1 | 377.8 / **506** | **529.4 / 663.9** |
 | Resolve | 93.7 / 131.1 | 296.5 / 443.9 | 228.3 / 240.6 | 277.7 / 286.3 | 263 / 315.3 |
 | Reopen | 28.4 / 34.6 | 95.8 / 114.2 | 64.3 / 83.9 | 67.9 / 113.6 | 85.8 / 97.3 |
 | Delete | 256.3 / 409.2 | **941.4 / 1140.4** | 283.9 / 363.1 | 327.1 / 366.1 | 315.7 / **1440.6**, p95 over by one sample |
@@ -249,16 +261,16 @@ equal to 2026-12-19. The renderer row is not compared with 2026-12-11 for the re
 
 ### 10-minute work session (500 kB documents, 8 cycles)
 
-| | 12-11 start | 12-19 start | Now start | 12-11 c1 | 12-19 c1 | Now c1 | 12-11 c4 | 12-19 c4 | Now c4 | 12-11 c8 | 12-19 c8 | Now c8 | 12-11 rest | 12-19 rest | Now rest | Word (vs 12-19) |
+| | 12-11 start | 12-19 start | Now start | 12-11 c1 | 12-19 c1 | Now c1 | 12-11 c4 | 12-19 c4 | Now c4 | 12-11 c8 | 12-19 c8 | Now c8 | 12-11 rest | 12-19 rest | Now rest | Word |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| host heap (MB) | 96 | 96.6 | 96.7 | 121 | 127.7 | 127.8 | 114 | 121.1 | 121.2 | 116 | 122.7 | 122.8 | 116 | 122.8 | 122.9 | same |
-| host RSS (MB) | 261 | 263.3 | 260.7 | 308 | 318.8 | 315.8 | 296 | 321.7 | 306 | 298 | 315.9 | 309.2 | 297 | 314.8 | 308.3 | same |
-| webview JS heap (MB) | | | | 51.4 | 51.4 | 51.4 | 51.6 | 51.7 | 51.7 | 51.6 | 51.7 | 51.7 | | | | same |
-| webview elements | | | | 15703 | 15699 | 15699 | 15703 | 15699 | 15699 | 15703 | 15699 | 15699 | | | | same |
-| renderer processes, closed (MB) | 644 | 687.5 | 689.9 | 1178 | 1145.4 | 1149.4 | 1256 | 1208.3 | 1205.8 | 1194 | 1225.8 | 1334.3 | 1123 | 1163.3 | 1282.4 | same, except c8 +8.9 % (same) and **rest +10.2 % (worse)** |
+| host heap (MB) | 96 | 96.6 | 96.7 | 121 | 127.7 | 127.8 | 114 | 121.1 | 121.2 | 116 | 122.7 | 122.8 | 116 | 122.8 | 122.9 | same; same |
+| host RSS (MB) | 261 | 263.3 | 260.7 | 308 | 318.8 | 315.8 | 296 | 321.7 | 306 | 298 | 315.9 | 309.2 | 297 | 314.8 | 308.3 | same; same |
+| webview JS heap (MB) | | | | 51.4 | 51.4 | 51.4 | 51.6 | 51.7 | 51.7 | 51.6 | 51.7 | 51.7 | | | | same; same |
+| webview elements | | | | 15703 | 15699 | 15699 | 15703 | 15699 | 15699 | 15703 | 15699 | 15699 | | | | same; same |
+| renderer processes, closed (MB) | 644 | 687.5 | 689.9 | 1178 | 1145.4 | 1149.4 | 1256 | 1208.3 | 1205.8 | 1194 | 1225.8 | 1334.3 | 1123 | 1163.3 | 1282.4 | vs 12-19: same, except c8 +8.9 % (same) and **rest +10.2 % (worse)**; vs 12-11: same up to c4, **c8 +11.8 % and rest +14.2 % (worse)** |
 
 The 12-11 and 12-19 columns are the figures of the 2026-12-19 report. The host heap and RSS slopes
-per cycle are -0.4 and -3.1 MB (0.6 and -0.4 MB on 2026-12-19), the webview heap and element slopes
+per cycle are -0.4 and -3.1 MB (-0.4 and 0.6 MB on 2026-12-19), the webview heap and element slopes
 0. The renderer processes gain about 460 MB in the first cycle and keep it with every editor closed;
 their slope over the eight cycles is 17.6 MB per cycle (10.2 MB on 2026-12-19): the c8 sample (1334.3
 MB) is the highest of the eight (1149 to 1334). Not isolated whether Studio, its libraries or VS Code
@@ -280,7 +292,8 @@ The tool takes a profile only for the journeys over a threshold in the launch it
 run after the main campaign, in the machine hold and outside the tables:
 
 - 17:41 to 18:21: `just perf-campaign --document 500k --journey scroll,type,live --launches 1
-  --profile`. Its measuring launch ended and the runner then waited for a quiet machine, 30 minutes at
+  --profile`. Its measuring launch `500k-1` began at **25 % load** (after the 30-minute wait; 147 s
+  run), then the runner waited for a quiet machine, 30 minutes at
   most, before the profile launch. I stopped it (my own processes, by process id), because the waits
   alone would have taken hours.
 - 18:21 to 18:26: the same command with `--max-wait-minutes 2`: one 500 kB launch (load 19 % before, 22 %
@@ -289,9 +302,11 @@ run after the main campaign, in the machine hold and outside the tables:
   scroll 20 ms (30): near the 12-19 figures, but of 3 to 8 samples, so not enough to tell noise from
   a regression.
 - 18:27 to 18:33: `--document 2m,diagrams,comments --journey type --launches 1 --profile
-  --max-wait-minutes 2`: the 2 MB launch ended (load 28 % before) and the `diagrams` launch had begun
-  when the Foreman relayed the owner's word to stop and take no more measure; I stopped it at 18:32:53
+  --max-wait-minutes 2`: the 2 MB launch ended (**load 28 %** before, after a wait of 120 s) and the
+  `diagrams` launch had begun (**load 28 %** before) when the Foreman relayed the owner's word to stop and take no more measure; I stopped it at 18:32:53
   (the process tree I started, by process id). No profile, no figure of these launches is in the tables.
+Three of the launches of this pass began at or above 20 % (25, 28 and 28 %); the one at 19 % is the
+check launch of 500 kB.
 
 So the report has no top self times. The findings below say which profile is missing.
 
@@ -345,12 +360,13 @@ So the report has no top self times. The findings below say which profile is mis
   journey on the 2 MB mix, then a fix of what it shows (the first move into the document, then Reply and
   Delete). Priority P2 for Reply and Delete, P1 if the owner counts 2 s on the first comment action
   of a large document.
-- **F. Re-measure the 500 kB `type`, `live` and `thread` rows that moved up** before any change: block
+- **F. Re-measure the 500 kB `type` and `live` rows that moved up** before any change: block
   commit 114 to 155.9 ms, block open 63 to 75.9 ms (p95 259 ms), source-editor keystroke 90 to 108.5 ms
-  (over its limit). The measures were taken at a load of 20 to 36 % at launch, and a short check launch
+  (over its limit). The three 500 kB launches began at 19, 19 and 20 % and ended at 20, 20 and 18 %, so the load
+  does not explain the rise by itself; a short check launch
   made afterwards (outside the tables, 3 to 8 samples) gave 124.9, 50.6 and 98.3 ms. Change: a second
   run of `just perf-campaign --document 500k --journey type,live --launches 3 --profile` on a quiet
-  machine, to say whether it is noise or a regression of CR-649's page plan; a fix only if it holds.
+  machine, to say whether it is noise or a regression; a fix only if it holds.
   Priority P3.
 - **G. The compose box and Save on 2 MB are still over their limit** (227.2 and 1739.5 ms): their
   profile (the one planned here) is missing. Change: a profile of the `comment` journey alone on the 2 MB
