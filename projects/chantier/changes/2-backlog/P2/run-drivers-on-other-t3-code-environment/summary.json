@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Run Drivers on other T3 Code environments (Foreman allocates)",
-  "summary": "P2, grill open: trial: first Driver start on the Mac failed (brief is a Board-side file); relaunch with brief pasted. Worktree-bound commands via profile still untested. Study findings accumulating.",
+  "summary": "P2, grill open: trial: Mac worktree works; Driver blocked by brief chain (briefs are Board-side files; cr-path demands them). Plugin version skew on Mac. Findings accumulating for the spec.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "d889e57a1480d2a8cc52b2e90c50a9ab3fc20971a85b01a727379f738cf233ef",
-    "02-answers.md": "77cfd00aadb0dd65b3044fa10f1feea39e7ac2ab69f23adab65db84f52408ffc",
+    "02-answers.md": "42be480fc9ae92c863575bff501be4f1e7186fdafeffa0fb1b146a4d45f6c16a",
     "intake/request.md": "f5b2770fc937b9a1c411c0ea92763cdcaef1eec7c78072baf5e292b6d825f8a8"
   },
-  "summarized": "2026-12-19T17:57:10Z"
+  "summarized": "2026-12-19T17:58:47Z"
 }
