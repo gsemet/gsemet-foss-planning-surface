@@ -13,3 +13,8 @@
 - **Agentic base (same CR):** the repository gets the foundations to be extended by agents: a minimal `AGENTS.md` (always-applicable rules, as short as possible) and a `constitution.md` (rules for changing the project: how to build, how to add a patch, iOS technology conventions, plus easily avoidable pitfalls). Both kept as small as possible: trust the models with modern conventions, note only the small, easily avoided problems.
 
 Destination: next batch
+- **Scaffold:** committed to `main` of PrintFamilyPhoto by the user before the batch; the CR starts from a base that has it.
+- **Paper formats:** exactly three: 10x15 cm (4x6 in), 13x18 cm, A4.
+- **Page layout:** the photo fits whole inside white margins (never cropped); the page is always portrait, a landscape photo is fitted on it.
+- **No date at all:** the photo prints without a date line.
+- **CI simulator:** if the runner has no `iPhone 15`, the coder may change the `justfile` destination to one it has.

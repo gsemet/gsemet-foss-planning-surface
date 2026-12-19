@@ -21,7 +21,7 @@ SwiftUI scaffold: `AGENTS.md`, `README.md`, `project.yml` (XcodeGen, iOS 17,
 `.github/workflows/ci.yml` (lint, then `just test` on `macos-latest`),
 `Sources/PrintFamilyPhoto/{PrintFamilyPhotoApp,ContentView,AppInfo}.swift` and
 `Tests/PrintFamilyPhotoTests/AppInfoTests.swift`. This specification is written on that scaffold.
-How the scaffold reaches the CR's branch is open (question 1).
+The scaffold is committed to `main` before the batch.
 
 ## What changes
 
@@ -84,7 +84,7 @@ How the scaffold reaches the CR's branch is open (question 1).
 - **Paper format picker:** the user chooses the format, and the preview redraws to its proportions.
   The formats live in one tested type (e.g. `Sources/PrintFamilyPhoto/Print/PaperFormat.swift`):
   at least **10x15 cm (4x6 in)**, **13x18 cm** and **A4**, each with its name and size in
-  points (1 in = 72 pt, 1 cm = 72 / 2.54 pt). The rest of the list is open (question 2).
+  points (1 in = 72 pt, 1 cm = 72 / 2.54 pt). Exactly these three.
 - The page layout (where the photo and the date go on a page of a given size) is computed by a plain
   Swift type (e.g. `Sources/PrintFamilyPhoto/Print/PrintLayout.swift`) and shared by the preview and
   the printed page, so the preview matches the print.
@@ -192,17 +192,10 @@ All on the MacBook Pro (macOS with Xcode), at the head under test.
    that the `macos-latest` runner has the simulator named in the `justfile` (`iPhone 15`) or that
    Homebrew installs `xcodegen`, `swiftlint` and `just` there. Only the first CI run proves that.
 
-## Questions for the Chief of Staff
+## Decisions after the spec's questions
 
-1. **The scaffold is not on `origin/main`.** Only `LICENSE` is there, and the scaffold this
-   specification builds on is untracked in the local checkout, so a CR worktree cut from
-   `origin/main` will not have it. Should the scaffold be committed to `main` before the batch, or
-   should this CR's pull request carry it (CI workflow included)?
-2. **Paper formats beyond the three named:** the answers say "10x15, 13x18, A4, …". Should others
-   join the list (e.g. US Letter, 5x7 in, 9x13 cm), or are the three enough for this CR?
-3. **Photo on the page:** should it be fitted whole inside the margins (white borders, nothing cut)
-   or fill the page and get cropped? Should the page turn to landscape for a landscape photo?
-4. **A photo with neither a capture nor a creation date:** print it without a date, or something
-   else?
-5. **CI simulator:** if the `macos-latest` image no longer ships an `iPhone 15` simulator, may the
-   coder change the `justfile` destination to one the runner has?
+- The scaffold is committed to `main` before the batch (by the user), so the CR branch starts from it and does not add it.
+- Paper formats: exactly 10x15 cm (4x6 in), 13x18 cm and A4.
+- Photo on the page: fitted whole inside white margins, never cropped; the page is always portrait, so a landscape photo is fitted on it.
+- A photo with neither a capture nor a creation date prints with no date line.
+- If the `macos-latest` runner has no `iPhone 15` simulator, the coder may change the `justfile` destination to one it has.

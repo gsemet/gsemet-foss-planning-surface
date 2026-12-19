@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "iOS app: Photos-like grid, multi-select, dated print preview, AirPrint",
+  "summary": "Specified: Photos-like iPhone grid, multi-select, print preview (10x15, 13x18, A4; whole photo, portrait page; date at bottom), AirPrint, minimal AGENTS.md and constitution.md. Ready for the next batch.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "4fc82395cb4d2270c1baf0eee623a5e19102b96697084c44abc499992267fe3a",
+    "02-answers.md": "371f40439b540a0511684ddc57746ebbca8cbe8fbf79f9571cadb8f5f11934de",
+    "03-change-spec.md": "94e56a36cb0b70f395d8dd555c5c670c4264755a28ac974965bcc392ed4cdbcc",
+    "intake/request.md": "c37b50f22b1838ff71f86bb3bf3d707d68372865f2377c81deea2e236f423bcb"
+  },
+  "summarized": "2026-12-19T16:50:14Z"
+}
