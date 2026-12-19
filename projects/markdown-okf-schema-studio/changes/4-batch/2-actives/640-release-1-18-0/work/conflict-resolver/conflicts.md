@@ -1,9 +1,10 @@
-# Conflicts of CR-640 rebase
+# Conflicts, CR-640 rebase onto origin/main (9a2aa98c)
 
-- rebase: done, HEAD 4b79c75d "chore: version 1.18.0" on 87ebf56d (stack of CR-645/CR-646)
-- fast gate: not run; the brief names none and I did not read the rules for one (the owner's flow runs just check after)
+- rebase: done, 2 commits (891287a2, d1548b66), no merge commit; not pushed
+- fast gate: rules name none; ran `just changelog-refs origin/main --skip-missing`: "No line to update"
 - open: none
 
-## CHANGELOG.md (commit 5b31dcbe)
-One hunk. HEAD: `## Unreleased` + 10 lines (CR-645 first). Commit: 9 lines turned into `## 1.18.0 - 2026-12-18`.
-Choice: empty `## Unreleased`, then `## 1.18.0 - 2026-12-18` with the CR-645 line first (suffix `commit 0c7d6975` added, text kept), then the 9 commit-side lines unchanged. Older perf lines untouched. No BOM, line endings kept.
+## CHANGELOG.md (commit "chore: version 1.18.0"), one hunk
+- main side: new Unreleased lines (CR-650 comment-save perf, CR-648 preview jump) plus the older lines without commit refs.
+- version side: `## 1.18.0 - 2026-12-18` heading and the same older lines with their commit refs.
+- chosen: empty `## Unreleased`, then `## 1.18.0 - 2026-12-18` holding the two new main lines first, then the version side's lines (with refs). Each line once; no duplicate. No BOM.
