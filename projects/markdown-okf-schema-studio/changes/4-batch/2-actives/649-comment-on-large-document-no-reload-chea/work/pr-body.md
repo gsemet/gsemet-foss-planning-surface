@@ -30,6 +30,17 @@ removes the reload and makes both cheaper, with the smallest safe changes.
 - Requirement SwRS-MDOKFSTUDIO-REVIEW-076 now says 30 seconds after the post (description, normative
   behaviour, S6) and has a new boundary scenario S13: the page answers after 3 seconds.
 
+Campaign evidence (`just perf-campaign --journey comment --launches 3`, run at 0abd7b3, which differs from the head only by the changelog line; full page document assignments 0 and thread updates that fell back 0 in every launch):
+
+| document | figure | before | after (median / p95) |
+|---|---|---|---|
+| 2 MB, 400 threads | Save to highlight | 2950 ms | 1671 / 2517 ms |
+| 2 MB, 400 threads | Comment button to compose box | 487 ms | 215 / 259 ms |
+| 500 kB, 100 threads | Save to highlight | 369 ms | 303 / 785 ms |
+| 500 kB, 100 threads | Comment button to compose box | 113 ms | 57 / 68 ms |
+
+Both 2 MB figures are still over their information thresholds (500 ms and 100 ms).
+
 ## Impacts
 
 Saving a comment on a large document with review threads no longer reloads the page. No visual change.
@@ -46,15 +57,14 @@ after 30 s instead of 2 s. A plain `git revert` restores the previous behaviour.
 
 - [ ] New or changed tests (they fail on the previous code): S13 (answer after 3 s), plan query count (1B), numbering probe count (2A), probe unit test. UNVERIFIED at the pushed head.
 - [ ] Requirements: REVIEW-076 updated, markers moved with the tests, `just requirements-update`
-- [ ] Changelog: one `perf:` line under `## Unreleased`; its figures come from the campaign run and are not filled yet
+- [ ] Changelog: one `perf:` line under `## Unreleased` with the campaign figures
 - [ ] Local gates: `just check` at 0abd7b3: every step passes except the full `unit` step, which stalled on this loaded machine (targeted unit tests of the touched areas pass); CI judges it
 - [ ] Review
 - [ ] CI green
 
 ## Known gaps
 
-- **UNVERIFIED:** the full `unit` step did not complete locally (see Test plan); CI is the proof.
-- **UNVERIFIED:** the campaign figures (`just perf-campaign --document 2m|500k --journey comment --launches 3`: zero full page assignments, zero fallbacks, medians) are not measured yet.
+- The full `unit` step did not complete on the author machine (loaded); CI runs it.
 
 <details>
 <summary>Internal references</summary>
