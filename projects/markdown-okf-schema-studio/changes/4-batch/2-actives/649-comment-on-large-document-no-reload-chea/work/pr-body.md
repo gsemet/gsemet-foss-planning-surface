@@ -1,0 +1,63 @@
+## Summary
+
+On a 2 MB document with review threads, saving a comment reloaded the whole page two or three times
+per launch: the page needs 1.6 to 2.0 s to apply the thread update while the host waited only 2 s for
+its answer, and a late answer ended in a dropped patch and a full page load (which also redraws every
+diagram). Save was also slow (median 2950 ms) and so was the comment box (median 487 ms). This PR
+removes the reload and makes both cheaper, with the smallest safe changes.
+
+## Deliverables
+
+- **No reload after Save.** The host's wait for the page's answer to a thread update is now 30 s,
+  counted from the moment the update is posted to the page (and armed again when the change starts, so
+  nothing awaited before the post can leave the page unrendered). When it ends without an answer, the
+  fallback is the same as before: the current text renders and `threadChangeFallbacks` goes up.
+- **Cheaper Save.** The comment plan reads the page's blocks and their line spans once per plan, not
+  once per thread planned again.
+- **Cheaper compose box.** The raw-copy numbering passes "inside chrome" down the tree: one test per
+  element instead of an ancestor walk per text. Same order, edges, raw copy and selection.
+- **Evidence in the campaign.** The `comment` journey of the performance campaign now reports
+  `threadChangeFallbacks` per launch beside the full page document assignments (information only).
+
+## Changes
+
+- `src/session/features/threadChanges.ts`: own 30 s wait (`CONTENT_PATCH_APPLY_TIMEOUT_MS`) for
+  `previewThreadChangeApplied` or `previewThreadChangeRefused`.
+- `src/page/modules/commentPlanMemory.ts`: the eligible blocks and their spans are read once per plan.
+- `src/core/mapping/rawCopyTree.ts`: `number(node, next, inChrome)`.
+- `src/host-vscode/testHooks.ts`, `test/integration/perfComplex.ts`, `perfCampaign.ts`,
+  `perfCampaignReport.ts`: the `threadChangeFallbacks` probe.
+- Requirement SwRS-MDOKFSTUDIO-REVIEW-076 now says 30 seconds after the post (description, normative
+  behaviour, S6) and has a new boundary scenario S13: the page answers after 3 seconds.
+
+## Impacts
+
+Saving a comment on a large document with review threads no longer reloads the page. No visual change.
+The assertion of the S6 test (REVIEW-076) changed on purpose: its intent is the same (no answer in
+time renders the current text and a late answer does nothing), but the wait it exercises is now 30 s
+after the post instead of 2 s, because the requirement itself changed.
+
+## Blast radius
+
+Grade: **1**. Three local refactors and a longer host wait; a page that never answers now falls back
+after 30 s instead of 2 s. A plain `git revert` restores the previous behaviour.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code): S13 (answer after 3 s), plan query count (1B), numbering probe count (2A), probe unit test. UNVERIFIED at the pushed head.
+- [ ] Requirements: REVIEW-076 updated, markers moved with the tests, `just requirements-update`
+- [ ] Changelog: one `perf:` line under `## Unreleased`; its figures come from the campaign run and are not filled yet
+- [ ] Local gates: `just check` (running at the pushed head)
+- [ ] Review
+- [ ] CI green
+
+## Known gaps
+
+- **UNVERIFIED:** the campaign figures (`just perf-campaign --document 2m|500k --journey comment --launches 3`: zero full page assignments, zero fallbacks, medians) are not measured yet.
+
+<details>
+<summary>Internal references</summary>
+
+CR-649 of batch-15; specification `03-change-spec.md`; baseline `docs/performance/2026-12-19-performance-analysis.md`.
+
+</details>
