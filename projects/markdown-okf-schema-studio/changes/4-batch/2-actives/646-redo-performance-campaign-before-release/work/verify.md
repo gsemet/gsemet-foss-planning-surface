@@ -1,7 +1,7 @@
 # Verify CR-646 (pass 1)
 
-Result: VERIFIED (pass 2: the PR description re-checked as posted; pass 1 claims 1-6 carried)
-Head: 382229a861bcc0000fc17f030162d92d7b76d278
+Result: VERIFIED (pass 3: rebase onto bff19da, delta only; pass 2: the PR description re-checked as posted; pass 1 claims 1-6 carried)
+Head: da431c1a2e8ace406ba8cfbb07741785e384df06
 open: none
 
 Pass 2 (PR 751 body, `gh pr view 751`, head still 382229a8): the local `just check` claim is now proven by the Driver's note in `chantier log CR-646` ("before first push at 382229a: just check: ... pass; unit step stopped ...") and work/check-steps.log (16 steps passed, unit not run); Review box backed by "r1 approved at 77a1f1ea, committed as 382229a8"; Verified box unchecked; CI box matches `gh pr checks 751`; Wording lines applied; renders; matches the diff. PASS.
@@ -24,3 +24,8 @@ Pass 2 (PR 751 body, `gh pr view 751`, head still 382229a8): the local `just che
 Wording: Test plan: "- [ ] No behaviour change" -> "- [x] No behaviour change" (proof: claim 1, diff is one Markdown file)
 Wording: Test plan: "- [ ] Local gates: `just check` ran at `77a1f1e` plus this file, every step passed except `unit`, not run (hangs locally; CI is the gate)" -> "- [ ] CI green at 382229a: static, static-windows, security, embed, viewer-graph, visual-scope"
 Wording: Known gaps: "`just check` ran at this head except its `unit` step, which hangs locally on the host-web Chromium tests; CI runs it." -> "" (or: "`unit` does not finish locally (host-web Chromium tests); CI's `static` job runs it.")
+
+## Pass 3 (delta, judged at da431c1a)
+
+7. Rebase only. `git range-diff 77a1f1e..382229a bff19da..da431c1` -> `1: 382229a8 = 1: da431c1a` (identical patch). `git log bff19da..da431c1` -> one commit; `merge-base --is-ancestor bff19da da431c1` exit 0. `git diff bff19da da431c1 --stat` -> only docs/performance/2026-12-19-performance-analysis.md, 292 insertions, same as before (77a1f1e..382229a). `git diff 382229a da431c1` outside the report -> empty (the raw diff touches test/integration/realInput/codeRetarget.ts only because the base moved with CR-645). Report figures untouched. PASS.
+Claims 1-6 carried from 382229a8: patch identical, report text unchanged.
