@@ -1,0 +1,8 @@
+fix(vscode): keep the preview still after a comment action
+
+With the source editor beside the preview and scroll sync on, replying,
+resolving, reopening or deleting a comment, or acting on a thread read
+from a comments file, no longer makes the preview jump away from the
+highlight and its popover.
+
+Assisted-by: Claude:Sonnet-5.5

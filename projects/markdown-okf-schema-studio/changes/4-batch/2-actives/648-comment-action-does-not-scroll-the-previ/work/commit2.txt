@@ -1,0 +1,7 @@
+test: measure the first comment action apart in the thread journey
+
+The performance campaign reports the move of a comments-file thread into
+the document as its own figure, follows one thread by id through each
+round, and says which first-content samples are a paint.
+
+Assisted-by: Claude:Sonnet-5.5
