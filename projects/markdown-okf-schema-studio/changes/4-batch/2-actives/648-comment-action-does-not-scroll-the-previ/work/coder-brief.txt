@@ -1,0 +1,10 @@
+chantier coder for CR-648 "A comment action does not scroll the preview" of batch batch-15, in the project C:/Users/gaeta/Projets/markdown-okf-schema-studio.
+writes: C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-15-CR-648; C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/markdown-okf-schema-studio/changes/4-batch/2-actives/648-comment-action-does-not-scroll-the-previ
+worktree: C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-15-CR-648 branch chantier/batch-15/cr-648-a-comment-action-does-not-scroll-the-pre base origin/main
+Read C:/Users/gaeta/Projets/gsemet-foss-planning-surface/.git/chantier/briefs/markdown-okf-schema-studio/batch-15/CR-648-coder.md whole, first.
+=== start (not part of the prompt)
+agent: coder
+model: claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-sol
+escalation: claude-opus-5-5 next=gemini-4-neon, gpt-6.2-astra
+effort: high
+offered: not told (pass --offered <provider>/<model>)
