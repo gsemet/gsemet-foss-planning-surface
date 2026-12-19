@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Run Drivers on other T3 Code environments (Foreman allocates)",
-  "summary": "P2, grill open: whole Driver on a linked environment; real case: iOS app, Drivers only on the Mac while on, surface stays on Windows. Allocation by capability first; surface data by git; trial with that project's session.",
+  "summary": "P2, grill open: whole Driver on a linked environment; trial manual sent to the iOS project's session (Mac Driver, surface on Windows, git sync). Awaiting its findings: lease/state delay, brief path, conflicts.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "d889e57a1480d2a8cc52b2e90c50a9ab3fc20971a85b01a727379f738cf233ef",
-    "02-answers.md": "0c85787b9983ddc5016d98e2ab7eb9cb5be3a28b748ffc4655a587c0a9aade9d",
+    "02-answers.md": "d832051edf0637b47a9bfa1a8bd7b84c3eb85e5df5ee9a6eb5f1b14a50d1a132",
     "intake/request.md": "f5b2770fc937b9a1c411c0ea92763cdcaef1eec7c78072baf5e292b6d825f8a8"
   },
-  "summarized": "2026-12-19T16:29:56Z"
+  "summarized": "2026-12-19T16:32:29Z"
 }
