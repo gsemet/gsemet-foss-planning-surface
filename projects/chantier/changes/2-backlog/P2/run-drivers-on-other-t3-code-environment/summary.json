@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Run Drivers on other T3 Code environments (Foreman allocates)",
-  "summary": "P2, grill open: trial: Mac Driver does round via profile; Foreman not woken by a remote Driver; investigator's files land on Board paths. Next: gate and push, the worktree-reading commands.",
+  "summary": "P2, grill open: trial: remote Driver wakes the Foreman by thread message; write guard refuses the Mac's paths (writes: line carries Board paths). Trying a worktree: note. gate/push still to test.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "d889e57a1480d2a8cc52b2e90c50a9ab3fc20971a85b01a727379f738cf233ef",
-    "02-answers.md": "89a1fd38071a1d1738460011b9e54ee2325996d4e94113cd73645d8975f2650b",
+    "02-answers.md": "2b2d35aa1b4b7a05d9e5b6de61ea7f74d2ad0a1b802e58775a650ead487d3469",
     "intake/request.md": "f5b2770fc937b9a1c411c0ea92763cdcaef1eec7c78072baf5e292b6d825f8a8"
   },
-  "summarized": "2026-12-19T18:24:23Z"
+  "summarized": "2026-12-19T18:27:10Z"
 }
