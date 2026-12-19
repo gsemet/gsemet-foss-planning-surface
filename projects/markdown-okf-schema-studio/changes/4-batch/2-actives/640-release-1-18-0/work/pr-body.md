@@ -45,10 +45,10 @@ Users see the version and the release notes at publication. No other behaviour c
 - [x] No behaviour change in this pull request
 - [x] Requirements: none touched
 - [x] Changelog: `## 1.18.0` carries every user-facing line of the release
-- [x] Local gates at `c10e98c`: `just release-notes-check` pass; the other checks (`just check`, integration, acceptance, perf, stress, visual, embed) ran in the CI run below
-- [x] Review: pass approved at `fe935b93`, committed as `c10e98c` (version commit amended)
-- [x] Verified: VERIFIED at `c10e98c`
-- [ ] CI green: heavy run 50533049898 at `c10e98c` in progress
+- [x] Local gates at `96ee895`: `just release-notes-check` pass; the other checks (`just check`, integration, acceptance, perf, stress, visual, embed) ran in the CI run below
+- [x] Review: pass approved at `c10e98ca`, committed as `96ee895` (version commit amended)
+- [x] Verified: VERIFIED at `96ee895`
+- [ ] CI green: heavy run 50539972560 at `96ee895` in progress
 
 </details>
 
@@ -81,19 +81,23 @@ CR-640. Stack: CR-647 (PR 753, test fix, open, targets main), CR-645 (PR 750, bf
 
 Collaborative Flavored Markdown (CFM) is the specification of the CommonMark adaptation that Markdown OKF-Schema Studio supports for its collaborative features. It lets you declare comment threads and annotations inside the Markdown document itself, so the comments travel with the file. You can annotate a word, a paragraph, part of a picture or specific lines of source code. Before, this behaviour was only described by the code; the specification now shows each example beside what Studio displays, with a Markdown copy you can copy or download. [Read it on the project site](https://gsemet.github.io/markdown-okf-schema-studio/cfm/).
 
-<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/c10e98caab64ca33920f1179d81783a7647fd8bf/docs/releases-notes/2026-12-18-v1.18.0/cfm-specification.png" alt="The first page of the Collaborative Flavored Markdown 0.1 specification, with its Copy raw text and Download buttons">
+<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/96ee89556651f356a306ed04e7cad067e4867526/docs/releases-notes/2026-12-18-v1.18.0/cfm-specification.png" alt="The first page of the Collaborative Flavored Markdown 0.1 specification, with its Copy raw text and Download buttons">
+
+A thread is stored in the Markdown file itself, between HTML comments, so it travels with the file.
+
+<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/96ee89556651f356a306ed04e7cad067e4867526/docs/releases-notes/2026-12-18-v1.18.0/thread-source-in-markdown.png" alt="The same comment thread as stored in the Markdown file, between start and end HTML comment markers, with a thread block holding the question and Copilot's answer.">
 
 ## ✋ Move the edges of a comment on text
 
 A comment thread on text is attached to a span of text, which Studio highlights. Previously, that span was fixed when you created the comment, so a comment that covered one word too few had to be deleted and written again. You can now adjust it finely: open the comment, then grab the grip at either end of the highlight and move that edge to the exact word you want to emphasise. The grips appear when the comment popover opens and while the pointer or the keyboard focus is on the highlight. An edge moves within the same block of text, and one undo step restores the previous span.
 
-<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/c10e98caab64ca33920f1179d81783a7647fd8bf/docs/releases-notes/2026-12-18-v1.18.0/comment-edge-grips.png" alt="A comment on a sentence, with a grip at each end of its highlight and its popover open">
+<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/96ee89556651f356a306ed04e7cad067e4867526/docs/releases-notes/2026-12-18-v1.18.0/comment-edge-grips.png" alt="A comment on a sentence, with a grip at each end of its highlight and its popover open">
 
 ## 🟨 Fixed: a comment on a whole code block shows on the block
 
 Previously, a comment thread that surrounded a whole code block was listed as an orphaned comment, as if its target was lost. It is now shown on the block: the block is outlined, you click the outline to open the thread, and the comment badge sits below it.
 
-<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/c10e98caab64ca33920f1179d81783a7647fd8bf/docs/releases-notes/2026-12-18-v1.18.0/comment-on-whole-code-block.png" alt="A code block listed as an orphaned comment before, and outlined as the target of its comment after">
+<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/96ee89556651f356a306ed04e7cad067e4867526/docs/releases-notes/2026-12-18-v1.18.0/comment-on-whole-code-block.png" alt="A code block listed as an orphaned comment before, and outlined as the target of its comment after">
 
 ## ⚡ Editing and commenting on large documents is faster
 
@@ -107,7 +111,7 @@ Previously, working on a very large document made Studio pause for seconds: savi
 | Open a block to edit it | 1281 | 219.9 |
 | Click Comment and see the compose box | 420 | 227.2 |
 
-<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/c10e98caab64ca33920f1179d81783a7647fd8bf/docs/releases-notes/2026-12-18-v1.18.0/performance-before-after.png" alt="Grouped bars of the median time in milliseconds before and after for five actions on a 2 MB document, on a log scale: saving a comment goes from 5707 to 1739.5 and committing a block edit from 5102 to 318.8">
+<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/96ee89556651f356a306ed04e7cad067e4867526/docs/releases-notes/2026-12-18-v1.18.0/performance-before-after.png" alt="Grouped bars of the median time in milliseconds before and after for five actions on a 2 MB document, on a log scale: saving a comment goes from 5707 to 1739.5 and committing a block edit from 5102 to 318.8">
 
 These figures come from one measurement run, which was not repeated, so treat them as an order of magnitude. It ran on the project's own machine (AMD Ryzen 7 7800X3D, 31 GB, Windows 11 Home) with documents of 500 kB and 2 MB, the 2 MB one holding 400 comment threads, at a commit shortly before the release. The machine was not idle: 11 of the 16 launches began at or above the 20 percent load target. The [performance report](../../performance/2026-12-20-performance-analysis.md) has every figure, also for the 500 kB document.
 
@@ -119,7 +123,11 @@ Known issue: on the 2 MB document with 400 threads, the first action on a thread
 
 GitHub Copilot App can show a panel next to the conversation, called a canvas. The Copilot plugin of this project now carries a `markdown-studio` canvas: the real Studio editor opens beside the conversation, with the block editor, comments, saves that refuse to overwrite a file changed elsewhere, and a refresh when the file changes outside Studio. You can also let Copilot answer in the same comment thread, which is off until you turn it on. You work on a Markdown file with the agent in the conversation and with Studio next to it, without switching to VS Code.
 
-<!-- TODO screenshot: Canvas in GitHub Copilot App, to be provided by the owner -->
+<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/96ee89556651f356a306ed04e7cad067e4867526/docs/releases-notes/2026-12-18-v1.18.0/canvas-studio-beside-editor.png" alt="Studio open in the Copilot App canvas on the left, with the built-in Copilot editor showing the same Markdown file on the right.">
+
+With the option on, a question asked in a comment thread is answered by Copilot in the same thread (the chat on the left shows the canvas action Reply).
+
+<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/96ee89556651f356a306ed04e7cad067e4867526/docs/releases-notes/2026-12-18-v1.18.0/canvas-copilot-reply-in-thread.png" alt="A comment thread on a warning box in the canvas where a question received an answer from Copilot, with the chat on the left showing the Reply canvas action.">
 
 To install it, run these commands in Copilot CLI, then enable the plugin in Copilot App:
 
@@ -209,7 +217,7 @@ Known issue: on the project's new requirements site, six scenarios of the delive
 
 I was reviewing an agent's plan and my comment covered one word too few. In 1.18, I drag the grip at the end of the highlight and it covers the whole phrase. The Markdown that Studio renders also has a written specification now (CFM, which lets comments live inside the Markdown file), and on a 2 MB document with 400 comment threads, saving a comment went from 5.7 s to 1.7 s in one measured run (still slower than I want).
 
-Image: ![hero-cfm.png](https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/c10e98caab64ca33920f1179d81783a7647fd8bf/docs/releases-notes/2026-12-18-v1.18.0/hero-cfm.png)
+Image: ![hero-cfm.png](https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/96ee89556651f356a306ed04e7cad067e4867526/docs/releases-notes/2026-12-18-v1.18.0/hero-cfm.png)
 
 ## 2/
 

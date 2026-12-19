@@ -1,10 +1,20 @@
-# Verify CR-640 (pass 3, delta)
+# Verify CR-640 (pass 4, delta c10e98c to 96ee895)
 Result: VERIFIED
-Head: c10e98caab64ca33920f1179d81783a7647fd8bf
+Head: 96ee89556651f356a306ed04e7cad067e4867526
 open: none
-Not judged: PR description (not given). Heavy CI 50533049898 in progress, not waited (per prompt).
+Not judged: PR description (not given). Heavy CI run 50539972560 not waited (per prompt).
 
-## Claims (judged at c10e98c)
+## Claims judged at 96ee895
+- D1. `git diff c10e98c 96ee895 --stat` -> 4 files: the three PNGs and release-notes.md (+9 -1). Nothing else. pass.
+- D2. `just release-notes-check` at 96ee895 -> `release-notes: docs/releases-notes/2026-12-18-v1.18.0/release-notes.md ok`. pass.
+- D3. `git lfs ls-files` lists the three new PNGs (LFS). `file`: canvas-studio-beside-editor 1200x600, canvas-copilot-reply-in-thread 1200x567, thread-source-in-markdown 1200x433. Links are relative `<img src="name.png">` to files in the folder. pass.
+- D4. Look (each opened once): image 1 shows only the relative path out/demo-velopulse-plan.md, no username or home. Image 2: comment author masked (blurred lines, black bar), only "Copilot" legible, no path or home. Image 3: comment name masked (grey box), ids and dates only. pass.
+- D5. Markdown from the diff: image 1 replaces the TODO in the Copilot canvas section; image 2 follows its sentence; image 3 follows its sentence in the CFM section. `grep -n TODO release-notes.md` -> empty. Alt texts are full sentences. pass.
+- D6. Other claims carried from c10e98c: the diff touches only the three insertions and the TODO line. Old claim 3 "placeholder remains" is now resolved by image 1.
+- Wording: none.
+
+## Claims judged at c10e98c (carried)
+
 - 1. `just release-notes-check` -> `release-notes: docs/releases-notes/2026-12-18-v1.18.0/release-notes.md ok`. pass.
 - 2. Perf figures: grep in docs/performance/2026-12-20-performance-analysis.md finds each as a median: before (12-11 column) 5707, 5102, 2983, 1281, 420; after 1739.5, 318.8, 242.2, 219.9, 227.2; 108.5 (500 kB keystroke, line 165), 310 and 319 (toggle, leave), 2174.7/546.9/941.4 (thread rows). Table rows and chart bars carry exactly these values (chart opened: title "2 MB document with 400 comment threads ... one run", legend 2026-12-11 / 2026-12-20, no username or path). Machine named (Ryzen 7 7800X3D, 31 GB, Windows 11 Home); "not repeated" stated; "11 of the 16 launches" matches report line 118; 400 threads matches line 139. grep for gaeta|Users|/home|C:\ in notes and tweet: only the GaetanSemet marketplace publisher id (not the username). pass.
 - 3. Copilot limits sentence matches docs/copilot-canvas.md line 12 (macOS verified; Windows and Linux need platform runs); screenshot placeholder is `<!-- TODO screenshot ... -->` (notes line 60), no image link. pass. Placeholder remains: owner to provide the picture.

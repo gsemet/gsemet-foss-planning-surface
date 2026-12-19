@@ -45,10 +45,10 @@ Users see the version and the release notes at publication. No other behaviour c
 - [x] No behaviour change in this pull request
 - [x] Requirements: none touched
 - [x] Changelog: `## 1.18.0` carries every user-facing line of the release
-- [x] Local gates at `c10e98c`: `just release-notes-check` pass; the other checks (`just check`, integration, acceptance, perf, stress, visual, embed) ran in the CI run below
-- [x] Review: pass approved at `fe935b93`, committed as `c10e98c` (version commit amended)
-- [x] Verified: VERIFIED at `c10e98c`
-- [ ] CI green: heavy run 50533049898 at `c10e98c` in progress
+- [x] Local gates at `96ee895`: `just release-notes-check` pass; the other checks (`just check`, integration, acceptance, perf, stress, visual, embed) ran in the CI run below
+- [x] Review: pass approved at `c10e98ca`, committed as `96ee895` (version commit amended)
+- [x] Verified: VERIFIED at `96ee895`
+- [ ] CI green: heavy run 50539972560 at `96ee895` in progress
 
 </details>
 
