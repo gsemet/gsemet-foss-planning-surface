@@ -139,3 +139,9 @@ Left to the user by the trial's Chief of Staff: a raw `git push` from the Mac th
 
 ## Q32 Trial note: a remote Driver can be unreachable while the Board is fine (2026-12-19)
 Reported, no action needed: the user chose to continue the trial to the end (manual `git push` of the CR branch, PR, CI). The remote Driver then could not run: two sends failed on the Mac within 2 seconds with "Failed to authenticate. API Error: 403 ECONNRESET: The socket connection was closed unexpectedly" and "Failed to authenticate. API Error: 403 Internet Security by Zscaler" (the Mac's corporate proxy blocks the model API). Not a chantier fault. A condition for the design: a remote Driver can be unreachable while the Board and the Foreman work, and the CR then holds a lapsed lease and a local-only branch (still at the Driver's commit). This is the offline case of Q18 in another form: the environment is up, but its Driver cannot reach its model.
+
+## Q33 Trial data (2026-12-19)
+Reported, no action needed (not verified by the Griller):
+1. The user chose to continue; the Mac's network was fixed (the proxy cut), the Driver pushed the CR branch with a plain `git push` and opened a draft PR (CI green at the Driver's commit). The push and the PR are not recorded on the Board.
+2. The Foreman made a second hand-copy slip while pasting a long brief inline (round 3 Inspector: a wrong PR link in one notes line; self-corrected within a minute), the same class as round 1. A brief copied by hand through the Foreman is a weak point; a file the Driver can fetch, or a command the Driver runs itself against the Board that returns the brief's text, would avoid it.
+3. The user widened the scope mid-batch (share extension, CI screenshots and videos): the project's Chief of Staff amended the specification and the Driver ran round 3, the last (maximum 3), so a mid-batch amendment competes with the round limit. Not specific to multi-environment.
