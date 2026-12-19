@@ -47,12 +47,13 @@ after 30 s instead of 2 s. A plain `git revert` restores the previous behaviour.
 - [ ] New or changed tests (they fail on the previous code): S13 (answer after 3 s), plan query count (1B), numbering probe count (2A), probe unit test. UNVERIFIED at the pushed head.
 - [ ] Requirements: REVIEW-076 updated, markers moved with the tests, `just requirements-update`
 - [ ] Changelog: one `perf:` line under `## Unreleased`; its figures come from the campaign run and are not filled yet
-- [ ] Local gates: `just check` (running at the pushed head)
+- [ ] Local gates: `just check` at 0abd7b3: every step passes except the full `unit` step, which stalled on this loaded machine (targeted unit tests of the touched areas pass); CI judges it
 - [ ] Review
 - [ ] CI green
 
 ## Known gaps
 
+- **UNVERIFIED:** the full `unit` step did not complete locally (see Test plan); CI is the proof.
 - **UNVERIFIED:** the campaign figures (`just perf-campaign --document 2m|500k --journey comment --launches 3`: zero full page assignments, zero fallbacks, medians) are not measured yet.
 
 <details>
