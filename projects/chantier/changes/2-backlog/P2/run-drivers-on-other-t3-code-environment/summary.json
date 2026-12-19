@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Run Drivers on other T3 Code environments (Foreman allocates)",
-  "summary": "P2, grill open: trial ended in practice: push and gate closed both via profile (client refusal) and --profile local (unknown batch); lease lapses while waiting. Enough findings to specify. Next: the user decides the CR split.",
+  "summary": "P2, grill open: trial: remote Driver unreachable (Mac proxy blocks the model API), lapsed lease, branch local only. Offline case also means up-but-cannot-reach-model. Next: user decides CR split.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "d889e57a1480d2a8cc52b2e90c50a9ab3fc20971a85b01a727379f738cf233ef",
-    "02-answers.md": "498ccc978439288d78cf8d5550141a66afacd6b077d1f3a481b4c4f9791e15b4",
+    "02-answers.md": "0cf772691a9e4b802f8110fa8bb4cfd96ed43c0248f545964ba5121a4074aa9c",
     "intake/request.md": "f5b2770fc937b9a1c411c0ea92763cdcaef1eec7c78072baf5e292b6d825f8a8"
   },
-  "summarized": "2026-12-19T20:03:41Z"
+  "summarized": "2026-12-19T20:16:55Z"
 }
