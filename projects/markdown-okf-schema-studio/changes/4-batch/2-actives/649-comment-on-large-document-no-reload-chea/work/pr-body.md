@@ -55,16 +55,16 @@ after 30 s instead of 2 s. A plain `git revert` restores the previous behaviour.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): S13 (answer after 3 s), plan query count (1B), numbering probe count (2A), probe unit test. UNVERIFIED at the pushed head.
-- [ ] Requirements: REVIEW-076 updated, markers moved with the tests, `just requirements-update`
-- [ ] Changelog: one `perf:` line under `## Unreleased` with the campaign figures
-- [ ] Local gates: `just check` at 0abd7b3: every step passes except the full `unit` step, which stalled on this loaded machine (targeted unit tests of the touched areas pass); CI judges it
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code, shown at fa058a1): S13 (answer after 3 s), plan query count (1B), numbering probe count (2A), probe unit test.
+- [x] Requirements: REVIEW-076 updated, markers moved with the tests, `just requirements-update`
+- [x] Changelog: one `perf:` line under `## Unreleased` with the campaign figures
+- [x] Local gates: `just check` at 0abd7b3: every step passes except the full `unit` step, which stalled on this loaded machine (targeted unit tests of the touched areas pass); the full `unit` step passes in CI at fa058a1
+- [x] Review at fa058a1 (round 1 approved at 7cabd13, changelog round at fa058a1)
+- [x] CI green at fa058a1 (including the heavy run)
 
 ## Known gaps
 
-- The full `unit` step did not complete on the author machine (loaded); CI runs it.
+- The full `unit` step did not complete on the author machine (loaded); it passes in CI.
 
 <details>
 <summary>Internal references</summary>
