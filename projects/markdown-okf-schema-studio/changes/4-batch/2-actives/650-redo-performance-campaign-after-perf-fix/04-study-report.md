@@ -302,7 +302,7 @@ run after the main campaign, in the machine hold and outside the tables:
   after) with no figure over a threshold, so the tool took no profile. In that launch the median of the
   source-editor keystroke was 98.3 ms (8 samples), block open 50.6 ms (3), block commit 124.9 ms (3),
   scroll 20 ms (30 samples): the wheel-scroll rise reproduced (19.7 ms in the campaign, 10 ms on
-  2026-12-19, 20 ms on 2026-12-11); the three others are near the 12-19 figures, but of 3 to 8
+  2026-12-19, 20 ms on 2026-12-11); block open (50.6 ms) is under the 12-19 figure (63 ms) and the other two are near theirs, but of 3 to 8
   samples, so not enough to tell noise from a regression.
 - 18:26 to 18:33: `--document 2m,diagrams,comments --journey type --launches 1 --profile
   --max-wait-minutes 2`: the 2 MB launch ended (**load 28 %** before, after a wait of 120 s; 21 % after) and the
