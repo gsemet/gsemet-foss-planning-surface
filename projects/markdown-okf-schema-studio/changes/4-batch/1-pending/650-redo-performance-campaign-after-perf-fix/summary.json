@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Redo the performance campaign after CR-648 and CR-649, before 1.18.0",
+  "summary": "Specified study: rerun just perf-campaign (thread journey included) and perf-kpi on the head below CR-640, with CR-648 and CR-649; compare with the 2026-12-19 and 2026-12-11 reports; docs-only PR adding docs/performance/2026-12-20-performance-analysis.md. 3 open questions for the CoS.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "600f299ca83b1f084f51e21749d96c6d1895de9347304da26a0a0347b894920c",
+    "02-answers.md": "cbb6e1cffa2d2daedbbf70317c17613857888b01d40bf5c6649a033a6fccaaf4",
+    "03-change-spec.md": "6141ecbec6aae056a3cebe773238f6c49c40eabae4290630c99bd2892b648b9b",
+    "intake/request.md": "0207cdbb0b40778d96f52dff355f9e9ddfa77d7d8688e3d9593db735e1536382"
+  },
+  "summarized": "2026-12-19T08:31:30Z"
+}
