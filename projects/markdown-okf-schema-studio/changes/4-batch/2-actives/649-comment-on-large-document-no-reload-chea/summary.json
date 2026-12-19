@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "title": "Comment on a large document: no reload, cheaper Save and compose box",
+  "summary": "Spec written: host waits 30 s from the post for the page's answer (REVIEW-076 S6, new S13), page plan reads blocks once, chrome flag passed down RawCopyTree; fallback counter in the comment journey; proven by the 2m and 500k campaign. Two open questions for the CoS.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "95cebcf67cd87eccfca4d60f3fd7200956f2f153e816d95d3f945f686daf9e5f",
+    "02-answers.md": "3df671b82ec8c31d36f129216e04114161940269974822b3afff0a056f145a8e",
+    "03-change-spec.md": "a5efb79fc99b4a7c5bfcc0ba44c9a93d77b35734dc388b6b4c505f0d00808177",
+    "intake/perf-design.md": "0f55136af4dd8126f4f702b66e7b9900b07506d85ca373916d5e8dc4d0d720af",
+    "intake/request.md": "7185f56a25ce827ecd8f03ee0d7d82a67f5db059c24c2b4c2fc983effed9e5a5"
+  },
+  "summarized": "2026-12-19T07:52:40Z"
+}
