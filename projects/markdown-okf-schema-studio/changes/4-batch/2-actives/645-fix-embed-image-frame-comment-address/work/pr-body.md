@@ -31,10 +31,10 @@ Grade: **1**. One function of the web host's panel; `git revert` restores the pr
 - [x] New or changed tests (they fail on the previous code): the new `webStudio` and `webPanel` tests failed on the base with "The document changed meanwhile" and an unmapped address.
 - [x] Requirements: SwRS-MDOKFSTUDIO-EMBED-026, markers in code and tests
 - [x] Changelog: one line under `## Unreleased`
-- [x] Local gates at `0c7d697` (the later commit only fills the changelog PR number): type check, `webStudio` and `webPanel` tests 42/42.
-- [x] Review: approved at `4d98eed` (committed as `0c7d697`)
-- [x] Verified at `77a1f1e`
-- [x] CI green at `77a1f1e`
+- [x] Local gates at `93076651` (carried from `0c7d697`) (the later commit only fills the changelog PR number): type check, `webStudio` and `webPanel` tests 42/42.
+- [x] Review: approved at `4d98eed` (committed as `0c7d697`, carried to `93076651`)
+- [x] Verified at `bff19da` (carried from `77a1f1e`)
+- [x] CI green at `bff19da`
 
 ## Internal references
 
