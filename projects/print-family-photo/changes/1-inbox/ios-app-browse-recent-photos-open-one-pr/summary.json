@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "iOS app: browse recent photos, open one, preview the print",
-  "summary": "First iOS app: Photos-like grid of the library, full-screen photo, print preview with the date at the bottom (format picker), then AirPrint. Grilled, awaiting destination.",
+  "summary": "First iOS app: Photos-like grid, multi-select, print preview with the date and paper picker, AirPrint, plus a minimal AGENTS.md and constitution.md. Grilled, awaiting go.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "01-intent.md": "8865aabbbe71a670a5b56528a16a416de2769e1215382c46be40f49e76350e2b",
-    "02-answers.md": "a400ca16f38266cde4a0db31c9387a7b85fe13ec5f8b9a38f9138d0f3c576de2",
+    "01-intent.md": "4fc82395cb4d2270c1baf0eee623a5e19102b96697084c44abc499992267fe3a",
+    "02-answers.md": "8c42d11ef1826cf28858eef3141ac40ceedc3e3f3888fe5e5e1452a1b38d30c1",
     "intake/request.md": "c37b50f22b1838ff71f86bb3bf3d707d68372865f2377c81deea2e236f423bcb"
   },
-  "summarized": "2026-12-19T16:42:20Z"
+  "summarized": "2026-12-19T16:44:11Z"
 }
