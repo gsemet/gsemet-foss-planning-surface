@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Run Drivers on other T3 Code environments (Foreman allocates)",
-  "summary": "P2, grill open: whole Driver on a linked environment, Foreman allocates; MCP for control, T3 tools for data; one Driver per CR by lease, movable. Open: what carries over on a move, allocation, network, offline case.",
+  "summary": "P2, grill open: whole Driver on a linked environment, Foreman allocates; one Driver per CR by lease; a move carries prototypes and status by the surface's git (sparse), code by branch. Open: who writes in the surface, allocation, network.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "d889e57a1480d2a8cc52b2e90c50a9ab3fc20971a85b01a727379f738cf233ef",
-    "02-answers.md": "ca35823502363125559427fd5a498935d5ac16bd1d22ed2fa555f0ab2be08340",
+    "02-answers.md": "1aaa11c19bf2ffdcfd549f7d8a0d815ebb5caf3f0a4518e6e63dc3be034cbc68",
     "intake/request.md": "f5b2770fc937b9a1c411c0ea92763cdcaef1eec7c78072baf5e292b6d825f8a8"
   },
-  "summarized": "2026-12-19T14:18:08Z"
+  "summarized": "2026-12-19T14:19:35Z"
 }
