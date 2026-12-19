@@ -1,0 +1,2074 @@
+{
+  "schema": 1,
+  "startedAt": "2026-12-19T13:14:55.188Z",
+  "commit": {
+    "sha": "fd0a341a061e8c9736ff076c5319597393bdf3df",
+    "dirty": false
+  },
+  "machine": {
+    "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "logicalCores": 16,
+    "totalMemoryGB": 31,
+    "os": "Windows 11 Home",
+    "build": "10.0.26200"
+  },
+  "versions": {
+    "VS Code": "1.151.1",
+    "Electron": "43.8.13",
+    "extension host Node": "24.22.3",
+    "system Node": "24.22.2",
+    "extension": "1.17.0",
+    "PlantUML JAR": false
+  },
+  "options": {
+    "launches": 3,
+    "sessionMinutes": 10,
+    "restSeconds": 120,
+    "maxWaitMinutes": 30,
+    "profile": false,
+    "profileCommits": 1,
+    "noQuietWait": false
+  },
+  "launches": [
+    {
+      "name": "500k-1",
+      "exit": 0,
+      "seconds": 266,
+      "waitedSeconds": 151,
+      "loadBefore": 19,
+      "loadAfter": 20
+    },
+    {
+      "name": "500k-2",
+      "exit": 0,
+      "seconds": 266,
+      "waitedSeconds": 201,
+      "loadBefore": 19,
+      "loadAfter": 20
+    },
+    {
+      "name": "500k-3",
+      "exit": 0,
+      "seconds": 268,
+      "waitedSeconds": 492,
+      "loadBefore": 20,
+      "loadAfter": 18
+    },
+    {
+      "name": "2m-1",
+      "exit": 0,
+      "seconds": 311,
+      "waitedSeconds": 51,
+      "loadBefore": 20,
+      "loadAfter": 19
+    },
+    {
+      "name": "2m-2",
+      "exit": 0,
+      "seconds": 324,
+      "waitedSeconds": 742,
+      "loadBefore": 18,
+      "loadAfter": 22
+    },
+    {
+      "name": "2m-3",
+      "exit": 0,
+      "seconds": 311,
+      "waitedSeconds": 91,
+      "loadBefore": 32,
+      "loadAfter": 24
+    },
+    {
+      "name": "diagrams-1",
+      "exit": 0,
+      "seconds": 244,
+      "waitedSeconds": 843,
+      "loadBefore": 20,
+      "loadAfter": 18
+    },
+    {
+      "name": "diagrams-2",
+      "exit": 0,
+      "seconds": 244,
+      "waitedSeconds": 81,
+      "loadBefore": 19,
+      "loadAfter": 20
+    },
+    {
+      "name": "diagrams-3",
+      "exit": 0,
+      "seconds": 242,
+      "waitedSeconds": 993,
+      "loadBefore": 22,
+      "loadAfter": 17
+    },
+    {
+      "name": "nesting-1",
+      "exit": 0,
+      "seconds": 241,
+      "waitedSeconds": 352,
+      "loadBefore": 20,
+      "loadAfter": 22
+    },
+    {
+      "name": "nesting-2",
+      "exit": 0,
+      "seconds": 242,
+      "waitedSeconds": 1803,
+      "loadBefore": 20,
+      "loadAfter": 60
+    },
+    {
+      "name": "nesting-3",
+      "exit": 0,
+      "seconds": 244,
+      "waitedSeconds": 41,
+      "loadBefore": 21,
+      "loadAfter": 24
+    },
+    {
+      "name": "comments-1",
+      "exit": 0,
+      "seconds": 259,
+      "waitedSeconds": 482,
+      "loadBefore": 36,
+      "loadAfter": 28
+    },
+    {
+      "name": "comments-2",
+      "exit": 0,
+      "seconds": 261,
+      "waitedSeconds": 1273,
+      "loadBefore": 20,
+      "loadAfter": 33
+    },
+    {
+      "name": "comments-3",
+      "exit": 0,
+      "seconds": 270,
+      "waitedSeconds": 1803,
+      "loadBefore": 26,
+      "loadAfter": 22
+    },
+    {
+      "name": "session",
+      "exit": 0,
+      "seconds": 877,
+      "waitedSeconds": 1413,
+      "loadBefore": 18,
+      "loadAfter": 21
+    }
+  ],
+  "documents": [
+    {
+      "name": "500k",
+      "journeys": [
+        "open",
+        "scroll",
+        "select",
+        "comment",
+        "type",
+        "live",
+        "thread"
+      ],
+      "launches": 3,
+      "counts": {
+        "bytes": 507387,
+        "mainBytes": 464844,
+        "lines": 3869,
+        "mermaid": 6,
+        "plantuml": 6,
+        "vegaLite": 6,
+        "drawio": 6,
+        "admonitions": 36,
+        "grids": 6,
+        "tabSets": 6,
+        "tables": 50,
+        "includes": 8,
+        "images": 4,
+        "threads": 100,
+        "threadsInCells": 50,
+        "messages": 199,
+        "references": 0
+      },
+      "sha256": "86725b6a8ce9d87d074acddd68e98727f5006b7bb677064bfca6c35e3fa17fe3",
+      "figures": [
+        {
+          "journey": "open",
+          "key": "firstContent",
+          "label": "open, first readable content",
+          "limitMs": 2000,
+          "median": 746.8,
+          "p95": 1237.7,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "open",
+          "key": "complete",
+          "label": "open, complete with every diagram",
+          "median": 2183,
+          "p95": 2742.8,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "scroll",
+          "key": "wheelToFrame",
+          "label": "scroll, wheel to frame",
+          "limitMs": 100,
+          "median": 19.7,
+          "p95": 24.6,
+          "count": 90,
+          "overThreshold": false
+        },
+        {
+          "journey": "select",
+          "key": "releaseToButton",
+          "label": "selection to Comment button",
+          "limitMs": 100,
+          "median": 13.3,
+          "p95": 18.6,
+          "count": 24,
+          "overThreshold": false
+        },
+        {
+          "journey": "comment",
+          "key": "buttonToBox",
+          "label": "Comment button to compose box",
+          "limitMs": 100,
+          "median": 59,
+          "p95": 91,
+          "count": 15,
+          "overThreshold": false
+        },
+        {
+          "journey": "comment",
+          "key": "saveToHighlight",
+          "label": "Save to highlight (comment creation)",
+          "limitMs": 500,
+          "median": 333,
+          "p95": 787.7,
+          "count": 15,
+          "overThreshold": false
+        },
+        {
+          "journey": "type",
+          "key": "editModeToggle",
+          "label": "edit-mode toggle",
+          "limitMs": 100,
+          "median": 93,
+          "p95": 187,
+          "count": 6,
+          "overThreshold": false
+        },
+        {
+          "journey": "type",
+          "key": "editModeLeave",
+          "label": "edit-mode leave (last toggle, after three commits)",
+          "limitMs": 100,
+          "median": 82,
+          "p95": 86,
+          "count": 3,
+          "overThreshold": false
+        },
+        {
+          "journey": "type",
+          "key": "blockOpen",
+          "label": "block open (click to editor)",
+          "limitMs": 100,
+          "median": 75.9,
+          "p95": 259,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "type",
+          "key": "keyToCharacter",
+          "label": "keystroke in preview editor",
+          "limitMs": 100,
+          "median": 17.9,
+          "p95": 18.3,
+          "count": 135,
+          "overThreshold": false
+        },
+        {
+          "journey": "type",
+          "key": "commitToRender",
+          "label": "block commit to re-rendered",
+          "limitMs": 500,
+          "median": 155.9,
+          "p95": 317.2,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "live",
+          "key": "keyToPreview",
+          "label": "keystroke in source editor to preview",
+          "limitMs": 100,
+          "median": 108.5,
+          "p95": 144.4,
+          "count": 24,
+          "overThreshold": true
+        },
+        {
+          "journey": "thread",
+          "key": "firstAction",
+          "label": "thread first action (move into the document) to the reply shown",
+          "limitMs": 500,
+          "median": 515.7,
+          "p95": 698,
+          "count": 9,
+          "overThreshold": true
+        },
+        {
+          "journey": "thread",
+          "key": "reply",
+          "label": "thread Reply to the reply shown",
+          "limitMs": 500,
+          "median": 174.9,
+          "p95": 220,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "resolve",
+          "label": "thread Resolve to the resolved state shown",
+          "limitMs": 500,
+          "median": 93.7,
+          "p95": 131.1,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "reopen",
+          "label": "thread Reopen to the open state shown",
+          "limitMs": 500,
+          "median": 28.4,
+          "p95": 34.6,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "delete",
+          "label": "thread Delete to the thread gone",
+          "limitMs": 500,
+          "median": 256.3,
+          "p95": 409.2,
+          "count": 9,
+          "overThreshold": false
+        }
+      ],
+      "resources": {
+        "childProcesses": [
+          "conhost.exe",
+          "copilot-runtime.exe"
+        ],
+        "cpu": {
+          "open": [
+            {
+              "role": "renderer",
+              "percent": 97
+            },
+            {
+              "role": "extension host",
+              "percent": 23.7
+            },
+            {
+              "role": "main",
+              "percent": 15.1
+            },
+            {
+              "role": "gpu",
+              "percent": 3.5
+            },
+            {
+              "role": "utility",
+              "percent": 1.3
+            },
+            {
+              "role": "code other",
+              "percent": 0.6
+            }
+          ],
+          "comment": [
+            {
+              "role": "renderer",
+              "percent": 16.9
+            },
+            {
+              "role": "extension host",
+              "percent": 16.1
+            },
+            {
+              "role": "gpu",
+              "percent": 2.7
+            },
+            {
+              "role": "main",
+              "percent": 1.7
+            },
+            {
+              "role": "code other",
+              "percent": 1.4
+            }
+          ],
+          "type": [
+            {
+              "role": "extension host",
+              "percent": 11
+            },
+            {
+              "role": "renderer",
+              "percent": 5.8
+            },
+            {
+              "role": "code other",
+              "percent": 3.3
+            },
+            {
+              "role": "gpu",
+              "percent": 1
+            }
+          ],
+          "live": [
+            {
+              "role": "extension host",
+              "percent": 9.6
+            },
+            {
+              "role": "renderer",
+              "percent": 8.6
+            },
+            {
+              "role": "code other",
+              "percent": 1.9
+            },
+            {
+              "role": "gpu",
+              "percent": 0.6
+            },
+            {
+              "role": "main",
+              "percent": 0.1
+            }
+          ]
+        },
+        "memoryAfterOpen": {
+          "extensionHostRssMB": 383.4,
+          "extensionHostHeapMB": 111.4,
+          "webviewHeapMB": 48.9,
+          "webviewElements": 15728,
+          "webviewDomNodes": 46160,
+          "rendererWorkingSetMB": 1010.2
+        }
+      },
+      "reloads": {
+        "scroll": [
+          0,
+          0,
+          0
+        ],
+        "select": [
+          0,
+          0,
+          0
+        ],
+        "comment": [
+          0,
+          0,
+          0
+        ],
+        "type": [
+          0,
+          0,
+          0
+        ],
+        "live": [
+          0,
+          0,
+          0
+        ],
+        "thread": [
+          0,
+          0,
+          0
+        ]
+      },
+      "fallbacks": {
+        "comment": [
+          0,
+          0,
+          0
+        ]
+      },
+      "receipts": {
+        "type": {
+          "patches": 9,
+          "withoutReceipt": 0,
+          "withoutReady": 0,
+          "receiptBeforeReady": 9,
+          "slowWithoutEarlyReceipt": 0,
+          "deliveryOverWait": 0,
+          "postToReceipt": {
+            "median": 1.4,
+            "max": 1.7,
+            "count": 9
+          },
+          "delivery": {
+            "median": 1.4,
+            "max": 1.7,
+            "count": 9
+          },
+          "receiptToReady": {
+            "median": 25.8,
+            "max": 254.5,
+            "count": 9
+          }
+        },
+        "live": {
+          "patches": 24,
+          "withoutReceipt": 0,
+          "withoutReady": 0,
+          "receiptBeforeReady": 24,
+          "slowWithoutEarlyReceipt": 0,
+          "deliveryOverWait": 0,
+          "postToReceipt": {
+            "median": 1.1,
+            "max": 1.7,
+            "count": 24
+          },
+          "delivery": {
+            "median": 1.1,
+            "max": 1.7,
+            "count": 24
+          },
+          "receiptToReady": {
+            "median": 6.8,
+            "max": 57.9,
+            "count": 24
+          }
+        }
+      }
+    },
+    {
+      "name": "2m",
+      "journeys": [
+        "open",
+        "scroll",
+        "select",
+        "comment",
+        "type",
+        "live",
+        "thread"
+      ],
+      "launches": 3,
+      "counts": {
+        "bytes": 2026526,
+        "mainBytes": 1854430,
+        "lines": 15415,
+        "mermaid": 24,
+        "plantuml": 24,
+        "vegaLite": 24,
+        "drawio": 24,
+        "admonitions": 144,
+        "grids": 24,
+        "tabSets": 24,
+        "tables": 200,
+        "includes": 32,
+        "images": 16,
+        "threads": 400,
+        "threadsInCells": 200,
+        "messages": 799,
+        "references": 0
+      },
+      "sha256": "36efa232286750eaa3ac0f6e360599ab326cb3417ca5643c24a93f3ac1fd15d3",
+      "figures": [
+        {
+          "journey": "open",
+          "key": "firstContent",
+          "label": "open, first readable content",
+          "limitMs": 2000,
+          "median": 862.5,
+          "p95": 2441.6,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "open",
+          "key": "complete",
+          "label": "open, complete with every diagram",
+          "median": 8388,
+          "p95": 10025.4,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "scroll",
+          "key": "wheelToFrame",
+          "label": "scroll, wheel to frame",
+          "limitMs": 100,
+          "median": 22.6,
+          "p95": 30.2,
+          "count": 90,
+          "overThreshold": false
+        },
+        {
+          "journey": "select",
+          "key": "releaseToButton",
+          "label": "selection to Comment button",
+          "limitMs": 100,
+          "median": 21.3,
+          "p95": 24.6,
+          "count": 24,
+          "overThreshold": false
+        },
+        {
+          "journey": "comment",
+          "key": "buttonToBox",
+          "label": "Comment button to compose box",
+          "limitMs": 100,
+          "median": 227.2,
+          "p95": 284.5,
+          "count": 15,
+          "overThreshold": true
+        },
+        {
+          "journey": "comment",
+          "key": "saveToHighlight",
+          "label": "Save to highlight (comment creation)",
+          "limitMs": 500,
+          "median": 1739.5,
+          "p95": 2400,
+          "count": 15,
+          "overThreshold": true
+        },
+        {
+          "journey": "type",
+          "key": "editModeToggle",
+          "label": "edit-mode toggle",
+          "limitMs": 100,
+          "median": 310,
+          "p95": 337,
+          "count": 6,
+          "overThreshold": true
+        },
+        {
+          "journey": "type",
+          "key": "editModeLeave",
+          "label": "edit-mode leave (last toggle, after three commits)",
+          "limitMs": 100,
+          "median": 319,
+          "p95": 332,
+          "count": 3,
+          "overThreshold": true
+        },
+        {
+          "journey": "type",
+          "key": "blockOpen",
+          "label": "block open (click to editor)",
+          "limitMs": 100,
+          "median": 219.9,
+          "p95": 334.7,
+          "count": 9,
+          "overThreshold": true
+        },
+        {
+          "journey": "type",
+          "key": "keyToCharacter",
+          "label": "keystroke in preview editor",
+          "limitMs": 100,
+          "median": 35.5,
+          "p95": 53.4,
+          "count": 135,
+          "overThreshold": false
+        },
+        {
+          "journey": "type",
+          "key": "commitToRender",
+          "label": "block commit to re-rendered",
+          "limitMs": 500,
+          "median": 318.8,
+          "p95": 470.8,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "live",
+          "key": "keyToPreview",
+          "label": "keystroke in source editor to preview",
+          "limitMs": 100,
+          "median": 242.2,
+          "p95": 268.8,
+          "count": 24,
+          "overThreshold": true
+        },
+        {
+          "journey": "thread",
+          "key": "firstAction",
+          "label": "thread first action (move into the document) to the reply shown",
+          "limitMs": 500,
+          "median": 2174.7,
+          "p95": 2581,
+          "count": 9,
+          "overThreshold": true
+        },
+        {
+          "journey": "thread",
+          "key": "reply",
+          "label": "thread Reply to the reply shown",
+          "limitMs": 500,
+          "median": 546.9,
+          "p95": 592.5,
+          "count": 9,
+          "overThreshold": true
+        },
+        {
+          "journey": "thread",
+          "key": "resolve",
+          "label": "thread Resolve to the resolved state shown",
+          "limitMs": 500,
+          "median": 296.5,
+          "p95": 443.9,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "reopen",
+          "label": "thread Reopen to the open state shown",
+          "limitMs": 500,
+          "median": 95.8,
+          "p95": 114.2,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "delete",
+          "label": "thread Delete to the thread gone",
+          "limitMs": 500,
+          "median": 941.4,
+          "p95": 1140.4,
+          "count": 9,
+          "overThreshold": true
+        }
+      ],
+      "resources": {
+        "childProcesses": [
+          "conhost.exe",
+          "copilot-runtime.exe"
+        ],
+        "cpu": {
+          "open": [
+            {
+              "role": "renderer",
+              "percent": 109.1
+            },
+            {
+              "role": "extension host",
+              "percent": 20.6
+            },
+            {
+              "role": "main",
+              "percent": 10.6
+            },
+            {
+              "role": "gpu",
+              "percent": 2.3
+            },
+            {
+              "role": "utility",
+              "percent": 0.7
+            },
+            {
+              "role": "code other",
+              "percent": 0.2
+            }
+          ],
+          "comment": [
+            {
+              "role": "renderer",
+              "percent": 33
+            },
+            {
+              "role": "extension host",
+              "percent": 29.6
+            },
+            {
+              "role": "code other",
+              "percent": 4
+            },
+            {
+              "role": "gpu",
+              "percent": 2
+            },
+            {
+              "role": "main",
+              "percent": 1.2
+            },
+            {
+              "role": "utility",
+              "percent": 0.1
+            }
+          ],
+          "type": [
+            {
+              "role": "renderer",
+              "percent": 48.5
+            },
+            {
+              "role": "extension host",
+              "percent": 18.3
+            },
+            {
+              "role": "code other",
+              "percent": 11.8
+            },
+            {
+              "role": "gpu",
+              "percent": 1.7
+            },
+            {
+              "role": "main",
+              "percent": 0.9
+            }
+          ],
+          "live": [
+            {
+              "role": "extension host",
+              "percent": 17.7
+            },
+            {
+              "role": "renderer",
+              "percent": 11.7
+            },
+            {
+              "role": "code other",
+              "percent": 5.8
+            },
+            {
+              "role": "gpu",
+              "percent": 0.5
+            },
+            {
+              "role": "main",
+              "percent": 0.1
+            }
+          ]
+        },
+        "memoryAfterOpen": {
+          "extensionHostRssMB": 344.3,
+          "extensionHostHeapMB": 144.3,
+          "webviewHeapMB": 66.6,
+          "webviewElements": 62449,
+          "webviewDomNodes": 182265,
+          "rendererWorkingSetMB": 1258.2
+        }
+      },
+      "reloads": {
+        "scroll": [
+          0,
+          0,
+          0
+        ],
+        "select": [
+          0,
+          0,
+          0
+        ],
+        "comment": [
+          0,
+          0,
+          0
+        ],
+        "type": [
+          0,
+          0,
+          0
+        ],
+        "live": [
+          0,
+          0,
+          0
+        ],
+        "thread": [
+          0,
+          0,
+          0
+        ]
+      },
+      "fallbacks": {
+        "comment": [
+          0,
+          0,
+          0
+        ]
+      },
+      "receipts": {
+        "type": {
+          "patches": 9,
+          "withoutReceipt": 0,
+          "withoutReady": 0,
+          "receiptBeforeReady": 9,
+          "slowWithoutEarlyReceipt": 0,
+          "deliveryOverWait": 0,
+          "postToReceipt": {
+            "median": 1.6,
+            "max": 103.2,
+            "count": 9
+          },
+          "delivery": {
+            "median": 1.6,
+            "max": 103.2,
+            "count": 9
+          },
+          "receiptToReady": {
+            "median": 66.5,
+            "max": 135.2,
+            "count": 9
+          }
+        },
+        "live": {
+          "patches": 24,
+          "withoutReceipt": 0,
+          "withoutReady": 0,
+          "receiptBeforeReady": 24,
+          "slowWithoutEarlyReceipt": 0,
+          "deliveryOverWait": 0,
+          "postToReceipt": {
+            "median": 1.5,
+            "max": 7.8,
+            "count": 24
+          },
+          "delivery": {
+            "median": 1.5,
+            "max": 7.8,
+            "count": 24
+          },
+          "receiptToReady": {
+            "median": 14.3,
+            "max": 21.5,
+            "count": 24
+          }
+        }
+      }
+    },
+    {
+      "name": "diagrams",
+      "journeys": [
+        "comment",
+        "type",
+        "live",
+        "thread"
+      ],
+      "launches": 3,
+      "counts": {
+        "bytes": 1992470,
+        "mainBytes": 1992470,
+        "lines": 15985,
+        "mermaid": 24,
+        "plantuml": 24,
+        "vegaLite": 24,
+        "drawio": 24,
+        "admonitions": 0,
+        "grids": 0,
+        "tabSets": 0,
+        "tables": 0,
+        "includes": 0,
+        "images": 0,
+        "threads": 0,
+        "threadsInCells": 0,
+        "messages": 0,
+        "references": 0
+      },
+      "sha256": "f7ccadb1dd08aac877dbb67063e044e031aaa95a4be7ef923bb5dd9efdc1889f",
+      "figures": [
+        {
+          "journey": "comment",
+          "key": "buttonToBox",
+          "label": "Comment button to compose box",
+          "limitMs": 100,
+          "median": 179.9,
+          "p95": 248.9,
+          "count": 15,
+          "overThreshold": true
+        },
+        {
+          "journey": "comment",
+          "key": "saveToHighlight",
+          "label": "Save to highlight (comment creation)",
+          "limitMs": 500,
+          "median": 688.7,
+          "p95": 1364.8,
+          "count": 15,
+          "overThreshold": true
+        },
+        {
+          "journey": "type",
+          "key": "editModeToggle",
+          "label": "edit-mode toggle",
+          "limitMs": 100,
+          "median": 153,
+          "p95": 175,
+          "count": 6,
+          "overThreshold": true
+        },
+        {
+          "journey": "type",
+          "key": "editModeLeave",
+          "label": "edit-mode leave (last toggle, after three commits)",
+          "limitMs": 100,
+          "median": 136,
+          "p95": 143,
+          "count": 3,
+          "overThreshold": true
+        },
+        {
+          "journey": "type",
+          "key": "blockOpen",
+          "label": "block open (click to editor)",
+          "limitMs": 100,
+          "median": 188.9,
+          "p95": 290.2,
+          "count": 9,
+          "overThreshold": true
+        },
+        {
+          "journey": "type",
+          "key": "keyToCharacter",
+          "label": "keystroke in preview editor",
+          "limitMs": 100,
+          "median": 35.4,
+          "p95": 53.4,
+          "count": 135,
+          "overThreshold": false
+        },
+        {
+          "journey": "type",
+          "key": "commitToRender",
+          "label": "block commit to re-rendered",
+          "limitMs": 500,
+          "median": 304.7,
+          "p95": 393.6,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "live",
+          "key": "keyToPreview",
+          "label": "keystroke in source editor to preview",
+          "limitMs": 100,
+          "median": 135.3,
+          "p95": 160.1,
+          "count": 24,
+          "overThreshold": true
+        },
+        {
+          "journey": "thread",
+          "key": "firstAction",
+          "label": "thread first action (move into the document) to the reply shown",
+          "limitMs": 500,
+          "median": 453.8,
+          "p95": 570.5,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "reply",
+          "label": "thread Reply to the reply shown",
+          "limitMs": 500,
+          "median": 337.7,
+          "p95": 363.1,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "resolve",
+          "label": "thread Resolve to the resolved state shown",
+          "limitMs": 500,
+          "median": 228.3,
+          "p95": 240.6,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "reopen",
+          "label": "thread Reopen to the open state shown",
+          "limitMs": 500,
+          "median": 64.3,
+          "p95": 83.9,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "delete",
+          "label": "thread Delete to the thread gone",
+          "limitMs": 500,
+          "median": 283.9,
+          "p95": 363.1,
+          "count": 9,
+          "overThreshold": false
+        }
+      ],
+      "resources": {
+        "childProcesses": [
+          "conhost.exe",
+          "copilot-runtime.exe"
+        ],
+        "cpu": {
+          "comment": [
+            {
+              "role": "extension host",
+              "percent": 26.3
+            },
+            {
+              "role": "renderer",
+              "percent": 23.5
+            },
+            {
+              "role": "code other",
+              "percent": 4
+            },
+            {
+              "role": "gpu",
+              "percent": 2.9
+            },
+            {
+              "role": "main",
+              "percent": 1.6
+            },
+            {
+              "role": "utility",
+              "percent": 0.9
+            }
+          ],
+          "type": [
+            {
+              "role": "renderer",
+              "percent": 34.1
+            },
+            {
+              "role": "extension host",
+              "percent": 15
+            },
+            {
+              "role": "code other",
+              "percent": 8.7
+            }
+          ],
+          "live": [
+            {
+              "role": "extension host",
+              "percent": 14.9
+            },
+            {
+              "role": "renderer",
+              "percent": 11
+            },
+            {
+              "role": "code other",
+              "percent": 4.7
+            },
+            {
+              "role": "gpu",
+              "percent": 0.6
+            },
+            {
+              "role": "main",
+              "percent": 0.1
+            },
+            {
+              "role": "utility",
+              "percent": 0.1
+            }
+          ]
+        },
+        "memoryAfterOpen": {
+          "extensionHostRssMB": 418,
+          "extensionHostHeapMB": 140.7,
+          "webviewHeapMB": 65.9,
+          "webviewElements": 49339,
+          "webviewDomNodes": 147844,
+          "rendererWorkingSetMB": 1234
+        }
+      },
+      "reloads": {
+        "comment": [
+          0,
+          0,
+          0
+        ],
+        "type": [
+          0,
+          0,
+          0
+        ],
+        "live": [
+          0,
+          0,
+          0
+        ],
+        "thread": [
+          0,
+          0,
+          0
+        ]
+      },
+      "fallbacks": {
+        "comment": [
+          0,
+          0,
+          0
+        ]
+      },
+      "receipts": {
+        "type": {
+          "patches": 9,
+          "withoutReceipt": 0,
+          "withoutReady": 0,
+          "receiptBeforeReady": 9,
+          "slowWithoutEarlyReceipt": 0,
+          "deliveryOverWait": 0,
+          "postToReceipt": {
+            "median": 1.5,
+            "max": 6.3,
+            "count": 9
+          },
+          "delivery": {
+            "median": 1.5,
+            "max": 6.3,
+            "count": 9
+          },
+          "receiptToReady": {
+            "median": 86.4,
+            "max": 170.7,
+            "count": 9
+          }
+        },
+        "live": {
+          "patches": 24,
+          "withoutReceipt": 0,
+          "withoutReady": 0,
+          "receiptBeforeReady": 24,
+          "slowWithoutEarlyReceipt": 0,
+          "deliveryOverWait": 0,
+          "postToReceipt": {
+            "median": 1.3,
+            "max": 1.7,
+            "count": 24
+          },
+          "delivery": {
+            "median": 1.3,
+            "max": 1.7,
+            "count": 24
+          },
+          "receiptToReady": {
+            "median": 14.5,
+            "max": 18.9,
+            "count": 24
+          }
+        }
+      }
+    },
+    {
+      "name": "nesting",
+      "journeys": [
+        "comment",
+        "type",
+        "live",
+        "thread"
+      ],
+      "launches": 3,
+      "counts": {
+        "bytes": 1992658,
+        "mainBytes": 1821975,
+        "lines": 14427,
+        "mermaid": 0,
+        "plantuml": 0,
+        "vegaLite": 0,
+        "drawio": 0,
+        "admonitions": 144,
+        "grids": 24,
+        "tabSets": 24,
+        "tables": 200,
+        "includes": 32,
+        "images": 0,
+        "threads": 0,
+        "threadsInCells": 0,
+        "messages": 0,
+        "references": 0
+      },
+      "sha256": "89a43d93bb55eb0e759bcacf3dc69512e53d63d3f897598329c086621844b29f",
+      "figures": [
+        {
+          "journey": "comment",
+          "key": "buttonToBox",
+          "label": "Comment button to compose box",
+          "limitMs": 100,
+          "median": 145.9,
+          "p95": 179.8,
+          "count": 15,
+          "overThreshold": true
+        },
+        {
+          "journey": "comment",
+          "key": "saveToHighlight",
+          "label": "Save to highlight (comment creation)",
+          "limitMs": 500,
+          "median": 851.4,
+          "p95": 1519.2,
+          "count": 15,
+          "overThreshold": true
+        },
+        {
+          "journey": "type",
+          "key": "editModeToggle",
+          "label": "edit-mode toggle",
+          "limitMs": 100,
+          "median": 309.5,
+          "p95": 393,
+          "count": 6,
+          "overThreshold": true
+        },
+        {
+          "journey": "type",
+          "key": "editModeLeave",
+          "label": "edit-mode leave (last toggle, after three commits)",
+          "limitMs": 100,
+          "median": 312,
+          "p95": 393,
+          "count": 3,
+          "overThreshold": true
+        },
+        {
+          "journey": "type",
+          "key": "blockOpen",
+          "label": "block open (click to editor)",
+          "limitMs": 100,
+          "median": 248,
+          "p95": 707,
+          "count": 9,
+          "overThreshold": true
+        },
+        {
+          "journey": "type",
+          "key": "keyToCharacter",
+          "label": "keystroke in preview editor",
+          "limitMs": 100,
+          "median": 31.4,
+          "p95": 51.7,
+          "count": 135,
+          "overThreshold": false
+        },
+        {
+          "journey": "type",
+          "key": "commitToRender",
+          "label": "block commit to re-rendered",
+          "limitMs": 500,
+          "median": 386.3,
+          "p95": 1111.5,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "live",
+          "key": "keyToPreview",
+          "label": "keystroke in source editor to preview",
+          "limitMs": 100,
+          "median": 239.7,
+          "p95": 402,
+          "count": 24,
+          "overThreshold": true
+        },
+        {
+          "journey": "thread",
+          "key": "firstAction",
+          "label": "thread first action (move into the document) to the reply shown",
+          "limitMs": 500,
+          "median": 522.9,
+          "p95": 583,
+          "count": 9,
+          "overThreshold": true
+        },
+        {
+          "journey": "thread",
+          "key": "reply",
+          "label": "thread Reply to the reply shown",
+          "limitMs": 500,
+          "median": 377.8,
+          "p95": 506,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "resolve",
+          "label": "thread Resolve to the resolved state shown",
+          "limitMs": 500,
+          "median": 277.7,
+          "p95": 286.3,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "reopen",
+          "label": "thread Reopen to the open state shown",
+          "limitMs": 500,
+          "median": 67.9,
+          "p95": 113.6,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "delete",
+          "label": "thread Delete to the thread gone",
+          "limitMs": 500,
+          "median": 327.1,
+          "p95": 366.1,
+          "count": 9,
+          "overThreshold": false
+        }
+      ],
+      "resources": {
+        "childProcesses": [
+          "conhost.exe",
+          "copilot-runtime.exe",
+          "onedrive.sync.service.exe"
+        ],
+        "cpu": {
+          "comment": [
+            {
+              "role": "extension host",
+              "percent": 30.3
+            },
+            {
+              "role": "renderer",
+              "percent": 17.9
+            },
+            {
+              "role": "code other",
+              "percent": 4.7
+            },
+            {
+              "role": "gpu",
+              "percent": 2.2
+            },
+            {
+              "role": "main",
+              "percent": 1.5
+            },
+            {
+              "role": "utility",
+              "percent": 0.8
+            }
+          ],
+          "type": [
+            {
+              "role": "renderer",
+              "percent": 34.4
+            },
+            {
+              "role": "extension host",
+              "percent": 20.3
+            },
+            {
+              "role": "code other",
+              "percent": 13.6
+            },
+            {
+              "role": "gpu",
+              "percent": 1.3
+            }
+          ],
+          "live": [
+            {
+              "role": "extension host",
+              "percent": 17.2
+            },
+            {
+              "role": "renderer",
+              "percent": 10.9
+            },
+            {
+              "role": "code other",
+              "percent": 6.2
+            },
+            {
+              "role": "gpu",
+              "percent": 0.6
+            },
+            {
+              "role": "main",
+              "percent": 0.3
+            },
+            {
+              "role": "child onedrive.sync.service.exe",
+              "percent": 0.1
+            },
+            {
+              "role": "utility",
+              "percent": 0.1
+            }
+          ]
+        },
+        "memoryAfterOpen": {
+          "extensionHostRssMB": 433.4,
+          "extensionHostHeapMB": 138.6,
+          "webviewHeapMB": 7.7,
+          "webviewElements": 36169,
+          "webviewDomNodes": 103984,
+          "rendererWorkingSetMB": 1241.8
+        }
+      },
+      "reloads": {
+        "comment": [
+          0,
+          0,
+          0
+        ],
+        "type": [
+          0,
+          0,
+          0
+        ],
+        "live": [
+          0,
+          0,
+          0
+        ],
+        "thread": [
+          0,
+          0,
+          0
+        ]
+      },
+      "fallbacks": {
+        "comment": [
+          0,
+          0,
+          0
+        ]
+      },
+      "receipts": {
+        "type": {
+          "patches": 9,
+          "withoutReceipt": 0,
+          "withoutReady": 0,
+          "receiptBeforeReady": 9,
+          "slowWithoutEarlyReceipt": 0,
+          "deliveryOverWait": 0,
+          "postToReceipt": {
+            "median": 1.5,
+            "max": 118.8,
+            "count": 9
+          },
+          "delivery": {
+            "median": 1.5,
+            "max": 118.8,
+            "count": 9
+          },
+          "receiptToReady": {
+            "median": 211.6,
+            "max": 644.5,
+            "count": 9
+          }
+        },
+        "live": {
+          "patches": 24,
+          "withoutReceipt": 0,
+          "withoutReady": 0,
+          "receiptBeforeReady": 24,
+          "slowWithoutEarlyReceipt": 0,
+          "deliveryOverWait": 0,
+          "postToReceipt": {
+            "median": 1.2,
+            "max": 1.9,
+            "count": 24
+          },
+          "delivery": {
+            "median": 1.2,
+            "max": 1.9,
+            "count": 24
+          },
+          "receiptToReady": {
+            "median": 14.1,
+            "max": 430.8,
+            "count": 24
+          }
+        }
+      }
+    },
+    {
+      "name": "comments",
+      "journeys": [
+        "comment",
+        "type",
+        "live",
+        "thread"
+      ],
+      "launches": 3,
+      "counts": {
+        "bytes": 1992900,
+        "mainBytes": 1992900,
+        "lines": 15227,
+        "mermaid": 0,
+        "plantuml": 0,
+        "vegaLite": 0,
+        "drawio": 0,
+        "admonitions": 0,
+        "grids": 0,
+        "tabSets": 0,
+        "tables": 0,
+        "includes": 0,
+        "images": 0,
+        "threads": 400,
+        "threadsInCells": 0,
+        "messages": 799,
+        "references": 0
+      },
+      "sha256": "4ba3bce9b2ffc413634a173984ca983625d1474700186c517ded2c7f0951f569",
+      "figures": [
+        {
+          "journey": "comment",
+          "key": "buttonToBox",
+          "label": "Comment button to compose box",
+          "limitMs": 100,
+          "median": 113.1,
+          "p95": 135.1,
+          "count": 15,
+          "overThreshold": true
+        },
+        {
+          "journey": "comment",
+          "key": "saveToHighlight",
+          "label": "Save to highlight (comment creation)",
+          "limitMs": 500,
+          "median": 1850.4,
+          "p95": 2611.8,
+          "count": 15,
+          "overThreshold": true
+        },
+        {
+          "journey": "type",
+          "key": "editModeToggle",
+          "label": "edit-mode toggle",
+          "limitMs": 100,
+          "median": 179,
+          "p95": 189,
+          "count": 6,
+          "overThreshold": true
+        },
+        {
+          "journey": "type",
+          "key": "editModeLeave",
+          "label": "edit-mode leave (last toggle, after three commits)",
+          "limitMs": 100,
+          "median": 152,
+          "p95": 179,
+          "count": 3,
+          "overThreshold": true
+        },
+        {
+          "journey": "type",
+          "key": "blockOpen",
+          "label": "block open (click to editor)",
+          "limitMs": 100,
+          "median": 227.8,
+          "p95": 267.2,
+          "count": 9,
+          "overThreshold": true
+        },
+        {
+          "journey": "type",
+          "key": "keyToCharacter",
+          "label": "keystroke in preview editor",
+          "limitMs": 100,
+          "median": 33.9,
+          "p95": 47.9,
+          "count": 135,
+          "overThreshold": false
+        },
+        {
+          "journey": "type",
+          "key": "commitToRender",
+          "label": "block commit to re-rendered",
+          "limitMs": 500,
+          "median": 277.5,
+          "p95": 350.5,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "live",
+          "key": "keyToPreview",
+          "label": "keystroke in source editor to preview",
+          "limitMs": 100,
+          "median": 137.6,
+          "p95": 168.1,
+          "count": 24,
+          "overThreshold": true
+        },
+        {
+          "journey": "thread",
+          "key": "firstAction",
+          "label": "thread first action (move into the document) to the reply shown",
+          "limitMs": 500,
+          "median": 2009.2,
+          "p95": 2543.3,
+          "count": 9,
+          "overThreshold": true
+        },
+        {
+          "journey": "thread",
+          "key": "reply",
+          "label": "thread Reply to the reply shown",
+          "limitMs": 500,
+          "median": 529.4,
+          "p95": 663.9,
+          "count": 9,
+          "overThreshold": true
+        },
+        {
+          "journey": "thread",
+          "key": "resolve",
+          "label": "thread Resolve to the resolved state shown",
+          "limitMs": 500,
+          "median": 263,
+          "p95": 315.3,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "reopen",
+          "label": "thread Reopen to the open state shown",
+          "limitMs": 500,
+          "median": 85.8,
+          "p95": 97.3,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "delete",
+          "label": "thread Delete to the thread gone",
+          "limitMs": 500,
+          "median": 315.7,
+          "p95": 1440.6,
+          "count": 9,
+          "overThreshold": false
+        }
+      ],
+      "resources": {
+        "childProcesses": [
+          "conhost.exe",
+          "copilot-runtime.exe"
+        ],
+        "cpu": {
+          "comment": [
+            {
+              "role": "renderer",
+              "percent": 32
+            },
+            {
+              "role": "extension host",
+              "percent": 22.4
+            },
+            {
+              "role": "code other",
+              "percent": 3.4
+            },
+            {
+              "role": "gpu",
+              "percent": 1.9
+            },
+            {
+              "role": "main",
+              "percent": 1.5
+            },
+            {
+              "role": "utility",
+              "percent": 0.9
+            }
+          ],
+          "type": [
+            {
+              "role": "renderer",
+              "percent": 45.4
+            },
+            {
+              "role": "extension host",
+              "percent": 14.9
+            },
+            {
+              "role": "code other",
+              "percent": 8.6
+            },
+            {
+              "role": "gpu",
+              "percent": 1.6
+            }
+          ],
+          "live": [
+            {
+              "role": "extension host",
+              "percent": 15.9
+            },
+            {
+              "role": "renderer",
+              "percent": 9.3
+            },
+            {
+              "role": "code other",
+              "percent": 4.8
+            },
+            {
+              "role": "gpu",
+              "percent": 0.7
+            },
+            {
+              "role": "main",
+              "percent": 0.1
+            },
+            {
+              "role": "utility",
+              "percent": 0.1
+            }
+          ]
+        },
+        "memoryAfterOpen": {
+          "extensionHostRssMB": 388.3,
+          "extensionHostHeapMB": 139.1,
+          "webviewHeapMB": 8.5,
+          "webviewElements": 24317,
+          "webviewDomNodes": 75947,
+          "rendererWorkingSetMB": 1119.8
+        }
+      },
+      "reloads": {
+        "comment": [
+          0,
+          0,
+          0
+        ],
+        "type": [
+          0,
+          0,
+          0
+        ],
+        "live": [
+          0,
+          0,
+          0
+        ],
+        "thread": [
+          0,
+          0,
+          0
+        ]
+      },
+      "fallbacks": {
+        "comment": [
+          0,
+          0,
+          0
+        ]
+      },
+      "receipts": {
+        "type": {
+          "patches": 9,
+          "withoutReceipt": 0,
+          "withoutReady": 0,
+          "receiptBeforeReady": 9,
+          "slowWithoutEarlyReceipt": 0,
+          "deliveryOverWait": 0,
+          "postToReceipt": {
+            "median": 1.6,
+            "max": 2.8,
+            "count": 9
+          },
+          "delivery": {
+            "median": 1.6,
+            "max": 2.8,
+            "count": 9
+          },
+          "receiptToReady": {
+            "median": 72,
+            "max": 171.4,
+            "count": 9
+          }
+        },
+        "live": {
+          "patches": 24,
+          "withoutReceipt": 0,
+          "withoutReady": 0,
+          "receiptBeforeReady": 24,
+          "slowWithoutEarlyReceipt": 0,
+          "deliveryOverWait": 0,
+          "postToReceipt": {
+            "median": 1.2,
+            "max": 1.6,
+            "count": 24
+          },
+          "delivery": {
+            "median": 1.2,
+            "max": 1.6,
+            "count": 24
+          },
+          "receiptToReady": {
+            "median": 15.5,
+            "max": 30.8,
+            "count": 24
+          }
+        }
+      }
+    }
+  ],
+  "profiles": {},
+  "failures": [],
+  "session": {
+    "minutes": 10,
+    "cycles": 8,
+    "memory": [
+      {
+        "label": "extension host heap (MB)",
+        "start": 96.7,
+        "cycles": [
+          127.8,
+          128.9,
+          120.2,
+          121.2,
+          121.7,
+          122.6,
+          122.5,
+          122.8
+        ],
+        "slopePerCycle": -0.4,
+        "restClosed": 122.9
+      },
+      {
+        "label": "extension host RSS (MB)",
+        "start": 260.7,
+        "cycles": [
+          315.8,
+          322.8,
+          330.2,
+          306,
+          306.6,
+          313,
+          303.5,
+          309.2
+        ],
+        "slopePerCycle": -3.1,
+        "restClosed": 308.3
+      },
+      {
+        "label": "webview JS heap, previews open (MB)",
+        "start": null,
+        "cycles": [
+          51.4,
+          51.4,
+          51.7,
+          51.7,
+          51.7,
+          51.7,
+          51.7,
+          51.7
+        ],
+        "slopePerCycle": 0,
+        "restClosed": null
+      },
+      {
+        "label": "webview elements, previews open",
+        "start": null,
+        "cycles": [
+          15699,
+          15699,
+          15699,
+          15699,
+          15699,
+          15699,
+          15699,
+          15699
+        ],
+        "slopePerCycle": 0,
+        "restClosed": null
+      },
+      {
+        "label": "renderer processes, everything closed (MB)",
+        "start": 689.9,
+        "cycles": [
+          1149.4,
+          1165.3,
+          1219.4,
+          1205.8,
+          1192.9,
+          1239.3,
+          1195.1,
+          1334.3
+        ],
+        "slopePerCycle": 17.6,
+        "restClosed": 1282.4
+      }
+    ],
+    "childProcesses": [
+      "conhost.exe",
+      "copilot-runtime.exe"
+    ],
+    "cpuAtRest": {
+      "closed": [
+        {
+          "role": "renderer",
+          "percent": 1.5
+        },
+        {
+          "role": "extension host",
+          "percent": 1.2
+        },
+        {
+          "role": "gpu",
+          "percent": 0.2
+        },
+        {
+          "role": "main",
+          "percent": 0.1
+        },
+        {
+          "role": "utility",
+          "percent": 0.1
+        }
+      ],
+      "open": [
+        {
+          "role": "renderer",
+          "percent": 2.4
+        },
+        {
+          "role": "extension host",
+          "percent": 1.3
+        },
+        {
+          "role": "utility",
+          "percent": 0.2
+        },
+        {
+          "role": "gpu",
+          "percent": 0.1
+        }
+      ],
+      "seconds": 120
+    }
+  },
+  "completedAt": "2026-12-19T17:36:51.393Z"
+}
