@@ -26,7 +26,7 @@ Grade: 2. A version commit touches the version files, the changelog and a docs f
 
 - Performance, one campaign run not repeated, on one Windows machine, 11 of 16 launches began at or above the 20 percent load target; no profile was taken. On the 2 MB document with 400 threads the compose box, saving a comment, the source-editor keystroke, opening a block, the edit-mode toggle and leaving edit mode are still over their limits, and the first thread action, Reply and Delete are over 500 ms; saving a comment with threads still reloads the page; the compose box got slower (420 to 487 ms).
 - Six scenarios of the delivery requirements differ on the new requirements site and are accepted for 1.18.0 (DELIV-001 S1 plain code excerpts; DELIV-001 S3 and DELIV-011 S2 a missing or invalid report stops a hand-run `npm run site`; DELIV-014 S3 a diagram error comes from the chunks step; DELIV-036 S2 no waived badge in the project's coverage mode; DELIV-008 S4 a map at 84.97 percent where the requirement asks at least 85). A fix is filed for the next batch.
-- Canvas in GitHub Copilot App: installing it from the Copilot marketplace does not work yet; it is verified on macOS, Windows and Linux need platform runs. Its screenshot is a marked placeholder in the notes (HTML comment), to be provided by the owner.
+- Canvas in GitHub Copilot App: installing it from the Copilot marketplace does not work yet; it is verified on macOS, Windows and Linux need platform runs. Its three screenshots, sent by the owner, are in the notes.
 - The release workflow stays a manual dispatch for later releases and the symlink refusal has no test (gaps of PR #746).
 
 <details>
@@ -48,7 +48,7 @@ Users see the version and the release notes at publication. No other behaviour c
 - [x] Local gates at `96ee895`: `just release-notes-check` pass; the other checks (`just check`, integration, acceptance, perf, stress, visual, embed) ran in the CI run below
 - [x] Review: pass approved at `c10e98ca`, committed as `96ee895` (version commit amended)
 - [x] Verified: VERIFIED at `96ee895`
-- [ ] CI green: heavy run 50539972560 at `96ee895` in progress
+- [x] CI green: heavy run 50539972560 (workflow_dispatch, heavy=true) at `96ee895`: every job passed; the pull_request run at that head lists 12 pass, 10 skipping (the heavy jobs, run by the dispatch)
 
 </details>
 
