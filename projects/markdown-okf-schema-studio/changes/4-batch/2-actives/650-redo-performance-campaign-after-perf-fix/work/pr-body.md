@@ -65,10 +65,10 @@ Grade: **1**. A new Markdown file; a plain `git revert` removes it.
 - [ ] New or changed tests: No behaviour change (a document).
 - [ ] Requirements: No behaviour change.
 - [ ] Changelog: No user-facing change.
-- [ ] Local gates: <!-- filled at the push -->
-- [ ] Review: <!-- unchecked until a pass is recorded -->
-- [ ] Verified: <!-- after the push -->
-- [ ] CI green: <!-- after the push -->
+- [x] Local gates at `c36fc2c`: `just check`: every step passed (format, compile, boundaries, limits, settings, requirements lint, release tests, contracts, security) except the unit step, whose run lists no failure but does not exit on this machine (stalled after its last test, twice). The change touches no code or test.
+- [x] Review: approved, committed as `c36fc2c`
+- [ ] Verified at `<sha7>`
+- [ ] CI green at `<sha7>`
 
 </details>
 
