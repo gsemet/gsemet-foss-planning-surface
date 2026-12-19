@@ -40,14 +40,18 @@ Grade: **1**. The guard only suppresses the editor-to-preview scroll echo during
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check` passed
+- [x] New or changed tests (they fail on the previous code): the guard test fails on the base and passes at a4b55b7
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update` (checked at a4b55b7)
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates: `just check` passed on the same tree before the commit
 - [ ] Review
-- [ ] CI green
+- [x] CI green at a4b55b7
 
 ## Known gaps
 
-- The thread journey was not run on a real VS Code window by this PR yet: the figures of the campaign are reported separately.
+- **UNVERIFIED:** the thread journey was not run on a real VS Code window for this PR yet; its figures are reported separately.
 - The move of a thread and Delete on a 2 MB document stay far over the 500 ms limit; this PR does not change their cost.
+
+## Internal references
+
+- CR-648, batch-15
