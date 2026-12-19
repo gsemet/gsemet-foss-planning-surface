@@ -38,3 +38,6 @@ The user's reading: MCP carries control (commands and reads of the Board), T3 Co
 
 ## Q13 What a move carries (2026-12-19)
 The user's answer: the surface's git carries the prototypes and the status (a sparse checkout, limited to the CR's folder, is possible), and the code travels on a branch of the target project. This brings the surface's git back for the CR's own folder, which refines Q3 and Q4 (no planning-folder copy, `work/` local to the Driver). To settle: whether the sparse checkout is only for a move or for every remote Driver, and who writes and pushes in the surface, since the Board's planning sync is the one writer of the surface's published paths.
+
+## Q14 A remote Driver as an isolated Griller (2026-12-19)
+The user's remark: on another machine, with its own copy of the surface, a Driver is in the same case as an isolated Griller with no Chief of Staff. Finding (`help griller-offline`): an isolated Griller works on its own clone, its Board is seatless, its planning sync publishes through the user's git within about 5 minutes, conflicts follow `help planning-sync`; but isolation writes only the inbox and the backlog and refuses every other write. A Driver writes the batch's record (round, handback, lease, msg), which stays the real Board's. So the model fits the CR's own folder and its latency, not the batch's state.
