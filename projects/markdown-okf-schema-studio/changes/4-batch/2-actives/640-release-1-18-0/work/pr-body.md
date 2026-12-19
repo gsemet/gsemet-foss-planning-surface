@@ -55,7 +55,7 @@ Users see the version and the release notes at publication. No other behaviour c
 
 ## Internal references
 
-CR-640. Stack: CR-647 (PR 753, test fix, on main), CR-645 (PR 750, bff19da), CR-646 (PR 751, da431c1), this release (PR 752). left out: CR-636, for the next batch. Hero image: hero-cfm.png from the CFM social card.
+CR-640. Stack: CR-647 (PR 753, test fix, open, targets main), CR-645 (PR 750, bff19da), CR-646 (PR 751, da431c1), this release (PR 752). left out: CR-636, for the next batch. Hero image: hero-cfm.png from the CFM social card.
 
 ---
 
