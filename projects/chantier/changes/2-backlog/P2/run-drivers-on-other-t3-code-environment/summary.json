@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Run Drivers on other T3 Code environments (Foreman allocates)",
-  "summary": "P2, grill open: whole Driver on a linked environment, Foreman allocates; the Driver talks only to the Board (writes by commands, reads of brief and spec served whole), no planning copy. Open: network exposure, allocation, offline case.",
+  "summary": "P2, grill open: whole Driver on a linked environment, Foreman allocates; how files and state reach it is being re-opened (Board only, or MCP). Open: file channel, network exposure, allocation, offline case.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "d889e57a1480d2a8cc52b2e90c50a9ab3fc20971a85b01a727379f738cf233ef",
-    "02-answers.md": "a70b9475c7ced39773ea9cb621b9ac99282775a71bdd60ee3a393dfd8478febc",
+    "02-answers.md": "8483d3b60fd8fbe3ad326fd685af0099a517487360956099d139fdfd7657378b",
     "intake/request.md": "f5b2770fc937b9a1c411c0ea92763cdcaef1eec7c78072baf5e292b6d825f8a8"
   },
-  "summarized": "2026-12-16T13:28:55Z"
+  "summarized": "2026-12-19T14:15:39Z"
 }
