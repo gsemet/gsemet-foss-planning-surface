@@ -1,0 +1,46 @@
+# Retro points, batch-15 (drafted by the Foreman)
+
+- [chantier] Round limits hit on 12 CRs (A-6, A-7, A-8, A-9, A-10, A-12, A-16, A-23, A-27, A-29, A-31, A-34, A-35, A-39, A-42, A-43, A-48, A-49): the Driver spends the last round on a text-only defect (SwRS wording, log.md blank line, CHANGELOG line, count 84 vs 85) and asks the owner for a round: let the CLI offer one extra round automatically when the only open finding is a text or lint defect of the Verifier/Inspector.
+  - evidence: asks A-27 (one SwRS description), A-43 (one blank line in requirements/tiers/log.md), A-49 (84 vs 85 count), A-48 (CHANGELOG line), A-31 (log.md line 13)
+  - home: next: line / rounds rule
+  - count: 18 asks
+- [project] requirements/tiers/log.md format breaks static CI on rebase (A-29, A-31, A-43): add a check in `just check` (not only in ci-static requirements-ids-check) that fails locally on a missing blank line or misordered entry.
+  - evidence: CR-634 A-29, CR-632 A-31, CR-629 A-43
+  - home: justfile check
+  - count: 3
+- [project] detect-secrets false positives on test fixtures (hex digests) blocked CRs at the security job (A-7 CR-614, CR-629 pinned string): document an allowlist pattern or a fake-digest helper next to "Fake secrets in tests" and run the detect-secrets step in `just check`.
+  - evidence: CR-614 A-7/A-9, CR-629 handed back blocked (security)
+  - home: CONTRIBUTING.md fake secrets section
+  - count: 2
+- [project] A marker line (`@implements_req`) put inside a style string broke visual CI (CR-626 A-16): lint that markers sit in comments outside template literals.
+  - evidence: CR-626 handed back blocked, tableStyles.ts:38
+  - home: justfile check
+  - count: 1
+- [chantier] Stale-lease Drivers started with an old brief and stopped at once (CR-612, CR-640, CR-613, CR-616 "lease not confirmed"): `take` should print the new lease together with the brief command, and a Driver start with an old lease should be refused loudly by the CLI before the Driver wastes a start.
+  - evidence: notes on CR-612 ("previous Driver started with a stale lease and did nothing"), CR-640 ("stale brief (lease 3)"), CR-613/CR-616 "lease not confirmed"
+  - home: CLI take / brief
+  - count: 4 CRs, 9 restarts
+- [chantier] Planning-surface writer blocked 5 cycles because git could not create .git/index.lock (A-2) and repeated server restarts cut every round-1 coder (A-3): add a `status` line naming a blocked writer and the restart count, and let the Foreman clear a stale index.lock.
+  - evidence: A-2 (16:37, 5 cycles), A-3 (CR-613 x4, CR-612 x3, CR-616 verifier x7)
+  - home: state line
+  - count: 2 asks
+- [chantier] `ship` refused on moved branches (CR-646 head not the recorded head, CR-640 waits for CR-645's ship, CR-645 PR out of draft carrying CR-647): stacked CRs whose base moves cost hours of hand-backs; the CLI should rebase the dependents when a base ships and name the exact next command.
+  - evidence: CR-646, CR-640, CR-645 handed back blocked (events 3438-3460)
+  - home: refusal / next: line
+  - count: 3 CRs
+- [chantier] Idle slots: 10 h 47 of idle, 5 h 54 with every slot free, 7 h 08 on 2026-12-17 23:22 UTC (CR-633, 638, 639, 640 waiting on the owner): the state line should name what every free slot waits for and the heartbeat should say when only the owner can unblock.
+  - evidence: retro draft idle-slot summary, 15 episodes, longest 7 h 08 and 52 min (CR-644)
+  - home: state line
+  - count: 15 episodes
+- [chantier] Cost outliers (CR-633 $27.40 = 4.3x median, CR-632 $21.17 = 3.3x, CR-619 $15.95, CR-626 $15.72) come from rounds spent on text defects and CI reruns: show cost per round in `cost --explain` and warn at 3x the median.
+  - evidence: cost lines of the retro draft, median $6.35 of 39 CRs
+  - home: CLI cost --explain
+  - count: 4 CRs
+- [chantier] Perf work needing the owner's idle machine (A-1 CR-613, A-17 CR-617, A-20 CR-619, CR-650 five hours plus a second profile pass): the spec should name the machine time before the CR starts, and a campaign needs a stop condition the CoS sets up front.
+  - evidence: A-1, A-17, A-20, CR-650 overrun stopped on owner's word
+  - home: CR spec card line
+  - count: 4 CRs
+- [chantier] `order merged` can run over 2 minutes (CR-640) and pauses the batch automatically: say so in its output start so the Foreman does not retry it, and keep the removal of worktrees in a separate step.
+  - evidence: order merged CR-640 moved to background (bu4l0kxpa)
+  - home: CLI order merged
+  - count: 1
