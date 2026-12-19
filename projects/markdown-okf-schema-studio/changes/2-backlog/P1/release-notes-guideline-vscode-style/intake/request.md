@@ -1,0 +1,5 @@
+# Rewrite the release-notes rules of the project in the style of the VS Code release notes
+
+Owner's words (2026-12-19), reviewing the 1.18.0 notes (PR #752): the tone of the paragraphs is wrong, readers do not know what a feature is about, take the VS Code release notes as inspiration.
+
+What to change: `.agents/guidelines/release-process.guidelines.md` (release notes section and its self-check of ten questions) so that each feature item has a plain title, a first sentence saying what the feature is and why a user cares (old behaviour first), how to use it, a screenshot after the paragraph, limits in plain sentences; one performance block of at most five before/after rows; no internal identifiers; a new self-check question "could someone who has never used this feature explain what it does after reading the item?". Add the 1.18.0 comments of the owner as an example of what not to write, and the corrected text of the edge-grip item as the example to follow (after the release Driver has rewritten it in #752). Same change filed for chantier's own model in the chantier planning (P1).
