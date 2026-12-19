@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Run Drivers on other T3 Code environments (Foreman allocates)",
-  "summary": "P2, grill open: trial: push refused by the client via profile (before any check); push = record, git push, record; only the middle step belongs to the Driver's machine. --profile local expected to refuse, untried.",
+  "summary": "P2, grill open: trial ended in practice: push and gate closed both via profile (client refusal) and --profile local (unknown batch); lease lapses while waiting. Enough findings to specify. Next: the user decides the CR split.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "d889e57a1480d2a8cc52b2e90c50a9ab3fc20971a85b01a727379f738cf233ef",
-    "02-answers.md": "9097f2b16b310c406750be2bdcb0f868dba5dadc2ba3b89e29496cae510d80e8",
+    "02-answers.md": "498ccc978439288d78cf8d5550141a66afacd6b077d1f3a481b4c4f9791e15b4",
     "intake/request.md": "f5b2770fc937b9a1c411c0ea92763cdcaef1eec7c78072baf5e292b6d825f8a8"
   },
-  "summarized": "2026-12-19T18:40:18Z"
+  "summarized": "2026-12-19T20:03:41Z"
 }
