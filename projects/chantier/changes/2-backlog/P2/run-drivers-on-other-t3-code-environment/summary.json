@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Run Drivers on other T3 Code environments (Foreman allocates)",
-  "summary": "P2, grill open: trial: Mac worktree works; Driver blocked by brief chain (briefs are Board-side files; cr-path demands them). Plugin version skew on Mac. Findings accumulating for the spec.",
+  "summary": "P2, grill open: trial: Mac Driver does round via profile; Foreman not woken by a remote Driver; investigator's files land on Board paths. Next: gate and push, the worktree-reading commands.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "d889e57a1480d2a8cc52b2e90c50a9ab3fc20971a85b01a727379f738cf233ef",
-    "02-answers.md": "42be480fc9ae92c863575bff501be4f1e7186fdafeffa0fb1b146a4d45f6c16a",
+    "02-answers.md": "89a1fd38071a1d1738460011b9e54ee2325996d4e94113cd73645d8975f2650b",
     "intake/request.md": "f5b2770fc937b9a1c411c0ea92763cdcaef1eec7c78072baf5e292b6d825f8a8"
   },
-  "summarized": "2026-12-19T17:58:47Z"
+  "summarized": "2026-12-19T18:24:23Z"
 }
