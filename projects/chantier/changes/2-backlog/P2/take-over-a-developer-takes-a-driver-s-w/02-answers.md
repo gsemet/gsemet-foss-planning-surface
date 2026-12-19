@@ -27,3 +27,9 @@ The user's answer: everything else is available on request, from the Driver, whi
 
 ## Q8 What the new Driver trusts at the return (2026-12-20)
 It checks everything again at the pushed head: review, long gate and verdict are redone, as for any Driver's work.
+
+## Q9 The handover session can talk to the paused Driver (2026-12-20)
+The user's requirement: the session that has the hand during a handover must be able to "discuss" with the Driver, which is paused (read-only, Q2). So the Driver is not only read: it answers the human's session in both directions, by messages between the two threads (also when the Driver is on another environment). The paused Driver answers; it never writes, commits or pushes. Refines Q2 and Q7. Open for the spec: how the human's session addresses the Driver (a chantier message line, or the host's thread message), and what the Driver does when it cannot answer (unreachable).
+
+## Destination (2026-12-20)
+Destination: next batch (the user's answer at the first "grilled enough?"; the user then said "not enough", so the grill goes on and the CR is not yet placed).
