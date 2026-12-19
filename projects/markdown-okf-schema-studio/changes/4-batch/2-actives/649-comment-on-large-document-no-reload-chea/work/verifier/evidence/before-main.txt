@@ -1,0 +1,19 @@
+✖ the probe calls of the numbering do not grow with the depth of the texts (2.8758ms)
+✖ an update reads the blocks of the page once per plan, whatever the number of threads it plans again (11.0225ms)
+✖ no confirmation in thirty seconds after the post renders the current text (461.9816ms)
+✖ a page that confirms three seconds after the post renders nothing and is no fallback (3.1685ms)
+ℹ tests 4
+ℹ pass 0
+ℹ fail 4
+✖ failing tests:
+✖ the probe calls of the numbering do not grow with the depth of the texts (2.8758ms)
+  AssertionError [ERR_ASSERTION]: shallow 3078 calls, deep 6093 calls
+✖ an update reads the blocks of the page once per plan, whatever the number of threads it plans again (11.0225ms)
+  AssertionError [ERR_ASSERTION]: twice the threads planned again, the same whole-document queries
+  7 !== 5
+✖ no confirmation in thirty seconds after the post renders the current text (461.9816ms)
+  AssertionError [ERR_ASSERTION]: the page may still answer
+  1 !== 0
+✖ a page that confirms three seconds after the post renders nothing and is no fallback (3.1685ms)
+  AssertionError [ERR_ASSERTION]: the page is still applying: no render
+  1 !== 0

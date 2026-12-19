@@ -1,0 +1,7 @@
+✔ the probe calls of the numbering do not grow with the depth of the texts (0.9198ms)
+✔ an update reads the blocks of the page once per plan, whatever the number of threads it plans again (9.2209ms)
+✔ no confirmation in thirty seconds after the post renders the current text (548.3911ms)
+✔ a page that confirms three seconds after the post renders nothing and is no fallback (2.9814ms)
+ℹ tests 4
+ℹ pass 4
+ℹ fail 0
