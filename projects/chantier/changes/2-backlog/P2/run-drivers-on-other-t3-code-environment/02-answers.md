@@ -44,3 +44,9 @@ The user's remark: on another machine, with its own copy of the surface, a Drive
 
 ## Q15 Harness-neutral channel: git, shared with the isolated Griller's sync (2026-12-19)
 The user's decision: the aim above all is to be abstract from the harness. T3 Code is the host today, other equivalent systems will have different tools. So the surface's data goes through git, sharing the sync the isolated Griller uses, and chantier will try it. This replaces the MCP and T3-attachment channels of Q10, Q11 and Q12 for the surface's data, and Q3 and Q10 (everything through the Board) no longer stand as the channel. Not answered, to be proved by the trial: how the batch's state and the lease (immediate in the Board's record) behave with a git delay of minutes, and which of a remote Driver's writes a seatless Board may accept (an isolated Griller is refused everything but the inbox and the backlog).
+
+## Q16 Nature of the CR (2026-12-19)
+Asked whether it is a study or the code change. The user's answer: for now the study is done here, in this grill session (read-only), not by a Study Driver. No CR type is fixed yet.
+
+## Q17 Study here: what the surface store refuses (2026-12-19)
+Read-only finding (`store/surface.py`, `help planning-sync`): the refusal of a write of a published path depends on a live planning sync on that machine, not on the role. With none, it is refused, but for an inbox or backlog write asked with `--unpublished`. With a planning sync running on the clone (a seatless Board), writes of the CR's folder are accepted and pushed within 5 minutes. So a remote Driver on a clone with its own seatless Board could write its CR's files and publish them by git. Open risk: the batch's record and the lease would have two writers (the real Board and the clone), with a git delay; not tried.
