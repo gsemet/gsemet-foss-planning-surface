@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Run Drivers on other T3 Code environments (Foreman allocates)",
-  "summary": "P2, grill open: trial: round works via profile; gate refused via profile (runs on Board machine, no Xcode there). Need: gate result recorded from the Driver's environment, or CI job as long gate. push/ship/verdict untested.",
+  "summary": "P2, grill open: trial: gate command runs AND records on the Board; via profile it is refused, via --profile local nothing recorded. Need: run where the Driver is, send result to Board. Driver stopped pending the user.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "d889e57a1480d2a8cc52b2e90c50a9ab3fc20971a85b01a727379f738cf233ef",
-    "02-answers.md": "60ba2abd8814387b07386735507bedcfb61d7d3727b1476bca0cbead0a20a3a2",
+    "02-answers.md": "88c751ee45b8a60c73c9f1d3d956da45cd0a939cc58222699185ca1a02680c47",
     "intake/request.md": "f5b2770fc937b9a1c411c0ea92763cdcaef1eec7c78072baf5e292b6d825f8a8"
   },
-  "summarized": "2026-12-19T18:37:10Z"
+  "summarized": "2026-12-19T18:38:42Z"
 }
