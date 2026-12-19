@@ -61,12 +61,12 @@ No visual change: documentation only. The figures can be reproduced with `just p
 
 ## Test plan
 
-- [ ] No behaviour change
-- [ ] Local gates: `just check` ran at `77a1f1e` plus this file, every step passed except `unit`, not run (hangs locally; CI is the gate)
-- [ ] Evidence: the campaign's own `summary.md` files, kept with the change request
-- [ ] Review: unchecked until recorded
-- [ ] Verified: unchecked until recorded
-- [ ] CI green: unchecked until recorded
+- [x] No behaviour change: the diff is one Markdown file
+- [x] Local gates at `382229a`: `just check` steps format, check-min-vscode, release-notes-check, check-limits, check-settings, check-exports, check-markers, embed-api-check, compile, check-browser, clip-kit-test, contracts, check-boundaries, release-tests, security and requirements-lint passed; `unit` was stopped (it hangs locally on the host-web Chromium tests)
+- [x] Evidence: the campaign's own `summary.md` files, kept with the change request
+- [x] Review: approved at `382229a`
+- [x] Verified at `382229a`
+- [x] CI green at `382229a`: static, static-windows, security, embed, viewer-graph and visual-scope; the heavy jobs are skipped on a pull request
 
 </details>
 
