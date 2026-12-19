@@ -199,3 +199,30 @@ All on the MacBook Pro (macOS with Xcode), at the head under test.
 - Photo on the page: fitted whole inside white margins, never cropped; the page is always portrait, so a landscape photo is fitted on it.
 - A photo with neither a capture nor a creation date prints with no date line.
 - If the `macos-latest` runner has no `iPhone 15` simulator, the coder may change the `justfile` destination to one it has.
+## Amendment of 2026-12-19 (the user's word, batch 01, after round 2)
+
+The user asked to finish this CR with these additions, all in this CR and this pull request.
+
+1. **Share extension "Print Family Photo".** A new iOS 17 app extension target (`PrintFamilyPhotoShare` in
+   `project.yml`, embedded in the app, bundle id `com.example.PrintFamilyPhoto.Share`) that accepts images from the
+   share sheet of the Photos app (one or several).
+   - It opens on the same print preview as the app: one page per photo, the date at the bottom, the paper
+     format picker, and swiping left or right moves from one photo to the next.
+   - The print preview code (layout, paper formats, date) is shared by the app and the extension: one set of
+     source files compiled in both targets, with no duplicate.
+   - The date of a shared photo is read from its image data (EXIF capture date), else the file's creation date,
+     else the page has no date line (same rules as in the app).
+   - The Print button works as in the app (AirPrint sheet). No photo-library permission is needed in the extension.
+   - Unit tests cover what is plain Swift (loading the shared items, the date rules on shared files).
+2. **Demo evidence from CI**, by a UI test and `scripts/screenshots.sh` (already on `origin/ci/installable-build`, to be
+   brought into this branch): screenshots of the grid, the full-screen photo, the selection and the print
+   preview, and two short screen recordings (`xcrun simctl io booted recordVideo`) of the two use cases:
+   (a) open the app, select a photo, tap Print, see the preview with the date at the bottom (the demo stops before
+   the AirPrint sheet); (b) in the Photos app select a photo, tap Share (bottom left), select another photo,
+   choose Print Family Photo in the share sheet, see the preview of the two photos and swipe between them.
+   The sample photos are in `Tests/Fixtures/SamplePhotos/` (CC0, credits in `CREDITS.md`).
+3. **Installable build artifacts** from CI (`.github/workflows/build-app.yml`, already on that branch): the simulator
+   app as a zip and an unsigned `.ipa`.
+
+Not required: signing, App Store, TestFlight. If the Photos share sheet cannot be driven reliably in the CI
+simulator, say so in the pull request and record use case (b) as far as it goes; do not fake it.
