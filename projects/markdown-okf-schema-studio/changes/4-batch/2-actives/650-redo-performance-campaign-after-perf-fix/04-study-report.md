@@ -102,7 +102,8 @@ figure for are marked "new". The tool at this commit also gives the `thread firs
   The owner's own programs (Task Manager, iCUE, T3 Code, a Python process) kept running, as the load
   readings show. The screen stayed unlocked.
 - `just perf-kpi` ran from 13:10:25 to 13:14:40. The tool does not print the load before it; my
-  readings in the minute before were 20, 54, 18, 20, 16, 17, 23, 29, 20, 20 %. During the run 16
+  readings in the two minutes before were 51, 79, 31, 77, 42, then (the last 30 s) 20, 54, 18, 20,
+  16, 17, 23, 29, 20, 20 %. During the run 16
   readings, one every 16 s (they cost some load themselves), gave a median of 44 %, from 23 to 88 %
   (the first two, 88 and 70 %, are the compilation that the recipe starts with). It was 38 % just
   before on 2026-12-19, and not recorded during the run.
@@ -287,7 +288,8 @@ core: small, as then; the worse words are differences of 0.2 to 0.6 point of a c
 None was taken, on the owner's word. The profile rule (a profile for a scenario worse than
 2026-12-19 beyond the rule) named these scenarios, by `(document, journey)`: 500 kB `scroll`, `type`
 (block open, block commit) and `live` (source-editor keystroke); 2 MB `type` (keystroke in the
-preview editor); diagrams `type` (block commit); comments `type` (edit-mode toggle and leave).
+preview editor); diagrams `type` (block commit); comments `type` (edit-mode toggle and leave); 2 MB `comment` (the
+extension host CPU, 24.0 to 29.6 %, which is not a latency figure).
 The tool takes a profile only for the journeys over a threshold in the launch it profiles. What was
 run after the main campaign, in the machine hold and outside the tables:
 
@@ -299,10 +301,11 @@ run after the main campaign, in the machine hold and outside the tables:
 - 18:21 to 18:26: the same command with `--max-wait-minutes 2`: one 500 kB launch (load 19 % before, 22 %
   after) with no figure over a threshold, so the tool took no profile. In that launch the median of the
   source-editor keystroke was 98.3 ms (8 samples), block open 50.6 ms (3), block commit 124.9 ms (3),
-  scroll 20 ms (30): near the 12-19 figures, but of 3 to 8 samples, so not enough to tell noise from
-  a regression.
-- 18:27 to 18:33: `--document 2m,diagrams,comments --journey type --launches 1 --profile
-  --max-wait-minutes 2`: the 2 MB launch ended (**load 28 %** before, after a wait of 120 s) and the
+  scroll 20 ms (30 samples): the wheel-scroll rise reproduced (19.7 ms in the campaign, 10 ms on
+  2026-12-19, 20 ms on 2026-12-11); the three others are near the 12-19 figures, but of 3 to 8
+  samples, so not enough to tell noise from a regression.
+- 18:26 to 18:33: `--document 2m,diagrams,comments --journey type --launches 1 --profile
+  --max-wait-minutes 2`: the 2 MB launch ended (**load 28 %** before, after a wait of 120 s; 21 % after) and the
   `diagrams` launch had begun (**load 28 %** before) when the Foreman relayed the owner's word to stop and take no more measure; I stopped it at 18:32:53
   (the process tree I started, by process id). No profile, no figure of these launches is in the tables.
 Three of the launches of this pass began at or above 20 % (25, 28 and 28 %); the one at 19 % is the
@@ -376,8 +379,8 @@ So the report has no top self times. The findings below say which profile is mis
   A figure over its limit by p95 only.
 - **I. A campaign takes 4 h 22 min on this machine**, because the runner waits up to 30 minutes before
   most launches for a load under 20 % that the owner's own programs rarely allow (iCUE, T3 Code, Task
-  Manager). Change: a quiet-machine mode (the waits are the whole difference with 1 h 37 min of the
-  last campaign), or reading the load of Studio's processes only. Priority P3.
+  Manager). Change: a quiet-machine mode (the waits add up to 3 h 00 min of the 4 h 22 min; the 16
+  launches took 1 h 21 min), or reading the load of Studio's processes only. Priority P3.
 
 ## Limits
 
