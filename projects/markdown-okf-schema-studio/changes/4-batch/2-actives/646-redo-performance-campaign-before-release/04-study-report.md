@@ -35,8 +35,9 @@ given, so the noise can be read. No code was changed: this study fixes nothing.
 - **CI KPIs** (`just perf-kpi`, once): comment selection 9.5 ms against a 40 ms maximum (9.8 ms on
   2026-12-11); comment creation 108.4 ms against 1170 ms (482 ms). Both under their maximum.
 - **Still over a limit** on 2 MB: the compose box (487 ms), Save (2950 ms), edit-mode toggle and
-  leave (345 and 299 ms), block open (213 ms), the source-editor keystroke (234 ms). On 500 kB: only
-  the compose box (113 ms, p95 160; 106 ms on 2026-12-11).
+  leave (345 and 299 ms), block open (213 ms), the source-editor keystroke (234 ms). On 500 kB: by median only
+  the compose box (113 ms, p95 160; 106 ms on 2026-12-11); the p95 of Save (854 ms), edit-mode toggle
+  (111 ms) and source-editor keystroke (107 ms) are still over their limit.
 - **Worse than 2026-12-11** (more than 10 %): the 2 MB compose box, 420 to 487 ms (p95 453 to 618 ms),
   over its limit then and now; selection to Comment button, 10 to 13.6 ms (500 kB) and 17 to 20 ms
   (2 MB), far under the 100 ms limit; CPU at rest by under one point of a core. No figure is newly

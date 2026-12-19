@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "scenario": "perf-547",
+  "generatedAt": "2026-12-18T23:25:05.315Z",
+  "environment": {
+    "vscode": "1.151.0",
+    "platform": "win32",
+    "previewViewport": {
+      "width": 671,
+      "height": 799
+    }
+  },
+  "document": {
+    "lines": 464,
+    "tables": 22,
+    "rows": 197,
+    "images": 11,
+    "threads": 9,
+    "elements": 3114
+  },
+  "fixtureFolder": {
+    "gitRepository": true,
+    "localUserName": "Lorem Reviewer",
+    "commits": 0
+  },
+  "interactions": {
+    "selectionRelease": {
+      "unit": "ms",
+      "samples": [
+        9.7,
+        15.3,
+        15.4,
+        14.6,
+        9.3,
+        18.5,
+        3.1,
+        18.7,
+        2.9,
+        6.3,
+        8.8,
+        16.4,
+        15.8,
+        14.8
+      ],
+      "median": 14.7
+    },
+    "commentCreate": {
+      "unit": "ms",
+      "samples": [
+        204.6,
+        104.1,
+        105.2,
+        170.7,
+        114.4,
+        97.7,
+        96.8,
+        104,
+        98.7
+      ],
+      "median": 104.1
+    },
+    "dragTextLongestTask": {
+      "unit": "ms",
+      "samples": [
+        2.42,
+        1.54,
+        1.5,
+        1.85,
+        1.79,
+        1.5,
+        1.64
+      ],
+      "median": 1.64
+    },
+    "dragCellsLongestTask": {
+      "unit": "ms",
+      "samples": [
+        2.33,
+        2.06,
+        1.53,
+        2.37,
+        5.8,
+        1.82,
+        1.55
+      ],
+      "median": 2.06
+    },
+    "releaseTextLongestTask": {
+      "unit": "ms",
+      "samples": [
+        1.66,
+        1.7,
+        1.44,
+        1.74,
+        1.48,
+        1.57,
+        1.6
+      ],
+      "median": 1.6
+    },
+    "releaseCellsLongestTask": {
+      "unit": "ms",
+      "samples": [
+        1.57,
+        1.48,
+        1.57,
+        1.58,
+        1.68,
+        1.52,
+        1.95
+      ],
+      "median": 1.57
+    }
+  },
+  "authorWait": {
+    "unit": "ms",
+    "samples": [
+      37.41,
+      35.74,
+      36.56,
+      91.83,
+      40.03,
+      39.01,
+      36.61,
+      36.68,
+      37.39,
+      35.06,
+      37.06,
+      37.71
+    ],
+    "median": 37.23
+  },
+  "commentCreateRestyledElements": {
+    "unit": "elements",
+    "samples": [
+      6,
+      6,
+      6
+    ],
+    "median": 6,
+    "largestRecalc": [
+      5,
+      5,
+      5
+    ]
+  },
+  "threads": {
+    "before": 9,
+    "after": 21
+  },
+  "threadIndex": {
+    "node": "v24.22.2",
+    "documents": [
+      {
+        "name": "issue-size",
+        "lines": 464,
+        "bytes": 64579,
+        "threads": 9,
+        "createDocumentIndex": {
+          "unit": "ms",
+          "samples": [
+            1.28,
+            1.26,
+            1.07,
+            1.1,
+            1.06,
+            1.05,
+            0.99,
+            1.14,
+            1.07
+          ],
+          "median": 1.07
+        },
+        "reanchorThreads": {
+          "unit": "ms",
+          "samples": [
+            1.27,
+            1.18,
+            1.33,
+            1.28,
+            1.37,
+            1.15,
+            1.36,
+            1.27,
+            1.16
+          ],
+          "median": 1.27
+        }
+      },
+      {
+        "name": "four-times",
+        "lines": 1856,
+        "bytes": 261223,
+        "threads": 36,
+        "createDocumentIndex": {
+          "unit": "ms",
+          "samples": [
+            4.21,
+            4.02,
+            4.14,
+            4.93,
+            4.47,
+            4.09,
+            4.08,
+            4.61,
+            4.38
+          ],
+          "median": 4.21
+        },
+        "reanchorThreads": {
+          "unit": "ms",
+          "samples": [
+            6.39,
+            6.37,
+            6.38,
+            6.28,
+            6.34,
+            6.42,
+            6.34,
+            6.3,
+            6.25
+          ],
+          "median": 6.34
+        }
+      }
+    ]
+  }
+}
