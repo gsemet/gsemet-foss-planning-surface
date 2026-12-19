@@ -24,7 +24,7 @@ Grade: 2. A version commit touches the version files, the changelog and a docs f
 
 ## Known gaps
 
-- **UNVERIFIED:** the heavy CI run on this head is not done yet; the version pull request stays draft until it is green.
+- **UNVERIFIED:** the heavy CI run on this head (50449095297) is not done yet; the version pull request stays draft until it is green.
 - Six scenarios of the delivery requirements differ on the new requirements site and are accepted for 1.18.0 (DELIV-001 S1 plain code excerpts; DELIV-001 S3 and DELIV-011 S2 a missing or invalid report stops a hand-run `npm run site`; DELIV-014 S3 a diagram error comes from the chunks step; DELIV-036 S2 no waived badge in the project's coverage mode; DELIV-008 S4 a map at 84.97 percent where the requirement asks at least 85). A fix is planned for the next batch.
 - Performance: the thread journey (Reply, Resolve, Reopen, Delete) is not measured; saving a comment on a 2 MB document with threads still reloads the page; the compose box got slower (420 to 487 ms).
 - Canvas in GitHub Copilot App: installing it from the Copilot marketplace does not work yet.
@@ -46,16 +46,16 @@ Users see the version and the release notes at publication. No other behaviour c
 - [ ] No behaviour change in this pull request
 - [ ] Requirements: none touched
 - [x] Changelog: `## 1.18.0` carries every user-facing line of the release
-- [ ] Local gates at `19f32936`: `just release-notes-check` pass; `just check` passed on every step except `unit`, which did not finish in the tool's time limit and runs in CI
+- [ ] Local gates at `568e63a5`: `just release-notes-check` pass; `just check` passed on every step except `unit`, which did not finish in the tool's time limit and runs in CI
 - [ ] Review: no pass cited yet in this body
 - [ ] Verified: not yet
-- [ ] CI green: not yet; heavy run to dispatch once the stack below is final
+- [ ] CI green: heavy run 50449095297 at `568e63a5` in progress
 
 </details>
 
 ## Internal references
 
-CR-640. Stack: CR-645 (PR 750), CR-646 (PR 751), this release. left out: CR-636, for the next batch. Hero image: hero-cfm.png from the CFM social card.
+CR-640. Stack: CR-647 (PR 753, test fix, on main), CR-645 (PR 750, bff19da), CR-646 (PR 751, da431c1), this release (PR 752). left out: CR-636, for the next batch. Hero image: hero-cfm.png from the CFM social card.
 
 ---
 
@@ -65,7 +65,7 @@ CR-640. Stack: CR-645 (PR 750), CR-646 (PR 751), this release. left out: CR-636,
 
 <p align="center">
   <b>A feature release: a Markdown specification, movable comment edges, less work per edit.</b><br>
-  <sub>84 changes since 1.17.0 · VS Code 1.95 or later · MIT</sub>
+  <sub>85 changes since 1.17.0 · VS Code 1.95 or later · MIT</sub>
 </p>
 
 <p align="center">
@@ -78,21 +78,21 @@ CR-640. Stack: CR-645 (PR 750), CR-646 (PR 751), this release. left out: CR-636,
 
 ---
 
-## 📐 The Markdown Studio renders has a specification
+## 📐 The Markdown that Studio renders has a specification
 
 Collaborative Flavored Markdown 0.1 shows each example beside what Studio displays, with a Markdown copy to download: [read it on the project site](https://gsemet.github.io/markdown-okf-schema-studio/cfm/).
 
-<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/19f329366e12e2569929132585aaa608b95f74d6/docs/releases-notes/2026-12-18-v1.18.0/cfm-specification.png" alt="The first page of the Collaborative Flavored Markdown 0.1 specification, with its Copy raw text and Download buttons">
+<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/568e63a55c248e332be900c6f7d65cbef2dfde60/docs/releases-notes/2026-12-18-v1.18.0/cfm-specification.png" alt="The first page of the Collaborative Flavored Markdown 0.1 specification, with its Copy raw text and Download buttons">
 
 ## ✋ Move the edges of a comment on text
 
 Drag the grip at either end of the highlight to move that edge to another character of the block, in one undo step.
 
-<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/19f329366e12e2569929132585aaa608b95f74d6/docs/releases-notes/2026-12-18-v1.18.0/comment-edge-grips.png" alt="A comment on a sentence, with a grip at each end of its highlight and its popover open">
+<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/568e63a55c248e332be900c6f7d65cbef2dfde60/docs/releases-notes/2026-12-18-v1.18.0/comment-edge-grips.png" alt="A comment on a sentence, with a grip at each end of its highlight and its popover open">
 
 ## 🟨 Fixed: a comment on a whole code block shows on the block
 
-<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/19f329366e12e2569929132585aaa608b95f74d6/docs/releases-notes/2026-12-18-v1.18.0/comment-on-whole-code-block.png" alt="A code block listed as an orphaned comment before, outlined as the target of its comment after">
+<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/568e63a55c248e332be900c6f7d65cbef2dfde60/docs/releases-notes/2026-12-18-v1.18.0/comment-on-whole-code-block.png" alt="A code block listed as an orphaned comment before, outlined as the target of its comment after">
 
 ## ⚡ Comments and edits do less work
 
@@ -183,7 +183,7 @@ Known issue: installing the canvas from the Copilot marketplace does not work ye
 
 I was reviewing an agent's plan and my comment covered one word too few. In 1.18, I drag the grip at the end of the highlight and it covers the whole phrase. The Markdown the Studio renders also has a written specification now, and creating a comment does less work.
 
-Image: ![hero-cfm.png](https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/19f329366e12e2569929132585aaa608b95f74d6/docs/releases-notes/2026-12-18-v1.18.0/hero-cfm.png)
+Image: ![hero-cfm.png](https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/568e63a55c248e332be900c6f7d65cbef2dfde60/docs/releases-notes/2026-12-18-v1.18.0/hero-cfm.png)
 
 ## 2/
 
