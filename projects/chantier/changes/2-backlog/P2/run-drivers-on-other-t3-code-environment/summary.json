@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Run Drivers on other T3 Code environments (Foreman allocates)",
-  "summary": "P2, grill open: whole Driver on a linked environment; trial under way with the iOS project (Mac). Found so far: T3 project must exist on target env, stale Mac clones/plugin version, brief path, title code. Awaiting the first Driver run.",
+  "summary": "P2, grill open: trial shows git does not carry batch state (batch.json, events, lease, brief are local); channel for state to decide (Windows Board by network or other). Q15 premise broken.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "d889e57a1480d2a8cc52b2e90c50a9ab3fc20971a85b01a727379f738cf233ef",
-    "02-answers.md": "5f292af75335c4a1dd5eb82d9fa9eb33993bee497d101f04b52eba0c6a351622",
+    "02-answers.md": "1435ac8c9984d7f1c5fa18c3e22b70528e1e299da0e010e081de4ce1aedc9b12",
     "intake/request.md": "f5b2770fc937b9a1c411c0ea92763cdcaef1eec7c78072baf5e292b6d825f8a8"
   },
-  "summarized": "2026-12-19T17:32:18Z"
+  "summarized": "2026-12-19T17:34:18Z"
 }
