@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "title": "A comment action does not scroll the preview",
+  "summary": "Spec written: comment edits in editDocument set the own-edit scroll guard (750 ms), with a session test failing on today's code; probe thread journey reports the move apart and picks threads by id; 4B optional. Open: Q1, EDIT-132 or a REVIEW-048 scenario.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "2e8c45a074bc12ef3cbf8b3d88f7589a48ea89391fe7edfd6caaa7fbd7a554a6",
+    "02-answers.md": "df504b59f539ff263717eeb6630595d180af62be758729c50c85c821b09bc180",
+    "03-change-spec.md": "fde85ed9aa3a7d91df45ea5bc6fdae878c790fd7fe1b9cf3c3872dc00d85a9a2",
+    "intake/perf-design.md": "0f55136af4dd8126f4f702b66e7b9900b07506d85ca373916d5e8dc4d0d720af",
+    "intake/request.md": "9a9f08c6934089f120e27dcf9c73428369b428c53a8dd1a35a96eb5e5242b8d5"
+  },
+  "summarized": "2026-12-19T07:50:48Z"
+}
