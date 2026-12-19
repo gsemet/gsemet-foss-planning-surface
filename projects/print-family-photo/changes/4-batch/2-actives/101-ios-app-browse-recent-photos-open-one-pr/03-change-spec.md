@@ -226,3 +226,24 @@ The user asked to finish this CR with these additions, all in this CR and this p
 
 Not required: signing, App Store, TestFlight. If the Photos share sheet cannot be driven reliably in the CI
 simulator, say so in the pull request and record use case (b) as far as it goes; do not fake it.
+
+## Second amendment of 2026-12-20 (the user's word, round 4 granted: `order rounds CR-101 4`, O-2)
+
+Round 4 does these, and only these:
+
+1. **Downsample in the share extension.** `SharedPhotoLoader` must not decode shared images at full resolution: use ImageIO
+   thumbnail decoding (`CGImageSourceCreateThumbnailAtIndex` with a maximum pixel size of 2400, the same as the app), so
+   that a share of many large photos stays below the extension's memory limit. Add a unit test (an image larger than the
+   limit comes out at the limit, the orientation is kept) and a direct test of `PrintPage.make`.
+2. **App icon.** Add an `AppIcon` asset (the single 1024 x 1024 universal icon of Xcode 15+, in `Assets.xcassets`,
+   referenced from `project.yml`) for the app; the share extension uses the same icon. Design: classic and evocative of
+   printing photos, flat and simple, readable at small sizes: for example a white instant-print photo frame with a small
+   mountain-and-sun picture, and a dark-blue to teal background gradient, no text, no person, no real photo, no private
+   data. Generate the PNG from a script kept in the repo (`scripts/make-app-icon.swift` or Python with Pillow), so the icon is
+   reproducible; the PNG is committed.
+3. **CI screenshots and demo videos.** Bring in the fixes already on `origin/ci/screenshots-fix` (fast-forward only), then
+   run `scripts/screenshots.sh` on the Mac and make sure the two demo clips are complete and cut: the "What's New in
+   Photos" screen is handled, dead time before and after is cut out by the marker files, the files are small.
+4. After the push, dispatch the "Build app" workflow on the CR branch and report the artifacts.
+
+Not in this round: signing, App Store, TestFlight, other features.
