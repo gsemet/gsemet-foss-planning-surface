@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Run Drivers on other T3 Code environments (Foreman allocates)",
-  "summary": "P2, grill open: trial shows git does not carry batch state (batch.json, events, lease, brief are local); channel for state to decide (Windows Board by network or other). Q15 premise broken.",
+  "summary": "P2, grill open: trial shows profile carries state reads, but worktree-bound commands (brief, verdict, ship, round, gate, push) run on the Board's machine and refuse a worktree on the Mac. Core design problem.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "d889e57a1480d2a8cc52b2e90c50a9ab3fc20971a85b01a727379f738cf233ef",
-    "02-answers.md": "1435ac8c9984d7f1c5fa18c3e22b70528e1e299da0e010e081de4ce1aedc9b12",
+    "02-answers.md": "23d2e5cc726fa0d955b6fa54dd6ec5b0e20434e16652771861f7a6733cd791fe",
     "intake/request.md": "f5b2770fc937b9a1c411c0ea92763cdcaef1eec7c78072baf5e292b6d825f8a8"
   },
-  "summarized": "2026-12-19T17:34:18Z"
+  "summarized": "2026-12-19T17:51:47Z"
 }
