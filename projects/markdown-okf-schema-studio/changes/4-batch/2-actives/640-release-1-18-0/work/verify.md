@@ -18,3 +18,16 @@ open: sub count only; everything else below verified at 0e2dd35.
 - Heavy run 50446100597: per brief green at 0e2dd35, not re-run.
 - Not judged: PR description (not given). pr-body.md names 19f3293 in places (Driver corrects at closing).
 - Minor wording (not a verdict item): heading "The Markdown Studio renders has a specification" is ungrammatical ("that Studio renders has").
+
+# Pass 2 at 568e63a55c248e332be900c6f7d65cbef2dfde60
+
+Head: 568e63a55c248e332be900c6f7d65cbef2dfde60
+Result: VERIFIED; open: none (the two pass-1 findings fixed, rest carried from 0e2dd35).
+
+- Count: `git rev-list --no-merges --grep='^chore: version' --invert-grep --count v1.17.0..HEAD^` = 85; release-notes line 5 `<sub>85 changes since 1.17.0` (judged 568e63a).
+- Heading: "## 📐 The Markdown that Studio renders has a specification" (568e63a).
+- Delta `git diff 0e2dd35 568e63a5 --stat`: one file, 2 lines (these two), nothing else.
+- `just release-notes-check`: "release-notes: ... ok" (568e63a).
+- Version 1.18.0 in package.json and package-lock.json (3 places); CHANGELOG has `## 1.18.0 - 2026-12-18`; commit message "chore: version 1.18.0", signature N (unsigned); PR 752 isDraft true, headRefOid 568e63a5.
+- Heavy CI 50449095297 green after one re-run, cited from brief notes (work/ci-50449095297.log).
+- Other claims: carried from 0e2dd35: unchanged by the delta.

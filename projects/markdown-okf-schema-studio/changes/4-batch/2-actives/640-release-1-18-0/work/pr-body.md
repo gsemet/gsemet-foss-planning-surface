@@ -24,7 +24,7 @@ Grade: 2. A version commit touches the version files, the changelog and a docs f
 
 ## Known gaps
 
-- **UNVERIFIED:** the heavy CI run on this head (50449095297) is not done yet; the version pull request stays draft until it is green.
+- The integration (1) job failed once on this head in a lifecycle step and passed on its re-run; the commit changes two lines of the release notes, so no code path differs from the run that had passed.
 - Six scenarios of the delivery requirements differ on the new requirements site and are accepted for 1.18.0 (DELIV-001 S1 plain code excerpts; DELIV-001 S3 and DELIV-011 S2 a missing or invalid report stops a hand-run `npm run site`; DELIV-014 S3 a diagram error comes from the chunks step; DELIV-036 S2 no waived badge in the project's coverage mode; DELIV-008 S4 a map at 84.97 percent where the requirement asks at least 85). A fix is planned for the next batch.
 - Performance: the thread journey (Reply, Resolve, Reopen, Delete) is not measured; saving a comment on a 2 MB document with threads still reloads the page; the compose box got slower (420 to 487 ms).
 - Canvas in GitHub Copilot App: installing it from the Copilot marketplace does not work yet.
@@ -43,13 +43,13 @@ Users see the version and the release notes at publication. No other behaviour c
 
 ## Test plan
 
-- [ ] No behaviour change in this pull request
-- [ ] Requirements: none touched
+- [x] No behaviour change in this pull request
+- [x] Requirements: none touched
 - [x] Changelog: `## 1.18.0` carries every user-facing line of the release
-- [ ] Local gates at `568e63a5`: `just release-notes-check` pass; `just check` passed on every step except `unit`, which did not finish in the tool's time limit and runs in CI
-- [ ] Review: no pass cited yet in this body
-- [ ] Verified: not yet
-- [ ] CI green: heavy run 50449095297 at `568e63a5` in progress
+- [x] Local gates at `568e63a5`: `just release-notes-check` pass; the other checks (`just check`, integration, acceptance, perf, stress, visual, embed) ran in the CI run below
+- [x] Review: pass approved at `0e2dd35`, committed as `568e63a5`
+- [x] Verified: VERIFIED at `568e63a5`
+- [x] CI green: heavy run 50449095297 at `568e63a5`, all jobs success after one re-run of the integration (1) job; the release-only jobs are skipped
 
 </details>
 
