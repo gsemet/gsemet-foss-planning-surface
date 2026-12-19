@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Run Drivers on other T3 Code environments (Foreman allocates)",
-  "summary": "P2, grill open: trial: gate command runs AND records on the Board; via profile it is refused, via --profile local nothing recorded. Need: run where the Driver is, send result to Board. Driver stopped pending the user.",
+  "summary": "P2, grill open: trial: push refused by the client via profile (before any check); push = record, git push, record; only the middle step belongs to the Driver's machine. --profile local expected to refuse, untried.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "d889e57a1480d2a8cc52b2e90c50a9ab3fc20971a85b01a727379f738cf233ef",
-    "02-answers.md": "88c751ee45b8a60c73c9f1d3d956da45cd0a939cc58222699185ca1a02680c47",
+    "02-answers.md": "9097f2b16b310c406750be2bdcb0f868dba5dadc2ba3b89e29496cae510d80e8",
     "intake/request.md": "f5b2770fc937b9a1c411c0ea92763cdcaef1eec7c78072baf5e292b6d825f8a8"
   },
-  "summarized": "2026-12-19T18:38:42Z"
+  "summarized": "2026-12-19T18:40:18Z"
 }
