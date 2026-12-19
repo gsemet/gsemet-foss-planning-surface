@@ -11,3 +11,5 @@
 - **Devices:** iPhone only; iPad is not supported in this CR.
 - **Proof (on the MacBook Pro):** unit tests (date, paper formats), then the app run in the iOS simulator with screenshots of the grid, the full-screen photo and the print preview.
 - **Agentic base (same CR):** the repository gets the foundations to be extended by agents: a minimal `AGENTS.md` (always-applicable rules, as short as possible) and a `constitution.md` (rules for changing the project: how to build, how to add a patch, iOS technology conventions, plus easily avoidable pitfalls). Both kept as small as possible: trust the models with modern conventions, note only the small, easily avoided problems.
+
+Destination: next batch
