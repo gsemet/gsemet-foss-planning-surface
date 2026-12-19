@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Fix the frame coordinates of the comment-text-retarget drag test",
+  "summary": "Specified: test-only fix of real-input/comment-text-retarget (integration (2), red on main since 7fa2f0ca): convert the drag target from frame to page coordinates in codeRetarget.ts; diagnosis confirmed first, proof by a heavy run on the branch. Unblocks the 1.18.0 heavy run.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "79550c0f350e230f63178367e82b2c01c9cdd802536cba3ecfed13fadfe1f306",
+    "02-answers.md": "85395e5464abcbb56238a976d3c9ac9c9a172e2166c4c7e5058a68ea2d50511c",
+    "03-change-spec.md": "0dad5061a0bed02317977ee5cae2e745cdf6bd1987d06bc4d0b82ed8a4e37e35",
+    "intake/request.md": "cd3efa4fc180b0d2edc99e137ea0c49bfcb1442ad48110827ac2d08d5769b07a"
+  },
+  "summarized": "2026-12-19T03:29:15Z"
+}
