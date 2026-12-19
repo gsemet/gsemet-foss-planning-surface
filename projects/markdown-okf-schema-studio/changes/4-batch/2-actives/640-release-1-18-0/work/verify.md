@@ -1,33 +1,18 @@
-# Verify CR-640 (pass 1)
-Result: NOT VERIFIED
-Head: 0e2dd35fe8ed524b16f7d9484c430496a599eca6
-Failed: sub count: notes say "84 changes since 1.17.0", spec 5.2 command at the version commit gives 85.
-open: sub count only; everything else below verified at 0e2dd35.
+# Verify CR-640 (pass 3, delta)
+Result: VERIFIED
+Head: c10e98caab64ca33920f1179d81783a7647fd8bf
+open: none
+Not judged: PR description (not given). Heavy CI 50533049898 in progress, not waited (per prompt).
 
-## Claims (judged at 0e2dd35)
-- FAIL sub count. `git rev-list --no-merges --grep='^chore: version' --invert-grep --count v1.17.0..HEAD^` -> `85`; release-notes.md line 5 says `84 changes`. (84 is the count at da431c1, before docs commit 4c287420.) `release-notes-check` does not catch it.
-- Version 1.18.0: grep shows package.json, plugin.json, .claude-plugin/plugin.json, .codex-plugin/plugin.json, marketplace.json (plugin entry), package-lock.json (2 places) all 1.18.0. pass.
-- CHANGELOG: `## Unreleased` empty, `## 1.18.0 - 2026-12-18` over the lines. pass.
-- Commit `git log -1 --format=%B`: `chore: version 1.18.0`, `grep -ci signed` -> 0. pass.
-- PR diff: `git log da431c1..HEAD` = 0e2dd35 version + 4c287420 `docs: add the changelog lines the release is missing` (changelog only, part of release); no file under test/visual or docs/demo-video/clips; no .mp4 in folder. pass. `git merge-base --is-ancestor origin/main da431c1` ok.
-- `just release-notes-check` -> `release-notes: docs/releases-notes/2026-12-18-v1.18.0/release-notes.md ok`. pass.
-- Performance highlight: 867->114, 1605->369, 890->90, 5102->305, 420->487, load 12-37, 3 launches, 2-3 reloads, commit 77a1f1ea all found in docs/performance/2026-12-19-performance-analysis.md. 191/310.3 and 36/58 found in PR 709 body; 0/1 parses PR 735; 113 vs 1698/4473 PR 739. pass.
-- Tweet: 3 posts, hero-cfm.png (existing CFM card style capture), thread present. pass.
-- Images (opened once each): hero-cfm.png, cfm-specification.png, comment-edge-grips.png, comment-on-whole-code-block.png: no username or home folder (only fixture names Marie Dubois, Ada, Bob). pass.
-- PR 752: draft, headRefOid 0e2dd35, base cr-646 branch. pass.
-- Heavy run 50446100597: per brief green at 0e2dd35, not re-run.
-- Not judged: PR description (not given). pr-body.md names 19f3293 in places (Driver corrects at closing).
-- Minor wording (not a verdict item): heading "The Markdown Studio renders has a specification" is ungrammatical ("that Studio renders has").
+## Claims (judged at c10e98c)
+- 1. `just release-notes-check` -> `release-notes: docs/releases-notes/2026-12-18-v1.18.0/release-notes.md ok`. pass.
+- 2. Perf figures: grep in docs/performance/2026-12-20-performance-analysis.md finds each as a median: before (12-11 column) 5707, 5102, 2983, 1281, 420; after 1739.5, 318.8, 242.2, 219.9, 227.2; 108.5 (500 kB keystroke, line 165), 310 and 319 (toggle, leave), 2174.7/546.9/941.4 (thread rows). Table rows and chart bars carry exactly these values (chart opened: title "2 MB document with 400 comment threads ... one run", legend 2026-12-11 / 2026-12-20, no username or path). Machine named (Ryzen 7 7800X3D, 31 GB, Windows 11 Home); "not repeated" stated; "11 of the 16 launches" matches report line 118; 400 threads matches line 139. grep for gaeta|Users|/home|C:\ in notes and tweet: only the GaetanSemet marketplace publisher id (not the username). pass.
+- 3. Copilot limits sentence matches docs/copilot-canvas.md line 12 (macOS verified; Windows and Linux need platform runs); screenshot placeholder is `<!-- TODO screenshot ... -->` (notes line 60), no image link. pass. Placeholder remains: owner to provide the picture.
+- 4. Known issues: six CR-642 gaps (DELIV-001 S1, S3/DELIV-011 S2, DELIV-014 S3, DELIV-036 S2, DELIV-008 S4) in For contributors plus a Known issue line; canvas marketplace install (two places); CR-650 gaps (load, no profile, one run, compose/save over limit, symlink refusal untested, manual dispatch). Count: `git rev-list --no-merges --grep='^chore: version' --invert-grep --count v1.17.0..HEAD^` = 92; notes header "92 changes". `just changelog-refs origin/main --skip-missing` -> "No line to update"; `git status --short` clean. pass.
+- 5. tweet.md: 5.7 s to 1.7 s matches 5707 to 1739.5, says one measured run and still slower than wanted; CFM and grips consistent with notes. pass.
+- Images: only performance-before-after.png is new (`git diff --stat 568e63a5 HEAD -- docs/releases-notes`); opened, no username or home. The other four carried from 568e63a (unchanged).
+- Carried from 568e63a: version 1.18.0 files, unsigned commit message "chore: version 1.18.0", other claims, unchanged by the delta.
+- Limit: the report's figures are one unrepeated run; the notes say so.
 
-# Pass 2 at 568e63a55c248e332be900c6f7d65cbef2dfde60
-
-Head: 568e63a55c248e332be900c6f7d65cbef2dfde60
-Result: VERIFIED; open: none (the two pass-1 findings fixed, rest carried from 0e2dd35).
-
-- Count: `git rev-list --no-merges --grep='^chore: version' --invert-grep --count v1.17.0..HEAD^` = 85; release-notes line 5 `<sub>85 changes since 1.17.0` (judged 568e63a).
-- Heading: "## 📐 The Markdown that Studio renders has a specification" (568e63a).
-- Delta `git diff 0e2dd35 568e63a5 --stat`: one file, 2 lines (these two), nothing else.
-- `just release-notes-check`: "release-notes: ... ok" (568e63a).
-- Version 1.18.0 in package.json and package-lock.json (3 places); CHANGELOG has `## 1.18.0 - 2026-12-18`; commit message "chore: version 1.18.0", signature N (unsigned); PR 752 isDraft true, headRefOid 568e63a5.
-- Heavy CI 50449095297 green after one re-run, cited from brief notes (work/ci-50449095297.log).
-- Other claims: carried from 0e2dd35: unchanged by the delta.
+# Earlier passes
+Pass 1 (0e2dd35): NOT VERIFIED, sub count 84 vs 85, fixed. Pass 2 (568e63a): VERIFIED, count 85 and heading fixed; version 1.18.0 in package.json, package-lock.json, plugin manifests; CHANGELOG `## 1.18.0 - 2026-12-18`; PR 752 draft.

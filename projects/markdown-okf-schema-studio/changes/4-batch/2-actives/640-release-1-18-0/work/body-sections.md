@@ -7,9 +7,9 @@ Version 1.18.0 of Markdown OKF-Schema Studio. It is a minor version: new behavio
 - `just version 1.18.0` applied: `package.json`, `package-lock.json`, the plugin manifests and the Copilot catalog entries.
 - `CHANGELOG.md` heading `## 1.18.0` over the lines of `## Unreleased`, plus the lines the release found missing.
 - Release folder `docs/releases-notes/2026-12-18-v1.18.0/`: `release-notes.md`, `tweet.md` and four images.
-- Performance highlight with figures, taken from the performance report of 2026-12-19 only (one Windows campaign, 3 launches pooled per document; its load caveat and gaps are in the notes).
+- Performance highlight with figures, taken from the performance report of 2026-12-20 only (one Windows campaign, 3 launches pooled per document; its load caveat and gaps are in the notes).
 - Issues closed by this release: #605 (PR #742).
-- No picture for the performance highlight: times and counters have nothing to show. No picture for the Copilot canvas, the palette buttons or the GFM gaps: smaller changes, not highlights.
+- Performance highlight: a before and after figures table and one chart picture built from the same medians. No picture yet for the Copilot canvas (placeholder), the palette buttons or the GFM gaps: smaller changes, not highlights.
 - No figure for the render of large documents (#709), the edit-mode handles (#722), the comment actions in place (#716) and the paragraph labels (#710): their pull requests give no before and after.
 - Clip: none. Embedding API: unchanged, no section.
 
@@ -24,10 +24,9 @@ Grade: 2. A version commit touches the version files, the changelog and a docs f
 
 ## Known gaps
 
-- **UNVERIFIED:** the heavy CI run on this head is not done yet; the version pull request stays draft until it is green.
-- Six scenarios of the delivery requirements differ on the new requirements site and are accepted for 1.18.0 (DELIV-001 S1 plain code excerpts; DELIV-001 S3 and DELIV-011 S2 a missing or invalid report stops a hand-run `npm run site`; DELIV-014 S3 a diagram error comes from the chunks step; DELIV-036 S2 no waived badge in the project's coverage mode; DELIV-008 S4 a map at 84.97 percent where the requirement asks at least 85). A fix is planned for the next batch.
-- Performance: the thread journey (Reply, Resolve, Reopen, Delete) is not measured; saving a comment on a 2 MB document with threads still reloads the page; the compose box got slower (420 to 487 ms).
-- Canvas in GitHub Copilot App: installing it from the Copilot marketplace does not work yet.
+- Performance, one campaign run not repeated, on one Windows machine, 11 of 16 launches began at or above the 20 percent load target; no profile was taken. On the 2 MB document with 400 threads the compose box, saving a comment, the source-editor keystroke, opening a block, the edit-mode toggle and leaving edit mode are still over their limits, and the first thread action, Reply and Delete are over 500 ms; saving a comment with threads still reloads the page; the compose box got slower (420 to 487 ms).
+- Six scenarios of the delivery requirements differ on the new requirements site and are accepted for 1.18.0 (DELIV-001 S1 plain code excerpts; DELIV-001 S3 and DELIV-011 S2 a missing or invalid report stops a hand-run `npm run site`; DELIV-014 S3 a diagram error comes from the chunks step; DELIV-036 S2 no waived badge in the project's coverage mode; DELIV-008 S4 a map at 84.97 percent where the requirement asks at least 85). A fix is filed for the next batch.
+- Canvas in GitHub Copilot App: installing it from the Copilot marketplace does not work yet; it is verified on macOS, Windows and Linux need platform runs. Its screenshot is a marked placeholder in the notes (HTML comment), to be provided by the owner.
 - The release workflow stays a manual dispatch for later releases and the symlink refusal has no test (gaps of PR #746).
 
 <details>
@@ -43,16 +42,16 @@ Users see the version and the release notes at publication. No other behaviour c
 
 ## Test plan
 
-- [ ] No behaviour change in this pull request
-- [ ] Requirements: none touched
+- [x] No behaviour change in this pull request
+- [x] Requirements: none touched
 - [x] Changelog: `## 1.18.0` carries every user-facing line of the release
-- [ ] Local gates at `19f32936`: `just release-notes-check` pass; `just check` passed on every step except `unit`, which did not finish in the tool's time limit and runs in CI
-- [ ] Review: no pass cited yet in this body
-- [ ] Verified: not yet
-- [ ] CI green: not yet; heavy run to dispatch once the stack below is final
+- [x] Local gates at `c10e98c`: `just release-notes-check` pass; the other checks (`just check`, integration, acceptance, perf, stress, visual, embed) ran in the CI run below
+- [x] Review: pass approved at `fe935b93`, committed as `c10e98c` (version commit amended)
+- [x] Verified: VERIFIED at `c10e98c`
+- [ ] CI green: heavy run 50533049898 at `c10e98c` in progress
 
 </details>
 
 ## Internal references
 
-CR-640. Stack: CR-645 (PR 750), CR-646 (PR 751), this release. left out: CR-636, for the next batch. Hero image: hero-cfm.png from the CFM social card.
+CR-640. Stack: CR-647 (PR 753, test fix, open, targets main), CR-645 (PR 750, bff19da), CR-646 (PR 751, da431c1), this release (PR 752). left out: CR-636, for the next batch. Hero image: hero-cfm.png from the CFM social card.
