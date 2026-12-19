@@ -1,0 +1,200 @@
+## Summary
+
+Version 1.18.0 of Markdown OKF-Schema Studio. It is a minor version: new behaviour (the Collaborative Flavored Markdown specification, movable comment edges, closer GitHub Markdown, more palette buttons, much less work per edit on large documents) and no break. The release notes and the announcement thread are rendered below, from the files of this pull request.
+
+## Deliverables
+
+- `just version 1.18.0` applied: `package.json`, `package-lock.json`, the plugin manifests and the Copilot catalog entries.
+- `CHANGELOG.md` heading `## 1.18.0` over the lines of `## Unreleased`, plus the lines the release found missing.
+- Release folder `docs/releases-notes/2026-12-18-v1.18.0/`: `release-notes.md`, `tweet.md` and four images.
+- Performance highlight with figures, taken from the performance report of 2026-12-19 only (one Windows campaign, 3 launches pooled per document; its load caveat and gaps are in the notes).
+- Issues closed by this release: #605 (PR #742).
+- No picture for the performance highlight: times and counters have nothing to show. No picture for the Copilot canvas, the palette buttons or the GFM gaps: smaller changes, not highlights.
+- No figure for the render of large documents (#709), the edit-mode handles (#722), the comment actions in place (#716) and the paragraph labels (#710): their pull requests give no before and after.
+- Clip: none. Embedding API: unchanged, no section.
+
+## Blast radius
+
+Grade: 2. A version commit touches the version files, the changelog and a docs folder, no source code. The risk is the release itself (tag, publication), which waits for the owner; before the merge a plain revert restores the previous state.
+
+## Autonomous decisions
+
+- The minor version 1.18.0 was kept: no commit of the stack carries a break.
+- The performance section quotes one measured campaign only and names its gaps rather than claim more.
+
+## Known gaps
+
+- **UNVERIFIED:** the heavy CI run on this head is not done yet; the version pull request stays draft until it is green.
+- Six scenarios of the delivery requirements differ on the new requirements site and are accepted for 1.18.0 (DELIV-001 S1 plain code excerpts; DELIV-001 S3 and DELIV-011 S2 a missing or invalid report stops a hand-run `npm run site`; DELIV-014 S3 a diagram error comes from the chunks step; DELIV-036 S2 no waived badge in the project's coverage mode; DELIV-008 S4 a map at 84.97 percent where the requirement asks at least 85). A fix is planned for the next batch.
+- Performance: the thread journey (Reply, Resolve, Reopen, Delete) is not measured; saving a comment on a 2 MB document with threads still reloads the page; the compose box got slower (420 to 487 ms).
+- Canvas in GitHub Copilot App: installing it from the Copilot marketplace does not work yet.
+- The release workflow stays a manual dispatch for later releases and the symlink refusal has no test (gaps of PR #746).
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+The version commit and the release folder only; every other change of 1.18.0 is a pull request of the stack or already on `main`.
+
+## Impacts
+
+Users see the version and the release notes at publication. No other behaviour changes in this pull request.
+
+## Test plan
+
+- [ ] No behaviour change in this pull request
+- [ ] Requirements: none touched
+- [x] Changelog: `## 1.18.0` carries every user-facing line of the release
+- [ ] Local gates at `19f32936`: `just release-notes-check` pass; `just check` passed on every step except `unit`, which did not finish in the tool's time limit and runs in CI
+- [ ] Review: no pass cited yet in this body
+- [ ] Verified: not yet
+- [ ] CI green: not yet; heavy run to dispatch once the stack below is final
+
+</details>
+
+## Internal references
+
+CR-640. Stack: CR-645 (PR 750), CR-646 (PR 751), this release. left out: CR-636, for the next batch. Hero image: hero-cfm.png from the CFM social card.
+
+---
+
+# 📰 Release notes (rendered)
+
+<h1 align="center">Markdown OKF-Schema Studio 1.18.0</h1>
+
+<p align="center">
+  <b>A feature release: a Markdown specification, movable comment edges, less work per edit.</b><br>
+  <sub>84 changes since 1.17.0 · VS Code 1.95 or later · MIT</sub>
+</p>
+
+<p align="center">
+  <a href="https://marketplace.visualstudio.com/items?itemName=GaetanSemet.markdown-okf-schema-studio">Install from VS Code Marketplace</a> ·
+  <a href="https://open-vsx.org/extension/GaetanSemet/markdown-okf-schema-studio">Install from Open VSX</a> ·
+  <a href="https://github.com/gsemet/markdown-okf-schema-studio#readme">Read the guide</a> ·
+  <a href="https://github.com/gsemet/markdown-okf-schema-studio/blob/v1.18.0/CHANGELOG.md">Full changelog</a> ·
+  <a href="https://github.com/gsemet/markdown-okf-schema-studio/releases/tag/v1.0.0">1.0 showcase</a>
+</p>
+
+---
+
+## 📐 The Markdown Studio renders has a specification
+
+Collaborative Flavored Markdown 0.1 shows each example beside what Studio displays, with a Markdown copy to download: [read it on the project site](https://gsemet.github.io/markdown-okf-schema-studio/cfm/).
+
+<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/19f329366e12e2569929132585aaa608b95f74d6/docs/releases-notes/2026-12-18-v1.18.0/cfm-specification.png" alt="The first page of the Collaborative Flavored Markdown 0.1 specification, with its Copy raw text and Download buttons">
+
+## ✋ Move the edges of a comment on text
+
+Drag the grip at either end of the highlight to move that edge to another character of the block, in one undo step.
+
+<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/19f329366e12e2569929132585aaa608b95f74d6/docs/releases-notes/2026-12-18-v1.18.0/comment-edge-grips.png" alt="A comment on a sentence, with a grip at each end of its highlight and its popover open">
+
+## 🟨 Fixed: a comment on a whole code block shows on the block
+
+<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/19f329366e12e2569929132585aaa608b95f74d6/docs/releases-notes/2026-12-18-v1.18.0/comment-on-whole-code-block.png" alt="A code block listed as an orphaned comment before, outlined as the target of its comment after">
+
+## ⚡ Comments and edits do less work
+
+In the CI performance job, creating a comment takes 191 ms instead of 310.3 ms and restyles 36 elements instead of 58. In its tests, a keystroke parses the page 0 times instead of once. These are CI job and test figures; the next section gives a different measure, taken in a real window on large documents.
+
+## 🚀 Editing a very large document is faster
+
+On a 500 kB document, a block commit went from 867 to 114 ms, saving a comment from 1605 to 369 ms, a source keystroke from 890 to 90 ms; on 2 MB, block commit from 5102 to 305 ms.
+
+These figures come from one campaign on one Windows machine, pooling the samples of 3 launches per document, on extension 1.17.0 plus the stack (commit 77a1f1ea, not the release commit). The machine was not idle: the load read 12 to 37 % before the launches.
+
+Not all of it is fixed: the Reply, Resolve, Reopen and Delete journey of a thread could not be measured; saving a comment on a 2 MB document with threads still reloads the page 2 or 3 times per launch; the 2 MB compose box got worse (420 to 487 ms). Every figure is in the [performance report](../../performance/2026-12-19-performance-analysis.md).
+
+## 🛠 Smoother editing
+
+Changed: `www.example.com` now opens as `http://www.example.com`.
+
+Changed: a `<style>` or `<script>` written in a document now shows as text, where it used to vanish.
+
+Changed: in `git@github.com:org/repo.git`, the part `git@github.com` is now an e-mail link, as on GitHub.
+
+- **Closer to GitHub Markdown**: bare e-mail, `mailto:` and `xmpp:` addresses are links, and one or two tildes strike.
+- **More palette buttons**: Heading 6, Inline code (<kbd>Ctrl/Cmd+E</kbd>), Bulleted list and Numbered list.
+- **Canvas in GitHub Copilot App**: the Copilot plugin opens workspace Markdown files in the Studio editor, and can ship with the canvas already built.
+
+Known issue: installing the canvas from the Copilot marketplace does not work yet, because its catalog follow-up and its first publication are not done.
+
+<details><summary><b>🐞 All fixes</b></summary>
+
+- Fixed: after an edit, a tab set, comment chip or radio group above it keeps its state.
+- Fixed: an edit right after a comment no longer leaves a stale line number on a block.
+- Fixed: a radio group in a list of checkboxes and radio options still names its options to assistive technology.
+- Fixed: <kbd>Ctrl/Cmd+Z</kbd> and <kbd>Ctrl/Cmd+Shift+Z</kbd> undo the text of the YAML box, properties fields and comment boxes.
+- Fixed: saving a comment on an image frame in the embedded Studio and the Copilot canvas no longer reports that the document changed meanwhile.
+- Fixed: the `review` skill's watcher reports a save made while it starts.
+
+</details>
+
+<details><summary><b>🔎 Details</b></summary>
+
+- In a Chromium test of a one-word edit, the page walks 113 nodes, not 1,698 (250 blocks) or 4,473 (1,000).
+- After an edit, the page runs its features and plans its threads on the changed blocks only.
+- An edit, also right after a comment, no longer parses the whole page again for a large document.
+- Edit mode builds the handles that take no room near the viewport; the first <kbd>Tab</kbd> builds the rest.
+- A comment action under a `conf.py` that enables MyST extensions updates the page in place.
+- Large documents render, sanitize and patch faster: unchanged sections are cached and patches carry only changed ranges.
+- Diagrams draw near the viewport first, and layout reads and writes are batched when the page starts.
+- Editing a paragraph of a long document with labels, references or link definitions renders only that section.
+- A radio group, radio list or tab set that a patch carries again gets its line identifiers.
+- The grips show when the popover opens and while the pointer or keyboard focus is on the highlight.
+- A single tilde between two letters or digits does not strike, so `5~10 and 20~30` stays as written.
+- An address ending in a letter, with no digit right after `@`, is a link; `lodash@4.17.21` stays text.
+- A written `<title>`, `<textarea>`, `<xmp>`, `<iframe>`, `<noembed>`, `<noframes>` or `<plaintext>` tag shows as text, as on GitHub.
+- `xmpp` joins `http`, `https` and `mailto` as an address the preview opens.
+- The five alert entries of the slash menu show the icons of their admonitions.
+- The canvas has the block editor, comments, guarded saves and opt-in same-thread Copilot replies, on macOS, Windows and Linux.
+- The canvas refreshes when the file changes outside the Studio.
+- The `copilot-plugin` publishing job has never run on GitHub, and it is not known whether the repository's token can create its branch and tag.
+- The canvas install was proved locally on Windows only; macOS, Linux, installing from github.com and the Copilot App are not checked.
+- The first publication of the canvas branch is the owner's; publishing later releases stays a manual dispatch, and the script's refusal of a symlink in the package folder is not covered by a test.
+- After the canvas is published, reinstall the plugin or run `copilot plugin update markdown-okf-schema-studio` to replace a canvas built from source.
+- The speed figures of "Comments and edits do less work" come from the CI performance job and from counters in tests; those of "Editing a very large document is faster" come from one campaign on one Windows machine, at commit 77a1f1ea and not the release commit, and are not a promise for other machines.
+
+</details>
+
+<details><summary><b>🛠 For contributors</b></summary>
+
+- The project's own JSON Schema interpreter validates the front matter, compiling nothing with `new Function`, so no `unsafe-eval` is needed.
+- The package build fails on an unlisted `eval` or `new Function` in the host bundle or the render worker.
+- The requirements site is built from the pages okf-schema 0.20 writes; addresses and look stay, and a reader's History choice resets once.
+- Six scenarios of the delivery requirements differ on the new site, accepted for 1.18.0, and a fix change request is filed for the next batch:
+  - DELIV-001 S1: code excerpts are plain, without colour or line numbers.
+  - DELIV-001 S3 and DELIV-011 S2: a missing or invalid report stops a hand-run `npm run site` instead of building a home page that says so.
+  - DELIV-014 S3: a diagram that cannot be drawn now fails in the chunks step, with okfreq's own message.
+  - DELIV-036 S2: no "waived" badge in the project's coverage mode; no StRS uses an exemption today.
+  - DELIV-008 S4: the map is 84.97 percent of its natural width at 800 px, where the requirement asks for at least 85 percent.
+- The Windows test of the `review` watcher waits for every watched file's state entry, which ended its rare failures.
+
+</details>
+
+---
+
+# 🐦 Announcement thread (rendered)
+
+# Announcement thread for 1.18.0
+
+## 1/
+
+I was reviewing an agent's plan and my comment covered one word too few. In 1.18, I drag the grip at the end of the highlight and it covers the whole phrase. The Markdown the Studio renders also has a written specification now, and creating a comment does less work.
+
+Image: ![hero-cfm.png](https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/19f329366e12e2569929132585aaa608b95f74d6/docs/releases-notes/2026-12-18-v1.18.0/hero-cfm.png)
+
+## 2/
+
+The details are in the release notes:
+https://github.com/gsemet/markdown-okf-schema-studio/releases/tag/v1.18.0
+
+## 3/
+
+Install or update it from the Marketplace; it is free and MIT:
+https://marketplace.visualstudio.com/items?itemName=GaetanSemet.markdown-okf-schema-studio
+
+---
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
