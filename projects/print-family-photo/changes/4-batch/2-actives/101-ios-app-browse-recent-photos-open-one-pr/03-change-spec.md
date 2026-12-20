@@ -283,3 +283,33 @@ Authorised by the user. Tests and scripts only, no product code.
 3. **Checks.** `just lint`, `just test`, then `scripts/screenshots.sh` on the Mac. Look at the first, middle and last frames
    of both clips and at all PNGs before committing. Plain `git push` of the CR branch, no force; then the CI results and the
    PR body kept up to date (the PR stays draft).
+
+## Fifth amendment of 2026-12-20 (round 7, `order rounds CR-101 --note 7`, O-5): integration of the user's manual changes
+
+Authorised by the user, who built and validated these changes by hand in a debug session (iOS simulator and a real iPhone). The
+Coder of this round does NOT write the feature: it INTEGRATES six existing commits.
+
+1. **Source.** The local-only branch `debug/manual-tweaks` of the same repository (its base is exactly `92fa33d`; the
+   commits are visible from the Driver's worktree, no fetch from a remote needed). Cherry-pick, in this order, with `git cherry-pick -x`:
+   `9614205`, `9212489`, `d196921`, `3134d8a`, `2473e41`, `62d97f0`. Do not rewrite, squash or drop their intent; fix only
+   what a gate or a review requires. Never discard the working tree of the debug session's checkout.
+2. **What they bring.** (a) Full-bleed rotated pages shared by the preview and AirPrint, date stamp options (position, styles,
+   long/short/ISO format, optional time) with the system locale ("31 octobre 2023" in France) and a thin white outline following the
+   letter shapes; (b) a fix of the AirPrint presentation from the share extension (an iOS crash on `UIScreen` focus fallback);
+   (c) a Collections tab and a `UICollectionView` grid; (d) localization of the app and the share extension in ten languages;
+   (e) a new app icon; (f) captioned demo videos, screenshots, a storyboard and a README under `docs/demo/` and `README.md`.
+3. **Tests to add** (missing today): `AirPrintPresenter.printInteractionControllerParentViewController(_:)` returns the parent;
+   the `.lproj` bundles of both targets contain `en`, `fr` and the eight other languages; a `fr_FR` date test ("31 octobre
+   2023") if not already covered. Keep `PrintLayoutTests`, `PaperFormatTests`, `PrintDateTests`, `DateStampSettingsTests`,
+   `PhotoCollectionsTests` green.
+4. **Gates.** `just lint`, `just test`, and the long gate `just longgate` on the Mac (the long gate really run, its output
+   reported). `scripts/screenshots.sh` must pass with the new `app.collectionViews.cells` and the Photos | Collections tab bar,
+   then the CI Screenshots job must be green on the runner (check the first frames of both clips again).
+5. **Scope note for the Inspector.** The Collections tab, the `UICollectionView` grid, the ten languages and the new icon go
+   beyond the original CR text: the user asked for them explicitly. Review them for correctness and privacy, do not remove them.
+6. **Privacy, public repository.** Before the push, review everything new and binary: the two MP4 and six PNG under `docs/demo/`,
+   `README.md`, the icon, the `Localizable.strings` files: no username, home folder, machine name, email, team id, signing
+   identity, notification or personal photo. Check `git diff` for any signing setting or personal bundle id (none must be
+   committed). The read-only Opus advisor reviews the pushed head and the media, as for round 5.
+7. **Publishing.** Plain `git push` of the CR branch (no force), CI results, then the PR body updated with the new screenshots and
+   clips and the list of what changed (the PR stays draft). Do not touch `main`.
