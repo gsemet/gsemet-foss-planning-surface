@@ -269,3 +269,17 @@ the scripts only (no product code), from the findings of an Opus advisor:
    says that a video can be played in the pull request only by dragging the MP4 into the description in the web editor.
 6. **Privacy.** No `ls -l`, hierarchy dump, xcresult or log is published or pasted: only the PNG, GIF and MP4 files made by the
    tests; check the PNGs and the first and last frames of each clip for the username, the home folder and notifications.
+
+## Fourth amendment of 2026-12-20 (round 6, `order rounds CR-101 --note 6`, O-4)
+
+Authorised by the user. Tests and scripts only, no product code.
+
+1. **Notification dialog in clip b.** The first frame of `demo-b-share-from-photos` (MP4 and first GIF frame) shows the iOS
+   dialog "Photos Would Like to Send You Notifications". Start the recording of clip b only after that dialog is dismissed
+   (for example move the `b.start` mark in `DemoTests.swift` after the dialog handling, or dismiss the dialog in the fixture
+   before the recording). The first and last frames of both clips must show no system dialog.
+2. **Log hygiene.** Do not print `app.debugDescription` to the test log (`ScreenshotTests.swift`, line 18): the repository
+   is public and the job logs are public.
+3. **Checks.** `just lint`, `just test`, then `scripts/screenshots.sh` on the Mac. Look at the first, middle and last frames
+   of both clips and at all PNGs before committing. Plain `git push` of the CR branch, no force; then the CI results and the
+   PR body kept up to date (the PR stays draft).
