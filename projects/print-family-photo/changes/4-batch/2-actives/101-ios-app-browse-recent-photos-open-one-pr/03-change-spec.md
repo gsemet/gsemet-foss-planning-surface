@@ -247,3 +247,25 @@ Round 4 does these, and only these:
 4. After the push, dispatch the "Build app" workflow on the CR branch and report the artifacts.
 
 Not in this round: signing, App Store, TestFlight, other features.
+
+## Third amendment of 2026-12-20 (the user's word, round 5 granted: `order rounds CR-101 5`, O-3)
+
+The user wants pull request #1 to show both use cases well, with the best screenshots and videos. Round 5 changes the UI tests and
+the scripts only (no product code), from the findings of an Opus advisor:
+
+1. **Our fixtures, not Apple's.** The demo tests must tap our sample photos (the grid cells counted from the end of the grid, or
+   found by their date label), never cells 0 and 1, which are Apple's 2009 sample photos. Give the sample photos an EXIF capture
+   date (a script step with `exiftool` or ImageIO, dates spread over several years) so the dated preview shows a date that is
+   not the run day, and keep the CC0 credits file.
+2. **Richer use case 1.** One photo selected, then a second; change the paper format (10x15, 13x18, A4); swipe between the
+   pages; the date at the bottom visible; stop before the AirPrint sheet. Wait for the selection animation to end before
+   each screenshot, and make the selection checkmarks visible.
+3. **Use case 2.** Screenshot the Photos selection with its checkmarks, the share sheet showing Print Family Photo, the
+   extension's preview of the two photos and the swipe to the second one.
+4. **Stable status bar:** `xcrun simctl status_bar <udid> override --time 9:41 --batteryState charged --batteryLevel 100
+   --wifiBars 3 --cellularBars 4` in `scripts/simulator-fixture.sh`.
+5. **Publishing.** `.github/workflows/screenshots.yml` publishes the PNGs and, for each demo clip, an animated GIF (inline in
+   the pull request comment, small: 360 px wide, about 10 frames per second) next to the MP4 as a download link. The comment
+   says that a video can be played in the pull request only by dragging the MP4 into the description in the web editor.
+6. **Privacy.** No `ls -l`, hierarchy dump, xcresult or log is published or pasted: only the PNG, GIF and MP4 files made by the
+   tests; check the PNGs and the first and last frames of each clip for the username, the home folder and notifications.
