@@ -12,3 +12,9 @@ gfm note base | <p>Une introduction.</p> <p>:::{note}<br> Installer le serveur.<
 gfm note A | <p>Une introduction.</p> <p>:::{note}</p> <p>Installer le serveur.<br> :::</p>
 gfm note blank base | <p>Une introduction.</p> <p>:::{note}</p> <p>Installer le serveur.</p> <p>:::</p>
 gfm note blank A | <p>Une introduction.</p> <p>:::{note}</p> <p>Installer le serveur.</p> <p>:::</p>
+4 without comment | <p>::::{grid} 2 :::{grid-item-card} Étape un :class: tip Installer le <code>serveur</code>. ::: ::::</p>
+4 inside | <p>::::{grid} 2 :::{grid-item-card} Étape un :class: tip</p> <p>Installer le <code>serveur</code>. ::: ::::</p>
+4 above | <p>::::{grid} 2 :::{grid-item-card} Étape un :class: tip Installer le <code>serveur</code>. ::: ::::</p>
+5 without comment | <p>:::{grid-item-card} Préparer. ::: :::{grid-item-card} Installer le <code>serveur</code>. :::</p>
+5 inside | <p>:::{grid-item-card} Préparer. ::: :::{grid-item-card}</p> <p>Installer le <code>serveur</code>. :::</p>
+5 glued | <p>:::{grid-item-card} Préparer. ::: :::{grid-item-card} Installer le <code>serveur</code>. :::</p>
