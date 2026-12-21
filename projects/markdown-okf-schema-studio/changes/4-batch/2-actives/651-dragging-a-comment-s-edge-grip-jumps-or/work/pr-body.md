@@ -1,6 +1,6 @@
 ## Summary
 
-Dragging the grip at one end of a comment's highlight on text moved that end, but the highlight jumped while the pointer moved: with the end grip it went to the end of the block and back, with the start grip it shrank to one character and back. A release during a jump would also have saved the wrong edge. The highlight now follows the pointer character by character, on the first drag and on later ones, in a paragraph, a list item, a table cell and a nested admonition. The code block grip already behaved and is now protected by a test.
+Dragging the grip at one end of a comment's highlight on text moved that end, but the highlight jumped while the pointer moved: with the end grip it went to the end of the block and back, with the start grip it shrank to one character and back. The release sends the passage shown, so a release during a jump would have saved the wrong edge (**UNVERIFIED** in a real window). The highlight now follows the pointer character by character, on the first drag and on later ones, in a paragraph, a list item, a table cell and a nested admonition. The code block grip already behaved and is now protected by a test.
 
 ## Deliverables
 
@@ -37,7 +37,8 @@ Grade: 1. One style rule active only while a text grip is dragged, plus tests an
 
 ## Known gaps
 
-- **UNVERIFIED:** a drag in a real Studio window, before and after the fix. The page test runs in headless Chromium; the real-window recording and the check for a remaining flicker are not done yet.
+- **UNVERIFIED:** a drag in a real Studio window, before and after the fix. The page test runs in headless Chromium; no real-window recording was made, so a remaining flicker there is not ruled out. The existing real-window scenarios `comment-text-retarget` and `comment-retarget` pass in CI.
+- **UNVERIFIED:** that the new test fails on the previous code: it was seen failing from the first move in the author's run, and it was not rerun at the base. The counts in the table are the author's, not re-measured.
 - The highlight and the grips are still rebuilt at each change of the passage (3 changes and 16 grip elements for 24 moves, instead of 18 and 76). Whether this is visible in a real window is not known.
 - The local `just check` run: the `release-tests` step fails on this machine on 10 tests of `test_copilot_plugin_publish.py` ("Cannot open shim file", the scoop node shim), unrelated to this change; CI is the judge.
 
@@ -46,13 +47,13 @@ Grade: 1. One style rule active only while a text grip is dragged, plus tests an
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): the four text cases of the new test fail before the fix from the first move and pass after; the code block cases pass before and after.
+- [ ] New or changed tests (**UNVERIFIED** that they fail on the previous code, see Known gaps): the four text cases of the new test fail before the fix from the first move and pass after; the code block cases pass before and after.
 - [x] Requirements: scenario added to the grips requirement, markers in code and test, `just requirements-update` run.
 - [x] Changelog: one line under `## Unreleased`.
-- [ ] Local gates
-- [ ] Evidence
-- [ ] Review
-- [ ] Verified
-- [ ] CI green
+- [ ] Local gates at `c1d2f6f`: `just check`: format, compile, boundaries, browser, limits, markers, settings, exports, security and requirements-lint pass; `release-tests` fails on this machine (node shim) and the unit step could not finish there (local dependency problem); CI is the judge.
+- [ ] Evidence: after at `c1d2f6f`; no before/after screenshot (a drag is not a still).
+- [x] Review: approved at `c1d2f6f` (first round at `5d8b92e`).
+- [x] Verified at `c1d2f6f`.
+- [x] CI green at `c1d2f6f`: pull request run and full run (integration, acceptance, perf, stress) succeeded.
 
 </details>
