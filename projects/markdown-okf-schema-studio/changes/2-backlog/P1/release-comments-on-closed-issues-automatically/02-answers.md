@@ -14,3 +14,8 @@ Intent: when a release is published, every issue it closes gets a fixed "Release
 - Q11 (Chief of Staff): `needs: package` is unchanged. After a recovered publication, running the script by hand is enough, and the recovery step of the release process says so.
 - Q12 (Chief of Staff): the job runs outside the `release` environment.
 - Q8 Evidence (Chief of Staff): a dry-run mode lists the issues and the text without posting. It is run against the 1.18.0 range, and the script has unit tests. Nothing is posted before a real release (floor 6: a release stays the owner's word).
+
+## After the spec-critic (Chief of Staff, 2026-12-21)
+
+- Q13: the job posts only for the tag of the current `package.json` version on `main`. A dispatch on an older tag runs the script in dry-run mode, reports what it would post and posts nothing. There are no retroactive comments.
+- Q14: the job is named `comment-issues`.

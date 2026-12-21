@@ -1,0 +1,4 @@
+5:✖ CR-632: a comment is created and deleted in place, then an edit brings the thread and the blocks below back, whole: the page is the loaded page (2853.5335ms)
+15:✖ failing tests:
+18:✖ CR-632: a comment is created and deleted in place, then an edit brings the thread and the blocks below back, whole: the page is the loaded page (2853.5335ms)
+19:  AssertionError [ERR_ASSERTION]: the block says the line it has in the text

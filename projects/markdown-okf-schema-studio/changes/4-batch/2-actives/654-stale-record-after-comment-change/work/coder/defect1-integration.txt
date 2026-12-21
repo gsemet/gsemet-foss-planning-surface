@@ -1,0 +1,15 @@
+STEP start: stale-record-after-thread-change
+(node:50200) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `Code --trace-deprecation ...` to show where the warning was created)
+real window bounds: {"screen":{"width":3440,"height":1440}}
+[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
+stale-record-after-thread-change:
+
+STEP failed: stale-record-after-thread-change (4717 ms): 1: a comment, then an edit that brings the blocks back to their former lines: the block says the line it has in the text
+
+'483' !== '477'
+
+AssertionError [ERR_ASSERTION]: 1: a comment, then an edit that brings the blocks back to their former lines: the block says the line it has in the text
+
+'483' !== '477'
+

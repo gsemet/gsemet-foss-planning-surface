@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Run Drivers on other T3 Code environments (Foreman allocates)",
-  "summary": "P2, grill open: trial ended, CR-101 merged by hand; no recorded gate, verifier or PR on Board; briefs hand-copied; lease/clock issues. Ready to restate and split into CRs with the user.",
+  "summary": "P2, grill open: the user chose one CR, study then code: this CR becomes the study (trial findings Q1-Q34), one code CR follows. Open: what the study delivers (report only, or PR and paths).",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "d889e57a1480d2a8cc52b2e90c50a9ab3fc20971a85b01a727379f738cf233ef",
-    "02-answers.md": "cbc399ee814198f6d15f48b2d8e1fc12fe5ccbd3a80760b9b5c9eea73fec7162",
+    "02-answers.md": "60a83178c01618d2a617492d5be91b3ebfb119e2534ebbcc74297b393e089f0d",
     "intake/request.md": "f5b2770fc937b9a1c411c0ea92763cdcaef1eec7c78072baf5e292b6d825f8a8"
   },
-  "summarized": "2026-12-20T17:47:00Z"
+  "summarized": "2026-12-21T22:46:00Z"
 }

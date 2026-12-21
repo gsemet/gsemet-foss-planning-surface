@@ -1,0 +1,10 @@
+2:✖ CR-632: a comment is created and deleted, then a block elsewhere is edited: the page is the loaded page (11363.9114ms)
+3:✖ CR-632: a comment is created, then an edit brings the blocks back to their former lines: the page is the loaded page (10682.2792ms)
+4:✖ CR-632: a comment is created, then an edit of the first and the last chunk brings the blocks back, whole: the page is the loaded page (2599.6822ms)
+15:✖ failing tests:
+18:✖ CR-632: a comment is created and deleted, then a block elsewhere is edited: the page is the loaded page (11363.9114ms)
+19:  AssertionError [ERR_ASSERTION]: a comment is created and deleted, then a block elsewhere is edited: the edited Studio is not the loaded one: content, token 531: ["<pre tabindex=\"0\">","<code class=\"shiki language-ts\" data-end-line=\"245\" data-line=\"243\" data-sphinx-preview-block=\"source-block-90\" data-sphinx-preview-document=\"file:///project/doc.md\" data-sphinx-source-end-line=\"245\" data-sphinx-source-file=\"/project/doc.md\" data-sphinx-source-line=\"243\" tabindex=\"0\">","<sp
+38:✖ CR-632: a comment is created, then an edit brings the blocks back to their former lines: the page is the loaded page (10682.2792ms)
+39:  AssertionError [ERR_ASSERTION]: the block says the line it has in the text
+55:✖ CR-632: a comment is created, then an edit of the first and the last chunk brings the blocks back, whole: the page is the loaded page (2599.6822ms)
+56:  AssertionError [ERR_ASSERTION]: the block says the line it has in the text

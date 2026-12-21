@@ -1,0 +1,17 @@
+STEP start: stale-record-after-thread-change
+(node:35560) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `Code --trace-deprecation ...` to show where the warning was created)
+real window bounds: {"screen":{"width":3440,"height":1440}}
+[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
+stale-record-after-thread-change:
+1: a comment, then an edit that brings the blocks back to their former lines: path delta, 480 elements compared, equal to a loaded page
+2: a comment, then the same edit with the last chunk changed too (the whole content): path full, 480 elements compared, equal to a loaded page
+STEP failed: stale-record-after-thread-change (10024 ms): 3: a comment deleted, then an edit that brings the thread and the blocks back: the block says the line it has in the text
+
+'477' !== '483'
+
+AssertionError [ERR_ASSERTION]: 3: a comment deleted, then an edit that brings the thread and the blocks back: the block says the line it has in the text
+
+'477' !== '483'
+
+	at play (c:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-654\out\test\integration\staleRecordAfterThreadChange.test.js:244:20)

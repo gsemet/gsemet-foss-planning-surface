@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Run detect-secrets in just check and document pinned digests",
+  "summary": "Spec final with answers and 3 critic fixes: check-secrets in just check (tracked+untracked, one exclude pattern keeping vendor/, judged like security-scan, skipped in static CI, Linux not run), 10 test digests built at run time, baseline cleaned, CONTRIBUTING updated. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "61bb3b33a7a24150231788b7fd3830cfa26ce97f8350893d052adb97ce4fba7e",
+    "03-change-spec.md": "e5a078d7f32c713c84256187d18bd4d4fd412e728662a1ad976cf89da672beda",
+    "intake/request.md": "8f600085f7310b925a8d26f9e2759825f089841c3b3945522830579acbea9f56"
+  },
+  "summarized": "2026-12-21T22:44:41Z"
+}
