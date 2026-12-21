@@ -7,11 +7,13 @@ stopped matching what the site does, nine scenarios lost their test marker, and 
 delivery SwRS kept naming the viewer tests that PR deleted. Release 1.18.0 shipped with these gaps named in its
 notes. This change makes the delivery requirements say again what the site does today, and puts a test, or a
 declared gap, under every scenario that lost one. The owner approved each rewrite below on 2026-12-21
-(`02-answers.md`, "Oui à tout").
+(`02-answers.md`, "Oui à tout"); the Chief of Staff settled the four points the spec left open on the same day,
+following that answer and the constitution (see "Decisions of the Chief of Staff").
 
 One pull request, in the Studio repository (`C:/Users/gaeta/Projets/markdown-okf-schema-studio`). No change to
 `src/`: the behaviour under test is the site wrapper `test/site/requirementsSite/` and the okfreq chunks it
-embeds.
+embeds. Every requirement rewording here is a contract wording change with no product change, and the PR body
+lists each one as such.
 
 Reference: `intake/deliv-gaps-before-after.html` (the before/after report of PR #747: before = 4d98eed4,
 after = 531ed6eb). It is evidence, not a mock; it holds the exact messages, HTML and widths quoted below.
@@ -30,21 +32,25 @@ after = 531ed6eb). It is evidence, not a mock; it holds the exact messages, HTML
 
 ## What changes
 
-### 1. DELIV-001 S1: the real example, as a Known issue (answer 1)
+### 1. DELIV-001 S1: today's output, and the target as a Known issue (answer 1, decision 1)
 
 File: `requirements/tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-001.md`.
 
-- Add under `### Known issues` an entry that states the current output, for example: "Known issue: the
-  excerpts of the real example on the Requirements home are plain code blocks, without colour, without the
-  line numbers of the file and without the marker line highlighted (okfreq 0.20 chunks write them so)."
-  Facts from the report: 0 coloured spans in both `<pre>`, no line numbers, no highlighted band; the example
-  shown is the first active SwRS okfreq finds with scenarios, implemented and tested
-  (`html_model.py`, `model.example`), today SwRS-MDOKFSTUDIO-DELIV-001 itself.
+- The THEN of S1 is reworded to today's output: the statement and a scenario of one real requirement, with the
+  marker comment of its code and the marker comment of its test, each read from a source file, captioned with
+  its file and line (`<file>:<line>`) and shown as a plain code block. The words "in coloured code with the line
+  numbers of the file and the marker line highlighted" go. The rest of S1 (the three layers, the areas, the
+  chain diagram, the CI checks, 50 % / 100 % of the 2 marker targets, "Retired requirements", the Requirements
+  link) stays. Facts from the report: 0 coloured spans in both `<pre>`, no line numbers, no highlighted band;
+  the example is the first active SwRS okfreq finds with scenarios, implemented and tested (`html_model.py`,
+  `model.example`), today SwRS-MDOKFSTUDIO-DELIV-001 itself.
+- Under `### Known issues`, an entry names the target: "Known issue: the excerpts of the real example show
+  neither the line numbers of the file nor the marker line highlighted; this waits for okf-schema 0.20.1."
+  (wording the coder's, content as given).
 - The request to okf-schema (a 0.20.1 with line numbers and a highlighted marker line) is outside this CR:
   the Chief of Staff passes it on later, on the owner's word. Nothing in this PR asks okf-schema for it.
-- Whether the THEN of S1 is also reworded to the current output is open question 1.
 
-### 2. DELIV-001 S3 and DELIV-011 S2: the build stops (answer 2)
+### 2. DELIV-001 S3, its statement, and DELIV-011 S2: the build stops (answer 2, decision 4)
 
 Files: `SwRS-MDOKFSTUDIO-DELIV-001.md`, `SwRS-MDOKFSTUDIO-DELIV-011.md`.
 
@@ -63,8 +69,10 @@ Files: `SwRS-MDOKFSTUDIO-DELIV-001.md`, `SwRS-MDOKFSTUDIO-DELIV-011.md`.
   from this file when the report was built.", so the clause does not hold and is removed. The coder confirms
   this on the installed package (read the installed `html_pages.py`, or run okfreq on a scratch bundle) and
   writes the outcome in the PR body. If it turns out true after all, it stays and gets a test.
-- The Normative behavior and `description:` of DELIV-001 still say "or states that the report was not
-  generated", which the reworded S3 contradicts: open question 4.
+- The Normative behavior and the `description:` of DELIV-001 are reworded in this CR so they agree with S3:
+  "or states that the report was not generated" becomes that the build stops, naming what is missing, when the
+  chunks are missing or are not an okfreq report manifest. Both texts say the same thing (the `description:`
+  is the statement on one paragraph).
 - DELIV-011 S2 (boundary, "No report"), reworded with S3: GIVEN no chunks manifest, or a file that is not an
   okfreq report manifest; THEN the build stops with the same message (exit 1) and writes no search index.
 - Tests: the existing tests in `test/site/requirementsSite/manifest.test.ts` (lines 21, 27, 34) and
@@ -110,7 +118,7 @@ the site build starts.
 - What only the first CI run proves: okfreq and Mermaid in Chromium on Linux, and the job's total time with
   the added tests (areas 3, 5, 6) under its timeout.
 
-### 5. DELIV-036 S2: the waiver only in the acceptance-paths mode (answer 4)
+### 5. DELIV-036 S2: the waiver only in the acceptance-paths mode (answer 4, decision 2)
 
 File: `SwRS-MDOKFSTUDIO-DELIV-036.md`.
 
@@ -118,13 +126,17 @@ File: `SwRS-MDOKFSTUDIO-DELIV-036.md`.
   `acceptance_exemption: true` and a reason has each path carry a "waived" badge and the reason in place of
   the accepted files. The scenario says that this project uses `linked-swrs-and-validation-test`
   (`requirements/config.yml`, `strs_test_coverage_mode`), where okfreq ignores the exemption and the page
-  shows "Accepted by 0" and no reason, and that no StRS of the project uses an exemption today. Keep the
-  "with or without a trace file" variant (see open question 2).
+  shows "Accepted by 0" and no reason, and that no StRS of the project uses an exemption today.
+- "With or without a trace file": okfreq 0.20 reads no trace file, so the clause is reworded to the case that
+  exists now: a use case whose paths no marker names. The test below checks it. If the badge and the reason
+  show there too, S2 says "whether or not a marker names its paths"; if they do not, the clause is dropped
+  (and the PR body says which, and why).
 - Test, in the okfreq-step test file of area 3: a scratch bundle whose `config.yml` sets
   `strs_test_coverage_mode: linked-swrs-and-acceptance-paths` and one StRS with `acceptance_exemption: true`
   and `acceptance_exemption_reason`; the chunk body of the use case holds, on each path row,
-  `<span class="tag waived">waived</span>` and the reason under "Accepted by". The variant without a trace file
-  is tested too (answer 4). Marker: `@tests_req SwRS-MDOKFSTUDIO-DELIV-036#S2`.
+  `<span class="tag waived">waived</span>` and the reason under "Accepted by". A second case of the same test,
+  or a second test, has the same use case with no `@tests_req` / `@accepts_req` marker naming any of its paths
+  anywhere in the scratch project, and checks the same. Marker: `@tests_req SwRS-MDOKFSTUDIO-DELIV-036#S2`.
 - Verification notes rewritten (they start mid-sentence today and name S3/S4 and `pages.test.ts`,
   `model.test.ts`): they name `chunks.test.ts` for S1 and the new test for S2.
 
@@ -150,7 +162,7 @@ Files: `SwRS-MDOKFSTUDIO-DELIV-008.md`, `test/site/siteLayout.browser.test.ts`.
   loosened; an overlap it finds is a real finding (see "If a restored test fails").
 - Verification notes of DELIV-008 rewritten: no `requirementsViewer/` file; name the tests above.
 
-### 7. The nine lost markers: a test, or a declared gap (answer 6)
+### 7. The nine lost markers: a test, or a declared gap (answer 6, decision 2)
 
 For each scenario below, the coder restores a Studio-side test where one can check the scenario, otherwise the
 SwRS declares the gap (a line in its Verification notes, "Not tested since okfreq 0.20: …, why"). Where okfreq
@@ -162,7 +174,7 @@ decision; the coder may choose another place.
 | Scenario | What it says | Lead |
 | --- | --- | --- |
 | DELIV-001 S4 | no SwRS needs markers: the figures read "n/a" | scratch bundle whose only SwRS is exempt; okfreq's `percent` writes `n/a` for a zero whole |
-| DELIV-001 S6 | no `requirements-trace.json`: counts n/a, the page says the trace file was not generated | okfreq 0.20 `generate-report` takes no trace file (its options are `--output-json`, `--output-summary-md`, `--html-single`, `--html-site`, `--html-chunks`, `--require-diagrams`, `--folder-links`); likely a declared gap, see open question 2 |
+| DELIV-001 S6 | no `requirements-trace.json`: counts n/a, the page says the trace file was not generated | okfreq 0.20 `generate-report` takes no trace file (its options are `--output-json`, `--output-summary-md`, `--html-single`, `--html-site`, `--html-chunks`, `--require-diagrams`, `--folder-links`). Decision 2: reword S6 to what the home shows today in the nearest case that exists (for example, requirements whose paths and scenarios no marker names: declared counts kept, tested counts at 0) if a test can show it; otherwise declare the gap |
 | DELIV-001 S7 | the "How it works" diagram: three labelled rows, the boxes and the three markers | real chunks: the home page's diagram labels and marker boxes (`html_pages.py`, `_diagram_box`), at least in the HTML; the geometry (same top, no crossing) in the browser |
 | DELIV-008 S2 | two paths share states: one `join` circle, one group per shared step, "2 paths" line, legend | real chunks: a use case with two paths that share a state, or a scratch bundle |
 | DELIV-008 S3 | no Main paths: "paths are not written yet", behaviours listed, no map | scratch bundle with a StRS without `### Main paths`, or a real one if any exists |
@@ -172,26 +184,27 @@ decision; the coder may choose another place.
 | DELIV-014 S2 | no diagram section: the page is the page without this behaviour | real chunks: a use case without `### Use case diagram` has no `figure.ucd`, or a scratch bundle |
 
 Each restored test carries `@tests_req <SwRS-ID>#S<n>`. Each declared gap is a line in the SwRS and a line in
-the PR body.
+the PR body; a reworded DELIV-001 S6 is listed in the PR body as a contract wording change with no product
+change.
 
 Not part of the nine: DELIV-001 S2 and DELIV-009 S2 have no test marker either, but had none before PR #747
 (checked at 4d98eed4); they are out of scope.
 
-### 8. Verification notes of the delivery SwRS (answer 7)
+### 8. Verification notes of the thirteen delivery SwRS (answer 7, decision 3)
 
-The answer says eleven SwRS; a search of `requirements/tiers/swrs/delivery/` for `requirementsViewer`,
-`home.test.ts`, `pages.test.ts`, `model.test.ts`, `metroMap`, `mainPaths.test`, `useCaseDiagram.test`,
-`search.test.ts`, `bundle.test.ts`, `cards.test.ts`, `searchMatch.test.ts` and `idLayout.browser.test.ts` finds
-thirteen whose notes name a deleted file: DELIV-001, 007, 008, 009, 010, 011, 012, 013, 014, 016, 017, 018 and
-036 (see open question 3). Each Verification notes section names only test files that exist at the head of the
-PR and the tests that now carry its markers. The "Statement before the rewrite, kept for its details" lines
-are history and stay as they are.
+All thirteen delivery SwRS whose Verification notes name a deleted test file are updated: DELIV-001, 007, 008,
+009, 010, 011, 012, 013, 014, 016, 017, 018 and 036. The deleted files they name include
+`test/site/requirementsViewer/` (`home.test.ts`, `pages.test.ts`, `model.test.ts`, `metroMap.test.ts`,
+`metroMap.browser.test.ts`, `mainPaths.test.ts`, `useCaseDiagram.test.ts`, `search.test.ts`, `bundle.test.ts`,
+`cards.test.ts`, `searchMatch.test.ts`, `idLayout.browser.test.ts`, `write.test.ts`). Each Verification notes
+section names only test files that exist at the head of the PR and the tests that now carry its markers. The
+"Statement before the rewrite, kept for its details" lines are history and stay as they are.
 
 ### 9. Requirements bookkeeping
 
 - `just requirements-update` (generated file lists, coverage, navigation), committed.
-- A dated entry in `requirements/tiers/log.md` naming the rewritten scenarios, the restored markers and the
-  declared gaps.
+- A dated entry in `requirements/tiers/log.md` naming the rewritten scenarios and statements, the restored
+  markers and the declared gaps.
 - `just requirements-lint` and `just check-markers` green; `okfreq validate --check-links --project-root .` as CI
   runs it.
 
@@ -200,8 +213,25 @@ are history and stay as they are.
 - Commit types per `.agents/guidelines/git-commit-message.guidelines.md` (`test:` for the tests, `docs:` for
   the requirement text, or as the guideline says; no scope outside `fix` / `feat`). A `CHANGELOG.md` line only if
   the PR holds a `feat` or `fix` commit (pull-request guidelines, "CHANGELOG line").
-- The PR body (template sections) lists the requirement IDs changed, with their source and test files, the
-  outcome of the marker-file check of area 2, and every declared gap of area 7. No CR number in the body text.
+- The PR body (template sections) lists: the requirement IDs changed, with their source and test files; each
+  rewording (DELIV-001 statement, `description:`, S1, S3 and, if reworded, S6; DELIV-008 S4; DELIV-011 S2;
+  DELIV-036 S2) as a contract wording change with no product change; the outcome of the marker-file check of
+  area 2 and of the "no marker names its paths" check of area 5; every declared gap of area 7. No CR number in
+  the body text.
+
+## Decisions of the Chief of Staff (2026-12-21)
+
+Given on the owner's "yes to all" and the constitution, in answer to the spec's four questions:
+
+1. DELIV-001 S1: the THEN describes today's output (plain code blocks); the Known issue next to it names the
+   target (line numbers and a highlighted marker line), which depends on okf-schema 0.20.1. (Area 1.)
+2. DELIV-036 S2 "without a trace file": reworded to the case that exists now, a use case whose paths no marker
+   names, if the badge behaviour holds there; otherwise the clause is dropped. DELIV-001 S6: reworded to
+   today's behaviour if a test can show it, otherwise declared a gap. Each rewording is listed in the PR body
+   as a contract wording change with no product change. (Areas 5, 7, 10.)
+3. All thirteen delivery SwRS whose Verification notes name deleted test files are updated. (Area 8.)
+4. DELIV-001's Normative behavior and `description:` are reworded in this CR to agree with the reworded S3.
+   (Area 2.)
 
 ## If a restored test fails
 
@@ -233,7 +263,8 @@ the Chief of Staff with the failing case, and does not change the check's tolera
    scenario of area 7 is either listed with a test, or declared as a gap in its SwRS; DELIV-001 S3,
    DELIV-011 S2, DELIV-014 S3, DELIV-036 S2 and DELIV-008 S4 are listed with a test.
 5. No Verification notes of `requirements/tiers/swrs/delivery/` names a file that does not exist at the head
-   (a search for the deleted file names of area 8 finds none).
+   (a search for the deleted file names of area 8 finds none), and DELIV-001's statement, `description:` and
+   S3 no longer say the report "was not generated".
 6. `just requirements-lint`, `just requirements-update` (no diff after), `just check`, then `just preflight`
    (on Windows, its static and security stages).
 7. The PR's CI run: `static` and `viewer-graph` green at the head, with the new tests run (not skipped) in
@@ -241,18 +272,7 @@ the Chief of Staff with the failing case, and does not change the check's tolera
 
 ## Questions for the Chief of Staff
 
-1. DELIV-001 S1: the constitution says a requirement describes what the site does today and a known bug is
-   written "Known issue: …". Answer 1 asks for the Known issue. Is the THEN of S1 also reworded to the current
-   output ("shown as plain code blocks"), with the Known issue naming the missing colour, line numbers and
-   highlighted line, or does S1 keep its wording with the Known issue next to it?
-2. "Without a trace file": okfreq 0.20 `generate-report` reads no trace file (no `requirements-trace.json`
-   input; the chunks carry the tested files themselves). Answer 4 asks that DELIV-036 S2 be tested without a
-   trace file, and DELIV-001 S6 is about a missing trace file. What does "without a trace file" mean now: a
-   use case whose paths no test marker names, or is the clause dropped from DELIV-036 S2 (and DELIV-001 S6
-   declared a gap, or reworded)? Dropping or rewording is a contract change the answers do not give.
-3. Answer 7 says eleven SwRS; thirteen delivery SwRS name a deleted test file in their Verification notes
-   (DELIV-001, 007, 008, 009, 010, 011, 012, 013, 014, 016, 017, 018, 036). Does the CR update all thirteen?
-4. DELIV-001's Normative behavior and `description:` say the home "states that the report was not generated";
-   with S3 reworded to a stop (answer 2), they contradict it. Are they reworded in this CR to say the build
-   stops when the chunks are missing or are not an okfreq report manifest (a statement change the answers do
-   not name), or left as they are?
+1. DELIV-001 S5, DELIV-009 S5 and DELIV-036 S1 also speak of the trace file (`requirements-trace.json`, "with
+   no trace file …"), which okfreq 0.20 no longer reads. Their markers are in place, so they are outside the
+   answers and decisions; this spec leaves their text as it is. Should they get the same rewording as
+   DELIV-036 S2 in this CR, or go to a later one?
