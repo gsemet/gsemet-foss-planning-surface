@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Run Drivers on other T3 Code environments (Foreman allocates)",
-  "summary": "P2, grill open: no study (the trial was it); this CR is the code CR for running Drivers on another environment. Next: restate the scope in full and have the user confirm it.",
+  "summary": "P2, grill open: code CR scope confirmed (Driver on a linked environment, Driver observes/Board records, whole tool-made brief, unreachable/lease/clock). Open: allocation criteria beyond capability, destination, then restate.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "d889e57a1480d2a8cc52b2e90c50a9ab3fc20971a85b01a727379f738cf233ef",
-    "02-answers.md": "ae75ac645e3bbe64b7d19d010cce40acb5cb4b787d675b79b762c63f685b1af6",
+    "02-answers.md": "e51fa3433db919157932e7e49ddc346728fa1d248913d772ec95d2f4aac4b0e9",
     "intake/request.md": "f5b2770fc937b9a1c411c0ea92763cdcaef1eec7c78072baf5e292b6d825f8a8"
   },
-  "summarized": "2026-12-21T22:47:02Z"
+  "summarized": "2026-12-21T22:47:53Z"
 }

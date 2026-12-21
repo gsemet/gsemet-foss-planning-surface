@@ -1,0 +1,12 @@
+97:STEP start: setup
+99:STEP done: setup (1386 ms)
+100:STEP start: stale-record-after-thread-change
+105:1: a comment, then an edit that brings the blocks back to their former lines: path delta, 480 elements compared, equal to a loaded page
+106:2: a comment, then the same edit with the last chunk changed too (the whole content): path full, 480 elements compared, equal to a loaded page
+107:3: a comment deleted, then an edit that brings the thread and the blocks back: path full, 480 elements compared, equal to a loaded page
+108:4a: sequence 1 with edit mode on, blank lines and insertion bars: path delta, 513 elements compared, equal to a loaded page
+109:4b: sequence 3 with edit mode on, blank lines and insertion bars: path full, 513 elements compared, equal to a loaded page
+110:4c: sequence 2 with edit mode on, blank lines and insertion bars: path full, 513 elements compared, equal to a loaded page
+111:STEP done: stale-record-after-thread-change (62949 ms)
+114:RUNNER EXIT: every launch has ended but ProcessWrap x1 still held the process; exiting now (a leftover child of an aborted VS Code download is the usual cause)
+115:EXIT=0

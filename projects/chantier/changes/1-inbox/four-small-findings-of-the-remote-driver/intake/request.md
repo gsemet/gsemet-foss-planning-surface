@@ -1,0 +1,3 @@
+# Four small findings of the remote Driver trial
+
+Found by the Griller of the CR run-drivers-on-other-t3-code-environment, in a real trial (Windows Board, Mac Driver, CR-101). Each is small and stands alone. (1) foreman set stored the scratchpad session id instead of the Foreman session id. (2) take prints the lease end in UTC beside the local time; say one clock, or say which. (3) the t3code.json write-guard row is wrong once the plugin runs on a remote environment. (4) status prints the read-only board link, which is shareable but is not what status is for; check it does not leak into places it should not. Grill each one, drop what is not a defect.
