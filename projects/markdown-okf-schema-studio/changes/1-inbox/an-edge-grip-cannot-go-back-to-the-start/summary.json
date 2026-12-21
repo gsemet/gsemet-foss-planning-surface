@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Let a comment's start grip return to the start of its block",
+  "summary": "Specified, three questions open. Reproduced in the planner, not yet in a real window: the start edge is refused at the first character of untitled admonitions, alerts, task items, footnotes and a few others; in a quote's second paragraph the grips vanish. The end edge works.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "93b6a25a19516ee3e3b1257affd75b3ecf155878708c564c7019edc09746fd3e",
+    "03-change-spec.md": "8ed7ffef46a1f5424a04767e05bd43ea4dbd60117fa9bac1d86c51c76a53bf84",
+    "intake/request.md": "de2156cf548cc1e11fe7ad6882582ac550d17dce69493636c5b028b9daf577af"
+  },
+  "summarized": "2026-12-21T13:20:14Z"
+}

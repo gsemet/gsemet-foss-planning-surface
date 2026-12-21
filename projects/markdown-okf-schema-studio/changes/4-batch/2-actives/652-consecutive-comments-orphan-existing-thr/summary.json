@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "A new comment never breaks the thread written before it",
+  "summary": "Specified for batch-16. Commenting the block right after a thread makes that thread invalid and blocks reply, resolve and delete. The fix places the marker apart, checks all other threads, and makes damaged documents usable again. Real-window check is blocking. Two questions open.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "cd72d3d4d481d46accb6dd5231b5014daf53b9b1a1ed234f063ec1de4fe69c4b",
+    "02-answers.md": "9f3c8200b3c06931406c933a67b0c736bceebda14e0b27a8a495c29c64ac90eb",
+    "03-change-spec.md": "4d05a71d680a4daf919adb3dfab22df87690043b4c4678c1816d966eb1f3f100"
+  },
+  "summarized": "2026-12-21T13:21:14Z"
+}
