@@ -24,6 +24,7 @@ flowchart LR
 - `src/core/comments/inFileThreads.ts`, `threadOnlyChange.ts`: deletion without a leftover blank line.
 - Requirements `SwRS-MDOKFSTUDIO-REVIEW-045`, `-046`, `-048`, the user guide, the writing skill and one clarifying sentence of the CFM 0.1 text (the marker rule keeps its meaning and no example result changes, so no new version).
 - Tests: unit and session tests in LF and CRLF, and a real VS Code window test that plays the reproduction.
+- `CHANGELOG.md`: one user-facing line under Unreleased.
 
 ## Impacts
 
@@ -35,12 +36,12 @@ Grade: **2**. The placement and reading code is shared by the Studio canvas and 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check`
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code): 12 of 14 new unit tests and the window test fail on the previous core, verified at 600d3bf (carried to 4679902)
+- [x] Requirements: SwRS 045, 046, 048 updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates at 600d3bf: `just check` passes except `release-tests` (10 failures of the Copilot plugin publish tests, "Cannot open shim file", a local scoop shim, same on main); the later commit only adds the pull request to the changelog line
+- [x] Review: approved at 4679902
+- [x] CI green at 4679902 (pull request checks)
 
 ## Autonomous decisions
 
@@ -48,9 +49,10 @@ Grade: **2**. The placement and reading code is shared by the Studio canvas and 
 
 ## Known gaps
 
-- The changelog line does not yet name this pull request; it is added in a follow-up commit.
 - The Copilot canvas was not opened in a real window; both hosts share this code and the real-window check ran in a VS Code window.
 
 ## Internal references
 
 CR-652 orphan-thread.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

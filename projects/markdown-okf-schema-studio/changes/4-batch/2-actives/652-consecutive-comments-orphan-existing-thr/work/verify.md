@@ -1,6 +1,7 @@
 # Verify CR-652 (PR 761)
 Result: VERIFIED. Real window (item 9) played at the head, passes; fails on the pre-change core.
-Head: 600d3bf880ffeecfc8bb925e7932eb19ef555dbe
+Head: 4679902703231f13c690eac05a8f8f40760dbe45
+Delta pass at 4679902 (carried from 600d3bf): VERIFIED. `git diff 600d3bf 4679902` = CHANGELOG.md only, one line, `, PR #761` added in `(CR-652 orphan-thread, PR #761)`, the form of pull-request.guidelines.md (`(CR-463 change-bar-tooltip, PR #476)`). PR checks green at 4679902 (run 50869515304, all non-skipped pass). Heavy run 50869522807: all jobs success except `report` still in_progress. Other claims: carried from 600d3bf.
 Items 1-8: carried by CI at this head (unit, session, integration 1-3), plus unit file run here, before and after.
 Item 10: CI static, static-windows, security, visual 1-4 green at head; local preflight limited on Windows.
 PR body: renders, matches the diff; faults left to wording (below).
