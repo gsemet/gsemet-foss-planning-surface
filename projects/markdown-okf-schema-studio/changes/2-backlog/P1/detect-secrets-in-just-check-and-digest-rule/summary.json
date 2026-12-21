@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Run detect-secrets in just check and document pinned digests",
+  "summary": "Spec written from the request and batch-15 retro (no grill files): a check-secrets step in just check judged like security-scan, and CONTRIBUTING naming pinned digests built at run time, no baseline entry. 4 open questions: static CI jobs, untracked files, old allowances, paths.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "6264abe0723cacc964c30f3ef0ed3b935cf575711b7577e50b87c0a4c855353e",
+    "intake/request.md": "8f600085f7310b925a8d26f9e2759825f089841c3b3945522830579acbea9f56"
+  },
+  "summarized": "2026-12-21T22:32:40Z"
+}
