@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "GFM gaps leftovers: digit after @, Strikethrough on glued tildes",
+  "summary": "Spec written. Strikethrough on 5~10~20 gives 5~~10~~20; CFM row for ana@163.com; tests for one-side glued tildes and nine tags in removed containers (paragraph, blank line); real-window Ctrl+E in a cell. Digit rule and two critic points already met. 3 questions open.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "a8978b3bbe4e09809747fe4bd93432694f0ba5ee0d3194765b93918c347556fd",
+    "intake/request.md": "bb780ea93353029a213df6ecde6db1bc6c8940282dc323845130d8dcec67e5d1"
+  },
+  "summarized": "2026-12-21T22:25:08Z"
+}
