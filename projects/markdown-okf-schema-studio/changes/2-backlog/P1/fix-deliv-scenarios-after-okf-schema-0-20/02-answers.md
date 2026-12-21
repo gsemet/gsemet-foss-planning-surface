@@ -18,3 +18,13 @@ asked to run the CR tonight:
 7. The Verification notes of the eleven delivery SwRS that still name deleted viewer tests are updated in this CR.
 
 One pull request, in the Studio repository.
+
+## Chief of Staff decisions (2026-12-21)
+
+These follow the owner's "yes to all" and the constitution: a requirement describes what the site does today.
+
+- Q8: DELIV-001 S1's THEN describes today's output (plain code blocks). A Known issue next to it names the target, line numbers and a highlighted marker line, which depends on okf-schema 0.20.1.
+- Q9: DELIV-036 S2's "without a trace file" becomes "a use case whose paths no marker names", if the badge behaviour holds for that case. Otherwise the clause is dropped. DELIV-001 S6 is reworded to today's behaviour if a test can show it; otherwise it is declared a gap. The PR body lists each of these as a wording change in the contract, with no product change.
+- Q10: all thirteen delivery SwRS whose Verification notes name deleted test files are updated.
+- Q11: DELIV-001's Normative behaviour and `description:` are reworded, so that they agree with the reworded S3.
+- Q12: DELIV-001 S5, DELIV-009 S5 and DELIV-036 S1 still refer to `requirements-trace.json`. They get the same rewording as DELIV-036 S2 in this CR.
