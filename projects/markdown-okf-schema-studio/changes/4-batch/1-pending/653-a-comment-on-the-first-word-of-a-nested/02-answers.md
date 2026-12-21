@@ -65,3 +65,7 @@ inline after it; a line that opens with text takes it alone on the line above, i
   loose), the marker always goes alone after the list mark and the text goes to the next line, indented under it. One form, whatever the
   item holds. This replaces the owner's earlier "inline after the dash". Accepted cost, shown to them: Sphinx and MyST-Parser drop the
   class `simple` and may space the list a little more; mystmd adds an empty paragraph in a loose list. A task item is not concerned: inline after `[x] `.
+- nested-first-word-Q7: the owner's words, 2026-12-21: "Le rendu GitHub est le même". **Read by the Griller as A** (marker alone on its line,
+  inside the block, just above the text, for every `:::` block), told to the owner, to be confirmed in the closing restatement.
+  Measured on the exact example (`results-github-container.txt`): same words, same raw `:::`, one more paragraph break; identical when the
+  block already has a blank line under its opening. B (above the outermost block) changes nothing on GitHub.

@@ -1,0 +1,14 @@
+markdown nested base | <p>::::{note} :::{admonition} Avant de commencer :class: tip Installer le <code>serveur</code> prend dix minutes. ::: ::::</p> 
+markdown nested A | <p>::::{note} :::{admonition} Avant de commencer :class: tip</p> <p>Installer le <code>serveur</code> prend dix minutes. ::: ::::</p> 
+markdown nested B |  <p>::::{note} :::{admonition} Avant de commencer :class: tip Installer le <code>serveur</code> prend dix minutes. ::: ::::</p> 
+markdown note base | <p>Une introduction.</p> <p>:::{note} Installer le serveur. :::</p> 
+markdown note A | <p>Une introduction.</p> <p>:::{note}</p> <p>Installer le serveur. :::</p> 
+markdown note blank base | <p>Une introduction.</p> <p>:::{note}</p> <p>Installer le serveur.</p> <p>:::</p> 
+markdown note blank A | <p>Une introduction.</p> <p>:::{note}</p> <p>Installer le serveur.</p> <p>:::</p> 
+gfm nested base | <p>::::{note}<br> :::{admonition} Avant de commencer<br> :class: tip<br> Installer le <code class="notranslate">serveur</code> prend dix minutes.<br> :::<br> ::::</p>
+gfm nested A | <p>::::{note}<br> :::{admonition} Avant de commencer<br> :class: tip</p> <p>Installer le <code class="notranslate">serveur</code> prend dix minutes.<br> :::<br> ::::</p>
+gfm nested B |  <p>::::{note}<br> :::{admonition} Avant de commencer<br> :class: tip<br> Installer le <code class="notranslate">serveur</code> prend dix minutes.<br> :::<br> ::::</p>
+gfm note base | <p>Une introduction.</p> <p>:::{note}<br> Installer le serveur.<br> :::</p>
+gfm note A | <p>Une introduction.</p> <p>:::{note}</p> <p>Installer le serveur.<br> :::</p>
+gfm note blank base | <p>Une introduction.</p> <p>:::{note}</p> <p>Installer le serveur.</p> <p>:::</p>
+gfm note blank A | <p>Une introduction.</p> <p>:::{note}</p> <p>Installer le serveur.</p> <p>:::</p>
