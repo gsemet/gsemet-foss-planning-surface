@@ -61,3 +61,7 @@ inline after it; a line that opens with text takes it alone on the line above, i
   `2. <!-- COMMENT:t_x:start -->Installer<!-- COMMENT:t_x:end --> le` followed by `serveur` as inline code.
   Measured on that exact text: the list stays whole, but GitHub shows the backticks as text, and so do bold and links
   (`results-github-numbered-list.txt`). With plain text only, GitHub is unchanged. Taken back to the owner.
+- nested-first-word-Q8, **answered (owner, 2026-12-21): A.** For the first word of a plain list item (bullet or numbered, any depth, tight or
+  loose), the marker always goes alone after the list mark and the text goes to the next line, indented under it. One form, whatever the
+  item holds. This replaces the owner's earlier "inline after the dash". Accepted cost, shown to them: Sphinx and MyST-Parser drop the
+  class `simple` and may space the list a little more; mystmd adds an empty paragraph in a loose list. A task item is not concerned: inline after `[x] `.
