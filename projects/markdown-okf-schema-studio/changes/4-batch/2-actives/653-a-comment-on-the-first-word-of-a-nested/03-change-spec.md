@@ -36,6 +36,14 @@ is refused for its place. A thread written in an old place is read right at once
 - **CFM stays 0.1:** "met à jour la spec en la gardant en 0.1". CFM 0.1 is edited in place, no 0.2. This departs from the version rule of
   CONTRIBUTING.md ("The CFM specification": a changed rule makes a new version). It is the owner's word; the pull request states it.
 
+## The Chief of Staff's readings (not said by the owner, flagged to them)
+
+1. **Q12, "au chargement":** what the reader sees is right from the load; the file is rewritten at the next save, never by opening alone
+   (CR-652's guarantee). See "Old forms".
+2. **A word of a container title** (`:::{admonition} Title`, card, tab, dropdown) is R1: its line opens with a sign that keeps inline
+   content. The grill's R1 list names headings, table cells and task items only.
+3. **Q11 beyond the container:** a selection from a title that ends past the container's end widens to the top-level block, as today.
+
 ## Reproduction (on `main` at `66d7ea18`, kept from the third revision)
 
 | First word of | Today |
@@ -194,8 +202,8 @@ previous line, as today (before its hard break, if any). An own line would split
   list. Readers without footnote support show one more break in a footnote's raw text.
 - mystmd shows cards and tabs as code, so a marker in them shows, as any marker there does today.
 - R1 table pipes: Python-Markdown in a `:::` body and mistune in a list or quote already show no table; their raw text gets the pipes.
-- Titles: Sphinx and MyST-Parser build a class from an admonition's title, so a marker in the title changes that class (already
-  accepted for a comment on a title word).
+- Titles (with reading 2 above): Sphinx and MyST-Parser build a class from an admonition's title, so a marker in the title changes that
+  class, as a comment inside a title already does today. Not in the owner's list; flagged with reading 2.
 - GitHub drops a space in the hidden permalink label of a heading holding any comment (already true today).
 
 ## Reading: where a passage starts
