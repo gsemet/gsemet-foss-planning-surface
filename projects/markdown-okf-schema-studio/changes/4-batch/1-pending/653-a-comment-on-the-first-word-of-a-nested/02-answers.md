@@ -84,3 +84,17 @@ inline after it; a line that opens with text takes it alone on the line above, i
 - The owner then asked for the complete list of the syntax changes, before the specification.
 - First item of a list (owner, 2026-12-21): the same form as every item, marker alone after the list mark and the text on the next line, not the
   marker above the list. One form for every item. Cost already accepted with Q8 (class `simple`, spacing in the `basic` and `alabaster` themes).
+- Rules 4 and 5 of the first catalogue (owner, 2026-12-21): "pourquoi tu ne fais pas" the marker inside the card under its option lines, and "pareil
+  pourquoi pas" for the second card. **This replaces Q10's A:** in every `:::` block (admonition, card, tab, dropdown, any depth, second card
+  included), the marker goes alone on its line inside the block, just above the text, under the title and option lines. No glued form.
+- Later paragraph of a list item (owner, 2026-12-21): "Non ca doit etre" the marker alone on its own line, indented like the paragraph, just above it,
+  not glued. Measured on GitHub: unchanged (`results-github-container.txt`).
+- **Accepted (owner, 2026-12-21):** "Si eventuellement ca veut dire qu'une ligne vide apparaitra sur gitihub temporairement je peux vivre avec". The
+  paragraph break that GitHub and the plain readers add in a `:::` body they already show raw is accepted. "No effect on the rendering" stays the
+  principle for every reader that renders the block (MyST, Sphinx, mystmd for notes).
+- Footnote, measured on GitHub: marker alone after `[^1]: `, text on the next indented line, is unchanged; inline after `[^1]: ` shows bold raw.
+  Readers without footnote support (markdown-it, marked, markdown-it-myst, markdown-it-py, cmark-gfm) already show the footnote as a paragraph and
+  see one more break.
+- The owner asked for the catalogue again, complete and simpler. Redone by the Griller as R0 to R4 plus one exception (continuation line of the same
+  paragraph: end of the previous line, as today, since an own line splits the paragraph in every reader). Proposed with it: Q11 and Q12 resolve since
+  a marker above a block keeps today's meaning, "from the title". Awaiting the owner's confirmation.
