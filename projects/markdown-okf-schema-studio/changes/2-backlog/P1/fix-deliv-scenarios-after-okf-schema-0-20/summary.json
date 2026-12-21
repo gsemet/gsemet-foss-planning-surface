@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Bring the delivery SwRS back in line with the okf-schema 0.20 site",
-  "summary": "Rewords DELIV-001/008/011/036 to today's okfreq 0.20 site, restores the lost test markers or declares gaps, updates 13 Verification notes. CoS decisions of 2026-12-21 folded in. One open question: trace-file wording in DELIV-001 S5, 009 S5, 036 S1.",
+  "summary": "Rewords DELIV-001/008/009/011/036 to today's okfreq 0.20 site (no trace file), restores lost test markers or declares gaps, updates 13 Verification notes. CoS decisions Q8-Q12 of 2026-12-21 folded in; no open question.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "a80e865df6e6e266f8c966e583eaa0f4554f11f26809cdec397e31fe05ed40d7",
-    "03-change-spec.md": "57281ba424b9094ff4e17a2abc90fd694ace7d5bccf64f1157869ca043cdafc7",
+    "02-answers.md": "768d967ab1f873a208aac23cd83785ca306a4ccd6abaac1b46c437ed5e177036",
+    "03-change-spec.md": "fc8c4c7e44bcaca0a8dfdb9c36212af0a166b588966697333c90f1128017c25d",
     "intake/request.md": "08ee9852bd26d0e3b8df21f77c1a41c3e05dd85c35c5f79c4a41023f5cebfe48"
   },
-  "summarized": "2026-12-21T22:38:18Z"
+  "summarized": "2026-12-21T22:40:05Z"
 }
