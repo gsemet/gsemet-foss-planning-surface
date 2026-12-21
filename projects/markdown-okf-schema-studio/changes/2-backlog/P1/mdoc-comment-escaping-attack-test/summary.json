@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "title": "Prove or fix the escaping of MyST comments in the fast HTML writer",
-  "summary": "Spec written from the request only (no grill files): attack test of % comments holding --> through writer, sanitizer and CSP page; if markup gets out, escape like hast-util-to-html. Open: grill status, which SwRS, what counts as escape.",
+  "summary": "Spec ready, critic fixes applied: attack test of % comments holding --> (writer, sanitizer, web host and VS Code webview pages); writer escape confirmed at e4516b2a, fix escapes like hast-util-to-html; new PREVIEW-012 scenario. No open questions.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "03-change-spec.md": "22b1cc0ac21becca8ecf4c79c4599b676b3768143c17f98e249fca4992adc885",
+    "03-change-spec.md": "f4d441d549ae79a7192e33cf3b1c1a2ea3058eedf0f71d3b0728f4909875c2f1",
     "intake/request.md": "b198b94bb21ec9a275388648bae9ace87d2bf9fc0618beb8f764f284e955fc98"
   },
-  "summarized": "2026-12-21T22:23:33Z"
+  "summarized": "2026-12-21T22:28:04Z"
 }

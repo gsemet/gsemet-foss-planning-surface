@@ -229,7 +229,7 @@ PR. A test that guards a shipped file reads that file at the head under test, no
 
 ## Questions for the Chief of Staff
 
-1. **Second press on `5~~1|0~~20`.** The owner's answer covers the first press. A second press meets an
+1. **Answered by the owner (2026-12-21): A, keep main's removal (`51|020`), pinned by a test row.** Second press on `5~~1|0~~20`. The owner's answer covers the first press. A second press meets an
    ordinary `~~` pair, and main removes it: `51|020`, the numbers' separators are gone. The button cannot
    tell a pair it made from one the writer typed. *Recommended:* keep main's removal (the button does not
    remember), pinned by a test row; the alternative is that a second press gives back `5~1|0~20`.

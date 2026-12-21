@@ -1,0 +1,20 @@
+# Answers (owner, 2026-12-21)
+
+The owner approved, in one answer ("Oui à tout"), the seven recommendations of the PR #747 report as put by the Chief of Staff, and
+asked to run the CR tonight:
+
+1. DELIV-001 S1: a "Known issue" in the SwRS. The okf-schema 0.20.1 request (line numbers and a highlighted marker line in code
+   excerpts) is outside this CR; the Chief of Staff passes it on later, on the owner's word.
+2. DELIV-001 S3 and DELIV-011 S2: reworded to "the build stops with the message … (exit 1)" ("The requirements chunks are
+   missing…" / "this file is not an okfreq report manifest"). The clause "an unreadable marker file is left out" is checked: kept if
+   true, removed if not.
+3. DELIV-014 S3: accepted; the scenario's test marker goes on a test of the okfreq chunks step; Verification notes updated.
+4. DELIV-036 S2: reworded: the "waived" badge exists only in the coverage mode `linked-swrs-and-acceptance-paths` (the project uses
+   `linked-swrs-and-validation-test`); the variant without a trace file is tested.
+5. DELIV-008 S4: reworded to "rounded to the pixel"; the S4 test marker comes back with the 85 % check and the 0.5 px tolerance; a
+   test covers "no text overlaps" again.
+6. The nine lost test markers (DELIV-001 S4, S6, S7, DELIV-008 S2, S3, DELIV-009 S3, S4, DELIV-010 S1, DELIV-014 S2): a test is
+   restored for each where possible, otherwise the SwRS declares the gap.
+7. The Verification notes of the eleven delivery SwRS that still name deleted viewer tests are updated in this CR.
+
+One pull request, in the Studio repository.

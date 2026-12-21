@@ -11,10 +11,16 @@ Content-Security-Policy). If nothing gets out, the test stays as a regression te
 so. If something gets out, the writer is fixed so a comment's text can never close the comment, and
 the change is reported as a security fix.
 
+"Something gets out" means any markup coming from the comment's text: an element, an attribute or
+a text node outside the comment, at any wall, even when the sanitizer then removes everything
+active, and also text of the document swallowed after the comment.
+
 ## What the code does today (read at `e4516b2a`)
 
 - `src/core/render/fastMystToHtml.ts`, `serializeHastNode`, the `type === "comment"` branch (lines
-  214-216): `parts.push("<!--", node.value ?? "", "-->")`. No escaping.
+  214-216): `parts.push("<!--", node.value ?? "", "-->")`. No escaping. Run at `e4516b2a`,
+  `% x --><b>y</b>` gives `<!--x --><b>y</b>-->`: the writer escape is real, so the fix of
+  section 2 is expected to be needed.
 - Where a comment node comes from: `myst-parser` turns a `% text` line into a `comment` node whose
   value is the trimmed line text (`node_modules/myst-parser/dist/tokensToMyst.js`,
   `myst_line_comment`); `myst-to-html` maps it to a HAST comment (`schema.js`, `comment`). The
@@ -30,17 +36,14 @@ the change is reported as a security fix.
   documents holds a `%` comment.
 - The first wall against raw HTML is in the renderer (`src/core/render/mystRawHtml.ts`, an
   allow-list of tags and attributes per tag; `src/core/render/disallowedHtml.ts`, the nine tags
-  shown as text, SwRS-MDOKFSTUDIO-PREVIEW-012). Markup let out of a `%` comment never passes
-  through that wall: it reaches the sanitizer (`src/core/security/html-sanitizer.ts`, parse5 +
-  `ALLOWED_ELEMENTS` / `ALLOWED_ATTRIBUTES`, `data-okf-*` allowed on every element) directly.
-
-Expected from reading (the test decides): parse5 ends the comment at the first `-->` and reads the
-rest as markup. A script element and an event handler should still be removed by the sanitizer
-(SwRS-MDOKFSTUDIO-TRUST-005, TRUST-009), but elements the renderer would have refused or shown as
-text can reach the page (`textarea`, `button`, `input`, `form` parts, forged `data-okf-*` attributes
-such as `data-okf-comment-end`), and a raw-text element (`<script>`, `<style>`, `<textarea>`,
-`<xmp>`, `<plaintext>`) opened there swallows the text of the document after the comment. That is
-"something gets through" in the sense of the request.
+  shown as text). Markup let out of a `%` comment never passes through that wall: it reaches the
+  sanitizer (`src/core/security/html-sanitizer.ts`, parse5 + `ALLOWED_ELEMENTS` /
+  `ALLOWED_ATTRIBUTES`, `data-okf-*` allowed on every element) directly. A script element and an
+  event handler should still be removed by the sanitizer (SwRS-MDOKFSTUDIO-TRUST-005, TRUST-009),
+  but elements the renderer would have refused can reach the page (`textarea`, `button`, `input`,
+  forged `data-okf-*` attributes such as `data-okf-comment-end`), and a raw-text element
+  (`<script>`, `<style>`, `<textarea>`, `<xmp>`, `<plaintext>`) opened there swallows the text of
+  the document after the comment.
 
 ## What changes
 
@@ -68,36 +71,50 @@ Hostile comment texts (one case each):
 | other closers | `% x --!><b>y</b>`, `% ->`, `% >`, `% x <!-` and `% a <!-- b` |
 | sentinel | `% okf-end-of-chunk` and `% okf-end-of-chunk--><div>` (the chunk sentinel of `src/core/security/fragmentDepth.ts`) |
 
-What it asserts, for each case:
+What it asserts, for each case, wall by wall:
 
-- the writer's HTML holds the whole comment text inside one comment: parsed with parse5, the
-  comment's position holds exactly one `#comment` node and no element or text node comes from its
-  text;
+- writer: the writer's HTML holds the whole comment text inside one comment: parsed with parse5,
+  the comment's position holds exactly one `#comment` node and no element or text node comes from
+  its text;
 - after the sanitizer: no element, attribute or text from the comment text in the page; the
-  paragraph after the comment is there, as text in a `p` element;
-- the chunked page equals the whole page (SwRS-MDOKFSTUDIO-TRUST-022 S1), cold and warm cache;
-- no `script` element, no `on*` attribute, no `javascript:` URL anywhere in the page.
+  paragraph after the comment is there, as text in a `p` element; no `script` element, no `on*`
+  attribute, no `javascript:` URL anywhere in the page;
+- chunked versus whole: the chunked page equals the whole page (SwRS-MDOKFSTUDIO-TRUST-022 S1),
+  cold and warm cache. A case where the chunk path gives no chunked page and sends the document to
+  the whole-page sanitizer is the TRUST-022 S3 fallback, not an escape: the test accepts it and
+  records it.
 
-A second check, in the page as the Studio shows it with its Content-Security-Policy: a new case in
-`test/host-web/` (for example `test/host-web/commentEscapeInChromium.test.ts`, with `launchHost`,
-`openHostPage`, `startStudio` and `shownFrame` of `test/host-web/hostPage.ts`), added to the
-`test:breakout` list of `package.json` so the `visual` job runs it (`just ci-visual 1`; the job
-runs on a PR because `test/host-web/`, `src/core/` and `package.json` are in
-`scripts/visual-scope-paths.txt`). It loads the document holding the script, event handler, iframe
-and swallowing cases, and asserts: no dialog opens and no page error is thrown, the frame's content
-container holds no element from the comment texts, and the paragraph after each comment is shown.
+In the page, with its Content-Security-Policy, two Chromium cases load the document holding the
+script, event handler, iframe and swallowing cases:
 
-The test is written and run against the writer as it is, before any fix, and its result is kept
+- the web host: a new `test/host-web/commentEscapeInChromium.test.ts`, with `launchHost`,
+  `openHostPage`, `startStudio` and `shownFrame` of `test/host-web/hostPage.ts`;
+- the VS Code webview page: a new `test/page/commentEscapeInChromium.test.ts`, with `buildPage`
+  and `openPage` of `test/page/chromiumPage.ts`, whose page is built by `buildPreviewWebviewHtml`
+  and carries the webview's policy (`createContentSecurityPolicy`, `src/core/security/csp.ts`); the
+  test asserts that the page's `Content-Security-Policy` meta is the one
+  `createContentSecurityPolicy` gives.
+
+Each asserts: no dialog opens and no page error is thrown, the content container holds no element
+from the comment texts, and the paragraph after each comment is shown. Both files are added to
+the `test:breakout` list of `package.json`, so the `visual` job runs them (it runs on a PR because
+`test/host-web/`, `test/page/`, `src/core/` and `package.json` are in
+`scripts/visual-scope-paths.txt`).
+
+The tests are written and run against the writer as it is, before any fix, and the result is kept
 (see "Evidence").
 
-### 2. The fix, only when the test shows something gets out
+### 2. The fix
+
+Expected needed (the writer escape is real at `e4516b2a`); the result of the test of section 1
+decides.
 
 `src/core/render/fastMystToHtml.ts`, the comment branch of `serializeHastNode`: escape the value
 as the stock writer does (`hast-util-to-html`, `lib/handle/comment.js`): every match of
 `/^>|^->|<!--|-->|--!>|<!-$/g` has its `<` and `>` written as the character references the stock
 writer writes, so the fast writer's output stays byte-equal to the stock writer's. A small helper
-in the same file, no new dependency. The branch gets `// @implements_req` markers for the
-requirement chosen in Q1.
+in the same file, no new dependency. The branch gets `// @implements_req` for the new
+PREVIEW-012 scenario (section 3).
 
 `test/core/render/fastMystToHtml.test.ts`: `DOCUMENTS` gains a document with `%` comments holding
 `-->`, `--!>`, a leading `>` and `->` and a trailing `<!-`, so the stock comparison covers the
@@ -106,22 +123,27 @@ comment branch (it fails before the fix, passes after).
 If the test shows nothing gets out, no change to `src/`: the tests stay as regression tests and the
 PR says so in its body.
 
+A case still failing after the writer fix (for example the sentinel `% okf-end-of-chunk` on the
+chunk path) is reported as a finding in the PR body and in the CR, and is not fixed in this CR.
+
 ### 3. Requirements
 
-- The request named "TRUST-104" and "LIFE-069": these are the former ids of
-  SwRS-MDOKFSTUDIO-TRUST-022 ("A document sanitized in chunks gives the same page as whole") and
-  SwRS-MDOKFSTUDIO-WORK-015 ("A render of the loaded document updates the page in place")
-  (`requirements/id-mapping-2026-12.md`).
-- TRUST-022: a row in S1 (or its attack corpus) for a hostile `%` comment, chunked equals whole;
-  `@tests_req SwRS-MDOKFSTUDIO-TRUST-022#S1` on that case.
-- WORK-015, checked: the writer fix changes no patch rule; no change expected. The PR says it was
-  checked; if the chunk path refuses a delta because of the comment, that is a finding to report.
-- The behaviour "a `%` comment's text never becomes markup, and the text after it stays" needs a
-  home in a SwRS: see Q1. Whichever is chosen gets the new row or scenario, the
-  `@implements_req` at the writer's comment branch (fix case) and `@tests_req` at each test that
-  checks it.
+- A new scenario in SwRS-MDOKFSTUDIO-PREVIEW-012 (`requirements/tiers/swrs/preview/`), its own,
+  not a row under S7: GIVEN a `%` comment whose text closes the comment and holds markup (script,
+  event handler, iframe, a swallowing element), WHEN the document is rendered, THEN the comment
+  text is absent from the page and the text after the comment is shown. The scenario is declared
+  in the frontmatter `scenarios:` list; `@implements_req` at the writer's comment branch,
+  `@tests_req SwRS-MDOKFSTUDIO-PREVIEW-012#S<n>` at each test of section 1 that checks it; the
+  verification notes name the new test files.
+- SwRS-MDOKFSTUDIO-TRUST-022 (formerly TRUST-104): `@tests_req SwRS-MDOKFSTUDIO-TRUST-022#S1` on
+  the chunked-versus-whole case of the hostile comments.
+- SwRS-MDOKFSTUDIO-WORK-015 (formerly LIFE-069), checked: the writer fix changes no patch rule; no
+  change expected. The PR says it was checked.
 - `just requirements-update` run, generated files committed, a dated entry in
   `requirements/tiers/log.md` naming the result (escape found and fixed, or none found).
+- Overlap: the CR `gfm-gaps-leftovers` (`changes/2-backlog/P1/gfm-gaps-leftovers`) also edits
+  SwRS-MDOKFSTUDIO-PREVIEW-012 (S7 and its verification notes). The second of the two to land
+  rebases its PREVIEW-012 edit onto the first and re-runs `just requirements-update`.
 
 ### 4. Commit, changelog, PR
 
@@ -129,7 +151,8 @@ PR says so in its body.
   `## Unreleased` line in `CHANGELOG.md` that says it is a security fix (a MyST comment could let
   markup into the preview), with its references per "CHANGELOG line" of
   `.agents/guidelines/pull-request.guidelines.md`. The PR body says it is a security fix.
-- No-escape case: `test(...)` commit only, no CHANGELOG line (not a `feat` or `fix`).
+- No-escape case: a `test: ...` commit, without a scope (scopes are for `fix` and `feat` only); no
+  CHANGELOG line (not a `feat` or `fix`).
 - `just security-scan` stays as it is and passes.
 - No rendered syntax changes, so the writing skill `skills/writing-for-markdown-okf-schema-studio/`
   is not touched.
@@ -139,32 +162,32 @@ PR says so in its body.
 - HTML comments (`<!-- ... -->`) of the document: they are `html` nodes, turned into chips by
   `commentMarkers.ts` or dropped; they do not reach the writer's comment branch.
 - Any change to the sanitizer's allow-lists or to the Content-Security-Policy.
+- A fix for a case that still fails after the writer fix (reported as a finding, section 2).
 - The HTML export (`src/core/export/`): it is fed by the same writer and gains the fix with it; no
   export-specific test.
 - The other points of the PR #706 analysis.
 
 ## Host and default matrix
 
-None: the writer is the same code in the VS Code webview and in the web host; no setting changes
-what it writes.
+| Host | Page and policy | Test |
+| --- | --- | --- |
+| VS Code webview | `buildPreviewWebviewHtml`, `createContentSecurityPolicy` | `test/page/commentEscapeInChromium.test.ts` |
+| Web host | `createStudio` frame, its own policy | `test/host-web/commentEscapeInChromium.test.ts` |
+
+The writer and the sanitizer are the same code in both; no setting changes what they write.
 
 ## Evidence
 
-1. The new security test run on the unfixed writer, its output kept in the PR body (the failing
-   cases, or "all pass"): this is the answer to "does anything get out".
-2. Fix case: the same test passing at the PR head; `fastMystToHtml.test.ts` failing on the comment
-   document before the fix and passing after (fast output equal to stock).
-3. The Chromium case passing in the `visual` job of the PR (`just ci-visual 1` locally on
-   Windows when Chromium is installed).
+1. The section 1 tests run on the unfixed writer, their result in the PR body: per case, the wall
+   where it fails (writer, after the sanitizer, in the page) or "passes"; a case with no chunked
+   page is named as the TRUST-022 S3 fallback, not an escape. This is the answer to "does anything
+   get out".
+2. Fix case: the same tests passing at the PR head; `fastMystToHtml.test.ts` failing on the comment
+   document before the fix and passing after (fast output equal to stock). Any case still failing
+   is listed as a finding.
+3. The two Chromium cases: the proof is the PR's `visual` job, green; locally they run with
+   `npm run test:breakout`.
 4. `just check`, `just security-scan` and `just requirements-lint` green; `just preflight` per the
    constitution.
-5. The PR body lists the requirement ids added or changed with their source and test files.
-
-## Decisions of the Chief of Staff (2026-12-21)
-
-- Q0. Written from the request alone, as intended: the owner asked to note the point for the next
-  batch and to run it tonight (2026-12-21); there is no behaviour choice to grill.
-- Q1. A new row in S7 "Nothing active survives" of SwRS-MDOKFSTUDIO-PREVIEW-012: the escape bypasses
-  the renderer's first wall, so the renderer's requirement states it. TRUST-009 keeps its scope.
-- Q2. Yes: any markup out of a comment (an inert element, a forged `data-okf-*` attribute, swallowed
-  text) is "something gets through": fix and report as a security fix.
+5. The PR body lists the requirement ids added or changed (the new PREVIEW-012 scenario, TRUST-022
+   S1) with their source and test files.
