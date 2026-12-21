@@ -1,0 +1,759 @@
+## list tight, later item
+  end_only        11/11 unchanged; changes: none
+  inline          1/11 unchanged; changes: markdown-it, marked, markdown-it-myst, mystmd, remark-gfm, markdown-it-py, cmark-gfm, mistune, MyST-Parser HTML, Sphinx
+      markdown-it 
+         < <ul><li>one</li><li>Inner <strong>bold</strong> text</li><li>three</li></ul> 
+         > <ul><li>one</li><li>Inner **bold** text</li><li>three</li></ul>
+      marked 
+         < <ul><li>one</li><li>Inner <strong>bold</strong> text</li><li>three</li></ul> 
+         > <ul><li>one</li><li>Inner **bold** text</li><li>three</li></ul>
+      markdown-it-myst 
+         < <ul><li>one</li><li>Inner <strong>bold</strong> text</li><li>three</li></ul> 
+         > <ul><li>one</li><li>Inner **bold** text</li><li>three</li></ul>
+      mystmd 
+         < <ul><li><p>one</p></li><li><p>Inner <strong>bold</strong> text</p></li><li><p>three</p></li></ul> 
+         > <ul><li><p>one</p></li><li><p></p></li><li><p>three</p></li></ul>
+      remark-gfm 
+         < <ul><li>one</li><li>Inner <strong>bold</strong> text</li><li>three</li></ul> 
+         > <ul><li>one</li><li>Inner **bold** text</li><li>three</li></ul>
+      markdown-it-py 
+         < <ul><li>one</li><li>Inner <strong>bold</strong> text</li><li>three</li></ul> 
+         > <ul><li>one</li><li>Inner **bold** text</li><li>three</li></ul>
+      cmark-gfm 
+         < <ul><li>one</li><li>Inner <strong>bold</strong> text</li><li>three</li></ul> 
+         > <ul><li>one</li><li>Inner **bold** text</li><li>three</li></ul>
+      mistune 
+         < <ul><li>one</li><li>Inner <strong>bold</strong> text</li><li>three</li></ul> 
+         > <ul><li>one</li><li>Inner **bold** text</li><li>three</li></ul>
+      MyST-Parser HTML 
+         < <ul class="simple"><li><p>one</p></li><li><p>Inner <strong>bold</strong> text</p></li><li><p>three</p></li></ul> 
+         > <ul><li><p>one</p></li><li>Inner **bold** text</li><li><p>three</p></li></ul>
+      Sphinx 
+         < <ul class="simple"><li><p>one</p></li><li><p>Inner <strong>bold</strong> text</p></li><li><p>three</p></li></ul> 
+         > <ul><li><p>one</p></li><li>Inner **bold** text</li><li><p>three</p></li></ul>
+  after_mark      9/11 unchanged; changes: MyST-Parser HTML, Sphinx
+      MyST-Parser HTML 
+         < <ul class="simple"><li><p>one</p></li><li><p>Inner <strong>bold</strong> text</p></li><li><p>three</p></li></ul> 
+         > <ul><li><p>one</p></li><li><p>Inner <strong>bold</strong> text</p></li><li><p>three</p></li></ul>
+      Sphinx 
+         < <ul class="simple"><li><p>one</p></li><li><p>Inner <strong>bold</strong> text</p></li><li><p>three</p></li></ul> 
+         > <ul><li><p>one</p></li><li><p>Inner <strong>bold</strong> text</p></li><li><p>three</p></li></ul>
+  glued           11/11 unchanged; changes: none
+## list tight, first item
+  after_mark      9/11 unchanged; changes: MyST-Parser HTML, Sphinx
+      MyST-Parser HTML 
+         < <p>Intro.</p><ul class="simple"><li><p>Inner <strong>bold</strong> text</p></li><li><p>two</p></li></ul> 
+         > <p>Intro.</p><ul><li><p>Inner <strong>bold</strong> text</p></li><li><p>two</p></li></ul>
+      Sphinx 
+         < <p>Intro.</p><ul class="simple"><li><p>Inner <strong>bold</strong> text</p></li><li><p>two</p></li></ul> 
+         > <p>Intro.</p><ul><li><p>Inner <strong>bold</strong> text</p></li><li><p>two</p></li></ul>
+  above           11/11 unchanged; changes: none
+## list loose, later item
+  inline          1/11 unchanged; changes: markdown-it, marked, markdown-it-myst, mystmd, remark-gfm, markdown-it-py, cmark-gfm, mistune, MyST-Parser HTML, Sphinx
+      markdown-it 
+         < <ul><li><p>one</p></li><li><p>Inner <code>code</code> text</p></li><li><p>three</p></li></ul> 
+         > <ul><li><p>one</p></li><li>Inner `code` text</li><li><p>three</p></li></ul>
+      marked 
+         < <ul><li><p>one</p></li><li><p>Inner <code>code</code> text</p></li><li><p>three</p></li></ul> 
+         > <ul><li><p>one</p></li><li>Inner `code` text</li><li><p>three</p></li></ul>
+      markdown-it-myst 
+         < <ul><li><p>one</p></li><li><p>Inner <code>code</code> text</p></li><li><p>three</p></li></ul> 
+         > <ul><li><p>one</p></li><li>Inner `code` text</li><li><p>three</p></li></ul>
+      mystmd 
+         < <ul><li><p>one</p></li><li><p>Inner <code>code</code> text</p></li><li><p>three</p></li></ul> 
+         > <ul><li><p>one</p></li><li><p></p></li><li><p>three</p></li></ul>
+      remark-gfm 
+         < <ul><li><p>one</p></li><li><p>Inner <code>code</code> text</p></li><li><p>three</p></li></ul> 
+         > <ul><li><p>one</p></li><li>Inner `code` text</li><li><p>three</p></li></ul>
+      markdown-it-py 
+         < <ul><li><p>one</p></li><li><p>Inner <code>code</code> text</p></li><li><p>three</p></li></ul> 
+         > <ul><li><p>one</p></li><li>Inner `code` text</li><li><p>three</p></li></ul>
+      cmark-gfm 
+         < <ul><li><p>one</p></li><li><p>Inner <code>code</code> text</p></li><li><p>three</p></li></ul> 
+         > <ul><li><p>one</p></li><li>Inner `code` text</li><li><p>three</p></li></ul>
+      mistune 
+         < <ul><li><p>one</p></li><li><p>Inner <code>code</code> text</p></li><li><p>three</p></li></ul> 
+         > <ul><li><p>one</p></li><li>Inner `code` text</li><li><p>three</p></li></ul>
+      MyST-Parser HTML 
+         < <ul class="simple"><li><p>one</p></li><li><p>Inner <span class="docutils literal">code</span> text</p></li><li><p>three</p></li></ul> 
+         > <ul><li><p>one</p></li><li>Inner `code` text</li><li><p>three</p></li></ul>
+      Sphinx 
+         < <ul class="simple"><li><p>one</p></li><li><p>Inner <code class="docutils literal notranslate"><span class="pre">code</span></code> text</p></li><li><p>three</p></li></ul> 
+         > <ul><li><p>one</p></li><li>Inner `code` text</li><li><p>three</p></li></ul>
+  after_mark      8/11 unchanged; changes: mystmd, MyST-Parser HTML, Sphinx
+      mystmd 
+         < <ul><li><p>one</p></li><li><p>Inner <code>code</code> text</p></li><li><p>three</p></li></ul> 
+         > <ul><li><p>one</p></li><li><p></p><p>Inner <code>code</code> text</p></li><li><p>three</p></li></ul>
+      MyST-Parser HTML 
+         < <ul class="simple"><li><p>one</p></li><li><p>Inner <span class="docutils literal">code</span> text</p></li><li><p>three</p></li></ul> 
+         > <ul><li><p>one</p></li><li><p>Inner <span class="docutils literal">code</span> text</p></li><li><p>three</p></li></ul>
+      Sphinx 
+         < <ul class="simple"><li><p>one</p></li><li><p>Inner <code class="docutils literal notranslate"><span class="pre">code</span></code> text</p></li><li><p>three</p></li></ul> 
+         > <ul><li><p>one</p></li><li><p>Inner <code class="docutils literal notranslate"><span class="pre">code</span></code> text</p></li><li><p>three</p></li></ul>
+  glued           11/11 unchanged; changes: none
+## list nested, first inner item
+  after_mark      9/11 unchanged; changes: MyST-Parser HTML, Sphinx
+      MyST-Parser HTML 
+         < <ul class="simple"><li><p>one</p><ul><li><p>Inner text</p></li><li><p>two</p></li></ul></li></ul> 
+         > <ul><li><p>one</p><ul><li><p>Inner text</p></li><li><p>two</p></li></ul></li></ul>
+      Sphinx 
+         < <ul class="simple"><li><p>one</p><ul><li><p>Inner <a class="reference internal" href="x.html"><span class="std std-doc">link</span></a> text</p></li><li><p>two</p></li></ul></li></ul> 
+         > <ul><li><p>one</p><ul><li><p>Inner <a class="reference internal" href="x.html"><span class="std std-doc">link</span></a> text</p></li><li><p>two</p></li></ul></li></ul>
+  above           8/11 unchanged; changes: Python-Markdown, MyST-Parser HTML, Sphinx
+      Python-Markdown 
+         < <ul><li>one</li><li>Inner <a href="x.md">link</a> text</li><li>two</li></ul> 
+         > <ul><li><p>one</p></li><li><p>Inner <a href="x.md">link</a> text</p></li><li>two</li></ul>
+      MyST-Parser HTML 
+         < <ul class="simple"><li><p>one</p><ul><li><p>Inner text</p></li><li><p>two</p></li></ul></li></ul> 
+         > <ul><li><p>one</p><ul class="simple"><li><p>Inner text</p></li><li><p>two</p></li></ul></li></ul>
+      Sphinx 
+         < <ul class="simple"><li><p>one</p><ul><li><p>Inner <a class="reference internal" href="x.html"><span class="std std-doc">link</span></a> text</p></li><li><p>two</p></li></ul></li></ul> 
+         > <ul><li><p>one</p><ul class="simple"><li><p>Inner <a class="reference internal" href="x.html"><span class="std std-doc">link</span></a> text</p></li><li><p>two</p></li></ul></li></ul>
+  glued           11/11 unchanged; changes: none
+## list numbered, later item
+  after_mark      9/11 unchanged; changes: MyST-Parser HTML, Sphinx
+      MyST-Parser HTML 
+         < <ol class="arabic simple"><li><p>one</p></li><li><p>Inner <strong>bold</strong> text</p></li><li><p>three</p></li></ol> 
+         > <ol class="arabic"><li><p>one</p></li><li><p>Inner <strong>bold</strong> text</p></li><li><p>three</p></li></ol>
+      Sphinx 
+         < <ol class="arabic simple"><li><p>one</p></li><li><p>Inner <strong>bold</strong> text</p></li><li><p>three</p></li></ol> 
+         > <ol class="arabic"><li><p>one</p></li><li><p>Inner <strong>bold</strong> text</p></li><li><p>three</p></li></ol>
+  glued           11/11 unchanged; changes: none
+## task, later item
+  inline          11/11 unchanged; changes: none
+  after_box       11/11 unchanged; changes: none
+  glued           11/11 unchanged; changes: none
+## item starts bold
+  inline          1/11 unchanged; changes: markdown-it, marked, markdown-it-myst, mystmd, remark-gfm, markdown-it-py, cmark-gfm, mistune, MyST-Parser HTML, Sphinx
+      markdown-it 
+         < <ul><li>one</li><li><strong>Inner</strong> text</li></ul> 
+         > <ul><li>one</li><li>**Inner** text</li></ul>
+      marked 
+         < <ul><li>one</li><li><strong>Inner</strong> text</li></ul> 
+         > <ul><li>one</li><li>**Inner** text</li></ul>
+      markdown-it-myst 
+         < <ul><li>one</li><li><strong>Inner</strong> text</li></ul> 
+         > <ul><li>one</li><li>**Inner** text</li></ul>
+      mystmd 
+         < <ul><li><p>one</p></li><li><p><strong>Inner</strong> text</p></li></ul> 
+         > <ul><li><p>one</p></li><li><p></p></li></ul>
+      remark-gfm 
+         < <ul><li>one</li><li><strong>Inner</strong> text</li></ul> 
+         > <ul><li>one</li><li>**Inner** text</li></ul>
+      markdown-it-py 
+         < <ul><li>one</li><li><strong>Inner</strong> text</li></ul> 
+         > <ul><li>one</li><li>**Inner** text</li></ul>
+      cmark-gfm 
+         < <ul><li>one</li><li><strong>Inner</strong> text</li></ul> 
+         > <ul><li>one</li><li>**Inner** text</li></ul>
+      mistune 
+         < <ul><li>one</li><li><strong>Inner</strong> text</li></ul> 
+         > <ul><li>one</li><li>**Inner** text</li></ul>
+      MyST-Parser HTML 
+         < <ul class="simple"><li><p>one</p></li><li><p><strong>Inner</strong> text</p></li></ul> 
+         > <ul><li><p>one</p></li><li>**Inner** text</li></ul>
+      Sphinx 
+         < <ul class="simple"><li><p>one</p></li><li><p><strong>Inner</strong> text</p></li></ul> 
+         > <ul><li><p>one</p></li><li>**Inner** text</li></ul>
+  inside_bold     11/11 unchanged; changes: none
+  after_mark      9/11 unchanged; changes: MyST-Parser HTML, Sphinx
+      MyST-Parser HTML 
+         < <ul class="simple"><li><p>one</p></li><li><p><strong>Inner</strong> text</p></li></ul> 
+         > <ul><li><p>one</p></li><li><p><strong>Inner</strong> text</p></li></ul>
+      Sphinx 
+         < <ul class="simple"><li><p>one</p></li><li><p><strong>Inner</strong> text</p></li></ul> 
+         > <ul><li><p>one</p></li><li><p><strong>Inner</strong> text</p></li></ul>
+## paragraph
+  inline          1/11 unchanged; changes: markdown-it, marked, markdown-it-myst, mystmd, remark-gfm, markdown-it-py, cmark-gfm, mistune, MyST-Parser HTML, Sphinx
+      markdown-it 
+         < <p>Intro.</p><p>Inner <strong>bold</strong> text.</p> 
+         > <p>Intro.</p>Inner **bold** text.
+      marked 
+         < <p>Intro.</p><p>Inner <strong>bold</strong> text.</p> 
+         > <p>Intro.</p>Inner **bold** text.
+      markdown-it-myst 
+         < <p>Intro.</p><p>Inner <strong>bold</strong> text.</p> 
+         > <p>Intro.</p>Inner **bold** text.
+      mystmd 
+         < <p>Intro.</p><p>Inner <strong>bold</strong> text.</p> 
+         > <p>Intro.</p>
+      remark-gfm 
+         < <p>Intro.</p><p>Inner <strong>bold</strong> text.</p> 
+         > <p>Intro.</p>Inner **bold** text.
+      markdown-it-py 
+         < <p>Intro.</p><p>Inner <strong>bold</strong> text.</p> 
+         > <p>Intro.</p>Inner **bold** text.
+      cmark-gfm 
+         < <p>Intro.</p><p>Inner <strong>bold</strong> text.</p> 
+         > <p>Intro.</p>Inner **bold** text.
+      mistune 
+         < <p>Intro.</p><p>Inner <strong>bold</strong> text.</p> 
+         > <p>Intro.</p>Inner **bold** text.
+      MyST-Parser HTML 
+         < <p>Intro.</p><p>Inner <strong>bold</strong> text.</p> 
+         > <p>Intro.</p>Inner **bold** text.
+      Sphinx 
+         < <p>Intro.</p><p>Inner <strong>bold</strong> text.</p> 
+         > <p>Intro.</p>Inner **bold** text.
+  own_line        11/11 unchanged; changes: none
+## paragraph under heading
+  own_line        11/11 unchanged; changes: none
+  blank_own_line  11/11 unchanged; changes: none
+## second line of a paragraph
+  own_line        0/11 unchanged; changes: markdown-it, marked, markdown-it-myst, mystmd, remark-gfm, markdown-it-py, cmark-gfm, mistune, Python-Markdown, MyST-Parser HTML, Sphinx
+      markdown-it 
+         < <p>First line Inner <strong>bold</strong> text.</p> 
+         > <p>First line</p><p>Inner <strong>bold</strong> text.</p>
+      marked 
+         < <p>First line Inner <strong>bold</strong> text.</p> 
+         > <p>First line</p><p>Inner <strong>bold</strong> text.</p>
+      markdown-it-myst 
+         < <p>First line Inner <strong>bold</strong> text.</p> 
+         > <p>First line</p><p>Inner <strong>bold</strong> text.</p>
+      mystmd 
+         < <p>First line Inner <strong>bold</strong> text.</p> 
+         > <p>First line</p><p>Inner <strong>bold</strong> text.</p>
+      remark-gfm 
+         < <p>First line Inner <strong>bold</strong> text.</p> 
+         > <p>First line</p><p>Inner <strong>bold</strong> text.</p>
+      markdown-it-py 
+         < <p>First line Inner <strong>bold</strong> text.</p> 
+         > <p>First line</p><p>Inner <strong>bold</strong> text.</p>
+      cmark-gfm 
+         < <p>First line Inner <strong>bold</strong> text.</p> 
+         > <p>First line</p><p>Inner <strong>bold</strong> text.</p>
+      mistune 
+         < <p>First line Inner <strong>bold</strong> text.</p> 
+         > <p>First line</p><p>Inner <strong>bold</strong> text.</p>
+      Python-Markdown 
+         < <p>First line Inner <strong>bold</strong> text.</p> 
+         > <p>First line</p><p>Inner <strong>bold</strong> text.</p>
+      MyST-Parser HTML 
+         < <p>First line Inner <strong>bold</strong> text.</p> 
+         > <p>First line</p><p>Inner <strong>bold</strong> text.</p>
+      Sphinx 
+         < <p>First line Inner <strong>bold</strong> text.</p> 
+         > <p>First line</p><p>Inner <strong>bold</strong> text.</p>
+  glued           11/11 unchanged; changes: none
+  end_prev_space  11/11 unchanged; changes: none
+## quote
+  own_line        11/11 unchanged; changes: none
+## alert
+  own_line        1/11 unchanged; changes: markdown-it, marked, markdown-it-myst, mystmd, remark-gfm, markdown-it-py, cmark-gfm, mistune, MyST-Parser HTML, Sphinx
+      markdown-it 
+         < <blockquote><p>[!NOTE] Inner <strong>bold</strong> text.</p></blockquote> 
+         > <blockquote><p>[!NOTE]</p><p>Inner <strong>bold</strong> text.</p></blockquote>
+      marked 
+         < <blockquote><p>[!NOTE] Inner <strong>bold</strong> text.</p></blockquote> 
+         > <blockquote><p>[!NOTE]</p><p>Inner <strong>bold</strong> text.</p></blockquote>
+      markdown-it-myst 
+         < <blockquote><p>[!NOTE] Inner <strong>bold</strong> text.</p></blockquote> 
+         > <blockquote><p>[!NOTE]</p><p>Inner <strong>bold</strong> text.</p></blockquote>
+      mystmd 
+         < <blockquote><p>[!NOTE] Inner <strong>bold</strong> text.</p></blockquote> 
+         > <blockquote><p>[!NOTE]</p><p>Inner <strong>bold</strong> text.</p></blockquote>
+      remark-gfm 
+         < <blockquote><p>[!NOTE] Inner <strong>bold</strong> text.</p></blockquote> 
+         > <blockquote><p>[!NOTE]</p><p>Inner <strong>bold</strong> text.</p></blockquote>
+      markdown-it-py 
+         < <blockquote><p>[!NOTE] Inner <strong>bold</strong> text.</p></blockquote> 
+         > <blockquote><p>[!NOTE]</p><p>Inner <strong>bold</strong> text.</p></blockquote>
+      cmark-gfm 
+         < <blockquote><p>[!NOTE] Inner <strong>bold</strong> text.</p></blockquote> 
+         > <blockquote><p>[!NOTE]</p><p>Inner <strong>bold</strong> text.</p></blockquote>
+      mistune 
+         < <blockquote><p>[!NOTE] Inner <strong>bold</strong> text.</p></blockquote> 
+         > <blockquote><p>[!NOTE]</p><p>Inner <strong>bold</strong> text.</p></blockquote>
+      MyST-Parser HTML 
+         < <blockquote><p>[!NOTE] Inner <strong>bold</strong> text.</p></blockquote> 
+         > <blockquote><p>[!NOTE]</p><p>Inner <strong>bold</strong> text.</p></blockquote>
+      Sphinx 
+         < <blockquote><div><p>[!NOTE] Inner <strong>bold</strong> text.</p></div></blockquote> 
+         > <blockquote><div><p>[!NOTE]</p><p>Inner <strong>bold</strong> text.</p></div></blockquote>
+  above           11/11 unchanged; changes: none
+## heading
+  inline          11/11 unchanged; changes: none
+## footnote
+  inline          7/11 unchanged; changes: mystmd, remark-gfm, MyST-Parser HTML, Sphinx
+      mystmd 
+         < <p>Text<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref aria-describedby="footnote-label">1</a></sup>.</p><section data-footnotes class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2><ol><li id="user-content-fn-1"><p>Inner <strong>bold</strong> text. <a href="#user-content-fnref-1" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a> 
+         > <p>Text<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref aria-describedby="footnote-label">1</a></sup>.</p><section data-footnotes class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2><ol><li id="user-content-fn-1"><a href="#user-content-fnref-1" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a></li></ol></section>
+      remark-gfm 
+         < <p>Text<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup>.</p><section data-footnotes="" class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2><ol><li id="user-content-fn-1"><p>Inner <strong>bold</strong> text. <a href="#user-content-fnref-1" data-footnote-backref="" aria-label="Back to reference 1" class="data-footnote-back 
+         > <p>Text<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup>.</p><section data-footnotes="" class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2><ol><li id="user-content-fn-1">Inner **bold** text. <a href="#user-content-fnref-1" data-footnote-backref="" aria-label="Back to reference 1" class="data-footnote-backref">↩</a></li><
+      MyST-Parser HTML 
+         < <p>Text<a class="brackets" href="#footnote-1" id="footnote-reference-1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p><hr class="footnotes docutils" /><aside class="footnote-list brackets"><aside class="footnote brackets" id="footnote-1" role="doc-footnote"><span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#footnote-reference-1">1</a><sp 
+         > <p>Text<a class="brackets" href="#footnote-1" id="footnote-reference-1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p><hr class="footnotes docutils" /><aside class="footnote-list brackets"><aside class="footnote brackets" id="footnote-1" role="doc-footnote"><span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#footnote-reference-1">1</a><sp
+      Sphinx 
+         < <p>Text<a class="footnote-reference brackets" href="#id2" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p><hr class="footnotes docutils" /><aside class="footnote-list brackets"><aside class="footnote brackets" id="id2" role="doc-footnote"><span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span 
+         > <p>Text<a class="footnote-reference brackets" href="#id2" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p><hr class="footnotes docutils" /><aside class="footnote-list brackets"><aside class="footnote brackets" id="id2" role="doc-footnote"><span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span
+  above           11/11 unchanged; changes: none
+  after_mark      6/11 unchanged; changes: markdown-it, marked, markdown-it-myst, markdown-it-py, cmark-gfm
+      markdown-it 
+         < <p>Text[^1].</p><p>[^1]: Inner <strong>bold</strong> text.</p> 
+         > <p>Text<a href="!--%20COMMENT:t_x:start%20--">^1</a>.</p><pre><code>Inner&lt;!-- COMMENT:t_x:end --&gt; **bold** text. </code></pre>
+      marked 
+         < <p>Text[^1].</p><p>[^1]: Inner <strong>bold</strong> text.</p> 
+         > <p>Text<a href="!--%20COMMENT:t_x:start%20--">^1</a>.</p><pre><code>Inner&lt;!-- COMMENT:t_x:end --&gt; **bold** text. </code></pre>
+      markdown-it-myst 
+         < <p>Text[^1].</p><p>[^1]: Inner <strong>bold</strong> text.</p> 
+         > <p>Text<a href="!--%20COMMENT:t_x:start%20--">^1</a>.</p><pre><code>Inner&lt;!-- COMMENT:t_x:end --&gt; **bold** text. </code></pre>
+      markdown-it-py 
+         < <p>Text[^1].</p><p>[^1]: Inner <strong>bold</strong> text.</p> 
+         > <p>Text<a href="!--%20COMMENT:t_x:start%20--">^1</a>.</p><pre><code>Inner&lt;!-- COMMENT:t_x:end --&gt; **bold** text. </code></pre>
+      cmark-gfm 
+         < <p>Text[^1].</p><p>[^1]: Inner <strong>bold</strong> text.</p> 
+         > <p>Text<a href="!--%20COMMENT:t_x:start%20--">^1</a>.</p><p>Inner <strong>bold</strong> text.</p>
+## note after blank
+  inside          3/11 unchanged; changes: markdown-it, marked, markdown-it-myst, remark-gfm, markdown-it-py, cmark-gfm, mistune, Python-Markdown
+      markdown-it 
+         < <p>Intro.</p><p>:::{note} Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{note}</p><p>Inner <strong>bold</strong> text. :::</p>
+      marked 
+         < <p>Intro.</p><p>:::{note} Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{note}</p><p>Inner <strong>bold</strong> text. :::</p>
+      markdown-it-myst 
+         < <p>Intro.</p><p>:::{note} Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{note}</p><p>Inner <strong>bold</strong> text. :::</p>
+      remark-gfm 
+         < <p>Intro.</p><p>:::{note} Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{note}</p><p>Inner <strong>bold</strong> text. :::</p>
+      markdown-it-py 
+         < <p>Intro.</p><p>:::{note} Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{note}</p><p>Inner <strong>bold</strong> text. :::</p>
+      cmark-gfm 
+         < <p>Intro.</p><p>:::{note} Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{note}</p><p>Inner <strong>bold</strong> text. :::</p>
+      mistune 
+         < <p>Intro.</p><p>:::{note} Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{note}</p><p>Inner <strong>bold</strong> text. :::</p>
+      Python-Markdown 
+         < <p>Intro.</p><p>:::{note} Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{note}</p><p>Inner <strong>bold</strong> text. :::</p>
+  above           11/11 unchanged; changes: none
+## note with option
+  inside          3/11 unchanged; changes: markdown-it, marked, markdown-it-myst, remark-gfm, markdown-it-py, cmark-gfm, mistune, Python-Markdown
+      markdown-it 
+         < <p>Intro.</p><p>:::{note} :class: x Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{note} :class: x</p><p>Inner <strong>bold</strong> text. :::</p>
+      marked 
+         < <p>Intro.</p><p>:::{note} :class: x Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{note} :class: x</p><p>Inner <strong>bold</strong> text. :::</p>
+      markdown-it-myst 
+         < <p>Intro.</p><p>:::{note} :class: x Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{note} :class: x</p><p>Inner <strong>bold</strong> text. :::</p>
+      remark-gfm 
+         < <p>Intro.</p><p>:::{note} :class: x Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{note} :class: x</p><p>Inner <strong>bold</strong> text. :::</p>
+      markdown-it-py 
+         < <p>Intro.</p><p>:::{note} :class: x Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{note} :class: x</p><p>Inner <strong>bold</strong> text. :::</p>
+      cmark-gfm 
+         < <p>Intro.</p><p>:::{note} :class: x Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{note} :class: x</p><p>Inner <strong>bold</strong> text. :::</p>
+      mistune 
+         < <p>Intro.</p><p>:::{note} :class: x Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{note} :class: x</p><p>Inner <strong>bold</strong> text. :::</p>
+      Python-Markdown 
+         < <p>Intro.</p><p>:::{note} :class: x Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{note} :class: x</p><p>Inner <strong>bold</strong> text. :::</p>
+  above           11/11 unchanged; changes: none
+## titled admonition
+  inside          3/11 unchanged; changes: markdown-it, marked, markdown-it-myst, remark-gfm, markdown-it-py, cmark-gfm, mistune, Python-Markdown
+      markdown-it 
+         < <p>Intro.</p><p>:::{admonition} Title two Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{admonition} Title two</p><p>Inner <strong>bold</strong> text. :::</p>
+      marked 
+         < <p>Intro.</p><p>:::{admonition} Title two Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{admonition} Title two</p><p>Inner <strong>bold</strong> text. :::</p>
+      markdown-it-myst 
+         < <p>Intro.</p><p>:::{admonition} Title two Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{admonition} Title two</p><p>Inner <strong>bold</strong> text. :::</p>
+      remark-gfm 
+         < <p>Intro.</p><p>:::{admonition} Title two Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{admonition} Title two</p><p>Inner <strong>bold</strong> text. :::</p>
+      markdown-it-py 
+         < <p>Intro.</p><p>:::{admonition} Title two Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{admonition} Title two</p><p>Inner <strong>bold</strong> text. :::</p>
+      cmark-gfm 
+         < <p>Intro.</p><p>:::{admonition} Title two Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{admonition} Title two</p><p>Inner <strong>bold</strong> text. :::</p>
+      mistune 
+         < <p>Intro.</p><p>:::{admonition} Title two Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{admonition} Title two</p><p>Inner <strong>bold</strong> text. :::</p>
+      Python-Markdown 
+         < <p>Intro.</p><p>:::{admonition} Title two Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{admonition} Title two</p><p>Inner <strong>bold</strong> text. :::</p>
+  above           11/11 unchanged; changes: none
+## note body after blank line
+  inside          11/11 unchanged; changes: none
+## nested note
+  inside          3/11 unchanged; changes: markdown-it, marked, markdown-it-myst, remark-gfm, markdown-it-py, cmark-gfm, mistune, Python-Markdown
+      markdown-it 
+         < <p>Intro.</p><p>::::{note} :::{tip} Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>Intro.</p><p>::::{note} :::{tip}</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      marked 
+         < <p>Intro.</p><p>::::{note} :::{tip} Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>Intro.</p><p>::::{note} :::{tip}</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      markdown-it-myst 
+         < <p>Intro.</p><p>::::{note} :::{tip} Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>Intro.</p><p>::::{note} :::{tip}</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      remark-gfm 
+         < <p>Intro.</p><p>::::{note} :::{tip} Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>Intro.</p><p>::::{note} :::{tip}</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      markdown-it-py 
+         < <p>Intro.</p><p>::::{note} :::{tip} Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>Intro.</p><p>::::{note} :::{tip}</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      cmark-gfm 
+         < <p>Intro.</p><p>::::{note} :::{tip} Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>Intro.</p><p>::::{note} :::{tip}</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      mistune 
+         < <p>Intro.</p><p>::::{note} :::{tip} Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>Intro.</p><p>::::{note} :::{tip}</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      Python-Markdown 
+         < <p>Intro.</p><p>::::{note} :::{tip} Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>Intro.</p><p>::::{note} :::{tip}</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+  above_outer     11/11 unchanged; changes: none
+## list in note
+  inside          10/11 unchanged; changes: Python-Markdown
+      Python-Markdown 
+         < <p>Intro.</p><p>:::{note} - Inner <strong>bold</strong> text - two :::</p> 
+         > <p>Intro.</p><p>:::{note}</p><ul><li>Inner <strong>bold</strong> text</li><li>two :::</li></ul>
+  after_mark      9/11 unchanged; changes: MyST-Parser HTML, Sphinx
+      MyST-Parser HTML 
+         < <p>Intro.</p><aside class="admonition note"><p class="admonition-title">Note</p><ul class="simple"><li><p>Inner <strong>bold</strong> text</p></li><li><p>two</p></li></ul></aside> 
+         > <p>Intro.</p><aside class="admonition note"><p class="admonition-title">Note</p><ul><li><p>Inner <strong>bold</strong> text</p></li><li><p>two</p></li></ul></aside>
+      Sphinx 
+         < <p>Intro.</p><div class="admonition note"><p class="admonition-title">Note</p><ul class="simple"><li><p>Inner <strong>bold</strong> text</p></li><li><p>two</p></li></ul></div> 
+         > <p>Intro.</p><div class="admonition note"><p class="admonition-title">Note</p><ul><li><p>Inner <strong>bold</strong> text</p></li><li><p>two</p></li></ul></div>
+## second card
+  inside          2/11 unchanged; changes: markdown-it, marked, markdown-it-myst, mystmd, remark-gfm, markdown-it-py, cmark-gfm, mistune, Python-Markdown
+      markdown-it 
+         < <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card} Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card}</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      marked 
+         < <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card} Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card}</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      markdown-it-myst 
+         < <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card} Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card}</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      mystmd 
+         < <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} One. ::: :::{grid-item-card} Inner **bold** text. :::</code></pre></div> 
+         > <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} One. ::: :::{grid-item-card} &#x3C;!-- COMMENT:t_x:start --> Inner&#x3C;!-- COMMENT:t_x:end --> **bold** text. :::</code></pre></div>
+      remark-gfm 
+         < <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card} Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card}</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      markdown-it-py 
+         < <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card} Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card}</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      cmark-gfm 
+         < <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card} Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card}</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      mistune 
+         < <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card} Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card}</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      Python-Markdown 
+         < <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card} Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card}</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+  glued           10/11 unchanged; changes: mystmd
+      mystmd 
+         < <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} One. ::: :::{grid-item-card} Inner **bold** text. :::</code></pre></div> 
+         > <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} One.&#x3C;!-- COMMENT:t_x:start --> ::: :::{grid-item-card} Inner&#x3C;!-- COMMENT:t_x:end --> **bold** text. :::</code></pre></div>
+## second card titled
+  inside          2/11 unchanged; changes: markdown-it, marked, markdown-it-myst, mystmd, remark-gfm, markdown-it-py, cmark-gfm, mistune, Python-Markdown
+      markdown-it 
+         < <p>::::{grid} 2 :::{grid-item-card} Un One. ::: :::{grid-item-card} Deux Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} Un One. ::: :::{grid-item-card} Deux</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      marked 
+         < <p>::::{grid} 2 :::{grid-item-card} Un One. ::: :::{grid-item-card} Deux Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} Un One. ::: :::{grid-item-card} Deux</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      markdown-it-myst 
+         < <p>::::{grid} 2 :::{grid-item-card} Un One. ::: :::{grid-item-card} Deux Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} Un One. ::: :::{grid-item-card} Deux</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      mystmd 
+         < <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} Un One. ::: :::{grid-item-card} Deux Inner **bold** text. :::</code></pre></div> 
+         > <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} Un One. ::: :::{grid-item-card} Deux &#x3C;!-- COMMENT:t_x:start --> Inner&#x3C;!-- COMMENT:t_x:end --> **bold** text. :::</code></pre></div>
+      remark-gfm 
+         < <p>::::{grid} 2 :::{grid-item-card} Un One. ::: :::{grid-item-card} Deux Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} Un One. ::: :::{grid-item-card} Deux</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      markdown-it-py 
+         < <p>::::{grid} 2 :::{grid-item-card} Un One. ::: :::{grid-item-card} Deux Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} Un One. ::: :::{grid-item-card} Deux</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      cmark-gfm 
+         < <p>::::{grid} 2 :::{grid-item-card} Un One. ::: :::{grid-item-card} Deux Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} Un One. ::: :::{grid-item-card} Deux</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      mistune 
+         < <p>::::{grid} 2 :::{grid-item-card} Un One. ::: :::{grid-item-card} Deux Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} Un One. ::: :::{grid-item-card} Deux</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      Python-Markdown 
+         < <p>::::{grid} 2 :::{grid-item-card} Un One. ::: :::{grid-item-card} Deux Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} Un One. ::: :::{grid-item-card} Deux</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+## tab body
+  inside          2/11 unchanged; changes: markdown-it, marked, markdown-it-myst, mystmd, remark-gfm, markdown-it-py, cmark-gfm, mistune, Python-Markdown
+      markdown-it 
+         < <p>::::{tab-set} :::{tab-item} Un Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{tab-set} :::{tab-item} Un</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      marked 
+         < <p>::::{tab-set} :::{tab-item} Un Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{tab-set} :::{tab-item} Un</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      markdown-it-myst 
+         < <p>::::{tab-set} :::{tab-item} Un Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{tab-set} :::{tab-item} Un</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      mystmd 
+         < <div class="directive unhandled"><p><code class="kind">{tab-set}</code></p><pre><code>:::{tab-item} Un Inner **bold** text. :::</code></pre></div> 
+         > <div class="directive unhandled"><p><code class="kind">{tab-set}</code></p><pre><code>:::{tab-item} Un &#x3C;!-- COMMENT:t_x:start --> Inner&#x3C;!-- COMMENT:t_x:end --> **bold** text. :::</code></pre></div>
+      remark-gfm 
+         < <p>::::{tab-set} :::{tab-item} Un Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{tab-set} :::{tab-item} Un</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      markdown-it-py 
+         < <p>::::{tab-set} :::{tab-item} Un Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{tab-set} :::{tab-item} Un</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      cmark-gfm 
+         < <p>::::{tab-set} :::{tab-item} Un Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{tab-set} :::{tab-item} Un</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      mistune 
+         < <p>::::{tab-set} :::{tab-item} Un Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{tab-set} :::{tab-item} Un</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+      Python-Markdown 
+         < <p>::::{tab-set} :::{tab-item} Un Inner <strong>bold</strong> text. ::: ::::</p> 
+         > <p>::::{tab-set} :::{tab-item} Un</p><p>Inner <strong>bold</strong> text. ::: ::::</p>
+## dropdown
+  inside          3/11 unchanged; changes: markdown-it, marked, markdown-it-myst, remark-gfm, markdown-it-py, cmark-gfm, mistune, Python-Markdown
+      markdown-it 
+         < <p>Intro.</p><p>:::{dropdown} Title Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{dropdown} Title</p><p>Inner <strong>bold</strong> text. :::</p>
+      marked 
+         < <p>Intro.</p><p>:::{dropdown} Title Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{dropdown} Title</p><p>Inner <strong>bold</strong> text. :::</p>
+      markdown-it-myst 
+         < <p>Intro.</p><p>:::{dropdown} Title Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{dropdown} Title</p><p>Inner <strong>bold</strong> text. :::</p>
+      remark-gfm 
+         < <p>Intro.</p><p>:::{dropdown} Title Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{dropdown} Title</p><p>Inner <strong>bold</strong> text. :::</p>
+      markdown-it-py 
+         < <p>Intro.</p><p>:::{dropdown} Title Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{dropdown} Title</p><p>Inner <strong>bold</strong> text. :::</p>
+      cmark-gfm 
+         < <p>Intro.</p><p>:::{dropdown} Title Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{dropdown} Title</p><p>Inner <strong>bold</strong> text. :::</p>
+      mistune 
+         < <p>Intro.</p><p>:::{dropdown} Title Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{dropdown} Title</p><p>Inner <strong>bold</strong> text. :::</p>
+      Python-Markdown 
+         < <p>Intro.</p><p>:::{dropdown} Title Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro.</p><p>:::{dropdown} Title</p><p>Inner <strong>bold</strong> text. :::</p>
+## note touching paragraph
+  inside          3/11 unchanged; changes: markdown-it, marked, markdown-it-myst, remark-gfm, markdown-it-py, cmark-gfm, mistune, Python-Markdown
+      markdown-it 
+         < <p>Intro. :::{note} Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro. :::{note}</p><p>Inner <strong>bold</strong> text. :::</p>
+      marked 
+         < <p>Intro. :::{note} Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro. :::{note}</p><p>Inner <strong>bold</strong> text. :::</p>
+      markdown-it-myst 
+         < <p>Intro. :::{note} Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro. :::{note}</p><p>Inner <strong>bold</strong> text. :::</p>
+      remark-gfm 
+         < <p>Intro. :::{note} Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro. :::{note}</p><p>Inner <strong>bold</strong> text. :::</p>
+      markdown-it-py 
+         < <p>Intro. :::{note} Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro. :::{note}</p><p>Inner <strong>bold</strong> text. :::</p>
+      cmark-gfm 
+         < <p>Intro. :::{note} Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro. :::{note}</p><p>Inner <strong>bold</strong> text. :::</p>
+      mistune 
+         < <p>Intro. :::{note} Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro. :::{note}</p><p>Inner <strong>bold</strong> text. :::</p>
+      Python-Markdown 
+         < <p>Intro. :::{note} Inner <strong>bold</strong> text. :::</p> 
+         > <p>Intro. :::{note}</p><p>Inner <strong>bold</strong> text. :::</p>
+## paragraph touching closed note
+  own_line        3/11 unchanged; changes: markdown-it, marked, markdown-it-myst, remark-gfm, markdown-it-py, cmark-gfm, mistune, Python-Markdown
+      markdown-it 
+         < <p>:::{note} One. ::: Inner <strong>bold</strong> text.</p> 
+         > <p>:::{note} One. :::</p><p>Inner <strong>bold</strong> text.</p>
+      marked 
+         < <p>:::{note} One. ::: Inner <strong>bold</strong> text.</p> 
+         > <p>:::{note} One. :::</p><p>Inner <strong>bold</strong> text.</p>
+      markdown-it-myst 
+         < <p>:::{note} One. ::: Inner <strong>bold</strong> text.</p> 
+         > <p>:::{note} One. :::</p><p>Inner <strong>bold</strong> text.</p>
+      remark-gfm 
+         < <p>:::{note} One. ::: Inner <strong>bold</strong> text.</p> 
+         > <p>:::{note} One. :::</p><p>Inner <strong>bold</strong> text.</p>
+      markdown-it-py 
+         < <p>:::{note} One. ::: Inner <strong>bold</strong> text.</p> 
+         > <p>:::{note} One. :::</p><p>Inner <strong>bold</strong> text.</p>
+      cmark-gfm 
+         < <p>:::{note} One. ::: Inner <strong>bold</strong> text.</p> 
+         > <p>:::{note} One. :::</p><p>Inner <strong>bold</strong> text.</p>
+      mistune 
+         < <p>:::{note} One. ::: Inner <strong>bold</strong> text.</p> 
+         > <p>:::{note} One. :::</p><p>Inner <strong>bold</strong> text.</p>
+      Python-Markdown 
+         < <p>:::{note} One. ::: Inner <strong>bold</strong> text.</p> 
+         > <p>:::{note} One. :::</p><p>Inner <strong>bold</strong> text.</p>
+  blank_own_line  3/11 unchanged; changes: markdown-it, marked, markdown-it-myst, remark-gfm, markdown-it-py, cmark-gfm, mistune, Python-Markdown
+      markdown-it 
+         < <p>:::{note} One. ::: Inner <strong>bold</strong> text.</p> 
+         > <p>:::{note} One. :::</p><p>Inner <strong>bold</strong> text.</p>
+      marked 
+         < <p>:::{note} One. ::: Inner <strong>bold</strong> text.</p> 
+         > <p>:::{note} One. :::</p><p>Inner <strong>bold</strong> text.</p>
+      markdown-it-myst 
+         < <p>:::{note} One. ::: Inner <strong>bold</strong> text.</p> 
+         > <p>:::{note} One. :::</p><p>Inner <strong>bold</strong> text.</p>
+      remark-gfm 
+         < <p>:::{note} One. ::: Inner <strong>bold</strong> text.</p> 
+         > <p>:::{note} One. :::</p><p>Inner <strong>bold</strong> text.</p>
+      markdown-it-py 
+         < <p>:::{note} One. ::: Inner <strong>bold</strong> text.</p> 
+         > <p>:::{note} One. :::</p><p>Inner <strong>bold</strong> text.</p>
+      cmark-gfm 
+         < <p>:::{note} One. ::: Inner <strong>bold</strong> text.</p> 
+         > <p>:::{note} One. :::</p><p>Inner <strong>bold</strong> text.</p>
+      mistune 
+         < <p>:::{note} One. ::: Inner <strong>bold</strong> text.</p> 
+         > <p>:::{note} One. :::</p><p>Inner <strong>bold</strong> text.</p>
+      Python-Markdown 
+         < <p>:::{note} One. ::: Inner <strong>bold</strong> text.</p> 
+         > <p>:::{note} One. :::</p><p>Inner <strong>bold</strong> text.</p>
+## fenced note
+  end_only        4/11 unchanged; changes: markdown-it, marked, remark-gfm, markdown-it-py, cmark-gfm, mistune, Python-Markdown
+      markdown-it 
+         < <p>Intro.</p><pre><code class="language-{note}">Inner **bold** text. </code></pre> 
+         > <p>Intro.</p><pre><code class="language-{note}">Inner&lt;!-- COMMENT:t_x:end --&gt; **bold** text. </code></pre>
+      marked 
+         < <p>Intro.</p><pre><code class="language-{note}">Inner **bold** text. </code></pre> 
+         > <p>Intro.</p><pre><code class="language-{note}">Inner&lt;!-- COMMENT:t_x:end --&gt; **bold** text. </code></pre>
+      remark-gfm 
+         < <p>Intro.</p><pre><code class="language-{note}">Inner **bold** text. </code></pre> 
+         > <p>Intro.</p><pre><code class="language-{note}">Inner&#x3C;!-- COMMENT:t_x:end --> **bold** text. </code></pre>
+      markdown-it-py 
+         < <p>Intro.</p><pre><code class="language-{note}">Inner **bold** text. </code></pre> 
+         > <p>Intro.</p><pre><code class="language-{note}">Inner&lt;!-- COMMENT:t_x:end --&gt; **bold** text. </code></pre>
+      cmark-gfm 
+         < <p>Intro.</p><pre lang="{note}"><code>Inner **bold** text. </code></pre> 
+         > <p>Intro.</p><pre lang="{note}"><code>Inner&lt;!-- COMMENT:t_x:end --&gt; **bold** text. </code></pre>
+      mistune 
+         < <p>Intro.</p><pre><code class="language-{note}">Inner **bold** text. </code></pre> 
+         > <p>Intro.</p><pre><code class="language-{note}">Inner&lt;!-- COMMENT:t_x:end --&gt; **bold** text. </code></pre>
+      Python-Markdown 
+         < <p>Intro.</p><p><code>{note} Inner **bold** text.</code></p> 
+         > <p>Intro.</p><p><code>{note} Inner&lt;!-- COMMENT:t_x:end --&gt; **bold** text.</code></p>
+  inside          4/11 unchanged; changes: markdown-it, marked, remark-gfm, markdown-it-py, cmark-gfm, mistune, Python-Markdown
+      markdown-it 
+         < <p>Intro.</p><pre><code class="language-{note}">Inner **bold** text. </code></pre> 
+         > <p>Intro.</p><pre><code class="language-{note}">&lt;!-- COMMENT:t_x:start --&gt; Inner&lt;!-- COMMENT:t_x:end --&gt; **bold** text. </code></pre>
+      marked 
+         < <p>Intro.</p><pre><code class="language-{note}">Inner **bold** text. </code></pre> 
+         > <p>Intro.</p><pre><code class="language-{note}">&lt;!-- COMMENT:t_x:start --&gt; Inner&lt;!-- COMMENT:t_x:end --&gt; **bold** text. </code></pre>
+      remark-gfm 
+         < <p>Intro.</p><pre><code class="language-{note}">Inner **bold** text. </code></pre> 
+         > <p>Intro.</p><pre><code class="language-{note}">&#x3C;!-- COMMENT:t_x:start --> Inner&#x3C;!-- COMMENT:t_x:end --> **bold** text. </code></pre>
+      markdown-it-py 
+         < <p>Intro.</p><pre><code class="language-{note}">Inner **bold** text. </code></pre> 
+         > <p>Intro.</p><pre><code class="language-{note}">&lt;!-- COMMENT:t_x:start --&gt; Inner&lt;!-- COMMENT:t_x:end --&gt; **bold** text. </code></pre>
+      cmark-gfm 
+         < <p>Intro.</p><pre lang="{note}"><code>Inner **bold** text. </code></pre> 
+         > <p>Intro.</p><pre lang="{note}"><code>&lt;!-- COMMENT:t_x:start --&gt; Inner&lt;!-- COMMENT:t_x:end --&gt; **bold** text. </code></pre>
+      mistune 
+         < <p>Intro.</p><pre><code class="language-{note}">Inner **bold** text. </code></pre> 
+         > <p>Intro.</p><pre><code class="language-{note}">&lt;!-- COMMENT:t_x:start --&gt; Inner&lt;!-- COMMENT:t_x:end --&gt; **bold** text. </code></pre>
+      Python-Markdown 
+         < <p>Intro.</p><p><code>{note} Inner **bold** text.</code></p> 
+         > <p>Intro.</p><p>```{note}</p><p>Inner <strong>bold</strong> text. ```</p>
+## table with pipes
+  inline          11/11 unchanged; changes: none
+## table without pipes, body
+  inline          1/11 unchanged; changes: markdown-it, marked, markdown-it-myst, mystmd, remark-gfm, markdown-it-py, cmark-gfm, Python-Markdown, MyST-Parser HTML, Sphinx
+      markdown-it 
+         < <table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>Inner <strong>bold</strong></td><td>y</td></tr><tr><td>c</td><td>d</td></tr></tbody></table> 
+         > <table><thead><tr><th>A</th><th>B</th></tr></thead></table>Inner **bold** | y<p>c | d</p>
+      marked 
+         < <table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>Inner <strong>bold</strong></td><td>y</td></tr><tr><td>c</td><td>d</td></tr></tbody></table> 
+         > <table><thead><tr><th>A</th><th>B</th></tr></thead></table>Inner **bold** | y<p>c | d</p>
+      markdown-it-myst 
+         < <table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>Inner <strong>bold</strong></td><td>y</td></tr><tr><td>c</td><td>d</td></tr></tbody></table> 
+         > <table><thead><tr><th>A</th><th>B</th></tr></thead></table>Inner **bold** | y<p>c | d</p>
+      mystmd 
+         < <table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>Inner <strong>bold</strong></td><td>y</td></tr><tr><td>c</td><td>d</td></tr></tbody></table> 
+         > <table><thead><tr><th>A</th><th>B</th></tr></thead></table><p>c | d</p>
+      remark-gfm 
+         < <table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>Inner <strong>bold</strong></td><td>y</td></tr><tr><td>c</td><td>d</td></tr></tbody></table> 
+         > <table><thead><tr><th>A</th><th>B</th></tr></thead></table>Inner **bold** | y<p>c | d</p>
+      markdown-it-py 
+         < <table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>Inner <strong>bold</strong></td><td>y</td></tr><tr><td>c</td><td>d</td></tr></tbody></table> 
+         > <table><thead><tr><th>A</th><th>B</th></tr></thead></table>Inner **bold** | y<p>c | d</p>
+      cmark-gfm 
+         < <table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>Inner <strong>bold</strong></td><td>y</td></tr><tr><td>c</td><td>d</td></tr></tbody></table> 
+         > <table><thead><tr><th>A</th><th>B</th></tr></thead></table>Inner **bold** | y<p>c | d</p>
+      Python-Markdown 
+         < <table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>Inner <strong>bold</strong></td><td>y</td></tr><tr><td>c</td><td>d</td></tr></tbody></table> 
+         > <table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td></td><td></td></tr></tbody></table><p>Inner <strong>bold</strong> | y c | d</p>
+      MyST-Parser HTML 
+         < <table><thead><tr><th class="head"><p>A</p></th><th class="head"><p>B</p></th></tr></thead><tbody><tr><td><p>Inner <strong>bold</strong></p></td><td><p>y</p></td></tr><tr><td><p>c</p></td><td><p>d</p></td></tr></tbody></table> 
+         > <table><thead><tr><th class="head"><p>A</p></th><th class="head"><p>B</p></th></tr></thead></table>Inner **bold** | y<p>c | d</p>
+      Sphinx 
+         < <table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>A</p></th><th class="head"><p>B</p></th></tr></thead><tbody><tr class="row-even"><td><p>Inner <strong>bold</strong></p></td><td><p>y</p></td></tr><tr class="row-odd"><td><p>c</p></td><td><p>d</p></td></tr></tbody></table> 
+         > <table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>A</p></th><th class="head"><p>B</p></th></tr></thead></table>Inner **bold** | y<p>c | d</p>
+  row_pipe        9/11 unchanged; changes: mistune, Python-Markdown
+      mistune 
+         < <table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>Inner <strong>bold</strong></td><td>y</td></tr><tr><td>c</td><td>d</td></tr></tbody></table> 
+         > <p>A | B --- | --- | Inner <strong>bold</strong> | y c | d</p>
+      Python-Markdown 
+         < <table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>Inner <strong>bold</strong></td><td>y</td></tr><tr><td>c</td><td>d</td></tr></tbody></table> 
+         > <table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td></td><td>Inner <strong>bold</strong></td></tr><tr><td>c</td><td>d</td></tr></tbody></table>
+  whole_pipes     11/11 unchanged; changes: none
+  glued           0/11 unchanged; changes: markdown-it, marked, markdown-it-myst, mystmd, remark-gfm, markdown-it-py, cmark-gfm, mistune, Python-Markdown, MyST-Parser HTML, Sphinx
+      markdown-it 
+         < <table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>Inner <strong>bold</strong></td><td>y</td></tr><tr><td>c</td><td>d</td></tr></tbody></table> 
+         > <p>A | B --- | --- Inner <strong>bold</strong> | y c | d</p>
+      marked 
+         < <table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>Inner <strong>bold</strong></td><td>y</td></tr><tr><td>c</td><td>d</td></tr></tbody></table> 
+         > <p>A | B --- | --- Inner <strong>bold</strong> | y c | d</p>
+      markdown-it-myst 
+         < <table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>Inner <strong>bold</strong></td><td>y</td></tr><tr><td>c</td><td>d</td></tr></tbody></table> 
+         > <p>A | B --- | --- Inner <strong>bold</strong> | y c | d</p>
+      mystmd 
+         < <table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>Inner <strong>bold</strong></td><td>y</td></tr><tr><td>c</td><td>d</td></tr></tbody></table> 
+         > <p>A | B --- | --- Inner <strong>bold</strong> | y c | d</p>
+      remark-gfm 
+         < <table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>Inner <strong>bold</strong></td><td>y</td></tr><tr><td>c</td><td>d</td></tr></tbody></table> 
+         > <p>A | B --- | --- Inner <strong>bold</strong> | y c | d</p>
+      markdown-it-py 
+         < <table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>Inner <strong>bold</strong></td><td>y</td></tr><tr><td>c</td><td>d</td></tr></tbody></table> 
+         > <p>A | B --- | --- Inner <strong>bold</strong> | y c | d</p>
+      cmark-gfm 
+         < <table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>Inner <strong>bold</strong></td><td>y</td></tr><tr><td>c</td><td>d</td></tr></tbody></table> 
+         > <p>A | B --- | --- Inner <strong>bold</strong> | y c | d</p>
+      mistune 
+         < <table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>Inner <strong>bold</strong></td><td>y</td></tr><tr><td>c</td><td>d</td></tr></tbody></table> 
+         > <p>A | B --- | --- Inner <strong>bold</strong> | y c | d</p>
+      Python-Markdown 
+         < <table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>Inner <strong>bold</strong></td><td>y</td></tr><tr><td>c</td><td>d</td></tr></tbody></table> 
+         > <p>A | B --- | --- Inner <strong>bold</strong> | y c | d</p>
+      MyST-Parser HTML 
+         < <table><thead><tr><th class="head"><p>A</p></th><th class="head"><p>B</p></th></tr></thead><tbody><tr><td><p>Inner <strong>bold</strong></p></td><td><p>y</p></td></tr><tr><td><p>c</p></td><td><p>d</p></td></tr></tbody></table> 
+         > <p>A | B --- | --- Inner <strong>bold</strong> | y c | d</p>
+      Sphinx 
+         < <table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>A</p></th><th class="head"><p>B</p></th></tr></thead><tbody><tr class="row-even"><td><p>Inner <strong>bold</strong></p></td><td><p>y</p></td></tr><tr class="row-odd"><td><p>c</p></td><td><p>d</p></td></tr></tbody></table> 
+         > <p>A | B — | — Inner <strong>bold</strong> | y c | d</p>
+## table without pipes, header
+  inline          7/11 unchanged; changes: marked, remark-gfm, cmark-gfm, mistune
+      marked 
+         < <table><thead><tr><th>Inner <strong>bold</strong></th><th>B</th></tr></thead><tbody><tr><td>x</td><td>y</td></tr></tbody></table> 
+         > Inner **bold** | B<p>--- | --- x | y</p>
+      remark-gfm 
+         < <table><thead><tr><th>Inner <strong>bold</strong></th><th>B</th></tr></thead><tbody><tr><td>x</td><td>y</td></tr></tbody></table> 
+         > Inner **bold** | B<p>--- | --- x | y</p>
+      cmark-gfm 
+         < <table><thead><tr><th>Inner <strong>bold</strong></th><th>B</th></tr></thead><tbody><tr><td>x</td><td>y</td></tr></tbody></table> 
+         > Inner **bold** | B<p>--- | --- x | y</p>
+      mistune 
+         < <table><thead><tr><th>Inner <strong>bold</strong></th><th>B</th></tr></thead><tbody><tr><td>x</td><td>y</td></tr></tbody></table> 
+         > Inner **bold** | B<p>--- | --- x | y</p>
+  above           11/11 unchanged; changes: none
+  whole_pipes     11/11 unchanged; changes: none

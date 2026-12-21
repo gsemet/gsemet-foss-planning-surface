@@ -1,0 +1,49 @@
+## alert 
+    <div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-info mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p><p>Inner<strong>bold</strong>text.</p></div>
+  own_line SAME
+  above SAME
+## note after blank 
+    <p>Intro.</p><p>:::{note}<br>Inner<strong>bold</strong>text.<br>:::</p>
+  inside CHANGED
+    <p>Intro.</p><p>:::{note}</p><p>Inner<strong>bold</strong>text.<br>:::</p>
+  above SAME
+## note body after blank line 
+    <p>Intro.</p><p>:::{note}</p><p>Inner<strong>bold</strong>text.<br>:::</p>
+  inside SAME
+## titled admonition 
+    <p>Intro.</p><p>:::{admonition} Title two<br>Inner<strong>bold</strong>text.<br>:::</p>
+  inside CHANGED
+    <p>Intro.</p><p>:::{admonition} Title two</p><p>Inner<strong>bold</strong>text.<br>:::</p>
+  above SAME
+## nested note 
+    <p>Intro.</p><p>::::{note}<br>:::{tip}<br>Inner<strong>bold</strong>text.<br>:::<br>::::</p>
+  inside CHANGED
+    <p>Intro.</p><p>::::{note}<br>:::{tip}</p><p>Inner<strong>bold</strong>text.<br>:::<br>::::</p>
+  above_outer SAME
+## second card 
+    <p>::::{grid} 2<br>:::{grid-item-card}<br>One.<br>:::<br>:::{grid-item-card}<br>Inner<strong>bold</strong>text.<br>:::<br>::::</p>
+  inside CHANGED
+    <p>::::{grid} 2<br>:::{grid-item-card}<br>One.<br>:::<br>:::{grid-item-card}</p><p>Inner<strong>bold</strong>text.<br>:::<br>::::</p>
+## list tight, later item 
+    <ul><li>one</li><li>Inner<strong>bold</strong>text</li><li>three</li></ul>
+  inline CHANGED
+    <ul><li>one</li><li>Inner **bold** text</li><li>three</li></ul>
+  after_mark SAME
+## list loose, later item 
+    <ul><li><p>one</p></li><li><p>Inner<code class="notranslate">code</code>text</p></li><li><p>three</p></li></ul>
+  after_mark SAME
+## list nested, first inner item 
+    <ul><li>one<ul><li>Inner<a href="x.md">link</a>text</li><li>two</li></ul></li></ul>
+  after_mark SAME
+## task, later item 
+    <ul class="contains-task-list"><li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task">one</li><li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked="">Inner<strong>bold</strong>text</li></ul>
+  inline SAME
+  after_box CHANGED
+    <ul class="contains-task-list"><li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task">one</li><li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""><br>Inner<strong>bold</strong>text</li></ul>
+## item starts bold 
+    <ul><li>one</li><li><strong>Inner</strong>text</li></ul>
+  inside_bold SAME
+## table without pipes, body 
+    <markdown-accessiblity-table><table role="table"><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>Inner<strong>bold</strong></td><td>y</td></tr><tr><td>c</td><td>d</td></tr></tbody></table></markdown-accessiblity-table>
+  row_pipe SAME
+  whole_pipes SAME
