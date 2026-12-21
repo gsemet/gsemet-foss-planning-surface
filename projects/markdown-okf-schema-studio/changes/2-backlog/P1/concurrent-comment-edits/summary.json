@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Keep review comments editable during concurrent changes",
+  "summary": "Keep a second comment draft usable when an agent replies to the first in the same Markdown. Preserve independent edits and surface real conflicts without losing either the draft or the reply.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "96ed30138e2a5d0f45675d6be0b505f2f5398e0496a1762f43c82be68460064f",
+    "intake/request.md": "1e75aad0ad0c66009548e626b173aa3d5acaed1229e907015b2b24252ef319b3"
+  },
+  "summarized": "2026-12-21T11:46:51Z"
+}
