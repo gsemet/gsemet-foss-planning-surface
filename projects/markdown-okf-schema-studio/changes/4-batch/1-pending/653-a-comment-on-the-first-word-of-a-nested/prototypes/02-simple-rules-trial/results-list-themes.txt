@@ -1,0 +1,6 @@
+basic simple 54.0 ->  86.0
+alabaster simple 71.4 ->  105.4
+furo simple 80.0 ->  80.0
+sphinx_rtd_theme simple 72.0 ->  72.0
+pydata_sphinx_theme simple 87.2 ->  87.2
+sphinx_book_theme simple 87.2 ->  87.2

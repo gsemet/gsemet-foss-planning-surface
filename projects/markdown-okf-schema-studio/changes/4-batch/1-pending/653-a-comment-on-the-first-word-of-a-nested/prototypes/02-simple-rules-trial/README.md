@@ -28,3 +28,13 @@ Not run: Studio, a published Sphinx theme, CRLF, pandoc.
 
 `gen.py <docs>`; `js.mjs <docs> <out> <repository package.json> <package.json with remark and myst-parser>`;
 `py.py <docs> <out> <work folder> parsers|sphinx` (Python 3.12, both halves can run at once); `cmp.py <docs> <results...>`; `github.py <docs> <out>`.
+
+## Second pass: a place with no effect at all
+
+`gen-zero.py`, `results-zero.txt` (same 11 readers); `results-list-themes.txt` (list height in Chromium, six Sphinx themes);
+`results-github-container.txt` and `results-github-numbered-list.txt` (GitHub, file and issue modes).
+
+- Second untitled card, or a block touching the text before: only the end of the text before (glued) changes nothing. On the opening line, Sphinx (card) or
+  mystmd (note) changes. Above the card, after a blank line, no page changes but the real `sphinx-design` warns.
+- Second titled card: the end of its own title line changes nothing beyond the end marker. For a titled admonition it changes MyST-Parser and Sphinx.
+- Table without pipes: Python-Markdown in a `:::` body and mistune in a list or a quote show no table, and their raw text gets the pipes.

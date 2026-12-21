@@ -1,0 +1,139 @@
+## second card
+  end_only        10/11 unchanged; changes: mystmd
+      mystmd 
+         < <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} One. ::: :::{grid-item-card} Inner **bold**. :::</code></pre></div> 
+         > <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} One. ::: :::{grid-item-card} Inner&#x3C;!-- COMMENT:t_x:end --> **bold**. :::</code></pre></div>
+  opening_line    9/11 unchanged; changes: mystmd, Sphinx
+      mystmd 
+         < <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} One. ::: :::{grid-item-card} Inner **bold**. :::</code></pre></div> 
+         > <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} One. ::: :::{grid-item-card} &#x3C;!-- COMMENT:t_x:start --> Inner&#x3C;!-- COMMENT:t_x:end --> **bold**. :::</code></pre></div>
+      Sphinx 
+         < <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils"><div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 docutils"><div class="sd-col sd-d-flex-row docutils"><div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils"><div class="sd-card-body docutils"><p class="sd-card-text">One.</p></div></div></div><div class="sd-col sd-d-flex-row docutils" 
+         > <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils"><div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 docutils"><div class="sd-col sd-d-flex-row docutils"><div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils"><div class="sd-card-body docutils"><p class="sd-card-text">One.</p></div></div></div><div class="sd-col sd-d-flex-row docutils"
+  closing_line    9/11 unchanged; changes: mystmd, Sphinx
+      mystmd 
+         < <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} One. ::: :::{grid-item-card} Inner **bold**. :::</code></pre></div> 
+         > <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} One. ::: &#x3C;!-- COMMENT:t_x:start --> :::{grid-item-card} Inner&#x3C;!-- COMMENT:t_x:end --> **bold**. :::</code></pre></div>
+      Sphinx 
+         < <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils"><div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 docutils"><div class="sd-col sd-d-flex-row docutils"><div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils"><div class="sd-card-body docutils"><p class="sd-card-text">One.</p></div></div></div><div class="sd-col sd-d-flex-row docutils" 
+         > <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils"><div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 docutils"><div class="sd-col sd-d-flex-row docutils"><div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils"><div class="sd-card-body docutils"><p class="sd-card-text">One.</p><div class="&lt;!-- docutils"><div class="sd-col sd-d-flex-r
+  inside          2/11 unchanged; changes: markdown-it, marked, markdown-it-myst, mystmd, remark-gfm, markdown-it-py, cmark-gfm, mistune, Python-Markdown
+      markdown-it 
+         < <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card} Inner <strong>bold</strong>. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card}</p><p>Inner <strong>bold</strong>. ::: ::::</p>
+      marked 
+         < <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card} Inner <strong>bold</strong>. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card}</p><p>Inner <strong>bold</strong>. ::: ::::</p>
+      markdown-it-myst 
+         < <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card} Inner <strong>bold</strong>. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card}</p><p>Inner <strong>bold</strong>. ::: ::::</p>
+      mystmd 
+         < <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} One. ::: :::{grid-item-card} Inner **bold**. :::</code></pre></div> 
+         > <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} One. ::: :::{grid-item-card} &#x3C;!-- COMMENT:t_x:start --> Inner&#x3C;!-- COMMENT:t_x:end --> **bold**. :::</code></pre></div>
+      remark-gfm 
+         < <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card} Inner <strong>bold</strong>. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card}</p><p>Inner <strong>bold</strong>. ::: ::::</p>
+      markdown-it-py 
+         < <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card} Inner <strong>bold</strong>. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card}</p><p>Inner <strong>bold</strong>. ::: ::::</p>
+      cmark-gfm 
+         < <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card} Inner <strong>bold</strong>. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card}</p><p>Inner <strong>bold</strong>. ::: ::::</p>
+      mistune 
+         < <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card} Inner <strong>bold</strong>. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card}</p><p>Inner <strong>bold</strong>. ::: ::::</p>
+      Python-Markdown 
+         < <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card} Inner <strong>bold</strong>. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card}</p><p>Inner <strong>bold</strong>. ::: ::::</p>
+  glued           10/11 unchanged; changes: mystmd
+      mystmd 
+         < <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} One. ::: :::{grid-item-card} Inner **bold**. :::</code></pre></div> 
+         > <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} One.&#x3C;!-- COMMENT:t_x:start --> ::: :::{grid-item-card} Inner&#x3C;!-- COMMENT:t_x:end --> **bold**. :::</code></pre></div>
+  above_grid      10/11 unchanged; changes: mystmd
+      mystmd 
+         < <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} One. ::: :::{grid-item-card} Inner **bold**. :::</code></pre></div> 
+         > <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} One. ::: :::{grid-item-card} Inner&#x3C;!-- COMMENT:t_x:end --> **bold**. :::</code></pre></div>
+## second card, blank line before
+  end_only        10/11 unchanged; changes: mystmd
+      mystmd 
+         < <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} One. ::: :::{grid-item-card} Inner **bold**. :::</code></pre></div> 
+         > <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} One. ::: :::{grid-item-card} Inner&#x3C;!-- COMMENT:t_x:end --> **bold**. :::</code></pre></div>
+  above           10/11 unchanged; changes: mystmd
+      mystmd 
+         < <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} One. ::: :::{grid-item-card} Inner **bold**. :::</code></pre></div> 
+         > <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} One. ::: &#x3C;!-- COMMENT:t_x:start --> :::{grid-item-card} Inner&#x3C;!-- COMMENT:t_x:end --> **bold**. :::</code></pre></div>
+  inside          2/11 unchanged; changes: markdown-it, marked, markdown-it-myst, mystmd, remark-gfm, markdown-it-py, cmark-gfm, mistune, Python-Markdown
+      markdown-it 
+         < <p>::::{grid} 2 :::{grid-item-card} One. :::</p><p>:::{grid-item-card} Inner <strong>bold</strong>. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. :::</p><p>:::{grid-item-card}</p><p>Inner <strong>bold</strong>. ::: ::::</p>
+      marked 
+         < <p>::::{grid} 2 :::{grid-item-card} One. :::</p><p>:::{grid-item-card} Inner <strong>bold</strong>. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. :::</p><p>:::{grid-item-card}</p><p>Inner <strong>bold</strong>. ::: ::::</p>
+      markdown-it-myst 
+         < <p>::::{grid} 2 :::{grid-item-card} One. :::</p><p>:::{grid-item-card} Inner <strong>bold</strong>. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. :::</p><p>:::{grid-item-card}</p><p>Inner <strong>bold</strong>. ::: ::::</p>
+      mystmd 
+         < <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} One. ::: :::{grid-item-card} Inner **bold**. :::</code></pre></div> 
+         > <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} One. ::: :::{grid-item-card} &#x3C;!-- COMMENT:t_x:start --> Inner&#x3C;!-- COMMENT:t_x:end --> **bold**. :::</code></pre></div>
+      remark-gfm 
+         < <p>::::{grid} 2 :::{grid-item-card} One. :::</p><p>:::{grid-item-card} Inner <strong>bold</strong>. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. :::</p><p>:::{grid-item-card}</p><p>Inner <strong>bold</strong>. ::: ::::</p>
+      markdown-it-py 
+         < <p>::::{grid} 2 :::{grid-item-card} One. :::</p><p>:::{grid-item-card} Inner <strong>bold</strong>. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. :::</p><p>:::{grid-item-card}</p><p>Inner <strong>bold</strong>. ::: ::::</p>
+      cmark-gfm 
+         < <p>::::{grid} 2 :::{grid-item-card} One. :::</p><p>:::{grid-item-card} Inner <strong>bold</strong>. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. :::</p><p>:::{grid-item-card}</p><p>Inner <strong>bold</strong>. ::: ::::</p>
+      mistune 
+         < <p>::::{grid} 2 :::{grid-item-card} One. :::</p><p>:::{grid-item-card} Inner <strong>bold</strong>. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. :::</p><p>:::{grid-item-card}</p><p>Inner <strong>bold</strong>. ::: ::::</p>
+      Python-Markdown 
+         < <p>::::{grid} 2 :::{grid-item-card} One. :::</p><p>:::{grid-item-card} Inner <strong>bold</strong>. ::: ::::</p> 
+         > <p>::::{grid} 2 :::{grid-item-card} One. :::</p><p>:::{grid-item-card}</p><p>Inner <strong>bold</strong>. ::: ::::</p>
+## second card titled
+  end_only        10/11 unchanged; changes: mystmd
+      mystmd 
+         < <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} Un One. ::: :::{grid-item-card} Deux Inner **bold**. :::</code></pre></div> 
+         > <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} Un One. ::: :::{grid-item-card} Deux Inner&#x3C;!-- COMMENT:t_x:end --> **bold**. :::</code></pre></div>
+  title_end       10/11 unchanged; changes: mystmd
+      mystmd 
+         < <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} Un One. ::: :::{grid-item-card} Deux Inner **bold**. :::</code></pre></div> 
+         > <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} Un One. ::: :::{grid-item-card} Deux&#x3C;!-- COMMENT:t_x:start --> Inner&#x3C;!-- COMMENT:t_x:end --> **bold**. :::</code></pre></div>
+## note touching paragraph
+  opening_line    10/11 unchanged; changes: mystmd
+      mystmd 
+         < <p>Intro.</p><aside class="admonition note"><p class="admonition-title">Note</p><p>Inner <strong>bold</strong>.</p></aside> 
+         > <p>Intro.</p><aside class="admonition note"><p class="admonition-title">Note</p><p class="admonition-title"></p><p>Inner <strong>bold</strong>.</p></aside>
+  glued           11/11 unchanged; changes: none
+## titled touching paragraph
+  title_end       9/11 unchanged; changes: MyST-Parser HTML, Sphinx
+      MyST-Parser HTML 
+         < <p>Intro.</p><aside class="admonition admonition-t"><p class="admonition-title">T</p><p>Inner <strong>bold</strong>.</p></aside> 
+         > <p>Intro.</p><aside class="admonition admonition-t-comment-t-x-start"><p class="admonition-title">T</p><p>Inner <strong>bold</strong>.</p></aside>
+      Sphinx 
+         < <p>Intro.</p><div class="admonition-t admonition"><p class="admonition-title">T</p><p>Inner <strong>bold</strong>.</p></div> 
+         > <p>Intro.</p><div class="admonition-t-comment-t-x-start admonition"><p class="admonition-title">T</p><p>Inner <strong>bold</strong>.</p></div>
+## first card
+  end_only        10/11 unchanged; changes: mystmd
+      mystmd 
+         < <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} Inner **bold**. :::</code></pre></div> 
+         > <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} Inner&#x3C;!-- COMMENT:t_x:end --> **bold**. :::</code></pre></div>
+  above           10/11 unchanged; changes: mystmd
+      mystmd 
+         < <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} Inner **bold**. :::</code></pre></div> 
+         > <div class="directive unhandled"><p><code class="kind">{grid}</code><code class="args">2</code></p><pre><code>:::{grid-item-card} Inner&#x3C;!-- COMMENT:t_x:end --> **bold**. :::</code></pre></div>
+## unpiped table in note
+  whole_pipes     10/11 unchanged; changes: Python-Markdown
+      Python-Markdown 
+         < <p>:::{note} A | B --- | --- Inner <strong>b</strong> | y c | d :::</p> 
+         > <p>:::{note} | A | B | | --- | --- | | Inner <strong>b</strong> | y | | c | d | :::</p>
+## unpiped table in quote
+  whole_pipes     10/11 unchanged; changes: mistune
+      mistune 
+         < <blockquote><p>A | B --- | --- Inner <strong>b</strong> | y c | d</p></blockquote> 
+         > <blockquote><p>| A | B | | --- | --- | | Inner <strong>b</strong> | y | | c | d |</p></blockquote>
+## unpiped table in list
+  whole_pipes     10/11 unchanged; changes: mistune
+      mistune 
+         < <ul><li><p>item</p><p>A | B --- | --- Inner <strong>b</strong> | y c | d</p></li></ul> 
+         > <ul><li><p>item</p><p>| A | B | | --- | --- | | Inner <strong>b</strong> | y | | c | d |</p></li></ul>

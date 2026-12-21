@@ -69,3 +69,11 @@ inline after it; a line that opens with text takes it alone on the line above, i
   inside the block, just above the text, for every `:::` block), told to the owner, to be confirmed in the closing restatement.
   Measured on the exact example (`results-github-container.txt`): same words, same raw `:::`, one more paragraph break; identical when the
   block already has a blank line under its opening. B (above the outermost block) changes nothing on GitHub.
+- **Principle (owner, 2026-12-21), on the table question:** "Il faut une manière de mettre ce commentaire qui n ai pas d impact sur le rendu c est
+  primordial". No effect on the rendering comes first.
+- nested-first-word-Q9 (first cell of a table row without outer pipes, header row included), **settled by that principle: outer pipes added to the whole table**,
+  marker inline after the first pipe. It is the only measured form, but for the refused glued one, that changes no reader that showed the table. Told to the owner. The pipes
+  stay when the comment is deleted (told to them; an exception to "deleting gives the document back byte for byte").
+- Consequence for Q7, **reopened** as nested-first-word-Q10: inside a `:::` block adds a paragraph break on GitHub, so it does not meet the principle.
+- Consequence for Q8: kept. The list's height does not change in furo, sphinx_rtd_theme, pydata and book themes; it grows from 54 to 86 px in `basic` and from
+  71 to 105 px in `alabaster` for three items (`results-list-themes.txt`). Told to the owner with Q10.
