@@ -77,3 +77,8 @@ inline after it; a line that opens with text takes it alone on the line above, i
 - Consequence for Q7, **reopened** as nested-first-word-Q10: inside a `:::` block adds a paragraph break on GitHub, so it does not meet the principle.
 - Consequence for Q8: kept. The list's height does not change in furo, sphinx_rtd_theme, pydata and book themes; it grows from 54 to 86 px in `basic` and from
   71 to 105 px in `alabaster` for three items (`results-list-themes.txt`). Told to the owner with Q10.
+- nested-first-word-Q10, **answered (owner, 2026-12-21): A, no effect anywhere.** In a `:::` block (admonition, card, `grid-item`, tab, dropdown), when
+  the word is the first text of the outermost block: the marker alone on its line above that outermost block. When text of the same block comes
+  before it (second card or tab, block touching the text before, paragraph right after an inner `:::`): the marker at the end of that text, glued,
+  only there. This replaces Q7. Where no place changes nothing, the comment is refused.
+- The owner then asked for the complete list of the syntax changes, before the specification.
