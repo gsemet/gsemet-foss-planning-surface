@@ -1,0 +1,25 @@
+ROW header
+  end-alone | markdown-it: 0/150 ; marked: 0/150 ; markdown-it-myst: 0/150 ; markdown-it-py: 0/150 ; cmark-gfm (GitHub engine): 0/150 ; mistune: 0/150 ; Python-Markdown: 0/150 ; myst-parser (docutils): 0/150
+  inline | markdown-it: 0/150 ; marked: 150/150 ; markdown-it-myst: 0/150 ; markdown-it-py: 0/150 ; cmark-gfm (GitHub engine): 150/150 ; mistune: 150/150 ; Python-Markdown: 30/150 e.g. in-note/--- | ---/word/row0/LF ; myst-parser (docutils): 0/150
+  pipe-left | markdown-it: 0/150 ; marked: 0/150 ; markdown-it-myst: 0/150 ; markdown-it-py: 0/150 ; cmark-gfm (GitHub engine): 0/150 ; mistune: 150/150 ; Python-Markdown: 30/150 e.g. in-note/--- | ---/word/row0/LF ; myst-parser (docutils): 0/150
+  pipe-both | markdown-it: 0/150 ; marked: 0/150 ; markdown-it-myst: 0/150 ; markdown-it-py: 0/150 ; cmark-gfm (GitHub engine): 0/150 ; mistune: 150/150 ; Python-Markdown: 30/150 e.g. in-note/--- | ---/word/row0/LF ; myst-parser (docutils): 0/150
+  whole-table-piped | markdown-it: 0/150 ; marked: 0/150 ; markdown-it-myst: 0/150 ; markdown-it-py: 0/150 ; cmark-gfm (GitHub engine): 0/150 ; mistune: 60/150 e.g. in-list/--- | ---/word/row0/LF ; Python-Markdown: 30/150 e.g. in-note/--- | ---/word/row0/LF ; myst-parser (docutils): 0/150
+  own-line | markdown-it: 0/150 ; marked: 0/150 ; markdown-it-myst: 0/150 ; markdown-it-py: 0/150 ; cmark-gfm (GitHub engine): 0/150 ; mistune: 0/150 ; Python-Markdown: 60/150 e.g. in-quote/--- | ---/word/row0/LF ; myst-parser (docutils): 0/150
+  glued | 
+ROW first body
+  end-alone | markdown-it: 0/150 ; marked: 0/150 ; markdown-it-myst: 0/150 ; markdown-it-py: 0/150 ; cmark-gfm (GitHub engine): 0/150 ; mistune: 0/150 ; Python-Markdown: 0/150 ; myst-parser (docutils): 0/150
+  inline | markdown-it: 150/150 ; marked: 150/150 ; markdown-it-myst: 150/150 ; markdown-it-py: 150/150 ; cmark-gfm (GitHub engine): 150/150 ; mistune: 60/150 e.g. in-list/--- | ---/word/row1/LF ; Python-Markdown: 120/150 e.g. plain/--- | ---/word/row1/LF ; myst-parser (docutils): 150/150
+  pipe-left | markdown-it: 0/150 ; marked: 0/150 ; markdown-it-myst: 0/150 ; markdown-it-py: 0/150 ; cmark-gfm (GitHub engine): 0/150 ; mistune: 150/150 ; Python-Markdown: 150/150 ; myst-parser (docutils): 0/150
+  pipe-both | markdown-it: 0/150 ; marked: 0/150 ; markdown-it-myst: 0/150 ; markdown-it-py: 0/150 ; cmark-gfm (GitHub engine): 0/150 ; mistune: 150/150 ; Python-Markdown: 150/150 ; myst-parser (docutils): 0/150
+  whole-table-piped | markdown-it: 0/150 ; marked: 0/150 ; markdown-it-myst: 0/150 ; markdown-it-py: 0/150 ; cmark-gfm (GitHub engine): 0/150 ; mistune: 60/150 e.g. in-list/--- | ---/word/row1/LF ; Python-Markdown: 30/150 e.g. in-note/--- | ---/word/row1/LF ; myst-parser (docutils): 0/150
+  own-line | markdown-it: 150/150 ; marked: 150/150 ; markdown-it-myst: 150/150 ; markdown-it-py: 150/150 ; cmark-gfm (GitHub engine): 150/150 ; mistune: 150/150 ; Python-Markdown: 150/150 ; myst-parser (docutils): 150/150
+  glued | markdown-it: 0/150 ; marked: 0/150 ; markdown-it-myst: 0/150 ; markdown-it-py: 0/150 ; cmark-gfm (GitHub engine): 0/150 ; mistune: 0/150 ; Python-Markdown: 0/150 ; myst-parser (docutils): 0/150
+ROW second body
+  end-alone | markdown-it: 0/150 ; marked: 0/150 ; markdown-it-myst: 0/150 ; markdown-it-py: 0/150 ; cmark-gfm (GitHub engine): 0/150 ; mistune: 0/150 ; Python-Markdown: 0/150 ; myst-parser (docutils): 0/150
+  inline | markdown-it: 150/150 ; marked: 150/150 ; markdown-it-myst: 150/150 ; markdown-it-py: 150/150 ; cmark-gfm (GitHub engine): 150/150 ; mistune: 60/150 e.g. in-list/--- | ---/word/row2/LF ; Python-Markdown: 120/150 e.g. plain/--- | ---/word/row2/LF ; myst-parser (docutils): 150/150
+  pipe-left | markdown-it: 0/150 ; marked: 0/150 ; markdown-it-myst: 0/150 ; markdown-it-py: 0/150 ; cmark-gfm (GitHub engine): 0/150 ; mistune: 150/150 ; Python-Markdown: 150/150 ; myst-parser (docutils): 0/150
+  pipe-both | markdown-it: 0/150 ; marked: 0/150 ; markdown-it-myst: 0/150 ; markdown-it-py: 0/150 ; cmark-gfm (GitHub engine): 0/150 ; mistune: 150/150 ; Python-Markdown: 150/150 ; myst-parser (docutils): 0/150
+  whole-table-piped | markdown-it: 0/150 ; marked: 0/150 ; markdown-it-myst: 0/150 ; markdown-it-py: 0/150 ; cmark-gfm (GitHub engine): 0/150 ; mistune: 60/150 e.g. in-list/--- | ---/word/row2/LF ; Python-Markdown: 30/150 e.g. in-note/--- | ---/word/row2/LF ; myst-parser (docutils): 0/150
+  own-line | markdown-it: 150/150 ; marked: 150/150 ; markdown-it-myst: 150/150 ; markdown-it-py: 150/150 ; cmark-gfm (GitHub engine): 150/150 ; mistune: 150/150 ; Python-Markdown: 150/150 ; myst-parser (docutils): 150/150
+  glued | markdown-it: 0/150 ; marked: 0/150 ; markdown-it-myst: 0/150 ; markdown-it-py: 0/150 ; cmark-gfm (GitHub engine): 0/150 ; mistune: 0/150 ; Python-Markdown: 0/150 ; myst-parser (docutils): 0/150
+Counter({('markdown-it', True): 450, ('marked', True): 450, ('markdown-it-myst', True): 450, ('markdown-it-py', True): 450, ('cmark-gfm (GitHub engine)', True): 450, ('myst-parser (docutils)', True): 450, ('Python-Markdown', True): 360, ('mistune', True): 270, ('mistune', False): 180, ('Python-Markdown', False): 90})

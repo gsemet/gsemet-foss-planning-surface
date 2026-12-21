@@ -35,3 +35,18 @@ Destination: running batch batch-16. Order: after consecutive-comments-orphan-ex
 - Q2: yes, the highlight may include the title when a titled admonition has no text line before it.
 - Q3: no, a hand-written marker before a titled container does not include the title; CFM 0.2 says so.
 - Accepted limit: a top-level paragraph right after `:::` with no blank line still refuses the comment.
+
+## The owner's answers to the third specification's questions (2026-12-21)
+
+They refuse the glued form (the marker at the end of the previous text). Their words, then what the Chief of Staff measured after
+(`prototypes/01-placement-trial/`). Nothing here is final: the design is settled in the dedicated grill, CR-653 is held until then (order O-6).
+
+- Q1, later list items: "evidemment que non il faut pas le faire on est dans le meme cas qu un titre, ou un item de list ou d dans un tableau: il y a un element de syntax qui est au debut de la ligne, donc pas la peine de faire un retour a la ligne". So: inline after the list mark.
+  **Measured conflict:** right after `- ` the marker opens an HTML block; bold text shows as `**bold**` on GitHub's engine. To take back to the owner, with the form "marker alone after the dash, text on the next line".
+- Q2, block touching the one before: "oui il faut rajouter une ligne vide avant le premier commentaire".
+  **Measured:** readers that do not know `:::` then show two paragraphs instead of one.
+- Q3, second untitled card: the marker goes alone on its line **inside** the card, as its first body line ("pourquoi tu cherches compliqué ?").
+  **Measured:** no Sphinx warning is expected there, not run; readers that do not know `:::` show two paragraphs instead of one.
+- Q4, first cell of a table row without outer pipes: "CA c est le vrai cas a etudier en detail. trouve moi des options". Options measured in the trial's README.
+- Q5 and Q6: not answered.
+- Then: "il faut que tu bloques 653 tant qu on a pas ce design propre. tu vas lancer un griller dedier et tu vas lui me faire donner des EXAMPLES riches et varie pour que lon mette au propre tout ca".

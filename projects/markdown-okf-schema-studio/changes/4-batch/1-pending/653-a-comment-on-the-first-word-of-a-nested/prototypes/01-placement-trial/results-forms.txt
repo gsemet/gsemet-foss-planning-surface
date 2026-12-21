@@ -1,0 +1,40 @@
+list plain | inline | changes: myst-parser (docutils)
+    myst-parser (docutils) 
+      before <document source="<string>"> <bullet_list bullet="-"> <list_item> <paragraph> one <list_item> <paragraph> Inner text <list_item> <paragraph> three  
+      after  <document source="<string>"> <bullet_list bullet="-"> <list_item> <paragraph> one <list_item> <raw format="html" xml:space="preserve"> <!-- COMMENT:t_x:start -->Inner<!-- COMMENT:t_x:end --> text <list_item> <paragraph> three 
+list plain | marker after dash, text below | changes: none
+list bold later | inline | changes: markdown-it, marked, markdown-it-myst, markdown-it-py, cmark-gfm (GitHub engine), mistune, myst-parser (docutils)
+    cmark-gfm (GitHub engine) 
+      before <ul> <li>one</li> <li>Inner <strong>bold</strong> text</li> <li>three</li> </ul>  
+      after  <ul> <li>one</li> <li> <!-- COMMENT:t_x:start -->Inner<!-- COMMENT:t_x:end --> **bold** text </li> <li>three</li> </ul> 
+    myst-parser (docutils) 
+      before <document source="<string>"> <bullet_list bullet="-"> <list_item> <paragraph> one <list_item> <paragraph> Inner <strong> bold text <list_item> <paragraph> three  
+      after  <document source="<string>"> <bullet_list bullet="-"> <list_item> <paragraph> one <list_item> <raw format="html" xml:space="preserve"> <!-- COMMENT:t_x:start -->Inner<!-- COMMENT:t_x:end --> **bold** text <list_item> <paragraph> three 
+list bold later | marker after dash, text below | changes: none
+loose list | inline | changes: markdown-it, marked, markdown-it-myst, markdown-it-py, cmark-gfm (GitHub engine), mistune, myst-parser (docutils)
+    cmark-gfm (GitHub engine) 
+      before <ul> <li> <p>one</p> </li> <li> <p>Inner text</p> </li> <li> <p>three</p> </li> </ul>  
+      after  <ul> <li> <p>one</p> </li> <li> <!-- COMMENT:t_x:start -->Inner<!-- COMMENT:t_x:end --> text </li> <li> <p>three</p> </li> </ul> 
+    myst-parser (docutils) 
+      before <document source="<string>"> <bullet_list bullet="-"> <list_item> <paragraph> one <list_item> <paragraph> Inner text <list_item> <paragraph> three  
+      after  <document source="<string>"> <bullet_list bullet="-"> <list_item> <paragraph> one <list_item> <raw format="html" xml:space="preserve"> <!-- COMMENT:t_x:start -->Inner<!-- COMMENT:t_x:end --> text <list_item> <paragraph> three 
+loose list | marker after dash, text below | changes: none
+heading bold | inline | changes: none
+piped cell bold | inline | changes: none
+second card | own line inside card | changes: markdown-it, marked, markdown-it-myst, markdown-it-py, cmark-gfm (GitHub engine), mistune, Python-Markdown
+    cmark-gfm (GitHub engine) 
+      before <p>::::{grid} :::{grid-item-card} One two. ::: :::{grid-item-card} Inner <strong>word</strong>. ::: ::::</p>  
+      after  <p>::::{grid} :::{grid-item-card} One two. ::: :::{grid-item-card}</p> <!-- COMMENT:t_x:start --> <p>Inner<!-- COMMENT:t_x:end --> <strong>word</strong>. ::: ::::</p> 
+note after blank | own line inside note | changes: markdown-it, marked, markdown-it-myst, markdown-it-py, cmark-gfm (GitHub engine), mistune, Python-Markdown
+    cmark-gfm (GitHub engine) 
+      before <p>Intro.</p> <p>:::{note} Inner <strong>word</strong>. :::</p>  
+      after  <p>Intro.</p> <p>:::{note}</p> <!-- COMMENT:t_x:start --> <p>Inner<!-- COMMENT:t_x:end --> <strong>word</strong>. :::</p> 
+note after blank | own line above note | changes: none
+note touching paragraph | blank + own line above | changes: markdown-it, marked, markdown-it-myst, markdown-it-py, cmark-gfm (GitHub engine), mistune, Python-Markdown
+    cmark-gfm (GitHub engine) 
+      before <p>Intro. :::{note} Inner <strong>word</strong>. :::</p>  
+      after  <p>Intro.</p> <!-- COMMENT:t_x:start --> <p>:::{note} Inner<!-- COMMENT:t_x:end --> <strong>word</strong>. :::</p> 
+note touching paragraph | own line inside note | changes: markdown-it, marked, markdown-it-myst, markdown-it-py, cmark-gfm (GitHub engine), mistune, Python-Markdown
+    cmark-gfm (GitHub engine) 
+      before <p>Intro. :::{note} Inner <strong>word</strong>. :::</p>  
+      after  <p>Intro. :::{note}</p> <!-- COMMENT:t_x:start --> <p>Inner<!-- COMMENT:t_x:end --> <strong>word</strong>. :::</p> 

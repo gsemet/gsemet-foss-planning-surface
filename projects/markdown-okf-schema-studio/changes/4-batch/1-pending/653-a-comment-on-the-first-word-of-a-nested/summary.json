@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Make a first-word comment start on the word the reader selected",
-  "summary": "A comment on the first word of a block starts on that word: highlight, passage and grips. Its marker goes alone on its line above the block wherever no other Markdown reader's page changes, and Studio works out the start when it reads. A permanent test compares 13 readers. Six questions are open.",
+  "summary": "A comment on the first word of a nested block starts at the outer level. Held: the owner settles where the markers go, for every kind of block, in a dedicated grill with raw examples, before the specification is revised.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "60a5f39fa2bed355b809a1ca01955fa47a00c07585e7ecacd5d3d7d8e9956dba",
+    "02-answers.md": "f0c463ad795258e25824bf197ea5936158665ef3e5a3ad9c936505abe8af4193",
     "03-change-spec.md": "93a45ff38f6f0fb01b956caa0dd0f16ceda458e6dfc9fed07151316dd0deae98",
     "intake/request.md": "e520d58da18225e782e7c35d4ee228245b084a9e86ca7cda094c58500dc21e02"
   },
-  "summarized": "2026-12-21T15:00:12Z"
+  "summarized": "2026-12-21T15:16:49Z"
 }
