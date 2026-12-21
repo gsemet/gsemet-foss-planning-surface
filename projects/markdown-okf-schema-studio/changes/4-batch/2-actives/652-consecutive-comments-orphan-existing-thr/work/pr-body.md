@@ -33,17 +33,6 @@ No visual change: the rendered page and the highlight are the same; what changes
 
 Grade: **2**. The placement and reading code is shared by the Studio canvas and the VS Code extension and runs for every new comment; the safety guards and the thread format are unchanged, and a plain revert restores the previous behaviour.
 
-## Autonomous decisions
-
-- The CFM 0.1 text gets a clarifying sentence and no new version, because no example result changes.
-
-## Known gaps
-
-- The Copilot canvas was not opened in a real window; both hosts share this code and the real-window check ran in a VS Code window.
-
-<details>
-<summary>Details</summary>
-
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
@@ -53,7 +42,13 @@ Grade: **2**. The placement and reading code is shared by the Studio canvas and 
 - [ ] Review
 - [ ] CI green
 
-</details>
+## Autonomous decisions
+
+- The CFM 0.1 text gets a clarifying sentence and no new version, because no example result changes.
+
+## Known gaps
+
+- The Copilot canvas was not opened in a real window; both hosts share this code and the real-window check ran in a VS Code window.
 
 ## Internal references
 
