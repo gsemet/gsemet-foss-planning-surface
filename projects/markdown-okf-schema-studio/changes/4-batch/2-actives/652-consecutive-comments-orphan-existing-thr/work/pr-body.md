@@ -48,6 +48,7 @@ Grade: **2**. The placement and reading code is shared by the Studio canvas and 
 
 ## Known gaps
 
+- The changelog line does not yet name this pull request; it is added in a follow-up commit.
 - The Copilot canvas was not opened in a real window; both hosts share this code and the real-window check ran in a VS Code window.
 
 ## Internal references
