@@ -82,3 +82,5 @@ inline after it; a line that opens with text takes it alone on the line above, i
   before it (second card or tab, block touching the text before, paragraph right after an inner `:::`): the marker at the end of that text, glued,
   only there. This replaces Q7. Where no place changes nothing, the comment is refused.
 - The owner then asked for the complete list of the syntax changes, before the specification.
+- First item of a list (owner, 2026-12-21): the same form as every item, marker alone after the list mark and the text on the next line, not the
+  marker above the list. One form for every item. Cost already accepted with Q8 (class `simple`, spacing in the `basic` and `alabaster` themes).
