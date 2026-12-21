@@ -26,3 +26,5 @@ Destination: running batch batch-16. Order: after consecutive-comments-orphan-ex
 - Q4: yes, an accepted limit (already true today for a comment in a heading).
 - Q5: yes, CR-652 keeps its edit of CFM 0.1 and 0.2 starts from that text.
 - Q1 goes to the owner.
+
+- Q1 (owner, 2026-12-21): NO. No new marker form, no place that changes a reader page. Where no safe place exists, the marker keeps its present place and Studio resolves the start on the reading side.
