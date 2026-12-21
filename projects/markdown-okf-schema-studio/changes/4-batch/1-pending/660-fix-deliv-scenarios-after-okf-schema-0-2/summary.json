@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Bring the delivery SwRS back in line with the okf-schema 0.20 site",
+  "summary": "Rewords DELIV-001/008/009/011/036 to today's okfreq 0.20 site, restores lost markers with tests that run in viewer-graph (or removes/declares), updates 13 Verification notes and the CI docs. Stacks after CR-657. Q8-Q15 and the critic's 12 points folded in; no open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "18d6dc59408893d9294b08a45bf188e6dcd5a6887278703bc73e5c5ff6f330eb",
+    "03-change-spec.md": "b95d76e5d9919e9980e44cb6261ec2b1db9287eed98cc76ccdeb73ce12144e45",
+    "intake/request.md": "08ee9852bd26d0e3b8df21f77c1a41c3e05dd85c35c5f79c4a41023f5cebfe48"
+  },
+  "summarized": "2026-12-21T22:52:52Z"
+}
