@@ -1,0 +1,7 @@
+# A project that declares a planning surface is not detected as one
+
+Observed more than once, last on 2026-12-21: markdown-okf-schema-studio's AGENTS.md has a '## chantier' section: 'planning: https://github.com/gsemet/gsemet-foss-planning-surface, projects/markdown-okf-schema-studio', and says the change requests live in that surface, not in the repository. The Chief of Staff still ran every command with no --project, so 'open' created batch-01 in the repository's .agents/changes (nothing exists there) instead of the surface, where the last batch is batch-15. A Foreman was started on the wrong batch before anyone noticed.
+
+Expected: a project whose instructions declare a surface is detected as one, with --project set to the local clone of that surface's project folder (here a sibling checkout), or the session stops and asks. Never opens a batch in an in-project folder when the instructions point to a surface.
+
+Make it systematic, for example: preflight fails (or 'brief' warns) when the project instructions name a planning surface but $CHANTIER carries no --project; the CLI resolves the declared surface to a local clone and prints the --project form to use; 'open' refuses to create the first batch in an empty in-project planning folder when a surface is declared.
