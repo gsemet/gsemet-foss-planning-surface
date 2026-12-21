@@ -1,13 +1,14 @@
 {
   "schema": 1,
   "title": "Release notes that explain each feature, in the VS Code style",
-  "summary": "Spec written (no grill files): release-process guideline gets a 5-part feature item, one perf block of max 5 rows, no internal ids, an 11th self-check question and the 1.18.0 bad/good example. 6 open questions: length limits, limits placement, contributors ids, quoting, highlights, perf block.",
+  "summary": "Spec complete, answers folded in: feature item of 3-4 sentences (old behaviour first, how to use, limits, then screenshot); fix items keep 2 sentences; one perf block of max 5 rows, method in Details; no internal ids outside For contributors; 11th self-check question; 1.18.0 bad/good example.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "03-change-spec.md": "97dd78fe636dbc503f8c41a8adb420fda72ee218bae7a8a0151c47de25464a76",
+    "02-answers.md": "d401c93ea1373a2dab40d8ed781ce0a310c4434240574f2e518e489517f421a5",
+    "03-change-spec.md": "6d506224e0e7ea0b2efdbbc714894d07ebf1de9506af1686095b5e2be71bc2d0",
     "intake/request.md": "1fe0c89f5f6ea003ad4673a3e4afcf1239aff662bc42eea1095a9c7ee24c7197"
   },
-  "summarized": "2026-12-21T22:28:50Z"
+  "summarized": "2026-12-21T22:34:51Z"
 }

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "The release comments on the issues it closes by itself",
+  "summary": "Specified, no open question: a comment-issues job in release.yml (needs package, outside the release environment) runs scripts/release_comments.py to post the approved fixed text once per closed issue; warnings stay green; dry run; guidelines updated.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "ff3c07a679c8916cfc6eebf8a1aee8f6b2551d74d5b3004663d668107e7775b7",
+    "03-change-spec.md": "013a5c9af26df376296bd3e6314f4a72412ac939e977ea36e3dbd8cb43b264d3",
+    "intake/request.md": "c1933304fa79eae3ee0e82c577cb8333624e043ecb51a41eac46c52b8bde3ef1"
+  },
+  "summarized": "2026-12-21T22:36:32Z"
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Bring the delivery SwRS back in line with the okf-schema 0.20 site",
+  "summary": "Spec written from the owner's 2026-12-21 answers: reword DELIV-001 S3, DELIV-011 S2, DELIV-036 S2, DELIV-008 S4; Known issue on DELIV-001 S1; okfreq-step tests; restore nine markers or declare gaps; fix Verification notes. Four open questions for the CoS.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "a80e865df6e6e266f8c966e583eaa0f4554f11f26809cdec397e31fe05ed40d7",
+    "03-change-spec.md": "0d584f3076c9078d0bdcca8bb202f5fe03cf20fd8346bf66c7502bf38a2771c6",
+    "intake/request.md": "08ee9852bd26d0e3b8df21f77c1a41c3e05dd85c35c5f79c4a41023f5cebfe48"
+  },
+  "summarized": "2026-12-21T22:36:06Z"
+}

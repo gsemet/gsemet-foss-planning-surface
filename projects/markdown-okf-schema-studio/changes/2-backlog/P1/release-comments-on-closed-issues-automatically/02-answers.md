@@ -9,4 +9,8 @@ Intent: when a release is published, every issue it closes gets a fixed "Release
 - Q5 Permissions (Chief of Staff): `issues: write` on that job only, with the rest of `release.yml` unchanged. Only issues of this repository are commented. An issue that is open again is skipped and listed.
 - Q6 Release report (Chief of Staff): the job's run summary lists the issues commented and skipped, or says that no issue was closed. The release CR's report copies that list.
 - Q7 Failures (Chief of Staff): a comment that fails to post gives a warning, not a red run. The run summary names it, and the Chief of Staff posts it by hand with the same fixed text.
+- Q9 (Chief of Staff): the version is written `1.19.0`, without the v, both in the text and in the marker.
+- Q10 (Chief of Staff): when the list cannot be read, the job warns, posts nothing and stays green. The run summary says so and gives the local `--dry-run` command, and the Chief of Staff runs the script by hand.
+- Q11 (Chief of Staff): `needs: package` is unchanged. After a recovered publication, running the script by hand is enough, and the recovery step of the release process says so.
+- Q12 (Chief of Staff): the job runs outside the `release` environment.
 - Q8 Evidence (Chief of Staff): a dry-run mode lists the issues and the text without posting. It is run against the 1.18.0 range, and the script has unit tests. Nothing is posted before a real release (floor 6: a release stays the owner's word).
