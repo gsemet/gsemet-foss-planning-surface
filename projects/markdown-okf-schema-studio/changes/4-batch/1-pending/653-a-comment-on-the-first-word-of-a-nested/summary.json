@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Make a first-word comment start on the word the reader selected",
-  "summary": "A comment on the first word of a block starts on that word: highlight, passage and edge grips. The marker moves only where no other Markdown reader's page changes; elsewhere Studio works out the start when it reads. A permanent test compares 13 readers. No new marker form.",
+  "summary": "A comment on the first word of a block starts on that word: highlight, passage and grips. Its marker goes alone on its line above the block wherever no other Markdown reader's page changes, and Studio works out the start when it reads. A permanent test compares 13 readers. Six questions are open.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "61bb9f5907d1bd13f3ee1512cc86fde984541f7be944243a41663e6c96d8f342",
-    "03-change-spec.md": "c8f34cf6c05f86887b0917faf225a1016e9e7be61477387ea456604d150866eb",
+    "02-answers.md": "60a5f39fa2bed355b809a1ca01955fa47a00c07585e7ecacd5d3d7d8e9956dba",
+    "03-change-spec.md": "93a45ff38f6f0fb01b956caa0dd0f16ceda458e6dfc9fed07151316dd0deae98",
     "intake/request.md": "e520d58da18225e782e7c35d4ee228245b084a9e86ca7cda094c58500dc21e02"
   },
-  "summarized": "2026-12-21T14:22:38Z"
+  "summarized": "2026-12-21T15:00:12Z"
 }

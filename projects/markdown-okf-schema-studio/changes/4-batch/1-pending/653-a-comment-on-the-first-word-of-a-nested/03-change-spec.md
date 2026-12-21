@@ -55,6 +55,10 @@ In this document `[S]` and `[E]` are the start and end markers, `<!-- COMMENT:t_
   admonition, card, list item or footnote. The marker goes alone on its line, directly above the container's opening line,
   after a blank line, wherever the measures show it safe. This replaces two earlier choices: the end of the text before the block, and,
   for a second card or an admonition after a sibling, the end of the sibling's text.
+- A marker written by hand at the end of the line before a titled container does not include the title (Chief of Staff).
+- The highlight may include the title when a titled admonition has no text line before it (Chief of Staff, before the owner's
+  objection). **The owner's form does not allow this one as it is**: the reading rule below never includes the title. Question 6 asks to
+  replace it.
 
 ## Reproduction
 
@@ -313,7 +317,8 @@ Inner[E] word.
   of an admonition's title line is no longer written. The end of the previous block's text is no longer written for a word
   whose row in the decision table is an own line: the planner goes on to the whole block.
 - CR-652's rule applies: no marker is written on a line that holds a thread block, and no other thread is changed.
-- Deleting the thread gives back the document byte for byte: no empty line or trailing space is left.
+- Deleting the thread gives back the document byte for byte: a marker alone on its line is removed with its whole line, and no empty
+  line or trailing space is left.
 - The page checks (`plainPage()`, and the Studio page) are not relaxed. One check is added: the start that Studio resolves from
   the written source is the first selected character. A place that fails it is not used while another one passes.
 
@@ -405,6 +410,8 @@ Each new place hides the marker and highlights exactly the word. Without markers
   and gets this one too. It reads the same list and compares readers w, x, y, D and X, with one Sphinx build for all documents.
 - **A difference fails the test** and prints the case, the reader and the exact page before and after. The only accepted
   differences are written in the case list, each with its reason: the end marker alone already causes it, or an accepted limit.
+- Two checks do not compare pages: no planned document has a marker line between a grid and its card or a tab set and its tab (Sphinx
+  warns there with the real `sphinx-design`), and two threads whose start markers stand on two lines above the same container are both read right.
 - No new package enters the lock files. `marked` is there only through other packages; it is declared as a development
   dependency at the locked version 18.1.1 if the unused-dependency check requires it. 16.4.2 is read from under `mermaid`.
 - Each part finishes in about a minute.
@@ -430,9 +437,9 @@ changes, not because of the reading. The reading is a clarification, and there i
 - `docs/cfm/0.2/` is added (`index.md`, `files/`, `_schema/`) with the new text for "Where the markers go", examples of the new
   places, and `test/core/render/cfm-spec-examples/0.2.json`. `docs/cfm/0.1/` is not changed here.
 - 0.2 states that a line never starts with the start marker followed by text, and why.
-- 0.2 adds the clarification: a start marker at the end of a line means that the passage starts at the next text. Container
-  opening, option, title and closing lines in between are not part of it. A start marker alone on its line before a container
-  includes the container's title.
+- 0.2 adds the clarification: a start marker at the end of a line, or alone on its line, means that the passage starts at the next text.
+  Container opening, option, title and closing lines in between are not part of it. The title is part of it only when the end marker is in the
+  title, or on a line of its own after the container.
 - `test/site/cfmSource.ts` names "Where CFM 0.1 differs from GFM" as a fixed heading: it accepts each version.
 - The published page at `cfm/` shows 0.2, as the owner expects.
 
@@ -453,14 +460,18 @@ They are recorded in requirement 046 S2.
   included, already today.
 - **Titles.** Sphinx and MyST-Parser build a class name from an admonition's title, so a comment in the title changes that class.
   The visible page is the same.
+- **A marker in the neighbouring text.** Where a marker stands at the end of another block's text (only if questions 1 to 4 keep it), deleting
+  that text by hand also deletes the start of the thread. This cost was accepted earlier and is already true today.
 - **Top-level paragraph right after `:::`.** Every place changes a reader. The comment stays refused; a blank line makes it possible.
-- **Block after a sibling with no text.** When the block before holds only an image, code or a table, no text line can carry the marker.
-  It goes on its own line before the whole block, and the highlight includes what lies between, as today.
+- **Block right after a sibling with no text, no blank line between.** When the block before holds only an image, code or a table, no text
+  line can carry the marker and an own line is not safe. The marker goes on its own line before the whole block, and the highlight includes
+  what lies between, as today. With a blank line, the own line is used and the highlight is exact.
 
 ## What does not change
 
 - The thread block stays below the top-level block.
-- Threads already in a document are not rewritten or moved. The old places are still read, with the start resolved as above.
+- Threads already in a document are not rewritten or moved. The old places are still read, with the start resolved as above. The one
+  highlight that gets shorter than the selection is the subject of question 6.
 - The end marker's place, and the place of any word that does not open a line, outside titles.
 - A comment on a whole block, image or code.
 - No setting, command, message or card is added.
@@ -478,13 +489,13 @@ They are recorded in requirement 046 S2.
 1. **Reproduction first.** Core tests in `test/core/comments/inFilePlacement.test.ts` for each row of the reproduction tables that
    this change fixes, LF and CRLF, shown failing before the fix. Each checks the written text, the resolved start and both
    unchanged pages.
-2. **Reading.** Tests of the resolver for each row of its table, for every ambiguous document in the questions below, and with
-   another thread's block between the marker and the text. One test plans every pair of words in the sample documents and checks that each
+2. **Reading.** Tests of the resolver for each row of its table, with the end marker in the title, in the body and after the container,
+   and with another thread's marker or block between the marker and the text. One test plans every pair of words in the sample documents and checks that each
    file with the marker at the end of a line reads back as the selected words.
 3. **Matrix.** Both parts of the permanent test pass. The report shows that they fail when one place is changed to an unsafe one
    (for example an own line under `:::{note}`), with the message printed.
 4. **GitHub.** The final places are sent once to GitHub's renderer with neutral text, one request at a time, tabs, dropdowns,
-   `grid-item` and the places in an earlier block included. The result is in the report.
+   `grid-item` and the own line above each kind of container included. The result is in the report.
 5. **Highlight in Chromium.** In `test/page/commentInContainerInChromium.test.ts`, the marks are exactly the selected word for a plain
    paragraph, a quote, an alert, a heading, a list item, a task item, a nested admonition, a titled admonition, the first card, a titled card's
    body, a tab's body and a word of each kind of title. The nested admonition and the card show both grips.
@@ -502,73 +513,191 @@ They are recorded in requirement 046 S2.
 
 ## Questions for the Chief of Staff
 
-Each document below is a file for which reading alone cannot tell what was selected.
+For the words of questions 1 to 4 the marker alone on its line changes a page or adds a warning. Until each is answered, its row in the
+decision table is not decided and must not be built. Pages are the measured ones, LF and CRLF alike; `…` stands for the rest of the
+sentence, and nothing else is shortened.
 
-1. **When today's place cannot be read back, may a new comment use another safe place, of the existing form?** For these words, today's
-   file is the same for two different selections, so the reading side cannot fix them.
-   - Second untitled card, when the grid opens the document. Selecting `Inner`, and selecting `One two. Inner`, both give the file
-     below. After a paragraph, the second selection gives `Intro.[S]` instead; but reading `[S]` differently because a paragraph stands
-     before it would change a thread's meaning whenever that paragraph is added or deleted, so this is not proposed.
+In questions 1 to 4, "glued" is the end of the text line before, the place the owner refused. No reader's page changes with it, and Studio still highlights
+only the selected word.
 
-     ```text
-     [S]
-     ::::{grid} 2
-     :::{grid-item-card}
-     One two.
-     :::
-     :::{grid-item-card}
-     Inner[E] word.
-     :::
-     ::::
-     ```
+### Question 1: later list items, nested lists, later paragraphs of an item
 
-     Proposed for `Inner` alone: `One two.[S]`, at the end of the first card's text. No reader changes.
-   - Admonition or paragraph after a closed sibling inside another admonition: the same, with the same proposal. It also allows the comment on an
-     admonition that starts right after `:::`, which is refused today.
-   - Footnote. Selecting `Inner`, `Inner word` or the whole footnote all give:
+**A. Glued:** `- one[S]`, then `- Inner[E] …`. No reader changes.
 
-     ```text
-     Middle para.
+**B. Alone on its line, indented in the item before.** GitHub does not change. MyST-Parser and Sphinx do, and mystmd in some cases:
 
-     [S]
-     [^1]: Inner word here.
-     [E]
-     ```
+```text
+- one
+  [S]
+- Inner[E] …
+```
 
-     Proposed: `Middle para.[S]`, blank line, `[^1]: Inner[E] word here.` No reader changes. After a one-word footnote it is not
-     safe, and today's place stays.
+```text
+MyST-Parser, Sphinx
+before  <ul class="simple"><li><p>one</p></li><li><p>Inner …</p></li></ul>
+after   <ul><li><p>one</p></li><li><p>Inner …</p></li></ul>
+```
 
-   The cost: the marker sits in the neighbouring card or paragraph, so deleting that text by hand also deletes the start of the
-   thread. That is already true today of `Intro.[S]`. Files already saved keep the wider highlight.
-   *Recommendation: yes.* If no, these comments keep highlighting too much, and it is recorded as a limit.
-2. **A titled admonition with no text line before it: may the highlight include the title?** This happens at the top of a document, or after a table, code
-   or a rule, and also for an untitled admonition that opens a titled one. Selecting `Inner`, and selecting `Title two Inner`, would both give:
+Sphinx's basic theme uses the class `simple` to remove the space between items, so the list may look looser. A numbered or task list loses the same
+class. For the first item of a nested list, the class moves from the outer list to the inner one:
 
-   ```text
-   [S]
-   :::{admonition} Title two
-   Inner[E] word.
-   :::
-   ```
+```text
+MyST-Parser, Sphinx
+before  <ul class="simple"><li><p>one</p><ul><li><p>Inner …</p></li></ul></li></ul>
+after   <ul><li><p>one</p><ul class="simple"><li><p>Inner …</p></li></ul></li></ul>
+```
 
-   Studio already writes this file today for the second selection. For the first it writes `Title two[S]`, which highlights only
-   `Inner` but changes the title's class in Sphinx and MyST-Parser, so it is ruled out.
-   - **(a)** Read it with the title, as today. A comment on `Inner` alone then highlights the title too, only in this position.
-   - **(b)** Read it without the title. From this change on, Studio writes a selection that starts in a title inside the title,
-     so new files are exact. Existing comments that included the title lose it from their highlight.
+mystmd adds an empty paragraph when a blank line separates the items, or when the item before ends with a nested list:
 
-   *Recommendation: (a), because it keeps the meaning of every existing document.* It is recorded as a limit.
-3. **A marker written by hand or by an agent at the end of the line before a titled container: does the passage include the title?**
+```text
+mystmd, blank line between the items
+before  <ul><li><p>one</p></li><li><p>Inner …</p></li></ul>
+after   <ul><li><p>one</p><p></p></li><li><p>Inner …</p></li></ul>
+```
 
-   ```text
-   Alpha beta.[S]
+For a later paragraph of an item, only mystmd changes:
 
-   :::{admonition} Title two
-   Inner[E] word.
-   :::
-   ```
+```text
+mystmd
+before  <ul><li><p>one</p><p>Inner …</p></li></ul>
+after   <ul><li><p>one</p><p></p><p>Inner …</p></li></ul>
+```
 
-   Studio only ever writes this for a selection that starts at `Inner`. CFM 0.1 does not say what it means, and Studio highlights
-   `Title two Inner` today, so an author may have meant the title.
-   *Recommendation: the passage starts at `Inner`, and CFM 0.2 says so.* To include the title, the marker goes in the title or alone
-   on the line before the container.
+**C. Alone on its line, at the start of the line.** All 13 readers and GitHub cut the list in two:
+
+```text
+GitHub's family of readers
+before  <ul><li>one</li><li>Inner …</li></ul>
+after   <ul><li>one</li></ul><ul><li>Inner …</li></ul>
+```
+
+*Recommendation: A,* the only place that changes no page. If the owner still refuses it, B.
+
+### Question 2: a block that touches the one before, with no blank line
+
+Here GitHub and the readers without directives show `:::` as text of one paragraph, and an own line cuts that paragraph in two. The readers are
+c d p m A B w x and GitHub.
+
+```text
+Admonition right under a paragraph
+before  <p>Intro. :::{note} Inner … :::</p>
+after   <p>Intro.</p><p>:::{note} Inner … :::</p>
+
+Admonition right after a closed one
+before  <p>:::{tip} One. ::: :::{note} Inner … :::</p>
+after   <p>:::{tip} One. :::</p><p>:::{note} Inner … :::</p>
+
+Second card (grid-item: the same)
+before  <p>::::{grid} 2 :::{grid-item-card} One. ::: :::{grid-item-card} Inner … ::: ::::</p>
+after   <p>::::{grid} 2 :::{grid-item-card} One. :::</p><p>:::{grid-item-card} Inner … ::: ::::</p>
+
+Paragraph right after an inner :::
+before  <p>::::{note} :::{tip} One. ::: Inner … ::::</p>
+after   <p>::::{note} :::{tip} One. :::</p><p>Inner … ::::</p>
+```
+
+A footnote is cut only in c d A B w x, which do not know footnotes. GitHub does not change:
+
+```text
+Footnote right under a paragraph
+before  <p>Text[^1]. [^1]: Inner …</p>
+after   <p>Text[^1].</p><p>[^1]: Inner …</p>
+
+Footnote right under a longer footnote
+before  <p>[^1]: One two three. [^2]: Inner …</p>
+after   <p>[^1]: One two three.</p><p>[^2]: Inner …</p>
+```
+
+- **A. Glued:** `Intro.[S]` or `One.[S]`. No reader changes.
+- **B. Refuse the comment,** and say that a blank line makes it possible.
+- **C. Accept the cut paragraph.**
+
+*Recommendation: A, only for these blocks.* As soon as the author leaves a blank line, a new comment uses the owner's form.
+
+### Question 3: second and later untitled card or `grid-item`, with a blank line before it
+
+```text
+:::{grid-item-card}
+One.
+:::
+
+[S]
+:::{grid-item-card}
+Inner[E] …
+:::
+```
+
+No page changes, in the 13 readers, GitHub and the real `sphinx-design`. But Sphinx prints a new warning, which fails a build run with `-W`:
+
+```text
+WARNING: All children of a 'grid-row' should be 'grid-item' [design.grid]
+```
+
+- **A. Glued:** `One.[S]` in the first card. No page change and no warning.
+- **B. The own line,** with the warning.
+
+*Recommendation: A.* A titled card or a tab has no such question: its marker goes at the end of its own title.
+
+### Question 4: first cell of a table row without outer pipes
+
+An own line above the row ends the table, in every reader that shows tables and on GitHub:
+
+```text
+before  <table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>Inner …</td><td>y</td></tr></tbody></table>
+after   <table><thead><tr><th>A</th><th>B</th></tr></thead></table><p>Inner … | y</p>
+```
+
+An own line above the whole table is safe, but it means the first header cell.
+
+- **A. Glued** to the end of the row before, or of the header row. No reader changes.
+- **B. Refuse the comment.**
+
+*Recommendation: A.* A row with outer pipes has no such question.
+
+### Question 5: a selection from an admonition's title into its body
+
+The marker must be in the title, since a marker above the admonition now means the body:
+
+```text
+:::{admonition} [S]Title two
+Inner[E] …
+:::
+```
+
+The visible page is the same everywhere. MyST-Parser and Sphinx build a class from the title, and it changes:
+
+```text
+MyST-Parser
+before  class="admonition admonition-title-two"
+after   class="admonition admonition-comment-t-1-start-title-two"
+
+Sphinx
+before  class="admonition-title-two admonition"
+after   class="admonition-comment-t-1-start-title-two admonition"
+```
+
+- **A. Accept it.** The same change is already accepted for a comment on a word of a title.
+- **B. Widen the comment to the whole admonition.** No reader changes, but the highlight is larger than the selection.
+
+*Recommendation: A.* For cards, tabs and dropdowns the marker in the title changes no reader, so there is no question.
+
+### Question 6: existing comments from a title into the body
+
+Up to 1.18.0, Studio writes this file for a selection from `Title` to `Inner`:
+
+```text
+[S]
+:::{admonition} Title two
+Inner[E] word.
+:::
+```
+
+It is exactly the owner's form for a comment on `Inner` alone, and nothing in the file tells its age. One reading must be chosen:
+
+- **A. The passage starts at `Inner`.** Existing comments of this kind stay, with the same end, but their highlight no longer covers the title
+  (38 of the 890 files measured).
+- **B. The passage starts at `Title`,** as chosen earlier for documents with no text before the admonition. Then a comment on the first body word of any
+  titled admonition highlights the title too.
+
+*Recommendation: A.* It is the only way to use the owner's form for a titled admonition. The reading rule in this specification is written for A, and
+answer B would change it.
