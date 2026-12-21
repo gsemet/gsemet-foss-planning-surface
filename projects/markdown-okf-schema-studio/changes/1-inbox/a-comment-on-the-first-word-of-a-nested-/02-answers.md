@@ -13,3 +13,16 @@ Owner, 2026-12-21: "Reproduit et fait fixer". No grill; the specification starts
 - Q3 (Chief of Staff): CFM specification: a new version if 0.1 is already published (check the git tags and the changelog), else an edit of 0.1.
 
 Destination: running batch batch-16. Order: after consecutive-comments-orphan-existing-thread (CR-652), before edge-to-block-start.
+
+## Later owner messages replace the "inline at the start of the line" form above (2026-12-21)
+
+- A line must never start with the start marker followed by text (an HTML block would break a plain reader's Markdown on that line). A line holding only the start marker is accepted where the measures show no plain reader's page changes. For a plain paragraph: a blank line, then the marker alone on its line, then the paragraph.
+- Intensive trials with several parsers; a place that changes one parser's output for a block kind is not used for it.
+
+## Settled by the Chief of Staff, run 2 (2026-12-21)
+
+- Q2: a place is refused only when it changes a reader that the end marker leaves unchanged.
+- Q3: yes, a comment on a title word may go around that word.
+- Q4: yes, an accepted limit (already true today for a comment in a heading).
+- Q5: yes, CR-652 keeps its edit of CFM 0.1 and 0.2 starts from that text.
+- Q1 goes to the owner.
