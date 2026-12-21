@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Diagram queue: edited visible diagram goes first, no retry loop",
+  "summary": "Spec written: diagrams near the viewport go first across all waiting requests, and a failing beforeTurn is dropped, not retried forever. Both faults reproduced on main at queue level; real-window measure to do. Updates DIAG-003. Four open questions for the CoS.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "924ddc71a0accdf16212840dbe2e74d901748fd9ef40c71499498dd42aebf2fd",
+    "03-change-spec.md": "a13549a66c3b04426f23382ea6b237f01709c3e73a1ebaa0617d13c7e137c3cb",
+    "intake/request.md": "01fa98e863fd671619d33a2a46b6803dc00637fdb8071763b6b551aa0ec1a409"
+  },
+  "summarized": "2026-12-21T12:29:37Z"
+}

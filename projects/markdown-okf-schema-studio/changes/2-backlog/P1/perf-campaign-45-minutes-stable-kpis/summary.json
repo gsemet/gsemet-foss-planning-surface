@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "The performance campaign fits in 45 minutes with stable KPIs",
+  "summary": "Specification written, no grill. just perf-campaign and just perf-kpi take 45 minutes at most and end with a short KPI list, each with a limit and a repeat margin measured on two campaigns. Six questions are open: KPI list, budget split, quiet-machine rule, margin, machine time, order of the CRs.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "09ecb957065c6a0741cd037f01d66ebcbb54fc8799c49c702245da24909fae46",
+    "03-change-spec.md": "21dba6a508ecac83ac13a5248ebb589ccddccbf4db155d73f627ef1d2e74db49",
+    "intake/request.md": "6bbb2bdcc5013574f014c7f091ee1acb31f43bb925f4272cd32e09dda88d0118"
+  },
+  "summarized": "2026-12-21T12:30:37Z"
+}

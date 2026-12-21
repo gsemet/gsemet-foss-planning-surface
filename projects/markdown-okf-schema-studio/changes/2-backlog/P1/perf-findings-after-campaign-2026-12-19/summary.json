@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Commenting on a 2 MB document: faster compose box and Save",
+  "summary": "Spec written. Thread journey and Save reload already fixed by CR-648 and CR-649. Left on 2 MB: compose box 227 ms (limit 100) and Save 1740 ms (limit 500): profile first, then fix, same campaign before and after. Five open questions for the CoS.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "a766035893fd150bd0db290e32b3954eeec9d4abacf3db34fff593bd17251d50",
+    "03-change-spec.md": "0fab4219474ce3fc4192c689c691b47c38231d72b549d3ca2d20857fa4e10ac8",
+    "intake/request.md": "118364a6266e100f0c2c1eb07c5551bc6351c560f1e1bc62b8388c8358eba09d"
+  },
+  "summarized": "2026-12-21T12:30:15Z"
+}
