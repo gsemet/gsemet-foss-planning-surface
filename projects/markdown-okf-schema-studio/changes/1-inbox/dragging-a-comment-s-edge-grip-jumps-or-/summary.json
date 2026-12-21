@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Make a drag of a comment's edge grip smooth, without jump or flicker",
+  "summary": "Specified. Reproduced in Chromium: the grip hides the text under the pointer, so the highlight of a comment on text jumps to the block's end or to 1 character. No jump seen in code blocks. First round: record it in a real window, then fix, with a test that reads the highlight after every move.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "39835346fcc73059264431204dc94a9d7b3c09fa463234f2f15d59c6b4597996",
+    "03-change-spec.md": "be55489a70a372437624961233ca8950400c95d1443fb1b33945f070bb528eed",
+    "intake/request.md": "eaca1b2d84a4c389a7ebd77bfc152f8a60603ed6b7d930ef6dc78145e2f298bf"
+  },
+  "summarized": "2026-12-21T12:49:46Z"
+}
