@@ -98,3 +98,23 @@ inline after it; a line that opens with text takes it alone on the line above, i
 - The owner asked for the catalogue again, complete and simpler. Redone by the Griller as R0 to R4 plus one exception (continuation line of the same
   paragraph: end of the previous line, as today, since an own line splits the paragraph in every reader). Proposed with it: Q11 and Q12 resolve since
   a marker above a block keeps today's meaning, "from the title". Awaiting the owner's confirmation.
+- **Catalogue validated (owner, 2026-12-21)**: R0 to R4 and the continuation-line exception, as shown to the owner:
+  - R0, word not at a line start: inline around the word, as today.
+  - R1, the line opens with a sign that keeps inline content (`##` heading, piped table cell, task `[x] `): inline after the sign. A table
+    without outer pipes gets them on the whole table, header row included; they stay after deletion.
+  - R2, the line opens with text: marker alone on the line just above, inside the same block, same prefix or indent (paragraph, quote,
+    alert body, body of a note, card, tab or dropdown at any depth with the second card included, paragraph after a list or a closed `:::`,
+    later paragraph of a list item).
+  - R3, first word of a list item (any kind, any depth, first item included) or of a footnote: marker alone after the mark, text on the next
+    indented line.
+  - R4, whole block (code, math, raw HTML, lone image): own lines around it.
+  - Exception: continuation line of the same paragraph: end of the previous line, as today.
+  - Accepted costs: the extra paragraph break where GitHub and plain readers show `:::` raw; class `simple` and spacing in `basic` and
+    `alabaster`; mystmd showing the marker in cards and tabs it renders as code. Nothing is refused.
+- nested-first-word-Q11 (selection from a block's title into its body), **answered (owner, 2026-12-21): "le bloc entier est sélectionné"**.
+  Such a selection takes the whole block, written as R4 (own lines around the block).
+- nested-first-word-Q12 (comments written in the old forms), **answered (owner, 2026-12-21): "il faut aligner au chargement sur un format
+  valide"**. On load, Studio rewrites a marker in an old form into the form of this catalogue.
+- **CFM version (owner, 2026-12-21): "met a jour la spec en la gardant en 0.1"**. The change edits CFM 0.1 in place; no CFM 0.2. This departs
+  from the version rule of CONTRIBUTING.md ("The CFM specification"); the owner's word, to be reported to the Chief of Staff.
+- **Grilled enough (owner, 2026-12-21).** Destination: the running batch, batch-16. Hold O-6 is the Chief of Staff's to lift.

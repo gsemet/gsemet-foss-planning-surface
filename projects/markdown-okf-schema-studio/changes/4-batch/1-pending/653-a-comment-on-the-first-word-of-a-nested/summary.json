@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Make a first-word comment start on the word the reader selected",
-  "summary": "A comment on the first word of a nested block starts at the outer level. Held: the owner settles where the markers go, for every kind of block, in a dedicated grill with raw examples, before the specification is revised.",
+  "summary": "Grilled 2026-12-21: comment markers go inside blocks by five rules (inline after a sign, own line above text, after list/footnote mark, around whole blocks; soft-wrap exception). Old forms realigned on load; title-to-body selects the whole block; CFM stays 0.1.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "740b8ba20554d7b1b66e38ddb8f9268e0c5358ba6c4ef0d8be63ae64a95ffc73",
+    "02-answers.md": "4e7d95c2e86296948449385c3a7c633042ee2d88fe5f50bb2992714e6411076a",
     "03-change-spec.md": "93a45ff38f6f0fb01b956caa0dd0f16ceda458e6dfc9fed07151316dd0deae98",
     "intake/request.md": "e520d58da18225e782e7c35d4ee228245b084a9e86ca7cda094c58500dc21e02"
   },
-  "summarized": "2026-12-21T21:49:55Z"
+  "summarized": "2026-12-21T21:55:21Z"
 }
