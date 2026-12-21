@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Place a first-word comment inside its own admonition or card",
+  "summary": "Specified for batch-16. Reproduced in the core, LF and CRLF: a comment on a first word starts outside its block, and one on a title word takes the whole outer block. Real-window reproduction still to do. Three questions open: plain reader page, GitHub alerts, CFM version.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "7f04aaa81c8a6a57a0a5812bc44a9947cdb748b8bc742a09b306f2c4d245b859",
+    "03-change-spec.md": "ccdf049be30f988ab86f61e377bde3acb80f93a4ace4583b5b0854712abe6d46",
+    "intake/request.md": "e520d58da18225e782e7c35d4ee228245b084a9e86ca7cda094c58500dc21e02"
+  },
+  "summarized": "2026-12-21T12:47:47Z"
+}
