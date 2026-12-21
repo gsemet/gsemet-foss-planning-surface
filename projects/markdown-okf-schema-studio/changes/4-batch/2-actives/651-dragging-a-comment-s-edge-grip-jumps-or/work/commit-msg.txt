@@ -1,0 +1,8 @@
+fix(render): keep a comment's highlight smooth while dragging a grip
+
+Dragging the grip at one end of a comment's highlight on text now
+follows the pointer character by character. The highlight no longer
+jumps to the end of the block or shrinks to one character and back
+while the pointer moves.
+
+Assisted-by: Claude:Sonnet-5.5
