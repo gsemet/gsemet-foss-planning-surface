@@ -18,3 +18,8 @@ gfm note blank A | <p>Une introduction.</p> <p>:::{note}</p> <p>Installer le ser
 5 without comment | <p>:::{grid-item-card} Préparer. ::: :::{grid-item-card} Installer le <code>serveur</code>. :::</p>
 5 inside | <p>:::{grid-item-card} Préparer. ::: :::{grid-item-card}</p> <p>Installer le <code>serveur</code>. :::</p>
 5 glued | <p>:::{grid-item-card} Préparer. ::: :::{grid-item-card} Installer le <code>serveur</code>. :::</p>
+footnote base | <p>Texte<sup><a   >1</a></sup>.</p> <section > <ol> <li > <p>Installer le <strong>serveur</strong>. <a   >↩</a></p> </li> </ol> </section>
+footnote after mark | <p>Texte<sup><a   >1</a></sup>.</p> <section > <ol> <li > <p>Installer le <strong>serveur</strong>. <a   >↩</a></p> </li> </ol> </section>
+footnote inline | <p>Texte<sup><a   >1</a></sup>.</p> <section > <ol> <li > Installer le **serveur**. <a   >↩</a> </li> </ol> </section>
+later paragraph base | <ul> <li> <p>Préparer la machine.</p> <p>Ensuite installer le <strong>serveur</strong>.</p> </li> </ul>
+later paragraph own line | <ul> <li> <p>Préparer la machine.</p> <p>Ensuite installer le <strong>serveur</strong>.</p> </li> </ul>
