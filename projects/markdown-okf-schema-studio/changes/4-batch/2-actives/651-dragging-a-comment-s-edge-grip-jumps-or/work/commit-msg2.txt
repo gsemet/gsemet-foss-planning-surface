@@ -1,0 +1,6 @@
+docs: note the smoother comment grip drag in the changelog
+
+The changelog tells readers that dragging a comment grip on text
+follows the pointer without the highlight jumping.
+
+Assisted-by: Claude:Sonnet-5.5
