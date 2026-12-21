@@ -1,0 +1,15 @@
+GITHUB markdown numbered code base | <ol> <li>Préparer</li> <li>Installer le <code>serveur</code> </li> <li>Tester</li> </ol>
+GITHUB gfm numbered code base | <ol> <li>Préparer</li> <li>Installer le <code class="notranslate">serveur</code></li> <li>Tester</li> </ol>
+GITHUB markdown numbered code inline | <ol> <li>Préparer</li> <li> Installer le `serveur` </li> <li>Tester</li> </ol>
+GITHUB gfm numbered code inline | <ol> <li>Préparer</li> <li> Installer le `serveur` </li> <li>Tester</li> </ol>
+GITHUB markdown numbered code after_mark | <ol> <li>Préparer</li> <li> Installer le <code>serveur</code> </li> <li>Tester</li> </ol>
+GITHUB gfm numbered code after_mark | <ol> <li>Préparer</li> <li> Installer le <code class="notranslate">serveur</code></li> <li>Tester</li> </ol>
+GITHUB markdown numbered plain base | <ol> <li>Préparer</li> <li>Installer le serveur</li> <li>Tester</li> </ol>
+GITHUB markdown numbered plain inline | <ol> <li>Préparer</li> <li> Installer le serveur </li> <li>Tester</li> </ol>
+GITHUB markdown numbered plain after_mark | <ol> <li>Préparer</li> <li> Installer le serveur</li> <li>Tester</li> </ol>
+GITHUB markdown numbered bold base | <ol> <li>Préparer</li> <li>Installer le <strong>serveur</strong> </li> <li>Tester</li> </ol>
+GITHUB markdown numbered bold inline | <ol> <li>Préparer</li> <li> Installer le **serveur** </li> <li>Tester</li> </ol>
+GITHUB markdown numbered bold after_mark | <ol> <li>Préparer</li> <li> Installer le <strong>serveur</strong> </li> <li>Tester</li> </ol>
+GITHUB markdown numbered link base | <ol> <li>Préparer</li> <li>Installer le <a href="x.md">serveur</a> </li> <li>Tester</li> </ol>
+GITHUB markdown numbered link inline | <ol> <li>Préparer</li> <li> Installer le [serveur](x.md) </li> <li>Tester</li> </ol>
+GITHUB markdown numbered link after_mark | <ol> <li>Préparer</li> <li> Installer le <a href="x.md">serveur</a> </li> <li>Tester</li> </ol>

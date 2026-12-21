@@ -50,3 +50,14 @@ They refuse the glued form (the marker at the end of the previous text). Their w
 - Q4, first cell of a table row without outer pipes: "CA c est le vrai cas a etudier en detail. trouve moi des options". Options measured in the trial's README.
 - Q5 and Q6: not answered.
 - Then: "il faut que tu bloques 653 tant qu on a pas ce design propre. tu vas lancer un griller dedier et tu vas lui me faire donner des EXAMPLES riches et varie pour que lon mette au propre tout ca".
+
+## Dedicated grill (Griller, 2026-12-21)
+
+Measures: `prototypes/02-simple-rules-trial/`. Candidate rules shown to the owner: a line that opens with a syntax sign takes the marker
+inline after it; a line that opens with text takes it alone on the line above, in the same block.
+
+- nested-first-word-Q7 (marker inside a `:::` block, just above the text, or above the outermost block): asked, not answered.
+- nested-first-word-Q8 (first word of a plain list item): **open**. The owner holds that the inline form is valid:
+  `2. <!-- COMMENT:t_x:start -->Installer<!-- COMMENT:t_x:end --> le` followed by `serveur` as inline code.
+  Measured on that exact text: the list stays whole, but GitHub shows the backticks as text, and so do bold and links
+  (`results-github-numbered-list.txt`). With plain text only, GitHub is unchanged. Taken back to the owner.
