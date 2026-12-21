@@ -1,7 +1,7 @@
 # Make a first-word comment start on the word the reader selected
 
 Short name: `nested-first-word`. Destination: running batch batch-16. Priority: P1. Kind: fix.
-Order: after CR-652 (`consecutive-comments-orphan-existing-thread`, merged), before `edge-to-block-start`.
+Order: after CR-652 (`consecutive-comments-orphan-existing-thread`, merged). It absorbs the inbox item `edge-to-block-start` (section 5b).
 
 Fourth revision, written by the Chief of Staff from the dedicated grill of 2026-12-21 (`02-answers.md`, section "Dedicated
 grill"). It replaces the third revision entirely: its decision table, its reading rule "the marker above the outermost container"
@@ -297,6 +297,30 @@ marker keeps the item and its first paragraph; a footnote's start element is in 
   with its reason (an accepted cost above, or what the end marker alone already causes).
 - No new package in the lock files. Each part runs in about a minute.
 
+### 5b. Moving a start edge back to the first character (absorbs `edge-to-block-start`)
+
+The inbox item `edge-to-block-start` (the owner's bug: the start grip cannot be dragged back to the start of its block, "The comment
+cannot be placed here.") is folded into this change and abandoned. Its measures, on `main` at `66d7ea18` with `planTextMove`: the end
+edge reaches the last character everywhere; the start edge to the first character is **refused** in an untitled admonition (with or
+without option lines, colon or backtick fence), a GitHub alert, a task item, a paragraph under a target line `(tgt)=`, a footnote, the
+first cell of a `list-table`, the first paragraph of a tab, and in a quote after a table, raw HTML or display math, or a list item after
+a rule; in the second paragraph of a quote it is accepted but **the grips disappear**.
+
+Cause: `START_LEAD` in `src/core/comments/inFileTextMove.ts` checks characters, and `textBetween()` skips only blanks. Fix here:
+
+- A moved start is placed by the catalogue, as a new comment on the same words, and checked by the reading function (section 2), not
+  by `START_LEAD`, which goes. Since R2 and R3 keep the marker inside the word's block, no place takes in another block's text: the
+  question "refuse or widen" of `edge-to-block-start` no longer arises.
+- Still refused with "The comment cannot be placed here.": an empty passage, crossed edges, a passage in another block or outside the
+  document.
+- Every accepted move keeps a text thread with both grips (second paragraph of a quote included).
+- A task item is a list item: `classifyMove` (`src/core/comments/threadMoveChange.ts`) updates it in place, or
+  `SwRS-MDOKFSTUDIO-REVIEW-083` S3 states the exception.
+- `SwRS-MDOKFSTUDIO-REVIEW-083`: a scenario for an edge moved to the first and to the last character of each block above, grips kept;
+  S2 states the refusals that remain. The three existing tests that expect a refusal after a table or raw HTML in a quote and after a
+  rule in a list now expect the catalogue's place.
+- The code grips (`src/page/modules/codeRetarget.ts`) do not change.
+
 ### 6. Requirements
 
 - `SwRS-MDOKFSTUDIO-REVIEW-045` (reading): the reading rule and its table, as a clarification.
@@ -328,7 +352,7 @@ format; no setting, command or message is added.
 ## Out of scope
 
 A comment refused because its thread block has no place; the other limits of REVIEW-046 S2 that this change does not name; a parser
-not in the lock files; `edge-to-block-start` (next CR, built on this reading function).
+not in the lock files; moving an edge into another block.
 
 ## Evidence
 
@@ -344,7 +368,12 @@ not in the lock files; `edge-to-block-start` (next CR, built on this reading fun
    in the report.
 8. **Chromium highlight** (`test/page/commentInContainerInChromium.test.ts`): exactly the selected word, with both grips, for the nested
    admonition, a titled admonition body, a second card, a tab, a list item, an alert, a footnote and a title word.
-9. **Moves:** an edge moved to and from the first word of a nested admonition gives the wanted passage, never a wider one.
+9. **Moves** (`test/core/comments/inFileTextMove.test.ts`, LF and CRLF): one case per block of section 5b, start edge to the first
+   character and end edge to the last, failing before the fix; after it, the thread stays `retarget: "text"`, the thread block and a
+   second thread are unchanged, a move back is accepted, undo gives the former source. Page test
+   `test/page/textGripDragInChromium.test.ts`: a drag to the first character of an untitled admonition and of a task item. The real
+   window of item 10 also drags the start grip back to the first character in a paragraph, a list item, a task item, a table cell, an
+   untitled admonition, an alert and a quote.
 10. **Real Studio window, before and after:** select the first word on the page and comment, for the owner's case (first word of a
     nested admonition and of a card), a list item and a paragraph; report the saved source, the highlight and the grips. No image shows
     the username or the home folder.
