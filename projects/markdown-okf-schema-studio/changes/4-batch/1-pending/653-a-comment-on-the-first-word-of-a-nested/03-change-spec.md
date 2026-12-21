@@ -11,10 +11,23 @@ before the block. In several cases the highlight then covers text the reader did
 
 Two things change:
 
-- **Writing.** Where a place in the word's own block leaves the page of **every measured Markdown reader** unchanged, the
-  marker goes there: for a plain paragraph, on a line of its own just before it.
-- **Reading.** Where no such place exists (list items, admonitions, untitled cards, footnotes), the marker stays before the
-  block, and Studio works out where the passage really starts. No new marker form is added.
+- **Writing.** The marker leaves the previous paragraph wherever the page of **every measured Markdown reader** stays
+  unchanged. It goes **alone on its own line**, just before a plain paragraph, or just above the opening line of the admonition,
+  grid, tab set, dropdown, list or footnote that starts with the word.
+- **Reading.** Studio works out that such a marker means the first word of the text below it, not the container's opening
+  line, options or title. No new marker form is added.
+
+```text
+Intro.
+
+<!-- COMMENT:t_x:start -->
+:::{note}
+:class: x
+Inner<!-- COMMENT:t_x:end --> word.
+:::
+```
+
+Some blocks have no such safe place. They are the open questions at the end, and their rows are **not decided**.
 
 A permanent test compares the readers, so a place that changes one of them cannot ship.
 
@@ -37,8 +50,11 @@ In this document `[S]` and `[E]` are the start and end markers, `<!-- COMMENT:t_
 - A place is refused only when it changes a reader that the end marker alone leaves unchanged.
 - A comment on a word of a title may go around that word.
 - GitHub's lost space in the hidden label of a commented heading is an accepted limit (see "Accepted limits").
-- **No new marker form** (owner): no start marker after the word. Where no safe place exists in the block, the marker keeps a
-  plain-reader-safe place before it, and Studio resolves the start when it reads.
+- **No new marker form** (owner): no start marker after the word. Studio resolves the start when it reads.
+- **Not glued to the previous paragraph** (owner, 2026-12-21): `Intro.[S]` is refused as the place for the first word of an
+  admonition, card, list item or footnote. The marker goes alone on its line, directly above the container's opening line,
+  after a blank line, wherever the measures show it safe. This replaces two earlier choices: the end of the text before the block, and,
+  for a second card or an admonition after a sibling, the end of the sibling's text.
 
 ## Reproduction
 
@@ -103,7 +119,8 @@ start marker goes at the end of the line before"). Both change with the code.
 
 - **Documents.** 102 kinds of block and first-word situation; the first, a middle and the last word of each; every candidate
   place; LF and CRLF. That is 3,562 documents. A second run measured the places that lie in an earlier block, in 53
-  situations (212 documents).
+  situations (212 documents). A third run measured the owner's form, the marker alone on its line above the container, in 293
+  situations (1,172 documents): each container, depth and list level, after each kind of earlier block, with and without the blank line.
 - **Comparison.** For each reader, the page of the source without markers or thread block must equal the page with them, after
   the comments themselves are dropped and white space that a page does not show is removed. The comparison is on the HTML
   tree, so one more paragraph, one lost class or one moved word counts as a difference.
@@ -123,11 +140,14 @@ start marker goes at the end of the line before"). Both change with the code.
 | J | mystmd's `myst-parser` 1.8.1; shows grids and tabs as code | | |
 
 **Missing.** `cmark`, `cmark-gfm`, `commonmark.js`, `micromark`/`remark`, pandoc and `sphinx-design` are not in the lock files.
-In D and X, grids, cards, tabs and dropdowns are therefore simple stand-in directives, not the real `sphinx-design`.
+In D and X, grids, cards, tabs and dropdowns are therefore simple stand-in directives. For the third run, 146 LF situations were
+also built once with the real `sphinx-design` 0.8.0 on Sphinx 9.1.1, installed outside the project. It agreed with the stand-in on
+every own line, and showed one thing the stand-in cannot: a warning (see question 3).
 
 **GitHub** was asked separately, through its public rendering service with neutral sample text, LF and first word only. It is
 not part of the permanent test (network). The first run was stopped by GitHub's rate limit after 535 of 715 texts; a second,
-slower run of 87 texts covered the main chosen places. Tabs, dropdowns, `grid-item` and the second run's documents were not sent.
+slower run of 87 texts covered the main chosen places. The third run sent 110 texts, all answered: the owner's form for
+admonitions, cards, `grid-item`, tabs, dropdowns, lists, tasks, footnotes and tables, and the main unsafe places.
 
 ### First word: which readers change
 
@@ -206,6 +226,38 @@ end marker alone.
 | First word of a footnote that follows a one-word footnote | End of that footnote | **Changes c d A B w x** (they read `[^1]: One.` as a link definition) |
 | First cell of a row without outer pipes | End of the row before; for the first row, end of the header row | Safe |
 
+### The marker alone on its line above the container (third run)
+
+This is the owner's form. "Safe" means that no reader changes beyond the end marker alone. The letters are all the readers that
+change, those of the end marker alone (y, and J for cards and tabs) included.
+GitHub agreed in every safe row it was sent.
+
+| Commented word | Marker alone on its line | Result |
+| --- | --- | --- |
+| First body word of an untitled or titled admonition, depth 1 to 3, with or without options, untitled in titled | Above the **outermost** container that opens with the word | Safe |
+| The same | Above an **inner** container, right under another opening line, with or without an added blank line | **c d p m A B w x y**, GitHub |
+| First card, titled or not, first `grid-item`, first tab; card in an admonition; admonition in a card | Above the outermost container | Safe |
+| The same | Between the grid and the card, or the tab set and the tab | **c d p m A B J w x y**. With a blank line after the grid's opening line: pages the same, but a Sphinx warning |
+| Dropdown | Above it | Safe |
+| Admonition after text of the outer one, or after a closed sibling, nested or not, **with a blank line between** | Directly above it, inside the outer one | Safe |
+| Second card, `grid-item` or tab, **with a blank line between** | Directly above it | Pages safe, but a **Sphinx warning** |
+| Admonition, card, `grid-item` or tab right after `:::`, **no blank line** | Directly above it, with or without an added blank line | **c d p m A B w x y** (J too for cards and tabs), GitHub |
+| Admonition right under a paragraph, **no blank line** | The same | **c d p m A B w x y**, GitHub |
+| Paragraph right after an inner `:::`, no blank line | The same | **c d p m A B w x y**, GitHub |
+| First item of a list, numbered list or task list, also right under a paragraph; first item of a list in an admonition or a quote | Above the list, inside the admonition or quote that holds it | Safe |
+| Later item, any depth; first item of a nested list | At the start of the line | **All 13**, GitHub |
+| The same | Indented, in the item before | **D X**; J too in a loose list or after a nested list. With an added blank line: all but S |
+| The same | In the item itself, after its mark, the word on the next line | **D X**; J too in a loose list; a task loses its checkbox in D X |
+| Later paragraph of a list item | Above it, in the item | **J** |
+| Footnote after a blank line, or right under a one-word footnote | Above it | Safe |
+| Footnote right under a paragraph or a longer footnote, no blank line | Above it | **c d A B w x** (GitHub is unchanged) |
+| First cell of a row without outer pipes | Above the row | **All 13**, GitHub |
+| The same | Above the whole table | Safe, but it means the first header cell |
+
+**What may come before.** The safe rows for admonitions, grids, tabs, lists and footnotes were repeated after a paragraph, a table, a code block, a
+rule, an image, raw HTML, a list, a quote, a closed admonition and a thread block, each with a blank line, and right under a heading
+or a code block without one. All stay safe. One exception: a list "after a list" is the same list, so its first word is a later item.
+
 ### Why the marker cannot open a line of text
 
 In CommonMark a line that starts with `<!--` begins an HTML block that takes the whole line. `[S]Inner[E] **bold** text.` gives
@@ -217,16 +269,37 @@ change in Studio's renderer can repair the page of the others.
 | Place of the start marker | Used for the first word of |
 | --- | --- |
 | **Own line**, just before the word's line, with the container's prefix or indentation | Paragraph (not a continuing line); setext heading; quote, nested quote and their later paragraphs; definition and term; paragraph in `<div>` or `<details>`; alert body after an empty `>` line, or later paragraph of an alert; admonition body after a blank line; later paragraph of an admonition; paragraph after an inner `:::` and a blank line; body of an admonition written with backticks |
-| **End of the previous line, glued** | Line that continues a paragraph, a list item or a quote (same block, as today); later paragraph of a list item (same item, as today); alert right under `[!NOTE]` or its title: `> [!NOTE][S]` (inside the alert) |
-| **End of the title line** | Titled card, tab and dropdown bodies |
+| **Own line above the container's opening line**, after a blank line; Studio resolves the start | First body word of an admonition, titled or not, with or without options; first card, `grid-item` or tab, titled or not; dropdown; first item of a list, numbered list or task list; footnote. Also a second admonition with a blank line before it |
+| **End of the previous line, glued**, in the same block | Line that continues a paragraph, a list item or a quote (as today); alert right under `[!NOTE]` or its title: `> [!NOTE][S]` (inside the alert) |
+| **End of its own title line** | Second and later **titled** card or tab, where the own line above is not safe; titled dropdown right under a paragraph with no blank line |
 | **Inline before the word** | `##` heading; table cell with outer pipes; a word of an admonition, card or tab title. Also any word that does not open a line, as today |
 | **Own lines around the whole block** | Code, math, raw HTML; an image alone (instead of today's inline place) |
-| **Today's place before the block; Studio resolves the start** | List and task items at every depth, a list in a quote or an admonition; row without outer pipes; untitled admonition right under its opening line, with or without options; first untitled card or `grid-item`; untitled admonition in a card |
-| **End of the last text line before the admonition** (outside every container that opens with it); Studio resolves the start | Titled admonition. Its place today, the end of the title line, changes the class that Sphinx and MyST-Parser build from the title. With no text line before, see question 2 |
-| **Question 1** | Second untitled card or `grid-item`; admonition or paragraph after a closed sibling inside another admonition; admonition right after `:::` with no blank line; footnote |
 | **Refused, as today** | Top-level paragraph right after `:::` with no blank line |
+| **Not decided: question 1** | Later list and task items at every depth; first item of a nested list; later paragraph of a list item |
+| **Not decided: question 2** | Block that touches the one before, with no blank line: admonition under a paragraph; admonition, untitled card or `grid-item` right after `:::`; paragraph right after an inner `:::`; footnote under a paragraph or a longer footnote |
+| **Not decided: question 3** | Second and later untitled card or `grid-item` with a blank line before it |
+| **Not decided: question 4** | First cell of a row without outer pipes |
 
-Until question 1 is answered, its cases keep today's place or refusal.
+**Which opening line, when containers are nested.** The marker goes above the innermost container that has a safe line above it, going outwards from
+the word:
+
+- The line above it is blank, the start of the document, a heading or the end of a code block: the marker goes there.
+- The line above it is another container's opening line, option or title: Studio looks one container further out.
+- It is a card, `grid-item` or tab: Studio always looks further out, to the grid or tab set, so that nothing stands between a grid and
+  its cards. Sphinx warns about that.
+- A list is treated in the same way, except that its marker may also stand right under the opening line of the admonition that holds it, or
+  right under a paragraph.
+
+```text
+Intro.
+
+[S]
+::::{admonition} Outer title
+:::{note}
+Inner[E] word.
+:::
+::::
+```
 
 ## What changes
 
@@ -236,8 +309,9 @@ Until question 1 is answered, its cases keep today's place or refusal.
   line needs text after the marker (line end and prefix), which `MarkerPlace` cannot say today; `planCreate()` in
   `src/core/comments/inFileThreads.ts` writes it.
 - Written source for a paragraph: `Intro.`, blank line, `<!-- COMMENT:t_x:start -->`, `Inner<!-- COMMENT:t_x:end --> text.`
-- The present places stay behind the new one, in their present order, for when it fails a page check. The end of an admonition's
-  title line is the exception: it is no longer written.
+- The present places stay behind the new one, in their present order, for when it fails a page check, with two exceptions. The end
+  of an admonition's title line is no longer written. The end of the previous block's text is no longer written for a word
+  whose row in the decision table is an own line: the planner goes on to the whole block.
 - CR-652's rule applies: no marker is written on a line that holds a thread block, and no other thread is changed.
 - Deleting the thread gives back the document byte for byte: no empty line or trailing space is left.
 - The page checks (`plainPage()`, and the Studio page) are not relaxed. One check is added: the start that Studio resolves from
@@ -255,16 +329,20 @@ other case the passage starts where it does today; a comment on a whole block, w
 1. From the marker, Studio skips what is not text of the document: blank lines, container opening lines (`:::{note}`, and the
    backtick form), their option lines, closing `:::` lines, the `---` row of a table, the marks of a list, task, quote, footnote,
    definition or alert, and other comments' markers and thread blocks.
-2. **Titles.** A marker at the **end of a line of text** also skips the title on an opening line, unless the end marker is in that
-   title. A marker on a **line of its own** does not: there the passage starts with the title.
+2. **Titles.** It also skips the title on a container's opening line, unless the end marker is in that title. This holds for a marker at
+   the end of a line and for a marker alone on its line. Nested titles are all skipped.
 3. The passage starts at the first text or object (image, code, math, table) that remains. Text is never skipped, whatever
    container it is in.
 
 | Source | Passage starts at |
 | --- | --- |
-| `Intro.[S]` / blank / `:::{note}` / `:class: x` / `Inner[E] word.` | `Inner` |
-| `Intro.[S]` / blank / `:::{admonition} Title two` / `Inner[E] word.` | `Inner` |
-| `[S]` / `:::{admonition} Title two` / `Inner[E] word.` | `Title` |
+| `[S]` / `:::{note}` / `:class: x` / `Inner[E] word.` | `Inner` |
+| `[S]` / `:::{admonition} Title two` / `Inner[E] word.` | `Inner` |
+| `[S]` / `:::{admonition} Title[E] two` / `Inner word.` | `Title` |
+| `[S]` / `:::{admonition} Title two` / `Inner word.` / `:::` / `[E]` | The whole admonition, its title included |
+| `:::{admonition} [S]Title two` / `Inner[E] word.` | `Title` |
+| `[S]` / `[^1]: Inner[E] word.` | `Inner` |
+| `Intro.[S]` / blank / `:::{admonition} Title two` / `Inner[E] word.` (written before this change) | `Inner` |
 | `Intro.[S]` / blank / `## Title two` / blank / `Inner[E] word.` | `Title` (a heading is text) |
 | `Intro.[S]` / blank / `:::{note}` / `One two.` / `:::` / blank / `:::{tip}` / `Inner[E] word.` | `One` |
 
@@ -272,8 +350,18 @@ other case the passage starts where it does today; a comment on a whole block, w
 Studio writes today for a selection from `One` to `Inner`. That rule would read it as `Inner` and lose the selected `One two.`
 
 **Why a marker at the end of a line is not ambiguous.** A selection always starts on a visible character, so Studio never writes a
-start marker after the last character of a line to mean that line. It means the text that follows. A selection that starts in
-the title of a directive is, today, always written with the marker on its own line.
+start marker after the last character of a line to mean that line. It means the text that follows.
+
+**What a marker alone on its line before a titled container means.** The end marker decides, so the two comments cannot be confused:
+
+- **End marker in the body:** the passage starts at the first body word. This is what Studio writes for the first body word of a
+  titled admonition.
+- **End marker on a line of its own after the container:** the comment is on the whole container, title included.
+- **A passage that starts in the title** has its start marker in the title, on the opening line (see question 5 for an admonition).
+
+A prototype read 150 such files: 15 container and list forms, after 5 kinds of earlier block, with and without another thread's start
+marker on the next line. It found the first body word in 140. The other 10 are a marker above a table without outer pipes, where it finds the
+first header cell, as rule 3 says. The same 75 forms with the end marker on a line of its own were all read as the whole block.
 
 **Where it is used:**
 
@@ -291,8 +379,10 @@ words in 38 sample documents:
 
 - Every file whose marker ends a line of text is read as the words that were selected. This changes the highlight only where it was
   wrong: a title that was not selected is no longer highlighted.
-- In 64 files it does not find the selected word. All of them have the marker on a line of its own before a whole block, where one file
-  stands for several selections, or where text lies between. Those keep today's wider highlight.
+- In 100 files it does not find the selected word. All of them have the marker on a line of its own before a whole block, where one
+  file stands for several selections, or where text lies between.
+- **In 38 of those 100, today's highlight is right and becomes shorter.** They are the selections that start at the first word of a container's title
+  and end below the title. The highlight loses the title; the comment and its other words stay. See question 6.
 
 ### 3. Studio's renderer
 
