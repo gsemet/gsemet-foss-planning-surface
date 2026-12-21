@@ -161,3 +161,14 @@ The iOS project's Chief of Staff reports (not verified by the Griller); CR-101 i
 
 ## Q35 How to cut the work into CRs (2026-12-21)
 Options offered: three CRs (A the Driver observes and the Board records; B a tool-made brief and the write guard; C allocation by capability, offline, lease and clocks), one CR as a study then code, or A only. The user chose: one CR, a study and then code. Read as: this CR becomes the study, whose report is the trial's findings (Q1 to Q34); a single code CR follows it. Open: what the study delivers (a report in the CR's folder only, or a report with a PR, and its paths), and whether the code CR is filed now or after the report.
+
+## Q36 No study: the CR itself adds what is needed (2026-12-21)
+The user did not understand the question about what a study delivers, and asked: can the CR that adds what is needed not be made directly? Yes: the trial (Q1 to Q34) is the study, already done. This CR becomes the code CR, no study and no Study Driver. Q35's "study then code" is withdrawn. To do: restate the scope in full and have the user confirm it.
+
+## Q37 Scope of the code CR (2026-12-21)
+Confirmed by the user as proposed:
+1. A Driver can run on a linked environment (for example the Mac), chosen by the Foreman among the reachable ones that fit; the project or the CR may require a system (for example macOS).
+2. The Driver's machine observes (head, clean, pushed, the gate's result) and the Board records: `gate`, `push`, `verdict`, `ship` and `handback` work with a worktree on another machine, with a worktree path per environment.
+3. The brief is produced whole by a tool and the Driver fetches it itself, with no hand copy; the write guard knows the Driver's folders.
+4. An unreachable remote Driver, a lease that lapsed while it waits, and clocks that differ are seen and said clearly.
+Out of this CR: spec amendments against the round limit, taking over by hand ("I took over"), the floor 10 incident, the per-surface cap on workers (its own P1).

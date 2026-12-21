@@ -19,3 +19,4 @@ Intent: when a release is published, every issue it closes gets a fixed "Release
 
 - Q13: the job posts only for the tag of the current `package.json` version on `main`. A dispatch on an older tag runs the script in dry-run mode, reports what it would post and posts nothing. There are no retroactive comments.
 - Q14: the job is named `comment-issues`.
+- Q11, refined after the critic: a recovery dispatch with the existing tag posts the comments itself. The script is run by hand only when the publication was finished outside the workflow.
