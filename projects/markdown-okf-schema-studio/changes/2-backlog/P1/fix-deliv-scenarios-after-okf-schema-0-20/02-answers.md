@@ -28,3 +28,9 @@ These follow the owner's "yes to all" and the constitution: a requirement descri
 - Q10: all thirteen delivery SwRS whose Verification notes name deleted test files are updated.
 - Q11: DELIV-001's Normative behaviour and `description:` are reworded, so that they agree with the reworded S3.
 - Q12: DELIV-001 S5, DELIV-009 S5 and DELIV-036 S1 still refer to `requirements-trace.json`. They get the same rewording as DELIV-036 S2 in this CR.
+
+## After the spec-critic (Chief of Staff, 2026-12-21)
+
+- Q13 (replaces the "declare the gap" branch of Q9 for DELIV-001 S6): if no test can show a reworded S6, S6 is removed. The PR body lists the removal as a change to the contract's wording.
+- Q14 (refines Q8): the Known issue of DELIV-001 S1 names the gap: the okfreq chunks give no line numbers and no highlighted marker line. It names no okf-schema version. The request to okf-schema stays outside this CR, and the Chief of Staff passes it on, on the owner's word.
+- Q15: this CR lands after CR-657, which edits `test/site/siteLayout.browser.test.ts` and `docs/how-we-test.md` too.
