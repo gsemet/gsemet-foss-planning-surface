@@ -1,0 +1,12 @@
+# Answers (2026-12-21)
+
+Intent: when a release is published, every issue it closes gets a fixed "Released in" comment. Today this is a manual step (step 9 of the release process).
+
+- Q2 Approval (owner, with AskUserQuestion): the fixed text is approved once, for every release: "Released in <version>: <release URL>". The workflow posts it. The rule "only text the owner approved" stays for any other text. The release process guideline and the lifecycle guideline say so.
+- Q1 Where it runs (Chief of Staff): a new job in `.github/workflows/release.yml`, after publication. It runs a script that can also run locally.
+- Q3 Finding the issues (Chief of Staff): the `closingIssuesReferences` of every PR merged between the previous tag and this one. The planning surface's `issue:` lines are not read: the PR bodies carry "Closes #n".
+- Q4 Not posting twice (Chief of Staff): the comment carries a hidden marker (`<!-- release-comment:<version> -->`). An issue that already has a "Released in" comment for this version, manual or automatic, is skipped. An earlier release's comment does not prevent this one.
+- Q5 Permissions (Chief of Staff): `issues: write` on that job only, with the rest of `release.yml` unchanged. Only issues of this repository are commented. An issue that is open again is skipped and listed.
+- Q6 Release report (Chief of Staff): the job's run summary lists the issues commented and skipped, or says that no issue was closed. The release CR's report copies that list.
+- Q7 Failures (Chief of Staff): a comment that fails to post gives a warning, not a red run. The run summary names it, and the Chief of Staff posts it by hand with the same fixed text.
+- Q8 Evidence (Chief of Staff): a dry-run mode lists the issues and the text without posting. It is run against the 1.18.0 range, and the script has unit tests. Nothing is posted before a real release (floor 6: a release stays the owner's word).
