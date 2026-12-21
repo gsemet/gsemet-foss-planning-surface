@@ -28,3 +28,10 @@ Destination: running batch batch-16. Order: after consecutive-comments-orphan-ex
 - Q1 goes to the owner.
 
 - Q1 (owner, 2026-12-21): NO. No new marker form, no place that changes a reader page. Where no safe place exists, the marker keeps its present place and Studio resolves the start on the reading side.
+
+## Settled by the Chief of Staff, run 3 (2026-12-21), the spec's three questions, on its recommendations
+
+- Q1: yes, a new comment may use another safe place of the existing form (end of the first card's text); the cost, deleting the neighbouring text by hand also deletes the start marker, is accepted.
+- Q2: yes, the highlight may include the title when a titled admonition has no text line before it.
+- Q3: no, a hand-written marker before a titled container does not include the title; CFM 0.2 says so.
+- Accepted limit: a top-level paragraph right after `:::` with no blank line still refuses the comment.
