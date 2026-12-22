@@ -1,0 +1,11 @@
+real window bounds: {"screen":{"width":3440,"height":1440}}
+Extension host (LocalProcess pid: 31932) is unresponsive.
+Extension host (LocalProcess pid: 31932) is responsive.
+stale-record-after-thread-change:
+1: a comment, then an edit that brings the blocks back to their former lines: path delta, 480 elements compared, equal to a loaded page
+2: a comment, then the same edit with the last chunk changed too (the whole content): path full, 480 elements compared, equal to a loaded page
+3: a comment deleted, then an edit that brings the thread and the blocks back: path full, 480 elements compared, equal to a loaded page
+4a: sequence 1 with edit mode on, blank lines and insertion bars: path delta, 513 elements compared, equal to a loaded page
+4b: sequence 3 with edit mode on, blank lines and insertion bars: path full, 513 elements compared, equal to a loaded page
+4c: sequence 2 with edit mode on, blank lines and insertion bars: path full, 513 elements compared, equal to a loaded page
+STEP done: stale-record-after-thread-change (44114 ms)
