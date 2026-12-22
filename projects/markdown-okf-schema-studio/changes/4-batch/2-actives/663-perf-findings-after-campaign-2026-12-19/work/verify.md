@@ -37,7 +37,7 @@ I ran only the four added or changed test files, under the card's exception (the
 ## C4 Real flow (a26241bb): pass
 
 - `verifier/flow-selection.js b25bc32e`, real mouse selections on the built page, head bundle against base bundle: "13 of 13 cases post the same selection; differ: none" (lines, text, offsets; inside formatting, across blocks, list, table, admonition, inline code and math, both ends, code block, double and triple clicks).
-- With a `% a comment line` in the source (`--comment-line`), the base opens no box in 11 of 13 cases; the head posts the selections.
+- `flow-selection.js b25bc32e --comment-line`, a `% a comment line` in the source (`verifier/flow-selection-comment-line.log`): the base opens no box in 11 of 13 cases ("no box: Cannot read properties of undefined (reading 'toLowerCase')"), the head posts the selections.
 - `debugger/save-split.js . --saves 2`, 2 MB with 400 threads (`verifier/save-flow-head.log`): box 19 and 17 ms, "box closed: true, result ok", marks 400 -> 401 -> 402, `previewThreadChangeApplied`, same lines and offsets as on base (312: 204/223; 587: 202/221).
 - `scratch/comment-cases.js $WT` (`verifier/comment-cases-head.log`): "page ends with it" NO BOX; "end of a tight item" and "in a definition" NO BOX on the triple click only; a box in the other cases that show a Comment button. This matches the PR's Known gaps line on comment lines.
 
