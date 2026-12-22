@@ -8,7 +8,10 @@
  * Each side is CPU-profiled and the host's cross-module calls are timed. No VS Code: no IPC, no real
  * WorkspaceEdit. It changes nothing in the worktree (compiled out/ is only read).
  *
- * usage: node save-split.js <worktree> [--markdown-threads] [--saves 5]
+ * usage: node --import ./scripts/register-myst-patches.mjs save-split.js <worktree> (run from the worktree)
+ *   [--saves 5] [--start 11] [--markdown-threads] [--count] [--patch lazy,merge] [--verify]
+ *   --start: the probe paragraph of the first comment (the campaign's is 11, then 9 further each time).
+ *   --count: counts compareDocumentPosition calls (it adds overhead). --patch: see trial-patches.js.
  */
 const path = require("node:path");
 const fs = require("node:fs");
@@ -19,7 +22,11 @@ const inspector = require("node:inspector/promises");
 
 const W = path.resolve(process.argv[2]);
 const R2 = process.argv.includes("--markdown-threads");
-const SAVES = process.argv.includes("--saves") ? Number(process.argv[process.argv.indexOf("--saves") + 1]) : 5;
+const option = (name, fallback) => process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : fallback;
+const SAVES = Number(option("--saves", "5"));
+const START = Number(option("--start", "11"));
+const PATCHES = option("--patch", "").split(",").filter(Boolean);
+const trial = require("./trial-patches.js");
 const req = createRequire(path.join(W, "package.json"));
 const out = (file) => require(path.join(W, "out", file));
 const { chromium } = req("playwright-core");
@@ -216,6 +223,11 @@ async function main() {
     const buildStart = performance.now();
     const pagePath = await buildPage(text, undefined, path.join(temp, "doc.md"), {}, 1);
     log(`page built in ${ms(performance.now() - buildStart)} ms`);
+    const bundle = path.join(temp, "out", "bundle", "preview.js");
+    for (const name of PATCHES) {
+      fs.writeFileSync(bundle, trial[name](fs.readFileSync(bundle, "utf8"), process.argv.includes("--verify")));
+    }
+    log(`trial patches: ${PATCHES.join(",") || "none (the bundle of HEAD, not minified)"}; first probe ${START}`);
     const page = await openPage(browser, pagePath);
     await page.setViewportSize({ width: 1000, height: 800 });
     await pause(8000);
@@ -289,7 +301,7 @@ async function main() {
     }
     for (let save = 0; save < SAVES; save += 1) {
       log(`\n=== comment ${save}${save === 0 ? " (first of the session)" : ""}`);
-      const index = 11 + (11 + save * 9) * 0 + save * 9;
+      const index = START + save * 9;
       await page.evaluate(() => window.getSelection().removeAllRanges());
       await page.evaluate(probeTarget, index);
       await pause(600);
@@ -383,6 +395,8 @@ async function main() {
       ({ profile } = await cdp.send("Profiler.stop"));
       const answered = await page.evaluate(() => window.__posted.filter((m) => /^previewThreadChange/.test(m.type)).map((m) => m.type));
       if (process.argv.includes("--count")) log(`compareDocumentPosition calls so far: ${await page.evaluate(() => window.__compare)}`);
+      log(`selection posted: ${JSON.stringify(create.selection)}`);
+      if (process.argv.includes("--verify")) log(`merged spans: ${await page.evaluate(() => `${window.__asked} answers, ${window.__differ || 0} differ from the old expression`)}`);
       log(`box closed: ${await page.evaluate((box) => !document.querySelector(box), BOX)}, result ${JSON.stringify(result).slice(0, 120)}`);
       log(`page, apply: handler ${ms(applied.sync)} ms, to frame ${ms(applied.frame)} ms (${spent(before, after)}); marks ${marksBefore} -> ${applied.marks}; ${answered}`);
       report("page, apply", profile, PAGE_WATCH, detail);
