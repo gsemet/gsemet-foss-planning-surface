@@ -53,3 +53,9 @@ The CLI, as a named exception: `init --create-repo` runs `gh repo create` and `g
 ## Q10. Default visibility of a created repository
 
 Private; made public only on the user's word.
+
+## Q11. Destination (asked at the first restatement)
+
+Destination: the running batch (batch-36).
+
+The user answered "reformule" to "grilled enough?": the restatement was not accepted as is; to be restated again before the spec starts.
