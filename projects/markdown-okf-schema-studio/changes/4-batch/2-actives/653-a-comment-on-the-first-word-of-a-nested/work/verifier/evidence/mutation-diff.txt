@@ -1,0 +1,4 @@
+189c189
+<   return [{ kind: "inline", offset, tail: eol + prefix, word: offset }, ...beside];
+---
+>   return [{ kind: "inline", offset, word: offset }, ...beside];
