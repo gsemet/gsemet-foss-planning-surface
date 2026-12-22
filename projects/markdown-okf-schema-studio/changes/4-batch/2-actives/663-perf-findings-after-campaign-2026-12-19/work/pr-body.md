@@ -49,13 +49,13 @@ Grade: 2
 
 ## Thread actions still over 500 ms
 
-On a 2 MB test document with 400 comments, timed in a real VS Code window after this change, typical times stay above half a second for three actions: the first reply to a comment kept in the separate comments file (about 2.7 s), a later reply (about 0.6 s) and deleting a comment (about 1.5 s). The longest of these cases also redraw the preview instead of updating only what changed, and take about 1.2 to 1.8 s more than the same action without a redraw. We inferred the causes from a copy of the preview run outside VS Code, which redraws in the same number of cases.
+On a 2 MB test document with 400 comments, timed in a real VS Code window after this change, typical times stay above half a second for three actions: the first reply to a comment kept in the separate comments file (about 2.7 s), a later reply (about 0.6 s) and deleting a comment (about 1.5 s). In their slow cases, the first reply and the deletion also redraw the preview instead of updating only what changed, and take about 1.2 to 1.8 s more than the same action without a redraw. We inferred which cases redraw, and the causes, from a copy of the preview run outside VS Code, which redraws in the same number of cases.
 
 - The first reply redraws when a hidden comment marker must be placed inside text that is already highlighted. Proposed: withdraw that highlight before placing the marker.
 - Deleting redraws when the comment sits next to a table or a boxed note. Proposed: accept such neighbours when a blank line stays between.
 - A later reply spends much of its time reading the whole document again. Proposed: update the previous reading instead.
 
-The first reply also does the same work as saving a new comment (about 0.9 s), so avoiding the redraw would not bring it under half a second. The expected gains are estimates; only the fix for the first redraw was tried, in the copy, on a 500 kB document.
+The first reply also does the same work as saving a new comment (about 0.9 s), so avoiding the redraw would not bring it under half a second. The gains of these proposals are not measured; only the fix for the first redraw was tried, in the copy, on a 500 kB document. The first reply also locates the comments of the separate file again (about 0.1 s in the copy); no change is proposed for it.
 
 <details>
 <summary>Details</summary>
@@ -95,9 +95,9 @@ Machine load at the start of each launch (%):
 - [x] Requirements: a known issue added to the selection requirement, markers in the tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed before the commits `50b826b` and `a26241b`
-- [ ] Evidence: before at `b25bc32`, after at `50b826b`
+- [x] Evidence: before at `b25bc32`, after at `50b826b`
 - [x] Review: approved at `a26241b`
-- [ ] Verified
+- [x] Verified at `a26241b`
 - [ ] CI green
 
 </details>
