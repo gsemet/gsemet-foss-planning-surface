@@ -283,7 +283,15 @@ async function main() {
       await page.mouse.down();
       await page.mouse.move(target.to.x, target.to.y, { steps: 20 });
       await page.mouse.up();
-      await page.waitForSelector(BUTTON, { timeout: 30000 });
+      await page.waitForSelector(BUTTON, { timeout: 10000 }).catch(async (error) => {
+        log("no Comment button", JSON.stringify(await page.evaluate(({ target, box }) => ({
+          box: document.querySelector(box)?.outerHTML.slice(0, 200), selection: String(window.getSelection()).slice(0, 80),
+          hit: document.elementFromPoint(target.from.x, target.from.y)?.outerHTML.slice(0, 200),
+          dialogs: [...document.querySelectorAll("[role=dialog]")].map((d) => d.outerHTML.slice(0, 150)),
+          target,
+        }), { target, box: BOX })));
+        throw error;
+      });
       await pause(500);
 
       const detail = save < 2;
