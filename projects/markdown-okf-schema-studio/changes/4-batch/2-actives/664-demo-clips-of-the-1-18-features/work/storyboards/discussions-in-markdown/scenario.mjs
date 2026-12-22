@@ -13,7 +13,7 @@ export const stage = { "stage/release-plan.md": FILE, [CFM_SOURCE]: CFM };
 export const open = [FILE];
 
 export const settings = {
-  "window.zoomLevel": 1,
+  "window.zoomLevel": 1.4,
   "editor.lineHeight": 17,
   "editor.scrollbar.vertical": "hidden",
   "editor.scrollbar.horizontal": "hidden",
@@ -151,26 +151,6 @@ export async function setup(t) {
   await frameWith(t, "Release plan");
   await t.sleep(1500);
 
-  // The CFM page: a second tab of the right group, scrolled to its comment threads, then left behind.
-  await page.keyboard.press("ControlOrMeta+p");
-  await until(t, () => quick.isVisible(), Boolean, 10000, "no quick open");
-  await page.keyboard.type(CFM, { delay: 30 });
-  await until(t, () => row(CFM).count(), (n) => n > 0, 10000, "quick open does not list the CFM page");
-  await page.keyboard.press("Enter");
-  let cfm = await frameWith(t, "has two parts");
-  await t.sleep(2500);
-  ({ frame: cfm } = await readingOff(t, "has two parts"));
-  await hideScrollbars(cfm);
-  await cfm.evaluate(() => {
-    const head = [...document.querySelectorAll("#sphinx-myst-preview-content strong")].find((e) => e.textContent === "A thread");
-    window.scrollTo(0, window.scrollY + head.getBoundingClientRect().top - 24);
-  });
-  await t.sleep(1500);
-  t.record("cfmNamesInViewAtSetup", await namesInView(cfm));
-  if ((await namesInView(cfm)).length) throw new Error(`example names are in the CFM viewport: ${await namesInView(cfm)}`);
-
-  // Back to the discussed file.
-  await page.keyboard.press("ControlOrMeta+PageUp");
   const { frame, mode } = await readingOff(t, "Release plan");
   await t.sleep(1500);
   t.record("readingMode", mode);

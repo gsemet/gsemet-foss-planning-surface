@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "title": "Read crafted Markdown in linear time in the listed renderer scans",
+  "summary": "Eleven ReDoS findings of the cyber report and four neighbouring scans (details, kbd, colour span, div) become linear; pages stay the same, except that a toctree glob with a class starting with ] now matches nothing.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "fa06b676667f241f8b922565d87de0cd7440f8e8f82feaa531ecc91b8ecb7631",
+    "03-change-spec.md": "f9ebf94d03c4092680b1fefb3f9f8b4648a494340e0a0cd78aeab2cdd79acff1",
+    "intake/cyber-analysis-report.md": "74a260828427690c9613bbf3f7b3cf6db7f84e9d6b098b3f74940c77507b6b69",
+    "intake/cyber-analysis-rules.md": "0fd6c5f12d5865b5bb494b5a620c21b5cb60631707616e299e82f9da2221a817",
+    "intake/request.md": "d1395ff4bb90509505705a8acf17ecaed88c30a69f5a3029a40aa11513b4b1a7"
+  },
+  "summarized": "2026-12-22T21:24:20Z"
+}
