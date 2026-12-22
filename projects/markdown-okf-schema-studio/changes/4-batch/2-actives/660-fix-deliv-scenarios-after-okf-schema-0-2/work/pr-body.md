@@ -55,7 +55,7 @@ Outcome of each clause the old text carried:
 ## Impacts
 
 No visual change. Developers: the `viewer-graph` job runs two more test files. The okfreq-step file takes about
-3.3 s on its own in `just check` (14 tests, measured alone; the whole `just check` was not timed).
+3.3 s on its own in `just check` (14 tests, measured alone by the Coder at an earlier head, **UNVERIFIED** at this head; the whole `just check` was not timed).
 
 ## Blast radius
 
@@ -79,8 +79,7 @@ Grade: **1**. Requirement text, tests and CI comments; the only runtime change i
   TABLE-001 with TABLE-021, TABLE-005 with TABLE-022) and 14 texts past the map on 12 pages (DELIV-007, EDIT-002,
   EDIT-006 twice, EDIT-011, FM-003, FM-006, PREVIEW-003, PREVIEW-006, PREVIEW-012, REVIEW-003, REVIEW-004,
   TABLE-002, TRUST-004). Windows fonts show only EDIT-015 (1.2 px). The test comes back once okfreq is fixed.
-- **UNVERIFIED:** the `viewer-graph` job (okfreq and Mermaid in Chromium on Linux, total time under its
-  15-minute timeout); it did not run locally.
+- The `viewer-graph` job (okfreq and Mermaid in Chromium on Linux) did not run locally; it is green on CI at c21476f.
 - `just check` is red on the author's Windows machine for two causes outside this change (shim errors in
   `release-tests`, and `cfmSpec.browser.test.js` hanging); the touched test files pass when run alone.
 - Not asked of okf-schema here: line numbers and a highlighted marker line in the home example (a Known issue
@@ -88,11 +87,11 @@ Grade: **1**. Requirement text, tests and CI comments; the only runtime change i
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): width check mutated to `0.85 * natural - 0.3` fails; DELIV-014 S3 fails with a valid fence
+- [x] New or changed tests (they fail on the previous code): the width check and the DELIV-014 S3 test were mutated by the Coder at an earlier head and failed as expected; **UNVERIFIED:** not re-run at this head
 - [x] Requirements: SwRS updated, markers in tests, `just requirements-update`, `just requirements-lint`, `just check-markers`, `okfreq validate --check-links` pass
 - [x] Changelog: No user-facing change
-- [ ] Local gates: `requirementsSite/*.test.js`, `howWeTest`, `howWeShip`: 69 pass, 0 skipped; `just check` not green locally (see Known gaps)
-- [x] Review: inspector approved r3 at c21476f (committed as c21476f)
-- [ ] CI green
+- [ ] Local gates: `requirementsSite/*.test.js`, `howWeTest`, `howWeShip`: 69 pass, 0 skipped at an earlier head, **UNVERIFIED** at this head; `just check` not green locally (see Known gaps)
+- [x] Review: approved at 3df3e5e, committed as c21476f
+- [x] CI green: `gh pr checks 774` at c21476f, viewer-graph, static, static-windows, security, embed and visual 1-4 pass (heavy jobs skipped on a PR by design)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
