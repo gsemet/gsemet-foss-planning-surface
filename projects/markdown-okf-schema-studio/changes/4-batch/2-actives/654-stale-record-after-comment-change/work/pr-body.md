@@ -49,7 +49,7 @@ No visual change, no change for users.
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): the new tests are red with a defect in the renumbering of the records
-- [x] Local gates at `ac904d2`: the Chromium case file passes 10 runs in a row, both `editEqualityInChromium` files pass, `just requirements-lint` passes, and the integration test passes in a local real window; `just check` passes in the CI jobs `static` and `static-windows`. The PR's CI is the pre-push gate.
+- [x] Local gates at `ac904d2`: the Chromium case file passes 10 runs in a row, both `editEqualityInChromium` files pass, and the integration test passes in a local real window; `just check` and `just requirements-lint` pass in the CI jobs `static` and `static-windows`. The PR's CI is the pre-push gate.
 - [x] Evidence: reproduction record, deliberate-defect outputs and green runs, kept by the maintainers outside the pull request
 - [x] Review: approved at `e4516b2` (committed as `ac904d2`)
 - [x] Verified at `ac904d2`
