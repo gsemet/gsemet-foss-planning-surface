@@ -362,10 +362,11 @@ async function main() {
         const count = () => document.querySelectorAll("mark[data-okf-comment-thread], [data-okf-comment-badge]").length;
         await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
         return { sync, frame: performance.now() - start, marks: count() };
-      }, [message, address(result)]);
+      }, [message, { ...address(result), revision: pageRevision + 1 }]);
       after = await metrics();
       ({ profile } = await cdp.send("Profiler.stop"));
       const answered = await page.evaluate(() => window.__posted.filter((m) => /^previewThreadChange/.test(m.type)).map((m) => m.type));
+      log(`box closed: ${await page.evaluate((box) => !document.querySelector(box), BOX)}, result ${JSON.stringify(result).slice(0, 120)}`);
       log(`page, apply: handler ${ms(applied.sync)} ms, to frame ${ms(applied.frame)} ms (${spent(before, after)}); marks ${marksBefore} -> ${applied.marks}; ${answered}`);
       report("page, apply", profile, PAGE_WATCH, detail);
       if (!answered.includes("previewThreadChangeApplied")) break;
