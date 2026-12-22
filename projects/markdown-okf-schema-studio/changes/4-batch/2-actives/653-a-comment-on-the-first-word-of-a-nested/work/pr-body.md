@@ -17,14 +17,14 @@ Grade: 2. The comment writer, reader and move planner in `src/core/comments` cha
 
 ## Autonomous decisions
 
-- A task item's start is written `- [x]  <start>` (two spaces after the box), so MyST-Parser and Sphinx keep the checkbox. The first design had one space. Deleting such a thread removes one space of an author's own multi-space gap.
+- A task item's start is written `- [x]  <start>` (two spaces after the box), so MyST-Parser and Sphinx keep the checkbox. The first design had one space. Deleting such a thread keeps every space after the box.
 - `- **Inner** text` takes the inline form inside the bold, which reads valid in every reader, instead of the list-item form.
 - In a plain reader with no footnote support a footnote marker line reads as a link reference definition, which is worse than the "one more break" first planned; the requirement wording says so.
 - CFM 0.1 is edited in place rather than bumped.
 
 ## Known gaps
 
-- In a plain reader with no footnote support (markdown-it, marked), a footnote start reads as a link reference definition: `[^1]` shows as a link and the footnote body as a code block. This is worse than the "one more break" first planned; it is written in the requirement and the user docs, and the owner should confirm it.
+- In a plain reader with no footnote support (markdown-it, marked), a footnote start reads as a link reference definition: `[^1]` shows as a link and the footnote body as a code block. This is worse than the "one more break" first planned; the owner accepted it, and it is written the same way in the requirement and the user docs.
 - No Chromium row selects a tab-title word, because a tab label is a page button a reader cannot select; a planner row covers it.
 - `just preflight` and a whole local `just check` were not completed on the Windows machine (the `unit` step stalls on the site browser tests, `release-tests` fails on a scoop `node` shim); CI runs them.
 
