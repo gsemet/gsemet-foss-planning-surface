@@ -19,6 +19,7 @@ Every dropped case still runs by name (`--document`, `--journey`, `--journey ses
 
 - `test/integration/perfCampaign.ts`: the default plan comes from the KPI list; a total budget caps each wait and launch timeout; a launch that cannot fit is recorded as not run; launches that start on a loaded machine are marked `noisy`.
 - `test/integration/perfCampaignReport.ts`: one exported KPI list; the KPI table in `summary.md`; `kpis` in `report.json` (`schema` 2).
+- `test/integration/run-tests.ts`, `test/shared/hangWatchdog.ts`, `test/shared/launchWatchdog.ts`: a launch ended at the budget's deadline takes no hang dump. Other callers are unchanged.
 - `test/build/perfCampaign.test.ts`, `CONTRIBUTING.md`, `docs/how-we-test.md`, `AGENTS.md`, `justfile` (comment only).
 
 ## Impacts
@@ -36,23 +37,29 @@ Grade: 1
 - KPIs: eight figures, all on the 2 MB mix document; time budget 38 minutes for the campaign, leaving 7 for `just perf-kpi` and compilation; a quiet machine is a load under 25 % with at most 2 minutes of wait; two campaign medians may differ by 15 % at most, computed as |a-b| / min(a,b).
 - When the budget ends a run, it exits 0 if every KPI has at least one launch, else 1.
 - `--journey` given alone still measures both mixed documents, as before.
-- A launch cut by the capped timeout counts as a failure.
+- A launch cut by the budget is reported as cut and does not fail the run by itself; its finished journeys' samples count. It takes no hang dump, because a dump of up to 3 minutes would overrun the budget.
 
 ## Known gaps
 
 - **UNVERIFIED:** the repeat margins. The two campaigns that set them on the maintainer's machine are not run yet, and the report says so.
+- **UNVERIFIED:** no real campaign has run with the new code yet; the budget and cut behaviour are proved by unit tests with a stub launcher.
 - Only proven on Windows.
 - Memory leaks no longer show in the default run; `just perf-campaign --journey session` still measures them.
+- A launch that hangs near the budget's end with a live heartbeat is reported as cut by the budget, with no hang dump.
+- A launch killed while writing its report could stop the run before the reports are saved. Seen by reading the code, not reproduced.
+- `CONTRIBUTING.md` states the no-dump exception in the campaign section only; the hang-dump section still says every timeout writes one.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: no behaviour change of the extension
-- [ ] Changelog: no user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code): `test/build/perfCampaign.test.ts`
+- [x] Requirements: no behaviour change of the extension
+- [x] Changelog: no user-facing change
+- [x] Local gates at `1a162bd`: `just check` passed on Windows; `just preflight` not run yet
+- [x] Review: approved, committed as `1a162bd`
 - [ ] CI green
 
 ## Internal references
 
 CR-662, batch-16.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
