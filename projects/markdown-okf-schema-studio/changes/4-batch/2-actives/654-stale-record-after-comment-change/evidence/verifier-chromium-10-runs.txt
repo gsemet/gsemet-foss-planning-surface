@@ -5,3 +5,6 @@ run 4 EXIT=0 ℹ pass 5 ℹ fail 0
 run 5 EXIT=0 ℹ pass 5 ℹ fail 0 
 run 6 EXIT=0 ℹ pass 5 ℹ fail 0 
 run 7 EXIT=0 ℹ pass 5 ℹ fail 0 
+run 8 EXIT=0 ℹ pass 5 ℹ fail 0 
+run 9 EXIT=0 ℹ pass 5 ℹ fail 0 
+run 10 EXIT=0 ℹ pass 5 ℹ fail 0 

@@ -31,9 +31,7 @@ Grade: 1. Tests and requirement text only; a `git revert` restores the previous 
 - The deletion case in Chromium uses a plain paragraph after the commented passage: a deletion is taken in place only for a passage inside a line followed by a plain paragraph. A start marker at line start, or a code fence after the thread, makes the host send a delta instead, and the existing "created and deleted" case takes that route.
 - The whole-content path is reached by editing the first and the last chunk of the document after reverting the comment.
 
-## Known gaps
-
-- **UNVERIFIED:** the new integration test passing in the heavy CI jobs (it runs only there); it passed in a local real window.
+The new integration test runs in the heavy CI jobs only; it passed there at `ac904d2` and in a local real window.
 
 <details>
 <summary>Details</summary>
@@ -41,7 +39,7 @@ Grade: 1. Tests and requirement text only; a `git revert` restores the previous 
 ## Changes
 
 - `test/integration/staleRecordAfterThreadChange.test.ts` (new), registered in `test/integration/trusted-suite.ts`, `test/shared/trustedParts.ts` and `test/shared/e2eGroups.ts` (group `review-annotations`), with the two count tests that follow.
-- `test/host-web/commentThenEditInChromium.test.ts`: the path can be pinned to `full`, two cases added.
+- `test/host-web/commentThenEditInChromium.test.ts`: the path can be pinned to `full`, two cases added, and the comparison with a loaded Studio reads both sides again on each attempt (the thread marks are decorated after a load).
 - `requirements/tiers/swrs/workspace/SwRS-MDOKFSTUDIO-WORK-015.md` (S16, verification notes) and `requirements/tiers/log.md`.
 
 ## Impacts
@@ -50,12 +48,12 @@ No visual change, no change for users.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): the new tests are red with a defect in the renumbering of the records
-- [x] Local gates at `ac904d2`: `just check` (every step passed), the Chromium case file 10 runs in a row green, both `editEqualityInChromium` files green, `just requirements-lint` green; the integration test green in a local real window at an earlier head with the same test content. The PR's CI is the pre-push gate.
-- [ ] Evidence: pending (provisional body)
-- [ ] Review: unchecked
-- [ ] Verified at `<sha7>`: unchecked
-- [ ] CI green at `<sha7>`: unchecked
+- [x] New or changed tests (they fail on the previous code): the new tests are red with a defect in the renumbering of the records
+- [x] Local gates at `ac904d2`: the Chromium case file passes 10 runs in a row, both `editEqualityInChromium` files pass, `just requirements-lint` passes, and the integration test passes in a local real window; `just check` passes in the CI jobs `static` and `static-windows`. The PR's CI is the pre-push gate.
+- [x] Evidence: reproduction record, deliberate-defect outputs and green runs, kept by the maintainers outside the pull request
+- [x] Review: approved at `e4516b2` (committed as `ac904d2`)
+- [x] Verified at `ac904d2`
+- [x] CI green at `ac904d2`: the PR's jobs and the heavy run (integration included) pass
 
 </details>
 
