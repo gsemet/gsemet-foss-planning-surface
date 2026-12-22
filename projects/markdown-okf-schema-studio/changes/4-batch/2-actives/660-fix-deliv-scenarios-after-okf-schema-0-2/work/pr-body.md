@@ -1,0 +1,94 @@
+## Summary
+
+When the requirements site moved to the okfreq / okf-schema 0.20 chunks, six delivery scenarios stopped
+matching what the site does, three still described a trace file okfreq no longer reads, nine scenarios lost
+their test marker, and the Verification notes of the delivery requirements named test files that were deleted.
+This PR makes the delivery requirements say again what the site does today, and puts a test that runs in CI
+under each scenario that lost one.
+
+## Deliverables
+
+| Requirement | Reworded | Test that carries it |
+| --- | --- | --- |
+| SwRS-MDOKFSTUDIO-DELIV-001 | statement, description, S1 (plain code blocks, a Known issue for the missing line numbers), S3 (the build stops), S5, S6, S7 | `siteLayout.browser.test.ts`, `okfreqChunks.test.ts`, `write.test.ts`, `manifest.test.ts` |
+| SwRS-MDOKFSTUDIO-DELIV-008 | S2 legend, S4 (width rounded to the pixel) | `siteLayout.browser.test.ts` (width and overlap checks on every map, at 1280 and 800 px) |
+| SwRS-MDOKFSTUDIO-DELIV-009 | S5 | `siteLayout.browser.test.ts`, `okfreqChunks.test.ts` |
+| SwRS-MDOKFSTUDIO-DELIV-011 | S2 | `write.test.ts` |
+| SwRS-MDOKFSTUDIO-DELIV-036 | statement, description, S1, S2 (waiver badge only in the acceptance-paths coverage mode) | `chunks.test.ts`, `okfreqChunks.test.ts` |
+| SwRS-MDOKFSTUDIO-DELIV-007, 010, 012, 013, 014, 016, 017, 018 | Verification notes only | the tests that carry their markers |
+
+All of these are contract wording changes with no product change.
+
+```mermaid
+flowchart LR
+  R[requirements-chunks recipe] --> C[out/requirements-chunks]
+  C --> V[viewer-graph job: chunks.test, siteLayout.browser.test]
+  S[scratch bundle] --> O[okfreqChunks.test: runs okfreq]
+  O --> V
+```
+
+Outcome of each clause the old text carried:
+
+- Marker file that cannot be read (DELIV-001 S3): false on okf-schema 0.20.0, which keeps the caption and adds
+  "The marker could not be read from this file when the report was built." The clause is removed.
+- "No marker names it" clauses: DELIV-036 S1 kept (tested on a scratch bundle); DELIV-036 S2 "whether or not a
+  marker names its paths" kept (tested both ways, in the acceptance-paths mode only; the validation-test mode
+  shows no badge, as the scenario now says); DELIV-009 S5 kept, reworded to "every scenario marked missing"
+  (tested); DELIV-001 S6 reworded to the case that exists now and kept (tested).
+- DELIV-001 S5: the clauses "none counts the known issues" and "the counts do not depend on the coverage mode"
+  are dropped (untestable, and the second contradicts "StRS covered follows the mode"); the "simulated walk"
+  note of the Paths tested card is replaced by the real note.
+- Each of the nine lost markers has a test or a rewording; no gap is declared.
+- New test files: `okfreqChunks.test.ts` runs okfreq on a scratch bundle (DELIV-014 S3, DELIV-036 S2, and the
+  scenarios that need a bundle) and reads the `requirements-chunks` recipe of the justfile, so it guards the
+  shipped flags; `chunks.test.ts` and it join the `test:viewer-graph` script.
+
+## Changes
+
+- `requirements/tiers/swrs/delivery/`: the thirteen SwRS above; `requirements/tiers/log.md` has a dated entry.
+- `test/site/siteLayout.browser.test.ts`: width check on every map, the overlap test ported from the deleted
+  viewer tests (tolerance unchanged), the home example, the retired requirement row, the "How it works" diagram.
+- `test/site/requirementsSite/`: `okfreqChunks.test.ts` and `scratchBundle.ts` (new), `chunks.test.ts`,
+  `write.test.ts` (the "not a manifest" case and the search index).
+- `package.json`, `.github/workflows/ci.yml`, `justfile`, `CONTRIBUTING.md`, `docs/how-we-test.md`: what the
+  `viewer-graph` job runs. No new job, step or target.
+
+## Impacts
+
+No visual change. Developers: the `viewer-graph` job runs two more test files. The okfreq-step file takes about
+3.3 s on its own in `just check` (14 tests, measured alone; the whole `just check` was not timed).
+
+## Blast radius
+
+Grade: **1**. Requirement text, tests and CI comments; the only runtime change is two files added to the
+`test:viewer-graph` script. A plain `git revert` restores the previous state.
+
+## Autonomous decisions
+
+- DELIV-001 S6 is reworded and kept rather than removed, because a test shows the nearest case that exists.
+- DELIV-012 S7 is left out: it had no marker before the okfreq switch either.
+- DELIV-001 S2 and DELIV-009 S2 are left out for the same reason.
+
+## Known gaps
+
+- On Windows fonts the DELIV-008 S4 overlap test reports 1.2 px of overlap (0.5 px allowed) between the label
+  of SwRS-MDOKFSTUDIO-EDIT-118 and a state circle on the map of StRS-MDOKFSTUDIO-EDIT-015, at 1280 and 800 px.
+  The tolerance is unchanged and the test is not skipped; Linux CI decides.
+  **UNVERIFIED:** the Linux result, until CI has run at this head.
+- **UNVERIFIED:** the `viewer-graph` job (okfreq and Mermaid in Chromium on Linux, total time under its
+  15-minute timeout); it did not run locally.
+- `just check` is red on the author's Windows machine for two causes outside this change (shim errors in
+  `release-tests`, and `cfmSpec.browser.test.js` hanging); the touched test files pass when run alone.
+- Not asked of okf-schema here: line numbers and a highlighted marker line in the home example (a Known issue
+  in DELIV-001 S1).
+
+## Test plan
+
+- [x] New or changed tests (they fail on the previous code): width check mutated to `0.85 * natural - 0.3` fails; DELIV-014 S3 fails with a valid fence
+- [x] Requirements: SwRS updated, markers in tests, `just requirements-update`, `just requirements-lint`, `just check-markers`, `okfreq validate --check-links` pass
+- [x] Changelog: No user-facing change
+- [ ] Local gates: `requirementsSite/*.test.js`, `howWeTest`, `howWeShip`: 69 pass, 0 skipped; `just check` not green locally (see Known gaps)
+- [ ] Review
+- [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
