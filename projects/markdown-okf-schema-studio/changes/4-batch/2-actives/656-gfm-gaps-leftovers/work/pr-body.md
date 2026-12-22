@@ -41,7 +41,6 @@ Grade: 1. The only code change is one function of the page's edit actions; the r
 ## Known gaps
 
 - **UNVERIFIED:** macOS Cmd+E in a table cell is proven by the simulated runtime test only; the real-window scenario runs on Windows locally and on Linux in CI.
-- The unit suite of `test/site` and the release script tests could not run to the end on the author's Windows machine (missing web host bundle, a scoop shim that cannot be read); CI is the judge for them.
 
 <details>
 <summary>Details</summary>
@@ -54,13 +53,13 @@ Grade: 1. The only code change is one function of the page's edit actions; the r
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): the button test fails on the previous code; the rendering and container rows pin behaviour main already gives
-- [ ] Requirements: SwRS updated, `just requirements-update` and `just requirements-lint` pass
-- [x] Changelog: one `fix:` line under `## Unreleased` (its PR number is added once the PR exists)
-- [ ] Local gates at `b878a68`: `just check` ran: every step passes except `release-tests` (10 failures, scoop shim of the machine, files this change does not touch) and the `test/site` part of `unit`, which needs the web host bundle; the targeted unit tests of the change (120) pass; the Ctrl+E scenario passes on Windows
-- [ ] Review: approved at `b878a68` (recorded: inspector, before commit at base `e4516b2`)
-- [ ] Verified
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code): the button test fails on the previous code at `e4516b2`; the rendering and container rows pin behaviour main already gives
+- [x] Requirements: SwRS updated, `just requirements-update` and `just requirements-lint` pass
+- [x] Changelog: one `fix:` line under `## Unreleased`, naming PR #764
+- [x] Local gates at `b878a68`: `just check` ran: every step passes except `release-tests` (10 failures, scoop shim of the machine, files this change does not touch) and the `test/site` part of `unit`, which needs the web host bundle; the targeted unit tests of the change (120) pass; the Ctrl+E scenario passes on Windows. Both failing parts are green in CI at `e2a55ca`.
+- [x] Review: approved at `b878a68` and at `e2a55ca` (changelog line only)
+- [x] Verified at `e2a55ca`
+- [x] CI green at `e2a55ca`: every non-skipped check of the pull request, and the heavy run (integration, acceptance, perf, stress)
 
 </details>
 
