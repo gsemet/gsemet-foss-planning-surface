@@ -39,3 +39,10 @@ date: 2026-12-22
 | Text 2 *(on screen)* | **Save**: the frame stays on the picture |
 
 ![The frame stays on the picture](frames/saved.png)
+
+## Review notes
+
+- Draft, trial take of round 1. All kit checks pass (`check.json`). Sheet: `contact-sheet.png`.
+- Split from `comment-code-and-picture`: the combined trial take was 15.0 s, over 12 s.
+- The picture is an SVG drawn for the clip: a made-up settings panel, no personal or third-party content.
+- Filmed in reading mode: drawing a frame works there as in edit mode, with no block controls in view.
