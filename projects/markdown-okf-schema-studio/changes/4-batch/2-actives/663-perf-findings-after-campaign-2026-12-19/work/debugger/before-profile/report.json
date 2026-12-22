@@ -1,0 +1,1355 @@
+{
+  "schema": 1,
+  "startedAt": "2026-12-22T18:30:13.259Z",
+  "commit": {
+    "sha": "b25bc32e246e87be9db095bb6e24e6c27063eb17",
+    "dirty": false
+  },
+  "machine": {
+    "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "logicalCores": 16,
+    "totalMemoryGB": 31,
+    "os": "Windows 11 Home",
+    "build": "10.0.26200"
+  },
+  "versions": {
+    "VS Code": "1.151.1",
+    "Electron": "43.8.13",
+    "extension host Node": "24.22.3",
+    "system Node": "24.22.2",
+    "extension": "1.18.0",
+    "PlantUML JAR": false
+  },
+  "options": {
+    "launches": 3,
+    "sessionMinutes": 10,
+    "restSeconds": 120,
+    "maxWaitMinutes": 30,
+    "profile": true,
+    "profileCommits": 1,
+    "noQuietWait": false,
+    "documents": [
+      "2m",
+      "500k"
+    ],
+    "journeys": [
+      "comment",
+      "thread"
+    ]
+  },
+  "launches": [
+    {
+      "name": "2m-1",
+      "exit": 0,
+      "seconds": 268,
+      "waitedSeconds": 61,
+      "loadBefore": 9,
+      "loadAfter": 100
+    },
+    {
+      "name": "2m-2",
+      "exit": 0,
+      "seconds": 235,
+      "waitedSeconds": 721,
+      "loadBefore": 25,
+      "loadAfter": 19
+    },
+    {
+      "name": "2m-3",
+      "exit": 0,
+      "seconds": 194,
+      "waitedSeconds": 51,
+      "loadBefore": 5,
+      "loadAfter": 14
+    },
+    {
+      "name": "500k-1",
+      "exit": 0,
+      "seconds": 107,
+      "waitedSeconds": 21,
+      "loadBefore": 7,
+      "loadAfter": 71
+    },
+    {
+      "name": "500k-2",
+      "exit": 0,
+      "seconds": 150,
+      "waitedSeconds": 81,
+      "loadBefore": 19,
+      "loadAfter": 100
+    },
+    {
+      "name": "500k-3",
+      "exit": 0,
+      "seconds": 107,
+      "waitedSeconds": 263,
+      "loadBefore": 24,
+      "loadAfter": 41
+    },
+    {
+      "name": "profile-2m",
+      "exit": 0,
+      "seconds": 175,
+      "waitedSeconds": 51,
+      "loadBefore": 23,
+      "loadAfter": 92
+    },
+    {
+      "name": "profile-500k",
+      "exit": 0,
+      "seconds": 43,
+      "waitedSeconds": 251,
+      "loadBefore": 36,
+      "loadAfter": 34
+    }
+  ],
+  "documents": [
+    {
+      "name": "2m",
+      "journeys": [
+        "comment",
+        "thread"
+      ],
+      "launches": 3,
+      "counts": {
+        "bytes": 2026526,
+        "mainBytes": 1854430,
+        "lines": 15415,
+        "mermaid": 24,
+        "plantuml": 24,
+        "vegaLite": 24,
+        "drawio": 24,
+        "admonitions": 144,
+        "grids": 24,
+        "tabSets": 24,
+        "tables": 200,
+        "includes": 32,
+        "images": 16,
+        "threads": 400,
+        "threadsInCells": 200,
+        "messages": 799,
+        "references": 0
+      },
+      "sha256": "36efa232286750eaa3ac0f6e360599ab326cb3417ca5643c24a93f3ac1fd15d3",
+      "figures": [
+        {
+          "journey": "comment",
+          "key": "buttonToBox",
+          "label": "Comment button to compose box",
+          "limitMs": 100,
+          "median": 219.4,
+          "p95": 243.1,
+          "count": 15,
+          "overThreshold": true
+        },
+        {
+          "journey": "comment",
+          "key": "saveToHighlight",
+          "label": "Save to highlight (comment creation)",
+          "limitMs": 500,
+          "median": 1689.5,
+          "p95": 2801.1,
+          "count": 15,
+          "overThreshold": true
+        },
+        {
+          "journey": "thread",
+          "key": "firstAction",
+          "label": "thread first action (move into the document) to the reply shown",
+          "limitMs": 500,
+          "median": 2855.2,
+          "p95": 11367.7,
+          "count": 9,
+          "overThreshold": true
+        },
+        {
+          "journey": "thread",
+          "key": "reply",
+          "label": "thread Reply to the reply shown",
+          "limitMs": 500,
+          "median": 664.1,
+          "p95": 1956.7,
+          "count": 9,
+          "overThreshold": true
+        },
+        {
+          "journey": "thread",
+          "key": "resolve",
+          "label": "thread Resolve to the resolved state shown",
+          "limitMs": 500,
+          "median": 318.3,
+          "p95": 1181.1,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "reopen",
+          "label": "thread Reopen to the open state shown",
+          "limitMs": 500,
+          "median": 93,
+          "p95": 163.9,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "delete",
+          "label": "thread Delete to the thread gone",
+          "limitMs": 500,
+          "median": 1482.1,
+          "p95": 13101.5,
+          "count": 9,
+          "overThreshold": true
+        }
+      ],
+      "resources": {
+        "childProcesses": [
+          "conhost.exe",
+          "copilot-runtime.exe"
+        ],
+        "cpu": {
+          "comment": [
+            {
+              "role": "renderer",
+              "percent": 33.9
+            },
+            {
+              "role": "extension host",
+              "percent": 28.5
+            },
+            {
+              "role": "code other",
+              "percent": 4.2
+            },
+            {
+              "role": "gpu",
+              "percent": 2.3
+            },
+            {
+              "role": "main",
+              "percent": 1.5
+            }
+          ]
+        },
+        "memoryAfterOpen": {
+          "extensionHostRssMB": 333.7,
+          "extensionHostHeapMB": 143.6,
+          "webviewHeapMB": 66.6,
+          "webviewElements": 62449,
+          "webviewDomNodes": 182265,
+          "rendererWorkingSetMB": 1138.2
+        }
+      },
+      "reloads": {
+        "comment": [
+          0,
+          0,
+          0
+        ],
+        "thread": [
+          0,
+          0,
+          0
+        ]
+      },
+      "fallbacks": {
+        "comment": [
+          0,
+          0,
+          0
+        ]
+      },
+      "receipts": {}
+    },
+    {
+      "name": "500k",
+      "journeys": [
+        "comment",
+        "thread"
+      ],
+      "launches": 3,
+      "counts": {
+        "bytes": 507387,
+        "mainBytes": 464844,
+        "lines": 3869,
+        "mermaid": 6,
+        "plantuml": 6,
+        "vegaLite": 6,
+        "drawio": 6,
+        "admonitions": 36,
+        "grids": 6,
+        "tabSets": 6,
+        "tables": 50,
+        "includes": 8,
+        "images": 4,
+        "threads": 100,
+        "threadsInCells": 50,
+        "messages": 199,
+        "references": 0
+      },
+      "sha256": "86725b6a8ce9d87d074acddd68e98727f5006b7bb677064bfca6c35e3fa17fe3",
+      "figures": [
+        {
+          "journey": "comment",
+          "key": "buttonToBox",
+          "label": "Comment button to compose box",
+          "limitMs": 100,
+          "median": 62.1,
+          "p95": 121.8,
+          "count": 15,
+          "overThreshold": false
+        },
+        {
+          "journey": "comment",
+          "key": "saveToHighlight",
+          "label": "Save to highlight (comment creation)",
+          "limitMs": 500,
+          "median": 369.1,
+          "p95": 1811.8,
+          "count": 15,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "firstAction",
+          "label": "thread first action (move into the document) to the reply shown",
+          "limitMs": 500,
+          "median": 749,
+          "p95": 3158,
+          "count": 9,
+          "overThreshold": true
+        },
+        {
+          "journey": "thread",
+          "key": "reply",
+          "label": "thread Reply to the reply shown",
+          "limitMs": 500,
+          "median": 164.5,
+          "p95": 1609.5,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "resolve",
+          "label": "thread Resolve to the resolved state shown",
+          "limitMs": 500,
+          "median": 94.6,
+          "p95": 556.7,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "reopen",
+          "label": "thread Reopen to the open state shown",
+          "limitMs": 500,
+          "median": 26.1,
+          "p95": 61.4,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "delete",
+          "label": "thread Delete to the thread gone",
+          "limitMs": 500,
+          "median": 404.3,
+          "p95": 1172.3,
+          "count": 9,
+          "overThreshold": false
+        }
+      ],
+      "resources": {
+        "childProcesses": [
+          "conhost.exe",
+          "copilot-runtime.exe"
+        ],
+        "cpu": {
+          "comment": [
+            {
+              "role": "extension host",
+              "percent": 16.5
+            },
+            {
+              "role": "renderer",
+              "percent": 15.8
+            },
+            {
+              "role": "gpu",
+              "percent": 3.6
+            },
+            {
+              "role": "main",
+              "percent": 1.8
+            },
+            {
+              "role": "code other",
+              "percent": 1.1
+            },
+            {
+              "role": "utility",
+              "percent": 0.5
+            }
+          ]
+        },
+        "memoryAfterOpen": {
+          "extensionHostRssMB": 371.8,
+          "extensionHostHeapMB": 110.7,
+          "webviewHeapMB": 48.9,
+          "webviewElements": 15728,
+          "webviewDomNodes": 46160,
+          "rendererWorkingSetMB": 972.4
+        }
+      },
+      "reloads": {
+        "comment": [
+          0,
+          0,
+          0
+        ],
+        "thread": [
+          0,
+          0,
+          0
+        ]
+      },
+      "fallbacks": {
+        "comment": [
+          0,
+          0,
+          0
+        ]
+      },
+      "receipts": {}
+    }
+  ],
+  "profiles": {
+    "2m": {
+      "comment": {
+        "result": {
+          "buttonToBox": {
+            "samples": [
+              574.9
+            ],
+            "count": 1,
+            "median": 574.9,
+            "p95": 574.9,
+            "max": 574.9
+          },
+          "saveToHighlight": {
+            "samples": [
+              5535
+            ],
+            "count": 1,
+            "median": 5535,
+            "p95": 5535,
+            "max": 5535
+          },
+          "longTasks": [
+            192,
+            561,
+            756,
+            57
+          ],
+          "reloadedDuringSave": 0,
+          "renders": {
+            "before": {
+              "reloads": 4,
+              "patches": 0,
+              "threadChangeFallbacks": 0
+            },
+            "after": {
+              "reloads": 4,
+              "patches": 0,
+              "threadChangeFallbacks": 0
+            }
+          },
+          "cpu": [
+            {
+              "role": "extension host",
+              "pid": 12148,
+              "cpuSeconds": 6.1,
+              "percentOfOneCore": 42.6
+            },
+            {
+              "role": "renderer",
+              "pid": 46284,
+              "cpuSeconds": 3.5,
+              "percentOfOneCore": 24.3
+            },
+            {
+              "role": "renderer",
+              "pid": 24592,
+              "cpuSeconds": 1.7,
+              "percentOfOneCore": 12.2
+            },
+            {
+              "role": "main",
+              "pid": 27376,
+              "cpuSeconds": 0.5,
+              "percentOfOneCore": 3.4
+            },
+            {
+              "role": "gpu",
+              "pid": 13576,
+              "cpuSeconds": 0.5,
+              "percentOfOneCore": 3.2
+            },
+            {
+              "role": "code other",
+              "pid": 24524,
+              "cpuSeconds": 0.5,
+              "percentOfOneCore": 3.2
+            }
+          ]
+        },
+        "renderer": {
+          "hotSpots": [
+            {
+              "fn": "(anonymous)",
+              "at": "index.html:64:16",
+              "selfMs": 1160
+            },
+            {
+              "fn": "compareDocumentPosition",
+              "at": "native",
+              "selfMs": 317
+            },
+            {
+              "fn": "(garbage collector)",
+              "at": "native",
+              "selfMs": 145
+            },
+            {
+              "fn": "children",
+              "at": "preview.js:98:4849",
+              "selfMs": 139
+            },
+            {
+              "fn": "query",
+              "at": "native",
+              "selfMs": 89
+            },
+            {
+              "fn": "number",
+              "at": "preview.js:98:282",
+              "selfMs": 83
+            },
+            {
+              "fn": "d",
+              "at": "preview.js:82:8758",
+              "selfMs": 81
+            },
+            {
+              "fn": "querySelectorAll",
+              "at": "native",
+              "selfMs": 79
+            },
+            {
+              "fn": "hasClass",
+              "at": "preview.js:98:4703",
+              "selfMs": 46
+            },
+            {
+              "fn": "setAttribute",
+              "at": "native",
+              "selfMs": 39
+            },
+            {
+              "fn": "get childNodes",
+              "at": "native",
+              "selfMs": 38
+            },
+            {
+              "fn": "contains",
+              "at": "native",
+              "selfMs": 33
+            },
+            {
+              "fn": "getAttribute",
+              "at": "native",
+              "selfMs": 31
+            },
+            {
+              "fn": "getAttributeNames",
+              "at": "native",
+              "selfMs": 26
+            },
+            {
+              "fn": "(anonymous)",
+              "at": "native",
+              "selfMs": 24
+            }
+          ],
+          "profiledMs": 2756,
+          "events": [
+            {
+              "name": "RunTask",
+              "totalMs": 3921,
+              "count": 5268,
+              "longestMs": 1161
+            },
+            {
+              "name": "ThreadControllerImpl::RunTask",
+              "totalMs": 3839,
+              "count": 5258,
+              "longestMs": 1161
+            },
+            {
+              "name": "FunctionCall",
+              "totalMs": 2502,
+              "count": 732,
+              "longestMs": 1161
+            },
+            {
+              "name": "TimerFire",
+              "totalMs": 1170,
+              "count": 90,
+              "longestMs": 1161
+            },
+            {
+              "name": "V8.HandleInterrupts",
+              "totalMs": 1168,
+              "count": 129,
+              "longestMs": 1161
+            },
+            {
+              "name": "V8.StackGuard",
+              "totalMs": 1168,
+              "count": 124,
+              "longestMs": 1161
+            },
+            {
+              "name": "V8.InvokeApiInterruptCallbacks",
+              "totalMs": 1161,
+              "count": 2,
+              "longestMs": 1161
+            },
+            {
+              "name": "ThreadPool_RunTask",
+              "totalMs": 1066,
+              "count": 408,
+              "longestMs": 86
+            },
+            {
+              "name": "HandlePostMessage",
+              "totalMs": 766,
+              "count": 3,
+              "longestMs": 757
+            },
+            {
+              "name": "EventDispatch",
+              "totalMs": 572,
+              "count": 137,
+              "longestMs": 534
+            },
+            {
+              "name": "Commit",
+              "totalMs": 334,
+              "count": 109,
+              "longestMs": 158
+            },
+            {
+              "name": "Paint",
+              "totalMs": 302,
+              "count": 53,
+              "longestMs": 13
+            },
+            {
+              "name": "V8.GC_MC_BACKGROUND_MARKING",
+              "totalMs": 267,
+              "count": 28,
+              "longestMs": 49
+            },
+            {
+              "name": "Receive mojo message",
+              "totalMs": 232,
+              "count": 652,
+              "longestMs": 39
+            }
+          ]
+        },
+        "extensionHost": {
+          "hotSpots": [
+            {
+              "fn": "post",
+              "at": "node:inspector:115:7",
+              "selfMs": 791
+            },
+            {
+              "fn": "writeChannelMessage",
+              "at": "serialization:121:22",
+              "selfMs": 678
+            },
+            {
+              "fn": "b",
+              "at": "extension.js:192:27941",
+              "selfMs": 522
+            },
+            {
+              "fn": "(garbage collector)",
+              "at": "native",
+              "selfMs": 252
+            },
+            {
+              "fn": "WK",
+              "at": "extension.js:7059:7632",
+              "selfMs": 214
+            },
+            {
+              "fn": "vDe",
+              "at": "extension.js:7059:3684",
+              "selfMs": 211
+            },
+            {
+              "fn": "In",
+              "at": "highlight.js:1:12053",
+              "selfMs": 209
+            },
+            {
+              "fn": "K4",
+              "at": "extension.js:192:14162",
+              "selfMs": 150
+            },
+            {
+              "fn": "pbe",
+              "at": "extension.js:192:12960",
+              "selfMs": 145
+            },
+            {
+              "fn": "hn",
+              "at": "extension.js:7061:2044",
+              "selfMs": 101
+            },
+            {
+              "fn": "ir",
+              "at": "highlight.js:1:3832",
+              "selfMs": 100
+            },
+            {
+              "fn": "(anonymous)",
+              "at": "extension.js:542:22151",
+              "selfMs": 95
+            }
+          ],
+          "profiledMs": 6687
+        }
+      },
+      "thread": {
+        "result": {
+          "firstAction": {
+            "samples": [
+              16101.3
+            ],
+            "count": 1,
+            "median": 16101.3,
+            "p95": 16101.3,
+            "max": 16101.3
+          },
+          "reply": {
+            "samples": [
+              3338.3
+            ],
+            "count": 1,
+            "median": 3338.3,
+            "p95": 3338.3,
+            "max": 3338.3
+          },
+          "resolve": {
+            "samples": [
+              942.5
+            ],
+            "count": 1,
+            "median": 942.5,
+            "p95": 942.5,
+            "max": 942.5
+          },
+          "reopen": {
+            "samples": [
+              188.7
+            ],
+            "count": 1,
+            "median": 188.7,
+            "p95": 188.7,
+            "max": 188.7
+          },
+          "delete": {
+            "samples": [
+              5351.8
+            ],
+            "count": 1,
+            "median": 5351.8,
+            "p95": 5351.8,
+            "max": 5351.8
+          },
+          "longTasks": [
+            87,
+            901,
+            1073,
+            368,
+            101,
+            58,
+            460,
+            53,
+            90,
+            79,
+            1069,
+            1081,
+            338,
+            114
+          ],
+          "reloadedDuringAction": 0,
+          "renders": {
+            "before": {
+              "reloads": 4,
+              "patches": 0,
+              "threadChangeFallbacks": 0
+            },
+            "after": {
+              "reloads": 4,
+              "patches": 2,
+              "threadChangeFallbacks": 1
+            }
+          }
+        },
+        "renderer": {
+          "hotSpots": [
+            {
+              "fn": "(garbage collector)",
+              "at": "native",
+              "selfMs": 899
+            },
+            {
+              "fn": "d",
+              "at": "preview.js:82:8758",
+              "selfMs": 562
+            },
+            {
+              "fn": "getBoundingClientRect",
+              "at": "native",
+              "selfMs": 446
+            },
+            {
+              "fn": "querySelectorAll",
+              "at": "native",
+              "selfMs": 381
+            },
+            {
+              "fn": "query",
+              "at": "native",
+              "selfMs": 269
+            },
+            {
+              "fn": "getAttribute",
+              "at": "native",
+              "selfMs": 237
+            },
+            {
+              "fn": "(anonymous)",
+              "at": "index.html:64:16",
+              "selfMs": 234
+            },
+            {
+              "fn": "Iy",
+              "at": "preview.js:112:1285",
+              "selfMs": 195
+            },
+            {
+              "fn": "setAttribute",
+              "at": "native",
+              "selfMs": 168
+            },
+            {
+              "fn": "x",
+              "at": "preview.js:82:8799",
+              "selfMs": 137
+            },
+            {
+              "fn": "Y",
+              "at": "preview.js:82:8995",
+              "selfMs": 126
+            },
+            {
+              "fn": "closest",
+              "at": "native",
+              "selfMs": 112
+            },
+            {
+              "fn": "R",
+              "at": "preview.js:108:7765",
+              "selfMs": 108
+            },
+            {
+              "fn": "(anonymous)",
+              "at": "native",
+              "selfMs": 96
+            },
+            {
+              "fn": "querySelector",
+              "at": "native",
+              "selfMs": 75
+            }
+          ],
+          "profiledMs": 5103,
+          "events": [
+            {
+              "name": "RunTask",
+              "totalMs": 9252,
+              "count": 26034,
+              "longestMs": 1082
+            },
+            {
+              "name": "ThreadControllerImpl::RunTask",
+              "totalMs": 8937,
+              "count": 25967,
+              "longestMs": 1082
+            },
+            {
+              "name": "ThreadPool_RunTask",
+              "totalMs": 4505,
+              "count": 2408,
+              "longestMs": 87
+            },
+            {
+              "name": "FunctionCall",
+              "totalMs": 3956,
+              "count": 1325,
+              "longestMs": 1047
+            },
+            {
+              "name": "HandlePostMessage",
+              "totalMs": 3381,
+              "count": 31,
+              "longestMs": 1069
+            },
+            {
+              "name": "Commit",
+              "totalMs": 2469,
+              "count": 107,
+              "longestMs": 942
+            },
+            {
+              "name": "V8.GC_MC_BACKGROUND_MARKING",
+              "totalMs": 1015,
+              "count": 558,
+              "longestMs": 34
+            },
+            {
+              "name": "PrePaint",
+              "totalMs": 732,
+              "count": 285,
+              "longestMs": 121
+            },
+            {
+              "name": "Receive mojo message",
+              "totalMs": 566,
+              "count": 1225,
+              "longestMs": 49
+            },
+            {
+              "name": "MajorGC",
+              "totalMs": 506,
+              "count": 6,
+              "longestMs": 274
+            },
+            {
+              "name": "V8.GC_MARK_COMPACTOR",
+              "totalMs": 505,
+              "count": 6,
+              "longestMs": 274
+            },
+            {
+              "name": "Layout",
+              "totalMs": 492,
+              "count": 88,
+              "longestMs": 144
+            },
+            {
+              "name": "V8.GC_MC_INCREMENTAL",
+              "totalMs": 346,
+              "count": 455,
+              "longestMs": 14
+            },
+            {
+              "name": "V8.GC_HEAP_EMBEDDER_TRACING_EPILOGUE",
+              "totalMs": 344,
+              "count": 6,
+              "longestMs": 241
+            }
+          ]
+        },
+        "extensionHost": {
+          "hotSpots": [
+            {
+              "fn": "writeChannelMessage",
+              "at": "serialization:121:22",
+              "selfMs": 4861
+            },
+            {
+              "fn": "vDe",
+              "at": "extension.js:7059:3684",
+              "selfMs": 2208
+            },
+            {
+              "fn": "(garbage collector)",
+              "at": "native",
+              "selfMs": 1816
+            },
+            {
+              "fn": "writeUtf8String",
+              "at": "native",
+              "selfMs": 1702
+            },
+            {
+              "fn": "pbe",
+              "at": "extension.js:192:12960",
+              "selfMs": 1667
+            },
+            {
+              "fn": "K4",
+              "at": "extension.js:192:14162",
+              "selfMs": 791
+            },
+            {
+              "fn": "post",
+              "at": "node:inspector:115:7",
+              "selfMs": 607
+            },
+            {
+              "fn": "spawn",
+              "at": "native",
+              "selfMs": 565
+            },
+            {
+              "fn": "b",
+              "at": "extension.js:192:27941",
+              "selfMs": 532
+            },
+            {
+              "fn": "Wr",
+              "at": "extension.js:187:6077",
+              "selfMs": 531
+            },
+            {
+              "fn": "V4",
+              "at": "extension.js:192:12160",
+              "selfMs": 448
+            },
+            {
+              "fn": "hn",
+              "at": "extension.js:7061:2044",
+              "selfMs": 412
+            }
+          ],
+          "profiledMs": 26539
+        }
+      }
+    },
+    "500k": {
+      "thread": {
+        "result": {
+          "firstAction": {
+            "samples": [
+              1227
+            ],
+            "count": 1,
+            "median": 1227,
+            "p95": 1227,
+            "max": 1227
+          },
+          "reply": {
+            "samples": [
+              163.1
+            ],
+            "count": 1,
+            "median": 163.1,
+            "p95": 163.1,
+            "max": 163.1
+          },
+          "resolve": {
+            "samples": [
+              90.3
+            ],
+            "count": 1,
+            "median": 90.3,
+            "p95": 90.3,
+            "max": 90.3
+          },
+          "reopen": {
+            "samples": [
+              41.5
+            ],
+            "count": 1,
+            "median": 41.5,
+            "p95": 41.5,
+            "max": 41.5
+          },
+          "delete": {
+            "samples": [
+              548.6
+            ],
+            "count": 1,
+            "median": 548.6,
+            "p95": 548.6,
+            "max": 548.6
+          },
+          "longTasks": [
+            138,
+            169,
+            130,
+            189,
+            50
+          ],
+          "reloadedDuringAction": 0,
+          "renders": {
+            "before": {
+              "reloads": 4,
+              "patches": 0,
+              "threadChangeFallbacks": 0
+            },
+            "after": {
+              "reloads": 4,
+              "patches": 2,
+              "threadChangeFallbacks": 1
+            }
+          }
+        },
+        "renderer": {
+          "hotSpots": [
+            {
+              "fn": "(anonymous)",
+              "at": "index.html:64:16",
+              "selfMs": 772
+            },
+            {
+              "fn": "(garbage collector)",
+              "at": "native",
+              "selfMs": 117
+            },
+            {
+              "fn": "getBoundingClientRect",
+              "at": "native",
+              "selfMs": 61
+            },
+            {
+              "fn": "querySelectorAll",
+              "at": "native",
+              "selfMs": 47
+            },
+            {
+              "fn": "Iy",
+              "at": "preview.js:112:1285",
+              "selfMs": 41
+            },
+            {
+              "fn": "getAttribute",
+              "at": "native",
+              "selfMs": 35
+            },
+            {
+              "fn": "query",
+              "at": "native",
+              "selfMs": 34
+            },
+            {
+              "fn": "Y",
+              "at": "preview.js:82:8995",
+              "selfMs": 29
+            },
+            {
+              "fn": "d",
+              "at": "preview.js:82:8758",
+              "selfMs": 23
+            },
+            {
+              "fn": "setAttribute",
+              "at": "native",
+              "selfMs": 21
+            },
+            {
+              "fn": "closest",
+              "at": "native",
+              "selfMs": 14
+            },
+            {
+              "fn": "M",
+              "at": "preview.js:89:20738",
+              "selfMs": 12
+            },
+            {
+              "fn": "Rr",
+              "at": "preview.js:82:1940",
+              "selfMs": 9
+            },
+            {
+              "fn": "elementsFromPoint",
+              "at": "native",
+              "selfMs": 8
+            },
+            {
+              "fn": "I",
+              "at": "preview.js:83:3574",
+              "selfMs": 7
+            }
+          ],
+          "profiledMs": 1396,
+          "events": [
+            {
+              "name": "RunTask",
+              "totalMs": 2274,
+              "count": 8574,
+              "longestMs": 773
+            },
+            {
+              "name": "ThreadControllerImpl::RunTask",
+              "totalMs": 2230,
+              "count": 8518,
+              "longestMs": 773
+            },
+            {
+              "name": "FunctionCall",
+              "totalMs": 1295,
+              "count": 1045,
+              "longestMs": 773
+            },
+            {
+              "name": "V8.StackGuard",
+              "totalMs": 799,
+              "count": 214,
+              "longestMs": 773
+            },
+            {
+              "name": "V8.HandleInterrupts",
+              "totalMs": 799,
+              "count": 221,
+              "longestMs": 773
+            },
+            {
+              "name": "TimerFire",
+              "totalMs": 782,
+              "count": 117,
+              "longestMs": 773
+            },
+            {
+              "name": "V8.InvokeApiInterruptCallbacks",
+              "totalMs": 777,
+              "count": 4,
+              "longestMs": 773
+            },
+            {
+              "name": "ThreadPool_RunTask",
+              "totalMs": 758,
+              "count": 838,
+              "longestMs": 17
+            },
+            {
+              "name": "HandlePostMessage",
+              "totalMs": 459,
+              "count": 26,
+              "longestMs": 138
+            },
+            {
+              "name": "Commit",
+              "totalMs": 447,
+              "count": 735,
+              "longestMs": 166
+            },
+            {
+              "name": "V8.GC_MC_BACKGROUND_MARKING",
+              "totalMs": 302,
+              "count": 82,
+              "longestMs": 17
+            },
+            {
+              "name": "PrePaint",
+              "totalMs": 112,
+              "count": 2246,
+              "longestMs": 19
+            },
+            {
+              "name": "Receive mojo message",
+              "totalMs": 99,
+              "count": 1342,
+              "longestMs": 6
+            },
+            {
+              "name": "MajorGC",
+              "totalMs": 71,
+              "count": 3,
+              "longestMs": 57
+            }
+          ]
+        },
+        "extensionHost": {
+          "hotSpots": [
+            {
+              "fn": "post",
+              "at": "node:inspector:115:7",
+              "selfMs": 218
+            },
+            {
+              "fn": "writeChannelMessage",
+              "at": "serialization:121:22",
+              "selfMs": 204
+            },
+            {
+              "fn": "(garbage collector)",
+              "at": "native",
+              "selfMs": 141
+            },
+            {
+              "fn": "writeUtf8String",
+              "at": "native",
+              "selfMs": 130
+            },
+            {
+              "fn": "In",
+              "at": "highlight.js:1:12053",
+              "selfMs": 106
+            },
+            {
+              "fn": "b",
+              "at": "extension.js:192:27941",
+              "selfMs": 78
+            },
+            {
+              "fn": "profileRenderer",
+              "at": "perfComplexMeasure.js:286:31",
+              "selfMs": 62
+            },
+            {
+              "fn": "(anonymous)",
+              "at": "coreBundle.js:42058:23",
+              "selfMs": 46
+            },
+            {
+              "fn": "spawn",
+              "at": "native",
+              "selfMs": 45
+            },
+            {
+              "fn": "K4",
+              "at": "extension.js:192:14162",
+              "selfMs": 39
+            },
+            {
+              "fn": "Nt",
+              "at": "highlight.js:1:11698",
+              "selfMs": 35
+            },
+            {
+              "fn": "postMessage",
+              "at": "native",
+              "selfMs": 28
+            }
+          ],
+          "profiledMs": 2132
+        }
+      }
+    }
+  },
+  "failures": [],
+  "completedAt": "2026-12-22T19:16:51.333Z"
+}
