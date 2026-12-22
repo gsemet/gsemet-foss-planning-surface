@@ -20,7 +20,7 @@ Sequences run in the real window, each compared with a preview opened on the sam
 | 4a. Sequence 1 with edit mode on, blank lines and an insertion bar below the comment | delta |
 | 4b, 4c. Sequences 2 and 3 with edit mode on | whole content |
 
-Why the record cannot go stale: `followThreadChange` keeps the records with the page after each in-place comment change, on both patch paths. After the page renumbers the blocks, the record follows, so the record and the page agree before the next patch. In detail: after each in-place comment change, the page renumbers the blocks and then the record follows (`followThreadChange`), so the record and the page agree before the next patch, on both patch paths. The tests fail when that renumbering is skipped (two deliberate defects, kept out of the commit).
+Why the record cannot go stale: `followThreadChange` keeps the records with the page after each in-place comment change, on both patch paths. After the page renumbers the blocks, the record follows, so the record and the page agree before the next patch. The tests fail when that renumbering is skipped (two deliberate defects, kept out of the commit).
 
 ## Blast radius
 
@@ -51,8 +51,8 @@ No visual change, no change for users.
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): the new tests are red with a defect in the renumbering of the records
-- [ ] Local gates at `<sha7>`: pending
-- [ ] Evidence: pending
+- [x] Local gates at `ac904d2`: `just check` (every step passed), the Chromium case file 10 runs in a row green, both `editEqualityInChromium` files green, `just requirements-lint` green; the integration test green in a local real window at an earlier head with the same test content. The PR's CI is the pre-push gate.
+- [ ] Evidence: pending (provisional body)
 - [ ] Review: unchecked
 - [ ] Verified at `<sha7>`: unchecked
 - [ ] CI green at `<sha7>`: unchecked
