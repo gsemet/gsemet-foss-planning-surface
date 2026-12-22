@@ -13,3 +13,7 @@ Chief of Staff (2026-12-22), by the owner's rule "no user impact", on the specif
 Spec critic: due (the parsing of the comments stored in the user's files).
 
 The owner (2026-12-22): the overlapping thread comments become a P3 backlog item.
+
+The owner (2026-12-22), on the critic's finding 1: fix it in this CR. All the repeated work that can be removed with identical output, the callers' included; the pull request measures the real end-to-end time before and after and claims only that. The P3 item on overlapping comments stays for what would change the output.
+
+Chief of Staff, on the critic's other findings: apply 2, 3 (both places use the shared function), 4 (one method with cyber-medium-2: a committed seeded comparison against today's expression kept in the test, covering the `</comment>` and `</target>` searches; check once what the runner does with a blocking test) and 5.
