@@ -1,0 +1,415 @@
+{
+  "schema": 1,
+  "startedAt": "2026-12-22T22:14:29.049Z",
+  "commit": {
+    "sha": "50b826b567b9c4b2c20839a417cbfafa92bee225",
+    "dirty": false
+  },
+  "machine": {
+    "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "logicalCores": 16,
+    "totalMemoryGB": 31,
+    "os": "Windows 11 Home",
+    "build": "10.0.26200"
+  },
+  "versions": {
+    "VS Code": "1.151.1",
+    "Electron": "43.8.13",
+    "extension host Node": "24.22.3",
+    "system Node": "24.24.0",
+    "extension": "1.18.0",
+    "PlantUML JAR": false
+  },
+  "options": {
+    "launches": 3,
+    "sessionMinutes": 10,
+    "restSeconds": 120,
+    "maxWaitMinutes": 30,
+    "profile": false,
+    "profileCommits": 1,
+    "noQuietWait": false,
+    "documents": [
+      "2m",
+      "500k"
+    ],
+    "journeys": [
+      "comment",
+      "thread"
+    ]
+  },
+  "launches": [
+    {
+      "name": "2m-1",
+      "exit": 0,
+      "seconds": 206,
+      "waitedSeconds": 21,
+      "loadBefore": 3,
+      "loadAfter": 21
+    },
+    {
+      "name": "2m-2",
+      "exit": 0,
+      "seconds": 181,
+      "waitedSeconds": 21,
+      "loadBefore": 2,
+      "loadAfter": 14
+    },
+    {
+      "name": "2m-3",
+      "exit": 0,
+      "seconds": 194,
+      "waitedSeconds": 51,
+      "loadBefore": 2,
+      "loadAfter": 15
+    },
+    {
+      "name": "500k-1",
+      "exit": 0,
+      "seconds": 104,
+      "waitedSeconds": 51,
+      "loadBefore": 7,
+      "loadAfter": 14
+    },
+    {
+      "name": "500k-2",
+      "exit": 0,
+      "seconds": 104,
+      "waitedSeconds": 21,
+      "loadBefore": 3,
+      "loadAfter": 19
+    },
+    {
+      "name": "500k-3",
+      "exit": 0,
+      "seconds": 104,
+      "waitedSeconds": 21,
+      "loadBefore": 3,
+      "loadAfter": 14
+    }
+  ],
+  "documents": [
+    {
+      "name": "2m",
+      "journeys": [
+        "comment",
+        "thread"
+      ],
+      "launches": 3,
+      "counts": {
+        "bytes": 2026526,
+        "mainBytes": 1854430,
+        "lines": 15415,
+        "mermaid": 24,
+        "plantuml": 24,
+        "vegaLite": 24,
+        "drawio": 24,
+        "admonitions": 144,
+        "grids": 24,
+        "tabSets": 24,
+        "tables": 200,
+        "includes": 32,
+        "images": 16,
+        "threads": 400,
+        "threadsInCells": 200,
+        "messages": 799,
+        "references": 0
+      },
+      "sha256": "36efa232286750eaa3ac0f6e360599ab326cb3417ca5643c24a93f3ac1fd15d3",
+      "figures": [
+        {
+          "journey": "comment",
+          "key": "buttonToBox",
+          "label": "Comment button to compose box",
+          "limitMs": 100,
+          "median": 20.9,
+          "p95": 24.7,
+          "count": 15,
+          "overThreshold": false
+        },
+        {
+          "journey": "comment",
+          "key": "saveToHighlight",
+          "label": "Save to highlight (comment creation)",
+          "limitMs": 500,
+          "median": 936.4,
+          "p95": 2036.7,
+          "count": 15,
+          "overThreshold": true
+        },
+        {
+          "journey": "thread",
+          "key": "firstAction",
+          "label": "thread first action (move into the document) to the reply shown",
+          "limitMs": 500,
+          "median": 2726.7,
+          "p95": 2972.5,
+          "count": 9,
+          "overThreshold": true
+        },
+        {
+          "journey": "thread",
+          "key": "reply",
+          "label": "thread Reply to the reply shown",
+          "limitMs": 500,
+          "median": 625.2,
+          "p95": 786.5,
+          "count": 9,
+          "overThreshold": true
+        },
+        {
+          "journey": "thread",
+          "key": "resolve",
+          "label": "thread Resolve to the resolved state shown",
+          "limitMs": 500,
+          "median": 299.5,
+          "p95": 405.1,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "reopen",
+          "label": "thread Reopen to the open state shown",
+          "limitMs": 500,
+          "median": 80,
+          "p95": 89.8,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "delete",
+          "label": "thread Delete to the thread gone",
+          "limitMs": 500,
+          "median": 1459.2,
+          "p95": 1857.4,
+          "count": 9,
+          "overThreshold": true
+        }
+      ],
+      "resources": {
+        "childProcesses": [
+          "conhost.exe",
+          "copilot-runtime.exe"
+        ],
+        "cpu": {
+          "comment": [
+            {
+              "role": "extension host",
+              "percent": 31
+            },
+            {
+              "role": "renderer",
+              "percent": 21.7
+            },
+            {
+              "role": "code other",
+              "percent": 3.8
+            },
+            {
+              "role": "gpu",
+              "percent": 2.4
+            },
+            {
+              "role": "main",
+              "percent": 1.4
+            }
+          ]
+        },
+        "memoryAfterOpen": {
+          "extensionHostRssMB": 333.3,
+          "extensionHostHeapMB": 143.6,
+          "webviewHeapMB": 66.5,
+          "webviewElements": 62449,
+          "webviewDomNodes": 182265,
+          "rendererWorkingSetMB": 1167.6
+        }
+      },
+      "reloads": {
+        "comment": [
+          0,
+          0,
+          0
+        ],
+        "thread": [
+          0,
+          0,
+          0
+        ]
+      },
+      "fallbacks": {
+        "comment": [
+          0,
+          0,
+          0
+        ]
+      },
+      "receipts": {}
+    },
+    {
+      "name": "500k",
+      "journeys": [
+        "comment",
+        "thread"
+      ],
+      "launches": 3,
+      "counts": {
+        "bytes": 507387,
+        "mainBytes": 464844,
+        "lines": 3869,
+        "mermaid": 6,
+        "plantuml": 6,
+        "vegaLite": 6,
+        "drawio": 6,
+        "admonitions": 36,
+        "grids": 6,
+        "tabSets": 6,
+        "tables": 50,
+        "includes": 8,
+        "images": 4,
+        "threads": 100,
+        "threadsInCells": 50,
+        "messages": 199,
+        "references": 0
+      },
+      "sha256": "86725b6a8ce9d87d074acddd68e98727f5006b7bb677064bfca6c35e3fa17fe3",
+      "figures": [
+        {
+          "journey": "comment",
+          "key": "buttonToBox",
+          "label": "Comment button to compose box",
+          "limitMs": 100,
+          "median": 7.9,
+          "p95": 16,
+          "count": 15,
+          "overThreshold": false
+        },
+        {
+          "journey": "comment",
+          "key": "saveToHighlight",
+          "label": "Save to highlight (comment creation)",
+          "limitMs": 500,
+          "median": 262.7,
+          "p95": 813.8,
+          "count": 15,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "firstAction",
+          "label": "thread first action (move into the document) to the reply shown",
+          "limitMs": 500,
+          "median": 471.9,
+          "p95": 820,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "reply",
+          "label": "thread Reply to the reply shown",
+          "limitMs": 500,
+          "median": 152.9,
+          "p95": 198.7,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "resolve",
+          "label": "thread Resolve to the resolved state shown",
+          "limitMs": 500,
+          "median": 82.8,
+          "p95": 100.2,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "reopen",
+          "label": "thread Reopen to the open state shown",
+          "limitMs": 500,
+          "median": 25.2,
+          "p95": 26.3,
+          "count": 9,
+          "overThreshold": false
+        },
+        {
+          "journey": "thread",
+          "key": "delete",
+          "label": "thread Delete to the thread gone",
+          "limitMs": 500,
+          "median": 358.8,
+          "p95": 469.3,
+          "count": 9,
+          "overThreshold": false
+        }
+      ],
+      "resources": {
+        "childProcesses": [
+          "conhost.exe",
+          "copilot-runtime.exe"
+        ],
+        "cpu": {
+          "comment": [
+            {
+              "role": "extension host",
+              "percent": 14.9
+            },
+            {
+              "role": "renderer",
+              "percent": 11.4
+            },
+            {
+              "role": "gpu",
+              "percent": 3.1
+            },
+            {
+              "role": "main",
+              "percent": 1.9
+            },
+            {
+              "role": "code other",
+              "percent": 1.4
+            },
+            {
+              "role": "utility",
+              "percent": 0.9
+            }
+          ]
+        },
+        "memoryAfterOpen": {
+          "extensionHostRssMB": 377.4,
+          "extensionHostHeapMB": 110.7,
+          "webviewHeapMB": 48.9,
+          "webviewElements": 15728,
+          "webviewDomNodes": 46160,
+          "rendererWorkingSetMB": 953
+        }
+      },
+      "reloads": {
+        "comment": [
+          0,
+          0,
+          0
+        ],
+        "thread": [
+          0,
+          0,
+          0
+        ]
+      },
+      "fallbacks": {
+        "comment": [
+          0,
+          0,
+          0
+        ]
+      },
+      "receipts": {}
+    }
+  ],
+  "profiles": {},
+  "failures": [],
+  "completedAt": "2026-12-22T22:32:40.121Z"
+}
