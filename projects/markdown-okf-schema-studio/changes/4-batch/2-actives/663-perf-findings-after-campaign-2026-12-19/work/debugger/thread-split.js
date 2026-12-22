@@ -205,6 +205,8 @@ async function main() {
       host.preview.document = host.document;
       offset = identity.revision - stage.activeDocumentRevision;
       const before = host.posted.length;
+      // A new page has been told nothing: the host must post the list again even when unchanged.
+      host.preview.comments.posted = undefined;
       host.manager.comments.schedule(host.preview, 0);
       for (let tries = 0; tries < 600 && !host.posted.slice(before).some((m) => m.type === "previewComments"); tries += 1) await pause(100);
       const listed = host.posted.slice(before).find((m) => m.type === "previewComments");
@@ -276,6 +278,20 @@ async function main() {
         const took = await send(address(reply));
         const { profile } = await cdp.send("Profiler.stop");
         const answers = await page.evaluate(() => window.__posted.filter((m) => /^previewThreadChange/.test(m.type)));
+        if (reply.type === "previewThreadChange" && answers.some((m) => m.type === "previewThreadChangeRefused")) {
+          log(`  additions refused: ${JSON.stringify(await page.evaluate((update) => {
+            const main = document.getElementById("sphinx-myst-preview-content");
+            const moved = (line) => update.lineMap.reduce((value, rule) => line >= rule.from ? line + rule.delta : value, line);
+            return update.add.map((addition) => {
+              const holder = [...main.querySelectorAll("[data-line]")]
+                .filter((element) => moved(Number(element.getAttribute("data-line"))) === addition.line)[addition.ordinal];
+              const all = holder?.textContent ?? "";
+              return { place: addition.place, side: addition.side, line: addition.line, ordinal: addition.ordinal, tag: addition.tag, parent: addition.parent,
+                offset: addition.offset, near: addition.near, holder: holder?.localName, atOffset: all.slice(Math.max(0, addition.offset - 16), addition.offset + 16),
+                length: all.length, start: all.slice(0, 60), html: holder?.outerHTML.slice(0, 500) };
+            });
+          }, reply.update))}`);
+        }
         log(`  page ${reply.type}: handler ${ms(took.sync)} ms, to frame ${ms(took.frame)} ms; ${watched(profile, PAGE_WATCH)}`);
         for (const answer of answers) {
           log(`  page answered ${answer.type}${answer.type === "previewThreadChangeRefused" ? ` why: ${JSON.stringify(await page.evaluate(() => window.__why))}` : ""}`);
