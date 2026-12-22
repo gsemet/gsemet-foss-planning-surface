@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Refused comment: the draft</title>
+<style>
+body{margin:0;font-family:var(--font-sans);color:var(--foreground)}
+.sw{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.sw button,.next{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--secondary);color:var(--foreground);cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}
+.why{font-size:13px;margin:0 0 10px;min-height:3em}
+/* The product: VS Code dark colours, box rules copied from reviewCommentStyles.ts */
+.p{position:relative;background:#1f1f1f;color:#ccc;padding:18px 20px;height:330px;overflow:hidden;font:14px/1.55 "Segoe UI",system-ui,sans-serif;border-radius:var(--radius)}
+.p h2{font-size:20px;margin:0 0 10px;color:#ccc}.p p{margin:0 0 12px}
+mark{background:rgba(234,92,0,.33);color:inherit;border-radius:2px}
+.sel{background:#264f78}
+.fl{position:absolute;z-index:3}
+.box{box-sizing:border-box;width:320px;padding:8px 10px;border:1px solid #454545;background:#202020;color:#ccc;box-shadow:0 2px 8px rgba(0,0,0,.36);font-size:.9em}
+.q{margin-bottom:6px;color:#9d9d9d;font-style:italic}
+.box textarea{display:block;box-sizing:border-box;width:100%;height:62px;resize:none;padding:4px 6px;border:1px solid #3c3c3c;background:#313131;color:#ccc;font:inherit}
+.err{color:#f48771;margin-top:6px}
+.act{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.p button{padding:2px 10px;border:1px solid transparent;border-radius:3px;background:#313131;color:#ccc;font:inherit;cursor:pointer}
+.p button.pri{background:#0078d4;color:#fff}
+.p button.cr{font-size:.85em;box-shadow:0 2px 6px rgba(0,0,0,.36)}
+.next{margin-top:10px}[hidden]{display:none!important}
+</style></head><body>
+<div class="sw" id="sw"></div>
+<p class="why" id="why"></p>
+<div class="p">
+ <h2>Déploiement</h2>
+ <p>Le service démarre après la base. <mark>Le délai est de 30 secondes.</mark></p>
+ <p id="t"></p>
+ <div class="fl" id="f"></div>
+</div>
+<button class="next" id="n"></button>
+<script>
+const D="Préciser ce qui se passe si le cache est vide.";
+const ERR="Ce passage a changé pendant que vous écriviez.";
+const OLD="« Le cache est vidé à chaque version. »",NEW="« Le cache est vidé à chaque version majeure. »";
+const T=s=>'Le cache est vidé à chaque version <b style="font-weight:inherit">majeure</b>. Les journaux restent sept jours.'.replace(/^(.*?<\/b>\.)/,s?'<span class="sel">$1</span>':'$1');
+const box=(q,e,b)=>`<div class="box"><div class="q">${q}</div><textarea readonly>${D}</textarea>${e?`<div class="err">${e}</div>`:""}<div class="act">${b}</div></div>`;
+const SC='<button class="pri">Save</button><button>Cancel</button>';
+const V={
+A:{n:"A. Sélectionner à nouveau",s:[
+ [0,box(OLD,ERR+" Votre texte est gardé.",'<button class="pri" data-go>Select again</button><button>Cancel</button>'),"1/3. L'enregistrement est refusé : la boîte dit pourquoi et propose « Select again »."],
+ [1,'<button class="pri cr" data-go>Comment</button>',"2/3. La boîte s'est repliée. Vous sélectionnez le bon passage, le bouton Comment habituel apparaît."],
+ [1,box(NEW,"",SC),"3/3. La boîte se rouvre sur le nouveau passage, avec votre texte déjà dedans."]]},
+B:{n:"B. Boîte ouverte",s:[
+ [0,box(OLD,ERR+" Sélectionnez le bon passage dans la page.",SC),"1/2. L'enregistrement est refusé : la boîte reste ouverte et demande de sélectionner."],
+ [1,box(NEW,"",SC),"2/2. Dès que vous sélectionnez, la citation de la boîte change. La boîte peut couvrir le passage cherché."]]},
+C:{n:"C. Copier le texte",s:[
+ [0,box(OLD,ERR+" Copiez votre texte et recommencez.",'<button class="pri" data-go>Copy text</button><button>Cancel</button>'),"1/2. L'enregistrement est refusé : un bouton copie le texte."],
+ [1,'<button class="pri cr">Comment</button>',"2/2. Vous fermez, sélectionnez à nouveau, ouvrez une boîte vide et collez."]]}};
+let v="A",i=0;const $=x=>document.getElementById(x);
+function go(){i=(i+1)%V[v].s.length;r()}
+function r(){$("sw").innerHTML=Object.keys(V).map(k=>`<button data-v="${k}" aria-pressed="${k==v}">${V[k].n}</button>`).join("");
+ const s=V[v].s[i];$("why").textContent=s[2];$("t").innerHTML=T(s[0]);$("f").innerHTML=s[1];$("f").style.cssText="left:20px;top:134px";
+ $("n").textContent=i==V[v].s.length-1?"Revenir au début":"Étape suivante";
+ document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{v=b.dataset.v;i=0;r()});
+ document.querySelectorAll("[data-go]").forEach(b=>b.onclick=go)}
+$("n").onclick=go;r();
+</script></body></html>
