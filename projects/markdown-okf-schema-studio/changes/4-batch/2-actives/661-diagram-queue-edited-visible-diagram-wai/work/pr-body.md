@@ -23,6 +23,7 @@ next request is tried normally.
 - `src/page/modules/diagramQueue.ts`: viewport-first choice across requests; a request given as a
   function is read before the next choice; a diagram in two requests stays observed until the last
   one is done; a failing preparation drops the waiting requests.
+- `test/page/modules/diagramQueue.test.ts`: nine new tests, seven of which fail on the previous code.
 - Requirement `SwRS-MDOKFSTUDIO-DIAG-003`, requirements log and changelog.
 
 ## Impacts
@@ -54,14 +55,17 @@ Grade: 2
 - On Windows, the local `just preflight` unit step hangs after its clean step, in a browser test that
   needs a built host page, unrelated to this change. The unit tests were run without the browser; CI
   runs them in full.
+- CI is red at `161b26b` in one step only, `npm audit`: a new high advisory on the `es-toolkit`
+  dependency, which this PR does not touch. The dependency bump is in #779; this PR stays a draft
+  until that is merged and CI is green.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just preflight` at `9f11fa7`, static steps and security pass; its unit step hangs on this machine (see Known gaps)
+- [x] Review: independent review passed, committed as `161b26b`
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
