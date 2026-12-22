@@ -137,3 +137,9 @@
 ✔ an edited Studio is the loaded Studio: comments (87685.9375ms)
 ▶ an edited Studio is the loaded Studio: diagrams
   ✔ replace a word (middle) (23218.967ms)
+  ✔ insert a block (middle) (23307.2579ms)
+  ✔ add a heading (middle) (22822.4283ms)
+  ✔ delete a block (middle) (22514.3458ms)
+  ✔ replace a word (constructs) (23776.7319ms)
+  ✔ insert a block (constructs) (23109.5825ms)
+  ✔ add a heading (constructs) (22670.6923ms)
