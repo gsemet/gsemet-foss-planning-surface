@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Short demo clips of the 1.18 features, in the documentation",
+  "summary": "Specification written, seven questions open for the Chief of Staff. Three clips to film for the review comments page: discussions in the Markdown, comment edges, code block and picture. The clip kit cannot film the Copilot canvas: it is reported, as is the Copilot reply unless decided otherwise.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "0b8216fc226424d18fe2da7727ec896f713b711baa730b5a8673b1a42ea66d54",
+    "03-change-spec.md": "ffc894061cc2204cd77f8be48bc6d1549d58d41dc325172b35793c9a51cd43a8",
+    "intake/request.md": "fdbae81bada73ff04eea279f5ced1e81b5f8e16ea1db80e391174f4b113de43a"
+  },
+  "summarized": "2026-12-22T18:27:43Z"
+}
