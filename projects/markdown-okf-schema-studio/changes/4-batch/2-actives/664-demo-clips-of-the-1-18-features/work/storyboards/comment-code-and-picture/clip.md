@@ -25,13 +25,13 @@ date: 2026-12-22
 | Field | Content |
 | --- | --- |
 | Time | 0 to 8.3 s |
-| Shot *(filmed)* | The editor of the code block, Thread, the message, save, the badge opened. |
+| Shot *(filmed)* | The editor of the code block, Thread, the message, save, the outlined block clicked. |
 | Text 1 *(on screen)* | **Thread** in the editor of a code block comments on the whole block |
 | Badge save *(on screen)* | Ctrl+Enter / ⌘Enter |
 
 ![The message typed in the thread block of the editor](frames/thread-typed.png)
 
-![The thread of the code block opened from its badge](frames/opened.png)
+![The thread of the code block opened from the outlined block](frames/opened.png)
 
 ## 2. A part of a picture
 

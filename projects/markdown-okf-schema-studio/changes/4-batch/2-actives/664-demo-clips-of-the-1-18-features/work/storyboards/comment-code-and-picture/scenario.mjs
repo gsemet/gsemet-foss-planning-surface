@@ -1,5 +1,5 @@
 // The scenario of the clip: Studio in edit mode. A thread on a whole code block is started from the editor of the
-// block with the Thread button, and opened from the badge of the block. Then a frame is drawn on a part of a picture
+// block with the Thread button, and opened from the outline of the block. Then a frame is drawn on a part of a picture
 // and saved as a second comment.
 // The text of every caption, badge and time is in clip.md, not here.
 const FILE = "install.md";
@@ -109,14 +109,16 @@ export async function run(t) {
   t.keyFrame("thread-typed");
   await at(5.2);
   await t.press("ControlOrMeta+Enter", "save");
-  const badge = () => frame.locator("button[data-okf-comment-badge]");
+  // The block gets its outline only: Studio shows its badge after a Refresh, not after this save (finding).
+  const outline = () => frame.locator("pre[data-okf-comment-thread]");
   await until(t, async () => {
     frame = await frameWith(t, "Run these commands");
-    return { badges: await badge().count(), outlined: await frame.locator("pre[data-okf-comment-thread]").count() };
-  }, (v) => v.badges === 1 && v.outlined === 1, 5000, "after Save the block has no outline and badge");
+    return outline().count();
+  }, (count) => count === 1, 5000, "after Save the block has no outline");
   await at(5.9);
   t.keyFrame("outlined");
-  await moveOn(t, badge(), 0.6);
+  t.record("badgesAfterSave", await frame.locator("button[data-okf-comment-badge]").count());
+  await moveOn(t, outline(), 0.6);
   await at(6.8);
   await t.click();
   const popover = frame.locator("[data-okf-comment-popover]");
