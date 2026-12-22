@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "title": "Make crafted Markdown unable to slow the text scans of the renderer",
+  "summary": "Spec written: of 11 MEDIUM ReDoS findings in src/core/render, 10 rewritten with the same matches (one glob corner left out), 1 already fixed gets a test. No visible change. 2 open questions: glob classes starting with ], and neighbouring slow scans not in the report.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "e5b64284c1621968335a200f132f8e14082d4dd1310923bfd08903c8e362c49a",
+    "03-change-spec.md": "42ee099db6cc8b60ec9f3564194f5b1cd9226b9d3377b778ef9babf2904f22ee",
+    "intake/cyber-analysis-report.md": "74a260828427690c9613bbf3f7b3cf6db7f84e9d6b098b3f74940c77507b6b69",
+    "intake/cyber-analysis-rules.md": "0fd6c5f12d5865b5bb494b5a620c21b5cb60631707616e299e82f9da2221a817",
+    "intake/request.md": "d1395ff4bb90509505705a8acf17ecaed88c30a69f5a3029a40aa11513b4b1a7"
+  },
+  "summarized": "2026-12-22T18:31:52Z"
+}
