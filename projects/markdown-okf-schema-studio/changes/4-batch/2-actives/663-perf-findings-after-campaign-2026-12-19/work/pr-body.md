@@ -21,8 +21,8 @@ Where one Save spends its time on the previous code, 2 MB, median of 5 Saves in 
 
 | Part of one Save | ms |
 | --- | --- |
-| Host, comment message to page update (two full parses of the document, placement check) | 864 |
-| Page, highlight planning and marks | 688 |
+| Host, comment message to page update (two full parses of the document (`mystParse`), placement check) | 864 |
+| Page, highlight planning and marks (mostly `compareDocumentPosition`, from the plan memory's overlap test) | 688 |
 | Page, planning the threads, renumbering, scrolling | 135 |
 | Rest up to the frame | 15 |
 
@@ -42,10 +42,20 @@ Grade: 2
 ## Known gaps
 
 - The 500 ms limit for Save on 2 MB is not reached (median 936 ms): the host part alone is about 860 ms in the headless copy.
-- On 2 MB, three thread actions stay over 500 ms: the first action (median 2727 ms), Reply (625 ms) and Delete (1459 ms).
-- Threads stored in the Markdown itself (not in a comments file) make a Save on 2 MB take about 4.6 to 6.1 s in the headless copy; the cause is one scan of the whole source per thread. Not fixed here.
+- On 2 MB, three thread actions stay over 500 ms and are not fixed here; see "Thread actions" below.
+- Threads stored in the Markdown itself (not in a comments file) make the host part of a Save on 2 MB take about 4.6 to 6.1 s in the headless copy; the cause is one scan of the whole source per thread. Not fixed here.
 - A Markdown comment line (`% text`) can still stop the comment box from opening: on a page ending in such a line, and on a triple click on a list item or definition ending in one.
 - The measuring campaign runs on Windows only.
+
+## Thread actions still over 500 ms
+
+On a 2 MB test document with 400 comments, timed in a real VS Code window after this change, typical times stay above half a second for three actions: the first reply to a comment kept in the separate comments file (about 2.7 s), a later reply (about 0.6 s) and deleting a comment (about 1.5 s). The longest of these cases also redraw the preview instead of updating only what changed, and take about 1.2 to 1.8 s more than the same action without a redraw. We inferred the causes from a copy of the preview run outside VS Code, which redraws in the same number of cases.
+
+- The first reply redraws when a hidden comment marker must be placed inside text that is already highlighted. Proposed: withdraw that highlight before placing the marker.
+- Deleting redraws when the comment sits next to a table or a boxed note. Proposed: accept such neighbours when a blank line stays between.
+- A later reply spends much of its time reading the whole document again. Proposed: update the previous reading instead.
+
+The first reply also does the same work as saving a new comment (about 0.9 s), so avoiding the redraw would not bring it under half a second. The expected gains are estimates; only the fix for the first redraw was tried, in the copy, on a 500 kB document.
 
 <details>
 <summary>Details</summary>
@@ -62,7 +72,7 @@ No visual change: the page shows the same thing, sooner. One behaviour differenc
 
 ## Test plan
 
-Campaign: `just perf-campaign --document 2m,500k --journey comment,thread --launches 3`, same machine (Windows 11, Ryzen 7 7800X3D), before at `b25bc32`, after at `50b826b` (the later commit changes no source file). All launches were measured, with no full page reload and no render fallback.
+Campaign: `just perf-campaign --document 2m,500k --journey comment,thread --launches 3`, same machine (Windows 11, Ryzen 7 7800X3D), before at `b25bc32`, after at `50b826b` (the later commit changes no source file). All launches were measured, with no full page reload. Comment creation had no render fallback; the thread actions had two per launch, before and after alike.
 
 | Figure, median / p95 ms | 2 MB before | 2 MB after | 500 kB before | 500 kB after |
 | --- | --- | --- | --- | --- |
