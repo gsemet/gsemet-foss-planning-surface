@@ -34,3 +34,14 @@ These follow the owner's "yes to all" and the constitution: a requirement descri
 - Q13 (replaces the "declare the gap" branch of Q9 for DELIV-001 S6): if no test can show a reworded S6, S6 is removed. The PR body lists the removal as a change to the contract's wording.
 - Q14 (refines Q8): the Known issue of DELIV-001 S1 names the gap: the okfreq chunks give no line numbers and no highlighted marker line. It names no okf-schema version. The request to okf-schema stays outside this CR, and the Chief of Staff passes it on, on the owner's word.
 - Q15: this CR lands after CR-657, which edits `test/site/siteLayout.browser.test.ts` and `docs/how-we-test.md` too.
+
+## Q16 (owner, 2026-12-22, during the batch): the restored overlap test fails
+
+The restored DELIV-008 S4 overlap test fails on Linux CI (PR #774, head 3df3e5e, viewer-graph job): 4 labels overlap a
+state circle (EDIT-015, PREVIEW-005, TABLE-001, TABLE-005) and 14 texts run past the map on 12 pages; on Windows,
+1 overlap (EDIT-015, 1.2 px).
+
+Owner's answer: "Overlap test out, Known issue". CR-660 ships without the restored overlap test. Everything else stays,
+the 85 % width check included. The overlap clause of DELIV-008 S4 gets a Known issue that names the gap (no
+okf-schema version) and lists no test for that clause. The 18 cases go into the okfreq/okf-schema request the Chief of
+Staff prepares for the owner, outside this CR. The test comes back once okfreq is fixed.
