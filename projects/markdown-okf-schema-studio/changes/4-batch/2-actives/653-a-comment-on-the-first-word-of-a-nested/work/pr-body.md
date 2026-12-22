@@ -17,14 +17,22 @@ Grade: 2. The comment writer, reader and move planner in `src/core/comments` cha
 
 ## Autonomous decisions
 
-- A task item's start is written `- [x]  <start>` (two spaces after the box), so MyST-Parser and Sphinx keep the checkbox. The first spec text had one space. Deleting such a thread removes one space of an author's own multi-space gap.
+- A task item's start is written `- [x]  <start>` (two spaces after the box), so MyST-Parser and Sphinx keep the checkbox. The first design had one space. Deleting such a thread removes one space of an author's own multi-space gap.
 - `- **Inner** text` takes the inline form inside the bold, which reads valid in every reader, instead of the list-item form.
-- In a plain reader with no footnote support a footnote marker line reads as a link reference definition, which is worse than the "one more break" the specification stated; the requirement wording says so.
+- In a plain reader with no footnote support a footnote marker line reads as a link reference definition, which is worse than the "one more break" first planned; the requirement wording says so.
 - CFM 0.1 is edited in place rather than bumped.
 
 ## Known gaps
 
-- **UNVERIFIED:** nothing is verified at a pushed head yet; CI and the real-window run are pending.
+- In a plain reader with no footnote support (markdown-it, marked), a footnote start reads as a link reference definition: `[^1]` shows as a link and the footnote body as a code block. This is worse than the "one more break" first planned; it is written in the requirement and the user docs, and the owner should confirm it.
 - No Chromium row selects a tab-title word, because a tab label is a page button a reader cannot select; a planner row covers it.
-- GitHub's renderer on the task-item form is not measured yet.
-- `just check` was run at the pushed head: its `unit` step stalled on the site browser tests of a loaded machine with no failure, and `release-tests` fails locally on a scoop `node` shim, not on this change.
+- `just preflight` and a whole local `just check` were not completed on the Windows machine (the `unit` step stalls on the site browser tests, `release-tests` fails on a scoop `node` shim); CI runs them.
+
+## Test plan
+
+- [x] Placement, reading, repair, move and session tests, the 301-case JS matrix and the 304-case Python matrix (`just sphinx-check`) pass at 24e49ec; the reproduction rows fail on the base and the matrix fails when a place is made unsafe.
+- [x] Chromium highlight, grip and drag rows pass (34 of 34) at 24e49ec.
+- [x] Real Studio window (VS Code 1.151.0) at 24e49ec: the first word of a nested note, a card, a list item and a paragraph saves its start inside the block, highlights only the word and shows both grips; the base glues the start to the block before.
+- [x] GitHub's renderer shows the checkbox of `- [x]  <start>`, an alert and `- **Inner** text` unchanged.
+- [x] CI is green at 24e49ec; the heavy CI run is green at 86a58b4, and the only later change is the changelog line.
+- [x] Verified at 24e49ec.

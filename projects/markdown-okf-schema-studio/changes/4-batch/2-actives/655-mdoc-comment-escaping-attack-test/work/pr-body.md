@@ -12,7 +12,8 @@ Result of the attack test on the unfixed writer (before the fix):
 
 | Case | Writer | After sanitizer | Chunked vs whole |
 | --- | --- | --- | --- |
-| script, event handler, iframe, `javascript:` link, forged `data-okf-comment-end`, `--!>`, `->`, `>` | fails | fails | same |
+| event handler, iframe, `javascript:` link, forged `data-okf-comment-end`, `--!>`, `->`, `>` | fails | fails | same |
+| script | fails | fails | same (whole-page sanitizer fallback) |
 | textarea, plaintext | fails | fails | same (whole-page sanitizer fallback) |
 | `okf-end-of-chunk--><div>` | fails | fails | same (whole-page sanitizer fallback) |
 | trailing `<!-`, inner `<!--`, plain `okf-end-of-chunk` | passes | passes | same |
@@ -46,8 +47,9 @@ Grade: **1**. One helper on the writer's comment branch, equal to what the stock
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update` and `just requirements-lint` run.
 - [x] Changelog: one security-fix line under `## Unreleased`.
 - [x] Local gates at `906aae2`: security test (28 cases), `fastMystToHtml.test.ts`, the two Chromium tests and `just requirements-lint` passed; the PR CI is the pre-push gate
-- [ ] Review: approved at `ac904d2`, committed as `906aae2` (unchecked until the closing)
-- [ ] CI green
+- [x] Review: approved at `ac904d2` (committed as `906aae2`), changelog line approved at `906aae2` (committed as `1676eb2`)
+- [x] Verified at `1676eb2`
+- [x] CI green at `1676eb2`
 
 </details>
 
