@@ -1,0 +1,6 @@
+perf: open the comment box and Save faster on large documents
+
+On a large document with many review threads, the comment box opens and the
+highlight of a new comment shows sooner after Save.
+
+Assisted-by: Claude:Sonnet-5.6
