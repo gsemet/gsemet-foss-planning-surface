@@ -25,17 +25,19 @@ Local dry runs from the branch (only read requests, nothing posted):
 
 ## Blast radius
 
-Grade: 2. A new CI job with write access to issues, and changes to release guidelines. The job runs only after `package` succeeded and cannot fail the run; `git revert` removes it. The first real post happens at the next release and is the only proof of the real token and permissions.
+Grade: 2. A new CI job with write access to issues, and changes to release guidelines. The job runs only after `package` succeeded; a failed post or an unreadable pull request or issue list keeps the run green; `git revert` removes it. The first real post happens at the next release and is the only proof of the real token and permissions.
 
 ## Autonomous decisions
 
+- The version is written without the `v`; a list that cannot be read gives a warning and a green run; `needs: package` is kept; the job runs outside the `release` environment; only the current version of `package.json` on `main` posts; the job is named `comment-issues`. The script runs in the release workflow and locally, finds the issues from each pull request's closing references, uses a hidden marker to avoid a second comment, and treats a failed post as a warning.
 - The new job tests are in `test/build/test_release_comment_job.py`, because `test/build/test_workflows.py` is at its line limit. The persist-credentials test there now covers every job of `release.yml`.
 - `test_release_copilot_plugin_job.py` now expects the jobs `package` and `comment-issues`; it still checks that no job publishes the plugin.
 
 ## Known gaps
 
-- A git range that cannot be read after a green `package` job makes the script exit 1, so that run goes red. The specification's exit-0 rule covers only the pull request and issue lists.
+- A git range that cannot be read after a green `package` job makes the script exit 1, so that run goes red. The rule that the run stays green covers only the pull request and issue lists.
 - `just release-tests` has 10 failures in `test_copilot_plugin_publish.py` on the Windows machine used ("Cannot open shim file for read"); they also fail on a clean checkout of `main`.
+- `--dry-run` needs an existing tag, so it checks the list before any post, not before the tag exists; the release guideline says so.
 - **UNVERIFIED:** the job's real run (token, permissions, posting) before the next release.
 
 <details>
@@ -50,7 +52,7 @@ Grade: 2. A new CI job with write access to issues, and changes to release guide
 
 ## Human decisions
 
-- The fixed text, the version written without `v`, a green run when the list cannot be read, `needs: package` kept, the job outside the `release` environment, only the current version posting, and the job name `comment-issues` were decided by the owner.
+- The owner approved the fixed text of the comment once, for every release.
 
 ## Impacts
 
@@ -58,7 +60,7 @@ Release maintainers no longer approve and post the comments by hand. No visual c
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (the new ones and the plugin-job assertion fail on the previous code)
 - [x] Requirements: SwRS added, markers in code and tests, `just requirements-update`
 - [x] Changelog: no user-facing change
 - [x] Local gates at `976dd90`: `just requirements-lint`, `just requirements-ids-check`, and the release, workflow and guideline-isolation tests (185 passed) pass; `just release-tests` has the 10 environment failures above
