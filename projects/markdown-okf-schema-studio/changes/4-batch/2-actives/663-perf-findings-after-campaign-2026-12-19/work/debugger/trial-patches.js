@@ -40,8 +40,20 @@ const lazy = (bundle) => {
   text = swap(text, "    mappedBeyond(key, side2) {\n", "    mappedBeyond(key, side2) {\n      this.ready();\n");
   text = swap(text, `const edgeText = side2 === "start" ? this.texts[0] : this.texts[this.texts.length - 1];`,
     "const edgeText = this.edgeText(side2);");
-  text = swap(text, `return side2 === "start" ? this.order.get(node) < this.order.get(edgeText)`,
-    `this.ready();\n      return side2 === "start" ? this.order.get(node) < this.order.get(edgeText)`);
+  text = swap(text, `return side2 === "start" ? this.order.get(node) < this.order.get(edgeText) : this.order.get(node) > this.last.get(edgeText);`,
+    "return side2 === \"start\" ? this.earlier(node, edgeText) : this.earlier(edgeText, node) && !this.contains(edgeText, node);");
+  text = swap(text, "    edgeText(side2) {\n", `    earlier(a, b) {
+      const chain = (node) => { const nodes = []; for (let at = node; at !== void 0 && at !== this.content; at = this.tree.parent(at)) nodes.unshift(at); return nodes; };
+      const one = chain(a), two = chain(b);
+      let depth = 0;
+      while (depth < one.length && depth < two.length && one[depth] === two[depth]) depth += 1;
+      if (depth === one.length) return depth < two.length;
+      if (depth === two.length) return false;
+      const children = this.tree.children(depth === 0 ? this.content : one[depth - 1]);
+      return children.indexOf(one[depth]) < children.indexOf(two[depth]);
+    }
+    edgeText(side2) {
+`);
   return text;
 };
 
