@@ -19,7 +19,7 @@ Released in 1.19.0: https://github.com/gsemet/markdown-okf-schema-studio/release
 
 Local dry runs from the branch (only read requests, nothing posted):
 
-- `v1.18.0` (range `v1.17.0..v1.18.0`): would comment #605. This differs from what the specification expected (no closed issue); the empty case is covered by a unit test.
+- `v1.18.0` (range `v1.17.0..v1.18.0`): would comment #605 (closed by PR #742, merged inside that range); the empty case is covered by a unit test.
 - `v1.17.0`: would comment #413; reports that v1.17.0 is not the current version, so nothing is posted.
 - `v1.16.0`: would comment #636; same report. Neither #413 nor #636 has a "Released in" comment yet.
 
@@ -61,10 +61,10 @@ Release maintainers no longer approve and post the comments by hand. No visual c
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS added, markers in code and tests, `just requirements-update`
 - [x] Changelog: no user-facing change
-- [ ] Local gates at `976dd90`: `just requirements-lint`, `just requirements-ids-check`, and the release, workflow and guideline-isolation tests (185 passed) pass; `just release-tests` has the 10 environment failures above
-- [ ] Review: approved at `976dd90` (carried from `fb10a8a`)
-- [ ] Verified at `976dd90`
-- [ ] CI green at `976dd90`
+- [x] Local gates at `976dd90`: `just requirements-lint`, `just requirements-ids-check`, and the release, workflow and guideline-isolation tests (185 passed) pass; `just release-tests` has the 10 environment failures above
+- [x] Review: approved at `976dd90` (carried from `fb10a8a`)
+- [x] Verified at `976dd90`
+- [x] CI green at `976dd90`
 
 </details>
 
