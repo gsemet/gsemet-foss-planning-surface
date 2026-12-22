@@ -1,0 +1,7 @@
+perf(render): redraw an edited diagram on screen before the offscreen ones
+
+A diagram edited while it is on screen no longer waits for every offscreen
+diagram already queued. A failure while preparing a drawing is reported once
+and no longer makes the page retry without end.
+
+Assisted-by: Claude:Sonnet-5.6
