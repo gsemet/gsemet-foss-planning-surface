@@ -1,0 +1,6 @@
+docs: give the measured timings and the remaining comment-line case
+
+The changelog gives the measured waits for the comment box and Save. The
+requirement says when a `% comment` line still stops the comment box.
+
+Assisted-by: Claude:Sonnet-5.6
