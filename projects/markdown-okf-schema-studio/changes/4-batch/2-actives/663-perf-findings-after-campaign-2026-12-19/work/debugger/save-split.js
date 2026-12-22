@@ -160,7 +160,7 @@ function threadsInMarkdown(text, sidecar) {
   const blocks = [];
   let placed = 0;
   for (const thread of JSON.parse(sidecar).threads) {
-    const index = thread.anchor.line;
+    const index = thread.anchor.line - 1;
     let line = lines[index];
     if (line === undefined) continue;
     const at = line.indexOf(thread.anchor.quote);

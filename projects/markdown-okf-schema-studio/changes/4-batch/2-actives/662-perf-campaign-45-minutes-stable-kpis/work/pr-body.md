@@ -56,7 +56,7 @@ Grade: 1
 - [x] Changelog: no user-facing change
 - [x] Local gates at `1a162bd`: `just check` passed on Windows; `just preflight` not run yet
 - [x] Review: approved, committed as `1a162bd`
-- [ ] CI green
+- [x] CI green at `1a162bd`
 
 ## Internal references
 
