@@ -29,7 +29,9 @@ The compose box took 182 ms in the same replica, 157 of them numbering the page.
 
 ## Impacts
 
-No visible change: the page shows the same thing, sooner. Real-window figures before and after are in the Test plan.
+The page shows the same thing, sooner. One difference: the comment box now opens on pages that have a Markdown comment line (`% text`) away from the selection, where the previous code failed. Real-window figures before and after: added after the measuring run.
+
+Actions on existing threads (first action, Reply, Delete) use the same highlight planning, so this fix reaches them; their gain has not been measured yet.
 
 ## Blast radius
 
@@ -39,14 +41,14 @@ Grade: 2
 
 ## Autonomous decisions
 
-- The other large host cost, parsing the document twice on each Save (about 250 ms removable), is not changed here: the two fixes above are enough for the targets of this change.
+- The other large host cost, parsing the document twice on each Save (about 250 ms removable), is not changed here: it is a smaller gain, in a file outside the area this change was scoped to; it is left to a later change.
 - One existing test about the cost of numbering depended on the constructor reading the page; it now asks for an end of the selection and checks a non-zero count, so it still measures something.
 
 ## Known gaps
 
 - The 500 ms limit for Save on 2 MB is not reached: the host part alone is about 860 ms.
 - Threads stored in the Markdown itself (not in a comments file) make a Save on 2 MB take about 4.6 to 6.1 s in the replica; the cause is one scan of the whole source per thread. Not fixed here.
-- A Markdown comment line (`% text`) can stop the comment box from opening, on the previous code too; this change removes only part of it.
+- A Markdown comment line (`% text`) can stop the comment box from opening, on the previous code too; this change removes it only when the selection does not reach such a line.
 - The campaign runs on Windows only.
 
 ## Test plan
