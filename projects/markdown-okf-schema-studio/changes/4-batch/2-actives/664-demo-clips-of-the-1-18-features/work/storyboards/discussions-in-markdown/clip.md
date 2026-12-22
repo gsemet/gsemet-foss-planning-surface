@@ -18,7 +18,7 @@ date: 2026-12-22
 | Logo | top right |
 | Setting filmed | `markdownOkfSchemaStudio.comments.authorName`: `Reviewer` (the kit's profile) |
 | Filmed on | Windows, VS Code 1.147.0, extension VSIX built from the branch |
-| Stage | `stage/release-plan.md` and a copy of `docs/cfm/0.1/index.md` taken at setup, as a second tab of the right group |
+| Stage | `stage/release-plan.md` and a copy of `docs/cfm/0.1/index.md` taken at setup, opened by the link of the stage |
 
 ## 1. Comment on a sentence
 
@@ -53,5 +53,5 @@ date: 2026-12-22
 | Field | Content |
 | --- | --- |
 | Time | 15.0 to 19.5 s |
-| Shot *(filmed)* | The CFM specification, at its comment threads. |
+| Shot *(filmed)* | A link of the file opens the CFM specification in Studio, at its comment thread rules. |
 | Text 4 *(on screen)* | The syntax is public: the **CFM specification** |

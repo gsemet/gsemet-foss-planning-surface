@@ -1,6 +1,9 @@
 // The scenario of the clip: the raw Markdown on the left, Studio on the right. A sentence is commented in Studio,
-// answered and resolved: the markers and the thread block appear and change in the raw text. The last beat shows
-// the part of the CFM specification about comment threads, opened off camera in a second tab of the right group.
+// answered and resolved: the markers and the thread block appear and change in the raw text. The last beat follows a
+// link of the discussed file to the CFM specification, at the rules about comment threads (line 216 of the page).
+// Not a second tab opened off camera: a Studio tab that was hidden is loaded again at its top, and the top of the
+// CFM page holds example author names. The window zoom keeps those names below the fold while the link's target
+// shows its top, before the page moves to the line.
 // The text of every caption, badge and time is in clip.md, not here.
 import { relative, resolve } from "node:path";
 
@@ -28,6 +31,7 @@ export const checks = { editMode: "off", paste: false };
 const SENTENCE = "The export ships in week 3, after the review.";
 const COMMENT = "Is week 3 realistic?";
 const REPLY = "Yes, the parser is done.";
+const LINK = "CFM rules";
 /** Example author names of the CFM page: none may ever be in the filmed viewport. */
 const EXAMPLE_NAMES = /\b(Ada|Bob|Carol)\b/u;
 const NO_SCROLLBAR = "*, *::before, *::after { scrollbar-width: none !important; } ::-webkit-scrollbar { display: none !important; }";
@@ -156,6 +160,9 @@ export async function setup(t) {
   t.record("readingMode", mode);
   if (mode !== "off") throw new Error(`Studio is not in reading mode (${mode})`);
   await hideScrollbars(frame);
+  if (!t.workspaceFile(CFM).split("\n")[215].startsWith("**A thread** has two parts")) {
+    throw new Error("line 216 of the CFM page is no longer the thread rules: update the link of the stage");
+  }
   t.original = t.workspaceFile(FILE);
   if (t.original.includes("COMMENT:")) throw new Error("the staged file already holds a comment marker");
   const offset = await (await frame.frameElement()).boundingBox();
@@ -248,24 +255,35 @@ export async function run(t) {
   t.unmark("1");
   t.unzoom("raw");
 
-  // 4. The CFM specification, in the same window.
-  await at(14.8);
-  const tab = page.locator(".editor-group-container").nth(1).locator(".tab", { hasText: CFM });
-  const c = center(await t.rectOf(tab.first()));
-  await t.moveTo(c.x, c.y, 0.7);
+  // 4. The CFM specification, in the same window: close the thread, then follow the link of the file.
+  await at(14.7);
+  await t.click(); // the pointer is beside the title: a click there closes the popover
+  await popover.first().waitFor({ state: "hidden", timeout: 2000 });
+  const link = frame.locator("#sphinx-myst-preview-content a", { hasText: LINK });
+  const l = center(await t.rectOf(link.first()));
+  await t.moveTo(l.x, l.y, 0.7);
   await at(15.9);
   await t.click();
-  const cfm = await frameWith(t, "has two parts");
   const seen = [];
-  for (let i = 0; i < 12; i++) {
-    seen.push(await namesInView(cfm));
-    await t.sleep(80);
+  for (let i = 0; i < 20; i++) {
+    for (const other of page.frames()) {
+      try {
+        if (await other.locator("#sphinx-myst-preview-content").count()) seen.push(...await namesInView(other));
+      } catch {
+        // the frame is loading
+      }
+    }
+    await t.sleep(60);
   }
-  await hideScrollbars(cfm);
-  t.record("cfmNamesInViewAfterSwitch", seen.flat());
-  if (seen.flat().length) throw new Error(`example names showed on the CFM page: ${seen.flat()}`);
+  t.record("cfmNamesInViewWhileOpening", seen);
+  if (seen.length) throw new Error(`example names showed on the CFM page: ${seen}`);
+  const cfm = await frameWith(t, "has two parts");
+  const head = await cfm.evaluate(() => [...document.querySelectorAll("#sphinx-myst-preview-content strong")]
+    .find((e) => e.textContent === "A thread")?.getBoundingClientRect().top);
+  t.record("threadRulesTop", head);
+  if (!(head > 0 && head < 250)) throw new Error(`the CFM page is not framed on the thread rules: ${head}`);
   const area = await (await cfm.frameElement()).boundingBox();
-  await t.moveTo(area.x + area.width - 40, area.y + area.height * 0.55, 0.7);
+  await t.moveTo(area.x + area.width - 30, area.y + area.height * 0.7, 0.7);
   await at(18.0);
   t.keyFrame("specification");
   const last = await namesInView(cfm);
