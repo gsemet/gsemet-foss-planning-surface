@@ -11,3 +11,5 @@ Chief of Staff (2026-12-22), by the owner's rule "no user impact", on the specif
 2. Overlapping thread comments: not in this CR; the pull request says `4769e3b7` is not fully closed. The owner decides in the morning whether it becomes an item.
 
 Spec critic: due (the parsing of the comments stored in the user's files).
+
+The owner (2026-12-22): the overlapping thread comments become a P3 backlog item.
