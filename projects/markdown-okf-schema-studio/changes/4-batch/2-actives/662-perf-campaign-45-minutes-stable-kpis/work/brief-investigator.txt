@@ -1,0 +1,9 @@
+chantier investigator for CR-662 "The performance campaign fits in 45 minutes with stable KPIs" of batch batch-16, in the project C:/Users/gaeta/Projets/markdown-okf-schema-studio.
+writes: C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-16-CR-662; C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/markdown-okf-schema-studio/changes/4-batch/2-actives/662-perf-campaign-45-minutes-stable-kpis
+worktree: C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-662 branch chantier/batch-16/cr-662-the-performance-campaign-fits-in-45-minu base origin/main; not created yet: a Driver creates it first
+Read C:/Users/gaeta/Projets/gsemet-foss-planning-surface/.git/chantier/briefs/markdown-okf-schema-studio/batch-16/CR-662-investigator.md whole, first.
+=== start (not part of the prompt)
+agent: investigator
+model: claude-sonnet-5-6 next=gemini-4-hydrogen, gpt-5.6-luna
+effort: high
+offered: not told (pass --offered <provider>/<model>)
