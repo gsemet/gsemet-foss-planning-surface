@@ -1,1 +1,70 @@
 ✔ CR-632: a comment is created, then a block elsewhere is edited: the page is the loaded page (3241.3876ms)
+✖ CR-632: a comment is created and deleted, then a block elsewhere is edited: the page is the loaded page (12975.2769ms)
+✖ CR-632: a comment is created, then an edit brings the blocks back to their former lines: the page is the loaded page (2602.2608ms)
+✖ CR-632: a comment is created, then an edit of the first and the last chunk brings the blocks back, whole: the page is the loaded page (3268.0893ms)
+✔ CR-632: a comment is created and deleted in place, then an edit brings the thread and the blocks below back, whole: the page is the loaded page (3578.6717ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 2
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26163.5495
+
+✖ failing tests:
+
+test at out\test\host-web\commentThenEditInChromium.test.js:185:26
+✖ CR-632: a comment is created and deleted, then a block elsewhere is edited: the page is the loaded page (12975.2769ms)
+  AssertionError [ERR_ASSERTION]: a comment is created and deleted, then a block elsewhere is edited: the edited Studio is not the loaded one: content, token 531: ["<pre tabindex=\"0\">","<code class=\"shiki language-ts\" data-end-line=\"245\" data-line=\"243\" data-sphinx-preview-block=\"source-block-90\" data-sphinx-preview-document=\"file:///project/doc.md\" data-sphinx-source-end-line=\"245\" data-sphinx-source-file=\"/project/doc.md\" data-sphinx-source-line=\"243\" tabindex=\"0\">","<span class=\"sd-569cd6 sl-0000ff\">const"] <> ["<pre tabindex=\"0\">","<code class=\"shiki language-ts\" data-end-line=\"239\" data-line=\"237\" data-sphinx-preview-block=\"source-block-90\" data-sphinx-preview-document=\"file:///project/doc.md\" data-sphinx-source-end-line=\"239\" data-sphinx-source-file=\"/project/doc.md\" data-sphinx-source-line=\"237\" tabindex=\"0\">","<span class=\"sd-569cd6 sl-0000ff\">const"]
+  + actual - expected
+  
+  + 'content, token 531: ["<pre tabindex=\\"0\\">","<code class=\\"shiki language-ts\\" data-end-line=\\"245\\" data-line=\\"243\\" data-sphinx-preview-block=\\"source-block-90\\" data-sphinx-preview-document=\\"file:///project/doc.md\\" data-sphinx-source-end-line=\\"245\\" data-sphinx-source-file=\\"/project/doc.md\\" data-sphinx-source-line=\\"243\\" tabindex=\\"0\\">","<span class=\\"sd-569cd6 sl-0000ff\\">const"] <> ["<pre tabindex=\\"0\\">","<code class=\\"shiki language-ts\\" data-end-line=\\"239\\" data-line=\\"237\\" data-sphinx-preview-block=\\"source-block-90\\" data-sphinx-preview-document=\\"file:///project/doc.md\\" data-sphinx-source-end-line=\\"239\\" data-sphinx-source-file=\\"/project/doc.md\\" data-sphinx-source-line=\\"237\\" tabindex=\\"0\\">","<span class=\\"sd-569cd6 sl-0000ff\\">const"]'
+  - undefined
+  
+      at sameAsLoaded (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-654\out\test\host-web\commentThenEditInChromium.test.js:119:16)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-654\out\test\host-web\commentThenEditInChromium.test.js:209:17)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'content, token 531: ["<pre tabindex=\\"0\\">","<code class=\\"shiki language-ts\\" data-end-line=\\"245\\" data-line=\\"243\\" data-sphinx-preview-block=\\"source-block-90\\" data-sphinx-preview-document=\\"file:///project/doc.md\\" data-sphinx-source-end-line=\\"245\\" data-sphinx-source-file=\\"/project/doc.md\\" data-sphinx-source-line=\\"243\\" tabindex=\\"0\\">","<span class=\\"sd-569cd6 sl-0000ff\\">const"] <> ["<pre tabindex=\\"0\\">","<code class=\\"shiki language-ts\\" data-end-line=\\"239\\" data-line=\\"237\\" data-sphinx-preview-block=\\"source-block-90\\" data-sphinx-preview-document=\\"file:///project/doc.md\\" data-sphinx-source-end-line=\\"239\\" data-sphinx-source-file=\\"/project/doc.md\\" data-sphinx-source-line=\\"237\\" tabindex=\\"0\\">","<span class=\\"sd-569cd6 sl-0000ff\\">const"]',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host-web\commentThenEditInChromium.test.js:185:26
+✖ CR-632: a comment is created, then an edit brings the blocks back to their former lines: the page is the loaded page (2602.2608ms)
+  AssertionError [ERR_ASSERTION]: the block says the line it has in the text
+  
+  '481' !== '475'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-654\out\test\host-web\commentThenEditInChromium.test.js:208:24)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '481',
+    expected: '475',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host-web\commentThenEditInChromium.test.js:185:26
+✖ CR-632: a comment is created, then an edit of the first and the last chunk brings the blocks back, whole: the page is the loaded page (3268.0893ms)
+  AssertionError [ERR_ASSERTION]: the block says the line it has in the text
+  
+  '481' !== '475'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-654\out\test\host-web\commentThenEditInChromium.test.js:208:24)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '481',
+    expected: '475',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+EXIT=1

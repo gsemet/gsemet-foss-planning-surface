@@ -1,0 +1,104 @@
+
+> markdown-okf-schema-studio@1.18.0 test:integration
+> npm run compile && npm run bundle && node out/test/integration/run-tests.js --trusted-only
+
+
+> markdown-okf-schema-studio@1.18.0 compile
+> tsc -p .
+
+
+> markdown-okf-schema-studio@1.18.0 bundle
+> node esbuild.mjs
+
+
+  out\bundle\extension.js      1.8mb
+  out\bundle\extension.js.map  6.8mb
+
+Done in 154ms
+
+  out\test\bundle\mystRenderer.js  4.7mb
+
+Done in 123ms
+
+  out\bundle\renderWorker.js      1.0mb
+  out\bundle\renderWorker.js.map  4.2mb
+
+Done in 112ms
+
+  out\bundle\lazy\highlight.js        2.4mb
+  out\bundle\lazy\katex.js          262.1kb
+  out\bundle\lazy\highlight.js.map    3.8mb
+  out\bundle\lazy\katex.js.map      979.8kb
+
+Done in 51ms
+
+  out\bundle\mermaid-chunks\elk-O5DQBFGD-Z3SXFSH7.js    1.5mb
+  out\bundle\mermaid-chunks\chunk-GZMU6YTR.js         619.2kb
+  out\bundle\mermaid-chunks\chunk-HXTS3G4B.js         433.4kb
+  out\bundle\mermaid-chunks\katex-BFZFNELX.js         261.8kb
+  out\bundle\mermaid-chunks\chunk-J6PUSGSL.js         242.3kb
+  ...and 107 more output files...
+
+Done in 544ms
+
+  out\bundle\vegaPreview.js  876.0kb
+
+Done in 116ms
+
+  out\bundle\plantumlPreview.js  3.2mb
+
+Done in 383ms
+
+  out\bundle\excalidrawPreview.js  1.6mb
+
+Done in 128ms
+
+  out\bundle\preview.js  636.4kb
+
+Done in 42ms
+
+  out\bundle\mermaidPreview.js  5.3mb
+
+Done in 302ms
+- Resolving version...
+✔ Validated version: 1.151.1
+✔ Found existing install in C:\Users\gaeta\AppData\Local\studio-vscode-test\vscode-win32-x64-archive-1.151.1
+
+
+DevTools listening on ws://127.0.0.1:58534/devtools/browser/a5b660e3-14f0-4e5d-87f5-7682b2ae7b3d
+Warning: 'remote-debugging-port' is not in the list of known options, but still passed to Electron/Chromium.
+Warning: 'remote-debugging-address' is not in the list of known options, but still passed to Electron/Chromium.
+[main 2026-12-22T08:36:11.691Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: C:\Users\gaeta\AppData\Local\studio-vscode-test\vscode-win32-x64-archive-1.151.1\5333c1dd67\resources\app\node-compile-cache\main, active: C:\Users\gaeta\AppData\Local\studio-vscode-test\vscode-win32-x64-archive-1.151.1\5333c1dd67\resources\app\node-compile-cache\main\v24.22.3-x64-c7cbf323)
+[main 2026-12-22T08:36:11.728Z] StorageMainService: creating application shared storage
+[main 2026-12-22T08:36:11.767Z] [shared storage] Creating shared storage database at ':memory:' (wasCreated: true)
+[main 2026-12-22T08:36:11.767Z] [shared storage] Initializing fallback application storage (path: in-memory)
+[main 2026-12-22T08:36:11.785Z] [shared storage] Fallback application storage initialized with 3 items
+[main 2026-12-22T08:36:11.785Z] update#setState disabled
+[main 2026-12-22T08:36:11.785Z] update#ctor - updates are disabled by the environment
+Via 'product.json#extensionEnabledApiProposals' extension 'ms-vscode.remote-repositories' wants API proposal 'timeline' but that proposal DOES NOT EXIST. Likely, the proposal has been finalized (check 'vscode.d.ts') or was abandoned.
+Via 'product.json#extensionEnabledApiProposals' extension 'github.vscode-pull-request-github' wants API proposal 'agentsWindowActivation' but that proposal DOES NOT EXIST. Likely, the proposal has been finalized (check 'vscode.d.ts') or was abandoned.
+Via 'product.json#extensionEnabledApiProposals' extension 'github.remotehub' wants API proposal 'timeline' but that proposal DOES NOT EXIST. Likely, the proposal has been finalized (check 'vscode.d.ts') or was abandoned.
+[RemoteAgentHost] Reconciling: desired=[], current=[]
+Started initializing default profile extensions in extensions installation folder. file:///c%3A/Users/gaeta/AppData/Local/Temp/studio-07b335af-x-pNr8Z3
+Started local extension host with pid 38712.
+Failed to create default profile extensions manifest in extensions installation folder. file:///c%3A/Users/gaeta/AppData/Local/Temp/studio-07b335af-x-pNr8Z3 Unable to create file 'vscode-userdata:/c:/Users/gaeta/AppData/Local/Temp/studio-07b335af-x-pNr8Z3/extensions.json' that already exists when overwrite flag is not set
+Completed initializing default profile extensions in extensions installation folder. file:///c%3A/Users/gaeta/AppData/Local/Temp/studio-07b335af-x-pNr8Z3
+Loading development extension at c:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-654
+[AgentHost:renderer] Acquiring MessagePort to agent host...
+[main 2026-12-22T08:36:12.964Z] AgentHostProcessManager: agent host started
+[AgentHost:renderer] MessagePort acquired, creating client...
+[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
+[RemoteAgentHost] Reconciling: desired=[], current=[]
+[RemoteAgentHost] Reconciling: desired=[], current=[]
+Settings Sync: Account status changed from uninitialized to unavailable
+[RemoteAgentHostProtocol] Sending initialize: address=local clientId=35442205-56ce-408e-a169-107903adc88a requestId=1
+[RemoteAgentHostProtocol] Initialized: address=local clientId=35442205-56ce-408e-a169-107903adc88a durationMs=424
+[AgentHost:renderer] Protocol connection established; clientId=35442205-56ce-408e-a169-107903adc88a
+TRUSTED LAUNCH: trusted-suite.js
+STEP start: setup
+STEP done: setup (62 ms)
+STEP start: stale-record-after-thread-change
+(node:38712) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `Code --trace-deprecation ...` to show where the warning was created)
+real window bounds: {"screen":{"width":3440,"height":1440}}
+[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false

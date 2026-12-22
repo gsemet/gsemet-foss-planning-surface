@@ -1,0 +1,133 @@
+
+> markdown-okf-schema-studio@1.18.0 test:integration
+> npm run compile && npm run bundle && node out/test/integration/run-tests.js --trusted-only
+
+
+> markdown-okf-schema-studio@1.18.0 compile
+> tsc -p .
+
+
+> markdown-okf-schema-studio@1.18.0 bundle
+> node esbuild.mjs
+
+
+  out\bundle\extension.js      1.8mb
+  out\bundle\extension.js.map  6.8mb
+
+Done in 146ms
+
+  out\test\bundle\mystRenderer.js  4.7mb
+
+Done in 128ms
+
+  out\bundle\renderWorker.js      1.0mb
+  out\bundle\renderWorker.js.map  4.2mb
+
+Done in 113ms
+
+  out\bundle\lazy\highlight.js        2.4mb
+  out\bundle\lazy\katex.js          262.1kb
+  out\bundle\lazy\highlight.js.map    3.8mb
+  out\bundle\lazy\katex.js.map      979.8kb
+
+Done in 51ms
+
+  out\bundle\mermaid-chunks\elk-O5DQBFGD-Z3SXFSH7.js    1.5mb
+  out\bundle\mermaid-chunks\chunk-GZMU6YTR.js         619.2kb
+  out\bundle\mermaid-chunks\chunk-HXTS3G4B.js         433.4kb
+  out\bundle\mermaid-chunks\katex-BFZFNELX.js         261.8kb
+  out\bundle\mermaid-chunks\chunk-J6PUSGSL.js         242.3kb
+  ...and 107 more output files...
+
+Done in 562ms
+
+  out\bundle\vegaPreview.js  876.0kb
+
+Done in 104ms
+
+  out\bundle\plantumlPreview.js  3.2mb
+
+Done in 389ms
+
+  out\bundle\excalidrawPreview.js  1.6mb
+
+Done in 121ms
+
+  out\bundle\preview.js  636.4kb
+
+Done in 35ms
+
+  out\bundle\mermaidPreview.js  5.3mb
+
+Done in 302ms
+- Resolving version...
+✔ Validated version: 1.151.1
+✔ Found existing install in C:\Users\gaeta\AppData\Local\studio-vscode-test\vscode-win32-x64-archive-1.151.1
+
+
+DevTools listening on ws://127.0.0.1:55576/devtools/browser/21affa59-cffe-4249-b87f-7ae5a6c44130
+Warning: 'remote-debugging-port' is not in the list of known options, but still passed to Electron/Chromium.
+Warning: 'remote-debugging-address' is not in the list of known options, but still passed to Electron/Chromium.
+[main 2026-12-22T08:34:16.334Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: C:\Users\gaeta\AppData\Local\studio-vscode-test\vscode-win32-x64-archive-1.151.1\5333c1dd67\resources\app\node-compile-cache\main, active: C:\Users\gaeta\AppData\Local\studio-vscode-test\vscode-win32-x64-archive-1.151.1\5333c1dd67\resources\app\node-compile-cache\main\v24.22.3-x64-c7cbf323)
+[main 2026-12-22T08:34:16.585Z] StorageMainService: creating application shared storage
+[main 2026-12-22T08:34:16.666Z] [shared storage] Creating shared storage database at ':memory:' (wasCreated: true)
+[main 2026-12-22T08:34:16.666Z] [shared storage] Initializing fallback application storage (path: in-memory)
+[main 2026-12-22T08:34:16.685Z] [shared storage] Fallback application storage initialized with 3 items
+[main 2026-12-22T08:34:16.685Z] update#setState disabled
+[main 2026-12-22T08:34:16.685Z] update#ctor - updates are disabled by the environment
+Via 'product.json#extensionEnabledApiProposals' extension 'ms-vscode.remote-repositories' wants API proposal 'timeline' but that proposal DOES NOT EXIST. Likely, the proposal has been finalized (check 'vscode.d.ts') or was abandoned.
+Via 'product.json#extensionEnabledApiProposals' extension 'github.vscode-pull-request-github' wants API proposal 'agentsWindowActivation' but that proposal DOES NOT EXIST. Likely, the proposal has been finalized (check 'vscode.d.ts') or was abandoned.
+Via 'product.json#extensionEnabledApiProposals' extension 'github.remotehub' wants API proposal 'timeline' but that proposal DOES NOT EXIST. Likely, the proposal has been finalized (check 'vscode.d.ts') or was abandoned.
+[RemoteAgentHost] Reconciling: desired=[], current=[]
+Started initializing default profile extensions in extensions installation folder. file:///c%3A/Users/gaeta/AppData/Local/Temp/studio-a38d2ab7-x-3wqjmD
+Started local extension host with pid 8860.
+[AgentHost:renderer] Acquiring MessagePort to agent host...
+[main 2026-12-22T08:34:18.029Z] AgentHostProcessManager: agent host started
+[AgentHost:renderer] MessagePort acquired, creating client...
+Completed initializing default profile extensions in extensions installation folder. file:///c%3A/Users/gaeta/AppData/Local/Temp/studio-a38d2ab7-x-3wqjmD
+[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
+Loading development extension at c:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-654
+[RemoteAgentHost] Reconciling: desired=[], current=[]
+[RemoteAgentHost] Reconciling: desired=[], current=[]
+Settings Sync: Account status changed from uninitialized to unavailable
+[RemoteAgentHostProtocol] Sending initialize: address=local clientId=45b770d9-3358-4c3c-9ed9-ae7d33a97cfa requestId=1
+[RemoteAgentHostProtocol] Initialized: address=local clientId=45b770d9-3358-4c3c-9ed9-ae7d33a97cfa durationMs=1770
+[AgentHost:renderer] Protocol connection established; clientId=45b770d9-3358-4c3c-9ed9-ae7d33a97cfa
+[CloudSandboxApi] No 'github' session with scopes [read:user, user:email, repo, workflow]
+TRUSTED LAUNCH: trusted-suite.js
+STEP start: setup
+STEP done: setup (713 ms)
+STEP start: stale-record-after-thread-change
+(node:8860) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `Code --trace-deprecation ...` to show where the warning was created)
+real window bounds: {"screen":{"width":3440,"height":1440}}
+[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
+stale-record-after-thread-change:
+
+STEP failed: stale-record-after-thread-change (5994 ms): 1: a comment, then an edit that brings the blocks back to their former lines: the block says the line it has in the text
+
+'483' !== '477'
+
+AssertionError [ERR_ASSERTION]: 1: a comment, then an edit that brings the blocks back to their former lines: the block says the line it has in the text
+
+'483' !== '477'
+
+	at play (c:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-654\out\test\integration\staleRecordAfterThreadChange.test.js:244:20)
+	at async run (c:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-654\out\test\integration\staleRecordAfterThreadChange.test.js:280:17)
+	at async runStep (c:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-654\out\test\shared\hangWatchdog.js:272:23)
+	at async runNamedStep (c:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-654\out\test\integration\trusted-suite.js:319:9)
+	at async runTrustedSuite (c:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-654\out\test\integration\trusted-suite.js:360:9)
+	at async withCleanup (c:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-654\out\test\shared\finallyCleanup.js:18:17)
+	at async withSuiteWatchdog (c:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-654\out\test\integration\stepWatchdog.js:96:16)
+	at async Object.run (c:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-654\out\test\integration\trusted-suite.js:108:5)
+[main 2026-12-22T08:34:27.959Z] Extension host with pid 8860 exited with code: 0, signal: unknown.
+Exit code:   1
+TestRunFailedError: Test run failed with code 1
+    at ChildProcess.onProcessClosed (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-654\node_modules\@vscode\test-electron\out\runTest.js:125:24)
+    at ChildProcess.emit (node:events:514:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:324:12) {
+  code: 1,
+  signal: undefined
+}
+RUNNER EXIT: every launch has ended but ProcessWrap x1 still held the process; exiting now (a leftover child of an aborted VS Code download is the usual cause)
+EXIT=1

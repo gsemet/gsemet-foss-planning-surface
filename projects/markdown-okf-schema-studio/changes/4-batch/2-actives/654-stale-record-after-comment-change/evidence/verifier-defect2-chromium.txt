@@ -1,0 +1,33 @@
+✔ CR-632: a comment is created, then a block elsewhere is edited: the page is the loaded page (3258.3497ms)
+✔ CR-632: a comment is created and deleted, then a block elsewhere is edited: the page is the loaded page (3858.8769ms)
+✔ CR-632: a comment is created, then an edit brings the blocks back to their former lines: the page is the loaded page (3178.343ms)
+✔ CR-632: a comment is created, then an edit of the first and the last chunk brings the blocks back, whole: the page is the loaded page (3182.8196ms)
+✖ CR-632: a comment is created and deleted in place, then an edit brings the thread and the blocks below back, whole: the page is the loaded page (2606.1975ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16599.2083
+
+✖ failing tests:
+
+test at out\test\host-web\commentThenEditInChromium.test.js:185:26
+✖ CR-632: a comment is created and deleted in place, then an edit brings the thread and the blocks below back, whole: the page is the loaded page (2606.1975ms)
+  AssertionError [ERR_ASSERTION]: the block says the line it has in the text
+  
+  '473' !== '479'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-654\out\test\host-web\commentThenEditInChromium.test.js:208:24)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '473',
+    expected: '479',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+EXIT=1
