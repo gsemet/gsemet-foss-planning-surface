@@ -112,7 +112,7 @@ const PAGE_WATCH = [
 ];
 const HOST_WATCH = [
   "handlePageMessage", "handleCreate", "planNewThread", "topLevelBlocks", "readThreadSource", "parseThreadSource", "mystParse",
-  "plainPage", "renderPage", "comparable", "sameOtherThreads", "scanSource", "findThreadComments", "resolveStart",
+  "plainPage", "renderMyst", "renderedPage", "renderPage", "comparable", "sameOtherThreads", "scanSource", "findThreadComments", "resolveStart",
   "textBetween", "editDocument", "classifyCreate", "parseSidecar", "fileThreads", "reanchorThreads", "postedDocumentThreads",
   "noteTold", "threadsFor", "collect", "structuredClone", "hashText", "recordAfterThreadChange", "applyWrittenEdits",
 ];
@@ -231,7 +231,7 @@ async function main() {
       }
     };
     timeExports(["planNewThread", "topLevelBlocks", "readThreadSource", "editDocument", "classifyCreate", "parseSidecar",
-      "postedDocumentThreads", "reanchorThreads", "renderMarkdown", "renderMystMarkdown", "onlyPassage", "placementContextOf"]);
+      "postedDocumentThreads", "reanchorThreads", "renderMyst", "onlyPassage", "placementContextOf"]);
     const timeMethod = (object, name) => {
       const original = object[name].bind(object);
       object[name] = async (...args) => {
@@ -286,7 +286,7 @@ async function main() {
       await page.waitForSelector(BUTTON, { timeout: 30000 });
       await pause(500);
 
-      const detail = save === 1;
+      const detail = save < 2;
       await cdp.send("Profiler.start");
       let before = await metrics();
       await arm(page.mainFrame(), { start: "click", until: { kind: "selector", selector: BOX }, timeoutMs: 60000 });
@@ -342,17 +342,19 @@ async function main() {
       const change = host.changes().at(-1);
       const message = { ...address(change), newRevision: pageRevision + 1 };
       log(`    message: ${JSON.stringify(change).length} chars, threads ${JSON.stringify(change.threads).length} chars, ${change.threads.length} threads`);
+      const result = host.results().at(-1);
       const marksBefore = (await page.evaluate(readPageState)).marks;
       await cdp.send("Profiler.start");
       before = await metrics();
-      const applied = await page.evaluate(async (payload) => {
+      const applied = await page.evaluate(async ([payload, outcome]) => {
         const start = performance.now();
         window.dispatchEvent(new MessageEvent("message", { data: payload }));
         const sync = performance.now() - start;
+        window.dispatchEvent(new MessageEvent("message", { data: outcome }));
         const count = () => document.querySelectorAll("mark[data-okf-comment-thread], [data-okf-comment-badge]").length;
         await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
         return { sync, frame: performance.now() - start, marks: count() };
-      }, message);
+      }, [message, address(result)]);
       after = await metrics();
       ({ profile } = await cdp.send("Profiler.stop"));
       const answered = await page.evaluate(() => window.__posted.filter((m) => /^previewThreadChange/.test(m.type)).map((m) => m.type));
