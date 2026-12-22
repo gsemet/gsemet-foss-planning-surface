@@ -1,29 +1,25 @@
-# Verify CR-656 (repeat pass, restack e2a55ca -> 596125a)
+# Verify CR-656 (repeat pass, 596125a -> ebe3b5e)
 
-Result: NOT VERIFIED. The restack broke `just requirements-lint` (log blank-line rule); the rest carries.
-Head: 596125a2ef3ccad6b0f18aa1820c9dcfe769c961
-FAILED: 7 Requirements (log): `requirements/tiers/log.md` line 20, the heading `### GFM gaps leftovers: ...` has no blank line before it.
-Fix: restore one blank line after CR-657's `- Verification:` bullet (the rebase put the blank line after CR-656's entry only), or run `just requirements-update`.
-open: the failed claim above.
+Result: VERIFIED. The one blank line fixes the log; nothing else moved.
+Head: ebe3b5ec422051986314b3e18c0be5f503f07d1e
+open: none
 Known gap carried from the PR: macOS Cmd+E is simulation-only (stated, accepted by spec).
 Wording: 1 (carried, see end).
 
-## Delta judged at 596125a
-- `git range-diff e4516b2a..e2a55caf 9f83222..596125a`: commit 1 `b878a689 -> 37b676de` changed (only `requirements/tiers/log.md` context, now after CR-657's entry); commit 2 `e2a55caf = 596125a2`. Code, tests, other requirements files, docs: unchanged by the move (`git diff --stat 9f83222..HEAD`: 18 files, same set as before).
-- `git merge-base --is-ancestor origin/main HEAD`: contains-main.
-- `git diff 9f83222..HEAD -- requirements/tiers/log.md`: the added block starts at `### GFM gaps...` right after the line `- Verification: \`test/build/test_security_scan_summary.py\` ...` with no blank line; the old `+` blank line moved to after the block.
-- Command: `just requirements-lint` at 596125a, last lines of the output:
-  `requirements-log: line 20: a heading needs exactly one blank line before it; run just requirements-update`
-  `requirements-log: FAILED` / `error: recipe requirements-lint failed on line 265 with exit code 1`.
-  (The W2/W12 lines above it are warnings present on the base too.) The base 9f83222 log has the blank line, so the break comes from this restack. Run in the CR's worktree as the one case where the CR changes the file the check covers (requirements log); CI `static` runs the same step and is pending at the head (`gh pr checks 764`: static, static-windows, security, embed, viewer-graph, visual 1-4 pending).
+## Delta judged at ebe3b5e
+- `git diff 596125a2 ebe3b5ec --stat`: 1 file, `requirements/tiers/log.md`, 1 insertion: a blank line before `### GFM gaps leftovers: ...`.
+- `git range-diff 9f832223..596125a2 9f832223..ebe3b5ec`: commits 1 (37b676de) and 2 (596125a2) `=` identical; commit 3 `ebe3b5ec` new (the blank line). The CR's own commits are unchanged in substance.
+- Previous failed claim (7 Requirements log, line 20) fixed: `just requirements-lint` at ebe3b5e (run in the CR worktree: the CR changes the file this check covers): output line `requirements-log: passed`, exit 0.
+- Forge at ebe3b5e: `gh pr checks 764`: static, static-windows, security, embed, viewer-graph, visual 1-4, checks, report, visual-scope all pass; the rest skipping (heavy jobs).
+- Heavy run 51024611777: headSha ebe3b5ec422051986314b3e18c0be5f503f07d1e, conclusion success: integration 1-3, acceptance, perf, stress 1-2, static, static-windows, security, embed, visual 1-3, viewer-graph success; release-check and toc-loop skipped. It covers the integration scenario table-cell-inline-code.
+- The six targeted test files were not re-run: no src or test file changed since e2a55ca (range-diff above); CI at ebe3b5e is the proof.
 
-## Carried (all from e2a55ca, same code and tests; judged by range-diff: untouched)
-Sections 1 to 6 and 7 (changelog, PR body) of the earlier pass: carried from e2a55ca: the move changed no file but the log context.
+## Carried (from e2a55ca, same code and tests; range-diff: untouched)
 - 1 Button: carried from e2a55ca: 111 targeted tests, 0 fail; before 3 pass 1 fail.
 - 2 Renderer rows: carried from e2a55ca: strikethrough, cellInlineMarkdown, rawCopyTildes pass.
 - 3 disallowedHtml: carried from e2a55ca: limit rows and svg blank-line row pass.
-- 4 Ctrl+E: carried from e2a55ca: scenario table-cell-inline-code passed locally and in heavy run 51013709293 at e2a55ca (the heavy run covers the same code; no src/test change since).
+- 4 Ctrl+E: carried from e2a55ca: scenario table-cell-inline-code passed; also in heavy run 51024611777 at ebe3b5e.
 - 5 CFM page: carried from e2a55ca: row has `ana@163.com`, `x@1password.com`; 0.1.json unchanged.
-- 6 Requirements content: carried from e2a55ca (EDIT-129, GFM-014, PREVIEW-012, TABLE-012 files unchanged); the log entry text is unchanged, only its placement fails (see above).
+- 6 Requirements content: carried from e2a55ca; the log placement now passes lint (above).
 - 7 Changelog line names PR #764: carried from e2a55ca.
 - Wording (carried): Test plan: "Changelog: one `fix:` line under `## Unreleased` (its PR number is added once the PR exists)" -> "Changelog: one `fix:` line under `## Unreleased`, naming PR #764"
