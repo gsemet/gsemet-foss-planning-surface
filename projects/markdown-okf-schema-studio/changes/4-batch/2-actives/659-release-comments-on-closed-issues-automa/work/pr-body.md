@@ -63,10 +63,10 @@ Release maintainers no longer approve and post the comments by hand. No visual c
 - [x] New or changed tests (the new ones and the plugin-job assertion fail on the previous code)
 - [x] Requirements: SwRS added, markers in code and tests, `just requirements-update`
 - [x] Changelog: no user-facing change
-- [x] Local gates at `976dd90`: `just requirements-lint`, `just requirements-ids-check`, and the release, workflow and guideline-isolation tests (185 passed) pass; `just release-tests` has the 10 environment failures above
-- [x] Review: approved at `976dd90` (carried from `fb10a8a`)
-- [x] Verified at `976dd90`
-- [x] CI green at `976dd90`
+- [x] Local gates at `317a39d`: `just requirements-lint`, `just requirements-ids-check`, and the release, workflow and guideline-isolation tests (185 passed) pass; `just release-tests` has the 10 environment failures above
+- [x] Review: approved at `317a39d` (committed as `317a39d`; carried from `fb10a8a`)
+- [x] Verified at `317a39d`
+- [x] CI green at `317a39d`
 
 </details>
 

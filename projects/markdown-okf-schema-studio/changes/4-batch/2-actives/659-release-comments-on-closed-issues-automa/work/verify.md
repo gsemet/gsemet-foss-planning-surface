@@ -1,9 +1,18 @@
-# Verify CR-659 (pass normal, round 1)
-Result: VERIFIED. All five evidence points hold; nothing posted anywhere.
-Head: 976dd908b148460ef9ffae3f6674437d82c03e4b
+# Verify CR-659 (delta pass at 317a39d, after round 1 VERIFIED at 976dd90)
+Result: VERIFIED. The delta is the rebase onto CR-655 plus one blank line in requirements/tiers/log.md.
+Head: 317a39d7128ea8387206c4fd2f1b2c5291fbdebd
 open: none
-Notes: (a) spec expected an empty v1.18.0, the dry run lists #605 and that is right (claim 2); (b) the job's tests live in test_release_comment_job.py, not test_workflows.py as the spec worded it (claim 1), same recipe.
-Wording: 0 (PR description not judged in a full pass)
+Wording: 0 (PR description not judged in this pass)
+
+## Delta at 317a39d
+- Rebase patch identical: `git diff 90b7ca9 976dd90 -- scripts .github test justfile` vs `git diff ac5b8bd 317a39d -- scripts .github test justfile` (index lines removed): `diff` prints IDENTICAL, 864 lines each. `git diff 976dd90 317a39d -- scripts .github test` lists only CR-655 files (fastMystToHtml, commentEscape*, mystCommentEscape, and test_workflows.py's commentEscapeInChromium names): nothing of the CR's own behaviour changed.
+- range-diff: patch 1 (ci: comment on the issues...) differs only in the log.md context (CR-655 entry above it); new patch 2 `docs: keep the requirements log valid after a rebase`.
+- `uv run --no-sync python scripts/requirements_log.py --check requirements/tiers/log.md`: `requirements-log: passed`.
+- `just requirements-lint`: exit 0, `use case diagrams: 108 StRS checked, all parse`.
+- `pytest test/build/test_release_comments.py test/build/test_release_comment_job.py test/build/test_workflows.py -q`: `174 passed in 13.02s`.
+- `gh pr checks 771` at 317a39d: static, static-windows, security, embed, viewer-graph, visual 1-4, visual-scope, checks, report pass; the heavy jobs skipping (draft PR, as designed).
+- Claims 1 to end below: carried from 976dd90: the CR's patch is identical.
+
 
 ## Claim 1: new tests pass at 976dd908 (the CR adds them: the "way out" of the normal pass)
 Command: `uv run --no-sync python -m pytest test/build/test_release_comments.py test/build/test_release_comment_job.py test/build/test_workflows.py test/build/test_guideline_isolation.py -q` in the worktree at 976dd908.
