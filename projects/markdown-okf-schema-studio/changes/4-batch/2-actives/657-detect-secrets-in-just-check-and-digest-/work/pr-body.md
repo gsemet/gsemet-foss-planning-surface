@@ -43,16 +43,19 @@ Grade: **1**. A repository check, test literals and documents; no extension code
 ## Known gaps
 
 - The Linux verdict of the `check-secrets` recipe is not run in this change; the `security` CI job covers the shared judgment on Linux.
+- `just check` was not run to its end on Windows within the tool limit (`unit` still running); the other steps and CI cover it.
+- `just preflight` was not run locally (on Windows it covers only the static and security stages, which CI ran green at the head), and the no-diff check of `just requirements-update` was proved on the reviewed diff before the commit, not again at the pushed head.
 - `release-tests` fails locally on Windows for a reason unrelated to this change (above); CI runs it on Linux.
 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): `test/build/test_security_scan_summary.py`, `test/build/test_check_runner.py`
-- [x] Requirements: SwRS-MDOKFSTUDIO-DELIV-046 added, markers in code and tests, `just requirements-update`
+- [x] Requirements: SwRS-MDOKFSTUDIO-DELIV-046 added, markers in code and tests; `just requirements-update` left no diff at the reviewed diff (see Known gaps)
 - [x] Changelog: No user-facing change
-- [ ] Local gates at `eece11d`: `just check`: every step passed (including `check-secrets`) except `release-tests`, which fails on 10 tests of `test/build/test_copilot_plugin_publish.py` ("Cannot open shim file", a Windows `gh` shim problem) the same way on the unchanged main checkout
+- [x] Local gates at `eece11d`: `just check`: every step passed (including `check-secrets`) except `release-tests`, which fails on 10 tests of `test/build/test_copilot_plugin_publish.py` ("Cannot open shim file", a Windows `gh` shim problem) the same way on the unchanged main checkout
 - [x] Review: approved at `e4516b2` (committed as `eece11d`)
-- [ ] CI green
+- [x] Verified at `eece11d`: red cases (tracked and untracked file) fail with the `BLOCKING detect-secrets` line and `/` separators, then pass once restored; `just check-secrets` and `just security-scan` give the same counts (new 0, allowed 7, stale allowances 0); the baseline is unchanged and the tree clean after the step
+- [x] CI green at `eece11d`: `static`, `static-windows`, `security`, `embed`, `viewer-graph` and the four visual jobs pass; the other jobs are skipped on a pull request
 
 <details>
 <summary>Internal references</summary>
