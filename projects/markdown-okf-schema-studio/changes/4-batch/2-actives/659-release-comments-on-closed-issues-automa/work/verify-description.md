@@ -1,5 +1,20 @@
-# Verify CR-659 PR description (pass description, round 1)
-Result: NOT VERIFIED. Two faults block: a claim the script contradicts, and decisions credited to the owner that the answers file gives to the Chief of Staff.
+# Verify CR-659 PR description (pass description, round 2: failed items only)
+Result: VERIFIED. Both failed items are fixed in the posted body and the four other Wording lines are applied.
+Head: 976dd908b148460ef9ffae3f6674437d82c03e4b
+Posted body: `gh pr view 771 --json body,title,headRefOid` at 976dd908 (the head is unchanged; the Driver edited the body only).
+open: none
+
+## Round 2 checks (judged at 976dd908)
+- Blast radius, was "cannot fail the run": now "The job runs only after `package` succeeded; a failed post or an unreadable pull request or issue list keeps the run green; `git revert` removes it." True: `scripts/release_comments.py` `main` returns 0 on `Unreadable` (pull request or issue list) and `post_comments` turns a failed post into a warning; the exit-1 cases (`Refused`, unstable tag) are stated in Known gaps.
+- Human decisions, was crediting Q9-Q14 to the owner: now only "The owner approved the fixed text of the comment once, for every release." True: `02-answers.md` marks only Q2 "(owner, with AskUserQuestion)".
+- Autonomous decisions: now lists Q9 (no `v`), Q10 (green run when unreadable), Q11 (`needs: package`), Q12 (outside `release` environment), Q13 (current version only), Q14 (`comment-issues`), plus Q1, Q3, Q4, Q7 choices; each is "(Chief of Staff)" in `02-answers.md` and in `03-change-spec.md` "Decisions taken after the grill". True; no decision invented or dropped.
+- Test plan: now "(the new ones and the plugin-job assertion fail on the previous code)", matching the round 1 base-tree run.
+- Known gaps: new `--dry-run` line true (release-process guideline: "the tag must exist", `read_plan`/`commit_range` raise `Refused` when the tag is absent); "The rule that the run stays green covers only the pull request and issue lists." true (`Refused` returns 1 in `main`).
+- Rendering, Internal references, no image, no STALE mark: unchanged from round 1 and still true. Diff (15 files, `git diff HEAD~1 --stat`) matches the Deliverables and Changes sections.
+- Wording: 0 left.
+
+# Earlier pass (round 1), kept for the record
+Result (round 1): NOT VERIFIED. Two faults block: a claim the script contradicts, and decisions credited to the owner that the answers file gives to the Chief of Staff.
 Head: 976dd908b148460ef9ffae3f6674437d82c03e4b
 Posted body: `gh pr view 771 --json body,headRefOid` at 976dd908: identical to work/pr-body.md (only a trailing newline differs); PR draft, base the CR-658 branch.
 open: Blast radius "cannot fail the run"; Human decisions Q9-Q14.
