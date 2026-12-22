@@ -57,8 +57,8 @@ Grade: 1. The only code change is one function of the page's edit actions; the r
 - [x] Requirements: SwRS updated, `just requirements-update` and `just requirements-lint` pass
 - [x] Changelog: one `fix:` line under `## Unreleased`, naming PR #764
 - [x] Local gates at `37b676d` (carried over the rebase, no source change since): `just check` ran: every step passes except `release-tests` (10 failures, scoop shim of the machine, files this change does not touch) and the `test/site` part of `unit`, which needs the web host bundle; the targeted unit tests of the change (120) pass; the Ctrl+E scenario passes on Windows. Both failing parts are green in CI at `ebe3b5e`.
-- [x] Review: approved at `37b676d`, `596125a` (changelog line) and `ebe3b5e` (log blank line)
-- [x] Verified at `ebe3b5e` (carried from `596125a`)
+- [x] Review: approved at `37b676d` (recorded before the rebase as `b878a68`), `596125a` (changelog line) and `ebe3b5e` (log blank line)
+- [x] Verified at `ebe3b5e`: the changed file (the requirements log) and the forge's checks re-checked there, the rest carried from `596125a`
 - [x] CI green at `ebe3b5e`: every non-skipped check of the pull request, and the heavy run (integration, acceptance, perf, stress)
 
 </details>
