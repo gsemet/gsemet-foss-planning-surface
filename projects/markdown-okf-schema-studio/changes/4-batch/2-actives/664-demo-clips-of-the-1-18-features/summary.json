@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Short demo clips of the 1.18 features, in the documentation",
+  "summary": "Specification complete, no open question. Three clips for the review comments page: discussions in the Markdown, comment edges, code block and picture. The old comment-thread clip is deleted. The Copilot canvas and Copilot reply cannot be filmed by the clip kit and are reported with the reason.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "ac36784dad99173148241de3bf78f802416ddd7b8df1a080576638bd2cb49019",
+    "03-change-spec.md": "810f6eb32bb3ba1e2637418fedda4558826389118d4b8aa7a184d0814de2ee65",
+    "intake/request.md": "fdbae81bada73ff04eea279f5ced1e81b5f8e16ea1db80e391174f4b113de43a"
+  },
+  "summarized": "2026-12-22T21:07:16Z"
+}

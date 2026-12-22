@@ -4,3 +4,10 @@ Destination: running batch batch-16.
 The owner (2026-12-22, Chief of Staff session), verbatim: "`cyber-medium-2` et `cyber-medium-3` => oui si pas d'impact utilisateur on fait"
 Rule: no behaviour change the user can see. A finding whose fix would change one is left out and reported, with the reason.
 The report and the rules of cyber-analysis are in intake/.
+
+Chief of Staff (2026-12-22), by the owner's rule "no user impact", on the specification's open questions:
+
+1. Glob classes starting with `]`: closing them would change which documents such a pattern lists, so that part stays out and the pull request reports it. The owner is asked in the morning.
+2. Neighbouring slow scans absent from the report (`<details>`, `<kbd>`, `<div `, colour `<span>`): not in this CR. The owner decides in the morning whether they become an item.
+
+Spec critic: due (rewrites of rendering scans across several areas).

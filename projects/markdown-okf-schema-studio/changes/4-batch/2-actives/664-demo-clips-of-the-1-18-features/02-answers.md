@@ -18,3 +18,4 @@ The owner (2026-12-22), on the specification's open questions:
 - demo-clips-Q5 (open question 2): delete the old `comment-thread` clip folder in the same pull request.
 
 The Chief of Staff, routine points (open questions 3 to 7): the recommendations of the specification hold (CFM page opened in Studio; one clip for code block and picture unless the trial take says otherwise; the `Reviewer` label is fine; the Videos page is documentation; one pull request).
+Spec critic: not due (documentation and clips only).
