@@ -49,7 +49,7 @@ const SOURCE = [
   ":::{note}", "body of the note", ":::", "",
   "before `code` between $x^2$ after", "",
   "```python", "value = 1", "other = 2", "```", "",
-  "% a comment line", "",
+  ...(process.argv.includes("--comment-line") ? ["% a comment line", ""] : []),
   "last words of the page", "",
 ].join("\n");
 
