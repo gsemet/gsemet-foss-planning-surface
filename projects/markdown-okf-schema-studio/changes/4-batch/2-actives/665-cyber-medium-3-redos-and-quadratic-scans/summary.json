@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "title": "Read hostile comment threads and SVG styles without freezing",
+  "summary": "Specified for batch-16, no open question: four medium security findings where a crafted document freezes the Studio. All repeated work on overlapping comments that can go with identical output is removed, callers included. The PR claims only measured times; 4769e3b7 stays partly open (P3 item).",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "b869b58d796cb89e355a824412febbdde7b4e3be402ecc5e6a05385de8226a40",
+    "03-change-spec.md": "f5bc4e7ce99aa6950b5e969d72cf7f7aca802a3c10b48cea7e4d7bb87a11198f",
+    "intake/cyber-analysis-report.md": "74a260828427690c9613bbf3f7b3cf6db7f84e9d6b098b3f74940c77507b6b69",
+    "intake/cyber-analysis-rules.md": "0fd6c5f12d5865b5bb494b5a620c21b5cb60631707616e299e82f9da2221a817",
+    "intake/request.md": "798be61e5adb00aa37e3cbd2bffdd3375f3826ade806337cd80408dd9bc08be7"
+  },
+  "summarized": "2026-12-22T21:22:20Z"
+}
