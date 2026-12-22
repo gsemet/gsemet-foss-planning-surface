@@ -74,12 +74,12 @@ Grade: **1**. Requirement text, tests and CI comments; the only runtime change i
 ## Known gaps
 
 - DELIV-008 S4 overlap clause: no test covers it (Known issue in the SwRS). On Linux CI at the previous head
-  (3df3e5e) the ported test found 18 cases at 1280 px and the same 18 at 800 px, all drawn by okfreq: 4 labels
+  the ported test found 18 cases at 1280 px and the same 18 at 800 px, all drawn by okfreq: 4 labels
   over a state circle (StRS-MDOKFSTUDIO-EDIT-015 with SwRS-MDOKFSTUDIO-EDIT-118, PREVIEW-005 with PREVIEW-017,
   TABLE-001 with TABLE-021, TABLE-005 with TABLE-022) and 14 texts past the map on 12 pages (DELIV-007, EDIT-002,
   EDIT-006 twice, EDIT-011, FM-003, FM-006, PREVIEW-003, PREVIEW-006, PREVIEW-012, REVIEW-003, REVIEW-004,
   TABLE-002, TRUST-004). Windows fonts show only EDIT-015 (1.2 px). The test comes back once okfreq is fixed.
-- The `viewer-graph` job (okfreq and Mermaid in Chromium on Linux) did not run locally; it is green on CI at c21476f.
+- The `viewer-graph` job (okfreq and Mermaid in Chromium on Linux) did not run locally; it is green on CI at 14e0783.
 - `just check` is red on the author's Windows machine for two causes outside this change (shim errors in
   `release-tests`, and `cfmSpec.browser.test.js` hanging); the touched test files pass when run alone.
 - Not asked of okf-schema here: line numbers and a highlighted marker line in the home example (a Known issue
@@ -91,7 +91,7 @@ Grade: **1**. Requirement text, tests and CI comments; the only runtime change i
 - [x] Requirements: SwRS updated, markers in tests, `just requirements-update`, `just requirements-lint`, `just check-markers`, `okfreq validate --check-links` pass
 - [x] Changelog: No user-facing change
 - [ ] Local gates: `requirementsSite/*.test.js`, `howWeTest`, `howWeShip`: 69 pass, 0 skipped at an earlier head, **UNVERIFIED** at this head; `just check` not green locally (see Known gaps)
-- [x] Review: approved at 3df3e5e, committed as c21476f
-- [x] CI green: `gh pr checks 774` at c21476f, viewer-graph, static, static-windows, security, embed and visual 1-4 pass (heavy jobs skipped on a PR by design)
+- [x] Review: approved at 14e0783 (carried from 3df3e5e; rebase move inspected)
+- [x] CI green: `gh pr checks 774` at 14e0783, viewer-graph, static, static-windows, security, embed and visual 1-4 pass (heavy jobs skipped on a PR by design)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
