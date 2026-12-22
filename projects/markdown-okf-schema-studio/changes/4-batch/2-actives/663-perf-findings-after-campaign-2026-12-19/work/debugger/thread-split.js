@@ -19,6 +19,21 @@ const option = (name, fallback) => process.argv.includes(name) ? process.argv[pr
 const ROUNDS = Number(option("--rounds", "3"));
 const SIZE = option("--size", "2m");
 const DETAIL = process.argv.includes("--detail");
+// --trial: in the temporary copy of the page bundle only, withdraw the highlights of every added thread (not only of a moved edge).
+const TRIAL = process.argv.includes("--trial");
+
+/** Logs which `return undefined` / `return false` of the thread-only rule of the host was taken. */
+const Module = require("node:module");
+const compileJs = Module._extensions[".js"];
+Module._extensions[".js"] = function (module, filename) {
+  if (!filename.endsWith(path.join("core", "comments", "threadOnlyChange.js"))) return compileJs(module, filename);
+  const source = fs.readFileSync(filename, "utf8").split("\n").map((line, index) => {
+    if (!/function (deletionOnly|neighboursStaySeparate)|return (undefined|false|void 0);/.test(line)) return line;
+    const label = JSON.stringify(`threadOnlyChange.js:${index + 1} ${line.trim().slice(0, 140)}`);
+    return line.replace(/return (undefined|false|void 0);/, (whole, value) => `return (global.__hostWhy = global.__hostWhy || []).push(${label}), ${value};`);
+  }).join("\n");
+  module._compile(source, filename);
+};
 const req = createRequire(path.join(W, "package.json"));
 const out = (file) => require(path.join(W, "out", file));
 const { chromium } = req("playwright-core");
@@ -45,7 +60,13 @@ function explainRefusal(bundle) {
     return line.replace(/return (void 0|undefined);/, `return (window.__why = window.__why || []).push(${label}), void 0;`);
   }).join("\n");
   log(`refusal points instrumented: ${count}`);
-  return bundle.slice(0, from) + part + bundle.slice(to);
+  let patched = part;
+  if (TRIAL) {
+    patched = part.replace("update.remove.length > 0 && update.add.length > 0 ?", "update.add.length > 0 ?");
+    if (patched === part) throw new Error("trial line not found in the bundle");
+    log("TRIAL: highlights of added threads are withdrawn before the plan");
+  }
+  return bundle.slice(0, from) + patched + bundle.slice(to);
 }
 
 function watched(profile, names) {
@@ -254,6 +275,7 @@ async function main() {
       const fallbacks = host.preview.probe.threadChangeFallbacks;
       const renders = host.renders.length;
       calls.length = 0;
+      global.__hostWhy = [];
       await node.post("Profiler.start");
       const start = performance.now();
       await toHost(message);
@@ -267,6 +289,7 @@ async function main() {
       }
       log(`\n[${name}] host ${ms(hostMs)} ms; calls: ${[...total].map(([n, v]) => `${n}=${ms(v.ms)}/${v.n}`).join(" ")}`);
       log(`  host profile: ${watched(hostProfile, HOST_WATCH)}`);
+      if (name === "delete" && global.__hostWhy.length) log(`  host rule said no at: ${[...new Set(global.__hostWhy)].join(" | ")}`);
       const posted = host.posted.slice(delivered);
       delivered = host.posted.length;
       log(`  host posted: ${posted.map((m) => `${m.type}${m.type === "previewThreadChange" ? `(remove ${m.update.remove.length}, add ${m.update.add.length}, lines ${JSON.stringify(m.update.lineMap).slice(0, 120)})` : ""}`).join(", ") || "nothing"}; renders asked ${host.renders.length - renders}`);
@@ -286,7 +309,14 @@ async function main() {
               const holder = [...main.querySelectorAll("[data-line]")]
                 .filter((element) => moved(Number(element.getAttribute("data-line"))) === addition.line)[addition.ordinal];
               const all = holder?.textContent ?? "";
-              return { place: addition.place, side: addition.side, line: addition.line, ordinal: addition.ordinal, tag: addition.tag, parent: addition.parent,
+              const walker = holder && document.createTreeWalker(holder, 4);
+              let passed = 0;
+              let under;
+              for (let node = walker?.nextNode(); node && under === undefined; node = walker.nextNode()) {
+                if (addition.offset >= passed && addition.offset <= passed + node.data.length && node.data.length > 0) under = node.parentNode.outerHTML.slice(0, 120);
+                passed += node.data.length;
+              }
+              return { textNodeParent: under, place: addition.place, side: addition.side, line: addition.line, ordinal: addition.ordinal, tag: addition.tag, parent: addition.parent,
                 offset: addition.offset, near: addition.near, holder: holder?.localName, atOffset: all.slice(Math.max(0, addition.offset - 16), addition.offset + 16),
                 length: all.length, start: all.slice(0, 60), html: holder?.outerHTML.slice(0, 500) };
             });
