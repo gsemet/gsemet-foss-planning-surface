@@ -95,14 +95,23 @@ function analyse(profile, watch, top = 14) {
   });
   const best = (map) => [...map].sort((a, b) => b[1] - a[1]).slice(0, top)
     .map(([key, time]) => `      ${String(ms(time)).padStart(6)} ms  ${key}`).join("\n");
-  return { busy, gc, watched, self: best(self), inclusive: best(inclusive) };
+  const callers = new Map();
+  profile.samples.forEach((id, index) => {
+    const node = byId.get(id);
+    if (!/^(compareDocumentPosition|querySelectorAll|writeUtf8String|getBoundingClientRect)$/.test(node.callFrame.functionName)) return;
+    const chain = [node.callFrame.functionName];
+    for (let at = parent.get(id); at !== undefined && chain.length < 5; at = parent.get(at)) chain.push(keyOf(byId.get(at)));
+    const key = chain.join(" < ");
+    callers.set(key, (callers.get(key) ?? 0) + Math.max(0, profile.timeDeltas[index] ?? 0) / 1000);
+  });
+  return { busy, gc, watched, self: best(self), inclusive: best(inclusive), callers: best(callers) };
 }
 
 function report(title, profile, watch, detail) {
   const result = analyse(profile, watch);
   log(`  [${title}] busy ${ms(result.busy)} ms, gc ${ms(result.gc)} ms`);
   log(`    inclusive by name: ${[...result.watched].filter(([, v]) => v > 0.5).map(([k, v]) => `${k}=${ms(v)}`).join(" ")}`);
-  if (detail) log(`    top self:\n${result.self}\n    top inclusive:\n${result.inclusive}`);
+  if (detail) log(`    top self:\n${result.self}\n    top inclusive:\n${result.inclusive}\n    callers:\n${result.callers}`);
 }
 
 const PAGE_WATCH = [
@@ -271,6 +280,13 @@ async function main() {
     await node.post("Profiler.enable");
     await node.post("Profiler.setSamplingInterval", { interval: 500 });
 
+    if (process.argv.includes("--count")) {
+      await page.evaluate(() => {
+        window.__compare = 0;
+        const original = Node.prototype.compareDocumentPosition;
+        Node.prototype.compareDocumentPosition = function counted(other) { window.__compare += 1; return original.call(this, other); };
+      });
+    }
     for (let save = 0; save < SAVES; save += 1) {
       log(`\n=== comment ${save}${save === 0 ? " (first of the session)" : ""}`);
       const index = 11 + (11 + save * 9) * 0 + save * 9;
@@ -294,7 +310,7 @@ async function main() {
       });
       await pause(500);
 
-      const detail = save < 2;
+      const detail = save < 2 || save === SAVES - 1;
       await cdp.send("Profiler.start");
       let before = await metrics();
       await arm(page.mainFrame(), { start: "click", until: { kind: "selector", selector: BOX }, timeoutMs: 60000 });
@@ -366,6 +382,7 @@ async function main() {
       after = await metrics();
       ({ profile } = await cdp.send("Profiler.stop"));
       const answered = await page.evaluate(() => window.__posted.filter((m) => /^previewThreadChange/.test(m.type)).map((m) => m.type));
+      if (process.argv.includes("--count")) log(`compareDocumentPosition calls so far: ${await page.evaluate(() => window.__compare)}`);
       log(`box closed: ${await page.evaluate((box) => !document.querySelector(box), BOX)}, result ${JSON.stringify(result).slice(0, 120)}`);
       log(`page, apply: handler ${ms(applied.sync)} ms, to frame ${ms(applied.frame)} ms (${spent(before, after)}); marks ${marksBefore} -> ${applied.marks}; ${answered}`);
       report("page, apply", profile, PAGE_WATCH, detail);
