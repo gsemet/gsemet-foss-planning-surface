@@ -45,8 +45,8 @@ Grade: **1**. One helper on the writer's comment branch, equal to what the stock
 - [x] New or changed tests (they fail on the previous code): the writer wall and the sanitizer wall of the security test fail on the unfixed writer; `fastMystToHtml.test.ts` fails on the comment document without the fix.
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update` and `just requirements-lint` run.
 - [x] Changelog: one security-fix line under `## Unreleased`.
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates at `906aae2`: security test (28 cases), `fastMystToHtml.test.ts`, the two Chromium tests and `just requirements-lint` passed; the PR CI is the pre-push gate
+- [ ] Review: approved at `ac904d2`, committed as `906aae2` (unchecked until the closing)
 - [ ] CI green
 
 </details>
