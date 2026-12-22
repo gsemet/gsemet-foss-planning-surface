@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "title": "Initialise a new project on a planning surface",
-  "summary": "Grilling: a CLI init that creates a surface project (project.md, checkout.yml, chantier.yaml, clone, pointers) and checks what is left. Four starting cases; details still open.",
+  "summary": "Grilled: CLI init creates a surface project (project.md, checkout.yml, chantier.yaml, clone, optional repo creation, migration by move), re-runnable, checks what is left. Restating; destination open.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "a8a926b91b40fccc4e80dcf4c42e57ad62635cda2e1b94c6c7bb3478260f95d8",
+    "02-answers.md": "09d9789be7b6fac9b0773b139fea024555ce573e583e0dcdd2f7360e69a43eda",
     "intake/request.md": "1f94cae72f90aff9ce72742e1da43f0f8353b25f73ad068f893e8c9a5fdd0f5b"
   },
-  "summarized": "2026-12-16T15:37:54Z"
+  "summarized": "2026-12-22T12:33:57Z"
 }

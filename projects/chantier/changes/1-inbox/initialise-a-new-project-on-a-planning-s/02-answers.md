@@ -45,3 +45,11 @@ Moves: the CRs leave `.agents/changes/` for the surface's `projects/<name>/chang
 ## Q8. Writing in the surface while the Board (planning sync) is not running
 
 Writes locally, unpublished, says so, and the final check reminds it; published at the next Board (as an isolated Griller does).
+
+## Q9. Who creates the repository and the clone
+
+The CLI, as a named exception: `init --create-repo` runs `gh repo create` and `git clone` itself, on the user's yes (the flag is the yes). The exception is written in `CONSTITUTION.md` (a new forge write and a new git write of the CLI, like `issues on --create-label`) and in the "no setup" bullet of `AGENTS.md` for the network use.
+
+## Q10. Default visibility of a created repository
+
+Private; made public only on the user's word.
