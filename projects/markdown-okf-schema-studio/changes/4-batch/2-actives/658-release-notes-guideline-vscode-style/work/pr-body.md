@@ -41,10 +41,10 @@ No visual change, no change for the extension's users. The next release's notes 
 - [ ] New or changed tests: no behaviour change
 - [ ] Requirements: no SwRS touched
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just check` at `fb10a8a` ran every step; only `release-tests` failed, on 10 `test_copilot_plugin_publish.py` tests that stop on a Windows shim error of the local `gh` or `git` (not touched by this change); `test_guideline_isolation.py` passes
+- [x] Local gates: `just check` at `4d6b109` (carried to `fb10a8a`, same patch, over a clean rebase) ran every step; only `release-tests` failed, on 10 `test_copilot_plugin_publish.py` tests that stop on a Windows shim error of the local `gh` or `git` (not touched by this change); `test_guideline_isolation.py` passes
 - [x] Review: approved at `fb10a8a` (carried from `4d6b109` over a clean rebase)
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `fb10a8a`
+- [x] CI green at `fb10a8a`: checks, static, static-windows, security, embed and viewer-graph pass; the heavy jobs are skipped on a pull request
 
 </details>
 
