@@ -167,3 +167,65 @@
   ✔ replace a word (first) (1566.0085ms)
   ✔ insert a block (last) (1532.0783ms)
   ✔ change the frontmatter (1623.8277ms)
+  ✔ add a footnote (middle) (1932.0275ms)
+  ✔ remove a footnote (middle) (1963.1582ms)
+✔ an edited page is the loaded page: math (20018.5346ms)
+▶ an edited page is the loaded page: comments
+  ✔ replace a word (middle) (1767.785ms)
+  ✔ insert a block (middle) (1769.7479ms)
+  ✔ add a heading (middle) (1775.7678ms)
+  ✔ delete a block (middle) (1599.5901ms)
+  ✔ replace a word (constructs) (1860.5857ms)
+  ✔ insert a block (constructs) (1898.8535ms)
+  ✔ add a heading (constructs) (1756.0952ms)
+  ✔ replace a word (first) (1740.8946ms)
+  ✔ insert a block (last) (1714.7694ms)
+  ✔ change the frontmatter (1761.1433ms)
+  ✔ add a footnote (middle) (1953.9845ms)
+  ✔ remove a footnote (middle) (2046.1142ms)
+✔ an edited page is the loaded page: comments (21710.7198ms)
+▶ an edited page is the loaded page: diagrams
+  ✔ replace a word (middle) (1621.274ms)
+  ✔ insert a block (middle) (1748.9873ms)
+  ✔ add a heading (middle) (1735.6531ms)
+  ✔ delete a block (middle) (1746.8381ms)
+  ✔ replace a word (constructs) (1748.5882ms)
+  ✔ insert a block (constructs) (1734.5864ms)
+  ✔ add a heading (constructs) (1616.6734ms)
+  ✔ replace a word (first) (1716.0638ms)
+  ✔ insert a block (last) (1600.4699ms)
+  ✔ change the frontmatter (1716.446ms)
+  ✔ add a footnote (middle) (1917.8063ms)
+  ✔ remove a footnote (middle) (2163.9677ms)
+✔ an edited page is the loaded page: diagrams (21131.6179ms)
+▶ an edited page is the loaded page: docs/how-we-test.md
+  ✔ replace a word (first) (1713.0608ms)
+  ✔ insert a block (first) (1483.5859ms)
+  ✔ delete a block (first) (1432.6873ms)
+  ✔ replace a word (middle) (1416.6817ms)
+  ✔ insert a block (middle) (1434.2335ms)
+  ✔ delete a block (middle) (1448.3271ms)
+  ✔ replace a word (last) (1453.5378ms)
+  ✔ insert a block (last) (1464.0604ms)
+  ✔ delete a block (last) (1482.211ms)
+✔ an edited page is the loaded page: docs/how-we-test.md (13391.4176ms)
+▶ an edited page is the loaded page: docs/user/review-comments.md
+  ✔ replace a word (first) (1532.1078ms)
+  ✔ insert a block (first) (1396.9816ms)
+  ✔ delete a block (first) (1385.6585ms)
+  ✔ replace a word (middle) (1363.7722ms)
+  ✔ insert a block (middle) (1350.0675ms)
+  ✔ delete a block (middle) (1366.9672ms)
+  ✔ replace a word (last) (1398.3244ms)
+  ✔ insert a block (last) (1384.1254ms)
+  ✔ delete a block (last) (1366.139ms)
+✔ an edited page is the loaded page: docs/user/review-comments.md (12607.7694ms)
+ℹ tests 207
+ℹ suites 0
+ℹ pass 207
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 351591.6931
+EXIT=0
