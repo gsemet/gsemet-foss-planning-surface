@@ -172,3 +172,9 @@ Confirmed by the user as proposed:
 3. The brief is produced whole by a tool and the Driver fetches it itself, with no hand copy; the write guard knows the Driver's folders.
 4. An unreachable remote Driver, a lease that lapsed while it waits, and clocks that differ are seen and said clearly.
 Out of this CR: spec amendments against the round limit, taking over by hand ("I took over"), the floor 10 incident, the per-surface cap on workers (its own P1).
+
+## Q38 Allocation criteria (2026-12-22)
+The user: for now, no automatic choice by load. A Driver goes to another environment only on the user's request, or when the capability the CR needs (e.g. macOS) is not available on the local machine. Load-based choice, per-environment caps and allow-lists are left for later.
+
+## Q39 Destination (2026-12-22)
+The user: stays in P2, grill open. Not made ready for a batch yet.

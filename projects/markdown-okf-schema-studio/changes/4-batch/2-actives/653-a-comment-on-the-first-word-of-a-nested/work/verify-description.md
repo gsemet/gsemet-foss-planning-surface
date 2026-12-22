@@ -1,15 +1,13 @@
-# Description pass CR-653 (PR 768)
+# Description pass CR-653 (PR 768), second
 Result: VERIFIED
-Head: 24e49ec468022a7438ca2727772a281762ccc650
-Judged: `gh pr view 768 --json body` at headRefOid 24e49ec468022a7438ca2727772a281762ccc650, against verify.md (same head) and `git diff origin/main...HEAD`.
+Head: a7574a5a1c448a0b7670b31f7e7d58222ce0ce6d
+Judged: `gh pr view 768 --json body,headRefOid` (head a7574a5a, draft) = work/pr-body.md; against verify.md (a7574a5 delta pass, 24e49ec carried) and `git diff <base>..HEAD` (44 files).
 
-- Renders: sections Summary, Deliverables, Blast radius, Autonomous decisions, Known gaps, Test plan; no image; no empty section.
-- Diff match: catalogue, start resolver, repair, move, title markers (commentMarkers, mystGridToctree, selectionBetween, rawCopy), matrices, justfile, requirements, CFM, docs and skill are all in the diff and in the body.
-- Proofs: 301 JS and 304 Python cases (items 6), 34 of 34 Chromium (item 8), real window VS Code 1.151.0 (item 10), GitHub renderer (item 7), CI at head and heavy run at 86a58b48 (item 11), all with SHA in verify.md.
-- Gaps: footnote worse than spec, no tab-title Chromium row, no whole local check/preflight: all stated. verify.md `UNVERIFIED: none`.
-- Decisions: the four in verify.md "Deviations judged" are present, none invented.
-- Review box: none. No `issue:` ticket needed. Test plan boxes all have recorded proof.
+- Renders: six sections, no image, no empty section.
+- Diff match: catalogue, resolver, repair, move, title markers, matrices, justfile, requirements (045,046,049,055,064?,082,083 in diff or log), CFM in place, docs, skill; task-box fix (8ae6c18b) now in Summary and decisions.
+- Proofs with SHA: tests and 34/34 Chromium at a7574a5 (delta-tests, chromium logs), sphinx-check and real window carried from 24e49ec with reason, GitHub renderer (item 7), CI green at a7574a5 (gh pr checks). Unchecked heavy-run box deliberate, stated as not yet green.
+- Footnote cost: body, SwRS-046 S2 and docs/user/review-comments.md agree ("[^1] as a link, footnote text as a code block"); "owner accepted" matches his answer.
+- Review box none; no issue ticket needed; no STALE mark; no internal reference.
+- Minor note: body says "301-case JS matrix ... pass at a7574a5"; verify.md records 301 at 24e49ec and 510 tests including placementMatrix at a7574a5, no per-count at the new head. Not a fault.
 
-Wording: Autonomous decisions: "The first spec text had one space." -> "The first design had one space."
-Wording: Autonomous decisions: "worse than the \"one more break\" the specification stated; the requirement wording says so." -> "worse than the \"one more break\" first planned; the requirement wording says so."
-Wording: Known gaps: "worse than the \"one more break\" the specification stated; it is written" -> "worse than the \"one more break\" first planned; it is written"
+Wording: 0

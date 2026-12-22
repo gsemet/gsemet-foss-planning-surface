@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Run Drivers on other T3 Code environments (Foreman allocates)",
-  "summary": "P2, grill open: code CR scope confirmed (Driver on a linked environment, Driver observes/Board records, whole tool-made brief, unreachable/lease/clock). Open: allocation criteria beyond capability, destination, then restate.",
+  "summary": "P2, grill open by the user's choice: code CR scope confirmed (Driver on a linked environment on request or missing capability; Driver observes, Board records; whole tool-made brief; unreachable/lease/clock said clearly). Not ready for a batch.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "01-intent.md": "d889e57a1480d2a8cc52b2e90c50a9ab3fc20971a85b01a727379f738cf233ef",
-    "02-answers.md": "e51fa3433db919157932e7e49ddc346728fa1d248913d772ec95d2f4aac4b0e9",
+    "01-intent.md": "5078c7a41695d4cab161152bf98ad36d4c5bd3c95edd2bd3d8b3735f29427374",
+    "02-answers.md": "92d9e15c42bced33ebe3993a4254073147b07af57910a5424853bc62cd31d5bc",
     "intake/request.md": "f5b2770fc937b9a1c411c0ea92763cdcaef1eec7c78072baf5e292b6d825f8a8"
   },
-  "summarized": "2026-12-21T22:47:53Z"
+  "summarized": "2026-12-22T12:33:08Z"
 }

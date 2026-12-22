@@ -1,7 +1,34 @@
-# Verify CR-653: first-word comment start (PR 768, draft)
+# Verify CR-653: first-word comment start (PR 768, draft), delta pass at a7574a5
+Result: VERIFIED. Delta of rounds 4 and 5 proved at the head below; the rest carried from 24e49ec.
+Head: a7574a5a1c448a0b7670b31f7e7d58222ce0ce6d
+open: none
+Wording: Autonomous decisions: "Deleting such a thread removes one space of an author's own multi-space gap." -> "Deleting such a thread gives back every space the author wrote." (stale since 8ae6c18)
+Wording: Test plan: "pass at 24e49ec" / "(34 of 34) at 24e49ec" / "Real Studio window ... at 24e49ec" / "CI is green at 24e49ec" / "Verified at 24e49ec" -> name a7574a5 (heavy run needed at the new head)
+Wording: Test plan: "the heavy CI run is green at 86a58b4, and the only later change is the changelog line" -> not true any more (a task-box fix and a test change came after); name what the new head's heavy run covers
+Wording: Known gaps/Deliverables: add the task-box fix to the Summary (deleting a task-item thread keeps every space)
 
-Result: VERIFIED, normal pass, all 11 evidence items proved at the head below.
-Head: 24e49ec468022a7438ca2727772a281762ccc650
+## Delta pass at a7574a5 (base 317a39d)
+Interdiff: `git range-diff` shows commits 1-2 as rebase noise only (changelog line, requirements log context), plus two new commits: 8ae6c18b (inFileCatalogue.ts: the task-box start always adds one space; inFileStart.ts and REVIEW-045 marker line; two catalogue rows) and a7574a5a (inFileRepair.test.ts helper; SwRS-046 S2 and docs/user/review-comments.md wording).
+
+### (a) Specification still met at a7574a5
+- Command: `npx tsc -p .` then `node --import ./scripts/register-myst-patches.mjs --test` on inFilePlacement, placementCatalogue, inFileStart, inFileRepair, inFileTextMove, inFileTextMoveStart, consecutiveThreads, placementMatrix (JS reader matrix, rendering unchanged) and session commentRepairOnSave, textRetargetComments: 510 tests, 510 pass, 0 fail (`verifier/evidence/delta-tests-a7574a5.log`). The old-form repair rows pass with the new helper (the 'task item (R1)' row that was red in CI included).
+- Chromium rows `STUDIO_REQUIRE_CHROMIUM=1` commentInContainerInChromium + textGripDragInChromium: 34 tests, 34 pass (`chromium-a7574a5.log`): highlight is exactly the word, both grips, drag to the first character, as at 24e49ec.
+- Not rerun: Python `just sphinx-check` (the delta changes only the task-item space count, the JS matrix cases for it pass; CI static, static-windows green at the head) and the real VS Code window (cases were nested note, card, list item, paragraph: none a task item). Both carried from 24e49ec with that reason.
+- CI: `gh pr checks 768`, run 51054163887: checks, embed, report, security, static, static-windows, viewer-graph, visual x4, visual-scope pass; the real-window jobs skip on a PR. Remote branch head = a7574a5a (git ls-remote).
+
+### (b) Task-item thread deleted keeps every space
+- Independent probe (`work/scratch/task-spaces-probe.cjs`, run with the project's loader): for a task item with 1, 2, 3, 5 spaces, a tab, and space+tab after `[x]` and `[ ]`, in LF and CRLF, plan a new thread on the first word with `planNewThread`, read it back, `planDelete`, compare with the source: 24 cases, 0 differences (`task-spaces-probe-a7574a5.log`).
+- Catalogue rows added in 8ae6c18 (two and three spaces, LF and CRLF) pass inside the 510.
+- Side effect judged: with a 1-space item the writer now gives 2 spaces (always-one-space added), so the MyST-Parser/Sphinx checkbox still holds, as 'item 6' at 24e49ec proved for two spaces.
+
+### (c) The three wordings agree
+- SwRS-046 S2 row (line 145): "shows `[^1]` as a link in the text and the footnote's text as a code block".
+- docs/user/review-comments.md line 84: "`[^1]` as a link and the footnote's text as a code block".
+- PR body Known gaps (as posted, read with `gh pr view 768`): "`[^1]` shows as a link and the footnote body as a code block ... the owner should confirm it". Same cost. Note: the owner has since accepted it ("Accept, documented"); the PR body still says "the owner should confirm it" (Wording: Known gaps: "the owner should confirm it" -> "the owner accepted it").
+- grep for other statements of the footnote cost (md files): only these and the requirements log, which agrees.
+
+## Carried from 24e49ec (below, unchanged)
+
 Base judged for before: origin/main e4516b2a10b095d1881971f302ffeb08ee6ebad5
 open: none
 Not run: `just check` (whole) and `just preflight`; I ran the targeted tests, `just sphinx-check`, the Chromium rows, the real window and the CI list instead (item 11).
@@ -11,7 +38,7 @@ Deviations judged, all disclosed in the PR and the docs, none a failure:
 - Footnote R3 in a plain reader reads as a link reference definition: WORSE than the spec's "one more break" (shows `[^1]` as a link and the footnote body as a code block). Documented in SwRS-046 S2; the owner should confirm it.
 - CFM 0.1 edited in place on the owner's word of 2026-12-21, against the CONTRIBUTING version rule.
 
-All proofs below judged the head 24e49ec468022a7438ca2727772a281762ccc650 unless a line says "base". Evidence files are in `verifier/evidence/` (text only, the home folder is replaced by `<HOME>`). No image was captured, so the look check does not apply. The tests were run from the worktree (`out/` rebuilt with `npx tsc -p .`, git status stayed clean).
+Items below judged the head 24e49ec (carried from 24e49ec at the new head: the rebases changed no placement code, see the delta section)468022a7438ca2727772a281762ccc650 unless a line says "base". Evidence files are in `verifier/evidence/` (text only, the home folder is replaced by `<HOME>`). No image was captured, so the look check does not apply. The tests were run from the worktree (`out/` rebuilt with `npx tsc -p .`, git status stayed clean).
 
 ## Item 1. The reproduction fails on the base, passes at the head
 - Head: `placementCatalogue.test.ts` (28 rows, LF and CRLF, including the reproduction table rows) passes, in `core-session-tests-24e49ec.log`.
