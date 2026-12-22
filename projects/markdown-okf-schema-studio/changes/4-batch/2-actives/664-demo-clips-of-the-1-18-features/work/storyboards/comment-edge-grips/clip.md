@@ -41,3 +41,11 @@ date: 2026-12-22
 | Text 2 *(on screen)* | …and where it starts: the **markers** move in the file |
 
 ![The start moved: the highlight and both markers in their new places](frames/start-moved.png)
+
+## Review notes
+
+- Draft, trial take of round 1. All kit checks pass (`check.json`). Sheet: `contact-sheet.png`.
+- 9.0 s. No zoom: both panes stay in view, so the markers are seen to move while the highlight does.
+- The raw text is shown on the left although the specification asks for no window layout here.
+- The comment of the stage has a fixed date, shown in the popover.
+- The popover covers the second line of the paragraph while open; Studio hides it during a drag.

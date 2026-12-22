@@ -112,8 +112,8 @@ export async function setup(t) {
   await frame.locator("[data-okf-comment-popover]").first().waitFor({ state: "visible", timeout: 3000 });
   await frame.locator('[data-okf-comment-text-grip="end"]').first().waitFor({ state: "attached", timeout: 3000 });
   const offset = await (await frame.frameElement()).boundingBox();
-  const heading = await t.rectOf(frame.locator("#sphinx-myst-preview-content h1").first(), true);
-  await t.moveTo(offset.x + heading.x + heading.w + 40, offset.y + heading.y + heading.h / 2, 0.1);
+  // Off the heading and the popover: a heading under the pointer shows its fold control.
+  await t.moveTo(offset.x + offset.width * 0.75, offset.y + offset.height * 0.88, 0.1);
   await t.sleep(800);
 }
 
@@ -159,7 +159,7 @@ export async function run(t) {
   await drag(t, frame, "start", { word: "keeps", edge: "from" }, 1.4);
   await shows(AFTER);
   const offset = await (await frame.frameElement()).boundingBox();
-  await t.moveTo(offset.x + offset.width * 0.75, offset.y + offset.height * 0.7, 0.6);
+  await t.moveTo(offset.x + offset.width * 0.75, offset.y + offset.height * 0.88, 0.6);
   await at(8.3);
   t.keyFrame("start-moved");
   t.record("pasteWidgets", await page.locator(".post-edit-widget").count());
