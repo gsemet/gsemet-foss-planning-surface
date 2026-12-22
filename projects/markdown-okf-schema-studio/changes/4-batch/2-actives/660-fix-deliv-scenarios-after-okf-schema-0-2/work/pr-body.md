@@ -11,7 +11,7 @@ under each scenario that lost one.
 | Requirement | Reworded | Test that carries it |
 | --- | --- | --- |
 | SwRS-MDOKFSTUDIO-DELIV-001 | statement, description, S1 (plain code blocks, a Known issue for the missing line numbers), S3 (the build stops), S5, S6, S7 | `siteLayout.browser.test.ts`, `okfreqChunks.test.ts`, `write.test.ts`, `manifest.test.ts` |
-| SwRS-MDOKFSTUDIO-DELIV-008 | S2 legend, S4 (width rounded to the pixel) | `siteLayout.browser.test.ts` (width and overlap checks on every map, at 1280 and 800 px) |
+| SwRS-MDOKFSTUDIO-DELIV-008 | S2 legend, S4 (width rounded to the pixel; the overlap clause is a Known issue) | `siteLayout.browser.test.ts` (width check on every map, at 1280 and 800 px) |
 | SwRS-MDOKFSTUDIO-DELIV-009 | S5 | `siteLayout.browser.test.ts`, `okfreqChunks.test.ts` |
 | SwRS-MDOKFSTUDIO-DELIV-011 | S2 | `write.test.ts` |
 | SwRS-MDOKFSTUDIO-DELIV-036 | statement, description, S1, S2 (waiver badge only in the acceptance-paths coverage mode) | `chunks.test.ts`, `okfreqChunks.test.ts` |
@@ -46,8 +46,7 @@ Outcome of each clause the old text carried:
 ## Changes
 
 - `requirements/tiers/swrs/delivery/`: the thirteen SwRS above; `requirements/tiers/log.md` has a dated entry.
-- `test/site/siteLayout.browser.test.ts`: width check on every map, the overlap test ported from the deleted
-  viewer tests (tolerance unchanged), the home example, the retired requirement row, the "How it works" diagram.
+- `test/site/siteLayout.browser.test.ts`: width check on every map, the home example, the retired requirement row, the "How it works" diagram.
 - `test/site/requirementsSite/`: `okfreqChunks.test.ts` and `scratchBundle.ts` (new), `chunks.test.ts`,
   `write.test.ts` (the "not a manifest" case and the search index).
 - `package.json`, `.github/workflows/ci.yml`, `justfile`, `CONTRIBUTING.md`, `docs/how-we-test.md`: what the
@@ -66,15 +65,20 @@ Grade: **1**. Requirement text, tests and CI comments; the only runtime change i
 ## Autonomous decisions
 
 - DELIV-001 S6 is reworded and kept rather than removed, because a test shows the nearest case that exists.
+- The overlap clause of DELIV-008 S4 has no test and a Known issue, on the owner's answer ("Overlap test out,
+  Known issue"): the ported overlap test failed on Linux CI at the previous head, and no limit was loosened. The
+  width check stays on every map and passes on Linux CI.
 - DELIV-012 S7 is left out: it had no marker before the okfreq switch either.
 - DELIV-001 S2 and DELIV-009 S2 are left out for the same reason.
 
 ## Known gaps
 
-- On Windows fonts the DELIV-008 S4 overlap test reports 1.2 px of overlap (0.5 px allowed) between the label
-  of SwRS-MDOKFSTUDIO-EDIT-118 and a state circle on the map of StRS-MDOKFSTUDIO-EDIT-015, at 1280 and 800 px.
-  The tolerance is unchanged and the test is not skipped; Linux CI decides.
-  **UNVERIFIED:** the Linux result, until CI has run at this head.
+- DELIV-008 S4 overlap clause: no test covers it (Known issue in the SwRS). On Linux CI at the previous head
+  (3df3e5e) the ported test found 18 cases at 1280 px and the same 18 at 800 px, all drawn by okfreq: 4 labels
+  over a state circle (StRS-MDOKFSTUDIO-EDIT-015 with SwRS-MDOKFSTUDIO-EDIT-118, PREVIEW-005 with PREVIEW-017,
+  TABLE-001 with TABLE-021, TABLE-005 with TABLE-022) and 14 texts past the map on 12 pages (DELIV-007, EDIT-002,
+  EDIT-006 twice, EDIT-011, FM-003, FM-006, PREVIEW-003, PREVIEW-006, PREVIEW-012, REVIEW-003, REVIEW-004,
+  TABLE-002, TRUST-004). Windows fonts show only EDIT-015 (1.2 px). The test comes back once okfreq is fixed.
 - **UNVERIFIED:** the `viewer-graph` job (okfreq and Mermaid in Chromium on Linux, total time under its
   15-minute timeout); it did not run locally.
 - `just check` is red on the author's Windows machine for two causes outside this change (shim errors in
@@ -88,7 +92,7 @@ Grade: **1**. Requirement text, tests and CI comments; the only runtime change i
 - [x] Requirements: SwRS updated, markers in tests, `just requirements-update`, `just requirements-lint`, `just check-markers`, `okfreq validate --check-links` pass
 - [x] Changelog: No user-facing change
 - [ ] Local gates: `requirementsSite/*.test.js`, `howWeTest`, `howWeShip`: 69 pass, 0 skipped; `just check` not green locally (see Known gaps)
-- [ ] Review
+- [x] Review: inspector approved r3 at c21476f (committed as c21476f)
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
