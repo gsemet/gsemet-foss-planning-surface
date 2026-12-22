@@ -38,6 +38,7 @@ Grade: 2
 ## Known gaps
 
 - One finding of the security report, the repeated reading of overlapping comments, is not fully closed: dropping those comments from the list, or correcting their line numbers, would change the threads or blank lines shown.
+- A crafted file where many overlapping blocks each read a large image target can still be slow: that text is joined and read once per target line, up to 1,000 times, as before.
 - Each of up to 1,000 overlapping threads can still list up to 200 messages, and that list is still copied and sent to the preview.
 
 ## Test plan

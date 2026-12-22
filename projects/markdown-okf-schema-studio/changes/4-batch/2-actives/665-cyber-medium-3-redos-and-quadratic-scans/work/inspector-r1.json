@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "b25bc32e246e87be9db095bb6e24e6c27063eb17", "blocking": [], "minor": ["src/core/comments/inFileBlockRead.ts:66: a large image target body shared by many <target> lines is still joined and parsed once per line (up to 1,000, as before), so a crafted file may still stall; the PR \"Known gaps\" does not say so."], "confidence": 0.8}
