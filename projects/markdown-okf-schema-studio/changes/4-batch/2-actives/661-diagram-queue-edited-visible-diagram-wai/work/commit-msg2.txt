@@ -1,0 +1,3 @@
+docs: state the measured redraw time of an edited diagram in the changelog
+
+Assisted-by: Claude:Sonnet-5.6
