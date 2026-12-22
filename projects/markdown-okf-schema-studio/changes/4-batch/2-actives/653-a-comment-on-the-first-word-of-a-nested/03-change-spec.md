@@ -179,7 +179,7 @@ Texte[^1].
     Installer<!-- COMMENT:t_x:end --> le **serveur**.
 ```
 
-An item that starts with emphasis keeps R3 (one form whatever the item holds).
+An item whose first word sits in emphasis (`- **Inner** text`): a selection that starts at the emphasis mark keeps R3 (marker before the mark); a selection that starts at the word, after the mark, is R0 inside the emphasis (`- **<start>Inner**`). Both read valid in every reader measured (round 3 correction of the earlier "keeps R3 whatever the item holds").
 
 ### R4. A whole block
 
