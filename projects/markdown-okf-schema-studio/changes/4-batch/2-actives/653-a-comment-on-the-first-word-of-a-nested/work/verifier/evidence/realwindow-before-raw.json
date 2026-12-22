@@ -1,0 +1,44 @@
+[
+ {
+  "name": "nested admonition",
+  "selected": "Inner ",
+  "saved": "Intro.<!-- COMMENT:t_556b4238:start -->\n\n::::{note}\n:::{tip}\nInner<!-- COMMENT:t_556b4238:end --> words here.\n:::\n::::\n\n<!-- COMMENT:t_556b4238:thread ... -->\n",
+  "highlight": "Inner",
+  "grips": [],
+  "badges": 0,
+  "noHighlight": false
+ },
+ {
+  "name": "second card",
+  "selected": "Second ",
+  "saved": "::::{grid} 2\n\n:::{grid-item-card}\nOne.\n:::\n\n:::{grid-item-card}\n:class: tip<!-- COMMENT:t_68a06a36:start -->\nSecond<!-- COMMENT:t_68a06a36:end --> card text.\n:::\n\n::::\n\n<!-- COMMENT:t_68a06a36:thread ... -->\n",
+  "highlight": "",
+  "grips": [],
+  "badges": 1,
+  "noHighlight": true
+ },
+ {
+  "name": "list item",
+  "selected": "Second ",
+  "saved": "Intro.\n\n- First item<!-- COMMENT:t_b629bda2:start -->\n- Second<!-- COMMENT:t_b629bda2:end --> item text\n\n<!-- COMMENT:t_b629bda2:thread ... -->\n",
+  "highlight": "Second",
+  "grips": [
+   "start",
+   "end"
+  ],
+  "badges": 0,
+  "noHighlight": false
+ },
+ {
+  "name": "paragraph",
+  "selected": "Inner ",
+  "saved": "Intro.<!-- COMMENT:t_9a1aa419:start -->\n\nInner<!-- COMMENT:t_9a1aa419:end --> words here.\n\n<!-- COMMENT:t_9a1aa419:thread ... -->\n",
+  "highlight": "Inner",
+  "grips": [
+   "start",
+   "end"
+  ],
+  "badges": 0,
+  "noHighlight": false
+ }
+]
