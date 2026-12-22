@@ -10,7 +10,17 @@ No defect was found, so `src/` does not change. The pull request pins the behavi
 - Two Chromium cases in the default CI: an edit sent as the whole content after a comment, and an edit after a comment deleted in place.
 - The second row of scenario S16 of `SwRS-MDOKFSTUDIO-WORK-015` now names the whole content, a deletion and edit mode.
 
-Why the record cannot go stale: after each in-place comment change, the page renumbers the blocks and then the record follows (`followThreadChange`), so the record and the page agree before the next patch, on both patch paths. The tests fail when that renumbering is skipped (two deliberate defects, kept out of the commit).
+Sequences run in the real window, each compared with a preview opened on the same text, and the way the host sent the edit:
+
+| Sequence | Path |
+| --- | --- |
+| 1. Comment created, then an edit that brings the blocks below back to their former lines | delta |
+| 2. The same, with an edit of the first and the last chunk | whole content |
+| 3. Comment deleted, then an edit that brings the blocks back | whole content |
+| 4a. Sequence 1 with edit mode on, blank lines and an insertion bar below the comment | delta |
+| 4b, 4c. Sequences 2 and 3 with edit mode on | whole content |
+
+Why the record cannot go stale: `followThreadChange` keeps the records with the page after each in-place comment change, on both patch paths. After the page renumbers the blocks, the record follows, so the record and the page agree before the next patch. In detail: after each in-place comment change, the page renumbers the blocks and then the record follows (`followThreadChange`), so the record and the page agree before the next patch, on both patch paths. The tests fail when that renumbering is skipped (two deliberate defects, kept out of the commit).
 
 ## Blast radius
 
