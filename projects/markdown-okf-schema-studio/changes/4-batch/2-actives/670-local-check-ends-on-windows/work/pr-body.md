@@ -49,7 +49,7 @@ every line names one pull request, and a second run prints `No line to update`.
 ## Changes
 
 - `scripts/node-test.mjs` and its preload `scripts/node-test-watch.mjs`: a 30-minute limit per test
-  file for the suites `just check` runs; processes are stopped by their recorded ids only.
+  file for the Node suites `just check` runs; processes are stopped by their recorded ids only.
 - `test/site/cfmSpec.browser.test.ts`: skips without the web host bundle (fails when Chromium is
   required) and always closes what it opens.
 - `test/build/test_copilot_plugin_publish.py`: copies the real Node.js executable, not a scoop shim.
@@ -107,8 +107,9 @@ change. A plain revert undoes all of it.
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: No user-facing change
 - [x] Local gates at `442adef`: `just check` passed (18 steps, 919 s) on Windows;
-      `just requirements-ids-check` passed. Before the commit, on the same files but two test and
-      runner corrections, `just check` passed with the `node` of scoop (840 s) and of fnm (1044 s).
+      `just requirements-ids-check` passed, locally and in the CI `static` job. Before the commit,
+      on the same files but two test and runner corrections and the requirement's known issues,
+      `just check` passed with the `node` of scoop (840 s) and of fnm (1044 s).
 - [x] Review: approved at `ea6babe` with the change uncommitted, committed unchanged as `442adef`
 - [x] Verified at `442adef`
 - [x] CI green at `442adef`
