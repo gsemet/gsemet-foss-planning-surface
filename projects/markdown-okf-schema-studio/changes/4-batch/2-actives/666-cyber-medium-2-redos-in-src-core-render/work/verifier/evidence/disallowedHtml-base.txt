@@ -1,0 +1,25 @@
+✔ the shared list holds the nine names of the GFM tagfilter (1.02ms)
+✔ each of the nine tags is shown as text alone in a block, in a sentence and in nested form (459.8771ms)
+✔ mixed case, attributes and a lone unclosed tag are shown as text and keep the text after them (11.4455ms)
+✔ the nine tags are shown as text in a details element and in an included file (17.3073ms)
+✔ the nine tags are shown as text in a raw table cell and the rest of the table stays (6.8493ms)
+✔ one of the nine tags inside a raw block removed with its content goes with it, the text after stays (26.1103ms)
+✔ one of the nine tags inside a removed container written in a sentence or cut by a blank line is shown as text: the limit (51.86ms)
+✔ one of the nine tags inside an SVG picture is removed from it, except the SVG title that names the picture (4.4459ms)
+✔ one of the nine tags inside an SVG picture cut by a blank line is removed too, T stays only for the SVG title (3.1353ms)
+✔ one of the nine tags inside a raw table element that is removed with its content goes with it (9.5335ms)
+✔ a raw embed element in a table cell is removed, and as a void element it holds nothing: the nine tags after it show as text (2.8652ms)
+✔ one of the nine tags directly in a raw table, outside any cell, shows its text above the table (6.1479ms)
+✔ a table written inside one of the nine tags does not shift the alignment of the tables after it (6.2748ms)
+✔ the other refused elements are still removed with their content (1.6575ms)
+✔ the shown tags keep their source line and the HTML export holds no such element (3.3131ms)
+✔ an incremental update of a large document shows the tags as text, as a whole render does (25.9229ms)
+✔ 100 000 characters of unclosed tags stay linear: under 3 seconds (2045.8034ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2899.3587

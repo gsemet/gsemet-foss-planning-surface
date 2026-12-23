@@ -1,0 +1,17 @@
+head bare-colour | 2000 | 939 ms
+base bare-colour | 2000 | 1001 ms
+head bare-details-open | 2000 | 359 ms
+base bare-details-open | 2000 | 418 ms
+head bare-kbd-class | 2000 | 418 ms
+base bare-kbd-class | 2000 | 416 ms
+head bare-a | 2000 | 60 ms
+base bare-a | 2000 | 65 ms
+head bare-a | 4000 | 58 ms THREW Maximum call stack size exceeded
+base bare-a | 4000 | 62 ms THREW Maximum call stack size exceeded
+head bare-b | 4000 | 67 ms THREW Maximum call stack size exceeded
+base bare-b | 4000 | 65 ms THREW Maximum call stack size exceeded
+base stack-details-blocks | 2300 | 137 ms THREW Maximum call stack size exceeded
+base colour-closed | 2000 | 1171 ms
+base strike | 8000 | 853 ms
+base stack-details-thread | 5000 | 377 ms THREW Maximum call stack size exceeded
+base a-open | 4000 | 129 ms THREW Maximum call stack size exceeded

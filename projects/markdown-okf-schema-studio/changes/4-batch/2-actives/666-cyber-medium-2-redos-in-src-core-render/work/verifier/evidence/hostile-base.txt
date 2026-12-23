@@ -1,0 +1,298 @@
+✖ 12,000 distinct math spans in one paragraph are placed within a second (5150.6293ms)
+✖ 40,000 unclosed div tags in one HTML block are searched for an admonition within a second (4662.7135ms)
+✖ 100,000 spaces in a string of a front matter object are shown within a second (5221.7905ms)
+✖ a data cell of 100,000 digits and a letter is read within a second, as text (7295.3711ms)
+✖ a toctree entry holding 100,000 spaces is listed within a second (5306.3633ms)
+✖ a first heading holding 60,000 spaces is read within a second (5822.6474ms)
+✖ a first heading of 100,000 opening brackets is read within a second (5107.4168ms)
+✖ a tag name followed by 100,000 spaces and no > is read within a second, as no context tag (5459.2649ms)
+✖ the tag lines of 60,000 unclosed tags are read within a second (4638.8241ms)
+✖ 240,000 tag starts that share one quoted value are read within a second (5035.8621ms)
+✖ <details> and 100,000 spaces are read within a second (6577.6177ms)
+✖ an unclosed <details> block with 450,000 spaces is read within a second (5431.4892ms)
+✖ 20,000 <details> never closed wrap nothing, within a second (4608.4217ms)
+✖ 20,000 <kbd> never closed wrap nothing, within a second (4487.4742ms)
+✖ 20,000 <span style="color:red"> never closed wrap nothing, within a second (5186.088ms)
+✖ a comment thread beside 25,000 <details> never closed is read within three seconds (8065.326ms)
+✖ a glob of 14 wildcards is matched against a name of 30 letters within a second (4872.1894ms)
+✖ a glob whose class starts with ] lists nothing within a second (4025.1671ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 0
+ℹ fail 18
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 97152.8571
+
+✖ failing tests:
+
+test at out\verifier-base\out\test\core\render\linearScans.test.js:69:22
+✖ 12,000 distinct math spans in one paragraph are placed within a second (5150.6293ms)
+  AssertionError [ERR_ASSERTION]: took 5148 ms
+      at quickly (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:60:12)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:77:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\verifier-base\out\test\core\render\linearScans.test.js:81:22
+✖ 40,000 unclosed div tags in one HTML block are searched for an admonition within a second (4662.7135ms)
+  AssertionError [ERR_ASSERTION]: took 4662 ms
+      at quickly (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:60:12)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:82:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\verifier-base\out\test\core\render\linearScans.test.js:86:22
+✖ 100,000 spaces in a string of a front matter object are shown within a second (5221.7905ms)
+  AssertionError [ERR_ASSERTION]: took 5221 ms
+      at quickly (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:60:12)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:89:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\verifier-base\out\test\core\render\linearScans.test.js:93:22
+✖ a data cell of 100,000 digits and a letter is read within a second, as text (7295.3711ms)
+  AssertionError [ERR_ASSERTION]: took 7296 ms
+      at quickly (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:60:12)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:95:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\verifier-base\out\test\core\render\linearScans.test.js:99:22
+✖ a toctree entry holding 100,000 spaces is listed within a second (5306.3633ms)
+  AssertionError [ERR_ASSERTION]: took 5306 ms
+      at quickly (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:60:12)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:103:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\verifier-base\out\test\core\render\linearScans.test.js:108:22
+✖ a first heading holding 60,000 spaces is read within a second (5822.6474ms)
+  AssertionError [ERR_ASSERTION]: took 5823 ms
+      at quickly (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:60:12)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:110:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\verifier-base\out\test\core\render\linearScans.test.js:113:22
+✖ a first heading of 100,000 opening brackets is read within a second (5107.4168ms)
+  AssertionError [ERR_ASSERTION]: took 5107 ms
+      at quickly (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:60:12)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:115:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\verifier-base\out\test\core\render\linearScans.test.js:118:22
+✖ a tag name followed by 100,000 spaces and no > is read within a second, as no context tag (5459.2649ms)
+  AssertionError [ERR_ASSERTION]: took 5459 ms
+      at quickly (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:60:12)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:120:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\verifier-base\out\test\core\render\linearScans.test.js:124:22
+✖ the tag lines of 60,000 unclosed tags are read within a second (4638.8241ms)
+  AssertionError [ERR_ASSERTION]: took 4638 ms
+      at quickly (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:60:12)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:125:22)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\verifier-base\out\test\core\render\linearScans.test.js:128:22
+✖ 240,000 tag starts that share one quoted value are read within a second (5035.8621ms)
+  AssertionError [ERR_ASSERTION]: took 5035 ms
+      at quickly (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:60:12)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:130:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\verifier-base\out\test\core\render\linearScans.test.js:133:22
+✖ <details> and 100,000 spaces are read within a second (6577.6177ms)
+  AssertionError [ERR_ASSERTION]: took 6575 ms
+      at quickly (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:60:12)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:136:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\verifier-base\out\test\core\render\linearScans.test.js:140:22
+✖ an unclosed <details> block with 450,000 spaces is read within a second (5431.4892ms)
+  AssertionError [ERR_ASSERTION]: took 5431 ms
+      at quickly (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:60:12)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:141:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\verifier-base\out\test\core\render\linearScans.test.js:145:26
+✖ 20,000 <details> never closed wrap nothing, within a second (4608.4217ms)
+  AssertionError [ERR_ASSERTION]: took 4606 ms
+      at quickly (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:60:12)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:147:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\verifier-base\out\test\core\render\linearScans.test.js:145:26
+✖ 20,000 <kbd> never closed wrap nothing, within a second (4487.4742ms)
+  AssertionError [ERR_ASSERTION]: took 4486 ms
+      at quickly (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:60:12)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:147:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\verifier-base\out\test\core\render\linearScans.test.js:145:26
+✖ 20,000 <span style="color:red"> never closed wrap nothing, within a second (5186.088ms)
+  AssertionError [ERR_ASSERTION]: took 5185 ms
+      at quickly (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:60:12)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:147:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\verifier-base\out\test\core\render\linearScans.test.js:153:22
+✖ a comment thread beside 25,000 <details> never closed is read within three seconds (8065.326ms)
+  AssertionError [ERR_ASSERTION]: took 7631 ms
+      at quickly (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:60:12)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:162:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\verifier-base\out\test\core\render\linearScans.test.js:172:22
+✖ a glob of 14 wildcards is matched against a name of 30 letters within a second (4872.1894ms)
+  AssertionError [ERR_ASSERTION]: took 4872 ms
+      at quickly (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:60:12)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:173:22)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\verifier-base\out\test\core\render\linearScans.test.js:177:22
+✖ a glob whose class starts with ] lists nothing within a second (4025.1671ms)
+  AssertionError [ERR_ASSERTION]: took 4025 ms
+      at quickly (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:60:12)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-666\out\verifier-base\out\test\core\render\linearScans.test.js:178:22)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

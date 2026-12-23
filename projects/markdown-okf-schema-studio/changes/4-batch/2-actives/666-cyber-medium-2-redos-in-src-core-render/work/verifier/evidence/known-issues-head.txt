@@ -1,0 +1,23 @@
+strike | 8000 | 861 ms
+colour-open | 2000 | 75 ms
+colour-closed | 2000 | 1171 ms
+colour-closed | 4000 | 4701 ms
+details-open-attr | 2000 | 73 ms
+kbd-class | 2000 | 73 ms
+span-closed | 4000 | 1481 ms
+kbd-closed | 4000 | 1173 ms
+a-open | 4000 | 132 ms THREW Maximum call stack size exceeded
+a-closed | 4000 | 130 ms
+stack-details-blocks | 2000 | 66 ms
+stack-details-blocks | 2300 | 75 ms THREW Maximum call stack size exceeded
+stack-details-blocks | 3000 | 90 ms THREW Maximum call stack size exceeded
+stack-details-blocks | 5000 | 70 ms THREW Maximum call stack size exceeded
+stack-details-lines | 2300 | 57 ms THREW Maximum call stack size exceeded
+stack-details-lines | 5000 | 46 ms THREW Maximum call stack size exceeded
+stack-kbd-blocks | 2300 | 82 ms THREW Maximum call stack size exceeded
+stack-kbd-blocks | 5000 | 71 ms THREW Maximum call stack size exceeded
+stack-span-para | 2300 | 87 ms
+stack-span-para | 5000 | 92 ms THREW Maximum call stack size exceeded
+stack-details-thread | 2000 | 70 ms
+stack-details-thread | 2300 | 94 ms THREW Maximum call stack size exceeded
+stack-details-thread | 5000 | 85 ms THREW Maximum call stack size exceeded

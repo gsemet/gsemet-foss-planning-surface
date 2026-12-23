@@ -1,0 +1,26 @@
+✔ 12,000 distinct math spans in one paragraph are placed within a second (9.9536ms)
+✔ 40,000 unclosed div tags in one HTML block are searched for an admonition within a second (0.4129ms)
+✔ 100,000 spaces in a string of a front matter object are shown within a second (6.1684ms)
+✔ a data cell of 100,000 digits and a letter is read within a second, as text (2.994ms)
+✔ a toctree entry holding 100,000 spaces is listed within a second (0.8921ms)
+✔ a first heading holding 60,000 spaces is read within a second (0.531ms)
+✔ a first heading of 100,000 opening brackets is read within a second (0.2661ms)
+✔ a tag name followed by 100,000 spaces and no > is read within a second, as no context tag (0.3789ms)
+✔ the tag lines of 60,000 unclosed tags are read within a second (8.0988ms)
+✔ 240,000 tag starts that share one quoted value are read within a second (30.0899ms)
+✔ <details> and 100,000 spaces are read within a second (1.3727ms)
+✔ an unclosed <details> block with 450,000 spaces is read within a second (1.7006ms)
+✔ 20,000 <details> never closed wrap nothing, within a second (7.2944ms)
+✔ 20,000 <kbd> never closed wrap nothing, within a second (5.7264ms)
+✔ 20,000 <span style="color:red"> never closed wrap nothing, within a second (7.958ms)
+✔ a comment thread beside 25,000 <details> never closed is read within three seconds (530.9699ms)
+✔ a glob of 14 wildcards is matched against a name of 30 letters within a second (1.3833ms)
+✔ a glob whose class starts with ] lists nothing within a second (0.138ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 802.8154
