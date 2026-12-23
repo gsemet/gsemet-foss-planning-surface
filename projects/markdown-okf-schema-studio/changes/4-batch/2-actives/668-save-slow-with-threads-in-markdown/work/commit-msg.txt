@@ -1,6 +1,3 @@
-perf: save a comment faster with many threads in the Markdown
-
-Saving a comment on a large document that keeps many comment threads in the
-file itself takes less time. What is read and written is unchanged.
+docs: give the comment save figures and the covered marker places
 
 Assisted-by: Claude:Sonnet-5.6

@@ -12,7 +12,7 @@ flowchart LR
   L --> T
 ```
 
-Before, both were made once per thread. The marker repair that runs when the source file is saved now shares them too, so its cost no longer grows with the threads for markers in the usual places (see Known gaps for the others).
+Before, both were made once per thread. The marker repair that runs when the source file is saved now shares them too, so its cost no longer grows with the threads for a marker in the middle of a line, alone above a paragraph line, or around a whole block (see Known gaps for the others).
 
 | 2 MB document, 400 threads in the Markdown, three Saves | before | after |
 | --- | --- | --- |
@@ -46,6 +46,13 @@ Grade: 1
 ## Impacts
 
 No visual change: only the time taken differs.
+
+The two new cost tests count work, not time. Run against the three source files of the base, both fail:
+
+```
+read, 40 threads against 2:           scans 40 against 2, comment listings 41 against 3
+marker repair, 40 threads against 2:  scans 1 against 1,  comment listings 40 against 2
+```
 
 ## Test plan
 
