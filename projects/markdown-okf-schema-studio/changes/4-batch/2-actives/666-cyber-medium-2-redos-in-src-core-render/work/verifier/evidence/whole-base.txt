@@ -1,1 +1,8 @@
 dollar spans, 12000 | 118 ms | 290b15da7d (492982)
+object value, 100000 spaces | 5640 ms | aedbbf541b (100180)
+toctree entry, 100000 spaces | 6935 ms | 13fd9f2b8c (601820)
+target heading, 60000 spaces | 6873 ms | 3d02e49daa (60405)
+target heading, 100000 [ | 5806 ms | a98e2ab57e (100403)
+context tag, 100000 spaces | 5813 ms | 9e9d2ad67f (50)
+<a x 60000 in one HTML block | 15 ms | bee17ea2aa (152)
+<details> + 100000 spaces | 7429 ms | aea5fa8477 (100158)
