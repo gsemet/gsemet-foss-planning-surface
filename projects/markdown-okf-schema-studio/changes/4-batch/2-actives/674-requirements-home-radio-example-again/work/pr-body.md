@@ -30,7 +30,7 @@ Example card before (at `ea6babe`):
 
 ![Example card before](https://github.com/user-attachments/assets/98b96394-6d4a-4cbc-a2ff-a037e7bb72b9)
 
-After (at `b53da47`):
+After (at `cad6f73`, carried from `b53da47`):
 
 ![Example card after](https://github.com/user-attachments/assets/28722e30-95a0-4fb0-b5f8-2a99161c70d9)
 
@@ -55,9 +55,9 @@ Grade: 1
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: no user-facing change in the extension
-- [x] Local gates at `b53da47`, on Windows: `just ci-static` passed; `just ci-viewer-graph` passed (58 tests, none skipped); `just ci-security` passed
+- [x] Local gates at `cad6f73` (carried from `b53da47`, before a rebase on `main` that touched only the requirements log and one requirement), on Windows: `just ci-static` passed; `just ci-viewer-graph` passed (58 tests, none skipped); `just ci-security` passed
 - [x] Review: approved at `cad6f73`
-- [x] Evidence: before at `ea6babe`, after at `b53da47` (before the rebase on `main`, which changed only the requirements log and one requirement)
+- [x] Evidence: before at `ea6babe`, after at `cad6f73` (carried from `b53da47`)
 - [ ] Verified at `cad6f73`
 - [ ] CI green
 

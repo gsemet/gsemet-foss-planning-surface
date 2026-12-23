@@ -25,7 +25,7 @@ Grade: 1
 ## Known gaps
 
 - **The reported case is not reproduced.** Only Chromium was tried, with no real touch gesture and no other browser.
-- **At zoom 1 a wide window has nothing to pan sideways.** The chart is as wide as its box, so a horizontal drag cannot move anything. This is a likely source of the report. Should the Gantt be made wider than its box so that it always pans?
+- **At zoom 1 most wide windows have nothing to pan sideways** (in a running batch 800px tall, only windows of 1280 to 1350px still have a little). There the chart is as wide as its box, so a horizontal drag cannot move anything. This is a likely source of the report. Should the Gantt be made wider than its box so that it always pans?
 - **A drag from a CR row does not pan in a running batch.** Where the box overflows, such a drag can even scroll it against the pointer, because the browser selects text and scrolls by itself. Should a drag also start on a CR row, as it does on a Timeline lane head?
 
 <details>
@@ -45,8 +45,8 @@ None for users. The drag test now also covers the pill.
 - [x] Local gates at `73b3a98`: None: the PR's CI is the pre-push gate
 - [x] Evidence: reproduction matrix run at `1c95153`; no after run, since no behaviour changed
 - [x] Review: approved at `73b3a98`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `73b3a98`
+- [x] CI green at `73b3a98`
 
 <details>
 <summary>Reproduction matrix</summary>

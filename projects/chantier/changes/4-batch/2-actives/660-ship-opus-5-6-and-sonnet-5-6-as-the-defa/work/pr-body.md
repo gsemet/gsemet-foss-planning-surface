@@ -12,6 +12,16 @@ With no `chantier.yaml`, every role that ran Opus 5.5 or Sonnet 5.5 now runs 5.6
 - The Copilot catalog is refreshed from GitHub's current tables.
 - The model documentation and the two "How chantier works" diagrams say 5.6.
 
+"How chantier works", before (`1c95153`) and after (`9279f80`):
+
+![How chantier works, before (1c95153)](https://github.com/user-attachments/assets/7a7f793d-f48f-4cdb-a6b2-4fbc258ab722)
+![How chantier works, after (9279f80)](https://github.com/user-attachments/assets/f31791c0-abbf-4ef6-8f95-d9ae38d07722)
+
+The simple Foreman diagram, before (`1c95153`) and after (`9279f80`):
+
+![Simple Foreman diagram, before (1c95153)](https://github.com/user-attachments/assets/83831e68-c81e-4b32-9870-df7598a63e7a)
+![Simple Foreman diagram, after (9279f80)](https://github.com/user-attachments/assets/ec4653b2-5fba-4d79-a59a-2785a705b8b8)
+
 ## Blast radius
 
 The default model of every role changes, and a `claude` override naming 5.5 is now refused. A plain `git revert` restores the previous behaviour, but users who had switched their files to 5.6 would have to switch back.
@@ -31,6 +41,7 @@ None of these is the user's answer; each is open to review here.
 
 - **UNVERIFIED:** `claude-opus-5.6` and `claude-sonnet-5.6` were never started on a live Copilot. They are in GitHub's tables but not yet in its CLI reference.
 - **UNVERIFIED:** 5.6 was not started on a live T3 Code.
+- The end-to-end scenario ran on Linux only, in the pipeline job. No local Windows run was made for this pull request.
 - The release-note line about the refused 5.5 override is left to the release.
 - No test writes a configured `claude-opus-5.6` for Copilot, nor an accepted `claude-opus-5-6` for T3 Code: those configured values are tested with 5.5, and 5.6 there through the shipped defaults.
 
@@ -45,7 +56,7 @@ None of these is the user's answer; each is open to review here.
 - `playbook/copilot-models.json` and `playbook/copilot_tables/`: written by `just copilot-models`, never by hand.
 - Host rows, docs, tests and the scenario's `playbook` checks follow.
 
-Opus or Sonnet 5.5 stays where it records what ran (release notes, proofs, demo batch, eval results, "What a batch costs"), in the eval kit's frozen fixtures, in transcript and cost fixtures, in GitHub's own catalog, and in tests of a value that is still valid on T3 Code or Copilot.
+Opus or Sonnet 5.5 stays where it records what ran (release notes, proofs, demo batch, eval results, "What a batch costs"), in the eval kit (frozen fixtures, a quiz case, dry-run records, a docstring example), in the kept prices and their comment, in transcript and cost fixtures, in GitHub's own catalog, and in tests of a value that is still valid on T3 Code or Copilot or is refused on Claude Code.
 
 `just copilot-models` on `github/docs` commit `19518d61cd9b66f1654e052253a17553a1b9b1f1`:
 
@@ -56,10 +67,14 @@ claude-sonnet-5.6 | Claude Sonnet 5.6 | GA | cli True | plans pro,pro_plus,max,b
 
 As for 5.5, the refresh reports that `cli` differs between two of GitHub's tables for both.
 
-- Added: `gemini-3.7-flash`, `gemini-4-neon`, `gemini-helium`, `gpt-5.4`, `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.3-astra`, `kimi-k3.1-pro`, `mai-code-2`, `mai-code-2-flash`.
+- Added, besides the two 5.6 models: `gemini-3.7-flash`, `gemini-4-neon`, `gemini-helium`, `gpt-5.4`, `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.3-astra`, `kimi-k3.1-pro`, `mai-code-2`, `mai-code-2-flash`.
 - Removed: `claude-fable-5`, `claude-opus-4.8-(fast-mode)`, `claude-opus-5`, `gemini-4-argon`, `gpt-5.6-terra`, `grok-4.6`, `kimi-k3`, `mai-code-1.1-flash`.
 
-A user's list naming a removed model is still accepted as written on Copilot.
+The refresh reports no difference with the Copilot agent files. A user's list naming a removed model is still accepted as written on Copilot.
+
+## Human decisions
+
+The owner asked for the default to be taken on every open point: the choices under Autonomous decisions are not their answers.
 
 ## Impacts
 
@@ -69,12 +84,12 @@ A user's list naming a removed model is still accepted as written on Copilot.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`:
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `9279f80`: none: the PR's CI is the pre-push gate
+- [x] Evidence: before at `1c95153`, after at `9279f80`
+- [x] Review: approved, committed as `9279f80`
+- [x] Verified at `9279f80`
+- [x] CI green at `9279f80`
 
 </details>
 
