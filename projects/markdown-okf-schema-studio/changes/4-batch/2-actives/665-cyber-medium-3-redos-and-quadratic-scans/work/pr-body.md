@@ -74,7 +74,7 @@ No visual change: the output is identical for valid and malformed input.
 - [x] Local gates at `b98e0f3`: the comment, blank-line, find-and-replace and SVG test files, the requirements log check and `npm audit` passed. Carried from `e21c1a0`: `just check` without the unit and release-test steps. Carried from `5e24588`: unit tests 8,067 passed, 4 failed because the web bundle was not built (those pages' tests pass once it is). `just preflight` does not finish on this Windows machine: a unit test waits forever when the web bundle is missing, and release tests fail on a local Node shim; CI runs its stages.
 - [x] Review: approved at `b98e0f3` (carried from `e21c1a0` and the changelog line in `e9e3641`)
 - [x] Verified at `b98e0f3` (carried from `e9e3641`)
-- [ ] CI green: at `e9e3641e` every job passes except `static` (the audit advisory, after its `just check` step passed) and the `checks` summary
+- [x] CI green at `b98e0f3`
 
 </details>
 
