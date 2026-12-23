@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Sort the help topics by real use; drop the cards' topic index",
+  "summary": "Filed 2026-12-23 from the mechanics review, not grilled. 209 help topics weigh 385 KB; eval run 13 read 27 of them. Measure which are never read on real batches, let the user decide what goes, and remove the topic index at the end of the cards.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "865dbfda093158ec7059420c482ea5b1fbec051a04c7ce76b79613f8ba25056d"
+  },
+  "summarized": "2026-12-23T20:57:36Z"
+}

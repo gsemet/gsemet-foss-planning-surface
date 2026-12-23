@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Study: fuse the command sequences a Driver always runs together",
+  "summary": "Filed 2026-12-23 from the mechanics review, not grilled; a study, to confirm. Run 13: 386 chantier commands and 643 model calls for 5 CRs. Which commands always follow each other and can be one call; why a Driver starts at 50,000 tokens.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "d5ab5232aa63ac4639da226876e49509808a67a19881619675eb4e2a197e8c8d"
+  },
+  "summarized": "2026-12-23T20:57:37Z"
+}

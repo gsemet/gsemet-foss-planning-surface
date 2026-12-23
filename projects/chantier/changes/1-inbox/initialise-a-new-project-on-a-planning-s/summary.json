@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "title": "Initialise a new project on a planning surface",
-  "summary": "Grilled: CLI init creates a surface project (project.md, checkout.yml, chantier.yaml, clone, optional repo creation, migration by move), re-runnable, checks what is left. Restating; destination open.",
+  "summary": "Grilled Q1 to Q11, destination recorded as the running batch (batch-36, now past); the restatement was not accepted and is owed. 2026-12-23: the user added gate detection by init from the mechanics review, to grill with surface-getting-started.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "f24e3d7a4b3fa519be5c39b4466266a9ea82b9fd0580f6de70ef65aa81181d82",
+    "02-answers.md": "9cd9974c7f1df0be08c4bab5979dc8feb68a3c60cfa3b7cea3c9695b01127be2",
     "intake/request.md": "1f94cae72f90aff9ce72742e1da43f0f8353b25f73ad068f893e8c9a5fdd0f5b"
   },
-  "summarized": "2026-12-22T13:10:57Z"
+  "summarized": "2026-12-23T20:57:44Z"
 }

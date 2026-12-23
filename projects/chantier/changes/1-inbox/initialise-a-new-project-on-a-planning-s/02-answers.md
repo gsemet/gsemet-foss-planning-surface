@@ -59,3 +59,7 @@ Private; made public only on the user's word.
 Destination: the running batch (batch-36).
 
 The user answered "reformule" to "grilled enough?": the restatement was not accepted as is; to be restated again before the spec starts.
+
+## Added from the mechanics review (2026-12-23, another Griller session)
+
+The user, asked which proposals of a review of chantier's mechanics to file and grill, kept "C1 projet neuf en une commande": `init` reads the project (justfile, `package.json`, Makefile), proposes the fast gate and the long gate, and writes on the user's yes; to grill together with `2-backlog/P2/surface-getting-started`. Seen in the review: none of the surface's five other projects declares a long gate in its `chantier.yaml` (each holds `hosts:` only). Not grilled; a point to raise at this item's next restatement, which is still owed (Q11).

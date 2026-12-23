@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Cognitive load budget for role cards and agent texts",
+  "summary": "Backlog P2, not grilled. A budget checked when a card or an agent text changes. 2026-12-23: the user added, from the mechanics review, a limit on the text a role reads (brief plus the topics its card makes it read), shown in the cost scorecard.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "7c8316090849b9fdb0895fcae55a8016246ff7f7c566fd110dcb36e7f26b02e8",
+    "intake/request.md": "33b176987ce4b5c0d6a29db708bdaeacd6bb8ac9375fc64580560df7919a8f62"
+  },
+  "summarized": "2026-12-23T20:57:42Z"
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "The skills run the CLI through the launcher",
+  "summary": "Filed 2026-12-23 from the mechanics review, not grilled. The launcher ships since v0.19.0 but the four skills still carry the 2.3 KB CLI paragraph; the skills should call the launcher. To check first: the P10 allow rule and the dev-mode sync.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "f0690ddbd9b633d5050d9eed0cced2d07d2574e54b62ff6b73bd22449c607d25"
+  },
+  "summarized": "2026-12-23T20:57:34Z"
+}

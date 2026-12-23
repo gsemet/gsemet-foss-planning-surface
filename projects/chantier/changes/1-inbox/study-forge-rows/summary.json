@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Study: forge-specific text leaves the cards, as host rows did",
+  "summary": "Filed 2026-12-23 from the mechanics review, not grilled; a study, to confirm. The cards and topics name glab 90 times and GitHub 32 times. How much text of the other forge a role reads, and whether rows by forge remove it. Gain not measured.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "5c1dab3ddb52f1a094878b9bc8367e3b22677e98f4c05cd814f391c0590e42e2"
+  },
+  "summarized": "2026-12-23T20:57:40Z"
+}

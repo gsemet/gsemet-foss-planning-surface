@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "title": "Lighter cards: the CLI says the step, the card says which tool",
+  "summary": "Backlog P2, not grilled. Review, plan and critic are in intake. 2026-12-23: the user picked it up from the mechanics review (next prints the step; one shape for all commands). Open: three CRs (A, C, B) or one.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "843841243a0701fb2755a4f6a44c9b1d3984ea325edb01523b374416adfb1751",
+    "02-answers.md": "d08cc5285403033ba49d27b4ab22645f970cbcdec24bb2a52e2ef7ecc9b56e0a",
+    "intake/cards-plan-critic.md": "ed2db1d631c599eaf3efa6f54bf36981b2c5b6053443a44f1d490b85a521e958",
+    "intake/cards-plan.md": "dbc9907eae003a342ce85ee0dc15d05883e752c0864b24019b53118460f1d8dc",
+    "intake/cards-review.md": "45154bfa01b68e406ae5a60e65852b5ebbdad0eee6864ddb19214d0f74e819c5",
+    "intake/request.md": "2ffd785c2e56a2cc30485a2381c8fcbde2554690c9f5545778fa20977fb0226f"
+  },
+  "summarized": "2026-12-23T20:57:41Z"
+}
