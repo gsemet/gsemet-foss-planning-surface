@@ -1,1 +1,15 @@
 uv run --no-sync python scripts/changelog_refs.py --base "origin/main" 
+Pull request of each line, to compare with the line:
+  PR #786 "perf: save a comment faster with many threads stored in the Markdown": perf: with the comment threads stored
+  PR #780 "perf(render): redraw an edited diagram on screen before the offscreen ones": perf: a diagram you edit while
+  PR #783 "fix(render): keep the preview fast on long runs and unclosed tags": fix: long runs of spaces, digits,
+  PR #782 "fix: hostile comment threads and SVG styles no longer freeze Studio": fix: a document with a crafted
+  PR #764 "fix(editor): strike a word between glued single tildes": fix: the Strikethrough button on a
+  PR #770 "fix(render): keep a MyST comment's text inside its comment": fix: a Markdown comment line (`%
+  PR #760 "fix(render): keep a comment's highlight smooth while dragging a grip": fix: dragging the start or end
+  PR #761 "fix(editor): keep earlier comment threads valid after a new comment": fix: a new comment no longer
+  PR #768 "fix(editor): start a first-word comment on the word the reader selected": fix: a comment on the first
+  PR #758 "fix: distribute the prebuilt Markdown Studio canvas": fix: marketplace installations of the Copilot
+  PR #781 "perf: open the comment box and Save faster on large documents": perf: on a large document, the
+  PR #787 "fix: open the comment box on a page with a % comment line": fix: the comment box now opens
+No line to update
