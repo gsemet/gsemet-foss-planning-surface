@@ -1,8 +1,4 @@
-fix(okfreq): explain any unusable example entry instead of failing
-
-A use case named in report_example is now refused for having no code
-marker. An entry holding a mapping or another odd YAML value gives the
-warning and still writes the report.
+docs(changelog): list the example choice and the coloured excerpts
 
 Assisted-by: Claude:Sonnet-5.6
 Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
