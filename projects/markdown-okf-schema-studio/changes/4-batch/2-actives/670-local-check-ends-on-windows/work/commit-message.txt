@@ -1,0 +1,12 @@
+build: end the local check on Windows and spare one-line pushes
+
+The local check now ends on Windows, also with the node of scoop, and a test
+file that hangs is stopped with its processes and named. Contributors no
+longer wait on a run that never ends, nor clean up after it.
+
+One `just check` before the push and a green pull request CI now complete a
+change. The release writes the pull request numbers in the changelog, and the
+requirements log is put in form during the rebase, so neither needs a push of
+its own.
+
+Assisted-by: Claude:Sonnet-5.6
