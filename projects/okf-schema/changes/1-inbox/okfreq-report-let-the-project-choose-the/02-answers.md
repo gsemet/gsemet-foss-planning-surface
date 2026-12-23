@@ -11,3 +11,14 @@ Decided by the Chief of Staff, told to the user: the setting lives in `requireme
 Request details (from intake): excerpts are syntax-coloured, keep the file's real line numbers, and highlight the marker line. Colours must stay themable with the report's `--okfreq-*` CSS variables, neutral by default, and work in the single page, the site and the `--html-chunks` outputs.
 
 Destination: running batch batch-03.
+
+## Answers to the specification's questions (user, 2026-12-23)
+
+Q1 (names): `report_example` and `--okfreq-code-…` kept, shown to the user with the approval.
+Q2 (one-page report): unchanged, no example card (in the approved summary).
+Q3 (exempt requirement): unusable, warning and fallback (in the approved summary).
+Q4 (value that is not an ID): warn and fall back; `lint` and `validate` say nothing (in the approved summary).
+Q5 (default colours): NOT greys only. The user chose "B. Couleurs douces" after a mockup: a few muted hues, like usual syntax colouring, still overridable with `--okfreq-code-*`, 4.5:1 contrast. Mockup values (white-grey excerpt background): comment #57606a italic, keyword #a0245a, string #14661f, function name #1a4fa0, marker line background #ececec with a #333 left bar.
+
+Specification: approved by the user ("Approuvée"), with Q5 as above to apply.
+No spec critic (not asked by the user).
