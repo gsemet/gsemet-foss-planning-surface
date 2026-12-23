@@ -1,0 +1,75 @@
+commit: 19518d61cd9b66f1654e052253a17553a1b9b1f1 (github/docs)
+claude-fable-5.1 | Claude Fable 5.1 | GA | cli True | app None | plans pro_plus,max,business,enterprise | in CLI reference False
+claude-fable-5.2 | Claude Fable 5.2 | GA | cli True | app None | plans pro_plus,max,business,enterprise | in CLI reference False
+claude-haiku-4.5 | Claude Haiku 4.5 | GA | cli True | app None | plans pro,pro_plus | in CLI reference True
+claude-haiku-5.5 | Claude Haiku 5.5 | GA | cli True | app None | plans pro,pro_plus,max,business,enterprise | in CLI reference True
+claude-opus-4.8 | Claude Opus 4.8 | GA | cli True | app None | plans pro_plus | in CLI reference False
+claude-opus-5.5 | Claude Opus 5.5 | GA | cli True | app None | plans pro_plus,max,business,enterprise | in CLI reference True
+claude-opus-5.6 | Claude Opus 5.6 | GA | cli True | app None | plans pro_plus,max,business,enterprise | in CLI reference False
+claude-sonnet-4.6 | Claude Sonnet 4.6 | GA | cli True | app None | plans pro,pro_plus | in CLI reference False
+claude-sonnet-5 | Claude Sonnet 5 | GA | cli True | app None | plans pro,pro_plus,max,business,enterprise | in CLI reference False
+claude-sonnet-5.5 | Claude Sonnet 5.5 | GA | cli True | app None | plans pro,pro_plus,max,business,enterprise | in CLI reference True
+claude-sonnet-5.6 | Claude Sonnet 5.6 | GA | cli True | app None | plans pro,pro_plus,max,business,enterprise | in CLI reference False
+gemini-3.7-flash | gemini-3.7-flash | None | cli None | app None | plans none | in CLI reference True
+gemini-3.8-flash | gemini-3.8-flash | None | cli None | app None | plans none | in CLI reference True
+gemini-4-carbon | Gemini 4 Carbon | GA | cli True | app None | plans pro_plus,max,business,enterprise | in CLI reference False
+gemini-4-hydrogen | Gemini 4 Hydrogen | GA | cli True | app None | plans pro,pro_plus,max,business,enterprise | in CLI reference True
+gemini-4-neon | Gemini 4 Neon | GA | cli True | app None | plans pro_plus,max,business,enterprise | in CLI reference False
+gemini-helium | Gemini Helium | GA | cli True | app None | plans pro,pro_plus,max,business,enterprise | in CLI reference False
+gpt-5.3-codex | GPT-5.3-Codex | GA | cli True | app None | plans pro,pro_plus,max,business,enterprise | in CLI reference True
+gpt-5.4 | gpt-5.4 | None | cli None | app None | plans none | in CLI reference True
+gpt-5.6-luna | GPT-5.6 Luna | GA | cli True | app None | plans pro,pro_plus,max,business,enterprise | in CLI reference False
+gpt-5.6-sol | GPT-5.6 Sol | GA | cli True | app None | plans pro_plus,max,business,enterprise | in CLI reference False
+gpt-6-astra | GPT-6 Astra | GA | cli True | app None | plans pro_plus,max,business,enterprise | in CLI reference True
+gpt-6-luna | GPT-6 Luna | GA | cli True | app None | plans pro,pro_plus,max,business,enterprise | in CLI reference True
+gpt-6-sol | GPT-6 Sol | GA | cli True | app None | plans pro_plus,max,business,enterprise | in CLI reference False
+gpt-6.1-sol | GPT-6.1 Sol | GA | cli None | app None | plans pro_plus,max,business,enterprise | in CLI reference True
+gpt-6.1-terra | GPT-6.1 Terra | GA | cli True | app None | plans pro,pro_plus,max,business,enterprise | in CLI reference True
+gpt-6.2-astra | GPT-6.2 Astra | GA | cli True | app None | plans pro_plus,max,business,enterprise | in CLI reference True
+gpt-6.2-sol | GPT-6.2 Sol | GA | cli True | app None | plans pro_plus,max,business,enterprise | in CLI reference True
+gpt-6.3-astra | GPT-6.3 Astra | GA | cli True | app None | plans pro_plus,max,business,enterprise | in CLI reference True
+grok-4.5 | Grok 4.5 | GA | cli True | app None | plans pro,pro_plus,max,business,enterprise | in CLI reference False
+grok-4.7 | Grok 4.7 | GA | cli True | app None | plans pro,pro_plus,max,business,enterprise | in CLI reference False
+kimi-k3.1-pro | Kimi K3.1 Pro | GA | cli True | app None | plans pro,pro_plus,max,business,enterprise | in CLI reference False
+mai-code-2 | MAI Code 2 | GA | cli True | app None | plans pro,pro_plus,max,business,enterprise | in CLI reference False
+mai-code-2-flash | MAI Code 2 Flash | GA | cli True | app None | plans pro,pro_plus,max,business,enterprise | in CLI reference False
+differences:
+  claude-fable-5.1: in the tables, not in the CLI reference's Supported models
+  claude-fable-5.2: in the tables, not in the CLI reference's Supported models
+  claude-opus-4.8: in the tables, not in the CLI reference's Supported models
+  claude-opus-5.5: cli differs between model-supported-clients.yml and auto-model-selection.yml
+  claude-opus-5.6: in the tables, not in the CLI reference's Supported models
+  claude-opus-5.6: cli differs between model-supported-clients.yml and auto-model-selection.yml
+  claude-sonnet-4.6: in the tables, not in the CLI reference's Supported models
+  claude-sonnet-5: in the tables, not in the CLI reference's Supported models
+  claude-sonnet-5: cli differs between model-supported-clients.yml and auto-model-selection.yml
+  claude-sonnet-5.5: cli differs between model-supported-clients.yml and auto-model-selection.yml
+  claude-sonnet-5.6: in the tables, not in the CLI reference's Supported models
+  claude-sonnet-5.6: cli differs between model-supported-clients.yml and auto-model-selection.yml
+  gemini-3.7-flash: in the CLI reference, named by no table
+  gemini-3.8-flash: in the CLI reference, named by no table
+  gemini-4-carbon: in the tables, not in the CLI reference's Supported models
+  gemini-4-neon: in the tables, not in the CLI reference's Supported models
+  gemini-helium: in the tables, not in the CLI reference's Supported models
+  gpt-5.4: in the CLI reference, named by no table
+  gpt-5.6-luna: in the tables, not in the CLI reference's Supported models
+  gpt-5.6-luna: cli differs between model-supported-clients.yml and auto-model-selection.yml
+  gpt-5.6-sol: in the tables, not in the CLI reference's Supported models
+  gpt-5.6-sol: cli differs between model-supported-clients.yml and auto-model-selection.yml
+  gpt-6-astra: cli differs between model-supported-clients.yml and auto-model-selection.yml
+  gpt-6-luna: cli differs between model-supported-clients.yml and auto-model-selection.yml
+  gpt-6-sol: in the tables, not in the CLI reference's Supported models
+  gpt-6-sol: cli differs between model-supported-clients.yml and auto-model-selection.yml
+  gpt-6.1-sol: absent from model-supported-clients.yml, cli None and app None in auto-model-selection.yml
+  gpt-6.1-terra: cli differs between model-supported-clients.yml and auto-model-selection.yml
+  gpt-6.2-astra: cli differs between model-supported-clients.yml and auto-model-selection.yml
+  gpt-6.2-sol: cli differs between model-supported-clients.yml and auto-model-selection.yml
+  gpt-6.3-astra: cli differs between model-supported-clients.yml and auto-model-selection.yml
+  grok-4.5: in the tables, not in the CLI reference's Supported models
+  grok-4.7: in the tables, not in the CLI reference's Supported models
+  kimi-k3.1-pro: in the tables, not in the CLI reference's Supported models
+  mai-code-2: in the tables, not in the CLI reference's Supported models
+  mai-code-2: cli differs between model-supported-clients.yml and auto-model-selection.yml
+  mai-code-2-flash: in the tables, not in the CLI reference's Supported models
+  mai-code-2-flash: cli differs between model-supported-clients.yml and auto-model-selection.yml
+agent files: none

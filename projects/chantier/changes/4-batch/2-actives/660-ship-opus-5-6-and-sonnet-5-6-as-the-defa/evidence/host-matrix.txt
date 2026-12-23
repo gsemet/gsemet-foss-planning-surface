@@ -1,0 +1,45 @@
+# coder lines and refusals, from work/coder/host-matrix.log and host-matrix-t3code.log
+## playbook --host claude (no chantier.yaml)
+board-griller: agent=chantier:board-griller model=opus (claude-opus-5-6, Claude Opus 5.6)
+coder: agent=chantier:coder model=sonnet (claude-sonnet-5-6, Claude Sonnet 5.6) escalation=opus (claude-opus-5-6, Claude Opus 5.6)
+spec-critic: agent=chantier:spec-critic model=fable (claude-fable-5-2, Claude Fable 5.2) next=opus (claude-opus-5-6, Claude Opus 5.6)
+spec-writer: agent=chantier:spec-writer model=opus (claude-opus-5-6, Claude Opus 5.6)
+foreman: model=sonnet (claude-sonnet-5-6, Claude Sonnet 5.6) effort=medium
+escalate: coder opus (claude-opus-5-6, Claude Opus 5.6); conflict-resolver opus (claude-opus-5-6, Claude Opus 5.6); debugger opus (claude-opus-5-6, Claude Opus 5.6)
+## playbook --host copilot (no chantier.yaml)
+board-griller: agent=chantier-board-griller model=claude-opus-5.6 (claude-opus-5.6, Claude Opus 5.6)
+coder: agent=chantier-coder model=gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol) escalation=claude-opus-5.6 (claude-opus-5.6, Claude Opus 5.6) (generic)
+spec-critic: agent=chantier-spec-critic model=claude-fable-5.2 (claude-fable-5.2, Claude Fable 5.2) next=gemini-4-neon (gemini-4-neon, Gemini 4 Neon) (generic), gpt-6.2-astra (gpt-6.2-astra, GPT-6.2 Astra) (generic), claude-opus-5.6 (claude-opus-5.6, Claude Opus 5.6) (generic), gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol) (generic)
+spec-writer: agent=chantier-spec-writer model=claude-opus-5.6 (claude-opus-5.6, Claude Opus 5.6)
+foreman: model=claude-sonnet-5.6 (claude-sonnet-5.6, Claude Sonnet 5.6)
+escalate: coder claude-opus-5.6 (claude-opus-5.6, Claude Opus 5.6) (generic); conflict-resolver claude-opus-5.6 (claude-opus-5.6, Claude Opus 5.6) (generic); debugger claude-opus-5.6 (claude-opus-5.6, Claude Opus 5.6) (generic)
+## claude, coder model: claude-opus-5-6
+coder: agent=chantier:coder model=opus (claude-opus-5-6, Claude Opus 5.6) [surface project] escalation=opus (claude-opus-5-6, Claude Opus 5.6)
+## claude, coder model: opus
+coder: agent=chantier:coder model=opus (claude-opus-5-6, Claude Opus 5.6) [surface project] escalation=opus (claude-opus-5-6, Claude Opus 5.6)
+## claude, coder model: claude-opus-5-5
+chantier.yaml:5: role "coder": model "claude-opus-5-5" is unknown on Claude Code; known: claude-opus-5-6 (Claude Opus 5.6), claude-sonnet-5-6 (Claude Sonnet 5.6), claude-haiku-5-5 (Claude Haiku 5.5), claude-fable-5-2 (Claude Fable 5.2)
+## claude, coder model: claude-sonnet-5-5
+chantier.yaml:5: role "coder": model "claude-sonnet-5-5" is unknown on Claude Code; known: claude-opus-5-6 (Claude Opus 5.6), claude-sonnet-5-6 (Claude Sonnet 5.6), claude-haiku-5-5 (Claude Haiku 5.5), claude-fable-5-2 (Claude Fable 5.2)
+## copilot, coder model: claude-opus-5.6
+coder: agent=(generic) model=claude-opus-5.6 (claude-opus-5.6, Claude Opus 5.6) (generic) [surface project] tools=(the caller's, not restricted) escalation=claude-opus-5.6 (claude-opus-5.6, Claude Opus 5.6) (generic)
+## copilot, coder model: claude-opus-5.5
+coder: agent=(generic) model=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic) [surface project] tools=(the caller's, not restricted) escalation=claude-opus-5.6 (claude-opus-5.6, Claude Opus 5.6) (generic)
+## models --host claude
+board-griller: claude-opus-5-6 (defaults)
+coder: claude-sonnet-5-6 (defaults)
+coder escalation: claude-opus-5-6 (defaults)
+foreman: claude-sonnet-5-6 (defaults)
+spec-critic: claude-fable-5-2, claude-opus-5-6 (defaults)
+spec-writer: claude-opus-5-6 (defaults)
+## CHANTIER_HOST=t3code playbook (no chantier.yaml)
+board-griller: agent=board-griller model=claude-opus-5-6 next=gemini-4-neon, gpt-6.2-astra
+coder: agent=coder model=claude-sonnet-5-6 next=gemini-4-carbon, gpt-6.1-sol escalation=claude-opus-5-6 next=gemini-4-neon, gpt-6.2-astra
+spec-critic: agent=spec-critic model=claude-fable-5-2 next=gemini-4-neon, gpt-6.2-astra, claude-opus-5-6, gpt-6.1-sol
+spec-writer: agent=spec-writer model=claude-opus-5-6 next=gemini-4-neon, gpt-6.2-astra
+foreman: model=claude-sonnet-5-6 next=gemini-4-carbon, gpt-6.1-terra effort=medium
+escalate: coder claude-opus-5-6; conflict-resolver claude-opus-5-6; debugger claude-opus-5-6
+## t3code, coder model: claude-opus-5-6
+coder: agent=coder model=claude-opus-5-6 [surface project] escalation=claude-opus-5-6 next=gemini-4-neon, gpt-6.2-astra
+## t3code, coder model: claude-opus-5-5
+coder: agent=coder model=claude-opus-5-5 [surface project] escalation=claude-opus-5-6 next=gemini-4-neon, gpt-6.2-astra
