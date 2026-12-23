@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "A study placed in a stack stays in it; no repeated overdue reminder",
+  "summary": "Specified. Cause: a study or pruning CR is left out of every chain, even when the stack driver places it. Fix: once placed it stays, stack names any CR left out, and the overdue reminder stops after a failed attempt. Three questions open for the Chief of Staff.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "72549ccca819ce7e21e9ee250925be0c70650ceaf42e9a1a96fc97cee93042c0",
+    "02-answers.md": "f9c083d1613f73af8555d14dd030ac1a645935f97d414ff2b7e7d97f0a082a40",
+    "03-change-spec.md": "17d5bc5f7bb347d504f1bbd330545e1350884673dc0d02929bd047cfbb6f4578",
+    "intake/request.md": "c9e257939dc5c807f9b452538dbda5feefd83bccb7d87f3bc45fbc48606804bb"
+  },
+  "summarized": "2026-12-23T19:57:40Z"
+}

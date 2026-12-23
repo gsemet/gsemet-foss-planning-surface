@@ -29,8 +29,9 @@ Grade: 1, documentation in one requirement and the requirements log.
 
 ## Known gaps
 
-- The absence of a failure mark was examined with `@plantuml/core` 1.2026.9 and not repeated with the bundled 1.2026.10; the requirement says so.
+- The absence of a failure mark was examined with `@plantuml/core` 1.2026.9 and not repeated with the bundled 1.2026.10, as the requirement says.
 - The cause of the pictures that differ from one draw to the next was not looked for.
+- `just preflight` did not exit successfully on Windows at `2a1908b`. It starts by deleting the built bundles that the CFM page tests need, so those 4 tests failed, in files this change does not touch. With the bundles built, each of 2 runs of `just ci-static` had 1 test fail (comment restyling, then a draw.io page), and each file passed when run alone. `just ci-security` passed, and the CI jobs `static`, `static-windows` and `security` are green.
 
 ## Human decisions
 
@@ -41,9 +42,10 @@ Grade: 1, documentation in one requirement and the requirements log.
 - [ ] New or changed tests: no behaviour change, so none
 - [x] Requirements: SwRS updated at `2a1908b`, `just requirements-update` run
 - [x] Changelog: no user-facing change
-- [ ] Local gates: at `2a1908b`, `just check` ran 8227 unit tests with 5 failures, outside this change (4 on the CFM pages needed a bundle not yet built, 1 on frontmatter line breaks under load); those files pass when run alone after the bundle. Every other step passed. `just preflight`: not run yet
-- [ ] Review: approved at `ea6babe` (diff reviewed before the commit `2a1908b`)
-- [ ] CI green
+- [ ] Local gates at `2a1908b`: `just preflight` not passed (see Known gaps). `just ci-security`, `just audit`, `just sphinx-check`, `just requirements-report` and every `just check` step but the unit tests passed. Unit tests with the bundles built: 8308 of 8361 passed, 1 failed in each run and passed alone
+- [x] Review: approved at `ea6babe`, committed as `2a1908b`
+- [x] Verified at `2a1908b`
+- [x] CI green at `2a1908b`
 
 ## Internal references
 

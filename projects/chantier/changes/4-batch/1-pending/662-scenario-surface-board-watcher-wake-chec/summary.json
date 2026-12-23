@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Watcher-wake checks of the scenario hold on a loaded machine",
+  "summary": "On a loaded machine, surface-board checks fail because a slow forge read makes the watcher print extra lines. The scenario's watchers get a long stale bound through the test variable, and the checks wait on the event; no check is weakened.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "b19a79a553022a12cc02db303074d3dbac858a0126578ae48ebeeefd899cf741",
+    "02-answers.md": "947be33125effc67c62e040326741fac48944d25dd508ec934c9619af64300c2",
+    "03-change-spec.md": "f32bc6f99012ba70167c09284d61b99a4dcd1d91935cb916b2cd3483bf279c13",
+    "intake/request.md": "8729dd24ca6d68fc9b79ae43ae08b541a5fc9c3f3029bbacd67e573961897cff"
+  },
+  "summarized": "2026-12-23T19:55:40Z"
+}

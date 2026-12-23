@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Small findings of the remote Driver trial",
+  "summary": "Specified, not started: on T3 Code foreman set records the session's own thread id, lease times say UTC, the T3 Code write-guard row says when the guard applies. The read-only link in status stays: no leak found.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "e1e2da917cdbddc5a5482246032a64f261faa5a808eda113bfbad9f0a48b0553",
+    "02-answers.md": "80cd2cdd0d626a6f5a497df9d9a589b8137f46f7b1fb0ed8b8c6d73304079e20",
+    "03-change-spec.md": "1c5cd6e25f46e680d40ded188fa58b3e27e4f17431da183bfc12056e4e2419ca",
+    "intake/request.md": "b38572ba2976a3a11fd91b52f2c10ed79f82b6a6ebc3901574dc11fed9e98410"
+  },
+  "summarized": "2026-12-23T19:55:52Z"
+}
