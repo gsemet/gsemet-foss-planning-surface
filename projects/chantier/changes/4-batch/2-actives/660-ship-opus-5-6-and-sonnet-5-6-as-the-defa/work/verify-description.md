@@ -1,57 +1,41 @@
 # CR-660 description check
 
-Result: NOT VERIFIED
+Result: VERIFIED
 Head: 48bf917b84f70310042eb90ef1f1048a49dc2e44
 Checked: the body of PR 698 as posted (draft), same text as `pr-body.md` but one trailing empty line.
-Failed: the head moved past the body's proofs: it names `d1c7909`, the PR's head is `48bf917`.
-The two failed items of the last check (removed Copilot names, short names) now hold.
-The verdict command ran in the worktree, still at `d1c7909` (same tree as `48bf917`).
+open: none
+The failed item of the last check (head past the body's SHAs) now holds. No new wording line.
 
-## Failed: head moved past the proofs (48bf917)
+## Head matches the proofs (48bf917)
 
-`gh api repos/gsemet/chantier/pulls/698`: head `48bf917b84f70310042eb90ef1f1048a49dc2e44`, updated
-2026-12-23T21:49:52Z. `git ls-remote origin` gives the same head for the branch. The CR's log records no push
-of it: its last `push` is `d1c79090` at 21:42:59Z. The worktree is still at `d1c79090`.
-`git merge-base --is-ancestor d1c79090 48bf917b`: exit 1.
+`git rev-parse HEAD` in the worktree, `git ls-remote origin` for the branch and `gh pr view 698` all give
+`48bf917b84f70310042eb90ef1f1048a49dc2e44`. The body names `48bf917` in the two captions, the two alt
+texts, Known gaps and the five Test plan lines; the other SHAs are `9279f80` (carried from) and `1c95153`
+(before).
 
-Nothing in the content changed: `git rev-parse d1c79090^{tree} 48bf917b^{tree}` gives
-`19586d48f94ab4fb235a80981c6c890117bd8636` twice, and `git range-diff` shows the one commit as `=`.
+"Carried from `9279f80`: clean rebases, same patch": `git range-diff 1c95153..9279f80 48bf917~1..48bf917`
+gives `1: 9279f802 = 1: 48bf917b`. The log has the approval at `1c95153`, committed as `9279f802`, the
+`VERIFIED` verdict at `9279f80`, then the moves to `e63a0c0`, `d1c7909` and `48bf917` (`ship`, 22:44:52Z).
 
-Fix, text only: in the two image captions, their two alt texts and the five Test plan lines, `d1c7909` ->
-`48bf917`, keeping "carried from `9279f80`".
+## CI box and the macOS gap (48bf917)
 
-## Removed Copilot names: holds (carried from 9279f80)
+`gh api repos/gsemet/chantier/commits/48bf917b.../check-runs` at 2026-12-23T23:19Z: seven runs
+`completed success` (`just check` ubuntu, windows 1/2 and 2/2, macos 2/2; `just eval-dry-run` ubuntu and
+windows; `just scenario (ubuntu-latest)`), and `just check (macos-latest, 1/2)` `queued`. The box is
+unchecked, and both its line and Known gaps say so.
 
-Reason: `git diff --stat 9279f80 48bf917b` over `playbook/`, `config`, `hosts` and `roles.yaml` is empty.
-`verifier/names-head-base.log`, head runs:
+## Interdiff since the last check
 
-- `claude-opus-5`, `claude-fable-5`: exit 2, ambiguous; `claude-opus-4.8-(fast-mode)`: exit 2, not valid;
-- `kimi-k3`: exit 0, resolves to `kimi-k3.1-pro`;
-- `gemini-4-argon`, `gpt-5.6-terra`, `grok-4.6`, `mai-code-1.1-flash`: exit 0, kept as written.
+`git diff --no-index scratch/pr-body.checked-3.md pr-body.md`: the SHAs, the carried reason, the macOS gap
+and two wording lines (Autonomous decisions, Impacts). The Known gaps scenario line is unchanged and holds
+at `48bf917` (the scenario job above).
 
-Blast radius, Changes, Impacts and Autonomous decisions say the same. The specification's sentence (line 80,
-"still accepted as written on Copilot") does not hold; the body discloses it as open for the owner.
+- `kimi-k3` now runs `kimi-k3.1-pro` (Impacts): carried from 48bf917, last check: same head.
 
-## Short names: holds (carried from 9279f80, same reason)
+## Carried
 
-Same log: `opus` and `sonnet` start 5.6 on Claude Code. Impacts now limits the claim to Claude Code.
-
-## The rest of the body
-
-- Changed since the last completed check (`scratch/pr-body.checked-1.md`): the SHAs, the items above and the
-  CI box. No other claim changed.
-- Title and Changes: the CR's patch at `48bf917` is the one at `d1c7909` (range-diff above).
-- Images: same four attachment URLs as the last check, not reopened (carried from 9279f80).
-  `git diff --stat 9279f80 48bf917b -- docs` lists only `docs/planning-modes.md`, so both diagrams are unchanged,
-  before (`1c95153`) and after.
+- Removed Copilot names, short names, title, Changes, Blast radius: carried from 48bf917, the same head as
+  the last check.
+- Images: same four attachment URLs, not reopened (carried from 9279f80). `git diff --stat 9279f80 48bf917
+  -- docs` lists only `docs/planning-modes.md`, from the base, so both diagrams are unchanged.
 - Renders: same sections and fold, no `STALE` mark.
-- Review box: the log has the approval at `1c95153`, committed as `9279f802`, then the two moves to
-  `e63a0c0` and `d1c7909`.
-- CI box unchecked: `gh pr checks 698` at 2026-12-23T22:12Z shows 8 checks pending at the new head.
-
-## Wording
-
-Wording: Autonomous decisions: "the code is left as specified rather than changing how names resolve" -> "the code makes only the specified changes and does not change how names resolve"
-Wording: Impacts: "On Copilot, a file naming `claude-opus-5`, `claude-fable-5` or `claude-opus-4.8-(fast-mode)` must be changed." -> "On Copilot, a file naming `claude-opus-5`, `claude-fable-5` or `claude-opus-4.8-(fast-mode)` must be changed, and one naming `kimi-k3` now runs `kimi-k3.1-pro`."
-Wording: Known gaps: "The end-to-end scenario ran on Linux only, in the pipeline job." -> "The end-to-end scenario ran on Linux only, in the pipeline job (at `9279f80`)."
-Wording: Test plan: "(carried from `9279f80`)" -> "(carried from `9279f80`: clean rebases, same patch)"
