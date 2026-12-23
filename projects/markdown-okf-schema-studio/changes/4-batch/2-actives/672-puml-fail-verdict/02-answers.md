@@ -6,3 +6,4 @@ Short name: `puml-verdict`
 
 Destination: running batch batch-16.
 Spec critic: no (documentation of one requirement).
+- 2026-12-23, Chief of Staff's own decision on the specification's two questions (routine): the record of CR-525 in `6-trash` is not edited; the code comment in `src/page/modules/plantumlDiagram.ts` is left for the next change to that file.

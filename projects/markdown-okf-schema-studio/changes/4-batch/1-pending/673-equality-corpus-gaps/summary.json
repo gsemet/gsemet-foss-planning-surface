@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Equality tests: no document tests nothing, no doc change skips them",
+  "summary": "An equality corpus document with nothing to edit, as docs/user/review-comments.md today, will fail its test. A pull request that changes only a shipped document of the corpus will run the equality job alone, not the whole visual stage. Waits for CR-669.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "6b3cad0e23a9bf74faef52b51830bb46f29061e355eb16be7baed9aa8dbb014b",
+    "03-change-spec.md": "8eaacef9a311ad6fbb6a37b052e102dd1794737e7e536c04c11d8e2ce4a95168",
+    "intake/request.md": "00028ce2c3c1bffe7f2a35ef099ae873d6e0bbc900e1f9fbc2c43429a6384944"
+  },
+  "summarized": "2026-12-23T17:24:28Z"
+}

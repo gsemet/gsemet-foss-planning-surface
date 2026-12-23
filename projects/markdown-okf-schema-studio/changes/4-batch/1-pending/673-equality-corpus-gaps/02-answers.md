@@ -10,3 +10,4 @@ This change builds on CR-669 and waits for it.
 
 Destination: running batch batch-16.
 Spec critic: no (tests and CI scope only).
+- 2026-12-23, Chief of Staff's own decision on the specification's two questions (test design): 1 = A (widen what counts as an editable paragraph); 2 = as recommended (hand the change back with the failing case; the product fix is its own change request).

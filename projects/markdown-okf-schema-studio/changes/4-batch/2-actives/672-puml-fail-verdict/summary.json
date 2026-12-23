@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Record that PlantUML's SVG has no failure mark in its requirement",
+  "summary": "Spec written, documentation only. DIAG-008 (formerly DIAG-032) gets the verdict, a narrower known issue for seven cases and the 84 varying renders. Two open questions: who corrects CR-525's record, and whether to fix a stale code comment.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "dba0a201120e20f709cc3950534688c945fd58bb6e911a4f399b9a6fa1ea715a",
+    "03-change-spec.md": "08564d152ac98112566b6e90481312d9a892ef5f98cdc07c583b46458732823e",
+    "intake/request.md": "7ccf361413abf50402a420a7c63bc2d8d645b3379ac7909078750a39128236f3"
+  },
+  "summarized": "2026-12-23T17:23:57Z"
+}
