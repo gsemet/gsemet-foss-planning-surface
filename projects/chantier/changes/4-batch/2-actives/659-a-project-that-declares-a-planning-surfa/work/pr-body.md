@@ -1,6 +1,6 @@
 ## Summary
 
-A project whose instructions say it plans in a planning surface could still get a batch in its own repository when `--project` was forgotten. That happened on 2026-12-21: a batch was opened as `batch-01` in the repository while the surface was at `batch-15`. `open` now refuses in that case and prints the command to use; `preflight` and `brief` warn earlier.
+A project whose instructions say it plans in a planning surface could still get a batch in its own repository when `--project` was forgotten. That happened on 2026-12-21: a new batch, numbered from 1, was opened in the repository itself, although the project's batches live in its planning surface. `open` now refuses in that case and prints the command to use; `preflight` and `brief` warn earlier.
 
 ## Deliverables
 
@@ -32,10 +32,11 @@ The choices below were not put to the owner; please review them here.
 
 ## Known gaps
 
-- The printed command keeps the command name (and the role and CR for `brief`) but not the other options typed, such as `--default-branch`, `--mode`, `--direct` or `--slots`: add them again before running it.
+- The printed command keeps the command name (and the role and CR for `brief`) but not the CR folders named to `open` or the other options typed, such as `--default-branch`, `--mode`, `--direct` or `--slots`: add them again before running it.
 - A linked worktree of the surface lying beside the main checkout has the same `origin` and is offered like a clone.
 - A `planning:` entry ending with a period (`projects/demo.`) is read with the period in the folder name.
-- The long end-to-end scenario did not finish on Windows: the local run was stopped by a time limit after one of its parts had timed out. The same scenario passed in CI on Ubuntu.
+- The long end-to-end scenario did not finish on Windows at `7851dd1`: the local run was stopped by a time limit after one of its parts had timed out. The same scenario passed in CI on Ubuntu.
+- Run without `--project` from the surface's own project clone (`projects/<name>/.repo`), `open` still refuses, but says no local clone was found although the surface is the folder around it.
 
 <details>
 <summary>Details</summary>
@@ -53,11 +54,11 @@ The choices below were not put to the owner; please review them here.
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code), at `2e0943e` (carried from `7851dd1`)
-- [x] Local gates at `2e0943e`: none before the push, the PR's CI is the pre-push gate
-- [x] Evidence: before at the base, after at `2e0943e` (carried from `7851dd1`), in text
-- [x] Review: approved, committed at `2e0943e` (carried over a clean rebase)
-- [x] Verified at `2e0943e` (carried from `7851dd1`)
+- [x] New or changed tests (they fail on the previous code), at `2e0943e` (carried from `7851dd1`: clean rebase, same patch)
+- [x] Local gates at `2e0943e`: none at this head, the PR's CI is the pre-push gate (a local long-gate run at `7851dd1` did not finish, see Known gaps)
+- [x] Evidence: before at `1c95153`, after at `2e0943e` (carried from `7851dd1`: clean rebase, same patch), in text
+- [x] Review: approved at `2e0943e` (carried from `7851dd1`: clean rebase, same patch; approved at `1c95153`, committed as `7851dd1`)
+- [x] Verified at `2e0943e` (carried from `7851dd1`: clean rebase, same patch)
 - [x] CI green at `2e0943e` on Ubuntu and Windows; the macOS jobs had not finished
 
 </details>
