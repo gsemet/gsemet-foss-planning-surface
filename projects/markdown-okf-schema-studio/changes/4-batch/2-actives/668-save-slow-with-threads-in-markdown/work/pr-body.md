@@ -20,7 +20,7 @@ Before, both were made once per thread. The marker repair that runs when the sou
 | Reading the threads (4 reads per Save) | 5575, 5494, 5996 ms | 903, 861, 862 ms |
 | Save to highlight | 8014, 6580, 7061 ms | 3350, 1894, 1859 ms |
 
-Measured on one machine with a replica that runs the page in headless Chromium with a store in memory, not in a VS Code window. The project's performance campaign keeps its threads in a comments file, so it does not show this gain.
+Measured on one machine with a replica that runs the page in headless Chromium with a store in memory, not in a VS Code window. The project's performance campaign keeps its threads in a comments file, so it does not show this gain. These figures were taken before the branch was moved onto the other unreleased comment speed-up, which also shortens Save: they compare this change with and without, on the same base, without that speed-up.
 
 ## Blast radius
 
@@ -32,7 +32,7 @@ Grade: 1
 
 - The marker repair still makes one full check per thread for a start marker already in place at the start of a heading, after a footnote mark or after a task box; only markers in the middle of a line, alone above a paragraph line, or around a whole block are covered.
 - About 400 ms per Save are still spent looking for line ends once per thread; this change does not touch it.
-- `just preflight` was not run whole at the pushed head. On the Windows machine used, an earlier run failed: the release tests cannot read the Node shim found on `PATH`, and four tests lacked a host bundle the preflight run does not build. `just check` passes at the head with the version manager's Node, and CI runs the static and security targets of preflight.
+- `just preflight` was not run whole at the pushed head. On the Windows machine used, an earlier run failed: the release tests cannot read the Node shim found on `PATH`, and four tests lacked a host bundle the preflight run does not build. `just check` passed with the version manager's Node on these commits before they were moved onto the current base, and CI runs the static and security targets of preflight.
 
 <details>
 <summary>Details</summary>
@@ -57,7 +57,7 @@ marker repair, 40 threads against 2:  scans 1 against 1,  comment listings 40 ag
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `28e3441`: `fnm exec -- just check` passed
+- [ ] Local gates: `fnm exec -- just check` passed on these commits before they were moved onto the current base
 - [ ] Evidence: before and after
 - [ ] Review
 - [ ] Verified
