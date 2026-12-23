@@ -1,0 +1,4 @@
+documents 6000, different 0, threw 0, in base output: {"details":3885,"kbd":1098,"colour":22,"toclink":6000,"warnings":2794}
+glob patterns 100000, different 0, listing something 5405, throwing 14991, exception patterns left out 140
+thread documents 4000 (3284 with <details>), different 0
+data cells 200000, different 0
