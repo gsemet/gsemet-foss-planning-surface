@@ -48,7 +48,7 @@ export function globMatcher(pattern: string): (name: string) => boolean;
 
 ## Impacts
 
-No visual change: the HTML and diagnostics of 1,071 Markdown documents of the repository are identical on the base and at `2d261f6` (carried from `b39fc26`).
+No visual change: the HTML and diagnostics of 1,071 Markdown documents of the repository are identical on the base and at `b39fc26`; the later restack changed no product code.
 
 A toctree glob pattern with a class starting with `]` (such as `[]a]*`) now lists no document. Before, it could make the whole page fail to render, list nothing, or list some documents.
 
@@ -78,13 +78,13 @@ Grade: 2
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): at `2d261f6` (carried from `b39fc26`), the 18 new timing tests fail on the base and pass on this branch.
+- [x] New or changed tests (they fail on the previous code): at `b39fc26` (no product or test code changed by the later restack), the 18 new timing tests fail on the base and pass on this branch.
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: before the branch was rebased onto the `es-toolkit` update, on Windows: `just ci-security`, `just check` (with the web host bundle built), `just sphinx-check` and `just requirements-report` passed; `just ci-static` stopped at the dependency audit, fixed since on the main branch. `just preflight` as a whole has not passed: its clean step removes the web host bundle, and the example page tests then fail and hang; one page test also timed out in that run and passes alone. At `2d261f6`, only the requirements log check was run locally.
-- [x] Review: approved at `2d261f6` (carried from `b39fc26`)
-- [x] Verified at `2d261f6` (carried from `b39fc26`)
-- [x] CI green at `2d261f6`: every job that runs on a pull request passes.
+- [ ] Local gates: before the branch was rebased onto the `es-toolkit` update, on Windows: `just ci-security`, `just check` (with the web host bundle built), `just sphinx-check` and `just requirements-report` passed; `just ci-static` stopped at the dependency audit, fixed since on the main branch. `just preflight` as a whole has not passed: its clean step removes the web host bundle, and the example page tests then fail and hang; one page test also timed out in that run and passes alone. At `171635f`, after the restack onto the stack, `just check` passed.
+- [x] Review: approved at `171635f` (restack with a changelog conflict)
+- [x] Verified at `171635f` (behaviour claims carried from `b39fc26`)
+- [x] CI green at `171635f`: every job that runs on a pull request passes.
 
 ## Internal references
 
