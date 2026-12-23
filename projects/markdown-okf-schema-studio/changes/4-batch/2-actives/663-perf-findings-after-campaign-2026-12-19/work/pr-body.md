@@ -97,7 +97,7 @@ Machine load at the start of each launch (%):
 - [x] Local gates: `just check` passed before the first commits; after a conflict resolution on the rebase, a full run failed on local setup (stale package, a `node` shim) and one unit test that passes alone; CI runs the whole suite
 - [x] Evidence: before at `b25bc32`, after at `72df02e` (carried from `50b826b`)
 - [x] Review: approved at `c4e0de3`
-- [ ] Verified
+- [x] Verified at `c4e0de3`
 - [x] CI green at `c4e0de3` (pull request checks)
 
 </details>
