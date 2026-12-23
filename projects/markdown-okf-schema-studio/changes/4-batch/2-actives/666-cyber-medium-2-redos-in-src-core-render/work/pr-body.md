@@ -48,7 +48,7 @@ export function globMatcher(pattern: string): (name: string) => boolean;
 
 ## Impacts
 
-No visual change: the HTML and diagnostics of 1,071 Markdown documents of the repository are identical on the base and at `b39fc26`.
+No visual change: the HTML and diagnostics of 1,071 Markdown documents of the repository are identical on the base and at `2d261f6` (carried from `b39fc26`).
 
 A toctree glob pattern with a class starting with `]` (such as `[]a]*`) now lists no document. Before, it could make the whole page fail to render, list nothing, or list some documents.
 
@@ -74,18 +74,17 @@ Grade: 2
 - Many inline HTML tags inside one paragraph (`<span>`, `<kbd>`, `<details>`, `<b>`) are still slow in the Markdown parsing library (quadratic) when they are closed, with or without attributes, or never closed and with attributes: 2,000 colour spans take about 1 to 2 seconds.
 - A few thousand `<details>`, `<kbd>`, `<span>`, `<b>` or `<a href>` never closed (from about 2,300 `<details>` blocks in a fresh process) still fail with a stack overflow error, as before.
 - No length or count limit is added on documents, cells, headings or patterns.
-- The dependency audit currently fails on `es-toolkit` ([GHSA-mc5p-3gj7-h877](https://github.com/advisories/GHSA-mc5p-3gj7-h877)), on the main branch too; this change touches no dependency, and #779 updates it.
 - The local checks ran on Windows only; CI covers Linux and Windows. Nothing ran on macOS.
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): at `b39fc26`, the 18 new timing tests fail on the base and pass on this branch.
+- [x] New or changed tests (they fail on the previous code): at `2d261f6` (carried from `b39fc26`), the 18 new timing tests fail on the base and pass on this branch.
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: at `3a1fa95`, on Windows: `just ci-security`, `just check` (with the web host bundle built), `just sphinx-check` and `just requirements-report` pass; `just ci-static` stops at the dependency audit (see "Known gaps"). `just preflight` as a whole has not passed: its clean step removes the web host bundle, and the example page tests then fail and hang; one page test also timed out in that run and passes alone.
-- [x] Review: approved at `b39fc26`
-- [x] Verified at `b39fc26`
-- [ ] CI green: at `b39fc26`, `static` (and the `checks` summary) fails on the dependency audit only; the other jobs that run on a pull request pass.
+- [ ] Local gates: before the branch was rebased onto the `es-toolkit` update, on Windows: `just ci-security`, `just check` (with the web host bundle built), `just sphinx-check` and `just requirements-report` passed; `just ci-static` stopped at the dependency audit, fixed since on the main branch. `just preflight` as a whole has not passed: its clean step removes the web host bundle, and the example page tests then fail and hang; one page test also timed out in that run and passes alone. At `2d261f6`, only the requirements log check was run locally.
+- [x] Review: approved at `2d261f6` (carried from `b39fc26`)
+- [x] Verified at `2d261f6` (carried from `b39fc26`)
+- [ ] CI green at `2d261f6`
 
 ## Internal references
 
