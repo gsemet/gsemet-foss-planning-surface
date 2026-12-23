@@ -299,6 +299,7 @@ set_entry(NAMED)
 code, out, err = run("init", root, "--force")
 kept = f"report_example: {NAMED}" in CONFIG.read_text(encoding="utf-8")
 print("init --force exit", code, "entry kept:", kept)
+shutil.rmtree(HERE / "p2", ignore_errors=True)
 ok("init", HERE / "p2" / "requirements")
 print("new project writes the entry:",
       "report_example" in (HERE / "p2" / "requirements" / "config.yml").read_text(encoding="utf-8"))
