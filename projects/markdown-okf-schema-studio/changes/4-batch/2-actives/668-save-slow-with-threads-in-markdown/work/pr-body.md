@@ -14,13 +14,11 @@ flowchart LR
 
 Before, both were made once per thread. The marker repair that runs when the source file is saved now shares them too, so its cost no longer grows with the threads for a marker in the middle of a line, alone above a paragraph line, or around a whole block (see Known gaps for the others).
 
-| 2 MB document, 400 threads in the Markdown, three Saves | before | after |
+| 2 MB document, 400 threads in the Markdown, six Saves on each side | before (`cba22ef`) | after (`b003be3`) |
 | --- | --- | --- |
-| Host, from the new comment to its preview update | 7699, 6321, 6790 ms | 3101, 1617, 1613 ms |
-| Reading the threads (4 reads per Save) | 5575, 5494, 5996 ms | 903, 861, 862 ms |
-| Save to highlight | 8014, 6580, 7061 ms | 3350, 1894, 1859 ms |
+| Save to highlight, median | 5046 ms | 1531 ms |
 
-Measured on one machine with a replica that runs the page in headless Chromium with a store in memory, not in a VS Code window. The project's performance campaign keeps its threads in a comments file, so it does not show this gain. These figures were taken before the branch was moved onto the other unreleased comment speed-up, which also shortens Save: they compare this change with and without, on the same base, without that speed-up.
+Measured on one machine with a replica that runs the page in headless Chromium with a store in memory, not in a VS Code window. The project's performance campaign keeps its threads in a comments file, so it does not show this gain.
 
 ## Blast radius
 
@@ -30,9 +28,10 @@ Grade: 1
 
 ## Known gaps
 
+- **To fix before merge:** the line this change adds to `CHANGELOG.md` still says 1894 ms, was 7061 ms. Those figures were measured on an older base without another unreleased speed-up that `main` now holds. The figures on the current base are the ones in the table above.
 - The marker repair still makes one full check per thread for a start marker already in place at the start of a heading, after a footnote mark or after a task box; only markers in the middle of a line, alone above a paragraph line, or around a whole block are covered.
-- About 400 ms per Save are still spent looking for line ends once per thread; this change does not touch it.
-- `just preflight` was not run whole at the pushed head. On the Windows machine used, an earlier run failed: the release tests cannot read the Node shim found on `PATH`, and four tests lacked a host bundle the preflight run does not build. `just check` passed with the version manager's Node on these commits before they were moved onto the current base, and CI runs the static and security targets of preflight.
+- Time per Save is still spent looking for line ends once per thread; this change does not touch it.
+- `just preflight` was not run whole at the pushed head. On the Windows machine used, an earlier run failed: the release tests cannot read the Node shim found on `PATH`, and four tests lacked a host bundle the preflight run does not build. CI runs the static and security targets of preflight.
 
 <details>
 <summary>Details</summary>
@@ -56,12 +55,12 @@ marker repair, 40 threads against 2:  scans 1 against 1,  comment listings 40 ag
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates: `fnm exec -- just check` passed on these commits before they were moved onto the current base
-- [ ] Evidence: before and after
-- [ ] Review
-- [ ] Verified
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code): at `b003be3` against `cba22ef`
+- [x] Local gates: `fnm exec -- just check` passed on these commits before they were moved onto the current base
+- [x] Evidence: before at `cba22ef`, after at `b003be3`
+- [x] Review: approved; the commits moved since by rebase only, their changes unchanged
+- [ ] Verified: the code is verified at `b003be3`; the figures in the changelog line are not (see Known gaps)
+- [x] CI green at `b003be3`
 
 </details>
 
