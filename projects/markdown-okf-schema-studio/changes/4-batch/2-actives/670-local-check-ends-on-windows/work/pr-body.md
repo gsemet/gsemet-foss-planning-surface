@@ -100,19 +100,22 @@ change. A plain revert undoes all of it.
 - Outside Windows, when `ps` cannot run, only the file's own process is stopped. All three are
   written as known issues in the requirement.
 - On a machine busy with other full test runs, a timing-based test can fail `just check`: it failed
-  twice at `442adef`, on two different tests that pass alone, and passed on the third run.
+  twice before the last rebase, on two different tests that pass alone, and passed on the third run.
+
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [x] Local gates at `442adef`: `just check` passed (18 steps, 919 s) on Windows;
-      `just requirements-ids-check` passed, locally and in the CI `static` job. Before the commit,
-      on the same files but two test and runner corrections and the requirement's known issues,
-      `just check` passed with the `node` of scoop (840 s) and of fnm (1044 s).
-- [x] Review: approved at `ea6babe` with the change uncommitted, committed unchanged as `442adef`
-- [x] Verified at `442adef`
-- [x] CI green at `442adef`
+- [x] Local gates at `420e642`: `just requirements-ids-check` and the requirements log check passed.
+      `just check` passed (18 steps, 919 s) on Windows before the last rebase, and was not run
+      again after it: the rebase brought in only requirements documentation and one blank line in
+      the log. Before the commit, on the same files but two test and runner corrections and the
+      requirement's known issues, `just check` passed with the `node` of scoop (840 s) and of fnm
+      (1044 s).
+- [x] Review: approved at `420e642`
+- [x] Verified at `420e642`
+- [x] CI green at `420e642`
 
 ## Internal references
 
