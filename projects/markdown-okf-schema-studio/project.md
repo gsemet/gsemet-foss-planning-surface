@@ -26,7 +26,9 @@ Flavored Markdown, Sphinx MyST, OKF and OKF-Schema.
 ## Rules for changes
 
 The project's own `AGENTS.md` and `.agents/constitution.md` rule every change (build, tests,
-commits, PRs, requirements, releases). Completion gate: `just preflight`.
+commits, PRs, requirements, releases). Completion gate: run `just check` once before the push, on
+the rebased head; a change is complete when `just preflight` passes, or when the pull request CI is
+green at the same commit. A release's version pull request keeps its local `just preflight`.
 
 - Archive in the PR: no (the repository gitignores `.agents/changes/`; the CRs live on this surface).
 

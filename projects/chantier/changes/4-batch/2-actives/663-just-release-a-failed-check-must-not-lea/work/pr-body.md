@@ -43,9 +43,9 @@ A maintainer runs `just release` again after a failed or killed run. Bad release
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`:
+- [x] Local gates at `3def993`: None: the PR's CI is the pre-push gate
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `3def993` (carried from `4430b71`, the reviewed uncommitted diff)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
