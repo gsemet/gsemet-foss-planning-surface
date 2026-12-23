@@ -98,7 +98,7 @@ Machine load at the start of each launch (%):
 - [x] Evidence: before at `b25bc32`, after at `909d091` (carried from `50b826b`)
 - [x] Review: approved at `5bd8b35` (carried from `a26241b`)
 - [x] Verified at `5bd8b35` (carried from `a26241b`)
-- [ ] CI green
+- [x] CI green at `5bd8b35` (pull request checks, and a run with the real VS Code jobs, `perf` included)
 
 </details>
 
