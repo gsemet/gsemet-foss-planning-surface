@@ -31,6 +31,20 @@ node-test: <file> is still running after the limit of 1800 s for a test file: st
 | Pull request number in `CHANGELOG.md` | written by the author, one more push | added by `just changelog-refs` at release time |
 | Requirements log after a rebase | often one more push | put in form during the rebase |
 
+The `## Unreleased` section of the shipped changelog, run through the new `just changelog-refs`
+against GitHub (at `ea6babe`, in a throwaway clone):
+
+```
+  PR #786 "perf: save a comment faster with many threads stored in the Markdown": perf: with the comment threads stored
+  PR #758 "fix: distribute the prebuilt Markdown Studio canvas": fix: marketplace installations of the Copilot
+  PR #781 "perf: open the comment box and Save faster on large documents": perf: on a large document, the
+  ...
+12 line(s) updated
+```
+
+Each line gains its commit item only, for example `(PR #758).` becomes `(commit 45380b62, PR #758).`;
+every line names one pull request, and a second run prints `No line to update`.
+
 ## Changes
 
 - `scripts/node-test.mjs` and its preload `scripts/node-test-watch.mjs`: a 30-minute limit per test
@@ -64,20 +78,41 @@ change. A plain revert undoes all of it.
 
 ## Autonomous decisions
 
-- The limit is 30 minutes per file: the slowest sound file took close to 17 minutes on the machine
-  measured.
+- The limit is 30 minutes per file: the slowest sound file, the edit-equality test in Chromium,
+  took 926 s in a `unit` run with the web host bundle built, where no file was stopped.
 - The limit covers the Node suites only, not the Python release tests.
+
+## Human decisions
+
+- `just check`, once before the push, is the only local gate; the maintainer agreed to the change of
+  section 4 of the constitution. The version pull request of a release keeps its local
+  `just preflight`.
+- The release writes the pull request numbers as GitHub gives them and prints their titles for a
+  check by hand; a missing number never blocks a release.
+- A branch that changes the requirements log is rebased locally, not with the forge's rebase action.
 
 ## Known gaps
 
 - A test file whose own process ended, leaving a child that still holds its output, is not stopped.
-  It is written as a known issue in the requirement.
+- A process whose intermediate parent has already exited may not be reached by the stop. Both are
+  written as known issues in the requirement.
+- On a machine busy with other full test runs, a timing-based test can fail `just check`: it failed
+  twice at `442adef`, on two different tests that pass alone, and passed on the third run.
+- **UNVERIFIED:** the stop of the process tree on Linux, until CI has run.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates at `442adef`: `just check` passed (18 steps, 919 s) on Windows;
+      `just requirements-ids-check` passed. Before the commit, on the same files but two test and
+      runner corrections, `just check` passed with the `node` of scoop (840 s) and of fnm (1044 s).
+- [x] Review: approved at `ea6babe` with the change uncommitted, committed unchanged as `442adef`
 - [ ] CI green
+
+## Internal references
+
+Change request CR-670.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
