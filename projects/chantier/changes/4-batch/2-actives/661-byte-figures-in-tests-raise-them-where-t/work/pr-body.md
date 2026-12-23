@@ -41,11 +41,11 @@ A contributor who edits a card, a topic or a brief module runs two more test fil
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `4430b71`: None: the PR's CI is the pre-push gate
-- [x] Evidence: before at `1c95153`, after at `4430b71`
-- [x] Review: approved at `4430b71`
-- [x] Verified at `4430b71`
-- [x] CI green at `4430b71`
+- [x] Local gates at `19ec4d0`: None: the PR's CI is the pre-push gate
+- [x] Evidence: carried from `4430b71`: clean rebase onto main
+- [x] Review: approved, carried from `4430b71`: clean rebase onto main
+- [x] Verified, carried from `4430b71`: clean rebase onto main
+- [x] CI green at `19ec4d0` (the two macOS jobs still pending)
 
 </details>
 

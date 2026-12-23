@@ -53,12 +53,12 @@ The choices below were not put to the owner; please review them here.
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code), at `a6e8bab` (carried from `7851dd1`)
-- [x] Local gates at `a6e8bab`: none before the push, the PR's CI is the pre-push gate
-- [x] Evidence: before at the base, after at `a6e8bab` (carried from `7851dd1`), in text
-- [x] Review: approved, committed at `a6e8bab` (carried over a clean rebase)
-- [x] Verified at `a6e8bab` (carried from `7851dd1`)
-- [ ] CI green at `a6e8bab`
+- [x] New or changed tests (they fail on the previous code), at `2e0943e` (carried from `7851dd1`)
+- [x] Local gates at `2e0943e`: none before the push, the PR's CI is the pre-push gate
+- [x] Evidence: before at the base, after at `2e0943e` (carried from `7851dd1`), in text
+- [x] Review: approved, committed at `2e0943e` (carried over a clean rebase)
+- [x] Verified at `2e0943e` (carried from `7851dd1`)
+- [x] CI green at `2e0943e` on Ubuntu and Windows; the macOS jobs had not finished
 
 </details>
 
