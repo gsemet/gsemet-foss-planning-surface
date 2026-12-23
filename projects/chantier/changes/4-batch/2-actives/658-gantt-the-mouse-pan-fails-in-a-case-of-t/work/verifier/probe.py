@@ -6,6 +6,7 @@
 Usage: uv run --script probe.py <file holding the board's printed address> <scratch data folder>.
 Prints one line per case; never prints the address or the key."""
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -236,7 +237,7 @@ def widths(browser):
 
 def repaint(browser):
     print("== drag held across a repaint (running)")
-    changed = 0
+    changed = 10
     for width, zoom, start in ((900, 2, "background"), (1400, 4, "bar"), (1400, 4, "pill")):
         ctx, page = open_gantt(browser, "running", width, zoom)
         at = target(page, start)
@@ -249,16 +250,15 @@ def repaint(browser):
         half = left(page)
         changed += 1
         title = f"Repainted title {changed}"
-        folder = next((DATA / "s/projects/shop-api/changes/4-batch/2-actives").glob("143-*"))
-        for md in folder.glob("*.md"):
-            text = md.read_text(encoding="utf-8")
-            md.write_text(re.sub(r"^# .*$", f"# {title}", text, count=1, flags=re.M),
-                          encoding="utf-8", newline="\n")
-        try:
-            page.wait_for_function("e => !e.isConnected", arg=old, timeout=20000)
-            replaced = True
-        except Exception:
-            replaced = False
+        record = DATA / "s/projects/shop-api/changes/4-batch/batch.json"
+        data = json.loads(record.read_text(encoding="utf-8"))
+        next(c for c in data["crs"] if c["id"] == "CR-143")["title"] = title
+        record.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\n")
+        page.wait_for_function(
+            "t => document.querySelector('.gt-row[data-id=\\'CR-143\\'] .gt-name')?.textContent.includes(t)",
+            arg=title, timeout=30000,
+        )  # the page has repainted with the new title, the mouse still down
+        replaced = not old.evaluate("e => e.isConnected")
         page.wait_for_timeout(300)
         painted = left(page)
         page.mouse.move(at[0] - 100, at[1], steps=5)
@@ -266,7 +266,7 @@ def repaint(browser):
         page.mouse.up()
         page.wait_for_timeout(200)
         print(width, zoom, start, f"before={b} half={half} repainted={painted} end={left(page)}",
-              f"box replaced={replaced}")
+              f"repaint seen={title!r} box element replaced={replaced}")
         ctx.close()
 
 
