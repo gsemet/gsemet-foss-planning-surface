@@ -38,6 +38,14 @@ A Save reads the document's threads more than once, on different texts (before a
 - `resolveStart` can receive the comments already found, beside the scan it already accepts. Called without them, it works as today.
 - The lookup by position that it builds from the list (`new Map(...)`) is also built once for all the threads, not once per thread.
 
+### `src/core/comments/inFileRepair.ts`
+
+`planMarkerRepair` runs when the source file is saved and puts start markers back in their place. It already shares one scan between the threads, but `repairThread` still lists the comments of the whole source once per thread, through `resolveStart`. Measured on the 400-thread document above, with nothing to repair: 489 to 496 ms, against 2 to 3 ms with one thread.
+
+- `planMarkerRepair` lists the comments of the source once and passes that list, with the scan, to `repairThread` for every thread.
+- The edits it returns are identical.
+- A thread that does need a repair is still checked on its own edited text, as today: that text differs from the source, so the shared list is never used for it.
+
 ### Rules for the change
 
 - The scan, the list and the source passed together always come from the same text.
@@ -56,17 +64,18 @@ From `02-answers.md` and the request:
 - Fixed in the running batch, batch-16.
 - Identical output, no visible change.
 - No specification critic: a narrow fix, behaviour settled.
+- `planMarkerRepair` is covered too, with identical output.
 
 ## Out of scope
 
 - The other costs of a Save: the two full parses of the document, the placement check of the new comment, the page's own work.
 - The hostile threads and SVG styles of CR-665, and the change CR-666 makes in `inFileSource.ts`.
-- The repair of start markers when the source is saved (`planMarkerRepair`), unless question 1 below is answered yes.
 - Any change of the stored format, the messages, the settings or the page.
 
 ## Evidence
 
 1. **Cost test, red on the base.** In `test/core/comments/`: read a document with a few threads and one with many, and count the whole-document scans and comment listings. The two counts are equal. It counts work, not time, so it does not depend on the machine. It fails on the code before the change, and the pull request shows that failure.
+   **The marker repair has a cost test of its own**, also red on the base: `planMarkerRepair` on a document with a few threads and on one with many, all markers already in place, makes the same number of whole-document scans and comment listings. Its marker names `SwRS-MDOKFSTUDIO-REVIEW-055`, the requirement `planMarkerRepair` implements. The edits it returns stay checked by `inFileRepair.test.ts`, unmodified.
 2. **Same results.** A test compares, for each thread, `textBetween` with the shared scan and list against `textBetween` without them, and checks the thread's `retarget` against its expected value. Its documents cover:
    - LF, CRLF and CR line endings, and a front matter;
    - threads in a paragraph, a heading, a list item, a table cell, a footnote and a titled container;
@@ -84,4 +93,4 @@ CR-665 and CR-666 also edit `inFileSource.ts`, in other functions, and CR-665 ed
 
 ## Questions for the Chief of Staff
 
-1. **Is the marker repair included?** `planMarkerRepair` (`src/core/comments/inFileRepair.ts`), which runs when the source file is saved, already shares one scan but still lists the comments of the whole document once per thread, through `resolveStart`. Measured on the 400-thread document above, with nothing to repair: 489 to 496 ms, against 2 to 3 ms with one thread. Passing it the same list would be a small addition with identical output. It is not the Save of a comment that the request describes, so it is out until you say yes. Recommended: include it, with a cost test of its own.
+None open.

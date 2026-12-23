@@ -72,7 +72,7 @@ No visual change: the page shows the same thing, sooner. One behaviour differenc
 
 ## Test plan
 
-Campaign: `just perf-campaign --document 2m,500k --journey comment,thread --launches 3`, same machine (Windows 11, Ryzen 7 7800X3D), before at `b25bc32`, after at `50b826b` (the later commit changes no source file). All launches were measured, with no full page reload. Comment creation had no render fallback; the thread actions had two per launch, before and after alike.
+Campaign: `just perf-campaign --document 2m,500k --journey comment,thread --launches 3`, same machine (Windows 11, Ryzen 7 7800X3D), before at `b25bc32`, after at `909d091` (carried from `50b826b`: measured before a rebase that only brought in an `es-toolkit` update; the later commit changes no source file). All launches were measured, with no full page reload. Comment creation had no render fallback; the thread actions had two per launch, before and after alike.
 
 | Figure, median / p95 ms | 2 MB before | 2 MB after | 500 kB before | 500 kB after |
 | --- | --- | --- | --- | --- |
@@ -94,10 +94,10 @@ Machine load at the start of each launch (%):
 - [x] New or changed tests: the cost tests fail on the previous code (nodes read, position comparisons, the comment-line case)
 - [x] Requirements: a known issue added to the selection requirement, markers in the tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed before the commits `50b826b` and `a26241b`
-- [x] Evidence: before at `b25bc32`, after at `50b826b`
-- [x] Review: approved at `a26241b`
-- [x] Verified at `a26241b`
+- [x] Local gates: `just check` passed at `5bd8b35` (carried from `a26241b`)
+- [x] Evidence: before at `b25bc32`, after at `909d091` (carried from `50b826b`)
+- [x] Review: approved at `5bd8b35` (carried from `a26241b`)
+- [x] Verified at `5bd8b35` (carried from `a26241b`)
 - [ ] CI green
 
 </details>

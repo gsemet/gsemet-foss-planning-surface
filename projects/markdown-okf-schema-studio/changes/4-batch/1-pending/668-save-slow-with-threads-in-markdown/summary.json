@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Save faster when comment threads are stored in the Markdown",
+  "summary": "Specified for batch-16, no open question. Saving a comment on a 2 MB document with 400 threads in the Markdown takes 4.6 to 6.1 s: each thread rescans the whole text. Fix: one scan and one comment list shared by all threads, marker repair at source save included, identical output.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "97325295e5b71b93d420c1eb2b7d1fbb143dffa8eb6cb8234706d2db16e09aea",
+    "03-change-spec.md": "25d62a3c2df2a58b9a2133657d7781902da0fb6e87a6c8a114cbb21db85bc24f",
+    "intake/request.md": "bb065112c31144e7bf3033040631e7ab51fa0b3b037aea32a8470204214ca95d"
+  },
+  "summarized": "2026-12-23T06:56:39Z"
+}

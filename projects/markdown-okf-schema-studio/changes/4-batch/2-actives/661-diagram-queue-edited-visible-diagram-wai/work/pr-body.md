@@ -32,7 +32,7 @@ No visual change: the pictures are the same, only their order differs.
 
 Time from editing a diagram on screen to its new picture, in a real VS Code window on a 2 MB document
 with 24 diagrams of each of four kinds, while offscreen diagrams of the same kind were still waiting
-(five launches per case, one machine, one run, measured before `b25bc32` and after `9f11fa7`):
+(five launches per case, one machine, one run, measured before `b25bc32` and after at `cf209c1` (carried from `9f11fa7`)):
 
 | Diagram | Before, median | After, median |
 | --- | --- | --- |
@@ -55,17 +55,14 @@ Grade: 2
 - On Windows, the local `just preflight` unit step hangs after its clean step, in a browser test that
   needs a built host page, unrelated to this change. The unit tests were run without the browser; CI
   runs them in full.
-- CI is red at `161b26b` in one step only, `npm audit`: a new high advisory on the `es-toolkit`
-  dependency, which this PR does not touch. The dependency bump is in #779; this PR stays a draft
-  until that is merged and CI is green.
 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just preflight` at `9f11fa7`, static steps and security pass; its unit step hangs on this machine (see Known gaps)
-- [x] Review: independent review passed, committed as `161b26b`
+- [x] Local gates: `just preflight` at `cf209c1` (carried from `9f11fa7`), static steps and security pass; its unit step hangs on this machine (see Known gaps)
+- [x] Review: independent review passed, at `cf209c1` (carried from `161b26b`)
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
