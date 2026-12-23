@@ -58,7 +58,7 @@ Grade: 1
 - [x] Local gates at `cad6f73` (carried from `b53da47`, before a rebase on `main` that touched only the requirements log and one requirement), on Windows: `just ci-static` passed; `just ci-viewer-graph` passed (58 tests, none skipped); `just ci-security` passed
 - [x] Review: approved at `cad6f73`
 - [x] Evidence: before at `ea6babe`, after at `cad6f73` (carried from `b53da47`)
-- [ ] Verified at `cad6f73`
+- [x] Verified at `cad6f73`
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
