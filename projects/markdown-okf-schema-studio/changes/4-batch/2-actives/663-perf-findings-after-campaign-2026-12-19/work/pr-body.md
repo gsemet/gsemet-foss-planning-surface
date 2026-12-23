@@ -97,8 +97,8 @@ Machine load at the start of each launch (%):
 - [x] Local gates: `just check` passed before the first commits; after a conflict resolution on the rebase, a full run failed on local setup (stale package, a `node` shim) and one unit test that passes alone; CI runs the whole suite
 - [x] Evidence: before at `b25bc32`, after at `18e6099` (carried from `50b826b`)
 - [x] Review: approved at `15ed006`
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `15ed006`
+- [x] CI green at `15ed006` (pull request checks, and a run with the real VS Code jobs, `perf` included)
 
 </details>
 
