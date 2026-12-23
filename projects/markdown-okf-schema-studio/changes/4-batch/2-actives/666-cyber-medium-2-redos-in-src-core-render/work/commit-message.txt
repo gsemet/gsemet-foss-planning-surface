@@ -1,0 +1,8 @@
+fix(render): keep the preview fast on long runs and unclosed tags
+
+Long runs of spaces, digits or brackets, many unclosed tags and toctree glob
+patterns with many wildcards no longer slow the preview down in these scans.
+Pages render the same, except that a toctree glob pattern with a class that
+starts with "]" now matches nothing.
+
+Assisted-by: Claude:Sonnet-5.6
