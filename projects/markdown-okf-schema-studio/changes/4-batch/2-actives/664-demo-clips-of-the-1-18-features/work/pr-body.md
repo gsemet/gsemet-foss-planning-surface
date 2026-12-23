@@ -70,6 +70,7 @@ Grade: 1
 - After **Thread** on a whole code block and save, the block is outlined but shows no badge until **Refresh**. The clip claims no badge; the older sentence of the page saying such a block shows its badge is unchanged.
 - The clips were filmed on Windows only.
 - Small artefacts stay in the frames: a tooltip in the code block clip, the unsaved-file dot after saving in the picture and discussions clips, and the preview's toolbar expanded for about a second over the specification page. The discussions clip also shows "Preview pending" for about half a second while the specification opens.
+- A single local `just preflight` run did not pass. On the Windows machine used, ten release-script tests fail when a scoop shim is the first `node` on `PATH`, and four browser tests hang without bundles the run does not build; both sets pass when run apart, and CI is green.
 
 <details>
 <summary>Details</summary>
@@ -85,7 +86,7 @@ Grade: 1
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: no behaviour change
 - [x] Changelog: no user-facing change
-- [x] Local gates at `2d02aea`: requirements log check and no-merge-commits check pass; `just check` passed on the change before the page's paragraph move, after which the site clips test passed
+- [x] Local gates at `2d02aea`: requirements log check and no-merge-commits check pass; `just check` passed on the change before the page's paragraph move, after which the site clips test passed; `just preflight` at `2d02aea` passed its security and other static steps, and the two failing test sets passed when run apart (see Known gaps)
 - [x] Evidence: before at `99fb2d8`, after at `2d02aea`: the new test fails on the base page and passes here; the built site plays each clip as a looping video
 - [x] Review: approved at `2d02aea`
 - [x] Verified at `2d02aea`
