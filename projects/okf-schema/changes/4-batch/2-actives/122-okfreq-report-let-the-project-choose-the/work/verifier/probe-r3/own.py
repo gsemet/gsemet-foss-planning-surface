@@ -1,5 +1,6 @@
 """This project's own use cases, named in report_example, through the installed okfreq."""
 
+import sys
 import io
 import re
 import shutil
@@ -9,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[2] / "scratch" / "v3"
 EXE = str(HERE / "v" / "Scripts" / "okfreq.exe")
-TREE = "C:/Users/gaeta/Projets/okf-schema.worktrees/batch-03-CR-122"
+TREE = sys.argv[1]  # the worktree
 OWN = HERE / "own"
 shutil.rmtree(OWN, ignore_errors=True)
 OWN.mkdir()

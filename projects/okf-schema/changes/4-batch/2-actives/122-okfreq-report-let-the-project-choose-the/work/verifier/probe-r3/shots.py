@@ -48,6 +48,6 @@ with sync_playwright() as playwright:
         frame.screenshot(path=OUT / name, full_page=True)
         low = text.lower()
         print(name, "| page text holds 'users' or the login:",
-              any(s in low for s in ("\\users\\", "/users/", "gaeta")))
+              any(s in low for s in ("\\users\\", "/users/", Path.home().name.lower())))
         context.close()
     browser.close()

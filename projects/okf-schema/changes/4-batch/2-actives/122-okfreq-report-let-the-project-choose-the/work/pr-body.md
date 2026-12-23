@@ -29,6 +29,24 @@ okfreq: report_example SwRS-MYPROJECT-CORE-012 cannot be shown: it has no test m
 - [x] I have updated the documentation accordingly
 - [x] My changes generate no new warnings
 
+## Screenshots
+
+The example card on okfreq's own site, before (`24c205b`) and after (`0b9e655`):
+
+![The example card before, plain excerpts](../evidence/01-site-before-24c205b.png)
+
+![The example card after, numbered and coloured excerpts](../evidence/02-site-after-0b9e655.png)
+
+A page embedding the report with its own `--okfreq-code-*` values (`0b9e655`):
+
+![A host page with its own excerpt colours](../evidence/03-embedded-own-colours-0b9e655.png)
+
+The Read the Docs view, light and dark (`0b9e655`):
+
+![The Read the Docs view, light](../evidence/04-readthedocs-light-0b9e655.png)
+
+![The Read the Docs view, dark](../evidence/05-readthedocs-dark-0b9e655.png)
+
 ## Blast radius
 
 The change touches the HTML report's public styling surface and adds a required dependency. The report formats only gain names, so their format numbers do not move. A revert of the commits restores the previous behaviour.
@@ -41,6 +59,10 @@ Grade: 2
 - An entry written as a YAML block scalar is stripped, so it names a usable ID; text of several lines is "not a requirement ID".
 - A requirement that is not a SwRS, such as a use case, is reported as having no code marker rather than no scenario.
 - Pygments is required at 2.20.0 or later, the version that fixes a ReDoS.
+
+## Known gaps
+
+- **UNVERIFIED:** nothing was run on macOS. The macOS CI job was never acquired by a hosted runner, on the first run and on one rerun.
 
 <details>
 <summary>Details</summary>
@@ -69,10 +91,10 @@ okf-schema now installs Pygments. The home page's excerpts change look, includin
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Local gates at `0b9e655`: `just preflight` passed
-- [ ] Evidence: before at `24c205b`, after at `0b9e655`
+- [x] Evidence: before at `24c205b`, after at `0b9e655`
 - [x] Review: approved at `a4698a9` (code), `a055544` (changelog)
-- [ ] Verified at `0b9e655`
-- [ ] CI green at `0b9e655`
+- [x] Verified at `0b9e655`
+- [ ] CI green at `0b9e655`: Linux (3.12, 3.13) and Windows passed; macOS did not run
 
 </details>
 
