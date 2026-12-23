@@ -104,6 +104,7 @@ async function plan(browser, source, first, last) {
       const range = document.createRange();
       range.setStart(a[0], a[1]);
       range.setEnd(b[0], b[1] + l.length);
+      a[0].parentElement.scrollIntoView({ block: "center" });
       getSelection().removeAllRanges();
       getSelection().addRange(range);
       return getSelection().toString();
@@ -136,6 +137,7 @@ async function plan(browser, source, first, last) {
     list.push(["1 other thread each side", withThreads(source, 1), expected]);
     list.push(["30 other threads each side", withThreads(source, 30), expected]);
     const bad = [];
+    if (process.argv[3] === "only30") list.splice(0, list.length - 1);
     for (const [variant, text, want] of list) {
       const r = await plan(browser, text, first, last);
       run++;
