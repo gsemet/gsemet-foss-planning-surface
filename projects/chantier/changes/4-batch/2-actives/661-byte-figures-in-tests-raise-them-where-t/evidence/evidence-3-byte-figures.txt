@@ -1,0 +1,74 @@
+# CR-661, Evidence 3 (Windows worktree, base origin/main)
+Scratch edit, reverted after: one line of 100 bytes added to references/coder.md (the coder's
+brief and REFERENCES_TOTAL) and one of 300 bytes to references/topics/lease.md (both totals).
+coder.md alone cannot grow references/topics, so the topic file was needed for TOPICS_TOTAL.
+The CR itself changes the two byte test files, so --list holds them for that reason too: the
+last section shows each scratch path selecting them on its own.
+
+## just test-changed origin/main --list
+uv run --locked --group dev python scripts/changed_tests.py origin/main --list
+base origin/main: 42 of 274 test files selected
+skills/chantier/scripts/cli/tests/test_board_activity_client.py
+skills/chantier/scripts/cli/tests/test_board_batch_nav_client.py
+skills/chantier/scripts/cli/tests/test_board_dag_web.py
+skills/chantier/scripts/cli/tests/test_board_dashboard_client.py
+skills/chantier/scripts/cli/tests/test_board_design.py
+skills/chantier/scripts/cli/tests/test_board_gantt_web.py
+skills/chantier/scripts/cli/tests/test_board_graph_arrows.py
+skills/chantier/scripts/cli/tests/test_board_griller_client.py
+skills/chantier/scripts/cli/tests/test_board_help.py
+skills/chantier/scripts/cli/tests/test_board_history_client.py
+skills/chantier/scripts/cli/tests/test_board_home_layout.py
+skills/chantier/scripts/cli/tests/test_board_inbox_design.py
+skills/chantier/scripts/cli/tests/test_board_layout_steps.py
+skills/chantier/scripts/cli/tests/test_board_links.py
+skills/chantier/scripts/cli/tests/test_board_pan_web.py
+skills/chantier/scripts/cli/tests/test_board_phone.py
+skills/chantier/scripts/cli/tests/test_board_prs_block_web.py
+skills/chantier/scripts/cli/tests/test_board_sidebar_fold.py
+skills/chantier/scripts/cli/tests/test_board_timeline_slots_web.py
+skills/chantier/scripts/cli/tests/test_board_timeline_web.py
+skills/chantier/scripts/cli/tests/test_board_title_row.py
+skills/chantier/scripts/cli/tests/test_brief_bytes.py
+skills/chantier/scripts/cli/tests/test_card_names.py
+skills/chantier/scripts/cli/tests/test_cards_free_slots.py
+skills/chantier/scripts/cli/tests/test_changed_tests.py
+skills/chantier/scripts/cli/tests/test_cli_stop.py
+skills/chantier/scripts/cli/tests/test_code_targets.py
+skills/chantier/scripts/cli/tests/test_command_names.py
+skills/chantier/scripts/cli/tests/test_cost_shares_web.py
+skills/chantier/scripts/cli/tests/test_eval_audit_readers.py
+skills/chantier/scripts/cli/tests/test_grill_visuals.py
+skills/chantier/scripts/cli/tests/test_help_topics.py
+skills/chantier/scripts/cli/tests/test_release_template_card.py
+skills/chantier/scripts/cli/tests/test_scenario_coverage.py
+skills/chantier/scripts/cli/tests/test_spawn_windows.py
+skills/chantier/scripts/cli/tests/test_store_reads.py
+skills/chantier/scripts/cli/tests/test_web_batch_draw.py
+skills/chantier/scripts/cli/tests/test_web_pan_drag.py
+skills/chantier/scripts/cli/tests/test_web_shade.py
+skills/chantier/scripts/cli/tests/test_web_timeline_render.py
+skills/chantier/scripts/cli/tests/test_web_triage.py
+skills/chantier/scripts/cli/tests/test_web_zoom_address.py
+
+## just test-changed origin/main (result, failure and summary lines)
+base origin/main: 42 of 274 test files selected
+E       AssertionError: references/topics: 382,939 bytes, past its figure 382,900: set TOPICS_TOTAL to 383_000 in test_help_topics.py in this PR, or remove as much text elsewhere
+E         references: 722,929 bytes, past its figure 722,800: set REFERENCES_TOTAL to 723_000 in test_help_topics.py in this PR, or remove as much text elsewhere
+E       AssertionError: coder's brief is 4,489 bytes, past its figure 4,400: set BRIEF_BYTES["coder"] to 4_500 in test_brief_bytes.py in this PR, or remove as much text
+FAILED skills/chantier/scripts/cli/tests/test_help_topics.py::test_the_cards_stay_within_their_totals
+FAILED skills/chantier/scripts/cli/tests/test_brief_bytes.py::test_each_roles_brief_starts_with_its_card_and_stays_within_its_figure[coder]
+2 failed, 604 passed in 107.99s (0:01:47)
+error: recipe `test-changed` failed on line 33 with exit code 1
+
+## The two byte test files with BRIEF_BYTES["coder"] = 4_500, TOPICS_TOTAL = 383_000,
+## REFERENCES_TOTAL = 723_000, the scratch edit still in place
+bringing up nodes...
+bringing up nodes...
+
+......................................................                   [100%]
+54 passed in 46.60s
+
+## select() with one scratch path alone
+skills/chantier/references/coder.md alone: 42 of 274 selected, byte tests ['test_brief_bytes.py', 'test_help_topics.py']
+skills/chantier/references/topics/lease.md alone: 42 of 274 selected, byte tests ['test_brief_bytes.py', 'test_help_topics.py']
