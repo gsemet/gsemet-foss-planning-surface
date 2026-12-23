@@ -63,6 +63,6 @@ Grade: 2
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just preflight` at `cf209c1` (carried from `9f11fa7`), static steps and security pass; its unit step hangs on this machine (see Known gaps)
 - [x] Review: independent review passed, at `cf209c1` (carried from `161b26b`)
-- [ ] CI green
+- [x] CI green at `cf209c1`
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
