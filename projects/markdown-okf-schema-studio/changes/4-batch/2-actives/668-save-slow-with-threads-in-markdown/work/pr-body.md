@@ -55,11 +55,11 @@ marker repair, 40 threads against 2:  scans 1 against 1,  comment listings 40 ag
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): at `d01ef93` against `cba22ef` (carried from `b003be3`)
-- [x] Local gates: `fnm exec -- just check` passed on these commits before they were moved onto the current base
+- [x] Local gates: `just release-notes-check`, `just check-no-merge-commits` and `just check-secrets` passed at `d01ef93`; `just check` passed whole on the first two commits before they were moved onto the current base
 - [x] Evidence: before at `cba22ef`, after at `d01ef93` (carried from `b003be3`)
-- [x] Review: approved; the commits moved since by rebase only, their changes unchanged
-- [ ] Verified
-- [ ] CI green
+- [x] Review: approved at `d01ef93`
+- [x] Verified at `d01ef93`
+- [x] CI green at `d01ef93`
 
 </details>
 

@@ -1,0 +1,54 @@
+## Summary
+
+On a page whose Markdown holds a `% text` comment line (a line MyST hides from the rendered page), a reviewer could select text and press **Comment**, and nothing happened. A `% text` line stays in the page as a DOM comment node, and the code that reads a selection failed on it. The comment box now opens, wherever the line is, and copying a selection puts its Markdown on the clipboard again.
+
+## Deliverables
+
+| Selection on a page that ends in a `% text` line | Before | After |
+| --- | --- | --- |
+| **Comment** on a word or a triple-clicked paragraph | no box | box opens |
+| Triple click on a list item or definition that ends with such a line | no box | box opens |
+| Ctrl/Cmd+C on a bold word | the Markdown is not copied | its Markdown is copied |
+
+## Changes
+
+- `src/page/features/rawCopy.ts`: the adapter that reads the page's DOM answers for a node that is neither a text nor an element as for a node with no name, class or attribute. The node stays a child, because a selection offset counts it.
+- Requirements: the review and editing scenarios say a `% text` line changes neither the selection sent nor the raw copy; a known issue records the Save refusal listed below.
+- Tests: one unit test, and a Chromium test file with real selections.
+
+## Impacts
+
+The comment box opens and the raw copy works on pages with a `% text` line. No other visual change.
+
+## Blast radius
+
+One function object in the page, used by the comment box, the comment grips and the raw copy. Elements and texts are read as before; a plain `git revert` restores the previous behaviour.
+
+Grade: 1
+
+## Autonomous decisions
+
+- The raw copy is named in the changelog line, since the same fix restores it.
+- A known issue about the Save refusal is added to the requirements, which describe what the extension does today.
+
+## Known gaps
+
+- **Save is still refused for a passage in a paragraph that a `% text` line follows with no blank line.** The box opens, then Save answers "The comment cannot be placed here." On the page `one`, `% a comment line`, `two`, this is the case for `one`, not for `two`. The refusal comes from where the host writes the thread's markers, which this PR does not change.
+- A triple click on the last paragraph of a page shows no **Comment** button, with or without a `% text` line.
+- The new Chromium tests are skipped where Chromium is missing and are not in the list CI runs with Chromium required; the unit test covers the fix in CI.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Requirements: SwRS updated, markers in tests, `just requirements-update`
+- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates:
+- [ ] Review
+- [ ] Verified
+- [ ] CI green
+
+## Internal references
+
+CR-667 comment-box-stays-closed-with-percent-line. Stacked on the branch of the large-document performance change (PR #781) and the change above it.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
