@@ -42,7 +42,8 @@ against GitHub (at `ea6babe`, in a throwaway clone):
 12 line(s) updated
 ```
 
-Each line gains its commit item only, for example `(PR #758).` becomes `(commit 45380b62, PR #758).`;
+Each line gains its commit item, for example `(PR #758).` becomes `(commit 45380b62, PR #758).`; the
+one line that named no pull request (dragging a comment grip) also gains `PR #760`;
 every line names one pull request, and a second run prints `No line to update`.
 
 ## Changes
@@ -79,7 +80,8 @@ change. A plain revert undoes all of it.
 ## Autonomous decisions
 
 - The limit is 30 minutes per file: the slowest sound file, the edit-equality test in Chromium,
-  took 926 s in a `unit` run with the web host bundle built, where no file was stopped.
+  took 926 s in a `unit` run with the web host bundle built, measured before the commit (`ea6babe`
+  plus the change), where no file was stopped.
 - The limit covers the Node suites only, not the Python release tests.
 
 ## Human decisions
@@ -94,12 +96,11 @@ change. A plain revert undoes all of it.
 ## Known gaps
 
 - A test file whose own process ended, leaving a child that still holds its output, is not stopped.
-- A process whose intermediate parent has already exited may not be reached by the stop. Both are
+- A process whose intermediate parent has already exited may not be reached by the stop.
+- Outside Windows, when `ps` cannot run, only the file's own process is stopped. All three are
   written as known issues in the requirement.
 - On a machine busy with other full test runs, a timing-based test can fail `just check`: it failed
   twice at `442adef`, on two different tests that pass alone, and passed on the third run.
-- **UNVERIFIED:** the stop of the process tree on Linux, until CI has run.
-
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
@@ -109,7 +110,8 @@ change. A plain revert undoes all of it.
       `just requirements-ids-check` passed. Before the commit, on the same files but two test and
       runner corrections, `just check` passed with the `node` of scoop (840 s) and of fnm (1044 s).
 - [x] Review: approved at `ea6babe` with the change uncommitted, committed unchanged as `442adef`
-- [ ] CI green
+- [x] Verified at `442adef`
+- [x] CI green at `442adef`
 
 ## Internal references
 
