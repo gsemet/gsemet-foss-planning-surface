@@ -30,6 +30,12 @@ The choices below were not put to the owner; please review them here.
 - `preflight` and `brief` warn also when the in-project folder has history.
 - Making every other command refuse without `--project` stays a separate backlog item.
 
+## Known gaps
+
+- The printed command keeps the command name (and the role and CR for `brief`) but not the other options typed, such as `--default-branch`, `--mode`, `--direct` or `--slots`: add them again before running it.
+- A linked worktree of the surface lying beside the main checkout has the same `origin` and is offered like a clone.
+- A `planning:` entry ending with a period (`projects/demo.`) is read with the period in the folder name.
+
 <details>
 <summary>Details</summary>
 
@@ -47,11 +53,11 @@ The choices below were not put to the owner; please review them here.
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: not run yet
+- [ ] Local gates at `7851dd1`: none before the push, the PR's CI is the pre-push gate
 - [ ] Evidence: not captured yet
-- [ ] Review: not approved yet
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Review: approved, committed as `7851dd1`
+- [ ] Verified at `7851dd1`
+- [ ] CI green at `7851dd1`
 
 </details>
 
