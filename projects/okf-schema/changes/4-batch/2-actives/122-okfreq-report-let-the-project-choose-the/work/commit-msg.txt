@@ -1,0 +1,13 @@
+feat(okfreq): choose the example requirement and colour its excerpts
+
+A project can name the requirement shown as "A real example" on the home
+page, with report_example in requirements/config.yml. A name that cannot
+be used warns in the terminal, and the report shows the automatic choice.
+
+The code and test excerpts are syntax-coloured, carry the file's line
+numbers and highlight the marker line. A site that embeds the report sets
+the colours with --okfreq-code-* variables. okf-schema now depends on
+Pygments.
+
+Assisted-by: Claude:Sonnet-5.6
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
