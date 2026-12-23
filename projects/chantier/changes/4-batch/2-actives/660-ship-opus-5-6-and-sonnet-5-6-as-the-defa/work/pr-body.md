@@ -12,19 +12,19 @@ With no `chantier.yaml`, every role that ran Opus 5.5 or Sonnet 5.5 now runs 5.6
 - The Copilot catalog is refreshed from GitHub's current tables.
 - The model documentation and the two "How chantier works" diagrams say 5.6.
 
-"How chantier works", before (`1c95153`) and after (`9279f80`):
+"How chantier works", before (`1c95153`) and after (`e63a0c0`, carried from `9279f80`):
 
 ![How chantier works, before (1c95153)](https://github.com/user-attachments/assets/7a7f793d-f48f-4cdb-a6b2-4fbc258ab722)
-![How chantier works, after (9279f80)](https://github.com/user-attachments/assets/f31791c0-abbf-4ef6-8f95-d9ae38d07722)
+![How chantier works, after (e63a0c0, carried from 9279f80)](https://github.com/user-attachments/assets/f31791c0-abbf-4ef6-8f95-d9ae38d07722)
 
-The simple Foreman diagram, before (`1c95153`) and after (`9279f80`):
+The simple Foreman diagram, before (`1c95153`) and after (`e63a0c0`, carried from `9279f80`):
 
 ![Simple Foreman diagram, before (1c95153)](https://github.com/user-attachments/assets/83831e68-c81e-4b32-9870-df7598a63e7a)
-![Simple Foreman diagram, after (9279f80)](https://github.com/user-attachments/assets/ec4653b2-5fba-4d79-a59a-2785a705b8b8)
+![Simple Foreman diagram, after (e63a0c0, carried from 9279f80)](https://github.com/user-attachments/assets/ec4653b2-5fba-4d79-a59a-2785a705b8b8)
 
 ## Blast radius
 
-The default model of every role changes, and a `claude` override naming 5.5 is now refused. A plain `git revert` restores the previous behaviour, but users who had switched their files to 5.6 would have to switch back.
+The default model of every role changes, a `claude` override naming 5.5 is now refused, and a Copilot file naming one of three models GitHub removed is now refused. A plain `git revert` restores the previous behaviour, but users who had switched their files to 5.6 would have to switch back.
 
 Grade: 2
 
@@ -34,6 +34,7 @@ None of these is the user's answer; each is open to review here.
 
 - 5.6 ships on the `claude`, `t3code` and `copilot` hosts, on Copilot only where GitHub's catalog holds it. Prices come from published figures only. No project's own override is touched.
 - A `claude` override naming `claude-opus-5-5` or `claude-sonnet-5-5` is refused, with the known models listed: keeping both rows would make the short name `opus` ambiguous. It deserves a line in the release notes.
+- The Copilot refusals above come from the refreshed catalog and the existing short-name matching. The specification expected every removed name to be accepted as written; the code is left as specified rather than changing how names resolve. This one is open: say if it must be fixed here.
 - No `preflight` warning for an old Claude Code: one sentence in the docs says 2.1.354 or later is needed.
 - Copilot ships on the catalog alone.
 
@@ -70,7 +71,9 @@ As for 5.5, the refresh reports that `cli` differs between two of GitHub's table
 - Added, besides the two 5.6 models: `gemini-3.7-flash`, `gemini-4-neon`, `gemini-helium`, `gpt-5.4`, `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.3-astra`, `kimi-k3.1-pro`, `mai-code-2`, `mai-code-2-flash`.
 - Removed: `claude-fable-5`, `claude-opus-4.8-(fast-mode)`, `claude-opus-5`, `gemini-4-argon`, `gpt-5.6-terra`, `grok-4.6`, `kimi-k3`, `mai-code-1.1-flash`.
 
-The refresh reports no difference with the Copilot agent files. A user's list naming a removed model is still accepted as written on Copilot.
+The refresh reports no difference with the Copilot agent files.
+
+Some removed names no longer work in a user's Copilot file: `claude-opus-5`, `claude-fable-5` and `claude-opus-4.8-(fast-mode)` are now refused, and `kimi-k3` now resolves to `kimi-k3.1-pro`, another model. `gemini-4-argon`, `gpt-5.6-terra`, `grok-4.6` and `mai-code-1.1-flash` are still accepted as written.
 
 ## Human decisions
 
@@ -78,18 +81,19 @@ The owner asked for the default to be taken on every open point: the choices und
 
 ## Impacts
 
-- Roles run Opus 5.6 or Sonnet 5.6 by default; `opus` and `sonnet` in a user's file now mean 5.6.
+- Roles run Opus 5.6 or Sonnet 5.6 by default; on Claude Code, `opus` and `sonnet` in a user's file now mean 5.6.
+- On Copilot, a file naming `claude-opus-5`, `claude-fable-5` or `claude-opus-4.8-(fast-mode)` must be changed.
 - The shipped Claude models need Claude Code 2.1.354 or later.
 - T3 Code and Copilot still accept 5.5 as written.
 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `9279f80`: none: the PR's CI is the pre-push gate
-- [x] Evidence: before at `1c95153`, after at `9279f80`
-- [x] Review: approved, committed as `9279f80`
-- [x] Verified at `9279f80`
-- [x] CI green at `9279f80`
+- [x] Local gates at `e63a0c0`: none: the PR's CI is the pre-push gate
+- [x] Evidence: before at `1c95153`, after at `e63a0c0` (carried from `9279f80`)
+- [x] Review: approved at `e63a0c0` (carried from `9279f80`)
+- [x] Verified at `e63a0c0` (carried from `9279f80`)
+- [ ] CI green at `e63a0c0`
 
 </details>
 
