@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "just release: check before the bump, and never bump twice",
+  "summary": "Specified, for batch-37. just release checks claims, notes, lint and tests before it bumps, then bumps and commits in one step that undoes itself on failure. A rerun aims at the same version. One card line: no shell timeout may cut it.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "ecb3ef4ed8823097705479690aa68603c40878da886ef6f8c2b3f5ff7f1a257a",
+    "02-answers.md": "ffc45961dea02ff45133d18460d4b6efe01ed1c2024b4832fac97a824dfec615",
+    "03-change-spec.md": "1f6fbfe7256ad0b05db832334bf43797fef8bd006de16563f3d2dcc4a12ffb81",
+    "intake/request.md": "d1028b8b1089914d6e32611cd445c0dea36042b2e98037f59ac42a4b42fb6285"
+  },
+  "summarized": "2026-12-23T19:53:49Z"
+}

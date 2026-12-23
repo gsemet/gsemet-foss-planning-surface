@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Print the exact session title at the start of a CoS or a Foreman",
+  "summary": "Specified, not grilled (default D1). seat take with no title prints the exact title and how to rename; the Chief of Staff's and the Foreman's briefs print theirs, machine code included. Nothing is refused. Two minor questions open.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "13ca149c1c300a4aff6d01a9eaa587ce189c62b7802ff43a6d2206ce702eea55",
+    "02-answers.md": "36a4503966eb52dbbfba8d322480b855d231bf4d43bcbf7aa8692d089ba5ddf7",
+    "03-change-spec.md": "15e96feb2fbc322e71e81143e7a35de3081122d74fcd73e75660b5abe7eb7efe",
+    "intake/request.md": "844722be219995cb7af9d39c97c3f9bb78378973b7121f2cc676ac86f53f7b64"
+  },
+  "summarized": "2026-12-23T19:54:08Z"
+}

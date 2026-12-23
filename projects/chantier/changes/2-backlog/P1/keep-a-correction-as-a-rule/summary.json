@@ -1,12 +1,15 @@
 {
   "schema": 1,
   "title": "Offer to keep a user's correction as a project rule",
-  "summary": "After a correction that would hold next time, the agent asks once whether to keep it; a yes adds one line to the project's AGENTS.md. Never asked for a typo or a single value.",
+  "summary": "After a correction that would hold next time, the Chief of Staff or a Griller asks once whether to keep it. A yes adds one line to AGENTS.md by a PR, or files an inbox CR during a batch. A correction about chantier goes to the retro.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "01-intent.md": "3057f0487e5d7d8ae178b091bdda248b7799e6278bfded60863327b6d1284510",
+    "02-answers.md": "0d12a08f90efbabb1fe85bbdf07c5739cb6185beba99b1e26d609b7432df9191",
+    "03-change-spec.md": "5f354fd4668e98c8ebc59666404675e9d8c825b0160802616cc01bb827d4915a",
     "intake/request.md": "4ce44fb8e0bd2afb5462227f576dda300c9264a621627049f3c398cbdc1d457a"
   },
-  "summarized": "2026-12-23T15:55:40Z"
+  "summarized": "2026-12-23T19:54:02Z"
 }

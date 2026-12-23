@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Ship Opus 5.6 and Sonnet 5.6 as the default Claude models",
+  "summary": "Specified, not grilled (Chief of Staff's defaults). Moves the shipped Claude models from 5.5 to 5.6 on Claude Code, T3 Code and Copilot, adds the published prices and refreshes the Copilot catalog. Three open questions: 5.5 overrides refused, old Claude Code, unproved Copilot ids.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "872bd3263220e3962fb5cb43779657abb30a614629592f31da01773ab51dcd80",
+    "02-answers.md": "bdecd0617369f4a62317afd3d5ca3b0f2e742733ee4c7dd9c4ef64af14316522",
+    "03-change-spec.md": "a48d2f66a70af43e40e598a7bd71d8b21ef709f7e2fba00b28df9473b0affe21",
+    "intake/request.md": "0077eea7cdba78e4b475ade386bfc1758e16a0c9efbb38406b45bc116f737192"
+  },
+  "summarized": "2026-12-23T19:54:08Z"
+}

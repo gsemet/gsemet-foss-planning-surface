@@ -1,12 +1,15 @@
 {
   "schema": 1,
   "title": "The Inspector tries to refute the change",
-  "summary": "One sentence in the Inspector's card: refute the change, do not confirm it. Blocking items still need evidence. Rounds and cost are compared in the next cost eval.",
+  "summary": "One sentence in the Inspector's card only: refute the change, do not confirm it, and approve when nothing blocking is found. Blocking items still need evidence. It is removed if the next cost eval shows more rounds with no real defect found.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "01-intent.md": "17e391819e86c3010df7a19816e5aa9ff8d023c1747fe8abe8036d28e434e49f",
+    "02-answers.md": "fdf4890c72dc98c3cc3d9591f8e013d6a707368d1332489c850c2cd447e4a222",
+    "03-change-spec.md": "2a059e423e1b0f9a784156b3d9cc822d43fabd7eb49ee113e90d4571cd2ceb0b",
     "intake/request.md": "a49aebd5aeb295fb35564cdd434a2d681f5574f1b96424d8b43fb645cbdd402b"
   },
-  "summarized": "2026-12-23T15:55:40Z"
+  "summarized": "2026-12-23T19:54:38Z"
 }

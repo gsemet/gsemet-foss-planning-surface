@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Select the byte tests on a card edit and name the figure to set",
+  "summary": "Specified, not started. A card, brief or topic edit makes the fast gate run both byte tests, and a failure names the constant and the figure to set. No headroom, no figure changed. Two questions are open: rounding, and AGENTS.md.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "6686e294d68a0b7bf3f13cf606fe49a0aa8c99d4bfbacf05c6429649be5eb98f",
+    "02-answers.md": "b16a57023954bcdc89f9e75b28716042eac6754016366c5d949e77bf912d8200",
+    "03-change-spec.md": "478bb7caf5570d7e0d23960f8292200016d8c29606d7021085a5916f7ffe0f9a",
+    "intake/request.md": "1324f8f49d3896945da434d5a7dee28ffaed3dbf874aad57f8eb1319c5936125"
+  },
+  "summarized": "2026-12-23T19:55:17Z"
+}

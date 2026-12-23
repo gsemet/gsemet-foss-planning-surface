@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Detect a declared planning surface when --project is missing",
+  "summary": "Specified, not grilled (defaults D1, D2). When AGENTS.md names a planning surface and --project is missing, open refuses a first batch in an empty in-project folder and prints the command to use; preflight and brief warn. Three questions are open for the Chief of Staff.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "bb8816c842a68e76935eb01d62b91229e1995a103275724acdf7e40095b8c4bc",
+    "02-answers.md": "de3652f3371685ef0df7d8627f0c1a5d50ab7ad8d54e966c5033725ab6bfb57b",
+    "03-change-spec.md": "8c1dcae9e522b66d7d529c5e5ce6f80f1294682fd0350d5f090d6ff5632734a4",
+    "intake/request.md": "9bbb4648f5d5413c367f22225f24c978de8b1f39124e67c7ba5b47edf1f67f4d"
+  },
+  "summarized": "2026-12-23T19:54:04Z"
+}

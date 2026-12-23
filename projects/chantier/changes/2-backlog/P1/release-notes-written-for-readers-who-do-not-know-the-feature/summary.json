@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Release notes written for readers who do not know the feature",
+  "summary": "Specified, four questions open. The default release template takes the VS Code style: each feature item says what the feature is, what changed and how to use it; one performance block of five rows at most; a new self-check question. A project's own guideline still wins. No eval check.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "887b2804b1bee4f504e0353a131263da5552cacd9d4ce46947254e2fab469d5f",
+    "02-answers.md": "04ee8b548cd116081fff860998b151e2c324fd493d11c77ef6d5005ba4bea3f0",
+    "03-change-spec.md": "e07d3d980a28e63fa2301253c7c783d3e1be1303f795300608946a544212456b",
+    "intake/request.md": "39fc83f73beb79097bf69790459c6f4399631b1aa608a292591eeb94d4f907f2"
+  },
+  "summarized": "2026-12-23T19:54:33Z"
+}

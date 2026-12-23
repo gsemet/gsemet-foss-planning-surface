@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Retro offered at the pause; the user picks what is filed",
+  "summary": "Specified, 4 questions open for the Chief of Staff. At a pause, factory included, the retro is offered and drafted only on a yes; kept points come with ideas and only the user's picks are filed. A release retro follows the same rule: the Release driver writes none.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "89972bfa9008ac0c5bb6e7bebd0e0db45b552ced50ba0dac30f4b99bdf4ebcf0",
+    "02-answers.md": "35fd3bdd8584123c78ade5f86edaf194cf15ea612d07db49ce5372f103a9cc36",
+    "03-change-spec.md": "10140878a6a5561a0651443a87d066159cdfcefeff99de63a2301b14136f125a",
+    "intake/request.md": "f0f2aac76e334e8d50a0c0b3c182efaa14f894a8d70b592722e15c2fd492f7fe"
+  },
+  "summarized": "2026-12-23T19:54:09Z"
+}

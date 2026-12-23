@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Gantt: the mouse pan fails in a case of the owner (to reproduce)",
+  "summary": "Specified, not grilled (Chief of Staff's default). Try the Gantt's mouse drag in a real browser across window sizes, file panel, zoom, drag start and batch state; fix what fails with a test, else say so and ask the owner for the case. Three open questions.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "b7134bd0de91bda25ec30958272ed5e078f19adb24188c56ae08cf57a89d410f",
+    "02-answers.md": "96dfa18379545617b540f1a689ae99f1987f73f8f91c1bf86ba4647f34a3bed5",
+    "03-change-spec.md": "41b731738a0266308945c2141e93bafff99d099011631c312ca5ce98bc7e49ea",
+    "intake/request.md": "21112848d669d4f82a6492be06815ef4bad3ca9b7efc1248eec29461776cd735"
+  },
+  "summarized": "2026-12-23T19:53:30Z"
+}
