@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "1c95153181efd780a7314edf1e6b50719569c49a", "blocking": [], "minor": ["skills/chantier/scripts/cli/tests/test_changed_tests.py:125: each of the 13 new cases re-parses every test file through select(), about 1.5 s each when run serially, which adds avoidable time to a suite AGENTS.md asks to keep fast."], "confidence": 0.93}
