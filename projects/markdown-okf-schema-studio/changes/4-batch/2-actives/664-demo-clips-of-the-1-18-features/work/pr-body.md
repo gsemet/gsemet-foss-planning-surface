@@ -10,33 +10,33 @@ Four clips in `docs/user/review-comments.md`, each a real recording of the exten
 
 Comment, reply and resolve with the Markdown text beside the preview, then the public specification of the comment syntax (CFM, Collaborative Flavored Markdown). It runs over 12 s because it has four beats.
 
-![Comment, reply and resolve with the Markdown text beside the preview, then the public specification of the comment syntax (CFM, Collaborative Flavored Markdown). It runs over 12 s because it has four beats.](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/discussions-in-markdown/discussions-in-markdown.gif)
+![Comment, reply and resolve with the Markdown text beside the preview, then the public specification of the comment syntax (CFM, Collaborative Flavored Markdown). It runs over 12 s because it has four beats.](https://github.com/gsemet/markdown-okf-schema-studio/raw/598b8f650e68f0ecbd0d882724c9f944699376e9/docs/demo-video/clips/discussions-in-markdown/discussions-in-markdown.gif)
 
-19.5 s; [MP4](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/discussions-in-markdown/discussions-in-markdown.mp4) 1.41 MB, [WebM](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/discussions-in-markdown/discussions-in-markdown.webm) 0.87 MB, GIF 2.77 MB; [contact sheet](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/discussions-in-markdown/contact-sheet.png), [check results](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/discussions-in-markdown/check.json).
+19.5 s; [MP4](https://github.com/gsemet/markdown-okf-schema-studio/raw/598b8f650e68f0ecbd0d882724c9f944699376e9/docs/demo-video/clips/discussions-in-markdown/discussions-in-markdown.mp4) 1.41 MB, [WebM](https://github.com/gsemet/markdown-okf-schema-studio/raw/598b8f650e68f0ecbd0d882724c9f944699376e9/docs/demo-video/clips/discussions-in-markdown/discussions-in-markdown.webm) 0.87 MB, GIF 2.77 MB; [contact sheet](https://github.com/gsemet/markdown-okf-schema-studio/raw/598b8f650e68f0ecbd0d882724c9f944699376e9/docs/demo-video/clips/discussions-in-markdown/contact-sheet.png), [check results](https://github.com/gsemet/markdown-okf-schema-studio/raw/598b8f650e68f0ecbd0d882724c9f944699376e9/docs/demo-video/clips/discussions-in-markdown/check.json).
 
 ### comment-edge-grips
 
 The two ends of a comment's passage, dragged.
 
-![The two ends of a comment's passage, dragged.](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/comment-edge-grips/comment-edge-grips.gif)
+![The two ends of a comment's passage, dragged.](https://github.com/gsemet/markdown-okf-schema-studio/raw/598b8f650e68f0ecbd0d882724c9f944699376e9/docs/demo-video/clips/comment-edge-grips/comment-edge-grips.gif)
 
-9 s; [MP4](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/comment-edge-grips/comment-edge-grips.mp4) 0.23 MB, [WebM](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/comment-edge-grips/comment-edge-grips.webm) 0.21 MB, GIF 0.56 MB; [contact sheet](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/comment-edge-grips/contact-sheet.png), [check results](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/comment-edge-grips/check.json).
+9 s; [MP4](https://github.com/gsemet/markdown-okf-schema-studio/raw/598b8f650e68f0ecbd0d882724c9f944699376e9/docs/demo-video/clips/comment-edge-grips/comment-edge-grips.mp4) 0.23 MB, [WebM](https://github.com/gsemet/markdown-okf-schema-studio/raw/598b8f650e68f0ecbd0d882724c9f944699376e9/docs/demo-video/clips/comment-edge-grips/comment-edge-grips.webm) 0.21 MB, GIF 0.56 MB; [contact sheet](https://github.com/gsemet/markdown-okf-schema-studio/raw/598b8f650e68f0ecbd0d882724c9f944699376e9/docs/demo-video/clips/comment-edge-grips/contact-sheet.png), [check results](https://github.com/gsemet/markdown-okf-schema-studio/raw/598b8f650e68f0ecbd0d882724c9f944699376e9/docs/demo-video/clips/comment-edge-grips/check.json).
 
 ### comment-picture-frame
 
 A comment on part of a picture.
 
-![A comment on part of a picture.](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/comment-picture-frame/comment-picture-frame.gif)
+![A comment on part of a picture.](https://github.com/gsemet/markdown-okf-schema-studio/raw/598b8f650e68f0ecbd0d882724c9f944699376e9/docs/demo-video/clips/comment-picture-frame/comment-picture-frame.gif)
 
-8 s; [MP4](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/comment-picture-frame/comment-picture-frame.mp4) 0.11 MB, [WebM](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/comment-picture-frame/comment-picture-frame.webm) 0.08 MB, GIF 0.33 MB; [contact sheet](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/comment-picture-frame/contact-sheet.png), [check results](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/comment-picture-frame/check.json).
+8 s; [MP4](https://github.com/gsemet/markdown-okf-schema-studio/raw/598b8f650e68f0ecbd0d882724c9f944699376e9/docs/demo-video/clips/comment-picture-frame/comment-picture-frame.mp4) 0.11 MB, [WebM](https://github.com/gsemet/markdown-okf-schema-studio/raw/598b8f650e68f0ecbd0d882724c9f944699376e9/docs/demo-video/clips/comment-picture-frame/comment-picture-frame.webm) 0.08 MB, GIF 0.33 MB; [contact sheet](https://github.com/gsemet/markdown-okf-schema-studio/raw/598b8f650e68f0ecbd0d882724c9f944699376e9/docs/demo-video/clips/comment-picture-frame/contact-sheet.png), [check results](https://github.com/gsemet/markdown-okf-schema-studio/raw/598b8f650e68f0ecbd0d882724c9f944699376e9/docs/demo-video/clips/comment-picture-frame/check.json).
 
 ### comment-whole-code-block
 
 A thread on a whole code block.
 
-![A thread on a whole code block.](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/comment-whole-code-block/comment-whole-code-block.gif)
+![A thread on a whole code block.](https://github.com/gsemet/markdown-okf-schema-studio/raw/598b8f650e68f0ecbd0d882724c9f944699376e9/docs/demo-video/clips/comment-whole-code-block/comment-whole-code-block.gif)
 
-10 s; [MP4](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/comment-whole-code-block/comment-whole-code-block.mp4) 0.22 MB, [WebM](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/comment-whole-code-block/comment-whole-code-block.webm) 0.20 MB, GIF 0.62 MB; [contact sheet](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/comment-whole-code-block/contact-sheet.png), [check results](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/comment-whole-code-block/check.json).
+10 s; [MP4](https://github.com/gsemet/markdown-okf-schema-studio/raw/598b8f650e68f0ecbd0d882724c9f944699376e9/docs/demo-video/clips/comment-whole-code-block/comment-whole-code-block.mp4) 0.22 MB, [WebM](https://github.com/gsemet/markdown-okf-schema-studio/raw/598b8f650e68f0ecbd0d882724c9f944699376e9/docs/demo-video/clips/comment-whole-code-block/comment-whole-code-block.webm) 0.20 MB, GIF 0.62 MB; [contact sheet](https://github.com/gsemet/markdown-okf-schema-studio/raw/598b8f650e68f0ecbd0d882724c9f944699376e9/docs/demo-video/clips/comment-whole-code-block/contact-sheet.png), [check results](https://github.com/gsemet/markdown-okf-schema-studio/raw/598b8f650e68f0ecbd0d882724c9f944699376e9/docs/demo-video/clips/comment-whole-code-block/check.json).
 
 Privacy look, for each of the four clips: contact sheet, first and last frames, poster and key frames show the author `Reviewer` only, and no user name, home folder, personal path or example author name. Done by the AI agent that filmed them on the final takes (`99fb2d8`), and by an independent AI reviewer on the pushed files (`2d02aea`).
 
@@ -88,9 +88,9 @@ Grade: 1
 - [x] Changelog: no user-facing change
 - [x] Local gates at `2d02aea`: requirements log check and no-merge-commits check pass; `just check` passed on the change before the page's paragraph move, after which the site clips test passed; `just preflight` at `2d02aea` passed its security and other static steps, and the two failing test sets passed when run apart (see Known gaps)
 - [x] Evidence: before at `99fb2d8`, after at `2d02aea`: the new test fails on the base page and passes here; the built site plays each clip as a looping video
-- [x] Review: approved at `2d02aea`
-- [x] Verified at `2d02aea`
-- [x] CI green at `2d02aea`
+- [x] Review: approved at `2d02aea`, carried to `598b8f6` (clean rebase onto the stack)
+- [x] Verified at `2d02aea`, carried to `598b8f6`
+- [x] CI green at `598b8f6`
 
 </details>
 
