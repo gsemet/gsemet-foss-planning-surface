@@ -1,0 +1,3 @@
+# Chantier Web: the batch chip says continuous or final stack
+
+Asked by the owner on 2026-12-23, seeing the chip 'Stack · Foreman' of batch-37: 'oui Stack continue ou stack final (je sais plus le nom) stp -> CR dans ce batch'. For a stack batch the chip says the delivery mode: continuous-stack or final (the CLI's names), for example 'Continuous stack · Foreman' and 'Final stack · Foreman', in every language of the web client. A batch in another mode reads as today.
