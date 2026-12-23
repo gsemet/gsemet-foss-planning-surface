@@ -1,6 +1,6 @@
 ## Summary
 
-A Markdown document written to be hostile could freeze the Studio, or run it out of memory, while it read review comment threads or an SVG picture. The Studio no longer repeats that work, and every document, hostile or not, gives the same result as before.
+A Markdown document written to be hostile could freeze the Studio, or run it out of memory, while it read review comment threads or an SVG picture. The Studio now does almost all of that work only once (see Known gaps), and every document, hostile or not, gives the same result as before.
 
 ## Deliverables
 
@@ -12,9 +12,9 @@ flowchart LR
   R --> K["callers look at each line or outer comment once, the cached copy shares strings"]
 ```
 
-"Overlapping comments" are several comment openings before one `-->`: each opening gives an entry that runs to the same end.
+"Overlapping comments" are several comment openings before one `-->`: each opening gives an entry that runs to the same end. A thread is stored in the Markdown file either inline (a `<!-- THREAD` comment) or as a thread block (a `<!-- COMMENT:…:thread` comment).
 
-Time to render the preview and read the comment list, one machine, base `b25bc32e` and head `e9e3641e`. The results of both were identical wherever the base finished.
+Time to render the preview and read the comment list, one machine, base `b25bc32e` and head `e9e3641e`. For the seven hostile documents, the results of both were identical wherever the base finished.
 
 | Document | Size | Base | Head |
 | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Time to render the preview and read the comment list, one machine, base `b25bc32
 | SVG style with a very long run of spaces | 200 kB | 27,934 ms | 14 ms |
 | Inline thread message with very long runs of blank lines | 150 kB | 18,428 ms | 118 ms |
 | Thread block line with a very long run of spaces | 200 kB | 25,502 ms | 10 ms |
-| Ordinary document with 300 threads, comment list | 78 kB | 1,720 ms | 1,714 ms |
+| Ordinary document with 300 threads, comment list | 198 kB | 1,720 ms | 1,714 ms |
 
 ## Blast radius
 
@@ -55,7 +55,7 @@ Grade: 2
 - Trailing spaces, tabs and line breaks are removed by walking back from the end of the string, not by a regular expression (`trimEnds.ts`).
 - The SVG sanitizer removes `!important` without the backtracking expression.
 - Thread blocks that end at the same `-->` share one reading of the text; the `-->`, `</comment>` and `</target>` searches are not restarted (`inFileThreads.ts`, `inFileBlockRead.ts`).
-- The code that goes over the comment list (blank lines, find and replace, repair, move, placement) no longer repeats work for overlapping entries (`overlappingComments.ts`).
+- The code that goes over the comment list (blank lines, find and replace, repair, move, placement, marker lines, thread-only updates, the source read) no longer repeats work for overlapping entries (`overlappingComments.ts`).
 - The cached thread read shares strings (`inFileSource.ts`).
 
 ## Human decisions
