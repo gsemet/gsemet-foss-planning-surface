@@ -14,6 +14,8 @@ report_example: SwRS-MYPROJECT-CORE-012
 okfreq: report_example SwRS-MYPROJECT-CORE-012 cannot be shown: it has no test marker. The report shows SwRS-MYPROJECT-CORE-003 instead.
 ```
 
+This pull request also releases **0.21.0**: merging it publishes the release. In CI, the macOS run is now allowed to fail and no release waits for it; Linux and Windows stay blocking.
+
 ## Type of Change
 
 - [ ] Bug fix
@@ -62,7 +64,7 @@ Grade: 2
 
 ## Known gaps
 
-- **UNVERIFIED:** nothing was run on macOS. The macOS CI job was never acquired by a hosted runner, on the first run and on one rerun.
+- **UNVERIFIED:** nothing was run on macOS. No hosted runner acquired the macOS CI job at `0b9e655`, and the job no longer blocks a release.
 
 <details>
 <summary>Details</summary>

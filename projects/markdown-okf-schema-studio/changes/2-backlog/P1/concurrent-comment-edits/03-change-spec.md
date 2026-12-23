@@ -44,7 +44,7 @@ Otherwise it refuses and writes nothing. A comment that today's rule accepts is 
 - Anything else is a doubt: for example, identical rows with one of them added or removed and no unique line between them.
 - A change of line endings alone is not a change of the passage.
 
-A plain line diff is not enough. It pairs identical lines arbitrarily, and `lineHunks` (`src/core/mapping/lineDiff.ts`) merges everything into one hunk on very different texts. VS Code can also report an outside save as one large change, so the change events alone do not say what was touched.
+A plain line diff is not enough. It pairs identical lines arbitrarily, and `lineHunks` (`src/core/mapping/lineDiff.ts`) merges everything into one hunk on very different texts. The change events are not used to say what was touched either. The assumption, not checked, is that VS Code can report an outside save as one large change; the real-window test records what the reload reports.
 
 **Where it goes.** A new pure module in `src/core/`, shared with the canvas (part 5). It takes the old text, the new text and a range, and returns the new range, "changed" or "doubtful".
 
@@ -54,20 +54,33 @@ A plain line diff is not enough. It pairs identical lines arbitrarily, and `line
 | --- | --- |
 | Text | The selected passage |
 | A whole block | The whole block |
-| A passage of code | The code block that holds it |
+| A passage of code | The code block that holds it (open question 2) |
 | A picture | The source that writes the picture, address included |
 
 Once the passage is found, the existing planners run with its new lines (`planNewThread`, `placedTargetBlock`, `planImageThread`). Their other checks still apply.
 
-**The old text.** The host must hold the text of the render a box names for as long as that box is open, however many changes arrive. Memory stays bounded: one text per preview, not a history. The page may tell the host when a box opens and closes. Such a message is validated in `src/core/protocol/` like the others. If the host no longer has that text, today's rule applies.
+**The old text.** The host must hold the text of the render a box names for as long as that box is open, however many changes arrive. A box hidden by part 4 counts as open. Memory stays bounded: at most one text per open or kept box, not a history. The page may tell the host when a box opens and closes. Such a message is validated in `src/core/protocol/` like the others. If the host no longer has that text, today's rule decides whether the comment is accepted; if it is not, the box goes to the conflict state of part 2.
 
-**A change during the save.** For create, reply, resolve, reopen and delete, `editDocument` plans again on the new text, a small fixed number of times, instead of refusing at once. A reply, a resolve or a delete finds its thread by its ID. Moving the grips of a comment (`previewCommentRetarget`) keeps today's behaviour and today's message.
+**A change during the save.** For create, reply, resolve, reopen and delete, `editDocument` plans again on the new text, a small fixed number of times, instead of refusing at once. A reply, a resolve or a delete finds its thread by its ID. If the changes never stop, a new comment goes to the conflict state of part 2, and the other actions are refused with today's message. Moving the grips of a comment (`previewCommentRetarget`) keeps today's behaviour and today's message.
 
 **Cost.** The comparison runs only when the document changed since the box opened. The budgets of SwRS-MDOKFSTUDIO-REVIEW-051 still hold.
 
 ### 2. "Select again" after a real conflict
 
 Visual reference: `prototypes/01-refused-comment-draft/index.html`, variant A. The mock is in French, its text area is read-only and its selection is painted; the product is in English and the text stays editable.
+
+**When.** Every refusal of a new comment caused by the document's content ends in this conflict state, never in "Try again." with Save:
+
+| Refusal | Alert (texts in part 6) |
+| --- | --- |
+| The passage changed or disappeared | "This passage changed while you were writing." |
+| The place of the passage is doubtful | "can no longer be found for sure" |
+| The host no longer has the old text and today's rule refuses | "can no longer be found for sure" |
+| A planner's own check fails where it answers "The document changed meanwhile. Try again." today (`placedTargetBlock`, `planImageThread`) | "can no longer be found for sure" |
+| The changes never stop during the save | "can no longer be found for sure" |
+| No marker can be placed there (`CANNOT_PLACE_COMMENT`) | Its own reason, word for word: "The comment cannot be placed here." |
+
+**What the writer does:**
 
 1. The box stays open with the quote and the text. Under the text, an alert says why. **Select again** and **Cancel** replace Save and Cancel.
 2. **Select again** folds the box. The text waits while the preview stays open, including through a Refresh of the page.
@@ -79,9 +92,10 @@ Details:
 - In such a box, before or after the fold, **Cancel** asks "Discard this comment?" and drops the text only on Discard. Cancel in an ordinary box still closes at once.
 - Escape and a press outside keep their current question.
 - The text leaves memory only when its comment is saved or the writer discards it.
-- If a second text is folded while one is waiting, both are kept: the next box takes the older one, the box after it takes the other.
+- A waiting text belongs to its document. When the preview shows another document, a box opened there is empty; the text comes back only in a box of its own document.
+- If a second text of the same document is folded while one is waiting, both are kept: the next box takes the older one, the box after it takes the other.
 - The answer of the host says that it is a conflict, with a field of `previewCommentResult`. The page never recognises a conflict by its wording.
-- Any other refusal (read-only file, open Markdown edit) keeps Save, as today.
+- Any other refusal keeps Save, as today: a read-only file, an open Markdown edit, a file error, a document that already holds the maximum number of threads (selecting again would not help).
 
 ### 3. A typed reply whose thread is gone
 
@@ -123,7 +137,7 @@ This applies to the Comments button of the toolbar and to the `preview.showComme
 - **The texts the host remembers** are bounded in number. An unknown starting text gives today's refusal.
 - **Recovery.** Every replaced file still goes to `.studio-recovery/`, and the journal records the version really replaced. `saveCanvasFile` still never replaces a competing file.
 - **Notifications.** The writer's comment notifies once. Copilot's reply never notifies.
-- **The refresh.** The one-second refresh puts the Studio in read-only mode for a moment. A comment saved at that moment must not be refused for that reason, and an open box must keep its text.
+- **The refresh.** The one-second refresh puts the Studio in read-only mode for a moment. A comment saved at that moment must not be refused for that reason. When the refresh goes through `setText`, an open box must keep its text. A refresh of the resources (`studio.refresh()` in `canvasClient.ts`) replaces the page: an open box then follows open question 1.
 
 The header shows "Saved." as for any save.
 
@@ -142,15 +156,17 @@ The warning is "Could not <action>: <reason>":
 
 The alert inside the box or the popover keeps showing the reason alone, next to the button just pressed.
 
-File errors become short reasons:
+File errors become short reasons. A reason names the comments file only when the error comes from that file:
 
-| Error | Reason |
-| --- | --- |
-| Access denied (`EACCES`, `EPERM`, `EROFS`, VS Code `NoPermissions`) | `the comments file is read-only` |
-| File in use (`EBUSY`, VS Code `Unavailable`) | `the comments file is in use by another program` |
-| Disk full (`ENOSPC`) | `the disk is full` |
-| Any other error | `an unexpected error occurred` |
+| Error | From the comments file | From another file (a picture, the document) |
+| --- | --- | --- |
+| Access denied (`EACCES`; assumed: `EPERM`, `EROFS`, VS Code `NoPermissions`) | `the comments file is read-only` | `a file could not be read` |
+| File in use (assumed: `EBUSY`, VS Code `Unavailable`) | `the comments file is in use by another program` | `a file could not be read` |
+| Disk full (assumed: `ENOSPC`) | `the disk is full` | `the disk is full` |
+| Any other error | `an unexpected error occurred` | `an unexpected error occurred` |
 
+- Only `EACCES` and "not found" (`ENOENT`, VS Code `FileNotFound`) are proved to reach the session with a code. The codes marked "assumed" are not: an error that arrives without a known code reads `an unexpected error occurred`. "Not found" keeps its handling of today (`isFileNotFound`).
+- `answer` catches the errors of every file an action reads, not only those of the comments file. The code that reads or writes the comments file therefore marks its errors as such; the file is never guessed from the text of the error.
 - The raw error goes to the log of the extension (`host.logger`) only. No message shows a raw error or a file path; the name of the comments file alone is allowed.
 - Reasons that are already plain stay word for word ("This file is read-only in VS Code.", "The comment cannot be placed here.").
 - The mapping covers the errors caught in `answer` and in `createCommentStore` (`src/core/comments/commentStore.ts`), and the warning shown when a moved thread stays in its comments file.
@@ -160,7 +176,7 @@ New alert texts:
 | Case | Text |
 | --- | --- |
 | The passage changed or disappeared | `This passage changed while you were writing. Your text is kept.` |
-| The passage can no longer be told apart | `The document changed and this passage can no longer be found for sure. Your text is kept.` |
+| The passage can no longer be told apart, and the other cases of the table of part 2 that name this text | `The document changed and this passage can no longer be found for sure. Your text is kept.` |
 | The thread was removed | `This thread was removed. Your reply was not sent.` |
 
 ### 7. Documents and requirements
@@ -173,9 +189,11 @@ New alert texts:
 
   > A change is also refused while a Markdown edit is open and for a file that is read-only in VS Code. When the document changed meanwhile, the change is kept if its passage or thread is still found without doubt; otherwise it is refused, and the reviewer can select a passage again with the typed text.
 
-  Nothing else in its text changes. `approved_by` and `approved_at` are updated, and the pull request lists it under "Approved requirements changed".
+  Nothing else in its text changes, unless the answer to open question 3 adds to it. `approved_by` and `approved_at` are updated, and the pull request lists it under "Approved requirements changed".
 - **StRS-MDOKFSTUDIO-DELIV-006** (proposed): the canvas constraint, the diagram and path S2 say that an edit is applied again when it can be.
-- **SwRS to update** (all proposed): REVIEW-013, 015, 017, 018, 027, 038, 048, 050 and 069; DELIV-044 and 045.
+- **SwRS to update** (all proposed): SwRS-MDOKFSTUDIO-REVIEW-013, 015, 017, 018, 027, 038, 048, 049, 050 and 069; SwRS-MDOKFSTUDIO-DELIV-044 and 045; SwRS-MDOKFSTUDIO-TRUST-016.
+  - REVIEW-049, S5: the warning of the entry left in the comments file gives a plain reason.
+  - TRUST-016, S7: an unexpected error no longer answers with the message of the error, and the fields of `previewCommentResult` gain the one that says "conflict".
 - **New SwRS**, created with `okfreq new … --lifecycle proposed`: following a passage, and keeping a typed text.
 - `@implements_req` and `@tests_req` markers, `just requirements-update`, and a dated entry in `requirements/tiers/log.md`.
 
@@ -194,6 +212,11 @@ From `02-answers.md`:
 9. **Grilled enough** (Q9, A): yes, P3 item included.
 10. **Defaults not contested**: one rule for text, block, code and picture; both replies kept in the canvas; today's pause and draft when the edit cannot be applied without doubt.
 
+Settled by the Griller on 2026-12-23, after the first version of this specification:
+
+11. **Preview that moves to another document**: a waiting text belongs to its document and comes back only there.
+12. **Doubtful passage**: the second alert text of part 6 is accepted.
+
 Destination: batch-16. Short name: `concurrent-comments`.
 
 ## Out of scope
@@ -202,10 +225,11 @@ Destination: batch-16. Short name: `concurrent-comments`.
 - Any screen to merge two versions by hand.
 - A file that changed on disk before VS Code reloaded it: VS Code keeps reporting that conflict itself at save time.
 - Threads written as chips in the source (SwRS-MDOKFSTUDIO-REVIEW-031, `inlineThread.ts`), which the answers do not name.
+- Comments on an element of a diagram: the diagram target of the pending item `2-backlog/P2/comments-on-an-element-of-a-diagram` follows the rule of part 1 in whichever of the two changes lands second.
 
 ## Evidence
 
-Each new test fails on the previous code. An existing assertion that changes (the "The comment was not saved:" prefix, the reason of a refused create) is named in the pull request with its reason. The twin passage that is refused when the host has no old text stays refused.
+Each new test fails on the previous code. An existing assertion that changes (the "The comment was not saved:" prefix, the reason of a refused create) is named in the pull request with its reason. The twin passage that is refused when the host has no old text stays refused, now in the conflict state.
 
 **Following the passage** (unit tests of the new module, then `test/session/`):
 
@@ -220,12 +244,14 @@ Each new test fails on the previous code. An existing assertion that changes (th
 | Two outside changes, one on each side of the passage | Saved |
 | Whole block, code passage and picture: moved, then changed | Saved, then refused |
 | Change between the plan and the write, for each action | Done on the new text; refused when changes never stop |
+| Each row of the table "When" of part 2 | Refused; the answer says "conflict" and carries the text of its row |
+| Several changes while a box is open, then while it is hidden | Still followed; one old text held per open or kept box |
 
 After each refusal, the document is the same byte for byte. After each success, one undo removes the comment only.
 
-**Typed text** (`test/page/modules/`): Select again, then a box opened by each of the four ways; Cancel before and after the fold; two waiting texts; Refresh; thread removed, then back; comments file deleted; shortcut over a typed reply; comments hidden and shown by the button and by the setting, for a box and a popover; an answer received while hidden.
+**Typed text** (`test/page/modules/`): Select again, then a box opened by each of the four ways; Cancel before and after the fold; two waiting texts; a waiting text while the preview shows another document, then its own again; Refresh; thread removed, then back; comments file deleted; shortcut over a typed reply; comments hidden and shown by the button and by the setting, for a box and a popover; an answer received while hidden.
 
-**Messages** (`test/session/`): each action with a denied, a busy and an unknown error. No warning or alert holds an error code or a path, and the log holds the raw error.
+**Messages** (`test/session/`): each action with a denied, a busy and an unknown error; a denied picture or document, whose reason does not name the comments file; the entry left in the comments file. No warning or alert holds an error code or a path, and the log holds the raw error.
 
 **Canvas** (`test/node-services/copilotCanvas.test.ts`, `test/embed/copilotCanvas.test.ts`):
 
@@ -234,16 +260,19 @@ After each refusal, the document is the same byte for byte. After each success, 
 - both replies to one thread are kept, with one notification;
 - same line changed: draft, pause, file untouched. The existing conflict test keeps its assertions;
 - a competing save during the second attempt; a file changed too often; an unknown starting text;
-- a comment box open during a refresh, and a Save pressed at that moment.
+- a comment box open during a refresh by `setText`, and a Save pressed at that moment.
 
 **By host:**
 
-| Host | Outside change | Proof |
+| Host | Situation | Proof |
 | --- | --- | --- |
-| VS Code | Another program writes the file on disk | Real window, `test/integration/commentWrite.test.ts` or a new file beside it: the reported sequence, then the real conflict and Select again |
+| VS Code | Another program writes the file on disk | Real window, `test/integration/commentWrite.test.ts` or a new file beside it: the reported sequence, then the real conflict and Select again. The test records the changes VS Code reports for the reload |
+| VS Code | The comments file is read-only | Real window, same place: deleting a thread of that file gives `Could not delete the thread: the comments file is read-only` |
 | Embedded Studio | The application calls `setText` | `test/host-web/` |
 | Copilot canvas | Copilot's reply arrives while the box is open | Chromium, `test/embed/copilotCanvas.test.ts` |
 | Copilot canvas | Copilot writes just before the save | The canvas tests above |
+
+For the read-only case, the test makes sure the write really fails: `writeAtomically` writes a temporary file and renames it onto the comments file, so on Linux a read-only file in a writable folder is replaced without an error. The folder is then made read-only too, and its rights are restored after the test.
 
 A pull request does not run the real VS Code jobs. They are run on the branch with `gh workflow run ci.yml --ref <branch> -f heavy=true`, and the run is linked.
 
@@ -255,6 +284,6 @@ A pull request does not run the real VS Code jobs. They are run on the branch wi
 
 ## Questions for the Chief of Staff
 
-1. **A page reload while a box is open.** The answers cover the text that waits after "Select again", not a box still open when the page reloads (Refresh). Recommended: keep that text too and open the box again. Without an answer, it stays as today: the text is lost.
-2. **One preview that moves to another document.** A text is waiting and the preview shows another file. Recommended: the text belongs to its document and comes back only there, so it cannot land in the wrong file.
-3. **Wording for a doubtful passage.** The mock has one message, "this passage changed", which is wrong when the passage only became ambiguous. Is the second text of part 6 accepted?
+1. **A page reload while a box is open.** The answers cover the text that waits after "Select again", not a box still open when the page reloads (Refresh, or a refresh of the resources in the canvas). Recommended: keep that text too and open the box again. Without an answer, it stays as today: the text is lost.
+2. **Another line of the code block changed.** A comment is being written on a passage of a code block, and the outside change touches another line of that block. Recommended: save it when the passage is still found once at its place, as for text. Otherwise it is refused, as part 1 says now ("The code block that holds it").
+3. **What the approved sentence also covers.** The new sentence of StRS-MDOKFSTUDIO-REVIEW-002 says "the change is kept if its passage or thread is still found without doubt". It also reads on moving a comment's grips and on a reply in a thread written as chips, and this change leaves both refused at once. Recommended: keep the approved sentence word for word and add one after it, for the owner to approve: "Moving the target of a comment, and a reply in a thread written as chips, are still refused when the document changed meanwhile." Otherwise the approved text promises more than the product does.

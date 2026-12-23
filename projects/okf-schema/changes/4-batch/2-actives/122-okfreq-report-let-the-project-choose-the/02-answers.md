@@ -30,3 +30,9 @@ Spec open question (bar and number colours): the recommendation is followed (dec
 User, verbatim: "je t ai demande de mettre ce job mac en allow failure, je ne veux pas que ca bloque une release".
 
 In PR #99, `.github/workflows/ci.yml`: the macOS run must never block a release, neither when it fails nor while it waits for a runner. So it is not in `tag-release`'s `needs` (move it to its own job, or equivalent) and it is allowed to fail (`continue-on-error`). Windows and Linux stay blocking. A comment in the workflow says why; docs that list the CI checks are updated if they say otherwise. Do not wait for the macOS result to turn PR #99 ready.
+
+## Added by the user (2026-12-23): one PR
+
+User, verbatim: "fait quun seule PR des deux". Read by the Chief of Staff as: PR #99 also carries the 0.21.0 release (no separate version PR).
+
+So PR #99 gets, after the feature commits and following `.github/guidelines/release-process.guidelines.md` and CONTRIBUTING.md: the version commit for 0.21.0 (as `scripts/version.py` makes it), the release notes file under `docs/releases-notes/`, the Tool version rows of the three files in `docs/spec/`, and the same release notes in the PR description. The user's merge publishes; nothing else tags or publishes.

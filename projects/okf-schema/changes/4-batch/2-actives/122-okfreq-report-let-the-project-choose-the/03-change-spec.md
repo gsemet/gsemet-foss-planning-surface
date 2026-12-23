@@ -289,3 +289,7 @@ follows its recommendation until it is answered.
 ## Addendum (user, 2026-12-23): macOS CI never blocks a release
 
 In `.github/workflows/ci.yml`, the macOS preflight run is allowed to fail and `tag-release` does not depend on it, so neither its failure nor a missing runner holds a release. Linux and Windows stay blocking. Evidence: the workflow read at the head shows both. PR #99 turns ready without waiting for the macOS result.
+
+## Addendum (user, 2026-12-23): PR #99 also releases 0.21.0
+
+This replaces "The 0.21.0 release" under Out of scope. PR #99 carries the 0.21.0 version commit, the release notes (file and PR description) and the `docs/spec/` Tool version rows, by the release guideline. The commits must reach `main` so that CI's `tag-release` detects the bump. Publication happens only through the user's merge.
