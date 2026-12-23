@@ -84,7 +84,7 @@ Grade: 2
 - [ ] Local gates: before the branch was rebased onto the `es-toolkit` update, on Windows: `just ci-security`, `just check` (with the web host bundle built), `just sphinx-check` and `just requirements-report` passed; `just ci-static` stopped at the dependency audit, fixed since on the main branch. `just preflight` as a whole has not passed: its clean step removes the web host bundle, and the example page tests then fail and hang; one page test also timed out in that run and passes alone. At `2d261f6`, only the requirements log check was run locally.
 - [x] Review: approved at `2d261f6` (carried from `b39fc26`)
 - [x] Verified at `2d261f6` (carried from `b39fc26`)
-- [ ] CI green at `2d261f6`
+- [x] CI green at `2d261f6`: every job that runs on a pull request passes.
 
 ## Internal references
 
