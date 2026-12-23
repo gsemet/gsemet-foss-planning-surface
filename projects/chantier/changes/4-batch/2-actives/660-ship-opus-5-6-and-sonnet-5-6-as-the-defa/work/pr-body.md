@@ -32,6 +32,7 @@ None of these is the user's answer; each is open to review here.
 - **UNVERIFIED:** `claude-opus-5.6` and `claude-sonnet-5.6` were never started on a live Copilot. They are in GitHub's tables but not yet in its CLI reference.
 - **UNVERIFIED:** 5.6 was not started on a live T3 Code.
 - The release-note line about the refused 5.5 override is left to the release.
+- No test writes a configured `claude-opus-5.6` for Copilot, nor an accepted `claude-opus-5-6` for T3 Code: those configured values are tested with 5.5, and 5.6 there through the shipped defaults.
 
 <details>
 <summary>Details</summary>
