@@ -1,12 +1,12 @@
 ## Summary
 
-A mouse drag was reported to still fail to pan the batch Gantt sideways, in a case nobody had reproduced. The Gantt was tried in a real Chromium browser across window widths, the file panel, zoom levels, drag starts, a running and a closed batch, and drags held across a repaint. No combination failed to follow the pointer by the definition used here, so behaviour is unchanged. One missing test case is added.
+A mouse drag was reported to still fail to pan the batch Gantt sideways, in a case nobody had reproduced. The Gantt was tried in a real Chromium browser across window widths, the file panel, zoom levels, drag starts, a running and a closed batch, and drags held across a repaint. No drag that started on the chart, with something to scroll that way, failed to follow the pointer (clickable CR rows, PR links and the open file panel keep their press), so behaviour is unchanged. One missing test case is added.
 
 **The case is still needed.** If you see the drag fail, please tell us: window size, file panel open or closed, zoom level, the gesture (where it starts, which way), what happens, and whether the batch is running or closed.
 
 ## Deliverables
 
-- A test case for a drag that starts on the pill at an arrow's origin, the one start the existing drag test did not cover.
+- A test case for a drag that starts on the pill at an arrow's origin, a start the existing drag test did not cover.
 - The reproduction matrix (in the details below).
 
 No visible change, so no screenshot.
@@ -34,10 +34,6 @@ Grade: 1
 ## Changes
 
 `tests/web_pan_drag.mjs` gains a `pill` case and `tests/test_web_pan_drag.py` expects it to pan.
-
-## Impacts
-
-None for users. The drag test now also covers the pill.
 
 ## Test plan
 
