@@ -203,7 +203,7 @@ async function main() {
       workspaceRoot: path.join(builds, "docroot"), requestId: 1, documentIdentity: "file:///doc.md", revision: 1,
       isWorkspaceTrusted: () => true,
       files: require(path.join(builds, "head", "dist", "src", "node-services", "nodeFileSystem.js")).createNodeFileSystem(),
-    })).html);
+    })).html.replace(/okf-svg:[0-9a-f]{24}/g, "okf-svg:TOKEN")); // svgPictures.ts draws a random token per render
 
     const lines = source.split(/\r\n|\r|\n/);
     for (let attempt = 0; attempt < 4; attempt += 1) {
