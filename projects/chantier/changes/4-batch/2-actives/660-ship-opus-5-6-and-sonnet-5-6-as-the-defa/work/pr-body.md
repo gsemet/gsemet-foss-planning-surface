@@ -42,7 +42,8 @@ None of these is the user's answer; each is open to review here.
 
 - **UNVERIFIED:** `claude-opus-5.6` and `claude-sonnet-5.6` were never started on a live Copilot. They are in GitHub's tables but not yet in its CLI reference.
 - **UNVERIFIED:** 5.6 was not started on a live T3 Code.
-- The end-to-end scenario ran on Linux only, in the pipeline job (at `9279f80`). No local Windows run was made for this pull request.
+- The end-to-end scenario ran on Linux only, in the pipeline job. No local Windows run was made for this pull request.
+- One macOS check shard was still queued at `48bf917`. `just check (macos-latest, 1/2)` had not started; every other job passed, the other macOS shard included.
 - The release-note line about the refused 5.5 override is left to the release.
 - No test writes a configured `claude-opus-5.6` for Copilot, nor an accepted `claude-opus-5-6` for T3 Code: those configured values are tested with 5.5, and 5.6 there through the shipped defaults.
 
@@ -93,7 +94,7 @@ The owner asked for the default to be taken on every open point: the choices und
 - [x] Evidence: before at `1c95153`, after at `48bf917` (carried from `9279f80`: clean rebases, same patch)
 - [x] Review: approved at `48bf917` (carried from `9279f80`: clean rebases, same patch)
 - [x] Verified at `48bf917` (carried from `9279f80`: clean rebases, same patch)
-- [ ] CI green at `48bf917`
+- [ ] CI green at `48bf917`: every job passed but `just check (macos-latest, 1/2)`, still queued
 
 </details>
 
