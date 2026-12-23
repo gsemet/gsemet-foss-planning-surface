@@ -1,0 +1,13 @@
+engine: @plantuml/core 1.2026.10
+commit: ea6babe651cc832c66592e3ad76a610e41927e99
+light: banner, link tooltip in a message before the failing line: state=error pictures=1 data-plantuml-dark=false
+light: banner, link tooltip in a note before the failing line: state=error pictures=1 data-plantuml-dark=false
+light: EBNF, in a legend after the rule that fails: state=error pictures=1 data-plantuml-dark=false
+light: EBNF, in a header after it: state=error pictures=1 data-plantuml-dark=false
+light: EBNF, in a caption after it: state=error pictures=1 data-plantuml-dark=false
+dark: banner, link tooltip in a message before the failing line: state=error pictures=1 data-plantuml-dark=true
+dark: banner, link tooltip in a note before the failing line: state=error pictures=1 data-plantuml-dark=true
+dark: EBNF, in a legend after the rule that fails: state=error pictures=1 data-plantuml-dark=true
+dark: EBNF, in a header after it: state=error pictures=1 data-plantuml-dark=true
+dark: EBNF, in a caption after it: state=error pictures=1 data-plantuml-dark=true
+renders not in state error: 0 of 10
