@@ -40,3 +40,11 @@ Retained mocks: `prototypes/01-refused-comment-draft/index.html` variant A; `pro
 Destination: running batch batch-16.
 
 Spec critic: yes. It changes what the reviewer sees, a refusal that protects files, and the canvas save, over several areas.
+
+## Series 4, after the spec critic (2026-12-23)
+
+10. concurrent-comments-Q10: **Page reload while a text is typed.** A: the box opens again with the text, on its passage; when the passage changed, it offers "Select again".
+11. concurrent-comments-Q11: **Another line of the same code block changed.** A: accept the comment when its passage is still found without doubt, as for text.
+12. concurrent-comments-Q12: **Approved use case, second sentence.** A: the owner approved on 2026-12-23 adding this sentence to StRS-MDOKFSTUDIO-REVIEW-002, right after the one of Q8, which stays word for word: "Moving the target of a comment, and a reply in a thread written as chips, are still refused when the document changed meanwhile."
+
+Settled by the Griller, told to the owner: a waiting text belongs to its document and comes back only there; a passage that became ambiguous has its own message ("can no longer be found for sure"); every refusal of a new comment caused by the document's content offers "Select again".
