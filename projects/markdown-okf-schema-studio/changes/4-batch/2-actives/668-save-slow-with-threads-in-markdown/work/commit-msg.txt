@@ -1,3 +1,3 @@
-docs: give the comment save figures and the covered marker places
+docs: name the pull request on the changelog line
 
 Assisted-by: Claude:Sonnet-5.6

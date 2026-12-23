@@ -32,7 +32,7 @@ Grade: 1
 
 - The marker repair still makes one full check per thread for a start marker already in place at the start of a heading, after a footnote mark or after a task box; only markers in the middle of a line, alone above a paragraph line, or around a whole block are covered.
 - About 400 ms per Save are still spent looking for line ends once per thread; this change does not touch it.
-- `just preflight` does not pass on the Windows machine used: the release tests cannot read the Node shim found on `PATH` (they pass with the version manager's Node), and a preflight run on an earlier base also failed four tests for lack of a host bundle it does not build, and one process test once under load.
+- `just preflight` was not run whole at the pushed head. On the Windows machine used, an earlier run failed: the release tests cannot read the Node shim found on `PATH`, and four tests lacked a host bundle the preflight run does not build. `just check` passes at the head with the version manager's Node, and CI runs the static and security targets of preflight.
 
 <details>
 <summary>Details</summary>
@@ -57,7 +57,7 @@ marker repair, 40 threads against 2:  scans 1 against 1,  comment listings 40 ag
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
+- [ ] Local gates at `28e3441`: `fnm exec -- just check` passed
 - [ ] Evidence: before and after
 - [ ] Review
 - [ ] Verified
