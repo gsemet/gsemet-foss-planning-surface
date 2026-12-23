@@ -82,7 +82,7 @@ Grade: 2
 - [x] New or changed tests (they fail on the previous code): at `b39fc26`, the 18 new timing tests fail on the base and pass on this branch.
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: at `3a1fa95`, on Windows: `just ci-security`, `just check` (with the web host bundle built), `just sphinx-check` and `just requirements-report` pass; `just ci-static` stops at the dependency audit (see "Known gaps"). `just preflight` as a whole has not passed: its clean step removes the web host bundle, and the example page tests then fail and hang; one timing test also timed out in that run and passes alone.
+- [ ] Local gates: at `3a1fa95`, on Windows: `just ci-security`, `just check` (with the web host bundle built), `just sphinx-check` and `just requirements-report` pass; `just ci-static` stops at the dependency audit (see "Known gaps"). `just preflight` as a whole has not passed: its clean step removes the web host bundle, and the example page tests then fail and hang; one page test also timed out in that run and passes alone.
 - [x] Review: approved at `b39fc26`
 - [x] Verified at `b39fc26`
 - [ ] CI green: at `b39fc26`, `static` (and the `checks` summary) fails on the dependency audit only; the other jobs that run on a pull request pass.
