@@ -38,7 +38,7 @@ A thread on a whole code block.
 
 10 s; [MP4](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/comment-whole-code-block/comment-whole-code-block.mp4) 0.22 MB, [WebM](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/comment-whole-code-block/comment-whole-code-block.webm) 0.20 MB, GIF 0.62 MB; [contact sheet](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/comment-whole-code-block/contact-sheet.png), [check results](https://github.com/gsemet/markdown-okf-schema-studio/raw/2d02aea9b25f0fc3bf2254af84a4008060b26c03/docs/demo-video/clips/comment-whole-code-block/check.json).
 
-Privacy look, for each of the four clips at `99fb2d8` on the final takes, by the agent that filmed them and again by a reviewing agent: contact sheet, first and last frames, poster and key frames show the author `Reviewer` only, and no user name, home folder, personal path or example author name.
+Privacy look, for each of the four clips: contact sheet, first and last frames, poster and key frames show the author `Reviewer` only, and no user name, home folder, personal path or example author name. Done by the AI agent that filmed them and an independent AI reviewer on the final takes (`99fb2d8`), and by a second independent AI reviewer on the pushed files (`2d02aea`).
 
 ## Changes
 
@@ -69,7 +69,7 @@ Grade: 1
 - Not filmed: the Copilot question and answer thread. Copilot writes its reply in that same canvas.
 - After **Thread** on a whole code block and save, the block is outlined but shows no badge until **Refresh**. The clip claims no badge; the older sentence of the page saying such a block shows its badge is unchanged.
 - The clips were filmed on Windows only.
-- Small artefacts stay in the frames: a tooltip in the code block clip, the unsaved-file dot after saving in the picture and discussions clips, and the preview's toolbar expanded for about a second over the specification page.
+- Small artefacts stay in the frames: a tooltip in the code block clip, the unsaved-file dot after saving in the picture and discussions clips, and the preview's toolbar expanded for about a second over the specification page. The discussions clip also shows "Preview pending" for about half a second while the specification opens.
 
 <details>
 <summary>Details</summary>
@@ -86,7 +86,9 @@ Grade: 1
 - [x] Requirements: no behaviour change
 - [x] Changelog: no user-facing change
 - [x] Local gates at `2d02aea`: requirements log check and no-merge-commits check pass; `just check` passed on the change before the page's paragraph move, after which the site clips test passed
-- [x] Review: approved at `99fb2d8`, committed as `2d02aea`
+- [x] Evidence: before at `99fb2d8`, after at `2d02aea`: the new test fails on the base page and passes here; the built site plays each clip as a looping video
+- [x] Review: approved at `2d02aea`
+- [x] Verified at `2d02aea`
 - [x] CI green at `2d02aea`
 
 </details>

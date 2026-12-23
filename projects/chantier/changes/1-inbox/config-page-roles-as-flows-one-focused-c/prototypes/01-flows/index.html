@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Config flows mock</title>
+<style>
+:root{--bg:#fff;--line:#ececef;--card-line:#ebecef;--ink:#1a1c21;--ink2:#545862;--ink3:#868a94;--chip:#f2f3f5;--band:#f6f7f8;--accent:#1d5c63;--accent-tint:#e9f1f1;--accent-line:#d2e3e4;--halo:#dbe5fb;--edge-arrow:#aab1bf;--warn:#8a5208;--sep:#c4c7cd}
+*{box-sizing:border-box}
+.box{background:var(--bg);color:var(--ink);font:14px/1.4 "Inter","Segoe UI",system-ui,sans-serif;padding:16px;border:1px solid var(--line);border-radius:10px}
+h2{font-size:15px;margin:18px 0 2px}h2:first-child{margin-top:0}
+.sub{color:var(--ink3);font-size:12px;font-weight:400;margin-left:6px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.arrow{color:var(--edge-arrow)}
+.card{border:1px solid var(--card-line);border-radius:8px;padding:8px 10px;min-width:140px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.card:hover{border-color:var(--sep)}
+.card.on{box-shadow:0 0 0 2px var(--accent);border-color:var(--accent)}
+.card b{display:block;font-size:13px}
+.card span{font-size:12px;color:var(--ink2)}
+.card .eff{color:var(--ink3)}
+.card.lead{border-style:dashed;cursor:default}
+.mk{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--accent-tint);color:var(--accent);font-size:9px;font-weight:700;text-align:center;line-height:14px;margin-right:4px}
+.note{background:var(--band);border-radius:6px;padding:6px 10px;font-size:12px;color:var(--ink2);margin:6px 0}
+.row{display:grid;grid-template-columns:110px 1.3fr 1.3fr 80px 90px 28px;gap:6px;align-items:center;margin:4px 0;font-size:13px}
+.row .l{color:var(--ink3)}
+.row i{font-style:normal;border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:#fff}
+.row .x{text-align:center;color:var(--ink3);cursor:pointer}
+.add{color:var(--accent);font-size:13px;margin:4px 0 0 2px;cursor:pointer}
+.save{display:flex;gap:6px;margin-top:10px;align-items:center}
+.btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 10px;font:inherit;font-size:13px}
+.btn.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+.eff2{font-size:12px;color:var(--ink3)}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+@media(max-width:640px){.row{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div class="box" id="app">
+<div class="note">Mock, state 1: the Code flow, the Coder in focus. Click a card to focus it. What is not real: models, efforts and the Save are fixed text; "judge" is not run.</div>
+<h2>Code change <span class="sub">A CR to build, checked and proved.</span></h2>
+<div class="flow">
+ <button class="card" data-r="investigator"><b>Investigator</b><span><i class="mk">C</i>Sonnet 5.5</span></button><span class="arrow">›</span>
+ <button class="card on" data-r="coder"><b>Coder</b><span><i class="mk">C</i>Sonnet 5.5 <span class="eff">· medium</span></span></button><span class="arrow">›</span>
+ <button class="card" data-r="inspector"><b>Inspector</b><span><i class="mk">C</i>Sonnet 5.5</span></button><span class="arrow">›</span>
+ <button class="card" data-r="verifier"><b>Verifier</b><span><i class="mk">C</i>Sonnet 5.5</span></button>
+</div>
+<div class="flow"><span class="eff2">On demand:</span>
+ <button class="card" data-r="debugger"><b>Debugger</b><span><i class="mk">C</i>Sonnet 5.5</span></button>
+ <button class="card" data-r="conflict-resolver"><b>Conflict resolver</b><span><i class="mk">C</i>Sonnet 5.5</span></button>
+ <button class="card" data-r="cr-driver"><b>CR Driver</b><span><i class="mk">C</i>Sonnet 5.5 <span class="eff">· medium</span></span></button>
+</div>
+<div class="note"><b>Coder</b> is one role. A change here also applies in Study and Pruning flows, wherever the Coder is used. Saved in chantier.yaml, hosts.t3code.roles.coder.</div>
+<div class="row"><span class="l">First choice</span><i>⬤ T3 Code · Claude</i><i>Sonnet 5.5 ⌄</i><i>medium ⌄</i><i>standard ⌄</i><span class="x">×</span></div>
+<div class="row"><span class="l">If not available</span><i>⬤ T3 Code · Gemini</i><i>gemini-4-carbon ⌄</i><i>default ⌄</i><i>standard ⌄</i><span class="x">×</span></div>
+<div class="add">+ Add a choice</div>
+<div class="eff2" style="margin-top:6px">Then, when the work is judged too hard (escalation): Opus 5.5, then Gemini Neon.</div>
+<div class="save"><button class="btn pri">Save</button><button class="btn">Cancel</button><span class="eff2">Dry run: valid. Applies at the next agent start.</span></div>
+<hr>
+<h2>Specification <span class="sub">A request becomes a specification.</span></h2>
+<div class="flow">
+ <button class="card lead"><b>Griller</b><span>Your own session, no model here</span></button><span class="arrow">›</span>
+ <button class="card" data-r="spec-writer"><b>Spec-writer</b><span><i class="mk">C</i>Opus 5.5</span></button><span class="arrow">›</span>
+ <button class="card" data-r="spec-critic"><b>Spec-critic</b><span><i class="mk">C</i>Fable 5.2</span></button>
+</div>
+<h2>Study <span class="sub">A question answered by prototypes.</span></h2>
+<div class="flow">
+ <button class="card" data-r="study-driver"><b>Study Driver</b><span><i class="mk">C</i>Sonnet 5.5 <span class="eff">· medium</span></span></button><span class="arrow">›</span>
+ <button class="card" data-r="study-reviewer"><b>Study reviewer</b><span><i class="mk">C</i>Fable 5.2 <span class="eff">· medium</span></span></button>
+</div>
+<h2>Outside the flows <span class="sub">Started when needed, by the Chief of Staff or the Board.</span></h2>
+<div class="flow">
+ <button class="card"><b>Retro critic</b><span><i class="mk">C</i>Fable 5.2</span></button>
+ <button class="card"><b>Board griller</b><span><i class="mk">C</i>Opus 5.5</span></button>
+ <button class="card"><b>Demo driver</b><span><i class="mk">C</i>Sonnet 5.5</span></button>
+ <button class="card"><b>QA / Pruning / Release / Stack drivers</b><span>4 roles</span></button>
+ <button class="card"><b>Foreman session</b><span><i class="mk">C</i>Sonnet 5.5 <span class="eff">· medium</span></span></button>
+</div>
+</div></body></html>

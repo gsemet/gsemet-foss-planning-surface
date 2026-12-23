@@ -1,0 +1,3 @@
+# Config page: roles as flows, one focused card edited below
+
+Rework Chantier Web's Configuration page (Models tab) so the roles are drawn as flows of small role cards (role, model with its icon, effort), joined by arrows; the focused card is edited below the flow in a row per choice (first choice, if not available, add a choice). Writes the project's chantier.yaml (hosts.<host>.roles.<role>.model, escalation, effort) only after judge and Save. Reference: another tool's settings page the owner likes (screenshot given by the owner; names not copied).
