@@ -12,13 +12,13 @@ flowchart LR
   L --> T
 ```
 
-Before, both were made once per thread. The same now holds for the marker repair that runs when the source file is saved.
+Before, both were made once per thread. The marker repair that runs when the source file is saved now shares them too, so its cost no longer grows with the threads for markers in the usual places (see Known gaps for the others).
 
 | 2 MB document, 400 threads in the Markdown, three Saves | before | after |
 | --- | --- | --- |
-| Host, from the new comment to its preview update | 6638, 5460, 5885 ms | 2717, 1492, 1368 ms |
-| Reading the threads (4 reads per Save) | 4747, 4764, 4767 ms | 771, 831, 734 ms |
-| Save to highlight | 6882, 5728, 6143 ms | 2985, 1730, 1564 ms |
+| Host, from the new comment to its preview update | 7699, 6321, 6790 ms | 3101, 1617, 1613 ms |
+| Reading the threads (4 reads per Save) | 5575, 5494, 5996 ms | 903, 861, 862 ms |
+| Save to highlight | 8014, 6580, 7061 ms | 3350, 1894, 1859 ms |
 
 Measured on one machine with a replica that runs the page in headless Chromium with a store in memory, not in a VS Code window. The project's performance campaign keeps its threads in a comments file, so it does not show this gain.
 
@@ -30,8 +30,9 @@ Grade: 1
 
 ## Known gaps
 
-- About 350 ms per Save are still spent looking for line ends once per thread; this change does not touch it.
-- `just preflight` does not pass on the Windows machine used: the release tests cannot read the Node shim found on `PATH`, four tests need a host bundle that the preflight run does not build, and one process test failed once under load. None of them reads a file this change edits; whether they fail without this change was not run.
+- The marker repair still makes one full check per thread for a start marker already in place at the start of a heading, after a footnote mark or after a task box; only markers in the middle of a line, alone above a paragraph line, or around a whole block are covered.
+- About 400 ms per Save are still spent looking for line ends once per thread; this change does not touch it.
+- `just preflight` does not pass on the Windows machine used: the release tests cannot read the Node shim found on `PATH` (they pass with the version manager's Node), and a preflight run on an earlier base also failed four tests for lack of a host bundle it does not build, and one process test once under load.
 
 <details>
 <summary>Details</summary>
@@ -40,7 +41,7 @@ Grade: 1
 
 - `src/core/comments/inFileSource.ts`: the retargeting step makes one scan, only when a thread needs it, and reuses the thread comments the read already holds.
 - `src/core/comments/inFileStart.ts`: finding where a passage starts accepts the comments already found.
-- `src/core/comments/inFileRepair.ts`: the marker repair lists the comments once for all threads; a thread that needs a repair is still checked on its own edited text.
+- `src/core/comments/inFileRepair.ts`: the marker repair lists the comments once for all threads; a thread whose place has to be checked is still checked on its own edited text.
 
 ## Impacts
 
