@@ -22,9 +22,10 @@ Grade: 2
 
 ## Known gaps
 
-- A run killed in the middle of writing the version files leaves them disagreeing, and the next `just release` stops at `lint`. `uv run --script scripts/version.py commit-release <part>` finishes the bump and commits, without running the checks again.
+- A run killed in the middle of writing the version files leaves them disagreeing, and the next `just release` stops at `lint`. `uv run --script scripts/version.py commit-release <part>` finishes the bump and commits, without running the checks again. In that window, "simply run again" in CONTRIBUTING does not hold.
 - The refusal of an unexpected version names `just version <version of HEAD>` as the way out. That works when every file holds the same other version, not when the files disagree.
 - `lint` and `test` no longer see the bumped tree before the commit; the release PR's CI runs them on the bumped commit.
+- The scenario runs in CI on Linux only; no local Windows run was made for this PR, which other work is stacked on.
 
 <details>
 <summary>Details</summary>
@@ -42,12 +43,12 @@ A maintainer runs `just release` again after a failed or killed run. Bad release
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [x] Local gates at `3def993`: None: the PR's CI is the pre-push gate
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [x] Review: approved at `3def993` (carried from `4430b71`, the reviewed uncommitted diff)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `0a63aab`: None: the PR's CI is the pre-push gate
+- [x] Evidence: before at `40216bd`, after at `0a63aab` (carried from `3def993`)
+- [x] Review: approved at `0a63aab` (carried from `4430b71`, the reviewed uncommitted diff)
+- [x] Verified at `0a63aab` (carried from `3def993`)
+- [ ] CI green at `0a63aab`
 
 </details>
 
