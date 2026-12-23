@@ -38,11 +38,11 @@ Grade: 1, documentation in one requirement and the requirements log.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): no behaviour change
-- [ ] Requirements: SwRS updated, `just requirements-update`
-- [ ] Changelog: no user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [ ] New or changed tests: no behaviour change, so none
+- [x] Requirements: SwRS updated at `2a1908b`, `just requirements-update` run
+- [x] Changelog: no user-facing change
+- [ ] Local gates: at `2a1908b`, `just check` ran 8227 unit tests with 5 failures, outside this change (4 on the CFM pages needed a bundle not yet built, 1 on frontmatter line breaks under load); those files pass when run alone after the bundle. Every other step passed. `just preflight`: not run yet
+- [ ] Review: approved at `ea6babe` (diff reviewed before the commit `2a1908b`)
 - [ ] CI green
 
 ## Internal references
