@@ -1,8 +1,10 @@
 # CR-663 verification
 
 Result: VERIFIED
-Head: 3def9938df92bdface70313a28638448dc4781f2
+Head: 0a63aabfeda52df831fc85e6539c2b6c85307ae9
 open: none
+Carried: every claim below, carried from 3def993: clean rebase (`range-diff` `=`, the two bases
+`40216bd` and `19ec4d0` have no diff). Description: `verify-description.md`.
 CI at this head: 8 jobs pending when written (the Driver's check, not judged here).
 Notes for the Driver, no claim failed: see "Observations" at the end.
 
