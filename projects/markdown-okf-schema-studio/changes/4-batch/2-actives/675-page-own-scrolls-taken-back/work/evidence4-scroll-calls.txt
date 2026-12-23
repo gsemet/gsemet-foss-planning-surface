@@ -1,0 +1,23 @@
+grep -rnE "scrollIntoView|scrollBy\(|programmaticScroll\(" src/page
+Round 1, base ea6babe6 plus the uncommitted change. Each line, then: uses the helper (H), measures first (M), or its reason (R).
+
+src/page/features/blankLines.ts:331          H  ownScroll (blank line selection)
+src/page/features/blockEditor.ts:106         R  section 4: run on the base with a height change, rests right (scrolls by a delta read on live rects)
+src/page/features/blockSelectionView.ts:119  H  ownScroll (focusSelectionEnd)
+src/page/features/editMode.ts:163            H  ownScroll (openMappedEditor with reveal)
+src/page/features/editorChrome.ts:87         R  section 4 (table toolbar): rests right (delta read on live rects)
+src/page/features/editorChrome.ts:192        R  section 4 (caret under the palette): rests right (delta read on live rects)
+src/page/features/pageInput.ts:195           H  ownScroll (issue badge)
+src/page/features/pageRuntimeFeatures.ts:87  R  interface declaration, no call
+src/page/features/scrollCore.ts:173          R  definition of programmaticScroll
+src/page/features/scrollCore.ts:188          R  applyAnchor, open editor: applies the kept position, the page's anchor, not a request
+src/page/features/scrollCore.ts:227          R  applyAnchor: applies the stored anchor, not a request
+src/page/features/scrollCore.ts:295          R  restoreState: first paint of a render, restores the reading place
+src/page/features/scrollCore.ts:559          M  revealPositionSilently: its only caller, lineMarker reveal, calls measureIfMoved first
+src/page/features/scrollCore.ts:575          M  revealAt: both callers (revealElement, navigateToAnchor) measure first
+src/page/features/scrollCore.ts:649          M  followSourceScroll with an editor open: measure() first; the text editor leads
+src/page/features/structuralNavigationView.ts:118  H  ownScroll (takeFocus)
+src/page/modules/findBar.ts:257              H  scrollToCurrent, run through ownScroll by showCurrent(true); refresh() runs it outside on purpose
+src/page/modules/findBar.ts:259              H  same as line 257
+src/page/modules/labelRename.ts:85           H  ownScroll (place)
+src/page/modules/slashMenu.ts:239            R  moves the list of the menu, not the page
