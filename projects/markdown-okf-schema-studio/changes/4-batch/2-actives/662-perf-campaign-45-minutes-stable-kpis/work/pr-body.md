@@ -61,7 +61,7 @@ Grade: 1
 - Eight candidate KPIs on the 2 MB mix, six kept; a 38-minute budget for the campaign, leaving 7 for `just perf-kpi` and compilation; a quiet machine is a load under 25 % with at most 2 minutes of wait; a 15 % margin.
 - When the budget ends a run, it exits 0 if every KPI has a sample, else 1. A cut launch is reported as cut, its finished journeys count, and it takes no hang dump, which could overrun the budget by 3 minutes.
 - `--journey` given alone still measures both mixed documents, as before.
-- **The hour of real runs was not redone after the last changes to the runner.** The runs were made at `1a162bd`. The changes since remove two entries from the KPI list, delete the fixture folder a killed launch leaves, and tolerate an unreadable launch report. The launches, journeys and measures of the default run are unchanged (tests hold the launches and journeys; the scenario and measure files have no diff), so the margins describe what is still measured. The specification asks for new runs after a runner change.
+- **The hour of real runs was not redone after the last changes to the runner.** The runs were made at `1a162bd`, the commit before the last changes (now rebased). The changes since remove two entries from the KPI list, delete the fixture folder a killed launch leaves, and tolerate an unreadable launch report. The launches, journeys and measures of the default run are unchanged (tests hold the launches and journeys; the scenario and measure files have no diff), so the margins describe what is still measured. The specification asks for new runs after a runner change.
 
 ## Known gaps
 
@@ -80,13 +80,12 @@ Grade: 1
 - [x] New or changed tests (16 of the 18 new or renamed ones fail on the previous code; the other 2 hold kept behaviour): `test/build/perfCampaign.test.ts`
 - [x] Requirements: no behaviour change of the extension
 - [x] Changelog: no user-facing change
-- [x] Local gates at `9a8ca5e`: `just check` passed on Windows (same tree as the commit)
+- [x] Local gates at `b562810` on Windows, the `just preflight` stages without its `clean` step: every `just check` step, `audit`, `sphinx-check`, `requirements-report` and `ci-security` pass. `release-tests` failed once on the machine's `node` shim and passed with the real `node` on PATH (894 passed).
 - [x] Real runs at `1a162bd`: both `just perf-campaign` runs (24 min 36 s and 24 min 44 s) and `just perf-kpi` runs passed; `--budget-minutes 8` cut its first launch and exited 1 for the KPI with no sample; `--budget-minutes 0` exited 2
 - [x] Start and end (local time, 2026-12-23) at `1a162bd`: campaign 1 00:25:28-00:50:17, `just perf-kpi` 1 00:50:43-00:54:59; campaign 2 00:55:25-01:20:16, `just perf-kpi` 2 01:20:42-01:24:51. Each pair took under 30 min, compilation and waits included.
-- [x] Review: approved, committed as `9a8ca5e`
-- [x] Verified at `9a8ca5e`
-- [ ] CI green at `9a8ca5e`: every job that ran passes except `static`, which fails on the dependency audit (`es-toolkit`, GHSA-mc5p-3gj7-h877). This change touches no dependency; the bump is #779.
-- [ ] `just preflight` at the final head, after the branch is rebased on the bump
+- [x] Review: approved at `b562810` (carried from `9a8ca5e`, clean rebase)
+- [x] Verified at `b562810` (carried from `9a8ca5e`, clean rebase)
+- [x] CI green at `b562810`
 
 ## Internal references
 
