@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "The requirements home shows the radio list as its example again",
+  "summary": "Spec written: okf-schema 0.21.0, report_example set to MDEXT-005 in requirements/config.yml, numbered and coloured excerpts, DELIV-001 S1 and its Known issue updated. 2 open questions: the code excerpt shows only comment lines; grey or cream marker line.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "3326c88af1641762a2fef5604b825e1ada1a170df960cec2f8dafba6c0347084",
+    "03-change-spec.md": "477263b8a2cbf5f4156c1fb5ac63e5de504d221a83efcc0744cc7656649374bf",
+    "intake/request.md": "76e651972d34213b581130ea91cdc6522ffcfaeff28e9b86bc750e5a4a5c4984"
+  },
+  "summarized": "2026-12-23T17:26:24Z"
+}
