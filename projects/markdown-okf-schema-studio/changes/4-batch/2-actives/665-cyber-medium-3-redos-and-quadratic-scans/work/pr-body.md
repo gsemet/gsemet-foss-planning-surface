@@ -14,18 +14,18 @@ flowchart LR
 
 "Overlapping comments" are several comment openings before one `-->`: each opening gives an entry that runs to the same end.
 
-Time to render the preview and read the comment list, one machine, base `b25bc32e` and head `e21c1a0e`. The results of both were identical wherever the base finished.
+Time to render the preview and read the comment list, one machine, base `b25bc32e` and head `e9e3641e`. The results of both were identical wherever the base finished.
 
 | Document | Size | Base | Head |
 | --- | --- | --- | --- |
-| 3,000 openings, one `-->` | 63 kB | 538 ms | 38 ms |
-| 3,000 openings, each with `<target>` | 90 kB | 6,120 ms | 71 ms |
-| 3,000 openings, each with a `<comment>` line | 249 kB | 10,454 ms | 60 ms |
-| 40,000 openings, one `-->` | 840 kB | out of memory | 276 ms |
-| SVG style with 200,000 spaces | 200 kB | 25,729 ms | 14 ms |
-| Inline thread message with 200,000 spaces | 200 kB | 27,940 ms | 9 ms |
-| Thread block line with 200,000 spaces | 200 kB | 28,124 ms | 9 ms |
-| Ordinary document with 200 threads (median of 7) | 42 kB | 3 ms | 3 ms |
+| 3,000 openings, one `-->` | 63 kB | 509 ms | 38 ms |
+| 3,000 openings, each with `<target>` | 90 kB | 7,559 ms | 71 ms |
+| 3,000 openings, each with a `<comment>` line | 255 kB | 13,791 ms | 60 ms |
+| 40,000 openings, one `-->` | 840 kB | out of memory | 217 ms |
+| SVG style with a very long run of spaces | 200 kB | 27,934 ms | 14 ms |
+| Inline thread message with very long runs of blank lines | 150 kB | 18,428 ms | 118 ms |
+| Thread block line with a very long run of spaces | 200 kB | 25,502 ms | 10 ms |
+| Ordinary document with 300 threads, comment list | 78 kB | 1,720 ms | 1,714 ms |
 
 ## Blast radius
 
@@ -44,6 +44,8 @@ Grade: 2
 - Placing a comment in such a document still compares each overlapping block's text before and after.
 - A crafted file where many overlapping blocks each read a large image target can still be slow: that text is joined and read once per target line, up to 1,000 times, as before.
 - Each of up to 1,000 overlapping threads can still list up to 200 messages, and that list is still copied and sent to the preview.
+- One of the new time tests (many `<target>` lines) takes the base 4.2 to 5 times its limit, a little under the 5 times aimed for; it still fails on the base.
+- The `static` CI job is red on the `npm audit` advisory for `es-toolkit`, which this change does not touch; the pull request stays a draft until it is green.
 
 <details>
 <summary>Details</summary>
@@ -67,13 +69,13 @@ No visual change: the output is identical for valid and malformed input.
 
 ## Test plan
 
-- [x] New or changed tests: hostile inputs with a time limit, and seeded comparisons with the former scans
+- [x] New or changed tests: hostile inputs with a time limit (each over its limit on the base), and seeded comparisons with the former scans
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates at `e21c1a0e`: `just check` without the unit and release-test steps, passed; the comment test files passed. At `5e24588f`: unit tests 8,067 passed, 4 failed only because the web bundle was not built (they pass once built); `just preflight` did not finish within 30 minutes on Windows, its release tests fail on a local Node shim, and `npm audit` reports the `es-toolkit` advisory already on the base branch.
-- [ ] Review
-- [ ] Verified
-- [ ] CI green
+- [x] Local gates at `e21c1a0e`: `just check` without the unit and release-test steps, passed. At `5e24588f`: unit tests 8,067 passed, 4 failed because the web bundle was not built (those pages' tests pass once it is); `just preflight` did not finish within 30 minutes on Windows and its release tests fail on a local Node shim.
+- [x] Review: approved at `e21c1a0e`, then the changelog line in `e9e3641e`
+- [x] Verified at `e9e3641e`
+- [ ] CI green: at `e9e3641e` every job passes except `static` (the audit advisory, after its `just check` step passed) and the `checks` summary
 
 </details>
 
