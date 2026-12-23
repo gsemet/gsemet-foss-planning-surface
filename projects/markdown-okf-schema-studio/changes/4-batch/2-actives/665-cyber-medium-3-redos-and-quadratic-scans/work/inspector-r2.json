@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "5e24588feb1b1a485a1a3bf07bb339bf4cb04628", "blocking": [], "minor": ["src/core/comments/inFileSameThreads.ts:26: placing a comment still stringifies each overlapping block's text before and after (Coder r2: 1.5 s at 40,000 openings, 3.4 s at 60,000), and the PR \"Known gaps\" does not list this repeated work."], "confidence": 0.88}

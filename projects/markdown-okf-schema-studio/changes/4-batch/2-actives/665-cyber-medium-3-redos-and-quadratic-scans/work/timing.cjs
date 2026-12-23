@@ -23,7 +23,7 @@ const documents = {
   "openings-comment": () => overlap(`<!--COMMENT:a:thread\n${element}\n`),
   "openings-40000": () => `${"<!--COMMENT:a:thread\n".repeat(40_000)}-->\n`,
   "svg-important": () => `\`\`\`svg\n<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect style="fill: a${spaces}b"/></svg>\n\`\`\`\n`,
-  "message-spaces": () => `Text <!-- THREAD\nAda (2026-10-17 08:00):\n  a${spaces}b\n-->\n`,
+  "message-spaces": () => `Text.\n\n<!-- THREAD\nAda (2026-10-17 08:00):\n  a${spaces}b\n-->\n`,
   "block-line-spaces": () => `<!--COMMENT:t_1:thread\na${spaces}b\n-->\n`,
   "ordinary": () => Array.from({ length: 200 }, (_, index) => {
     const id = `t_${index + 1}`;
