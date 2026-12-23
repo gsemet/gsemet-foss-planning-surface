@@ -14,7 +14,7 @@ flowchart LR
 
 Before, both were made once per thread. The marker repair that runs when the source file is saved now shares them too, so its cost no longer grows with the threads for a marker in the middle of a line, alone above a paragraph line, or around a whole block (see Known gaps for the others).
 
-| 2 MB document, 400 threads in the Markdown, six Saves on each side | before (`cba22ef`) | after (`b003be3`) |
+| 2 MB document, 400 threads in the Markdown, six Saves on each side | before (`cba22ef`) | after (`d01ef93`, carried from `b003be3`: only the changelog line moved) |
 | --- | --- | --- |
 | Save to highlight, median | 5046 ms | 1531 ms |
 
@@ -28,7 +28,6 @@ Grade: 1
 
 ## Known gaps
 
-- **To fix before merge:** the line this change adds to `CHANGELOG.md` still says 1894 ms, was 7061 ms. Those figures were measured on an older base without another unreleased speed-up that `main` now holds. The figures on the current base are the ones in the table above.
 - The marker repair still makes one full check per thread for a start marker already in place at the start of a heading, after a footnote mark or after a task box; only markers in the middle of a line, alone above a paragraph line, or around a whole block are covered.
 - Time per Save is still spent looking for line ends once per thread; this change does not touch it.
 - `just preflight` was not run whole at the pushed head. On the Windows machine used, an earlier run failed: the release tests cannot read the Node shim found on `PATH`, and four tests lacked a host bundle the preflight run does not build. CI runs the static and security targets of preflight.
@@ -55,12 +54,12 @@ marker repair, 40 threads against 2:  scans 1 against 1,  comment listings 40 ag
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): at `b003be3` against `cba22ef`
+- [x] New or changed tests (they fail on the previous code): at `d01ef93` against `cba22ef` (carried from `b003be3`)
 - [x] Local gates: `fnm exec -- just check` passed on these commits before they were moved onto the current base
-- [x] Evidence: before at `cba22ef`, after at `b003be3`
+- [x] Evidence: before at `cba22ef`, after at `d01ef93` (carried from `b003be3`)
 - [x] Review: approved; the commits moved since by rebase only, their changes unchanged
-- [ ] Verified: the code is verified at `b003be3`; the figures in the changelog line are not (see Known gaps)
-- [x] CI green at `b003be3`
+- [ ] Verified
+- [ ] CI green
 
 </details>
 
