@@ -14,7 +14,7 @@ flowchart LR
 
 "Overlapping comments" are several comment openings before one `-->`: each opening gives an entry that runs to the same end. A thread is stored in the Markdown file either inline (a `<!-- THREAD` comment) or as a thread block (a `<!-- COMMENT:…:thread` comment).
 
-Time to render the preview and read the comment list, one machine, base `b25bc32e` and head `e9e3641e`. For the seven hostile documents, the results of both were identical wherever the base finished.
+Time to render the preview and read the comment list, one machine, base `b25bc32` and head `b98e0f3` (carried from `e9e3641`, a clean rebase). For the seven hostile documents, the results of both were identical wherever the base finished.
 
 | Document | Size | Base | Head |
 | --- | --- | --- | --- |
@@ -45,7 +45,6 @@ Grade: 2
 - A crafted file where many overlapping blocks each read a large image target can still be slow: that text is joined and read once per target line, up to 1,000 times, as before.
 - Each of up to 1,000 overlapping threads can still list up to 200 messages, and that list is still copied and sent to the preview.
 - One of the new time tests (many `<target>` lines) takes the base 4.2 to 5 times its limit, a little under the 5 times aimed for; it still fails on the base.
-- The `static` CI job is red on the `npm audit` advisory for `es-toolkit`, which this change does not touch; the pull request stays a draft until it is green.
 
 <details>
 <summary>Details</summary>
@@ -72,9 +71,9 @@ No visual change: the output is identical for valid and malformed input.
 - [x] New or changed tests: hostile inputs with a time limit (each over its limit on the base), and seeded comparisons with the former scans
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates at `e21c1a0e`: `just check` without the unit and release-test steps, passed. At `5e24588f`: unit tests 8,067 passed, 4 failed because the web bundle was not built (those pages' tests pass once it is); `just preflight` did not finish within 30 minutes on Windows and its release tests fail on a local Node shim.
-- [x] Review: approved at `e21c1a0e`, then the changelog line in `e9e3641e`
-- [x] Verified at `e9e3641e`
+- [x] Local gates at `b98e0f3`: the comment, blank-line, find-and-replace and SVG test files, the requirements log check and `npm audit` passed. Carried from `e21c1a0`: `just check` without the unit and release-test steps. Carried from `5e24588`: unit tests 8,067 passed, 4 failed because the web bundle was not built (those pages' tests pass once it is). `just preflight` does not finish on this Windows machine: a unit test waits forever when the web bundle is missing, and release tests fail on a local Node shim; CI runs its stages.
+- [x] Review: approved at `b98e0f3` (carried from `e21c1a0` and the changelog line in `e9e3641`)
+- [x] Verified at `b98e0f3` (carried from `e9e3641`)
 - [ ] CI green: at `e9e3641e` every job passes except `static` (the audit advisory, after its `just check` step passed) and the `checks` summary
 
 </details>
