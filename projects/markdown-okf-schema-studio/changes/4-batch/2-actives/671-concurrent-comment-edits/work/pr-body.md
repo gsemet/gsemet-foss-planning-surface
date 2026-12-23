@@ -64,7 +64,8 @@ Grade: 2. It changes how every comment is saved, the preview page's comment edit
 ## Known gaps
 
 - A picture whose alternative text alone changed is still accepted, and a comment on a table cell still marks the whole table, as before.
-- A removed passage whose words stand once elsewhere, between the same unchanged unique lines, is followed.
+- A passage with no certain place is followed only when its own paragraph, list item, table row or code block was edited around it. When a line next to it changed too, or most of its other words, the comment is refused although a reader could have placed it.
+- A picture whose address is written once and stands on the lines of the old one is still accepted by the rule for an older render, even when its own paragraph was removed and another one gained it.
 - The canvas refuses when Copilot added lines at the writer's insertion point, even where a reader would see the order.
 - The canvas patches its page in place on a resource refresh, so reopening after a replaced page is not exercised there.
 - File error codes other than "access denied" and "not found" are not proved to reach the extension; such an error reads "an unexpected error occurred".
