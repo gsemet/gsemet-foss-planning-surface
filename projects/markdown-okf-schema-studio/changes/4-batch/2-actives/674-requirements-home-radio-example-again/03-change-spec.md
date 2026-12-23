@@ -94,7 +94,7 @@ The site is cream and light only, so the default code colours of okfreq work wit
 | Line number `#5e5850` | 6.63 | 5.95 |
 | Other code `#2b2a27` | 13.53 | 12.15 |
 
-This change adds no colour setting, unless question 2 is answered otherwise.
+The only colour setting this change adds is the marker line's background, set to the site's `--code-bg` (decision 2).
 
 ## Decisions
 
@@ -111,7 +111,7 @@ This change adds no colour setting, unless question 2 is answered otherwise.
 - The behaviour of the radio list, and the rest of the home page (diagram, figures, areas).
 - A dark theme for the site.
 - Refreshing the copied skill `.agents/skills/okfreq` from okf-schema 0.21.0.
-- Any change under `src/`, unless question 1 is answered with option A.
+- Any change under `src/`, except the marker move of decision 1.
 
 ## Evidence
 
@@ -144,23 +144,11 @@ This change adds no colour setting, unless question 2 is answered otherwise.
 6. **Screenshots** in the pull request: the example card before and after, from the built site, in a
    1128 px wide window. No image shows the username or the home folder.
 
-## Questions for the Chief of Staff
+## Decisions taken after the first writing (they replace any earlier alternative)
 
-1. **Which code does the code excerpt show?** With the setting alone, okfreq picks
-   `src/core/render/attributeShift.ts:38`. There the marker sits above a long comment, so the excerpt
-   is comment lines only: no line of real code, and one colour. The test excerpt is fine. CR-625
-   preferred `src/core/render/radioGroups.ts`, which okfreq 0.21.0 cannot be told to use.
-   - A (recommended): in `attributeShift.ts`, move the marker line between the comment and
-     `export function shiftIdentifierList`. The excerpt then shows the function. It is a small helper
-     that renumbers the identifiers of a radio group, not the rendering itself. No behaviour changes.
-   - B: keep the comment-only excerpt.
-   - C: ask okf-schema for a setting that chooses the file, and wait for a release.
+1. Move the `@implements_req SwRS-MDOKFSTUDIO-MDEXT-005` marker in `src/core/render/attributeShift.ts` below its comment block, so that the excerpt shows the function (the owner, 2026-12-23).
+2. The highlighted marker line takes the site's `--code-bg` (Chief of Staff).
 
-   The rest of the change does not depend on the answer. With A, evidence 1 also requires a keyword run
-   in the code excerpt.
-2. **Is the grey marker line right on the cream page?** The default `#ececec` is a neutral grey, faint
-   on the excerpt (1.11:1), with a bar in the link colour at its left. CR-625 used the cream
-   `--code-bg` (`#ede6da`, 1.17:1), where all the text colours still pass (4.5:1 or more). Recommended:
-   set `--okfreq-code-mark` to that site token in `theme.ts`. The test "every setting of the
-   requirements bodies equals its site token, its font or its scope colour" in `siteTheme.test.ts`
-   counts the settings, so it changes too. Without an answer, the default stays.
+## Open questions
+
+None.

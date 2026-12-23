@@ -7,3 +7,4 @@ Short name: `own-scrolls`
 
 Destination: running batch batch-16.
 Spec critic: yes (what the reader sees, several callers).
+- 2026-12-23, Chief of Staff's own decisions on the specification's three questions: browser-made scrolls (caret, Tab, drag selection) stay out, as a Known issue; contents column, links and line marker stay in (the owner: every deliberate scroll); "Replace, then go to the next match" is a separate inbox item.

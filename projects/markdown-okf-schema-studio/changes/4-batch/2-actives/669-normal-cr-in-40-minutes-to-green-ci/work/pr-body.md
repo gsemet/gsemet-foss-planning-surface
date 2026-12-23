@@ -35,6 +35,16 @@ flowchart LR
 - The equality corpus is cut in four shards instead of three.
 - Guidelines, contributor documents, the test-levels diagram and the requirements name the new jobs.
 
+Existing test assertions that changed, only for the new layout:
+
+| Test file | What changed | Why |
+| --- | --- | --- |
+| `test/build/test_check_runner.py` | The unknown-scope message lists six values; the static jobs test expects four jobs; the helper that clears the step lists also clears `STUDIO_STEPS_ONLY`; more failure cases | Four new scopes, two new jobs, one new variable |
+| `test/build/test_workflows.py` | The Windows skip line of `preflight` names `equality`; `visual-2..4` no longer call `test:equality`; the visual time limit is 15, not 20 | The equality tests left `ci-visual` |
+| `test/build/test_visual_scope.py` | Six jobs may be skipped, not five; `checks` needs the three new jobs | `equality` joins the visual scope |
+| `test/build/test_no_merge_commits.py` | The two new static jobs join the jobs that need full history | They run `ci-static` |
+| `test/page/editEqualitySharding.test.ts` | Header comment only, no assertion | Four shards |
+
 ## Impacts
 
 No visual change and no product change: CI, tests and documents only.

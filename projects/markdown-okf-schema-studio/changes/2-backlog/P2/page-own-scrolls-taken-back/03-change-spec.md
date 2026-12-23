@@ -142,13 +142,12 @@ Each behaviour test fails on the base and passes at the head.
    real VS Code window. That job does not run on a pull request: `gh workflow run ci.yml --ref <branch> -f heavy=true`.
 6. `just requirements-lint`, `just check`, then `just preflight`.
 
-## Questions for the Chief of Staff
+## Decisions of the Chief of Staff
 
-1. **Scrolls the browser makes itself** (the caret while typing in a field, Tab to a control, dragging a
-   selection to the edge): the request names the caret, but the page's code does not make them. Leave them out?
-   Recommended: yes, written as a Known issue of `WORK-020`. This specification assumes it.
-2. **Section 3** (contents column, links, line marker): the request does not name them; "every deliberate
-   scroll" seems to cover them, and the contents column fails in a run. Keep them in this CR? Recommended: yes.
-3. **Replace, then the next match**: by code reading, the find bar moves to the next match during the content
-   update, and the page then restores the reading place, so a far match may stay out of view. Not run. Same
-   CR? Recommended: no, a separate inbox item, because it changes what an edit does to the reading place.
+1. Scrolls the browser makes itself (caret while typing, Tab, dragging a selection) stay out; they are written as a Known issue.
+2. The contents column, links and line marker stay in this change.
+3. "Replace, then go to the next match" is not part of this change; it is a separate inbox item.
+
+## Open questions
+
+None.

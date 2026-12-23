@@ -10,3 +10,5 @@ Facts read on 2026-12-23 (not decisions): okf-schema v0.21.0 adds `report_exampl
 
 Destination: running batch batch-16.
 Spec critic: no (small change to the published requirements site).
+- 2026-12-23, the owner, on which code the excerpt shows (`attributeShift.ts`, today comment lines only; `radioGroups.ts` cannot be chosen): "Montrer la fonction (Recommended)": move the marker below the comment so the excerpt shows the function.
+- 2026-12-23, Chief of Staff's own decision: the highlighted marker line takes the site's `--code-bg`, as CR-625 did.
