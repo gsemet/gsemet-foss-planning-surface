@@ -22,7 +22,7 @@ The comment box opens and the raw copy works on pages with a `% text` line. No o
 
 ## Blast radius
 
-One function object in the page, used by the comment box, the comment grips and the raw copy. Elements and texts are read as before; a plain `git revert` restores the previous behaviour.
+One object in the page's code, used by the comment box, the comment grips and the raw copy. Elements and texts are read as before; a plain `git revert` restores the previous behaviour.
 
 Grade: 1
 
@@ -38,16 +38,16 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code): shown on the branch before it moved onto its current base
+- [x] Requirements: SwRS updated, markers in tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates at `9baa3ef` (carried from `35b6721`, a rebase with the same patch): `just check` passed; then the audit, Sphinx contract, requirements report and security scan stages of `just preflight` passed, run one by one. `just preflight` as one command does not finish on a Windows machine with Chromium: its `clean` step removes a bundle that one spec-page test needs, and that test then never exits.
+- [x] Review: approved at `9baa3ef` (carried over rebases with no conflict)
 - [ ] Verified
 - [ ] CI green
 
 ## Internal references
 
-CR-667 comment-box-stays-closed-with-percent-line. Stacked on the branch of the large-document performance change (PR #781) and the change above it.
+CR-667 comment-box-stays-closed-with-percent-line.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
