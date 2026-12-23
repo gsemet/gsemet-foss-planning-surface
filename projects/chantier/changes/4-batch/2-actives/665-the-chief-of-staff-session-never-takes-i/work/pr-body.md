@@ -1,0 +1,62 @@
+## Summary
+
+A Chief of Staff or Foreman session often kept a wrong or generic title: the naming rule sat in a topic the start cards only listed among rare cases, and the Foreman's title was composed by hand and could lose the machine code. chantier now prints the exact title where the session starts. Nothing is refused.
+
+## Deliverables
+
+- `seat take` with no `--title` (or an empty one) still succeeds and prints the title, the host's rename means and the command that records it:
+
+```text
+title: none given; this session's title is "[Battle] 💬 Demo · CoS"
+rename it now ($CHANTIER host set-own-title): <the host's means, with the title filled in>
+then: $CHANTIER seat take <session> --env <env> --title "[Battle] 💬 Demo · CoS" --link <link>
+```
+
+- The Chief of Staff's brief states its session title, and its card and first-turn path say to use it.
+- `brief foreman` on a batch prints the Foreman's title with the machine code; on a batch steered in direct mode it prints two labelled titles, the Chief of Staff's and a Foreman's.
+
+## Blast radius
+
+Added output on `seat take` and `brief`, plus card and host-row wording. A `git revert` restores the previous behaviour; no recorded data changes format.
+
+Grade: 1
+
+## Autonomous decisions
+
+- Guide, do not refuse: a missing title prints what to do, and a title that was given is not checked.
+- `seat take` run again with no `--title` still erases the recorded title, as before; the new lines then ask for it again.
+- In a cloud session `brief` prints the machine's name; `seat take --env Remote` gives the `Remote` code.
+- `--title ""` now records no title instead of an empty string.
+
+## Known gaps
+
+- The tests cannot prove that an agent follows the printed lines; the first real start of each role after the merge shows it.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- `commands/session_title.py`: the one title builder, moved out of `brief_issue.py`, shared by `seat.py` and `brief.py`.
+- `commands/seat.py`, `commands/brief.py`: the new lines.
+- References: `chief-of-staff.md`, `topics/first-turn.md`, `topics/foreman-start.md`, `topics/titles.md`, the three `start-foreman` host rows.
+- Byte budgets of the cards and help topics raised by the cost of these lines, with the reason in the tests.
+
+## Impacts
+
+A session that takes the seat without a title sees a few more lines. The Griller titles are unchanged.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Local gates
+- [ ] Evidence
+- [ ] Review
+- [ ] Verified
+- [ ] CI green
+
+</details>
+
+## Internal references
+
+CR-665, stacked on CR-661.
