@@ -1,0 +1,84 @@
+## Summary
+
+A writer who sends a comment to Copilot and starts a second one could be told "The document changed meanwhile. Try again." once Copilot saved the file, and trying again from the same box failed again. The second comment is now saved on its passage, even if the passage moved. When the passage itself changed, or on any doubt, nothing is written: the box says why, keeps the text and lets the writer select a passage again.
+
+## Deliverables
+
+```mermaid
+sequenceDiagram
+  participant W as Writer (comment box)
+  participant H as Extension host
+  participant F as Markdown file
+  W->>H: box opened on a passage (host keeps that text)
+  Note over F: Copilot replies to another thread and saves
+  W->>H: Save
+  H->>H: find the passage in the new text
+  alt place is certain
+    H->>F: write the comment at the new place
+  else changed or doubtful
+    H-->>W: keep the text, say why, offer "Select again"
+  end
+```
+
+- A new comment follows its passage: text, whole block, code passage and picture.
+- A typed comment or reply is kept when its thread is removed, when comments are hidden and when the preview page reloads.
+- A failed action gives a plain message that names the action, without a raw error or a file path.
+- The Copilot canvas applies the writer's edit again by itself when Copilot wrote just before the save, and keeps both replies to one thread.
+
+## Changes
+
+- `src/core/comments/followPassage.ts`: finds a passage of the old text in the new one, or answers "changed" or "doubtful".
+- `src/core/comments/mergeEdit.ts` and `src/node-services/copilotCanvas/applyAgain.ts`: apply the canvas writer's edit on the file as it is now.
+- `src/session/features/commentBoxes.ts`, `commentPassage.ts`, `commentAnswers.ts`, `src/core/comments/commentFailures.ts`: the text held per open box, the planning on the new text, the plain reasons.
+- `src/core/protocol/commentMessages.ts`: three page messages (box opened, closed, located) and the `conflict` field of the comment result.
+- `src/page/modules/commentDrafts.ts` and the box and popover views: the typed text kept in the page state.
+
+## Impacts
+
+- A refused new comment shows its reason with **Select again** and **Cancel**, and the typed text stays.
+- Warnings start with the action, for example "Could not delete the thread: the comments file is read-only".
+- Moving the target of a comment, and a reply in a thread written as chips, are still refused when the document changed meanwhile.
+- Host time of one Save on a 2 MB document with 400 threads (median of 15 runs on one Windows machine, the base partly on a loaded one): unchanged document, 1091 ms before and 988 ms after; a paragraph appended elsewhere meanwhile, 131900 ms before and 1075 ms after; a paragraph added above meanwhile, 1325 ms and refused before, 1086 ms and saved after.
+- Approved requirement changed: StRS-MDOKFSTUDIO-REVIEW-002. The sentence on a document that changed meanwhile is replaced, and one sentence is added after it, both as approved by the maintainer.
+
+## Blast radius
+
+Grade: 2. It changes how every comment is saved, the preview page's comment editors and the Copilot canvas save path. A plain revert restores the previous behaviour; no file format changes.
+
+## Autonomous decisions
+
+- When the preview cannot be told where a passage is within 15 seconds after a reload, the box opens where it was, with Save enabled.
+- After a reload with no thread list, the popover waits 1 second before saying its thread was removed.
+- A picture that may not be read now says "a file could not be read", where it said that the document had changed.
+
+## Human decisions
+
+- A repeated passage is followed when the outside changes did not touch it; any doubt is a refusal.
+- After a conflict the text waits behind **Select again**, for a new comment and for a reply whose thread is gone.
+- Text hidden with the comments is kept, and a page reload opens the box or popover again.
+- The canvas applies every edit again, not only comments.
+
+## Known gaps
+
+- A picture whose alternative text alone changed is still accepted, and a comment on a table cell still marks the whole table, as before.
+- A removed passage whose words stand once elsewhere, between the same unchanged unique lines, is followed.
+- The canvas refuses when Copilot added lines at the writer's insertion point, even where a reader would see the order.
+- The canvas patches its page in place on a resource refresh, so reopening after a replaced page is not exercised there.
+- File error codes other than "access denied" and "not found" are not proved to reach the extension; such an error reads "an unexpected error occurred".
+- The speed budgets of the preview window are not measured locally; the performance job of the real VS Code CI run checks them.
+- The WebKit canvas test was not run locally (browser not installed).
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code). The new page tests and the new real-window test were not run on the previous code.
+- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates:
+- [ ] Review
+- [ ] CI green
+
+## Internal references
+
+CR-671.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

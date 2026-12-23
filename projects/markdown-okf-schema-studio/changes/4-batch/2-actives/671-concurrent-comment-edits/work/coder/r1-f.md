@@ -1,12 +1,13 @@
 # CR-671 round 1, package F (integration, real window, documents)
 
-Result: PENDING
-Gate: PENDING
-open: PENDING
+Result: done; package F complete, nothing committed.
+Gate: the 18 steps of `just check`, run through `scripts/run-steps.sh` (not as one `just check` command), `unit` in folder chunks: pass.
+Gate: `fnm exec -- npm run test:embed`: pass (26 passed, 1 skipped, WebKit not installed).
+open: none
 
 ## Checklist
 
-- F1 PENDING
+- F1 done: all static steps, `contracts`, `security` and `release-tests` pass; canvas and embed Chromium tests pass on the final code. `unit` ran in chunks, other sessions holding the CPU: one failure was real (`e2eGroups` row count, fixed, rerun 4/4); two were load timeouts that passed when run again (`test/host/studioLine`, `test/page/codeBlockRightMargin`); the other chunks passed (the 24 `todo` cases of `editEqualityInChromium` are the known CR 614 ones). `check-requirement-ids` passes, and no other branch has REVIEW-084 or 085.
 - F2 done: `mergeEdit` refuses two insertions made at one point (`points`, `samePoint` in `src/core/comments/mergeEdit.ts`); test "two additions at one point are the same place, however a repeated line lets them be read" with E's reproduction. The "both replies" path is unchanged and its canvas tests pass.
 - F3 done: new `test/integration/commentDraftWindow.ts` (scenario `comment-draft`, trusted suite, parts, group `review-annotations`), passed in a real window on Windows. Run: outside write then Save; conflict then Select again; Refresh with a comment then a reply typed (forced full page load); thread gone; delete on a read-only comments file (folder read-only too on Linux, restored). The existing `comment-write` step, whose assertions changed, passed in a real window too, run alone through a temporary branch of `trusted-suite.ts` that was then removed.
 - F4 done: the three screenshots compared with variant A of both mocks; one difference fixed (a separator line left over the text area of the popover without its thread). Kept in `evidence/`: `refused-box.png`, `box-again.png`, `thread-gone.png` (preview only).

@@ -1,0 +1,7 @@
+test_changed_tests.py at 4430b71 (pytest -v): exit 0
+============================= 17 passed in 7.42s ==============================
+
+test_changed_tests.py at 4430b71 with scripts/changed_tests.py taken from 1c95153: exit 1
+FAILED skills/chantier/scripts/cli/tests/test_changed_tests.py::test_a_change_to_a_briefs_text_selects_the_byte_tests
+FAILED skills/chantier/scripts/cli/tests/test_changed_tests.py::test_every_byte_source_matches_a_file
+2 failed, 15 passed in 10.38s

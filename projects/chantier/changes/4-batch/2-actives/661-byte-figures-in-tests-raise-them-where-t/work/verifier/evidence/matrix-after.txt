@@ -1,0 +1,21 @@
+HEAD 4430b71b0f0d15feac2b0ad1da995183382ddd3f
+edit   skills/chantier/references/coder.md: exit 0; base HEAD: 42 of 274 test files selected; byte tests: 2/2 test_brief_bytes.py test_help_topics.py
+edit   skills/chantier/references/floor.md: exit 0; base HEAD: 42 of 274 test files selected; byte tests: 2/2 test_brief_bytes.py test_help_topics.py
+edit   skills/chantier/references/topics/lease.md: exit 0; base HEAD: 42 of 274 test files selected; byte tests: 2/2 test_brief_bytes.py test_help_topics.py
+edit   skills/chantier/references/topics.json: exit 0; base HEAD: 42 of 274 test files selected; byte tests: 2/2 test_brief_bytes.py test_help_topics.py
+edit   skills/chantier/references/hosts/t3code.json: exit 0; base HEAD: 42 of 274 test files selected; byte tests: 2/2 test_brief_bytes.py test_help_topics.py
+edit   skills/chantier/references/forges/github.md: exit 0; base HEAD: 42 of 274 test files selected; byte tests: 2/2 test_brief_bytes.py test_help_topics.py
+edit   skills/chantier/roles.yaml: exit 0; base HEAD: 42 of 274 test files selected; byte tests: 2/2 test_brief_bytes.py test_help_topics.py
+edit   src/chantier/commands/brief_facts.py: exit 0; base HEAD: 42 of 274 test files selected; byte tests: 2/2 test_brief_bytes.py test_help_topics.py
+edit   src/chantier/commands/brief_parts.py: exit 0; base HEAD: 42 of 274 test files selected; byte tests: 2/2 test_brief_bytes.py test_help_topics.py
+edit   src/chantier/commands/driver.py: exit 0; base HEAD: 43 of 274 test files selected; byte tests: 2/2 test_brief_bytes.py test_help_topics.py
+edit   src/chantier/commands/facts.py: exit 0; base HEAD: 48 of 274 test files selected; byte tests: 2/2 test_brief_bytes.py test_help_topics.py
+edit   src/chantier/commands/orders.py: exit 0; base HEAD: 44 of 274 test files selected; byte tests: 2/2 test_brief_bytes.py test_help_topics.py
+edit   src/chantier/playbook/lines.py: exit 0; base HEAD: 43 of 274 test files selected; byte tests: 2/2 test_brief_bytes.py test_help_topics.py
+add    skills/chantier/references/topics/zz-verify-scratch.md: exit 0; base HEAD: 42 of 274 test files selected; byte tests: 2/2 test_brief_bytes.py test_help_topics.py
+delete skills/chantier/references/floor.md: exit 0; base HEAD: 42 of 274 test files selected; byte tests: 2/2 test_brief_bytes.py test_help_topics.py
+rename skills/chantier/references/coder.md: exit 0; base HEAD: 42 of 274 test files selected; byte tests: 2/2 test_brief_bytes.py test_help_topics.py
+edit   src/chantier/clients/web/js/core/dom.js: exit 0; base HEAD: 40 of 274 test files selected; byte tests: 0/2 
+edit   README.md: exit 0; base HEAD: 40 of 274 test files selected; byte tests: 0/2 
+edit   .claude-plugin/plugin.json: exit 0; base HEAD: 40 of 274 test files selected; byte tests: 0/2 
+clean at end

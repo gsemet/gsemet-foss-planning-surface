@@ -1,0 +1,21 @@
+HEAD 1c95153181efd780a7314edf1e6b50719569c49a
+edit   skills/chantier/references/coder.md: exit 0; base HEAD: 40 of 274 test files selected; byte tests: 0/2 
+edit   skills/chantier/references/floor.md: exit 0; base HEAD: 40 of 274 test files selected; byte tests: 0/2 
+edit   skills/chantier/references/topics/lease.md: exit 0; base HEAD: 40 of 274 test files selected; byte tests: 0/2 
+edit   skills/chantier/references/topics.json: exit 0; base HEAD: 40 of 274 test files selected; byte tests: 0/2 
+edit   skills/chantier/references/hosts/t3code.json: exit 0; base HEAD: 40 of 274 test files selected; byte tests: 0/2 
+edit   skills/chantier/references/forges/github.md: exit 0; base HEAD: 40 of 274 test files selected; byte tests: 0/2 
+edit   skills/chantier/roles.yaml: exit 0; base HEAD: 40 of 274 test files selected; byte tests: 0/2 
+edit   src/chantier/commands/brief_facts.py: exit 0; base HEAD: 40 of 274 test files selected; byte tests: 0/2 
+edit   src/chantier/commands/brief_parts.py: exit 0; base HEAD: 40 of 274 test files selected; byte tests: 0/2 
+edit   src/chantier/commands/driver.py: exit 0; base HEAD: 41 of 274 test files selected; byte tests: 0/2 
+edit   src/chantier/commands/facts.py: exit 0; base HEAD: 46 of 274 test files selected; byte tests: 0/2 
+edit   src/chantier/commands/orders.py: exit 0; base HEAD: 42 of 274 test files selected; byte tests: 0/2 
+edit   src/chantier/playbook/lines.py: exit 0; base HEAD: 41 of 274 test files selected; byte tests: 0/2 
+add    skills/chantier/references/topics/zz-verify-scratch.md: exit 0; base HEAD: 40 of 274 test files selected; byte tests: 0/2 
+delete skills/chantier/references/floor.md: exit 0; base HEAD: 40 of 274 test files selected; byte tests: 0/2 
+rename skills/chantier/references/coder.md: exit 0; base HEAD: 40 of 274 test files selected; byte tests: 0/2 
+edit   src/chantier/clients/web/js/core/dom.js: exit 0; base HEAD: 40 of 274 test files selected; byte tests: 0/2 
+edit   README.md: exit 0; base HEAD: 40 of 274 test files selected; byte tests: 0/2 
+edit   .claude-plugin/plugin.json: exit 0; base HEAD: 40 of 274 test files selected; byte tests: 0/2 
+clean at end

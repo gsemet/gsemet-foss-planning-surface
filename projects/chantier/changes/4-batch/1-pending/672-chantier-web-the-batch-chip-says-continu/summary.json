@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Chantier Web's batch chip names the stack's delivery",
+  "summary": "Specified, one open question. The Batch page's chip reads Continuous stack or Final stack (Stack continue, Stack final in French) from the batch's recorded delivery; a stack that records none, and the other modes, read as today.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "3a8550118942380c441625f5e9cbc59e236c52a32776dbcf1ff00dd4b24c620f",
+    "03-change-spec.md": "36a8c0d3320eb8e9ab2447a741f1ab0a0a0e7ca1ebc626236ce4c0c38594dbf3",
+    "intake/request.md": "06a3161341b3f5d4f5c501b50e43c82c7a1379bf0c72e1b76349174f236d1803"
+  },
+  "summarized": "2026-12-23T21:05:29Z"
+}

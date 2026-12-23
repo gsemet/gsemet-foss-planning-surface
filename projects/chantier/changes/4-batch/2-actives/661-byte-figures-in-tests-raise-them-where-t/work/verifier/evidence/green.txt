@@ -1,0 +1,3 @@
+Same edit, then TOPICS_TOTAL=383_000, REFERENCES_TOTAL=723_100, BRIEF_BYTES[coder]=4_600 (the figures named); just test-changed HEAD: exit 0
+base HEAD: 42 of 274 test files selected
+594 passed in 81.97s (0:01:21)

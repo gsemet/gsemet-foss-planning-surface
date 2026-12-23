@@ -1,0 +1,8 @@
+Head 4430b71 plus one scratch edit (references/coder.md, references/topics/lease.md); just test-changed HEAD: exit 1
+base HEAD: 42 of 274 test files selected
+E       AssertionError: references/topics: 382,969 bytes, past its figure 382,900: set TOPICS_TOTAL to 383_000 in test_help_topics.py in this PR, or remove as much text elsewhere
+E         references: 723,061 bytes, past its figure 722,800: set REFERENCES_TOTAL to 723_100 in test_help_topics.py in this PR, or remove as much text elsewhere
+E       AssertionError: coder's brief is 4,591 bytes, past its figure 4,400: set BRIEF_BYTES["coder"] to 4_600 in test_brief_bytes.py in this PR, or remove as much text
+FAILED skills/chantier/scripts/cli/tests/test_help_topics.py::test_the_cards_stay_within_their_totals
+FAILED skills/chantier/scripts/cli/tests/test_brief_bytes.py::test_each_roles_brief_starts_with_its_card_and_stays_within_its_figure[coder]
+2 failed, 592 passed in 40.70s
