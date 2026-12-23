@@ -40,3 +40,11 @@ Still open, for the owner; keep them as questions:
 - whether the wait for a free runner counts (question 1);
 - whether a cause of the `diagrams` cost found in the test is fixed here or in its own change request (the critic recommends its own);
 - the equality document that tests nothing (question 2), with a second gap to file beside it: the visual scope list is proved for the screenshot stage only, so a pull request that changes only a shipped document of the equality corpus never runs the test that reads it (`test/build/visualScope.test.ts:245-250`).
+
+## Owner's answers after the critic (2026-12-23)
+
+6. cycle-40-Q6: **Wait for a free runner.** A. It does not count: the target is judged on runs where no job waited more than one minute; the waits are shown beside them.
+7. cycle-40-Q7: **Cause of the `diagrams` cost found in the test.** A. Its own change request. This one measures and explains only.
+8. cycle-40-Q8: **The two gaps of the equality tests.** A. A separate change request, filed in the inbox by the Griller. This one does not touch them.
+
+No question is left: the writer moves these answers to Decisions and removes the questions.

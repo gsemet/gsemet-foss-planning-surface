@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "The Inspector tries to refute the change",
+  "summary": "One sentence in the Inspector's card: refute the change, do not confirm it. Blocking items still need evidence. Rounds and cost are compared in the next cost eval.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "a49aebd5aeb295fb35564cdd434a2d681f5574f1b96424d8b43fb645cbdd402b"
+  },
+  "summarized": "2026-12-23T15:55:40Z"
+}

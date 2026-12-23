@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Number the points to prove; VERIFIED needs a line for each",
+  "summary": "The specification numbers its points to prove; verify.md answers each by its id, and the CLI names the missing ones before it records VERIFIED. A point that cannot be proved is declared UNVERIFIED with its reason.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "fc9b6ea8d1ec16bc63712216e39b90a44e537da9d0ba123417c831d12585837e"
+  },
+  "summarized": "2026-12-23T15:55:39Z"
+}

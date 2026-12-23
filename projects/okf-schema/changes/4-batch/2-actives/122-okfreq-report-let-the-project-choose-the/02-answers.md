@@ -24,3 +24,9 @@ Specification: approved by the user ("Approuvée"), with Q5 as above to apply.
 No spec critic (not asked by the user).
 
 Spec open question (bar and number colours): the recommendation is followed (decided by the Chief of Staff, told to the user).
+
+## Added by the user (2026-12-23), part of CR-122
+
+User, verbatim: "je t ai demande de mettre ce job mac en allow failure, je ne veux pas que ca bloque une release".
+
+In PR #99, `.github/workflows/ci.yml`: the macOS run must never block a release, neither when it fails nor while it waits for a runner. So it is not in `tag-release`'s `needs` (move it to its own job, or equivalent) and it is allowed to fail (`continue-on-error`). Windows and Linux stay blocking. A comment in the workflow says why; docs that list the CI checks are updated if they say otherwise. Do not wait for the macOS result to turn PR #99 ready.

@@ -7,9 +7,9 @@
   },
   "sources": {
     "01-intent.md": "cbbbaf5f4207dbea82ffc2a10fb35da4144ba4d9a55231bbd6270cc6d223a56b",
-    "02-answers.md": "8791a7d1a4cd015df60f7f23353e2504d5e6aeb6ce9d07c83f43749f4d9fc900",
-    "03-change-spec.md": "c2d5e0a7bb50fcd20bef1c02a7afb7139dd7b3b8ad21860b946b05b772af9f35",
+    "02-answers.md": "b22167bed529f0e02c845f564aec2c09f95bc783846bb05566dadda648302302",
+    "03-change-spec.md": "3428e566e30fb49b756fb572b21b61b3c21e787887a07a845d42e183ba953bdb",
     "intake/request.md": "1874f80cd1ca9d67fa682f422cd0e604a1148a026c8960f3c9be387a3b85dd6a"
   },
-  "summarized": "2026-12-23T15:54:22Z"
+  "summarized": "2026-12-23T15:57:14Z"
 }

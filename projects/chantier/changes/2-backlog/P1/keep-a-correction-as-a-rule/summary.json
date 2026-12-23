@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Offer to keep a user's correction as a project rule",
+  "summary": "After a correction that would hold next time, the agent asks once whether to keep it; a yes adds one line to the project's AGENTS.md. Never asked for a typo or a single value.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "4ce44fb8e0bd2afb5462227f576dda300c9264a621627049f3c398cbdc1d457a"
+  },
+  "summarized": "2026-12-23T15:55:40Z"
+}

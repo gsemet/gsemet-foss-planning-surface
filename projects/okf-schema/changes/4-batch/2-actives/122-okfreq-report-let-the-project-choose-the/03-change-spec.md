@@ -285,3 +285,7 @@ follows its recommendation until it is answered.
    (black), line numbers in the secondary text colour (`#595959`), and the bar through
    `--okfreq-link`. This adds no hue and no name beyond those shown to the user. A host that sets
    its link colour then also colours the bar.
+
+## Addendum (user, 2026-12-23): macOS CI never blocks a release
+
+In `.github/workflows/ci.yml`, the macOS preflight run is allowed to fail and `tag-release` does not depend on it, so neither its failure nor a missing runner holds a release. Linux and Windows stay blocking. Evidence: the workflow read at the head shows both. PR #99 turns ready without waiting for the macOS result.

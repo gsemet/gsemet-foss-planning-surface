@@ -6,7 +6,7 @@ The owner wants a normal change request to go from its start to a green CI in 40
 
 After this change:
 
-- over 5 pull request runs with the visual stage, the median is 10 minutes at most, and no run is above 12;
+- over 5 pull request runs with the visual stage, in which no job waited more than one minute for a free runner, the median is 10 minutes at most, and no run is above 12;
 - every test, scan and check that runs today still runs, with the same assertions;
 - the pull request shows the times before and after, job by job.
 
@@ -74,12 +74,11 @@ The layout below is sized on these measures. Which document or group sits in whi
 
 The page test runs beside the Studio test and is shorter in every shard. The comments above `EQUALITY_SHARDS` and `VISUAL_PARTS` (`test/visual/capture.py`), which still give older figures, take the new ones and name their run.
 
-### 2. The cost of `diagrams` is explained
+### 2. The cost of `diagrams` is measured and explained, not fixed
 
 The pull request says what the 27.5 s of each edit are spent on, with a measure that proves it.
 
-- **If the cause is in the test or its helpers**, question 2 says whether it is fixed here or in a change request of its own. Wherever it is made, the fix waits for a state the product reports (rule 12 of `ci.guidelines.md`), and compares the same things in the same cases.
-- **If the cause is in the product**, `src/` stays as it is. The finding is handed back with its measure, to be filed as a change request of its own.
+Nothing is fixed here, whether the cause is in the test, in its helpers or in the product. The finding is handed back with its measure, to be filed as a change request of its own. This change therefore only moves the equality tests, and their list can be compared before and after.
 
 The layout meets the target without this gain: shard 1 is sized for 349 s.
 
@@ -128,10 +127,13 @@ From `02-answers.md`:
 6. **Scope** (cycle-40-Q5, A): spread the visual and equality tests better, explain the cost of `diagrams`, relieve `static` and `static-windows`; no check removed; proof by times before and after, job by job.
 7. **Destination**: the running batch, batch-16.
 8. **Spec critic**: yes. Every pull request goes through this CI, and a lost test would pass unseen.
+9. **Wait for a free runner** (cycle-40-Q6, A): it does not count. The target is judged on runs where no job waited more than one minute; the waits are shown beside them. The reason: on 2026-12-23 at 06:56 UTC, five pull requests were pushed within three minutes, the longest wait was 7 to 17 minutes in each run, and the runs took 29 to 36 minutes. No layout fixes that, and this one asks for more runners at once: about 16 jobs per run instead of 10.
+10. **Cause of the `diagrams` cost** (cycle-40-Q7, A): its fix is a change request of its own. This one measures and explains only.
+11. **The two gaps of the equality tests** (cycle-40-Q8, A): a separate change request, filed in the inbox by the Griller. This one does not touch them; "Out of scope" describes them.
 
 Decided by the Griller, technical (the owner is told and may change it):
 
-9. **Re-runs count**: an attempt of `gh run rerun` counts as one of the 5 runs of evidence 7.
+12. **Re-runs count**: an attempt of `gh run rerun` counts as one of the 5 runs of evidence 7.
 
 ## Out of scope
 
@@ -139,6 +141,10 @@ Decided by the Griller, technical (the owner is told and may change it):
 - The chantier roles, and the performance of the product.
 - The long gate on `main`: the heavy jobs keep their content and their limits. The new jobs also run there, as the visual and static jobs do.
 - The paths that trigger the visual stage: the scope is not narrowed to save time.
+- The fix of the `diagrams` cost, wherever its cause is (section 2).
+- Two gaps in what the equality tests cover. Both exist today, and this change neither fixes nor worsens them:
+  - **A document that tests nothing.** `docs/user/review-comments.md` has no paragraph the test can edit any more. Its nine page cases compare a page with itself, or remove nothing, and its Studio test runs no case at all.
+  - **A document whose change does not run its test.** The visual scope list is proved for the screenshots and the breakout tests, not for the equality tests, and `test/build/visualScope.test.ts:245-250` expects `docs/how-we-test.md` to be outside it. A pull request that changes only a shipped document of the equality corpus therefore never runs the test that reads it.
 
 ## Evidence
 
@@ -153,9 +159,9 @@ Decided by the Griller, technical (the owner is told and may change it):
 ### On the CI, at the pushed head
 
 6. **The same tests ran.** From the reports of a run on the base commit and a run of the pull request, compare the test names with their result (passed, skipped, to-do) for `unit`, `contracts`, `security`, `clip-kit`, `release-tests`, `breakout`, `equality` and the visual scenarios. The only differences are the tests this change adds or renames, listed by name. A test that was run and is now skipped is a failure of this change. The comparison matters because `unit` no longer runs beside the other steps of `check`.
-7. **The time target.** Five runs of the pull request with the visual stage, all after the last change to the layout, the `justfile` and the shards. `gh run rerun <id>` may be used to get five: each attempt counts as a run, and is named by its run id and attempt number. Each run counts, green or not: no slow run is left out. The duration goes from the creation of the first job to the end of `checks`. Median 10.0 minutes at most, none above 12.0.
-8. **The table before and after**, in the pull request: for each job, the median and the longest duration over those five runs, against the five runs of the table above, with the run ids and the longest wait for a runner.
-9. **The explanation of `diagrams`**, with its measure. If question 2 puts a fix here, also its duration before and after.
+7. **The time target.** Five runs of the pull request with the visual stage, all after the last change to the layout, the `justfile` and the shards. `gh run rerun <id>` may be used to get five: each attempt counts as a run, and is named by its run id and attempt number. A run in which a job waited more than one minute for a free runner is not one of the five; it is still listed, with its duration and its longest wait. That is the only reason to leave a run out: every other run counts, green or not, however slow. The duration goes from the creation of the first job to the end of `checks`. Median 10.0 minutes at most, none above 12.0.
+8. **The table before and after**, in the pull request: for each job, the median and the longest duration over those five runs, against the five runs of the table above, with the run ids and the longest wait for a runner of each run. One run of the table above (51311825651) waited 1.8 minutes: it stays in the table, with its wait shown.
+9. **The explanation of `diagrams`**, with its measure.
 
 Only the CI can prove points 6 to 8. The runners start without `out/`, Chromium, or `.venv/security`; their package archives come from a cache; and the speed of the Windows runner varies: `unit` took 318 to 566 s in the runs read.
 
@@ -168,11 +174,3 @@ Only the CI can prove points 6 to 8. The runners start without `out/`, Chromium,
 | Slowest screenshot job, then `report` and `checks` | about 8 min |
 | Slowest equality shard (`diagrams`), then `checks` | about 8 min |
 | `static-windows-unit` on a slow runner | the least certain; at most about 11 min, as `unit` alone took 566 s there with the other steps beside it |
-
-## Questions for the Chief of Staff
-
-1. **Does the wait for a free runner count in the 10 minutes?** On 2026-12-23 at 06:56 UTC, five pull requests were pushed within three minutes: the longest wait for a runner was 7 to 17 minutes in each run, and the runs took 29 to 36 minutes. No layout fixes that, and this one asks for more runners at once: about 16 jobs per run instead of 10. Proposal: judge the target on runs where no job waited more than one minute, and show the waits beside them. Evidence 7 would then exclude only runs that waited longer, by that rule and no other.
-2. **If the cost of `diagrams` comes from the test, is it fixed here or in its own change request?** The time target does not need the fix. Proposal, as the spec critic recommends: its own change request. This one then only moves tests, and its test list can be compared.
-3. **What do we do with two gaps in what the equality tests cover?** Both exist today, and this change does not worsen them. Proposal: file them together, in a separate change request.
-   - **A document that tests nothing.** `docs/user/review-comments.md` has no paragraph the test can edit any more (0 match; `docs/how-we-test.md` has 2). Its nine page cases compare a page with itself, or remove nothing, and its Studio test runs no case at all (88 ms).
-   - **A document whose change does not run its test.** The visual scope list is proved for the screenshots and the breakout tests, not for the equality tests, and `test/build/visualScope.test.ts:245-250` even expects `docs/how-we-test.md` to be outside it. A pull request that changes only a shipped document of the equality corpus therefore never runs the test that reads it.

@@ -25,3 +25,13 @@ Decided by the Griller, technical, no owner's answer (the owner is told and may 
 - After a rebase, only the step that puts `requirements/tiers/log.md` in form runs, not the whole `just requirements-update`, whose lint takes minutes. The specification says which command. This is what local-check-Q1 says ("`log.md` is put in form").
 
 Still open, for the owner: the guard against a wrong or missing pull request number (with questions 2 and 3), whether the version pull request keeps its local `just preflight`, and whether the forge's rebase action stays allowed for a branch that changes the log. Keep them as questions.
+
+Changed by the Griller (2026-12-23), after the writer's question 5: the time limit of a test file is 30 minutes, not 20. With the web host bundle built, `test/host-web/editEqualityInChromium.test.ts` took 852 to 994 s in four local runs of batch-16, and its own timeout is 60 minutes. The proof that the limit stops no sound file stays. It closes question 5.
+
+## Owner's answers after the critic (2026-12-23)
+
+4. local-check-Q2: **Guard for the pull request number.** A. The release script writes what GitHub gives, prints for each line the number and the title of its pull request, and lists apart the lines with none. Whoever runs the release compares them and corrects or adds numbers by hand in the version commit; the lines of a stack released with its version pull request on top are handled the same way. The release is never blocked for a reference.
+5. local-check-Q3: **Local `just preflight` of the version pull request.** B. It keeps it: the release texts keep their current gate. The general rule does not apply to the version pull request, and the texts say so.
+6. local-check-Q4: **The forge's rebase action.** A. Not for a branch that changes `requirements/tiers/log.md`, which is rebased locally; allowed for the others.
+
+No question is left: the writer moves these answers, and the 30-minute limit, to Decisions and removes the questions.
