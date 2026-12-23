@@ -6,3 +6,25 @@ target heading, 100000 [ | 5806 ms | a98e2ab57e (100403)
 context tag, 100000 spaces | 5813 ms | 9e9d2ad67f (50)
 <a x 60000 in one HTML block | 15 ms | bee17ea2aa (152)
 <details> + 100000 spaces | 7429 ms | aea5fa8477 (100158)
+<details> + 450000 spaces | 134734 ms | 7ebf40554e (450158)
+<div x 100000 in one HTML block | 22693 ms | 268364f5c3 (145)
+<div x 40000 (admonition test) | 4200 ms | 9e9d2ad67f (50)
+<details> never closed, 2000 blocks | 119 ms | adb4ee15f3 (38193)
+<kbd> never closed, 2000 blocks | 93 ms | e140ec9a18 (22196)
+colour span never closed, 2000 blocks | 122 ms | ceccb5f460 (26225)
+2000 <details> and a comment thread | 91 ms | 1bcc26fa5a (38141)
+nested: span opened in a details, closed after it | 1 ms | 2965ced029 (494)
+glob *a x14 b, name of 30 a | 5444 ms | 2964f65f65 (484)
+    links [] missing ["*a*a*a*a*a*a*a*a*a*a*a*a*a*ab"] "After." true diagnostics []
+glob []*(a+)+[b], name of 27 a | 4444 ms | e8f33738f3 (448)
+    links [] missing ["[]*(a+)+[b]"] "After." true diagnostics []
+exception []a]* | 2 ms | THREW SyntaxError: Invalid regular expression: /^[]a][^/]*$/u: Lone quantifier brackets
+exception [] | 1 ms | THREW SyntaxError: Invalid regular expression: /^\[]$/u: Lone quantifier brackets
+exception []*x[y] | 2 ms | e0b8ec05ae (440)
+    links [] missing ["[]*x[y]"] "After." true diagnostics []
+exception []*[a] | 5 ms | eb2b47809d (404)
+    links ["a.md"] missing [] "After." true diagnostics []
+invalid class [z-a] | 1 ms | THREW SyntaxError: Invalid regular expression: /^[z-a][^/]*$/u: Range out of order in character class
+ordinary globs | 19 ms | e5013bf722 (3500)
+    links ["a.md","ab.md","b.md","x.md","y.md","a.md","ab.md","b.md","sub/c.md","x.md","y.md","a.md","b.md","x.md","y.md","a.md","ab.md","b.md","b.md","x.md","y.md","a.md","b.md","x.md","y.md","sub/c.md","a.md","ab.md","b.md","sub/c.md","x.md","y.md"] missing ["a[","{a,b}*"] "After." true diagnostics []
+chart data cell, 100000 digits (page module) | 8335 ms | d1770613a5 (100072) [{"a":1},{"a":0.5},{"a":1000},{"a":"1.x"}]

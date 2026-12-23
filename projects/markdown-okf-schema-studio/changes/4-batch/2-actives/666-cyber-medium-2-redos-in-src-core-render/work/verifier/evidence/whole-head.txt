@@ -1,0 +1,32 @@
+dollar spans, 12000 | 120 ms | 290b15da7d (492982)
+object value, 100000 spaces | 8 ms | aedbbf541b (100180)
+toctree entry, 100000 spaces | 16 ms | 13fd9f2b8c (601820)
+target heading, 60000 spaces | 6 ms | 3d02e49daa (60405)
+target heading, 100000 [ | 4 ms | a98e2ab57e (100403)
+context tag, 100000 spaces | 2 ms | 9e9d2ad67f (50)
+<a x 60000 in one HTML block | 11 ms | bee17ea2aa (152)
+<details> + 100000 spaces | 5 ms | aea5fa8477 (100158)
+<details> + 450000 spaces | 16 ms | 7ebf40554e (450158)
+<div x 100000 in one HTML block | 46 ms | 268364f5c3 (145)
+<div x 40000 (admonition test) | 10 ms | 9e9d2ad67f (50)
+<details> never closed, 2000 blocks | 46 ms | adb4ee15f3 (38193)
+<kbd> never closed, 2000 blocks | 40 ms | e140ec9a18 (22196)
+colour span never closed, 2000 blocks | 32 ms | ceccb5f460 (26225)
+2000 <details> and a comment thread | 29 ms | 1bcc26fa5a (38141)
+nested: span opened in a details, closed after it | 1 ms | 2965ced029 (494)
+glob *a x14 b, name of 30 a | 4 ms | 2964f65f65 (484)
+    links [] missing ["*a*a*a*a*a*a*a*a*a*a*a*a*a*ab"] "After." true diagnostics []
+glob []*(a+)+[b], name of 27 a | 2 ms | e8f33738f3 (448)
+    links [] missing ["[]*(a+)+[b]"] "After." true diagnostics []
+exception []a]* | 1 ms | e328345612 (436)
+    links [] missing ["[]a]*"] "After." true diagnostics []
+exception [] | 1 ms | b00fe351a4 (430)
+    links [] missing ["[]"] "After." true diagnostics []
+exception []*x[y] | 1 ms | e0b8ec05ae (440)
+    links [] missing ["[]*x[y]"] "After." true diagnostics []
+exception []*[a] | 1 ms | fc0ace2c1d (438)
+    links [] missing ["[]*[a]"] "After." true diagnostics []
+invalid class [z-a] | 1 ms | THREW SyntaxError: Invalid regular expression: /^[z-a][^/]*$/u: Range out of order in character class
+ordinary globs | 37 ms | e5013bf722 (3500)
+    links ["a.md","ab.md","b.md","x.md","y.md","a.md","ab.md","b.md","sub/c.md","x.md","y.md","a.md","b.md","x.md","y.md","a.md","ab.md","b.md","b.md","x.md","y.md","a.md","b.md","x.md","y.md","sub/c.md","a.md","ab.md","b.md","sub/c.md","x.md","y.md"] missing ["a[","{a,b}*"] "After." true diagnostics []
+chart data cell, 100000 digits (page module) | 3 ms | d1770613a5 (100072) [{"a":1},{"a":0.5},{"a":1000},{"a":"1.x"}]

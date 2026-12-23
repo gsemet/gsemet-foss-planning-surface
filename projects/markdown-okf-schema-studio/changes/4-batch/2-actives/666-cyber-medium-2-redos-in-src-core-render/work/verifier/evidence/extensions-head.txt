@@ -1,0 +1,6 @@
+dollar spans, 4000 | 52 ms | 5e568282d1 (163322) | ["1: Warning: `$...$` is used but this needs "]
+dollar spans, 12000 | 116 ms | 6d30ec01c1 (493322) | ["1: Warning: `$...$` is used but this needs "]
+<div x 40000 (admonition test) | 16 ms | 9e9d2ad67f (50) | []
+<a x 60000, no > after | 26 ms | 268364f5c3 (145) | []
+syntax lines of a mixed page | 6 ms | 631462e706 (1616) | ["3: Warning: `$...$` is used but this needs ","8: Warning: `<div class=\"admonition\">` is u"]
+admonition only after a closed div | 1 ms | ba7999ec93 (266) | []
