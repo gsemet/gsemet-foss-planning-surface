@@ -1,0 +1,3 @@
+docs: put a blank line before a requirements log heading
+
+Assisted-by: Claude:Sonnet-5.6
