@@ -42,7 +42,7 @@ No screenshot: the change is where the page rests after a scroll, not how it is 
 Not covered:
 
 - The scrolls the browser makes itself (the caret while typing in a field, Tab to a control, dragging a selection to the edge) can still be taken back in the frame of a height change. The same may hold for the page's `focus()` calls; none was seen to do it.
-- Closing a block editor, the table toolbar and the caret under the formatting palette were run in headless Chromium with a height change in the same frame and without: they rest at the same place, so they are unchanged.
+- Three other scrolls were run in headless Chromium with a height change in the same frame and without, and are unchanged because they rest at the same place (each scrolls by a distance read on the live layout): closing a block editor (the text stays within 0.4 px), the table toolbar (toolbar and selected cell stay in the window, within 0.4 px of the control) and the caret under the formatting palette (same place as the control, within 0.4 px).
 
 ## Blast radius
 
@@ -52,7 +52,7 @@ Grade: 2. The scroll anchoring of the preview is shared by many features; a plai
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [ ] New or changed tests (they fail on the previous code). On the previous code, the three new headless Chromium tests fail (folded section: page stays at the top; heading at 118 px instead of 82 px; next match: page goes back), and the extended find test fails in a real VS Code window. The new Chromium file passes 10 runs of 10, 6 to 8 s per run; the script that runs it (`test:breakout`) went from 130 s to 133 s.
 - [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [ ] Local gates: **UNVERIFIED:** provisional
