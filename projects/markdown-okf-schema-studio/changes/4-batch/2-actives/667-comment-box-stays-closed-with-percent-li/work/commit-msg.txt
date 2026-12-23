@@ -1,0 +1,7 @@
+fix: open the comment box on a page with a % comment line
+
+A reviewer can now comment on a page whose source holds a `% text` line:
+pressing Comment opens the box, wherever the line is, and copying a
+selection puts its Markdown on the clipboard again.
+
+Assisted-by: Claude:Sonnet-5.6
