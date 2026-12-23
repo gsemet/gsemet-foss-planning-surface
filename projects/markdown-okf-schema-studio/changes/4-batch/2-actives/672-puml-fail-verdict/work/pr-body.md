@@ -10,7 +10,7 @@ The requirement on the built-in engine's refusals (`SwRS-MDOKFSTUDIO-DIAG-008`),
 | --- | --- |
 | The engine writes no mark in its SVG that tells an error picture from a drawn diagram (examined with `@plantuml/core` 1.2026.9) | added |
 | The engine's picture of one source can differ from one draw to the next: 84 of 2842 renders (1.2026.9) | added |
-| "A failed diagram counts as drawn when its source also writes its message": the forms that still end in the state error are now listed | narrowed |
+| "A failed diagram counts as drawn when its source also writes its message": some of the forms that still end in the state error are now named | narrowed |
 
 ## Changes
 
