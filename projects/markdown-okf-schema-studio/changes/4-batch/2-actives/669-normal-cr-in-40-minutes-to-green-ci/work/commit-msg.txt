@@ -1,0 +1,7 @@
+ci: cut the wait for the checks of a pull request
+
+The edit equality tests and the unit tests now run in jobs of their own, so
+a pull request no longer waits for one long job to do two unrelated things.
+Contributors can run the equality tests alone with `just ci-equality`.
+
+Assisted-by: Claude:Sonnet-5.6
