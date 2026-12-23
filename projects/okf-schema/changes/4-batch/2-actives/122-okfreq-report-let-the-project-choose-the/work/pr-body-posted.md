@@ -3,7 +3,7 @@
 The home page of the okfreq HTML report shows one requirement as "A real example". Until now okfreq picked it and showed the code and test excerpts as plain text.
 
 - A project can name that requirement with `report_example` in `requirements/config.yml`.
-- A name that cannot be used never blocks the report: okfreq prints one warning on stderr, with the reason, and shows the requirement it would have picked.
+- A name that cannot be used never blocks the report: okfreq prints one warning on stderr, with the reason, and shows the requirement it would have picked, or no example when none qualifies.
 - The two excerpts are syntax-coloured, carry the file's line numbers and highlight the marker line. An embedding site sets the colours with `--okfreq-code-*` variables.
 
 ```yaml
@@ -100,11 +100,11 @@ okf-schema now installs Pygments. The home page's excerpts change look, includin
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code)
+- [x] New or changed tests
 - [x] Local gates at `b897228`: `just preflight` passed
-- [x] Evidence: before at `24c205b`, after at `b897228` (screenshots carried from `0b9e655`)
-- [x] Review: approved at `a4698a9` (code), `a055544` (changelog), `ec1c51c` (CI and release, with the release notes then committed as `b897228`)
-- [x] Verified at `b897228` (feature claims carried from `0b9e655`)
+- [x] Evidence: before at `24c205b`, after at `0b9e655` (screenshots carried from `0b9e655`: no file they exercise changed since)
+- [x] Review: approved at `a4698a9` (reviewed head of the code, its last fix committed as `a055544`), at `a055544` (changelog), `ec1c51c` (CI and release, with the release notes then committed as `b897228`)
+- [x] Verified at `b897228` (feature claims carried from `0b9e655`: no code, test or `docs/source` file changed since)
 - [ ] CI at `b897228`: Linux and Windows passed; no runner took the macOS job, so the run shows failed
 
 </details>
