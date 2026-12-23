@@ -26,17 +26,39 @@ flowchart LR
 
 Readers of the requirements site see the radio list example. The extension does not change. The code excerpt is taken from the first file, in alphabetical order, that holds the marker: okfreq has no setting to choose the file.
 
+Example card before (at `ea6babe`):
+
+![Example card before](https://github.com/user-attachments/assets/98b96394-6d4a-4cbc-a2ff-a037e7bb72b9)
+
+After (at `b53da47`):
+
+![Example card after](https://github.com/user-attachments/assets/28722e30-95a0-4fb0-b5f8-2a99161c70d9)
+
 ## Blast radius
 
 - **1**: local and isolated; a plain `git revert` restores the previous page.
 
 Grade: 1
 
+## Autonomous decisions
+
+- The highlighted marker line takes the site's code background in place of okfreq's grey, to match the rest of the site.
+- The test of the site colour settings now expects one more setting, the marker line background; it still refuses any hand-written value.
+- The test of the generated home required plain code blocks, which was the limit this change removes, so its intent changes to numbered and coloured excerpts.
+
+## Known gaps
+
+- The requirement of the requirements home does not name the test that checks the marker line's background colour: that check lives in the test of the site colour settings, tagged with another requirement.
+
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: no user-facing change in the extension
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates at `b53da47`, on Windows: `just ci-static` passed; `just ci-viewer-graph` passed (58 tests, none skipped); `just ci-security` passed
+- [x] Review: approved at `b53da47`
+- [x] Evidence: before at `ea6babe`, after at `b53da47`
+- [ ] Verified at `b53da47`
 - [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
