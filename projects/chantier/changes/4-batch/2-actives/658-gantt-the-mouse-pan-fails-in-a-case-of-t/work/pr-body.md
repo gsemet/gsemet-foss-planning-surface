@@ -41,10 +41,10 @@ None for users. The drag test now also covers the pill.
 
 ## Test plan
 
-- [ ] New test case `pill` (no behaviour change: it also passes on the previous code)
-- [ ] Local gates at `<sha7>`
-- [ ] Evidence: reproduction matrix run at the base, before the test change
-- [ ] Review: approved at `<sha7>`
+- [x] No behaviour change (the new `pill` case also passes on the previous code)
+- [x] Local gates at `73b3a98`: None: the PR's CI is the pre-push gate
+- [x] Evidence: reproduction matrix run at `1c95153`; no after run, since no behaviour changed
+- [x] Review: approved at `73b3a98`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
