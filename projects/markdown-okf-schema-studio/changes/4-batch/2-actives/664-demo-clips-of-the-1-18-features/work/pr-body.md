@@ -4,14 +4,41 @@ The review comments page did not show the comment features of 1.18.0 at work, an
 
 ## Deliverables
 
-Four clips in `docs/user/review-comments.md`, each a real recording of the extension built from this branch:
+Four clips in `docs/user/review-comments.md`, each a real recording of the extension 1.18.0 built from this branch's base (`99fb2d8`), in VS Code 1.147.0 on Windows.
 
-| Clip | What it shows | Length |
-|---|---|---|
-| `discussions-in-markdown` | comment, reply and resolve with the Markdown text beside the preview, then the public CFM specification | 19.5 s |
-| `comment-edge-grips` | the two ends of a comment's passage dragged | 9 s |
-| `comment-picture-frame` | a comment on part of a picture | 8 s |
-| `comment-whole-code-block` | a thread on a whole code block | 10 s |
+### discussions-in-markdown
+
+Comment, reply and resolve with the Markdown text beside the preview, then the public CFM specification. It runs over 12 s because it has four beats.
+
+![Comment, reply and resolve with the Markdown text beside the preview, then the public CFM specification. It runs over 12 s because it has four beats.](https://github.com/gsemet/markdown-okf-schema-studio/raw/HEADSHA/docs/demo-video/clips/discussions-in-markdown/discussions-in-markdown.gif)
+
+19.5 s; [MP4](https://github.com/gsemet/markdown-okf-schema-studio/raw/HEADSHA/docs/demo-video/clips/discussions-in-markdown/discussions-in-markdown.mp4) 1.41 MB, [WebM](https://github.com/gsemet/markdown-okf-schema-studio/raw/HEADSHA/docs/demo-video/clips/discussions-in-markdown/discussions-in-markdown.webm) 0.87 MB, GIF 2.77 MB; [contact sheet](https://github.com/gsemet/markdown-okf-schema-studio/raw/HEADSHA/docs/demo-video/clips/discussions-in-markdown/contact-sheet.png), [check results](https://github.com/gsemet/markdown-okf-schema-studio/raw/HEADSHA/docs/demo-video/clips/discussions-in-markdown/check.json).
+
+### comment-edge-grips
+
+The two ends of a comment's passage, dragged.
+
+![The two ends of a comment's passage, dragged.](https://github.com/gsemet/markdown-okf-schema-studio/raw/HEADSHA/docs/demo-video/clips/comment-edge-grips/comment-edge-grips.gif)
+
+9 s; [MP4](https://github.com/gsemet/markdown-okf-schema-studio/raw/HEADSHA/docs/demo-video/clips/comment-edge-grips/comment-edge-grips.mp4) 0.23 MB, [WebM](https://github.com/gsemet/markdown-okf-schema-studio/raw/HEADSHA/docs/demo-video/clips/comment-edge-grips/comment-edge-grips.webm) 0.21 MB, GIF 0.56 MB; [contact sheet](https://github.com/gsemet/markdown-okf-schema-studio/raw/HEADSHA/docs/demo-video/clips/comment-edge-grips/contact-sheet.png), [check results](https://github.com/gsemet/markdown-okf-schema-studio/raw/HEADSHA/docs/demo-video/clips/comment-edge-grips/check.json).
+
+### comment-picture-frame
+
+A comment on part of a picture.
+
+![A comment on part of a picture.](https://github.com/gsemet/markdown-okf-schema-studio/raw/HEADSHA/docs/demo-video/clips/comment-picture-frame/comment-picture-frame.gif)
+
+8 s; [MP4](https://github.com/gsemet/markdown-okf-schema-studio/raw/HEADSHA/docs/demo-video/clips/comment-picture-frame/comment-picture-frame.mp4) 0.11 MB, [WebM](https://github.com/gsemet/markdown-okf-schema-studio/raw/HEADSHA/docs/demo-video/clips/comment-picture-frame/comment-picture-frame.webm) 0.08 MB, GIF 0.33 MB; [contact sheet](https://github.com/gsemet/markdown-okf-schema-studio/raw/HEADSHA/docs/demo-video/clips/comment-picture-frame/contact-sheet.png), [check results](https://github.com/gsemet/markdown-okf-schema-studio/raw/HEADSHA/docs/demo-video/clips/comment-picture-frame/check.json).
+
+### comment-whole-code-block
+
+A thread on a whole code block.
+
+![A thread on a whole code block.](https://github.com/gsemet/markdown-okf-schema-studio/raw/HEADSHA/docs/demo-video/clips/comment-whole-code-block/comment-whole-code-block.gif)
+
+10 s; [MP4](https://github.com/gsemet/markdown-okf-schema-studio/raw/HEADSHA/docs/demo-video/clips/comment-whole-code-block/comment-whole-code-block.mp4) 0.22 MB, [WebM](https://github.com/gsemet/markdown-okf-schema-studio/raw/HEADSHA/docs/demo-video/clips/comment-whole-code-block/comment-whole-code-block.webm) 0.20 MB, GIF 0.62 MB; [contact sheet](https://github.com/gsemet/markdown-okf-schema-studio/raw/HEADSHA/docs/demo-video/clips/comment-whole-code-block/contact-sheet.png), [check results](https://github.com/gsemet/markdown-okf-schema-studio/raw/HEADSHA/docs/demo-video/clips/comment-whole-code-block/check.json).
+
+Privacy look, for each of the four clips at `99fb2d8` on the final takes, by the agent that filmed them and again by a reviewing agent: contact sheet, first and last frames, poster and key frames show the author `Reviewer` only, and no user name, home folder, personal path or example author name.
 
 ## Changes
 
@@ -40,6 +67,7 @@ Grade: 1
 - Not filmed: the Copilot question and answer thread. Copilot writes its reply in that same canvas.
 - After **Thread** on a whole code block and save, the block is outlined but shows no badge until **Refresh**. The clip claims no badge; the older sentence of the page saying such a block shows its badge is unchanged.
 - The clips were filmed on Windows only.
+- Small artefacts stay in the frames: a tooltip in the code block clip, the unsaved-file dot after saving in the picture and discussions clips, and the preview's toolbar expanded for about a second over the specification page.
 
 <details>
 <summary>Details</summary>
