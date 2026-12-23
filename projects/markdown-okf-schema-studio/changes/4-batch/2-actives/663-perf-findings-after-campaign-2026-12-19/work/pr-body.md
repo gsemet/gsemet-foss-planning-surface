@@ -98,7 +98,7 @@ Machine load at the start of each launch (%):
 - [x] Evidence: before at `b25bc32`, after at `72df02e` (carried from `50b826b`)
 - [x] Review: approved at `c4e0de3`
 - [x] Verified at `c4e0de3`
-- [x] CI green at `c4e0de3` (pull request checks)
+- [x] CI green at `c4e0de3` (pull request checks, and a run with the real VS Code jobs, `perf` included; one visual job timed out once and passed when re-run)
 
 </details>
 
