@@ -40,12 +40,12 @@ A contributor who edits a card, a topic or a brief module runs two more test fil
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: None: the PR's CI is the pre-push gate
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `4430b71`: None: the PR's CI is the pre-push gate
+- [ ] Evidence: before at `1c95153`, after at `4430b71`
+- [x] Review: approved at `4430b71`
+- [ ] Verified at `4430b71`
+- [ ] CI green at `4430b71`
 
 </details>
 

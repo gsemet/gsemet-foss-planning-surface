@@ -1,0 +1,3 @@
+docs: put the requirements log in form
+
+Assisted-by: Claude:Sonnet-5.6
