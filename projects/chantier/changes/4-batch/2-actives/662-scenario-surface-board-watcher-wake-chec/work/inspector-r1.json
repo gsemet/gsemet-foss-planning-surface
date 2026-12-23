@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "1c95153181efd780a7314edf1e6b50719569c49a", "blocking": [], "minor": ["scenario/run_scenario.py:1858: line() never sees a process exit, so a process that exits without printing now stalls 120 s instead of 20 s, for example the taken-port board before its retry at line 4753."], "confidence": 0.86}
