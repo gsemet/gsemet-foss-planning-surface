@@ -87,7 +87,7 @@ Grade: 1
 - [x] Changelog: no user-facing change
 - [x] Local gates at `2d02aea`: requirements log check and no-merge-commits check pass; `just check` passed on the change before the page's paragraph move, after which the site clips test passed
 - [x] Review: approved at `99fb2d8`, committed as `2d02aea`
-- [ ] CI green
+- [x] CI green at `2d02aea`
 
 </details>
 
