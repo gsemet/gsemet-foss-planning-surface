@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Open the comment box on a page that holds a MyST comment line",
+  "summary": "Spec written. A % text line leaves a comment node the page's selection reader cannot read; the adapter domTree is fixed, which also serves the raw copy and comment grips. CR-663 fixes only part of it. One open question: stack on CR-663 or start from main.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "f4d4a0fd0e11fa9b5b45cd51750debafa0e4ce6b118c94f9c25a5a6934b88ce0",
+    "03-change-spec.md": "e9790a903b5313b06e78e0954e2902165ea87a10ccae0fe2017079408f884505",
+    "intake/request.md": "8f215b730261c26c7aa456e98763de19be715f5de08885ce7b27fd4b6987890d"
+  },
+  "summarized": "2026-12-23T06:21:36Z"
+}
