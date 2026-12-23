@@ -1,0 +1,6 @@
+# Offer to keep a user's correction as a project rule
+
+As in `intake/request.md`. Owner's order, 2026-12-23: run all inbox and P1 CRs tonight in batch-37.
+Short name: `keep-a-correction-as-a-r`
+Destination: batch-37
+Spec critic: no
