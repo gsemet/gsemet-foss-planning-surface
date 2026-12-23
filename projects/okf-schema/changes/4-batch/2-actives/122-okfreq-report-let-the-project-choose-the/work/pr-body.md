@@ -39,19 +39,19 @@ This pull request also releases **0.21.0**: merging it publishes the release. In
 
 The example card on okfreq's own site, before (`24c205b`) and after (`0b9e655`):
 
-![The example card before, plain excerpts](../evidence/01-site-before-24c205b.png)
+![The example card before, plain excerpts](https://github.com/user-attachments/assets/c406f89a-9b23-406c-b650-3fd21182def1)
 
-![The example card after, numbered and coloured excerpts](../evidence/02-site-after-0b9e655.png)
+![The example card after, numbered and coloured excerpts](https://github.com/user-attachments/assets/7a99d49f-c8d0-4ac9-9efc-a03d7b8771bb)
 
 A page embedding the report with its own `--okfreq-code-*` values (`0b9e655`):
 
-![A host page with its own excerpt colours](../evidence/03-embedded-own-colours-0b9e655.png)
+![A host page with its own excerpt colours](https://github.com/user-attachments/assets/bc5fa6e3-89bf-48e1-b9af-c3ba31b716de)
 
 The Read the Docs view, light and dark (`0b9e655`):
 
-![The Read the Docs view, light](../evidence/04-readthedocs-light-0b9e655.png)
+![The Read the Docs view, light](https://github.com/user-attachments/assets/b247c2fd-f2bb-4930-9755-1ee76b99b79b)
 
-![The Read the Docs view, dark](../evidence/05-readthedocs-dark-0b9e655.png)
+![The Read the Docs view, dark](https://github.com/user-attachments/assets/160e31a7-ede7-48e4-8d4d-6d1fffeca045)
 
 ## Blast radius
 
@@ -101,11 +101,11 @@ okf-schema now installs Pygments. The home page's excerpts change look, includin
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `0b9e655`: `just preflight` passed
-- [x] Evidence: before at `24c205b`, after at `0b9e655`
-- [x] Review: approved at `a4698a9` (code), `a055544` (changelog)
-- [x] Verified at `0b9e655`
-- [ ] CI green at `0b9e655`: Linux (3.12, 3.13) and Windows passed; macOS did not run
+- [x] Local gates at `b897228`: `just preflight` passed
+- [x] Evidence: before at `24c205b`, after at `b897228` (screenshots carried from `0b9e655`)
+- [x] Review: approved at `a4698a9` (code), `a055544` (changelog), `ec1c51c` (CI and release, with the release notes then committed as `b897228`)
+- [ ] Verified at `b897228`
+- [ ] CI green at `b897228`
 
 </details>
 
