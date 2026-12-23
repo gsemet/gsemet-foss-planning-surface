@@ -1,0 +1,14 @@
+1:  442adef5 ! 1:  420e6429 build: end the local check on Windows and spare one-line pushes
+    @@ requirements/guidelines/project.guidelines.md: A heading of `tiers/log.md` is ex
+      fix them by hand.
+     
+      ## requirements/tiers/log.md ##
+    -@@
+    - 
+    - ## 2026-12-23
+    +@@ requirements/tiers/log.md: Reason: CR-672, following the investigation CR-525, which looked in the built-in
+    + - Check of those seven forms with the bundled engine, @plantuml/core 1.2026.10, at commit ea6babe6, in the preview page, light and dark: the banner in the line that fails, on the @start line and in the link tooltip of a title, the unsupported kind on the @start line, and EBNF in a rule, a title and a comment after the rule that fails all end in the state error (14 renders of 14). All seven are kept in the sentence. They are not the only ones: a link tooltip in a message or a note before the failing line, and EBNF in a legend, a header or a caption after the failing rule, also end in the state error (10 renders of 10, same engine and commit).
+    + - No behaviour, statement, scenario or approved requirement changes.
+      
+     +### A test file that does not end is stopped, and the release adds the pull request numbers: SwRS-MDOKFSTUDIO-DELIV-048 added, DELIV-019 changed
+     +

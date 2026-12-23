@@ -1,0 +1,6 @@
+ci: stop a stuck check job sooner
+
+Each job of the checks now stops at about twice the time it takes when
+healthy, so a stuck run is reported earlier.
+
+Assisted-by: Claude:Sonnet-5.6
