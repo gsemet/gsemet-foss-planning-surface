@@ -1,41 +1,132 @@
-# CR-122 verification (normal pass, PR #99 draft)
+# CR-122 verification (delta pass, PR #99 draft)
 
 Result: VERIFIED
-Head: 0b9e655d5e3c904da11ea36803965c9ebe0a1ca7
+Head: b89722857240cbc5447e2b3b7f9da33c593c3ba6
 open: none
 
-All claims below were judged at `0b9e655` by this pass; none is carried. The r2 failure (a use case named in `report_example`) is fixed: claim 3.
-Not judged: the macOS CI job (the brief: not the Verifier's) and the wording of the PR description (a full pass never judges it).
+New claims D1 to D6 are judged at `b897228`; claims 2 to 12 are carried from `0b9e655`.
+Note for the launcher: the CI run at this head concludes `failure` because no runner took the macOS job (D2). No release path waits on it.
+Wording: 3 (at the end). Previous full text: `verifier/verify-0b9e655.md`.
 
-Placeholders: `<worktree>` the CR's worktree, `<work>` this folder, `<scratch>` a disposable folder under `<work>/scratch` (removed at the end).
-`okfreq` is the command installed from the head's wheel (claim 9). Scripts and raw logs: `<work>/verifier/probe-r3/`.
+Placeholders: `<worktree>` the CR's worktree, `<work>` this folder, `<scratch>` `<work>/scratch` (removed at the end). Probe: `verifier/probe-r4/release.py`, run with the worktree's Python as `python -I release.py <worktree> <scratch>/r4`: exit 0.
 
-## 1. Head, gate and CI
+## D1. Head and gate
 
-SHA `0b9e655`. `git -C <worktree> rev-parse HEAD`, then `git status --short`:
+SHA `b897228`. `git rev-parse HEAD`, `git status --porcelain`, `gh pr view 99 --json headRefOid,isDraft,mergeable`:
 
 ```text
-0b9e655d5e3c904da11ea36803965c9ebe0a1ca7
-(status: no output, at the start and at the end)
+b89722857240cbc5447e2b3b7f9da33c593c3ba6   (worktree and PR head)
+status: empty, at the start and at the end
+draft true, MERGEABLE, merge state UNSTABLE
 ```
 
-Long gate, not run again. First line of `work/gates/20261223-160608.log`, its last line, and `chantier handoff CR-122`:
+Long gate not run again. `work/gates/20261223-171130.log`, first line, three of its lines and last line; `chantier handoff CR-122`:
 
 ```text
-gate CR-122 branch chantier/batch-03/cr-122-okfreq-report-choose-the-example-require head 0b9e655d5e3c904da11ea36803965c9ebe0a1ca7
-result: pass at 0b9e655d5e3c904da11ea36803965c9ebe0a1ca7
+gate CR-122 branch chantier/batch-03/cr-122-okfreq-report-choose-the-example-require head b89722857240cbc5447e2b3b7f9da33c593c3ba6
+release-notes: docs/releases-notes/2026-12-23-v0.21.0/release-notes.md ok
+2319 passed, 16 skipped in 307.73s
+build succeeded.
+result: pass at b89722857240cbc5447e2b3b7f9da33c593c3ba6
 [x] long gate passed
 ```
 
-`gh pr view 99 --json headRefOid,isDraft,statusCheckRollup`:
+## D2. ci.yml: macOS alone may fail, nothing that releases waits on it
+
+SHA `b897228`. `release.py`, `ci.yml` parsed with anchors expanded, compared with `0b9e655`:
 
 ```text
-0b9e655d5e3c904da11ea36803965c9ebe0a1ca7, draft true
-preflight (3.12) SUCCESS; preflight (3.13) SUCCESS; cross-platform (windows-latest) SUCCESS
-cross-platform (macos-latest) CANCELLED; publish-requirements-site SKIPPED; tag-release SKIPPED
+preflight: ubuntu-latest, 3.12 and 3.13, needs none
+cross-platform: matrix os ['windows-latest'], needs none
+macos: macos-latest, continue-on-error True, needs none
+tag-release: needs ['preflight', 'cross-platform'], push to main only
+publish-requirements-site: needs ['preflight']
+macos steps == old cross-platform steps: True; cross-platform steps unchanged: True
+preflight, tag-release, site jobs unchanged: True
 ```
 
+Other release paths: the only workflows are `ci.yml` and `publish.yml`. `publish.yml` has no `needs` and no `workflow_run`; it starts on a `v*.*.*` tag, `workflow_call` or dispatch, and `tag-release` dispatches it. A search for `workflow_run`, `uses: ./` and `ci.yml` finds no caller.
+`gh api .../branches/main/protection`: `required_status_checks` with `"contexts":[]`, `"checks":[]`, so the renamed macOS check blocks no merge. `gh api .../rulesets`: one ruleset, `Automatic Copilot code review`, target branch; no tag rule.
+
+The real run of this workflow at the head, `gh run view 51379631951` and the macOS annotations:
+
+```text
+preflight (3.12) success; preflight (3.13) success; cross-platform (windows-latest) success
+macos cancelled, 0 steps, 16:17:51 to 16:32:52: "The job was not acquired by Runner of type hosted even after multiple attempts"
+tag-release skipped; publish-requirements-site skipped (event pull_request)
+run conclusion: failure
+```
+
+So `continue-on-error` does not keep the run green when no runner takes the job. `tag-release` reads only its `needs`, so this does not hold it. A push to `main` with this workflow has not happened yet: that part rests on the job graph.
+`CONTRIBUTING.md` step 6 says the same as the graph.
+
+## D3. Version 0.21.0 and its release notes
+
+SHA `b897228`. `release.py`, then `uv build --out-dir <scratch>/r4/dist <worktree>`:
+
+```text
+pyproject 0.21.0, uv.lock ['0.21.0'], uv lock --check exit 0
+docs/spec/okf-schema.md, okf-kb.md, okf-rec.md: | **Tool version** | 0.21.0 |
+release_notes.py --check: exit 0, release-notes: docs/releases-notes/2026-12-23-v0.21.0/release-notes.md ok
+release_notes.py --prepare v0.21.0: exit 0; output == the notes file: True
+release_notes.py --prepare v0.22.0: exit 1, ... found 0   (control)
+one folder for 0.21.0, dated today
+built okf_schema-0.21.0.tar.gz and okf_schema-0.21.0-py3-none-any.whl
+```
+
+Links, checked at the head since the tag does not exist yet (`gh api .../contents/<path>?ref=<head>`, HTML): the three pages exist, and the anchor `#choose-the-example-of-the-html-report` is in the rendered configuration page.
+Claims: the entry, the warning and fallback, the coloured, numbered and marked excerpts and the Pygments dependency agree with D6 and claims 2 to 6 and 9. "The default colours suit a light one": `viewer.css` and the embed guide, section 8, say light only, and give the dark settings. Commits since `v0.20.0`: the feature, its fix and changelog, the CI change, the version and the notes; CI is rightly left out (guideline rule 3).
+
+## D4. The release tooling would tag 0.21.0 on merge
+
+SHA `b897228`. `release.py` calls `tag_release` of the real `scripts/version.py` (what `tag-release` runs), reading the real remote, with `git push` intercepted:
+
+```text
+--tag-before 24c205b   INTERCEPTED, not run: git push origin HEAD:refs/tags/v0.21.0   returned v0.21.0
+--tag-before b897228   Project version unchanged; no release tag needed.   returned None   (control)
+remote v0.21.0: '' ; local v0.21.0: '' ; remote main: 24c205b
+publish.yml version tests: tag v0.21.0 == v<pyproject>: True; lock agrees: True
+```
+
+Nothing was tagged, pushed or published. `publish.yml` itself was not run.
+
+## D5. The PR description carries the same notes
+
+SHA `b897228`. `release.py`, on `gh pr view 99 --json body,headRefOid`:
+
+```text
+PR head b89722857240cbc5447e2b3b7f9da33c593c3ba6
+notes file found verbatim in the description: True | times: 1
+block from '## New Features' to '## Type of Change' == notes file: True
+```
+
+Only this and the three lines below were judged on the description.
+
+## D6. The feature behaves as verified
+
+SHA `b897228`. `git diff --stat 0b9e655 b897228 -- src tests docs/source skills examples requirements justfile scripts CHANGELOG.md`: empty. The whole interdiff is `ci.yml`, `CONTRIBUTING.md`, the notes file, three spec rows, `pyproject.toml` and `uv.lock` (version only).
+The wheel of D3 installed in a clean Python 3.13 environment (`okf-schema==0.21.0`, `pygments==2.21.1`), then the earlier pass's probes:
+
+```text
+probe-r3/matrix.py     exit 0, 251 PASS lines, 121 generate-report runs, FAILS: []
+                       (lint and validate with and without the entry; init --force keeps the entry, a new project writes none)
+probe-r3/excerpts.py   8 cases RESULT PASS, FAILS: []
+probe-r3/own.py        StRS-...-OKFREQ-001 and StRS-...-CORE-001: exit 0, "it has no code marker. The report shows SwRS-OKFSCHEMA-CORE-001 instead."
+```
+
+The browser colour checks and the screenshots were not redone: no file they exercise changed. No new or changed image to open.
+
+## Wording
+
+Wording: Known gaps: "No hosted runner acquired the macOS CI job at `0b9e655`, and the job no longer blocks a release." -> "No hosted runner acquired the macOS CI job at `0b9e655` or `b897228`, and the job no longer blocks a release."
+Wording: Known gaps: "**UNVERIFIED:** how GitHub marks the macOS job when no runner ever takes it. No release waits for it either way." -> "At `b897228`, with no runner for it, GitHub marked the macOS job cancelled and the whole CI run failed. No release waits for it."
+Wording: Test plan: "- [ ] CI green at `b897228`" -> "- [ ] CI at `b897228`: Linux and Windows passed; no runner took the macOS job, so the run shows failed"
+
+# Claims carried from 0b9e655
+
 ## 2. Matrix: setting and output
+
+carried from 0b9e655: the interdiff changes no code, test, example, skill, requirement or `docs/source` file this claim exercises (claim D6).
 
 SHA `0b9e655`. `<scratch>/v/.../python -I probe-r3/matrix.py` (121 `generate-report` runs of the installed `okfreq` on projects made with `okfreq init` and `okfreq new`): exit 0, 251 PASS lines, `FAILS: []`.
 `SwRS-default-001` is the automatic choice, `SwRS-default-002` the other usable requirement. Rows of the specification:
@@ -76,6 +167,8 @@ Unusable with no HTML output (no option, `--output-json`, `--output-summary-md`,
 
 ## 3. Use cases and values that are not text (the r2 failure and `a055544`)
 
+carried from 0b9e655: the interdiff changes no code, test, example, skill, requirement or `docs/source` file this claim exercises (claim D6).
+
 SHA `0b9e655`. Same run. A StRS with declared scenarios and a code marker, each output and the three together:
 
 ```text
@@ -105,6 +198,8 @@ An unquoted date `2026-01-01` is loaded as text by okfreq's parser and gets `no 
 
 ## 4. `init` keeps the entry and writes none
 
+carried from 0b9e655: the interdiff changes no code, test, example, skill, requirement or `docs/source` file this claim exercises (claim D6).
+
 SHA `0b9e655`. Same run, `okfreq init --force` on a project with the entry, and a new project:
 
 ```text
@@ -113,6 +208,8 @@ new project writes the entry: False
 ```
 
 ## 5. Matrix: host and colours
+
+carried from 0b9e655: the interdiff changes no code, test, example, skill, requirement or `docs/source` file this claim exercises (claim D6).
 
 SHA `0b9e655`. `<worktree>/.venv/.../python -I probe-r3/browse.py` (headless Chromium on the site, chunks and documentation written at the head): exit 0, `FAILS: []`, no script error.
 
@@ -129,6 +226,8 @@ Looks at `verifier/evidence/colours-{site-defaults,site-print,embed-defaults,emb
 
 ## 6. Other check 1: excerpts
 
+carried from 0b9e655: the interdiff changes no code, test, example, skill, requirement or `docs/source` file this claim exercises (claim D6).
+
 SHA `0b9e655`. `python -I probe-r3/excerpts.py` against the real files: exit 0, `FAILS: []`; each case `RESULT PASS`, numbers equal the file's lines, one marked line (the marker's), chunks identical to the site.
 
 ```text
@@ -140,10 +239,14 @@ source with HTML  escaped (&lt;script&gt;)     CRLF+BOM, form feed  numbers righ
 
 ## 7. Other check 2: agreement tests
 
+carried from 0b9e655: the interdiff changes no code, test, example, skill, requirement or `docs/source` file this claim exercises (claim D6).
+
 SHA `0b9e655`. Not run by this pass. Gate log `20261223-160608.log` (`2319 passed, 16 skipped`; the skips are acceptance tests): `PASSED` lines of `tests/test_okfreq_html_stylesheet.py` 23, `test_okfreq_format_names.py` 12, `test_okfreq_html_example.py` 52, `test_okfreq_html_example_colours.py` 4, `test_docs_okfreq_report.py` includes `test_the_stylesheet_uses_only_documented_names`. CI `preflight` 3.12 and 3.13 and Windows are green at this head (claim 1).
 `git diff 24c205b..0b9e655`: the fixture `okfreq_format_names.json` gains the 9 `req-` classes and the 7 `--okfreq-code-*` settings and removes none.
 
 ## 8. Format numbers
+
+carried from 0b9e655: the interdiff changes no code, test, example, skill, requirement or `docs/source` file this claim exercises (claim D6).
 
 SHA `0b9e655`. `grep format_version` on the manifest of `--html-chunks` and on `--output-json` of the installed `okfreq`:
 
@@ -153,6 +256,8 @@ JSON report   "format_version": 3
 ```
 
 ## 9. Other check 3: wheel in a clean environment
+
+carried from 0b9e655: the interdiff changes no code, test, example, skill, requirement or `docs/source` file this claim exercises (claim D6).
 
 SHA `0b9e655`. `uv build --wheel --out-dir <scratch>/dist <worktree>`; `uv venv --python 3.13 <scratch>/v`; `uv pip install --python <scratch>/v <wheel>` (no development group): 10 packages, among them `pygments 2.21.1`. `METADATA`:
 
@@ -164,6 +269,8 @@ Requires-Dist: pygments>=2.20.0
 The reports of claims 2 to 6, written by this install, are coloured (`req-` classes). `pyproject.toml` adds `"pygments>=2.20.0"` to `dependencies`; `uv.lock` adds it to the project's entries.
 
 ## 10. Other check 4: preflight, generated diffs, docs
+
+carried from 0b9e655: the interdiff changes no code, test, example, skill, requirement or `docs/source` file this claim exercises (claim D6).
 
 SHA `0b9e655`. Gate log of claim 1:
 
@@ -183,6 +290,8 @@ This pass also built the documentation: `sphinx-build -q -W --keep-going -b html
 
 ## 11. Other check 5: screenshots
 
+carried from 0b9e655: the interdiff changes no code, test, example, skill, requirement or `docs/source` file this claim exercises (claim D6).
+
 SHA after `0b9e655`, before `24c205b`. `probe-r3/shots.py`; pairs and reproduction in `verifier/evidence/before-after.md`. Under the CR folder's `evidence/`, each opened once: it shows its caption; no user name, home folder or absolute path visible.
 
 | Path | Caption | Seen |
@@ -196,6 +305,8 @@ SHA after `0b9e655`, before `24c205b`. `probe-r3/shots.py`; pairs and reproducti
 The before comes from the base's wheel: `0` `req-line` in its home page, the card present.
 
 ## 12. Sections 7 to 11 and Other check 6: the six surfaces
+
+carried from 0b9e655: the interdiff changes no code, test, example, skill, requirement or `docs/source` file this claim exercises (claim D6).
 
 SHA `0b9e655`. `git diff --stat 24c205b..0b9e655` (26 files) and the diff read; the behaviour sentences agree with claims 2 to 5.
 

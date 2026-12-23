@@ -68,8 +68,8 @@ Grade: 3
 
 ## Known gaps
 
-- **UNVERIFIED:** nothing was run on macOS. No hosted runner acquired the macOS CI job at `0b9e655`, and the job no longer blocks a release.
-- **UNVERIFIED:** how GitHub marks the macOS job when no runner ever takes it. No release waits for it either way.
+- **UNVERIFIED:** nothing was run on macOS. No hosted runner acquired the macOS CI job at `0b9e655` or `b897228`, and the job no longer blocks a release.
+- At `b897228`, with no runner for it, GitHub marked the macOS job cancelled and the whole CI run failed. No release waits for it.
 
 <details>
 <summary>Details</summary>
@@ -104,8 +104,8 @@ okf-schema now installs Pygments. The home page's excerpts change look, includin
 - [x] Local gates at `b897228`: `just preflight` passed
 - [x] Evidence: before at `24c205b`, after at `b897228` (screenshots carried from `0b9e655`)
 - [x] Review: approved at `a4698a9` (code), `a055544` (changelog), `ec1c51c` (CI and release, with the release notes then committed as `b897228`)
-- [ ] Verified at `b897228`
-- [ ] CI green at `b897228`
+- [x] Verified at `b897228` (feature claims carried from `0b9e655`)
+- [ ] CI at `b897228`: Linux and Windows passed; no runner took the macOS job, so the run shows failed
 
 </details>
 
