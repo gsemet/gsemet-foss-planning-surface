@@ -1,13 +1,15 @@
 {
   "schema": 1,
   "title": "Keep review comments editable during concurrent changes",
-  "summary": "Keep a second comment draft usable when an agent replies to the first in the same Markdown. Preserve independent edits and surface real conflicts without losing either the draft or the reply.",
+  "summary": "A comment typed while an agent changes the same file is saved when its passage only moved. On a real conflict the text is kept and Select again places it. Typed text is never lost silently, failures read plainly, and the Copilot canvas applies the edit again. Includes the P3 lost-drafts item.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "01-intent.md": "96ed30138e2a5d0f45675d6be0b505f2f5398e0496a1762f43c82be68460064f",
+    "01-intent.md": "648d75c4b835c675f100c689aa07de9b402954e4df89618c1cc9658b0457e27e",
+    "02-answers.md": "ddde648f43569fb86fd4843d01aecddfc701fe479c081b3a26ae032f63e55254",
+    "intake/folded-comment-failure-messages-and-lost-drafts.md": "b0f1baca4f96bcb2fb22030833b5094ba755dd89b0e05da9166e75ff15127dd9",
     "intake/request.md": "1e75aad0ad0c66009548e626b173aa3d5acaed1229e907015b2b24252ef319b3"
   },
-  "summarized": "2026-12-21T11:46:51Z"
+  "summarized": "2026-12-23T15:48:34Z"
 }

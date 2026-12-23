@@ -1,0 +1,167 @@
+# The CI of a pull request ends in 10 minutes
+
+## Goal
+
+The owner wants a normal change request to go from its start to a green CI in 40 minutes, 10 of them for the CI. Today a pull request that runs the visual stage waits 13 to 17 minutes for its CI, when runners are free.
+
+After this change:
+
+- over 5 pull request runs with the visual stage, the median is 10 minutes at most, and no run is above 12;
+- every test, scan and check that runs today still runs, with the same assertions;
+- the pull request shows the times before and after, job by job.
+
+A normal change request is any change request except a release, a study, a campaign (performance or pruning), a wide refactor, or a change that needs the heavy run (`heavy=true`).
+
+Only the CI of markdown-okf-schema-studio changes. The product does not change.
+
+## Where the time goes
+
+Sources: `evidence/measures.md`, and the job logs and reports read for this specification at `ea6babe6`. Step figures come from one run, 51065182605, unless said otherwise.
+
+**The slowest job decides.** Whole runs, in minutes, from the creation of the first job to the end of the last:
+
+| Run (2026-12-23) | Total | `visual-4` | `visual-3` | `visual-2` | `static-windows` | `static` | Longest wait for a runner |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 51333141492 | 17.3 | 15.2 | 9.0 | 11.5 | 11.3 | 9.9 | 0.1 |
+| 51317811642 | 12.5 | 11.2 | 9.6 | 10.5 | 11.8 | 7.0 | 0.2 |
+| 51311825651 | 18.2 | 15.3 | 11.6 | 10.2 | 11.6 | 6.5 | 1.8 |
+| 51303672839 | 15.1 | 13.3 | 11.7 | 10.0 | 11.2 | 6.3 | 0.3 |
+| 51298351816 | 16.3 | 14.7 | 12.0 | 11.9 | 8.6 | 7.3 | 0.1 |
+
+**The visual jobs do two unrelated things.** Parts 2 to 4 capture screenshots, then run a third of the edit equality tests:
+
+| Job | Whole `ci-visual` step | Of which equality tests |
+| --- | --- | --- |
+| `visual` (part 1) | 311 s | none (it runs `test:breakout`, 107 s) |
+| `visual-2` | 605 s | 340 s |
+| `visual-3` | 502 s | 307 s |
+| `visual-4` | 846 s | 545 s |
+
+`report` waits for all of that, although it reads only the screenshots.
+
+**The `diagrams` equality document is an anomaly.** In the Studio test (`test/host-web/editEqualityInChromium.test.ts`) it takes 349 s. Eleven of its twelve edits take between 27.5 and 27.9 s each, whatever the edit; the frontmatter edit takes 43 s. The page test (`test/page/editEqualityInChromium.test.ts`) runs the same twelve edits in 35 s. A cost that is almost constant suggests a wait that runs to its limit. The cause is not known.
+
+**In the static jobs, `unit` decides and competes with the other steps.** `just check` runs its steps side by side on one runner:
+
+| Step | `static` | `static-windows`, fast runner | `static-windows`, slow runner (51317811642) |
+| --- | --- | --- | --- |
+| `unit` | 265 s | 318 s | 566 s |
+| `release-tests` | 69 s | 189 s | 336 s |
+| `security` | 80 s | 90 s | 183 s |
+| `requirements-lint` | 139 s | not run | not run |
+| Whole `check` | 278 s | 338 s | 599 s |
+
+## What changes
+
+The layout below is sized on these measures. Which document or group sits in which shard may change if the first CI runs show a better balance. The time target and the rule that no test is lost do not change.
+
+### 1. The equality tests get their own jobs
+
+- **New target `just ci-equality [SHARD]`**, SHARD being 1 to 4. It compiles, builds the bundle and the web host bundle, then runs `npm run test:equality` with `STUDIO_EQUALITY_SHARD` and `STUDIO_REQUIRE_CHROMIUM=1`. It does not render the visual fixtures. Without a shard it runs the whole corpus. It ends with `ci-equality: passed` or `ci-equality: FAILED`. Another value prints `usage: just ci-equality [1|2|3|4]; got '<value>'`, exits 2 and runs nothing.
+- **New job `equality`** in `.github/workflows/ci.yml`: a matrix of four shards, `fail-fast: false`, on `ubuntu-latest`. Its set-up is that of `visual-2` (`just dev-ci visual`; it restores the package archives and never saves them). It runs in the same cases as the visual jobs: `needs: visual-scope`, with the same `if`. It uploads `reports-equality-<shard>-attempt-<n>`.
+- **`checks` needs `equality`; `report` does not.** A pull request outside the visual scope now skips six jobs instead of five, and `checks` accepts exactly those six.
+- **`just ci-visual`** keeps its four parts, its screenshots and `test:breakout`, and no longer runs the equality tests.
+- **`just preflight`** runs `just ci-equality` right after `just ci-visual`.
+
+`EQUALITY_SHARDS` in `test/page/editEqualityCorpus.ts` goes from three to four shards:
+
+| Shard | Documents | Studio test, measured |
+| --- | --- | --- |
+| 1 | `diagrams` | 349 s |
+| 2 | `blocks` | 280 s |
+| 3 | `math`, `comments`, `diagnostics` | 257 s |
+| 4 | the seven `references: …` documents, `included files`, the two shipped documents | 303 s |
+
+The page test runs beside the Studio test and is shorter in every shard. The comments above `EQUALITY_SHARDS` and `VISUAL_PARTS` (`test/visual/capture.py`), which still give older figures, take the new ones and name their run.
+
+### 2. The cost of `diagrams` is explained
+
+The pull request says what the 27.5 s of each edit are spent on, with a measure that proves it.
+
+- **If the cause is in the test or its helpers**, it is fixed here. The test then waits for a state the product reports (rule 12 of `ci.guidelines.md`), and compares the same things in the same cases.
+- **If the cause is in the product**, `src/` stays as it is. The finding is handed back with its measure, to be filed as a change request of its own.
+
+The layout meets the target without this gain: shard 1 is sized for 349 s.
+
+### 3. The static jobs are split in two
+
+`ci-static` gets four scopes for the CI. `just ci-static` and `just ci-static windows` keep running everything they run today, so `just preflight` and local use do not change.
+
+| Job | Runner | Command | Runs |
+| --- | --- | --- | --- |
+| `static` | `ubuntu-latest` | `just ci-static checks` | everything `just ci-static` runs, except `unit` |
+| `static-unit` (new) | `ubuntu-latest` | `just ci-static unit` | `unit`, with the steps it needs (`format`, `compile`) |
+| `static-windows` | `windows-latest` | `just ci-static windows-checks` | everything `just ci-static windows` runs, except `unit` |
+| `static-windows-unit` (new) | `windows-latest` | `just ci-static windows-unit` | `unit`, with the steps it needs |
+
+- The list of steps stays in the `check` recipe only. The `checks` scopes leave out `unit` with `STUDIO_STEPS_SKIP`. The `unit` scopes use a new variable of `scripts/run-steps.sh`, `STUDIO_STEPS_ONLY`: it keeps the named steps and their prerequisites. An unknown name is refused, so that a renamed step cannot leave a green job that runs nothing.
+- A step added to `check` later therefore runs in the `checks` scopes without any other change.
+- The new jobs have the set-up of the job they come from, upload `reports-static-unit-attempt-<n>` and `reports-static-windows-unit-attempt-<n>`, and are needed by `checks`.
+- The message for an unknown scope lists the accepted ones.
+
+**If `static-windows-unit` is still too long on a slow runner**, `unit` is shared between two Windows jobs with Node's own `--test-shard`. No test is moved to Linux only.
+
+### 4. Time limits, documents and requirements
+
+- **Limits** (rule 11): each new or lightened job gets a `timeout-minutes` of about twice its measured healthy duration. No limit is raised.
+- **Rules**: `.agents/guidelines/ci.guidelines.md`, rules 7, 11 and 13, names the new jobs and targets.
+- **Descriptions**: `AGENTS.md` ("Main targets"), `CONTRIBUTING.md` (the `ci-*` targets), and `docs/how-we-test.md` with its diagram `images/how-we-test/test-levels.svg` (rule 16). `docs/how-we-test.md` is also a document of the equality corpus: it must keep at least one plain prose paragraph that the test can edit.
+- **Comments** of `ci.yml`, the `justfile` and `scripts/visual-scope-paths.txt` that list the jobs.
+- **Requirements**: `SwRS-MDOKFSTUDIO-DELIV-035`, S5, gets the equality shards, the visual jobs without them, the split static jobs and the six skipped jobs. `SwRS-MDOKFSTUDIO-DELIV-024` gets `STUDIO_STEPS_ONLY`. Then `just requirements-update` and a dated entry in `requirements/tiers/log.md`.
+- **Changelog**: no line; the pull request says "No user-facing change".
+
+The required status of the branch stays `checks`, so no repository setting changes.
+
+## Decisions
+
+From `02-answers.md`:
+
+1. **Two change requests** (cycle-40-Q1, A): this one for the CI of a pull request; `local-check-ends-on-windows` for the local check and the pushes for a single line.
+2. **Meaning of 10 minutes** (cycle-40-Q2, A): a median of 10 minutes at most over 5 pull request runs with the visual stage, none above 12. No test is removed; the work is spread better, with a few more jobs.
+3. **Local gate** (cycle-40-Q3, A): the repaired `just check` once before the push, and the green pull request CI at the same commit counts as `just preflight`. The other change request does this work.
+4. **Agent cycle** (cycle-40-Q4, B): nothing moves to chantier. A Verifier running beside the CI and a short path for documentation changes are not covered, so the two change requests do not guarantee the 40 minutes in total.
+5. **Target of the work** (owner, 2026-12-23): "the CI to optimize is Studio's", with measured times before and after.
+6. **Scope** (cycle-40-Q5, A): spread the visual and equality tests better, explain the cost of `diagrams`, relieve `static` and `static-windows`; no check removed; proof by times before and after, job by job.
+7. **Destination**: the running batch, batch-16.
+8. **Spec critic**: yes. Every pull request goes through this CI, and a lost test would pass unseen.
+
+## Out of scope
+
+- The local check and the completion gate (`local-check-ends-on-windows`). Both change requests edit `ci.guidelines.md`, `CONTRIBUTING.md` and `AGENTS.md`: the second to ship rebases on the first.
+- The chantier roles, and the performance of the product.
+- The long gate on `main`: the heavy jobs keep their content and their limits. The new jobs also run there, as the visual and static jobs do.
+- The paths that trigger the visual stage: the scope is not narrowed to save time.
+
+## Evidence
+
+### Before the push
+
+1. **No step is lost in the static split.** `test/build/test_check_runner.py`, on the real recipes with stubbed steps: together, `checks` and `unit` run exactly what `just ci-static` runs, and `windows-checks` and `windows-unit` exactly what `just ci-static windows` runs. Only the prerequisites of `unit` run twice. An unknown name in `STUDIO_STEPS_ONLY` fails.
+2. **No equality document is lost.** `test/page/editEqualitySharding.test.ts` passes unmodified on the four shards. A test reads `ci.yml` and checks that the matrix of `equality` has exactly the shards of `EQUALITY_SHARDS`.
+3. **The gate cannot pass without the new jobs.** The tests of `checks` in `test/build/test_visual_scope.py` cover a red, cancelled or skipped `equality`, `static-unit` and `static-windows-unit`, and the six accepted skips. `test/build/test_workflows.py` covers `ci-equality`, its place in `preflight`, and `ci-visual` without the equality tests.
+4. Existing assertions that name the old jobs change only for the new layout; the pull request explains each one.
+5. **The new targets run locally**: one shard of `just ci-equality` and the two `unit` scopes' command, with their last line shown.
+
+### On the CI, at the pushed head
+
+6. **The same tests ran.** From the reports of a run on the base commit and a run of the pull request, compare the test names with their result (passed, skipped, to-do) for `unit`, `contracts`, `security`, `clip-kit`, `release-tests`, `breakout`, `equality` and the visual scenarios. The only differences are the tests this change adds or renames, listed by name. A test that was run and is now skipped is a failure of this change. This is the real risk of the split: `unit` no longer runs beside `security`, which builds the bundle, so a test that relied on that folder could start skipping itself.
+7. **The time target.** Five runs of the pull request with the visual stage, all after the last change to the layout, the `justfile` and the shards. `gh run rerun <id>` may be used to get five. Each run counts, green or not: no slow run is left out. The duration goes from the creation of the first job to the end of `checks`. Median 10.0 minutes at most, none above 12.0.
+8. **The table before and after**, in the pull request: for each job, the median and the longest duration over those five runs, against the five runs of the table above, with the run ids and the longest wait for a runner.
+9. **The explanation of `diagrams`**, with its measure, and its duration before and after.
+
+Only the CI can prove points 6 to 8. The runners start without `out/`, Chromium, or `.venv/security`; their package archives come from a cache; and the speed of the Windows runner varies: `unit` took 318 to 566 s in the runs read.
+
+**If the target is not met** after the layout above and the Windows fallback, the change is handed back with its measures. No test is removed, skipped or shortened to reach it.
+
+### Expected result (an estimate, not a measure)
+
+| Path | Estimate on the run 51065182605 |
+| --- | --- |
+| Slowest screenshot job, then `report` and `checks` | about 8 min |
+| Slowest equality shard (`diagrams`), then `checks` | about 8 min |
+| `static-windows-unit` on a slow runner | the least certain; at most about 11 min, as `unit` alone took 566 s there with the other steps beside it |
+
+## Questions for the Chief of Staff
+
+1. **Does the wait for a free runner count in the 10 minutes?** On 2026-12-23 at 06:56 UTC, five pull requests were pushed within three minutes: the longest wait for a runner was 7 to 17 minutes in each run, and the runs took 29 to 36 minutes. No layout fixes that, and this one asks for more runners at once: about 16 jobs per run instead of 10. Proposal: judge the target on runs where no job waited more than one minute, and show the waits beside them. Evidence 7 would then exclude only runs that waited longer, by that rule and no other.
+2. **What do we do with an equality document that tests nothing?** `docs/user/review-comments.md` has no paragraph the test can edit any more (0 match; `docs/how-we-test.md` has 2). Its nine page cases compare a page with itself, or remove nothing, and its Studio test runs no case at all (88 ms). This gap exists today and this change does not worsen it. Proposal: a separate change request, so that this one stays a pure redistribution whose test list can be compared.

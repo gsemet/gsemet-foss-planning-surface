@@ -20,3 +20,23 @@ Short name: `concurrent-comments`
 
 - The same rule covers a comment on text, a whole block, a code passage or a picture. Moving the grips of an existing comment does not change.
 - Canvas: when the writer and Copilot reply to the same thread within the same second, both replies are kept. When the writer's change cannot be applied again without doubt, today's behaviour stays: downloadable draft, automatic saving paused, nothing overwritten.
+
+## Series 3, closing (2026-12-23)
+
+8. concurrent-comments-Q8: **Approved use case.** A: the owner approved on 2026-12-23 this replacement of the sentence "A change is also refused while a Markdown edit is open, when the document changed meanwhile and for a file that is read-only in VS Code." in StRS-MDOKFSTUDIO-REVIEW-002: "A change is also refused while a Markdown edit is open and for a file that is read-only in VS Code. When the document changed meanwhile, the change is kept if its passage or thread is still found without doubt; otherwise it is refused, and the reviewer can select a passage again with the typed text." The delivery uses it word for word; the rest of that StRS keeps its approval.
+9. concurrent-comments-Q9: **Grilled enough.** A: yes, the P3 item included.
+
+Restated to the owner before that answer, and part of the scope:
+
+- "Select again" folds the box; the text waits while the preview stays open; the next Comment opens with it. Cancel drops it after the usual "Discard?" question.
+- A failure gives a plain message naming the action ("Could not resolve the thread: the comments file is read-only"), with no raw error and no file path.
+- Hiding comments keeps the text of a new comment box as well as of a reply.
+- Canvas: an edit is applied again when it touches another place than the outside change. Same place: today's refusal, draft and pause.
+- Tests: the reported sequence, the genuine conflict, the repeated passage, the canvas, and each case of kept text. `docs/user/review-comments.md` is updated (it says today to copy the text by hand).
+- Out of scope: the grips of an existing comment, and any screen to merge two versions by hand.
+
+Retained mocks: `prototypes/01-refused-comment-draft/index.html` variant A; `prototypes/02-reply-thread-gone/index.html` variant A.
+
+Destination: running batch batch-16.
+
+Spec critic: yes. It changes what the reviewer sees, a refusal that protects files, and the canvas save, over several areas.
