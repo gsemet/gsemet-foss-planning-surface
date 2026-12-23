@@ -14,3 +14,8 @@ Measures behind the questions: `evidence/measures.md`.
 4. cycle-40-Q4: **Agent cycle, which lives in chantier.** B. No ticket: this work is limited to this project. The Verifier running beside the CI and a short path for documentation CRs are therefore not covered, and the 40-minute total is not guaranteed by these two CRs.
 
 Chief of Staff, relaying the owner (2026-12-23): "the CI to optimize is Studio's". The specification targets the CI of markdown-okf-schema-studio, with measured before and after times. Nothing moves to chantier.
+
+5. cycle-40-Q5: **Grilled enough?** A. Specify, for the running batch, on the restatement of 2026-12-23: spread the visual and equality tests better, explain the cost of the `diagrams` document, relieve `static` and `static-windows`; no check removed; proof by measured times before and after, job by job. A normal change request is any but a release, a study, a campaign (performance or pruning), a wide refactor, or a change that needs the heavy run.
+   Destination: running batch batch-16.
+
+Spec critic: yes. It changes the shared CI every pull request goes through, over several areas; a lost test would pass unseen.
