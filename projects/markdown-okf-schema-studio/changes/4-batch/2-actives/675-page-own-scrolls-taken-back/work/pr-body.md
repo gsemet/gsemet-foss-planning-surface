@@ -52,11 +52,11 @@ Grade: 2. The scroll anchoring of the preview is shared by many features; a plai
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code). On the previous code, the three new headless Chromium tests fail (folded section: page stays at the top; heading at 118 px instead of 82 px; next match: page goes back), and the extended find test fails in a real VS Code window. The new Chromium file passes 10 runs of 10, 6 to 8 s per run; the script that runs it (`test:breakout`) went from 130 s to 133 s.
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: **UNVERIFIED:** provisional
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code). On the previous code, the three new headless Chromium tests fail (folded section: page stays at the top; heading at 118 px instead of 82 px; next match: page goes back), and the extended find test fails in a real VS Code window. The new Chromium file passes 10 runs of 10, 6 to 8 s per run; the script that runs it (`test:breakout`) went from 130 s to 133 s.
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates at `6cb2f62`: `just check` passes every step but the unit step, where 1 test of 8386 failed (a syntax highlighting test this change does not touch); its file passes alone, 8 of 8, in 3 runs. **UNVERIFIED:** `just check` has not passed in a single run on this machine.
+- [x] Review: approved at `6cb2f62`
+- [ ] CI green (provisional: not run yet)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
