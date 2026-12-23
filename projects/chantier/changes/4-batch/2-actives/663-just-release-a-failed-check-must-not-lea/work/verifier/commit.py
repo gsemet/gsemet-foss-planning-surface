@@ -1,4 +1,4 @@
-"""`commit-release` by hand in one throwaway clone per case: commit.py <root of the clones>.
+"""`commit-release` by hand in one throwaway clone per case: commit.py <root of the clones> <source repository>.
 
 Never run against the worktree or the main checkout.
 """
@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(sys.argv[1]).resolve()
 assert ROOT.name == "cr663v", "throwaway clones only"
-SOURCE = "C:/Users/gaeta/Projets/chantier"
+SOURCE = sys.argv[2]  # the clone to copy from
 HEAD = "3def9938df92bdface70313a28638448dc4781f2"
 PREP = Path(__file__).with_name("prep.py")
 RELEASE = ("uv", "run", "--script", "scripts/version.py", "commit-release", "patch")

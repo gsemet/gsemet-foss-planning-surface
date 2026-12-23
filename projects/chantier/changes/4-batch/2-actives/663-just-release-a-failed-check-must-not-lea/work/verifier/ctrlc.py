@@ -1,6 +1,6 @@
 """A real Ctrl-C during the commit of `commit-release`, in a throwaway clone.
 
-ctrlc.py <root of the clones>. The parent starts itself again in a new hidden console; that
+ctrlc.py <root of the clones> <source repository>. The parent starts itself again in a new hidden console; that
 child runs commit-release with a pre-commit hook that announces itself and waits, then sends
 CTRL_C_EVENT to its own console, so no process outside it gets the signal.
 """
@@ -47,7 +47,7 @@ if "--inside" in sys.argv:
     inside()
     sys.exit()
 
-source = "C:/Users/gaeta/Projets/chantier"
+source = sys.argv[2]  # the clone to copy from
 subprocess.run(["git", "clone", "-q", source, str(CLONE)], check=True)
 sh("git", "checkout", "-q", "--detach", "3def9938df92bdface70313a28638448dc4781f2")
 subprocess.run(
