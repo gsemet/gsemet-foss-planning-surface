@@ -56,9 +56,9 @@ Grade: 1
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: no user-facing change in the extension
 - [x] Local gates at `b53da47`, on Windows: `just ci-static` passed; `just ci-viewer-graph` passed (58 tests, none skipped); `just ci-security` passed
-- [x] Review: approved at `b53da47`
-- [x] Evidence: before at `ea6babe`, after at `b53da47`
-- [ ] Verified at `b53da47`
+- [x] Review: approved at `cad6f73`
+- [x] Evidence: before at `ea6babe`, after at `b53da47` (before the rebase on `main`, which changed only the requirements log and one requirement)
+- [ ] Verified at `cad6f73`
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
