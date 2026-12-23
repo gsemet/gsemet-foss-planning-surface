@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Reply whose thread is gone</title>
+<style>
+body{margin:0;font-family:var(--font-sans);color:var(--foreground)}
+.sw{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.sw button,.next{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--secondary);color:var(--foreground);cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}
+.why{font-size:13px;margin:0 0 10px;min-height:3em}
+/* The product: VS Code dark colours, box rules copied from reviewCommentStyles.ts */
+.p{position:relative;background:#1f1f1f;color:#ccc;padding:18px 20px;height:330px;overflow:hidden;font:14px/1.55 "Segoe UI",system-ui,sans-serif;border-radius:var(--radius)}
+.p h2{font-size:20px;margin:0 0 10px;color:#ccc}.p p{margin:0 0 12px}
+mark{background:rgba(234,92,0,.33);color:inherit;border-radius:2px}
+.sel{background:#264f78}
+.fl{position:absolute;z-index:3}
+.box{box-sizing:border-box;width:320px;padding:8px 10px;border:1px solid #454545;background:#202020;color:#ccc;box-shadow:0 2px 8px rgba(0,0,0,.36);font-size:.9em}
+.q{margin-bottom:6px;color:#9d9d9d;font-style:italic}
+.box textarea{display:block;box-sizing:border-box;width:100%;height:62px;resize:none;padding:4px 6px;border:1px solid #3c3c3c;background:#313131;color:#ccc;font:inherit}
+.err{color:#f48771;margin-top:6px}
+.act{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.p button{padding:2px 10px;border:1px solid transparent;border-radius:3px;background:#313131;color:#ccc;font:inherit;cursor:pointer}
+.p button.pri{background:#0078d4;color:#fff}
+.p button.cr{font-size:.85em;box-shadow:0 2px 6px rgba(0,0,0,.36)}
+.next{margin-top:10px}[hidden]{display:none!important}
+</style></head><body>
+<div class="sw" id="sw"></div>
+<p class="why" id="why"></p>
+<div class="p">
+ <h2>Déploiement</h2>
+ <p>Le service démarre après la base. <mark id="m">Le délai est de 30 secondes.</mark></p>
+ <p id="t"></p>
+ <div class="fl" id="f"></div>
+</div>
+<button class="next" id="n"></button>
+<script>
+const D="Oui, mais seulement après la migration.";
+const T=s=>s==2?'<span class="sel">Le cache est vidé à chaque version.</span> Les journaux restent sept jours.':'Le cache est vidé à chaque version. Les journaux restent sept jours.';
+const ta=`<textarea readonly>${D}</textarea>`;
+const thread=`<div class="box"><div><b style="font-weight:600">Copilot</b> <span style="color:#9d9d9d;font-size:.9em">14:02</span><br>Faut-il augmenter ce délai ?</div><div style="margin-top:8px;padding-top:8px;border-top:1px solid #454545">${ta}<div class="act"><button class="pri">Reply</button></div></div></div>`;
+const gone=(b,m)=>`<div class="box">${ta}<div class="err">Ce fil a été supprimé. Votre réponse n'a pas été envoyée.${m}</div><div class="act"><button class="pri" data-go>${b}</button><button>Cancel</button></div></div>`;
+const START=[0,thread,"Départ : vous répondez à un fil. Quelqu'un le supprime dans le fichier pendant que vous tapez. Aujourd'hui, la bulle se ferme et le texte disparaît."];
+const V={
+A:{n:"A. Sélectionner à nouveau",s:[START,
+ [1,gone("Select again",""),"1/2. La bulle reste ouverte, dit pourquoi et garde votre texte."],
+ [2,`<div class="box"><div class="q">« Le cache est vidé à chaque version. »</div>${ta}<div class="act"><button class="pri">Save</button><button>Cancel</button></div></div>`,"2/2. Vous sélectionnez un passage : votre texte devient un nouveau commentaire."]]},
+B:{n:"B. Copier le texte",s:[START,
+ [1,gone("Copy text",""),"1/1. La bulle reste ouverte. Le bouton copie le texte, vous en faites ce que vous voulez."]]}};
+let v="A",i=0;const $=x=>document.getElementById(x);
+function go(){i=(i+1)%V[v].s.length;r()}
+function r(){$("sw").innerHTML=Object.keys(V).map(k=>`<button data-v="${k}" aria-pressed="${k==v}">${V[k].n}</button>`).join("");
+ const s=V[v].s[i];$("why").textContent=s[2];$("t").innerHTML=T(s[0]);$("m").style.background=s[0]?"none":"";$("f").innerHTML=s[1];$("f").style.cssText="left:20px;top:134px";
+ $("n").textContent=i==V[v].s.length-1?"Revenir au début":"Étape suivante";
+ document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{v=b.dataset.v;i=0;r()});
+ document.querySelectorAll("[data-go]").forEach(b=>b.onclick=go)}
+$("n").onclick=go;r();
+</script></body></html>

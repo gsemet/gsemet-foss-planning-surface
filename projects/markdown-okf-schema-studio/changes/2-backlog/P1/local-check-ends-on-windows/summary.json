@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Local just check ends on Windows, and no push for a single line",
+  "summary": "just check never ends on the owner's Windows machine. Repair its two causes, stop a hung test, let the green pull request CI count as just preflight, and end the pushes made for one changelog or log line.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "1fb26768aade18ffa214a283bb178a48d9a886c9b7bc39bdc40536f87edfb30f",
+    "02-answers.md": "dc5bcb00434693c9cd30ecd102bce48a7bcc4e1938a93b1ed00ac3b1f9818001",
+    "intake/request.md": "cde4ae9b52c1b398bbf745c18a8d78746748d6808abba00fecaab8c43bda4510"
+  },
+  "summarized": "2026-12-23T10:49:09Z"
+}
