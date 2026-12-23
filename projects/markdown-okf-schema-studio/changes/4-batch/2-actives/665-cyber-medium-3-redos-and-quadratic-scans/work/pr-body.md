@@ -14,7 +14,7 @@ flowchart LR
 
 "Overlapping comments" are several comment openings before one `-->`: each opening gives an entry that runs to the same end. A thread is stored in the Markdown file either inline (a `<!-- THREAD` comment) or as a thread block (a `<!-- COMMENT:…:thread` comment).
 
-Time to render the preview and read the comment list, one machine, base `b25bc32` and head `b98e0f3` (carried from `e9e3641`, a clean rebase). For the seven hostile documents, the results of both were identical wherever the base finished.
+Time to render the preview and read the comment list, one machine, base `b25bc32` and head `2435df0` (measured before the rebase onto #781; this change's code and tests are identical since). For the seven hostile documents, the results of both were identical wherever the base finished.
 
 | Document | Size | Base | Head |
 | --- | --- | --- | --- |
@@ -71,10 +71,10 @@ No visual change: the output is identical for valid and malformed input.
 - [x] New or changed tests: hostile inputs with a time limit (each over its limit on the base), and seeded comparisons with the former scans
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates at `b98e0f3`: the comment, blank-line, find-and-replace and SVG test files, the requirements log check and `npm audit` passed. Carried from `e21c1a0`: `just check` without the unit and release-test steps. Carried from `5e24588`: unit tests 8,067 passed, 4 failed because the web bundle was not built (those pages' tests pass once it is). `just preflight` does not finish on this Windows machine: a unit test waits forever when the web bundle is missing, and release tests fail on a local Node shim; CI runs its stages.
-- [x] Review: approved at `b98e0f3` (carried from `e21c1a0` and the changelog line in `e9e3641`)
-- [x] Verified at `b98e0f3` (carried from `e9e3641`)
-- [x] CI green at `b98e0f3`
+- [x] Local checks at `2435df0`: compile, targeted tests (916 passed, 0 failed, 1 todo) and the requirements log check passed. Before the rebase onto #781: `npm audit` passed, `just check` without the unit and release-test steps passed, and unit tests had 8,067 passed and 4 failed because the web bundle was not built (those pages' tests pass once it is). `just preflight` does not finish on this Windows machine: a unit test waits forever when the web bundle is missing, and release tests fail on a local Node shim; CI runs its stages.
+- [x] Review: the code was approved, and the conflict resolution of the rebase was approved at `2435df0`
+- [x] Verified at `2435df0`
+- [x] CI green at `2435df0`
 
 </details>
 

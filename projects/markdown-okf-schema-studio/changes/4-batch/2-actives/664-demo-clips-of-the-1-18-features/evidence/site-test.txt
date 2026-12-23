@@ -1,0 +1,25 @@
+CR-664, round 2: the new test of test/site/siteClips.test.ts (copied from the runs; <worktree> replaces the
+worktree path). Worktree HEAD 99fb2d839785293cd25b699a98e7bb9c18d68316, changes not committed.
+
+Command, from the worktree, after `npm run compile`:
+  node --import ./scripts/register-myst-patches.mjs --test --test-reporter=spec out/test/site/siteClips.test.js
+
+== Without the page change and without the deletion of comment-thread/ (fails)
+
+✖ the shipped review comments page plays the comment clips as video, and no longer the comment thread clip (32.3754ms)
+  AssertionError [ERR_ASSERTION]: the page holds the video of discussions-in-markdown
+      at TestContext.<anonymous> (<worktree>\out\test\site\siteClips.test.js:340:26)
+ℹ tests 29
+ℹ pass 28
+ℹ fail 1
+
+== With the page change and the deletion (passes)
+
+✔ the shipped review comments page plays the comment clips as video, and no longer the comment thread clip (38.1232ms)
+ℹ tests 29
+ℹ pass 29
+ℹ fail 0
+
+== Links to the deleted folder
+`git grep` for `clips/comment-thread/` and for `clips/comment-thread` not followed by `-`: only the test's own
+assertion that the folder is gone.
