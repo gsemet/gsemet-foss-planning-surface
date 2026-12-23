@@ -86,6 +86,10 @@ Grade: 2
 - A few thousand `<details>`, `<kbd>`, `<span>` or `<b>` never closed (from about 2,300 `<details>`
   blocks in a fresh process) still fail with a stack overflow error, as before.
 - No length or count limit is added on documents, cells, headings or patterns.
+- The dependency audit currently fails on `es-toolkit`
+  ([GHSA-mc5p-3gj7-h877](https://github.com/advisories/GHSA-mc5p-3gj7-h877)), on the main branch
+  too; this change touches no dependency, and #779 updates it.
+- The local checks ran on Windows only; Linux and macOS are covered by CI alone.
 
 ## Test plan
 
