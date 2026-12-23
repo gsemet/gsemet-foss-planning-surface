@@ -228,7 +228,8 @@ UNUSABLE = [
     ("not text: number too long to write", "0x" + "f" * 5000, "...", NOT_ID),
     ("not text: map", "{a: 1}", '{"a": 1}', NOT_ID),
     ("not text: boolean", "true", "true", NOT_ID),
-    ("not text: date", "2026-01-01", '"2026-01-01"', NOT_ID),
+    # parse_yaml turns an unquoted date into ISO text, so it is an ID nobody has.
+    ("unquoted date, loaded as text", "2026-01-01", "2026-01-01", "no requirement has this ID"),
     ("text on several lines", "|-\n  SwRS-default-002\n  x", '"SwRS-default-002\\nx"', NOT_ID),
     ("several: retired+flat+exempt", ids["rfe"], ids["rfe"], "it is retired"),
     ("several: flat+exempt", ids["fe"], ids["fe"], "it has no scenario"),
