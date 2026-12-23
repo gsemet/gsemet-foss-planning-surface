@@ -12,15 +12,15 @@ With no `chantier.yaml`, every role that ran Opus 5.5 or Sonnet 5.5 now runs 5.6
 - The Copilot catalog is refreshed from GitHub's current tables.
 - The model documentation and the two "How chantier works" diagrams say 5.6.
 
-"How chantier works", before (`1c95153`) and after (`e63a0c0`, carried from `9279f80`):
+"How chantier works", before (`1c95153`) and after (`d1c7909`, carried from `9279f80`):
 
 ![How chantier works, before (1c95153)](https://github.com/user-attachments/assets/7a7f793d-f48f-4cdb-a6b2-4fbc258ab722)
-![How chantier works, after (e63a0c0, carried from 9279f80)](https://github.com/user-attachments/assets/f31791c0-abbf-4ef6-8f95-d9ae38d07722)
+![How chantier works, after (d1c7909, carried from 9279f80)](https://github.com/user-attachments/assets/f31791c0-abbf-4ef6-8f95-d9ae38d07722)
 
-The simple Foreman diagram, before (`1c95153`) and after (`e63a0c0`, carried from `9279f80`):
+The simple Foreman diagram, before (`1c95153`) and after (`d1c7909`, carried from `9279f80`):
 
 ![Simple Foreman diagram, before (1c95153)](https://github.com/user-attachments/assets/83831e68-c81e-4b32-9870-df7598a63e7a)
-![Simple Foreman diagram, after (e63a0c0, carried from 9279f80)](https://github.com/user-attachments/assets/ec4653b2-5fba-4d79-a59a-2785a705b8b8)
+![Simple Foreman diagram, after (d1c7909, carried from 9279f80)](https://github.com/user-attachments/assets/ec4653b2-5fba-4d79-a59a-2785a705b8b8)
 
 ## Blast radius
 
@@ -89,11 +89,11 @@ The owner asked for the default to be taken on every open point: the choices und
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `e63a0c0`: none: the PR's CI is the pre-push gate
-- [x] Evidence: before at `1c95153`, after at `e63a0c0` (carried from `9279f80`)
-- [x] Review: approved at `e63a0c0` (carried from `9279f80`)
-- [x] Verified at `e63a0c0` (carried from `9279f80`)
-- [ ] CI green at `e63a0c0`
+- [x] Local gates at `d1c7909`: none: the PR's CI is the pre-push gate
+- [x] Evidence: before at `1c95153`, after at `d1c7909` (carried from `9279f80`)
+- [x] Review: approved at `d1c7909` (carried from `9279f80`)
+- [x] Verified at `d1c7909` (carried from `9279f80`)
+- [ ] CI green at `d1c7909`
 
 </details>
 

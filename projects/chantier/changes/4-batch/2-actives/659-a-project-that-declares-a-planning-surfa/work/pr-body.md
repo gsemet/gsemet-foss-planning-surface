@@ -35,6 +35,7 @@ The choices below were not put to the owner; please review them here.
 - The printed command keeps the command name (and the role and CR for `brief`) but not the other options typed, such as `--default-branch`, `--mode`, `--direct` or `--slots`: add them again before running it.
 - A linked worktree of the surface lying beside the main checkout has the same `origin` and is offered like a clone.
 - A `planning:` entry ending with a period (`projects/demo.`) is read with the period in the folder name.
+- The long end-to-end scenario did not finish on Windows: the local run was stopped by a time limit after one of its parts had timed out. The same scenario passed in CI on Ubuntu.
 
 <details>
 <summary>Details</summary>
@@ -52,12 +53,12 @@ The choices below were not put to the owner; please review them here.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `7851dd1`: none before the push, the PR's CI is the pre-push gate
-- [ ] Evidence: not captured yet
-- [x] Review: approved, committed as `7851dd1`
-- [ ] Verified at `7851dd1`
-- [ ] CI green at `7851dd1`
+- [x] New or changed tests (they fail on the previous code), at `a6e8bab` (carried from `7851dd1`)
+- [x] Local gates at `a6e8bab`: none before the push, the PR's CI is the pre-push gate
+- [x] Evidence: before at the base, after at `a6e8bab` (carried from `7851dd1`), in text
+- [x] Review: approved, committed at `a6e8bab` (carried over a clean rebase)
+- [x] Verified at `a6e8bab` (carried from `7851dd1`)
+- [ ] CI green at `a6e8bab`
 
 </details>
 
