@@ -34,7 +34,7 @@ const CASES = {
 async function child(builds, build, name, runs) {
   const load = (module) => require(path.join(builds, build, "dist", "src", ...module.split("/")) + ".js");
   const { readThreadSource } = load("core/comments/inFileSource");
-  const { renderPreviewDocument } = load("core/render/documentPipeline");
+  const { renderPreviewDocument } = load("core/render/renderPipeline");
   const files = load("node-services/nodeFileSystem").createNodeFileSystem();
   const root = path.join(builds, "docroot");
   const base = CASES[name]();
