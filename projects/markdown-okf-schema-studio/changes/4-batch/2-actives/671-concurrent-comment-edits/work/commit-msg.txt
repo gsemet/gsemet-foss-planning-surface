@@ -1,0 +1,11 @@
+fix: keep review comments editable during concurrent changes
+
+A comment started while Copilot saves the same file is now saved on its
+passage, even if the passage moved. When the passage changed, or on any
+doubt, nothing is written: the box says why, keeps the text and lets you
+select a passage again. A typed comment or reply also stays when its thread
+is removed, comments are hidden or the page reloads. A failed action names
+itself in plain words, and the Copilot canvas applies your edit again when
+Copilot wrote just before the save.
+
+Assisted-by: Claude:Sonnet-5.6
