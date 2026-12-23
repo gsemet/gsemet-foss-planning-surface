@@ -4,11 +4,12 @@ On a page whose Markdown holds a `% text` comment line (a line MyST hides from t
 
 ## Deliverables
 
-| Selection on a page that ends in a `% text` line | Before | After |
+| Gesture on a page with a `% text` line | Before | After |
 | --- | --- | --- |
-| **Comment** on a word or a triple-clicked paragraph | no box | box opens |
+| **Comment** on a word or a triple-clicked paragraph, the page ending in that line | no box | box opens |
 | Triple click on a list item or definition that ends with such a line | no box | box opens |
-| Ctrl/Cmd+C on a bold word | the Markdown is not copied | its Markdown is copied |
+| Ctrl/Cmd+C on a bold word, the page ending in that line | the Markdown is not copied | its Markdown is copied |
+| Dragging the end of an existing comment, the page ending in that line | nothing changes | the comment moves |
 
 ## Changes
 
@@ -18,7 +19,13 @@ On a page whose Markdown holds a `% text` comment line (a line MyST hides from t
 
 ## Impacts
 
-The comment box opens and the raw copy works on pages with a `% text` line. No other visual change.
+The comment box opens, a comment's ends can be dragged and the raw copy works on pages with a `% text` line. No other visual change.
+
+Selecting `words` on a page ending in `% a comment line`, then **Comment**:
+
+| Before (`d2b79f1`) | After (`3d2c2b1`) |
+| --- | --- |
+| ![The Comment button shows and no box opens](./before-comment-box.png) | ![The comment box opens, quoting words](./after-comment-box.png) |
 
 ## Blast radius
 
@@ -38,13 +45,13 @@ Grade: 1
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): shown on the branch before it moved onto its current base
+- [x] New or changed tests (they fail on the previous code): 9 of 44 fail on `d2b79f1`, all pass at `3d2c2b1`
 - [x] Requirements: SwRS updated, markers in tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates at `9baa3ef` (carried from `35b6721`, a rebase with the same patch): `just check` passed; then the audit, Sphinx contract, requirements report and security scan stages of `just preflight` passed, run one by one. `just preflight` as one command does not finish on a Windows machine with Chromium: its `clean` step removes a bundle that one spec-page test needs, and that test then never exits.
-- [x] Review: approved at `9baa3ef` (carried over rebases with no conflict)
-- [ ] Verified
-- [ ] CI green
+- [x] Local gates at `3d2c2b1` (carried from `35b6721`; since then only changelog lines changed): `just check` passed, then the audit, Sphinx contract, requirements report and security scan stages of `just preflight` passed, run one by one. `just preflight` as one command does not finish on a Windows machine with Chromium: its `clean` step removes a bundle that one spec-page test needs, and that test then never exits.
+- [x] Review: approved at `3d2c2b1`
+- [x] Verified at `3d2c2b1`
+- [x] CI green at `3d2c2b1`
 
 ## Internal references
 
