@@ -11,7 +11,7 @@
 
 ## Blast radius
 
-The maintainers' release path only; a plain `git revert` restores the previous recipe. It is shared release code, so it needs a check at the next release.
+The maintainers' release path, and one new rule in the Release Driver's card, which every project's release reads; a plain `git revert` restores both. It is shared release code, so it needs a check at the next release.
 
 Grade: 2
 
@@ -25,7 +25,7 @@ Grade: 2
 - A run killed in the middle of writing the version files leaves them disagreeing, and the next `just release` stops at `lint`. `uv run --script scripts/version.py commit-release <part>` finishes the bump and commits, without running the checks again. In that window, "simply run again" in CONTRIBUTING does not hold.
 - The refusal of an unexpected version names `just version <version of HEAD>` as the way out. That works when every file holds the same other version, not when the files disagree.
 - `lint` and `test` no longer see the bumped tree before the commit; the release PR's CI runs them on the bumped commit.
-- The scenario runs in CI on Linux only; no local Windows run was made for this PR, which other work is stacked on.
+- The scenario runs in CI on Linux only; no local Windows run was made for this PR.
 
 <details>
 <summary>Details</summary>
@@ -41,13 +41,15 @@ Grade: 2
 
 A maintainer runs `just release` again after a failed or killed run. Bad release notes are refused before the long checks.
 
+Tried on Windows in throwaway clones: the dry run lists the new order under PowerShell and `sh`; invalid notes stop the run before `lint`; a run killed during `test` leaves the tree and version unchanged, where the previous recipe left the version files bumped.
+
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Local gates at `0a63aab`: None: the PR's CI is the pre-push gate
-- [x] Evidence: before at `40216bd`, after at `0a63aab` (carried from `3def993`)
+- [x] Evidence: before at `40216bd`, after at `0a63aab` (carried from `3def993`: clean rebase)
 - [x] Review: approved at `0a63aab` (carried from `4430b71`, the reviewed uncommitted diff)
-- [x] Verified at `0a63aab` (carried from `3def993`)
+- [x] Verified at `0a63aab` (carried from `3def993`: clean rebase)
 - [ ] CI green at `0a63aab`
 
 </details>

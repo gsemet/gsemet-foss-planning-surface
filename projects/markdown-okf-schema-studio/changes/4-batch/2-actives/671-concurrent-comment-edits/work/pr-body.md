@@ -64,7 +64,8 @@ Grade: 2. It changes how every comment is saved, the preview page's comment edit
 ## Known gaps
 
 - A picture whose alternative text alone changed is still accepted, and a comment on a table cell still marks the whole table, as before.
-- A passage with no certain place is followed only when its own paragraph, list item, table row or code block was edited around it. When a line next to it changed too, or most of its other words, the comment is refused although a reader could have placed it.
+- A passage with no certain place is followed only when its own paragraph, list item, table row or code block was edited around it and keeps other words. A reader could have placed some comments that are refused: a line next to it changed too, most of the other words changed, the block holds no other telling word ("Hello world." changed to "Hello there."), the other cell of a two-column row changed, or the first cell of the row changed.
+- Words that do not count as kept are markup, words of one or two characters and a list of common English and French words; in other languages a common word counts, so a sentence written in place of a removed one can take its comment when half of the telling words are shared.
 - A picture whose address is written once and stands on the lines of the old one is still accepted by the rule for an older render, even when its own paragraph was removed and another one gained it.
 - The canvas refuses when Copilot added lines at the writer's insertion point, even where a reader would see the order.
 - The canvas patches its page in place on a resource refresh, so reopening after a replaced page is not exercised there.
