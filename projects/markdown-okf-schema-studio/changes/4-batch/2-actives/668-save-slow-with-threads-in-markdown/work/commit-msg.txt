@@ -1,3 +1,3 @@
-docs: name the pull request on the changelog line
+docs: give the comment save figures measured on the current base
 
 Assisted-by: Claude:Sonnet-5.6
