@@ -12,15 +12,15 @@ With no `chantier.yaml`, every role that ran Opus 5.5 or Sonnet 5.5 now runs 5.6
 - The Copilot catalog is refreshed from GitHub's current tables.
 - The model documentation and the two "How chantier works" diagrams say 5.6.
 
-"How chantier works", before (`1c95153`) and after (`d1c7909`, carried from `9279f80`):
+"How chantier works", before (`1c95153`) and after (`48bf917`, carried from `9279f80`):
 
 ![How chantier works, before (1c95153)](https://github.com/user-attachments/assets/7a7f793d-f48f-4cdb-a6b2-4fbc258ab722)
-![How chantier works, after (d1c7909, carried from 9279f80)](https://github.com/user-attachments/assets/f31791c0-abbf-4ef6-8f95-d9ae38d07722)
+![How chantier works, after (48bf917, carried from 9279f80)](https://github.com/user-attachments/assets/f31791c0-abbf-4ef6-8f95-d9ae38d07722)
 
-The simple Foreman diagram, before (`1c95153`) and after (`d1c7909`, carried from `9279f80`):
+The simple Foreman diagram, before (`1c95153`) and after (`48bf917`, carried from `9279f80`):
 
 ![Simple Foreman diagram, before (1c95153)](https://github.com/user-attachments/assets/83831e68-c81e-4b32-9870-df7598a63e7a)
-![Simple Foreman diagram, after (d1c7909, carried from 9279f80)](https://github.com/user-attachments/assets/ec4653b2-5fba-4d79-a59a-2785a705b8b8)
+![Simple Foreman diagram, after (48bf917, carried from 9279f80)](https://github.com/user-attachments/assets/ec4653b2-5fba-4d79-a59a-2785a705b8b8)
 
 ## Blast radius
 
@@ -34,7 +34,7 @@ None of these is the user's answer; each is open to review here.
 
 - 5.6 ships on the `claude`, `t3code` and `copilot` hosts, on Copilot only where GitHub's catalog holds it. Prices come from published figures only. No project's own override is touched.
 - A `claude` override naming `claude-opus-5-5` or `claude-sonnet-5-5` is refused, with the known models listed: keeping both rows would make the short name `opus` ambiguous. It deserves a line in the release notes.
-- The Copilot refusals above come from the refreshed catalog and the existing short-name matching. The specification expected every removed name to be accepted as written; the code is left as specified rather than changing how names resolve. This one is open: say if it must be fixed here.
+- The Copilot refusals above come from the refreshed catalog and the existing short-name matching. The specification expected every removed name to be accepted as written; the code makes only the specified changes and does not change how names resolve. This one is open: say if it must be fixed here.
 - No `preflight` warning for an old Claude Code: one sentence in the docs says 2.1.354 or later is needed.
 - Copilot ships on the catalog alone.
 
@@ -42,7 +42,7 @@ None of these is the user's answer; each is open to review here.
 
 - **UNVERIFIED:** `claude-opus-5.6` and `claude-sonnet-5.6` were never started on a live Copilot. They are in GitHub's tables but not yet in its CLI reference.
 - **UNVERIFIED:** 5.6 was not started on a live T3 Code.
-- The end-to-end scenario ran on Linux only, in the pipeline job. No local Windows run was made for this pull request.
+- The end-to-end scenario ran on Linux only, in the pipeline job (at `9279f80`). No local Windows run was made for this pull request.
 - The release-note line about the refused 5.5 override is left to the release.
 - No test writes a configured `claude-opus-5.6` for Copilot, nor an accepted `claude-opus-5-6` for T3 Code: those configured values are tested with 5.5, and 5.6 there through the shipped defaults.
 
@@ -82,18 +82,18 @@ The owner asked for the default to be taken on every open point: the choices und
 ## Impacts
 
 - Roles run Opus 5.6 or Sonnet 5.6 by default; on Claude Code, `opus` and `sonnet` in a user's file now mean 5.6.
-- On Copilot, a file naming `claude-opus-5`, `claude-fable-5` or `claude-opus-4.8-(fast-mode)` must be changed.
+- On Copilot, a file naming `claude-opus-5`, `claude-fable-5` or `claude-opus-4.8-(fast-mode)` must be changed, and one naming `kimi-k3` now runs `kimi-k3.1-pro`.
 - The shipped Claude models need Claude Code 2.1.354 or later.
 - T3 Code and Copilot still accept 5.5 as written.
 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `d1c7909`: none: the PR's CI is the pre-push gate
-- [x] Evidence: before at `1c95153`, after at `d1c7909` (carried from `9279f80`)
-- [x] Review: approved at `d1c7909` (carried from `9279f80`)
-- [x] Verified at `d1c7909` (carried from `9279f80`)
-- [ ] CI green at `d1c7909`
+- [x] Local gates at `48bf917`: none: the PR's CI is the pre-push gate
+- [x] Evidence: before at `1c95153`, after at `48bf917` (carried from `9279f80`: clean rebases, same patch)
+- [x] Review: approved at `48bf917` (carried from `9279f80`: clean rebases, same patch)
+- [x] Verified at `48bf917` (carried from `9279f80`: clean rebases, same patch)
+- [ ] CI green at `48bf917`
 
 </details>
 
