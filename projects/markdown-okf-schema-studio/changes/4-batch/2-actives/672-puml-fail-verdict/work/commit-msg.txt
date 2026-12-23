@@ -1,0 +1,7 @@
+docs: record that PlantUML's SVG marks no failure
+
+Readers of the requirement on the built-in engine now know that its SVG
+carries no mark of a failed diagram, that one source can draw differently,
+and that some forms thought to count as drawn are reported as failed.
+
+Assisted-by: Claude:Sonnet-5.6

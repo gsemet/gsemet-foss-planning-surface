@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "ea6babe651cc832c66592e3ad76a610e41927e99", "blocking": [], "minor": ["requirements/tiers/log.md:11: \"those seven forms\" no longer has an antecedent; \"seven of those forms\" would read correctly.", "requirements/tiers/swrs/diagrams/SwRS-MDOKFSTUDIO-DIAG-008.md:147: carried from ea6babe."], "confidence": 0.93}
