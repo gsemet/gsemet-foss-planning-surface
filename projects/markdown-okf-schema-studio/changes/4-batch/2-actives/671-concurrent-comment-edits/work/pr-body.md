@@ -39,7 +39,10 @@ sequenceDiagram
 - Warnings start with the action, for example "Could not delete the thread: the comments file is read-only".
 - Moving the target of a comment, and a reply in a thread written as chips, are still refused when the document changed meanwhile.
 - Host time of one Save on a 2 MB document with 400 threads (median of 15 runs on one Windows machine, the base partly on a loaded one): unchanged document, 1091 ms before and 988 ms after; a paragraph appended elsewhere meanwhile, 131900 ms before and 1075 ms after; a paragraph added above meanwhile, 1325 ms and refused before, 1086 ms and saved after.
-- Approved requirement changed: StRS-MDOKFSTUDIO-REVIEW-002. The sentence on a document that changed meanwhile is replaced, and one sentence is added after it, both as approved by the maintainer.
+
+## Approved requirements changed
+
+StRS-MDOKFSTUDIO-REVIEW-002: the sentence on a document that changed meanwhile is replaced, and one sentence is added after it, both word for word as the maintainer approved.
 
 ## Blast radius
 
@@ -76,6 +79,15 @@ Grade: 2. It changes how every comment is saved, the preview page's comment edit
 - [ ] Local gates:
 - [ ] Review
 - [ ] CI green
+
+## Changed existing assertions
+
+- Refused new comments expect the new "can no longer be found" alert instead of "The document changed meanwhile", since a refusal caused by the document's content now keeps the text.
+- Warnings start with "Could not save the comment:" or "Could not send the reply:", the new message form.
+- A reply to a removed thread expects its own alert.
+- Two page tests expected the popover to close when its thread was gone; the typed text now stays with the "thread was removed" alert.
+- The pinned length and digest of the comment styles changed with the new box and popover rules.
+- The real-window part and group counts grew by one with the new test.
 
 ## Internal references
 
