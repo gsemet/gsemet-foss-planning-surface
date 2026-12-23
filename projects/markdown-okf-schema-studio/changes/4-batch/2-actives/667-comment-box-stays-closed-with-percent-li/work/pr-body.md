@@ -14,7 +14,7 @@ On a page whose Markdown holds a `% text` comment line (a line MyST hides from t
 
 - `src/page/features/rawCopy.ts`: the adapter that reads the page's DOM answers for a node that is neither a text nor an element as for a node with no name, class or attribute. The node stays a child, because a selection offset counts it.
 - Requirements: the review and editing scenarios say a `% text` line changes neither the selection sent nor the raw copy; a known issue records the Save refusal listed below.
-- Tests: one unit test, and a Chromium test file with real selections.
+- Tests: one unit test, and a Chromium test file with real selections, added to the files CI runs with Chromium required (`package.json`, `test/build/test_workflows.py`).
 
 ## Impacts
 
@@ -33,9 +33,8 @@ Grade: 1
 
 ## Known gaps
 
-- **Save is still refused for a passage in a paragraph that a `% text` line follows with no blank line.** The box opens, then Save answers "The comment cannot be placed here." On the page `one`, `% a comment line`, `two`, this is the case for `one`, not for `two`. The refusal comes from where the host writes the thread's markers, which this PR does not change.
+- **Save is still refused when a `% text` line comes right after the paragraph, list, quote, `:::` note, definition list or table the passage ends in, with no blank line.** The box opens, then Save answers "The comment cannot be placed here." A blank line before the `% text` line avoids it, and a line inside the quote, note or list item does not cause it. On the page `one`, `% a comment line`, `two`, this is the case for `one`, not for `two`. The refusal comes from where the host writes the thread's markers, which this PR does not change.
 - A triple click on the last paragraph of a page shows no **Comment** button, with or without a `% text` line.
-- The new Chromium tests are skipped where Chromium is missing and are not in the list CI runs with Chromium required; the unit test covers the fix in CI.
 
 ## Test plan
 
