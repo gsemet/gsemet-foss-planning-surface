@@ -8,7 +8,7 @@ open: PENDING
 
 - F1 PENDING
 - F2 done: `mergeEdit` refuses two insertions made at one point (`points`, `samePoint` in `src/core/comments/mergeEdit.ts`); test "two additions at one point are the same place, however a repeated line lets them be read" with E's reproduction. The "both replies" path is unchanged and its canvas tests pass.
-- F3 done: new `test/integration/commentDraftWindow.ts` (scenario `comment-draft`, trusted suite, parts, group `review-annotations`), passed in a real window on Windows. Run: outside write then Save; conflict then Select again; Refresh with a comment then a reply typed (forced full page load); thread gone; delete on a read-only comments file (folder read-only too on Linux, restored).
+- F3 done: new `test/integration/commentDraftWindow.ts` (scenario `comment-draft`, trusted suite, parts, group `review-annotations`), passed in a real window on Windows. Run: outside write then Save; conflict then Select again; Refresh with a comment then a reply typed (forced full page load); thread gone; delete on a read-only comments file (folder read-only too on Linux, restored). The existing `comment-write` step, whose assertions changed, passed in a real window too, run alone through a temporary branch of `trusted-suite.ts` that was then removed.
 - F4 done: the three screenshots compared with variant A of both mocks; one difference fixed (a separator line left over the text area of the popover without its thread). Kept in `evidence/`: `refused-box.png`, `box-again.png`, `thread-gone.png` (preview only).
 - F5 done: figures below.
 - F6 done: documents, glossary, changelog, StRS REVIEW-002 and DELIV-006, SwRS (REVIEW-084 and 085 scenarios; DELIV-045 S1 names the save applied again), `log.md`; `just requirements-update` and `just requirements-lint` pass.
@@ -35,7 +35,7 @@ Host time of one Save, 2 MB document, 400 threads in the Markdown (`scratch/perf
 
 The base takes over a minute when the change leaves the passage in place: `onlyPassage` scans every line. Head follows the passage first.
 
-SwRS-MDOKFSTUDIO-REVIEW-051: PENDING
+SwRS-MDOKFSTUDIO-REVIEW-051: no wording change. Its budgets (text selection 40 ms, comment creation 1170 ms) are medians of the CI `perf` job on the `perf-547` document; they were not measured in a real window here (other sessions held the CPU at 100%), so the heavy CI run is what checks them. The host figures above show no regression.
 
 ## Changed existing assertions
 
