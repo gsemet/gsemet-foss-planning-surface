@@ -14,7 +14,8 @@ On a page whose Markdown holds a `% text` comment line (a line MyST hides from t
 ## Changes
 
 - `src/page/features/rawCopy.ts`: the adapter that reads the page's DOM answers for a node that is neither a text nor an element as for a node with no name, class or attribute. The node stays a child, because a selection offset counts it.
-- Requirements: the review and editing scenarios say a `% text` line changes neither the selection sent nor the raw copy; a known issue records the Save refusal listed below.
+- Requirements: a new review scenario says a `% text` line does not change the selection sent, and a note on the raw copy that the line does not stop it; the known issue about the box staying closed is removed, and a new one records the Save refusal listed below.
+- `CHANGELOG.md`: besides its new line, the earlier performance line drops what it said about pages holding a `% comment` line.
 - Tests: one unit test, and a Chromium test file with real selections, added to the files CI runs with Chromium required (`package.json`, `test/build/test_workflows.py`).
 
 ## Impacts
@@ -25,7 +26,7 @@ Selecting `words` on a page ending in `% a comment line`, then **Comment**:
 
 | Before (`d2b79f1`) | After (`3d2c2b1`) |
 | --- | --- |
-| ![The Comment button shows and no box opens](./before-comment-box.png) | ![The comment box opens, quoting words](./after-comment-box.png) |
+| ![The Comment button shows and no box opens](https://github.com/user-attachments/assets/3a801bb2-82f7-46e2-9c7b-d76f9e524dd5) | ![The comment box opens, quoting words](https://github.com/user-attachments/assets/bacd3166-af8b-47b9-b13e-4a8e52d676a6) |
 
 ## Blast radius
 
