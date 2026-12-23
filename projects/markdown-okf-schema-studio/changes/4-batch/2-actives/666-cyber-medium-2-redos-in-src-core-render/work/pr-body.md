@@ -80,8 +80,9 @@ Grade: 2
 - Finding the line of a strikethrough, a display math, a substitution or an inline attribute still
   reads its block again for each of them; a paragraph of 8,000 plain lines followed by 8,000 lines
   with `~~a~~` takes about 1 second. It is recorded as a known issue in the requirement.
-- Many `<span>` tags with attributes never closed inside one paragraph are still slow in the
-  Markdown parsing library (quadratic: 2,000 colour spans take about 1 second).
+- Many HTML tags with attributes (`<span>`, `<details open>`, `<kbd class="k">`), closed or not,
+  inside one paragraph are still slow in the Markdown parsing library (quadratic: 2,000 colour
+  spans take about 1 second).
 - A few thousand `<details>`, `<kbd>` or `<span>` never closed (from about 2,300 `<details>`
   blocks in a fresh process) still fail with a stack overflow error, as before.
 - No length or count limit is added on documents, cells, headings or patterns.
