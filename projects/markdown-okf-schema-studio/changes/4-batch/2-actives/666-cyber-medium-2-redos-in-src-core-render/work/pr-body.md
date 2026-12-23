@@ -83,7 +83,7 @@ Grade: 2
 - Many HTML tags with attributes (`<span>`, `<details open>`, `<kbd class="k">`), closed or not,
   inside one paragraph are still slow in the Markdown parsing library (quadratic: 2,000 colour
   spans take about 1 second).
-- A few thousand `<details>`, `<kbd>` or `<span>` never closed (from about 2,300 `<details>`
+- A few thousand `<details>`, `<kbd>`, `<span>` or `<b>` never closed (from about 2,300 `<details>`
   blocks in a fresh process) still fail with a stack overflow error, as before.
 - No length or count limit is added on documents, cells, headings or patterns.
 
