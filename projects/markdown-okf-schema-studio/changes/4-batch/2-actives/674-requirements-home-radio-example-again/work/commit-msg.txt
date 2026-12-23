@@ -1,0 +1,7 @@
+build: show the radio list as the requirements home example again
+
+Readers of the published requirements site see the radio choice list again as
+the real example, with coloured code, the line numbers of the file and a
+highlighted marker line. This needs okf-schema 0.21.0.
+
+Assisted-by: Claude:Sonnet-5.6
