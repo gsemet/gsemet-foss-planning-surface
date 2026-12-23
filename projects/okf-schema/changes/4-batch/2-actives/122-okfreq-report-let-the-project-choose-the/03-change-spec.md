@@ -27,11 +27,19 @@ okfreq 0.20 report.
    okfreq prints a warning in the terminal and falls back to today's automatic choice. The report
    is still generated.
 4. The excerpts keep the file's real line numbers and highlight the marker line.
-5. The colours are themable with the report's `--okfreq-*` variables, neutral by default, and
-   work in the single page, the site and `--html-chunks`.
-6. After the merge, 0.21.0 is published: the Chief of Staff prepares the version PR and the user
-   merges it. Studio waits for that version.
-7. The CR goes to the running batch, batch-03.
+5. The colours are themable with the report's `--okfreq-*` variables. By default they are a few
+   muted hues, like usual syntax colouring, not greys only (the user's choice "B. Couleurs
+   douces", after a mockup), with a contrast of 4.5:1. Section 4 gives the values. This replaces
+   the request's "neutral by default" for the excerpts only.
+6. The names are `report_example` for the entry and `--okfreq-code-…` for the colours.
+7. The one-page report does not change: it gets no example card. The request's "work in the single
+   page" therefore has nothing to colour there.
+8. A requirement exempt from markers is unusable: warning and fallback.
+9. A value that is not an ID gives the same warning and fallback. `okfreq lint` and
+   `okfreq validate` say nothing about the entry.
+10. After the merge, 0.21.0 is published: the Chief of Staff prepares the version PR and the user
+    merges it. Studio waits for that version.
+11. The CR goes to the running batch, batch-03.
 
 ## Today (main `24c205b`, 0.20.0)
 
@@ -49,8 +57,7 @@ okfreq 0.20 report.
 
 ### 1. The setting (runtime)
 
-One optional top-level entry in `requirements/config.yml`. This specification calls it
-`report_example` (question 1):
+One optional top-level entry in `requirements/config.yml`, `report_example`:
 
 ```yaml
 report_example: SwRS-MYPROJECT-CORE-012
@@ -81,15 +88,17 @@ When the fallback finds nothing, the last sentence is `The report shows no examp
 
 | Case | Reason in the message |
 | --- | --- |
+| The value is not an ID (empty, a list, a number) | `the value is not a requirement ID` |
 | No requirement has this ID | `no requirement has this ID` |
 | Retired | `it is retired` |
 | No scenario | `it has no scenario` |
+| Exempt from markers (`annotation_exemption`), even when it has some | `it is exempt from markers` |
 | No code marker | `it has no code marker` |
 | No test marker | `it has no test marker` |
 
 When several reasons hold, the first one in the table is given. A StRS falls under "no code
-marker", because okfreq reads code markers for SwRS only. Questions 3 and 4 cover the exempt
-requirements and the values that are not an ID.
+marker", because okfreq reads code markers for SwRS only. An entry written with an empty value is
+set, not absent, so it warns.
 
 A run that writes no HTML does not read the entry and prints no warning.
 
@@ -99,8 +108,8 @@ In `html_pages.py`, for the code excerpt and the test excerpt:
 
 - The lines shown stay the same: one before the marker, the marker, up to six after.
 - Each line shows its number in the source file.
-- The marker line is highlighted, by more than colour alone (for example a bar at its left edge),
-  so that it still shows in print and for a reader who does not see the colour.
+- The marker line is highlighted by a background and a bar at its left edge, so that it still
+  shows in print and for a reader who does not see the colour.
 - Pygments picks the language from the file name. The whole file is analysed, then cut to the
   excerpt, so that an excerpt starting inside a long string or comment is coloured correctly.
   Pygments must not strip leading blank lines, which would shift the numbers.
@@ -117,21 +126,28 @@ become part of the embedding contract and could change with a Pygments version.
 ### 4. The colours
 
 New settings in the `:where(.okfreq-report)` block of
-`src/okf_schema/okfreq/html_assets/viewer.css`, one per use (names in question 1):
+`src/okf_schema/okfreq/html_assets/viewer.css`, one per use:
 
-| Setting | Used for |
-| --- | --- |
-| `--okfreq-code-comment` | comments |
-| `--okfreq-code-keyword` | keywords |
-| `--okfreq-code-string` | strings |
-| `--okfreq-code-number` | numbers |
-| `--okfreq-code-name` | names of functions, classes and decorators |
-| `--okfreq-code-line` | line numbers |
-| `--okfreq-code-mark` | background of the marker line |
+| Setting | Used for | Default |
+| --- | --- | --- |
+| `--okfreq-code-comment` | comments, in italics | `#57606a` |
+| `--okfreq-code-keyword` | keywords | `#a0245a` |
+| `--okfreq-code-string` | strings | `#14661f` |
+| `--okfreq-code-number` | numbers | `var(--okfreq-ink)` (question 1) |
+| `--okfreq-code-name` | names of functions, classes and decorators | `#1a4fa0` |
+| `--okfreq-code-line` | line numbers | `var(--okfreq-soft)` (question 1) |
+| `--okfreq-code-mark` | background of the marker line | `#ececec` |
 
-- The defaults are neutral greys (R = G = B), as in the 0.20 default theme. Weight and italics
-  help tell the groups apart (question 5).
+- The five colour values come from the mockup the user chose. All other code is in
+  `--okfreq-ink`. The excerpt keeps today's white-grey background (`--okfreq-paper`, `#fafafa`).
+- The bar of the marker line is `#333333`, as in the mockup, through the existing
+  `--okfreq-link`, whose default is that value (question 1). The stylesheet's test refuses a colour
+  written outside a setting.
 - Every text colour reaches 4.5:1 on the excerpt background and on the marker line background.
+  Measured on `#ececec`, the darkest of them: comment 5.41, keyword 6.14, string 6.03, name 6.66,
+  line numbers 5.93.
+- The rest of the report keeps its neutral default look. The comment at the head of `viewer.css`,
+  which says that scope, path and scenario colours are the only ones, names the excerpts too.
 - The new rules use the stylesheet's existing low-weight selector form, so a host overrides them
   with variables only.
 - `docs/source/_static/okfreq-report.css`, the Read the Docs view of this project, gets values
@@ -141,7 +157,7 @@ New settings in the `:where(.okfreq-report)` block of
 
 ### 5. The one-page report
 
-Its content does not change, because it has no excerpt to colour (question 2). It is still
+Its content does not change: it has no example card, so no excerpt to colour. It is still
 generated in every case of the setting.
 
 ### 6. Packaging
@@ -154,9 +170,11 @@ Type stubs, if the type checkers need them, go in the development group.
 - `docs/source/reference/okfreq-configuration.md`: the entry in the settings table, with what
   makes an ID usable, the warning and the fallback.
 - `docs/source/reference/okfreq-report-formats.md`: the excerpt's new classes, the new settings
-  and their default values.
+  and their default values. Its "Default values" text says that the excerpts are the coloured part
+  of the neutral look.
 - `docs/source/reference/okfreq-cli.md`: the warning, under the HTML options.
-- `docs/source/how-to/okfreq-embed-report.md`: how to recolour the excerpts.
+- `docs/source/how-to/okfreq-embed-report.md`: how to recolour the excerpts, and the same nuance
+  where section 6 calls the report neutral.
 - `docs/source/explanation/project-feature-coverage.md`: the feature and its evidence.
 - `README.md` and the installation page: only if they list the dependencies.
 
@@ -180,6 +198,7 @@ Following the shipped requirements guideline and `requirements/guidelines/projec
 
 - `SwRS-OKFSCHEMA-OKFREQ-016` gains scenarios for the chosen example, for the warning and
   fallback, and for the numbered, highlighted and coloured excerpts. Existing scenario IDs stay.
+  Its scenario S13, which calls the default look neutral, allows the excerpts' muted hues.
 - `SwRS-OKFSCHEMA-OKFREQ-018` and `-019` are updated if their text lists the names or the
   documentation concerned.
 - `okfreq lint requirements` refreshes the owned fields, and `requirements/tiers/log.md` gets an
@@ -200,7 +219,7 @@ Regenerate the checked-in outputs of `examples/okfreq-examples` with
 - A command option for the example, or more than one example.
 - A choice of excerpt: which marker, which file or how many lines.
 - Colouring other code in the report, such as Mermaid sources.
-- A check of the entry by `okfreq lint` or `okfreq validate` (question 4).
+- A check of the entry by `okfreq lint` or `okfreq validate`.
 - The JSON and Markdown reports, and any new key in the manifest.
 - A dark mode for the site or the one-page report.
 
@@ -227,11 +246,14 @@ the head under test, not a copy.
 | Unusable, with no automatic choice | `--html-site` | No card, warning says no example, exit 0 |
 | Unusable | No HTML output | No warning |
 
+`okfreq lint` and `okfreq validate` give the same output with an unusable entry as without the
+entry.
+
 ### Matrix: host and colours
 
 | Host | Colours | Expected |
 | --- | --- | --- |
-| okfreq's own site | Shipped defaults | Neutral greys, 4.5:1, marker line visible |
+| okfreq's own site | Shipped defaults | The values of section 4, 4.5:1, marker line visible |
 | A page embedding the chunks | Shipped defaults | Same look as the site |
 | A page embedding the chunks | Its own `--okfreq-code-*` values | Its colours, with no class rule |
 | Read the Docs, light | Values of `okfreq-report.css` | Readable, 4.5:1 |
@@ -255,21 +277,11 @@ the head under test, not a copy.
 
 ## Questions for the Chief of Staff
 
-The text above follows each recommendation until it is answered.
+The five earlier questions are answered and applied above. One detail is left, and the text above
+follows its recommendation until it is answered.
 
-1. **Names.** Both become public. Is `report_example` right for the entry, and
-   `--okfreq-code-…` for the colours, as listed in section 4? Recommended: yes.
-2. **One-page report.** The answers ask for colours that work in the single page, but that report
-   has no example card today. Should it stay as it is, or gain the card with the two excerpts?
-   Recommended: leave it as it is. Adding the card is a new feature of that report, and its own
-   embedded stylesheet would need the new colours too.
-3. **Exempt requirement.** A SwRS excused from markers (`annotation_exemption`) is never picked
-   automatically, even when it does have markers. If a project names one, is it unusable?
-   Recommended: yes, with the reason `it is exempt from markers`.
-4. **Value that is not an ID.** For an empty value, a list or a number, should okfreq warn and
-   fall back in the same way, with the reason `the value is not a requirement ID`? And should
-   `okfreq lint` and `okfreq validate` stay silent about the entry? Recommended: yes to both.
-5. **Neutral colours.** Does "neutral by default" mean greys only, as in the 0.20 theme, with
-   weight and italics to tell the groups apart? The other reading is a few muted hues, which
-   looks more like usual syntax colouring but brings colour into the default theme.
-   Recommended: greys only, since a host such as Studio sets its own colours.
+1. **Values the recorded mockup does not give.** `02-answers.md` has no colour for numbers or for
+   line numbers, and no setting for the marker line's bar. Recommended: numbers in the text colour
+   (black), line numbers in the secondary text colour (`#595959`), and the bar through
+   `--okfreq-link`. This adds no hue and no name beyond those shown to the user. A host that sets
+   its link colour then also colours the bar.

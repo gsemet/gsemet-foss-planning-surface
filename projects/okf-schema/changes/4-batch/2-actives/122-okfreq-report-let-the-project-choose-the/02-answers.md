@@ -22,3 +22,5 @@ Q5 (default colours): NOT greys only. The user chose "B. Couleurs douces" after 
 
 Specification: approved by the user ("Approuvée"), with Q5 as above to apply.
 No spec critic (not asked by the user).
+
+Spec open question (bar and number colours): the recommendation is followed (decided by the Chief of Staff, told to the user).

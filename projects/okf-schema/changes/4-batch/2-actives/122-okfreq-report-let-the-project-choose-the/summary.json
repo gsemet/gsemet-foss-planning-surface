@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "okfreq report: choose the example and colour its excerpts",
+  "summary": "Specification approved, one colour detail open. A config.yml entry names the example requirement of the report's home page, with a warning and today's choice as fallback. Its code and test excerpts get soft syntax colours, real line numbers and a highlighted marker line.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "c65d75be1f3146d5a30186daf53cf4571fa6da786635d80d9b94c0a7ec5badfc",
+    "03-change-spec.md": "fb9f60d3eefbcbb5d046050798957bf30fc590dde0a59d993125dd36333a9899",
+    "intake/request.md": "3aa0f78c43b1ddb6d9f2c7866f0739b2660c088be641349ffc7f4c9741fce701"
+  },
+  "summarized": "2026-12-23T13:41:32Z"
+}
