@@ -27,6 +27,13 @@ No visual change and no behaviour change: the change is requirement text only.
 
 Grade: 1, documentation in one requirement and the requirements log.
 
+## Autonomous decisions
+
+- The list of forms that still end in the state error is introduced by "Among them", because more forms than the listed ones were measured ending in that state.
+- The requirement counts "1421 cases, one source each", because some of those source texts are identical.
+- The code comment in `src/page/modules/plantumlDiagram.ts` still names this requirement by its former number (`DIAG-032`). It is left for the next change to that file, because this change is requirement text only.
+- The record of the earlier investigation, kept outside this repository, is not corrected.
+
 ## Known gaps
 
 - The absence of a failure mark was examined with `@plantuml/core` 1.2026.9 and not repeated with the bundled 1.2026.10, as the requirement says.
@@ -39,10 +46,10 @@ Grade: 1, documentation in one requirement and the requirements log.
 
 ## Test plan
 
-- [ ] New or changed tests: no behaviour change, so none
+- [x] New or changed tests: no behaviour change, so none
 - [x] Requirements: SwRS updated at `2a1908b`, `just requirements-update` run
 - [x] Changelog: no user-facing change
-- [ ] Local gates at `2a1908b`: `just preflight` not passed (see Known gaps). `just ci-security`, `just audit`, `just sphinx-check`, `just requirements-report` and every `just check` step but the unit tests passed. Unit tests with the bundles built: 8308 of 8361 passed, 1 failed in each run and passed alone
+- [ ] Local gates at `2a1908b`: `just preflight` not passed (see Known gaps). `just ci-security`, `just audit`, `just sphinx-check`, `just requirements-report` and every `just check` step but the unit tests passed. Unit tests with the bundles built, in each of 2 runs: 8308 of 8361 passed, 1 failed, and its file passed when run alone
 - [x] Review: approved at `ea6babe`, committed as `2a1908b`
 - [x] Verified at `2a1908b`
 - [x] CI green at `2a1908b`
