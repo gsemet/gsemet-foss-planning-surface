@@ -75,6 +75,11 @@ Grade: 2
 - A glob class starting with `]` is fixed here, and such a pattern matches nothing.
 - The neighbouring slow scans are part of this change, with identical output.
 
+## Autonomous decisions
+
+- The timing test of the comment-thread case uses 25,000 blocks and a 3-second limit, where the
+  others use 1 second: it then still fails on the former code and does not fail on a loaded machine.
+
 ## Known gaps
 
 - Finding the line of a strikethrough, a display math, a substitution or an inline attribute still
@@ -83,7 +88,7 @@ Grade: 2
 - Many inline HTML tags inside one paragraph (`<span>`, `<kbd>`, `<details>`, `<b>`) are still
   slow in the Markdown parsing library (quadratic) when they are closed, with or without
   attributes, or never closed and with attributes: 2,000 colour spans take about 1 to 2 seconds.
-- A few thousand `<details>`, `<kbd>`, `<span>` or `<b>` never closed (from about 2,300 `<details>`
+- A few thousand `<details>`, `<kbd>`, `<span>`, `<b>` or `<a href>` never closed (from about 2,300 `<details>`
   blocks in a fresh process) still fail with a stack overflow error, as before.
 - No length or count limit is added on documents, cells, headings or patterns.
 - The dependency audit currently fails on `es-toolkit`
@@ -93,12 +98,18 @@ Grade: 2
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code): at `b39fc26`, the 18 new timing tests
+      fail on the base and pass on this branch.
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates: at `3a1fa95`, on Windows: `just ci-security`, `just check` (with the web host
+      bundle built), `just sphinx-check` and `just requirements-report` pass; `just ci-static` stops
+      at the dependency audit (see "Known gaps"). `just preflight` as a whole has not passed: its
+      clean step removes the web host bundle, and the example page tests then fail and hang.
+- [x] Review: approved at `b39fc26`
+- [x] Verified at `b39fc26`
+- [ ] CI green: at `b39fc26`, `static` (and the `checks` summary) fails on the dependency audit
+      only; the other jobs that run on a pull request pass.
 
 ## Internal references
 
