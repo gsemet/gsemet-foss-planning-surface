@@ -8,7 +8,7 @@ After this change:
 
 - the second comment is saved on its passage, even if the passage moved, and Copilot's reply stays;
 - when the passage itself changed, or on any doubt, nothing is written: the box says why, keeps the text, and lets the writer select a passage again;
-- a typed comment or reply is not lost silently when its thread is removed or comments are hidden;
+- a typed comment or reply is not lost silently when its thread is removed, comments are hidden or the page reloads;
 - a failed action gives a plain message that names the action;
 - the Copilot canvas applies the writer's edit again by itself when Copilot wrote just before the save.
 
@@ -40,7 +40,7 @@ Otherwise it refuses and writes nothing. A comment that today's rule accepts is 
 **When a place is certain.** The passage sits in a run of lines that is the same in both texts, and that run holds a line found only once in each text both above and below the passage. The passage's own line counts for both when it is unique. The run may have moved as a whole.
 
 - A passage whose lines did not change follows this way, even if its text exists elsewhere.
-- When another word of the same paragraph changed, the passage is accepted only if its source text appears exactly once, in both texts, between the nearest unchanged unique lines above and below.
+- When another word of the same paragraph, or another line of the same code block, changed and the first case does not apply, the passage is accepted only if its source text appears exactly once, in both texts, between the nearest unchanged unique lines above and below.
 - Anything else is a doubt: for example, identical rows with one of them added or removed and no unique line between them.
 - A change of line endings alone is not a change of the passage.
 
@@ -54,14 +54,14 @@ A plain line diff is not enough. It pairs identical lines arbitrarily, and `line
 | --- | --- |
 | Text | The selected passage |
 | A whole block | The whole block |
-| A passage of code | The code block that holds it (open question 2) |
+| A passage of code | The selected passage; another line of its code block may change, as for text |
 | A picture | The source that writes the picture, address included |
 
-Once the passage is found, the existing planners run with its new lines (`planNewThread`, `placedTargetBlock`, `planImageThread`). Their other checks still apply.
+Once the passage is found, the existing planners run with its new lines (`planNewThread`, `placedTargetBlock`, `planImageThread`). For a passage of code, its positions inside the block (`CodeTarget`, `src/core/comments/codeTarget.ts`) are computed again first: a line added above it in the block moves them, and `placedTargetBlock` checks them exactly. The other checks of the planners still apply.
 
-**The old text.** The host must hold the text of the render a box names for as long as that box is open, however many changes arrive. A box hidden by part 4 counts as open. Memory stays bounded: at most one text per open or kept box, not a history. The page may tell the host when a box opens and closes. Such a message is validated in `src/core/protocol/` like the others. If the host no longer has that text, today's rule decides whether the comment is accepted; if it is not, the box goes to the conflict state of part 2.
+**The old text.** The host must hold the text of the render a box names for as long as that box is open, however many changes arrive. A box hidden by part 4, or one that a page reload closes and opens again (part 2), counts as open. Memory stays bounded: at most one text per open or kept box, not a history. The page may tell the host when a box opens and closes. Such a message is validated in `src/core/protocol/` like the others. If the host no longer has that text, today's rule decides whether the comment is accepted; if it is not, the box goes to the conflict state of part 2.
 
-**A change during the save.** For create, reply, resolve, reopen and delete, `editDocument` plans again on the new text, a small fixed number of times, instead of refusing at once. A reply, a resolve or a delete finds its thread by its ID. If the changes never stop, a new comment goes to the conflict state of part 2, and the other actions are refused with today's message. Moving the grips of a comment (`previewCommentRetarget`) keeps today's behaviour and today's message.
+**A change during the save.** For create, reply, resolve, reopen and delete, `editDocument` plans again on the new text, a small fixed number of times, instead of refusing at once. A reply, a resolve or a delete finds its thread by its ID. If the changes never stop, a new comment goes to the conflict state of part 2, and the other actions are refused with today's message. Two actions keep today's behaviour and today's message, and are still refused when the document changed meanwhile: moving the target of a comment (`previewCommentRetarget`), and a reply in a thread written as chips (`previewThreadReply`, SwRS-MDOKFSTUDIO-REVIEW-031).
 
 **Cost.** The comparison runs only when the document changed since the box opened. The budgets of SwRS-MDOKFSTUDIO-REVIEW-051 still hold.
 
@@ -96,6 +96,15 @@ Details:
 - If a second text of the same document is folded while one is waiting, both are kept: the next box takes the older one, the box after it takes the other.
 - The answer of the host says that it is a conflict, with a field of `previewCommentResult`. The page never recognises a conflict by its wording.
 - Any other refusal keeps Save, as today: a read-only file, an open Markdown edit, a file error, a document that already holds the maximum number of threads (selecting again would not help).
+
+**When the page reloads while a text is typed.** A reload is any render that replaces the page while the preview stays open: the Refresh button, the Refresh Preview command, the refresh of the resources in the canvas (part 5). The typed text survives it, in a new comment box as in the reply field of a popover:
+
+- The box opens again by itself with the text, on its passage, found by the rule of part 1 from the text the box was opened on. Save and Cancel work as before. The frames drawn on a picture come back with their box, since Save needs one.
+- If the passage changed or its place is doubtful, the box opens in the conflict state above, with the alert of its case and **Select again**.
+- The popover opens again on its thread with the typed reply. If the thread is gone, it opens in the state of part 3.
+- A box or a popover already in a conflict state comes back in that state. A text folded by **Select again** keeps waiting. A text hidden by part 4 stays hidden and kept.
+- If the reload falls between Save (or Reply) and the answer of the host, the answer still counts: a saved text does not come back, a refused one comes back with its reason.
+- An editor with no typed text closes, as today.
 
 ### 3. A typed reply whose thread is gone
 
@@ -137,7 +146,7 @@ This applies to the Comments button of the toolbar and to the `preview.showComme
 - **The texts the host remembers** are bounded in number. An unknown starting text gives today's refusal.
 - **Recovery.** Every replaced file still goes to `.studio-recovery/`, and the journal records the version really replaced. `saveCanvasFile` still never replaces a competing file.
 - **Notifications.** The writer's comment notifies once. Copilot's reply never notifies.
-- **The refresh.** The one-second refresh puts the Studio in read-only mode for a moment. A comment saved at that moment must not be refused for that reason. When the refresh goes through `setText`, an open box must keep its text. A refresh of the resources (`studio.refresh()` in `canvasClient.ts`) replaces the page: an open box then follows open question 1.
+- **The refresh.** The one-second refresh puts the Studio in read-only mode for a moment. A comment saved at that moment must not be refused for that reason. When the refresh goes through `setText`, an open box or a typed reply must keep its text. A refresh of the resources (`studio.refresh()` in `canvasClient.ts`) replaces the page: the box or the popover opens again with its text, as part 2 says for a page reload, also when the same refresh brings a new text of the document.
 
 The header shows "Saved." as for any save.
 
@@ -181,20 +190,24 @@ New alert texts:
 
 ### 7. Documents and requirements
 
-- **`docs/user/review-comments.md`**: the paragraph that starts "A new comment is also refused" and tells the reader to copy the text by hand is replaced by the new behaviour. The kept text (thread removed, comments hidden) is added.
+- **`docs/user/review-comments.md`**: the paragraph that starts "A new comment is also refused" and tells the reader to copy the text by hand is replaced by the new behaviour. The kept text (thread removed, comments hidden, page reloaded) is added, and so are the two actions still refused when the document changed meanwhile.
 - **`docs/copilot-canvas.md`** and the two identical copies of `references/copilot-canvas.md` (`skills/review/`, `skills/writing-for-markdown-okf-schema-studio/`): the conflict rule.
 - **`.agents/glossary/common.md`**: the term chosen for the text that waits.
 - **`CHANGELOG.md`**, under "Unreleased".
-- **StRS-MDOKFSTUDIO-REVIEW-002** (approved). One sentence is replaced, word for word as the owner approved on 2026-12-23. Old: "A change is also refused while a Markdown edit is open, when the document changed meanwhile and for a file that is read-only in VS Code." New:
+- **StRS-MDOKFSTUDIO-REVIEW-002** (approved). One sentence is replaced and one is added right after it, both word for word as the owner approved on 2026-12-23. Old: "A change is also refused while a Markdown edit is open, when the document changed meanwhile and for a file that is read-only in VS Code." New:
 
   > A change is also refused while a Markdown edit is open and for a file that is read-only in VS Code. When the document changed meanwhile, the change is kept if its passage or thread is still found without doubt; otherwise it is refused, and the reviewer can select a passage again with the typed text.
 
-  Nothing else in its text changes, unless the answer to open question 3 adds to it. `approved_by` and `approved_at` are updated, and the pull request lists it under "Approved requirements changed".
+  Added right after it:
+
+  > Moving the target of a comment, and a reply in a thread written as chips, are still refused when the document changed meanwhile.
+
+  Nothing else in its text changes. `approved_by` and `approved_at` are updated, and the pull request lists it under "Approved requirements changed".
 - **StRS-MDOKFSTUDIO-DELIV-006** (proposed): the canvas constraint, the diagram and path S2 say that an edit is applied again when it can be.
 - **SwRS to update** (all proposed): SwRS-MDOKFSTUDIO-REVIEW-013, 015, 017, 018, 027, 038, 048, 049, 050 and 069; SwRS-MDOKFSTUDIO-DELIV-044 and 045; SwRS-MDOKFSTUDIO-TRUST-016.
   - REVIEW-049, S5: the warning of the entry left in the comments file gives a plain reason.
   - TRUST-016, S7: an unexpected error no longer answers with the message of the error, and the fields of `previewCommentResult` gain the one that says "conflict".
-- **New SwRS**, created with `okfreq new … --lifecycle proposed`: following a passage, and keeping a typed text.
+- **New SwRS**, created with `okfreq new … --lifecycle proposed`: following a passage, and keeping a typed text (page reload included).
 - `@implements_req` and `@tests_req` markers, `just requirements-update`, and a dated entry in `requirements/tiers/log.md`.
 
 ## Decisions
@@ -208,14 +221,21 @@ From `02-answers.md`:
 5. **What the canvas applies again** (Q5, B): every edit, not only comments.
 6. **Thread removed during a reply** (Q6, A): the popover stays and offers "Select again", mock 02 variant A.
 7. **Comments hidden with a typed text** (Q7, A): the text is kept and comes back, for a new comment as for a reply.
-8. **Approved use case** (Q8, A): the sentence of part 7, word for word.
+8. **Approved use case** (Q8, A): the replaced sentence of part 7, word for word.
 9. **Grilled enough** (Q9, A): yes, P3 item included.
 10. **Defaults not contested**: one rule for text, block, code and picture; both replies kept in the canvas; today's pause and draft when the edit cannot be applied without doubt.
 
-Settled by the Griller on 2026-12-23, after the first version of this specification:
+Answered by the owner on 2026-12-23, after the spec critic:
 
-11. **Preview that moves to another document**: a waiting text belongs to its document and comes back only there.
-12. **Doubtful passage**: the second alert text of part 6 is accepted.
+11. **Page reload while a text is typed** (Q10, A): the box opens again with the text, on its passage; when the passage changed, it offers "Select again". This covers a typed reply in a popover and the refresh of the resources in the canvas.
+12. **Another line of the same code block changed** (Q11, A): the comment is accepted when its passage is still found without doubt, as for text.
+13. **Approved use case, second sentence** (Q12, A): the added sentence of part 7, word for word, right after the one of Q8.
+
+Settled by the Griller on 2026-12-23 and told to the owner:
+
+14. **Preview that moves to another document**: a waiting text belongs to its document and comes back only there.
+15. **Doubtful passage**: it has its own message, the second alert text of part 6.
+16. **Refusals that offer "Select again"**: every refusal of a new comment caused by the document's content.
 
 Destination: batch-16. Short name: `concurrent-comments`.
 
@@ -224,7 +244,7 @@ Destination: batch-16. Short name: `concurrent-comments`.
 - Moving the grips of an existing comment, apart from the start of its failure message.
 - Any screen to merge two versions by hand.
 - A file that changed on disk before VS Code reloaded it: VS Code keeps reporting that conflict itself at save time.
-- Threads written as chips in the source (SwRS-MDOKFSTUDIO-REVIEW-031, `inlineThread.ts`), which the answers do not name.
+- Threads written as chips in the source (SwRS-MDOKFSTUDIO-REVIEW-031, `inlineThread.ts`): a reply there is still refused when the document changed meanwhile (Q12).
 - Comments on an element of a diagram: the diagram target of the pending item `2-backlog/P2/comments-on-an-element-of-a-diagram` follows the rule of part 1 in whichever of the two changes lands second.
 
 ## Evidence
@@ -243,13 +263,16 @@ Each new test fails on the previous code. An existing assertion that changes (th
 | Passage changed, removed, or removed and written elsewhere | Refused |
 | Two outside changes, one on each side of the passage | Saved |
 | Whole block, code passage and picture: moved, then changed | Saved, then refused |
+| Code passage, another line of its block changed, or a line added above it in the block | Saved on the same passage, at its new positions |
+| Code passage, another line of its block changed, and the passage can no longer be told apart from a twin in the block | Refused |
+| Target of a comment moved, or a reply in a thread written as chips, when the document changed meanwhile | Refused with today's message |
 | Change between the plan and the write, for each action | Done on the new text; refused when changes never stop |
 | Each row of the table "When" of part 2 | Refused; the answer says "conflict" and carries the text of its row |
 | Several changes while a box is open, then while it is hidden | Still followed; one old text held per open or kept box |
 
 After each refusal, the document is the same byte for byte. After each success, one undo removes the comment only.
 
-**Typed text** (`test/page/modules/`): Select again, then a box opened by each of the four ways; Cancel before and after the fold; two waiting texts; a waiting text while the preview shows another document, then its own again; Refresh; thread removed, then back; comments file deleted; shortcut over a typed reply; comments hidden and shown by the button and by the setting, for a box and a popover; an answer received while hidden.
+**Typed text** (`test/page/modules/`): Select again, then a box opened by each of the four ways; Cancel before and after the fold; two waiting texts; a waiting text while the preview shows another document, then its own again; a page reload with a box open (passage unchanged, moved, changed; frames on a picture), with a typed reply (thread present, thread gone), with a box in the conflict state, with a waiting text, with a hidden text, with an empty editor, and between Save and its answer; thread removed, then back; comments file deleted; shortcut over a typed reply; comments hidden and shown by the button and by the setting, for a box and a popover; an answer received while hidden.
 
 **Messages** (`test/session/`): each action with a denied, a busy and an unknown error; a denied picture or document, whose reason does not name the comments file; the entry left in the comments file. No warning or alert holds an error code or a path, and the log holds the raw error.
 
@@ -260,13 +283,15 @@ After each refusal, the document is the same byte for byte. After each success, 
 - both replies to one thread are kept, with one notification;
 - same line changed: draft, pause, file untouched. The existing conflict test keeps its assertions;
 - a competing save during the second attempt; a file changed too often; an unknown starting text;
-- a comment box open during a refresh by `setText`, and a Save pressed at that moment.
+- a comment box open during a refresh by `setText`, and a Save pressed at that moment;
+- a comment box, then a typed reply, open during a refresh of the resources, alone and together with a new text of the document: each opens again with its text.
 
 **By host:**
 
 | Host | Situation | Proof |
 | --- | --- | --- |
 | VS Code | Another program writes the file on disk | Real window, `test/integration/commentWrite.test.ts` or a new file beside it: the reported sequence, then the real conflict and Select again. The test records the changes VS Code reports for the reload |
+| VS Code | Refresh is pressed while a comment, then a reply, is typed | Real window, same place: the box, then the popover, opens again with its text |
 | VS Code | The comments file is read-only | Real window, same place: deleting a thread of that file gives `Could not delete the thread: the comments file is read-only` |
 | Embedded Studio | The application calls `setText` | `test/host-web/` |
 | Copilot canvas | Copilot's reply arrives while the box is open | Chromium, `test/embed/copilotCanvas.test.ts` |
@@ -284,6 +309,4 @@ A pull request does not run the real VS Code jobs. They are run on the branch wi
 
 ## Questions for the Chief of Staff
 
-1. **A page reload while a box is open.** The answers cover the text that waits after "Select again", not a box still open when the page reloads (Refresh, or a refresh of the resources in the canvas). Recommended: keep that text too and open the box again. Without an answer, it stays as today: the text is lost.
-2. **Another line of the code block changed.** A comment is being written on a passage of a code block, and the outside change touches another line of that block. Recommended: save it when the passage is still found once at its place, as for text. Otherwise it is refused, as part 1 says now ("The code block that holds it").
-3. **What the approved sentence also covers.** The new sentence of StRS-MDOKFSTUDIO-REVIEW-002 says "the change is kept if its passage or thread is still found without doubt". It also reads on moving a comment's grips and on a reply in a thread written as chips, and this change leaves both refused at once. Recommended: keep the approved sentence word for word and add one after it, for the owner to approve: "Moving the target of a comment, and a reply in a thread written as chips, are still refused when the document changed meanwhile." Otherwise the approved text promises more than the product does.
+None.
