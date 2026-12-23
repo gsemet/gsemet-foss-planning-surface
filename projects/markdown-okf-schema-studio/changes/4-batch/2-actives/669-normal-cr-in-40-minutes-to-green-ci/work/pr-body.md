@@ -69,9 +69,9 @@ Grade: 3
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS DELIV-035 and DELIV-024 updated, markers in tests, `just requirements-update`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS DELIV-035 and DELIV-024 updated, markers in tests, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates at `10d6b62` (Windows): `just ci-static` passed, `just ci-security` passed; run as stages with the web host bundle built, because `just preflight` in one command stalls in the unit tests here. Before the last comment edits: one `just ci-equality` shard passed (75 passed, 0 failed, 3 to-do)
+- [x] Review: approved, committed as `10d6b62`
 - [ ] CI green
