@@ -27,3 +27,25 @@ bytes of HTML and diagnostics compared: 9867208
 renders that threw: 0
 different: 0
 ```
+
+# Large pseudo-random comparison, base build against head build
+
+Script: `scratch/differential.cjs` (not a test of the repository). Each section stops at its input count or its 18 s budget. Helpers the base does not export are compared with the former expressions.
+
+```text
+dollar spans	inputs 1000000	matching 688969	different 0
+div admonition	inputs 1000000	matching 78666	different 0
+object on one line	inputs 134306	matching 134306	different 0
+data cell	inputs 1000000	matching 118184	different 0
+explicit title	inputs 1000000	matching 276226	different 0
+ATX heading	inputs 1000000	matching 203510	different 0
+heading id, links, marks	inputs 1000000	matching 813590	different 0
+lone context tag	inputs 1000000	matching 243117	different 0
+tag lines	inputs 1000000	matching 438040	different 0
+one-block <details> body	inputs 2000000	matching 527534	different 0
+<details> head	inputs 2000000	matching 66938	different 0
+sibling lists of <details>, <kbd>, <span>	inputs 300000	matching 222213	different 0
+documents with a comment thread	inputs 20000	matching 20000	different 0
+glob patterns, 6 names each	inputs 400000	matching 250230	different 0
+no difference
+```
