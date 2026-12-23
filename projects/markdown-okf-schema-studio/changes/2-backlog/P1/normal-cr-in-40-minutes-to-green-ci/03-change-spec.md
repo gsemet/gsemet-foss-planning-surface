@@ -2,7 +2,7 @@
 
 ## Goal
 
-The owner wants a normal change request to go from its start to a green CI in 40 minutes, 10 of them for the CI. Today a pull request that runs the visual stage waits 13 to 17 minutes for its CI, when runners are free.
+The owner wants a normal change request to go from its start to a green CI in 40 minutes, 10 of them for the CI. Today a pull request that runs the visual stage waits 12.5 to 18.2 minutes for its CI (the five runs of the first table below).
 
 After this change:
 
@@ -78,7 +78,7 @@ The page test runs beside the Studio test and is shorter in every shard. The com
 
 The pull request says what the 27.5 s of each edit are spent on, with a measure that proves it.
 
-- **If the cause is in the test or its helpers**, it is fixed here. The test then waits for a state the product reports (rule 12 of `ci.guidelines.md`), and compares the same things in the same cases.
+- **If the cause is in the test or its helpers**, question 2 says whether it is fixed here or in a change request of its own. Wherever it is made, the fix waits for a state the product reports (rule 12 of `ci.guidelines.md`), and compares the same things in the same cases.
 - **If the cause is in the product**, `src/` stays as it is. The finding is handed back with its measure, to be filed as a change request of its own.
 
 The layout meets the target without this gain: shard 1 is sized for 349 s.
@@ -99,15 +99,19 @@ The layout meets the target without this gain: shard 1 is sized for 349 s.
 - The new jobs have the set-up of the job they come from, upload `reports-static-unit-attempt-<n>` and `reports-static-windows-unit-attempt-<n>`, and are needed by `checks`.
 - The message for an unknown scope lists the accepted ones.
 
-**If `static-windows-unit` is still too long on a slow runner**, `unit` is shared between two Windows jobs with Node's own `--test-shard`. No test is moved to Linux only.
+**If `static-windows-unit` is still too long on a slow runner**, `unit` is shared between two Windows jobs with Node's own `--test-shard`, passed through `scripts/node-test.mjs`. The time limit per test file that `local-check-ends-on-windows` adds to that script is kept. No test is moved to Linux only.
 
 ### 4. Time limits, documents and requirements
 
 - **Limits** (rule 11): each new or lightened job gets a `timeout-minutes` of about twice its measured healthy duration. No limit is raised.
 - **Rules**: `.agents/guidelines/ci.guidelines.md`, rules 7, 11 and 13, names the new jobs and targets.
-- **Descriptions**: `AGENTS.md` ("Main targets"), `CONTRIBUTING.md` (the `ci-*` targets), and `docs/how-we-test.md` with its diagram `images/how-we-test/test-levels.svg` (rule 16). `docs/how-we-test.md` is also a document of the equality corpus: it must keep at least one plain prose paragraph that the test can edit.
+- **Descriptions**: `AGENTS.md` ("Main targets"), `CONTRIBUTING.md` (the `ci-*` targets), and `docs/how-we-test.md` with its diagram `images/how-we-test/test-levels.svg` (rule 16). `docs/how-we-test.md` is also a document of the equality corpus: it must keep at least one plain prose paragraph that the test can edit. In `.agents/glossary/common.md`, the entry "Simulated VS Code host" lists the jobs of that level: it gets `equality`.
 - **Comments** of `ci.yml`, the `justfile` and `scripts/visual-scope-paths.txt` that list the jobs.
-- **Requirements**: `SwRS-MDOKFSTUDIO-DELIV-035`, S5, gets the equality shards, the visual jobs without them, the split static jobs and the six skipped jobs. `SwRS-MDOKFSTUDIO-DELIV-024` gets `STUDIO_STEPS_ONLY`. Then `just requirements-update` and a dated entry in `requirements/tiers/log.md`.
+- **Requirements**:
+  - `SwRS-MDOKFSTUDIO-DELIV-035` speaks only of the "heavy" jobs today. Its title, its statement (and `description`) and the title of S5 change to cover the static and equality jobs too. S5 gets the equality shards, the visual jobs without them, the split static jobs and the six skipped jobs.
+  - The tests of the static scopes and of the static jobs in `test/build/test_check_runner.py`, which carry no marker today, get `@tests_req SwRS-MDOKFSTUDIO-DELIV-035#S5`.
+  - `SwRS-MDOKFSTUDIO-DELIV-024` gets `STUDIO_STEPS_ONLY`.
+  - Then `just requirements-update` and a dated entry in `requirements/tiers/log.md`.
 - **Changelog**: no line; the pull request says "No user-facing change".
 
 The required status of the branch stays `checks`, so no repository setting changes.
@@ -125,9 +129,13 @@ From `02-answers.md`:
 7. **Destination**: the running batch, batch-16.
 8. **Spec critic**: yes. Every pull request goes through this CI, and a lost test would pass unseen.
 
+Decided by the Griller, technical (the owner is told and may change it):
+
+9. **Re-runs count**: an attempt of `gh run rerun` counts as one of the 5 runs of evidence 7.
+
 ## Out of scope
 
-- The local check and the completion gate (`local-check-ends-on-windows`). Both change requests edit `ci.guidelines.md`, `CONTRIBUTING.md` and `AGENTS.md`: the second to ship rebases on the first.
+- The local check and the completion gate (`local-check-ends-on-windows`). Both change requests edit `ci.guidelines.md`, `CONTRIBUTING.md`, `AGENTS.md`, the `justfile` and `requirements/tiers/log.md`, and `scripts/node-test.mjs` if the Windows fallback of section 3 is used. No order is imposed: the second to ship rebases on the first.
 - The chantier roles, and the performance of the product.
 - The long gate on `main`: the heavy jobs keep their content and their limits. The new jobs also run there, as the visual and static jobs do.
 - The paths that trigger the visual stage: the scope is not narrowed to save time.
@@ -140,14 +148,14 @@ From `02-answers.md`:
 2. **No equality document is lost.** `test/page/editEqualitySharding.test.ts` passes unmodified on the four shards. A test reads `ci.yml` and checks that the matrix of `equality` has exactly the shards of `EQUALITY_SHARDS`.
 3. **The gate cannot pass without the new jobs.** The tests of `checks` in `test/build/test_visual_scope.py` cover a red, cancelled or skipped `equality`, `static-unit` and `static-windows-unit`, and the six accepted skips. `test/build/test_workflows.py` covers `ci-equality`, its place in `preflight`, and `ci-visual` without the equality tests.
 4. Existing assertions that name the old jobs change only for the new layout; the pull request explains each one.
-5. **The new targets run locally**: one shard of `just ci-equality` and the two `unit` scopes' command, with their last line shown.
+5. **The new targets run locally**: one shard of `just ci-equality` and the two `unit` scopes' command, with their last line shown. On Windows, until `local-check-ends-on-windows` ships, `unit` never ends when Chromium is installed and `out/embed/host/` is missing. The local `unit` runs are therefore made with the web host bundle built (`npm run bundle`, then `npm run bundle:web-host`).
 
 ### On the CI, at the pushed head
 
-6. **The same tests ran.** From the reports of a run on the base commit and a run of the pull request, compare the test names with their result (passed, skipped, to-do) for `unit`, `contracts`, `security`, `clip-kit`, `release-tests`, `breakout`, `equality` and the visual scenarios. The only differences are the tests this change adds or renames, listed by name. A test that was run and is now skipped is a failure of this change. This is the real risk of the split: `unit` no longer runs beside `security`, which builds the bundle, so a test that relied on that folder could start skipping itself.
-7. **The time target.** Five runs of the pull request with the visual stage, all after the last change to the layout, the `justfile` and the shards. `gh run rerun <id>` may be used to get five. Each run counts, green or not: no slow run is left out. The duration goes from the creation of the first job to the end of `checks`. Median 10.0 minutes at most, none above 12.0.
+6. **The same tests ran.** From the reports of a run on the base commit and a run of the pull request, compare the test names with their result (passed, skipped, to-do) for `unit`, `contracts`, `security`, `clip-kit`, `release-tests`, `breakout`, `equality` and the visual scenarios. The only differences are the tests this change adds or renames, listed by name. A test that was run and is now skipped is a failure of this change. The comparison matters because `unit` no longer runs beside the other steps of `check`.
+7. **The time target.** Five runs of the pull request with the visual stage, all after the last change to the layout, the `justfile` and the shards. `gh run rerun <id>` may be used to get five: each attempt counts as a run, and is named by its run id and attempt number. Each run counts, green or not: no slow run is left out. The duration goes from the creation of the first job to the end of `checks`. Median 10.0 minutes at most, none above 12.0.
 8. **The table before and after**, in the pull request: for each job, the median and the longest duration over those five runs, against the five runs of the table above, with the run ids and the longest wait for a runner.
-9. **The explanation of `diagrams`**, with its measure, and its duration before and after.
+9. **The explanation of `diagrams`**, with its measure. If question 2 puts a fix here, also its duration before and after.
 
 Only the CI can prove points 6 to 8. The runners start without `out/`, Chromium, or `.venv/security`; their package archives come from a cache; and the speed of the Windows runner varies: `unit` took 318 to 566 s in the runs read.
 
@@ -164,4 +172,7 @@ Only the CI can prove points 6 to 8. The runners start without `out/`, Chromium,
 ## Questions for the Chief of Staff
 
 1. **Does the wait for a free runner count in the 10 minutes?** On 2026-12-23 at 06:56 UTC, five pull requests were pushed within three minutes: the longest wait for a runner was 7 to 17 minutes in each run, and the runs took 29 to 36 minutes. No layout fixes that, and this one asks for more runners at once: about 16 jobs per run instead of 10. Proposal: judge the target on runs where no job waited more than one minute, and show the waits beside them. Evidence 7 would then exclude only runs that waited longer, by that rule and no other.
-2. **What do we do with an equality document that tests nothing?** `docs/user/review-comments.md` has no paragraph the test can edit any more (0 match; `docs/how-we-test.md` has 2). Its nine page cases compare a page with itself, or remove nothing, and its Studio test runs no case at all (88 ms). This gap exists today and this change does not worsen it. Proposal: a separate change request, so that this one stays a pure redistribution whose test list can be compared.
+2. **If the cost of `diagrams` comes from the test, is it fixed here or in its own change request?** The time target does not need the fix. Proposal, as the spec critic recommends: its own change request. This one then only moves tests, and its test list can be compared.
+3. **What do we do with two gaps in what the equality tests cover?** Both exist today, and this change does not worsen them. Proposal: file them together, in a separate change request.
+   - **A document that tests nothing.** `docs/user/review-comments.md` has no paragraph the test can edit any more (0 match; `docs/how-we-test.md` has 2). Its nine page cases compare a page with itself, or remove nothing, and its Studio test runs no case at all (88 ms).
+   - **A document whose change does not run its test.** The visual scope list is proved for the screenshots and the breakout tests, not for the equality tests, and `test/build/visualScope.test.ts:245-250` even expects `docs/how-we-test.md` to be outside it. A pull request that changes only a shipped document of the equality corpus therefore never runs the test that reads it.

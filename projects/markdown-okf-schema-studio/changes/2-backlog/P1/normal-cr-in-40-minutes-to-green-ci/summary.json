@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "The CI of a pull request ends in 10 minutes",
-  "summary": "The pull request CI with the visual stage takes 13 to 17 minutes. Equality tests and unit tests get their own jobs, so the median of 5 runs is 10 minutes at most, none above 12. No check is removed.",
+  "summary": "The pull request CI with the visual stage takes 12.5 to 18.2 minutes. Equality tests and unit tests get their own jobs, so the median of 5 runs is 10 minutes at most, none above 12. No check is removed.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "01-intent.md": "8cd7002c89c4203470b20fba2f4889f453d3174978db1c831ee823c27a764335",
-    "02-answers.md": "688bf00eb1c1929075da4b587bfd3f2f938193552d38ccfcd568b225506c6eca",
-    "03-change-spec.md": "4bd4b25d8d736b6e0e167c9012a3d678bea9cd38fab2d0753bfc85b27f514646",
+    "01-intent.md": "cbbbaf5f4207dbea82ffc2a10fb35da4144ba4d9a55231bbd6270cc6d223a56b",
+    "02-answers.md": "8791a7d1a4cd015df60f7f23353e2504d5e6aeb6ce9d07c83f43749f4d9fc900",
+    "03-change-spec.md": "c2d5e0a7bb50fcd20bef1c02a7afb7139dd7b3b8ad21860b946b05b772af9f35",
     "intake/request.md": "1874f80cd1ca9d67fa682f422cd0e604a1148a026c8960f3c9be387a3b85dd6a"
   },
-  "summarized": "2026-12-23T15:47:38Z"
+  "summarized": "2026-12-23T15:54:22Z"
 }

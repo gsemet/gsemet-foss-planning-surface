@@ -19,3 +19,24 @@ Chief of Staff, relaying the owner (2026-12-23): "the CI to optimize is Studio's
    Destination: running batch batch-16.
 
 Spec critic: yes. It changes the shared CI every pull request goes through, over several areas; a lost test would pass unseen.
+
+## After the spec critic (2026-12-23), for the writer's next run
+
+Record fixes:
+
+- Goal: the range of the table is 12.5 to 18.2 minutes, not 13 to 17; give the table's range, or name the runs the sentence comes from.
+- Evidence 6: drop the stated cause (`security` builds in a scratch directory, `test/security/builtPackage.test.ts:109-117`). Keep the comparison, saying only that `unit` no longer runs beside the other steps of `check`.
+- Evidence 5: until `local-check-ends-on-windows` ships, `unit` never ends on Windows with Chromium and no `out/embed/host/`. Say that the local `unit` run is made with the web host bundle built. No order between the two changes is imposed.
+- Out of scope, shared files: add the `justfile`, `requirements/tiers/log.md` and `scripts/node-test.mjs` (the Windows fallback of section 3 keeps the per-file time limit the other change adds).
+- Requirements: the statement, title and S5 title of `SwRS-MDOKFSTUDIO-DELIV-035` change too, or the static scopes get another home, with the marker on their tests (`test/build/test_check_runner.py`).
+- Descriptions: add `.agents/glossary/common.md`, entry "Simulated VS Code host", which lists the jobs of that level.
+
+Decided by the Griller, technical, no owner's answer (the owner is told and may change it):
+
+- Evidence 7: an attempt of `gh run rerun` counts as one of the 5 runs, as the specification says. Write it under Decisions as the Griller's choice.
+
+Still open, for the owner; keep them as questions:
+
+- whether the wait for a free runner counts (question 1);
+- whether a cause of the `diagrams` cost found in the test is fixed here or in its own change request (the critic recommends its own);
+- the equality document that tests nothing (question 2), with a second gap to file beside it: the visual scope list is proved for the screenshot stage only, so a pull request that changes only a shipped document of the equality corpus never runs the test that reads it (`test/build/visualScope.test.ts:245-250`).

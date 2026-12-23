@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "The local check ends on Windows, and no push serves a single line",
-  "summary": "just check ends on Windows with the node of scoop or fnm, and a hung test is stopped and named. It is the only local gate: the green pull request CI counts as just preflight. The release adds the pull request number to the changelog; the requirements log is put in form during the rebase.",
+  "summary": "just check ends on Windows with the node of scoop or fnm, and a hung test file is stopped and named. It is the only local gate: the green pull request CI counts as just preflight. The release adds the pull request number to the changelog; the requirements log is put in form after each rebase.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "1fb26768aade18ffa214a283bb178a48d9a886c9b7bc39bdc40536f87edfb30f",
     "02-answers.md": "ad8d2f7e947d08b45c848cce1bfcf0c01e949874f6d5f5da9aaeab49b47c4fd5",
-    "03-change-spec.md": "52a0338193becb67aead6a0820077bc11116166eb0f969bacd77bf886e2beb03",
+    "03-change-spec.md": "f52edb9cf476c8f2d1ddff7e9d6e8e408e73a17cc4a700e68de6e3336bcccf0a",
     "intake/request.md": "cde4ae9b52c1b398bbf745c18a8d78746748d6808abba00fecaab8c43bda4510"
   },
-  "summarized": "2026-12-23T15:51:32Z"
+  "summarized": "2026-12-23T15:54:19Z"
 }

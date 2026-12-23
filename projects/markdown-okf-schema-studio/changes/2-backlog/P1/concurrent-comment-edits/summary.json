@@ -8,8 +8,9 @@
   "sources": {
     "01-intent.md": "648d75c4b835c675f100c689aa07de9b402954e4df89618c1cc9658b0457e27e",
     "02-answers.md": "ddde648f43569fb86fd4843d01aecddfc701fe479c081b3a26ae032f63e55254",
+    "03-change-spec.md": "4fc12cdbe726c727985ef5fb8110bc3db79e3fb5f202ae247b5123a1362b235a",
     "intake/folded-comment-failure-messages-and-lost-drafts.md": "b0f1baca4f96bcb2fb22030833b5094ba755dd89b0e05da9166e75ff15127dd9",
     "intake/request.md": "1e75aad0ad0c66009548e626b173aa3d5acaed1229e907015b2b24252ef319b3"
   },
-  "summarized": "2026-12-23T15:48:34Z"
+  "summarized": "2026-12-23T15:53:24Z"
 }
