@@ -55,10 +55,10 @@ Grade: 1
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: no user-facing change in the extension
-- [x] Local gates at `ee56682`, on Windows: `just requirements-lint`, `just requirements-ids-check` and `just check-no-merge-commits` passed. The static, requirements-site and security gates (`just ci-static`, `just ci-viewer-graph`, `just ci-security`) passed before the branch was rebased on `main`; CI runs them on this head
+- [x] Local gates at `ee56682`, on Windows: `just requirements-lint`, `just requirements-ids-check` and `just check-no-merge-commits` passed. The static, requirements-site and security gates (`just ci-static`, `just ci-viewer-graph`, `just ci-security`) passed before the branch was rebased on `main`; CI runs them on this head, where `just check` was not rerun locally before the push
 - [x] Review: approved at `ee56682`
 - [x] Evidence: before at `ea6babe`, after at `ee56682` (carried from `cad6f73`)
 - [x] Verified at `ee56682`
-- [ ] CI green
+- [x] CI green at `ee56682`
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
