@@ -1,0 +1,8 @@
+budgetMinutes=undefined launches=3 maxWaitMinutes=30
+500k-1 size=500k variant=mix session=false profile=false journeys=open,scroll,select,comment,type,live,thread
+500k-2 size=500k variant=mix session=false profile=false journeys=open,scroll,select,comment,type,live,thread
+500k-3 size=500k variant=mix session=false profile=false journeys=open,scroll,select,comment,type,live,thread
+2m-1 size=2m variant=mix session=false profile=false journeys=open,scroll,select,comment,type,live,thread
+2m-2 size=2m variant=mix session=false profile=false journeys=open,scroll,select,comment,type,live,thread
+2m-3 size=2m variant=mix session=false profile=false journeys=open,scroll,select,comment,type,live,thread
+session size=500k variant=mix session=true profile=false journeys=

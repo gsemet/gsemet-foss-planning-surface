@@ -1,0 +1,4 @@
+budgetMinutes=38 launches=3 maxWaitMinutes=2
+2m-1 size=2m variant=mix session=false profile=false journeys=open,comment,type,live,thread
+2m-2 size=2m variant=mix session=false profile=false journeys=open,comment,type,live,thread
+2m-3 size=2m variant=mix session=false profile=false journeys=open,comment,type,live,thread
