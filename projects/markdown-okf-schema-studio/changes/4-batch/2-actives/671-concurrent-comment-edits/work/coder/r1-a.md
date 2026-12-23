@@ -1,7 +1,8 @@
 # CR-671 round 1, package A (contract)
 
 Result: done. A1 done, A2 done, A3 done, A4 done (below).
-Gate: GATE_PENDING
+Gate: `fnm exec -- just check`: failed on `check-exports` (A's unused alert constants, now fixed) and `unit` (that same test, `svgBreakout` timeout, 4 `cfmSpec.browser` tests: `out/embed/host/` not built). After the fix and `npm run bundle`, `bundle:web-host`, `compile`: `check:exports`, `check:limits`, `check:markers` and the 4 failed test files (27/27) pass. The whole `just check` was not run again; every other step passed.
+Note: the failing `cfmSpec.browser` file left a browser open and hung the unit step; I stopped that one test process of my run by its id.
 open: none
 New SwRS: `SwRS-MDOKFSTUDIO-REVIEW-084` (a new comment follows its passage), `SwRS-MDOKFSTUDIO-REVIEW-085` (a typed comment or reply is kept, reload included). Scope review, `proposed`; scenarios are still scaffold text, for F.
 
