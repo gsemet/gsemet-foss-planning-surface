@@ -31,8 +31,7 @@ The owner asked for the defaults to be taken on every open point. To check:
 - **UNVERIFIED:** the state that made the reminder repeat in the reported run (its event log was not kept), and the real GitHub refusal: a fake forge and tests stand for them.
 - When a CR that was already ready before a stack driver's take joins the due ones after it, the 30 minutes count from the latest event on it or on a CR it waits for, so a later note restarts them and moves the `ready since` time shown.
 - The scenario's `stack` unit took 693.8 s against its 750 s budget on the last run, and 594.6 s to 718.9 s on earlier runs of this change (863.5 s, over budget, on the unfixed code): the margin depends on the machine's load.
-- No macOS run is among this PR's checks: the branches below moved the macOS jobs to their own workflow.
-- The whole scenario was not run on Windows for this change, only its `stack` unit: the CI's Ubuntu scenario job is the long gate here, and the Windows run is owed by the PR on top of the stack.
+- No macOS run is among this PR's checks: the macOS jobs run in their own workflow. The long gate ran locally on Windows, and CI covers Ubuntu and Windows.
 
 <details>
 <summary>Details</summary>
@@ -55,11 +54,12 @@ A stack driver sees which study or pruning PRs it has not placed and must name t
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates: none is asked before the push at `1e52a7c`, the PR's CI is the pre-push gate
-- [x] Evidence: before on the unfixed code, after on the code now committed as `46a4422` (`stack` unit 331/337, then 337/337)
-- [x] Review: approved, committed as `46a4422`; the later move of the refusal to its own module approved, committed as `1e52a7c`
-- [x] Verified at `1e52a7c`: the chain, push, forge stack and `ship` refusal by the scenario's `stack` unit (337/337); the overdue reminder by the real CLI on hand-written PR and hand-back records, carried from the pass before the restack, the later commits leaving the reminder's own code unchanged
-- [x] CI green at `1e52a7c` (every check listed on the PR passed)
+- [x] Local gates: none is asked before the push at `6b39e4d`, the PR's CI is the pre-push gate
+- [x] Evidence: before on the unfixed code, after on the code now committed as `a5a23a9` (`stack` unit 331/337, then 337/337)
+- [x] Review: approved, committed as `a5a23a9`; the later move of the refusal to its own module approved, committed as `6b39e4d`
+- [x] Verified at `6b39e4d`: the chain, push, forge stack and `ship` refusal by the scenario's `stack` unit (337/337); the overdue reminder by the real CLI on hand-written PR and hand-back records, carried from the pass before the restack, the later commits leaving the reminder's own code unchanged
+- [x] Long gate: `just scenario` passed on Windows at `6b39e4d`
+- [x] CI green at `6b39e4d` (every check listed on the PR passed)
 
 </details>
 

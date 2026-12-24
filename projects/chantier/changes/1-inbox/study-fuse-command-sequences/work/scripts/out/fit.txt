@@ -1,0 +1,11 @@
+3393 [('claude-sonnet-5-5', 2378), ('claude-opus-5-5', 423), ('claude-sonnet-5-6', 354), ('claude-fable-5-2', 129), ('claude-haiku-5-5', 60), ('claude-opus-5-6', 49)]
+{'tools': 0.3334, 'n_tools': 35.8572, 'system': 0.3409, 'lists': 0.3667, 'deferred_names': 0.2896, 'other_msg': 0.3495, 'const': 1623.9605} median abs error 143 p95 491 R2 0.9996
+{'tools': 0.3427, 'all_text': 0.3513, 'const': 1573.6835} median abs error 155 p95 562 R2 0.9996
+claude-sonnet-5-5 2378 {'tools': 0.3443, 'all_text': 0.3498, 'const': 1600.2761} median abs error 141 p95 458 R2 0.9995
+   {'tools': 0.3398, 'n_tools': 22.8871, 'system': 0.3953, 'lists': 0.3165, 'deferred_names': 0.4407, 'other_msg': 0.3488, 'const': 1453.8935} median abs error 127 p95 477 R2 0.9995
+claude-sonnet-5-6 354 {'tools': 0.3307, 'all_text': 0.3668, 'const': 1478.1827} median abs error 118 p95 265 R2 0.9998
+   {'tools': 0.3228, 'n_tools': -8.5086, 'system': 0.3636, 'lists': 0.3802, 'deferred_names': 0.3751, 'other_msg': 0.3527, 'const': 2101.4501} median abs error 76 p95 286 R2 0.9999
+claude-opus-5-6 49 {'tools': 0.322, 'all_text': 0.3697, 'const': 1858.7967} median abs error 80 p95 186 R2 0.9994
+   {'tools': 0.3207, 'n_tools': -38.9446, 'system': 0.2734, 'lists': 0.4972, 'deferred_names': 0.4994, 'other_msg': 0.3646, 'const': -242.249} median abs error 33 p95 198 R2 0.9995
+claude-opus-5-5 423 {'tools': 0.342, 'all_text': 0.3513, 'const': 1530.8294} median abs error 131 p95 472 R2 0.9998
+   {'tools': 0.3464, 'n_tools': 80.4636, 'system': 0.4048, 'lists': 0.2855, 'deferred_names': 0.3478, 'other_msg': 0.3468, 'const': 879.8412} median abs error 85 p95 307 R2 0.9999
