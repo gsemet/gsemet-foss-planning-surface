@@ -1,0 +1,9 @@
+╭─ Tasks ──────────────────────────────────────────────────────────────────────╮
+│ State    Task                                                                │
+│ working  CR-143  Product search                                              │
+│          round 1/3                                                           │
+│ blocked  CR-146  Payment API v3                                              │
+│          question: which endpoint for refunds?                               │
+│ handover CR-144  Payment webhooks retry                                      │
+╰──────────────────────────────────────────────────────────────────────────────╯
+tasks_height: 4
