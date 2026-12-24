@@ -187,3 +187,6 @@ The user: yes to slots per environment. Yes to capabilities, but they cannot be 
 
 ## Q42 Who defines the tags (2026-12-24)
 The user: the user defines the tags and puts them on the machines ("this one has a GPU, this one is a Mac"), as with GitLab runners. chantier ships no list and guesses none. Still open: how a piece of work comes to require a tag.
+
+## Q43 Tags inform, the Foreman decides (2026-12-24)
+The user corrects the Griller's model (strict matching by the CLI, tags required by a project or a CR, a setting for untagged work): not that. Tags are only the user's own words describing each environment (e.g. "Battle Station": windows; another: mac, gpu), never hardcoded. The Foreman always decides. When a task is to start, the Foreman, or the Griller before it, judges what the task needs ("this application needs a GPU") and uses the tags to say which environment fits best. No automatic matching rule. This replaces Q38's criteria.

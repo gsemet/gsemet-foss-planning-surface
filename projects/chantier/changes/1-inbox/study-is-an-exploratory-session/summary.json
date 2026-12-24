@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "A study is an exploratory session, not a CR run by a batch",
+  "summary": "Filed 2026-12-24 on the user's word, not grilled. A study becomes a session of its own, like a Griller, where the user steps in; it works in worktrees and shows its result; only then is a CR made, or nothing. A CR with no PR stays very rare.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "e996833cde483fd2e093e1695ebdcd4ee08e75a1487b58c66d898704033f3d3c"
+  },
+  "summarized": "2026-12-24T08:40:49Z"
+}

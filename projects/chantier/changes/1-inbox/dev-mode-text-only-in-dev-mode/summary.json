@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Serve the dev-mode text only in dev mode",
+  "summary": "Filed 2026-12-24 from an advisor of the mechanics review, kept by the user, not grilled. Other projects are served text about chantier's own development (sync-checkout.md, 4 KB, and others). The launcher knows the mode: serve it only in dev mode.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "134629519b7794a25fb21887f6ee49c81ecac2f323bf67d21194d4aa365191e7"
+  },
+  "summarized": "2026-12-24T08:40:50Z"
+}
