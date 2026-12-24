@@ -16,7 +16,7 @@ sequenceDiagram
     A->>S: scroll to the match
     Note over S: page height changed in the same frame
     F->>S: settle the layout
-    Note over S: before: position of before the action is restored
+    Note over S: before: the page goes back to where it was before the action
     Note over S: after: the new position is kept and reported to the host
 ```
 
@@ -44,6 +44,10 @@ Not covered:
 - The scrolls the browser makes itself (the caret while typing in a field, Tab to a control, dragging a selection to the edge) can still be taken back in the frame of a height change. The same may hold for the page's `focus()` calls; none was seen to do it.
 - Three other scrolls were run in headless Chromium with a height change in the same frame and without, and are unchanged because they rest at the same place (each scrolls by a distance read on the live layout): closing a block editor (the text stays within 0.4 px), the table toolbar (toolbar and selected cell stay in the window, within 0.4 px of the control) and the caret under the formatting palette (same place as the control, within 0.4 px).
 
+## Known gaps
+
+- `just preflight` has not passed in a single run on the Windows machine used; the CI jobs of its static and security stages pass at `6cb2f62`.
+
 ## Blast radius
 
 - **2**: several features or shared code; revert is possible but needs checks or follow-ups.
@@ -55,8 +59,8 @@ Grade: 2. The scroll anchoring of the preview is shared by many features; a plai
 - [x] New or changed tests (they fail on the previous code). On the previous code, the three new headless Chromium tests fail (folded section: page stays at the top; heading at 118 px instead of 82 px; next match: page goes back), and the extended find test fails in a real VS Code window. The new Chromium file passes 10 runs of 10, 6 to 8 s per run; the script that runs it (`test:breakout`) went from 130 s to 133 s.
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates at `6cb2f62`: `just check` passes every step but the unit step, where 1 test of 8386 failed (a syntax highlighting test this change does not touch); its file passes alone, 8 of 8, in 3 runs. **UNVERIFIED:** `just check` has not passed in a single run on this machine.
+- [ ] Local gates at `6cb2f62`: `just preflight` failed on this Windows machine. Its unit step failed on 2 tests, and its security scan because the secret scanner was not found for the packaged extension. The two test files pass alone, and `just security-scan` run alone passes with 0 blocking findings. Earlier `just check` runs failed the same way, on a different timing or highlighting test each time. **UNVERIFIED:** `just preflight` has not passed in a single run on this machine.
 - [x] Review: approved at `6cb2f62`
-- [ ] CI green (provisional: not run yet)
+- [x] CI green at `6cb2f62`: pull request checks and the full run with real VS Code windows
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

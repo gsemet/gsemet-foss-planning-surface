@@ -6,7 +6,7 @@ This branch sits on top of #791 and shows its commit until that one merges.
 
 ## Deliverables
 
-The CI of a pull request in the visual scope, before and after:
+The CI of a pull request in the visual scope (one that changes what the screenshot tests read), after this change; the table compares with before:
 
 ```mermaid
 flowchart LR
@@ -49,7 +49,7 @@ Existing test assertions that changed, only for the new layout:
 
 ## Measured times
 
-Minutes. A run lasts from the creation of its first job to the end of `checks`. Before: five runs of 2026-12-23. After: run 51437153110 at `968024a`, attempts 6 to 10.
+Minutes. A run lasts from the creation of its first job to the end of `checks`. Before: five runs of 2026-12-23. After: run 51437153110 at `968024a`, attempts 6 to 10 (carried to `cc2e3a2`: the measured files are unchanged).
 
 | Job | Before, median / longest | After, median / longest |
 | --- | --- | --- |
@@ -79,7 +79,7 @@ Minutes. A run lasts from the creation of its first job to the end of `checks`. 
 | 51437153110 attempts 6 to 10 | 8.4, 8.6, 8.2, 8.4, 8.6 | 0.3, 0.9, 0.3, 0.2, 0.4 |
 | 51437153110 attempts 1 to 5, not counted: a job waited over a minute | 17.9, 12.4, 13.5, 63.4, 20.9 | 5.9, 4.4, 5.9, 47.0, 9.1 |
 
-The job time limits are set to about twice these durations.
+The time limits of the new and lightened jobs are about twice their durations.
 
 ## Impacts
 
@@ -97,21 +97,22 @@ Grade: 3
 
 ## Autonomous decisions
 
+- Each attempt of a re-run workflow counts as one of the five timed runs.
 - The tests of `ci-equality` are in a new file, `test/build/test_equality_job.py`: the workflow test file would have passed the file size limit.
 - The Windows unit tests are not shared between two jobs; that is kept for the case where the CI times ask for it.
 
 ## Known gaps
 
-- The local `just check` was last run at `cc2e3a2` on a machine at full CPU load: it failed on time limits only (one release test, which passes alone, and browser and timing tests of the unit step). CI judges that commit.
-- The workflow runs when other branches are also running waited up to 47 minutes for a free runner; no layout change helps with that, and this one asks for more runners at once.
+- The local `just check` was last run at `cc2e3a2` on a machine at full CPU load: it failed under that load, on time limits and time budgets and on four comparisons of results. Three of those passed when run alone; the fourth (an example page of the specification) passes in CI at this commit. CI judges that commit.
+- A run started while other branches were running waited up to 47 minutes for a free runner; no layout change helps with that, and this one asks for more runners at once.
 - The cost of the `diagrams` document is explained, not fixed.
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code)
+- [ ] New or changed tests (they fail on the previous code): not run against the previous code
 - [x] Requirements: SwRS DELIV-035 and DELIV-024 updated, markers in tests, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just check` at `cc2e3a2`, run once: red on time limits only, see Known gaps. `just ci-static` and `just ci-security` passed earlier on the first version of the change
+- [x] Local gates: `just check` at `cc2e3a2`, run once: red under full CPU load, see Known gaps. `just ci-static` and `just ci-security` passed earlier at `10d6b62`, the first version of the change (not carried)
 - [x] Review: approved at `cc2e3a2` (carried from `968024a`, a clean rebase)
 - [x] Verified at `cc2e3a2`
 - [x] CI green at `cc2e3a2`

@@ -57,9 +57,9 @@ A session that takes the seat without a title sees a few more lines. The Griller
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `1586fdc`: None: the PR's CI is the pre-push gate
+- [x] Local gates at `fce40a7`: None: the PR's CI is the pre-push gate
 - [ ] Evidence
-- [x] Review: approved at `1586fdc`
+- [x] Review: approved at `fce40a7`
 - [ ] Verified
 - [ ] CI green
 
