@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "A Driver on another machine holds when something goes wrong",
+  "summary": "P2, grilled, bound for batch-37, after run-drivers-on-other-t3-code-environment. Next: its specification, cut from the common one.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "fe009e7420c47b600e140d4eea719934736e7863e6d6d878b771230b7cc30d3f",
+    "02-answers.md": "a79f72e72932d615852fb0e09b7dfe016fe9ae72b318f62ff883c912314bb8ad",
+    "intake/request.md": "fe009e7420c47b600e140d4eea719934736e7863e6d6d878b771230b7cc30d3f"
+  },
+  "summarized": "2026-12-24T12:39:32Z"
+}

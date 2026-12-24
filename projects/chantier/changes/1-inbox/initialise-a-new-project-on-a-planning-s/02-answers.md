@@ -99,3 +99,25 @@ The two cuts are accepted: no `--create-repo` (creating the repository becomes i
 `init` prints the exact `git clone` command; the agent runs it on the user's yes. The CLI does not clone (no new git exception in `CONSTITUTION.md`). This overrides Q9.
 
 Destination: running batch batch-37.
+
+## Q15. Gates (spec critic point 1)
+
+The tour proposes the gates (`init.md` section 2, `help init-checks`); `init` only prints `left: no long gate command`. The mechanics review's C1 is not part of `init`.
+
+## Q16. A placeholder in `project.md` filled later (point 3)
+
+A later `init` leaves the file and prints `differs` with the exact lines to put, which the agent writes on the user's yes.
+
+## Q17. The surface README row (point 4)
+
+The agent writes the line on the user's yes and the user commits it; the planning sync pushes that commit. No named exception for the Chief of Staff.
+
+## Q18. A git root with no `projects/` folder (point 6)
+
+`init` creates `projects/`, prints the git root it took as the surface, and refuses when that root holds `.agents/changes/`.
+
+## Q19. A local repository with no remote (point 2)
+
+`init` does not learn where it is: when nothing sits at `checkout.yml`'s path, a `left:` line says to edit `repo:` and `worktrees:` there.
+
+Destination: running batch batch-37.

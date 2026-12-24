@@ -26,7 +26,7 @@ Code paths are relative to `skills/chantier/scripts/cli/src/chantier/`.
 
 `init` gains `--remote <url>` (`declare/intake.py`). The surface part goes in a new module, `commands/surface_init.py`. Without a surface, `init` keeps its behaviour and its output; `--remote` there is a usage error (`EXIT_USAGE`).
 
-- **A folder that does not exist** is accepted by `init` alone, when it is exactly `<git root>/projects/<name>`, `<name>` has the form the `- planning:` declaration accepts (`\w[\w.-]*`), and the git root is a main checkout. A bare name works as today. `projects/` is created when absent. Every other command keeps today's refusal.
+- **A folder that does not exist** is accepted by `init` alone, when it is exactly `<git root>/projects/<name>`, `<name>` has the form the `- planning:` declaration accepts (`\w[\w.-]*`), and the git root is a main checkout. A bare name works as today. `projects/` is created when absent; the command then prints the git root it took as the surface, and refuses, writing nothing, when that root holds `.agents/changes/` (a code repository is not made a surface; Q18). Every other command keeps today's refusal.
 - **Refusals come before any write.** The linked-worktree refusals stay.
 - **The remote** is `--remote`, else the `origin` of the clone at `checkout.yml`'s path, else the URL on `project.md`'s `Remote:` line, else none. An http(s) URL that holds a user name or a password is refused, without printing it: `project.md` is published.
 
@@ -49,7 +49,7 @@ Each file is created only when absent, by an exclusive create, so an existing fi
 
 One line per path, `created` or `exists` as today, plus:
 
-- `differs <path>: <what it says>, <what was found>`: `checkout.yml` points at a repository whose `origin` is not the remote; `project.md` names another remote or default branch. URLs are compared with `normalize_origin`, so https and ssh forms are equal. The file is left as it is and the exit code stays 0.
+- `differs <path>: <what it says>, <what was found>`: `checkout.yml` points at a repository whose `origin` is not the remote; `project.md` names another remote or default branch, or still holds the lines `init` wrote as "to be filled in" for a remote or a branch that is known now (Q16). URLs are compared with `normalize_origin`, so https and ssh forms are equal. The file is left as it is and the exit code stays 0.
 - `propose <file>:` then the exact text, for two files the command never writes:
   - the code repository's instructions: `- planning: <the surface's origin>, projects/<name>` for the `## chantier` section, unless they already declare this surface. The declaration reader of `commands/declared_surface.py` is reused, not copied. With no `origin` on the surface, the line says that one is needed;
   - the surface's `README.md`: `| [<name>](projects/<name>/project.md) | <description> |`, unless the README already links to the project.
@@ -60,19 +60,20 @@ The command ends with one `left:` line per missing thing, each with what to do, 
 
 | Missing | The line gives |
 | --- | --- |
-| no remote | create one, then run `init` again with `--remote <url>` |
+| no remote | create one, then run `init` again with `--remote <url>`; the later run leaves `project.md` as it is and prints `differs` with the exact lines to put, which the agent writes on the user's yes (Q16) |
+| nothing at `checkout.yml`'s path, with no remote | edit `repo:` and `worktrees:` there (Q19) |
 | remote unreachable | git's message, on one line |
 | clone missing | the exact `git clone <url> "<path>"`, to run on the user's yes |
 | no long gate command | the clone's root `chantier.yaml` has no `long_gate.commands`; `help init-checks`. Read only when the clone is there, with `load_long_gate` |
 | planning sync not running | what was written is not published until a Chantier Board starts |
-| `gh` or `glab` absent or not logged in | the login command, for a remote on GitHub or GitLab only (`gh auth status --hostname <host>`, or `glab`'s) |
+| `gh` or `glab` absent or not logged in | the login command, for a remote on GitHub or GitLab only (`gh auth status --hostname <host>`; the `glab` form is not proved here, and C12 runs `gh` only) |
 
 The starting cases of Q2 that remain:
 
 | Case | Result |
 | --- | --- |
 | Repository on the forge | files filled from the remote, `left: clone missing` until it is cloned |
-| Local repository, no remote | files created, `left: no remote` |
+| Local repository, no remote | files created, `left: no remote`; where the repository sits is not learned: the `left:` line for `checkout.yml`'s path says to edit it (Q19) |
 | Pure idea, nothing exists | files created so that planning can start, `left: no remote` |
 
 ### 5. With the planning sync off
@@ -81,15 +82,16 @@ The starting cases of Q2 that remain:
 
 ### 6. Who does what
 
-The CLI writes only inside `projects/<name>/`. It runs no git write, no clone and no forge write. The Chief of Staff, on the user's yes to each, runs the printed `git clone`, and writes the `- planning:` line and the README row. The planning sync does not publish the surface's `README.md`: the card says that this row is committed by hand.
+The CLI writes only inside `projects/<name>/`. It runs no git write, no clone and no forge write. The Chief of Staff, on the user's yes to each, runs the printed `git clone`, and writes the `- planning:` line and the README row. The planning sync does not publish the surface's `README.md`: the agent writes the row on the user's yes and the user commits it, the planning sync then pushing that commit (Q17). The Chief of Staff commits nothing; its card and P18 stay as they are.
 
-Finding the project's gates stays the agent's work, as `init.md` and `help init-checks` already say. `init` does not read the justfile, `package.json` or Makefile.
+Finding the project's gates stays the agent's work, as `init.md` and `help init-checks` already say. `init` does not read the justfile, `package.json` or Makefile, and proposes no gate line (Q15).
 
 ### 7. Cards, docs and rules
 
 - `skills/chantier/references/init.md`: section 1 (the new form, `created`, `exists`, `differs`, `propose`, `left:`; "it writes neither `project.md` nor `checkout.yml`" goes away), the introduction, which says the tour writes only stage folders, and section 5 (go through the `propose` and `left:` lines with the user).
 - `skills/chantier/references/topics/planning-sync-off.md`: `init` writes unpublished.
-- `docs/planning-modes.md`, "Setting one up" and "Pointing a project to its surface" ("You write the line"); `docs/use-cases.md`, the `chantier init` paragraph.
+- The texts that say that with no planning sync only the inbox and backlog are written, each under `--unpublished`, gain the `init` exception: `chief-of-staff.md` (the "record nothing" line), `topics/planning-sync.md`, `docs/planning-folder.md`, `docs/planning-modes.md` (its planning sync section), `docs/protective-rules.md` (P18) and `docs/use-cases.md`.
+- `docs/planning-modes.md`, "Setting one up" (rewritten in place here; `surface-getting-started` moves these steps to its own page when it is specified again) and "Pointing a project to its surface" ("You write the line"); `docs/use-cases.md`, the `chantier init` paragraph.
 - `CONSTITUTION.md`, "The commands": a section `init`, in the index too, naming the files it writes, its write with no planning sync, and its two reads that use the network (`git ls-remote`, the forge tool's login status).
 - `AGENTS.md`, "no setup" bullet: the same network use and the three files. The CR `shorter-agents-md` moves that bullet's detail to `CONSTITUTION.md`: if it lands first, the text goes where it put the detail.
 - The byte figures of `test_help_topics.py` are raised if the card text grows past them.
@@ -106,7 +108,8 @@ Finding the project's gates stays the agent's work, as `init.md` and `help init-
 | Q8 planning sync off | section 5 |
 | Q11, Q12 destination | batch-37, the running batch |
 | Q13, Q14 scope cuts, the agent clones | "Answers set aside" |
-| Mechanics review, gates proposed at init | section 6: stays with the agent, as the advisor recommends |
+| Mechanics review, gates proposed at init (Q15) | section 6: the tour proposes them; `init` only reports `left: no long gate command` |
+| Q16 to Q19 (spec critic's points) | sections 1, 3, 4 and 6 |
 
 ### Answers set aside
 
@@ -134,7 +137,7 @@ Tests call the CLI in-process on temporary surfaces, parametrized, in a new `tes
 - **C6**: each row of section 4's first table prints its `left:` line, and a complete project prints `left: nothing`. With no remote, no branch is written as if it were known.
 - **C7**: both `propose` texts are printed, neither file is changed, and each disappears once its text is in place. The proposed `- planning:` line, put in a project's `AGENTS.md`, is read back by the declaration reader.
 - **C8**: with the planning sync off, then stopped, `init` writes and prints the "not published" line, while `triage … --ready` is still refused as today.
-- **C9**: these are refused with nothing written: a path that is not `<git root>/projects/<name>`, an invalid name, a linked worktree of the surface, `--remote` with no surface, and a URL holding credentials (which the output does not repeat). Another command on a missing project folder keeps today's refusal.
+- **C9**: these are refused with nothing written: a path that is not `<git root>/projects/<name>`, an invalid name, a linked worktree of the surface, `--remote` with no surface, and a URL holding credentials (which the output does not repeat), and a git root that holds `.agents/changes/` (a git root with no `projects/` and none of it gets `projects/` created and the root named, Q18). Another command on a missing project folder keeps today's refusal.
 - **C10**: the existing `init` tests in `test_cli_runs.py`, `test_session_folder.py` and `test_store_command_table.py` pass; in-project output is unchanged.
 - **C11**: `init.md`, `CONSTITUTION.md` and `AGENTS.md`, read at the head under test, describe the files written and the network reads as the command makes them.
 - **C12**: a real run on a temporary surface, never the owner's, with a public GitHub remote and the real `gh`: `init`, the printed `git clone`, then `init` again. The two outputs are kept, with no user name or home folder in them.

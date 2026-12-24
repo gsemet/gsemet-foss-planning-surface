@@ -234,3 +234,17 @@ Defaults told to the user, not asked: only CR Drivers go elsewhere for now (rele
 Spec critic: yes (it changes roles' contracts, the CLI's refusals and a host's behaviour). One run, on the whole specification before the cut.
 
 Destination: running batch batch-37 (the four CRs).
+
+## Q52 After the spec critic: 17 points, 3 asked, 14 settled by the Griller (2026-12-24)
+Answered by the user:
+1. Stack batches (critic 2): a Driver may go elsewhere in a stack when the main machine can build and test the project, since the stack is reassembled and tested there. Work the main machine cannot build runs in a parallel or series batch; the Foreman says so at the start. The Foreman judges this; the CLI compares nothing.
+2. Part A is cut in two (critic 17): first the whole path that works, with the real run (A1 to A4, this folder); then what holds when things go wrong (the long-gate queue per machine, --resend, A5, the cleanup), `a-driver-elsewhere-holds-when-things-fail`. Five CRs in all.
+3. Cost (critic 7): the last figures sent are enough. The CR's line says "at least" and the time of the last figures; nothing blocks.
+
+Settled by the Griller as means, open to review at the PR:
+- Critic 3: a pass at a head the Board cannot read is recorded but never carries; the gate runs again after a rebase. No order between gate and push is changed.
+- Critic 5: before any environment is described, any logged-in name is taken; once some are, `take` refuses a name that is not described and names the key to add. Names compare without regard to case.
+- Critic 6: the Foreman ties a described environment to the host's machine by its name, and asks the user when none or several fit.
+- Critic 10: a CR that waits for a machine is not ready for the surface slot reservation.
+- Critic 11: the Board sends STATUS.md with the CR's files.
+- Critic 1, 4, 8, 9, 12, 13, 14, 15, 16: fixed as the critic says.

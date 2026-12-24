@@ -28,3 +28,6 @@ The Griller showed mock 02 (then with two tabs, and no fallback on the cards) an
 
 Destination: running batch batch-37.
 Spec critic: yes, once the second pass is written (it changes what the user sees, the models' names and what a start uses).
+- Owner (2026-12-24, asked by the Chief of Staff): the CR follows `prototypes/01-flows`, not `02-one-page` (Q1 of the specification).
+- Owner (same ask): "change a model everywhere" is the replacement the specification describes, on the shown host only (Q3).
+- Chief of Staff, not the owner's answers: the specification's other defaults are taken.
