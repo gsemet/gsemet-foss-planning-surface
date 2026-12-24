@@ -1,12 +1,14 @@
 {
   "schema": 1,
   "title": "Surface init: create the repository, migrate from .agents/changes",
-  "summary": "Two parts cut from CR-679: init --create-repo (gh repo create, private default) and moving a project's CRs from .agents/changes/ to the surface. Not grilled; for batch-37, the Chief of Staff grills it.",
+  "summary": "init prints the commands that create a private GitHub repository and clone it; the agent runs them on the user's yes. A new migrate command moves a project's whole plan from .agents/changes/ to the surface, refused while a batch is open or the surface already has its CRs. Goes above CR-679.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "02-answers.md": "fe4e6ded75f35b01f551c9bb75cb1dfdc8af4786157c94db86235bc09ac6927d",
+    "03-change-spec.md": "5f5b02aa4b9d78077da9693e7e899828081e9a97b81c7948da3dfbee59cf88df",
     "intake/request.md": "120df3666db1df5ff58574038fddeb4978042db8ca3d5b5b059e313b4ba2c70e"
   },
-  "summarized": "2026-12-24T15:22:06Z"
+  "summarized": "2026-12-24T15:28:21Z"
 }
