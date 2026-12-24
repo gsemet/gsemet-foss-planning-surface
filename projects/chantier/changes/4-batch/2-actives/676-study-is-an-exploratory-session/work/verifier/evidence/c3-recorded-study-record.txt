@@ -1,0 +1,46 @@
+$ [head] chantier pause --epoch 1
+cleanup: CR-103 worktree and branch already gone
+cleanup: CR-106 worktree and branch already gone
+paused batch-01: cost to date below
+report: <scratch>\c3\.agents\changes\4-batch\STATUS.md
+Spent: unknown (no Foreman transcript recorded)
+[exit 0]
+$ [head] chantier close --unpriced --yes
+closed batch-01: its files are deleted, 2 CRs archived
+2 CRs move from 3-done to 5-archives: CR-103, CR-106
+retro: no retro
+record: .agents/changes/5-archives/batches/batch-01.json closed
+the trashed CRs and the merged and done CRs' leftovers, to remove on the same word where they still exist (`git worktree remove --force`, `git branch -D`; for a folder git no longer knows, `git worktree prune` once it is deleted): none
+kept, moved out with their work: CR-101 (2-backlog/P2/101-look-into-it) worktree <scratch>\c3.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-look-into-it PR none; CR-102 (2-backlog/P2/102-measure-it) worktree <scratch>\c3.worktrees\batch-01-CR-102 branch chantier/batch-01/cr-102-measure-it PR none; CR-104 (2-backlog/P2/104-running-study) worktree <scratch>\c3.worktrees\batch-01-CR-104 branch chantier/batch-01/cr-104-running-study PR none; CR-105 (2-backlog/P2/105-past-study) worktree <scratch>\c3.worktrees\batch-01-CR-105 branch chantier/batch-01/cr-105-past-study PR none; CR-107 (2-backlog/P2/107-change-it) worktree <scratch>\c3.worktrees\batch-01-CR-107 branch chantier/batch-01/cr-107-change-it PR none
+final cost, up to now (nothing runs):
+Spent: unknown: no Foreman transcript recorded
+Chief of Staff, steering the batch (outside the budget): unknown (no Chief of Staff transcript recorded)
+Chief of Staff, grill and specifications with the user (outside the budget): unknown (no Chief of Staff transcript recorded)
+Chief of Staff, whole session: unknown (no Chief of Staff transcript recorded)
+Closed with its final cost unknown, on the user's word: no Foreman transcript recorded
+[exit 0]
+$ [head] chantier status
+error: no running batch: run `chantier open` first; last closed: batch-01
+[exit 2]
+$ [head] chantier cost --batch batch-01
+error: unknown batch batch-01
+[exit 2]
+$ [head] chantier validate
+16 gap(s) in 7 CRs
+gap 2-backlog/P2/101-look-into-it: no summary → summary set 2-backlog/P2/101-look-into-it --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 2-backlog/P2/101-look-into-it/03-change-spec.md: `kind: study`: a batch runs no study: run it in a Researcher session (/chantier:researcher 101-look-into-it), or remove the line if it is a change
+gap 2-backlog/P2/101-look-into-it/notes.md: not in a CR folder's layout (concepts.md, "Change Request")
+gap 2-backlog/P2/102-measure-it: no summary → summary set 2-backlog/P2/102-measure-it --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 2-backlog/P2/102-measure-it/03-change-spec.md: `kind: study`: a batch runs no study: run it in a Researcher session (/chantier:researcher 102-measure-it), or remove the line if it is a change
+gap 2-backlog/P2/102-measure-it/04-study-report.md: not in a CR folder's layout (concepts.md, "Change Request")
+gap 2-backlog/P2/102-measure-it/notes.md: not in a CR folder's layout (concepts.md, "Change Request")
+gap 2-backlog/P2/104-running-study: no summary → summary set 2-backlog/P2/104-running-study --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 2-backlog/P2/104-running-study/03-change-spec.md: `kind: study`: a batch runs no study: run it in a Researcher session (/chantier:researcher 104-running-study), or remove the line if it is a change
+gap 2-backlog/P2/104-running-study/notes.md: not in a CR folder's layout (concepts.md, "Change Request")
+gap 2-backlog/P2/105-past-study: no summary → summary set 2-backlog/P2/105-past-study --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 2-backlog/P2/105-past-study/03-change-spec.md: `kind: study`: a batch runs no study: run it in a Researcher session (/chantier:researcher 105-past-study), or remove the line if it is a change
+gap 2-backlog/P2/105-past-study/04-study-report.md: not in a CR folder's layout (concepts.md, "Change Request")
+gap 2-backlog/P2/105-past-study/notes.md: not in a CR folder's layout (concepts.md, "Change Request")
+gap 2-backlog/P2/107-change-it: no summary → summary set 2-backlog/P2/107-change-it --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 2-backlog/P2/107-change-it/notes.md: not in a CR folder's layout (concepts.md, "Change Request")
+[exit 0]

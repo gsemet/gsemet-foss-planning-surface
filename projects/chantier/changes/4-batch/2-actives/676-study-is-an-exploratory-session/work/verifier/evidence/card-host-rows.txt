@@ -1,0 +1,64 @@
+--- claude host set-own-title [exit 0] 263 chars
+--- claude host ask-questions [exit 0] 542 chars
+--- claude host start-generic-agent [exit 0] 345 chars
+--- claude host start-study-reviewer [exit 0] 485 chars
+--- claude host stop-own-background-task [exit 0] 352 chars
+--- claude host start-researcher [exit 0] 528 chars
+host: claude (this session)
+start-researcher: Start a Researcher's session (untested)
+  `mcp__ccd_session__start_session`: `initiation: "user_asked"`, `title:` the brief's session title, `context: "fresh"`, `use_worktree: false`.
+  Its first message is `/chantier:researcher <slug>`; `model`, `effort`: the lines of `brief researcher <folder>`'s start block.
+  Refused: give the owner one block to paste: open a new session on the main checkout and type `/chantier:researcher <slug>`.
+  This path was never tried for real here.
+--- claude help seat [exit 0] 3063 chars
+--- claude help titles [exit 0] 1905 chars
+--- claude help griller-offline [exit 0] 3769 chars
+--- claude help session-shell [exit 0] 2966 chars
+--- claude help reload [exit 0] 1339 chars
+--- copilot host set-own-title [exit 0] 282 chars
+--- copilot host ask-questions [exit 0] 332 chars
+--- copilot host start-generic-agent [exit 0] 395 chars
+--- copilot host start-study-reviewer [exit 0] 525 chars
+--- copilot host stop-own-background-task [exit 0] 365 chars
+--- copilot host start-researcher [exit 0] 451 chars
+host: copilot (this session)
+start-researcher: Start a Researcher's session (untested)
+  `create_session`: `model` of `brief researcher <folder>`'s start block, `workspace` the repository, `worktree: false`, `title:` its title.
+  Its first message is `/chantier:researcher <slug>`.
+  Refused: give the owner one block to paste: open a new session on the main checkout and type `/chantier:researcher <slug>`.
+  This path was never tried for real here.
+--- copilot help seat [exit 0] 3063 chars
+--- copilot help titles [exit 0] 1905 chars
+--- copilot help griller-offline [exit 0] 3769 chars
+--- copilot help session-shell [exit 0] 2966 chars
+--- copilot help reload [exit 0] 1339 chars
+--- t3code host set-own-title [exit 0] 289 chars
+--- t3code host ask-questions [exit 0] 464 chars
+--- t3code host start-generic-agent [exit 0] 397 chars
+--- t3code host start-study-reviewer [exit 0] 554 chars
+--- t3code host stop-own-background-task [exit 0] 533 chars
+--- t3code host start-researcher [exit 0] 524 chars
+host: t3code (this session)
+start-researcher: Start a Researcher's session (untested)
+  `t3_thread_launch`: `title:` of `brief researcher <folder>`, `message: /chantier:researcher <slug>`, `workspaceStrategy: {"type": "root"}`.
+  `modelSelection`: the `<provider>/<model>` of its start block, effort in `options`; keep the returned `threadId` and `link`.
+  Refused: give the owner one block to paste: open a new session on the main checkout and type `/chantier:researcher <slug>`.
+  This path was never tried for real here.
+--- t3code help seat [exit 0] 3063 chars
+--- t3code help titles [exit 0] 1905 chars
+--- t3code help griller-offline [exit 0] 3769 chars
+--- t3code help session-shell [exit 0] 2966 chars
+--- t3code help reload [exit 0] 1339 chars
+--- help --for researcher [exit 0]
+commands: seat, access, rules, file, triage, summary, brief, models, host, help
+session-shell: chaining or `X=1 cmd`; a wait or a background task; a file write; a text for the forge; a step that is the user's
+grill-backlog: filing, moving, triaging or grouping a CR; the backlog's labels
+session-start: a session's first turn, a failed P6 or P7
+session-start-surface: no `--project`, a `planning:` pointer in AGENTS.md
+seat: `seat` output, a role question, 'become chief of staff' or 'griller'
+first-turn: a session's first message to the user
+reload: 'chantier reload', a skill argument `reload`, a host reload
+titles: a role set or changed, a session to rename
+planning-sync: a `planning sync:` line, a journal `sync-*` line
+griller-offline: the planning sync not running or stopped, in a Griller
+host-compact: a compaction, a compacting setting

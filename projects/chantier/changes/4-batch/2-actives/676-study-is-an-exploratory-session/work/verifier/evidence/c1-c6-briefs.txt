@@ -1,0 +1,383 @@
+
+=== file: [head/claude] file Inbox one -> exit 0
+filed .agents/changes/1-inbox/inbox-one; write the intent and grill the CR here
+
+=== file: [head/claude] file Backlog two -> exit 0
+filed .agents/changes/1-inbox/backlog-two; write the intent and grill the CR here
+
+=== file: [head/claude] file Batch three -> exit 0
+filed .agents/changes/1-inbox/batch-three; write the intent and grill the CR here
+
+=== triage to backlog: [head/claude] triage <scratch>\b\.agents\changes\1-inbox\backlog-two --priority P2 -> exit 0
+triaged .agents/changes/2-backlog/P2/backlog-two (P2)
+spec present in inbox-one False
+spec present in backlog-two False
+
+=== before: base has no researcher: [base/claude] brief researcher -> exit 2
+error: brief: unknown role 'researcher'; roles: cr-driver, pruning-driver, release-driver, stack-driver, qa-driver, study-driver, coder, conflict-resolver, debugger, inspector, investigator, verifier, spec-writer, spec-critic, board-griller, retro-critic, study-reviewer, demo-driver, chief-of-staff, griller, issue-griller, foreman
+
+=== C1 none claude: [head/claude] brief researcher -> exit 0
+session title: [Battle] 💬 B · Researcher
+Read <scratch>/b/.git/chantier/briefs/b/none/none-researcher.md whole, first.
+=== start (not part of the prompt)
+model: opus (claude-opus-5-6, Claude Opus 5.6)
+effort: high
+--- C1 none claude: brief file 5977 bytes
+card whole: True | floor whole: True
+CLI ($CHANTIER): uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" <command>
+Repository: <scratch>/b
+planning folder: <scratch>/b/.agents/changes
+project instructions: <scratch>/b/AGENTS.md
+host: claude
+session title: [Battle] 💬 B · Researcher
+worktrees: <scratch>/b.worktrees/study-<slug>[-<n>]
+issue facts: []
+=== host rows: claude
+`$CHANTIER host <capability>` prints one: set-own-title, effort-at-start, start-generic-agent, start-study-reviewer, stop-own-background-task, ask-questions, run-watcher, compact, reload-after-compact
+
+`help <topic>...`: several in one call.
+
+=== C1 inbox claude: [head/claude] brief researcher inbox-one -> exit 0
+session title: [Battle] 💬 B · Researcher
+Read <scratch>/b/.git/chantier/briefs/b/none/inbox-one-researcher.md whole, first.
+=== start (not part of the prompt)
+model: opus (claude-opus-5-6, Claude Opus 5.6)
+effort: high
+--- C1 inbox claude: brief file 6174 bytes
+card whole: True | floor whole: True
+CLI ($CHANTIER): uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" <command>
+Repository: <scratch>/b
+planning folder: <scratch>/b/.agents/changes
+project instructions: <scratch>/b/AGENTS.md
+host: claude
+session title: [Battle] 💬 B · Researcher
+worktrees: <scratch>/b.worktrees/study-inbox-one[-<n>]
+CR folder: <scratch>/b/.agents/changes/1-inbox/inbox-one
+issue facts: []
+folder fact present: True
+=== host rows: claude
+`$CHANTIER host <capability>` prints one: set-own-title, effort-at-start, start-generic-agent, start-study-reviewer, stop-own-background-task, ask-questions, run-watcher, compact, reload-after-compact
+
+`help <topic>...`: several in one call.
+
+=== C1 backlog claude: [head/claude] brief researcher backlog-two -> exit 0
+session title: [Battle] 💬 B · Researcher
+Read <scratch>/b/.git/chantier/briefs/b/none/backlog-two-researcher.md whole, first.
+=== start (not part of the prompt)
+model: opus (claude-opus-5-6, Claude Opus 5.6)
+effort: high
+--- C1 backlog claude: brief file 6183 bytes
+card whole: True | floor whole: True
+CLI ($CHANTIER): uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" <command>
+Repository: <scratch>/b
+planning folder: <scratch>/b/.agents/changes
+project instructions: <scratch>/b/AGENTS.md
+host: claude
+session title: [Battle] 💬 B · Researcher
+worktrees: <scratch>/b.worktrees/study-backlog-two[-<n>]
+CR folder: <scratch>/b/.agents/changes/2-backlog/P2/backlog-two
+issue facts: []
+folder fact present: True
+=== host rows: claude
+`$CHANTIER host <capability>` prints one: set-own-title, effort-at-start, start-generic-agent, start-study-reviewer, stop-own-background-task, ask-questions, run-watcher, compact, reload-after-compact
+
+`help <topic>...`: several in one call.
+
+=== C1 none copilot: [head/copilot] brief researcher -> exit 0
+session title: [Battle] 💬 B · Researcher
+Read <scratch>/b/.git/chantier/briefs/b/none/none-researcher.md whole, first.
+=== start (not part of the prompt)
+model: claude-opus-5.6 (claude-opus-5.6, Claude Opus 5.6)
+--- C1 none copilot: brief file 5979 bytes
+card whole: True | floor whole: True
+CLI ($CHANTIER): uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" <command>
+Repository: <scratch>/b
+planning folder: <scratch>/b/.agents/changes
+project instructions: <scratch>/b/AGENTS.md
+host: copilot
+session title: [Battle] 💬 B · Researcher
+worktrees: <scratch>/b.worktrees/study-<slug>[-<n>]
+issue facts: []
+=== host rows: copilot
+`$CHANTIER host <capability>` prints one: set-own-title, effort-at-start, start-generic-agent, start-study-reviewer, stop-own-background-task, ask-questions, run-watcher, compact, reload-after-compact
+
+`help <topic>...`: several in one call.
+
+=== C1 inbox copilot: [head/copilot] brief researcher inbox-one -> exit 0
+session title: [Battle] 💬 B · Researcher
+Read <scratch>/b/.git/chantier/briefs/b/none/inbox-one-researcher.md whole, first.
+=== start (not part of the prompt)
+model: claude-opus-5.6 (claude-opus-5.6, Claude Opus 5.6)
+--- C1 inbox copilot: brief file 6176 bytes
+card whole: True | floor whole: True
+CLI ($CHANTIER): uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" <command>
+Repository: <scratch>/b
+planning folder: <scratch>/b/.agents/changes
+project instructions: <scratch>/b/AGENTS.md
+host: copilot
+session title: [Battle] 💬 B · Researcher
+worktrees: <scratch>/b.worktrees/study-inbox-one[-<n>]
+CR folder: <scratch>/b/.agents/changes/1-inbox/inbox-one
+issue facts: []
+folder fact present: True
+=== host rows: copilot
+`$CHANTIER host <capability>` prints one: set-own-title, effort-at-start, start-generic-agent, start-study-reviewer, stop-own-background-task, ask-questions, run-watcher, compact, reload-after-compact
+
+`help <topic>...`: several in one call.
+
+=== C1 backlog copilot: [head/copilot] brief researcher backlog-two -> exit 0
+session title: [Battle] 💬 B · Researcher
+Read <scratch>/b/.git/chantier/briefs/b/none/backlog-two-researcher.md whole, first.
+=== start (not part of the prompt)
+model: claude-opus-5.6 (claude-opus-5.6, Claude Opus 5.6)
+--- C1 backlog copilot: brief file 6185 bytes
+card whole: True | floor whole: True
+CLI ($CHANTIER): uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" <command>
+Repository: <scratch>/b
+planning folder: <scratch>/b/.agents/changes
+project instructions: <scratch>/b/AGENTS.md
+host: copilot
+session title: [Battle] 💬 B · Researcher
+worktrees: <scratch>/b.worktrees/study-backlog-two[-<n>]
+CR folder: <scratch>/b/.agents/changes/2-backlog/P2/backlog-two
+issue facts: []
+folder fact present: True
+=== host rows: copilot
+`$CHANTIER host <capability>` prints one: set-own-title, effort-at-start, start-generic-agent, start-study-reviewer, stop-own-background-task, ask-questions, run-watcher, compact, reload-after-compact
+
+`help <topic>...`: several in one call.
+
+=== C1 none t3code: [head/t3code] brief researcher -> exit 0
+session title: [Battle] 💬 B · Researcher
+Read <scratch>/b/.git/chantier/briefs/b/none/none-researcher.md whole, first.
+=== start (not part of the prompt)
+model: claude-opus-5-6 next=gemini-4-neon, gpt-6.2-astra
+effort: high
+offered: not told (pass --offered <provider>/<model>)
+--- C1 none t3code: brief file 5977 bytes
+card whole: True | floor whole: True
+CLI ($CHANTIER): uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" <command>
+Repository: <scratch>/b
+planning folder: <scratch>/b/.agents/changes
+project instructions: <scratch>/b/AGENTS.md
+host: t3code
+session title: [Battle] 💬 B · Researcher
+worktrees: <scratch>/b.worktrees/study-<slug>[-<n>]
+issue facts: []
+=== host rows: t3code
+`$CHANTIER host <capability>` prints one: set-own-title, effort-at-start, start-generic-agent, start-study-reviewer, stop-own-background-task, ask-questions, run-watcher, compact, reload-after-compact
+
+`help <topic>...`: several in one call.
+
+=== C1 inbox t3code: [head/t3code] brief researcher inbox-one -> exit 0
+session title: [Battle] 💬 B · Researcher
+Read <scratch>/b/.git/chantier/briefs/b/none/inbox-one-researcher.md whole, first.
+=== start (not part of the prompt)
+model: claude-opus-5-6 next=gemini-4-neon, gpt-6.2-astra
+effort: high
+offered: not told (pass --offered <provider>/<model>)
+--- C1 inbox t3code: brief file 6174 bytes
+card whole: True | floor whole: True
+CLI ($CHANTIER): uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" <command>
+Repository: <scratch>/b
+planning folder: <scratch>/b/.agents/changes
+project instructions: <scratch>/b/AGENTS.md
+host: t3code
+session title: [Battle] 💬 B · Researcher
+worktrees: <scratch>/b.worktrees/study-inbox-one[-<n>]
+CR folder: <scratch>/b/.agents/changes/1-inbox/inbox-one
+issue facts: []
+folder fact present: True
+=== host rows: t3code
+`$CHANTIER host <capability>` prints one: set-own-title, effort-at-start, start-generic-agent, start-study-reviewer, stop-own-background-task, ask-questions, run-watcher, compact, reload-after-compact
+
+`help <topic>...`: several in one call.
+
+=== C1 backlog t3code: [head/t3code] brief researcher backlog-two -> exit 0
+session title: [Battle] 💬 B · Researcher
+Read <scratch>/b/.git/chantier/briefs/b/none/backlog-two-researcher.md whole, first.
+=== start (not part of the prompt)
+model: claude-opus-5-6 next=gemini-4-neon, gpt-6.2-astra
+effort: high
+offered: not told (pass --offered <provider>/<model>)
+--- C1 backlog t3code: brief file 6183 bytes
+card whole: True | floor whole: True
+CLI ($CHANTIER): uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" <command>
+Repository: <scratch>/b
+planning folder: <scratch>/b/.agents/changes
+project instructions: <scratch>/b/AGENTS.md
+host: t3code
+session title: [Battle] 💬 B · Researcher
+worktrees: <scratch>/b.worktrees/study-backlog-two[-<n>]
+CR folder: <scratch>/b/.agents/changes/2-backlog/P2/backlog-two
+issue facts: []
+folder fact present: True
+=== host rows: t3code
+`$CHANTIER host <capability>` prints one: set-own-title, effort-at-start, start-generic-agent, start-study-reviewer, stop-own-background-task, ask-questions, run-watcher, compact, reload-after-compact
+
+`help <topic>...`: several in one call.
+
+=== C1 relative path: [head/claude] brief researcher .agents/changes/1-inbox/inbox-one -> exit 0
+session title: [Battle] 💬 B · Researcher
+Read <scratch>/b/.git/chantier/briefs/b/none/inbox-one-researcher.md whole, first.
+=== start (not part of the prompt)
+model: opus (claude-opus-5-6, Claude Opus 5.6)
+effort: high
+
+=== C1 unknown folder: [head/claude] brief researcher nope -> exit 2
+error: brief: nope is not a CR folder of 1-inbox, 2-backlog/P1..P4 or 3-ready: a spec role works on an item of the inbox, the backlog or `3-ready`
+
+=== before: base study-reviewer on a study folder: [base/claude] brief study-reviewer inbox-one -> exit 0
+chantier study-reviewer for the Chief of Staff, in the project <scratch>/b.
+Read <scratch>/b/.git/chantier/briefs/b/none/inbox-one-study-reviewer.md whole, first.
+=== start (not part of the prompt)
+agent: chantier:study-reviewer
+model: fable (claude-fable-5-2, Claude Fable 5.2) next=opus (claude-opus-5-6, Claude Opus 5.6)
+effort: medium
+
+=== C6 inbox claude: [head/claude] brief study-reviewer inbox-one -> exit 0
+chantier study-reviewer for the Researcher, in the project <scratch>/b.
+Read <scratch>/b/.git/chantier/briefs/b/none/inbox-one-study-reviewer.md whole, first.
+=== start (not part of the prompt)
+agent: chantier:study-reviewer
+model: fable (claude-fable-5-2, Claude Fable 5.2) next=opus (claude-opus-5-6, Claude Opus 5.6)
+effort: medium
+first line ok: True
+--- C6 inbox claude: brief file 3293 bytes
+card whole: True | floor whole: True
+CLI ($CHANTIER): uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" <command>
+Repository: <scratch>/b
+CR folder: <scratch>/b/.agents/changes/1-inbox/inbox-one
+issue facts: []
+=== host rows: claude
+end-turn-background: End a subagent's turn with nothing running in the background (proved)
+  The host asks a subagent for its hand-back at once (`[handback-send-enforce] Your report has not been delivered. Call SubagentHandback…`).
+  It asks before a resumed worker's reply arrives; a background shell's end wakes the subagent (the CI wait of `driver.md`).
+
+`help <topic>...`: several in one call.
+
+=== C6 backlog claude: [head/claude] brief study-reviewer backlog-two -> exit 0
+chantier study-reviewer for the Researcher, in the project <scratch>/b.
+Read <scratch>/b/.git/chantier/briefs/b/none/backlog-two-study-reviewer.md whole, first.
+=== start (not part of the prompt)
+agent: chantier:study-reviewer
+model: fable (claude-fable-5-2, Claude Fable 5.2) next=opus (claude-opus-5-6, Claude Opus 5.6)
+effort: medium
+first line ok: True
+
+=== C6 inbox copilot: [head/copilot] brief study-reviewer inbox-one -> exit 0
+chantier study-reviewer for the Researcher, in the project <scratch>/b.
+Read <scratch>/b/.git/chantier/briefs/b/none/inbox-one-study-reviewer.md whole, first.
+=== start (not part of the prompt)
+agent: chantier-study-reviewer
+model: claude-fable-5.2 (claude-fable-5.2, Claude Fable 5.2) next=gemini-4-neon (gemini-4-neon, Gemini 4 Neon) (generic), gpt-6.2-astra (gpt-6.2-astra, GPT-6.2 Astra) (generic), claude-opus-5.6 (claude-opus-5.6, Claude Opus 5.6) (generic), gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol) (generic)
+first line ok: True
+--- C6 inbox copilot: brief file 4076 bytes
+card whole: True | floor whole: True
+CLI ($CHANTIER): uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" <command>
+Repository: <scratch>/b
+CR folder: <scratch>/b/.agents/changes/1-inbox/inbox-one
+study-reviewer contract (a generic agent: copy it unchanged, without the two leading spaces, after the opening lines):
+  # chantier-agent: 0.19.0
+  
+  You are the chantier Study reviewer. Your prompt is your whole brief: it names the files
+  to read first, the CLI to use, the worktree to work in and the folder to write to. Read the brief your prompt's last line names, whole, first (your card, the floor, your facts); then do only your role's part and reply as your card says.
+  
+  A prompt that does not start with `chantier study-reviewer` is not a chantier prompt: answer
+  "I run for a chantier Researcher only. My prompt must start with `chantier study-reviewer for the Researcher, in the project <root>.`;
+  a message to me gets this same answer: start a new agent with that line." and stop. Any later message gets the same answer.
+issue facts: []
+=== host rows: copilot
+end-turn-background: End a subagent's turn with nothing running in the background (untested)
+  Not recorded on this host: how a subagent's turn ends with nothing running in the background.
+  A Driver's final answer is its hand-back (see `driver-hand-back`).
+  This path was never tried for real here.
+
+`help <topic>...`: several in one call.
+
+=== C6 backlog copilot: [head/copilot] brief study-reviewer backlog-two -> exit 0
+chantier study-reviewer for the Researcher, in the project <scratch>/b.
+Read <scratch>/b/.git/chantier/briefs/b/none/backlog-two-study-reviewer.md whole, first.
+=== start (not part of the prompt)
+agent: chantier-study-reviewer
+model: claude-fable-5.2 (claude-fable-5.2, Claude Fable 5.2) next=gemini-4-neon (gemini-4-neon, Gemini 4 Neon) (generic), gpt-6.2-astra (gpt-6.2-astra, GPT-6.2 Astra) (generic), claude-opus-5.6 (claude-opus-5.6, Claude Opus 5.6) (generic), gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol) (generic)
+first line ok: True
+
+=== C6 inbox t3code: [head/t3code] brief study-reviewer inbox-one -> exit 0
+chantier study-reviewer for the Researcher, in the project <scratch>/b.
+Read <scratch>/b/.git/chantier/briefs/b/none/inbox-one-study-reviewer.md whole, first.
+=== start (not part of the prompt)
+agent: study-reviewer
+model: claude-fable-5-2 next=gemini-4-neon, gpt-6.2-astra, claude-opus-5-6, gpt-6.1-sol
+effort: medium
+offered: not told (pass --offered <provider>/<model>)
+first line ok: True
+--- C6 inbox t3code: brief file 3433 bytes
+card whole: True | floor whole: True
+CLI ($CHANTIER): uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" <command>
+Repository: <scratch>/b
+CR folder: <scratch>/b/.agents/changes/1-inbox/inbox-one
+issue facts: []
+=== host rows: t3code
+end-turn-background: End a subagent's turn with nothing running in the background (untested)
+  A thread that completed is not woken by its background task: the command's end and its printed lines reach no one.
+  Never end the turn on a background wait: wait inside it with a bounded poll (`help ci`); stop your own background tasks before the final answer.
+  For a `delegate_task` child, follow its completion notice instead of polling with `task_status`.
+  This path was never tried for real here.
+
+`help <topic>...`: several in one call.
+
+=== C6 backlog t3code: [head/t3code] brief study-reviewer backlog-two -> exit 0
+chantier study-reviewer for the Researcher, in the project <scratch>/b.
+Read <scratch>/b/.git/chantier/briefs/b/none/backlog-two-study-reviewer.md whole, first.
+=== start (not part of the prompt)
+agent: study-reviewer
+model: claude-fable-5-2 next=gemini-4-neon, gpt-6.2-astra, claude-opus-5-6, gpt-6.1-sol
+effort: medium
+offered: not told (pass --offered <provider>/<model>)
+first line ok: True
+
+=== C6 offered listed: [head/t3code] brief study-reviewer inbox-one --offered codex/gpt-6.2-astra -> exit 0
+chantier study-reviewer for the Researcher, in the project <scratch>/b.
+Read <scratch>/b/.git/chantier/briefs/b/none/inbox-one-study-reviewer.md whole, first.
+=== start (not part of the prompt)
+agent: study-reviewer
+model: codex/gpt-6.2-astra skipped=claude-fable-5-2 (not offered), gemini-4-neon (not offered), claude-opus-5-6 (not offered), gpt-6.1-sol (not offered)
+effort: medium
+
+=== C6 offered claude: [head/t3code] brief study-reviewer inbox-one --offered claudeAgent/claude-opus-5-6 -> exit 0
+chantier study-reviewer for the Researcher, in the project <scratch>/b.
+Read <scratch>/b/.git/chantier/briefs/b/none/inbox-one-study-reviewer.md whole, first.
+=== start (not part of the prompt)
+agent: study-reviewer
+model: claudeAgent/claude-opus-5-6 skipped=claude-fable-5-2 (not offered), gemini-4-neon (not offered), gpt-6.2-astra (not offered), gpt-6.1-sol (not offered)
+effort: medium
+
+=== C6 offered unlisted: [head/t3code] brief study-reviewer inbox-one --offered codex/gpt-9 -> exit 2
+error: role "study-reviewer": none of its models is available: claude-fable-5-2, gemini-4-neon, gpt-6.2-astra, claude-opus-5-6, gpt-6.1-sol; add one under hosts.t3code.roles.study-reviewer.model, or set model: inherit there to run the parent's model
+
+=== C6 models: [head/t3code] models -> exit 0
+models (t3code)
+board-griller: claude-opus-5-6, gemini-4-neon, gpt-6.2-astra (defaults)
+coder: claude-sonnet-5-6, gemini-4-carbon, gpt-6.1-sol (defaults)
+coder escalation: claude-opus-5-6, gemini-4-neon, gpt-6.2-astra (defaults)
+conflict-resolver: claude-sonnet-5-6, gemini-4-carbon, gpt-6.1-terra (defaults)
+conflict-resolver escalation: claude-opus-5-6, gemini-4-neon, gpt-6.2-astra (defaults)
+cr-driver: claude-sonnet-5-6, gemini-4-carbon, gpt-6.1-terra (defaults)
+debugger: claude-sonnet-5-6, gemini-4-carbon, gpt-6.1-terra (defaults)
+debugger escalation: claude-opus-5-6, gemini-4-neon, gpt-6.2-astra (defaults)
+demo-driver: claude-sonnet-5-6, gemini-4-carbon, gpt-6.1-terra (defaults)
+foreman: claude-sonnet-5-6, gemini-4-carbon, gpt-6.1-terra (defaults)
+inspector: claude-sonnet-5-6, gemini-4-carbon, gpt-6.1-sol (defaults)
+investigator: claude-sonnet-5-6, gemini-4-hydrogen, gpt-5.6-luna (defaults)
+pruning-driver: claude-sonnet-5-6, gemini-4-carbon, gpt-6.1-terra (defaults)
+qa-driver: claude-sonnet-5-6, gemini-4-carbon, gpt-6.1-terra (defaults)
+release-driver: claude-sonnet-5-6, gemini-4-carbon, gpt-6.1-terra (defaults)
+researcher: claude-opus-5-6, gemini-4-neon, gpt-6.2-astra (defaults)
+retro-critic: claude-fable-5-2, gemini-4-neon, gpt-6.2-astra, claude-opus-5-6, gpt-6.1-sol (defaults)
+spec-critic: claude-fable-5-2, gemini-4-neon, gpt-6.2-astra, claude-opus-5-6, gpt-6.1-sol (defaults)
+spec-writer: claude-opus-5-6, gemini-4-neon, gpt-6.2-astra (defaults)
+stack-driver: claude-sonnet-5-6, gemini-4-carbon, gpt-6.1-terra (defaults)
+study-reviewer: claude-fable-5-2, gemini-4-neon, gpt-6.2-astra, claude-opus-5-6, gpt-6.1-sol (defaults)
+verifier: claude-sonnet-5-6, gemini-4-carbon, gpt-6.1-terra (defaults)
+issue-griller: claude-opus-5-6, gemini-4-neon, gpt-6.2-astra (board-griller's list)

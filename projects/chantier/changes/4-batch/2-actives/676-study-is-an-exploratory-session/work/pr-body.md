@@ -33,6 +33,7 @@ Grade: 2
 - **UNVERIFIED:** no real run on T3 Code (a Researcher thread started from another session, corrected midway, reviewed on demand). Starting a Researcher from another session is marked untested on the three hosts; where it is refused, you get a block to paste.
 - On a study an earlier version recorded and finished: the line told when its wait is met still ends in a `take` that is now refused, and outside a stack one that carries a dropped change's commits says not to merge it and offers no way to clean it.
 - A recorded study with a finished PR that sits in a stack is refused a worker brief, so a restack conflict on it gets no conflict resolver.
+- On Claude Code, `note` and `phase` on a study an earlier version recorded and left working crash with `KeyError: 'study-driver'`. Only a batch upgraded while a study Driver runs meets it; `take` and `next` still name `order drop`.
 - The diagrams in `docs/` and Chantier Web's help texts do not show the Researcher yet.
 
 <details>
@@ -44,6 +45,7 @@ Grade: 2
 - `study-reviewer`: its parent is the Researcher, its card is rewritten, and it reads a study folder with no change specification.
 - The batch: joining refuses `kind: study`, `take` refuses one already recorded, `validate` reports `kind: study` and a stray `pr: yes`. The study Driver's agents, card and paths are removed; past studies stay readable.
 - Routing cards, host rows, the after-compaction hook, shipped defaults, docs and the eval kit follow.
+- The role cards under `references/` go from 730,899 bytes to 730,216 bytes in total.
 
 ## Human decisions
 
@@ -60,11 +62,11 @@ Grade: 2
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `2fcf020`: `just check-changed origin/main` and `just roles` pass; `just mod` and the `stack` scenario unit (338 of 338 checks, over its time budget) passed on the same tree before the rebase commit
-- [ ] Evidence: before at `6408774`, after at `6408774` with the change uncommitted (transcripts of `brief researcher`, the three endings, `just mod`)
+- [x] Local gates at `2fcf020`: long gate `just scenario` pass (a first run failed one timing check, "a live lease is never named", and passed on the second run at the same head); `just check-changed origin/main` and `just roles` pass
+- [x] Evidence: before at `98be76d`, after at `2fcf020` (the CLI run on temporary projects)
 - [x] Review: approved at `2fcf020`
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `2fcf020`, except the real T3 Code run (see Known gaps)
+- [x] CI green at `2fcf020`
 
 </details>
 

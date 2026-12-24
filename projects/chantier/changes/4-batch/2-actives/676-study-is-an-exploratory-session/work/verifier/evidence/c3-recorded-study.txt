@@ -1,0 +1,349 @@
+===== the batch as the earlier version (base 98be76df) records it
+$ [base] chantier file 'Look into it'
+filed .agents/changes/1-inbox/look-into-it; write the intent and grill the CR here
+[exit 0]
+$ [base] chantier file 'Measure it'
+filed .agents/changes/1-inbox/measure-it; write the intent and grill the CR here
+[exit 0]
+$ [base] chantier file 'Harness it'
+filed .agents/changes/1-inbox/harness-it; write the intent and grill the CR here
+[exit 0]
+$ [base] chantier file 'Running study'
+filed .agents/changes/1-inbox/running-study; write the intent and grill the CR here
+[exit 0]
+$ [base] chantier file 'Past study'
+filed .agents/changes/1-inbox/past-study; write the intent and grill the CR here
+[exit 0]
+$ [base] chantier file 'Past PR study'
+filed .agents/changes/1-inbox/past-pr-study; write the intent and grill the CR here
+[exit 0]
+$ [base] chantier file 'Change it'
+filed .agents/changes/1-inbox/change-it; write the intent and grill the CR here
+[exit 0]
+$ [base] chantier open '<scratch>/c3/.agents/changes/1-inbox/look-into-it' '<scratch>/c3/.agents/changes/1-inbox/measure-it' '<scratch>/c3/.agents/changes/1-inbox/harness-it' '<scratch>/c3/.agents/changes/1-inbox/running-study' '<scratch>/c3/.agents/changes/1-inbox/past-study' '<scratch>/c3/.agents/changes/1-inbox/past-pr-study' '<scratch>/c3/.agents/changes/1-inbox/change-it' --default-branch main --slots 6
+opened batch-01 on claude: 7 CRs, 6 slots, parallel, steering foreman
+next: complete the brief .agents/changes/4-batch/brief.md, then start the Foreman: its first step is `brief foreman --batch <b> --epoch <n>`
+CR-101 Look into it: 1-inbox/look-into-it -> 4-batch/1-pending/101-look-into-it
+CR-102 Measure it: 1-inbox/measure-it -> 4-batch/1-pending/102-measure-it
+CR-103 Harness it: 1-inbox/harness-it -> 4-batch/1-pending/103-harness-it
+CR-104 Running study: 1-inbox/running-study -> 4-batch/1-pending/104-running-study
+CR-105 Past study: 1-inbox/past-study -> 4-batch/1-pending/105-past-study
+CR-106 Past PR study: 1-inbox/past-pr-study -> 4-batch/1-pending/106-past-pr-study
+CR-107 Change it: 1-inbox/change-it -> 4-batch/1-pending/107-change-it
+watch: not running: for the Chief of Staff, start in the background: uvx --from "<home>/Projets/chantier" chantier --skill "<home>/Projets/chantier/skills/chantier" watch --after 7 --stream; after the user's no, at each user message: uvx --from "<home>/Projets/chantier" chantier --skill "<home>/Projets/chantier/skills/chantier" watch --once --after 7
+[exit 0]
+$ [base] chantier foreman set local_foreman_t --epoch 1
+foreman local_foreman_t epoch 1
+next: $CHANTIER brief foreman --batch batch-01 --epoch 1
+[exit 0]
+$ [base] chantier take CR-105 --epoch 1
+took CR-105 (1 of 6 slots held), lease 1 until 17:40:32 UTC
+CR-105 "Past study" (study) working in batch batch-01 (parallel)
+cli: uvx --from "<home>/Projets/chantier" chantier --skill "<home>/Projets/chantier/skills/chantier" <command> --batch batch-01
+brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+project instructions: <scratch>/c3/AGENTS.md
+specification: <scratch>/c3/.agents/changes/4-batch/2-actives/105-past-study/03-change-spec.md
+folder: <scratch>/c3/.agents/changes/4-batch/2-actives/105-past-study (work/, evidence/)
+work: <scratch>/c3/.agents/changes/4-batch/2-actives/105-past-study/work
+scratch: <scratch>/c3/.agents/changes/4-batch/2-actives/105-past-study/work/scratch
+worktree: <scratch>\c3.worktrees\batch-01-CR-105 (detached, the study Driver's own, removed at its end)
+PR: none; head -
+rounds: 0 of 3
+notes: none
+timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-105 renew --lease 1)
+brief: uvx --from "<home>/Projets/chantier" chantier --skill "<home>/Projets/chantier/skills/chantier" brief study-driver CR-105 --lease 1 --batch batch-01
+next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
+[exit 0]
+$ [base] chantier handback CR-105 ready 04-study-report.md --no-pr --lease 1
+[driver CR-105→foreman] hand-back findings ready: 04-study-report.md
+CR-105 findings ready: it opens no PR; the user's `order accept CR-105` ends it done
+show the user each warning before `order accept CR-105 --note "<the user's words>"` (`help no-pr-accept`)
+next: send the hand-back line above to the Foreman; nothing else is due from you
+[exit 0]
+$ [base] chantier take CR-102 --epoch 1
+took CR-102 (1 of 6 slots held), lease 1 until 17:40:57 UTC
+CR-102 "Measure it" (study) working in batch batch-01 (parallel)
+cli: uvx --from "<home>/Projets/chantier" chantier --skill "<home>/Projets/chantier/skills/chantier" <command> --batch batch-01
+brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+project instructions: <scratch>/c3/AGENTS.md
+specification: <scratch>/c3/.agents/changes/4-batch/2-actives/102-measure-it/03-change-spec.md
+folder: <scratch>/c3/.agents/changes/4-batch/2-actives/102-measure-it (work/, evidence/)
+work: <scratch>/c3/.agents/changes/4-batch/2-actives/102-measure-it/work
+scratch: <scratch>/c3/.agents/changes/4-batch/2-actives/102-measure-it/work/scratch
+worktree: <scratch>\c3.worktrees\batch-01-CR-102 (detached, the study Driver's own, removed at its end)
+PR: none; head -
+rounds: 0 of 3
+notes: none
+timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-102 renew --lease 1)
+brief: uvx --from "<home>/Projets/chantier" chantier --skill "<home>/Projets/chantier/skills/chantier" brief study-driver CR-102 --lease 1 --batch batch-01
+next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
+[exit 0]
+$ [base] chantier handback CR-102 ready 04-study-report.md --no-pr --lease 1
+[driver CR-102→foreman] hand-back findings ready: 04-study-report.md
+CR-102 findings ready: it opens no PR; the user's `order accept CR-102` ends it done
+show the user each warning before `order accept CR-102 --note "<the user's words>"` (`help no-pr-accept`)
+next: send the hand-back line above to the Foreman; nothing else is due from you
+[exit 0]
+$ [base] chantier order accept CR-105 --note kept
+[chief-of-staff→foreman] order O-1: accept CR-105 kept
+done CR-105: accepted with no PR (kept), moved to 3-done
+[exit 0]
+$ [base] chantier take CR-104 --epoch 1
+took CR-104 (1 of 6 slots held), lease 1 until 17:41:21 UTC
+CR-104 "Running study" (study) working in batch batch-01 (parallel)
+cli: uvx --from "<home>/Projets/chantier" chantier --skill "<home>/Projets/chantier/skills/chantier" <command> --batch batch-01
+brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+project instructions: <scratch>/c3/AGENTS.md
+specification: <scratch>/c3/.agents/changes/4-batch/2-actives/104-running-study/03-change-spec.md
+folder: <scratch>/c3/.agents/changes/4-batch/2-actives/104-running-study (work/, evidence/)
+work: <scratch>/c3/.agents/changes/4-batch/2-actives/104-running-study/work
+scratch: <scratch>/c3/.agents/changes/4-batch/2-actives/104-running-study/work/scratch
+worktree: <scratch>\c3.worktrees\batch-01-CR-104 (detached, the study Driver's own, removed at its end)
+PR: none; head -
+rounds: 0 of 3
+notes: none
+timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-104 renew --lease 1)
+brief: uvx --from "<home>/Projets/chantier" chantier --skill "<home>/Projets/chantier/skills/chantier" brief study-driver CR-104 --lease 1 --batch batch-01
+next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
+[exit 0]
+$ [base] chantier agents set CR-104 agent-study-1 --epoch 1
+CR-104 → agent-study-1
+[exit 0]
+-- record edited: CR-103 and CR-106 ready with a PR (no forge here)
+$ [base] chantier order merged CR-106
+[chief-of-staff→foreman] order O-2: merged CR-106
+merged CR-106: moved to 3-done
+[exit 0]
+record: [('CR-101', 'study', 'queued', False), ('CR-102', 'study', 'ready', False), ('CR-103', 'study', 'ready', True), ('CR-104', 'study', 'working', False), ('CR-105', 'study', 'done', False), ('CR-106', 'study', 'merged', True), ('CR-107', 'change', 'queued', False)]
+-- the same two commands of the running study's Driver, with the base CLI
+$ [base] chantier note CR-104 'base note'
+ok
+context: not measured (no steering transcript recorded); autocompact 300000 (Claude Code compacts), maximum 400000
+[exit 0]
+$ [base] chantier phase CR-104 study --note 'base phase'
+ok
+context: not measured (no steering transcript recorded); autocompact 300000 (Claude Code compacts), maximum 400000
+[exit 0]
+
+===== the same batch with the head CLI (2fcf020a)
+$ [head] chantier status
+batch-01 running steering Foreman shape parallel live 1/6 queued 2 foreman local_foreman_t e1 heartbeat never spent unknown
+batch: shape parallel; slots 1/6; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: CR-103 (the Foreman); merges: the user; floor: <home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier/references/floor.md (after a compaction, run your brief again)
+last closed: none
+forge reader: none running; its last read of the forge is none yet, so a merge since then is not shown here
+figures: 7 CRs: 1 merged, 1 done, 2 ready, 1 working, 2 queued; started 1 min ago; spent unknown; no merged CR priced yet
+merged in this batch (1 of 7):
+  CR-106 Past PR study | https://gitlab.example.com/acme/demo/-/merge_requests/1 | - | 2026-12-24T17:31:26Z
+server: not running
+watcher: not running
+CR-101 queued r0/3 - | long gate - | -
+CR-102 findings ready r0/3 - | long gate exempt: no PR: nothing is delivered | a study: its report is its result | -
+CR-103 ready to merge r0/3 https://gitlab.example.com/acme/demo/-/merge_requests/1 | long gate - | -
+CR-104 working r0/3 - | long gate - | step: study r1 | -
+CR-105 done r0/3 - | long gate exempt: no PR: nothing is delivered | -
+CR-106 merged r0/3 https://gitlab.example.com/acme/demo/-/merge_requests/1 | long gate - | -
+CR-107 queued r0/3 - | long gate - | -
+handed back: 🔵 findings ready CR-102 measure-it no PR | findings: 04-study-report.md | a study: its report is its result | show the user each warning, then `order accept CR-102 --note "<the user's words>"` (`help no-pr-accept`)
+handed back: 🟢 ready to merge CR-103 harness-it https://gitlab.example.com/acme/demo/-/merge_requests/1 | owed before the merge: its long gate passes at aaaaaaa (the Foreman); no verdict VERIFIED at aaaaaaa | long gate CR-103 at aaaaaaa: not run | `help merge`
+orders the CLI applied, the Foreman marks each `order done <O-k> --epoch <n>`: O-1 accept CR-105 kept; O-2 merged CR-106
+another session wrote 1-inbox/look-into-it (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+another session wrote 1-inbox/measure-it (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+another session wrote 1-inbox/harness-it (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+another session wrote 1-inbox/running-study (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+another session wrote 1-inbox/past-study (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+another session wrote 1-inbox/past-pr-study (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+another session wrote 1-inbox/change-it (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+watch: not running: for the Chief of Staff, start in the background: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" watch --after 7 --stream; after the user's no, at each user message: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" watch --once --after 7
+[exit 0]
+$ [head] chantier take CR-101 --epoch 1
+error: refused: CR-101 is a study, and a batch runs no study: `order drop CR-101 --note P1..P4` on the user's word, then run it in a Researcher session (/chantier:researcher 101-look-into-it)
+[exit 2]
+$ [head] chantier round CR-101
+error: refused: CR-101 is a study, and a batch runs no study: `order drop CR-101 --note P1..P4` on the user's word, then run it in a Researcher session (/chantier:researcher 101-look-into-it)
+[exit 2]
+$ [head] chantier brief cr-driver CR-101 --lease 1
+error: refused: CR-101 is a study, and a batch runs no study: `order drop CR-101 --note P1..P4` on the user's word, then run it in a Researcher session (/chantier:researcher 101-look-into-it)
+[exit 2]
+$ [head] chantier next CR-101
+next: CR-101 is a study, and a batch runs no study: `order drop CR-101 --note P1..P4` on the user's word, then run it in a Researcher session (/chantier:researcher 101-look-into-it)
+[exit 0]
+$ [head] chantier judge CR-101 --epoch 1
+error: judge CR-101: CR-101 is queued, not handed back; nothing to word yet; `status` shows the batch
+[exit 2]
+$ [head] chantier next --epoch 1
+due: CR-101 is a study, and a batch runs no study: `order drop CR-101 --note P1..P4` on the user's word, then run it in a Researcher session (/chantier:researcher 101-look-into-it)
+due: CR-104 is a study, and a batch runs no study: `order drop CR-104 --note P1..P4` on the user's word, then run it in a Researcher session (/chantier:researcher 104-running-study)
+due: a free slot (1 of 6 held): take now, in this order, as far as the slots go: CR-107 (`take CR-107 --epoch 1`). The user's priority note on a CR goes before this order. Only an unmet `after`, a hold or a park keeps a CR back; in doubt, send `chain <cr> after <cr>: <reason>` and take the next one
+due: CR-102 handed back findings-ready, no ask yet (`asks "findings-ready CR-102 …"`)
+due: CR-103 handed back ready-to-merge, no ask yet (`asks "ready-to-merge CR-103 …"`)
+due: order O-1 accept CR-105 kept: the CLI applied it; `order done O-1 --epoch 1`
+due: order O-2 merged CR-106: the CLI applied it; `order done O-2 --epoch 1`
+[exit 0]
+
+-- CR-104: a study the earlier version left working, its Driver's agent recorded
+$ [head] chantier next CR-104
+next: CR-104 is a study, and a batch runs no study: `order drop CR-104 --note P1..P4` on the user's word, then run it in a Researcher session (/chantier:researcher 104-running-study)
+[exit 0]
+$ [head] chantier take CR-104 --epoch 1
+error: refused: CR-104 is a study, and a batch runs no study: `order drop CR-104 --note P1..P4` on the user's word, then run it in a Researcher session (/chantier:researcher 104-running-study)
+[exit 2]
+$ [head] chantier round CR-104
+error: refused: CR-104 is a study, and a batch runs no study: `order drop CR-104 --note P1..P4` on the user's word, then run it in a Researcher session (/chantier:researcher 104-running-study)
+[exit 2]
+$ [head] chantier note CR-104 'still here'
+Traceback (most recent call last):
+  File "<frozen runpy>", line 201, in _run_module_as_main
+  File "<frozen runpy>", line 87, in _run_code
+  File "<home>\Projets\chantier.worktrees\batch-37-CR-676\.venv\Scripts\chantier.exe\__main__.py", line 10, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "<home>\Projets\chantier.worktrees\batch-37-CR-676\skills\chantier\scripts\cli\src\chantier\cli.py", line 297, in main
+    result: Any = args.fn(args)
+                  ~~~~~~~^^^^^^
+  File "<home>\Projets\chantier.worktrees\batch-37-CR-676\skills\chantier\scripts\cli\src\chantier\commands\registry.py", line 30, in run
+    return handler(args)
+  File "<home>\Projets\chantier.worktrees\batch-37-CR-676\skills\chantier\scripts\cli\src\chantier\commands\driver_notes.py", line 45, in note
+    context = driver_context_line(repo, b.record, c.agent)
+  File "<home>\Projets\chantier.worktrees\batch-37-CR-676\skills\chantier\scripts\cli\src\chantier\commands\context_size.py", line 131, in driver_context_line
+    return context_line(repo, d, agent)
+  File "<home>\Projets\chantier.worktrees\batch-37-CR-676\skills\chantier\scripts\cli\src\chantier\commands\context_size.py", line 122, in context_line
+    return f"{head}; {limits_text(repo, d, agent, n)}"
+                      ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<home>\Projets\chantier.worktrees\batch-37-CR-676\skills\chantier\scripts\cli\src\chantier\commands\context_size.py", line 84, in limits_text
+    window = _window(d, role, auto)
+  File "<home>\Projets\chantier.worktrees\batch-37-CR-676\skills\chantier\scripts\cli\src\chantier\commands\context_size.py", line 64, in _window
+    if d.host == "claude" and role_agents(d.playbook, d.host)[role] is None:
+                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'study-driver'
+[exit 1]
+$ [head] chantier phase CR-104 study --note measuring
+Traceback (most recent call last):
+  File "<frozen runpy>", line 201, in _run_module_as_main
+  File "<frozen runpy>", line 87, in _run_code
+  File "<home>\Projets\chantier.worktrees\batch-37-CR-676\.venv\Scripts\chantier.exe\__main__.py", line 10, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "<home>\Projets\chantier.worktrees\batch-37-CR-676\skills\chantier\scripts\cli\src\chantier\cli.py", line 297, in main
+    result: Any = args.fn(args)
+                  ~~~~~~~^^^^^^
+  File "<home>\Projets\chantier.worktrees\batch-37-CR-676\skills\chantier\scripts\cli\src\chantier\commands\registry.py", line 30, in run
+    return handler(args)
+  File "<home>\Projets\chantier.worktrees\batch-37-CR-676\skills\chantier\scripts\cli\src\chantier\commands\driver_notes.py", line 120, in phase
+    context = [driver_context_line(repo, b.record, c.agent)] if measured else []
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\Projets\chantier.worktrees\batch-37-CR-676\skills\chantier\scripts\cli\src\chantier\commands\context_size.py", line 131, in driver_context_line
+    return context_line(repo, d, agent)
+  File "<home>\Projets\chantier.worktrees\batch-37-CR-676\skills\chantier\scripts\cli\src\chantier\commands\context_size.py", line 122, in context_line
+    return f"{head}; {limits_text(repo, d, agent, n)}"
+                      ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<home>\Projets\chantier.worktrees\batch-37-CR-676\skills\chantier\scripts\cli\src\chantier\commands\context_size.py", line 84, in limits_text
+    window = _window(d, role, auto)
+  File "<home>\Projets\chantier.worktrees\batch-37-CR-676\skills\chantier\scripts\cli\src\chantier\commands\context_size.py", line 64, in _window
+    if d.host == "claude" and role_agents(d.playbook, d.host)[role] is None:
+                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'study-driver'
+[exit 1]
+
+-- CR-103: ready with its PR
+$ [head] chantier next CR-103
+next: The merge, then the archive.
+[exit 0]
+$ [head] chantier take CR-103 --epoch 1
+error: refused: CR-103 is a study, and a batch runs no study: handed back with its PR https://gitlab.example.com/acme/demo/-/merge_requests/1, it ends with the user's merge (`judge CR-103`, then `order merged CR-103`)
+[exit 2]
+$ [head] chantier judge CR-103 --epoch 1
+ask: ready-to-merge CR-103 harness-it https://gitlab.example.com/acme/demo/-/merge_requests/1 a study; its report: <scratch>/c3/.agents/changes/4-batch/1-pending/103-harness-it/04-study-report.md; delivered by the PR: none listed; owed before the merge: its long gate passes at aaaaaaa (the Foreman); no verdict VERIFIED at aaaaaaa
+handed back: 🟢 ready to merge CR-103 harness-it https://gitlab.example.com/acme/demo/-/merge_requests/1 | owed before the merge: its long gate passes at aaaaaaa (the Foreman); no verdict VERIFIED at aaaaaaa | long gate CR-103 at aaaaaaa: not run | `help merge`
+decide: send it with `judge CR-103 --record ["<one sentence>"] --epoch 1`; the merge is the user's
+[exit 0]
+$ [head] chantier order merged CR-103
+[chief-of-staff→foreman] order O-3: merged CR-103
+merged CR-103: moved to 3-done
+[exit 0]
+
+-- the ways out
+$ [head] chantier order accept CR-102 --note ok
+[chief-of-staff→foreman] order O-4: accept CR-102 ok
+done CR-102: accepted with no PR (ok), moved to 3-done
+[exit 0]
+$ [head] chantier order drop CR-101 --note P2
+[chief-of-staff→foreman] order O-5: drop CR-101 2-backlog/P2
+dropped CR-101 to 2-backlog/P2: 2-backlog/P2/101-look-into-it
+[exit 0]
+$ [head] chantier order drop CR-104 --note P2
+[chief-of-staff→foreman] order O-6: drop CR-104 2-backlog/P2
+CR-104 is live: the Foreman stops its Driver, then `chantier cancel CR-104`
+[exit 0]
+$ [head] chantier cancel CR-104 --epoch 1
+cancelled CR-104 to 2-backlog/P2; stopped 0: none
+[exit 0]
+$ [head] chantier order drop CR-107 --note P2
+[chief-of-staff→foreman] order O-7: drop CR-107 2-backlog/P2
+dropped CR-107 to 2-backlog/P2: 2-backlog/P2/107-change-it
+every CR is merged, done or cancelled, not paused: orders pending O-6; `chantier pause --epoch <n>` once they are done
+[exit 0]
+$ [head] chantier status
+batch-01 running steering Foreman shape parallel live 0/6 queued 0 foreman local_foreman_t e1 heartbeat never spent unknown
+batch: shape parallel; slots 0/6; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier/references/floor.md (after a compaction, run your brief again)
+every CR is merged, done or cancelled, not paused: orders pending O-6; `chantier pause --epoch <n>`
+last closed: none
+forge reader: none running; its last read of the forge is none yet, so a merge since then is not shown here
+figures: 7 CRs: 2 merged, 2 done, 3 cancelled; started 2 min ago; spent unknown; no merged CR priced yet
+merged in this batch (2 of 7):
+  CR-103 Harness it | https://gitlab.example.com/acme/demo/-/merge_requests/1 | - | 2026-12-24T17:31:51Z
+  CR-106 Past PR study | https://gitlab.example.com/acme/demo/-/merge_requests/1 | - | 2026-12-24T17:31:26Z
+server: not running
+watcher: not running
+CR-101 cancelled r0/3 - | long gate - | -
+CR-102 done r0/3 - | long gate exempt: no PR: nothing is delivered | -
+CR-103 merged r0/3 https://gitlab.example.com/acme/demo/-/merge_requests/1 | long gate - | -
+CR-104 cancelled r0/3 - | long gate - | -
+CR-105 done r0/3 - | long gate exempt: no PR: nothing is delivered | -
+CR-106 merged r0/3 https://gitlab.example.com/acme/demo/-/merge_requests/1 | long gate - | -
+CR-107 cancelled r0/3 - | long gate - | -
+orders pending: O-6 drop CR-104 2-backlog/P2
+orders the CLI applied, the Foreman marks each `order done <O-k> --epoch <n>`: O-1 accept CR-105 kept; O-2 merged CR-106; O-3 merged CR-103; O-4 accept CR-102 ok; O-5 drop CR-101 2-backlog/P2; O-7 drop CR-107 2-backlog/P2
+watch: not running: for the Chief of Staff, start in the background: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" watch --after 7 --stream; after the user's no, at each user message: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" watch --once --after 7
+[exit 0]
+record: [('CR-101', 'cancelled'), ('CR-102', 'done'), ('CR-103', 'merged'), ('CR-104', 'cancelled'), ('CR-105', 'done'), ('CR-106', 'merged'), ('CR-107', 'cancelled')]
+-- every order marked done
+$ [head] chantier pause --epoch 1
+cleanup: CR-102 worktree and branch already gone
+cleanup: CR-103 worktree and branch already gone
+cleanup: CR-105 worktree and branch already gone
+cleanup: CR-106 worktree and branch already gone
+paused batch-01: cost to date below
+report: <scratch>\c3\.agents\changes\4-batch\STATUS.md
+Spent: unknown (no Foreman transcript recorded)
+[exit 0]
+$ [head] chantier close --unpriced --yes
+closed batch-01: its files are deleted, 4 CRs archived
+4 CRs move from 3-done to 5-archives: CR-102, CR-103, CR-105, CR-106
+retro: no retro
+record: .agents/changes/5-archives/batches/batch-01.json closed
+the trashed CRs and the merged and done CRs' leftovers, to remove on the same word where they still exist (`git worktree remove --force`, `git branch -D`; for a folder git no longer knows, `git worktree prune` once it is deleted): none
+kept, moved out with their work: CR-101 (2-backlog/P2/101-look-into-it) worktree <scratch>\c3.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-look-into-it PR none; CR-104 (2-backlog/P2/104-running-study) worktree <scratch>\c3.worktrees\batch-01-CR-104 branch chantier/batch-01/cr-104-running-study PR none; CR-107 (2-backlog/P2/107-change-it) worktree <scratch>\c3.worktrees\batch-01-CR-107 branch chantier/batch-01/cr-107-change-it PR none
+final cost, up to now (nothing runs):
+Spent: unknown: no Foreman transcript recorded
+Chief of Staff, steering the batch (outside the budget): unknown (no Chief of Staff transcript recorded)
+Chief of Staff, grill and specifications with the user (outside the budget): unknown (no Chief of Staff transcript recorded)
+Chief of Staff, whole session: unknown (no Chief of Staff transcript recorded)
+Closed with its final cost unknown, on the user's word: no Foreman transcript recorded
+[exit 0]
+$ [head] chantier validate
+8 gap(s) in 7 CRs
+gap 2-backlog/P2/101-look-into-it: no summary → summary set 2-backlog/P2/101-look-into-it --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 2-backlog/P2/101-look-into-it/03-change-spec.md: `kind: study`: a batch runs no study: run it in a Researcher session (/chantier:researcher 101-look-into-it), or remove the line if it is a change
+gap 2-backlog/P2/101-look-into-it/notes.md: not in a CR folder's layout (concepts.md, "Change Request")
+gap 2-backlog/P2/104-running-study: no summary → summary set 2-backlog/P2/104-running-study --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 2-backlog/P2/104-running-study/03-change-spec.md: `kind: study`: a batch runs no study: run it in a Researcher session (/chantier:researcher 104-running-study), or remove the line if it is a change
+gap 2-backlog/P2/104-running-study/notes.md: not in a CR folder's layout (concepts.md, "Change Request")
+gap 2-backlog/P2/107-change-it: no summary → summary set 2-backlog/P2/107-change-it --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 2-backlog/P2/107-change-it/notes.md: not in a CR folder's layout (concepts.md, "Change Request")
+[exit 0]

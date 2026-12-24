@@ -1,0 +1,67 @@
+
+===== base
+$ [base] chantier file 'Look into it'
+filed .agents/changes/1-inbox/look-into-it; write the intent and grill the CR here
+[exit 0]
+$ [base] chantier file 'Change it'
+filed .agents/changes/1-inbox/change-it; write the intent and grill the CR here
+[exit 0]
+$ [base] chantier open .agents/changes/1-inbox/look-into-it .agents/changes/1-inbox/change-it --default-branch main
+opened batch-01 on claude: 2 CRs, 4 slots, parallel, steering foreman
+next: complete the brief .agents/changes/4-batch/brief.md, then start the Foreman: its first step is `brief foreman --batch <b> --epoch <n>`
+CR-101 Look into it: 1-inbox/look-into-it -> 4-batch/1-pending/101-look-into-it
+CR-102 Change it: 1-inbox/change-it -> 4-batch/1-pending/102-change-it
+watch: not running: for the Chief of Staff, start in the background: uvx --from "<home>/Projets/chantier" chantier --skill "<home>/Projets/chantier/skills/chantier" watch --after 2 --stream; after the user's no, at each user message: uvx --from "<home>/Projets/chantier" chantier --skill "<home>/Projets/chantier/skills/chantier" watch --once --after 2
+[exit 0]
+record: [('CR-101', 'study', 'queued'), ('CR-102', 'change', 'queued')]
+
+===== head
+$ [head] chantier file 'Look into it'
+filed .agents/changes/1-inbox/look-into-it; write the intent and grill the CR here
+[exit 0]
+$ [head] chantier file 'Change it'
+filed .agents/changes/1-inbox/change-it; write the intent and grill the CR here
+[exit 0]
+$ [head] chantier open .agents/changes/1-inbox/look-into-it .agents/changes/1-inbox/change-it --default-branch main
+error: refused: look-into-it is a study (kind: study in its specification); a batch runs no study: run it in a Researcher session (/chantier:researcher look-into-it), or remove the line if it is a change
+[exit 2]
+-- open: planning tree 15 entries before, 16 after; changed: ['changes/4-batch']
+$ [head] chantier open .agents/changes/1-inbox/look-into-it --release 1 --default-branch main
+error: refused: look-into-it is a study (kind: study in its specification); a batch runs no study: run it in a Researcher session (/chantier:researcher look-into-it), or remove the line if it is a change
+[exit 2]
+-- open: planning tree 16 entries before, 16 after; changed: none
+inbox: ['change-it', 'look-into-it']
+$ [head] chantier open .agents/changes/1-inbox/change-it --default-branch main
+opened batch-01 on claude: 1 CRs, 4 slots, parallel, steering foreman
+next: complete the brief .agents/changes/4-batch/brief.md, then start the Foreman: its first step is `brief foreman --batch <b> --epoch <n>`
+CR-101 Change it: 1-inbox/change-it -> 4-batch/1-pending/101-change-it
+watch: not running: for the Chief of Staff, start in the background: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" watch --after 2 --stream; after the user's no, at each user message: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" watch --once --after 2
+[exit 0]
+$ [head] chantier order add --note .agents/changes/1-inbox/look-into-it
+error: refused: look-into-it is a study (kind: study in its specification); a batch runs no study: run it in a Researcher session (/chantier:researcher look-into-it), or remove the line if it is a change
+[exit 2]
+-- order add: planning tree 29 entries before, 29 after; changed: none
+$ [head] chantier order add --fix-for CR-101 --note .agents/changes/1-inbox/look-into-it
+error: refused: look-into-it is a study (kind: study in its specification); a batch runs no study: run it in a Researcher session (/chantier:researcher look-into-it), or remove the line if it is a change
+[exit 2]
+-- order add: planning tree 29 entries before, 29 after; changed: none
+-- the `kind: study` line removed
+$ [head] chantier file Plain
+filed .agents/changes/1-inbox/plain; write the intent and grill the CR here
+[exit 0]
+$ [head] chantier order add --note .agents/changes/1-inbox/plain
+[chief-of-staff→foreman] order O-1: add <scratch>\c2h\.agents\changes\1-inbox\plain
+added CR-102, queued
+[exit 0]
+$ [head] chantier order add --note .agents/changes/1-inbox/look-into-it
+[chief-of-staff→foreman] order O-2: add <scratch>\c2h\.agents\changes\1-inbox\look-into-it
+added CR-103, queued
+[exit 0]
+record: [('CR-101', 'release', 'queued', '101-change-it'), ('CR-102', 'change', 'queued', '102-plain'), ('CR-103', 'change', 'queued', '103-look-into-it')]
+$ [head] chantier file 'Fix study'
+filed .agents/changes/1-inbox/fix-study; write the intent and grill the CR here
+[exit 0]
+$ [head] chantier order add --fix-for CR-101 --note .agents/changes/1-inbox/fix-study
+error: refused: fix-study is a study (kind: study in its specification); a batch runs no study: run it in a Researcher session (/chantier:researcher fix-study), or remove the line if it is a change
+[exit 2]
+-- order add --fix-for: planning tree 41 entries before, 41 after; changed: none

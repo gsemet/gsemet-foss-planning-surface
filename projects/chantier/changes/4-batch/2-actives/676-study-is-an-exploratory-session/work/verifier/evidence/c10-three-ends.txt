@@ -1,0 +1,146 @@
+
+===== c10: end NOTHING
+$ chantier file Is the cache worth it --title Is the cache worth it
+filed .agents/changes/1-inbox/is-the-cache-worth-it; write the intent and grill the CR here
+[exit 0]
+$ chantier summary lint .agents/changes/1-inbox/is-the-cache-worth-it
+1 gap(s) in 1 CRs
+1-inbox/is-the-cache-worth-it: no summary → summary set 1-inbox/is-the-cache-worth-it --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+[exit 2]
+brief's last line: Read <scratch>/c10/.git/chantier/briefs/c10/none/is-the-cache-worth-it-researcher.md whole, first.
+$ git -C <scratch>\c10 worktree add --detach <scratch>\c10.worktrees\study-is-the-cache-worth-it main
+HEAD is now at bcc3f9c init
+Preparing worktree (detached HEAD bcc3f9c)
+[exit 0]
+$ git -C <scratch>\c10.worktrees\study-is-the-cache-worth-it status --short --branch
+## HEAD (no branch)
+[exit 0]
+$ chantier triage .agents/changes/1-inbox/is-the-cache-worth-it --done --note No change: the owner keeps it as is
+archived .agents/changes/5-archives/261224-1737-is-the-cache-worth-it: done with no PR, no batch
+[exit 0]
+$ git -C <scratch>\c10 worktree remove <scratch>\c10.worktrees\study-is-the-cache-worth-it
+fatal: '<scratch>\c10.worktrees\study-is-the-cache-worth-it' contains modified or untracked files, use --force to delete it
+[exit 128]
+  (untracked prototype kept in the worktree; `--force` not in the card)
+main checkout status: clean
+
+===== c10: end ONE CR
+$ chantier file Why is the load slow --title Why is the load slow
+filed .agents/changes/1-inbox/why-is-the-load-slow; write the intent and grill the CR here
+[exit 0]
+$ chantier summary lint .agents/changes/1-inbox/why-is-the-load-slow
+1 gap(s) in 1 CRs
+1-inbox/why-is-the-load-slow: no summary → summary set 1-inbox/why-is-the-load-slow --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+[exit 2]
+brief's last line: Read <scratch>/c10/.git/chantier/briefs/c10/none/why-is-the-load-slow-researcher.md whole, first.
+$ git -C <scratch>\c10 worktree add --detach <scratch>\c10.worktrees\study-why-is-the-load-slow main
+HEAD is now at bcc3f9c init
+Preparing worktree (detached HEAD bcc3f9c)
+[exit 0]
+$ git -C <scratch>\c10.worktrees\study-why-is-the-load-slow status --short --branch
+## HEAD (no branch)
+[exit 0]
+$ git -C <scratch>\c10 worktree remove <scratch>\c10.worktrees\study-why-is-the-load-slow
+fatal: '<scratch>\c10.worktrees\study-why-is-the-load-slow' contains modified or untracked files, use --force to delete it
+[exit 128]
+  (untracked prototype kept in the worktree; `--force` not in the card)
+main checkout status: clean
+folder stays: True .agents/changes/1-inbox/why-is-the-load-slow
+$ chantier triage .agents/changes/1-inbox/why-is-the-load-slow --ready
+triaged .agents/changes/3-ready/why-is-the-load-slow
+[exit 0]
+
+===== c10: end SEVERAL
+$ chantier file Which store fits --title Which store fits
+filed .agents/changes/1-inbox/which-store-fits; write the intent and grill the CR here
+[exit 0]
+$ chantier summary lint .agents/changes/1-inbox/which-store-fits
+1 gap(s) in 1 CRs
+1-inbox/which-store-fits: no summary → summary set 1-inbox/which-store-fits --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+[exit 2]
+brief's last line: Read <scratch>/c10/.git/chantier/briefs/c10/none/which-store-fits-researcher.md whole, first.
+$ git -C <scratch>\c10 worktree add --detach <scratch>\c10.worktrees\study-which-store-fits main
+HEAD is now at bcc3f9c init
+Preparing worktree (detached HEAD bcc3f9c)
+[exit 0]
+$ git -C <scratch>\c10.worktrees\study-which-store-fits status --short --branch
+## HEAD (no branch)
+[exit 0]
+$ chantier file Cache the reads: from the study which-store-fits, 04-study-report.md --title Cache the reads
+filed .agents/changes/1-inbox/cache-the-reads; write the intent and grill the CR here
+[exit 0]
+$ chantier file Drop the full scan: from the study which-store-fits, 04-study-report.md --title Drop the full scan
+filed .agents/changes/1-inbox/drop-the-full-scan; write the intent and grill the CR here
+[exit 0]
+$ chantier triage .agents/changes/1-inbox/which-store-fits --done --note Two changes, filed
+archived .agents/changes/5-archives/261224-1737-which-store-fits: done with no PR, no batch
+[exit 0]
+$ git -C <scratch>\c10 worktree remove <scratch>\c10.worktrees\study-which-store-fits
+fatal: '<scratch>\c10.worktrees\study-which-store-fits' contains modified or untracked files, use --force to delete it
+[exit 128]
+  (untracked prototype kept in the worktree; `--force` not in the card)
+main checkout status: clean
+  5-archives/261224-1737-is-the-cache-worth-it: ['01-intent.md', '02-answers.md', '04-study-report.md', 'delivery.md', 'intake', 'prototypes']
+  5-archives/261224-1737-which-store-fits: ['01-intent.md', '02-answers.md', '04-study-report.md', 'delivery.md', 'intake', 'prototypes']
+
+validate exit 0: 4 gap(s) in 5 CRs
+gap 1-inbox/cache-the-reads: no summary → summary set 1-inbox/cache-the-reads --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 1-inbox/drop-the-full-scan: no summary → summary set 1-inbox/drop-the-full-scan --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 3-ready/why-is-the-load-slow: no summary → summary set 3-ready/why-is-the-load-slow --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 3-ready/why-is-the-load-slow/04-study-report.md: not in a CR folder's layout (concepts.md, "Change Request")
+
+===== ONE CR joins a batch once it has its specification
+$ chantier open .agents/changes/3-ready/why-is-the-load-slow --default-branch main
+opened batch-01 on claude: 1 CRs, 4 slots, parallel, steering foreman
+next: complete the brief .agents/changes/4-batch/brief.md, then start the Foreman: its first step is `brief foreman --batch <b> --epoch <n>`
+CR-101 Make the load fast: 3-ready/why-is-the-load-slow -> 4-batch/1-pending/101-why-is-the-load-slow
+watch: not running: for the Chief of Staff, start in the background: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" watch --after 5 --stream; after the user's no, at each user message: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" watch --once --after 5
+[exit 0]
+
+===== beside a live Chief of Staff (the batch above holds the lease)
+$ chantier seat
+seat none
+another session wrote 1-inbox/is-the-cache-worth-it (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+another session wrote 1-inbox/why-is-the-load-slow (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+another session wrote 1-inbox/which-store-fits (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+another session wrote 1-inbox/cache-the-reads (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+another session wrote 1-inbox/drop-the-full-scan (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+[exit 0]
+$ chantier file Is the queue needed --title Is the queue needed
+filed .agents/changes/1-inbox/is-the-queue-needed; write the intent and grill the CR here
+[exit 0]
+$ chantier summary lint .agents/changes/1-inbox/is-the-queue-needed
+1 gap(s) in 1 CRs
+1-inbox/is-the-queue-needed: no summary → summary set 1-inbox/is-the-queue-needed --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+[exit 2]
+brief's last line: Read <scratch>/c10/.git/chantier/briefs/c10/batch-01/is-the-queue-needed-researcher.md whole, first.
+$ git -C <scratch>\c10 worktree add --detach <scratch>\c10.worktrees\study-is-the-queue-needed main
+HEAD is now at bcc3f9c init
+Preparing worktree (detached HEAD bcc3f9c)
+[exit 0]
+$ git -C <scratch>\c10.worktrees\study-is-the-queue-needed status --short --branch
+## HEAD (no branch)
+[exit 0]
+$ chantier triage .agents/changes/1-inbox/is-the-queue-needed --done --note No
+archived .agents/changes/5-archives/261224-1738-is-the-queue-needed: done with no PR, no batch
+[exit 0]
+$ git -C <scratch>\c10 worktree remove <scratch>\c10.worktrees\study-is-the-queue-needed
+fatal: '<scratch>\c10.worktrees\study-is-the-queue-needed' contains modified or untracked files, use --force to delete it
+[exit 128]
+  (untracked prototype kept in the worktree; `--force` not in the card)
+main checkout status: clean
+
+===== a study folder taken from the backlog, end NOTHING
+$ chantier file Old question --title Old question
+filed .agents/changes/1-inbox/old-question; write the intent and grill the CR here
+[exit 0]
+$ chantier triage .agents/changes/1-inbox/old-question --priority P2
+triaged .agents/changes/2-backlog/P2/old-question (P2)
+[exit 0]
+$ chantier triage .agents/changes/2-backlog/P2/old-question --done --note Answered
+archived .agents/changes/5-archives/261224-1738-old-question: done with no PR, no batch
+[exit 0]
+  5-archives/261224-1737-is-the-cache-worth-it: ['01-intent.md', '02-answers.md', '04-study-report.md', 'delivery.md', 'intake', 'prototypes']
+  5-archives/261224-1737-which-store-fits: ['01-intent.md', '02-answers.md', '04-study-report.md', 'delivery.md', 'intake', 'prototypes']
+  5-archives/261224-1738-is-the-queue-needed: ['01-intent.md', '02-answers.md', '04-study-report.md', 'delivery.md', 'intake', 'prototypes']
+  5-archives/261224-1738-old-question: ['04-study-report.md', 'delivery.md', 'intake']

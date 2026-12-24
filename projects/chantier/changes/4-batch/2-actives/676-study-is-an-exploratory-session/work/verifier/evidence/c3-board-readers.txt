@@ -1,0 +1,9 @@
+board batch.times:
+  CR-101 record runs=0 segments=0
+  CR-102 record runs=1 segments=1
+  CR-103 record runs=0 segments=0
+  CR-104 record runs=1 segments=1
+  CR-105 record runs=1 segments=1
+  CR-106 record runs=0 segments=0
+  CR-107 record runs=0 segments=0
+board history records: [('batch-01', 'closed', [('CR-101', 'dropped', 'study'), ('CR-102', 'dropped', 'study'), ('CR-103', 'merged', 'study'), ('CR-104', 'dropped', 'study'), ('CR-105', 'dropped', 'study'), ('CR-106', 'merged', 'study'), ('CR-107', 'dropped', 'change')])]

@@ -1,0 +1,145 @@
+
+===== base: validate
+$ [base] chantier file Study
+filed .agents/changes/1-inbox/study; write the intent and grill the CR here
+[exit 0]
+$ [base] chantier file Stray
+filed .agents/changes/1-inbox/stray; write the intent and grill the CR here
+[exit 0]
+$ [base] chantier file Both
+filed .agents/changes/1-inbox/both; write the intent and grill the CR here
+[exit 0]
+$ [base] chantier file 'Later section'
+filed .agents/changes/1-inbox/later-section; write the intent and grill the CR here
+[exit 0]
+$ [base] chantier file 'Done study'
+filed .agents/changes/1-inbox/done-study; write the intent and grill the CR here
+[exit 0]
+$ [base] chantier triage '<scratch>/c4b/.agents/changes/1-inbox/done-study' --done --note kept
+archived .agents/changes/5-archives/261224-1732-done-study: done with no PR, no batch
+[exit 0]
+$ [base] chantier file Prune
+filed .agents/changes/1-inbox/prune; write the intent and grill the CR here
+[exit 0]
+$ [base] chantier validate
+6 gap(s) in 6 CRs
+gap 1-inbox/both: no summary → summary set 1-inbox/both --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 1-inbox/later-section: no summary → summary set 1-inbox/later-section --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 1-inbox/prune: no summary → summary set 1-inbox/prune --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 1-inbox/stray: no summary → summary set 1-inbox/stray --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 1-inbox/stray/03-change-spec.md: `pr: yes` has no effect without a `kind: study` line
+gap 1-inbox/study: no summary → summary set 1-inbox/study --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+[exit 0]
+===== base: kind: pruning at the join
+$ [base] chantier open '<scratch>/c4b/.agents/changes/1-inbox/prune' --release 1 --default-branch main
+error: refused: CR-101 is a pruning (kind: pruning in its specification); it cannot join as a release
+[exit 2]
+$ [base] chantier open '<scratch>/c4b/.agents/changes/1-inbox/prune' --default-branch main
+opened batch-01 on claude: 1 CRs, 4 slots, parallel, steering foreman
+next: complete the brief .agents/changes/4-batch/brief.md, then start the Foreman: its first step is `brief foreman --batch <b> --epoch <n>`
+CR-101 Prune: 1-inbox/prune -> 4-batch/1-pending/101-prune
+watch: not running: for the Chief of Staff, start in the background: uvx --from "<home>/Projets/chantier" chantier --skill "<home>/Projets/chantier/skills/chantier" watch --after 6 --stream; after the user's no, at each user message: uvx --from "<home>/Projets/chantier" chantier --skill "<home>/Projets/chantier/skills/chantier" watch --once --after 6
+[exit 0]
+record: [('CR-101', 'pruning', 'queued')]
+$ [base] chantier foreman set local_foreman_t --epoch 1
+foreman local_foreman_t epoch 1
+next: $CHANTIER brief foreman --batch batch-01 --epoch 1
+[exit 0]
+$ [base] chantier take CR-101 --epoch 1
+took CR-101 (1 of 4 slots held), lease 1 until 17:42:50 UTC
+CR-101 "Prune" (pruning) working in batch batch-01 (parallel)
+cli: uvx --from "<home>/Projets/chantier" chantier --skill "<home>/Projets/chantier/skills/chantier" <command> --batch batch-01
+brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+project instructions: <scratch>/c4b/AGENTS.md
+specification: <scratch>/c4b/.agents/changes/4-batch/2-actives/101-prune/03-change-spec.md
+folder: <scratch>/c4b/.agents/changes/4-batch/2-actives/101-prune (work/, evidence/)
+work: <scratch>/c4b/.agents/changes/4-batch/2-actives/101-prune/work
+scratch: <scratch>/c4b/.agents/changes/4-batch/2-actives/101-prune/work/scratch
+worktree: <scratch>\c4b.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-prune base origin/main; not created yet: a Driver creates it first
+PR: none; head -
+rounds: 0 of 3
+notes: none
+gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  [ ] long gate passed (gate CR-101 <name> --lease <n> (none in chantier.yaml: ask the steering session); none in the project's rules: handback CR-101 ready --no-gate "<rule>")
+  [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
+timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-101 renew --lease 1)
+brief: uvx --from "<home>/Projets/chantier" chantier --skill "<home>/Projets/chantier/skills/chantier" brief pruning-driver CR-101 --lease 1 --batch batch-01
+next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
+[exit 0]
+
+===== head: validate
+$ [head] chantier file Study
+filed .agents/changes/1-inbox/study; write the intent and grill the CR here
+[exit 0]
+$ [head] chantier file Stray
+filed .agents/changes/1-inbox/stray; write the intent and grill the CR here
+[exit 0]
+$ [head] chantier file Both
+filed .agents/changes/1-inbox/both; write the intent and grill the CR here
+[exit 0]
+$ [head] chantier file 'Later section'
+filed .agents/changes/1-inbox/later-section; write the intent and grill the CR here
+[exit 0]
+$ [head] chantier file 'Done study'
+filed .agents/changes/1-inbox/done-study; write the intent and grill the CR here
+[exit 0]
+$ [head] chantier triage '<scratch>/c4h/.agents/changes/1-inbox/done-study' --done --note kept
+archived .agents/changes/5-archives/261224-1732-done-study: done with no PR, no batch
+[exit 0]
+$ [head] chantier file Prune
+filed .agents/changes/1-inbox/prune; write the intent and grill the CR here
+[exit 0]
+$ [head] chantier validate
+9 gap(s) in 6 CRs
+gap 1-inbox/both: no summary → summary set 1-inbox/both --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 1-inbox/both/03-change-spec.md: `kind: study`: a batch runs no study: run it in a Researcher session (/chantier:researcher both), or remove the line if it is a change
+gap 1-inbox/both/03-change-spec.md: `pr: yes` has no effect on any CR
+gap 1-inbox/later-section: no summary → summary set 1-inbox/later-section --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 1-inbox/prune: no summary → summary set 1-inbox/prune --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 1-inbox/stray: no summary → summary set 1-inbox/stray --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 1-inbox/stray/03-change-spec.md: `pr: yes` has no effect on any CR
+gap 1-inbox/study: no summary → summary set 1-inbox/study --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 1-inbox/study/03-change-spec.md: `kind: study`: a batch runs no study: run it in a Researcher session (/chantier:researcher study), or remove the line if it is a change
+[exit 0]
+===== head: kind: pruning at the join
+$ [head] chantier open '<scratch>/c4h/.agents/changes/1-inbox/prune' --release 1 --default-branch main
+error: refused: CR-101 is a pruning (kind: pruning in its specification); it cannot join as a release
+[exit 2]
+$ [head] chantier open '<scratch>/c4h/.agents/changes/1-inbox/prune' --default-branch main
+opened batch-01 on claude: 1 CRs, 4 slots, parallel, steering foreman
+next: complete the brief .agents/changes/4-batch/brief.md, then start the Foreman: its first step is `brief foreman --batch <b> --epoch <n>`
+CR-101 Prune: 1-inbox/prune -> 4-batch/1-pending/101-prune
+watch: not running: for the Chief of Staff, start in the background: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" watch --after 6 --stream; after the user's no, at each user message: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" watch --once --after 6
+[exit 0]
+record: [('CR-101', 'pruning', 'queued')]
+$ [head] chantier foreman set local_foreman_t --epoch 1
+foreman local_foreman_t epoch 1
+next: $CHANTIER brief foreman --batch batch-01 --epoch 1
+[exit 0]
+$ [head] chantier take CR-101 --epoch 1
+took CR-101 (1 of 4 slots held), lease 1 until 17:42:59 UTC
+CR-101 "Prune" (pruning) working in batch batch-01 (parallel)
+cli: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" <command> --batch batch-01
+brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+project instructions: <scratch>/c4h/AGENTS.md
+specification: <scratch>/c4h/.agents/changes/4-batch/2-actives/101-prune/03-change-spec.md
+folder: <scratch>/c4h/.agents/changes/4-batch/2-actives/101-prune (work/, evidence/)
+work: <scratch>/c4h/.agents/changes/4-batch/2-actives/101-prune/work
+scratch: <scratch>/c4h/.agents/changes/4-batch/2-actives/101-prune/work/scratch
+worktree: <scratch>\c4h.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-prune base origin/main; not created yet: a Driver creates it first
+PR: none; head -
+rounds: 0 of 3
+notes: none
+gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  [ ] long gate passed (gate CR-101 <name> --lease <n> (none in chantier.yaml: ask the steering session); none in the project's rules: handback CR-101 ready --no-gate "<rule>")
+  [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
+timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-101 renew --lease 1)
+brief: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-676" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier" brief pruning-driver CR-101 --lease 1 --batch batch-01
+next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
+[exit 0]

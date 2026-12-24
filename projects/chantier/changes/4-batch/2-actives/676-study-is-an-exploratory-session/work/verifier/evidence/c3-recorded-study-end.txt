@@ -1,0 +1,45 @@
+$ [head] chantier cancel CR-104 --epoch 1
+cancelled CR-104 to 2-backlog/P2; stopped 0: none
+[exit 0]
+$ [head] chantier order drop CR-102 --note P2
+[chief-of-staff→foreman] order O-6: drop CR-102 2-backlog/P2
+CR-102 is live: the Foreman stops its Driver, then `chantier cancel CR-102`
+[exit 0]
+$ [head] chantier cancel CR-102 --epoch 1
+cancelled CR-102 to 2-backlog/P2; stopped 0: none
+[exit 0]
+$ [head] chantier order drop CR-105 --note P2
+[chief-of-staff→foreman] order O-7: drop CR-105 2-backlog/P2
+CR-105 is live: the Foreman stops its Driver, then `chantier cancel CR-105`
+[exit 0]
+$ [head] chantier cancel CR-105 --epoch 1
+cancelled CR-105 to 2-backlog/P2; stopped 0: none
+every CR is merged or cancelled, not paused: orders pending O-4, O-6, O-7; `chantier pause --epoch <n>` once they are done
+[exit 0]
+$ [head] chantier order done O-2 --epoch 1
+O-2 done
+next: order O-3 drop CR-101 2-backlog/P2: the CLI applied it; `order done O-3 --epoch 1` (+4 more: `next --epoch 1`)
+[exit 0]
+$ [head] chantier order done O-3 --epoch 1
+O-3 done
+next: order O-4 drop CR-104 2-backlog/P2: pending; do your part, then `order done O-4 --epoch 1` (+3 more: `next --epoch 1`)
+[exit 0]
+$ [head] chantier order done O-4 --epoch 1
+O-4 done
+next: order O-5 drop CR-107 2-backlog/P2: the CLI applied it; `order done O-5 --epoch 1` (+2 more: `next --epoch 1`)
+[exit 0]
+$ [head] chantier order done O-5 --epoch 1
+O-5 done
+next: order O-6 drop CR-102 2-backlog/P2: pending; do your part, then `order done O-6 --epoch 1` (+1 more: `next --epoch 1`)
+[exit 0]
+$ [head] chantier order done O-6 --epoch 1
+O-6 done
+next: order O-7 drop CR-105 2-backlog/P2: pending; do your part, then `order done O-7 --epoch 1`
+[exit 0]
+$ [head] chantier order done O-7 --epoch 1
+O-7 done
+next: nothing due: wait
+[exit 0]
+$ [head] chantier close --unpriced --yes
+error: cannot close batch-01: it is running, not paused; `pause --epoch <n>` comes first. Nothing was deleted.
+[exit 2]

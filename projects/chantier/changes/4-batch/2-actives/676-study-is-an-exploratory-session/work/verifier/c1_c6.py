@@ -8,7 +8,7 @@ from pathlib import Path
 
 from probe import SCRATCH, chantier, clean, new
 
-WT = Path("C:/Users/gaeta/Projets/chantier.worktrees/batch-37-CR-676/skills/chantier")
+WT = Path.home() / "Projets/chantier.worktrees/batch-37-CR-676/skills/chantier"
 
 
 def show(label: str, side: str, host: str, *words: str) -> str:

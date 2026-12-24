@@ -18,8 +18,8 @@ from pathlib import Path
 WORK = Path(__file__).resolve().parents[1]
 SCRATCH = WORK / "scratch" / "v"
 EXE = {
-    "head": Path("C:/Users/gaeta/Projets/chantier.worktrees/batch-37-CR-676/.venv/Scripts/chantier.exe"),
-    "base": Path("C:/Users/gaeta/Projets/chantier/.venv/Scripts/chantier.exe"),
+    "head": Path.home() / "Projets/chantier.worktrees/batch-37-CR-676/.venv/Scripts/chantier.exe",
+    "base": Path.home() / "Projets/chantier/.venv/Scripts/chantier.exe",
 }
 
 
