@@ -24,7 +24,6 @@ Grade: 1
 - The mode is the one the CLI already applies, with no new flag or environment variable.
 - Plugin mode prints one line rather than nothing, so a session in the wrong mode can see what it lacks.
 - When the project cannot be found or read, or the choice is ambiguous, `help` takes plugin mode and does not fail.
-- The size limit of the references' total is raised from 730,100 to 730,200 bytes.
 
 <details>
 <summary>Details</summary>
@@ -42,11 +41,11 @@ A session of another project that runs `help sync` no longer reads the checkout 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `3236186`: None: the PR's CI is the pre-push gate
-- [ ] Evidence: before at `6408774`, after at `3236186`
-- [x] Review: approved at `3236186`
-- [ ] Verified at `3236186`
-- [ ] CI green at `3236186`
+- [ ] Local gates at `c034d63`: None: the PR's CI is the pre-push gate
+- [ ] Evidence: before at `c1505b8`, after at `c034d63`
+- [x] Review: approved at `c034d63`
+- [ ] Verified at `c034d63`
+- [ ] CI green at `c034d63`
 
 </details>
 
