@@ -13,7 +13,7 @@ The two bullets that stay in `AGENTS.md`:
 
 ## Blast radius
 
-The project's own rules and three texts that pointed at them. An agent could change what the CLI writes, or how it runs, without opening the section; the review of the project's rules is what catches that. A plain `git revert` restores the previous files.
+The project's own rules and the texts that pointed at them. An agent could change what the CLI writes, or how it runs, without opening the section; the review of the project's rules is what catches that. A plain `git revert` restores the previous files.
 
 Grade: 1
 
@@ -22,6 +22,10 @@ Grade: 1
 - The size limit on `AGENTS.md` in the tests goes down from 18,000 to 10,000 bytes, so the file cannot grow back unnoticed.
 - `docs/protective-rules.md` quoted `AGENTS.md` for a moved sentence, so it now names the new section.
 - The new test has its own file: `test_help_topics.py` is close to its line limit.
+
+## Known gaps
+
+The introduction of `CONSTITUTION.md` sums up when to read the package section in fewer words than the bullet in `AGENTS.md`, which lists every case, syncing the checkout included.
 
 <details>
 <summary>Details</summary>
