@@ -38,7 +38,17 @@ sequenceDiagram
 - A refused new comment shows its reason with **Select again** and **Cancel**, and the typed text stays.
 - Warnings start with the action, for example "Could not delete the thread: the comments file is read-only".
 - Moving the target of a comment, and a reply in a thread written as chips, are still refused when the document changed meanwhile.
-- Host time of one Save on a 2 MB document with 400 threads (median of 15 runs on one Windows machine, the base partly on a loaded one): unchanged document, 1091 ms before and 988 ms after; a paragraph appended elsewhere meanwhile, 131900 ms before and 1075 ms after; a paragraph added above meanwhile, 1325 ms and refused before, 1086 ms and saved after.
+- Host time of one Save on a 2 MB document with 400 threads, on one Windows machine. Before (median of 15, partly loaded): 1091 ms unchanged; 131900 ms after a paragraph was appended elsewhere; 1325 ms and refused after a paragraph was added above. After, at 9f63a42 (median of 7): 978 ms, 935 ms and 1096 ms, all saved. The performance job of the real VS Code CI run passed.
+
+Before (7d73b50) and after (9f63a42), in a real VS Code window:
+
+| Before (7d73b50) | After (9f63a42) |
+| --- | --- |
+| ![Box that can only say try again](./before-refused-box.png) | ![Refused box with Select again](./refused-box.png) |
+| no Select again before this change | ![Box opened again with the kept text](./box-again.png) |
+| ![Popover closed, typed reply lost](./before-thread-gone.png) | ![Popover keeps the reply](./thread-gone.png) |
+
+The two refused states have different inputs: the left one follows a line added above the passage, which is now saved without any alert; the right one follows a rewrite of the passage.
 
 ## Approved requirements changed
 
@@ -71,17 +81,17 @@ Grade: 2. It changes how every comment is saved, the preview page's comment edit
 - The canvas patches its page in place on a resource refresh, so reopening after a replaced page is not exercised there.
 - A comment on a link alone in its sentence can be refused after a sentence is added to that paragraph, although the link did not change.
 - File error codes other than "access denied" and "not found" are not proved to reach the extension; such an error reads "an unexpected error occurred".
-- The speed budgets of the preview window are not measured locally; the performance job of the real VS Code CI run checks them.
 - The WebKit canvas test was not run locally (browser not installed).
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code). The new page tests and the new real-window test were not run on the previous code.
+- [x] New or changed tests. The new session, canvas and web host tests fail on the previous code, except the canvas test of a resource refresh and the cases of unchanged behaviour. The new page tests and the new real-window test import or drive what did not exist before and were not run there one by one; the reported sequence fails on the previous code in a real window.
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` at 9f63a42 on a loaded Windows machine failed in `release-tests` (2 tests) and `unit` (one 120 s test timeout, one Chromium test file over its 30 minute limit); each of those files passes when run alone, and every other step passed. The new real-window test passed in a real VS Code window before the rebase.
+- [x] Local gates: `just check` at 9f63a42 on a loaded Windows machine failed in `release-tests` (2 tests) and `unit` (one 120 s test timeout, one Chromium test file over its 30 minute limit); each of those files passes when run alone, and every other step passed. The new real-window test passed in a real VS Code window at 9f63a42.
 - [x] Review: approved, then committed as 9f63a42
-- [ ] CI green
+- [x] Verified at 9f63a42
+- [x] CI green at 9f63a42: pull request checks, and the [run with the real VS Code jobs](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/51479423810)
 
 ## Changed existing assertions
 
