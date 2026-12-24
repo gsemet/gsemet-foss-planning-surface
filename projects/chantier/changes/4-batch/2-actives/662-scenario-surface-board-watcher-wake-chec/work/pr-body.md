@@ -59,3 +59,7 @@ The `surface-board` unit takes about 16 s more because the two-merges step waits
 ## Internal references
 
 CR-662 of batch-37.
+
+## After the stack restack
+
+Head `1d1443c`: the stack was rebased on CR-673 (#720) without conflicts, so the review and Verifier verdicts carry to this head. The SHAs above are older ones.

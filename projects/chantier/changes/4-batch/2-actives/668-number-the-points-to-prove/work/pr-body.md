@@ -77,6 +77,7 @@ A Verifier answers each numbered point with its own line; one line answers one i
 
 CR-668, batch-37, stacked on the branch of CR-661.
 
+
 ## After the stack restack
 
-Head `97484af`: delta inspection approved and Verifier VERIFIED at this head. The SHAs above are the ones from before the restack.
+Head `d5679bb`: the stack was rebased on CR-673 (#720) without conflicts, so the review and Verifier verdicts carry to this head. The SHAs above are older ones.

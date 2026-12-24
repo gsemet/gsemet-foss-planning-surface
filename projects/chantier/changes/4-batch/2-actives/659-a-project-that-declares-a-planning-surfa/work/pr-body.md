@@ -66,3 +66,7 @@ The choices below were not put to the owner; please review them here.
 ## Internal references
 
 CR-659.
+
+## After the stack restack
+
+Head `65a640d`: the stack was rebased on CR-673 (#720) without conflicts, so the review and Verifier verdicts carry to this head. The SHAs above are older ones.

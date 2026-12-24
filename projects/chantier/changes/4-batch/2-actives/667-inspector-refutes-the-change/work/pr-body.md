@@ -60,3 +60,7 @@ The Inspector's brief carries one more sentence. The limit on the total size of 
 ## Internal references
 
 CR-667 (batch-37), stacked on CR-662. The defaults under Autonomous decisions were taken on the owner's order of 2026-12-23.
+
+## After the stack restack
+
+Head `a1f1918`: the stack was rebased on CR-673 (#720) without conflicts, so the review and Verifier verdicts carry to this head. The SHAs above are older ones.

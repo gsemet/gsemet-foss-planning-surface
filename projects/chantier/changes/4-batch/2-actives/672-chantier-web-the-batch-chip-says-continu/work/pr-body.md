@@ -86,3 +86,8 @@ The Stack / Series / Parallel switch and the other pages keep the word "Stack". 
 ## Internal references
 
 CR-672, batch-37.
+
+## After the stack restack
+
+Head `eb06a9e`: the stack was rebased on CR-673 (#720) without conflicts, so the review and Verifier verdicts carry to this head. The SHAs above are older ones.
+The local `just scenario` run passed at `eb06a9e`.

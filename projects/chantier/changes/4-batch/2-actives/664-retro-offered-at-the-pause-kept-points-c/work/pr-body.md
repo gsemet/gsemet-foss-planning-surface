@@ -135,6 +135,7 @@ A retro now costs nothing unless the user asks for it, and the offer says it add
 
 CR-664 "Retro offered at the pause; the user picks what is filed", batch-37.
 
+
 ## After the stack restack
 
-Head `e8f7fb0`: delta inspection approved and Verifier VERIFIED at this head. The SHAs above are the ones from before the restack.
+Head `87f7b15`: the stack was rebased on CR-673 (#720) without conflicts, so the review and Verifier verdicts carry to this head. The SHAs above are older ones.

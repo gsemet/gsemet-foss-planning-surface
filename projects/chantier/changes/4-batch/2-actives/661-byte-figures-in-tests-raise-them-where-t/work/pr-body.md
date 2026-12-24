@@ -52,3 +52,7 @@ A contributor who edits a card, a topic or a brief module runs two more test fil
 ## Internal references
 
 - CR-661, batch-37.
+
+## After the stack restack
+
+Head `8f9e47c`: the stack was rebased on CR-673 (#720) without conflicts, so the review and Verifier verdicts carry to this head. The SHAs above are older ones.

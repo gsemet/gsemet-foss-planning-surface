@@ -70,6 +70,7 @@ A session that takes the seat without a title sees a few more lines. The Griller
 
 CR-665, stacked on CR-661.
 
+
 ## After the stack restack
 
-Head `b7ea703`: delta inspection approved and Verifier VERIFIED at this head. The SHAs above are the ones from before the restack.
+Head `f82fbe2`: the stack was rebased on CR-673 (#720) without conflicts, so the review and Verifier verdicts carry to this head. The SHAs above are older ones.

@@ -63,6 +63,7 @@ A T3 Code Foreman that types another id sees one more line. Everyone who reads a
 
 CR-670 of batch-37, stacked on CR-661. The trial: CR-101 of an iOS project, chantier 0.19.0 on Windows and 0.15.0 on the Mac.
 
+
 ## After the stack restack
 
-Head `2eb7598`: delta inspection approved and Verifier VERIFIED at `f407247`, carried to this head. The SHAs above are the ones from before the restack.
+Head `e18f80c`: the stack was rebased on CR-673 (#720) without conflicts, so the review and Verifier verdicts carry to this head. The SHAs above are older ones.

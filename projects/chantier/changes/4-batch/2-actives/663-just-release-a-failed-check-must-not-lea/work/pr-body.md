@@ -58,3 +58,7 @@ Tried on Windows in throwaway clones: the dry run lists the new order under Powe
 ## Internal references
 
 CR-663, batch 37; stacked on CR-660's branch.
+
+## After the stack restack
+
+Head `e04a3cc`: the stack was rebased on CR-673 (#720) without conflicts, so the review and Verifier verdicts carry to this head. The SHAs above are older ones.

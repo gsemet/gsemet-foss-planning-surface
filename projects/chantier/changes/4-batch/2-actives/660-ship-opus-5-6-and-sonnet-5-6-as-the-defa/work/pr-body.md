@@ -101,3 +101,7 @@ The owner asked for the default to be taken on every open point: the choices und
 ## Internal references
 
 CR-660, "Ship Opus 5.6 and Sonnet 5.6 as the default Claude models".
+
+## After the stack restack
+
+Head `190dd9f`: the stack was rebased on CR-673 (#720) without conflicts, so the review and Verifier verdicts carry to this head. The SHAs above are older ones.
