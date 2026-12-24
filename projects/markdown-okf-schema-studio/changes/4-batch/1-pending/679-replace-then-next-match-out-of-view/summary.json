@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Show the next match after Replace in the find bar",
+  "summary": "Specified, no open question. After Replace, the page scrolls to the next match and stays there (reproduced in Chromium: it stayed put). Replacing the last match wraps to the first; the same text moves on too. Replace all does not move the page.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "16f7dd69b90a6453e4c03e6d03fde1b9e33a26b8405c6d8803f817ad1551e6f5",
+    "03-change-spec.md": "b25ed4b46804c81ac72ff4a1b33ff5ae3236e13830e3f56784187a5c7dcd99d1",
+    "intake/request.md": "9bb03a1f96fa926227ad4f54eeed817ff05957e54014e522e2abd419d2eae8f8"
+  },
+  "summarized": "2026-12-24T09:25:34Z"
+}

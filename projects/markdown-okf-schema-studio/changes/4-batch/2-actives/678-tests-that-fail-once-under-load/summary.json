@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Fix the tests that fail once under load, at their cause",
+  "summary": "Ten failures seen once under load are fixed at their cause, or listed with what was tried. One is a product defect: code colours stop part-way on a busy machine; a fixed line length replaces the clock. Host tests wait for the result, gitleaks says why it cannot run. No test is removed.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "b524749c7333c7aff987bf0e1af0ff12ba16d213c5fc278d252f00aecf6d44f3",
+    "03-change-spec.md": "35cd39cf3dbf3970601628dea845998dc2ece71a4af7a99c8503352f63f97eb3",
+    "intake/request.md": "7218bcb18a001a6a8d36d3903033fafcabc00a1273f2c2bdeaa0682e3a0b03f6"
+  },
+  "summarized": "2026-12-24T09:24:31Z"
+}
