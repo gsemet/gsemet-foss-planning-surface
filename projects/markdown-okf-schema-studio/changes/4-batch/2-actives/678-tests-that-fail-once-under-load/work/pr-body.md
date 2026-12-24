@@ -16,7 +16,7 @@ The coloured length of one line, in characters:
 
 | Code block | Coloured up to |
 | --- | --- |
-| Markdown and Haml, under every label, and a block with a `<<~HAML` heredoc | 1,000 |
+| Markdown and Haml, under every label, and a block of any language but JSON with a `<<~HAML` heredoc | 1,000 |
 | JSON | 20,000 |
 | Every other language | 3,000 |
 
@@ -58,7 +58,7 @@ The length is there for lines that are very slow to colour. One line of 20,000 c
 
 The time limit never bounded the first line: it is only checked between two pattern searches, and the first search of that line alone takes seconds.
 
-Slowest lines found that are still coloured, at their length: Markdown `~~<**` 833 to 1,081 ms (before: 929 to 984), HTML `<script>{[` 1,066 to 1,175 ms, C++ `enum ` 673 to 846 ms.
+Lines found that are still coloured, at their length: Markdown `~~<**` 833 to 1,081 ms (before: 929 to 984), HTML `<script>{[` 1,066 to 1,175 ms, C++ `enum ` 673 to 846 ms. Some Markdown shapes take about 3 s on a loaded machine, as before this change. C# is not bounded, see Known gaps.
 
 ## Blast radius
 
@@ -74,10 +74,9 @@ Grade: 2
 
 ## Known gaps
 
-- The search for slow lines is by generated shapes, not a proof; a block with many such lines costs up to about 1 s for each.
+- C# lines can still be very slow to colour: a line such as `f(var .var .` takes about a minute at 140 characters, the same before this change, and no length above about 100 characters avoids it.
+- The search for slow lines is by generated shapes, not a proof: apart from C#, the slowest found take about 3 s on a loaded machine, and a block with many such lines adds them up.
 - When the system cannot say which process is the parent of an overdue record, the runner still stops that process id.
-- A block of a language other than Ruby that holds `<<~HAML` also gets the 1,000 character length, though the changelog and the writing skill name the Ruby case only.
-- The requirements log entry heading leaves out the new scenario S12 of code highlighting, which its text names.
 - Failures 7 and 10 are not reproduced, and neither is the gitleaks event of failure 9.
 - **UNVERIFIED:** that the missing byte order mark caused the CI failure of failure 8.
 - Other test files still write their pages without the byte order mark.
@@ -93,9 +92,9 @@ Grade: 2
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates at `e3d7080`: `just check` passed; the unit step ran 8448 tests, 0 failed
+- [ ] Local gates
 - [ ] Verified
-- [x] Review: approved, committed as `e3d7080`
+- [ ] Review
 - [ ] CI green
 
 ## Internal references

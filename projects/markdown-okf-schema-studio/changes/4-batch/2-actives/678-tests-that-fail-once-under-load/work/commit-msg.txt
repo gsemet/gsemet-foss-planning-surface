@@ -3,7 +3,8 @@ fix(render): keep code block colours on a busy machine
 On a busy machine part of a line in a code block could lose its colours,
 and stayed plain in later renders. The colours no longer depend on time.
 A very long line is now shown as plain text, so that it cannot hold up the
-preview: over 3,000 characters, 1,000 in Markdown and Haml, 20,000 in JSON.
+preview: over 3,000 characters, 1,000 in Markdown, Haml and blocks with a
+HAML heredoc, 20,000 in JSON.
 The other lines keep their colours.
 
 Local gates and the test runner fail less often under load, and say more
