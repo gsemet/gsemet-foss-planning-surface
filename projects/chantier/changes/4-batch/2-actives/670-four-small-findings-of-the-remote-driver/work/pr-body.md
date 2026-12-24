@@ -17,7 +17,7 @@ Grade: 1
 
 ## Autonomous decisions
 
-No user answer covers this work; these are defaults to review here. How each finding is fixed is the specification writer's reading of the code.
+No user answer covers this work; these are defaults to review here. How each finding is fixed comes from a reading of the code, made when the specification was written.
 
 - Findings 1 to 3 are fixed. Finding 4 changes nothing unless a real leak is shown.
 - Lease times stay in UTC and say so, because the Board and a Driver may be on two machines.
@@ -32,7 +32,7 @@ No user answer covers this work; these are defaults to review here. How each fin
 - **UNVERIFIED:** when the specification was written, a search of the tracked planning files found test data and one file of a throwaway board, holding neither of the running board's keys. The search was not re-run.
 - A wrong Foreman id already recorded is not corrected, and the typed id is not checked on Claude Code or Copilot.
 - `seat take` run through a profile may record the Board's own thread id (read in the code only).
-- The T3 Code row on reloading after a compaction may be wrong for the same reason as the write guard row; nobody has seen that hook run on T3 Code.
+- The T3 Code row on reloading after a compaction may be wrong for the same reason as the write guard row; nobody has seen that hook run on T3 Code. No trial of it is filed: that is the owner's call.
 
 <details>
 <summary>Details</summary>
