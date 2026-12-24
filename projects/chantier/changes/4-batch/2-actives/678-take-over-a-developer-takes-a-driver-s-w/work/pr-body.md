@@ -24,6 +24,10 @@ Grade: 2
 
 - **UNVERIFIED:** talking to the paused Driver from another session on T3 Code (same or linked environment): it needs a session opened by hand by the user. The host rows stay marked untested.
 - **UNVERIFIED:** direct messages on Claude Code and Copilot; those hosts use the unreachable path.
+- The pane does not read waits: a returned change given a new question before it is taken is not listed under "Waiting for you" there; status, Chantier Web and notifications count it.
+- The `cr-handover` page does not say that `order return` clears every open wait of the change, including pipeline and merge ones.
+- A timing race in the long gate's `gates` unit (two waiters for a gate slot) also happens on the base branch; it failed once here and passed on the next run.
+- The long gate ran on Windows only; Linux and macOS are covered by CI alone.
 - That no agent runs the two orders without the user's word is enforced by the cards, not by the CLI.
 
 <details>
@@ -50,10 +54,10 @@ A new order pair, a new published state, and a new suspended lease state.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
+- [x] New or changed tests (they fail on the previous code): `test_order_handover.py`, `test_order_handover_records.py`, the handover case of the scenario
+- [x] Local gates at `d6ad733`: `just mod` pass (135/135), local long gate `just scenario` (Windows) pass
 - [ ] Evidence
-- [ ] Review
+- [x] Review: approved at `d6ad733`
 - [ ] Verified
 - [ ] CI green
 
