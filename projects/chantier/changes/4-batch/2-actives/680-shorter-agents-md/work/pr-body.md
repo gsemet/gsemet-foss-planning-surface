@@ -47,12 +47,12 @@ An agent that touches configuration, written files, the network or the way the C
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`:
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `59ecf6a`: `just scenario` on Windows, passed. The other checks are the PR's CI, which is the pre-push gate
+- [x] Evidence: before at `b0979ff`, after at `59ecf6a`
+- [x] Review: approved, committed as `59ecf6a`
+- [ ] Verified at `59ecf6a`
+- [ ] CI green at `59ecf6a`
 
 </details>
 
