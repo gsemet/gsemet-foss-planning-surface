@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Count the cost of a Driver that runs on another machine",
+  "summary": "P2, grilled, bound for batch-37, after run-drivers-on-other-t3-code-environment. Next: its specification, cut from the common one.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "35ec1506d60a52a84617e6e3932e2ff6136e0e7a827d322473454c6ed6844811",
+    "02-answers.md": "c30a354fc858b6323a43aa83b15eb3399d51e335332eab22fe1244b0d9aecff9",
+    "intake/request.md": "3d2c7f4334613c80d81a7e6bad296f6c0f4c882bea515323d793b9afa8d82824"
+  },
+  "summarized": "2026-12-24T12:27:26Z"
+}

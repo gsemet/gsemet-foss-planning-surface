@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "An Environments section in the Configuration page",
+  "summary": "P2, grilled, bound for batch-37, after the environments CR and the page's redesign. Next: its specification, cut from the common one.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "30dcf97f66819fc77354fb56a005f2103c38261658ced31574ef05c357c0ef46",
+    "02-answers.md": "91038ec55de0a54a1eb3db28798f39b13a9864743dedcd7dfa297a75b73f9421",
+    "intake/request.md": "079d03053bf4c67bb4c0f6a04ae37b93e244497a1cc7234ffdbf1026379fa382"
+  },
+  "summarized": "2026-12-24T12:26:55Z"
+}
