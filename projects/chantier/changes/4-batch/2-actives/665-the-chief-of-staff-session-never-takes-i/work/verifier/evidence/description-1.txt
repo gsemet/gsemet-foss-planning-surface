@@ -1,0 +1,35 @@
+Description pass, head fce40a70e667cf301df60846f184ba007ebe940d, base 19ec4d0d4c14f5e401eebcbe253d15a7e3a8ef41.
+Command: <head>/.venv/Scripts/python.exe <scratch>/v/desc.py
+Excerpt of its output (the assertion dumps are left out; one test id that holds a made-up host name is not spelled out).
+
+=== 1. the head's test files on the base's code (19ec4d0)
+copied from the head: skills/chantier/scripts/cli/tests/test_session_titles.py
+copied from the head: skills/chantier/scripts/cli/tests/test_brief.py
+imported package: <scratch>\d\base\skills\chantier\scripts\cli\src\chantier\__init__.py
+FAILED test_session_titles.py::test_seat_take_with_no_title_prints_it_the_rename_and_the_take_with_it[t3code, claude, copilot-empty-title]
+FAILED test_session_titles.py::test_the_chief_of_staffs_title_names_the_batch_it_steers_itself[no-batch, foreman-batch, direct-open, direct-paused, remote]
+FAILED test_session_titles.py::test_the_then_line_runs_as_printed_in_a_posix_shell_and_powershell
+FAILED test_session_titles.py::test_the_foremans_brief_states_the_titles_its_reader_needs[foreman, direct]
+FAILED test_brief.py::test_every_role_gets_a_stable_brief_in_the_git_folder_and_a_short_prompt[parallel-claude, parallel-copilot, stack-claude, stack-copilot]
+FAILED test_brief.py::test_a_grillers_brief_states_its_session_title_and_its_start_steps[all 5 host names]
+20 failed, 47 passed in 201.26s (0:03:21)
+exit 1
+The one new case that passes on the base is test_the_foremans_brief_states_the_titles_its_reader_needs[None]: it asserts that no title is printed.
+
+=== 2. seat take with a title, then with none (head)
+$ chantier seat take s-1 --title my title  -> exit 0
+  | seat s-1
+  seat.json title: 'my title'
+$ chantier seat take s-1   -> exit 0
+  | seat s-1
+  | title: none given; this session's title is "[Battle] 💬 Demo · CoS"
+  | rename it now ($CHANTIER host set-own-title): `set_session_title` renames the session itself (the Chief of Staff, a Griller, the Foreman).
+  | then: $CHANTIER seat take s-1 --title "[Battle] 💬 Demo · CoS"
+  seat.json title: None
+
+=== 3. a double quote passed by Windows PowerShell, and &quot; in a markdown link (markdown-it, CommonMark)
+argument given: [say "hi"]  received: [say hi]
+[say "hi"](https://example.com/a)  ->  <p><a href="https://example.com/a">say &quot;hi&quot;</a></p>
+[say &quot;hi&quot;](https://example.com/a)  ->  <p><a href="https://example.com/a">say &quot;hi&quot;</a></p>
+
+throwaway folder removed: True

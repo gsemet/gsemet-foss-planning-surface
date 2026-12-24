@@ -1,13 +1,13 @@
 ## Summary
 
-A Chief of Staff or Foreman session often kept a wrong or generic title: the naming rule sat in a topic the start cards only listed among rare cases, and the Foreman's title was composed by hand and could lose the machine code. chantier now prints the exact title where the session starts. Nothing is refused.
+A Chief of Staff or Foreman session more than once kept a wrong or generic title: the naming rule sat in a topic that the Chief of Staff's start card only listed among rare cases, and the Foreman's title was composed by hand and could lose the machine code. chantier now prints the exact title where the session starts. Nothing is refused.
 
 ## Deliverables
 
 - `seat take` with no `--title` (or an empty one) still succeeds and prints the title, the host's rename means and the command that records it.
 - The Chief of Staff's brief states its session title, and its card and first-turn path say to use it.
 - `brief foreman` on a batch prints the Foreman's title with the machine code; on a batch steered in direct mode it prints two labelled titles, the Chief of Staff's and a Foreman's.
-- Run by hand in a throwaway repository:
+- Run by hand in a throwaway repository (excerpt: the watcher line and the rest of the brief's output are left out):
 
 ```text
 $ chantier seat take mcp:demo-thread --env Mac --link "[L'état](t3-thread://v2/env/demo)"
