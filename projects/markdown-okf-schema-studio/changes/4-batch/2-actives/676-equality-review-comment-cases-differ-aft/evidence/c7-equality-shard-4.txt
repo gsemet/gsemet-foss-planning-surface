@@ -1,0 +1,22 @@
+C7: just ci-equality 4 at head, Chromium, this machine (Windows).
+
+== Run 1: FAILED on one intermittent case outside this change
+ℹ tests 131
+ℹ pass 122
+ℹ fail 2
+ℹ todo 7
+ℹ duration_ms 611700.2256
+  ✖ replace a word (middle) (23189.1227ms)
+✖ an edited Studio is the loaded Studio: references: link definition (105782.6151ms)
+
+== Run 2: passed
+ℹ tests 131
+ℹ pass 124
+ℹ fail 0
+ℹ todo 7
+ℹ duration_ms 887153.1008
+ci-equality: passed
+
+== The intermittent case (references: link definition, highlighted code span differs from a fresh page)
+It fails without this change too: with editMode.ts of 2ad92058, run 1 of 6 failed (insert a block (last), after undo, token 80).
+At head, 1 of 3 runs alone failed (one case after undo, one with edit mode off, before any toggle).

@@ -1,0 +1,32 @@
+C3, C4: the new test of test/page/editHandlesNearViewportInChromium.test.ts
+
+== Base (editMode.ts of 2ad92058)
+✖ edit mode turned on after a scroll builds the bars of the blocks near the view as it is now (4028.1446ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+✖ failing tests:
+✖ edit mode turned on after a scroll builds the bars of the blocks near the view as it is now (4028.1446ms)
+  AssertionError [ERR_ASSERTION]: the blocks near the view with no bar, by their last source line
+  + actual - expected
+  + [
+  +   '53',
+  +   '58',
+  +   '63',
+  +   '64',
+  +   '66',
+  +   '71'
+  + ]
+  - []
+
+== Head: the whole file
+✔ the Tab list of the page in edit mode is the one of a page that built every handle at once (1512.8279ms)
+✔ with edit mode off no handle is visible, focusable or exported (1013.0081ms)
+✔ the elements a toggle and a block open touch do not grow with the size of the document (2847.7696ms)
+✔ a block before a footnote definition in the middle of the source moves with its neighbour by line (359.5752ms)
+✔ edit mode turned on after a scroll builds the bars of the blocks near the view as it is now (1273.6062ms)
+✔ a Tab inside an open block editor builds no handle, a Tab on the page builds the rest (1099.1742ms)
+ℹ tests 6
+ℹ pass 6
+ℹ fail 0
+ℹ todo 0

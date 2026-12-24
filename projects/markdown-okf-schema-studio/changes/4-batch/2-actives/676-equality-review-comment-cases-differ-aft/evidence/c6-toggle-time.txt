@@ -1,0 +1,14 @@
+C6: time to turn edit mode on, base and head side by side on one machine.
+30 timed runs per line, base and head interleaved, after one warm-up; script: work/scratch/toggle-time.cjs.
+top: at the top of the page. scrolled: at the middle, then 450 px further inside the zone held.
+
+1000 blocks, top, base: n=30 median 47.1 ms, quartiles 39.9-57.0, min 35.8, max 81.0, bars 16
+1000 blocks, top, head: n=30 median 45.4 ms, quartiles 40.2-62.5, min 35.2, max 99.0, bars 16
+1000 blocks, scrolled, base: n=30 median 44.8 ms, quartiles 40.2-51.9, min 38.8, max 95.7, bars 25
+1000 blocks, scrolled, head: n=30 median 42.4 ms, quartiles 41.0-53.3, min 38.2, max 87.6, bars 25
+4000 blocks, top, base: n=30 median 211.1 ms, quartiles 165.9-278.7, min 148.6, max 296.5, bars 16
+4000 blocks, top, head: n=30 median 208.3 ms, quartiles 160.5-273.8, min 143.0, max 292.9, bars 16
+4000 blocks, scrolled, base: n=30 median 278.8 ms, quartiles 272.7-284.8, min 154.5, max 304.2, bars 25
+4000 blocks, scrolled, head: n=30 median 280.7 ms, quartiles 273.7-284.7, min 254.7, max 320.0, bars 25
+
+No head median is above the base one by more than the spread of the runs.
