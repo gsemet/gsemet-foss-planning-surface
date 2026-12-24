@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Serve the dev-mode text only in dev mode",
+  "summary": "Specified without a grill. The help command prints sync-checkout.md (4 KB, about chantier's own checkout) in dev mode only; other projects get one line instead. Short dev-mode sentences in shared pages stay. The skills' launch paragraph is left to skills-use-the-launcher.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "d0427761a667537ce613b51529b4959fc5b7f9c3463baef4afe73d6ff6c22529",
+    "intake/request.md": "134629519b7794a25fb21887f6ee49c81ecac2f323bf67d21194d4aa365191e7"
+  },
+  "summarized": "2026-12-24T08:43:30Z"
+}
