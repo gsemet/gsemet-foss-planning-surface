@@ -63,3 +63,7 @@ The user answered "reformule" to "grilled enough?": the restatement was not acce
 ## Added from the mechanics review (2026-12-23, another Griller session)
 
 The user, asked which proposals of a review of chantier's mechanics to file and grill, kept "C1 projet neuf en une commande": `init` reads the project (justfile, `package.json`, Makefile), proposes the fast gate and the long gate, and writes on the user's yes; to grill together with `2-backlog/P2/surface-getting-started`. Seen in the review: none of the surface's five other projects declares a long gate in its `chantier.yaml` (each holds `hosts:` only). Not grilled; a point to raise at this item's next restatement, which is still owed (Q11).
+
+- init-surface-plan: **All in the running batch, grilled against a Fable advisor.** 2026-12-24, the user, after the plan of the mechanics review (nine steps, this item among them): "je pense qu'on peut faire tous ces éléments là dans le batch actuel donc grille-moi tout ça tu vas griller principalement contre un advisor fable et tu me présentes tous les impacts en termes architecturaux et utilisateurs et j'approuve ou pas le plan". The Griller had said that the steps touching cards belong to the next batch, since batch-37 has CRs that edit cards; the user chose the running batch. The grill questions go to a Fable 5.2 advisor first; the user approves or not the whole plan with its impacts.
+
+Destination: the running batch (batch-37).

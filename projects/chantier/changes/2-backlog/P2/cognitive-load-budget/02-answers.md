@@ -1,3 +1,7 @@
 Short name: `load-budget`
 
 1. load-budget-Q1: **A limit on the text a role reads, added from the mechanics review.** 2026-12-23, the user, asked by a Griller which proposals of its review of chantier's mechanics to file and grill, kept "A3 plafond de texte lu" (with every other proposal of the review). The proposal as shown: the limit counts a role's brief plus the help topics its card makes it read (for the CR Driver, `cr-path`, 10,161 bytes, read by all 5 Drivers of cost eval run 13), and the cost scorecard shows the target; today `test_brief_bytes.py` caps the brief alone, so text moved to the topics escapes it (cards 170,932 bytes, topics 384,617 bytes at v0.19.0). Not grilled yet; to grill with the cognitive budget of `intake/request.md`, of which it may be one measure.
+
+- load-budget-plan: **All in the running batch, grilled against a Fable advisor.** 2026-12-24, the user, after the plan of the mechanics review (nine steps, this item among them): "je pense qu'on peut faire tous ces éléments là dans le batch actuel donc grille-moi tout ça tu vas griller principalement contre un advisor fable et tu me présentes tous les impacts en termes architecturaux et utilisateurs et j'approuve ou pas le plan". The Griller had said that the steps touching cards belong to the next batch, since batch-37 has CRs that edit cards; the user chose the running batch. The grill questions go to a Fable 5.2 advisor first; the user approves or not the whole plan with its impacts.
+
+Destination: the running batch (batch-37).
