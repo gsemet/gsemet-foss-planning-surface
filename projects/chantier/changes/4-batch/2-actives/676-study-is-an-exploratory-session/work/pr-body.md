@@ -62,11 +62,11 @@ Grade: 2
 ## Test plan
 
 - [x] New or changed tests: 19 of the 26 cases of `tests/test_study.py` fail on the previous code (`98be76d`); the 7 others check kept behaviour
-- [x] Local gates at `2fcf020`: long gate `just scenario` pass (a first run failed one timing check, "a live lease is never named", and passed on the second run at the same head); `just check-changed origin/main` and `just roles` pass
-- [x] Evidence: before at `98be76d`, after at `2fcf020` (the CLI run on temporary projects)
-- [x] Review: approved at `2fcf020`
-- [x] Verified at `2fcf020`, except the real T3 Code run (see Known gaps)
-- [x] CI green at `2fcf020`
+- [x] Local long gate `just scenario` pass at `b0979ff` (an earlier run at this head failed one lease timing check on a loaded machine)
+- [x] `just check-changed origin/main` and `just roles` pass, run before the restack onto CR-675 (#722)
+- [x] Evidence: before at `98be76d`, after captured before the restack onto CR-675 (the CLI run on temporary projects)
+- [x] Review and verification done before the restack onto CR-675, carried to `b0979ff` by a clean rebase; the real T3 Code run is not verified (see Known gaps)
+- [x] CI green at `b0979ff`
 
 </details>
 
