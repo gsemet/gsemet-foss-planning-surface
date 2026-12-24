@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "title": "Run a CR's Driver on another machine, chosen by the Foreman",
-  "summary": "P2, grilled, bound for batch-37: a Driver works from another machine (part A of four CRs). Specification written for the four parts; critic next, then the cut.",
+  "title": "A CR's Driver works from another machine, from take to hand-back",
+  "summary": "P2, specified, bound for batch-37, first of five CRs. A CR Driver on another machine fetches its brief, then gate, push, ship, verdict and handback record on the Board. Real run on mediacenter, on the user's yes at that time. No open question.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "586bc8886ebb41911348ca670466d0c6940bc4c7c8aedaad029d4268b5ef3eb7",
-    "02-answers.md": "09a2485d49ad0a0341dea63bbbeee70f9a239abdc375bf5b2df7470e192f0fa3",
-    "03-change-spec.md": "f905bf066438e6ac1131637ed27cbd9b30eef915e1ca0edc21e328d9fda1f62c",
+    "02-answers.md": "a5b60044c9ec48c95d5a3d62526b1b0f1bf91d1f808ac08dd33e1ea7dc79710f",
+    "03-change-spec.md": "3c801a55e70ae3daaa17596cef667b55ebf35a319de3c604ddc4d195d0f6dd68",
     "intake/request.md": "f5b2770fc937b9a1c411c0ea92763cdcaef1eec7c78072baf5e292b6d825f8a8"
   },
-  "summarized": "2026-12-24T12:25:25Z"
+  "summarized": "2026-12-24T12:46:13Z"
 }

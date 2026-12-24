@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "title": "Describe the environments; the Foreman chooses within their slots",
-  "summary": "P2, grilled, bound for batch-37, after run-drivers-on-other-t3-code-environment. Tags advise, slots limit, the Foreman decides. Next: its specification, cut from the common one.",
+  "summary": "P2, specified, bound for batch-37, after run-drivers-on-other-t3-code-environment. Name, free tags, slots and a sentence per machine in the surface's chantier.yaml; slots are a hard limit, the Foreman chooses, a CR may wait for a machine. No open question.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "595fb1de43964652cd516a9e843fb3a6a04b9d4e3ff151424b491a9260a2acaf",
     "02-answers.md": "6d8f37eadc622d31c196d35210299e4165fa0a9c5d80024fd0d8a66d23273668",
+    "03-change-spec.md": "220ea6a05b86eece79a7b8fca7f3ff3f44d34bd7c255644e8d2a1a89b05af3e3",
     "intake/request.md": "a9af237a07132dbd2297ae1d3ed89d308f8868ca36e115d380fd5a608133ec1c"
   },
-  "summarized": "2026-12-24T12:26:06Z"
+  "summarized": "2026-12-24T12:46:44Z"
 }
