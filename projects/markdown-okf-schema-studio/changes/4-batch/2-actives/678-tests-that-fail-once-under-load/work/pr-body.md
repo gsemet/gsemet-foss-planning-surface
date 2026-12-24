@@ -93,9 +93,9 @@ Grade: 2
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates
+- [x] Local gates at `e3d7080`: `just check` passed; the unit step ran 8448 tests, 0 failed
 - [ ] Verified
-- [ ] Review
+- [x] Review: approved, committed as `e3d7080`
 - [ ] CI green
 
 ## Internal references
