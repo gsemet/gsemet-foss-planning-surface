@@ -1,0 +1,19 @@
+SHA: 7beae20767dbd51fb79bdaae9defa4fbf2c46f4b
+change: 5 s sleep first in the `api graphql` branch of scenario/fake_gh.py, uncommitted
+command: uv run --locked python scenario/run_scenario.py --unit surface-board --verbose
+checks passed [x]: 413; failed [ ]: 0; lines naming `watch: forge check`: 0
+
+## The three named checks
+- [x] two merges within the quiet give one end with both lines
+- [x] the watcher wakes on the board's line
+- [x] A's watcher, its batch paused, ends on the board's line, with the restart of its batch
+
+## Every failed check
+none
+
+## Unit result
+| unit | forge | checks | commands | seconds | budget | status |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| surface-board | github | 413/413 | 907 | 1370.5 | 780 | over budget |
+wall time: 1370.5 s
+WARN surface-board (github) over its budget: 1370.5 s > 780 s

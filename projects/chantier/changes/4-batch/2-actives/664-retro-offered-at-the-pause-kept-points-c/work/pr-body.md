@@ -127,7 +127,7 @@ A retro now costs nothing unless the user asks for it, and the offer says it add
 - [x] Evidence: diagrams before at `19ec4d0`, after at `d8243f0`
 - [x] Review: approved at `d8243f0` (carried from `79ffc86`: rebased, same tree)
 - [x] Verified at `d8243f0`
-- [ ] CI green at `d8243f0`
+- [x] CI green at `d8243f0`
 
 </details>
 
