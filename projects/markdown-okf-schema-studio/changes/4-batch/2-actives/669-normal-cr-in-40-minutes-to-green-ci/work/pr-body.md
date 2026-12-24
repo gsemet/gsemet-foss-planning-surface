@@ -1,6 +1,6 @@
 ## Summary
 
-A pull request that runs the visual stage waited 12.5 to 18.2 minutes for its CI (five runs of 2026-12-23). The slowest job decided: the visual jobs ran a third of the edit equality tests after their screenshots, and the unit tests shared one runner with every other static step. This change spreads the same work over more jobs: over five runs the median is 8.4 minutes (16.3 before) and the longest 8.6 (18.2 before).
+A pull request that runs the visual stage waited 12.5 to 18.2 minutes for its CI (five runs of 2026-12-23). The slowest job decided: the visual jobs ran a third of the edit equality tests after their screenshots, and the unit tests shared one runner with every other static step. This change spreads the same work over more jobs. At the final head `cc2e3a2`, three timed runs have a median of 9.7 minutes (16.3 before) and a longest of 9.9 (18.2 before); two of the five planned runs are missing, see Known gaps.
 
 This branch sits on top of #791 and shows its commit until that one merges.
 
@@ -49,9 +49,28 @@ Existing test assertions that changed, only for the new layout:
 
 ## Measured times
 
-Minutes. A run lasts from the creation of its first job to the end of `checks`. Before: five runs of 2026-12-23. After: run 51437153110 at `968024a`, attempts 6 to 10 (carried to `cc2e3a2`: the measured files are unchanged).
+Minutes. A run lasts from the creation of its first job to the end of `checks`. A run counts when no job waited more than 1 minute for a runner.
 
-| Job | Before, median / longest | After, median / longest |
+### Final head `cc2e3a2`
+
+Run 51473419657, three counted runs of the five planned, all green: **median 9.7, longest 9.9**.
+
+| Attempt | Total | Longest wait for a runner | Counted | Result |
+| --- | --- | --- | --- | --- |
+| 1 | 7.7 | 0.3 | yes | green |
+| 2 | 10.7 | 2.9 | no | red: `visual`, breakout test "a file name does not widen its code block" (`page.waitForFunction`, 30 s time limit); this change does not edit that test |
+| 3 | 9.8 | 2.5 | no | green |
+| 4 | 10.7 | 2.1 | no | green |
+| 5 | 29.1 | 18.3 | no | green |
+| 6 | 10.9 | 3.0 | no | green |
+| 7 | 9.9 | 0.3 | yes | green |
+| 8 | 9.7 | 0.2 | yes | green |
+
+### Before, and at `968024a`
+
+Before: five runs of 2026-12-23. The other "after" figures were measured at `968024a`, not at the final head: run 51437153110, attempts 6 to 10, median 8.4 and longest 8.6.
+
+| Job | Before, median / longest | At `968024a`, median / longest |
 | --- | --- | --- |
 | **whole run** | **16.3 / 18.2** | **8.4 / 8.6** |
 | `static` | 7.0 / 9.8 | 3.4 / 4.3 |
@@ -76,8 +95,8 @@ Minutes. A run lasts from the creation of its first job to the end of `checks`. 
 | 51311825651 (before) | 18.2 | 1.8 |
 | 51303672839 (before) | 15.1 | 0.3 |
 | 51298351816 (before) | 16.3 | 0.1 |
-| 51437153110 attempts 6 to 10 | 8.4, 8.6, 8.2, 8.4, 8.6 | 0.3, 0.9, 0.3, 0.2, 0.4 |
-| 51437153110 attempts 1 to 5, not counted: a job waited over a minute | 17.9, 12.4, 13.5, 63.4, 20.9 | 5.9, 4.4, 5.9, 47.0, 9.1 |
+| 51437153110 at `968024a`, attempts 6 to 10 | 8.4, 8.6, 8.2, 8.4, 8.6 | 0.3, 0.9, 0.3, 0.2, 0.4 |
+| 51437153110 at `968024a`, attempts 1 to 5, not counted: a job waited over a minute | 17.9, 12.4, 13.5, 63.4, 20.9 | 5.9, 4.4, 5.9, 47.0, 9.1 |
 
 The time limits of the new and lightened jobs are about twice their durations.
 
@@ -103,6 +122,7 @@ Grade: 3
 
 ## Known gaps
 
+- Two of the five timed runs of the final head are missing: eight attempts were made on `cc2e3a2` and only three had no job waiting more than 1 minute for a runner.
 - The local `just check` was last run at `cc2e3a2` on a machine at full CPU load: it failed under that load, on time limits and time budgets and on four comparisons of results. Three of those passed when run alone; the fourth (an example page of the specification) passes in CI at this commit. CI judges that commit.
 - A run started while other branches were running waited up to 47 minutes for a free runner; no layout change helps with that, and this one asks for more runners at once.
 - The cost of the `diagrams` document is explained, not fixed.

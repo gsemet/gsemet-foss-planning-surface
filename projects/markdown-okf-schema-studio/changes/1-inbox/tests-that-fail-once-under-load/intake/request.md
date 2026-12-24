@@ -16,6 +16,9 @@ Each of these failed once under load and passed alone:
 
 Also seen:
 
+- On CI (run 51473419657, attempt 2, head cc2e3a2b, visual job), the breakout test "a file name does
+  not widen its code block" timed out in `page.waitForFunction`; CR-669 does not edit it.
+
 - gitleaks reported missing once in a first `just preflight` run, and passed in the second.
 - `out/test/build/checkMarkers.test.js` failed once on CI (run 51446332533 on 7d73b50, job `static`,
   "test failed", no inner assertion) and passed on rerun.
