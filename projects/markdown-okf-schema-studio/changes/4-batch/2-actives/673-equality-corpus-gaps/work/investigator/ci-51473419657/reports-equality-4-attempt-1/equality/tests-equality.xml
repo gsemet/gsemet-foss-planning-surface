@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testsuite name="an edited Studio is the loaded Studio: references: footnote" time="35.771342" disabled="0" errors="0" tests="5" failures="0" skipped="1" timestamp="2026-12-24T00:30:53.229Z" hostname="runnervmee2he">
+		<testcase name="replace a word (middle)" time="7.960624" classname="an edited Studio is the loaded Studio: references: footnote" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="7.354881" classname="an edited Studio is the loaded Studio: references: footnote" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="6.782961" classname="an edited Studio is the loaded Studio: references: footnote" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="7.134895" classname="an edited Studio is the loaded Studio: references: footnote" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="6.410325" classname="an edited Studio is the loaded Studio: references: footnote" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js">
+			<skipped type="todo" message="the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)"/>
+		</testcase>
+	</testsuite>
+	<testsuite name="an edited Studio is the loaded Studio: references: ref role" time="33.643764" disabled="0" errors="0" tests="5" failures="1" skipped="1" timestamp="2026-12-24T00:31:29.000Z" hostname="runnervmee2he">
+		<testcase name="replace a word (middle)" time="7.147175" classname="an edited Studio is the loaded Studio: references: ref role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="7.003091" classname="an edited Studio is the loaded Studio: references: ref role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="6.810275" classname="an edited Studio is the loaded Studio: references: ref role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="7.378571" classname="an edited Studio is the loaded Studio: references: ref role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="5.169075" classname="an edited Studio is the loaded Studio: references: ref role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js" failure="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+			<skipped type="todo" message="the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)"/>
+			<failure type="testCodeFailure" message="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+Error [ERR_TEST_FAILURE]: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+    at async runDocument (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:151:13)
+    at async TestContext.&lt;anonymous> (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:162:9) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+      at setText (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:96:33)
+      at async runCase (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:109:23)
+      at async runDocument (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:151:13)
+      at async TestContext.&lt;anonymous> (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:162:9) {
+    name: 'Error',
+    log: []
+  }
+}
+			</failure>
+		</testcase>
+	</testsuite>
+	<testsuite name="an edited Studio is the loaded Studio: references: numref role" time="33.481232" disabled="0" errors="0" tests="5" failures="1" skipped="1" timestamp="2026-12-24T00:32:02.643Z" hostname="runnervmee2he">
+		<testcase name="replace a word (middle)" time="7.141403" classname="an edited Studio is the loaded Studio: references: numref role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="7.065263" classname="an edited Studio is the loaded Studio: references: numref role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="6.591765" classname="an edited Studio is the loaded Studio: references: numref role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="7.400748" classname="an edited Studio is the loaded Studio: references: numref role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="5.170900" classname="an edited Studio is the loaded Studio: references: numref role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js" failure="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+			<skipped type="todo" message="the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)"/>
+			<failure type="testCodeFailure" message="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+Error [ERR_TEST_FAILURE]: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+    at async runDocument (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:151:13)
+    at async TestContext.&lt;anonymous> (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:162:9) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+      at setText (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:96:33)
+      at async runCase (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:109:23)
+      at async runDocument (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:151:13)
+      at async TestContext.&lt;anonymous> (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:162:9) {
+    name: 'Error',
+    log: []
+  }
+}
+			</failure>
+		</testcase>
+	</testsuite>
+	<testsuite name="an edited Studio is the loaded Studio: references: eq role" time="34.964318" disabled="0" errors="0" tests="5" failures="1" skipped="1" timestamp="2026-12-24T00:32:36.125Z" hostname="runnervmee2he">
+		<testcase name="replace a word (middle)" time="7.550579" classname="an edited Studio is the loaded Studio: references: eq role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="7.384337" classname="an edited Studio is the loaded Studio: references: eq role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="7.019313" classname="an edited Studio is the loaded Studio: references: eq role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="7.474740" classname="an edited Studio is the loaded Studio: references: eq role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="5.433527" classname="an edited Studio is the loaded Studio: references: eq role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js" failure="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+			<skipped type="todo" message="the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)"/>
+			<failure type="testCodeFailure" message="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+Error [ERR_TEST_FAILURE]: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+    at async runDocument (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:151:13)
+    at async TestContext.&lt;anonymous> (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:162:9) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+      at setText (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:96:33)
+      at async runCase (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:109:23)
+      at async runDocument (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:151:13)
+      at async TestContext.&lt;anonymous> (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:162:9) {
+    name: 'Error',
+    log: []
+  }
+}
+			</failure>
+		</testcase>
+	</testsuite>
+	<testsuite name="an edited Studio is the loaded Studio: references: link definition" time="33.925616" disabled="0" errors="0" tests="5" failures="1" skipped="1" timestamp="2026-12-24T00:33:11.090Z" hostname="runnervmee2he">
+		<testcase name="replace a word (middle)" time="7.389050" classname="an edited Studio is the loaded Studio: references: link definition" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="6.945524" classname="an edited Studio is the loaded Studio: references: link definition" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="6.886616" classname="an edited Studio is the loaded Studio: references: link definition" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="7.253711" classname="an edited Studio is the loaded Studio: references: link definition" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="5.343258" classname="an edited Studio is the loaded Studio: references: link definition" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js" failure="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+			<skipped type="todo" message="the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)"/>
+			<failure type="testCodeFailure" message="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+Error [ERR_TEST_FAILURE]: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+    at async runDocument (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:151:13)
+    at async TestContext.&lt;anonymous> (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:162:9) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+      at setText (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:96:33)
+      at async runCase (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:109:23)
+      at async runDocument (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:151:13)
+      at async TestContext.&lt;anonymous> (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:162:9) {
+    name: 'Error',
+    log: []
+  }
+}
+			</failure>
+		</testcase>
+	</testsuite>
+	<testsuite name="an edited Studio is the loaded Studio: references: target label" time="28.541044" disabled="0" errors="0" tests="5" failures="1" skipped="1" timestamp="2026-12-24T00:33:45.015Z" hostname="runnervmee2he">
+		<testcase name="replace a word (middle)" time="6.946154" classname="an edited Studio is the loaded Studio: references: target label" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="5.787057" classname="an edited Studio is the loaded Studio: references: target label" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="5.542383" classname="an edited Studio is the loaded Studio: references: target label" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="6.014237" classname="an edited Studio is the loaded Studio: references: target label" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="4.148285" classname="an edited Studio is the loaded Studio: references: target label" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js" failure="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+			<skipped type="todo" message="the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)"/>
+			<failure type="testCodeFailure" message="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+Error [ERR_TEST_FAILURE]: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+    at async runDocument (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:151:13)
+    at async TestContext.&lt;anonymous> (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:162:9) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+      at setText (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:96:33)
+      at async runCase (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:109:23)
+      at async runDocument (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:151:13)
+      at async TestContext.&lt;anonymous> (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:162:9) {
+    name: 'Error',
+    log: []
+  }
+}
+			</failure>
+		</testcase>
+	</testsuite>
+	<testsuite name="an edited Studio is the loaded Studio: references: table of contents marker" time="29.353516" disabled="0" errors="0" tests="5" failures="0" skipped="1" timestamp="2026-12-24T00:34:13.557Z" hostname="runnervmee2he">
+		<testcase name="replace a word (middle)" time="6.204256" classname="an edited Studio is the loaded Studio: references: table of contents marker" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="5.929412" classname="an edited Studio is the loaded Studio: references: table of contents marker" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="5.647726" classname="an edited Studio is the loaded Studio: references: table of contents marker" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="6.117477" classname="an edited Studio is the loaded Studio: references: table of contents marker" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="5.359967" classname="an edited Studio is the loaded Studio: references: table of contents marker" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js">
+			<skipped type="todo" message="the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)"/>
+		</testcase>
+	</testsuite>
+	<testsuite name="an edited Studio is the loaded Studio: included files" time="68.790390" disabled="0" errors="0" tests="12" failures="1" skipped="1" timestamp="2026-12-24T00:34:42.910Z" hostname="runnervmee2he">
+		<testcase name="replace a word (middle)" time="6.110850" classname="an edited Studio is the loaded Studio: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (middle)" time="5.908680" classname="an edited Studio is the loaded Studio: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="add a heading (middle)" time="5.819449" classname="an edited Studio is the loaded Studio: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="5.619685" classname="an edited Studio is the loaded Studio: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="6.082616" classname="an edited Studio is the loaded Studio: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (constructs)" time="5.748112" classname="an edited Studio is the loaded Studio: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="add a heading (constructs)" time="5.928696" classname="an edited Studio is the loaded Studio: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (first)" time="6.059064" classname="an edited Studio is the loaded Studio: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="5.764141" classname="an edited Studio is the loaded Studio: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="4.111346" classname="an edited Studio is the loaded Studio: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js" failure="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+			<skipped type="todo" message="the Studio loads a new document after a frontmatter change (found by CR 614 lot 0)"/>
+			<failure type="testCodeFailure" message="frame.evaluate: Execution context was destroyed, most likely because of a navigation">
+Error [ERR_TEST_FAILURE]: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+    at async runDocument (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:151:13)
+    at async TestContext.&lt;anonymous> (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:162:9) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: frame.evaluate: Execution context was destroyed, most likely because of a navigation
+      at setText (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:96:33)
+      at async runCase (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:109:23)
+      at async runDocument (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:151:13)
+      at async TestContext.&lt;anonymous> (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js:162:9) {
+    name: 'Error',
+    log: []
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="add a footnote (middle)" time="5.888218" classname="an edited Studio is the loaded Studio: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+		<testcase name="remove a footnote (middle)" time="5.659124" classname="an edited Studio is the loaded Studio: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+	</testsuite>
+	<testsuite name="an edited Studio is the loaded Studio: docs/how-we-test.md" time="38.437799" disabled="0" errors="0" tests="9" failures="0" skipped="9" timestamp="2026-12-24T00:35:51.701Z" hostname="runnervmee2he">
+		<testcase name="replace a word (first)" time="4.546157" classname="an edited Studio is the loaded Studio: docs/how-we-test.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js">
+			<skipped type="todo" message="the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)"/>
+		</testcase>
+		<testcase name="insert a block (first)" time="4.257122" classname="an edited Studio is the loaded Studio: docs/how-we-test.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js">
+			<skipped type="todo" message="the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)"/>
+		</testcase>
+		<testcase name="delete a block (first)" time="4.007787" classname="an edited Studio is the loaded Studio: docs/how-we-test.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js">
+			<skipped type="todo" message="the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)"/>
+		</testcase>
+		<testcase name="replace a word (middle)" time="4.561005" classname="an edited Studio is the loaded Studio: docs/how-we-test.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js">
+			<skipped type="todo" message="the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)"/>
+		</testcase>
+		<testcase name="insert a block (middle)" time="4.280386" classname="an edited Studio is the loaded Studio: docs/how-we-test.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js">
+			<skipped type="todo" message="the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)"/>
+		</testcase>
+		<testcase name="delete a block (middle)" time="4.012083" classname="an edited Studio is the loaded Studio: docs/how-we-test.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js">
+			<skipped type="todo" message="the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)"/>
+		</testcase>
+		<testcase name="replace a word (last)" time="4.524590" classname="an edited Studio is the loaded Studio: docs/how-we-test.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js">
+			<skipped type="todo" message="the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)"/>
+		</testcase>
+		<testcase name="insert a block (last)" time="4.212462" classname="an edited Studio is the loaded Studio: docs/how-we-test.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js">
+			<skipped type="todo" message="the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)"/>
+		</testcase>
+		<testcase name="delete a block (last)" time="3.950686" classname="an edited Studio is the loaded Studio: docs/how-we-test.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js">
+			<skipped type="todo" message="the Studio loads a new document after an edit of a shipped document (found by CR 614 lot 0)"/>
+		</testcase>
+	</testsuite>
+	<testcase name="an edited Studio is the loaded Studio: docs/user/review-comments.md" time="0.082679" classname="test" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/host-web/editEqualityInChromium.test.js"/>
+	<testsuite name="an edited page is the loaded page: references: footnote" time="19.066719" disabled="0" errors="0" tests="6" failures="0" skipped="0" timestamp="2026-12-24T00:36:11.193Z" hostname="runnervmee2he">
+		<testcase name="replace a word (middle)" time="4.621534" classname="an edited page is the loaded page: references: footnote" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="2.975388" classname="an edited page is the loaded page: references: footnote" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="add a heading (last)" time="2.978791" classname="an edited page is the loaded page: references: footnote" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="2.694904" classname="an edited page is the loaded page: references: footnote" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="2.721365" classname="an edited page is the loaded page: references: footnote" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="2.928396" classname="an edited page is the loaded page: references: footnote" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+	</testsuite>
+	<testsuite name="an edited page is the loaded page: references: ref role" time="13.639637" disabled="0" errors="0" tests="6" failures="0" skipped="0" timestamp="2026-12-24T00:36:16.620Z" hostname="runnervmee2he">
+		<testcase name="replace a word (middle)" time="2.211643" classname="an edited page is the loaded page: references: ref role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="2.219309" classname="an edited page is the loaded page: references: ref role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="add a heading (last)" time="2.349829" classname="an edited page is the loaded page: references: ref role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="2.066812" classname="an edited page is the loaded page: references: ref role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="2.260014" classname="an edited page is the loaded page: references: ref role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="2.442574" classname="an edited page is the loaded page: references: ref role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+	</testsuite>
+	<testsuite name="an edited page is the loaded page: references: numref role" time="14.855818" disabled="0" errors="0" tests="6" failures="0" skipped="0" timestamp="2026-12-24T00:36:15.404Z" hostname="runnervmee2he">
+		<testcase name="replace a word (middle)" time="2.524357" classname="an edited page is the loaded page: references: numref role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="2.636407" classname="an edited page is the loaded page: references: numref role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="add a heading (last)" time="2.484473" classname="an edited page is the loaded page: references: numref role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="2.075863" classname="an edited page is the loaded page: references: numref role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="2.615698" classname="an edited page is the loaded page: references: numref role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="2.435025" classname="an edited page is the loaded page: references: numref role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+	</testsuite>
+	<testsuite name="an edited page is the loaded page: references: eq role" time="14.379420" disabled="0" errors="0" tests="6" failures="0" skipped="0" timestamp="2026-12-24T00:36:15.881Z" hostname="runnervmee2he">
+		<testcase name="replace a word (middle)" time="2.135293" classname="an edited page is the loaded page: references: eq role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="2.590774" classname="an edited page is the loaded page: references: eq role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="add a heading (last)" time="2.375229" classname="an edited page is the loaded page: references: eq role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="2.410718" classname="an edited page is the loaded page: references: eq role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="2.386295" classname="an edited page is the loaded page: references: eq role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="2.397519" classname="an edited page is the loaded page: references: eq role" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+	</testsuite>
+	<testsuite name="an edited page is the loaded page: references: link definition" time="14.059033" disabled="0" errors="0" tests="6" failures="0" skipped="0" timestamp="2026-12-24T00:36:16.201Z" hostname="runnervmee2he">
+		<testcase name="replace a word (middle)" time="2.267992" classname="an edited page is the loaded page: references: link definition" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="2.372681" classname="an edited page is the loaded page: references: link definition" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="add a heading (last)" time="2.310742" classname="an edited page is the loaded page: references: link definition" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="2.501896" classname="an edited page is the loaded page: references: link definition" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="2.444891" classname="an edited page is the loaded page: references: link definition" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="2.050621" classname="an edited page is the loaded page: references: link definition" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+	</testsuite>
+	<testsuite name="an edited page is the loaded page: references: target label" time="13.910697" disabled="0" errors="0" tests="6" failures="0" skipped="0" timestamp="2026-12-24T00:36:16.350Z" hostname="runnervmee2he">
+		<testcase name="replace a word (middle)" time="2.387753" classname="an edited page is the loaded page: references: target label" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="2.472518" classname="an edited page is the loaded page: references: target label" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="add a heading (last)" time="2.005977" classname="an edited page is the loaded page: references: target label" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="2.358859" classname="an edited page is the loaded page: references: target label" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="2.384539" classname="an edited page is the loaded page: references: target label" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="2.216186" classname="an edited page is the loaded page: references: target label" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+	</testsuite>
+	<testsuite name="an edited page is the loaded page: references: table of contents marker" time="15.528654" disabled="0" errors="0" tests="6" failures="0" skipped="0" timestamp="2026-12-24T00:36:14.732Z" hostname="runnervmee2he">
+		<testcase name="replace a word (middle)" time="2.845373" classname="an edited page is the loaded page: references: table of contents marker" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="2.465945" classname="an edited page is the loaded page: references: table of contents marker" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="add a heading (last)" time="2.390127" classname="an edited page is the loaded page: references: table of contents marker" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="2.494334" classname="an edited page is the loaded page: references: table of contents marker" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="2.520628" classname="an edited page is the loaded page: references: table of contents marker" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="2.700886" classname="an edited page is the loaded page: references: table of contents marker" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+	</testsuite>
+	<testsuite name="an edited page is the loaded page: included files" time="33.734162" disabled="0" errors="0" tests="14" failures="0" skipped="0" timestamp="2026-12-24T00:35:56.526Z" hostname="runnervmee2he">
+		<testcase name="replace a word (middle)" time="2.519097" classname="an edited page is the loaded page: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (middle)" time="2.217636" classname="an edited page is the loaded page: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="add a heading (middle)" time="2.480229" classname="an edited page is the loaded page: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="2.455479" classname="an edited page is the loaded page: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (constructs)" time="2.121264" classname="an edited page is the loaded page: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (constructs)" time="2.444664" classname="an edited page is the loaded page: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="add a heading (constructs)" time="2.483034" classname="an edited page is the loaded page: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (first)" time="2.139728" classname="an edited page is the loaded page: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="2.509845" classname="an edited page is the loaded page: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="change the frontmatter" time="2.443910" classname="an edited page is the loaded page: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="add a footnote (middle)" time="2.336811" classname="an edited page is the loaded page: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="remove a footnote (middle)" time="2.762941" classname="an edited page is the loaded page: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word in an included file" time="2.411756" classname="an edited page is the loaded page: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block in an included file" time="2.294819" classname="an edited page is the loaded page: included files" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+	</testsuite>
+	<testsuite name="an edited page is the loaded page: docs/how-we-test.md" time="18.451091" disabled="0" errors="0" tests="9" failures="0" skipped="0" timestamp="2026-12-24T00:36:11.810Z" hostname="runnervmee2he">
+		<testcase name="replace a word (first)" time="2.241419" classname="an edited page is the loaded page: docs/how-we-test.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (first)" time="1.949031" classname="an edited page is the loaded page: docs/how-we-test.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (first)" time="1.942235" classname="an edited page is the loaded page: docs/how-we-test.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (middle)" time="2.048298" classname="an edited page is the loaded page: docs/how-we-test.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (middle)" time="2.122018" classname="an edited page is the loaded page: docs/how-we-test.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="1.884782" classname="an edited page is the loaded page: docs/how-we-test.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (last)" time="2.009424" classname="an edited page is the loaded page: docs/how-we-test.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="2.100338" classname="an edited page is the loaded page: docs/how-we-test.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (last)" time="2.050135" classname="an edited page is the loaded page: docs/how-we-test.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+	</testsuite>
+	<testsuite name="an edited page is the loaded page: docs/user/review-comments.md" time="17.302971" disabled="0" errors="0" tests="9" failures="0" skipped="0" timestamp="2026-12-24T00:36:12.959Z" hostname="runnervmee2he">
+		<testcase name="replace a word (first)" time="2.034442" classname="an edited page is the loaded page: docs/user/review-comments.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (first)" time="1.920970" classname="an edited page is the loaded page: docs/user/review-comments.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (first)" time="1.916783" classname="an edited page is the loaded page: docs/user/review-comments.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (middle)" time="1.650533" classname="an edited page is the loaded page: docs/user/review-comments.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (middle)" time="1.848437" classname="an edited page is the loaded page: docs/user/review-comments.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (middle)" time="1.972852" classname="an edited page is the loaded page: docs/user/review-comments.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="replace a word (last)" time="1.954288" classname="an edited page is the loaded page: docs/user/review-comments.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="insert a block (last)" time="1.941170" classname="an edited page is the loaded page: docs/user/review-comments.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+		<testcase name="delete a block (last)" time="1.961687" classname="an edited page is the loaded page: docs/user/review-comments.md" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/editEqualityInChromium.test.js"/>
+	</testsuite>
+	<!-- tests 150 -->
+	<!-- suites 0 -->
+	<!-- pass 133 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 17 -->
+	<!-- duration_ms 337566.934287 -->
+</testsuites>
