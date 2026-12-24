@@ -1,0 +1,27 @@
+head 824f590550406153d133657ef2df7251531373c4
+===== planning sync off: init exit 0; planning sync: not running: written on this machine, not published; a Chantier Board started later publishes it
+file --unpublished: exit 0; filed projects/demo/changes/1-inbox/an-idea; write the intent and grill the CR here
+triage 1-inbox/an-idea --ready: exit 2; error: triage: the planning sync is not running: nothing written; for the Chief of Staff: start the watcher, which starts the Chantier Board (the "watch: not running" line's command), or, on a host that cannot run the watcher, $CHANTIER board --seat <session id> --forge-always
+triage 1-inbox/an-idea --priority P1: exit 2; error: triage: the planning sync is not running: nothing written; for the Chief of Staff: start the watcher, which starts the Chantier Board (the "watch: not running" line's command), or, on a host that cannot run the watcher, $CHANTIER board --seat <session id> --forge-always; an isolated Griller: add `--unpublished` (`help gri
+surface unchanged by them True
+status: exit 2; no planning sync line: ['error: no running batch: run `chantier open` first; no batch closed yet']
+preflight: exit 2; P13 warn planning sync: not running: writes to the surface are refused (but the inbox's and the backlog's, written with `--unpublished`, and what `init` creates, kept on this machine unpublished; for an isolated Griller: `help griller-offline`); for the Chief of Staff: start the watcher, which starts the Chantier Board (the "watch: not running" line's command), or, on a host that cannot run the watcher, $CHANTIER boa
+sync: exit 0; planning sync: not running: writes to the surface are refused (but the inbox's and the backlog's, written with `--unpublished`, and what `init` creates, kept on this machine unpublished; for an isolated Griller: `help griller-offline`); for the Chief of Staff: start the watcher, which starts the Chantier Board (the "watch: not running" line's command), or, on a host that cannot run the watcher, $CHANTIER board --seat
+===== planning sync stopped: init exit 0; planning sync: stopped: unknown: written on this machine, not published; a Chantier Board started later publishes it
+file --unpublished: exit 0; filed projects/demo/changes/1-inbox/an-idea; write the intent and grill the CR here
+triage 1-inbox/an-idea --ready: exit 2; error: triage: the planning sync is stopped: unknown; for the Chief of Staff: restart: start the watcher, which starts the Chantier Board (the "watch: not running" line's command), or, on a host that cannot run the watcher, $CHANTIER board --seat <session id> --forge-always: nothing written
+triage 1-inbox/an-idea --priority P1: exit 2; error: triage: the planning sync is stopped: unknown; for the Chief of Staff: restart: start the watcher, which starts the Chantier Board (the "watch: not running" line's command), or, on a host that cannot run the watcher, $CHANTIER board --seat <session id> --forge-always: nothing written; an isolated Griller: add `--unpublish
+surface unchanged by them True
+status: exit 2; no planning sync line: ['error: no running batch: run `chantier open` first; no batch closed yet']
+preflight: exit 2; P13 FAIL planning sync: stopped: unknown; writes to the surface are refused (but the inbox's and the backlog's, written with `--unpublished`, and what `init` creates, kept on this machine unpublished; for an isolated Griller: `help griller-offline`); for the Chief of Staff: restart: start the watcher, which starts the Chantier Board (the "watch: not running" line's command), or, on a host that cannot run the watcher,
+sync: exit 0; planning sync: stopped: unknown; writes to the surface are refused (but the inbox's and the backlog's, written with `--unpublished`, and what `init` creates, kept on this machine unpublished; for an isolated Griller: `help griller-offline`); for the Chief of Staff: restart: start the watcher, which starts the Chantier Board (the "watch: not running" line's command), or, on a host that cannot run the watcher, $CHANTIE
+===== --remote whose password holds an unencoded / # ? (not a valid URL)
+'/': exit 0; password written to project.md True; printed True
+'#': exit 0; password written to project.md True; printed True
+'?': exit 0; password written to project.md True; printed True
+===== C11: where init writes (live planning sync off)
+new or changed outside .git: ['projects', 'projects/Hello-World']
+new in the surface's git folder: []
+clone unchanged: True
+surface git status: ['?? projects/']
+config home holds: nothing
