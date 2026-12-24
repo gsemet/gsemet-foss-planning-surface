@@ -120,6 +120,9 @@ def main() -> int:
         return subprocess.run(cmd, cwd=PLAIN, env=plain_env()).returncode
     if what == "cli":
         return subprocess.run([*run, "--project", str(PROJECT), *rest], cwd=SURFACE, env=env()).returncode
+    if what == "patched":
+        inner = ["uv", "run", "--locked", "--project", str(HEAD), "python", str(Path(__file__).parent / "patched.py")]
+        return subprocess.run([*inner, "--project", str(PROJECT), *rest], cwd=SURFACE, env=env()).returncode
     if what == "board":
         cmd = [*run, "board", "--host", "127.0.0.1", "--port", "0", "--stop-idle", *rest]
         return subprocess.run(cmd, cwd=SURFACE, env=env()).returncode
