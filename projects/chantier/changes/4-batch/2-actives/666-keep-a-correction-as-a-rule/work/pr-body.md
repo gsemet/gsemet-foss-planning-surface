@@ -71,3 +71,7 @@ The Chief of Staff and the Griller may ask one more question after a correction.
 ## Internal references
 
 CR-666 "Offer to keep a user's correction as a project rule".
+
+## After the stack restack
+
+Head `8f8f721`: delta inspection approved and Verifier VERIFIED at this head. The SHAs above are the ones from before the restack.

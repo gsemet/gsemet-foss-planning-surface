@@ -69,3 +69,7 @@ A session that takes the seat without a title sees a few more lines. The Griller
 ## Internal references
 
 CR-665, stacked on CR-661.
+
+## After the stack restack
+
+Head `b7ea703`: delta inspection approved and Verifier VERIFIED at this head. The SHAs above are the ones from before the restack.

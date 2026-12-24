@@ -70,3 +70,7 @@ Release notes written with the default template are longer and explain each high
 ## Internal references
 
 CR-669, batch-37; stacked on the branch of CR-661.
+
+## After the stack restack
+
+Head `7c1a121`: delta inspection approved and Verifier VERIFIED at `83f1879`, carried to this head. The SHAs above are the ones from before the restack.
