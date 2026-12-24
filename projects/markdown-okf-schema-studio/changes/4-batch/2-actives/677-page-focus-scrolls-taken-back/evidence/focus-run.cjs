@@ -220,7 +220,7 @@ add({ name: "list: ArrowUp on a handle below the window (moveItem)", ...list,
   note: (tab) => tab.evaluate(() => (document.querySelector("[data-okf-list-item-input]") ? "" : "the list editor closed")),
   ready: async (tab) => { await openList(tab); await focusQuietly(tab, `${item(30)} .okf-list-editor-handle`); await scrollTo(tab, 300); },
   act: (tab) => tab.keyboard.press("ArrowUp"), steps: [{ t: "key", key: "ArrowUp" }] });
-add({ name: "list: drag, page scrolled up, dropped on the item at the window's bottom (dropItem)", ...list,
+add({ name: "list: drag, page scrolled up, dropped on the item at the window's bottom (dropItem)", ...list, below: true,
   ready: async (tab) => { await openList(tab); await scrollSoTop(tab, item(25), 100); },
   act: async (tab) => {
     const from = await tab.locator(`${item(25)} .okf-list-editor-handle`).boundingBox();
@@ -413,11 +413,13 @@ add({ name: "label rename: opened on a label at the window's bottom", markdown: 
     .then((box) => tab.mouse.click(box.x + box.width / 2, box.y + box.height / 2)),
   steps: [] });
 
-add({ name: "contents column: Escape with the focus inside the open overlay", markdown: toc,
+add({ name: "contents column, 500 px wide window: Escape with the focus on an entry of the rail", markdown: toc,
   ready: async (tab) => {
-    await scrollTo(tab, 900);
+    // The rail shows in a narrow window only.
+    await tab.setViewportSize({ width: 500, height: 600 });
     await tab.evaluate(() => document.querySelector("[data-sphinx-preview-toc-toggle]").click());
-    await atRest(tab);
+    await settle(tab);
+    await scrollTo(tab, 900);
     await focusQuietly(tab, "[data-sphinx-preview-toc-rail]");
     await atRest(tab);
     await tab.keyboard.press("Tab");

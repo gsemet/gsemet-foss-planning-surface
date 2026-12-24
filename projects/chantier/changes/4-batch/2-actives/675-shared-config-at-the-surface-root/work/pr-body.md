@@ -21,7 +21,8 @@ Grade: 2
 
 These defaults were not discussed with the owner and are to be reviewed here:
 
-- The flag is `--surface`; without it nothing changes.
+- The command is added although the per-project copies now repeat the shipped defaults, so that the next shared list is not copied again. The flag is `--surface`; without it nothing changes.
+- With an external planning surface, `/chantier:configure` asks once whether the changes are for this project (the recommendation) or for all the surface's projects.
 - The Configuration page is unchanged: it still writes role lists in the project's file only.
 - Existing per-project copies are left as they are; removing them is a later step for the owner.
 - No root `chantier.yaml` is created on any surface by this change.
@@ -44,7 +45,7 @@ These defaults were not discussed with the owner and are to be reviewed here:
 
 ## Impacts
 
-A setting meant for all projects of a surface can live in one file. A project that already holds the same key keeps its own value until it drops it with `models set ... --reset`.
+A role's model or escalation list meant for all projects of a surface can be written once, in one file. A project that already holds the same key keeps its own value until it drops it with `models set ... --reset`.
 
 ## Test plan
 

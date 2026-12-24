@@ -202,6 +202,8 @@ add({ name: "list: save refused after the reader scrolled away (focusControl -> 
   ready: async (tab) => {
     await openList(tab);
     await tab.focus(input(30));
+    await tab.keyboard.press("End");
+    await tab.keyboard.type("x");
     await tab.keyboard.press("Control+Enter");
     await tab.waitForFunction(() => window.__posted.some((each) => each.type === "previewFrontmatterSave"));
     await scrollTo(tab, 1700);
@@ -215,24 +217,33 @@ add({ name: "list: ArrowDown on a handle scrolled away (moveItem)", ...list,
   ready: async (tab) => { await openList(tab); await focusQuietly(tab, `${item(5)} .okf-list-editor-handle`); await scrollTo(tab, 1500); },
   act: (tab) => tab.keyboard.press("ArrowDown"), steps: [{ t: "key", key: "ArrowDown" }] });
 add({ name: "list: ArrowUp on a handle below the window (moveItem)", ...list,
+  note: (tab) => tab.evaluate(() => (document.querySelector("[data-okf-list-item-input]") ? "" : "the list editor closed")),
   ready: async (tab) => { await openList(tab); await focusQuietly(tab, `${item(30)} .okf-list-editor-handle`); await scrollTo(tab, 300); },
   act: (tab) => tab.keyboard.press("ArrowUp"), steps: [{ t: "key", key: "ArrowUp" }] });
-add({ name: "list: drag dropped on an item cut by the window's bottom (dropItem)", ...list,
-  ready: async (tab) => {
-    await openList(tab);
-    await scrollSoTop(tab, item(20), 600 - 8 - 5 * 30);
-    await scrollSoTop(tab, item(25), 600 - 10);
-  },
+add({ name: "list: drag, page scrolled up, dropped on the item at the window's bottom (dropItem)", ...list, below: true,
+  ready: async (tab) => { await openList(tab); await scrollSoTop(tab, item(25), 100); },
   act: async (tab) => {
-    const from = await tab.locator(`${item(20)} .okf-list-editor-handle`).boundingBox();
-    const to = await tab.locator(item(25)).boundingBox();
+    const from = await tab.locator(`${item(25)} .okf-list-editor-handle`).boundingBox();
     await tab.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
     await tab.mouse.down();
-    await tab.mouse.move(to.x + 30, 598, { steps: 8 });
+    await tab.mouse.move(from.x + 40, from.y + 20, { steps: 4 });
+    await tab.mouse.wheel(0, -600);
+    await atRest(tab);
+    const target = await tab.evaluate(() => {
+      const row = [...document.querySelectorAll(".okf-list-editor-item")].filter((each) => each.getBoundingClientRect().top < 590).pop();
+      const box = row.getBoundingClientRect();
+      return { x: box.left + 60, y: Math.min(box.bottom - 3, 598) };
+    });
+    await tab.mouse.move(target.x, target.y - 4, { steps: 6 });
+    await tab.mouse.move(target.x, target.y, { steps: 3 });
     await tab.mouse.up();
   },
-  steps: [{ t: "drag", type: "dragstart", sel: `${item(20)} .okf-list-editor-handle` },
-    { t: "drag", type: "drop", sel: item(25), y: 599 }, { t: "drag", type: "dragend", sel: `${item(25)} .okf-list-editor-handle`, moved: true }] });
+  before: async (tab) => {
+    await tab.evaluate(() => window.__perform([{ t: "drag", type: "dragstart", sel: ".okf-list-editor-item:nth-of-type(25) .okf-list-editor-handle" },
+      { t: "scrollBy", by: -600 }]));
+    await settle(tab);
+  },
+  steps: [{ t: "dropAtBottom" }] });
 add({ name: "list: drag, page scrolled, released outside the list (dragend)", ...list,
   ready: async (tab) => { await openList(tab); await scrollSoTop(tab, item(10), 100); },
   act: async (tab) => {
@@ -253,7 +264,7 @@ add({ name: "list: Backspace on an empty item scrolled away (focusNeighbour)", .
 add({ name: "list: Enter on an empty last item scrolled away (focusNeighbour)", ...list,
   ready: async (tab) => { await openList(tab); await tab.fill(input(40), ""); await atRest(tab); await scrollTo(tab, 100); },
   act: (tab) => tab.keyboard.press("Enter"), steps: [{ t: "key", key: "Enter" }] });
-add({ name: "list: remove button clicked, next item below the window (remove)", ...list,
+add({ name: "list: remove button clicked, next item below the window (remove)", ...list, below: true,
   ready: async (tab) => { await openList(tab); await scrollSoTop(tab, item(21), 601); },
   act: (tab) => tab.locator(`${item(20)} .okf-list-editor-remove`).evaluate((button) => button.getBoundingClientRect())
     .then((box) => tab.mouse.click(box.x + box.width / 2, box.y + box.height / 2)),
@@ -271,7 +282,7 @@ for (const [name, from, key] of [["ArrowRight", 0, "ArrowRight"], ["End", 0, "En
     act: (tab) => tab.keyboard.press(key), steps: [{ t: "key", key }] });
 }
 
-for (const [name, lines, offset] of [["tall block cut by the window's top", 60, -700], ["short block, 45 px of it left", 8, "45"]]) {
+for (const [name, lines, offset] of [["tall block cut by the window's top", 60, -700], ["short block, 90 px of it left", 8, "90"]]) {
   add({ name: `code copy: Tab to the button then Shift+Tab, ${name}`, markdown: code(lines),
     ready: async (tab) => {
       await scrollSoTop(tab, "pre", 100);
@@ -279,7 +290,7 @@ for (const [name, lines, offset] of [["tall block cut by the window's top", 60, 
       await drawn(tab);
       await tab.keyboard.press("Tab");
       await drawn(tab);
-      const top = offset === "45" ? 45 - await tab.evaluate(() => document.querySelector("pre").getBoundingClientRect().height) : offset;
+      const top = offset === "90" ? 90 - await tab.evaluate(() => document.querySelector("pre").getBoundingClientRect().height) : offset;
       await scrollSoTop(tab, "pre", top);
     },
     act: (tab) => tab.keyboard.press("Shift+Tab"), steps: [{ t: "key", key: "Tab", shift: true }] });
@@ -295,6 +306,12 @@ add({ name: "inline thread: Reply pressed with an empty field above the window",
   act: (tab) => tab.locator("[data-okf-thread-reply]").evaluate((button) => button.getBoundingClientRect())
     .then((box) => tab.mouse.click(box.x + box.width / 2, box.y + box.height / 2)),
   steps: [{ t: "click", sel: "[data-okf-thread-reply]" }] });
+
+add({ name: "code copy: Tab from the block to its button, the block cut by the window's top", markdown: code(60),
+  ready: async (tab) => { await scrollSoTop(tab, "pre", 100); await focusQuietly(tab, "pre"); await drawn(tab); await scrollSoTop(tab, "pre", -700); },
+  act: (tab) => tab.keyboard.press("Tab"), steps: [{ t: "key", key: "Tab" }] });
+add({ name: "find bar: opened with Ctrl+F, the page scrolled", markdown: finding,
+  ready: (tab) => scrollTo(tab, 700), act: (tab) => tab.keyboard.press("Control+f"), steps: [] });
 
 const openFind = async (tab) => {
   await tab.click("pre");
@@ -330,6 +347,10 @@ add({ name: "dialog: confirmation closed with Escape, the focused block above th
 add({ name: "dialog: confirmation answered, the focused block above the window", markdown: finding,
   ready: openConfirm, act: (tab) => tab.click("[data-studio-dialog-buttons] button >> nth=1"),
   steps: [{ t: "click", sel: "[data-studio-dialog-buttons] button:last-child" }] });
+add({ name: "dialog: confirmation replaced by another, the focused block above the window", markdown: finding,
+  ready: openConfirm,
+  act: (tab) => message(tab, { type: "previewConfirm", confirmId: "confirm-2", message: "Delete the other?", confirmLabel: "Delete" }),
+  steps: [] });
 add({ name: "dialog: Tab and Shift+Tab round the dialog's ends", markdown: finding,
   ready: openConfirm,
   act: async (tab) => { await tab.keyboard.press("Tab"); await tab.keyboard.press("Shift+Tab"); }, steps: [] });
@@ -395,8 +416,7 @@ add({ name: "label rename: opened on a label at the window's bottom", markdown: 
 add({ name: "contents column: Escape with the focus inside the open overlay", markdown: toc,
   ready: async (tab) => {
     await scrollTo(tab, 900);
-    await tab.evaluate(() => (document.querySelector("[data-sphinx-preview-toc-rail]") || document.querySelector("[data-sphinx-preview-toc-toggle]")).focus({ preventScroll: true }));
-    await tab.keyboard.press("Enter");
+    await focusQuietly(tab, "[data-sphinx-preview-toc-rail]");
     await atRest(tab);
     await tab.keyboard.press("Tab");
     await atRest(tab);
@@ -419,6 +439,12 @@ function perform(steps) {
       const ready = window.__posted.find((each) => each.type === "previewReady");
       window.dispatchEvent(new MessageEvent("message", { data: { documentId: ready.documentId, revision: ready.revision,
         requestId: ready.requestId, type: "previewFrontmatterResult", editId, saved: false, error: "Refused." } }));
+    } else if (step.t === "dropAtBottom") {
+      const row = [...document.querySelectorAll(".okf-list-editor-item")].filter((each) => each.getBoundingClientRect().top < 590).pop();
+      const y = Math.min(row.getBoundingClientRect().bottom - 3, 598);
+      row.dispatchEvent(new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: new DataTransfer(), clientY: y }));
+      document.querySelector("[data-okf-list-item-input]:focus")?.closest(".okf-list-editor-item").querySelector(".okf-list-editor-handle")
+        .dispatchEvent(new DragEvent("dragend", { bubbles: true, dataTransfer: new DataTransfer() }));
     } else if (step.t === "drag") {
       element.dispatchEvent(new DragEvent(step.type, { bubbles: true, cancelable: true, dataTransfer: new DataTransfer(),
         ...(step.y === undefined ? {} : { clientY: step.y }) }));
@@ -427,11 +453,11 @@ function perform(steps) {
 }
 
 /** Hides a paragraph above the reader, and calls the action in the frame that lays it out, or none. */
-function changeHeight([steps]) {
+function changeHeight([steps, below]) {
   return new Promise((resolve) => {
     const content = document.querySelector("#sphinx-myst-preview-content");
     const all = Array.from(content.querySelectorAll("p, tr[data-okf-field=summary]"));
-    const target = all.filter((each) => each.getBoundingClientRect().bottom < 0).pop() || all[all.length - 1];
+    const target = (!below && all.filter((each) => each.getBoundingClientRect().bottom < 0).pop()) || all[all.length - 1];
     const height = document.documentElement.scrollHeight;
     const above = target.getBoundingClientRect().bottom < 0;
     const observer = new ResizeObserver(() => {
@@ -464,14 +490,15 @@ async function run(browser, built, scenario, mode) {
     await scenario.ready(tab);
     await atRest(tab);
     let change;
+    if (mode !== "real" && scenario.before) await scenario.before(tab);
     if (mode === "control") {
-      change = await tab.evaluate(changeHeight, [null]);
+      change = await tab.evaluate(changeHeight, [null, scenario.below]);
       await atRest(tab);
     }
     const from = await callsOf(tab).then((calls) => calls.length);
     const sent = (await posted(tab)).length;
     const start = await tab.evaluate(() => window.scrollY);
-    if (mode === "window") change = await tab.evaluate(changeHeight, [scenario.steps]);
+    if (mode === "window") change = await tab.evaluate(changeHeight, [scenario.steps, scenario.below]);
     else if (mode === "control") await tab.evaluate((steps) => window.__perform(steps), scenario.steps);
     else await scenario.act(tab);
     const rest = await atRest(tab);
@@ -481,7 +508,8 @@ async function run(browser, built, scenario, mode) {
     const calls = (await callsOf(tab)).slice(from).map((call) => ({ ...call, source: sourceOf(built, call.bundleLine) }));
     const others = await tab.evaluate(() => window.__otherScrolls);
     const focused = await tab.evaluate(() => `${document.activeElement.tagName.toLowerCase()}.${document.activeElement.className}`);
-    return { start, rest: rested, reported: told.some((each) => Math.abs(each.scrollTop - rested) <= 1),
+    const note = scenario.note ? await scenario.note(tab) : "";
+    return { note, start, rest: rested, reported: told.some((each) => Math.abs(each.scrollTop - rested) <= 1),
       reportedAt: told.map((each) => Math.round(each.scrollTop)), calls, change, others, focused };
   } finally {
     await tab.close();
@@ -520,6 +548,9 @@ async function main() {
         second = `${round(inWindow.rest)} (${round(control.rest)}); ${calls}; pending ${inWindow.change.pending}, lost ${inWindow.change.lost} px ${inWindow.change.above ? "above" : "not above"}; reported ${inWindow.reported ? "yes" : `no [${inWindow.reportedAt}]`} (control ${control.reported ? "yes" : `no [${control.reportedAt}]`})`;
         taken = Math.abs(inWindow.rest - control.rest) > 1 ? "yes" : "no";
       }
+      if (first.note) lines.push(`| ${scenario.name} | note | ${first.note} | | | | | |`);
+      const lost = first.calls.some((call) => Math.abs(call.after - call.before) > 0.5) && !first.reported;
+      if (lost) taken = `yes, even with no other height change (rests at ${round(first.rest)}, not reported)`;
       for (const call of first.calls) {
         const moves = Math.abs(call.after - call.before) > 0.5;
         row = `| ${scenario.name} | ${call.source}${call.preventScroll ? " (preventScroll)" : ""} | ${call.element}, ${call.where}${call.focused ? "" : ", not focused"} | ${round(call.before)} -> ${round(call.after)} | ${moves ? "yes" : "no"} | ${round(first.rest)}; ${Math.abs(first.rest - first.start) <= 0.5 ? "not scrolled" : first.reported ? "reported" : `not reported [${first.reportedAt}]`} | ${moves ? second : ""} | ${moves ? taken : ""} |`;
@@ -529,7 +560,7 @@ async function main() {
     } catch (error) {
       lines.push(`| ${scenario.name} | ERROR | ${String(error.message || error).split("\n")[0].replaceAll("|", "/")} | | | | | |`);
     }
-    process.stdout.write(`${lines.at(-1)}\n`);
+    process.stdout.write(`${lines.filter((line) => line.startsWith(`| ${scenario.name} |`)).join("\n")}\n`);
     fs.writeFileSync(output, `${lines.join("\n")}\n`);
   }
   await browser.close();
@@ -538,25 +569,16 @@ async function main() {
 
 async function debug() {
   const browser = await chromium.launch({ args: BROWSER_ARGS });
-  let tab = await open(browser, await buildPage(fields, properties));
-  await openList(tab);
-  await tab.focus(item(30) + " .okf-list-editor-handle");
-  await settle(tab);
-  const n = 0;
-  console.log("before", await tab.evaluate(() => [document.activeElement.className, document.querySelectorAll(".okf-list-editor-item").length]));
-  await tab.evaluate(() => { const c = document.querySelector("[data-okf-frontmatter-editor]"); document.addEventListener("focusout", (e) => console.log("focusout", e.target.className, e.relatedTarget, document.querySelectorAll(".okf-list-editor-item").length), true); }); tab.on("console", (m) => console.log("page:", m.text()));
-  tab.on("pageerror", (e) => console.log("err", e.message));
-  await tab.keyboard.press("ArrowUp");
-  await settle(tab);
-  console.log("arrowUp", JSON.stringify((await posted(tab)).slice(n).map((m) => m.type)), await tab.evaluate(() => [document.activeElement.className, document.querySelectorAll(".okf-list-editor-item").length, [...document.querySelectorAll("[data-okf-list-item-input]")].slice(27,31).map((i) => i.value)]));
-  await tab.close();
-  tab = await open(browser, await buildPage(postedThreads));
-  const { postedDocumentThreads } = load("out/src/session/features/documentComments.js");
-  const n2 = (await posted(tab)).length;
-  await message(tab, { type: "previewComments", threads: await postedDocumentThreads(postedThreads) });
-  await settle(tab);
-  console.log("comments", JSON.stringify((await posted(tab)).slice(n2)).slice(0, 300), await tab.evaluate(() => [...document.querySelectorAll("[data-okf-comment-thread], [data-okf-comment-badge], [data-okf-comment-orphan]")].map((e) => e.outerHTML.slice(0, 200))), JSON.stringify(await postedDocumentThreads(postedThreads)).slice(0, 300));
-  await tab.close();
+  const tab = await open(browser, await buildPage(toc));
+  await tab.setViewportSize({ width: 500, height: 600 }); await settle(tab);
+  const state = () => tab.evaluate(() => [document.activeElement.outerHTML.slice(0, 80), document.querySelector("[data-sphinx-preview-toc]")?.getAttribute("data-sphinx-preview-toc-overlay"), !!document.querySelector("[data-sphinx-preview-toc-rail]"), document.querySelector("[data-sphinx-preview-toc-toggle]")?.getAttribute("aria-pressed"), getComputedStyle(document.querySelector("[data-sphinx-preview-toc-rail]") || document.body).display]);
+  console.log("load", await state());
+  await tab.evaluate(() => document.querySelector("[data-sphinx-preview-toc-toggle]").click());
+  await settle(tab); console.log("clicked", await state());
+  await tab.evaluate(() => document.querySelector("[data-sphinx-preview-toc-rail]")?.focus());
+  await settle(tab); console.log("rail", await state());
+  await tab.keyboard.press("Tab"); await settle(tab); console.log("tab", await state());
+  await tab.keyboard.press("Escape"); await settle(tab); console.log("escape", await state());
   await browser.close();
   process.exit(0);
 }
