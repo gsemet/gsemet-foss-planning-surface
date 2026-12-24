@@ -1,127 +1,86 @@
 # Verify CR-678
-VERIFIED
-Head: 31f60ba6d8987a0b09bc86ddf00e479015ef2c43
-open: C12, CI half only: pending at 31f60ba when read, left to the Driver.
-Delta pass after the rebase onto 8fb2c773: every claim carried from f3664a6, `just check` of C12 judged again.
+NOT VERIFIED
+Head: e3d708022bb55df592626bc5cb10e48bd771d5a3
+open: C14 / GFM-007 S12 (heading R4): a Ruby `HAML` heredoc with a non-ASCII name keeps 3,000, and a line takes 72 s.
+open: R3 shape search (heading R3): a C# line of 140 characters takes about 1 minute. Same on base, so not counted against the CR; no length bound fixes it.
+Note (R2): `x~~~...` in Markdown at 1,000 takes about twice the slowest time the notes give. Same on base.
+The owner's line is fixed (22 to 29 s before, plain in under 0.2 s now). CI at this head: 18 pass, 10 skipped.
 
 ## Claims
 
-C1: met. carried from f3664a6: the CR's patch is unchanged (D1). With the clock past the limit a block keeps all its colours, first and cached render; the base does not. See P1.
-C2: met. carried from f3664a6: patch unchanged. 20,000 units coloured, 20,001 plain with text whole and neighbours coloured; the base colours 20,001. See P1.
-C3: met. carried from f3664a6: patch unchanged. 20 passes each in the Coder's load logs; test 1 assertions unchanged, test 2 file untouched. See P7.
-C4: met. carried from f3664a6: patch unchanged; the base's product change is in the page script (`editMode.ts`), which these tests do not run (FakeFrame, no browser). See P2, P7, D1.
-C5: met. carried from f3664a6: same reason as C4. Test 3 fails on no answer and on two. See P2.
-C6: met. carried from f3664a6: patch unchanged. The abort test fails when the abort waits; 20 load passes. See P3, P7.
-C7: met, by the "not reproduced" branch. carried from f3664a6: patch unchanged. See P7.
-C8: met. carried from f3664a6: patch unchanged; the base changed neither the page helpers nor the two test files. See P5, P7, D2.
-C9: met. carried from f3664a6: patch unchanged. Four cases, four messages, each exit 2. See P4.
-C10: met. carried from f3664a6: patch unchanged. See P6.
-C11: met. carried from f3664a6: the CR's test changes are unchanged; what the base added or changed in tests is not the CR's. See P8.
-C12: `just check` met at 31f60ba (D3). CI at 31f60ba: UNVERIFIED by this pass, checks still pending; the Driver reads it (launch note). The green CI of f3664a6 (P9) does not count for this head.
-C13: met by count only. carried from f3664a6: the move does not touch it. Wording and truth are left to the closing check of the description. 
-C14: met. carried from f3664a6: patch unchanged. See P10.
+C1: met, judged at e3d70802: with the clock moved 60 s per reading, the head keeps 5 of 5 spans, cached too; base 24afb542 keeps 0. See R5.
+C2: met, judged at e3d70802: the edges hold for all 74 fence labels (R2); the S11 and S12 tests pass (R5). The figures are in `evidence/r2-timings.txt`.
+C3: met. carried from f3664a6: tests 1 and 2 keep their assertions (the interdiff only adds tests); the 20 load passes are the Coder's logs. Each passed once here at e3d70802 (R5).
+C4: met. carried from f3664a6: the interdiff does not touch tests 3 to 5 or what they run.
+C5: met. carried from f3664a6: same reason.
+C6: met. carried from f3664a6: the interdiff does not touch the abort test or the worker.
+C7: met, by the "not reproduced" branch. carried from f3664a6: untouched.
+C8: met. carried from f3664a6: untouched.
+C9: met. carried from f3664a6: untouched.
+C10: met. carried from f3664a6: untouched.
+C11: met. carried from f3664a6: the interdiff adds two tests in `highlight.test.ts` and changes the S11 lengths; no test is removed or skipped.
+C12: met, judged at e3d70802: `work/gates/check-r2.log` ends "check: passed" (unit 738.5 s, requirements-lint passed), Driver's note "before push at e3d70802: just check: pass"; `gh pr checks 801` at e3d70802: 18 pass, 10 skipping, none pending.
+C13: met by count only. carried from f3664a6: the description is not judged by this pass.
+C14: NOT MET, judged at e3d70802: CHANGELOG, GFM-007 S11/S12, the writing skill and the constants give the same numbers (3,000; 1,000; 20,000), but the code does not apply 1,000 to every Ruby `HAML` heredoc. See R4.
 
-Look: no image captured, none added by the move.
+Look: no image captured, none added by the change.
 
-## Delta proof (at 31f60ba, base 8fb2c773)
+## Delta proof (at e3d70802, base 24afb542, earlier head 31f60ba)
 
-### D1 The CR's patch is the same
-- `diff` of the added and removed lines of `git diff 2ad92058 f3664a6` and of `git diff 8fb2c773 31f60ba`: no difference, exit 0.
-- `git diff --stat f3664a6 31f60ba`: the 6 files of the base commit 8fb2c773 only (`log.md`, EDIT-138, WORK-015, `editMode.ts`, `editEqualityInChromium.test.ts`, `editHandlesNearViewportInChromium.test.ts`).
-- The one file on both sides is `requirements/tiers/log.md`: both entries are whole under 2026-12-24; no conflict marker; `git diff --check` exit 0.
-- HEAD, origin branch and PR 801 head are all 31f60ba; `git status --porcelain` empty; `gh pr view 801`: MERGEABLE.
+Method: `scratch/v678r2/build.mjs` builds, for base 24afb542 (a), 31f60ba (b) and e3d70802 (c), the shipped render worker and lazy highlighter with the extension's bundle options. `git diff 24afb542 e3d70802 -- src` changes only `highlight.ts`. Logs are copied in `work/verifier/evidence/`.
+Machine: 16 logical processors, Windows 11. Other sessions ran all along: CPU 82 to 100 %, 31 to 87 python processes. Times are higher than on a quiet machine.
 
-### D2 The new base and the helpers the CR changed
-- The base's two changed tests import only `TIMEOUT_MS` (and, for one, `buildPage` and others) from `test/page/chromiumPage.ts`; none imports `test/host-web/harness.ts`.
-- The CR's change to `chromiumPage.ts` moves the byte order mark write into `writePageFile` (`pageWait.ts`): same bytes written, exports unchanged.
+### R1 The owner's line (`probe-time.cjs 5 markdown "*a " 20000 a b c`, worker render, new worker each reading; `time-owner.log`)
 
-### D3 `just check` and CI
-- `work/gates/check-rebased.log`: first line "check: format passed (0.4 s)", last "check: passed" (unit 667.2 s, security 232.3 s, requirements-lint passed, total 683.8 s). Driver's note: "before push at 31f60ba: just check: pass". `handoff CR-678` gives the same head.
-- `gh pr checks 801`, run 51620073761: visual-scope pass; static, static-unit, static-windows, static-windows-unit, security, embed, viewer-graph, equality 1-4, visual 1-4 pending.
+CPU 100 %, 83 to 87 python processes. 0 fallback renders; the line's text is whole (20,000) in all three.
 
-## Proof of f3664a6 (carried)
+| Revision | 5 readings, ms | Coloured characters |
+| --- | --- | --- |
+| base 24afb542 | 21669 27356 22776 22944 23138 | 0 |
+| 31f60ba | 24685 23466 23261 28675 24859 | 0 |
+| e3d70802 | 123 23 77 5 76 | 0 (plain) |
 
-All at f3664a6 in the worktree (`<wt>`), on the build output of the gate run. `<v>` is `scratch/v678`. Mutations are loaded at run time by `<v>/hook.js`; no worktree file was changed (`git status --porcelain` empty). Running the changed tests here is the card's way out: this CR changes what they cover.
-Form of a mutated run: `VERIFY_MUTATION=<name> node --require <v>/hook.js --import ./scripts/register-myst-patches.mjs <out test file>`.
+### R2 Bounds and labels (`probe-edges.cjs`, `probe-rest.cjs`, `probe-haml.cjs`; `edges.log`, `haml.log`)
 
-### P1 Colours and line length (`<v>/probe-render.js`, `probe-slow.js`, `probe-astral.js`: real render path, head against base highlight.ts)
+- 1,000 coloured, 1,001 plain: `haml markdown md myst`. 20,000 / 20,001: `json jsonc`. 3,000 / 3,001: the 66 others plus `console` and `shellsession`. Over the length the line's text is whole and the lines around keep their colours. No failure.
+- Markdown written 12 other ways (`Markdown`, `MARKDOWN`, `~~~md`, `{code-block}`, `{code}`, `{sourcecode}`, attributes, `md,title`, in a note, a quote, a list): 1,000 coloured, 1,001 plain, all 12.
+- Routes into Markdown (`probe-reach.mjs`, `reach.log`): only through Haml, so from `haml`, `ruby`, `latex` and Markdown itself. `<<~HAML`, `<<-'X_HAML'`, `<<~"HAML"`, LaTeX with Ruby: bound at 1,000 holds, except R4.
+- Times at the bound, not the slowest the notes state (`time-tilde.log`, `time-calib.log`, `time-shapes.log`): Markdown line of 1,000, `[` or `x` or `# ` then `~` or backticks repeated: 2.3 to 3.3 s. In the same session `~~<**` took 1.3 to 1.8 s and html `<script>{[` 1.5 to 2.0 s. Base takes the same (2.5 to 3.0 s), so no regression. Cost grows fast: 500 characters 1.0 s, 1,000 2.8 s, 2,000 20 s (base). I judge this about twice 1 s, not far above it.
+- Also 2.1 to 2.4 s: `shellsession` `(` then `)http://url(sub`, and `cpp` with a backtick, `${`, then `enum ` repeated, both at 3,000.
 
-- Mocked clock (+60 s per reading), Rust block: head first and cached renders equal the unhurried one, 8 of 8 spans; base 0 of 8, both.
-- Rust line of 20,000: coloured (3 spans, last run 19,991). 20,001: 0 spans, text intact, lines around coloured. 20,001 opening `/*`: plain, next line coloured. `{code-block}` with `:linenos:` the same. Base: 20,001 coloured, and the comment runs into the next line.
-- Astral characters: 20,000 UTF-16 units coloured, 20,001 plain.
-- Real worker thread: 1 worker render, 0 fallback, same HTML as in process.
-- Real slow highlight, no mock (C++, 20,000 repeats): head 2497 ms, 4348 spans, colours consistent; base 1331 ms, 8691 spans, light colour lost (line cut).
-- Line at 20,000 / ten times over: TypeScript 416 ms / 4 ms, Markdown 91 ms / 4 ms (base 449 / 1013 ms and 83 / 1047 ms).
-- `highlight.test.js`: head 10/10. `VERIFY_MUTATION=base-highlight`: 8 pass, 2 fail (S10 "Expected values to be strictly equal", S11 "one character more: the whole line is plain text").
+### R3 Other shapes (`fuzz.cjs`, `md-sweep.cjs`, `grow.cjs`; `csharp.log`)
 
-### P2 Waits of tests 3, 4, 5 (`VERIFY_MUTATION=slow VERIFY_SLOW_MS=3000`, real time)
+- About 350,000 random shapes over the 39 loaded grammars at their length, and every 1 and 2 character piece after three prefixes in Markdown. Not a proof. Outside C# nothing seen above about 3.3 s under load.
+- C#: two of six search processes hung (more than 19 minutes of CPU each, stopped). Shapes `f(` then `var .` repeated, and `(` then `.end ` repeated. Time grows about 4 times per 10 characters; one regex step, so no line length above about 100 avoids it:
 
-- Base form: test 3 `0 !== 1`; test 4 "the dependency rename renders the document again"; test 5 "the page is given the new render". All fail.
-- Head form: all three pass. The base form without the slow render passes.
-- Whole files with a 1 s slower render: webStudio 29/29, webWorker 6/6.
-- C5: `patch-none` -> "timed out waiting for: the answer to the final save" (done=0 patches=0). `patch-two` -> "one answer, the patch that shows the change or the done 2 !== 1".
+| Characters | 100 | 120 | 130 | 140 |
+| --- | --- | --- | --- | --- |
+| `f(var .var .`, base, ms | 1478 | 3546 | 13781 | 47745 |
+| same, e3d70802, ms | 1776 | 3830 | 15722 | 60330 |
+| `(.end .end`, base, ms | 133 | 2204 | 10175 | 53295 |
 
-### P3 Abort
+- Base 24afb542 takes the same time (its clock is read only between steps), so this CR neither causes nor worsens it in kind. It is for the owner: a separate item (the C# grammar, or a way to stop a render that hangs). The comment in `highlight.ts` ("the slowest one found ... takes about 1 s") does not cover it.
 
-- Head: `renderWorker.test.js` abort test passes (2.9 s).
-- `VERIFY_MUTATION=abort-waits`: fails "the abort waits for the render: still waiting".
+### R4 The heredoc that keeps 3,000 (`probe-unicode.cjs`; `unicode.log`, `unicode-base.log`)
 
-### P4 gitleaks (`scripts/install_gitleaks.py --check --destination <dir>`, real script, each exit 2)
+Input: a `ruby` block holding `a = <<~é_HAML`, `:markdown`, then `x` and `~` repeated, then `é_HAML`.
 
-- "gitleaks is missing in <dir>; run 'just dev'"
-- "gitleaks in <dir> cannot be started: [WinError 216] ..."
-- "gitleaks in <dir> ended 'gitleaks version' with exit code 1"
-- "gitleaks in <dir> gave no answer to 'gitleaks version' within 60 s" (took 61 s)
-- The base script says "is missing" for a binary that cannot start.
-- `uv run --no-sync python -m pytest test/build/test_gitleaks_pin.py -q -p no:cacheprovider`: 30 passed. The other caller, `scripts/gitleaks_scan.py`, still catches the error and fails.
+| Markdown line | `<<~HAML` | `<<~é_HAML` |
+| --- | --- | --- |
+| 1,001 | 30 ms, plain | 2714 ms |
+| 2,000 | 25 ms | 19846 ms |
+| 3,000 | 26 ms | 74551 ms |
 
-### P5 The page that was never ready
+- The Ruby grammar takes Unicode letters in the heredoc name (a `**b**` line of 1,001 is still coloured there), and `HAML_HEREDOC` uses `\w`, which is ASCII only. So the block gets 3,000.
+- Base takes 71923 ms at 3,000. Not a regression, but GFM-007 S12 and the CHANGELOG say 1,000 for a Ruby `HAML` heredoc.
+- The input is contrived. A fix is one line, for example `/<<[-~]?["'`]?[^\s"'`]*HAML\b/u`, with its case in the S12 test.
 
-- Cause, `<v>/probe-bom.js` (page built by the test helper, ASCII put ahead of the first non-ASCII byte):
-  - `with mark: characterSet=UTF-8 widthAttribute=margin pageErrors=[]`
-  - `without mark: characterSet=windows-1252 widthAttribute=null pageErrors=["Invalid regular expression: /[...]/u: Range out of order in character class"]`
-  - This shows the mechanism. That it is what happened in the CI run is not proved, as the PR says.
-- New tests (UTF-8 late byte; wait timeout reports state) 2/2; with `VERIFY_MUTATION=no-bom` the encoding test fails.
-- Real test "a file name does not widen its code block" with its scripts blocked (`block-script`): fails after 30 s with `The page held: {"readyState":"complete","characterSet":"UTF-8","widthAttribute":null,"heard":["console error: Loading the script '...' violates the following Content Security Policy directive ... blocked."]}`.
+### R5 Highlighting tests and earlier proofs
 
-### P6 Test runner
+- `node --import ./scripts/register-myst-patches.mjs --test` on `highlight.test.js`, `browserRenderWorker.test.js`, `writingSkill.test.js` of `out/` (built by the 19:29 gate): 30 pass, 0 fail. Run here because the CR adds to what they cover.
+- S10 (`probe-clock.cjs`, `clock.log`): a: unhurried 5 spans, hurried 0; c: 5 and 5, same markup, cached same.
+- `git diff --check 24afb542 e3d70802`: exit 0. `git status --porcelain`: empty.
 
-- `testFileLimit.test.js` on head: 5/5.
-- With the origin/main runner (`base-runner`): the stranger test fails ("node-test: gone.test.mjs is still running after the limit of 20 s ... stopping it").
-- Signal line: on Windows the end-to-end test asserts the status only. The test "a test file that a signal ends is named with the signal" ran, not skipped, and passed in CI `static-unit` (Linux) at f3664a6.
-- Stated limit (requirement note and PR "Known gaps"): when the parent of an overdue record cannot be read, that id is still stopped.
+## Carried proof
 
-### P7 Load (read from the Coder's logs in `work/`, not rerun, as the launch prompt asked)
-
-The logs hold the run outputs only; the load (64 busy processes, 16 processors) is what the scripts and the PR state, and the durations (some tests over 300 s in `c3-c6-load.log`) show a heavy one.
-
-- Tests 1 to 5: 20 passes each (`c3-c6-load1`, `c3-c6-load`, `c3-c6-load-b`).
-- Test 6: `c3-c6-load.log` has one cancelled run, "test timed out after 60000ms" (68 s run). The test at that head carries no timeout. After it, 20 passes (`c3-c6-load-b` 7, `c6-load` 13).
-- Test 7: `c7-load` 5 passes, `c7-load-b` 22/22; no failure to show.
-- Test 8: 21 whole runs of both page files, 17 tests each, 0 fail (`c8-load`, `c8-load-b`, `c8-par-a/b/c`).
-- Runner tests: `c10-load`, 5 runs of 19 tests, green.
-
-### P8 Tests against the base (CI junit reports, main run 51548136213 at 2ad92058 against run 51612051511 at f3664a6; `<v>/compare.py`, `failed.py`)
-
-| Report | Tests | Skipped | Missing | Added |
-|---|---|---|---|---|
-| unit, Linux and Windows (each) | 8210 -> 8217 | 428 -> 430 | 0 | 7 |
-| equality (4 shards) | 335 -> 335 | 33 -> 33 | 0 | 0 |
-| breakout (visual) | 113 -> 115 | 0 -> 0 | 0 | 2 |
-| embed, viewer-graph | 27, 57 unchanged | unchanged | 0 | 0 |
-| security, sphinx, clip-kit | 179, 304, 70 unchanged | 0 | 0 | 0 |
-
-- The 2 more skips in `unit` are the 2 new page tests (no Chromium there); both ran and passed in the visual job. No existing test is newly skipped.
-- Failure marks are the same names on both sides and all `todo` (unit 1, equality 22).
-- `release-tests` has no junit report: it passed in CI `static`; `git diff` shows only added lines in `test/build/test_gitleaks_pin.py`, and no removed test declaration or new skip in the changed test files.
-- No `package.json` or lock file in the diff; no existing timeout raised. The new bound is the 30 s deadline of the condition wait `until` in `test/host-web/harness.ts`.
-
-### P9 `just check` and CI at f3664a6
-
-- `work/gates/check-f3664a6e.log`, last line "check: passed". `gh pr checks 801`, run 51612051511 (headSha f3664a6): all run checks pass; integration, acceptance, stress, perf, toc-loop and release jobs skipped.
-
-### P10 Length and requirements
-
-- `CHANGELOG.md:5` "more than 20,000 characters"; writing skill `SKILL.md:38` "a line over 20,000 characters is plain text"; GFM-007 S11 20,000 / 20,001; `src/core/render/highlight.ts:79` `20_000`.
-- `grep "50 ms"` in WORK-057 and WORK-004: no match (exit 1); both say "the abort does not wait for the render".
-- `requirements-lint` passed (gate log, and CI `static`). `writingSkill.test.js`: 15/15.
+C3 to C11 and C13: the proof is the one of f3664a6, kept in the pass at 31f60ba (`Look` and P1 to P10 of that pass: waits of tests 3 to 5 with a slower render, abort that waits, four gitleaks messages, byte order mark cause, runner tests, CI junit comparison of test names). The interdiff touches `CHANGELOG.md`, `log.md`, GFM-007, the writing skill, `highlight.ts` and `highlight.test.ts` only.
