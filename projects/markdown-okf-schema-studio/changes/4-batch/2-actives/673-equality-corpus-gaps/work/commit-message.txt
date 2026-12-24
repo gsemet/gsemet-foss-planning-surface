@@ -1,6 +1,6 @@
-test: record the new durations of the equality shards
+test: balance the equality shards
 
-Contributors who rebalance the equality shards start from the durations
-measured with the review comments guide really edited.
+Contributors get the equality result sooner: the shard that holds the
+shipped test documents no longer carries the included-files cases.
 
 Assisted-by: Claude:Sonnet-5.6
