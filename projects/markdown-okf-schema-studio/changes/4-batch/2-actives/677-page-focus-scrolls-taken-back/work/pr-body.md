@@ -66,8 +66,8 @@ Requirements changed (all `SwRS-MDOKFSTUDIO-`), with their source and test files
 - [x] Local gates at `6f88464`: `just check` passed
 - [x] Review: approved at `6f88464`
 - [x] Evidence: before at `2ad9205`, after at `6f88464`
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `6f88464`
+- [x] CI green at `6f88464`
 
 ## Internal references
 
