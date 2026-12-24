@@ -1,14 +1,15 @@
 {
   "schema": 1,
-  "title": "Config page: roles as flows, one focused card edited below",
-  "summary": "Reorganise the whole Configuration page: two tabs, Team and Settings. Team shows one host at a time, the roles as flows of small cards, the card in focus edited under its flow. Models are picked by family, 'newest Opus'. Mock 02 awaits the owner's review.",
+  "title": "Configuration on one page: role flows, one focused card, latest models",
+  "summary": "Specified: one page per host with role cards in flows (fallback visible), choices and effort edited below, 'latest Opus' aliases, a model replaced everywhere, then Limits and Timing. Open: which mock holds, 01-flows or the unapproved 02-one-page.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "b02dda95c6018eaa8fa381e0ecbc359bfe2a85fa6932a2374932b3b3a957939e",
     "02-answers.md": "d0865509e0d615f7ccf5f2c4c16dc31ce3745b2de399e1e7860887417707c54f",
+    "03-change-spec.md": "67a0c7f937e0524c3afe96a793e1a221e8063a4a9fdf3ea441720a22e315f712",
     "intake/request.md": "b32682861f0b06d74ff2727a389d417319b25e3961e32a196169a24a615c2d62"
   },
-  "summarized": "2026-12-24T11:32:38Z"
+  "summarized": "2026-12-24T11:37:51Z"
 }
