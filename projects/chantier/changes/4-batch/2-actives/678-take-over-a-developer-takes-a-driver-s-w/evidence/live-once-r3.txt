@@ -1,0 +1,10 @@
+CR-678 round 3: the scenario's own `live_once` on the real `chantier live --once` output
+(live test board, transports ws and http; probe: work/scratch/test_probe_live_once.py).
+
+Tasks row printed:   | working  CR-101  Watched live            |
+
+Working CR (CR-101): both Tasks checks pass, and the "wrote nothing" check passes (3/3).
+CR not working (CR-999999): both Tasks checks fail, as they must.
+pytest: 1 passed in 9.85s
+
+Not run: the whole `surface-board` scenario unit.

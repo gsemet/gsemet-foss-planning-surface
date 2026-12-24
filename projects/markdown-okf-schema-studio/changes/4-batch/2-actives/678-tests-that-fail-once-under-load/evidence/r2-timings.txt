@@ -1,0 +1,32 @@
+CR-678 round 2, 2026-12-24. One machine: 16 logical processors, Windows 11, Node 24.
+Load: other work ran throughout (another worktree's gate, 30 to 40 foreign python.exe); CPU read
+71 to 100 % around the readings.
+Harness: work/scratch/r2/build.cjs bundles src/core/render/highlight.ts of each revision;
+work/scratch/r2/evidence.cjs times highlightCodeBlocks on one block, cache cleared before each
+reading. a = base 24afb542 (Shiki clock limit), b = HEAD 82f6f923, c = round 2 worktree.
+"coloured" counts the characters of the line inside a colour span.
+
+The owner's line, "*a " repeated to 20,000 characters, markdown, 5 readings (ms)
+  a  17821 17974 17208 16471 17552   coloured 0
+  b  18207 17504 18052 17458 17438   coloured 0
+  c  0 0 0 0 0                       coloured 0 (over the length: plain)
+  On this machine the base does NOT take about 1 s: Shiki checks its clock only between two regex
+  scans, and the first scan of this line runs 8.5 s per theme (clock.cjs: limit 500 and limit 0
+  give the same 8.6 s, one token).
+
+The review's shape, "*.log " repeated to 20,000 characters, markdown, 5 readings (ms)
+  a  3962 4025 3933 3782 4075        coloured 0
+  b  4145 4035 4130 4382 5139        coloured 0
+  c  0 0 0 0 0                       coloured 0
+
+A line the clock did cut, "enum " repeated to 20,000 characters, cpp, 3 readings (ms)
+  a  1011 1026 1019                  coloured 19929 (cut: the rest takes the last colour)
+  b  30680 30201 33536               coloured 16000
+  c  0 0 0                           coloured 0
+
+Slowest lines still coloured on c, at their length (ms)
+  markdown "~~<**"  1,000            1003 854 833 1011 1081   (a, same line: 984 973 929)
+  markdown "*a "    1,000            40 38 38 43 41
+  cpp "enum "       3,000            673 846 735 768 759
+  html "<script>{[" 3,000            1175 1068 1066           (probe.js)
+  html "<a onclick=\"{[" 3,000       1057                     (probe.js)
