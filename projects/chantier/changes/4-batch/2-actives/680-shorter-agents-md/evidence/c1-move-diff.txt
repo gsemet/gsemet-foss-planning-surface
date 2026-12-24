@@ -1,0 +1,15 @@
+C1: word-by-word comparison, whitespace ignored, of the two bullets of AGENTS.md at b0979ffb (left, the leading '- ' dropped)
+with the two new sections of CONSTITUTION.md in the worktree (right, the heading dropped).
+
+== "No setup, the files written and the network": 918 words in the bullet, 932 in the section, 3 differences
+replace at word 66: after "user's profiles (`chantier login`, see"
+  - `CONSTITUTION.md`),
+  + "`login` and `logout`"),
+replace at word 156: after "own `gh` or `glab` (see"
+  - `CONSTITUTION.md`),
+  + "The forge calls of the batch's commands"),
+replace at word 857: after "at a batch's end (see"
+  - `CONSTITUTION.md`),
+  + "The end of a batch's last CR"),
+
+== "The package and how it runs": 492 words in the bullet, 492 in the section, 0 differences
