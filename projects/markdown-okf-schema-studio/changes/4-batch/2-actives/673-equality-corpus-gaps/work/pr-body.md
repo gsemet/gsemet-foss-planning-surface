@@ -2,7 +2,7 @@
 
 The edit equality tests check that a page that took an edit is the page a fresh load gives. Two of their documents are shipped documentation pages, and one of them, the review comments guide, gave the tests nothing to edit: its test passed by comparing a page with itself. A pull request that changed only one of these two documents also did not run the tests.
 
-This pull request is stacked on #790, which creates the `equality` job.
+This pull request is stacked on #790, which creates the `equality` job. Its branch also sits on #793, which rewrites part of the review comments guide: until the stack is rebuilt on the forge, the branch holds the commits of both, and it shows as conflicting with its base.
 
 ## Deliverables
 
@@ -28,16 +28,16 @@ A shipped document with nothing to edit now fails the tests, and the message nam
 
 ## Impacts
 
-No visual change and no product change: only tests, CI, requirements and documentation. A pull request that changes only one of the two shipped test documents now runs the `equality` job. The review comments guide now has cases, in shard 4. Durations of the four `equality` jobs:
+No visual change and no product change: only tests, CI, requirements and documentation. A pull request that changes only one of the two shipped test documents now runs the `equality` job. The review comments guide now has cases. To keep the `equality` jobs even, the `included files` document moves from shard 4 to shard 3. No case is removed and no time limit is raised. Durations of the four jobs:
 
-| Shard | Before (CI run 51473419657) | With this change (CI run 51498131829, `aa193c3`) |
+| Shard | Before (CI run 51473419657) | With this change (CI run 51508501862, `462e7ae`) |
 | --- | --- | --- |
-| 1 | 413 s | 441 s |
-| 2 | 379 s | 348 s |
-| 3 | 356 s | 304 s |
-| 4 | 402 s | 430 s |
+| 1 | 413 s | 439 s |
+| 2 | 379 s | 360 s |
+| 3 | 356 s | 446 s |
+| 4 | 402 s | 448 s |
 
-One run each, and runs vary. Shard 4 is not the slowest, so no document moves between shards. Each shard runs the same cases as before; shard 4 also runs the nine Studio cases of the review comments guide, and its nine page cases now edit it.
+One run each, and runs vary: before the move, the job of shard 4 took 430 s in one run and 592 s in the next.
 
 ## Blast radius
 
@@ -61,7 +61,7 @@ Grade: 3 (it changes which CI jobs run on a pull request and what the final chec
 ## Known gaps
 
 - **UNVERIFIED:** the case where `equality` runs alone on the real CI. This pull request is in the visual scope, so the whole stage runs; tests prove the verdicts and the final check. The first later pull request that changes only one of the two documents will confirm it.
-- The nine Studio to-do cases of the review comments guide differ after undo (an extra insert point stays before a paragraph). This is not the reason their to-do states, and its cause is not investigated.
+- The nine Studio to-do cases of the review comments guide differ after undo (an extra insert point stays before a paragraph). This is not the reason their to-do states, and its cause is not investigated. Seen on the guide both before and after #793.
 - The paragraphs picked in `docs/how-we-test.md` differ from before, because the pattern is wider and this change edits that page.
 
 ## Test plan
@@ -69,10 +69,10 @@ Grade: 3 (it changes which CI jobs run on a pull request and what the final chec
 - [x] New or changed tests (they fail on the previous code): with the previous editable-paragraph pattern, the new check fails on the review comments guide, and it passes with the new one (run before the commit)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [x] Local gates at `aa193c3`: `just check` passed. On the same tree before the commit, `just ci-equality 4` passed (159 tests, 133 passed, 0 failed, 26 to-do; the review comments guide shows 9 page cases passed and 9 Studio to-dos). The later commit `9d7df50` changes one comment: `just compile`, `just format` and `just check-limits` passed
-- [x] Review: approved at `aa193c3` with the comment uncommitted, committed as `9d7df50`
-- [ ] Verified at `9d7df50`
-- [ ] CI green at `9d7df50`
+- [x] Local gates: `just check` passed on this change before its rebase onto #793 (first commit), and `just ci-equality 4` passed before that commit. Not run again after the rebase: the CI run below is the gate
+- [x] Review: approved at `462e7ae`
+- [ ] Verified at `462e7ae`
+- [x] CI green at `462e7ae` (run 51508501862, started by hand since the conflict with the base stops the pull request runs)
 
 ## Internal references
 
