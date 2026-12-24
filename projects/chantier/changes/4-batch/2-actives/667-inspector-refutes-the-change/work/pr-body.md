@@ -10,6 +10,8 @@ One sentence added at the end of the first paragraph of `skills/chantier/referen
 
 The second half keeps the stance from pushing the Inspector to make up defects.
 
+The sentence takes the card references past their size limit once stacked, so `REFERENCES_TOTAL` in `test_help_topics.py` goes from 726,900 to 727,000 bytes (measured: 726,990).
+
 ## Blast radius
 
 One reviewer's card changes; a plain `git revert` restores the previous behaviour.
@@ -42,19 +44,19 @@ Grade: 1
 
 ## Impacts
 
-The Inspector's brief carries one more sentence, within the existing size ceilings.
+The Inspector's brief carries one more sentence. The limit on the total size of the card references is raised by 100 bytes.
 
 ## Test plan
 
 - [x] No behaviour change in code: no new test, since a test pinning the wording would not show the Inspector behaves differently
-- [x] Local gates at `26689cd`: None: the PR's CI is the pre-push gate
-- [x] Evidence: at `26689cd`, the diff against the base adds this one sentence and changes no other file
-- [x] Review: approved at `26689cd`
-- [x] Verified at `26689cd`
-- [x] CI green at `26689cd` (every Linux and Windows job; the macOS check jobs had not finished)
+- [ ] Local gates: None: the PR's CI is the pre-push gate
+- [ ] Evidence: the diff against the base adds this one sentence and raises the size limit it needs
+- [ ] Review
+- [ ] Verified
+- [ ] CI green
 
 </details>
 
 ## Internal references
 
-CR-667 (batch-37), stacked on CR-661. The defaults under Autonomous decisions were taken on the owner's order of 2026-12-23.
+CR-667 (batch-37), stacked on CR-662. The defaults under Autonomous decisions were taken on the owner's order of 2026-12-23.
