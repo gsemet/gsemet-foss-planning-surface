@@ -11,9 +11,9 @@ Measured in headless Chromium, window 800x600, before and after the change:
 | Escape in the find bar, a block had the focus before Ctrl+F | page scrolls back to that block | page stays on the match; the block has the focus |
 | Cancel or Escape in a confirmation | page scrolls to the focused element | page does not move; the element has the focus |
 | Arrow key in a radio group taller than the window, during a height change | focused option above the window | focused option in the window |
-| Item added to a list field taller than the window | focused input above the window | focused input in the window |
+| Enter for a new item in a list field taller than the window, during a height change | focused input above the window | focused input in the window |
 
-The same "kept in view" applies to tabs chosen with the arrow keys, the other list field moves (handle, drag and drop, remove, Backspace, Enter), Shift+Tab from a Copy button back to its code block, and Reply pressed on an empty comment.
+The same "kept in view" applies to tabs chosen with the arrow keys, the other list field moves (handle, drag and drop, remove, Backspace, Enter), Shift+Tab from a Copy button back to its code block, and Reply pressed with an empty reply box.
 
 ## Changes
 
@@ -33,10 +33,6 @@ No visual change: only where the page rests after these actions, as in the table
 - **3**: wide impact (data, formats, CI, release, public API); rollback is complex or partial.
 
 Grade: 2. It touches how several page features move the focus; each call changes in the same small way and a revert restores the previous behaviour.
-
-## Autonomous decisions
-
-- Which focus calls changed was decided by a browser run on the previous code: a call that does not move the page was left alone.
 
 ## Known gaps
 
