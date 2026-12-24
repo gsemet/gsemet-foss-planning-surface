@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "title": "Sort the help topics by real use; drop the cards' topic index",
-  "summary": "Filed 2026-12-23 from the mechanics review, not grilled. 209 help topics weigh 385 KB; eval run 13 read 27 of them. Measure which are never read on real batches, let the user decide what goes, and remove the topic index at the end of the cards.",
+  "summary": "Study done 2026-12-24 in the Griller's session (work/study-report.md). 162 of 196 topics are read; removing unread pages saves nothing. Six proposals, the best: the full summary commands in the spec-writer's card (-1.5 calls per session). The user decides what becomes a CR.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "06803446beee805807f3fcd3bc3df782838f6b93316c3514b5c281c7293379e6",
+    "02-answers.md": "a2574271f0d48e462130262cfe9b7caa90071093b5674e79e113153584deb610",
     "intake/request.md": "865dbfda093158ec7059420c482ea5b1fbec051a04c7ce76b79613f8ba25056d"
   },
-  "summarized": "2026-12-24T08:40:53Z"
+  "summarized": "2026-12-24T09:18:30Z"
 }

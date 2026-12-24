@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "title": "Study: fuse the command sequences a Driver always runs together",
-  "summary": "Filed 2026-12-23 from the mechanics review, not grilled; a study, to confirm. Run 13: 386 chantier commands and 643 model calls for 5 CRs. Which commands always follow each other and can be one call; why a Driver starts at 50,000 tokens.",
+  "summary": "Study done 2026-12-24 in the Griller's session (work/study-report.md). A real CR costs 8.82 dollars against 2.19 in the eval; fusing commands saves nothing. Six proposals, the largest: workers wait in slices (-0.73 per CR). The user decides what becomes a CR.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "d096fda2c446b442adc2aa0e1498d4676e2abed6fe71924d009be53f684bbbaa",
+    "02-answers.md": "a92b2ecbadb618da925db8b637787cf3ea60b6ae45343f0bb4d1d80529e152c4",
     "intake/request.md": "d5ab5232aa63ac4639da226876e49509808a67a19881619675eb4e2a197e8c8d"
   },
-  "summarized": "2026-12-24T08:40:54Z"
+  "summarized": "2026-12-24T09:18:29Z"
 }

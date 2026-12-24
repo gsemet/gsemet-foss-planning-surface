@@ -78,6 +78,51 @@ def ch(project: Path, *args: object) -> tuple[int, str]:
     return done.returncode, done.stdout
 
 
+def here(folder: Path, *args: object) -> None:
+    done = subprocess.run(
+        command(*args), cwd=folder, env=ENV, capture_output=True, text=True, encoding="utf-8"
+    )
+    say(f"<scratch>/{folder.name}$ chantier {' '.join(map(str, args))}")
+    for line in done.stdout.splitlines():
+        say(f"    {line}")
+    for line in done.stderr.splitlines():
+        say(f"    [stderr] {line}")
+    say(f"    [exit {done.returncode}]")
+
+
+def tree(folder: Path) -> dict[str, str]:
+    return {
+        p.relative_to(folder).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()[:12]
+        for p in sorted(folder.rglob("*"))
+        if p.is_file() and ".git" not in p.parts
+    }
+
+
+def inrepo() -> None:
+    (INREPO / "chantier.yaml").unlink(missing_ok=True)
+    say("== Point 6, in-repository project (working folder r, no --project)")
+    here(INREPO, "models", "set", "coder", "sonnet", "--host", "claude")
+    show(INREPO / "chantier.yaml")
+    say("== Point 5 and 6: --surface refused there, with and without --reset/--escalation")
+    for extra in ([], ["--escalation"]):
+        before = tree(INREPO)
+        here(INREPO, "models", "set", "coder", "opus", "--host", "claude", "--surface", *extra)
+        say(f"  every file of r unchanged: {tree(INREPO) == before} {before}")
+    before = tree(INREPO)
+    here(INREPO, "models", "set", "coder", "--reset", "--host", "claude", "--surface")
+    say(f"  every file of r unchanged: {tree(INREPO) == before}")
+    say("  surface root file untouched by r: " + str(sorted(configs())))
+
+
+def drop() -> None:
+    say("== docs: a project's copy is dropped with --reset, and the surface root applies again")
+    (DEMO / "chantier.yaml").write_bytes((HEAD + "        model: haiku\n").encode())
+    ch(DEMO, "models", "coder", "--host", "claude")
+    ch(DEMO, "models", "set", "coder", "--reset", "--host", "claude")
+    ch(DEMO, "models", "coder", "--host", "claude")
+    show(DEMO / "chantier.yaml")
+
+
 def configs() -> dict[str, str]:
     found = {}
     for path in sorted(SCRATCH.rglob("chantier.y*ml")):
@@ -278,4 +323,4 @@ def clean() -> None:
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    {f.__name__: f for f in (setup, nosync, board, flow, after, clean)}[sys.argv[1]]()
+    {f.__name__: f for f in (setup, nosync, board, flow, inrepo, drop, after, clean)}[sys.argv[1]]()
