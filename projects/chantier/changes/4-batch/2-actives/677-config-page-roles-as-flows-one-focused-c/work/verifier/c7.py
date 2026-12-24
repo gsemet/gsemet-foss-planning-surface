@@ -9,7 +9,7 @@ import yaml
 
 from lib import Board
 
-HEAD = Path("C:/Users/gaeta/Projets/chantier.worktrees/batch-37-CR-677")
+HEAD = Path.home() / Path("Projets/chantier.worktrees/batch-37-CR-677")
 catalog = json.loads((HEAD / "skills/chantier/scripts/cli/src/chantier/playbook/copilot-models.json").read_text(encoding="utf-8"))
 models = catalog["models"] if isinstance(catalog, dict) else catalog
 print("catalogue keys of one entry:", sorted(models[0]))

@@ -20,7 +20,7 @@ SCRATCH = CR / "work" / "scratch"
 SURFACE = SCRATCH / "s"
 ORIGIN = SCRATCH / "o.git"
 HOME = SCRATCH / "h"
-HEAD = Path("C:/Users/gaeta/Projets/chantier.worktrees/batch-37-CR-677")
+HEAD = Path.home() / Path("Projets/chantier.worktrees/batch-37-CR-677")
 PROJECT = SURFACE / "projects" / "shop-api"
 
 PROJECT_YAML = """# The demo project's agents: the coder runs on another Copilot model than its default.
