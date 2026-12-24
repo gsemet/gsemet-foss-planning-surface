@@ -2,6 +2,8 @@
 
 A pull request that runs the visual stage waited 12.5 to 18.2 minutes for its CI (five runs of 2026-12-23). The slowest job decided: the visual jobs ran a third of the edit equality tests after their screenshots, and the unit tests shared one runner with every other static step. This change spreads the same work over more jobs: over five runs the median is 8.4 minutes (16.3 before) and the longest 8.6 (18.2 before).
 
+This branch sits on top of #791 and shows its commit until that one merges.
+
 ## Deliverables
 
 The CI of a pull request in the visual scope, before and after:
@@ -83,6 +85,8 @@ The job time limits are set to about twice these durations.
 
 No visual change and no product change: CI, tests and documents only.
 
+The tests run before (run 51448783037) and after (run 51473419657) were compared by name and result: unit, contracts, security, clip-kit, release-tests, breakout, equality and the visual scenarios. No test is missing or newly skipped. The only additions are this change's own tests: 1 unit test, and release tests from 901 to 946 (3 combination ids of the `checks` gate test were renumbered; their cases still run).
+
 **Why each edit of the `diagrams` equality document takes about 27.5 s** (measured, not fixed here): the preview's iframe carries the diagram engines inline in `srcdoc`, about 20 million characters for that document (about 1 million for a document of the same length without diagrams). Each call of the test that names the `<iframe>` element serializes all of it, and one case names it ten times. No wait reaches its limit and nothing is retried. Measured on Windows: one case takes 14.7 to 16.8 s as it is, and 6.9 to 7.6 s when the frame is found once and driven by page coordinates, with the same compared states. Not profiled on a CI runner.
 
 ## Blast radius
@@ -98,7 +102,6 @@ Grade: 3
 
 ## Known gaps
 
-- The comparison of the tests run before and after is **UNVERIFIED** until it is checked.
 - The local `just check` was last run at `cc2e3a2` on a machine at full CPU load: it failed on time limits only (one release test, which passes alone, and browser and timing tests of the unit step). CI judges that commit.
 - The workflow runs when other branches are also running waited up to 47 minutes for a free runner; no layout change helps with that, and this one asks for more runners at once.
 - The cost of the `diagrams` document is explained, not fixed.
@@ -109,5 +112,12 @@ Grade: 3
 - [x] Requirements: SwRS DELIV-035 and DELIV-024 updated, markers in tests, `just requirements-update`
 - [x] Changelog: No user-facing change
 - [x] Local gates: `just check` at `cc2e3a2`, run once: red on time limits only, see Known gaps. `just ci-static` and `just ci-security` passed earlier on the first version of the change
-- [x] Review: approved, the change as committed at `cc2e3a2`
-- [ ] CI green
+- [x] Review: approved at `cc2e3a2` (carried from `968024a`, a clean rebase)
+- [x] Verified at `cc2e3a2`
+- [x] CI green at `cc2e3a2`
+
+## Internal references
+
+CR-669.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
