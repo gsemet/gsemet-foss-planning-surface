@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Config page: roles as flows, one focused card edited below",
-  "summary": "Being grilled: owner wants the Configuration page reorganised, starting from today's page, with family aliases ('latest Opus') for models. Flows mock drawn; first questions not answered.",
+  "summary": "Reorganise the whole Configuration page: two tabs, Team and Settings. Team shows one host at a time, the roles as flows of small cards, the card in focus edited under its flow. Models are picked by family, 'newest Opus'. Mock 02 awaits the owner's review.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "b02dda95c6018eaa8fa381e0ecbc359bfe2a85fa6932a2374932b3b3a957939e",
-    "02-answers.md": "8c4cd9ec362c03fa9e3131dd893279f998b079f837f5dfa717b939ec67d6b4c0",
+    "02-answers.md": "d0865509e0d615f7ccf5f2c4c16dc31ce3745b2de399e1e7860887417707c54f",
     "intake/request.md": "b32682861f0b06d74ff2727a389d417319b25e3961e32a196169a24a615c2d62"
   },
-  "summarized": "2026-12-23T08:30:20Z"
+  "summarized": "2026-12-24T11:32:38Z"
 }
