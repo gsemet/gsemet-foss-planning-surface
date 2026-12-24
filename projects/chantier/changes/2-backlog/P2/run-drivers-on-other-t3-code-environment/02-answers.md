@@ -184,3 +184,6 @@ The user reopens the design: no quick conclusions or ready solutions; challenge,
 
 ## Q41 Slots and tags per environment (2026-12-24)
 The user: yes to slots per environment. Yes to capabilities, but they cannot be defined in advance: a configurable system of user tags that the CLI uses, much like GitLab runner tags. This reopens Q38 (no choice by load): slots per environment imply spreading Drivers. How both combine is still to settle.
+
+## Q42 Who defines the tags (2026-12-24)
+The user: the user defines the tags and puts them on the machines ("this one has a GPU, this one is a Mac"), as with GitLab runners. chantier ships no list and guesses none. Still open: how a piece of work comes to require a tag.
