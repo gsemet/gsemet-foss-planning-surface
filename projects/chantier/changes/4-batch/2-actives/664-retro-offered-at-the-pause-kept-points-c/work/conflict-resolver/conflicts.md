@@ -1,22 +1,16 @@
-# CR-664 restack: d8243f02 (base 19ec4d0d) onto e846deba (CR-666)
-result: rebased, one commit, new head 5d5e29ff2282a6caa8f0ecb60c26bf23d5e13241, tree clean, not pushed
-gate: `just check-changed chantier/batch-37/cr-666-offer-to-keep-a-user-s-correction-as-a-p` RED, 679 passed, 1 failed
-failing: test_brief_bytes.py::test_each_roles_brief_starts_with_its_card_and_stays_within_its_figure[chief-of-staff]
-failing line: chief-of-staff's brief is 12,611 bytes, past its figure 12,600: set BRIEF_BYTES["chief-of-staff"] to 12_700
-not fixed (needs a commit): both CRs added to the card; the base had 12,585 of 12,600, CR-664 adds 26 bytes
-note: e846deba's references/ is 724,164 bytes against its figure 723_800 (from git blob sizes, test not run there);
-CR-664's REFERENCES_TOTAL below also covers those 364 bytes
+# CR-664 restack: 5d5e29ff (base e846deba) onto 8f8f7212 (CR-666's head)
+result: rebased, one commit, new head e8f7fb052b29a9c9420cf4b196c0e4467937b251, tree clean, not pushed
+gate: `just check-changed chantier/batch-37/cr-666-offer-to-keep-a-user-s-correction-as-a-p` GREEN, 680 passed
+also: test_help_topics.py and test_brief_bytes.py run whole, 54 passed
 open: none
 
-## docs/how-chantier-works.svg, docs/how-chantier-works-texts.md (line 3 / desc)
-Base side: "Sonnet 5.6". CR side: "When you ask for a retro at a batch's pause, ...".
-Choice: both (CR's line with "Sonnet 5.6").
-
-## docs/how-chantier-works-simple-foreman.svg, docs/how-chantier-works-simple-foreman-texts.md (line 3 / desc)
-Same clash, same choice: both.
-
 ## skills/chantier/scripts/cli/tests/test_help_topics.py (the two totals)
-Base side: TOPICS_TOTAL 382_900, REFERENCES_TOTAL 723_800 and CR-666's comment.
-CR side: 384_600, 724_700 (measured on the old base) and CR-664's comment.
-Choice: both comments; figures measured on the merged tree, rounded up to 100:
-TOPICS_TOTAL 384_800 (384,761 bytes), REFERENCES_TOTAL 726_300 (726,297 bytes).
+Base side: TOPICS_TOTAL 382_900, REFERENCES_TOTAL 724_200 (CR-663's line, new in this base).
+CR side: 384_800, 726_300 and CR-664's comment.
+Choice: all comments; CR side's figures, which cover the sizes measured on the merged tree
+(topics 384,761 bytes, references 726,297 bytes).
+
+## skills/chantier/scripts/cli/tests/test_brief_bytes.py (no textual conflict, figure exceeded)
+CR-666's and CR-664's card lines together make the Chief of Staff's brief 12,611 bytes, past 12_600.
+Choice: BRIEF_BYTES["chief-of-staff"] 12_700, with one docstring line for CR-664, folded into the
+replayed commit (this was the red test of the previous restack).
