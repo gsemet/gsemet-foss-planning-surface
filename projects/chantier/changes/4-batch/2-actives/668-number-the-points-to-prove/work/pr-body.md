@@ -43,6 +43,9 @@ Defaults taken without the project owner's answer, to be confirmed at review:
 ## Known gaps
 
 - The check only asks that a line exists: it does not judge the proof, nor compare its SHA with the head.
+- A fenced block indented by four spaces or more (nested in a list item) is not skipped, so a quoted line in it can answer an id, or add a point in a specification.
+- A line opening a new fence inside an open fence closes the first one, so later lines can be hidden and an answered id reported as missing.
+- No Windows run of the long gate was made locally: in a stack, only the pull request on top owes it.
 
 <details>
 <summary>Details</summary>
@@ -60,12 +63,12 @@ A Verifier answers each numbered point with its own line; one line answers one i
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: None yet
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `ecf11ff`: None: the PR's CI is the pre-push gate
+- [x] Evidence: before at `19ec4d0`, after at `ecf11ff`
+- [x] Review: approved at `ecf11ff`
+- [ ] Verified at `ecf11ff`
+- [ ] CI green at `ecf11ff`
 
 </details>
 
