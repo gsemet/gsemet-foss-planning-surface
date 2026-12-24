@@ -64,10 +64,16 @@ Requirements changed (all `SwRS-MDOKFSTUDIO-`), with their source and test files
 | `REVIEW-030` | `inlineThread.ts` | `ownScroll.test.ts` |
 | `FM-026` | `frontmatterListEditor.ts` | `ownScrollInChromium.test.ts` |
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code; the control cases that also pass before are a focus move to an element already in view and the find bar after a height change)
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates at `a5db4e5`: `just check` passed
+- [x] Review: approved, committed as `a5db4e5`
 - [ ] Verified
 - [ ] CI green
+
+## Internal references
+
+CR-677 page-focus-scrolls-taken-back.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
