@@ -1,13 +1,14 @@
 {
   "schema": 1,
   "title": "Cost scorecard targets: calls per Driver and text read per agent",
-  "summary": "Filed 2026-12-24 from the mechanics review and the study of calls, for batch-37. The target on Driver commands measures the wrong thing; replace it by calls per Driver and add a text-read figure. Eval kit only, before the closing eval. Intent not written yet.",
+  "summary": "Specified for batch-37. Drops the target on Driver commands (calls per Driver stays, 45), adds text read per agent with run 13's limits for CR Driver, stack driver and Foreman, and says the eval is not a real CR's cost. Eval kit only, before the closing eval.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "02-answers.md": "72f2116e4721def462c563ff5e244baedf139927ea8f6b28d97e0d01176836d9",
+    "03-change-spec.md": "a1a43de931a5423a8ff5c7567db73a4e2667a79ac97add4f9bbe992af1209943",
     "intake/request.md": "11b655349e7a786469a6ea51c6b23c9bb66383c6543e79eca35d3c760a5d2b1c"
   },
-  "summarized": "2026-12-24T11:07:47Z"
+  "summarized": "2026-12-24T13:11:44Z"
 }
