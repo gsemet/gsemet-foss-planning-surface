@@ -138,7 +138,8 @@ def setup() -> None:
     git("config", "user.email", "t@example.com", cwd=SURF)
     git("config", "core.autocrlf", "false", cwd=SURF)
     for project, code in ((DEMO, "c"), (OTHER, "c2")):
-        project.mkdir(parents=True)
+        (project / "changes").mkdir(parents=True)
+        (project / "changes" / ".gitignore").write_text("**/work/scratch/\n", encoding="utf-8")
         (project / "checkout.yml").write_text(
             f"repo: ../../../{code}\nworktrees: ../../../wt\n", encoding="utf-8"
         )
@@ -164,7 +165,7 @@ def nosync() -> None:
 
 def board() -> None:
     os.chdir(SCRATCH)
-    done = subprocess.run(command("--project", SURF, "board", "--port", "0", "--stop-idle"), env=ENV)
+    done = subprocess.run(command("--project", DEMO, "board", "--port", "0", "--stop-idle"), env=ENV)
     sys.exit(done.returncode)
 
 
@@ -250,7 +251,7 @@ def flow() -> None:
     refused("inherit on Claude Code", DEMO, *SET, "inherit", *CL)
     refused("models and --reset together", DEMO, *SET, "opus", "--reset", *CL)
     refused("--surface without --host", DEMO, *SET, "opus", "--surface")
-    refused("no surface (in-repository project)", INREPO, *SET, "opus", *CL)
+    pass  # the in-repository refusal runs from its working folder, under point 6
     (SURF / "chantier.yml").write_bytes(b"surface:\n  slots: 2\n")
     refused("both root files present", DEMO, *SET, "opus", *CL)
     (SURF / "chantier.yml").unlink()
