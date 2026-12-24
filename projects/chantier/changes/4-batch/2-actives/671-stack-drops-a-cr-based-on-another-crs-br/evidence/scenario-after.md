@@ -1,9 +1,9 @@
 # Scenario `stack` unit, after the fix
 
-- Command: `uv run --locked python scenario/run_scenario.py --unit stack`, on the fixed code (the HEAD below plus the uncommitted change of this round)
+- Command: `uv run --locked python scenario/run_scenario.py --unit stack`, on the fixed code (the HEAD below plus the uncommitted change of the last round)
 - HEAD: `19ec4d0d4c14f5e401eebcbe253d15a7e3a8ef41`
 - chantier scenario, unit stack on github: 337/337 checks passed
-- Run: 2026-12-24 04:55:33, 718.3 s
+- Run: 2026-12-24 05:38:13, 601.5 s
 - Unit budget: 750 s
 - Paths under the temporary and home folders are replaced (`<temp>`, `<home>`, `<worktree>`)
 
@@ -38,7 +38,7 @@
       foreman local_foreman_study epoch 1
       next: $CHANTIER brief foreman --batch batch-24 --epoch 1
     $ chantier take CR-105 --epoch 1  → exit 0
-      took CR-105 (1 of 4 slots held), lease 1 until 04:04:37
+      took CR-105 (1 of 4 slots held), lease 1 until 04:47:17
       CR-105 "Study base" (change) working in batch batch-24 (stack)
       cli: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" <command> --batch batch-24
       brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
@@ -97,27 +97,27 @@
       context: not measured (no steering transcript recorded); autocompact 300000 (Claude Code compacts), maximum 400000
       next: the round's Coder, then its reviews; commit in <temp>\cs-stack-XXXX\proj.worktrees\batch-24-CR-105; then the long gate (`gate CR-105 tests --lease 1`)
     $ chantier gate CR-105 tests  → exit 0
-      pass "<worktree>\.venv\Scripts\python.exe" -m compileall -q . at d03eb40
-      log <temp>\cs-stack-XXXX\proj\.agents\changes\4-batch\2-actives\105-study-base\work\gates\20261224-045440.log
+      pass "<worktree>\.venv\Scripts\python.exe" -m compileall -q . at 02854ad
+      log <temp>\cs-stack-XXXX\proj\.agents\changes\4-batch\2-actives\105-study-base\work\gates\20261224-053720.log
       next: `push CR-105 --lease 1` (origin/chantier/batch-24/cr-105-study-base is not pushed)
     $ gh pr create --base main…  → exit 0
     $ chantier ship CR-105 https://github.com/acme/demo/pull/48 --lease 1  → exit 0
-      recorded https://github.com/acme/demo/pull/48 (base main, head d03eb40, out of draft)
+      recorded https://github.com/acme/demo/pull/48 (base main, head 02854ad, out of draft)
       off: no state was recorded before this move (`phase <cr> rebase`): it is not proved clean; a delta inspection is owed
-      next: CI on https://github.com/acme/demo/pull/48 at d03eb40: green, start the Verifier at d03eb40; red, a new round (`round CR-105 --lease 1`)
+      next: CI on https://github.com/acme/demo/pull/48 at 02854ad: green, start the Verifier at 02854ad; red, a new round (`round CR-105 --lease 1`)
     $ chantier gate CR-105 tests  → exit 0
-      pass "<worktree>\.venv\Scripts\python.exe" -m compileall -q . at d03eb40
-      log <temp>\cs-stack-XXXX\proj\.agents\changes\4-batch\2-actives\105-study-base\work\gates\20261224-045443.log
-      next: CI on https://github.com/acme/demo/pull/48 at d03eb40: green, start the Verifier at d03eb40; red, a new round (`round CR-105 --lease 1`)
+      pass "<worktree>\.venv\Scripts\python.exe" -m compileall -q . at 02854ad
+      log <temp>\cs-stack-XXXX\proj\.agents\changes\4-batch\2-actives\105-study-base\work\gates\20261224-053723.log
+      next: CI on https://github.com/acme/demo/pull/48 at 02854ad: green, start the Verifier at 02854ad; red, a new round (`round CR-105 --lease 1`)
     $ chantier verdict CR-105 VERIFIED  → exit 0
-      verdict CR-105 VERIFIED at d03eb40
+      verdict CR-105 VERIFIED at 02854ad
       next: `handback CR-105 ready https://github.com/acme/demo/pull/48 --lease 1`, then send its line to the Foreman
     $ chantier handback CR-105 ready https://github.com/acme/demo/pull/48 --lease 1  → exit 0
       [driver CR-105→foreman] hand-back ready to merge https://github.com/acme/demo/pull/48
       CR-105 ready to merge
       next: send the hand-back line above to the Foreman; nothing else is due from you
     $ chantier take CR-106 --epoch 1  → exit 0
-      took CR-106 (1 of 4 slots held), lease 1 until 04:04:45
+      took CR-106 (1 of 4 slots held), lease 1 until 04:47:25
       CR-106 "Study probe" (study) working in batch batch-24 (stack)
       cli: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" <command> --batch batch-24
       brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
@@ -176,28 +176,28 @@
       context: not measured (no steering transcript recorded); autocompact 300000 (Claude Code compacts), maximum 400000
       next: answer the question in your worktree, then write the report <temp>/cs-stack-XXXX/proj/.agents/changes/4-batch/2-actives/106-study-probe/04-study-report.md, the delivered paths in <temp>\cs-stack-XXXX\proj.worktrees\batch-24-CR-106 and work/pr-body.md; then the Inspector and the review steps; commit; then the long gate (`gate CR-106 tests --lease 1`); nothing to deliver: `help study-pr`
     $ chantier gate CR-106 tests  → exit 0
-      pass "<worktree>\.venv\Scripts\python.exe" -m compileall -q . at 2cd9a26
-      log <temp>\cs-stack-XXXX\proj\.agents\changes\4-batch\2-actives\106-study-probe\work\gates\20261224-045449.log
+      pass "<worktree>\.venv\Scripts\python.exe" -m compileall -q . at 5db28ca
+      log <temp>\cs-stack-XXXX\proj\.agents\changes\4-batch\2-actives\106-study-probe\work\gates\20261224-053729.log
       next: `push CR-106 --lease 1` (origin/chantier/batch-24/cr-106-study-probe is not pushed)
     $ gh pr create --base chantier/batch-24/cr-105-study-base…  → exit 0
     $ chantier ship CR-106 https://github.com/acme/demo/pull/49 --lease 1  → exit 0
-      recorded https://github.com/acme/demo/pull/49 (base chantier/batch-24/cr-105-study-base, head f11b73f, out of draft)
-      carried: long gate from 2cd9a26 (clean rebase onto chantier/batch-24/cr-105-study-base); CR-105 below since 2cd9a26
+      recorded https://github.com/acme/demo/pull/49 (base chantier/batch-24/cr-105-study-base, head 9ea86cf, out of draft)
+      carried: long gate from 5db28ca (clean rebase onto chantier/batch-24/cr-105-study-base); CR-105 below since 5db28ca
       off: no state was recorded before this move (`phase <cr> rebase`): it is not proved clean; a delta inspection is owed
-      next: CI on https://github.com/acme/demo/pull/49 at f11b73f: green, start the Verifier at f11b73f; red, a new round (`round CR-106 --lease 1`)
+      next: CI on https://github.com/acme/demo/pull/49 at 9ea86cf: green, start the Verifier at 9ea86cf; red, a new round (`round CR-106 --lease 1`)
     $ chantier gate CR-106 tests  → exit 0
-      pass "<worktree>\.venv\Scripts\python.exe" -m compileall -q . at f11b73f
-      log <temp>\cs-stack-XXXX\proj\.agents\changes\4-batch\2-actives\106-study-probe\work\gates\20261224-045452.log
-      next: CI on https://github.com/acme/demo/pull/49 at f11b73f: green, start the Verifier at f11b73f; red, a new round (`round CR-106 --lease 1`)
+      pass "<worktree>\.venv\Scripts\python.exe" -m compileall -q . at 9ea86cf
+      log <temp>\cs-stack-XXXX\proj\.agents\changes\4-batch\2-actives\106-study-probe\work\gates\20261224-053732.log
+      next: CI on https://github.com/acme/demo/pull/49 at 9ea86cf: green, start the Verifier at 9ea86cf; red, a new round (`round CR-106 --lease 1`)
     $ chantier verdict CR-106 VERIFIED  → exit 0
-      verdict CR-106 VERIFIED at f11b73f
+      verdict CR-106 VERIFIED at 9ea86cf
       next: `handback CR-106 ready https://github.com/acme/demo/pull/49 --lease 1`, then send its line to the Foreman
     $ chantier handback CR-106 ready https://github.com/acme/demo/pull/49 --lease 1  → exit 0
       [driver CR-106→foreman] hand-back PR in draft https://github.com/acme/demo/pull/49
       CR-106 PR in draft: its PR https://github.com/acme/demo/pull/49 is out of draft on the forge; it waits on CR-105 (https://github.com/acme/demo/pull/48)
       next: send the hand-back line above to the Foreman; nothing else is due from you
     $ chantier take CR-107 --epoch 1  → exit 0
-      took CR-107 (1 of 4 slots held), lease 1 until 04:04:55
+      took CR-107 (1 of 4 slots held), lease 1 until 04:47:35
       CR-107 "Study top" (change) working in batch batch-24 (stack)
       cli: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" <command> --batch batch-24
       brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
@@ -253,21 +253,21 @@
       timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
       timing: Claude Code session: steering wake 55 min, cache TTL 60 min
       workers: $CHANTIER brief <role> CR-107 --batch batch-24 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
-      off chain: head d9d3b07 lacks CR-105's head d03eb40: rebase onto chantier/batch-24/cr-105-study-base at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+      off chain: head 272cfc5 lacks CR-105's head 02854ad: rebase onto chantier/batch-24/cr-105-study-base at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
       context: not measured (no steering transcript recorded); autocompact 300000 (Claude Code compacts), maximum 400000
       next: the round's Coder, then its reviews; commit in <temp>\cs-stack-XXXX\proj.worktrees\batch-24-CR-107; then the long gate (`gate CR-107 tests --lease 1`)
     $ chantier gate CR-107 tests  → exit 0
-      off chain: head 9aee1d5 lacks CR-105's head d03eb40: rebase onto chantier/batch-24/cr-105-study-base at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
-      pass "<worktree>\.venv\Scripts\python.exe" -m compileall -q . at 9aee1d5
-      off chain: head 9aee1d5 lacks CR-105's head d03eb40: rebase onto chantier/batch-24/cr-105-study-base at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
-      log <temp>\cs-stack-XXXX\proj\.agents\changes\4-batch\2-actives\107-study-top\work\gates\20261224-045458.log
-      next: rebase onto chantier/batch-24/cr-105-study-base (the head lacks CR-105's head d03eb40)
+      off chain: head 74917a5 lacks CR-105's head 02854ad: rebase onto chantier/batch-24/cr-105-study-base at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+      pass "<worktree>\.venv\Scripts\python.exe" -m compileall -q . at 74917a5
+      off chain: head 74917a5 lacks CR-105's head 02854ad: rebase onto chantier/batch-24/cr-105-study-base at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+      log <temp>\cs-stack-XXXX\proj\.agents\changes\4-batch\2-actives\107-study-top\work\gates\20261224-053738.log
+      next: rebase onto chantier/batch-24/cr-105-study-base (the head lacks CR-105's head 02854ad)
     $ gh pr create --base chantier/batch-24/cr-106-study-probe…  → exit 0
     $ chantier ship CR-107 https://github.com/acme/demo/pull/50 --lease 1  → exit 0
-      recorded https://github.com/acme/demo/pull/50 (base chantier/batch-24/cr-106-study-probe, head b4f87c6, out of draft)
-      carried: long gate from 9aee1d5 (clean rebase onto chantier/batch-24/cr-106-study-probe); run owed at b4f87c6: CR-105, CR-106 below since 9aee1d5
+      recorded https://github.com/acme/demo/pull/50 (base chantier/batch-24/cr-106-study-probe, head cf9a8d5, out of draft)
+      carried: long gate from 74917a5 (clean rebase onto chantier/batch-24/cr-106-study-probe); run owed at cf9a8d5: CR-105, CR-106 below since 74917a5
       off: no state was recorded before this move (`phase <cr> rebase`): it is not proved clean; a delta inspection is owed
-      next: the long gate at b4f87c6: `gate CR-107 tests --lease 1`, or `--no-gate "<the project's rule>"` on the hand-back when the project's rules exempt CR-107
+      next: the long gate at cf9a8d5: `gate CR-107 tests --lease 1`, or `--no-gate "<the project's rule>"` on the hand-back when the project's rules exempt CR-107
     $ chantier file Study fix below  → exit 0
       filed .agents/changes/1-inbox/study-fix-below; write the intent and grill the CR here
     $ chantier triage <temp>\cs-stack-XXXX\proj\.agents\changes\1-inbox\study-fix-below --priority P1  → exit 0
@@ -276,7 +276,7 @@
       [chief-of-staff→foreman] order O-1: add <temp>\cs-stack-XXXX\proj\.agents\changes\2-backlog\P1\study-fix-below
       added CR-108, queued
     $ chantier take CR-108 --epoch 1  → exit 0
-      took CR-108 (2 of 4 slots held), lease 1 until 04:05:03
+      took CR-108 (2 of 4 slots held), lease 1 until 04:47:43
       CR-108 "Study fix below" (change) working in batch batch-24 (stack)
       cli: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" <command> --batch batch-24
       brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
@@ -335,31 +335,31 @@
       context: not measured (no steering transcript recorded); autocompact 300000 (Claude Code compacts), maximum 400000
       next: the round's Coder, then its reviews; commit in <temp>\cs-stack-XXXX\proj.worktrees\batch-24-CR-108; then the long gate (`gate CR-108 tests --lease 1`)
     $ chantier gate CR-108 tests  → exit 0
-      pass "<worktree>\.venv\Scripts\python.exe" -m compileall -q . at 457b91f
-      log <temp>\cs-stack-XXXX\proj\.agents\changes\4-batch\2-actives\108-study-fix-below\work\gates\20261224-045506.log
+      pass "<worktree>\.venv\Scripts\python.exe" -m compileall -q . at 42c6109
+      log <temp>\cs-stack-XXXX\proj\.agents\changes\4-batch\2-actives\108-study-fix-below\work\gates\20261224-053747.log
       next: `push CR-108 --lease 1` (origin/chantier/batch-24/cr-108-study-fix-below is not pushed)
     $ gh pr create --base main…  → exit 0
     $ chantier ship CR-108 https://github.com/acme/demo/pull/51 --lease 1  → exit 0
-      recorded https://github.com/acme/demo/pull/51 (base main, head 457b91f, out of draft)
+      recorded https://github.com/acme/demo/pull/51 (base main, head 42c6109, out of draft)
       off: no state was recorded before this move (`phase <cr> rebase`): it is not proved clean; a delta inspection is owed
-      next: CI on https://github.com/acme/demo/pull/51 at 457b91f: green, start the Verifier at 457b91f; red, a new round (`round CR-108 --lease 1`)
+      next: CI on https://github.com/acme/demo/pull/51 at 42c6109: green, start the Verifier at 42c6109; red, a new round (`round CR-108 --lease 1`)
     $ chantier gate CR-108 tests  → exit 0
-      pass "<worktree>\.venv\Scripts\python.exe" -m compileall -q . at 457b91f
-      log <temp>\cs-stack-XXXX\proj\.agents\changes\4-batch\2-actives\108-study-fix-below\work\gates\20261224-045510.log
-      next: CI on https://github.com/acme/demo/pull/51 at 457b91f: green, start the Verifier at 457b91f; red, a new round (`round CR-108 --lease 1`)
+      pass "<worktree>\.venv\Scripts\python.exe" -m compileall -q . at 42c6109
+      log <temp>\cs-stack-XXXX\proj\.agents\changes\4-batch\2-actives\108-study-fix-below\work\gates\20261224-053750.log
+      next: CI on https://github.com/acme/demo/pull/51 at 42c6109: green, start the Verifier at 42c6109; red, a new round (`round CR-108 --lease 1`)
     $ chantier verdict CR-108 VERIFIED  → exit 0
-      verdict CR-108 VERIFIED at 457b91f
+      verdict CR-108 VERIFIED at 42c6109
       next: `handback CR-108 ready https://github.com/acme/demo/pull/51 --lease 1`, then send its line to the Foreman
     $ chantier handback CR-108 ready https://github.com/acme/demo/pull/51 --lease 1  → exit 0
       [driver CR-108→foreman] hand-back ready to merge https://github.com/acme/demo/pull/51
       CR-108 ready to merge
       next: send the hand-back line above to the Foreman; nothing else is due from you
     $ chantier gate CR-107 tests  → exit 0
-      pass "<worktree>\.venv\Scripts\python.exe" -m compileall -q . at b4f87c6
-      log <temp>\cs-stack-XXXX\proj\.agents\changes\4-batch\2-actives\107-study-top\work\gates\20261224-045512.log
-      next: CI on https://github.com/acme/demo/pull/50 at b4f87c6: green, start the Verifier at b4f87c6; red, a new round (`round CR-107 --lease 1`)
+      pass "<worktree>\.venv\Scripts\python.exe" -m compileall -q . at cf9a8d5
+      log <temp>\cs-stack-XXXX\proj\.agents\changes\4-batch\2-actives\107-study-top\work\gates\20261224-053753.log
+      next: CI on https://github.com/acme/demo/pull/50 at cf9a8d5: green, start the Verifier at cf9a8d5; red, a new round (`round CR-107 --lease 1`)
     $ chantier verdict CR-107 VERIFIED  → exit 0
-      verdict CR-107 VERIFIED at b4f87c6
+      verdict CR-107 VERIFIED at cf9a8d5
       next: `handback CR-107 ready https://github.com/acme/demo/pull/50 --lease 1`, then send its line to the Foreman
     $ chantier handback CR-107 ready https://github.com/acme/demo/pull/50 --lease 1  → exit 0
       [driver CR-107→foreman] hand-back PR in draft https://github.com/acme/demo/pull/50
@@ -367,9 +367,9 @@
       next: send the hand-back line above to the Foreman; nothing else is due from you
     $ chantier take stack --epoch 1  → exit 0
       the stack of batch batch-24: CR-105 → CR-107 → CR-108
-      CR-105 ready, PR out of draft (#48) worktree <temp>\cs-stack-XXXX\proj.worktrees\batch-24-CR-105 branch chantier/batch-24/cr-105-study-base base origin/main PR https://github.com/acme/demo/pull/48 head d03eb40 restack: none
-      CR-107 ready, PR out of draft (#50) worktree <temp>\cs-stack-XXXX\proj.worktrees\batch-24-CR-107 branch chantier/batch-24/cr-107-study-top base chantier/batch-24/cr-105-study-base PR https://github.com/acme/demo/pull/50 head b4f87c6 restack: none
-      CR-108 ready, PR out of draft (#51) worktree <temp>\cs-stack-XXXX\proj.worktrees\batch-24-CR-108 branch chantier/batch-24/cr-108-study-fix-below base origin/main PR https://github.com/acme/demo/pull/51 head 457b91f restack: none
+      CR-105 ready, PR out of draft (#48) worktree <temp>\cs-stack-XXXX\proj.worktrees\batch-24-CR-105 branch chantier/batch-24/cr-105-study-base base origin/main PR https://github.com/acme/demo/pull/48 head 02854ad restack: none
+      CR-107 ready, PR out of draft (#50) worktree <temp>\cs-stack-XXXX\proj.worktrees\batch-24-CR-107 branch chantier/batch-24/cr-107-study-top base chantier/batch-24/cr-105-study-base PR https://github.com/acme/demo/pull/50 head cf9a8d5 restack: none
+      CR-108 ready, PR out of draft (#51) worktree <temp>\cs-stack-XXXX\proj.worktrees\batch-24-CR-108 branch chantier/batch-24/cr-108-study-fix-below base origin/main PR https://github.com/acme/demo/pull/51 head 42c6109 restack: none
       not in the chain: CR-106 (study, PR https://github.com/acme/demo/pull/49 on chantier/batch-24/cr-105-study-base): name it in "stack <cr>…" to place it
       timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
       timing: Claude Code session: steering wake 55 min, cache TTL 60 min
@@ -382,35 +382,35 @@
 - [x] `stack` naming the study among the others prints the chain's own order
     $ chantier stack  → exit 0
       the stack of batch batch-24: CR-108 → CR-105 → CR-106 → CR-107
-      CR-108 ready, PR out of draft (#51) worktree <temp>\cs-stack-XXXX\proj.worktrees\batch-24-CR-108 branch chantier/batch-24/cr-108-study-fix-below base origin/main PR https://github.com/acme/demo/pull/51 head 457b91f restack: none
-      CR-105 ready, PR out of draft (#48) worktree <temp>\cs-stack-XXXX\proj.worktrees\batch-24-CR-105 branch chantier/batch-24/cr-105-study-base base chantier/batch-24/cr-108-study-fix-below PR https://github.com/acme/demo/pull/48 head d03eb40 restack: none
-      CR-106 ready, PR out of draft (#49) worktree <temp>\cs-stack-XXXX\proj.worktrees\batch-24-CR-106 branch chantier/batch-24/cr-106-study-probe base chantier/batch-24/cr-105-study-base PR https://github.com/acme/demo/pull/49 head f11b73f restack: none
-      CR-107 ready, PR out of draft (#50) worktree <temp>\cs-stack-XXXX\proj.worktrees\batch-24-CR-107 branch chantier/batch-24/cr-107-study-top base chantier/batch-24/cr-106-study-probe PR https://github.com/acme/demo/pull/50 head b4f87c6 restack: none
+      CR-108 ready, PR out of draft (#51) worktree <temp>\cs-stack-XXXX\proj.worktrees\batch-24-CR-108 branch chantier/batch-24/cr-108-study-fix-below base origin/main PR https://github.com/acme/demo/pull/51 head 42c6109 restack: none
+      CR-105 ready, PR out of draft (#48) worktree <temp>\cs-stack-XXXX\proj.worktrees\batch-24-CR-105 branch chantier/batch-24/cr-105-study-base base chantier/batch-24/cr-108-study-fix-below PR https://github.com/acme/demo/pull/48 head 02854ad restack: none
+      CR-106 ready, PR out of draft (#49) worktree <temp>\cs-stack-XXXX\proj.worktrees\batch-24-CR-106 branch chantier/batch-24/cr-106-study-probe base chantier/batch-24/cr-105-study-base PR https://github.com/acme/demo/pull/49 head 9ea86cf restack: none
+      CR-107 ready, PR out of draft (#50) worktree <temp>\cs-stack-XXXX\proj.worktrees\batch-24-CR-107 branch chantier/batch-24/cr-107-study-top base chantier/batch-24/cr-106-study-probe PR https://github.com/acme/demo/pull/50 head cf9a8d5 restack: none
       context: not measured (no agent recorded); autocompact 300000 (Claude Code compacts), maximum 400000 (current settings)
 - [x] `stack` reads the chain with the placed study in it, the CR above it on its branch
     $ chantier push CR-106 --unit stack --lease 1  → exit 0
-      pushed chantier/batch-24/cr-106-study-probe at f11b73f (was f11b73f)
+      pushed chantier/batch-24/cr-106-study-probe at 9ea86cf (was 9ea86cf)
       next: The merge, then the archive.
 - [x] `push --unit stack` takes the placed study
     $ chantier ship CR-105 https://github.com/acme/demo/pull/48  → exit 2
-      stderr: error: CR-105: https://github.com/acme/demo/pull/48 is on main and out of draft, but its head a45255b carries CR-108 (https://github.com/acme/demo/pull/51): merging it would merge them too. They are below CR-105 in the stack: first put the PR back to draft on the forge, `stack --draft CR-105`, and ship again; then `forge-stack rebuild` (`create` when no stack stands) puts it on CR-108's branch (chantier/batch-24/cr-108-study-fix-below). If CR-108 is already merged on the forge, ship again once `status` shows it merged
+      stderr: error: CR-105: https://github.com/acme/demo/pull/48 is on main and out of draft, but its head 5e85e00 carries CR-108 (https://github.com/acme/demo/pull/51): merging it would merge them too. They are below CR-105 in the stack: first put the PR back to draft on the forge, `stack --draft CR-105`, and ship again; then `forge-stack rebuild` (`create` when no stack stands) puts it on CR-108's branch (chantier/batch-24/cr-108-study-fix-below). If CR-108 is already merged on the forge, ship again once `status` shows it merged
 - [x] `ship` of the CR above the new one, its PR on the default branch and out of draft, is refused with the stack's way out, and records nothing
     $ chantier stack --draft CR-105 --lease 1  → exit 0
       CR-105 PR in draft
     $ chantier ship CR-105 https://github.com/acme/demo/pull/48  → exit 0
-      recorded https://github.com/acme/demo/pull/48 (base main, head a45255b, draft)
-      carried: long gate and verdict from d03eb40 (clean rebase onto chantier/batch-24/cr-108-study-fix-below); CR-108 below since d03eb40 (CR-107's run covers it)
+      recorded https://github.com/acme/demo/pull/48 (base main, head 5e85e00, draft)
+      carried: long gate and verdict from 02854ad (clean rebase onto chantier/batch-24/cr-108-study-fix-below); CR-108 below since 02854ad (CR-107's run covers it)
       no new inspector and no new verifier is owed (clean move)
       next: Ready to merge once what is under it is and the PR is out of draft.
 - [x] the PR back to draft and `stack --draft` recorded, `ship` takes it
     $ chantier ship CR-106 https://github.com/acme/demo/pull/49  → exit 0
-      recorded https://github.com/acme/demo/pull/49 (base chantier/batch-24/cr-105-study-base, head f5c24a8, out of draft)
-      carried: long gate and verdict from f11b73f (clean rebase onto chantier/batch-24/cr-105-study-base); CR-108, CR-105 below since f11b73f (CR-107's run covers it)
+      recorded https://github.com/acme/demo/pull/49 (base chantier/batch-24/cr-105-study-base, head 0874475, out of draft)
+      carried: long gate and verdict from 9ea86cf (clean rebase onto chantier/batch-24/cr-105-study-base); CR-108, CR-105 below since 9ea86cf (CR-107's run covers it)
       no new inspector and no new verifier is owed (clean move)
       next: Ready to merge once what is under it is.
     $ chantier ship CR-107 https://github.com/acme/demo/pull/50  → exit 0
-      recorded https://github.com/acme/demo/pull/50 (base chantier/batch-24/cr-106-study-probe, head 7e2a738, out of draft)
-      carried: long gate and verdict from b4f87c6 (clean rebase onto chantier/batch-24/cr-106-study-probe); run owed at 7e2a738: CR-108, CR-105, CR-106 below since b4f87c6
+      recorded https://github.com/acme/demo/pull/50 (base chantier/batch-24/cr-106-study-probe, head 6c64736, out of draft)
+      carried: long gate and verdict from cf9a8d5 (clean rebase onto chantier/batch-24/cr-106-study-probe); run owed at 6c64736: CR-108, CR-105, CR-106 below since cf9a8d5
       no new inspector and no new verifier is owed (clean move)
       next: Ready to merge once what is under it is.
     $ chantier forge-stack create --lease 1  → exit 0
@@ -423,7 +423,7 @@
       CR-106 ready to merge
       CR-107 ready to merge
     $ chantier forge-stack show  → exit 0
-      stack #201 ready to merge: open, 4 PRs in order, stack complete, mergeable below 7e2a738 (#50)
+      stack #201 ready to merge: open, 4 PRs in order, stack complete, mergeable below 6c64736 (#50)
 - [x] `forge-stack show` passes on the four PRs
 - [x] the placed study reads `ready to merge`, its PR and those under it out of draft
     $ chantier agents set stack - --epoch 1  → exit 0
@@ -435,18 +435,18 @@
 
 | case or section | seconds | commands |
 | --- | ---: | ---: |
-| build | 0.4 | 8 |
-| stack_batch | 157.7 | 251 |
-| start_base_forge | 43.8 | 23 |
-| base_from_pr | 108.4 | 127 |
-| stack_waiver | 33.3 | 72 |
-| ready_words | 151.0 | 268 |
-| ready_words_unplaced | 30.5 | 58 |
-| forge_stack_cli | 46.0 | 82 |
-| stack_hold | 12.3 | 22 |
-| park_live | 9.7 | 18 |
-| hold_live | 36.7 | 70 |
-| no_pr_stack | 28.2 | 61 |
-| study_stack | 60.0 | 109 |
-| total of the rows | 717.9 | 1169 |
-| whole unit | 718.3 | 1171 |
+| build | 0.3 | 8 |
+| stack_batch | 121.8 | 251 |
+| start_base_forge | 11.6 | 23 |
+| base_from_pr | 61.3 | 127 |
+| stack_waiver | 30.5 | 72 |
+| ready_words | 149.1 | 268 |
+| ready_words_unplaced | 30.0 | 58 |
+| forge_stack_cli | 50.8 | 82 |
+| stack_hold | 12.0 | 22 |
+| park_live | 9.6 | 18 |
+| hold_live | 35.7 | 70 |
+| no_pr_stack | 27.4 | 61 |
+| study_stack | 60.2 | 109 |
+| total of the rows | 600.6 | 1169 |
+| whole unit | 601.0 | 1171 |

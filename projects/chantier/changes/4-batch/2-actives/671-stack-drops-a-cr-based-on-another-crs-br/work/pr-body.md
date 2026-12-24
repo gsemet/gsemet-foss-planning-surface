@@ -19,6 +19,7 @@ Grade: 2
 
 The owner asked for the defaults to be taken on every open point. To check:
 
+- The `take stack` event now records the CRs that were due at that moment, in its existing `crs` field. The specification asked that nothing new be recorded; earlier events cannot tell exactly which CRs were due then, so without it a CR that joined later could stay silent for good. A take recorded before this change has none, and the plain overdue rule applies to it.
 - A study or pruning CR may stand in a stack when the stack driver places it. This reverses the earlier rule that such a CR is always merged apart.
 - A stack driver that crashed cannot be told from one that found the stack impossible: in both cases `status` and the `take stack now` step remain, with no new watcher wake.
 - The reproduction is done first in the scenario, then the fix; the overdue reminder does not repeat when the stack cannot form.
@@ -28,7 +29,7 @@ The owner asked for the defaults to be taken on every open point. To check:
 - A restarted watcher may still tell once more that a stack nobody has tried to make is overdue.
 - `forge-stack create` still calls GitHub for a one-PR stack, which GitHub refuses.
 - **UNVERIFIED:** the state that made the reminder repeat in the reported run (its event log was not kept), and the real GitHub refusal: a fake forge and tests stand for them.
-- The scenario's `stack` unit took 718.9 s against its 750 s budget (863.5 s on the unfixed code, over budget, a warning only): the margin depends on the machine's load.
+- The scenario's `stack` unit took 601.5 s against its 750 s budget on the last run, and between 601.5 s and 863.5 s over this change's runs: the margin depends on the machine's load.
 
 <details>
 <summary>Details</summary>
@@ -38,8 +39,9 @@ The owner asked for the defaults to be taken on every open point. To check:
 - `core/no_pr.py` `in_no_chain`: false for a study or pruning CR that is stacked and has a PR.
 - `commands/driver_checks.py`: the release checks treat a placed study as any CR of the chain.
 - `commands/delivery.py`, `commands/stack_rows.py`: what `stack` marks and prints, and the `ship` refusal text.
-- `stack_upkeep.py`: a stack left unplaced, read from the events; nothing new is recorded.
+- `stack_upkeep.py`: a stack left unplaced, read from the events; `commands/driver.py` records on the `take stack` event the CRs then due.
 - Cards, `CONSTITUTION.md`, `scenario/README.md`; card size limits raised by the measured growth (`TOPICS_TOTAL`, `REFERENCES_TOTAL`, the pruning driver's brief).
+- `docs/cr-lifecycle-texts.md` and the description text of `docs/cr-lifecycle.svg` say the stack driver exception; nothing visible changes.
 - `scenario/fake_gh.py` refuses a stack of fewer than two PRs; a new scenario case covers the study in a stack.
 
 ## Impacts
