@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Count the cost of a Driver that runs on another machine",
-  "summary": "P2, specified, bound for batch-37, after run-drivers-on-other-t3-code-environment. The Driver's machine reads its own spend and context size and sends figures only; the CR's line says at least, with their time. Real read on mediacenter, else UNVERIFIED. No open question.",
+  "summary": "P2, specified, bound for batch-37, after run-drivers-on-other-t3-code-environment.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "35ec1506d60a52a84617e6e3932e2ff6136e0e7a827d322473454c6ed6844811",
-    "02-answers.md": "c30a354fc858b6323a43aa83b15eb3399d51e335332eab22fe1244b0d9aecff9",
+    "02-answers.md": "25f89826b4d098d9810c4edb039a5d354e50e58657557942cbbfb5e8092fd7f6",
     "03-change-spec.md": "c257be2a58cd8cee03dc0eb372f34b3a99c225b39e63201beabe4dd2ab0f9c4a",
     "intake/request.md": "3d2c7f4334613c80d81a7e6bad296f6c0f4c882bea515323d793b9afa8d82824"
   },
-  "summarized": "2026-12-24T12:46:54Z"
+  "summarized": "2026-12-24T12:48:28Z"
 }

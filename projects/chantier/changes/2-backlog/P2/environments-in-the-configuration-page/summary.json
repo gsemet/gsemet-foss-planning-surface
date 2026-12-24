@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "title": "An Environments section in the Configuration page",
-  "summary": "P2, specified, bound for batch-37, after describe-environments-foreman-chooses and the page's redesign. Under Settings, after All projects: add, change and remove machines, and mark the one that runs the Board. No open question.",
+  "summary": "P2, specified, bound for batch-37, after describe-environments-foreman-chooses and the page's redesign.",
   "origin": {
     "kind": "verbal"
   },
@@ -11,5 +11,5 @@
     "03-change-spec.md": "c5662af2140747db952d13145b054df27ff41a9977261a8faff06fd429e32508",
     "intake/request.md": "079d03053bf4c67bb4c0f6a04ae37b93e244497a1cc7234ffdbf1026379fa382"
   },
-  "summarized": "2026-12-24T12:47:00Z"
+  "summarized": "2026-12-24T12:48:41Z"
 }

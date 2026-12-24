@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "title": "A Driver on another machine holds when something goes wrong",
-  "summary": "P2, specified, bound for batch-37, after run-drivers-on-other-t3-code-environment. Long gates counted per machine, a result sent again, a silent or waiting Driver told apart, clocks that differ, what to clean up there. No open question.",
+  "summary": "P2, specified, bound for batch-37, after run-drivers-on-other-t3-code-environment.",
   "origin": {
     "kind": "verbal"
   },
@@ -11,5 +11,5 @@
     "03-change-spec.md": "c8c25029d553d61db166de002f40eeefb11ccd5bdd5620bbe5d0ddcae429139b",
     "intake/request.md": "fe009e7420c47b600e140d4eea719934736e7863e6d6d878b771230b7cc30d3f"
   },
-  "summarized": "2026-12-24T12:46:25Z"
+  "summarized": "2026-12-24T12:48:24Z"
 }

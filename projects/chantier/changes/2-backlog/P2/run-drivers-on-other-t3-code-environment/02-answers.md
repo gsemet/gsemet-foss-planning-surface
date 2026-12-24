@@ -248,3 +248,8 @@ Settled by the Griller as means, open to review at the PR:
 - Critic 10: a CR that waits for a machine is not ready for the surface slot reservation.
 - Critic 11: the Board sends STATUS.md with the CR's files.
 - Critic 1, 4, 8, 9, 12, 13, 14, 15, 16: fixed as the critic says.
+
+## Q53 Round limit (2026-12-24)
+The user grants 5 rounds to this CR from the start. The four other CRs keep the project's limit of 3.
+
+Destination: running batch batch-37.
