@@ -190,3 +190,6 @@ The user: the user defines the tags and puts them on the machines ("this one has
 
 ## Q43 Tags inform, the Foreman decides (2026-12-24)
 The user corrects the Griller's model (strict matching by the CLI, tags required by a project or a CR, a setting for untagged work): not that. Tags are only the user's own words describing each environment (e.g. "Battle Station": windows; another: mac, gpu), never hardcoded. The Foreman always decides. When a task is to start, the Foreman, or the Griller before it, judges what the task needs ("this application needs a GPU") and uses the tags to say which environment fits best. No automatic matching rule. This replaces Q38's criteria.
+
+## Q44 Slots are a hard limit (2026-12-24)
+The user: yes, slots protect an environment and allot a number of places; they are a limit we set ourselves. The Foreman does not go over them. Tags advise, slots limit.
