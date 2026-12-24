@@ -63,11 +63,11 @@ Requirements changed (all `SwRS-MDOKFSTUDIO-`), with their source and test files
 - [x] New or changed tests (they fail on the previous code; the control cases that also pass before are a focus move to an element already in view and the find bar after a height change)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates at `a5db4e5`: `just check` passed
-- [x] Review: approved, committed as `a5db4e5`
-- [x] Evidence: before at `2ad9205`, after at `a5db4e5`
-- [x] Verified at `a5db4e5`
-- [x] CI green at `a5db4e5`
+- [x] Local gates at `6f88464`: `just check` passed
+- [x] Review: approved at `6f88464`
+- [x] Evidence: before at `2ad9205`, after at `6f88464`
+- [ ] Verified
+- [ ] CI green
 
 ## Internal references
 

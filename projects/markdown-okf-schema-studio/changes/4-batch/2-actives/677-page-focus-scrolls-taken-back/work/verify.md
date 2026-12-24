@@ -1,60 +1,59 @@
-# CR-677 verification (batch-16)
+# CR-677 verification (batch-16), delta pass after the rebase
 
-Result: VERIFIED. C1 to C10 are proven at the pushed head of PR 800.
-Head: a5db4e55e4b0d6f50fa705dd29d338fbbafb5664
-Base: 2ad92058611a341eb5c810e127b5763cb5f01bc6
-open: none
+Result: NOT VERIFIED. Only C7 fails: the PR's CI is red at this head (job `embed`). C1-C6 and C8-C10 hold.
+Head: 6f88464198db07f199c28bee85e13180801385de
+Base: 8fb2c7734cac0b2479fecc81da85d82156a4d69f
+failed: C7 (`## C7: CI red at 6f88464`). The failed step passes locally, so a re-run of the job may close it.
+open: C7
 
 ## Setup
 
-All claims are judged at a5db4e5. "base" is 2ad92058: its `src/` compiled in `out/verifier-base/` with the head's `test/` over it (removed afterwards).
-Chromium 160.0.8195.19, headless, Windows, loaded machine. No test timed out in my runs.
-`$W` below is `work/verifier/`. `git rev-parse HEAD` = a5db4e55e4b0d6f50fa705dd29d338fbbafb5664 and `git status --short` is empty after the runs.
+`$W` is `work/verifier/`. The earlier proof (VERIFIED at a5db4e55, base 2ad92058) is kept in `$W/verify-a5db4e5.md`; "carried" claims point to it.
+`git rev-parse HEAD` = 6f88464198db07f199c28bee85e13180801385de, PR 800 `headRefOid` the same, `git status --short` empty after the runs. Compiled `out/` includes main's change (`out/src/page/features/editMode.js`: `rt.scroll.measure()`).
 
-Gates, cited and not rerun:
-- `work/check-a5db4e5.log`, first line `check: format passed (1.3 s)`: `requirements-lint passed (499.5 s)`, `unit passed (1161.9 s)`, `contracts passed`, `security passed`, last lines `check: passed`, `exit 0`.
-- `handoff CR-677`: `before first push at a5db4e5: just check: pass`; PR 800 head a5db4e5.
-- `gh pr checks 800`: checks, static, static-unit, static-windows, static-windows-unit, security, embed, equality 1-4, visual 1-4, visual-scope, viewer-graph, report pass; the real VS Code jobs are skipped on a pull request. `gh run view 51610345111`: headSha a5db4e5..., completed, success.
+Interdiff: `git range-diff 2ad92058..a5db4e55 8fb2c773..6f884641` shows one difference, a blank line in `requirements/tiers/log.md`. Main's change (`git diff 2ad92058 8fb2c773 -- src`) is 5 lines in `editMode.ts`: `rt.scroll.measure()` when the reader turns edit mode on. It adds no focus call and moves nothing the CR's calls use.
 
-Way out (the CR adds tests and changes `scrollProbe.ts`, which two Chromium files use): I ran the new tests on base, the two Chromium files at head and the two C5 tests 10 times. Nothing else of the suite.
+Gates, cited and not rerun: `work/check-6f88464.log`: `compile passed`, `requirements-lint passed (371.5 s)`, `unit passed (857.2 s)`, `contracts passed`, `security passed`, `check: passed`, `exit 0`; `handoff CR-677`: `before push at 6f88464: just check: pass`.
+
+Way out (the CR adds page tests; main's change touches what they run on; CI is red on a job over `src/page`): I ran the CR's five page test files, the two C5 tests 10 times and the one canvas test that failed in CI. Nothing else of the suite.
 
 ## Claims
 
-C1 VERIFIED (a5db4e5). `evidence/c1-focus-run.md` names commit 2ad92058, Chromium 160.0.8195.19 and `evidence/focus-run.cjs`. `git grep -nE "\.focus(\?\.)?\(" 2ad92058 -- src/page`: 82 lines, each call in the table. My own base probe (`$W/probe-all.md`) agrees on radio, list, tabs, Shift+Tab, Reply, find bar close and dialog close.
+C1 VERIFIED, carried from a5db4e5: the run is on 2ad92058 and main's change adds no `focus()` call.
 
-C2 VERIFIED (a5db4e5). `grep -rnE "\.focus(\?\.)?\(" src/page`: 75 lines, 53 with `preventScroll`, 22 without; each is in `evidence/c2-calls.md`. `git diff -U0 2ad92058 a5db4e55 -- src`: the only focus lines changed are radio, the list helper (8 former calls), Shift+Tab, Reply and tabs (now through `ownScroll`), and the two closing calls, `findBar.ts:651` and `hostDialogs.ts:101` (now `preventScroll`). No call that does not move was changed. I reran `evidence/focus-run.cjs` at head (`$W/focus-run-head.md`): every moving row is a changed `ownScroll` call, "taken back: no"; the unchanged calls and both `preventScroll` closings show "moves: no".
-Wording only: `c2-calls.md` gives `codeCopy.ts:221` for Tab to the button; it is line 220 at head.
+C2 VERIFIED (6f88464). `grep -rnE "\.focus(\?\.)?\(" src/page`: 75 lines, 53 with `preventScroll`, as at a5db4e5; the CR's `src/` diff is unchanged by the rebase (range-diff). The table match and the head run of `focus-run.cjs` are carried from a5db4e5.
 
-C3 VERIFIED (a5db4e5). New tests on base (`$W/new-tests-on-base.log`): `tests 80, pass 60, fail 20`. 12 of the 20 are the C3 tests, one per changed call with a height change (list: opening, new item, Add item, removing, moving, dropping, drag end, Backspace; radio; Shift+Tab; Reply; tab set), each on "the page stays where the action put it". At head they pass (`unit passed` in the check log, static-unit green).
+C3 VERIFIED (6f88464). `node --test` on `out/test/page/ownScroll.test.js`, `hostDialogs.test.js`, `modules/findBar.test.js`: `tests 71, pass 71, fail 0`. The failures on the old base are carried from a5db4e5 (`$W/new-tests-on-base.log`): main's change does not touch these calls.
 
-C4 VERIFIED (a5db4e5). Probe, element already in view: radio 425 -> 425, tab set 632 -> 632, new list item 960 -> 960, nothing reported; with a height change the anchor is re-applied (425 -> 400, the option stays at 402 on screen; 632 -> 596), the same on base and head. The second-height-change test with the list open fails on base and passes at head; the in-view test passes on both, as the evidence says.
+C4 VERIFIED (6f88464). The C4 page tests are in the 71 passes above. The probe is carried from a5db4e5.
 
-C5 VERIFIED (a5db4e5). `node $W/runs.cjs 1 10` (the two tests by name, `STUDIO_REQUIRE_CHROMIUM=1`): 10 of 10 runs `pass 2, fail 0`, 0 missed windows, 4.7 to 16.8 s. On base both fail: list input at -838..-806, page 1154; radio option at -202..-188, page 550. `node $W/runs.cjs files`: ownScrollInChromium `pass 9, fail 0`, 15.2 s (base had 3 tests in that file). The coder's before and after times are in `evidence/c3-c10-tests.md`.
+C5 VERIFIED (6f88464). `node $W/runs.cjs 1 10`: 10 of 10 `pass 2, fail 0`, 0 missed windows, 4.4 to 16.9 s. `node $W/runs.cjs files`: ownScrollInChromium `pass 9, fail 0`, 19.4 s. Result on base and file times carried from a5db4e5.
 
-C6 VERIFIED (a5db4e5). `git diff --numstat 2ad92058 a5db4e55 -- test`: hostDialogs +18/-0, findBar +19/-0, ownScroll +258/-6, ownScrollInChromium +239/-2, scrollProbe +7/-5. The removed lines (`git diff -U0 ... -- test`) are imports, header comments and `scrollProbe` signatures: no assertion line. ownScroll, runtimeScroll, findBar, runtimeFindFromBlockEditor and hostDialogs pass in `unit`; my Chromium runs: ownScrollInChromium 9/0, readerScrollInChromium 3/0.
+C6 VERIFIED (6f88464). `git diff --numstat 8fb2c773 6f884641 -- test`: the same counts as at a5db4e5 (hostDialogs +18/-0, findBar +19/-0, ownScroll +258/-6, ownScrollInChromium +239/-2, scrollProbe +7/-5), so no assertion changed. `unit passed` in the check log; readerScrollInChromium `pass 3, fail 0` in my run.
 
-C7 VERIFIED (a5db4e5). `requirements-lint passed` and `check: passed` in `work/check-a5db4e5.log`, then PR CI green at the same commit (run 51610345111, success).
+C7 FAILED (6f88464): see below. `requirements-lint` and `check` pass; neither a `just preflight` pass nor a green CI exists at this head.
 
-C8 VERIFIED (a5db4e5). Probe, real Escape and Close button: base 1543 -> 41, match out of the window; head 1543 -> 1543, match at 289..311, bar closed, the block has the focus, 0 messages posted (base 1). With a height change in the frame: base and head 1543 -> 1507 (same content kept), match in the window. Reader scrolled to 800 then Escape: base -> 41, head stays 800. The first Chromium test fails on base ("the page stays at 1543, not 41"); the second passes on base, as the evidence says.
+C8 VERIFIED (6f88464). Its Chromium tests are in the 9 passes of ownScrollInChromium. Base failure and probe carried from a5db4e5.
 
-C9 VERIFIED (a5db4e5). Probe, focused block out of the window, `previewConfirm` closed by Cancel, Escape, the answer, or replaced then Cancel: base 1500 -> 41; head 1500 -> 1500, focus given back, no dialog left. Both Chromium tests fail on base ("1500, not 41") and pass at head (9/0).
+C9 VERIFIED (6f88464). Same run (9/0). Base failure and probe carried from a5db4e5.
 
-C10 VERIFIED (a5db4e5). The tests "Escape and the Close button give the focus back without scrolling to what takes it" and "an answer and Escape give the focus back without scrolling to what takes it" fail on base and pass at head (`unit passed`); the source passes `{ preventScroll: true }` at `findBar.ts` close and `hostDialogs.ts:101`.
+C10 VERIFIED (6f88464). Its page tests are in the 71 passes above. Base failure carried from a5db4e5.
 
-## With a height change in the same frame (scrollY before -> after)
+## C7: CI red at 6f88464
 
-| action | base | head |
-|---|---|---|
-| radio ArrowDown, group taller than the window | 575 -> 550, option out, not reported | 575 -> 55, in window, reported |
-| radio End | 575 -> 550, out, not reported | 575 -> 987, in window, reported |
-| list, Enter in an item | 1500 -> 1154, out, not reported | 1500 -> 32, in window, reported |
-| list, Add item | 2300 -> 1954, out, not reported | 2300 -> 1277, in window, reported |
-| tab set ArrowRight, short panels, bar above | 1332 -> 1332, out | 1332 -> 549, in window, reported |
-| Shift+Tab from Copy | 1529 -> 1493, block partly in, not reported | 1529 -> 1337, reported |
-| Reply pressed empty | 1041 -> 1005, field out, not reported | 1041 -> 664, in window, reported |
+`gh pr checks 800` after run 51618779704 ended (attempt 1): `embed` fail, `checks` fail (the aggregate job, one failure among its results: embed). All other run checks pass (static jobs, security, equality 1-4, visual 1-4, viewer-graph); real VS Code jobs skipped.
 
-Observation, within the specification: Enter in a list item with 347 px lost above in the same frame: the new item is out of the window when it is focused, so head scrolls to it (960 -> 566, reported); base leaves it where it was on screen (960 -> 614).
+`embed` job 159549095012 (log in `work/scratch/embed-6f88464.log`): `tests 27, pass 25, fail 1, skipped 1`. The failure is `the canvas edits the workspace file and a saved review comment receives a same-thread Copilot reply`: `frame.waitForSelector: Timeout 30000ms exceeded`, waiting for `textarea[aria-label='Raw Markdown block']`, in `edit()` (edit mode on, then a click on the paragraph).
+The same job passed at a5db4e55 (run 51610345111) and on main 8fb2c773 (run 51614046263). It is not red on the default branch.
+
+Reproduction (`npm run build:canvas`, then `node $W/embed-runs.cjs <n> <label>`, Windows, log `$W/embed-runs.log`):
+- head 6f88464: 10 of 10 runs get past the step that failed in CI, then stop later at compiled line 203 (`page.waitForFunction`, status `Saved.`);
+- base 8fb2c773 (built in `out/verifier-base/`, removed afterwards): 5 of 5 stop at the same line 203. That later failure is this machine's, not the CR's.
+
+So the CI failure was not reproduced, and by reading, `edit()` reaches none of the focus calls the CR changed. An intermittent test is the likely cause; it is not proven.
+
+Way to close: re-run the `embed` job at 6f88464. Green closes C7 (a short pass then records it); red again at the same step needs a debugger.
 
 ## Images
 
-Pairs and how to reproduce them: `work/verifier/evidence/before-after.md`. I opened all 8 images: made-up page content only, no username, no home folder path; each shows what its pair says. The PR body carries no image.
+Carried from a5db4e5: no image is new or changed.

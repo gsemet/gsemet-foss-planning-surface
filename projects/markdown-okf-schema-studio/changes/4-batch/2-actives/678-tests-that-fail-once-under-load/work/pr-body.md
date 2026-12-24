@@ -20,10 +20,10 @@ The ten failures:
 4. Renaming a file the render depends on: same cause; the test waits for the render; same proof.
 5. New text in the web Studio: a fixed 250 ms wait; the test waits for the render to reach the page; same proof.
 6. An abort over 50 ms: a time bound on the test's own thread. The assertion changed: a worker that never answers is aborted and the render must be rejected one event-loop turn later; 20 of 20 under load, and it fails when the abort waits for the answer.
-7. A comment box that did not open: **not reproduced** (231 runs of the gesture and 11 of the test file, under load). Ruled out: the picture loading and moving the page, as that picture never loads. Nothing changed.
+7. A comment box that did not open: **not reproduced** (at least 191 runs of the gesture and 5 of the failing test alone, under load; the whole test file 6 times, one of them under load). Ruled out: the picture loading and moving the page, as that picture never loads. Nothing changed.
 8. A test page never ready: a page written without a byte order mark can be read with the wrong character set, and its script then does not run. The mark is now written and a timeout reports the state of the page; both test files passed 21 of 21 under load. **UNVERIFIED:** that this is what happened in that CI run.
-9. gitleaks reported "missing": four causes shared one message, each has its own now. The event itself was **not reproduced** (1,096 version checks under load). Ruled out: a missing file.
-10. A test file killed by `SIGKILL`: **not reproduced** (5 runs on Windows, processor at 100 %; no Linux run). No sign that the test runner or its test stopped it; lack of memory cannot be checked afterwards. The runner now stops an overdue process only while it is still its child, and prints the signal that ended a test file.
+9. gitleaks reported "missing": four causes shared one message, each has its own now. The event itself was **not reproduced** (1,080 version checks on a busy machine). Ruled out: a missing file.
+10. A test file killed by `SIGKILL`: **not reproduced** (5 runs on Windows, processor at 100 %; no Linux run). No sign that the test runner or its test stopped it; lack of memory cannot be checked afterwards. The runner no longer stops an overdue process id that now belongs to another parent, and prints the signal that ended a test file.
 
 "Under load" means 64 busy processes on 16 logical processors; other work also loaded the machine for much of the time.
 
@@ -62,6 +62,7 @@ Grade: 2
 
 - Length of 20,000 characters: it is VS Code's default for `editor.maxTokenizationLineLength`, and the slowest ordinary language measured stays near what the time limit allowed for a line.
 - The test runner checks that an overdue process is still its child before stopping it, although no run showed it stopping a stranger.
+- The requirement "the abort settles in under 50 ms" is replaced by "the abort does not wait for the render": a time bound measured how busy the machine was.
 
 ## Known gaps
 
@@ -76,7 +77,6 @@ Grade: 2
 ## Human decisions
 
 - A very long code line is bounded by a fixed length and shown without colours above it, instead of a time limit.
-- The requirement "the abort settles in under 50 ms" is replaced by "the abort does not wait for the render".
 
 ## Test plan
 
@@ -86,7 +86,7 @@ Grade: 2
 - [x] Local gates at `31f60ba`: `just check` passed
 - [x] Verified at `31f60ba`
 - [x] Review: approved at `31f60ba`
-- [ ] CI green
+- [x] CI green at `31f60ba`
 
 ## Internal references
 
