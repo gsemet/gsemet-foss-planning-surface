@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "fcb339c6ddefa76dd61bd2845b6d483c98e8a6dd", "blocking": [], "minor": ["stack_upkeep.py:93 and work/pr-body.md:32: r3 minors carried from 19ec4d0, not rechecked"], "confidence": 0.95}
