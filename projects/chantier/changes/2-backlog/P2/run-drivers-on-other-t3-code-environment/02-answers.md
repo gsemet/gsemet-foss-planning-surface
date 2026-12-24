@@ -178,3 +178,6 @@ The user: for now, no automatic choice by load. A Driver goes to another environ
 
 ## Q39 Destination (2026-12-22)
 The user: stays in P2, grill open. Not made ready for a batch yet.
+
+## Q40 Design reopened at the concept level (2026-12-24)
+The user reopens the design: no quick conclusions or ready solutions; challenge, explain and model with real-life scenarios, at the concept level, without over-precise questions. Their starting idea, not settled ("not clear for me"): the Configuration page would say which environments the Foreman has access to and the conditions under which it uses them. Q37 and Q38 stay as material, open to change.

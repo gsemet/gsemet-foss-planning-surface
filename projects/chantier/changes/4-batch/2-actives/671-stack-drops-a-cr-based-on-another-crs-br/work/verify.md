@@ -1,9 +1,27 @@
-# CR-671 verification
+# CR-671 verification (delta pass)
 Result: VERIFIED (claims 1-6 hold; one minor deviation, disclosed in the PR, under "Deviations")
-Head: f214b49a456f56e8740d206f9c9b21dca5b223d9
+Head: 1e52a7c583e40235d19aed215d2706605ac79771
 failed: none
-UNVERIFIED (evidence not captured): "4. Overdue reminder" with real CR worktrees on my own scratch project (path too long); shown with prepared records
-Not run by me: the Windows long gate `gate CR-671 scenario` (see "Gates and checks")
+UNVERIFIED (evidence not captured, carried): "4. Overdue reminder" with real CR worktrees on my own scratch project; shown with prepared records
+CI at this head: all 6 checks pending at 08:17, none read as passed (see "Delta pass")
+Owed, not run by me: the Windows long gate `gate CR-671 scenario`
+
+## Delta pass, f214b49..1e52a7c (base eb06a9e)
+- Head: `git rev-parse HEAD`, `origin/<branch>` and PR 718 `headRefOid` are all 1e52a7c583e40235d19aed215d2706605ac79771; `git status --short` empty; PR draft.
+- Restack: `git range-diff 030746f8..fcb339c6 eb06a9e0..1e52a7c5` shows both commits identical (`=`). Against f214b49 the CR's first commit differs in surrounding context and raised test totals only.
+- `ship` refusal move (judged 1e52a7c): `git show 1e52a7c5` moves `foreign_crs` and `refuse_foreign` to `commands/foreign_head.py` with the same bodies, renamed without the underscore; `_ancestor` is no longer imported by delivery.py. `grep` finds one caller, delivery.py, same condition and arguments. delivery.py 367 lines.
+- `ship` refusal, direct call (judged 1e52a7c): `verifier/probe4.py checks` (probe2.py with the new import), on prepared records, exit 0. Its five refusal and three release-check outputs are identical to the f214b49 run once SHAs are masked (`diff` exit 0). Log: `verifier/probe-checks-1e52a7c.log`.
+- Placed-study chain and `ship` way out, real flow (judged 1e52a7c): `uv run --no-sync python scenario/run_scenario.py --unit stack --verbose`, exit 0: `stack (github): 337/337 checks, 693.8 s` (budget 750; 594.6 s at f214b49, the move adds no work to the flow). Section 13o: `ship CR-105 <PR #48>` refused with the way out (carries CR-108), `stack --draft CR-105` exit 0, `stack #201 ... (PRs bottom to top: #51 #48 #49 #50)`, `4 PRs in order, stack complete`, CR-106 (the study) `ready to merge`. Log: `verifier/scenario-stack-1e52a7c.log`.
+- `tests/test_code_targets.py` (judged 1e52a7c), run because the commit adds a module to what this check covers: `uv run --no-sync pytest .../tests/test_code_targets.py -q` -> `5 passed in 13.29s`.
+- CI: `gh pr checks 718`: `just check` (ubuntu, windows 1/2, 2/2), `just scenario (ubuntu-latest)`, `just eval-dry-run` (ubuntu, windows) all pending. The pipeline's scenario job is the project's long gate: the Driver owes its pass.
+- Claims 1, 2: carried from f214b49: the CR's commit is unchanged by the restack; the scenario above passes at this head.
+- Claim 3: judged again above, holds.
+- Claim 4: carried from f214b49: `git diff --stat 19ec4d0 eb06a9e0` touches no `stack_upkeep.py`, `stack_rows.py` or watcher file.
+- Claims 5, 6: carried from f214b49: the move changes no scenario case, card or doc.
+- `handoff CR-671`: no local long-gate pass; the Windows long gate is owed before this PR is called ready to merge if it is still the top of its stack.
+- My background tasks (two scenario runs, the first stopped at once on a missing `psutil` under plain `python`) ended; probe scratch `scratch/p4` removed.
+
+## Pass at f214b49 (kept as judged)
 
 ## How it was judged
 All claims judged at f214b49a456f56e8740d206f9c9b21dca5b223d9 (`git rev-parse HEAD`; PR 718 `headRefOid` is the same; `git status --short` empty).
