@@ -56,7 +56,7 @@ A T3 Code Foreman that types another id sees one more line. Everyone who reads a
 - [x] Evidence: before at `19ec4d0` (the changed tests fail), after at `9972929` (by hand on a test batch; carried to `ea66ce2`, which changes one test file only)
 - [x] Review: approved, committed as `ea66ce2`
 - [x] Verified at `ea66ce2`
-- [ ] CI green
+- [x] CI green at `ea66ce2`
 </details>
 
 ## Internal references
