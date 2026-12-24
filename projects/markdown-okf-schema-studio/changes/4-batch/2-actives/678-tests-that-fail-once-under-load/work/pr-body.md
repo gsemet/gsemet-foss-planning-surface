@@ -76,6 +76,8 @@ Grade: 2
 
 - The search for slow lines is by generated shapes, not a proof; a block with many such lines costs up to about 1 s for each.
 - When the system cannot say which process is the parent of an overdue record, the runner still stops that process id.
+- A block of a language other than Ruby that holds `<<~HAML` also gets the 1,000 character length, though the changelog and the writing skill name the Ruby case only.
+- The requirements log entry heading leaves out the new scenario S12 of code highlighting, which its text names.
 - Failures 7 and 10 are not reproduced, and neither is the gitleaks event of failure 9.
 - **UNVERIFIED:** that the missing byte order mark caused the CI failure of failure 8.
 - Other test files still write their pages without the byte order mark.
