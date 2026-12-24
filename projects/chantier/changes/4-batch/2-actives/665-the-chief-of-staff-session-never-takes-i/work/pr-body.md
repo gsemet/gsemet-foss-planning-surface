@@ -4,16 +4,21 @@ A Chief of Staff or Foreman session often kept a wrong or generic title: the nam
 
 ## Deliverables
 
-- `seat take` with no `--title` (or an empty one) still succeeds and prints the title, the host's rename means and the command that records it:
-
-```text
-title: none given; this session's title is "[Battle] 💬 Demo · CoS"
-rename it now ($CHANTIER host set-own-title): <the host's means, with the title filled in>
-then: $CHANTIER seat take <session> --env <env> --title "[Battle] 💬 Demo · CoS" --link <link>
-```
-
+- `seat take` with no `--title` (or an empty one) still succeeds and prints the title, the host's rename means and the command that records it.
 - The Chief of Staff's brief states its session title, and its card and first-turn path say to use it.
 - `brief foreman` on a batch prints the Foreman's title with the machine code; on a batch steered in direct mode it prints two labelled titles, the Chief of Staff's and a Foreman's.
+- Run by hand in a throwaway repository:
+
+```text
+$ chantier seat take mcp:demo-thread --env Mac --link "[L'état](t3-thread://v2/env/demo)"
+seat mcp:demo-thread
+title: none given; this session's title is "[Battle] 💬 Demo · CoS"
+rename it now ($CHANTIER host set-own-title): `t3_thread_update` with `action: "rename"` and `title: "[Battle] 💬 Demo · CoS"` (omit `threadId` for the current thread).
+then: $CHANTIER seat take mcp:demo-thread --env Mac --title "[Battle] 💬 Demo · CoS" --link "[L'état](t3-thread://v2/env/demo)"
+
+$ chantier brief foreman --epoch 1
+session title: [Battle] ⚙️ Demo · Foreman (Batch 01)
+```
 
 ## Blast radius
 
@@ -27,10 +32,13 @@ Grade: 1
 - `seat take` run again with no `--title` still erases the recorded title, as before; the new lines then ask for it again.
 - In a cloud session `brief` prints the machine's name; `seat take --env Remote` gives the `Remote` code.
 - `--title ""` now records no title instead of an empty string.
+- A `"` inside `--link` is printed, and so recorded, as `&quot;`: Windows PowerShell 5.1 drops a literal quote passed to a program. The link renders the same.
 
 ## Known gaps
 
 - The tests cannot prove that an agent follows the printed lines; the first real start of each role after the merge shows it.
+- In a cloud session the brief's title carries the machine's name; passing it to `seat take --title` with `--env Remote` does not turn the code into `Remote`.
+- **UNVERIFIED:** the printed `then:` line under PowerShell 7, Linux and macOS was not run locally.
 
 <details>
 <summary>Details</summary>
@@ -38,7 +46,7 @@ Grade: 1
 ## Changes
 
 - `commands/session_title.py`: the one title builder, moved out of `brief_issue.py`, shared by `seat.py` and `brief.py`.
-- `commands/seat.py`, `commands/brief.py`: the new lines.
+- `commands/seat.py`, `commands/brief.py`: the new lines, and the quoting of the `then:` line for POSIX shells and PowerShell.
 - References: `chief-of-staff.md`, `topics/first-turn.md`, `topics/foreman-start.md`, `topics/titles.md`, the three `start-foreman` host rows.
 - Byte budgets of the cards and help topics raised by the cost of these lines, with the reason in the tests.
 
@@ -48,10 +56,10 @@ A session that takes the seat without a title sees a few more lines. The Griller
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `1586fdc`: None: the PR's CI is the pre-push gate
 - [ ] Evidence
-- [ ] Review
+- [x] Review: approved at `1586fdc`
 - [ ] Verified
 - [ ] CI green
 
