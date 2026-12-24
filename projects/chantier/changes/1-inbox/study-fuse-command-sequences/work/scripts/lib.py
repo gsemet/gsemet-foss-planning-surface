@@ -52,7 +52,8 @@ ASSIGNED = re.compile(r"""^(?:export\s+|local\s+|readonly\s+)?\$?(?:env:)?\w+\s?
 
 def uneval(command: str) -> str:
     """`eval "$C note ..."` written `$C note ...`: the kit's reader knows no `eval`, batch-37's agents use it."""
-    return EVAL.sub(lambda m: m[1] + (m[2] or m[3] or "").replace('\\"', '"'), command)
+    command = EVAL.sub(lambda m: m[1] + (m[2] or m[3] or "").replace('\\"', '"'), command)
+    return re.sub(r"(^|[;&|\n(]\s*)(?:(?:timeout\s+(?:-\S+\s+)*\d+[smh]?|do|then|else|if)\s+)+", r"\1", command)
 
 
 def first_words(command: str, names: set) -> list[str]:
