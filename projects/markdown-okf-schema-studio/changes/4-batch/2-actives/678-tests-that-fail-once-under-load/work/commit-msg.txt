@@ -1,0 +1,12 @@
+fix(render): keep code block colours on a busy machine
+
+On a busy machine part of a line in a code block could lose its colours,
+and stayed plain in later renders. The colours no longer depend on time. A
+line of more than 20,000 characters is now shown as plain text, and the
+other lines keep their colours.
+
+Local gates and the test runner fail less often under load, and say more
+when they do: a gitleaks that cannot run says why, and a test file ended by
+a signal names the signal.
+
+Assisted-by: Claude:Sonnet-5.6
