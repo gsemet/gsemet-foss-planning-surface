@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "CI: macOS jobs never hold or fail the build",
+  "summary": "While macOS runners are short (until about February 2027), the two macOS check jobs leave the CI workflow for their own, run after a merge or on demand, so a failed or queued macOS job neither fails nor holds a PR.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "ff935ed57943ea91e6394b421c2c8e3fc13b7a1e40aa2d21641c19197c6fda23",
+    "intake/request.md": "5808608f0a188c237c3c5f85ddad8259bcf699bf02445f50e3ca0f4d1fc817f7"
+  },
+  "summarized": "2026-12-24T06:51:50Z"
+}
