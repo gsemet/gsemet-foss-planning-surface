@@ -1,0 +1,115 @@
+== before
+51333141492 1 total 17.27 maxwait 0.12 start 12-23 12:33 
+51317811642 1 total 12.50 maxwait 0.23 start 12-23 11:11 
+51311825651 1 total 18.18 maxwait 1.77 start 12-23 10:40 
+51303672839 1 total 15.05 maxwait 0.32 start 12-23 09:58 
+51298351816 1 total 16.27 maxwait 0.13 start 12-23 09:30 
+total median 16.27 max 18.18
+checks|0.1|0.1|5
+embed|2.0|2.5|5
+report|0.8|1.2|5
+security|3.4|4.0|5
+static|7.0|9.8|5
+static-windows|11.3|11.8|5
+viewer-graph|5.3|5.8|5
+visual|6.5|6.6|5
+visual-2|10.5|11.9|5
+visual-3|11.6|12.0|5
+visual-4|14.7|15.2|5
+visual-scope|0.2|0.2|5
+== after five
+51437153110 6 total 8.38 maxwait 0.30 start 12-23 23:20 
+51437153110 7 total 8.63 maxwait 0.90 start 12-23 23:37 
+51437153110 8 total 8.22 maxwait 0.32 start 12-23 23:46 
+51437153110 9 total 8.43 maxwait 0.23 start 12-23 23:55 
+51437153110 10 total 8.55 maxwait 0.38 start 12-24 00:04 
+total median 8.43 max 8.63
+checks|0.1|0.1|5
+embed|2.2|2.5|5
+equality (1)|5.0|7.3|5
+equality (2)|5.5|6.3|5
+equality (3)|5.1|5.7|5
+equality (4)|6.8|8.0|5
+report|0.9|1.0|5
+security|3.0|3.7|5
+static|3.4|4.3|5
+static-unit|5.1|6.7|5
+static-windows|4.6|5.4|5
+static-windows-unit|8.0|8.2|5
+viewer-graph|5.2|6.3|5
+visual|6.2|6.8|5
+visual-2|5.5|5.7|5
+visual-3|4.8|5.1|5
+visual-4|5.8|6.0|5
+visual-scope|0.2|0.3|5
+== 968024a attempts 1-5
+51437153110 1 total 17.95 maxwait 5.93 start 12-23 21:01 
+51437153110 2 total 12.37 maxwait 4.38 start 12-23 21:20 
+51437153110 3 total 13.47 maxwait 5.93 start 12-23 21:33 
+51437153110 4 total 63.43 maxwait 46.98 start 12-23 21:47 
+51437153110 5 total 20.93 maxwait 9.08 start 12-23 22:50 
+total median 17.95 max 63.43
+checks|0.1|0.1|5
+embed|2.6|2.8|5
+equality (1)|6.4|7.3|5
+equality (2)|6.4|6.5|5
+equality (3)|5.1|5.4|5
+equality (4)|7.6|8.1|5
+report|0.9|1.2|5
+security|3.1|4.0|5
+static|3.4|4.6|5
+static-unit|5.9|6.1|5
+static-windows|4.3|6.0|5
+static-windows-unit|7.7|8.2|5
+viewer-graph|5.3|5.7|5
+visual|6.1|7.0|5
+visual-2|5.7|6.1|5
+visual-3|4.5|4.9|5
+visual-4|6.0|7.0|5
+visual-scope|0.2|0.2|5
+== 10d6b62 all attempts
+51417121416 1 total 8.25 maxwait 0.32 start 12-23 19:18 
+51417121416 2 total 7.60 maxwait 0.28 start 12-23 19:28 
+51417121416 3 total 8.70 maxwait 0.35 start 12-23 19:36 
+51417121416 4 total 8.65 maxwait 0.30 start 12-23 19:45 
+51417121416 5 total 8.07 maxwait 0.37 start 12-23 19:55 
+total median 8.25 max 8.70
+checks|0.1|0.1|5
+embed|2.4|2.4|5
+equality (1)|6.8|7.2|5
+equality (2)|6.1|6.3|5
+equality (3)|5.0|5.7|5
+equality (4)|6.5|7.8|5
+report|0.8|0.9|5
+security|3.8|4.0|5
+static|3.4|4.6|5
+static-unit|4.5|6.3|5
+static-windows|5.4|5.7|5
+static-windows-unit|6.7|8.2|5
+viewer-graph|6.1|6.3|5
+visual|5.6|7.0|5
+visual-2|5.2|5.8|5
+visual-3|4.6|4.7|5
+visual-4|5.6|6.4|5
+visual-scope|0.2|0.2|5
+== head cc2e3a2
+51473419657 1 total 7.67 maxwait 0.35 start 12-24 00:29 
+total median 7.67 max 7.67
+checks|0.1|0.1|1
+embed|2.1|2.1|1
+equality (1)|6.9|6.9|1
+equality (2)|6.3|6.3|1
+equality (3)|5.9|5.9|1
+equality (4)|6.7|6.7|1
+report|0.8|0.8|1
+security|2.8|2.8|1
+static|3.2|3.2|1
+static-unit|4.8|4.8|1
+static-windows|3.6|3.6|1
+static-windows-unit|5.6|5.6|1
+viewer-graph|5.6|5.6|1
+visual|6.0|6.0|1
+visual-2|5.7|5.7|1
+visual-3|4.3|4.3|1
+visual-4|5.4|5.4|1
+visual-scope|0.2|0.2|1

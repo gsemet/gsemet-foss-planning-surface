@@ -23,6 +23,8 @@ Grade: 1
 ## Known gaps
 
 - **UNVERIFIED:** the slow-forge run, before and after the change.
+- **UNVERIFIED:** the whole `just scenario` on Windows with `surface-board` green. The local run at `7beae20` failed on a machine at 99% CPU: seven of its nine units, `surface-board` included, were stopped at their time limit with no check reported. The `surface-board` unit alone passed 413 of 413 checks on the change before its rebase.
+- A process that exits without printing a line is now waited for 120 s instead of 20 s, for example a board whose port is taken before the scenario retries.
 
 <details>
 <summary>Details</summary>
@@ -40,10 +42,10 @@ The `surface-board` unit takes a few seconds more because the two-merges step wa
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
+- [x] New or changed tests (they fail on the previous code): four cases of the watcher net test fail with the previous forge sources and pass with the change
+- [ ] Local gates: `just check-changed origin/main` passed (3703 passed, 21 skipped) before the commit; at `7beae20` the local `just scenario` failed (see Known gaps)
 - [ ] Evidence: before and after
-- [ ] Review: approved
+- [x] Review: approved at `7beae20` (carried from `1c95153`)
 - [ ] Verified
 - [ ] CI green
 
