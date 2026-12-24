@@ -47,18 +47,22 @@ The change was not discussed with the owner beforehand; these readings were take
 - `docs/use-cases.md`: two sentences for the user.
 - A new test checks the key phrases in the cards. The size caps of the cards and of the two briefs are raised.
 
+## Human decisions
+
+- The owner asked for default readings to be taken on every open point, to be reviewed here.
+
 ## Impacts
 
 The Chief of Staff and the Griller may ask one more question after a correction. Their briefs are a few hundred bytes longer.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
-- [ ] Evidence
-- [ ] Review
-- [ ] Verified
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `cbaea57`: None: the PR's CI is the pre-push gate
+- [x] Evidence: the new test's phrase checks fail on the cards at `19ec4d0` and pass with the changes now at `cbaea57`
+- [x] Review: approved at `cbaea57`
+- [ ] Verified at `cbaea57`
+- [ ] CI green at `cbaea57`
 
 </details>
 
