@@ -9,8 +9,8 @@ Measured on 2026-12-24 at commit `312e962a` (v0.19.0), on the sessions of 2026-1
 3. An ordinary CR Driver always reads `cr-path` (98 %) and `ci` (93 %): its real card is 26.1 KB (about 9,600 tokens), against a 5.0 KB card. Its median session reads 36.9 KB of chantier text, the highest 103 KB.
 4. A third of `ci` (1.9 KB) explains a setting that no project has on. That is the clearest text read for nothing.
 5. The claim that a refusal or a `next:` line already names the topic is mostly wrong: a CLI line names 23 of 196 topics and came before 3 % of the reads. The card's list alone led to 21 %, and to 46 % for the stack driver.
-6. The costliest waste is calls, not bytes: 3 spec-writers in 4 spend 1.5 calls each finding the syntax of `summary set`, and 10 % of all `help` calls are refused whole for one unknown name, usually a command's.
-7. None of the 34 unread pages is named by a CLI line. Most are unread because the situation did not occur (Claude Code pages on T3 Code, parallel or direct mode, refused pushes). 13 topics are named by nothing at all but the index, one of them the home of a protective rule (`release-tag`, B16).
+6. The costliest waste is calls, not bytes: 3 spec-writers in 4 look up the syntax of `summary set`, 1.5 calls a session on average, and 10 % of all `help` calls are refused whole for one unknown name, usually a command's.
+7. None of the 34 unread pages is named by a CLI line. Most are unread because the situation did not occur (Claude Code pages on T3 Code, parallel or direct mode, refused pushes). 13 topics are named by nothing but the index, two of them homes of protective rules (`release-tag`, `grill-restate`).
 8. Other projects read little chantier-only text: 1.2 KB of dev mode in each steering skill, 0.8 KB in `main-checkout`, and `sync` twice in three weeks.
 9. Four of the six proposals are small: `ci` and the Driver's list (-3.1 KB a session), the PR template by project (-1.4 KB), the spec-writer's command line (-1.2 KB and -1.5 calls, the best in cost), `help` that answers instead of refusing (-0.2 call). The other two (stack driver, Verifier) rewrite a path or reverse an earlier CR.
 10. Not measured: Copilot, GitLab, QA, demo, issue Griller and board Griller sessions (none in the data), money, and whether a page changed what an agent did.
@@ -181,9 +181,9 @@ The Chief of Staff's five pages are short and each serves its step. No part to c
 | `direct-mode-accept` | 2,170 | Chief of Staff | N6 | Same |
 | `mode-switch` | 2,353 | Foreman, Chief of Staff | | Yes, but `order mode` was never run |
 | `conflict-check` | 1,476 | Foreman, Chief of Staff | | Parallel batches only. Every batch was a stack, `conflicts` never ran |
-| `chain-conflict` | 1,158 | Chief of Staff | | Same, on the Chief of Staff's side |
+| `chain-conflict` | 1,158 | Chief of Staff | | Yes, on a Foreman's `chain` or `conflict` line. How often: not measured |
 | `qa-results` | 1,004 | QA driver | | No QA driver ran |
-| `refused-rebase` | 1,990 | Foreman | B9, pinned | The host refused nothing outside the evals (full-access sessions) |
+| `refused-rebase` | 1,990 | Foreman | B9, pinned | T3 Code sessions run with full access: no Foreman read a page on a refused rebase, evals included |
 | `refused-rebase-run` | 851 | Foreman | B9 | Same |
 | `refused-rebase-chief` | 1,256 | Chief of Staff | D14 | Same |
 | `refused-push-chief-more` | 1,418 | Chief of Staff | D14, pinned | Same |
@@ -259,12 +259,12 @@ A CLI line can name only what the CLI sees: a lease, a refused push, the state o
 **What a session would lose if the list went:**
 
 - **CR Driver: little.** 52 reads of 1,147 (5 %), 31 of them `pr-extras`. Then `pr-template` 6, `restart` 4, `pr-audit` 4, `retake` 3, `conflicts` 3, `lease` 1. A shorter list of five topics loses at most the 14 reads of `pr-template`, `pr-audit`, `conflicts` and `lease`, which `cr-path` or a CLI line also names.
-- **Stack driver: a lot.** 118 reads of 255, on `stack-joins`, `stack-restack`, `stack-hold` and `conflicts`. The CLI names the first two only in refusals, after the moment they serve.
+- **Stack driver: a lot.** 118 reads of 255, on `stack-joins`, `stack-restack`, `stack-hold` and `conflicts`. The CLI lines that name the first two go to the steering session (`stack_upkeep.py:73`, `orders_after.py:226`), not to the stack driver.
 - **Verifier, spec-writer, Chief of Staff, release driver: a lot** (40 %, 57 %, 27 %, 27 % of their reads), for a line of 107 to 1,096 bytes. These lists must stay.
 
 ## 5. Chantier-only text in other projects
 
-The other projects gave 2,309 sessions, all on T3 Code but two early batches on Claude Code, all on GitHub.
+The other projects gave 2,309 sessions, nearly all on T3 Code (the batches opened in November ran on Claude Code), all on GitHub.
 
 | Text | Bytes | Who reads it there | How often |
 |---|---|---|---|
@@ -291,19 +291,19 @@ Ranked by bytes no longer read per session of the role, as a mean over all its s
 
 | # | Proposal | Role | Bytes per session | Calls per session | Cost saved | Break-even | Size |
 |---|---|---|---|---|---|---|---|
-| 1 | `ci` without its unused parts; a shorter list in the CR Driver's card | CR Driver, ordinary | -3,100 | 0 | 4,400 | 27 % | small |
+| 1 | `ci` without its unused parts; a shorter list in the CR Driver's card | CR Driver, ordinary | -3,100 | 0 | 4,400 | 29 % | small |
 | 2 | One stack page for the move that is due | Stack driver | -2,500 | 0, or more | 2,400 | **24 %** | rewrites a path |
 | 3 | The PR template served by project | CR Driver, ordinary | -1,400 (-2,656 where it applies) | 0 | 2,600 | 50 % | small, one CLI line |
 | 4 | The full `summary` commands in the spec-writer's card | Spec-writer | -1,200 | **-1.5** | **16,000** | none | small |
 | 5 | The description check printed only in its pass | Verifier | -1,200 | 0 | 1,200 | none | medium |
 | 6 | `help` answers instead of refusing | all, first the CR Driver | 0 | -0.2 | 2,200 | none | small |
 
-**If only two are made: 4, then 1.** Proposal 4 is worth more than the other five together, and touches one line of one card.
+**If only two are made: 4, then 1.** Proposal 4 is worth more than the other five together, per session and over all the sessions since 12-10, and touches one line of one card.
 
 ### 1. `ci` without its unused parts, and a shorter list for the CR Driver
 
 - **What.** In `topics.json`, `ci` stops printing `ci-beside-gate` and `ci-no-check`. Both already exist as topics of their own. `ci.md` gains the 534-byte rule on a pipeline job named as the long gate, and about 300 bytes for "No CI": two looks a minute apart, and the note's form. The CLI's `ci: beside the long gate` line names `help ci-beside-gate`. The card's list keeps `retake`, `restart`, `trouble-git`, `trouble-remote` and `pr-extras`.
-- **Measure.** -2,600 bytes in 93 % of ordinary Drivers and 59 % of stack drivers; -696 bytes in every CR Driver. The "no check" text is shortened, not split off: split, it would lose as soon as 1 session in 8 had to fetch it.
+- **Measure.** -2,600 bytes in 93 % of ordinary Drivers and 59 % of stack drivers; -696 bytes in every CR Driver. The "no check" text is shortened, not split off: split, it would lose as soon as 1 session in 9 had to fetch it.
 - **Protective rules.** None has its home in the `ci` pages. `retake` (P14/A1/A2), `trouble-git` (P3/A12, P4/A11) and `trouble-remote` (A7, A8) stay listed. `trouble-worker` (A9), `refused-push` (A14, A15/D13) and `handback-other` (A22) stay named by the card's rules or `cr-path`.
 - **Tests.** `test_help_pages.py` (`WAIT_PAGES`; the 360 minimum of pointers holds, 555 today), `test_playbook_config.py` (the line), `test_brief_bytes.py` and `test_help_topics.py` (totals go down). `test_a_driver_attaching_an_image_is_sent_to_pr_images` holds, since `pr-extras` keeps its words.
 - **Another project sees** a shorter `ci` page. If it sets `ci.beside_gate`, the CLI's line sends it to the page.
@@ -330,7 +330,7 @@ Ranked by bytes no longer read per session of the role, as a mean over all its s
 
 ### 4. The full `summary` commands in the spec-writer's card
 
-- **What.** The card gives the two lines whole: `summary lint <the CR's folder> --title "…" --summary "…"`, then `summary set` with the same arguments.
+- **What.** The card gives the second line whole: `summary lint <the CR's folder>`, then `summary set <the CR's folder> --title "…" --summary "…"`.
 - **Measure.** 227 of 307 spec-writers ran `summary … --help`, and 75 had `help summary` refused: 453 calls, at a mean context of 106,000 tokens, for 1,671 bytes in the median session that asks.
 - **Protective rules.** None.
 - **Tests.** `test_brief_bytes.py` (3,400 for this role: about 100 bytes more; the test's message names the figure to set).
@@ -358,18 +358,18 @@ Ranked by bytes no longer read per session of the role, as a mean over all its s
 
 | Proposal | Can it join? | Meets in the batch |
 |---|---|---|
-| 4 | Yes, alone or with 1 | the byte figures only |
+| 4 | Yes, alone or with 1 | CR-668, done, edited the same card; the byte figures |
 | 1 | Yes | CR-676 (it moves the study role, one of the readers of `ci`) |
 | 3 | Yes, a little larger: `take` and the constitution | CR-676 (same reason) |
 | 6 | Yes, after CR-674 | CR-674 edits `help.py` and `topics.json` |
 | 2 | No: it rewrites the stack driver's path | CR-671 changes the stack's record |
-| 5 | No: it reverses CR-614 and a sentence of `AGENTS.md` | CR-668 has just edited the Verifier's card |
+| 5 | No: it reverses CR-614 and a sentence of `AGENTS.md` | CR-668, done, edited the same card |
 
 Since CR-661, a card edit selects the byte tests in the fast gate, and their messages name the figure to set. That removes most of the friction feared in the request. All six change a card or the CLI, so all six owe the long gate (`scenario`).
 
 ### Looked at and not proposed
 
-- **Removing never-read pages.** No session reads them, so it saves 0 bytes a session. Half of the 23 that are not host stubs hold a protective rule.
+- **Removing never-read pages.** No session reads them, so it saves 0 bytes a session. And 10 of the 23 that are not host pages hold a protective rule.
 - **`cr-path` inside the brief.** 98 % read it, alone in its call for 151 of 189: one call less, worth about 5,300 token equivalents a session. But it saves no byte, takes the brief from 8.2 to 18.8 KB, gives it to the 20 % of other Drivers who do not need it, and goes against small cards. It is the owner's choice, and a question for the other study (`study-fuse-command-sequences`).
 - **Splitting `cr-path`** (the closing served at `VERIFIED`): 2.6 KB less at the start, one more call at 45 calls. It loses.
 - **Merging small topics to lower the count.** The number of topics costs nothing until a session prints the index (18,157 bytes, printed 8 times by Foremen and 11 by Chiefs of Staff).
