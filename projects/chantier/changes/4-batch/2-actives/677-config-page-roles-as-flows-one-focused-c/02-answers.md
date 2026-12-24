@@ -34,7 +34,7 @@ Spec critic: yes, once the second pass is written (it changes what the user sees
 
 ## Answers after the spec critic, 2026-12-24, 13:45 to 14:00 (question tool, in the Griller's session)
 
-NOT yet in `03-change-spec.md`, which was added to the batch before its critic was applied. These lines win over it, and over the "01-flows" line above.
+In `03-change-spec.md` since its third pass, written by the Griller (`brief spec-writer` refuses a CR already in the batch). These lines win over the "01-flows" line above.
 
 - Mock: the corrected `prototypes/02-one-page/` is the reference, not `01-flows` (asked again with the corrected page described: one single page, the fallback on each card).
 - "Newest" on T3 Code, for GPT and Gemini: the highest version chantier's catalogue knows, the same meaning on every host ("Newest Sol" is 6.2 today, "Newest Astra" 6.3). If T3 Code does not offer it, the next entry of the list is taken.

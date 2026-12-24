@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Configuration on one page: role flows, one focused card, newest models",
-  "summary": "One Configuration page, one host at a time: role cards in flows with the fallback visible, choices and effort edited below, a model replaced everywhere, settings under them, one Save bar. 'Newest Opus' follows chantier's catalogue by itself, with a notification.",
+  "summary": "One Configuration page per host: role cards in flows (fallback visible), choices and effort edited below, 'Newest Opus' by family with a notification at its first use, a model replaced everywhere, then the settings. Specified, critic applied; after CR-676.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "b02dda95c6018eaa8fa381e0ecbc359bfe2a85fa6932a2374932b3b3a957939e",
-    "02-answers.md": "1c500a928270ba9ce333a09c25763174cbece0fd41559011f5682bbd3fbee20e",
-    "03-change-spec.md": "b846a78c04f7628ad9c3bd969383d4c7e77e81d3f5d0f05ef6a37a5292337e06",
+    "02-answers.md": "fd9ee7abd4c7c349762cb606518de8c57347896944b58f12ffdcc48f62f0f073",
+    "03-change-spec.md": "a614ab61a87bf48ff4d6dd3425f23f11618e2d8cb02e163b9332e1352da86de5",
     "intake/request.md": "b32682861f0b06d74ff2727a389d417319b25e3961e32a196169a24a615c2d62"
   },
-  "summarized": "2026-12-24T12:34:43Z"
+  "summarized": "2026-12-24T14:09:31Z"
 }
