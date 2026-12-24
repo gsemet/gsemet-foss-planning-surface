@@ -26,6 +26,8 @@ Grade: 1
 ## Known gaps
 
 - The effect on review rounds and cost is not known yet. Only a cost eval after the merge can show it.
+- **UNVERIFIED:** the macOS check jobs were still queued when this was written.
+- No Windows run of the long gate was made locally: in a stack, only the pull request on top owes it.
 
 <details>
 <summary>Details</summary>
@@ -45,14 +47,14 @@ The Inspector's brief carries one more sentence, within the existing size ceilin
 ## Test plan
 
 - [x] No behaviour change in code: no new test, since a test pinning the wording would not show the Inspector behaves differently
-- [ ] Local gates at `26689cd`: None: the PR's CI is the pre-push gate
-- [ ] Evidence: the diff against the base adds this one sentence and changes no other file
+- [x] Local gates at `26689cd`: None: the PR's CI is the pre-push gate
+- [x] Evidence: the diff against the base adds this one sentence and changes no other file
 - [x] Review: approved at `26689cd`
-- [ ] Verified at `26689cd`
-- [ ] CI green at `26689cd`
+- [x] Verified at `26689cd`
+- [x] CI green at `26689cd` (every Linux and Windows job; the macOS check jobs were still queued)
 
 </details>
 
 ## Internal references
 
-CR-667 (batch-37), stacked on CR-661. D1 is the Chief of Staff's default on the owner's order of 2026-12-23.
+CR-667 (batch-37), stacked on CR-661. The defaults under Autonomous decisions were taken on the owner's order of 2026-12-23.
