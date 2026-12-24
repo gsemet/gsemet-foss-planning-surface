@@ -19,10 +19,15 @@ sequenceDiagram
     participant Host
     participant Page
     Bar->>Host: replace the current match
-    Host-->>Bar: done, or "unchanged" when the source would stay the same
-    Host->>Page: new content, with the previous reading place
-    Page->>Page: restore the reading place
-    Page->>Page: scroll to the next match, once
+    alt the source changes
+        Host-->>Bar: done
+        Host->>Page: new content, with the previous reading place
+        Page->>Page: restore the reading place
+        Page->>Page: scroll to the next match, once
+    else the source would stay the same
+        Host-->>Bar: done, "unchanged"
+        Bar->>Page: show the next match at once
+    end
 ```
 
 Tried in a real VS Code window on Windows with the text editor beside the preview: on the previous code the next match stays outside the window after Replace; at `8765e1e` it is in view.
