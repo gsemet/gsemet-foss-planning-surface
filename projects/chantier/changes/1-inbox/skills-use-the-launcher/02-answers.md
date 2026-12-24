@@ -23,3 +23,7 @@ Destination: the running batch (batch-37).
 ## Owner's answer (2026-12-24, asked by the Chief of Staff)
 
 Yes: accept one new allow rule for the launcher. It is written to the user's settings only on their yes.
+
+## Defaults taken by the Chief of Staff (2026-12-24, not the owner's answers)
+
+Keep today's rule: only the steering session syncs. This CR goes above CR-676 and above shorter-agents-md (CR-680).

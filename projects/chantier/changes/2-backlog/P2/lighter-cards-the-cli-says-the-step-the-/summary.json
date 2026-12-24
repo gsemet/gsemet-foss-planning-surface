@@ -1,17 +1,18 @@
 {
   "schema": 1,
-  "title": "Lighter cards: the CLI says the step, the card says which tool",
-  "summary": "Backlog P2, not grilled. Review, plan and critic are in intake. 2026-12-23: the user picked it up from the mechanics review (next prints the step; one shape for all commands). Open: three CRs (A, C, B) or one.",
+  "title": "Lighter cards: the CLI prints the step, command shapes stay fixed",
+  "summary": "The context: line says what to do at the maximum, the handback step says to stop background tasks, stack and release end with a next: line, Driver cards drop those words, and one test freezes today's command shapes. No rename; cr-path stays one page.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "843841243a0701fb2755a4f6a44c9b1d3984ea325edb01523b374416adfb1751",
     "02-answers.md": "db320fa9605675ab0e5d057a45d998b0b791d378719ec6e1e4e4c852c539bc7e",
+    "03-change-spec.md": "6ebf4ce95e74e15eedd2721087c93e14d6a627e8dd26d00ecc35abd6f9bcd881",
     "intake/cards-plan-critic.md": "ed2db1d631c599eaf3efa6f54bf36981b2c5b6053443a44f1d490b85a521e958",
     "intake/cards-plan.md": "dbc9907eae003a342ce85ee0dc15d05883e752c0864b24019b53118460f1d8dc",
     "intake/cards-review.md": "45154bfa01b68e406ae5a60e65852b5ebbdad0eee6864ddb19214d0f74e819c5",
     "intake/request.md": "2ffd785c2e56a2cc30485a2381c8fcbde2554690c9f5545778fa20977fb0226f"
   },
-  "summarized": "2026-12-24T11:08:00Z"
+  "summarized": "2026-12-24T13:16:49Z"
 }

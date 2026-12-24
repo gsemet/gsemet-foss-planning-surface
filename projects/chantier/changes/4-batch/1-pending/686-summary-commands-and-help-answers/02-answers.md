@@ -11,3 +11,7 @@ Destination: the running batch (batch-37).
 ## Owner's answer (2026-12-24, asked by the Chief of Staff)
 
 Yes: reverse the CR-577 rule. One unknown name no longer refuses the whole `help` call; known names are answered and the unknown one stays visible in the output.
+
+## Defaults taken by the Chief of Staff (2026-12-24, not the owner's answers)
+
+Exit 0 with one known and one unknown name; exit 2 with no known name.

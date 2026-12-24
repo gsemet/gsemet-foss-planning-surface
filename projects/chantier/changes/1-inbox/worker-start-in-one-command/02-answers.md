@@ -7,3 +7,7 @@ Short name: `worker-start`
 - handover (2026-12-24): **The Chief of Staff takes this CR and specifies it.** The owner, asked in the Chief of Staff's thread who plans the eleven CRs kept for batch-37, answered "Je les prends (Recommended)" (the Chief of Staff takes them). The Chief of Staff relayed it to the Griller through the Griller's pending question: stop the per-CR restatements, start no spec-writer, ask nothing more. The Griller read the owner's answer in that thread before complying. No restatement was accepted by the owner for this CR; the detail answers are the advisors' and the studies' recommendations, on the owner's word "Recommandations des advisors".
 
 Destination: the running batch (batch-37).
+
+## Defaults taken by the Chief of Staff (2026-12-24, not the owner's answers)
+
+The specification's three recommendations: record the step only with --lease; brief takes --hold and --note; take, round and handoff point to the Driver's brief.
