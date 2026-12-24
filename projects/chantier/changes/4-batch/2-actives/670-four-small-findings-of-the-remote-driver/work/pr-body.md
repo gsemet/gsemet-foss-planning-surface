@@ -28,7 +28,8 @@ No user answer covers this work; these are defaults to review here. How each fin
 
 ## Known gaps
 
-- Finding 4: `status` prints the public read-only link on purpose, and only that key: it shows the board and acts on nothing. Only the `status` command prints it, and the reader in the trial already had more access than the link gives. An existing test checks that the private key is never printed, and a search of the tracked planning files found neither of the running board's keys. Nothing changes.
+- Finding 4: `status` prints the public read-only link on purpose, and only that key: it shows the board and acts on nothing. Only the `status` command prints it, and the reader in the trial already had more access than the link gives. An existing test checks that the private key is never printed. Nothing changes.
+- **UNVERIFIED:** when the specification was written, a search of the tracked planning files found test data and one file of a throwaway board, holding neither of the running board's keys. The search was not re-run.
 - A wrong Foreman id already recorded is not corrected, and the typed id is not checked on Claude Code or Copilot.
 - `seat take` run through a profile may record the Board's own thread id (read in the code only).
 - The T3 Code row on reloading after a compaction may be wrong for the same reason as the write guard row; nobody has seen that hook run on T3 Code.
@@ -39,7 +40,7 @@ No user answer covers this work; these are defaults to review here. How each fin
 ## Changes
 
 - `commands/seat.py`: `foreman set` takes the session's own thread id on T3 Code.
-- `core/leases.py`: `hms` and `hm` end with ` UTC`.
+- `core/leases.py`: `hms` and `hm` end with ` UTC`; the tests that read a lease line follow.
 - `references/hosts/t3code.json` and `docs/proofs/t3code.md`: the write guard facts.
 - `evals/kit/dry_run.py`: the environment of its cases.
 - A byte-size figure for the reference files is raised to match.
@@ -50,13 +51,12 @@ A T3 Code Foreman that types another id sees one more line. Everyone who reads a
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [x] Local gates: `just check-changed` passed on the content committed as `9972929`; the full checks are the PR's CI, which is the pre-push gate
-- [ ] Evidence: by hand on a test batch
-- [x] Review: approved, committed as `9972929`
-- [ ] Verified
+- [x] New or changed tests (they fail on the previous code): at `ea66ce2`
+- [x] Local gates: `just check-changed` passed on the content committed as `9972929`, then on the content committed as `ea66ce2`; the full checks are the PR's CI, which is the pre-push gate
+- [x] Evidence: before at `19ec4d0` (the changed tests fail), after at `9972929` (by hand on a test batch; carried to `ea66ce2`, which changes one test file only)
+- [x] Review: approved, committed as `ea66ce2`
+- [x] Verified at `ea66ce2`
 - [ ] CI green
-
 </details>
 
 ## Internal references
