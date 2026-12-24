@@ -1,6 +1,6 @@
 ## Summary
 
-A pull request that runs the visual stage waited 12.5 to 18.2 minutes for its CI (five runs of 2026-12-23). The slowest job decided: the visual jobs ran a third of the edit equality tests after their screenshots, and the unit tests shared one runner with every other static step. This change spreads the same work over more jobs, aiming at a median of 10 minutes.
+A pull request that runs the visual stage waited 12.5 to 18.2 minutes for its CI (five runs of 2026-12-23). The slowest job decided: the visual jobs ran a third of the edit equality tests after their screenshots, and the unit tests shared one runner with every other static step. This change spreads the same work over more jobs: over five runs the median is 8.4 minutes (16.3 before) and the longest 8.6 (18.2 before).
 
 ## Deliverables
 
@@ -30,7 +30,7 @@ flowchart LR
 ## Changes
 
 - `justfile`: new `ci-equality`; four scopes of `ci-static` for the CI; `ci-visual` no longer runs the equality tests.
-- `.github/workflows/ci.yml`: new jobs `equality`, `static-unit`, `static-windows-unit`; `checks` needs them; time limits of the new and lightened jobs.
+- `.github/workflows/ci.yml`: new jobs `equality`, `static-unit`, `static-windows-unit`; `checks` needs them; time limits of the new and lightened jobs, set from the measured durations.
 - `scripts/run-steps.sh`: `STUDIO_STEPS_ONLY` keeps the named steps and their prerequisites, and refuses an unknown name. The list of steps stays in the `check` recipe alone.
 - The equality corpus is cut in four shards instead of three.
 - Guidelines, contributor documents, the test-levels diagram and the requirements name the new jobs.
@@ -40,10 +40,44 @@ Existing test assertions that changed, only for the new layout:
 | Test file | What changed | Why |
 | --- | --- | --- |
 | `test/build/test_check_runner.py` | The unknown-scope message lists six values; the static jobs test expects four jobs; the helper that clears the step lists also clears `STUDIO_STEPS_ONLY`; more failure cases | Four new scopes, two new jobs, one new variable |
-| `test/build/test_workflows.py` | The Windows skip line of `preflight` names `equality`; `visual-2..4` no longer call `test:equality`; the visual time limit is 15, not 20 | The equality tests left `ci-visual` |
+| `test/build/test_workflows.py` | The Windows skip line of `preflight` names `equality`; `visual-2..4` no longer call `test:equality`; the visual time limit is 12, not 20 | The equality tests left `ci-visual` |
 | `test/build/test_visual_scope.py` | Six jobs may be skipped, not five; `checks` needs the three new jobs | `equality` joins the visual scope |
 | `test/build/test_no_merge_commits.py` | The two new static jobs join the jobs that need full history | They run `ci-static` |
 | `test/page/editEqualitySharding.test.ts` | Header comment only, no assertion | Four shards |
+
+## Measured times
+
+Minutes. A run lasts from the creation of its first job to the end of `checks`. Before: five runs of 2026-12-23. After: run 51437153110 at `968024a`, attempts 6 to 10.
+
+| Job | Before, median / longest | After, median / longest |
+| --- | --- | --- |
+| **whole run** | **16.3 / 18.2** | **8.4 / 8.6** |
+| `static` | 7.0 / 9.8 | 3.4 / 4.3 |
+| `static-unit` | (in `static`) | 5.1 / 6.7 |
+| `static-windows` | 11.3 / 11.8 | 4.6 / 5.4 |
+| `static-windows-unit` | (in `static-windows`) | 8.0 / 8.2 |
+| `visual` | 6.5 / 6.6 | 6.2 / 6.8 |
+| `visual-2` | 10.5 / 11.9 | 5.5 / 5.7 |
+| `visual-3` | 11.6 / 12.0 | 4.8 / 5.1 |
+| `visual-4` | 14.7 / 15.2 | 5.8 / 6.0 |
+| `equality (1)` to `(4)` | (in `visual-2..4`) | 5.0 to 6.8 / 8.0 |
+| `viewer-graph` | 5.3 / 5.8 | 5.2 / 6.3 |
+| `security` | 3.4 / 4.0 | 3.0 / 3.7 |
+| `embed` | 2.0 / 2.5 | 2.2 / 2.5 |
+| `report` | 0.8 / 1.2 | 0.9 / 1.0 |
+| `visual-scope`, `checks` | 0.2, 0.1 | 0.2, 0.1 |
+
+| Run | Total | Longest wait for a runner |
+| --- | --- | --- |
+| 51333141492 (before) | 17.3 | 0.1 |
+| 51317811642 (before) | 12.5 | 0.2 |
+| 51311825651 (before) | 18.2 | 1.8 |
+| 51303672839 (before) | 15.1 | 0.3 |
+| 51298351816 (before) | 16.3 | 0.1 |
+| 51437153110 attempts 6 to 10 | 8.4, 8.6, 8.2, 8.4, 8.6 | 0.3, 0.9, 0.3, 0.2, 0.4 |
+| 51437153110 attempts 1 to 5, not counted: a job waited over a minute | 17.9, 12.4, 13.5, 63.4, 20.9 | 5.9, 4.4, 5.9, 47.0, 9.1 |
+
+The job time limits are set to about twice these durations.
 
 ## Impacts
 
@@ -64,7 +98,9 @@ Grade: 3
 
 ## Known gaps
 
-- The time target and the comparison of the tests run before and after are **UNVERIFIED** until the CI runs.
+- The comparison of the tests run before and after is **UNVERIFIED** until it is checked.
+- The local `just check` was last run at `cc2e3a2` on a machine at full CPU load: it failed on time limits only (one release test, which passes alone, and browser and timing tests of the unit step). CI judges that commit.
+- The workflow runs when other branches are also running waited up to 47 minutes for a free runner; no layout change helps with that, and this one asks for more runners at once.
 - The cost of the `diagrams` document is explained, not fixed.
 
 ## Test plan
@@ -72,6 +108,6 @@ Grade: 3
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS DELIV-035 and DELIV-024 updated, markers in tests, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [x] Local gates at `10d6b62` (Windows): `just ci-static` passed, `just ci-security` passed; run as stages with the web host bundle built, because `just preflight` in one command stalls in the unit tests here. Before the last comment edits: one `just ci-equality` shard passed (75 passed, 0 failed, 3 to-do)
-- [x] Review: approved, committed as `10d6b62`
+- [x] Local gates: `just check` at `cc2e3a2`, run once: red on time limits only, see Known gaps. `just ci-static` and `just ci-security` passed earlier on the first version of the change
+- [x] Review: approved, the change as committed at `cc2e3a2`
 - [ ] CI green
