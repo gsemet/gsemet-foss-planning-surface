@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "title": "Take over: a human takes a Driver's work, then hands it back",
-  "summary": "Grilled; destination running batch. Handover state, paused Driver talks with the human, amendments noted, new Driver re-proves. Spec next.",
+  "summary": "Specified, six questions open. order handover pauses the Driver and gives its worktree to the user; order return gives it back; a new Driver keeps the user's additions and proves everything again.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "d46ebcbe5495fe92232f2e9f0ea3b6ff94ac16c20d92002983e8fc66bf4ff910",
     "02-answers.md": "a9a077a545deb8ed5dc2ac95d073264e8ee6095f324f5269ed7f6f913d80e775",
+    "03-change-spec.md": "88f360d3e947060a79a88f900c4e4edb7cec33d81e98135b232431fa7c4bed17",
     "intake/request.md": "9713aaade96068c2ddd4803fda52aec768086124e6ae7a7d80b528b06b7580b4"
   },
-  "summarized": "2026-12-24T11:07:37Z"
+  "summarized": "2026-12-24T11:19:55Z"
 }
