@@ -38,7 +38,8 @@ Grade: 1
 
 - The tests cannot prove that an agent follows the printed lines; the first real start of each role after the merge shows it.
 - In a cloud session the brief's title carries the machine's name; passing it to `seat take --title` with `--env Remote` does not turn the code into `Remote`.
-- **UNVERIFIED:** the printed `then:` line under PowerShell 7, Linux and macOS was not run locally.
+- The printed `then:` line was not run by hand under PowerShell 7, Linux or macOS; CI's tests cover what its runners provide.
+- No local Windows `scenario` run: in this stack only the top PR owes it. The pipeline's `just scenario (ubuntu-latest)` job is green.
 
 <details>
 <summary>Details</summary>
@@ -58,10 +59,10 @@ A session that takes the seat without a title sees a few more lines. The Griller
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Local gates at `fce40a7`: None: the PR's CI is the pre-push gate
-- [ ] Evidence
+- [x] Evidence: before at `19ec4d0`, after at `fce40a7`
 - [x] Review: approved at `fce40a7`
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `fce40a7`
+- [x] CI green at `fce40a7`
 
 </details>
 
