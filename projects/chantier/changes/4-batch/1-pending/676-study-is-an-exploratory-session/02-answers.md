@@ -15,3 +15,10 @@ The first answer and the third both stand: the study session has the hyper-criti
 ## Defaults by the Chief of Staff (not the owner's answers)
 
 - The role's name is `researcher` (one of the two names the owner gave as examples).
+
+## The owner's answers on the specification's questions (2026-12-24)
+
+- The model of a Researcher started by another session: Opus 5.6 at effort high (not the study Driver's Sonnet 5.6 medium that the specification proposed in D4; this answer replaces it).
+- Studies that end with a PR (`pr: yes`, CR-623) are removed: a study never opens a PR itself. Confirmed.
+
+Chief of Staff, not the owner's answers: the specification's other defaults are taken; updating the `how-chantier-works` diagrams is left to a follow-up.

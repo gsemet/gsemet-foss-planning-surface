@@ -31,7 +31,7 @@ From `intake/request.md`, the owner's words:
 - **D1**: a study's files live in an ordinary inbox or backlog folder, so no new stage or state is needed. Its report stays `04-study-report.md`.
 - **D2**: `kind: study` and `pr: yes` leave the batch entirely. What a study wants in the repository (a tool, a copy of the report) goes through a CR decided at its end.
 - **D3**: records of past studies stay readable. Nothing is migrated.
-- **D4**: the Researcher keeps the study Driver's shipped models and effort on each host. They apply when another session starts it. In a session the owner opened, the owner's own model runs.
+- **D4** (the owner's answer, 2026-12-24, see `02-answers.md`): the Researcher's shipped default is Opus 5.6 at effort high on each host that offers it, not the study Driver's models. It applies when another session starts it. In a session the owner opened, the owner's own model runs.
 - **D5**: the owner may ask for a review at any moment, and more than once. With no model named, the first of the `study-reviewer` list runs; the owner may name another of that list. The Researcher says once, with its result, that a review is available, and asks nothing.
 - **D6**: the Researcher may start subagents for parallel exploration, as `topics/demo.md` lets the Chief of Staff do today.
 - **D7**: a study's cost is in no batch, like a Griller's.
@@ -163,6 +163,8 @@ Gates: `just check`; `just mod`, since `hooks/` changes; the long gate, since th
 `skills-use-the-launcher` rewrites the `$CHANTIER` paragraph of every skill. Whichever of the two lands second applies that paragraph to all six skills. Neither needs the other's result, so this is not a dependency.
 
 ## Questions for the Chief of Staff
+
+Answered in `02-answers.md`, which wins: Opus 5.6 at effort high (1), removal confirmed (2), diagrams in a follow-up (3).
 
 1. **Model of a Researcher started from another session.** D4 keeps the study Driver's: Sonnet 5.6 at medium effort on Claude Code and T3 Code. For the two studies of 2026-12-24 the owner asked for Opus 5.6 at xhigh. Should Opus be the shipped default? Recommended: ask the owner, since it changes the cost of every study.
 2. **Studies that end with a PR (D2).** That path shipped recently, as CR-623, and this CR removes it. The owner's words point that way, but no answer names it. Confirm the removal? Recommended: yes.
