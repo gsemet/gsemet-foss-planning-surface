@@ -1,0 +1,337 @@
+machine code from `hostname`: Battle
+
+=== CLAIMS 3 and 4: batches opened by the real CLI
+
+--- no batch
+$ [claude] chantier seat take cl-demo --env Mac
+  | seat cl-demo
+  | title: none given; this session's title is "[Battle] 💬 Demo · CoS"
+  | rename it now ($CHANTIER host set-own-title): `set_session_title` renames the session itself (the Chief of Staff, a Griller, the Foreman).
+  | then: $CHANTIER seat take cl-demo --env Mac --title "[Battle] 💬 Demo · CoS"
+  | watch: not running: for the Chief of Staff, start in the background: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --after 0 --stream; after the user's no, at each user message: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --once --after 0
+  exit 0
+  record: none
+  [ok] no batch: CoS title ends `[Battle] 💬 Demo · CoS`
+
+--- no batch / t3code / chief-of-staff
+$ [t3code] chantier brief chief-of-staff
+  | Read <scratch>/t/p3-none/demo/.git/chantier/briefs/demo/none/none-chief-of-staff.md whole, first.
+  exit 0
+  [ok] no batch/t3code/chief-of-staff: exit 0, prompt printed
+  file `session title` lines: ['session title: [Battle] 💬 Demo · CoS']
+  [ok] no batch/t3code/chief-of-staff: file holds ['session title: [Battle] 💬 Demo · CoS']
+
+--- no batch / t3code / foreman
+$ [t3code] chantier brief foreman --offered claudeAgent/claude-sonnet-5-5
+  | Read <scratch>/t/p3-none/demo/.git/chantier/briefs/demo/none/none-foreman.md whole, first.
+  | === start (not part of the prompt)
+  | model: claudeAgent/claude-sonnet-5-5 skipped=gemini-4-carbon (not offered), gpt-6.1-terra (not offered)
+  | effort: medium
+  exit 0
+  [ok] no batch/t3code/foreman: exit 0, prompt printed
+  file `session title` lines: []
+  [ok] no batch/t3code/foreman: file holds []
+  [ok] no batch/t3code/foreman: output holds them just above the Read line
+
+--- no batch / claude / chief-of-staff
+$ [claude] chantier brief chief-of-staff
+  | Read <scratch>/t/p3-none/demo/.git/chantier/briefs/demo/none/none-chief-of-staff.md whole, first.
+  exit 0
+  [ok] no batch/claude/chief-of-staff: exit 0, prompt printed
+  file `session title` lines: ['session title: [Battle] 💬 Demo · CoS']
+  [ok] no batch/claude/chief-of-staff: file holds ['session title: [Battle] 💬 Demo · CoS']
+
+--- no batch / claude / foreman
+$ [claude] chantier brief foreman
+  | Read <scratch>/t/p3-none/demo/.git/chantier/briefs/demo/none/none-foreman.md whole, first.
+  | === start (not part of the prompt)
+  | model: sonnet (claude-sonnet-5-5, Claude Sonnet 5.5)
+  | effort: medium
+  exit 0
+  [ok] no batch/claude/foreman: exit 0, prompt printed
+  file `session title` lines: []
+  [ok] no batch/claude/foreman: file holds []
+  [ok] no batch/claude/foreman: output holds them just above the Read line
+
+--- no batch / copilot / chief-of-staff
+$ [copilot] chantier brief chief-of-staff
+  | Read <scratch>/t/p3-none/demo/.git/chantier/briefs/demo/none/none-chief-of-staff.md whole, first.
+  exit 0
+  [ok] no batch/copilot/chief-of-staff: exit 0, prompt printed
+  file `session title` lines: ['session title: [Battle] 💬 Demo · CoS']
+  [ok] no batch/copilot/chief-of-staff: file holds ['session title: [Battle] 💬 Demo · CoS']
+
+--- no batch / copilot / foreman
+$ [copilot] chantier brief foreman
+  | Read <scratch>/t/p3-none/demo/.git/chantier/briefs/demo/none/none-foreman.md whole, first.
+  | === start (not part of the prompt)
+  | model: claude-sonnet-5.5 (claude-sonnet-5.5, Claude Sonnet 5.5)
+  exit 0
+  [ok] no batch/copilot/foreman: exit 0, prompt printed
+  file `session title` lines: []
+  [ok] no batch/copilot/foreman: file holds []
+  [ok] no batch/copilot/foreman: output holds them just above the Read line
+
+--- Foreman batch
+$ [claude] chantier open <scratch>\t\p3-f\demo\.agents\changes\1-inbox\x --default-branch main
+  ! error: no remote 'origin': pass --remote <remote>
+  exit 4
+$ [claude] chantier seat take cl-demo --env Mac
+  | seat cl-demo
+  | title: none given; this session's title is "[Battle] 💬 Demo · CoS"
+  | rename it now ($CHANTIER host set-own-title): `set_session_title` renames the session itself (the Chief of Staff, a Griller, the Foreman).
+  | then: $CHANTIER seat take cl-demo --env Mac --title "[Battle] 💬 Demo · CoS"
+  | watch: not running: for the Chief of Staff, start in the background: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --after 1 --stream; after the user's no, at each user message: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --once --after 1
+  | another session wrote 1-inbox/x (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+  exit 0
+  record: none
+  [ok] foreman batch, open: CoS title ends `[Battle] 💬 Demo · CoS`
+
+--- foreman batch / t3code / chief-of-staff
+$ [t3code] chantier brief chief-of-staff
+  | Read <scratch>/t/p3-f/demo/.git/chantier/briefs/demo/none/none-chief-of-staff.md whole, first.
+  exit 0
+  [ok] foreman batch/t3code/chief-of-staff: exit 0, prompt printed
+  file `session title` lines: ['session title: [Battle] 💬 Demo · CoS']
+  [ok] foreman batch/t3code/chief-of-staff: file holds ['session title: [Battle] 💬 Demo · CoS']
+
+--- foreman batch / t3code / foreman
+$ [t3code] chantier brief foreman --epoch 1 --offered claudeAgent/claude-sonnet-5-5
+  | Read <scratch>/t/p3-f/demo/.git/chantier/briefs/demo/none/none-foreman.md whole, first.
+  | === start (not part of the prompt)
+  | model: claudeAgent/claude-sonnet-5-5 skipped=gemini-4-carbon (not offered), gpt-6.1-terra (not offered)
+  | effort: medium
+  exit 0
+  [ok] foreman batch/t3code/foreman: exit 0, prompt printed
+  file `session title` lines: []
+  [FAIL] foreman batch/t3code/foreman: file holds ['session title: [Battle] ⚙️ Demo · Foreman (Batch 01)']
+  [FAIL] foreman batch/t3code/foreman: output holds them just above the Read line
+
+--- foreman batch / claude / chief-of-staff
+$ [claude] chantier brief chief-of-staff
+  | Read <scratch>/t/p3-f/demo/.git/chantier/briefs/demo/none/none-chief-of-staff.md whole, first.
+  exit 0
+  [ok] foreman batch/claude/chief-of-staff: exit 0, prompt printed
+  file `session title` lines: ['session title: [Battle] 💬 Demo · CoS']
+  [ok] foreman batch/claude/chief-of-staff: file holds ['session title: [Battle] 💬 Demo · CoS']
+
+--- foreman batch / claude / foreman
+$ [claude] chantier brief foreman --epoch 1
+  | Read <scratch>/t/p3-f/demo/.git/chantier/briefs/demo/none/none-foreman.md whole, first.
+  | === start (not part of the prompt)
+  | model: sonnet (claude-sonnet-5-5, Claude Sonnet 5.5)
+  | effort: medium
+  exit 0
+  [ok] foreman batch/claude/foreman: exit 0, prompt printed
+  file `session title` lines: []
+  [FAIL] foreman batch/claude/foreman: file holds ['session title: [Battle] ⚙️ Demo · Foreman (Batch 01)']
+  [FAIL] foreman batch/claude/foreman: output holds them just above the Read line
+
+--- foreman batch / copilot / chief-of-staff
+$ [copilot] chantier brief chief-of-staff
+  | Read <scratch>/t/p3-f/demo/.git/chantier/briefs/demo/none/none-chief-of-staff.md whole, first.
+  exit 0
+  [ok] foreman batch/copilot/chief-of-staff: exit 0, prompt printed
+  file `session title` lines: ['session title: [Battle] 💬 Demo · CoS']
+  [ok] foreman batch/copilot/chief-of-staff: file holds ['session title: [Battle] 💬 Demo · CoS']
+
+--- foreman batch / copilot / foreman
+$ [copilot] chantier brief foreman --epoch 1
+  | Read <scratch>/t/p3-f/demo/.git/chantier/briefs/demo/none/none-foreman.md whole, first.
+  | === start (not part of the prompt)
+  | model: claude-sonnet-5.5 (claude-sonnet-5.5, Claude Sonnet 5.5)
+  exit 0
+  [ok] foreman batch/copilot/foreman: exit 0, prompt printed
+  file `session title` lines: []
+  [FAIL] foreman batch/copilot/foreman: file holds ['session title: [Battle] ⚙️ Demo · Foreman (Batch 01)']
+  [FAIL] foreman batch/copilot/foreman: output holds them just above the Read line
+$ [claude] chantier pause
+  ! error: pause --epoch <n>: the steering session's command; <n> is your number as Foreman of the batch (Foreman n°<n>)
+  exit 2
+$ [claude] chantier seat take cl-demo --env Mac
+  | seat cl-demo
+  | title: none given; this session's title is "[Battle] 💬 Demo · CoS"
+  | rename it now ($CHANTIER host set-own-title): `set_session_title` renames the session itself (the Chief of Staff, a Griller, the Foreman).
+  | then: $CHANTIER seat take cl-demo --env Mac --title "[Battle] 💬 Demo · CoS"
+  | watch: not running: for the Chief of Staff, start in the background: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --after 1 --stream; after the user's no, at each user message: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --once --after 1
+  exit 0
+  record: none
+  [ok] foreman batch, paused: CoS title ends `[Battle] 💬 Demo · CoS`
+
+--- direct batch
+$ [claude] chantier open <scratch>\t\p3-d\demo\.agents\changes\1-inbox\x --default-branch main --direct
+  ! error: no remote 'origin': pass --remote <remote>
+  exit 4
+$ [claude] chantier seat take cl-demo --env Mac
+  | seat cl-demo
+  | title: none given; this session's title is "[Battle] 💬 Demo · CoS"
+  | rename it now ($CHANTIER host set-own-title): `set_session_title` renames the session itself (the Chief of Staff, a Griller, the Foreman).
+  | then: $CHANTIER seat take cl-demo --env Mac --title "[Battle] 💬 Demo · CoS"
+  | watch: not running: for the Chief of Staff, start in the background: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --after 1 --stream; after the user's no, at each user message: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --once --after 1
+  | another session wrote 1-inbox/x (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+  exit 0
+  record: none
+  [FAIL] direct batch, open: CoS title ends `[Battle] 💬 Demo · CoS (Batch 01)`
+
+--- direct batch / t3code / chief-of-staff
+$ [t3code] chantier brief chief-of-staff
+  | Read <scratch>/t/p3-d/demo/.git/chantier/briefs/demo/none/none-chief-of-staff.md whole, first.
+  exit 0
+  [ok] direct batch/t3code/chief-of-staff: exit 0, prompt printed
+  file `session title` lines: ['session title: [Battle] 💬 Demo · CoS']
+  [FAIL] direct batch/t3code/chief-of-staff: file holds ['session title: [Battle] 💬 Demo · CoS (Batch 01)']
+
+--- direct batch / t3code / foreman
+$ [t3code] chantier brief foreman --epoch 1 --offered claudeAgent/claude-sonnet-5-5
+  | Read <scratch>/t/p3-d/demo/.git/chantier/briefs/demo/none/none-foreman.md whole, first.
+  | === start (not part of the prompt)
+  | model: claudeAgent/claude-sonnet-5-5 skipped=gemini-4-carbon (not offered), gpt-6.1-terra (not offered)
+  | effort: medium
+  exit 0
+  [ok] direct batch/t3code/foreman: exit 0, prompt printed
+  file `session title` lines: []
+  [FAIL] direct batch/t3code/foreman: file holds ['session title (the Chief of Staff, steering): [Battle] 💬 Demo · CoS (Batch 01)', 'session title (a Foreman you start): [Battle] ⚙️ Demo · Foreman (Batch 01)']
+  [FAIL] direct batch/t3code/foreman: output holds them just above the Read line
+
+--- direct batch / claude / chief-of-staff
+$ [claude] chantier brief chief-of-staff
+  | Read <scratch>/t/p3-d/demo/.git/chantier/briefs/demo/none/none-chief-of-staff.md whole, first.
+  exit 0
+  [ok] direct batch/claude/chief-of-staff: exit 0, prompt printed
+  file `session title` lines: ['session title: [Battle] 💬 Demo · CoS']
+  [FAIL] direct batch/claude/chief-of-staff: file holds ['session title: [Battle] 💬 Demo · CoS (Batch 01)']
+
+--- direct batch / claude / foreman
+$ [claude] chantier brief foreman --epoch 1
+  | Read <scratch>/t/p3-d/demo/.git/chantier/briefs/demo/none/none-foreman.md whole, first.
+  | === start (not part of the prompt)
+  | model: sonnet (claude-sonnet-5-5, Claude Sonnet 5.5)
+  | effort: medium
+  exit 0
+  [ok] direct batch/claude/foreman: exit 0, prompt printed
+  file `session title` lines: []
+  [FAIL] direct batch/claude/foreman: file holds ['session title (the Chief of Staff, steering): [Battle] 💬 Demo · CoS (Batch 01)', 'session title (a Foreman you start): [Battle] ⚙️ Demo · Foreman (Batch 01)']
+  [FAIL] direct batch/claude/foreman: output holds them just above the Read line
+
+--- direct batch / copilot / chief-of-staff
+$ [copilot] chantier brief chief-of-staff
+  | Read <scratch>/t/p3-d/demo/.git/chantier/briefs/demo/none/none-chief-of-staff.md whole, first.
+  exit 0
+  [ok] direct batch/copilot/chief-of-staff: exit 0, prompt printed
+  file `session title` lines: ['session title: [Battle] 💬 Demo · CoS']
+  [FAIL] direct batch/copilot/chief-of-staff: file holds ['session title: [Battle] 💬 Demo · CoS (Batch 01)']
+
+--- direct batch / copilot / foreman
+$ [copilot] chantier brief foreman --epoch 1
+  | Read <scratch>/t/p3-d/demo/.git/chantier/briefs/demo/none/none-foreman.md whole, first.
+  | === start (not part of the prompt)
+  | model: claude-sonnet-5.5 (claude-sonnet-5.5, Claude Sonnet 5.5)
+  exit 0
+  [ok] direct batch/copilot/foreman: exit 0, prompt printed
+  file `session title` lines: []
+  [FAIL] direct batch/copilot/foreman: file holds ['session title (the Chief of Staff, steering): [Battle] 💬 Demo · CoS (Batch 01)', 'session title (a Foreman you start): [Battle] ⚙️ Demo · Foreman (Batch 01)']
+  [FAIL] direct batch/copilot/foreman: output holds them just above the Read line
+$ [claude] chantier pause
+  ! error: pause --epoch <n>: the steering session's command; <n> is your number as Foreman of the batch (Foreman n°<n>)
+  exit 2
+$ [claude] chantier seat take cl-demo --env Mac
+  | seat cl-demo
+  | title: none given; this session's title is "[Battle] 💬 Demo · CoS"
+  | rename it now ($CHANTIER host set-own-title): `set_session_title` renames the session itself (the Chief of Staff, a Griller, the Foreman).
+  | then: $CHANTIER seat take cl-demo --env Mac --title "[Battle] 💬 Demo · CoS"
+  | watch: not running: for the Chief of Staff, start in the background: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --after 1 --stream; after the user's no, at each user message: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --once --after 1
+  exit 0
+  record: none
+  [FAIL] direct batch, paused: CoS title ends `[Battle] 💬 Demo · CoS (Batch 01)`
+
+--- direct paused / claude / chief-of-staff
+$ [claude] chantier brief chief-of-staff
+  | Read <scratch>/t/p3-d/demo/.git/chantier/briefs/demo/none/none-chief-of-staff.md whole, first.
+  exit 0
+  [ok] direct paused/claude/chief-of-staff: exit 0, prompt printed
+  file `session title` lines: ['session title: [Battle] 💬 Demo · CoS']
+  [FAIL] direct paused/claude/chief-of-staff: file holds ['session title: [Battle] 💬 Demo · CoS (Batch 01)']
+
+--- direct paused / claude / foreman
+$ [claude] chantier brief foreman --epoch 1
+  | Read <scratch>/t/p3-d/demo/.git/chantier/briefs/demo/none/none-foreman.md whole, first.
+  | === start (not part of the prompt)
+  | model: sonnet (claude-sonnet-5-5, Claude Sonnet 5.5)
+  | effort: medium
+  exit 0
+  [ok] direct paused/claude/foreman: exit 0, prompt printed
+  file `session title` lines: []
+  [FAIL] direct paused/claude/foreman: file holds ['session title (the Chief of Staff, steering): [Battle] 💬 Demo · CoS (Batch 01)', 'session title (a Foreman you start): [Battle] ⚙️ Demo · Foreman (Batch 01)']
+  [FAIL] direct paused/claude/foreman: output holds them just above the Read line
+$ [claude] chantier close
+  ! error: close names one batch; batches: none
+  exit 1
+$ [claude] chantier close --yes --unpriced
+  ! error: close names one batch; batches: none
+  exit 1
+$ [claude] chantier seat take cl-demo --env Mac
+  | seat cl-demo
+  | title: none given; this session's title is "[Battle] 💬 Demo · CoS"
+  | rename it now ($CHANTIER host set-own-title): `set_session_title` renames the session itself (the Chief of Staff, a Griller, the Foreman).
+  | then: $CHANTIER seat take cl-demo --env Mac --title "[Battle] 💬 Demo · CoS"
+  | watch: not running: for the Chief of Staff, start in the background: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --after 1 --stream; after the user's no, at each user message: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --once --after 1
+  exit 0
+  record: none
+  [ok] direct batch, closed: CoS title ends `[Battle] 💬 Demo · CoS`
+
+--- direct batch born paused (no CR), the second number
+$ [claude] chantier open --default-branch main --direct
+  ! error: no remote 'origin': pass --remote <remote>
+  exit 4
+$ [claude] chantier seat take cl-demo --env Mac
+  | seat cl-demo
+  | title: none given; this session's title is "[Battle] 💬 Demo · CoS"
+  | rename it now ($CHANTIER host set-own-title): `set_session_title` renames the session itself (the Chief of Staff, a Griller, the Foreman).
+  | then: $CHANTIER seat take cl-demo --env Mac --title "[Battle] 💬 Demo · CoS"
+  | watch: not running: for the Chief of Staff, start in the background: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --after 1 --stream; after the user's no, at each user message: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --once --after 1
+  exit 0
+  record: none
+  [FAIL] second direct batch, born paused: CoS title ends `[Battle] 💬 Demo · CoS (Batch 02)`
+
+--- griller title, head and base
+  head: ['session title: [Battle] 💬 Demo · Griller']
+  [ok] griller title unchanged (head)
+  base: ['session title: [Battle] 💬 Demo · Griller']
+  [ok] griller title unchanged (base)
+
+--- a planning surface: the project is its folder under projects/
+$ [claude] chantier --project myproj init
+  ! error: init: the planning sync is not running: nothing written; for the Chief of Staff: start the watcher, which starts the Chantier Board (the "watch: not running" line's command), or, on a host that cannot run the watcher, $CHANTIER board --seat <session id> --forge-always
+  exit 2
+$ [claude] chantier --project myproj seat take s-p
+  | seat s-p
+  | title: none given; this session's title is "[Battle] 💬 Myproj · CoS"
+  | rename it now ($CHANTIER host set-own-title): `set_session_title` renames the session itself (the Chief of Staff, a Griller, the Foreman).
+  | then: $CHANTIER seat take s-p --title "[Battle] 💬 Myproj · CoS"
+  | watch: not running: for the Chief of Staff, start in the background: uvx --from "<head>" chantier --skill "<head>/skills/chantier" --project "<scratch>/t/s/surface/projects/myproj" watch --after 0 --stream; after the user's no, at each user message: uvx --from "<head>" chantier --skill "<head>/skills/chantier" --project "<scratch>/t/s/surface/projects/myproj" watch --once --after 0
+  | planning sync: not running: writes to the surface are refused (but the inbox's and the backlog's, written with `--unpublished`, kept on this machine unpublished; for an isolated Griller: `help griller-offline`); for the Chief of Staff: start the watcher, which starts the Chantier Board (the "watch: not running" line's command), or, on a host that cannot run the watcher, $CHANTIER board --seat <session id> --forge-always
+  exit 0
+  [ok] surface: title names the project's folder
+
+FAILED CHECKS: 21
+  - foreman batch/t3code/foreman: file holds ['session title: [Battle] ⚙️ Demo · Foreman (Batch 01)']
+  - foreman batch/t3code/foreman: output holds them just above the Read line
+  - foreman batch/claude/foreman: file holds ['session title: [Battle] ⚙️ Demo · Foreman (Batch 01)']
+  - foreman batch/claude/foreman: output holds them just above the Read line
+  - foreman batch/copilot/foreman: file holds ['session title: [Battle] ⚙️ Demo · Foreman (Batch 01)']
+  - foreman batch/copilot/foreman: output holds them just above the Read line
+  - direct batch, open: CoS title ends `[Battle] 💬 Demo · CoS (Batch 01)`
+  - direct batch/t3code/chief-of-staff: file holds ['session title: [Battle] 💬 Demo · CoS (Batch 01)']
+  - direct batch/t3code/foreman: file holds ['session title (the Chief of Staff, steering): [Battle] 💬 Demo · CoS (Batch 01)', 'session title (a Foreman you start): [Battle] ⚙️ Demo · Foreman (Batch 01)']
+  - direct batch/t3code/foreman: output holds them just above the Read line
+  - direct batch/claude/chief-of-staff: file holds ['session title: [Battle] 💬 Demo · CoS (Batch 01)']
+  - direct batch/claude/foreman: file holds ['session title (the Chief of Staff, steering): [Battle] 💬 Demo · CoS (Batch 01)', 'session title (a Foreman you start): [Battle] ⚙️ Demo · Foreman (Batch 01)']
+  - direct batch/claude/foreman: output holds them just above the Read line
+  - direct batch/copilot/chief-of-staff: file holds ['session title: [Battle] 💬 Demo · CoS (Batch 01)']
+  - direct batch/copilot/foreman: file holds ['session title (the Chief of Staff, steering): [Battle] 💬 Demo · CoS (Batch 01)', 'session title (a Foreman you start): [Battle] ⚙️ Demo · Foreman (Batch 01)']
+  - direct batch/copilot/foreman: output holds them just above the Read line
+  - direct batch, paused: CoS title ends `[Battle] 💬 Demo · CoS (Batch 01)`
+  - direct paused/claude/chief-of-staff: file holds ['session title: [Battle] 💬 Demo · CoS (Batch 01)']
+  - direct paused/claude/foreman: file holds ['session title (the Chief of Staff, steering): [Battle] 💬 Demo · CoS (Batch 01)', 'session title (a Foreman you start): [Battle] ⚙️ Demo · Foreman (Batch 01)']
+  - direct paused/claude/foreman: output holds them just above the Read line
+  - second direct batch, born paused: CoS title ends `[Battle] 💬 Demo · CoS (Batch 02)`
