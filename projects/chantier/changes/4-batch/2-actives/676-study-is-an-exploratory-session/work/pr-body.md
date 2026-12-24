@@ -25,7 +25,7 @@ Grade: 2
 - The role is named `researcher`.
 - Its files live in an ordinary inbox or backlog folder, so there is no new stage or state.
 - The Researcher may also run `models`, so it can read the list of models a review can use.
-- On Claude Code and T3 Code the shipped model has the same fallbacks as the other Opus roles.
+- On T3 Code the shipped model has the same fallbacks as the other Opus roles; on Claude Code, like them, it has none.
 - A study already recorded in an open batch is not run: `next` and `take` name `order drop`. One already handed back keeps its end: the merge of its PR, or `order accept` with no PR.
 
 ## Known gaps
@@ -45,7 +45,7 @@ Grade: 2
 - `study-reviewer`: its parent is the Researcher, its card is rewritten, and it reads a study folder with no change specification.
 - The batch: joining refuses `kind: study`, `take` refuses one already recorded, `validate` reports `kind: study` and a stray `pr: yes`. The study Driver's agents, card and paths are removed; past studies stay readable.
 - Routing cards, host rows, the after-compaction hook, shipped defaults, docs and the eval kit follow.
-- The role cards under `references/` go from 730,899 bytes to 730,216 bytes in total.
+- The files under `skills/chantier/references/` (role cards, topics, host and forge rows) go from 730,899 bytes to 730,216 bytes in total; the role cards alone go from 85,931 to 87,338 bytes.
 
 ## Human decisions
 
@@ -61,7 +61,7 @@ Grade: 2
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code)
+- [x] New or changed tests: 19 of the 26 cases of `tests/test_study.py` fail on the previous code (`98be76d`); the 7 others check kept behaviour
 - [x] Local gates at `2fcf020`: long gate `just scenario` pass (a first run failed one timing check, "a live lease is never named", and passed on the second run at the same head); `just check-changed origin/main` and `just roles` pass
 - [x] Evidence: before at `98be76d`, after at `2fcf020` (the CLI run on temporary projects)
 - [x] Review: approved at `2fcf020`
