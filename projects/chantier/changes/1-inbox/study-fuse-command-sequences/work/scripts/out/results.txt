@@ -1,0 +1,157 @@
+## run13 cr-driver: 5 agents, tool results 67,077 chars per agent, tool inputs 22,741 chars per agent [('shell', 14077), ('Agent', 7524), ('Write', 844), ('Read', 179)]
+     12,602 chars per agent, 1.8 calls | chantier: help
+      9,259 chars per agent, 1.2 calls | Read
+      8,720 chars per agent, 5.6 calls | Agent
+      3,646 chars per agent, 0.4 calls | chantier: help+next
+      3,344 chars per agent, 0.6 calls | chantier: brief+help
+      2,428 chars per agent, 0.4 calls | chantier: help+ship
+      2,238 chars per agent, 0.6 calls | chantier: help+push
+      2,201 chars per agent, 0.2 calls | chantier: help+next+rules
+      1,917 chars per agent, 2.6 calls | shell: cd
+      1,781 chars per agent, 0.4 calls | chantier: brief+help+phase
+      1,585 chars per agent, 1.6 calls | chantier: brief+note+phase
+      1,098 chars per agent, 0.4 calls | chantier: brief+phase+round
+   read again: {'rules': 5} {'rules (whole result)': 3398}
+## run13 stack-driver: 1 agents, tool results 81,657 chars per agent, tool inputs 27,407 chars per agent [('shell', 14360), ('Agent', 9093), ('Edit', 3138), ('SendMessage', 453)]
+     10,194 chars per agent, 8.0 calls | Agent
+      9,815 chars per agent, 2.0 calls | Read
+      8,564 chars per agent, 2.0 calls | chantier: help+host
+      7,836 chars per agent, 6.0 calls | chantier: brief
+      7,265 chars per agent, 2.0 calls | chantier: help
+      5,847 chars per agent, 1.0 calls | chantier: forge-stack+help
+      5,053 chars per agent, 1.0 calls | chantier: help+lease
+      3,413 chars per agent, 4.0 calls | chantier: ship
+      2,843 chars per agent, 2.0 calls | shell: grep
+      2,808 chars per agent, 1.0 calls | chantier: help+stack
+      2,454 chars per agent, 5.0 calls | shell: git
+      2,329 chars per agent, 1.0 calls | chantier: next+stack
+   read again: {'rules': 1} {'rules (whole result)': 1246}
+## run13 foreman: 1 agents, tool results 96,565 chars per agent, tool inputs 29,443 chars per agent [('shell', 19882), ('mcp__t3-code__delegate_task', 5056), ('mcp__t3-code__t3_thread_send', 2748), ('mcp__t3-code__schedule_task', 463)]
+      8,662 chars per agent, 1.0 calls | Read
+      8,567 chars per agent, 6.0 calls | mcp__t3-code__delegate_task
+      7,240 chars per agent, 3.0 calls | chantier: brief+take
+      7,174 chars per agent, 3.0 calls | chantier: help
+      6,343 chars per agent, 1.0 calls | chantier: host+take
+      4,988 chars per agent, 1.0 calls | chantier: help+pause
+      4,769 chars per agent, 1.0 calls | chantier: help+status
+      4,405 chars per agent, 1.0 calls | mcp__t3-code__orchestrator_capabilities
+      4,178 chars per agent, 2.0 calls | chantier: help+next
+      4,160 chars per agent, 7.0 calls | mcp__t3-code__t3_thread_send
+      3,290 chars per agent, 1.0 calls | chantier: help+host+next
+      2,935 chars per agent, 1.0 calls | chantier: judge+next+status
+   read again: {'rules': 1} {'rules (whole result)': 1677}
+## run13 coder: 5 agents, tool results 26,081 chars per agent, tool inputs 9,845 chars per agent [('shell', 5180), ('Edit', 1739), ('Write', 1537), ('Read', 1099)]
+     19,488 chars per agent, 8.4 calls | Read
+      4,447 chars per agent, 3.2 calls | shell: cd
+      1,055 chars per agent, 1.0 calls | Grep
+        494 chars per agent, 2.4 calls | Edit
+        409 chars per agent, 1.0 calls | Glob
+        169 chars per agent, 0.8 calls | Write
+         19 chars per agent, 0.6 calls | shell: mkdir
+   read again: {} {}
+## run13 verifier: 15 agents, tool results 35,747 chars per agent, tool inputs 8,897 chars per agent [('shell', 4767), ('Write', 3728), ('Read', 355), ('Edit', 31)]
+     14,561 chars per agent, 2.4 calls | Read
+     11,850 chars per agent, 3.9 calls | shell: cd
+      1,665 chars per agent, 0.6 calls | shell: git
+      1,346 chars per agent, 0.4 calls | chantier: log
+      1,057 chars per agent, 0.5 calls | shell: gh
+        983 chars per agent, 0.5 calls | shell: cat
+        722 chars per agent, 0.3 calls | chantier: handoff
+        527 chars per agent, 0.7 calls | TaskStop
+        500 chars per agent, 0.4 calls | shell: ls
+        432 chars per agent, 0.3 calls | shell: echo
+        417 chars per agent, 0.5 calls | shell: sleep
+        227 chars per agent, 0.2 calls | shell: for
+   read again: {'rules': 4} {'rules (whole result)': 800}
+## run13 inspector: 10 agents, tool results 23,665 chars per agent, tool inputs 1,386 chars per agent [('shell', 1041), ('Read', 328), ('Grep', 17)]
+     11,774 chars per agent, 2.2 calls | Read
+      6,870 chars per agent, 2.5 calls | shell: cd
+      4,726 chars per agent, 1.0 calls | shell: git
+        267 chars per agent, 0.1 calls | shell: cat
+         25 chars per agent, 0.1 calls | shell: grep
+          2 chars per agent, 0.1 calls | Grep
+   read again: {} {}
+## batch37 cr-driver: 21 agents, tool results 112,510 chars per agent, tool inputs 30,227 chars per agent [('shell', 18804), ('Agent', 7540), ('Write', 2450), ('mcp__t3-code__pull_request_create', 796)]
+     14,590 chars per agent, 1.7 calls | Read
+     13,786 chars per agent, 1.0 calls | chantier: help+next+rules
+      6,039 chars per agent, 5.1 calls | Agent
+      5,471 chars per agent, 0.7 calls | chantier: help
+      5,081 chars per agent, 2.5 calls | shell: cd
+      3,260 chars per agent, 3.1 calls | chantier: lease
+      3,197 chars per agent, 0.4 calls | chantier: brief+help
+      3,141 chars per agent, 0.9 calls | shell: cat
+      2,694 chars per agent, 1.1 calls | chantier: brief
+      1,952 chars per agent, 1.2 calls | chantier: brief+phase
+      1,840 chars per agent, 0.2 calls | chantier: brief+help+phase
+      1,838 chars per agent, 0.4 calls | chantier: lease+verdict
+   read again: {'rules': 21, 'AGENTS.md': 3} {'rules (whole result)': 13786, 'AGENTS.md': 10345}
+## batch37 stack-driver: 1 agents, tool results 352,619 chars per agent, tool inputs 104,903 chars per agent [('shell', 73124), ('Agent', 26933), ('Read', 1128), ('mcp__t3-code__send_to_user', 1051)]
+     32,044 chars per agent, 7.0 calls | Read
+     30,693 chars per agent, 4.0 calls | chantier: lease+status
+     28,094 chars per agent, 24.0 calls | Agent
+     19,417 chars per agent, 1.0 calls | chantier: help+next
+     17,633 chars per agent, 5.0 calls | chantier: ship
+     16,780 chars per agent, 1.0 calls | chantier: help+next+rules
+     15,986 chars per agent, 13.0 calls | shell: cd
+     14,055 chars per agent, 5.0 calls | chantier: status
+     12,259 chars per agent, 1.0 calls | chantier: forge-stack+help+stack
+     10,426 chars per agent, 8.0 calls | chantier: lease
+     10,386 chars per agent, 2.0 calls | chantier: stack+status
+     10,127 chars per agent, 8.0 calls | chantier: push+ship
+   read again: {'rules': 1} {'rules (whole result)': 16780}
+## batch37 foreman: 2 agents, tool results 283,410 chars per agent, tool inputs 65,518 chars per agent [('shell', 35288), ('mcp__t3-code__t3_thread_send', 12156), ('mcp__t3-code__delegate_task', 9659), ('Monitor', 4596)]
+     43,779 chars per agent, 5.0 calls | Read
+     34,054 chars per agent, 10.0 calls | chantier: next+status
+     22,647 chars per agent, 4.0 calls | mcp__t3-code__t3_thread_read
+     20,556 chars per agent, 29.0 calls | mcp__t3-code__t3_thread_send
+     15,471 chars per agent, 11.0 calls | mcp__t3-code__delegate_task
+     10,156 chars per agent, 2.5 calls | chantier: agents set+brief+next+take
+      8,443 chars per agent, 5.0 calls | mcp__t3-code__task_status
+      8,224 chars per agent, 0.5 calls | chantier: --help/none+brief --help
+      7,086 chars per agent, 1.0 calls | chantier: help
+      6,538 chars per agent, 3.0 calls | chantier: msg+next+status
+      6,056 chars per agent, 1.0 calls | chantier: order merged
+      4,948 chars per agent, 0.5 calls | chantier: asks+help+next
+   read again: {'rules': 2} {'rules (whole result)': 5492}
+## batch37 coder: 28 agents, tool results 161,472 chars per agent, tool inputs 27,856 chars per agent [('shell', 19156), ('Write', 4645), ('Edit', 2417), ('Read', 946)]
+     68,408 chars per agent, 12.6 calls | shell: cd
+     46,125 chars per agent, 6.4 calls | Read
+      8,877 chars per agent, 1.5 calls | shell: git
+      8,363 chars per agent, 1.7 calls | shell: cat
+      8,193 chars per agent, 3.2 calls | Grep
+      5,782 chars per agent, 1.1 calls | shell: sed
+      3,263 chars per agent, 1.3 calls | shell: python
+      2,085 chars per agent, 0.7 calls | shell: grep
+      1,379 chars per agent, 1.0 calls | shell: ls
+      1,274 chars per agent, 0.8 calls | shell: uv
+        975 chars per agent, 0.5 calls | chantier: help
+        889 chars per agent, 0.7 calls | shell: just
+   read again: {'AGENTS.md': 3} {'AGENTS.md': 11920}
+## batch37 verifier: 55 agents, tool results 123,841 chars per agent, tool inputs 20,156 chars per agent [('shell', 9836), ('Write', 9057), ('Read', 787), ('Grep', 463)]
+     38,971 chars per agent, 4.8 calls | Read
+     19,965 chars per agent, 4.2 calls | shell: cd
+     13,053 chars per agent, 1.7 calls | shell: cat
+     12,532 chars per agent, 2.9 calls | shell: git
+      5,851 chars per agent, 2.6 calls | shell: gh
+      5,068 chars per agent, 2.0 calls | Grep
+      3,969 chars per agent, 0.8 calls | chantier: help
+      3,256 chars per agent, 0.5 calls | chantier: log
+      2,898 chars per agent, 0.9 calls | shell: ls
+      2,364 chars per agent, 0.5 calls | shell: sed
+      2,333 chars per agent, 1.2 calls | shell: uv
+      1,911 chars per agent, 0.2 calls | chantier: status
+   read again: {'rules': 10} {'rules (whole result)': 4263}
+## batch37 inspector: 37 agents, tool results 86,157 chars per agent, tool inputs 5,184 chars per agent [('shell', 4190), ('Read', 516), ('Grep', 475), ('Glob', 3)]
+     31,874 chars per agent, 3.3 calls | Read
+     16,517 chars per agent, 3.9 calls | shell: git
+     15,916 chars per agent, 3.9 calls | shell: cd
+      9,993 chars per agent, 1.3 calls | shell: cat
+      6,860 chars per agent, 2.2 calls | Grep
+      1,562 chars per agent, 0.2 calls | shell: sed
+      1,144 chars per agent, 0.2 calls | shell: grep
+        628 chars per agent, 0.3 calls | shell: just
+        371 chars per agent, 0.7 calls | shell: uv
+        350 chars per agent, 0.3 calls | shell: ls
+        288 chars per agent, 0.0 calls | shell: tail
+        193 chars per agent, 0.1 calls | chantier: rules
+   read again: {'rules': 2} {'rules (whole result)': 3567}

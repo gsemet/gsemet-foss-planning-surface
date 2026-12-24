@@ -29,7 +29,7 @@ REAL = "C--Users-gaeta-Projets-chantier"
 PRICES = {m: dict(zip(costs.PRICE_KEYS, costs.PRICE[old])) for m, old in
           (("claude-opus-5-6", "claude-opus-5-5"), ("claude-sonnet-5-6", "claude-sonnet-5-5"))}
 
-UNTIL = "2026-12-24T09:00:00"  # records later than this are not read: batch-37 is still running
+UNTIL = "2026-12-24T08:45:00"  # records later than this are not read: batch-37 is still running
 
 SPLIT = re.compile(r"&&|\|\||[;|\n]")
 TRIVIAL = {"cd", "echo", "export", "set", "true", "printf", "head", "tail", "pushd", "popd", "Set-Location", "Select-Object",
@@ -112,7 +112,7 @@ def read(paths: list[Path], role: str, what: str, group: str) -> dict:
             t = r.get("type")
             if (r.get("timestamp") or "") > UNTIL: continue
             if t == "system" and r.get("subtype") == "compact_boundary" and r.get("uuid") not in seen_user:
-                seen_user.add(r.get("uuid")); compactions += 1
+                seen_user.add(r.get("uuid")); compactions += path == paths[0]  # the largest copy holds them all
             if not first_done:
                 if t == "api-request-shape":
                     shape = r["shape"]

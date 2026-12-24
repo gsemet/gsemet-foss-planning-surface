@@ -1,0 +1,44 @@
+## run13: 5 Drivers, notes 49, phases 26 (3 with --note)
+   note | closing: <step> (card) | 16 | beside {'ship': 10, 'brief': 5, 'git/gh/tool': 1}
+   note | before first push: <check>: pass (card) | 8 | beside {'gate': 8}
+   note | approved at <head> (card) | 7 | beside {'git/gh/tool': 5, 'gate': 2}
+   note | CI | 7 | beside {'brief': 7}
+   note | approved, committed as <sha> (card) | 5 | beside {'git/gh/tool': 5}
+   note | other, the agent's own | 5 | beside {'brief': 4, 'git/gh/tool': 1}
+   note | rebase or move | 1 | beside {'git/gh/tool': 1}
+   phase | rebase | 8 | with --note 0 | beside {'-': 8}
+   phase | verifier | 8 | with --note 0 | beside {'brief': 8}
+   phase | inspector | 5 | with --note 2 | beside {'brief': 4, '-': 1}
+   phase | investigator | 3 | with --note 0 | beside {'brief': 3}
+   phase | coder | 2 | with --note 1 | beside {'round': 2}
+## run12: 6 Drivers, notes 54, phases 35 (4 with --note)
+   note | closing: <step> (card) | 18 | beside {'verdict': 8, 'ship': 7, 'git/gh/tool': 3}
+   note | approved at <head> (card) | 8 | beside {'git/gh/tool': 7, 'gate': 1}
+   note | before first push: <check>: pass (card) | 8 | beside {'gate': 8}
+   note | CI | 8 | beside {'brief': 5, 'git/gh/tool': 2, 'ship': 1}
+   note | approved, committed as <sha> (card) | 6 | beside {'git/gh/tool': 6}
+   note | other, the agent's own | 5 | beside {'verdict': 3, 'git/gh/tool': 1, 'ship': 1}
+   note | rebase or move | 1 | beside {'verdict': 1}
+   phase | verifier | 11 | with --note 0 | beside {'brief': 5, '-': 4, 'verdict': 2}
+   phase | rebase | 9 | with --note 0 | beside {'-': 9}
+   phase | inspector | 9 | with --note 2 | beside {'-': 5, 'brief': 4}
+   phase | coder | 4 | with --note 2 | beside {'round': 3, '-': 1}
+   phase | round | 1 | with --note 0 | beside {'round': 1}
+   phase | gate | 1 | with --note 0 | beside {'gate': 1}
+## batch37: 21 Drivers, notes 133, phases 105 (47 with --note)
+   note | closing: <step> (card) | 56 | beside {'ship': 30, 'brief': 14, 'lease': 10, 'verdict': 1}
+   note | approved at <head> (card) | 26 | beside {'git/gh/tool': 19, 'round': 3, 'push': 2, 'lease': 1}
+   note | CI | 21 | beside {'brief': 11, 'ship': 7, 'round': 1, 'handback': 1}
+   note | other, the agent's own | 16 | beside {'brief': 7, 'verdict': 3, 'git/gh/tool': 2, 'lease': 2}
+   note | approved, committed as <sha> (card) | 9 | beside {'git/gh/tool': 5, 'push': 4}
+   note | rebase or move | 3 | beside {'msg': 2, 'git/gh/tool': 1}
+   note | PR opened | 2 | beside {'ship': 1, 'nothing else': 1}
+   phase | verifier | 34 | with --note 11 | beside {'brief': 26, '-': 4, 'lease': 2, 'ship': 1}
+   phase | rebase | 27 | with --note 18 | beside {'-': 23, 'push': 4}
+   phase | inspector | 15 | with --note 12 | beside {'brief': 11, '-': 3, 'lease': 1}
+   phase | ci | 10 | with --note 1 | beside {'lease': 4, '-': 3, 'ship': 2, 'verdict': 1}
+   phase | coder | 8 | with --note 0 | beside {'-': 3, 'round': 3, 'verdict': 1, 'brief': 1}
+   phase | ? | 5 | with --note 0 | beside {'-': 3, 'ship': 1, 'lease': 1}
+   phase | review | 4 | with --note 4 | beside {'brief': 4}
+   phase | push | 1 | with --note 1 | beside {'gate': 1}
+   phase | investigator | 1 | with --note 0 | beside {'brief': 1}

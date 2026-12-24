@@ -1,0 +1,42 @@
+## run13: dollars per CR total per CR 2.19 {'cr-driver': 0.677, 'coder': 0.132, 'inspector': 0.133, 'verifier': 0.497, 'conflict-resolver': 0.071, 'stack-driver': 0.211, 'investigator': 0.046, 'foreman': 0.277, 'retro-critic': 0.149}
+worker waits over 5 min: 0 waits in 0 CRs, 0 of them cut by the 10-minute limit; lost 0.000, with waits of 4.5 min 0.000 (0 more calls), net 0.000 per CR {}
+project AGENTS.md, all roles | 263 tokens | 0.009 per CR | on one Driver session 0.002
+each 1,000 tokens of AGENTS.md, all roles | 1,000 tokens | 0.035 per CR | on one Driver session 0.007
+each 1,000 tokens of a thread's messages, Drivers | 1,000 tokens | 0.007 per CR | on one Driver session 0.007
+memory index, all roles | 0 tokens | 0.000 per CR | on one Driver session 0.000
+PowerShell tool, workers | 3,510 tokens | 0.023 per CR
+PowerShell tool, threads | 3,510 tokens | 0.021 per CR | on one Driver session 0.012
+Claude Code tools a Driver's agent file does not list, threads | 7,912 tokens | 0.048 per CR | on one Driver session 0.027
+skill list: claude.ai's anthropic-skills, threads | 3,574 tokens | 0.041 per CR | on one Driver session 0.026
+skill list: others of the machine, threads | 3,025 tokens | 0.035 per CR | on one Driver session 0.022
+skill list: chantier's 5, threads | 614 tokens | 0.007 per CR | on one Driver session 0.005
+agent list: chantier's 18, threads | 2,206 tokens | 0.025 per CR | on one Driver session 0.016
+agent list: others, threads | 2,003 tokens | 0.023 per CR | on one Driver session 0.015
+names of deferred tools, threads | 1,700 tokens | 0.020 per CR | on one Driver session 0.013
+MCP servers' instructions, workers | 1,969 tokens | 0.047 per CR
+Artifact and Claude Docs tools, threads | 12,582 tokens | 0.145 per CR | on one Driver session 0.093
+native Driver, first call 19,492 instead of 51,136, waits as today: 0.677 -> 0.456 per CR (0 rewrites, 0.000)
+native Driver, first call 19,492 instead of 51,136, waits cut at 4.5 min: 0.677 -> 0.456 per CR (0 rewrites, 0.000)
+note and phase in Drivers: 15.0 per CR, their text costs 0.0065 dollars per CR (written once as output, once in the cache, then re-read)
+worker prompts written by the Drivers: 7.2 per CR, 0.0285 dollars of output per CR
+## batch37: dollars per CR total per CR 8.82 {'cr-driver': 1.296, 'verifier': 2.161, 'coder': 1.852, 'inspector': 0.697, 'foreman': 0.672, 'spec-writer': 1.508, 'stack-driver': 0.423, 'conflict-resolver': 0.138, 'investigator': 0.077}
+worker waits over 5 min: 70 waits in 14 CRs, 19 of them cut by the 10-minute limit; lost 0.812, with waits of 4.5 min 0.076 (114 more calls), net 0.736 per CR {'coder': 0.491, 'verifier': 0.199, 'inspector': 0.041, 'conflict-resolver': 0.004}
+project AGENTS.md, all roles | 6,163 tokens | 0.386 per CR | on one Driver session 0.049
+each 1,000 tokens of AGENTS.md, all roles | 1,000 tokens | 0.063 per CR | on one Driver session 0.008
+each 1,000 tokens of a thread's messages, Drivers | 1,000 tokens | 0.010 per CR | on one Driver session 0.008
+memory index, all roles | 2,263 tokens | 0.142 per CR | on one Driver session 0.018
+PowerShell tool, workers | 3,442 tokens | 0.091 per CR
+PowerShell tool, threads | 3,442 tokens | 0.037 per CR | on one Driver session 0.014
+Claude Code tools a Driver's agent file does not list, threads | 7,599 tokens | 0.081 per CR | on one Driver session 0.031
+skill list: claude.ai's anthropic-skills, threads | 3,748 tokens | 0.062 per CR | on one Driver session 0.030
+skill list: others of the machine, threads | 3,172 tokens | 0.053 per CR | on one Driver session 0.025
+skill list: chantier's 5, threads | 643 tokens | 0.011 per CR | on one Driver session 0.005
+agent list: chantier's 18, threads | 2,313 tokens | 0.038 per CR | on one Driver session 0.018
+agent list: others, threads | 2,100 tokens | 0.035 per CR | on one Driver session 0.017
+names of deferred tools, threads | 1,782 tokens | 0.030 per CR | on one Driver session 0.014
+MCP servers' instructions, workers | 818 tokens | 0.038 per CR
+Artifact and Claude Docs tools, threads | 738 tokens | 0.012 per CR | on one Driver session 0.006
+native Driver, first call 27,838 instead of 51,379, waits as today: 1.296 -> 2.682 per CR (141 rewrites, 1.785)
+native Driver, first call 27,838 instead of 51,379, waits cut at 4.5 min: 1.296 -> 1.643 per CR (53 rewrites, 0.577)
+note and phase in Drivers: 14.9 per CR, their text costs 0.0083 dollars per CR (written once as output, once in the cache, then re-read)
+worker prompts written by the Drivers: 8.2 per CR, 0.0372 dollars of output per CR

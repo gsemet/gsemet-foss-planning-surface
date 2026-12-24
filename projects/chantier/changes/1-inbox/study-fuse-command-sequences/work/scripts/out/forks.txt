@@ -1,0 +1,3 @@
+2026-12-23T08:24:02.836Z (None, '') files 2 union 32 largest 32 sum 64 subagent files 0 seen in 0
+2026-12-23T19:54:15.690Z ('foreman', 'batch') files 64 union 413 largest 413 sum 14559 subagent files 0 seen in 0
+2026-12-23T21:32:43.987Z ('stack-driver', 'the stack') files 2 union 207 largest 207 sum 378 subagent files 24 seen in 24

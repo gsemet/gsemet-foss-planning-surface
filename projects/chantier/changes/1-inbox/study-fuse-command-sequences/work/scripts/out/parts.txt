@@ -1,0 +1,187 @@
+## run13 cr-driver: 5 agents, first call mean 51,136, second mean 59,388
+| tools: Artifact(s) and Claude Docs | 27,445 | 9,449 | 3,135 |
+| tools: others of the host (Claude Code) | 23,003 | 7,920 | 0 |
+| tools: in the Driver's agent file | 18,421 | 6,342 | 0 |
+| system prompt | 15,452 | 5,405 | 0 |
+| tools: PowerShell | 10,195 | 3,510 | 0 |
+| skill list: anthropic-skills | 10,157 | 3,553 | 0 |
+| skill list: others | 8,696 | 3,042 | 0 |
+| agent list: chantier's 18 | 6,307 | 2,206 | 0 |
+| agent list: others | 5,619 | 1,966 | 0 |
+| names of deferred tools | 5,602 | 1,959 | 605 |
+| prompt, environment, git status, dates, wrappers | 4,648 | 1,626 | 0 |
+| MCP servers' instructions | 2,968 | 1,038 | 944 |
+| tools: others of the host (T3 Code) | 2,609 | 898 | 0 |
+| skill list: chantier's 5 | 1,754 | 614 | 0 |
+| project instructions (AGENTS.md) | 753 | 263 | 0 |
+| constant | | 1,600 | |
+| sum of the parts | | 51,392 | 4,684 |
+## run13 foreman: 1 agents, first call mean 54,249, second mean 64,876
+| tools: Artifact(s) and Claude Docs | 38,076 | 13,110 | 7,453 |
+| tools: others of the host (Claude Code) | 23,003 | 7,920 | 0 |
+| tools: in the Driver's agent file | 18,421 | 6,342 | 0 |
+| system prompt | 15,856 | 5,546 | 0 |
+| tools: PowerShell | 10,195 | 3,510 | 0 |
+| skill list: anthropic-skills | 10,157 | 3,553 | 0 |
+| skill list: others | 9,379 | 3,281 | 0 |
+| agent list: chantier's 18 | 6,307 | 2,206 | 0 |
+| prompt, environment, git status, dates, wrappers | 5,935 | 2,076 | 0 |
+| agent list: others | 5,619 | 1,966 | 0 |
+| names of deferred tools | 4,995 | 1,747 | 1,270 |
+| tools: others of the host (T3 Code) | 2,609 | 898 | 0 |
+| skill list: chantier's 5 | 1,754 | 614 | 0 |
+| project instructions (AGENTS.md) | 753 | 263 | 0 |
+| MCP servers' instructions | 0 | 0 | 1,969 |
+| constant | | 1,600 | |
+| sum of the parts | | 54,632 | 10,692 |
+## run13 stack-driver: 1 agents, first call mean 49,816, second mean 53,737
+| tools: others of the host (Claude Code) | 23,003 | 7,920 | 0 |
+| tools: Artifact(s) and Claude Docs | 21,101 | 7,265 | 0 |
+| tools: in the Driver's agent file | 18,421 | 6,342 | 0 |
+| system prompt | 15,182 | 5,311 | 0 |
+| tools: PowerShell | 10,195 | 3,510 | 0 |
+| skill list: anthropic-skills | 10,157 | 3,553 | 0 |
+| skill list: others | 8,240 | 2,882 | 0 |
+| agent list: chantier's 18 | 6,307 | 2,206 | 0 |
+| names of deferred tools | 6,010 | 2,102 | 0 |
+| MCP servers' instructions | 5,630 | 1,969 | 0 |
+| agent list: others | 5,619 | 1,966 | 0 |
+| prompt, environment, git status, dates, wrappers | 4,170 | 1,459 | 0 |
+| tools: others of the host (T3 Code) | 2,609 | 898 | 0 |
+| skill list: chantier's 5 | 1,754 | 614 | 0 |
+| project instructions (AGENTS.md) | 753 | 263 | 0 |
+| constant | | 1,600 | |
+| sum of the parts | | 49,861 | 0 |
+## run13 coder: 5 agents, first call mean 12,574, second mean 16,666
+| tools: in the Driver's agent file | 12,961 | 4,462 | 0 |
+| tools: PowerShell | 10,195 | 3,510 | 0 |
+| prompt, environment, git status, dates, wrappers | 6,380 | 2,232 | 0 |
+| system prompt | 2,768 | 968 | 0 |
+| project instructions (AGENTS.md) | 753 | 263 | 0 |
+| MCP servers' instructions | 0 | 0 | 1,969 |
+| constant | | 1,600 | |
+| sum of the parts | | 13,036 | 1,969 |
+## run13 verifier: 15 agents, first call mean 12,428, second mean 18,717
+| tools: in the Driver's agent file | 12,770 | 4,397 | 0 |
+| tools: PowerShell | 10,195 | 3,510 | 0 |
+| prompt, environment, git status, dates, wrappers | 6,085 | 2,128 | 0 |
+| system prompt | 2,792 | 977 | 0 |
+| project instructions (AGENTS.md) | 753 | 263 | 0 |
+| MCP servers' instructions | 0 | 0 | 1,969 |
+| constant | | 1,600 | |
+| sum of the parts | | 12,875 | 1,969 |
+## run13 inspector: 10 agents, first call mean 11,852, second mean 16,810
+| tools: in the Driver's agent file | 11,235 | 3,868 | 0 |
+| tools: PowerShell | 10,195 | 3,510 | 0 |
+| prompt, environment, git status, dates, wrappers | 5,926 | 2,073 | 0 |
+| system prompt | 2,800 | 979 | 0 |
+| project instructions (AGENTS.md) | 753 | 263 | 0 |
+| MCP servers' instructions | 0 | 0 | 1,969 |
+| constant | | 1,600 | |
+| sum of the parts | | 12,294 | 1,969 |
+## batch37 cr-driver: 21 agents, first call mean 51,379, second mean 56,924
+| tools: others of the host (Claude Code) | 22,979 | 7,599 | 0 |
+| system prompt | 20,376 | 7,474 | 0 |
+| tools: in the Driver's agent file | 18,421 | 6,092 | 0 |
+| project instructions (AGENTS.md) | 16,802 | 6,163 | 0 |
+| tools: PowerShell | 10,407 | 3,442 | 0 |
+| skill list: anthropic-skills | 10,217 | 3,748 | 0 |
+| skill list: others | 8,647 | 3,172 | 0 |
+| agent list: chantier's 18 | 6,307 | 2,313 | 0 |
+| memory index (MEMORY.md) | 6,170 | 2,263 | 0 |
+| agent list: others | 5,725 | 2,100 | 0 |
+| names of deferred tools | 4,859 | 1,782 | 341 |
+| prompt, environment, git status, dates, wrappers | 4,515 | 1,656 | 0 |
+| tools: others of the host (T3 Code) | 2,609 | 863 | 0 |
+| skill list: chantier's 5 | 1,754 | 643 | 0 |
+| tools: Artifact(s) and Claude Docs | 744 | 246 | 492 |
+| MCP servers' instructions | 743 | 273 | 545 |
+| constant | | 1,478 | |
+| sum of the parts | | 51,307 | 1,378 |
+## batch37 foreman: 2 agents, first call mean 58,195, second mean 61,040
+| tools: others of the host (Claude Code) | 22,991 | 7,603 | 0 |
+| tools: Artifact(s) and Claude Docs | 19,985 | 6,609 | 369 |
+| tools: in the Driver's agent file | 18,421 | 6,092 | 0 |
+| system prompt | 17,952 | 6,585 | 0 |
+| project instructions (AGENTS.md) | 16,802 | 6,163 | 0 |
+| tools: PowerShell | 10,301 | 3,407 | 0 |
+| skill list: anthropic-skills | 10,187 | 3,737 | 0 |
+| skill list: others | 9,185 | 3,369 | 0 |
+| agent list: chantier's 18 | 6,307 | 2,313 | 0 |
+| memory index (MEMORY.md) | 6,090 | 2,234 | 0 |
+| agent list: others | 5,672 | 2,080 | 0 |
+| names of deferred tools | 5,570 | 2,043 | 548 |
+| prompt, environment, git status, dates, wrappers | 5,491 | 2,014 | 0 |
+| MCP servers' instructions | 2,815 | 1,033 | 1,033 |
+| tools: others of the host (T3 Code) | 2,609 | 863 | 0 |
+| skill list: chantier's 5 | 1,754 | 643 | 0 |
+| constant | | 1,478 | |
+| sum of the parts | | 58,266 | 1,950 |
+## batch37 stack-driver: 1 agents, first call mean 52,286, second mean 57,522
+| tools: others of the host (Claude Code) | 22,979 | 7,599 | 0 |
+| system prompt | 20,376 | 7,474 | 0 |
+| tools: in the Driver's agent file | 18,421 | 6,092 | 0 |
+| project instructions (AGENTS.md) | 16,802 | 6,163 | 0 |
+| tools: PowerShell | 10,407 | 3,442 | 0 |
+| skill list: anthropic-skills | 10,217 | 3,748 | 0 |
+| skill list: others | 8,647 | 3,172 | 0 |
+| agent list: chantier's 18 | 6,307 | 2,313 | 0 |
+| memory index (MEMORY.md) | 6,170 | 2,263 | 0 |
+| agent list: others | 5,725 | 2,100 | 0 |
+| names of deferred tools | 4,774 | 1,751 | 0 |
+| prompt, environment, git status, dates, wrappers | 3,970 | 1,456 | 0 |
+| tools: others of the host (T3 Code) | 2,609 | 863 | 0 |
+| tools: Artifact(s) and Claude Docs | 2,232 | 738 | 0 |
+| MCP servers' instructions | 2,229 | 818 | 0 |
+| skill list: chantier's 5 | 1,754 | 643 | 0 |
+| constant | | 1,478 | |
+| sum of the parts | | 52,112 | 0 |
+## batch37 coder: 28 agents, first call mean 21,645, second mean 24,966
+| project instructions (AGENTS.md) | 16,802 | 6,163 | 0 |
+| tools: in the Driver's agent file | 12,961 | 4,286 | 0 |
+| tools: PowerShell | 10,407 | 3,442 | 0 |
+| prompt, environment, git status, dates, wrappers | 8,491 | 3,114 | 0 |
+| memory index (MEMORY.md) | 6,170 | 2,263 | 0 |
+| system prompt | 2,768 | 1,015 | 0 |
+| MCP servers' instructions | 0 | 0 | 818 |
+| constant | | 1,478 | |
+| sum of the parts | | 21,762 | 818 |
+## batch37 verifier: 55 agents, first call mean 21,321, second mean 26,902
+| project instructions (AGENTS.md) | 16,802 | 6,163 | 0 |
+| tools: in the Driver's agent file | 12,770 | 4,223 | 0 |
+| tools: PowerShell | 10,407 | 3,442 | 0 |
+| prompt, environment, git status, dates, wrappers | 7,833 | 2,873 | 0 |
+| memory index (MEMORY.md) | 6,170 | 2,263 | 0 |
+| system prompt | 2,792 | 1,024 | 0 |
+| MCP servers' instructions | 0 | 0 | 818 |
+| constant | | 1,478 | |
+| sum of the parts | | 21,466 | 818 |
+## batch37 inspector: 37 agents, first call mean 20,897, second mean 25,005
+| project instructions (AGENTS.md) | 16,802 | 6,163 | 0 |
+| tools: in the Driver's agent file | 11,235 | 3,715 | 0 |
+| tools: PowerShell | 10,407 | 3,442 | 0 |
+| prompt, environment, git status, dates, wrappers | 7,995 | 2,933 | 0 |
+| memory index (MEMORY.md) | 6,170 | 2,263 | 0 |
+| system prompt | 2,800 | 1,027 | 0 |
+| MCP servers' instructions | 0 | 0 | 818 |
+| constant | | 1,478 | |
+| sum of the parts | | 21,021 | 818 |
+## batch37 spec-writer: 19 agents, first call mean 51,749, second mean 53,580
+| tools: others of the host (Claude Code) | 22,979 | 7,399 | 0 |
+| system prompt | 19,204 | 7,100 | 0 |
+| tools: in the Driver's agent file | 18,094 | 5,826 | 0 |
+| project instructions (AGENTS.md) | 16,805 | 6,213 | 0 |
+| tools: PowerShell | 10,407 | 3,351 | 0 |
+| skill list: anthropic-skills | 10,217 | 3,777 | 0 |
+| skill list: others | 8,647 | 3,197 | 0 |
+| agent list: chantier's 18 | 6,307 | 2,332 | 0 |
+| memory index (MEMORY.md) | 6,223 | 2,301 | 0 |
+| agent list: others | 5,725 | 2,117 | 0 |
+| names of deferred tools | 4,794 | 1,772 | 81 |
+| prompt, environment, git status, dates, wrappers | 4,531 | 1,675 | 0 |
+| tools: others of the host (T3 Code) | 2,609 | 840 | 0 |
+| tools: Artifact(s) and Claude Docs | 1,880 | 605 | 113 |
+| MCP servers' instructions | 1,877 | 694 | 130 |
+| skill list: chantier's 5 | 1,754 | 648 | 0 |
+| constant | | 1,859 | |
+| sum of the parts | | 51,706 | 325 |

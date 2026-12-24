@@ -1,0 +1,18 @@
+run13 cr-driver 5 minutes median 10, max 13 {'Bash': 131}
+run13 coder 5 minutes median 1, max 2 {'Bash': 19}
+run13 inspector 10 minutes median 0, max 1 {'Bash': 37}
+run13 verifier 15 minutes median 1, max 3 {'Bash': 153, 'PowerShell': 10}
+run13 conflict-resolver 4 minutes median 0, max 1 {'Bash': 28}
+run13 stack-driver 1 minutes median 13, max 13 {'Bash': 44}
+run13 investigator 2 minutes median 1, max 1 {'Bash': 2}
+run13 foreman 1 minutes median 28, max 28 {'Bash': 43}
+run13 retro-critic 1 minutes median 1, max 1 {'Bash': 14}
+batch37 cr-driver 21 minutes median 92, max 299 {'Bash': 586, 'PowerShell': 38}
+batch37 verifier 55 minutes median 3, max 47 {'Bash': 1119, 'PowerShell': 21}
+batch37 coder 28 minutes median 11, max 160 {'Bash': 674, 'PowerShell': 17}
+batch37 inspector 37 minutes median 4, max 41 {'Bash': 420, 'PowerShell': 2}
+batch37 foreman 2 minutes median 385, max 770 {'Bash': 157, 'PowerShell': 3}
+batch37 spec-writer 19 minutes median 3, max 6 {'Bash': 348}
+batch37 stack-driver 1 minutes median 671, max 671 {'Bash': 139, 'PowerShell': 1}
+batch37 conflict-resolver 10 minutes median 5, max 11 {'Bash': 114}
+batch37 investigator 1 minutes median 5, max 5 {'Bash': 48}

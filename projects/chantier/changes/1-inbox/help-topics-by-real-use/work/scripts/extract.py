@@ -47,6 +47,7 @@ GH = re.compile(r"\b(gh|glab)\s+([a-z]+)\s+([a-z]+)")
 VERSION = re.compile(r"chantier-version: (\d+\.\d+\.\d+)")
 ARGWORD = re.compile(r"<command-args>\s*([\w-]*)")
 PERSISTED = re.compile(r"Output too large|Full output saved to|output truncated|\[\d+ lines truncated\]")
+ROLEWORDS = "|".join(sorted(audit.ROLES, key=len, reverse=True))
 TEMPLATE = re.compile(r"pull_request_template|pull-request\.guidelines", re.I)  # the project's own PR rules
 FACTS = {"beside": "ci: beside the long gate", "nogate": "names no long gate", "chain": "chain base:",
          "resume": "resume:", "rebase": "rebase:", "context": "context:", "prlink": "PR:"}
@@ -191,6 +192,10 @@ def scan(job):
                     e["out"] = u.get("output_tokens") or 0
                     if TEMPLATE.search(json.dumps(args)):
                         e["tpl"] = 1
+                    m = BPROJ.search(json.dumps(args).replace("\\\\", "/"))
+                    if m:
+                        r = re.search(r"-(" + ROLEWORDS + r")$", m[3])
+                        e["brief"] = r[1] if r else "other"
                     if name in behaviour.SHELLS and isinstance(args.get("command"), str):
                         c = args["command"]
                         for p in PROJ.findall(c):

@@ -1,0 +1,81 @@
+| group | role | sessions | CRs | calls | chantier-only calls | back to back (B follows A, no wake) | of them with no thinking, no text | $ of those B calls | calls after an error that only retry | usage errors | refusals | calls with help | calls only help | calls only ToolSearch or capabilities |
+| run9 | cr-driver | 6 | 5 | 238 | 42 | 7 (1.4 per CR) | 3 | 0.089 | 3 | 1 | 14 | 26 | 3 | 4 |
+| run9 | stack-driver | 1 | 5 | 33 | 1 | 0 (0.0 per CR) | 0 | 0.000 | 0 | 0 | 0 | 0 | 0 | 0 |
+| run9 | foreman | 1 | 5 | 87 | 30 | 9 (1.8 per CR) | 3 | 0.148 | 3 | 3 | 6 | 13 | 2 | 0 |
+| run10 | cr-driver | 5 | 5 | 195 | 32 | 4 (0.8 per CR) | 1 | 0.052 | 1 | 0 | 3 | 19 | 0 | 4 |
+| run10 | stack-driver | 1 | 5 | 57 | 24 | 15 (3.0 per CR) | 6 | 0.232 | 1 | 0 | 2 | 7 | 0 | 1 |
+| run10 | foreman | 1 | 5 | 75 | 25 | 9 (1.8 per CR) | 5 | 0.150 | 4 | 2 | 4 | 12 | 0 | 1 |
+| run11 | cr-driver | 5 | 5 | 234 | 44 | 7 (1.4 per CR) | 2 | 0.078 | 5 | 7 | 3 | 34 | 1 | 6 |
+| run11 | stack-driver | 1 | 5 | 8 | 4 | 2 (0.4 per CR) | 0 | 0.022 | 0 | 0 | 1 | 4 | 0 | 0 |
+| run11 | foreman | 1 | 5 | 79 | 25 | 6 (1.2 per CR) | 2 | 0.082 | 2 | 2 | 2 | 9 | 2 | 0 |
+| run12 | cr-driver | 6 | 5 | 210 | 60 | 18 (3.6 per CR) | 11 | 0.190 | 6 | 7 | 3 | 23 | 2 | 0 |
+| run12 | stack-driver | 3 | 5 | 90 | 39 | 22 (4.4 per CR) | 7 | 0.208 | 7 | 2 | 8 | 13 | 2 | 0 |
+| run12 | foreman | 1 | 5 | 89 | 36 | 14 (2.8 per CR) | 5 | 0.194 | 1 | 1 | 1 | 11 | 3 | 3 |
+| run13 | cr-driver | 5 | 5 | 173 | 56 | 17 (3.4 per CR) | 8 | 0.172 | 7 | 5 | 3 | 25 | 4 | 0 |
+| run13 | stack-driver | 1 | 5 | 62 | 20 | 8 (1.6 per CR) | 1 | 0.081 | 3 | 1 | 3 | 9 | 3 | 0 |
+| run13 | foreman | 1 | 5 | 67 | 31 | 14 (2.8 per CR) | 6 | 0.200 | 2 | 1 | 3 | 11 | 4 | 2 |
+| batch37 | cr-driver | 21 | 16 | 781 | 141 | 27 (1.7 per CR) | 6 | 0.370 | 16 | 14 | 41 | 110 | 9 | 27 |
+| batch37 | stack-driver | 1 | 16 | 207 | 32 | 5 (0.3 per CR) | 0 | 0.096 | 2 | 1 | 15 | 7 | 0 | 1 |
+| batch37 | foreman | 2 | 16 | 415 | 92 | 23 (1.4 per CR) | 7 | 0.439 | 2 | 3 | 4 | 21 | 4 | 8 |
+
+sequences A -> B, all groups, 2 or more
+8 cr-driver | note + gate -> push | {'run9': 2, 'run10': 2, 'run12': 2, 'run13': 2}
+7 cr-driver | handback -> host | {'run9': 1, 'run12': 2, 'run13': 2, 'batch37': 2}
+6 stack-driver | push -> ship | {'run10': 4, 'run12': 1, 'batch37': 1}
+4 stack-driver | ship -> ship | {'run12': 3, 'run13': 1}
+3 cr-driver | brief -> brief | {'run12': 3}
+3 cr-driver | round + brief -> brief | {'run12': 2, 'batch37': 1}
+2 foreman | take -> brief | {'run9': 1, 'run11': 1}
+2 foreman | agents set + take -> brief | {'run9': 1, 'run12': 1}
+2 stack-driver | msg -> msg | {'run10': 1, 'run12': 1}
+2 cr-driver | brief -> round | {'run12': 1, 'run13': 1}
+2 cr-driver | phase + round + brief -> brief | {'run12': 2}
+2 cr-driver | phase + brief -> brief | {'run13': 2}
+2 cr-driver | handback -> handback + host | {'batch37': 2}
+
+errors
+14 ('usage', 'chantier brief: error: argument --offered: expected one argument') {'run11 cr-driver': 2, 'run12 cr-driver': 6, 'run13 cr-driver': 4, 'batch37 cr-driver': 2}
+11 ('refusal', 'could not apply <sha>...') {'run9 cr-driver': 2, 'run11 cr-driver': 1, 'batch37 stack-driver': 8}
+8 ('refusal', "inbox --epoch <n>: the steering session's command; <n> is your number as Foreman of the batch (Foreman n°<n>)") {'run9 cr-driver': 3, 'run11 stack-driver': 1, 'run12 stack-driver': 1, 'batch37 cr-driver': 3}
+8 ('usage', 'chantier: error: unrecognized arguments: <v>... ') {'run9 cr-driver': 1, 'run11 cr-driver': 3, 'run13 cr-driver': 1, 'batch37 cr-driver': 3}
+7 ('refusal', 'no topic host; nothing printed; help lists them all') {'run9 cr-driver': 1, 'run10 cr-driver': 1, 'batch37 cr-driver': 5}
+6 ('usage', 'chantier phase: error: argument phase: invalid choice: <v> (choose from <v>, <v>, <v>, <v>, <v>, <v>, <v>, <v>, <v>, <v>, <v>, <v>, <v>)') {'run12 cr-driver': 1, 'batch37 cr-driver': 5}
+5 ('refusal', 'no topics host, end-turn-background; nothing printed; help lists them all') {'run9 cr-driver': 1, 'batch37 cr-driver': 4}
+5 ('refusal', "failed to push some refs to '<url>") {'run9 cr-driver': 2, 'run9 foreman': 3}
+5 ('refusal', "CR-<n>: branch not based on CR-<n>'s head <sha>: rebase onto <path>, push, ship again; nothing recorded") {'run9 cr-driver': 4, 'run10 cr-driver': 1}
+5 ('usage', 'chantier: error: unrecognized arguments: --epoch <v>') {'run9 foreman': 1, 'run10 foreman': 2, 'run11 foreman': 1, 'batch37 foreman': 1}
+5 ('usage', 'chantier: error: unrecognized arguments: <v>') {'run11 cr-driver': 2, 'batch37 cr-driver': 3}
+5 ('refusal', 'role <v>: none of its models is available: claude-sonnet-5-6, gemini-4-carbon, gpt-6.<n>-sol; add one under hosts.t3code.roles.coder.model, or set model: inheri') {'batch37 cr-driver': 5}
+4 ('usage', 'chantier ship: error: the following arguments are required: pr') {'run12 stack-driver': 2, 'run13 stack-driver': 1, 'batch37 stack-driver': 1}
+4 ('refusal', 'CR-<n>: <url> is on main and out of draft, but its head <sha> carries CR-<n> (<url> merging it would merge them too. First put the PR back to draft and ship aga') {'run12 stack-driver': 2, 'batch37 stack-driver': 2}
+4 ('refusal', "CR-<n>: CR-<n>'s branch moved since its last ship (<sha> -> <sha>): it ships first, then ship again; nothing recorded") {'batch37 cr-driver': 4}
+3 ('refusal', 'msg: text is at most <n> characters (got <n>): shorten it') {'run10 stack-driver': 1, 'run12 stack-driver': 1, 'batch37 cr-driver': 1}
+3 ('refusal', 'ship <cr> <pr link>') {'run12 stack-driver': 2, 'run13 stack-driver': 1}
+3 ('refusal', '--offered <v> is not <provider>/<model>') {'batch37 cr-driver': 3}
+2 ('usage', 'chantier seat: error: argument action: invalid choice: <v> (choose from <v>, <v>, <v>)') {'run9 foreman': 1, 'run11 foreman': 1}
+2 ('usage', 'chantier: error: unrecognized arguments: --batch') {'run9 foreman': 1, 'batch37 foreman': 1}
+2 ('refusal', "claim lost: CR-<n>'s lease <n> ended at <n>:<n>; stop now: nothing recorded (`help lease`)") {'run10 cr-driver': 1, 'run10 stack-driver': 1}
+2 ('refusal', 'cannot pause batch-<n>: live -, queued -, not merged -, orders pending - (the Foreman ends each with `order done <O-k> --epoch <n>`), stack driver thread:delega') {'run10 foreman': 1, 'run13 foreman': 1}
+2 ('refusal', 'no topic end-turn-background; nothing printed; help lists them all') {'run11 cr-driver': 1, 'batch37 cr-driver': 1}
+2 ('refusal', "CR-<n>'s lease <n> ended: if it was yours, stop at once, nothing recorded; lease <n> is the stack's: `next CR-<n>` is CR-<n>'s Driver's; the stack's number goes") {'run12 cr-driver': 1, 'run13 cr-driver': 1}
+2 ('refusal', 'unstacked #<n>') {'run12 stack-driver': 1, 'batch37 stack-driver': 1}
+2 ('usage', 'chantier: error: unrecognized arguments: --record') {'run12 foreman': 1, 'run13 foreman': 1}
+2 ('refusal', 'handback CR-<n> needs --lease <n> (the number take printed); `lease CR-<n>` prints it (`help lease`)') {'run13 cr-driver': 1, 'batch37 cr-driver': 1}
+2 ('refusal', "brief: --lease is for a Driver's unit only, not coder") {'batch37 cr-driver': 2}
+1 ('refusal', 'push CR-<n>: git refused the push of <path>; nothing recorded (`help refused-push`)') {'run9 cr-driver': 1}
+1 ('refusal', 'no topic routing; nothing printed; help lists them all') {'run9 foreman': 1}
+1 ('refusal', 'CR-<n> still has an agent recorded (<id>): `agents ') {'run9 foreman': 1}
+1 ('refusal', 'no free slot for CR-<n>: <n> of <n> held (CR-<n> working, CR-<n> working, CR-<n> working); it waits for a hand-back, or for an `order slots` from the Chief of S') {'run9 foreman': 1}
+1 ('refusal', 'help takes topics or --for, not both') {'run10 foreman': 1}
+1 ('refusal', 'no topic heartbeat (did you mean host-heartbeat?); nothing printed; help lists them all') {'run10 foreman': 1}
+1 ('refusal', 'judge stack: stack is not in batch-<n>; `status` shows the batch') {'run10 foreman': 1}
+1 ('refusal', 'role <v>: none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.<n>-sol; add one under hosts.t3code.roles.coder.model, or set model: inheri') {'run11 cr-driver': 1}
+1 ('refusal', 'no topic agents-set; nothing printed; help lists them all') {'run11 foreman': 1}
+1 ('refusal', 'no topic order-done (did you mean order-drop or order-verbs or orders?); nothing printed; help lists them all') {'run11 foreman': 1}
+1 ('refusal', 'CR-<n>: <url> is on main and out of draft, but its head <sha> carries CR-<n> (<url> CR-<n> (<url> CR-<n> (<url> merging it would merge them too. First put the P') {'run12 cr-driver': 1}
+1 ('refusal', "ship CR-<n>: CR-<n>'s lease <n> ended: if it was yours, stop at once, nothing recorded; if you are the stack driver, run `ship CR-<n> <pr link>` with no --lease") {'run12 cr-driver': 1}
+1 ('refusal', 'gh api -X PATCH <path> -f base=<path>: gh: Validation Failed (HTTP <n>) (`forge-stack rebuild` replaces a stack)') {'run12 stack-driver': 1}
+1 ('refusal', 'a stack driver is recorded (<id>); one that ended') {'run12 foreman': 1}
+1 ('refusal', "refused: <path>'s Known gaps is not <v>: the hand-back text ends with gaps: <gap>; <gap> (each bullet's first sentence, in order)") {'run13 cr-driver': 1}
+1 ('refusal', "stack <crs> needs --lease <n> (the number take printed); `lease stack` prints it; stack's lease <n> is live until <n>:<n>:<n>: the stack driver ships it; once t") {'run13 stack-driver': 1}
+1 ('refusal', 'no topic note; nothing printed; help lists them all') {'run13 stack-driver': 1}

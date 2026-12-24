@@ -1,0 +1,17 @@
+spec-writers: 19 threads, first call 51,749 -> 21,520; 1.27 -> 0.86 dollars each (0 waits over 5 min), 0.487 per CR of the batch at 1.2 per CR
+omit AGENTS.md: coder 0.105 per CR
+omit AGENTS.md: verifier 0.108 per CR
+omit AGENTS.md: inspector 0.052 per CR
+omit AGENTS.md: conflict-resolver 0.016 per CR
+foreman: compaction at 267,000: 2 compactions, mean context 172,240, 10.66 dollars, 0.667 per CR
+foreman: compaction at 167,000: 4 compactions, mean context 112,792, 8.62 dollars, 0.539 per CR
+foreman: compaction at 117,000: 9 compactions, mean context 88,107, 8.56 dollars, 0.535 per CR
+stack-driver: compaction at 267,000: 1 compactions, mean context 161,686, 6.85 dollars, 0.428 per CR
+stack-driver: compaction at 167,000: 2 compactions, mean context 114,885, 6.06 dollars, 0.379 per CR
+stack-driver: compaction at 117,000: 5 compactions, mean context 86,159, 5.81 dollars, 0.363 per CR
+run13 cr-driver {'Agent alone': '5.2 per CR, $0.080', 'brief (with note, phase, round) and nothing else': '4.0 per CR, $0.041', 'text only (ends a turn or speaks)': '1.8 per CR, $0.021', 'one Read': '1.0 per CR, $0.004', 'only t3_background_wait': '0.2 per CR, $0.001'}
+run13 foreman {'text only (ends a turn or speaks)': '2.0 per CR, $0.032', 'brief (with note, phase, round) and nothing else': '0.4 per CR, $0.004', 'only ToolSearch or orchestrator_capabilities': '0.4 per CR, $0.003', 'one Read': '0.2 per CR, $0.001', 'only t3_background_wait': '0.2 per CR, $0.003', 'Agent alone': '0.2 per CR, $0.004'}
+run13 stack-driver {'text only (ends a turn or speaks)': '1.4 per CR, $0.015', 'Agent alone': '1.0 per CR, $0.019', 'brief (with note, phase, round) and nothing else': '0.6 per CR, $0.006', 'one Read': '0.2 per CR, $0.001', 'only t3_background_wait': '0.2 per CR, $0.002'}
+batch37 cr-driver {'Agent alone': '5.6 per CR, $0.101', 'brief (with note, phase, round) and nothing else': '2.8 per CR, $0.040', 'only ToolSearch or orchestrator_capabilities': '1.7 per CR, $0.018', 'one Read': '1.5 per CR, $0.007', 'text only (ends a turn or speaks)': '1.2 per CR, $0.021', 'only t3_background_wait': '0.2 per CR, $0.002'}
+batch37 foreman {'text only (ends a turn or speaks)': '7.8 per CR, $0.145', 'only t3_background_wait': '3.1 per CR, $0.061', 'only ToolSearch or orchestrator_capabilities': '0.5 per CR, $0.005', 'one Read': '0.3 per CR, $0.005', 'brief (with note, phase, round) and nothing else': '0.1 per CR, $0.000'}
+batch37 stack-driver {'text only (ends a turn or speaks)': '2.2 per CR, $0.043', 'Agent alone': '1.0 per CR, $0.031', 'only t3_background_wait': '0.6 per CR, $0.011', 'one Read': '0.3 per CR, $0.004', 'brief (with note, phase, round) and nothing else': '0.2 per CR, $0.005', 'only ToolSearch or orchestrator_capabilities': '0.1 per CR, $0.001'}
