@@ -40,7 +40,8 @@ The owner asked for the defaults to be taken on every open point. To check:
 
 - `core/no_pr.py` `in_no_chain`: false for a study or pruning CR that is stacked and has a PR.
 - `commands/driver_checks.py`: the release checks treat a placed study as any CR of the chain.
-- `commands/delivery.py`, `commands/stack_rows.py`: what `stack` marks and prints, and the `ship` refusal text.
+- `commands/delivery.py`, `commands/stack_rows.py`: what `stack` marks and prints.
+- `commands/foreign_head.py`: the `ship` refusal of a head that carries another CR's commits, with the stack's way out; moved out of `commands/delivery.py`.
 - `stack_upkeep.py`: a stack left unplaced, read from the events; `commands/driver.py` records on the `take stack` event the CRs then due.
 - Cards, `CONSTITUTION.md`, `scenario/README.md`; card size limits raised by the measured growth (`TOPICS_TOTAL`, `REFERENCES_TOTAL`, the pruning driver's brief).
 - `docs/cr-lifecycle-texts.md` and the description text of `docs/cr-lifecycle.svg` say the stack driver exception; nothing visible changes.
@@ -53,11 +54,11 @@ A stack driver sees which study or pruning PRs it has not placed and must name t
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates: none is asked before the push at `f214b49`, the PR's CI is the pre-push gate
+- [x] Local gates: none is asked before the push at `fcb339c`, the PR's CI is the pre-push gate
 - [x] Evidence: before on the unfixed code at `19ec4d0`, after on the code committed as `f214b49` (`stack` unit 331/337, then 337/337)
-- [x] Review: approved, committed as `f214b49`
+- [x] Review: approved, committed as `f214b49`; the later move of the refusal to its own module approved, committed as `fcb339c`
 - [x] Verified at `f214b49`: the chain, push, forge stack and `ship` refusal by the scenario's `stack` unit (337/337); the overdue reminder by the real CLI on hand-written PR and hand-back records
-- [ ] CI green at `f214b49` (every Ubuntu and Windows job passed; macOS was still running when this was written)
+- [ ] CI green at `fcb339c`
 
 </details>
 

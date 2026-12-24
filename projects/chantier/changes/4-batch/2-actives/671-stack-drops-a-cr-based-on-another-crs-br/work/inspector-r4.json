@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "2996046178f24f81cd9227e0728f45dbef9b3273", "blocking": [], "minor": ["carried from 19ec4d0: its two r3 minors (stack_upkeep.py:93, work/pr-body.md:32) are untouched by this move and were not rechecked."], "confidence": 0.95}
