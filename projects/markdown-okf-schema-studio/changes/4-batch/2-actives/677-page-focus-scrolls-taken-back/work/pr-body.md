@@ -13,7 +13,7 @@ Measured in headless Chromium, window 800x600, before and after the change:
 | Arrow key in a radio group taller than the window, during a height change | focused option above the window | focused option in the window |
 | Enter for a new item in a list field taller than the window, during a height change | focused input above the window | focused input in the window |
 
-The same "kept in view" applies to tabs chosen with the arrow keys, the other list field moves (handle, drag and drop, remove, Backspace, Enter), Shift+Tab from a Copy button back to its code block, and Reply pressed with an empty reply box.
+The same "kept in view" applies to tabs chosen with the arrow keys, the other list field moves (opening the editor, Add item, handle, drag and drop, remove, Backspace), Shift+Tab from a Copy button back to its code block, and Reply pressed with an empty reply box.
 
 ## Changes
 
