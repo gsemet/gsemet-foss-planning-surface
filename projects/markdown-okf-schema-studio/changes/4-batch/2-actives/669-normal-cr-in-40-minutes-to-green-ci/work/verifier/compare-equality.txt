@@ -1,0 +1,14 @@
+base visual 2 122 {'passed': 117, 'todo': 5}
+base visual 3 123 {'passed': 107, 'todo': 16}
+base visual 4 82 {'passed': 79, 'todo': 3}
+head equality 1 24 {'passed': 23, 'todo': 1}
+head equality 2 100 {'passed': 97, 'todo': 3}
+head equality 3 72 {'passed': 69, 'todo': 3}
+head equality 4 131 {'passed': 114, 'todo': 17}
+base total 327 {'passed': 303, 'todo': 24}
+head total 327 {'passed': 303, 'todo': 24}
+xml  total 327 xml-vs-log [] []
+only base []
+only head []
+suites base 30 head 30
+todo suites ['an edited Studio is the loaded Studio: blocks', 'an edited Studio is the loaded Studio: comments', 'an edited Studio is the loaded Studio: diagnostics', 'an edited Studio is the loaded Studio: diagrams', 'an edited Studio is the loaded Studio: docs/how-we-test.md', 'an edited Studio is the loaded Studio: included files', 'an edited Studio is the loaded Studio: math', 'an edited Studio is the loaded Studio: references: eq role', 'an edited Studio is the loaded Studio: references: footnote', 'an edited Studio is the loaded Studio: references: link definition', 'an edited Studio is the loaded Studio: references: numref role', 'an edited Studio is the loaded Studio: references: ref role', 'an edited Studio is the loaded Studio: references: table of contents marker', 'an edited Studio is the loaded Studio: references: target label']

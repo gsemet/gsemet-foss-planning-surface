@@ -45,6 +45,7 @@ The change was not discussed with the owner beforehand; these readings were take
 - `chief-of-staff.md` and `griller-skill.md`: one paragraph each. The Griller's sits outside its "How you grill" section, which the board's Griller reads.
 - `topics/retro.md`: a correction by the user counts as a problem, except one they declined to keep.
 - `docs/use-cases.md`: two sentences for the user.
+- `roles.yaml`: `file` joins the Chief of Staff's commands, since its card now names it.
 - A new test checks the key phrases in the cards. The size caps of the cards and of the two briefs are raised.
 
 ## Human decisions
@@ -58,11 +59,11 @@ The Chief of Staff and the Griller may ask one more question after a correction.
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `cbaea57`: None: the PR's CI is the pre-push gate
-- [x] Evidence: the new test's phrase checks fail on the cards at `19ec4d0` and pass with the changes now at `cbaea57`
-- [x] Review: approved at `cbaea57`
-- [ ] Verified at `cbaea57`
-- [ ] CI green at `cbaea57`
+- [x] Local gates at `64ca686`: None: the PR's CI is the pre-push gate
+- [x] Evidence: the new test's phrase checks fail on the cards at `19ec4d0` and pass with the changes at `cbaea57`
+- [x] Review: approved at `64ca686`
+- [ ] Verified at `64ca686`
+- [ ] CI green at `64ca686`
 
 </details>
 

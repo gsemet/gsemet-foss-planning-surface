@@ -1,0 +1,43 @@
+== unit ubuntu: base 8024 {'passed': 7599, 'skipped': 424, 'failed': 1} | head 8025 {'passed': 7600, 'skipped': 424, 'failed': 1}
+   only base: 0
+   only head: 1
+      1 ('out/test/build/equalityJobs.test.js', '', '', 'the matrix of the job `equality` has exactly the shards of the equality tests', 'passed')
+== unit windows: base 8024 {'passed': 7599, 'skipped': 424, 'failed': 1} | head 8025 {'passed': 7600, 'skipped': 424, 'failed': 1}
+   only base: 0
+   only head: 1
+      1 ('out/test/build/equalityJobs.test.js', '', '', 'the matrix of the job `equality` has exactly the shards of the equality tests', 'passed')
+== contract ubuntu: base 0 {} | head 0 {}
+   only base: 0
+   only head: 0
+== sphinx ubuntu: base 304 {'passed': 304} | head 304 {'passed': 304}
+   only base: 0
+   only head: 0
+== security ubuntu: base 179 {'passed': 179} | head 179 {'passed': 179}
+   only base: 0
+   only head: 0
+== clip-kit ubuntu: base 70 {'passed': 70} | head 70 {'passed': 70}
+   only base: 0
+   only head: 0
+== contract windows: base 0 {} | head 0 {}
+   only base: 0
+   only head: 0
+== sphinx windows: base 304 {'passed': 304} | head 304 {'passed': 304}
+   only base: 0
+   only head: 0
+== security windows: base 179 {'passed': 179} | head 179 {'passed': 179}
+   only base: 0
+   only head: 0
+== clip-kit windows: base 70 {'passed': 70} | head 70 {'passed': 70}
+   only base: 0
+   only head: 0
+== viewer-graph: base 57 {'passed': 57} | head 57 {'passed': 57}
+   only base: 0
+   only head: 0
+== breakout: base 110 {'passed': 110} | head 110 {'passed': 110}
+   only base: 0
+   only head: 0
+== visual scenarios: base 570 {'passed': 570} | head 570 {'passed': 570}
+   only base: 0
+   only head: 0
+{'revision': '73f7611ace052030ef389b55dad228885b4f393f', 'status': 'passed', 'partial': False, 'scenarioCount': 570, 'pngCount': 545, 'stepPngCount': 86, 'screenshotCount': 459, 'passedScenarioCount': 570, 'failedScenarioCount': 0}
+{'revision': 'b26998fee83313efe34e35411b482e73881ea4d4', 'status': 'passed', 'partial': False, 'scenarioCount': 570, 'pngCount': 545, 'stepPngCount': 86, 'screenshotCount': 459, 'passedScenarioCount': 570, 'failedScenarioCount': 0}

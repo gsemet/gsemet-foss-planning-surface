@@ -69,17 +69,18 @@ Grade: 2. It changes how every comment is saved, the preview page's comment edit
 - A picture whose address is written once and stands on the lines of the old one is still accepted by the rule for an older render, even when its own paragraph was removed and another one gained it.
 - The canvas refuses when Copilot added lines at the writer's insertion point, even where a reader would see the order.
 - The canvas patches its page in place on a resource refresh, so reopening after a replaced page is not exercised there.
+- A comment on a link alone in its sentence can be refused after a sentence is added to that paragraph, although the link did not change.
 - File error codes other than "access denied" and "not found" are not proved to reach the extension; such an error reads "an unexpected error occurred".
 - The speed budgets of the preview window are not measured locally; the performance job of the real VS Code CI run checks them.
 - The WebKit canvas test was not run locally (browser not installed).
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code). The new page tests and the new real-window test were not run on the previous code.
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code). The new page tests and the new real-window test were not run on the previous code.
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` at 9f63a42 on a loaded Windows machine failed in `release-tests` (2 tests) and `unit` (one 120 s test timeout, one Chromium test file over its 30 minute limit); each of those files passes when run alone, and every other step passed. The new real-window test passed in a real VS Code window before the rebase.
+- [x] Review: approved, then committed as 9f63a42
 - [ ] CI green
 
 ## Changed existing assertions
