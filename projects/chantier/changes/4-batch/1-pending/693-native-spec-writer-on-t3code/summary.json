@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Spec-writer and critics start as native subagents on T3 Code",
+  "summary": "On T3 Code the spec-writer, spec critic and retro critic start as native subagents, not threads: first call about 21,500 tokens, not 51,700. Critics stay on Fable 5.2. The session is busy about 3 minutes meanwhile. The saving for the spec-writer is still to be proved.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "91b6024e772bf7e73b8ef0a5e9fe6af47761a974937cc6f5a006d0da62309b75",
+    "03-change-spec.md": "d399aa12de9253f7fb861ba0235ebee50b2678e1222517ff001b6df279a65e6f",
+    "intake/request.md": "3d99d993cdc92565fffb9f388a9ba8d6a18d97aa35f789c8d4b14d3edcaeda46"
+  },
+  "summarized": "2026-12-24T13:23:52Z"
+}

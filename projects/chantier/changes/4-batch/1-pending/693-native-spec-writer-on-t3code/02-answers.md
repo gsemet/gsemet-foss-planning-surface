@@ -11,3 +11,7 @@ Destination: the running batch (batch-37).
 ## Owner's answer (2026-12-24, asked by the Chief of Staff)
 
 All three T3 Code rows (spec-writer, spec-critic, retro-critic) start a native subagent. The critics stay on Fable 5.2, never inherited.
+
+## Defaults taken by the Chief of Staff (2026-12-24, not the owner's answers)
+
+Both recommendations of the specification: pass effort `high` when `brief` prints none; the spec-writer row says to send several starts in one message.
