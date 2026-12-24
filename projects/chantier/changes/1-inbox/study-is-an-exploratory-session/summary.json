@@ -1,12 +1,14 @@
 {
   "schema": 1,
   "title": "A study is an exploratory session, not a CR run by a batch",
-  "summary": "Filed 2026-12-24 on the user's word, not grilled. A study becomes a session of its own, like a Griller, where the user steps in; it works in worktrees and shows its result; only then is a CR made, or nothing. A CR with no PR stays very rare.",
+  "summary": "Specified. A study runs in its own Researcher session, started like a Griller: worktrees, the owner steps in, a hyper-critical reviewer on demand, and CRs or nothing decided at its end. Batches refuse kind: study; the study Driver and studies with a PR go.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "02-answers.md": "304b45f006a52a5b1e8f79605397fcf1b7843c3ed1aa9e9816597a064756a3b5",
+    "03-change-spec.md": "bf47adbfca8b45d2f6859b05556df2693e1875c580cc7b9c8a113ae8ca44b359",
     "intake/request.md": "e996833cde483fd2e093e1695ebdcd4ee08e75a1487b58c66d898704033f3d3c"
   },
-  "summarized": "2026-12-24T08:40:49Z"
+  "summarized": "2026-12-24T08:48:17Z"
 }

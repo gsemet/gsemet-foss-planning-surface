@@ -60,6 +60,35 @@ def blen(s):
     return len(s.encode("utf-8", "replace"))
 
 
+ARRAY = re.compile(r"(?<![\w$])(\w+)=\(([^()\n]*\bchantier\b[^()\n]*)\)")
+LOOP = re.compile(r"\bfor\s+(\w+)\s+in\s+([^;\n]+?)\s*(?:;|\n)\s*do\b")
+PSLOOP = re.compile(r"\bforeach\s*\(\s*\$(\w+)\s+in\s+@?\(?([^)]*)\)?\s*\)", re.I)
+PSFUNC = re.compile(r"\bfunction\s+([\w-]+)\s*(?:\([^)]*\)\s*)?\{([^{}]*\bchantier\b[^{}]*)\}", re.I)
+
+
+def normal(c):
+    """The command with the forms the kit's `cli_calls` does not read written as it reads them: a
+    `timeout`, a bash array holding the CLI, a PowerShell function that hands `@args` on, a call after `do`,
+    `then` or `{`, and a `for` loop over topic names."""
+    for m in ARRAY.finditer(c):
+        name = m[1]
+        c = c.replace(m[0], name + "=" + "'" + m[2].replace("'", "") + "'")
+        c = re.sub(r"[\"']?\$\{" + name + r"\[[@*]\]\}[\"']?", "$" + name, c)
+    for m in list(PSFUNC.finditer(c)):
+        if "args" in m[2].lower():
+            c = c.replace(m[0], "")
+            c = re.sub(r"(?<![\w$-])" + re.escape(m[1]) + r"(?=\s)", "chantier", c)
+    for m in list(LOOP.finditer(c)) + list(PSLOOP.finditer(c)):
+        words = " ".join(w for w in re.findall(r"[a-z][a-z0-9-]+", m[2]))
+        c = re.sub(r"(\bhelp\s+)[\"']?\$\{?" + m[1] + r"\}?[\"']?", lambda k: k[1] + words, c)
+    c = re.sub(r"(^|[;&|\n]\s*)(?:do|then|else|\{|\(|!)\s+(?=[$\w\"'&])", r"\1", c)
+    return re.sub(r"(^|[;&|\n]\s*)timeout\s+(?:-\S+\s+)*\d+[smh]?\s+", r"\1", c)
+
+
+def names_in(text):
+    return {n for m in NAMED.finditer(text) for n in m[1].split(" ") if n in TOPICS}
+
+
 def printed(text):
     """{topic: bytes} of a help output, and {file: bytes} by its reading headers."""
     heads = list(HEAD.finditer(text))
@@ -98,7 +127,7 @@ def scan(job):
     path, main, folder, meta, parent = job
     d = {"file": h(path.stem), "folder": folder, "main": main, "meta": meta, "parent": h(parent) if parent else None,
          "forks": [], "roles": [], "skills": [], "projects": {}, "batches": {}, "events": [], "first": None,
-         "last": None, "msgs": 0, "t3": False, "copilot": False, "compactions": 0, "worktree": None, "fallback": 0}
+         "last": None, "msgs": 0, "t3": False, "copilot": False, "compactions": 0, "worktree": None, "fallback": 0, "told": []}
     forks, msgs, names, pending, seen = set(), {}, set(), {}, set()
     prompts = 0
     try:
@@ -146,7 +175,7 @@ def scan(job):
                             d["projects"][p] = d["projects"].get(p, 0) + 1
                         for x in BATCH.findall(c):
                             d["batches"][x] = d["batches"].get(x, 0) + 1
-                        calls = behaviour.cli_calls(cost_scorecard.unfold(c), names)
+                        calls = behaviour.cli_calls(cost_scorecard.unfold(normal(c)), names)
                         if calls or "chantier" in c:
                             words, topics, fors, dash = [], [], [], 0
                             for call in calls:
@@ -225,10 +254,18 @@ def scan(job):
                     d["fallback"] += 1
                 if got and e["k"] in behaviour.SHELLS:
                     e["got"], e["files"] = got, files
-                elif e["k"] in behaviour.SHELLS and ("c" in e) and "asked" not in e:
-                    named = {n for m in NAMED.finditer(text) for n in m[1].split(" ") if n in TOPICS}
-                    if named:
-                        e["named"] = sorted(named)
+                    if "c" not in e:
+                        e["viafile"] = 1  # a saved help output read again, not a `help` call
+                    cut = HEAD.search(text).start()
+                    if "c" in e and names_in(text[:cut]):
+                        e["named"] = sorted(names_in(text[:cut]))
+                    if names_in(text[cut:]):
+                        e["xref"] = sorted(names_in(text[cut:]))
+                elif e["k"] in behaviour.SHELLS and "c" in e and "asked" not in e and "for" not in e:
+                    if names_in(text):
+                        e["named"] = sorted(names_in(text))
+                elif "cards" in e and names_in(text):
+                    e["cardnames"] = sorted(names_in(text))
                 tr = r.get("toolUseResult")
                 if isinstance(tr, dict) and isinstance(tr.get("file"), dict) and "cards" in e:
                     f = tr["file"]
@@ -239,6 +276,9 @@ def scan(job):
             for t in texts:
                 if not t.strip():
                     continue
+                told = names_in(t) if not SKILL_BASE.search(t[:600]) else set()
+                if told:
+                    d["told"].append([ts[:19], sorted(told)])
                 if t.lstrip().startswith("[T3 Code:"):
                     d["t3"] = True
                 if behaviour.WAKE_COMPACTION in t[:400]:
