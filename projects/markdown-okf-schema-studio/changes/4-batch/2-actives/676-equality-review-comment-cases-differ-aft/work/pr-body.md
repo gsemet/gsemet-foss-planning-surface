@@ -44,9 +44,12 @@ Grade: 1. One added measure when edit mode is turned on; a plain `git revert` re
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: No user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code): the new page test and the nine review comments cases fail on the base
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: No user-facing change
+- [ ] Local gates at `11fe5be`: `just check` did not pass on a machine at full CPU load: one release test and two unit tests failed (8514 other unit tests passed), and each of the three passes when run alone. The other steps passed. `just ci-equality 4` and `just requirements-lint` passed before the commit.
+- [x] Review: approved, committed as `11fe5be`
+- [ ] Verified
 - [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

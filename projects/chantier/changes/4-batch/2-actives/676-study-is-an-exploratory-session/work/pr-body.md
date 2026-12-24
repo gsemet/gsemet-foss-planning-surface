@@ -26,12 +26,11 @@ Grade: 2
 - Its files live in an ordinary inbox or backlog folder, so there is no new stage or state.
 - The Researcher may also run `models`, so it can read the list of models a review can use.
 - On Claude Code and T3 Code the shipped model has the same fallbacks as the other Opus roles.
-- A study already recorded in an open batch gets one sentence naming `order drop` from `next` and `take`.
+- A study already recorded in an open batch is not run: `next` and `take` name `order drop`. One already handed back keeps its end: the merge of its PR, or `order accept` with no PR.
 
 ## Known gaps
 
 - **UNVERIFIED:** no real run on T3 Code (a Researcher thread started from another session, corrected midway, reviewed on demand). Starting a Researcher from another session is marked untested on the three hosts; where it is refused, you get a block to paste.
-- A recorded study that already has a PR still reads "ready to merge" as its state word, though no line offers to merge it and each says to `order drop` it.
 - The diagrams in `docs/` and Chantier Web's help texts do not show the Researcher yet.
 
 <details>
