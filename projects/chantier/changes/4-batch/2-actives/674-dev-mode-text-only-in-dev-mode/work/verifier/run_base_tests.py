@@ -51,7 +51,7 @@ def pytest_in(root: Path, *targets: str) -> list[str]:
     ]
     out = [f"chantier imported from: {where}", f"exit {done.returncode}", *keep]
     text = "\n".join(out)
-    for path, mark in ((root, "<copy>"), (W, "<worktree>"), (Path.home(), "<home>")):
+    for path, mark in ((W, "<worktree>"), (root, "<copy>"), (Path.home(), "<home>")):
         for form in (str(path), path.as_posix()):
             text = text.replace(form, mark)
     return text.split("\n")

@@ -28,3 +28,26 @@
 | tabs: End with the tab bar above the window | modules/tabs.ts:71 | button.myst-tab, above | 622 -> 40 | yes | 622; not scrolled | 586 (586); modules/tabs.ts:71 622->40; pending 1, lost 36 px above; reported no [] (control no []) | yes, even with no other height change (rests at 622, not reported) |
 | tabs: Home with the tab bar above the window | modules/tabs.ts:71 | button.myst-tab, above | 622 -> 40 | yes | 622; not scrolled | 586 (586); modules/tabs.ts:71 622->40; pending 1, lost 36 px above; reported no [] (control no []) | yes, even with no other height change (rests at 622, not reported) |
 | code copy: Tab to the button then Shift+Tab, tall block cut by the window's top | modules/codeCopy.ts:221 | pre, partly | 1020 -> 864 | yes | 864; reported | 984 (828); modules/codeCopy.ts:221 1020->828; pending 1, lost 37 px above; reported no [] (control yes) | yes |
+| code copy: Tab to the button then Shift+Tab, short block, 90 px of it left | modules/codeCopy.ts:221 | pre, partly | 404 -> 321 | yes | 321; reported | 368 (284); modules/codeCopy.ts:221 404->284; pending 1, lost 37 px above; reported no [] (control yes) | yes |
+| inline thread: Reply pressed with an empty field above the window | modules/inlineThread.ts:103 | textarea, above | 532 -> 191 | yes | 191; reported | 496 (154); modules/inlineThread.ts:103 532->154; pending 1, lost 36 px above; reported no [] (control yes) | yes |
+| code copy: Tab from the block to its button, the block cut by the window's top | modules/codeCopy.ts:218 | button, inside | 1020 -> 1020 | no | 1020; not scrolled |  |  |
+| find bar: opened with Ctrl+F, the page scrolled | modules/findBar.ts:632 | input, inside | 700 -> 700 | no | 700; not scrolled |  |  |
+| find bar: Escape, the block that had the focus far above the match | modules/findBar.ts:649 | code.language-text, above | 1543 -> 41 | yes | 41; reported | 1507 (41); modules/findBar.ts:649 1543->41; pending 1, lost 36 px above; reported no [] (control yes) | yes |
+| find bar: Close button, the block that had the focus far above the match | modules/findBar.ts:649 | code.language-text, above | 1543 -> 41 | yes | 41; reported | 1507 (41); modules/findBar.ts:649 1543->41; pending 1, lost 36 px above; reported no [] (control yes) | yes |
+| find bar: Ctrl+F again from the bar, page scrolled | modules/findBar.ts:588 | input, inside | 1543 -> 1543 | no | 1543; not scrolled |  |  |
+| find bar: window focused again with the focus on the page | modules/findBar.ts:670 | input, inside | 1543 -> 1543 | no | 1543; not scrolled |  |  |
+| dialog: confirmation closed with Cancel, the focused block above the window | features/hostDialogs.ts:99 | code.language-text, above | 1500 -> 41 | yes | 41; reported | 1464 (41); features/hostDialogs.ts:99 1500->41; pending 1, lost 36 px above; reported no [] (control yes) | yes |
+| dialog: confirmation closed with Escape, the focused block above the window | features/hostDialogs.ts:99 | code.language-text, above | 1500 -> 41 | yes | 41; reported | 1464 (41); features/hostDialogs.ts:99 1500->41; pending 1, lost 36 px above; reported no [] (control yes) | yes |
+| dialog: confirmation answered, the focused block above the window | features/hostDialogs.ts:99 | code.language-text, above | 1500 -> 41 | yes | 41; reported | 1464 (41); features/hostDialogs.ts:99 1500->41; pending 1, lost 36 px above; reported no [] (control yes) | yes |
+| dialog: confirmation replaced by another, the focused block above the window | features/hostDialogs.ts:99 | code.language-text, above | 1500 -> 41 | yes | 41; reported |  |  |
+| dialog: confirmation replaced by another, the focused block above the window | features/hostDialogs.ts:152 | button, inside | 41 -> 41 | no | 41; reported |  |  |
+| dialog: Tab and Shift+Tab round the dialog's ends | features/hostDialogs.ts:133 | button, inside | 1500 -> 1500 | no | 1500; not scrolled |  |  |
+| dialog: Tab and Shift+Tab round the dialog's ends | features/hostDialogs.ts:132 | button, inside | 1500 -> 1500 | no | 1500; not scrolled |  |  |
+| dialog: file picker opened, the focused block above the window | features/hostDialogs.ts:234 | input, inside | 1500 -> 1500 | no | 1500; not scrolled |  |  |
+| comment box: opened with Ctrl+Alt+M, the selection scrolled away | modules/commentCompose.ts:593 | textarea, above | 1200 -> 1200 | no | 1200; not scrolled |  |  |
+| comment box: Escape with a draft, page scrolled away (Keep editing focused) | modules/commentCompose.ts:366 | button, above | 1200 -> 1200 | no | 1200; not scrolled |  |  |
+| comment box: Keep editing by Escape, page scrolled away | modules/commentCompose.ts:351 | textarea, above | 1200 -> 1200 | no | 1200; not scrolled |  |  |
+| thread popover: Escape with a typed reply, page scrolled away | modules/commentThreads.ts:369 | button, above | 1200 -> 1200 | no | 1200; not scrolled |  |  |
+| thread popover: Keep editing, page scrolled away | modules/commentThreads.ts:375 | textarea, above | 1200 -> 1200 | no | 1200; not scrolled |  |  |
+| label rename: opened on a label at the window's bottom | modules/labelRename.ts:161 | input, below | 499 -> 499 | no | 499; not scrolled |  |  |
+| contents column, 500 px wide window: Escape with the focus on an entry of the rail | modules/tocColumn.ts:183 | div, inside | 900 -> 900 | no | 900; not scrolled |  |  |

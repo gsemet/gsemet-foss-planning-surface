@@ -9,7 +9,7 @@
 | Dev mode (chantier's checkout, on the chantier project) | printed whole | printed whole |
 | Plugin mode (any other session, or no project found) | printed whole | one line saying it is for dev mode only |
 
-The plugin-mode output is about 4 KB smaller.
+The plugin-mode output is about 4 KB smaller: 7,259 bytes in dev mode against 3,298 in plugin mode, measured on Windows at `c034d63`.
 
 ## Blast radius
 
@@ -41,11 +41,11 @@ A session of another project that runs `help sync` no longer reads the checkout 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `c034d63`: None: the PR's CI is the pre-push gate
-- [ ] Evidence: before at `c1505b8`, after at `c034d63`
+- [x] Local gates at `c034d63`: None: the PR's CI is the pre-push gate
+- [x] Evidence: before at `c1505b8` (the new tests fail there), after at `c034d63`
 - [x] Review: approved at `c034d63`
-- [ ] Verified at `c034d63`
-- [ ] CI green at `c034d63`
+- [x] Verified at `c034d63`
+- [x] CI green at `c034d63`
 
 </details>
 
