@@ -217,24 +217,33 @@ add({ name: "list: ArrowDown on a handle scrolled away (moveItem)", ...list,
   ready: async (tab) => { await openList(tab); await focusQuietly(tab, `${item(5)} .okf-list-editor-handle`); await scrollTo(tab, 1500); },
   act: (tab) => tab.keyboard.press("ArrowDown"), steps: [{ t: "key", key: "ArrowDown" }] });
 add({ name: "list: ArrowUp on a handle below the window (moveItem)", ...list,
+  note: (tab) => tab.evaluate(() => (document.querySelector("[data-okf-list-item-input]") ? "" : "the list editor closed")),
   ready: async (tab) => { await openList(tab); await focusQuietly(tab, `${item(30)} .okf-list-editor-handle`); await scrollTo(tab, 300); },
   act: (tab) => tab.keyboard.press("ArrowUp"), steps: [{ t: "key", key: "ArrowUp" }] });
-add({ name: "list: drag dropped on an item cut by the window's bottom (dropItem)", ...list,
-  ready: async (tab) => {
-    await openList(tab);
-    await scrollSoTop(tab, item(25), 600 - 22);
-  },
+add({ name: "list: drag, page scrolled up, dropped on the item at the window's bottom (dropItem)", ...list,
+  ready: async (tab) => { await openList(tab); await scrollSoTop(tab, item(25), 100); },
   act: async (tab) => {
-    const from = await tab.locator(`${item(20)} .okf-list-editor-handle`).boundingBox();
-    const to = await tab.locator(item(25)).boundingBox();
+    const from = await tab.locator(`${item(25)} .okf-list-editor-handle`).boundingBox();
     await tab.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
     await tab.mouse.down();
-    await tab.mouse.move(to.x + 30, 590, { steps: 8 });
-    await tab.mouse.move(to.x + 30, 598, { steps: 3 });
+    await tab.mouse.move(from.x + 40, from.y + 20, { steps: 4 });
+    await tab.mouse.wheel(0, -600);
+    await atRest(tab);
+    const target = await tab.evaluate(() => {
+      const row = [...document.querySelectorAll(".okf-list-editor-item")].filter((each) => each.getBoundingClientRect().top < 590).pop();
+      const box = row.getBoundingClientRect();
+      return { x: box.left + 60, y: Math.min(box.bottom - 3, 598) };
+    });
+    await tab.mouse.move(target.x, target.y - 4, { steps: 6 });
+    await tab.mouse.move(target.x, target.y, { steps: 3 });
     await tab.mouse.up();
   },
-  steps: [{ t: "drag", type: "dragstart", sel: `${item(20)} .okf-list-editor-handle` },
-    { t: "drag", type: "drop", sel: item(25), y: 599 }, { t: "drag", type: "dragend", sel: `${item(25)} .okf-list-editor-handle`, moved: true }] });
+  before: async (tab) => {
+    await tab.evaluate(() => window.__perform([{ t: "drag", type: "dragstart", sel: ".okf-list-editor-item:nth-of-type(25) .okf-list-editor-handle" },
+      { t: "scrollBy", by: -600 }]));
+    await settle(tab);
+  },
+  steps: [{ t: "dropAtBottom" }] });
 add({ name: "list: drag, page scrolled, released outside the list (dragend)", ...list,
   ready: async (tab) => { await openList(tab); await scrollSoTop(tab, item(10), 100); },
   act: async (tab) => {
@@ -407,7 +416,7 @@ add({ name: "label rename: opened on a label at the window's bottom", markdown: 
 add({ name: "contents column: Escape with the focus inside the open overlay", markdown: toc,
   ready: async (tab) => {
     await scrollTo(tab, 900);
-    await tab.click("[data-sphinx-preview-toc-toggle]");
+    await tab.evaluate(() => document.querySelector("[data-sphinx-preview-toc-toggle]").click());
     await atRest(tab);
     await focusQuietly(tab, "[data-sphinx-preview-toc-rail]");
     await atRest(tab);
@@ -432,6 +441,12 @@ function perform(steps) {
       const ready = window.__posted.find((each) => each.type === "previewReady");
       window.dispatchEvent(new MessageEvent("message", { data: { documentId: ready.documentId, revision: ready.revision,
         requestId: ready.requestId, type: "previewFrontmatterResult", editId, saved: false, error: "Refused." } }));
+    } else if (step.t === "dropAtBottom") {
+      const row = [...document.querySelectorAll(".okf-list-editor-item")].filter((each) => each.getBoundingClientRect().top < 590).pop();
+      const y = Math.min(row.getBoundingClientRect().bottom - 3, 598);
+      row.dispatchEvent(new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: new DataTransfer(), clientY: y }));
+      document.querySelector("[data-okf-list-item-input]:focus")?.closest(".okf-list-editor-item").querySelector(".okf-list-editor-handle")
+        .dispatchEvent(new DragEvent("dragend", { bubbles: true, dataTransfer: new DataTransfer() }));
     } else if (step.t === "drag") {
       element.dispatchEvent(new DragEvent(step.type, { bubbles: true, cancelable: true, dataTransfer: new DataTransfer(),
         ...(step.y === undefined ? {} : { clientY: step.y }) }));
@@ -477,6 +492,7 @@ async function run(browser, built, scenario, mode) {
     await scenario.ready(tab);
     await atRest(tab);
     let change;
+    if (mode !== "real" && scenario.before) await scenario.before(tab);
     if (mode === "control") {
       change = await tab.evaluate(changeHeight, [null, scenario.below]);
       await atRest(tab);
@@ -494,7 +510,8 @@ async function run(browser, built, scenario, mode) {
     const calls = (await callsOf(tab)).slice(from).map((call) => ({ ...call, source: sourceOf(built, call.bundleLine) }));
     const others = await tab.evaluate(() => window.__otherScrolls);
     const focused = await tab.evaluate(() => `${document.activeElement.tagName.toLowerCase()}.${document.activeElement.className}`);
-    return { start, rest: rested, reported: told.some((each) => Math.abs(each.scrollTop - rested) <= 1),
+    const note = scenario.note ? await scenario.note(tab) : "";
+    return { note, start, rest: rested, reported: told.some((each) => Math.abs(each.scrollTop - rested) <= 1),
       reportedAt: told.map((each) => Math.round(each.scrollTop)), calls, change, others, focused };
   } finally {
     await tab.close();
@@ -532,6 +549,7 @@ async function main() {
         second = `${round(inWindow.rest)} (${round(control.rest)}); ${calls}; pending ${inWindow.change.pending}, lost ${inWindow.change.lost} px ${inWindow.change.above ? "above" : "not above"}; reported ${inWindow.reported ? "yes" : `no [${inWindow.reportedAt}]`} (control ${control.reported ? "yes" : `no [${control.reportedAt}]`})`;
         taken = Math.abs(inWindow.rest - control.rest) > 1 ? "yes" : "no";
       }
+      if (first.note) lines.push(`| ${scenario.name} | note | ${first.note} | | | | | |`);
       const lost = first.calls.some((call) => Math.abs(call.after - call.before) > 0.5) && !first.reported;
       if (lost) taken = `yes, even with no other height change (rests at ${round(first.rest)}, not reported)`;
       for (const call of first.calls) {
@@ -543,7 +561,7 @@ async function main() {
     } catch (error) {
       lines.push(`| ${scenario.name} | ERROR | ${String(error.message || error).split("\n")[0].replaceAll("|", "/")} | | | | | |`);
     }
-    process.stdout.write(`${lines.at(-1)}\n`);
+    process.stdout.write(`${lines.filter((line) => line.startsWith(`| ${scenario.name} |`)).join("\n")}\n`);
     fs.writeFileSync(output, `${lines.join("\n")}\n`);
   }
   await browser.close();
