@@ -37,6 +37,8 @@ Grade: 3
 - `playbook/models.py`: the alias, the families per host and the refusals; `playbook/newest.py` and `forge/schemas_newest.py`: the notification.
 - `playbook/edit*.py` and `board/config_api.py`: `effort` as an editable key and the new fields of `config.get`.
 - Web client: `js/views/config*.js`, `js/model/choices.js`, a card variant in `ui/card.js`, new style sheets; the tab views and their sheets are removed. `DESIGN.md` is rewritten for the page.
+- `config.get` gives each host `words`, so the page compares a written name such as a bare `sonnet` by what it means.
+- Tests: the alias per host, the notification, and the page's logic with a node probe (`tests/web_config.mjs`).
 - Docs, rules text (`AGENTS.md`, `CONSTITUTION.md`) and the Configuration screenshots.
 
 ## Human decisions
@@ -55,10 +57,10 @@ Grade: 3
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [ ] Local gates at `5e3d40b`: None: the PR's CI is the pre-push gate
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `5e3d40b`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
