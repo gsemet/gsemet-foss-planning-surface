@@ -34,6 +34,7 @@ The ten failures:
 - `scripts/install_gitleaks.py`: one message per cause.
 - `scripts/node-test.mjs` and `node-test-signals.mjs`: parent check before stopping a process, signal reported.
 - `test/page/pageWait.ts`: page written with the byte order mark, state reported on a timeout.
+- Requirements (highlighting, render worker, gitleaks, test runner), `CHANGELOG.md` and the writing skill say the new behaviour.
 
 ## Impacts
 
@@ -72,9 +73,6 @@ Grade: 2
 - The line naming the signal that ended a test file is checked end to end on Linux only.
 - Other timing failures seen under load are left to a later change.
 
-<details>
-<summary>Details</summary>
-
 ## Human decisions
 
 - A very long code line is bounded by a fixed length and shown without colours above it, instead of a time limit.
@@ -82,14 +80,12 @@ Grade: 2
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates at `f3664a6`: every step of `just check` passed; the unit step ran 8423 tests, 0 failed
+- [x] Review: approved, committed as `f3664a6`
 - [ ] CI green
-
-</details>
 
 ## Internal references
 
