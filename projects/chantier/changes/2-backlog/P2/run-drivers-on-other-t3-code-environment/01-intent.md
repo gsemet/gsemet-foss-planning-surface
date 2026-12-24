@@ -4,13 +4,17 @@ Let the Foreman start a Driver on one of the environments linked to the user, so
 
 Where this text and an older answer differ, the latest answer in `02-answers.md` holds (Q43 and Q44 replace Q38).
 
-## How an environment is chosen (Q40 to Q44)
+## How an environment is chosen (Q40 to Q46)
 
 - The user describes each environment in the configuration (the Board's Configuration page is their starting idea): its name, free tags in their own words ("windows", "mac", "gpu"), and its number of slots. chantier ships no tag, hardcodes none and guesses none.
 - The Griller, when the grill shows a need, writes it in the CR in plain words ("this application needs a GPU").
 - When a Driver is to start, the Foreman judges: what the work needs, the tags, the free slots. Tags advise; no rule matches them automatically, and no project or CR carries a mandatory tag.
 - Slots are a hard limit: the Foreman never goes over them.
 - The CLI shows the environments, their tags and their slots. It does not choose.
+- An environment may also carry an optional free sentence, read by the Foreman ("my laptop, often closed in the evening").
+- The slots of each environment and the limit on Drivers across the surface both count.
+- When the only environment that fits is off or full, the CR waits, the Foreman tells the user why and goes on with the other CRs.
+- The Foreman gives its reason, in one line, only when a Driver goes elsewhere than the main machine.
 
 ## What must work once the Driver is elsewhere (Q37)
 

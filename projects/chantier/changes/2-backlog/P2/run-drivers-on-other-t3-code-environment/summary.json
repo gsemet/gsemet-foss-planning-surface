@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Run Drivers on other T3 Code environments (Foreman allocates)",
-  "summary": "P2, grilled enough, bound for batch-37: Drivers on other environments. The user's free tags advise, slots per environment limit, the Foreman decides; the Driver's machine observes, the Board records. Next: specification.",
+  "summary": "P2, grilled enough, bound for batch-37: Drivers on other environments. Free tags and a sentence advise, slots limit, the Foreman decides; the Driver's machine observes, the Board records. Being specified.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "01-intent.md": "02613533d1a24d58acefe6cc3b630c98adfcc28e7b4460d26ae8552616bab1c9",
-    "02-answers.md": "f6622b5cea97abe7d77f611c9a6af8714bcefb1c9963cb05695ec99ac1139f3e",
+    "01-intent.md": "586bc8886ebb41911348ca670466d0c6940bc4c7c8aedaad029d4268b5ef3eb7",
+    "02-answers.md": "366eb174f20151f7322a5db067374486705842cef6a8a541c163803a475a7f24",
     "intake/request.md": "f5b2770fc937b9a1c411c0ea92763cdcaef1eec7c78072baf5e292b6d825f8a8"
   },
-  "summarized": "2026-12-24T11:05:33Z"
+  "summarized": "2026-12-24T11:09:28Z"
 }

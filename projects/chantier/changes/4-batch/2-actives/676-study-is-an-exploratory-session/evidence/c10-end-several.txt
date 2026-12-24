@@ -1,0 +1,27 @@
+$ chantier file Why is it slow --title Why is it slow
+filed .agents/changes/1-inbox/why-is-it-slow; write the intent and grill the CR here
+(exit 0)
+# the study wrote 04-study-report.md
+folders:
+  1-inbox/why-is-it-slow: 04-study-report.md, intake
+$ chantier file Cache the reads: from why-is-it-slow, 04-study-report.md --title Cache the reads
+filed .agents/changes/1-inbox/cache-the-reads; write the intent and grill the CR here
+(exit 0)
+$ chantier file Drop the scan: from why-is-it-slow, 04-study-report.md --title Drop the scan
+filed .agents/changes/1-inbox/drop-the-scan; write the intent and grill the CR here
+(exit 0)
+$ chantier triage why-is-it-slow --done --note the owner's words
+archived .agents/changes/5-archives/261224-1107-why-is-it-slow: done with no PR, no batch
+(exit 0)
+folders:
+  1-inbox/cache-the-reads: intake
+  1-inbox/drop-the-scan: intake
+  5-archives/261224-1107-why-is-it-slow: 04-study-report.md, delivery.md, intake
+----- cache-the-reads/intake/request.md
+# Cache the reads
+
+Cache the reads: from why-is-it-slow, 04-study-report.md
+----- drop-the-scan/intake/request.md
+# Drop the scan
+
+Drop the scan: from why-is-it-slow, 04-study-report.md

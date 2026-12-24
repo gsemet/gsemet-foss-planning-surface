@@ -1,0 +1,15 @@
+$ chantier file Why is it slow --title Why is it slow
+filed .agents/changes/1-inbox/why-is-it-slow; write the intent and grill the CR here
+(exit 0)
+# the study wrote 04-study-report.md
+folders:
+  1-inbox/why-is-it-slow: 04-study-report.md, intake
+# grilled: 03-change-spec.md written beside the report
+$ chantier open why-is-it-slow --default-branch main
+opened batch-01 on claude: 1 CRs, 4 slots, parallel, steering foreman
+next: complete the brief .agents/changes/4-batch/brief.md, then start the Foreman: its first step is `brief foreman --batch <b> --epoch <n>`
+CR-101 Make it fast: 1-inbox/why-is-it-slow -> 4-batch/1-pending/101-why-is-it-slow
+watch: not running: for the Chief of Staff, start in the background: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" watch --after 1 --stream; after the user's no, at each user message: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" watch --once --after 1
+(exit 0)
+folders:
+  4-batch/1-pending/101-why-is-it-slow: 03-change-spec.md, 04-study-report.md, STATUS.json, STATUS.md, intake

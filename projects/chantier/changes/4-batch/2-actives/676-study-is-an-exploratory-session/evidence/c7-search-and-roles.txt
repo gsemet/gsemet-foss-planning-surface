@@ -1,0 +1,21 @@
+$ git grep --untracked -n -E "study-driver|study-pr" -- . ":!docs/release-notes" ":!evals/results"   (lines cut at 160)
+skills/chantier/roles.yaml:23:  study-driver: researcher
+skills/chantier/scripts/cli/src/chantier/core/driver_roles.py:12:    "study": "study-driver",
+skills/chantier/scripts/cli/tests/test_cost_shares.py:87:        "study-driver",
+skills/chantier/scripts/cli/tests/test_help_topics.py:32:# CR-623 raised both by the `study-pr` topic and the cards' lines on a study with a PR.
+skills/chantier/scripts/cli/tests/test_study.py:239:    text = f"hosts:\n  {host_name}:\n    roles:\n      study-driver:\n        model: {model}\n"
+skills/chantier/scripts/cli/tests/test_study.py:243:    said = 'role "study-driver" is gone, ignored: set its models under "researcher"'
+skills/chantier/scripts/cli/tests/test_study.py:245:    path.write_text(text.replace("study-driver", "researcher"), encoding="utf-8")
+
+Why each stays:
+- roles.yaml:23                  the `gone` entry (C5)
+- core/driver_roles.py:12        the label of past spend (spec section 3, "Kept")
+- core/phases.py:5               comment on the `study` phase of past records
+- tests/test_brief_bytes.py      history lines of the byte figures
+- tests/test_cost_shares.py:87   past spend under the old label
+- tests/test_help_topics.py:32   history comment of the byte figures
+- tests/test_study.py            the "is gone" warning (C5)
+
+$ just roles
+uv run --locked python scripts/roles_check.py 
+roles: 22 roles, 17 wrappers on 2 hosts agree

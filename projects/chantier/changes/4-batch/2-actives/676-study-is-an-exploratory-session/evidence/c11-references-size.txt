@@ -1,0 +1,4 @@
+Size of skills/chantier/references (bytes, LF line ends).
+before (origin/main 64087745, git ls-tree -r -l): 730840 in 250 files
+after (this worktree):                            729606 in 249 files
+difference:                                       -1234

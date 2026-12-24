@@ -200,3 +200,12 @@ The user: finalize the grill and send it to the Chief of Staff, to be planned in
 Proposed by the Griller, not answered by the user (the specification must not state them as the user's decisions): a free sentence per environment beside its tags; one line from the Foreman saying why it chose an environment; how an environment's slots combine with `surface.slots`.
 
 Destination: running batch batch-37.
+
+## Q46 Four last questions (2026-12-24)
+Answered by the user; the three points Q45 listed as only proposed are now decided:
+1. Limits: both count. The Foreman respects each environment's slots and the limit on Drivers across the surface (example: 2 + 2 + 1 slots with a limit of 4 gives at most 4 Drivers).
+2. The only environment that fits is off or full: the CR waits, the Foreman tells the user why, and goes on with the other CRs. It does not try an environment that does not fit.
+3. Beside its tags, an environment has an optional free sentence that the Foreman reads (example: "my laptop, often closed in the evening, no CUDA").
+4. The Foreman gives its reason in one line only when a Driver goes elsewhere than the user's main machine ("CR-612 -> Mac, needs the GPU"); nothing for the ordinary case.
+
+Destination: running batch batch-37.

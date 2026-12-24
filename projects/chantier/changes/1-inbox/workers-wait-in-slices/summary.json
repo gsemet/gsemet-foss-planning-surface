@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "title": "Workers wait for a long command in slices, so their cache stays warm",
-  "summary": "Filed 2026-12-24 from the study of calls, for batch-37. A worker waiting 8 to 10 minutes in one command loses its 5-minute cache: 70 waits in batch-37. Wait in calls of 4 minutes at most; simulated gain 0.73 dollar per CR. Needs one real trial. Intent not written yet.",
+  "summary": "Filed 2026-12-24 from the study of calls. Withdrawn from batch-37 by the owner the same day: a technical limit of subagents; the cache lifetime of subagents goes to another CR of theirs. Not specified; stays in the inbox until the owner places it.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "84de91d1fd223ccd5496cda4723a7164f4089c115e2297e9bc43481c89f88952",
+    "02-answers.md": "70abd58a576af0eb63c784687ea8ee48a9e435afa7b6644271e5541f1a5e65f8",
     "intake/request.md": "bb92100afecbd0f537327e1fafb51d972370300bc5e8b89966450de254b8fdd3"
   },
-  "summarized": "2026-12-24T11:07:31Z"
+  "summarized": "2026-12-24T11:09:11Z"
 }
