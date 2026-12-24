@@ -1,0 +1,10 @@
+1794 text files at 59ecf6a (release notes, changelog, eval results, uv.lock left out)
+== part 3 (evals): 0 hit(s)
+== part 3 (CONTRIBUTING): 1 hit(s)
+   evals/README.md: ...et |  Every chantier batch ends with the closing cost eval, as [`AGENTS.md`](../AGENTS.md) says; its figures and those of its baselines are `results/cost-<...
+== part 3 (launcher): 0 hit(s)
+== the 'no setup' bullet: 0 hit(s)
+== the 'one Python package' bullet: 0 hit(s)
+== AGENTS.md near a moved subject: 2 hit(s)
+   CONSTITUTION.md: ...hange its package. A new exception is written here, not in `AGENTS.md`.  # Index  - The scope of the CLI and how a tool is added - No setup, the files written and the network - The package and how it...
+   docs/use-cases.md: ...h a recommended answer, and offers to write that answer in `AGENTS.md`. There is no other configuration: every agent reads `AGENTS.md`, at every session, and chantier writes only in `.agents/changes/`, and fast-forwards a clean main check...
