@@ -48,14 +48,14 @@ An agent that touches configuration, written files, the network or the way the C
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `59ecf6a`: `just scenario` on Windows, passed. The other checks are the PR's CI, which is the pre-push gate
-- [x] Evidence: before at `b0979ff`, after at `59ecf6a`
-- [x] Review: approved, committed as `59ecf6a`
-- [ ] Verified at `59ecf6a`
-- [ ] CI green at `59ecf6a`
+- [x] Local gates at `f9f9156` (carried from `59ecf6a`): `just scenario` on Windows, passed. The other checks are the PR's CI, which is the pre-push gate
+- [x] Evidence: before at `35cb2da`, after at `f9f9156` (carried from `59ecf6a`)
+- [x] Review: approved, at `f9f9156` (carried from `59ecf6a`)
+- [x] Verified at `f9f9156` (carried from `59ecf6a`)
+- [x] CI green at `f9f9156`
 
 </details>
 
 ## Internal references
 
-CR-680, batch-37, stacked on CR-676's branch. Study `study-fuse-command-sequences`, proposal 4.
+CR-680, batch-37, at the bottom of its stack. Study `study-fuse-command-sequences`, proposal 4.

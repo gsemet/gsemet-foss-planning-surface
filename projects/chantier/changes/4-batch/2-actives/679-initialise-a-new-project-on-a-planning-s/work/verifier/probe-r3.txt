@@ -1,0 +1,143 @@
+head 78921b14e04feb7af8bb17c70c0724982b9a0d84
+
+===== A. a password on project.md's Remote: line: init, init --remote <clean>, preflight
+- bare/hash: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+    init said: error: init: the remote's URL (project.md's Remote: line) holds a user name or a password, which project.md would publish: nothing written; run init with --remote <url> without them
+    init --remote differs: 
+    preflight P8: P8 FAIL no clone of the project at <scratch>/a1/Hello-World (remote https://github.com/octocat/Hello-World): clone it there
+- bare/question: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- bare/slash: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- bare/space: init exit 0, wrote nothing False; password printed by: none; written elsewhere: none
+    init: exists  projects/Hello-World/project.md | created projects/Hello-World/checkout.yml | created projects/Hello-World/chantier.yaml | created projects/Hello-World/changes/1-inbox | created projects/Hello-World/changes/2-backlog | created projects/Hello-World/changes/3-ready | created projects/Hello-World/changes/4-batch/1-pending | created projects/Hello-World/changes/4-batch/2-actives | created projects/Hello-World/changes/4-batch/3-done | created projects/Hello-World/changes/5-archives | created projects/Hello-World/changes/6-trash | propose <scratch>/a4/u:pa/AGENTS.md: the surface has no origin, which the `- planning:` line needs: add one, then run init again | propose README.md: | [Hello-World](projects/Hello-World/project.md) | <description> | | left: remote unreachable: fatal: unable to access 'https://u:pa/': URL rejected: Port number was not a decimal number between 0 and 65535 | left: clone missing: on the user's yes, run git clone https://u:pa "<scratch>/a4/u:pa" | left: planning sync not running: what was written is not published until a Chantier Board starts | planning sync: not running: written on this machine, not published; a Chantier Board started later publishes it
+    init --remote: exists  projects/Hello-World/project.md | exists  projects/Hello-World/checkout.yml | exists  projects/Hello-World/chantier.yaml | exists  projects/Hello-World/changes/1-inbox | exists  projects/Hello-World/changes/2-backlog | exists  projects/Hello-World/changes/3-ready | exists  projects/Hello-World/changes/4-batch/1-pending | exists  projects/Hello-World/changes/4-batch/2-actives | exists  projects/Hello-World/changes/4-batch/3-done | exists  projects/Hello-World/changes/5-archives | exists  projects/Hello-World/changes/6-trash | differs projects/Hello-World/project.md: says Remote: https://github.com/octocat/Hello-World; put: - Remote: [octocat/Hello-World](https://github.com/octocat/Hello-World) | propose <scratch>/a4/u:pa/AGENTS.md: the surface has no origin, which the `- planning:` line needs: add one, then run init again | propose README.md: | [Hello-World](projects/Hello-World/project.md) | <description> | | left: clone missing: on the user's yes, run git clone https://github.com/octocat/Hello-World "<scratch>/a4/u:pa" | left: planning sync not running: what was written is not published until a Chantier Board starts | planning sync: not running: written on this machine, not publ
+    preflight: P1 ok   host is a T3 Code thread | P4 ok   the plugin's agents are at 0.19.0 on t3code | P5 ok   chantier 0.19.0, uv and git found | P6 FAIL session folder <home>\Projets\gsemet-foss-planning-surface is neither the surface's checkout <scratch>\a4\s nor the project's clone <scratch>\a4\u:pa: start the session in one of them | P7 ok   not a linked worktree | P8 FAIL no clone of the project at <scratch>/a4/u:pa (remote https://u:pa): clone it there | P12 ok   projects/Hello-World/chantier.yaml valid: 0 roles configured | P11 ok   the surface is on its default branch (main) | P13 warn planning sync: not running: writes to the surface are refused (but the inbox's and the backlog's, written with `--unpublished`, and what `init` creates, kept on this machine unpublished; for an isolated Griller: `help griller-offline`); for the Chief of Staff: start the watcher, which starts the Chantier Board (the "watch: not running" line's command), or, on a host that cannot run the watcher, $CHANTIER board --seat <session id> --forge-always | P14 ok   no 
+- bare/at: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- bare/plain: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- bare/all: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- link/hash: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- link/question: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- link/slash: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- link/space: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- link/at: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- link/plain: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- link/all: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- backtick/hash: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- backtick/question: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- backtick/slash: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- backtick/space: init exit 0, wrote nothing False; password printed by: none; written elsewhere: none
+    init: exists  projects/Hello-World/project.md | created projects/Hello-World/checkout.yml | created projects/Hello-World/chantier.yaml | created projects/Hello-World/changes/1-inbox | created projects/Hello-World/changes/2-backlog | created projects/Hello-World/changes/3-ready | created projects/Hello-World/changes/4-batch/1-pending | created projects/Hello-World/changes/4-batch/2-actives | created projects/Hello-World/changes/4-batch/3-done | created projects/Hello-World/changes/5-archives | created projects/Hello-World/changes/6-trash | propose <scratch>/a18/u:pa/AGENTS.md: the surface has no origin, which the `- planning:` line needs: add one, then run init again | propose README.md: | [Hello-World](projects/Hello-World/project.md) | <description> | | left: remote unreachable: fatal: unable to access 'https://u:pa/': URL rejected: Port number was not a decimal number between 0 and 65535 | left: clone missing: on the user's yes, run git clone https://u:pa "<scratch>/a18/u:pa" | left: planning sync not running: what was written is not published until a Chantier Board starts | planning sync: not running: written on this machine, not published; a Chantier Board started later publishes it
+    init --remote: exists  projects/Hello-World/project.md | exists  projects/Hello-World/checkout.yml | exists  projects/Hello-World/chantier.yaml | exists  projects/Hello-World/changes/1-inbox | exists  projects/Hello-World/changes/2-backlog | exists  projects/Hello-World/changes/3-ready | exists  projects/Hello-World/changes/4-batch/1-pending | exists  projects/Hello-World/changes/4-batch/2-actives | exists  projects/Hello-World/changes/4-batch/3-done | exists  projects/Hello-World/changes/5-archives | exists  projects/Hello-World/changes/6-trash | differs projects/Hello-World/project.md: says Remote: `https://github.com/octocat/Hello-World`; put: - Remote: [octocat/Hello-World](https://github.com/octocat/Hello-World) | propose <scratch>/a18/u:pa/AGENTS.md: the surface has no origin, which the `- planning:` line needs: add one, then run init again | propose README.md: | [Hello-World](projects/Hello-World/project.md) | <description> | | left: clone missing: on the user's yes, run git clone https://github.com/octocat/Hello-World "<scratch>/a18/u:pa" | left: planning sync not running: what was written is not published until a Chantier Board starts | planning sync: not running: written on this machine, not 
+    preflight: P1 ok   host is a T3 Code thread | P4 ok   the plugin's agents are at 0.19.0 on t3code | P5 ok   chantier 0.19.0, uv and git found | P6 FAIL session folder <home>\Projets\gsemet-foss-planning-surface is neither the surface's checkout <scratch>\a18\s nor the project's clone <scratch>\a18\u:pa: start the session in one of them | P7 ok   not a linked worktree | P8 FAIL no clone of the project at <scratch>/a18/u:pa (remote https://u:pa): clone it there | P12 ok   projects/Hello-World/chantier.yaml valid: 0 roles configured | P11 ok   the surface is on its default branch (main) | P13 warn planning sync: not running: writes to the surface are refused (but the inbox's and the backlog's, written with `--unpublished`, and what `init` creates, kept on this machine unpublished; for an isolated Griller: `help griller-offline`); for the Chief of Staff: start the watcher, which starts the Chantier Board (the "watch: not running" line's command), or, on a host that cannot run the watcher, $CHANTIER board --seat <session id> --forge-always | P14 ok   
+- backtick/at: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- backtick/plain: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- backtick/all: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- ssh/hash: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- ssh/question: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- ssh/slash: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- ssh/space: init exit 0, wrote nothing False; password printed by: none; written elsewhere: none
+    init: exists  projects/Hello-World/project.md | created projects/Hello-World/checkout.yml | created projects/Hello-World/chantier.yaml | created projects/Hello-World/changes/1-inbox | created projects/Hello-World/changes/2-backlog | created projects/Hello-World/changes/3-ready | created projects/Hello-World/changes/4-batch/1-pending | created projects/Hello-World/changes/4-batch/2-actives | created projects/Hello-World/changes/4-batch/3-done | created projects/Hello-World/changes/5-archives | created projects/Hello-World/changes/6-trash | propose <scratch>/a25/git:pa/AGENTS.md: the surface has no origin, which the `- planning:` line needs: add one, then run init again | propose README.md: | [Hello-World](projects/Hello-World/project.md) | <description> | | left: remote unreachable: fatal: no path specified; see 'git help pull' for valid url syntax | left: clone missing: on the user's yes, run git clone ssh://git:pa "<scratch>/a25/git:pa" | left: planning sync not running: what was written is not published until a Chantier Board starts | planning sync: not running: written on this machine, not published; a Chantier Board started later publishes it
+    init --remote: exists  projects/Hello-World/project.md | exists  projects/Hello-World/checkout.yml | exists  projects/Hello-World/chantier.yaml | exists  projects/Hello-World/changes/1-inbox | exists  projects/Hello-World/changes/2-backlog | exists  projects/Hello-World/changes/3-ready | exists  projects/Hello-World/changes/4-batch/1-pending | exists  projects/Hello-World/changes/4-batch/2-actives | exists  projects/Hello-World/changes/4-batch/3-done | exists  projects/Hello-World/changes/5-archives | exists  projects/Hello-World/changes/6-trash | differs projects/Hello-World/project.md: says Remote: ssh://github.com/octocat/Hello-World; put: - Remote: [octocat/Hello-World](https://github.com/octocat/Hello-World) | propose <scratch>/a25/git:pa/AGENTS.md: the surface has no origin, which the `- planning:` line needs: add one, then run init again | propose README.md: | [Hello-World](projects/Hello-World/project.md) | <description> | | left: clone missing: on the user's yes, run git clone https://github.com/octocat/Hello-World "<scratch>/a25/git:pa" | left: planning sync not running: what was written is not published until a Chantier Board starts | planning sync: not running: written on this machine, not 
+    preflight: P1 ok   host is a T3 Code thread | P4 ok   the plugin's agents are at 0.19.0 on t3code | P5 ok   chantier 0.19.0, uv and git found | P6 FAIL session folder <home>\Projets\gsemet-foss-planning-surface is neither the surface's checkout <scratch>\a25\s nor the project's clone <scratch>\a25\git:pa: start the session in one of them | P7 ok   not a linked worktree | P8 FAIL no clone of the project at <scratch>/a25/git:pa (remote ssh://git:pa): clone it there | P12 ok   projects/Hello-World/chantier.yaml valid: 0 roles configured | P11 ok   the surface is on its default branch (main) | P13 warn planning sync: not running: writes to the surface are refused (but the inbox's and the backlog's, written with `--unpublished`, and what `init` creates, kept on this machine unpublished; for an isolated Griller: `help griller-offline`); for the Chief of Staff: start the watcher, which starts the Chantier Board (the "watch: not running" line's command), or, on a host that cannot run the watcher, $CHANTIER board --seat <session id> --forge-always | P14 o
+- ssh/at: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- ssh/plain: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- ssh/all: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- noscheme/hash: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- noscheme/question: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- noscheme/slash: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- noscheme/space: init exit 0, wrote nothing False; password printed by: ['init --remote']; written elsewhere: none
+    init: exists  projects/Hello-World/project.md | created projects/Hello-World/checkout.yml | created projects/Hello-World/chantier.yaml | created projects/Hello-World/changes/1-inbox | created projects/Hello-World/changes/2-backlog | created projects/Hello-World/changes/3-ready | created projects/Hello-World/changes/4-batch/1-pending | created projects/Hello-World/changes/4-batch/2-actives | created projects/Hello-World/changes/4-batch/3-done | created projects/Hello-World/changes/5-archives | created projects/Hello-World/changes/6-trash | propose <scratch>/a32/pa/AGENTS.md: the surface has no origin, which the `- planning:` line needs: add one, then run init again | propose README.md: | [Hello-World](projects/Hello-World/project.md) | <description> | | left: remote unreachable: ssh: Could not resolve hostname git: Name or service not known fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. | left: clone missing: on the user's yes, run git clone git:pa "<scratch>/a32/pa" | left: planning sync not running: what was written is not published until a Chantier Board starts | planning sync: not running: written on this machine,
+    init --remote: exists  projects/Hello-World/project.md | exists  projects/Hello-World/checkout.yml | exists  projects/Hello-World/chantier.yaml | exists  projects/Hello-World/changes/1-inbox | exists  projects/Hello-World/changes/2-backlog | exists  projects/Hello-World/changes/3-ready | exists  projects/Hello-World/changes/4-batch/1-pending | exists  projects/Hello-World/changes/4-batch/2-actives | exists  projects/Hello-World/changes/4-batch/3-done | exists  projects/Hello-World/changes/5-archives | exists  projects/Hello-World/changes/6-trash | differs projects/Hello-World/project.md: says Remote: git:pa s3cret@github.com:octocat/Hello-World.git; put: - Remote: [octocat/Hello-World](https://github.com/octocat/Hello-World) | propose <scratch>/a32/pa/AGENTS.md: the surface has no origin, which the `- planning:` line needs: add one, then run init again | propose README.md: | [Hello-World](projects/Hello-World/project.md) | <description> | | left: clone missing: on the user's yes, run git clone https://github.com/octocat/Hello-World "<scratch>/a32/pa" | left: planning sync not running: what was written is not published until a Chantier Board starts | planning sync: not running: written on this machine, 
+    preflight: P1 ok   host is a T3 Code thread | P4 ok   the plugin's agents are at 0.19.0 on t3code | P5 ok   chantier 0.19.0, uv and git found | P6 FAIL session folder <home>\Projets\gsemet-foss-planning-surface is neither the surface's checkout <scratch>\a32\s nor the project's clone <scratch>\a32\pa: start the session in one of them | P7 ok   not a linked worktree | P8 FAIL no clone of the project at <scratch>/a32/pa (remote git:pa): clone it there | P12 ok   projects/Hello-World/chantier.yaml valid: 0 roles configured | P11 ok   the surface is on its default branch (main) | P13 warn planning sync: not running: writes to the surface are refused (but the inbox's and the backlog's, written with `--unpublished`, and what `init` creates, kept on this machine unpublished; for an isolated Griller: `help griller-offline`); for the Chief of Staff: start the watcher, which starts the Chantier Board (the "watch: not running" line's command), or, on a host that cannot run the watcher, $CHANTIER board --seat <session id> --forge-always | P14 ok   no other b
+- noscheme/at: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- noscheme/plain: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+- noscheme/all: init exit 1, wrote nothing True; password printed by: none; written elsewhere: none
+
+===== B. --remote with a password: refused, nothing written, not repeated
+- bare/hash: exit 1, wrote nothing True, printed False
+- bare/question: exit 1, wrote nothing True, printed False
+- bare/slash: exit 1, wrote nothing True, printed False
+    said: error: init: the remote's URL (--remote) holds a user name or a password, which project.md would publish: nothing written; run init with --remote <url> without them
+- bare/space: exit 1, wrote nothing True, printed False
+- bare/at: exit 1, wrote nothing True, printed False
+- bare/plain: exit 1, wrote nothing True, printed False
+- bare/all: exit 1, wrote nothing True, printed False
+- ssh/hash: exit 1, wrote nothing True, printed False
+- ssh/question: exit 1, wrote nothing True, printed False
+- ssh/slash: exit 1, wrote nothing True, printed False
+- ssh/space: exit 1, wrote nothing True, printed False
+- ssh/at: exit 1, wrote nothing True, printed False
+- ssh/plain: exit 1, wrote nothing True, printed False
+- ssh/all: exit 1, wrote nothing True, printed False
+- noscheme/hash: exit 1, wrote nothing True, printed False
+- noscheme/question: exit 1, wrote nothing True, printed False
+- noscheme/slash: exit 1, wrote nothing True, printed False
+- noscheme/space: exit 0, wrote nothing False, printed True
+    created projects/ in <scratch>/b53/s, taken as the planning surface | created projects/Hello-World/project.md | created projects/Hello-World/checkout.yml | created projects/Hello-World/chantier.yaml | created projects/Hello-World/changes/1-inbox | created projects/Hello-World/changes/2-backlog | created projects/Hello-World/changes/3-ready | created projects/Hello-World/changes/4-batch/1-pending | created projects/Hello-World/changes/4-batch/2-actives | created projects/Hello-World/changes/4-batch/3-done | created projects/Hello-World/changes/5-archives | created projects/Hello-World/changes/6-trash | propose <scratch>/b53/Hello-World/AGENTS.md: the surface has no origin, which the `- planning:` line needs: add one, then run init again | propose README.md: | [Hello-World](projects/Hello-World/project.md) | <description> | | left: remote unreachable: ssh: Could not resolve hostname git: Name or service not known fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. | left: clone missing: on the user's yes, run git clone 'git:pa s3cret@github.com:octocat/Hello-World.git' "<home>/Projets/gsemet-foss-planning-surf
+- noscheme/at: exit 1, wrote nothing True, printed False
+- noscheme/plain: exit 1, wrote nothing True, printed False
+- noscheme/all: exit 1, wrote nothing True, printed False
+
+===== C. a clone's origin with a password (checkout.yml -> .repo)
+- bare/hash: exit 1, wrote nothing True, printed False
+- bare/question: exit 1, wrote nothing True, printed False
+- bare/slash: exit 1, wrote nothing True, printed False
+- bare/space: exit 1, wrote nothing True, printed False
+- bare/at: exit 1, wrote nothing True, printed False
+- bare/plain: exit 1, wrote nothing True, printed False
+- bare/all: exit 1, wrote nothing True, printed False
+- ssh/hash: exit 1, wrote nothing True, printed False
+- ssh/question: exit 1, wrote nothing True, printed False
+- ssh/slash: exit 1, wrote nothing True, printed False
+- ssh/space: exit 1, wrote nothing True, printed False
+- ssh/at: exit 1, wrote nothing True, printed False
+- ssh/plain: exit 1, wrote nothing True, printed False
+- ssh/all: exit 1, wrote nothing True, printed False
+- noscheme/hash: exit 1, wrote nothing True, printed False
+- noscheme/question: exit 1, wrote nothing True, printed False
+- noscheme/slash: exit 1, wrote nothing True, printed False
+- noscheme/space: exit 0, wrote nothing False, printed False
+    created projects/Hello-World/project.md | exists  projects/Hello-World/checkout.yml | created projects/Hello-World/chantier.yaml | created projects/Hello-World/changes/1-inbox | created projects/Hello-World/changes/2-backlog | created projects/Hello-World/changes/3-ready | created projects/Hello-World/changes/4-batch/1-pending | created projects/Hello-World/changes/4-batch/2-actives | created projects/Hello-World/changes/4-batch/3-done | created projects/Hello-World/changes/5-archives | created projects/Hello-World/changes/6-trash | propose projects/Hello-World/.repo/AGENTS.md: the surface has no origin, which the `- planning:` line needs: add one, then run init again | propose README.md: | [Hello-World](projects/Hello-World/project.md) | <description> | | left: remote unreachable: ssh: Could not resolve hostname git: Name or service not known fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. | left: no long gate command: the clone's root chantier.yaml has no long_gate.commands; see help init-checks | left: planning sync not running: what was written is not published until a Chantier Board starts | planning sync: not running: written on this machine, not published; a Chantier Board started later publishes it
+- noscheme/at: exit 1, wrote nothing True, printed False
+- noscheme/plain: exit 1, wrote nothing True, printed False
+- noscheme/all: exit 1, wrote nothing True, printed False
+
+===== D. a password in the surface's origin: not in the proposed planning line
+- hash: exit 0, printed False; propose <scratch>/d78/demo/AGENTS.md: - planning: https://github.com/a/plan.git, projects/demo
+- question: exit 0, printed False; propose <scratch>/d79/demo/AGENTS.md: - planning: https://github.com/a/plan.git, projects/demo
+- slash: exit 0, printed False; propose <scratch>/d80/demo/AGENTS.md: - planning: https://github.com/a/plan.git, projects/demo
+- space: exit 0, printed False; propose <scratch>/d81/demo/AGENTS.md: - planning: https://github.com/a/plan.git, projects/demo
+- at: exit 0, printed False; propose <scratch>/d82/demo/AGENTS.md: - planning: https://github.com/a/plan.git, projects/demo
+- plain: exit 0, printed False; propose <scratch>/d83/demo/AGENTS.md: - planning: https://github.com/a/plan.git, projects/demo
+- all: exit 0, printed False; propose <scratch>/d84/demo/AGENTS.md: - planning: https://github.com/a/plan.git, projects/demo
+
+===== E. no false refusal; prose and URLs without a password stay as written
+- --remote git@github.com:octocat/Hello-World.git: exit 0; project.md ['- Remote: [octocat/Hello-World](git@github.com:octocat/Hello-World.git)']
+- --remote ssh://git@github.com/octocat/Hello-World: exit 0; project.md ['- Remote: [octocat/Hello-World](ssh://git@github.com/octocat/Hello-World)']
+- --remote https://github.com/octocat/Hello-World: exit 0; project.md ['- Remote: [octocat/Hello-World](https://github.com/octocat/Hello-World)']
+- --remote ssh://git@github.com:22/octocat/Hello-World: exit 0; project.md ['- Remote: [octocat/Hello-World](ssh://git@github.com:22/octocat/Hello-World)']
+- prose on the Remote: line: exit 0; ['differs projects/demo/project.md: says Remote: https://x.org:8 see https://github.com and mail me@x.org; put: - Remote: [octocat/Hello-World](https://github.com/octocat/Hello-World)']
+
+===== F. the other C9 refusals and the accepted bare root
+- other/x: exit 1, unchanged True
+    error: init: <scratch>/f/s/other/x is not <scratch>/f/s/projects/<name> (a name of letters, digits, `_`, `
+- projects/a/b: exit 1, unchanged True
+    error: init: <scratch>/f/s/projects/a/b is not <scratch>/f/s/projects/<name> (a name of letters, digits, `
+- name .hid: exit 1, unchanged True
+    error: init: <scratch>/f/s/projects/.hid is not <scratch>/f/s/projects/<name> (a name of letters, digits, 
+- name -x: exit 1, unchanged True
+    error: init: <scratch>/f/s/projects/-x is not <scratch>/f/s/projects/<name> (a name of letters, digits, `_
+- name with a space: exit 1, unchanged True
+    error: init: <scratch>/f/s/projects/a b is not <scratch>/f/s/projects/<name> (a name of letters, digits, `
+- the surface root: exit 1, unchanged True
+    error: init: <scratch>/f/s is not <scratch>/f/s/projects/<name> (a name of letters, digits, `_`, `.` and `
+- another command, missing folder: exit 1, unchanged True
+    error: no project folder <scratch>\f\s\projects\nope in a planning surface
+- linked worktree: exit 2, unchanged True
+    error: init: <scratch>/f/wt is a linked worktree: run init in the surface's main checkout: nothing written
+- root with .agents/changes/: exit 2, unchanged True
+    error: init: <scratch>/fcode/s holds .agents/changes/: a repository that plans in its own folder is not made a planning surface: nothing written
+- --remote with no surface: exit 1, unchanged True
+    error: init: <scratch>/fplain is not <scratch>/fplain/projects/<name> (a name of letters, digits, `_`, `.`
+- root with neither: exit 0; ['created projects/ in <scratch>/fbare/s, taken as the planning surface']
+
+cases not as expected: ['A bare/space', 'A backtick/space', 'A ssh/space', 'A noscheme/space', 'B noscheme/space', 'C noscheme/space']
