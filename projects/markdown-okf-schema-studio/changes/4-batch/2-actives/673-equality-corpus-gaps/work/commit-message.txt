@@ -1,6 +1,5 @@
-test: balance the equality shards
+docs: put the requirements log in form
 
-Contributors get the equality result sooner: the shard that holds the
-shipped test documents no longer carries the included-files cases.
+Readers of the requirements log see each entry apart from the next one.
 
 Assisted-by: Claude:Sonnet-5.6
