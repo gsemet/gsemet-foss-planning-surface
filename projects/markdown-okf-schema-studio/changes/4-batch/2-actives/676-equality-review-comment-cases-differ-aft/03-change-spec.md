@@ -112,11 +112,4 @@ From `02-answers.md`, 2026-12-24:
 
 ## Open questions
 
-For the Chief of Staff:
-
-1. The cause is not in undo, and no reader sees the difference. This specification keeps the decision and fixes
-   the cause in the product, with one more measure per toggle. It does not promise equal bars out of view after
-   every sequence of scrolls (see "Out of scope"). Is that limit accepted? Recommended: yes. The alternative is a
-   test that ignores bars outside the view, with no product change.
-2. Removing the mark also makes the nine cases of `docs/how-we-test.md` count, which the request does not name.
-   Is that accepted? Recommended: yes, they already pass and their stated reason is no longer true.
+None. Both answered by the Chief of Staff (02-answers.md): the limit is accepted, the nine `docs/how-we-test.md` cases count.

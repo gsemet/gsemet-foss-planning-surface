@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Keep the page in place when the focus moves or is given back",
+  "summary": "Specified, no open question. A Chromium run first shows which focus calls move the page; only those change. Focus moves keep their scroll after a height change; closing the find bar or a dialog gives the focus back without scrolling, so Escape stays on the match. No failure seen yet.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "75db5c767d2e715d6e496ddfc13c4dc4601d15cce689ce5cee532edcc1dfe066",
+    "03-change-spec.md": "0b7c8a545dffd8fbbd8d92b4ce765fdd2052251f424d36bf014579fbf9d84a76",
+    "intake/request.md": "c2665f7f641b0a31f67eb7ad9ad1c85a65f240e76ee6a6f1beb71f6979e9f86f",
+    "intake/spec-before-split.md": "58d4584e29d4f39e66aecdc14ebe5274bdd9454c3b3729b77f75dcc8b20dc673"
+  },
+  "summarized": "2026-12-24T09:23:19Z"
+}
