@@ -19,6 +19,13 @@ The Chief of Staff, routine points (the owner may change them):
   frame, a clip is never faked. Clip names and their places in the documentation do not change.
   One pull request.
 
+The owner (2026-12-25), on the specification's two open questions on `discussions-in-markdown`:
+
+- redo-clips-Q5 (open question 1): drop today's Resolve beat and the CFM specification beat.
+- redo-clips-Q6 (open question 2): once the agent has made the change, the reader clicks **Resolve**
+  on the thread. This is the end of the new story: the reader closes it, the agent never resolves or
+  deletes a thread.
+
 Spec critic: not due (documentation and clips only).
 
 Destination: running batch batch-16.

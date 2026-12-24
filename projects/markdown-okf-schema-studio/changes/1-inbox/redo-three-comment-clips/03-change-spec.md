@@ -11,12 +11,12 @@ A reader of `docs/user/review-comments.md` understands three comment features fr
 - **moving the edges of a comment**: from a plain text, to a comment, to the same comment on another
   passage;
 - **a discussion in the Markdown file**: a reader and an agent talk in a thread, the reader asks for a
-  change, and the change appears in Studio.
+  change, the change appears in Studio, and the reader resolves the thread.
 
 The owner watched the three clips delivered by CR-664 (PR #785) on 2026-12-24 and asked for these
 stories. The clips are filmed again, under the same names and at the same places in the documentation.
 
-## Decisions (2026-12-24)
+## Decisions (2026-12-24 and 2026-12-25)
 
 | # | By | Decision |
 |---|---|---|
@@ -25,6 +25,8 @@ stories. The clips are filmed again, under the same names and at the same places
 | Q2 | Chief of Staff | "Relative to the file" means the pixels of the picture itself (SwRS-MDOKFSTUDIO-REVIEW-067). The clip shows this on screen, on the raw Markdown |
 | Q3 | Chief of Staff | Order of `discussions-in-markdown`: a first comment exists or is written by the reader, the agent adds one, the reader answers with the third |
 | Q4 | Chief of Staff | The rules of CR-664 hold: documentation only; the Chief of Staff approves the storyboards; the owner judges the clips; no username, home folder or author name readable in any frame; a clip is never faked. Clip names and places do not change. One pull request |
+| Q5 | Owner | `discussions-in-markdown` drops today's Resolve beat and the CFM specification beat |
+| Q6 | Owner | Once the agent has made the change, the reader clicks **Resolve** on the thread: this ends the new story. The agent never resolves or deletes a thread |
 
 The owner may change the points of the Chief of Staff. No spec critic: documentation and clips only.
 
@@ -92,16 +94,23 @@ disk that the markers stand around the final passage and that the message is unc
 3. The reader answers with the third, which asks the agent to change the text and to add a picture
    below.
 4. The agent changes the text and adds the picture below it. Both appear in Studio and in the raw text.
-   The popover is closed by then, so that the picture is in full view.
+   The popover is closed by then, so that the picture is in full view long enough to be seen.
+5. The reader opens the thread again and clicks **Resolve**. The thread is shown as resolved in Studio,
+   and its header in the raw text says `resolved`. The clip ends there.
 
+- The five beats fit in 30 s, the kit's limit. If the trial take is longer, the first comment is already
+  in the file at the start (Q3 allows it) and the texts typed are shortened; no beat is dropped.
+- The agent keeps the two markers around the changed text and leaves the thread block as it is: only the
+  reader's click resolves the thread.
 - The agent is the scenario writing the file on disk. Its label is `Agent`, never the name of a product
   or a model. No caption, name or picture suggests that a model ran, and the review notes of `clip.md`
   say that the agent is scripted.
 - The added picture is drawn for the clip and answers the reader's request.
-- `verify` checks on disk the three comments in order with their names (as they stood before the
-  agent's change, if the thread is then removed), the changed text and the picture below it.
-- Today's clip also shows **Resolve** and the CFM specification page: see open question 1. What becomes
-  of the thread after the change: see open question 2.
+- `verify` checks on disk the three comments in order with their names (`Reviewer` or `Agent`), the
+  markers around the changed text, the picture below it and the word `resolved` in the thread's header.
+  `run` checks that the thread is still open after the agent's change, before the reader's click.
+- Two beats of today's clip go: the old Resolve beat, with its zoom on the raw text, and the CFM
+  specification page, with its copy at setup, its link in `stage/release-plan.md` and its settings.
 
 ### 4. `docs/user/review-comments.md`
 
@@ -135,7 +144,6 @@ do what a storyboard expects, that is a finding to report; the scenario never hi
 - The window uses the kit's throwaway profile and a neutral stage: no username, home folder or personal
   path in the title, tabs, popover or raw text.
 - The only author labels are the roles `Reviewer` (the kit's profile) and `Agent` (the scripted agent).
-- If the CFM page is kept (open question 1), its example author names stay out of every frame, as today.
 
 ## Out of scope
 
@@ -163,7 +171,9 @@ do what a storyboard expects, that is a finding to report; the scenario never hi
 - **C3**: `comment-edge-grips`: the first frame shows a text with no comment in either pane; later frames
   show the comment saved, then its end and its start moved, with the markers moved in the raw text.
 - **C4**: `discussions-in-markdown`: the key frames show, in order, the first comment, the agent's, the
-  reader's request, then the changed text and the whole added picture in Studio.
+  reader's request, the changed text and the whole added picture in Studio with the thread still open,
+  then the thread resolved by the reader's click, in Studio and in the raw text. No CFM page is shown,
+  and the clip lasts at most 30 s.
 - **C5**: `just clip <clip> check` passes for each clip, the scenario's `verify` included, and the
   committed `check.json` is the one of the committed outputs.
 - **C6**: each caption is compared with what its frames show; none suggests a real model run, and the
@@ -176,14 +186,6 @@ do what a storyboard expects, that is a finding to report; the scenario never hi
 - **C10**: the diff touches only the three clip folders and `docs/user/review-comments.md`.
 - **C11**: `just check` passes before the push, and the pull request's CI is green at the same commit.
 
-## Open questions for the Chief of Staff
+## Open questions
 
-1. **`discussions-in-markdown`: do the Resolve beat and the CFM specification beat of today's clip go?**
-   The request and the answers do not mention them, and the owner had asked for the CFM page in this clip
-   in CR-664 (Q1). Recommendation: drop both. The new story has four beats within a 30 s limit, and it
-   ends better on the agent's change. The loss: no clip shows the CFM page any more.
-2. **`discussions-in-markdown`: what becomes of the thread once the agent has made the change?**
-   Recommendation: the agent keeps it, open, with its markers around the changed text. The discussion
-   then stays visible in the file, which is the subject of the clip, and it follows the rule the writing
-   skill gives Copilot: never resolve or delete a thread. The other choice is to remove it, as the agent
-   does in `comment-thread-in-file`.
+None.

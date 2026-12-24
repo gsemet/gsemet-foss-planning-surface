@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Redo three comment clips so each tells its whole story",
-  "summary": "Specification written, two open questions: drop the Resolve and CFM page beats, and keep or remove the thread at the end of the discussions clip. New takes of comment-picture-frame, comment-edge-grips and discussions-in-markdown, same names and places, one documentation PR.",
+  "summary": "Specification complete, no open question. New takes of comment-picture-frame (ends on the raw file), comment-edge-grips (starts from plain text) and discussions-in-markdown (ends on the reader's Resolve after the agent's change). Same names and places, one documentation PR.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "37a671569bf4c01dd3bda9a8c77b04b951b44ac991b7b46b2112e5898ae6e599",
-    "03-change-spec.md": "3de0649af1bd795215b464b28fffb0c3c4fc06a2f2e690961aaffa1ba541c7cc",
+    "02-answers.md": "6bd4e32e2ff943ee2f9a9f7ace8bb0868e5313a4f8059c009f9abc22e1eaf735",
+    "03-change-spec.md": "b34622368a93f79345d14b1f7cff679c6f7b4090dcceb72acf5d89785348097b",
     "intake/request.md": "64baa255c03e586dc6efdff297d00c4b384bdb91d6fdedb146e2d5bbac7ca7a5"
   },
-  "summarized": "2026-12-24T17:31:48Z"
+  "summarized": "2026-12-24T23:21:43Z"
 }
