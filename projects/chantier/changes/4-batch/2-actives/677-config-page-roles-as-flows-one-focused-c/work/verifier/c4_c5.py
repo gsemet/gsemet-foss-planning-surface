@@ -85,13 +85,12 @@ print("-----------------------")
 
 print("== refusals by config.put")
 now = read()
-sha = b.view()["sha256"]
 for label, change in (
     ("unknown effort t3code", {"host": "t3code", "role": "coder", "key": "effort", "value": "ultra"}),
     ("effort on copilot", {"host": "copilot", "role": "coder", "key": "effort", "value": "high"}),
 ):
     for dry in (True, False):
-        status, body = b.put([change], sha, dry)
+        status, body = b.put([change], b.view()["sha256"], dry)
         print(label, "dry" if dry else "save", status, json.dumps(body.get("data", body))[:260])
 print("   file unchanged by the refusals:", read() == now)
 

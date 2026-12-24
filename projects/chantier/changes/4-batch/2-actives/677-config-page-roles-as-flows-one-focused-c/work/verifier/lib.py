@@ -33,6 +33,7 @@ class Board:
             reduced_motion="reduce",
         )
         self.page = self.ctx.new_page()
+        self.track()
         self.errors = [] if errors is None else errors
         self.page.on("pageerror", lambda e: self.errors.append(str(e)))
         self.page.on(
@@ -70,9 +71,29 @@ class Board:
         )
         return res.status, res.json()
 
-    def settle(self, ms=1800):
-        # the HTTP binding polls, so the network never goes idle: a fixed wait
-        self.page.wait_for_timeout(ms)
+    def track(self):
+        """Count the config.put and config.get requests still in flight."""
+        self.flying = 0
+
+        def on(step):
+            def run(request):
+                if request.url.endswith(("/config.put", "/config.get")):
+                    self.flying += step
+
+            return run
+
+        self.page.on("request", on(1))
+        self.page.on("requestfinished", on(-1))
+        self.page.on("requestfailed", on(-1))
+
+    def settle(self, ms=900):
+        # the HTTP binding polls, so the network never goes idle: wait for the config calls to end
+        quiet = 0
+        for _ in range(900):
+            self.page.wait_for_timeout(100)
+            quiet = quiet + 100 if getattr(self, "flying", 0) == 0 else 0
+            if quiet >= ms:
+                return
 
     def card(self, role):
         return self.page.locator(f'[data-role-card="{role}"]')
@@ -109,7 +130,7 @@ class Board:
 
     def save(self):
         self.page.click("[data-save]")
-        self.settle(1000)
+        self.settle(2500)
 
     def cancel(self):
         self.page.click("[data-cancel]")
