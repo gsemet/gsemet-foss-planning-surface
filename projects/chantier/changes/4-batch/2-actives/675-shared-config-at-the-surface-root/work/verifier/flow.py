@@ -19,7 +19,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SCRATCH = HERE.parent / "scratch" / "v"
-WORKTREE = Path("C:/Users/gaeta/Projets/chantier.worktrees/batch-37-CR-675")
+WORKTREE = Path.home() / "Projets" / "chantier.worktrees" / "batch-37-CR-675"
 SURF = SCRATCH / "s"
 DEMO = SURF / "projects" / "demo"
 OTHER = SURF / "projects" / "other"
@@ -322,17 +322,17 @@ def api(url: str, key: str, op: str, body: dict) -> tuple[int, dict]:
     )
     try:
         with urllib.request.urlopen(request, timeout=60) as reply:
-            return reply.status, json.loads(reply.read() or b"{}")
+            return reply.status, json.loads(reply.read() or b"{}").get("data") or {}
     except urllib.error.HTTPError as error:
         return error.code, json.loads(error.read() or b"{}")
 
 
 def page(url: str, key: str) -> None:
     say("== D3: the board's Configuration page writes a role in the project's file, as before")
-    status, listed = api(url, key, "board.board", {})
+    status, listed = api(url, key, "board.get", {})
     found = [p["id"] for p in listed.get("projects", [])]
-    say(f"board.board -> {status}, projects {found}")
-    demo = next(p for p in found if "demo" in p)
+    say(f"board.get -> {status}, projects {found}")
+    demo = "demo"  # a project's id is its folder under projects/
     show(ROOT)
     change = {"host": "claude", "role": "coder", "key": "model", "value": ["claude-haiku-5-5"]}
     status, body = api(url, key, "config.put", {"project": demo, "changes": [change]})
@@ -340,11 +340,13 @@ def page(url: str, key: str) -> None:
     show(DEMO / "chantier.yaml")
     show(ROOT)
     say("-- and the surface key still goes to the root file, its role list kept")
-    status, body = api(url, key, "config.put", {"project": demo, "changes": [{"key": "surface.slots", "value": 3}]})
+    _, view = api(url, key, "config.get", {"project": demo})
+    base = view["surface"]["sha256"]
+    status, body = api(url, key, "config.put", {"project": demo, "changes": [{"key": "surface.slots", "value": 3}], "base_sha256": base})
     say(f"config.put surface.slots -> {status}, lines {body.get('lines')}, error {body.get('error')}")
     show(ROOT)
     say("-- config.get on the other project reads the root's list")
-    other = next(p for p in found if "other" in p)
+    other = "other"
     status, view = api(url, key, "config.get", {"project": other})
     row = next(r for r in view["hosts"]["claude"]["roles"] if r["role"] == "coder")
     say(f"config.get other -> {status}, coder model layer {row['model']['layer']}, list {[m['id'] for m in row['model']['list']]}")
@@ -376,6 +378,16 @@ def gone(url: str) -> None:
         say(f"the address no longer answers: {type(error).__name__}")
 
 
+def rootkeys() -> None:
+    say("== D2: the root file as the configure card writes it for all projects (model, effort, context)")
+    (DEMO / "chantier.yaml").unlink(missing_ok=True)
+    ROOT.write_bytes(
+        (HEAD + "        model: opus\n        effort: low\ncontext:\n  autocompact: 250000\n").encode()
+    )
+    show(ROOT)
+    ch(OTHER, "playbook", "--host", "claude")
+
+
 def clean() -> None:
     def writable(func, path, _exc):  # git's objects are read-only on Windows
         os.chmod(path, stat.S_IWRITE)
@@ -387,5 +399,5 @@ def clean() -> None:
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    phases = (setup, nosync, board, flow, page, after, stop, gone, clean)
+    phases = (setup, nosync, board, flow, page, after, stop, gone, rootkeys, clean)
     {f.__name__: f for f in phases}[sys.argv[1]](*sys.argv[2:])
