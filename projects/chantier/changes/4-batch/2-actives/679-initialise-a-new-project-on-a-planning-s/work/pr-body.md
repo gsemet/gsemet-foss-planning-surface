@@ -32,6 +32,8 @@ Grade: 2
 - **UNVERIFIED:** the `glab auth status` form was not run against a real `glab`.
 - **UNVERIFIED:** that no credential window can open during the default-branch read.
 - **UNVERIFIED:** publication of the new files by a real planning sync (the real run had none).
+- A password containing a raw `/`, `?` or `#`, which makes the URL malformed, is not detected and would be written into `project.md`.
+- A line of prose holding both a URL and an e-mail address can be shortened wrongly in a `differs` line.
 
 <details>
 <summary>Details</summary>
@@ -58,10 +60,10 @@ Grade: 2
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
-- [ ] Evidence
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code)
+- [ ] Local gates at `824f590`: None before the push: the PR's CI is the pre-push gate; the local Windows long gate is not run yet
+- [ ] Evidence: a real run with a public GitHub remote and the real `gh`, `init`, the printed `git clone`, `init` again, made before the review fixes (`STALE`)
+- [x] Review: approved at `98be76d` (the change as committed in `824f590`)
 - [ ] Verified
 - [ ] CI green
 
