@@ -109,7 +109,7 @@ const finding = ["# Focus run", paragraphs("Lead", 6), "```text\nthe block that 
 const labelled = page("(a-label)=\n## A labelled heading", paragraphs("Between", 3));
 const commented = page("A passage to select and comment on, in one paragraph.");
 const postedThreads = page(
-  "<!-- COMMENT:t_1a2b3c4d:start -->Commented passage<!-- COMMENT:t_1a2b3c4d:end -->",
+  "Some <!-- COMMENT:t_1a2b3c4d:start -->Commented passage<!-- COMMENT:t_1a2b3c4d:end -->",
   '<!-- COMMENT:t_1a2b3c4d:thread\n<comment id="c_5e6f7a8b" name="Ada" date="2026-12-03T13:00:00.000Z">\nText\n</comment>\n-->',
 );
 const toc = ["# Focus run", ...Array.from({ length: 8 }, (_, index) => `## Section ${index + 1}\n\n${paragraphs(`Section ${index + 1}`, 5)}`), ""].join("\n\n");
@@ -202,6 +202,8 @@ add({ name: "list: save refused after the reader scrolled away (focusControl -> 
   ready: async (tab) => {
     await openList(tab);
     await tab.focus(input(30));
+    await tab.keyboard.press("End");
+    await tab.keyboard.type("x");
     await tab.keyboard.press("Control+Enter");
     await tab.waitForFunction(() => window.__posted.some((each) => each.type === "previewFrontmatterSave"));
     await scrollTo(tab, 1700);
@@ -220,15 +222,15 @@ add({ name: "list: ArrowUp on a handle below the window (moveItem)", ...list,
 add({ name: "list: drag dropped on an item cut by the window's bottom (dropItem)", ...list,
   ready: async (tab) => {
     await openList(tab);
-    await scrollSoTop(tab, item(20), 600 - 8 - 5 * 30);
-    await scrollSoTop(tab, item(25), 600 - 10);
+    await scrollSoTop(tab, item(25), 600 - 22);
   },
   act: async (tab) => {
     const from = await tab.locator(`${item(20)} .okf-list-editor-handle`).boundingBox();
     const to = await tab.locator(item(25)).boundingBox();
     await tab.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
     await tab.mouse.down();
-    await tab.mouse.move(to.x + 30, 598, { steps: 8 });
+    await tab.mouse.move(to.x + 30, 590, { steps: 8 });
+    await tab.mouse.move(to.x + 30, 598, { steps: 3 });
     await tab.mouse.up();
   },
   steps: [{ t: "drag", type: "dragstart", sel: `${item(20)} .okf-list-editor-handle` },
@@ -253,7 +255,7 @@ add({ name: "list: Backspace on an empty item scrolled away (focusNeighbour)", .
 add({ name: "list: Enter on an empty last item scrolled away (focusNeighbour)", ...list,
   ready: async (tab) => { await openList(tab); await tab.fill(input(40), ""); await atRest(tab); await scrollTo(tab, 100); },
   act: (tab) => tab.keyboard.press("Enter"), steps: [{ t: "key", key: "Enter" }] });
-add({ name: "list: remove button clicked, next item below the window (remove)", ...list,
+add({ name: "list: remove button clicked, next item below the window (remove)", ...list, below: true,
   ready: async (tab) => { await openList(tab); await scrollSoTop(tab, item(21), 601); },
   act: (tab) => tab.locator(`${item(20)} .okf-list-editor-remove`).evaluate((button) => button.getBoundingClientRect())
     .then((box) => tab.mouse.click(box.x + box.width / 2, box.y + box.height / 2)),
@@ -271,7 +273,7 @@ for (const [name, from, key] of [["ArrowRight", 0, "ArrowRight"], ["End", 0, "En
     act: (tab) => tab.keyboard.press(key), steps: [{ t: "key", key }] });
 }
 
-for (const [name, lines, offset] of [["tall block cut by the window's top", 60, -700], ["short block, 45 px of it left", 8, "45"]]) {
+for (const [name, lines, offset] of [["tall block cut by the window's top", 60, -700], ["short block, 90 px of it left", 8, "90"]]) {
   add({ name: `code copy: Tab to the button then Shift+Tab, ${name}`, markdown: code(lines),
     ready: async (tab) => {
       await scrollSoTop(tab, "pre", 100);
@@ -279,7 +281,7 @@ for (const [name, lines, offset] of [["tall block cut by the window's top", 60, 
       await drawn(tab);
       await tab.keyboard.press("Tab");
       await drawn(tab);
-      const top = offset === "45" ? 45 - await tab.evaluate(() => document.querySelector("pre").getBoundingClientRect().height) : offset;
+      const top = offset === "90" ? 90 - await tab.evaluate(() => document.querySelector("pre").getBoundingClientRect().height) : offset;
       await scrollSoTop(tab, "pre", top);
     },
     act: (tab) => tab.keyboard.press("Shift+Tab"), steps: [{ t: "key", key: "Tab", shift: true }] });
@@ -295,6 +297,12 @@ add({ name: "inline thread: Reply pressed with an empty field above the window",
   act: (tab) => tab.locator("[data-okf-thread-reply]").evaluate((button) => button.getBoundingClientRect())
     .then((box) => tab.mouse.click(box.x + box.width / 2, box.y + box.height / 2)),
   steps: [{ t: "click", sel: "[data-okf-thread-reply]" }] });
+
+add({ name: "code copy: Tab from the block to its button, the block cut by the window's top", markdown: code(60),
+  ready: async (tab) => { await scrollSoTop(tab, "pre", 100); await focusQuietly(tab, "pre"); await drawn(tab); await scrollSoTop(tab, "pre", -700); },
+  act: (tab) => tab.keyboard.press("Tab"), steps: [{ t: "key", key: "Tab" }] });
+add({ name: "find bar: opened with Ctrl+F, the page scrolled", markdown: finding,
+  ready: (tab) => scrollTo(tab, 700), act: (tab) => tab.keyboard.press("Control+f"), steps: [] });
 
 const openFind = async (tab) => {
   await tab.click("pre");
@@ -330,6 +338,10 @@ add({ name: "dialog: confirmation closed with Escape, the focused block above th
 add({ name: "dialog: confirmation answered, the focused block above the window", markdown: finding,
   ready: openConfirm, act: (tab) => tab.click("[data-studio-dialog-buttons] button >> nth=1"),
   steps: [{ t: "click", sel: "[data-studio-dialog-buttons] button:last-child" }] });
+add({ name: "dialog: confirmation replaced by another, the focused block above the window", markdown: finding,
+  ready: openConfirm,
+  act: (tab) => message(tab, { type: "previewConfirm", confirmId: "confirm-2", message: "Delete the other?", confirmLabel: "Delete" }),
+  steps: [] });
 add({ name: "dialog: Tab and Shift+Tab round the dialog's ends", markdown: finding,
   ready: openConfirm,
   act: async (tab) => { await tab.keyboard.press("Tab"); await tab.keyboard.press("Shift+Tab"); }, steps: [] });
@@ -395,8 +407,9 @@ add({ name: "label rename: opened on a label at the window's bottom", markdown: 
 add({ name: "contents column: Escape with the focus inside the open overlay", markdown: toc,
   ready: async (tab) => {
     await scrollTo(tab, 900);
-    await tab.evaluate(() => (document.querySelector("[data-sphinx-preview-toc-rail]") || document.querySelector("[data-sphinx-preview-toc-toggle]")).focus({ preventScroll: true }));
-    await tab.keyboard.press("Enter");
+    await tab.click("[data-sphinx-preview-toc-toggle]");
+    await atRest(tab);
+    await focusQuietly(tab, "[data-sphinx-preview-toc-rail]");
     await atRest(tab);
     await tab.keyboard.press("Tab");
     await atRest(tab);
@@ -427,11 +440,11 @@ function perform(steps) {
 }
 
 /** Hides a paragraph above the reader, and calls the action in the frame that lays it out, or none. */
-function changeHeight([steps]) {
+function changeHeight([steps, below]) {
   return new Promise((resolve) => {
     const content = document.querySelector("#sphinx-myst-preview-content");
     const all = Array.from(content.querySelectorAll("p, tr[data-okf-field=summary]"));
-    const target = all.filter((each) => each.getBoundingClientRect().bottom < 0).pop() || all[all.length - 1];
+    const target = (!below && all.filter((each) => each.getBoundingClientRect().bottom < 0).pop()) || all[all.length - 1];
     const height = document.documentElement.scrollHeight;
     const above = target.getBoundingClientRect().bottom < 0;
     const observer = new ResizeObserver(() => {
@@ -465,13 +478,13 @@ async function run(browser, built, scenario, mode) {
     await atRest(tab);
     let change;
     if (mode === "control") {
-      change = await tab.evaluate(changeHeight, [null]);
+      change = await tab.evaluate(changeHeight, [null, scenario.below]);
       await atRest(tab);
     }
     const from = await callsOf(tab).then((calls) => calls.length);
     const sent = (await posted(tab)).length;
     const start = await tab.evaluate(() => window.scrollY);
-    if (mode === "window") change = await tab.evaluate(changeHeight, [scenario.steps]);
+    if (mode === "window") change = await tab.evaluate(changeHeight, [scenario.steps, scenario.below]);
     else if (mode === "control") await tab.evaluate((steps) => window.__perform(steps), scenario.steps);
     else await scenario.act(tab);
     const rest = await atRest(tab);
@@ -519,6 +532,8 @@ async function main() {
         second = `${round(inWindow.rest)} (${round(control.rest)}); ${calls}; pending ${inWindow.change.pending}, lost ${inWindow.change.lost} px ${inWindow.change.above ? "above" : "not above"}; reported ${inWindow.reported ? "yes" : `no [${inWindow.reportedAt}]`} (control ${control.reported ? "yes" : `no [${control.reportedAt}]`})`;
         taken = Math.abs(inWindow.rest - control.rest) > 1 ? "yes" : "no";
       }
+      const lost = first.calls.some((call) => Math.abs(call.after - call.before) > 0.5) && !first.reported;
+      if (lost) taken = `yes, even with no other height change (rests at ${round(first.rest)}, not reported)`;
       for (const call of first.calls) {
         const moves = Math.abs(call.after - call.before) > 0.5;
         row = `| ${scenario.name} | ${call.source}${call.preventScroll ? " (preventScroll)" : ""} | ${call.element}, ${call.where}${call.focused ? "" : ", not focused"} | ${round(call.before)} -> ${round(call.after)} | ${moves ? "yes" : "no"} | ${round(first.rest)}; ${Math.abs(first.rest - first.start) <= 0.5 ? "not scrolled" : first.reported ? "reported" : `not reported [${first.reportedAt}]`} | ${moves ? second : ""} | ${moves ? taken : ""} |`;

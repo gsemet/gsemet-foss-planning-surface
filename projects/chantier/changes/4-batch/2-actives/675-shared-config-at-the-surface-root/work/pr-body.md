@@ -30,6 +30,7 @@ These defaults were not discussed with the owner and are to be reviewed here:
 
 - Two `--surface` writes started at the same moment from two projects are not serialised: the lock is the project's.
 - The Configuration page cannot edit role lists at the surface root.
+- The new question in `/chantier:configure` was checked against the card's text only: no live session was run.
 
 <details>
 <summary>Details</summary>
@@ -48,11 +49,11 @@ A setting meant for all projects of a surface can live in one file. A project th
 ## Test plan
 
 - [x] New or changed tests in `test_models_command.py`
-- [ ] Local gates at `4a1f600`: `just check-changed origin/main`, passed after the rebase; the PR's CI is the pre-push gate
-- [ ] Evidence: before at `c1505b8`, after at `4a1f600`
+- [x] Local gates at `4a1f600`: `just check-changed origin/main`, passed after the rebase; the PR's CI is the pre-push gate
+- [x] Evidence: after at `4a1f600`, by running the command on a temporary surface; no before run, the flag is new
 - [x] Review: approved at `4a1f600`
-- [ ] Verified at `4a1f600`
-- [ ] CI green at `4a1f600`
+- [x] Verified at `4a1f600`
+- [x] CI green at `4a1f600`
 
 </details>
 
