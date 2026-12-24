@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Redo three comment clips so each tells its whole story",
+  "summary": "Specification written, two open questions: drop the Resolve and CFM page beats, and keep or remove the thread at the end of the discussions clip. New takes of comment-picture-frame, comment-edge-grips and discussions-in-markdown, same names and places, one documentation PR.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "37a671569bf4c01dd3bda9a8c77b04b951b44ac991b7b46b2112e5898ae6e599",
+    "03-change-spec.md": "3de0649af1bd795215b464b28fffb0c3c4fc06a2f2e690961aaffa1ba541c7cc",
+    "intake/request.md": "64baa255c03e586dc6efdff297d00c4b384bdb91d6fdedb146e2d5bbac7ca7a5"
+  },
+  "summarized": "2026-12-24T17:31:48Z"
+}
