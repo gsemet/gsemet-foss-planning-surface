@@ -93,8 +93,9 @@ async function act(page, spec, change, candidates) {
     const observer = new ResizeObserver(() => {
       observer.disconnect();
       const pending = window.__pending.size;
+      const lost = before - document.documentElement.scrollHeight;
       window.__perform(made);
-      resolve({ postedBefore: start, lost: before - document.documentElement.scrollHeight, pending });
+      resolve({ postedBefore: start, lost, pending });
     });
     observer.observe(content);
     window.__raw(() => { if (target) target.hidden = true; });
@@ -284,7 +285,7 @@ const scenarios = {
         if (how.startsWith("Enter")) await page.focus(".okf-list-editor-item:nth-of-type(5) [data-okf-list-item-input]");
         else await page.evaluate(() => document.querySelector(".okf-list-editor-add").focus({ preventScroll: true }));
         await rest(page);
-        await scrollTo(page, how.startsWith("Enter") ? 1500 : 300);
+        await scrollTo(page, how.startsWith("Enter") ? 1500 : 2300);
         const spec = how.startsWith("Enter") ? { key: "Enter" } : { selector: ".okf-list-editor-add", click: true };
         await measure(page, side, `list field (40 items, taller than window), ${how}`, spec, change, {
           candidates: 'tr[data-okf-field="summary"]',
@@ -341,6 +342,46 @@ const scenarios = {
       await page.close();
     }
   },
+};
+
+
+scenarios.inview = async (browser, side) => {
+  for (const change of [false, true]) {
+    const list = await open(browser, side, LIST, PROPERTIES);
+    await list.keyboard.press("e");
+    await rest(list);
+    await list.click('tr[data-okf-field="tags"] [data-okf-edit-cell="value"]', { position: { x: 8, y: 8 } });
+    await rest(list);
+    await list.focus(".okf-list-editor-item:nth-of-type(20) [data-okf-list-item-input]");
+    await rest(list);
+    const at = await list.evaluate(() => window.scrollY + document.activeElement.getBoundingClientRect().top - 200);
+    await scrollTo(list, at);
+    const cell = () => list.evaluate(() => Math.round(document.activeElement.closest("ul, ol, div").querySelector("input").getBoundingClientRect().top));
+    const first = await cell();
+    await measure(list, side, "list, new item already in view, Enter in item 20", { key: "Enter" }, change,
+      { candidates: 'tr[data-okf-field="summary"]', more: async () => ` first item on screen ${first} -> ${await cell()} |` });
+    await list.close();
+
+    const tabs = await open(browser, side, TABS);
+    const top = await tabs.evaluate(() => {
+      const tab = document.querySelector(".myst-tab-set button.myst-tab");
+      tab.focus({ preventScroll: true });
+      return window.scrollY + tab.getBoundingClientRect().top - 200;
+    });
+    await scrollTo(tabs, top);
+    await measure(tabs, side, "tab set, tab bar in view, ArrowRight", { key: "ArrowRight" }, change);
+    await tabs.close();
+
+    const short = await open(browser, side, `# Title\n\n${paras(1, 20)}\n\n\`\`\`\`{tab-set}\n\`\`\`{tab-item} First\nThe first panel.\n\`\`\`\n\`\`\`{tab-item} Second\nThe second panel.\n\nWith a second paragraph.\n\`\`\`\n\`\`\`\`\n\n${paras(21, 60)}\n`);
+    const below = await short.evaluate(() => {
+      const tab = document.querySelector(".myst-tab-set button.myst-tab");
+      tab.focus({ preventScroll: true });
+      return window.scrollY + tab.getBoundingClientRect().top + 500;
+    });
+    await scrollTo(short, below);
+    await measure(short, side, "tab set with short panels, tab bar far above, ArrowRight", { key: "ArrowRight" }, change);
+    await short.close();
+  }
 };
 
 for (const [name, run] of Object.entries(scenarios)) {
