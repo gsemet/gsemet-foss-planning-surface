@@ -1,40 +1,43 @@
 # CR-670 verification: VERIFIED
 
-Head: ea66ce23feb8bda8177583ef0dc48b1ea2631b16
+Head: f4072470a3c7f4bd59bd46a4ff19b8a1ce2c45fe
 
-UNVERIFIED: C7 the `status` link test's pass (the `just check` jobs', pending).
+UNVERIFIED: C1 every `check` job green at the head (CI run 51506392538 queued, 8 jobs pending; all green at ea66ce2).
 UNVERIFIED: C9 the search for the board's keys (not re-run).
-open: none (C1 of 9972929 is closed)
+open: none
 
-Base: 19ec4d0d4c14f5e401eebcbe253d15a7e3a8ef41. PR 713 (draft), head checked equal. CI is the Driver's to judge: all 8 jobs pending at the last read.
-Second pass. Delta from 9972929: one commit, `test_live_link.py` only (2 lines). C1 and C4 judged at ea66ce2; the others carried.
-Way out used: the CR changes what these checks cover (lease texts), so I ran `test_live_link.py` only. No suite, fast gate, lint or types.
+Delta pass on the restack ea66ce2 (base 19ec4d0) to f407247 (base 83f1879). The CI is the Driver's to judge.
+No Windows long gate run at this head, by me or in the handoff: see "Long gate" below.
 In the outputs, `<scratch>` and `<worktree>` stand for local paths.
 
-## C1. Every `check` job green at the head (spec, Gates): the failure found at 9972929 is closed (ea66ce2)
+## The move (f407247)
 
-`git diff 9972929 ea66ce2`: line 89 of `test_live_link.py` now expects `, lease 1 until 00:10:00 UTC`, and line 47's comment says `UTC`.
+`git range-diff 19ec4d0..ea66ce2 83f1879..f407247`: commit 2 is identical (`=`). Commit 1 differs only where the base moved: `seat.py` keeps the base's `import re` beside the CR's `import os`, and `test_help_topics.py` keeps the base's `TOPICS_TOTAL` and comments, with `REFERENCES_TOTAL` going from 729_700 to 730_100.
+The new figure is needed and tight: `git ls-tree -r -l` of `skills/chantier/references` sums to 729623 bytes at 83f1879 and 730092 at f407247.
+The base's 13 new commits change no line that matches `leases.`, `hms(`, `hm(`, `foreman set`, `T3CODE_THREAD_ID` or `write guard` (`git diff -G... 19ec4d0 83f1879`: empty).
 
-`uv run --no-sync --project . python -m pytest -p no:cacheprovider -q --tb=short skills/chantier/scripts/cli/tests/test_live_link.py`, in the worktree:
+Way out used: the CR changes what these checks cover, and the restack resolved a conflict in one of them, so I ran only these, in the worktree. No suite, fast gate, lint or types.
 
 ```text
-17 passed in 11.49s
+$ uv run --no-sync --project . python -m pytest -p no:cacheprovider -q --tb=short test_help_topics.py::test_the_cards_stay_within_their_totals test_watcher_line_seat.py::test_foreman_set_records_the_t3code_thread_id test_host_rows.py
+43 passed in 14.37s
 ```
 
-At 9972929 the same command gave `1 passed, 16 errors`.
-No other assertion on an old lease text: a search of `skills/`, `scenario/`, `evals/kit/` for a time after `until`, `since`, `ended at` or `renewed` without `UTC` finds waits, parks, comments and docstrings only; the lease readers there match a prefix or a substring (`lease (\d+) until`, `live until`, `claim lost`).
+`git status --short` after it: empty.
 
-Forge at the head, `gh pr checks 713`, last read before this file: 5 `just check`, 2 `just eval-dry-run` and `just scenario` all pending. Their green is not claimed here.
+## C1. Every `check` job green at the head (spec, Gates): UNVERIFIED (f407247)
 
-Long gate: not run by me, no local pass at this head. It is the pipeline's `just scenario (ubuntu-latest)` job (pending). The Windows local run is owed in a stack by the top CR only; CR-671 and CR-672 are above this one in the record.
+`gh pr checks 713`, last read before this file: 5 `just check`, 2 `just eval-dry-run`, `just scenario (ubuntu-latest)`, all pending; run 51506392538 queued. Their green is not claimed.
+At ea66ce2: `gh run list --commit ea66ce2...` gives run 51498151545 `completed`, `success`; the Driver's note reads the 8 jobs as pass.
 
-## C2. `foreman set` records this session's thread id on T3 Code, and says so (9972929)
+## Long gate
 
-carried from 9972929: the delta is `test_live_link.py` only.
+Not run by me. `handoff CR-670` at f407247 shows `[ ] long gate passed`, and lease 1 `ended at 04:04`. The pipeline's job is pending (C1).
+The Windows local run is owed in a stack by the top CR only. The record has CR-671 (`working`, no PR) and CR-672 above this one; `gh pr list --base <this branch>` is empty, and PR 714 (CR-672) targets `main`. Whether CR-670 is the top that owes it now is for the Driver and the Foreman.
 
-By hand: `verifier/hand.py <worktree> <scratch folder>`, a scratch git repository with its own planning folder and config home for each case, the CLI from the head (`uv run --no-sync --project <worktree> chantier`), `CHANTIER_HOST=t3code`, made-up `T3CODE_THREAD_ID=mcp:11111111-2222-3333-4444-555555555555`; the session's own variables are dropped.
+## C2. `foreman set` records this session's thread id on T3 Code, and says so (f407247)
 
-Another id:
+Judged again: the base changed `seat.py`. `verifier/hand.py <worktree> <scratch folder>`: a scratch git repository and config home for each case, the CLI from the head, `CHANTIER_HOST=t3code`, made-up `T3CODE_THREAD_ID=mcp:11111111-2222-3333-4444-555555555555`; the session's own variables dropped.
 
 ```text
 $ chantier foreman set local_typed_wrong --epoch 2 --batch batch-01
@@ -51,65 +54,41 @@ $ chantier foreman get --batch batch-01
 mcp:11111111-2222-3333-4444-555555555555 epoch 1
 ```
 
-The same id: no extra line.
+The same id typed: `foreman mcp:... epoch 1` then `next:`, no extra line.
+Typed value kept, no extra line, record and event equal to it: own id empty (`local_typed_wrong`); `CHANTIER_VIA_SERVER=1` (`local_typed`); `CHANTIER_HOST=claude` with an own id `uuid-own` (`local_typed`). No `board.json` left by any run.
+The `CHANTIER_VIA_SERVER` branch goes beyond the spec's text and agrees with its "through a profile ... records the typed value" (carried from 9972929: `board/cli_run.py` `child_env`, read in code).
 
-```text
-$ chantier foreman set mcp:11111111-2222-3333-4444-555555555555 --epoch 1 --batch batch-01
-foreman mcp:11111111-2222-3333-4444-555555555555 epoch 1
-next: $CHANTIER brief foreman --batch batch-01 --epoch 1
-```
-
-Typed value kept, no extra line, record and event equal to it: own id empty (`local_typed_wrong`); `CHANTIER_VIA_SERVER=1`, a Board's client (`local_typed`); `CHANTIER_HOST=claude` with an own id `uuid-own` (`local_typed`). No `board.json` was left by any run.
-
-The `CHANTIER_VIA_SERVER` branch goes beyond the spec's text and agrees with its "through a profile ... records the typed value": `board/cli_run.py` `child_env` strips only `FORWARDED_ENV`, so the child keeps the server's `T3CODE_THREAD_ID` (read in code).
-
-## C3. Every lease time the CLI builds says `UTC` (9972929)
-
-carried from 9972929: the delta changes no code.
+## C3. Every lease time the CLI builds says `UTC` (f407247)
 
 Same scratch run:
 
 ```text
 $ chantier take CR-101 --epoch 1 --batch batch-01
-took CR-101 (1 of 2 slots held), lease 1 until 03:03:25 UTC
+took CR-101 (1 of 2 slots held), lease 1 until 04:21:35 UTC
 $ chantier lease CR-101 --batch batch-01
-lease 1 of CR-101: live until 03:03:25 UTC (renewed 02:53:25 UTC)
+lease 1 of CR-101: live until 04:21:35 UTC (renewed 04:11:35 UTC)
 $ chantier take CR-101 --note resume: probe --epoch 1 --batch batch-01
-error: CR-101 is held: lease 1 live until 03:03:25 UTC; once the host shows its holder ended, ...
+error: CR-101 is held: lease 1 live until 04:21:35 UTC; once the host shows its holder ended, ...
 [exit 3]
 $ chantier access claim CR-101 --epoch 1 --batch batch-01
-claim: refused: CR-101 is held: lease 1 live until 03:03:25 UTC; ...
+claim: refused: CR-101 is held: lease 1 live until 04:21:35 UTC; ...
+$ chantier handoff CR-101 --batch batch-01
+...
+lease 1 of CR-101: live until 04:21:35 UTC (renewed 04:11:35 UTC)
 ```
 
-`handoff CR-101` ends with the same `live until ... UTC` line.
-The not confirmed, ended, `claim lost` and `holds lease` forms: the changed tests (C4) passed at 9972929.
-`grep -rnE "\b(hms|hm)\b"` over the package: every lease text goes through `leases.hms`/`hm`; the TUI shows time left, not a clock time.
+The not confirmed, ended, `claim lost` and `holds lease` forms: carried from 9972929: the move changes no lease code or test.
 
-## C4. The new or changed tests fail on the base's code (ea66ce2 over 19ec4d0)
+## C4. The new or changed tests fail on the base's code (ea66ce2)
 
-`test_live_link.py`, changed by the delta: `verifier/base_live_link.py <worktree> <scratch folder>` runs the head's file over `git archive 19ec4d0` (without `evals/`), `PYTHONPATH` on that copy (`chantier.__file__` checked to be the copy's).
+carried from ea66ce2: the CR's tests are unchanged by the move (range-diff), and the base changed no lease, `foreman set` or write-guard line.
 
-```text
-E    +  where False = <built-in method endswith of str object ...>(', lease 1 until 00:10:00 UTC')
-1 passed, 16 errors in 2.75s
-```
+`test_live_link.py` over `git archive 19ec4d0`: `1 passed, 16 errors`; at ea66ce2: `17 passed` (`verifier/base_live_link.py`).
+The six other changed test files: base `8 failed, 49 passed, 29 errors`; head 9972929 `86 passed`. Errors: the `leased` fixture, `test_leases.py:46`, the take line without `UTC` (read on one; the strings behind it are not each shown to fail). Failures: `test_access.py` (5), `test_lease_commands.py` (1), the host-row test (1), `foreman set[another]` (1).
 
-At the head: 17 passed (C1).
+## C5. The T3 Code host rows say where the write guard runs (f407247)
 
-The six other changed test files, carried from 9972929 (unchanged by the delta): `test_access.py`, `test_lease_commands.py`, `test_leases.py`, the new host-row test, the new `foreman set` test.
-
-```text
-base: 8 failed, 49 passed, 29 errors in 119.39s
-head 9972929: 86 passed in 92.31s
-```
-
-- Errors: the `leased` fixture, `test_leases.py:46`: `'took CR-101 (1 of 2 slots held), lease 1 until 00:10:00'.endswith(', lease 1 until 00:10:00 UTC')` is False (read on one of them). The strings behind that fixture are therefore not each shown to fail on the base.
-- Failures: `test_access.py` (5, `UTC` missing), `test_lease_commands.py` stack number (1), the host-row test (1, the base row says there is no hook), `foreman set[another]` (1: `foreman s-typed epoch 1`).
-- The other `foreman set` cells pass on the base by design (unchanged behaviour). `test_help_topics.py` only raises a ceiling: not run.
-
-## C5. The T3 Code host rows say where the write guard runs (9972929)
-
-carried from 9972929: no host row, hook or doc in the delta.
+Judged again: the base changed another row of `t3code.json`.
 
 ```text
 $ chantier host write-guard --batch batch-01
@@ -127,28 +106,22 @@ driver-start-folder: A CR Driver's start folder (proved)
   A Driver is a `delegate_task` child: the write guard does not move its start folder (see `write-guard`).
 ```
 
-Against `hooks/register.tsx` (read, not run): the `agent.spawn` hook reads the `writes:` line, starts the agent in the first folder or an existing `worktree:`, and `tool.call` denies with that text. Four `means` lines, mark `untested`, `docs/proofs/t3code.md` says what was reported and what is read from code only. The host-row test reads the shipped `t3code.json` (C4). `git diff --stat 19ec4d0 ea66ce2` lists 12 files, none under `hooks/` or `types/`.
+The reading against `hooks/register.tsx` and `docs/proofs/t3code.md`: carried from 9972929: neither changed.
 
-## C6. `status` code is unchanged (9972929)
+## C6. `status` code is unchanged (f407247)
 
-carried from 9972929: the delta is one test file.
+`git diff --stat 19ec4d0 f407247 -- .../chantier/status .../tests/test_status_index_services.py hooks types`: empty.
 
-`git diff --stat 19ec4d0 9972929 -- skills/chantier/scripts/cli/src/chantier/status skills/chantier/scripts/cli/tests/test_status_index_services.py`: empty. `server_line` is called only in `status/figures.py`.
+## C7. The `status` link test passes unchanged (ea66ce2)
 
-## C7. The `status` link test passes unchanged: UNVERIFIED
+carried from ea66ce2: neither the CR nor the move changes the test or the `status` code (C6). Its pass is the `just check` jobs' at ea66ce2, run 51498151545, `success`. Not run by me.
 
-carried from 9972929: the delta does not touch it.
+## C8. Spec items left as they were (f407247)
 
-Unchanged (C6). Its pass is the `just check` jobs', pending at the last read; not run by me.
-
-## C8. Spec items left as they were (9972929)
-
-carried from 9972929, with the file list read again at ea66ce2.
-
-`git diff 19ec4d0 ea66ce2 --stat`: 12 files; no `hooks/`, `types/`, other host's row or `clients/tui/times.py`.
+`git diff --stat 83f1879 f407247`: the same 12 files; no `hooks/`, `types/`, other host's row or `clients/tui/times.py`.
 
 ## C9. PR body, finding 4: "a search of the tracked planning files found neither of the running board's keys": UNVERIFIED
 
-carried from 9972929: the delta does not touch it.
+carried from 9972929: the move does not touch it.
 
-Not re-run: it means reading the live board's keys. It is the specification's observation of 2026-12-23 (its line 82, narrower: neither key is in the one file the search found besides test data). The description pass will need a proof or another wording.
+Not re-run: it means reading the live board's keys. It is the specification's observation of 2026-12-23 (its line 82, narrower: neither key is in the one file the search found besides test data).
