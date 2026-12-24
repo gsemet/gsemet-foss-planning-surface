@@ -1,58 +1,57 @@
-"""Who names each topic: the CLI's source, a card, a host row, a skill, another topic.
+"""Who names each topic: a line of the CLI's source, a card, a host row, a skill, another page.
 
     python pointers.py <chantier worktree> <out.json>
+
+A pointer is read as `tests/test_help_pages.py` reads one: `help <name>` in backticks, the
+backticked names of the comma list that follows it, and a card's "Rare cases" list.
 """
-import glob
 import json
-import os
 import re
 import sys
+from pathlib import Path
 
-root, out = sys.argv[1], sys.argv[2]
-SK = os.path.join(root, "skills", "chantier")
-R = os.path.join(SK, "references")
-T = json.load(open(os.path.join(R, "topics.json"), encoding="utf-8"))["topics"]
-CALL = re.compile(r"\bhelp ((?:[a-z][a-z0-9-]+)(?:[ ,/]+(?:and )?`?(?:help )?[a-z][a-z0-9-]+)*)")
-TICK = re.compile(r"`(?:help )?([a-z][a-z0-9-]+)`")
+root, out = Path(sys.argv[1]), sys.argv[2]
+SK = root / "skills" / "chantier"
+R = SK / "references"
+SRC = SK / "scripts" / "cli" / "src" / "chantier"
+T = json.loads((R / "topics.json").read_text(encoding="utf-8"))["topics"]
+POINTER = re.compile(r"(?:`|\$CHANTIER )help +([a-z][a-z0-9-]*)`?((?:, `[a-z][a-z0-9-]*`)*)")
+RARE = re.compile(r"`\$CHANTIER help <topic>`:(.*)")
 
 
-def names(text, ticks=False):
+def names(text):
     found = set()
-    for m in re.finditer(r"\bhelp ([a-z][a-z0-9-]+(?: [a-z][a-z0-9-]+)*)", text):
-        for w in m[1].split(" "):
-            if w not in T:
-                break
-            found.add(w)
-    if ticks:
-        found |= {w for w in TICK.findall(text) if w in T}
-    return found
+    for m in POINTER.finditer(text):
+        found |= {m[1], *re.findall(r"`([a-z][a-z0-9-]*)`", m[2])}
+    for m in RARE.finditer(text):
+        rest = m[1]
+        while (inner := re.sub(r"\([^()]*\)", " ", rest)) != rest:
+            rest = inner
+        found |= set(re.findall(r"`([a-z][a-z0-9-]*)`", rest))
+    return found & set(T)
 
 
-by = {t: {"cli": [], "cards": [], "hosts": [], "skills": [], "topics": [], "files": [], "docs": []} for t in T}
-for f in glob.glob(os.path.join(SK, "scripts", "cli", "src", "chantier", "**", "*.py"), recursive=True):
-    rel = os.path.relpath(f, os.path.join(SK, "scripts", "cli", "src", "chantier")).replace("\\", "/")
-    for n, line in enumerate(open(f, encoding="utf-8"), 1):
-        for t in names(line):
-            by[t]["cli"].append(f"{rel}:{n}")
-        m = re.search(r'TOPIC = "([a-z-]+)"', line)
-        if m and m[1] in T:
-            by[m[1]]["cli"].append(f"{rel}:{n}")
-for f in glob.glob(os.path.join(R, "**", "*.md"), recursive=True):
-    rel = os.path.relpath(f, R).replace("\\", "/")
-    text = open(f, encoding="utf-8").read()
-    rare = "\n".join(x for x in text.splitlines() if re.match(r"Rare( cases)?\b", x))
+by = {t: {"cli": [], "cards": [], "hosts": [], "skills": [], "topics": []} for t in T}
+for f in SRC.rglob("*.py"):
+    rel = f.relative_to(SRC).as_posix()
+    for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+        for w in re.findall(r"\bhelp ([a-z][a-z0-9-]*)", line) + re.findall(r'TOPIC = "([a-z-]+)"', line):
+            if w in T and not re.search(r"help=", line):
+                by[w]["cli"].append(f"{rel}:{n}")
+for f in R.rglob("*.md"):
+    rel = f.relative_to(R).as_posix()
     kind = "topics" if rel.startswith("topics/") else "hosts" if rel.startswith(("hosts/", "forges/")) else "cards"
-    for t in names(text) | names(rare, True):
-        by[t][kind].append(rel)
-    for t in T:  # a page that links another page's file
-        if re.search(rf"\b(?:topics/)?{re.escape(t)}\.md\b", text) and rel != f"topics/{t}.md":
-            by[t]["files"].append(rel)
-for f in glob.glob(os.path.join(root, "skills", "*", "SKILL.md")):
-    for t in names(open(f, encoding="utf-8").read(), True):
-        by[t]["skills"].append(os.path.basename(os.path.dirname(f)))
+    for t in names(f.read_text(encoding="utf-8")):
+        if rel != f"topics/{t}.md":
+            by[t][kind].append(rel)
+for f in R.rglob("hosts/*.json"):
+    for t in names(f.read_text(encoding="utf-8")):
+        by[t]["hosts"].append(f.relative_to(R).as_posix())
+for f in root.glob("skills/*/SKILL.md"):
+    for t in names(f.read_text(encoding="utf-8")):
+        by[t]["skills"].append(f.parent.name)
 json.dump(by, open(out, "w", encoding="utf-8"), indent=1)
-own = {t: {r for r in T[t]["readings"] if isinstance(r, str)} for t in T}
-c = {k: sum(1 for t in T if by[t][k]) for k in ("cli", "cards", "hosts", "skills", "topics")}
-print("topics named by", c)
-print("by nothing but another topic", sorted(t for t in T if not any(by[t][k] for k in ("cli", "cards", "hosts", "skills")) and by[t]["topics"]))
-print("by nothing", sorted(t for t in T if not any(by[t][k] for k in ("cli", "cards", "hosts", "skills", "topics"))))
+print("topics named by", {k: sum(1 for t in T if by[t][k]) for k in ("cli", "cards", "hosts", "skills", "topics")})
+page = sorted(t for t in T if not any(by[t][k] for k in ("cli", "cards", "hosts", "skills")) and by[t]["topics"])
+print("by another page only", len(page), page)
+print("by nothing", sorted(t for t in T if not any(by[t].values())))

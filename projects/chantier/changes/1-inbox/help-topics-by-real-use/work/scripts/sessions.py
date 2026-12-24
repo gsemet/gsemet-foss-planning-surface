@@ -6,8 +6,10 @@ counts once. A subagent's transcript is a session of its own.
 """
 import collections
 import json
+import re
 
 SINCE = "2026-12-04"
+PROJECTS = ("chantier", "markdown-okf-schema-studio", "okf-schema", "print-family-photo")
 STEERING = ("chief-of-staff", "griller", "foreman")
 SKILLS = {"chief-of-staff": "chief-of-staff", "griller": "griller", "chantier": "router",
           "status": "status", "configure": "configure"}
@@ -91,9 +93,11 @@ def load(path):
             batches.update({b: n for b, n in d["batches"].items() if b != "none"})
         s.projects = proj
         s.eval = "eval-real-foreman" in s.folder
-        s.project = "eval" if s.eval else proj.most_common(1)[0][0] if proj else None
-        if s.project is None and "chantier" in s.folder and "eval" not in s.folder and "Temp" not in s.folder:
-            s.project = "chantier"
+        known = [(n, p) for p, n in proj.items() if p in PROJECTS]
+        s.project = "eval" if s.eval else max(known)[1] if known else None
+        if s.project is None and "Temp" not in s.folder and not re.search(r"-eval(-|$)", s.folder):
+            home = [p for p in ("markdown-okf-schema-studio", "okf-schema", "chantier") if p in s.folder]
+            s.project = home[0] if home else None  # no command named the project: its folder does
         s.kind = "eval" if s.eval else "own" if s.project == "chantier" else "other" if s.project else "none"
         if not s.batch and batches:
             s.batch = batches.most_common(1)[0][0]

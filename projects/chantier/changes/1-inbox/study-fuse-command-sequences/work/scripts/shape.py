@@ -42,4 +42,4 @@ for path, main, folder, meta in b.transcripts(PROJECTS, None):
     one(path, folder, main, meta)
 pickle.dump(rows, open(Path(sys.argv[1]), "wb"))
 print(len(rows), "sessions with a recorded first request")
-for k, v in Counter((r["folder"][-45:], r["main"], r["role"], r["version"]) for r in rows).most_common(70): print(v, k)
+for k, v in Counter((r["main"], r["role"], r["version"]) for r in rows).most_common(40): print(v, k)

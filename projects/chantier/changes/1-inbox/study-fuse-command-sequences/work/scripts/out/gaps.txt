@@ -1,0 +1,66 @@
+## batch37 coder: 28 agents; dollars lost 9.11 over 16 CRs; agents hit 11 CRs
+   14 ('gate timeout=600s', 'same turn', '5-10 min', 'lost') $1.93
+   13 ('just check-changed timeout=600s', 'same turn', '5-10 min', 'lost') $2.73
+   4 ('other shell timeout=600s', 'same turn', '5-10 min', 'lost') $1.14
+   4 ('sleep timeout=600s', 'same turn', '5-10 min', 'lost') $0.80
+   3 ('run_scenario timeout=590s', 'same turn', '5-10 min', 'lost') $0.43
+   2 ('just test timeout=600s', 'same turn', '5-10 min', 'lost') $0.29
+   2 ('other shell timeout=0s', 'wake', '<5 min', 'lost') $0.11
+   1 ('Write + other shell timeout=600s', 'same turn', '5-10 min', 'lost') $0.30
+   1 ('Write + other shell timeout=600s', 'wake', '<5 min', 'lost') $0.07
+   1 ('just timeout=600s', 'same turn', '5-10 min', 'lost') $0.13
+   1 ('pytest timeout=300s', 'same turn', '5-10 min', 'lost') $0.13
+   1 ('run_scenario [background] timeout=3600s + sleep timeout=600s', 'same turn', '5-10 min', 'lost') $0.35
+   1 ('Read + other shell timeout=0s', 'wake', '<5 min', 'lost') $0.09
+   1 ('Edit + Edit', 'wake', '<5 min', 'lost') $0.06
+## batch37 verifier: 55 agents; dollars lost 3.90 over 16 CRs; agents hit 9 CRs
+   5 ('other shell timeout=600s', 'same turn', '5-10 min', 'lost') $1.33
+   3 ('gh pr checks timeout=600s', 'same turn', '5-10 min', 'lost') $0.34
+   2 ('other shell timeout=0s', 'wake', '<5 min', 'lost') $0.10
+   1 ('Write + other shell timeout=600s + Read', 'same turn', '5-10 min', 'lost') $0.23
+   1 ('just timeout=600s', 'same turn', '5-10 min', 'lost') $0.22
+   1 ('Read + gh pr checks timeout=600s', 'same turn', '5-10 min', 'lost') $0.26
+   1 ('TaskStop + gh pr checks timeout=600s', 'same turn', '5-10 min', 'lost') $0.28
+   1 ('gh run watch timeout=540s', 'same turn', '5-10 min', 'lost') $0.15
+   1 ('gh pr checks timeout=480s', 'same turn', '5-10 min', 'lost') $0.15
+   1 ('gh pr checks timeout=540s', 'same turn', '5-10 min', 'lost') $0.11
+   1 ('other shell timeout=600s', 'wake', '<5 min', 'lost') $0.07
+   1 ('Read + other shell timeout=600s', 'same turn', '5-10 min', 'lost') $0.26
+   1 ('Read + Read + Read + Read + Read + Read + Read + Read + Read + Read + Read + Read + Read + Read', 'wake', '<5 min', 'lost') $0.22
+   1 ('run_scenario [background] timeout=1800s + sleep timeout=600s', 'same turn', '5-10 min', 'lost') $0.17
+## batch37 inspector: 37 agents; dollars lost 0.74 over 16 CRs; agents hit 3 CRs
+   1 ('just timeout=600s + Grep + Grep', 'same turn', '5-10 min', 'lost') $0.10
+   1 ('pytest timeout=600s', 'same turn', '5-10 min', 'lost') $0.10
+   1 ('other shell timeout=0s + pytest timeout=400s + just check-changed timeout=600s', 'same turn', '>10 min', 'lost') $0.14
+   1 ('other shell timeout=0s + sleep timeout=450s', 'same turn', '5-10 min', 'lost') $0.20
+   1 ('run_scenario timeout=0s + sleep timeout=570s', 'same turn', '5-10 min', 'lost') $0.21
+## batch37 cr-driver: 21 agents; dollars lost 0.36 over 16 CRs; agents hit 2 CRs
+   50 ('gh pr checks timeout=600s', 'same turn', '5-10 min', 'kept') $0.00
+   23 ('Agent', 'same turn', '5-10 min', 'kept') $0.00
+   19 ('Agent', 'same turn', '>10 min', 'kept') $0.00
+   5 ('gate timeout=600s', 'same turn', '5-10 min', 'kept') $0.00
+   5 ('sleep timeout=590s', 'same turn', '5-10 min', 'kept') $0.00
+   4 ('gh pr checks timeout=600s + gh pr checks timeout=600s', 'same turn', '>10 min', 'kept') $0.00
+   3 ('other shell timeout=0s + gh pr checks timeout=600s', 'same turn', '5-10 min', 'kept') $0.00
+   3 ('gate timeout=590s', 'same turn', '5-10 min', 'kept') $0.00
+   3 ('sleep timeout=600s', 'same turn', '5-10 min', 'kept') $0.00
+   2 ('Write + Agent', 'same turn', '5-10 min', 'kept') $0.00
+   2 ('other shell timeout=0s + gh pr checks timeout=590s', 'same turn', '5-10 min', 'kept') $0.00
+   2 ('gate timeout=0s + gh pr checks timeout=600s', 'same turn', '5-10 min', 'kept') $0.00
+   2 ('gate timeout=590s + gate timeout=590s + gate timeout=590s', 'same turn', '>10 min', 'kept') $0.00
+   1 ('just scenario timeout=600s', 'same turn', '5-10 min', 'kept') $0.00
+## batch37 stack-driver: 1 agents; dollars lost 1.13 over 1 CRs; agents hit 1 CRs
+   13 ('text only', 'wake', '>10 min', 'kept') $0.00
+   4 ('Agent', 'same turn', '5-10 min', 'kept') $0.00
+   3 ('gh pr checks timeout=600s', 'same turn', '5-10 min', 'kept') $0.00
+   3 ('text only', 'wake', '>10 min', 'lost') $1.00
+   2 ('text only', 'wake', '5-10 min', 'kept') $0.00
+   1 ('Agent + Agent + Agent + Agent + Agent', 'same turn', '5-10 min', 'kept') $0.00
+   1 ('Agent + Agent + Agent + Agent + Agent', 'same turn', '>10 min', 'kept') $0.00
+   1 ('just timeout=400s', 'wake', '<5 min', 'lost') $0.13
+## batch37 foreman: 2 agents; dollars lost 0.28 over 1 CRs; agents hit 1 CRs
+   26 ('text only', 'wake', '5-10 min', 'kept') $0.00
+   25 ('text only', 'wake', '>10 min', 'kept') $0.00
+   1 ('mcp__t3-code__task_status', 'wake', '<5 min', 'lost') $0.14
+   1 ('mcp__t3-code__delegate_task + mcp__t3-code__t3_thread_send', 'wake', '<5 min', 'lost') $0.15
+## batch37 spec-writer: 19 agents; dollars lost 0.00 over 1 CRs; agents hit 0 CRs

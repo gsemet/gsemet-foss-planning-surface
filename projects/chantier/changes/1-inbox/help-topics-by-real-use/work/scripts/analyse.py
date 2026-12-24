@@ -37,6 +37,8 @@ windows = collections.defaultdict(list)
 for f in glob.glob(str(PLAN / "*" / "changes" / "5-archives" / "batches" / "batch-*.json")):
     d = json.load(open(f, encoding="utf-8"))
     project = Path(f).parts[-5]
+    if not d.get("opened") or not d.get("closed") and d["opened"] < "2026-12-04":
+        continue
     windows[project].append((d.get("opened") or "", d.get("closed") or "9", d.get("batch")))
 
 
@@ -60,7 +62,7 @@ for line in (ROOT / "docs" / "protective-rules.md").read_text(encoding="utf-8").
 homes = (ROOT / "skills/chantier/scripts/cli/tests/test_card_homes.py").read_text(encoding="utf-8")
 homed = {t for t in T if re.search(rf"[\s\"]{re.escape(t)}[\s\"]", homes.split("def _file_gone")[0])}
 
-S = [s for s in ses.load(ALL) if s.events and s.kind != "none"]
+S = [s for s in ses.load(ALL) if s.events and s.kind != "none" and (s.role or any(True for _ in ses.reads(s)))]
 CODE = {"coder", "inspector", "verifier", "investigator", "conflict-resolver", "debugger", "spec-writer", "spec-critic",
         "retro-critic", "study-reviewer", None}
 
@@ -131,6 +133,17 @@ ids of `docs/protective-rules.md` whose home is one of the pages printed; `(test
 
 """ + md(rows, ["topic", "bytes", "on Claude Code", "listed for", "own batches", "other projects", "eval runs", "reads by role", "test reads", "named by", "rules", "since"]) + "\n",
                        encoding="utf-8")
+def files_of(t):
+    return {json.dumps(r, sort_keys=True) for r in T[t]["readings"]}
+
+
+def also(t):
+    """The other topics that print one of this topic's files, with their reads."""
+    return ", ".join(f"{o} {len(use[o])}" for o in T if o != t and use[o] and files_of(o) & files_of(t))
+
+
+alltext = {f for t in T if use[t] for f in files_of(t)}
+print("files whose text no read printed:", sum(1 for t in T for f in files_of(t) if f not in alltext and not use[t]), sorted({t for t in T if not use[t] and not files_of(t) & alltext}))
 zero = [t for t in T if not use[t]]
 one = [t for t in T if len({x[0].id for x in use[t]}) == 1]
 print("topics", len(T), "bytes", sum(size(t) for t in T), "files LF", sum(lf(f) for f in (R / "topics").glob("*.md")), "cards LF", sum(lf(f) for f in R.glob("*.md")))
@@ -145,8 +158,8 @@ for role in ("chief-of-staff", "foreman", "griller", "cr-driver", "stack-driver"
     r = [t for t in mine if any(x[0].role == role for x in use[t])]
     print(role, "listed", len(mine), sum(size(t) for t in mine), "bytes; read by the role", len(r), sum(size(t) for t in r), "bytes; unread", len(mine) - len(r))
 section("never read")
-print(md([[f"`{t}`", size(t), ", ".join(T[t]["roles"][:3]), ", ".join(P[t]["cli"][:2]), ", ".join(P[t]["cards"] + P[t]["hosts"]), ", ".join(x[7:-3] for x in P[t]["topics"]), " ".join(sorted({x for r in T[t]["readings"] for x in rules.get(Path(r if isinstance(r, str) else r["t3code"]).stem, ())})), t in homed, len(test[t]), T[t]["trigger"][:90]] for t in zero],
-         ["topic", "bytes", "roles", "cli", "cards", "pages", "rules", "pinned", "test reads", "trigger"]))
+print(md([[f"`{t}`", size(t), ", ".join(T[t]["roles"][:3]), ", ".join(P[t]["cli"][:2]), ", ".join(P[t]["cards"] + P[t]["hosts"]), ", ".join(x[7:-3] for x in P[t]["topics"]), " ".join(sorted({x for r in T[t]["readings"] for x in rules.get(Path(r if isinstance(r, str) else r["t3code"]).stem, ())})), t in homed, len(test[t]), also(t), T[t]["trigger"][:90]] for t in zero],
+         ["topic", "bytes", "roles", "cli", "cards", "pages", "rules", "pinned", "test reads", "text also printed by", "trigger"]))
 section("one session")
 print(md([[f"`{t}`", size(t), use[t][0][0].role, use[t][0][0].kind, ", ".join(P[t]["cli"][:2]), ", ".join(P[t]["cards"] + P[t]["hosts"]), ", ".join(x[7:-3] for x in P[t]["topics"]), " ".join(sorted({x for r in T[t]["readings"] for x in rules.get(Path(r if isinstance(r, str) else r["t3code"]).stem, ())})), T[t]["trigger"][:80]] for t in one],
          ["topic", "bytes", "role", "kind", "cli", "cards", "pages", "rules", "trigger"]))
@@ -249,7 +262,7 @@ print("help calls since NOW", len(allhelp), "context of a refused call, mean", i
 
 section("the Rare cases lines")
 CARD = {"cr-driver": "cr-driver.md", "stack-driver": "stack-driver.md", "release-driver": "release-driver.md", "study-driver": "study-driver.md",
-        "pruning-driver": "pruning-driver.md", "qa-driver": "qa-driver.md", "chief-of-staff": "chief-of-staff.md", "foreman": "foreman.md", "verifier": "verifier.md", "spec-writer": "spec-writer.md"}
+        "pruning-driver": "pruning-driver.md", "qa-driver": "qa-driver.md", "chief-of-staff": "chief-of-staff.md", "foreman": "foreman.md", "griller": "griller-skill.md", "verifier": "verifier.md", "spec-writer": "spec-writer.md"}
 rare, inline = {}, {}
 for r, f in CARD.items():
     text = (R / f).read_text(encoding="utf-8")
@@ -264,7 +277,7 @@ for r, f in CARD.items():
 src = collections.defaultdict(collections.Counter)
 only_reads = collections.defaultdict(collections.Counter)
 for s in S:
-    if s.first < NOW or s.role not in CARD and s.role != "griller":
+    if s.first < NOW or s.role not in CARD:
         continue
     cli, page, told, tl = {}, {}, set(), list(s.told)
     for i, e in enumerate(s.events):

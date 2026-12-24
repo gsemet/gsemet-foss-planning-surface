@@ -12,8 +12,7 @@ def label(call):
         else: out.append(t["name"])
     return " + ".join(out) or "text only"
 data = everything()
-for g in sys.argv[1:] or ["batch37"]:
-    if not g: continue
+for g in [x for x in sys.argv[1:] if x] or ["batch37"]:
     for role in ("coder", "verifier", "inspector", "cr-driver", "stack-driver", "foreman", "spec-writer"):
         rows = Counter(); cost = Counter(); n = lost_calls = 0; per_cr = Counter()
         A = [a for a in data[g] if a["role"] == role]

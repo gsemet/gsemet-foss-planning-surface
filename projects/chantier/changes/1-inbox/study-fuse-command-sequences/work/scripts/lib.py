@@ -21,10 +21,11 @@ import cost_scorecard as cs  # noqa: E402
 from chantier.costs import transcripts as costs  # noqa: E402
 
 PROJECTS = Path.home() / ".claude" / "projects"
-EVAL = "C--Users-gaeta-Projets-chantier-eval-real-foreman-"
+SLUG = re.sub(r"[^A-Za-z0-9]", "-", str(Path.home() / "Projets" / "chantier"))  # the transcript folder of a checkout
+EVAL = SLUG + "-eval-real-foreman-"
 RUNS = {"run9": EVAL + "2026-12-04-run9", "run10": EVAL + "2026-12-04-run10", "run11": EVAL + "2026-12-09",
         "run12": EVAL + "2026-12-12", "run13": EVAL + "2026-12-17"}
-REAL = "C--Users-gaeta-Projets-chantier"
+REAL = SLUG
 # the prices CR-660 adds for the 5.6 models, the same as the 5.5 ones
 PRICES = {m: dict(zip(costs.PRICE_KEYS, costs.PRICE[old])) for m, old in
           (("claude-opus-5-6", "claude-opus-5-5"), ("claude-sonnet-5-6", "claude-sonnet-5-5"))}
