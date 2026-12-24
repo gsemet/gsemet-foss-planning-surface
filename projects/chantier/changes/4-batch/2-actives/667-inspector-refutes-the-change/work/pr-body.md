@@ -49,11 +49,11 @@ The Inspector's brief carries one more sentence. The limit on the total size of 
 ## Test plan
 
 - [x] No behaviour change in code: no new test, since a test pinning the wording would not show the Inspector behaves differently
-- [ ] Local gates: None: the PR's CI is the pre-push gate
-- [ ] Evidence: the diff against the base adds this one sentence and raises the size limit it needs
-- [ ] Review
-- [ ] Verified
-- [ ] CI green
+- [x] Local gates at `6a58d65`: None: the PR's CI is the pre-push gate
+- [x] Evidence: at `6a58d65`, the diff against the base adds this one sentence, raises the size limit and adds its comment line
+- [x] Review: approved at `6a58d65`
+- [x] Verified at `6a58d65`
+- [x] CI green at `6a58d65` (every Linux and Windows job; the macOS check jobs had not finished)
 
 </details>
 
