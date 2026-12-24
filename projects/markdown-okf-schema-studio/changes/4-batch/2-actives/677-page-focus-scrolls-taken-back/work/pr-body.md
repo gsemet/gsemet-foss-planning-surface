@@ -51,6 +51,19 @@ Grade: 2. It touches how several page features move the focus; each call changes
 
 ## Test plan
 
+Requirements changed (all `SwRS-MDOKFSTUDIO-`), with their source and test files:
+
+| Requirement | Source | Tests |
+|---|---|---|
+| `WORK-020` | `checkboxes.ts`, `frontmatterListEditor.ts`, `tabs.ts`, `codeCopy.ts`, `inlineThread.ts` | `ownScroll.test.ts`, `ownScrollInChromium.test.ts` |
+| `PREVIEW-041` | `findBar.ts` | `modules/findBar.test.ts`, `ownScrollInChromium.test.ts` |
+| `EMBED-022` | `hostDialogs.ts` | `hostDialogs.test.ts`, `ownScrollInChromium.test.ts` |
+| `MDEXT-006` | `checkboxes.ts` | `ownScroll.test.ts`, `ownScrollInChromium.test.ts` |
+| `MYST-023` | `tabs.ts` | `ownScroll.test.ts` |
+| `GFM-010` | `codeCopy.ts` | `ownScroll.test.ts` |
+| `REVIEW-030` | `inlineThread.ts` | `ownScroll.test.ts` |
+| `FM-026` | `frontmatterListEditor.ts` | `ownScrollInChromium.test.ts` |
+
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
