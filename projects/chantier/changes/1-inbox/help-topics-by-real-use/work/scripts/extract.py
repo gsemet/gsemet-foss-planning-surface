@@ -66,11 +66,25 @@ PSLOOP = re.compile(r"\bforeach\s*\(\s*\$(\w+)\s+in\s+@?\(?([^)]*)\)?\s*\)", re.
 PSFUNC = re.compile(r"\bfunction\s+([\w-]+)\s*(?:\([^)]*\)\s*)?\{([^{}]*\bchantier\b[^{}]*)\}", re.I)
 
 
+HELD = re.compile(r"(?:^|[;&\s])(?:export\s+)?\$?(?:env:)?(\w+)\s*=\s*(\"[^\"\n]*\"|'[^'\n]*')")
+SPLAT = re.compile(r"\$(\w+)\s*=\s*@\(([^)]*['\"]chantier['\"][^)]*)\)")
+
+
+def held(c):
+    """The variables a command sets to a value that holds the CLI's call, each assignment read on
+    its own (the kit's `ASSIGN` takes the first of a line)."""
+    return {m[1] for m in HELD.finditer(c) if re.search(r"\schantier(?=[\s\"'])", m[2])}
+
+
 def normal(c):
     """The command with the forms the kit's `cli_calls` does not read written as it reads them: a
     `timeout`, a bash array holding the CLI, a PowerShell function that hands `@args` on, a call after `do`,
     `then` or `{`, and a `for` loop over topic names."""
-    for m in ARRAY.finditer(c):
+    c = re.sub(r"(?:Invoke-Expression|\biex)\s+\"(\$\w+\s[^\"\n]*)\"", r"\1", c)
+    for m in list(SPLAT.finditer(c)):
+        c = c.replace(m[0], "")
+        c = re.sub(r"(?:&\s*)?\b(?:uv|uvx)(?:\.exe)?\s+@" + m[1] + r"(?=\s)", "chantier", c)
+    for m in list(ARRAY.finditer(c)):
         name = m[1]
         c = c.replace(m[0], name + "=" + "'" + m[2].replace("'", "") + "'")
         c = re.sub(r"[\"']?\$\{" + name + r"\[[@*]\]\}[\"']?", "$" + name, c)
@@ -175,6 +189,7 @@ def scan(job):
                             d["projects"][p] = d["projects"].get(p, 0) + 1
                         for x in BATCH.findall(c):
                             d["batches"][x] = d["batches"].get(x, 0) + 1
+                        names |= held(c)
                         calls = behaviour.cli_calls(cost_scorecard.unfold(normal(c)), names)
                         if calls or "chantier" in c:
                             words, topics, fors, dash = [], [], [], 0
@@ -199,6 +214,8 @@ def scan(job):
                                 e["dash"] = dash
                             if re.search(r"(?:--project|--from)[ =][\"']?[^\"'\s]*worktree", c):
                                 e["wt"] = 1
+                        if "c" not in e and re.search(r"\bhelp\b", c):
+                            e["help?"] = 1
                         g = [x for x in GIT.findall(c)]
                         if g:
                             e["git"] = g[:4]
@@ -246,7 +263,8 @@ def scan(job):
                         e["cut"] = 1
                     m = behaviour.REFUSAL.search(text[:4000])
                     if m and m[1].startswith("no topic"):
-                        e["unknown"] = [x for x in re.findall(r"[a-z][a-z0-9-]+", m[1].split(";")[0]) if x not in ("no", "topic", "topics", "did", "you", "mean", "or")][:4]
+                        said = re.sub(r"\([^)]*\)", "", m[1].split(";")[0])
+                        e["unknown"] = [x for x in re.findall(r"[a-z][a-z0-9-]+", said) if x not in ("no", "topic", "topics")][:4]
                     elif m:
                         e["ref"] = 1
                 got, files = printed(text) if "topic " in text and "--- references/" in text else ({}, {})
@@ -254,7 +272,7 @@ def scan(job):
                     d["fallback"] += 1
                 if got and e["k"] in behaviour.SHELLS:
                     e["got"], e["files"] = got, files
-                    if "c" not in e:
+                    if "c" not in e and not e.pop("help?", 0):
                         e["viafile"] = 1  # a saved help output read again, not a `help` call
                     cut = HEAD.search(text).start()
                     if "c" in e and names_in(text[:cut]):

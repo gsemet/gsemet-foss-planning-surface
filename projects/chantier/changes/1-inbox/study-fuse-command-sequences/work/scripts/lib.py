@@ -33,14 +33,35 @@ UNTIL = "2026-12-24T09:00:00"  # records later than this are not read: batch-37 
 
 SPLIT = re.compile(r"&&|\|\||[;|\n]")
 TRIVIAL = {"cd", "echo", "export", "set", "true", "printf", "head", "tail", "pushd", "popd", "Set-Location", "Select-Object",
-           "Write-Output", "sed", "cat", "grep", "tr", "cut", "exit", "sleep", "}", "{", "fi", "then", "do", "done", "2>&1", ":"}
+           "Write-Output", "sed", "cat", "grep", "tr", "cut", "exit", "sleep", "}", "{", "fi", "if", "[", "test", "for", "while", "until", "tee", "ls", "pwd", "read", ")", "wait", "mkdir", "HEREDOC", "wc", "then", "do", "done", "2>&1", ":"}
+
+
+HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?\n\s*\2(?=\s|$)", re.S)
+QUOTED = re.compile(r"\"(?:\\.|[^\"\\])*\"|'[^']*'", re.S)
+
+
+def bare(command: str) -> str:
+    """The command with its heredoc bodies and its quoted texts holding a separator taken out."""
+    command = HEREDOC.sub(" HEREDOC ", command)
+    return QUOTED.sub(lambda m: m[0] if not re.search(r"[;|\n]|&&", m[0]) else '"Q"', command)
+
+
+EVAL = re.compile(r"""(^|[;&|\n(]\s*)eval\s+(?:"((?:\\.|[^"\\])*)"|'([^']*)')""")
+ASSIGNED = re.compile(r"""^(?:export\s+|local\s+|readonly\s+)?\$?(?:env:)?\w+\s?=\s?(?:"[^"]*"|'[^']*'|\$\([^)]*\)|\([^)]*\)|\S*)\s*""")
+
+
+def uneval(command: str) -> str:
+    """`eval "$C note ..."` written `$C note ...`: the kit's reader knows no `eval`, batch-37's agents use it."""
+    return EVAL.sub(lambda m: m[1] + (m[2] or m[3] or "").replace('\\"', '"'), command)
 
 
 def first_words(command: str, names: set) -> list[str]:
     """The first word of each segment that is no chantier call (a filter after a pipe included)."""
     out = []
-    for seg in SPLIT.split(command):
-        seg = seg.strip()
+    for seg in SPLIT.split(bare(command)):
+        seg = seg.strip().lstrip("(").strip()
+        while (m := ASSIGNED.match(seg)) and m[0]:
+            seg = seg[m.end():]
         if not seg or seg.startswith("#"):
             continue
         if b.cli_calls(seg, names):
@@ -59,9 +80,11 @@ def tool_info(block: dict, names: set) -> dict:
     args = block.get("input") if isinstance(block.get("input"), dict) else {}
     name = block.get("name")
     info = {"id": block.get("id"), "name": name, "chantier": [], "other": [], "result": None, "len": 0,
-            "err": False, "kind": None, "command": None, "args": args}
+            "err": False, "kind": None, "command": None, "args": args, "kit": 0}
     if name in b.SHELLS and isinstance(args.get("command"), str):
         command = cs.unfold(args["command"])
+        info["kit"] = len(b.cli_calls(command, set(names)))
+        command = uneval(command)
         info["command"] = command
         for call in b.cli_calls(command, names):
             info["chantier"].append({"words": b.words_of(call), "plain": [b.unquote(t) for t in call]})
