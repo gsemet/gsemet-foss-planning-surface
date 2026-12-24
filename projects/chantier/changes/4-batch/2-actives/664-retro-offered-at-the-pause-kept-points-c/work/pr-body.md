@@ -49,12 +49,12 @@ A retro now costs nothing unless the user asks for it, and the offer says it add
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`:
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [ ] New or changed tests: the pause prints the new `next:` line and writes no retro file; the shipped cards tie the retro to the user's yes
+- [x] Local gates at `d8243f0`: None: the PR's CI is the pre-push gate
+- [ ] Evidence: diagrams before at `19ec4d0`, after at `d8243f0`
+- [x] Review: approved at `d8243f0` (carried from `40216bd`)
+- [ ] Verified at `d8243f0`
+- [ ] CI green at `d8243f0`
 
 </details>
 
