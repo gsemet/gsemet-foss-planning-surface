@@ -47,6 +47,9 @@ GH = re.compile(r"\b(gh|glab)\s+([a-z]+)\s+([a-z]+)")
 VERSION = re.compile(r"chantier-version: (\d+\.\d+\.\d+)")
 ARGWORD = re.compile(r"<command-args>\s*([\w-]*)")
 PERSISTED = re.compile(r"Output too large|Full output saved to|output truncated|\[\d+ lines truncated\]")
+TEMPLATE = re.compile(r"pull_request_template|pull-request\.guidelines", re.I)  # the project's own PR rules
+FACTS = {"beside": "ci: beside the long gate", "nogate": "names no long gate", "chain": "chain base:",
+         "resume": "resume:", "rebase": "rebase:", "context": "context:", "prlink": "PR:"}
 WORD = re.compile(r"[a-z][a-z-]*")
 T3 = re.compile(r"\A\s*\[T3 Code: [^\n]*\][ \t]*(?:\n[ \t]*)*(?:Act as the [^\n]*? sub-agent for this task\.[ \t]*(?:\n[ \t]*)*)?")
 CARDKINDS = ("hosts/", "forges/", "topics/")
@@ -183,6 +186,11 @@ def scan(job):
                     args = b.get("input") if isinstance(b.get("input"), dict) else {}
                     name = str(b.get("name"))
                     e = {"id": h(b.get("id")), "t": ts[:19], "m": msgs[mid], "k": name if re.fullmatch(r"[A-Za-z]+", name) else "mcp"}
+                    u = msg.get("usage") if isinstance(msg.get("usage"), dict) else {}
+                    e["ctx"] = sum(u.get(k) or 0 for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
+                    e["out"] = u.get("output_tokens") or 0
+                    if TEMPLATE.search(json.dumps(args)):
+                        e["tpl"] = 1
                     if name in behaviour.SHELLS and isinstance(args.get("command"), str):
                         c = args["command"]
                         for p in PROJ.findall(c):
@@ -258,6 +266,10 @@ def scan(job):
                     e["err"] = 1
                 if behaviour.denial_kind(text):
                     e["denied"] = 1
+                if "c" in e and "asked" not in e:
+                    f = [k for k, x in FACTS.items() if x in text]
+                    if f:
+                        e["facts"] = f
                 if "c" in e or "asked" in e:
                     if PERSISTED.search(text[:400]) or PERSISTED.search(text[-400:]):
                         e["cut"] = 1
