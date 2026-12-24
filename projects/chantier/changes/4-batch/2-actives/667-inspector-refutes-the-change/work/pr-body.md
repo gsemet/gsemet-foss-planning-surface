@@ -26,7 +26,7 @@ Grade: 1
 ## Known gaps
 
 - The effect on review rounds and cost is not known yet. Only a cost eval after the merge can show it.
-- **UNVERIFIED:** the macOS check jobs were still queued when this was written.
+- **UNVERIFIED:** the macOS check jobs had not finished when this was written.
 - No Windows run of the long gate was made locally: in a stack, only the pull request on top owes it.
 
 <details>
@@ -48,10 +48,10 @@ The Inspector's brief carries one more sentence, within the existing size ceilin
 
 - [x] No behaviour change in code: no new test, since a test pinning the wording would not show the Inspector behaves differently
 - [x] Local gates at `26689cd`: None: the PR's CI is the pre-push gate
-- [x] Evidence: the diff against the base adds this one sentence and changes no other file
+- [x] Evidence: at `26689cd`, the diff against the base adds this one sentence and changes no other file
 - [x] Review: approved at `26689cd`
 - [x] Verified at `26689cd`
-- [x] CI green at `26689cd` (every Linux and Windows job; the macOS check jobs were still queued)
+- [x] CI green at `26689cd` (every Linux and Windows job; the macOS check jobs had not finished)
 
 </details>
 

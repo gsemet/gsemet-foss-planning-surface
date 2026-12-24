@@ -22,8 +22,8 @@ Grade: 1
 
 ## Known gaps
 
-- **UNVERIFIED:** the slow-forge run, before and after the change.
-- **UNVERIFIED:** the whole `just scenario` on Windows with `surface-board` green. The local run at `7beae20` failed on a machine at 99% CPU: seven of its nine units, `surface-board` included, were stopped at their time limit with no check reported. The `surface-board` unit alone passed 413 of 413 checks on the change before its rebase.
+- The failure of the paused-batch check ("A's watcher, its batch paused, ends on the board's line, with the restart of its batch") was not reproduced: under a slow forge it passed without the change too. Its cause stays probable, not proved.
+- **UNVERIFIED:** the whole `just scenario` on Windows with `surface-board` green. The local run at `7beae20` failed on a machine at 99% CPU: seven of its nine units, `surface-board` included, were stopped at their time limit with no check reported. The `surface-board` unit alone passed 413 of 413 checks at `7beae20` with a slowed forge.
 - A process that exits without printing a line is now waited for 120 s instead of 20 s, for example a board whose port is taken before the scenario retries.
 
 <details>
@@ -36,6 +36,10 @@ Grade: 1
 - `tests/test_watch_foreman.py`: cases for the fourth field in the net's parametrized test.
 - `scenario/README.md`: one line on the long stale bound.
 
+## Evidence
+
+On Windows, with a 5 s delay added to the fake forge's answer, `just scenario --unit surface-board` passed 399 of 413 checks without the change (`312e962`) and 413 of 413 with it (`7beae20`). Without it, the two-merges check and the wake on the board's line fail with `watch: forge check` lines.
+
 ## Impacts
 
 The `surface-board` unit takes a few seconds more because the two-merges step waits longer. Users see no difference.
@@ -44,10 +48,10 @@ The `surface-board` unit takes a few seconds more because the two-merges step wa
 
 - [x] New or changed tests (they fail on the previous code): four cases of the watcher net test fail with the previous forge sources and pass with the change
 - [ ] Local gates: `just check-changed origin/main` passed (3703 passed, 21 skipped) before the commit; at `7beae20` the local `just scenario` failed (see Known gaps)
-- [ ] Evidence: before and after
+- [x] Evidence: before at `312e962`, after at `7beae20`
 - [x] Review: approved at `7beae20` (carried from `1c95153`)
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `7beae20`
+- [x] CI green at `7beae20`
 
 </details>
 
