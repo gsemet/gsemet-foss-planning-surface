@@ -91,17 +91,25 @@ def flow(name, end):
             ch(repo, "order", "add", "--note", prepared(repo, "Rel"), "--release", env=env, show=True)
     ids = [c["id"] for c in record(repo)["crs"]]
     leases = {}
-    take = ids[:1] if end == "drop" else ids
+    take = ids[:1] if end == "drop" else ids[:-1] if end == "released" else ids
     for cr in take:
         code, out = ch(repo, "take", cr, "--epoch", 1, env=env)
         for line in out:
             if "--lease" in line and cr not in leases:
                 leases[cr] = line.split("--lease", 1)[1].split()[0].strip("`.,;)")
     last = ids[-1]
+    if end == "cancel":
+        ch(repo, "order", "drop", last, "--note", "trash", env=env, show=True)
+        for o in record(repo)["orders"]:
+            if not o.get("done"):
+                ch(repo, "order", "done", o["id"], "--epoch", 1, env=env, show=True)
     for cr in ids[:-1]:
-        if end == "cancel" and cr == ids[0]:
-            pass
         ch(repo, "order", "merged", cr, "--epoch", 1, env=env)
+    if end == "released":
+        _, out = ch(repo, "take", last, "--epoch", 1, env=env)
+        for line in out:
+            if "--lease" in line and last not in leases:
+                leases[last] = line.split("--lease", 1)[1].split()[0].strip("`.,;)")
     if end in ("merged-own", "no-cr"):
         ch(repo, "order", "merged", last, "--epoch", 1, env=env, show=True)
     elif end == "merged-chief":
@@ -109,7 +117,6 @@ def flow(name, end):
     elif end == "drop":
         ch(repo, "order", "drop", last, "--note", "trash", env=env, show=True)
     elif end == "cancel":
-        ch(repo, "order", "drop", last, "--note", "trash", env=env, show=True)
         ch(repo, "cancel", last, "--epoch", 1, env=env, show=True)
     elif end == "released":
         ch(repo, "release", "published", last, "--note", "v1.0.0 link", "--lease", leases.get(last, "1"), env=env, show=True)
@@ -118,5 +125,5 @@ def flow(name, end):
 
 
 print("head:", run(["git", "rev-parse", "HEAD"], WT)[1][0])
-for n, e in enumerate(["merged-own", "merged-chief", "drop", "cancel", "released", "no-cr"]):
+for n, e in enumerate(sys.argv[3:]):
     flow(f"p{n}", e)

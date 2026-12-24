@@ -50,7 +50,7 @@ Tried on Windows in throwaway clones: the dry run lists the new order under Powe
 - [x] Evidence: before at `40216bd`, after at `0a63aab` (carried from `3def993`: clean rebase)
 - [x] Review: approved at `0a63aab` (carried from `4430b71`, the reviewed uncommitted diff)
 - [x] Verified at `0a63aab` (carried from `3def993`: clean rebase)
-- [ ] CI green at `0a63aab`
+- [x] CI green at `0a63aab`
 
 </details>
 
