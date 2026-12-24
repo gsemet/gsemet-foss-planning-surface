@@ -4,7 +4,7 @@ Changing a model is what Chantier Web's Configuration page is used for most, and
 
 ## Deliverables
 
-- One page per host (T3 Code, Claude Code, Copilot) with "Team" and "Settings" jump links, "Everywhere, replace", five role flows, an editor under the focused card (model rows, effort, a closed "Details") and one Save bar. The tabs are gone; `#limits` and `#timing` still open at their section.
+- One page per host (T3 Code, Claude Code, Copilot) with "Team" and "Settings" jump links, "Everywhere, replace", five role flows, an editor under the focused card (model rows, effort, a closed "Details") and one Save bar. The tabs are gone.
 - `newest-<family>` as a model name in every list, resolved from the catalogue shipped with chantier, never from the network. `chantier models`, `playbook` and a start show the exact model it stands for, and every write keeps the alias as written.
 - A `newest@1` line in the project's journal at the first start that uses a newer model, a line printed by `brief`, and a banner on the page.
 - The effort of a role can be changed from the page (not on Copilot, which refuses the key).
@@ -25,6 +25,9 @@ Grade: 3
 
 ## Known gaps
 
+- **Not working yet:** an address ending in `#limits` or `#timing` opens the page at its top, not at its section.
+- **Not working yet:** with changes pending for both the project's file and the surface root's file, and the root file changed meanwhile, Save drops the surface change with no message.
+- **Not working yet:** the first record of a family's model, meant to be told to no one, is shown by the watcher as a newer model in use, from "None".
 - Update every machine that reads a shared `chantier.yaml` before writing `newest-` in it: an older chantier refuses it on Claude Code and Copilot and takes it for a model's name on T3 Code.
 - On Claude Code nothing is told about a newer model: Claude Code picks the version of a family.
 - The page does not edit the model lists at the planning surface's root; they stay read-only.
@@ -58,11 +61,11 @@ Grade: 3
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `5e3d40b`: None: the PR's CI is the pre-push gate
+- [x] Local gates at `5e3d40b`: `just scenario` on Windows: pass; the fast checks are the PR's CI
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
 - [x] Review: approved at `5e3d40b`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [ ] Verified at `5e3d40b`: not verified, see Known gaps
+- [x] CI green at `5e3d40b`
 
 </details>
 
