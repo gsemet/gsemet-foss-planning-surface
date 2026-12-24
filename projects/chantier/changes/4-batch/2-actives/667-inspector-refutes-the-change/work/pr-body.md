@@ -45,11 +45,11 @@ The Inspector's brief carries one more sentence, within the existing size ceilin
 ## Test plan
 
 - [x] No behaviour change in code: no new test, since a test pinning the wording would not show the Inspector behaves differently
-- [ ] Local gates
-- [ ] Evidence
-- [ ] Review
-- [ ] Verified
-- [ ] CI green
+- [ ] Local gates at `26689cd`: None: the PR's CI is the pre-push gate
+- [ ] Evidence: the diff against the base adds this one sentence and changes no other file
+- [x] Review: approved at `26689cd`
+- [ ] Verified at `26689cd`
+- [ ] CI green at `26689cd`
 
 </details>
 
