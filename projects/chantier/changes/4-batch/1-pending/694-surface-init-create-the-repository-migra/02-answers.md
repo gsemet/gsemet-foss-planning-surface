@@ -27,3 +27,8 @@ The migration refuses when the surface already has CRs for this project; it merg
 ## Grilled enough (2026-12-24)
 
 Yes, the owner, after the full restatement ("Oui, spécifie").
+
+## Answers after the specification (2026-12-24, the owner, asked by the Chief of Staff). These win over it.
+
+- GitLab too: `init` also prints the `glab` command that creates the project. `glab` is not installed on this machine: the Coder takes its form from the glab documentation and says it was not run.
+- `migrate` also refuses while a Chantier Board or a watcher of the code repository runs, or a specification is being written there.
