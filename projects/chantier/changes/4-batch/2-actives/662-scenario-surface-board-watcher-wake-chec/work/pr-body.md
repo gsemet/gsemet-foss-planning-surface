@@ -1,13 +1,13 @@
 ## Summary
 
-On a loaded machine the `surface-board` unit of `just scenario` fails checks on what a watcher prints when it wakes, with nothing wrong in the change under test. Each failure costs a long rerun. A slow `gh` process makes the forge reader's last read look stale, so the watcher's net asks for another read and prints extra lines between the expected ones. These checks now wait for the event they need instead of depending on how fast the machine is.
+On a loaded machine the `surface-board` unit of `just scenario` fails checks on what a watcher prints when it wakes, with nothing wrong in the change under test. Each failure costs a long rerun. A slow `gh` process makes the forge reader's last read look stale, so the watcher's fallback check asks for another read and prints extra lines between the expected ones. These checks now wait for the event they need instead of depending on how fast the machine is.
 
 ## Deliverables
 
 - The test-only variable `CHANTIER_FORGE_TEST_TIMES` takes an optional fourth field: the age past which a forge read is stale. Without it nothing changes.
-- The watchers of the `surface-board` unit run with a 600 s stale bound, so a slow read brings no extra net line.
+- The watchers of the `surface-board` unit run with a 600 s stale bound, so a slow read brings no extra `watch: forge check` line.
 - The two-merges step uses the shipped 20 s quiet and waits for each merge's journal line.
-- The end of a watcher is read to the end of its output, and waits for things that must happen are bounded at 120 s.
+- The end of a watcher is read to the end of its output, and a watcher's start line, journal lines and end are waited for up to 120 s.
 - No `check(...)` label or expected value changed.
 
 ## Blast radius
@@ -18,6 +18,7 @@ Grade: 1
 
 ## Autonomous decisions
 
+- The watcher-wake checks wait on the event with a long timeout, and no check is weakened or removed: taken as the default, since the change was not discussed beforehand.
 - The CLI's test-only variable is extended, rather than dropping the extra lines before the comparison: a longer wait alone does not remove them, and filtering them would weaken the checks.
 
 ## Known gaps
@@ -42,12 +43,12 @@ On Windows, with a 5 s delay added to the fake forge's answer, `just scenario --
 
 ## Impacts
 
-The `surface-board` unit takes a few seconds more because the two-merges step waits longer. Users see no difference.
+The `surface-board` unit takes about 16 s more because the two-merges step waits longer. Users see no difference.
 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): four cases of the watcher net test fail with the previous forge sources and pass with the change
-- [ ] Local gates: `just check-changed origin/main` passed (3703 passed, 21 skipped) before the commit; at `7beae20` the local `just scenario` failed (see Known gaps)
+- [ ] Local gates: `just check-changed origin/main` passed (3703 passed, 21 skipped) on the change before its commit, on base `1c95153`; at `7beae20` the local `just scenario` failed (see Known gaps)
 - [x] Evidence: before at `312e962`, after at `7beae20`
 - [x] Review: approved at `7beae20` (carried from `1c95153`)
 - [x] Verified at `7beae20`
