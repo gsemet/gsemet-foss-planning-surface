@@ -1,5 +1,8 @@
 ## Summary
 
+Stacked on #725: review and merge that one first.
+
+
 Starting a project on a planning surface meant making `project.md`, `checkout.yml`, `chantier.yaml`, the clone, the `- planning:` line and the README row by hand, so a project was easily left half set up. `chantier init --project <surface>/projects/<name> [--remote <url>]` now creates what the CLI may create and says what is still missing.
 
 ## Deliverables
@@ -32,8 +35,7 @@ Grade: 2
 - **UNVERIFIED:** the `glab auth status` form was not run against a real `glab`.
 - **UNVERIFIED:** that no credential window can open during the default-branch read.
 - **UNVERIFIED:** publication of the new files by a real planning sync (the real run had none).
-- A password containing a raw `/`, `?` or `#`, which makes the URL malformed, is not detected and would be written into `project.md`.
-- A line of prose holding both a URL and an e-mail address can be shortened wrongly in a `differs` line.
+- Some contrived invalid URLs are still not handled: a password holding a space in certain positions can pass the check, and an unusual `Remote:` line or prose with a port can be shortened wrongly.
 
 <details>
 <summary>Details</summary>
@@ -61,9 +63,9 @@ Grade: 2
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `824f590`: None before the push: the PR's CI is the pre-push gate; the local Windows long gate is not run yet
-- [ ] Evidence: a real run with a public GitHub remote and the real `gh`, `init`, the printed `git clone`, `init` again, made before the review fixes (`STALE`)
-- [x] Review: approved at `98be76d` (the change as committed in `824f590`)
+- [ ] Local gates at `78921b1`: a related-tests run fails on two lint errors and three tests that come from the change below (#725); the local Windows long gate is not run at this head
+- [ ] Evidence: a real run with a public GitHub remote and the real `gh`, `init`, the printed `git clone`, `init` again, at `824f590` (`STALE`)
+- [x] Review: approved at `78921b1`
 - [ ] Verified
 - [ ] CI green
 
