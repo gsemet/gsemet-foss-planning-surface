@@ -13,6 +13,24 @@ On Chantier Web's Batch page, the chip in the title row read "Stack · Foreman" 
 
 The steering word after the dot is unchanged.
 
+Before (`312e962`), after (`b7ccf2b`), on the fictional demo with a delivery set in a throwaway copy. The base shows the same "Stack · Foreman" for both deliveries, so one "before" stands for each size.
+
+Laptop: before, continuous after, final after.
+
+![before-laptop](https://github.com/user-attachments/assets/ff4eaa50-72f7-42a4-b947-736a53289c6d)
+
+![after-continuous-laptop](https://github.com/user-attachments/assets/c59df285-e50b-40e5-a751-8dab3cee9db3)
+
+![after-final-laptop](https://github.com/user-attachments/assets/4a00f327-5e97-4ff1-8101-f24f05f41822)
+
+375 px wide (a narrow desktop window: the touch-phone view opens scrolled past the title row, on the base and here): before, continuous after, final after.
+
+![before-375](https://github.com/user-attachments/assets/69f024b3-701d-4f42-908d-f4f91623e8be)
+
+![after-continuous-375](https://github.com/user-attachments/assets/8c15bfac-e51b-4427-bcc6-7a14562f1a3a)
+
+![after-final-375](https://github.com/user-attachments/assets/1e128bd6-a8b4-4384-9541-e8e22073c6fa)
+
 ## Blast radius
 
 One new key in the board's project state and the text and tooltip of one chip. A plain `git revert` restores the previous behaviour.
@@ -34,6 +52,7 @@ Grade: 1
 ## Known gaps
 
 - A closed stack's chip reads "Stack", because the closed batch's record does not keep the delivery.
+- A stack opened without naming a delivery records none, so its chip reads "Stack" and not "Continuous stack".
 
 <details>
 <summary>Details</summary>
@@ -55,12 +74,12 @@ The Stack / Series / Parallel switch and the other pages keep the word "Stack". 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
-- [ ] Evidence
-- [ ] Review
-- [ ] Verified
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code): the six new ones fail on `312e962`
+- [x] Local gates at `b7ccf2b`: the new test file and the title row's tests, 11 passed; otherwise the PR's CI is the pre-push gate
+- [x] Evidence: before at `312e962`, after at `b7ccf2b`
+- [x] Review: approved at `b7ccf2b`
+- [x] Verified at `b7ccf2b`
+- [x] CI green at `b7ccf2b`: every Ubuntu and Windows job, the long gate `just scenario (ubuntu-latest)` included; the macOS jobs, which do not fail the run here, were still pending
 
 </details>
 
