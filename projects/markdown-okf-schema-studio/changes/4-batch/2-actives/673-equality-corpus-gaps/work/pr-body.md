@@ -13,7 +13,7 @@ A shipped document with nothing to edit now fails the tests, and the message nam
 | Run | `visual` | `equality` |
 | --- | --- | --- |
 | Push to `main`, or manual dispatch | `true` | `true` |
-| Pull request that changes a path of the visual list | `true` | `true` |
+| Pull request that changes a path of `scripts/visual-scope-paths.txt` (the visual list: what the visual jobs depend on) | `true` | `true` |
 | Pull request that changes only a shipped test document (or the new list) | `false` | `true` |
 | Any other pull request | `false` | `false` |
 
@@ -50,11 +50,11 @@ Grade: 3 (it changes which CI jobs run on a pull request and what the final chec
 ## Autonomous decisions
 
 - The review comments guide gets editable paragraphs by widening what counts as one, so that the documentation keeps its text.
-- The Studio cases of the review comments guide, which are to-dos, differ after undo. The page cases pass, so no product code changes here.
+- The Studio cases of the review comments guide, which are marked to-do (reported without failing the run), differ after undo. The page cases pass, so no product code changes here.
 
 ## Human decisions
 
-- A change to a test document only runs the equality tests alone, not the whole visual stage.
+- A pull request that changes only a shipped test document runs the equality tests alone, not the whole visual stage.
 - A document with no editable paragraph fails the test instead of passing.
 - This change builds on the one that creates the `equality` job.
 
