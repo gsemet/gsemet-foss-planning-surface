@@ -1,0 +1,25 @@
+## run13
+  coder                5 agents,   0 losses | now 0.132 | one-hour cache 0.167 (+0.034) | waits of 4.5 min 0.132 (+0.000) per CR
+  verifier            15 agents,   0 losses | now 0.497 | one-hour cache 0.619 (+0.122) | waits of 4.5 min 0.497 (+0.000) per CR
+  inspector           10 agents,   0 losses | now 0.133 | one-hour cache 0.182 (+0.049) | waits of 4.5 min 0.133 (+0.000) per CR
+  conflict-resolver    4 agents,   0 losses | now 0.071 | one-hour cache 0.090 (+0.019) | waits of 4.5 min 0.071 (+0.000) per CR
+  investigator         2 agents,   0 losses | now 0.046 | one-hour cache 0.060 (+0.014) | waits of 4.5 min 0.046 (+0.000) per CR
+## run12
+  coder                7 agents,   0 losses | now 0.110 | one-hour cache 0.142 (+0.032) | waits of 4.5 min 0.110 (+0.000) per CR
+  verifier            21 agents,   0 losses | now 0.602 | one-hour cache 0.759 (+0.157) | waits of 4.5 min 0.602 (+0.000) per CR
+  inspector           12 agents,   0 losses | now 0.147 | one-hour cache 0.198 (+0.051) | waits of 4.5 min 0.147 (+0.000) per CR
+  conflict-resolver    3 agents,   0 losses | now 0.052 | one-hour cache 0.065 (+0.013) | waits of 4.5 min 0.052 (+0.000) per CR
+## run11
+  coder                7 agents,   0 losses | now 0.216 | one-hour cache 0.272 (+0.056) | waits of 4.5 min 0.216 (+0.000) per CR
+  verifier            18 agents,   0 losses | now 1.198 | one-hour cache 1.483 (+0.285) | waits of 4.5 min 1.198 (+0.000) per CR
+  inspector           11 agents,   0 losses | now 0.296 | one-hour cache 0.388 (+0.091) | waits of 4.5 min 0.296 (+0.000) per CR
+  conflict-resolver    4 agents,   0 losses | now 0.118 | one-hour cache 0.150 (+0.032) | waits of 4.5 min 0.118 (+0.000) per CR
+## batch37
+  coder               28 agents,  47 losses | now 1.852 | one-hour cache 1.611 (-0.241) | waits of 4.5 min 1.360 (-0.491) per CR
+  verifier            55 agents,  17 losses | now 2.161 | one-hour cache 2.414 (+0.253) | waits of 4.5 min 1.962 (-0.199) per CR
+  inspector           37 agents,   5 losses | now 0.697 | one-hour cache 0.860 (+0.163) | waits of 4.5 min 0.656 (-0.041) per CR
+  conflict-resolver   10 agents,   1 losses | now 0.138 | one-hour cache 0.169 (+0.032) | waits of 4.5 min 0.134 (-0.004) per CR
+  investigator         1 agents,   0 losses | now 0.077 | one-hour cache 0.103 (+0.025) | waits of 4.5 min 0.077 (+0.000) per CR
+run13: native Driver with a one-hour cache 0.677 -> 0.551 (-0.126 per CR), 0 losses kept
+run12: native Driver with a one-hour cache 0.840 -> 0.699 (-0.141 per CR), 0 losses kept
+batch37: native Driver with a one-hour cache 1.296 -> 1.189 (-0.107 per CR), 2 losses kept
