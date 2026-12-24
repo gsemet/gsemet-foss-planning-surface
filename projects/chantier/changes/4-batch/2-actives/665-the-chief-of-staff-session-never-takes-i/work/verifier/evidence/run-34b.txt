@@ -47,9 +47,9 @@ $ [claude] chantier close
   | final cost, up to now (nothing runs):
   | Total: none: no session steered it
   | Foreman or steering: none: no session steered it
-  | Chief of Staff, steering the batch (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-gaeta-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-f-demo\cl-demo.jsonl)
-  | Chief of Staff, grill and specifications with the user (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-gaeta-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-f-demo\cl-demo.jsonl)
-  | Chief of Staff, whole session: unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-gaeta-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-f-demo\cl-demo.jsonl)
+  | Chief of Staff, steering the batch (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\<munged-scratch-path>\cl-demo.jsonl)
+  | Chief of Staff, grill and specifications with the user (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\<munged-scratch-path>\cl-demo.jsonl)
+  | Chief of Staff, whole session: unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\<munged-scratch-path>\cl-demo.jsonl)
   | Not counted: compaction calls, which leave no record (about $0.12 each)
   | ask the user, then `chantier close --yes`
   exit 0
@@ -63,9 +63,9 @@ $ [claude] chantier close --yes
   | final cost, up to now (nothing runs):
   | Total: none: no session steered it
   | Foreman or steering: none: no session steered it
-  | Chief of Staff, steering the batch (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-gaeta-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-f-demo\cl-demo.jsonl)
-  | Chief of Staff, grill and specifications with the user (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-gaeta-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-f-demo\cl-demo.jsonl)
-  | Chief of Staff, whole session: unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-gaeta-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-f-demo\cl-demo.jsonl)
+  | Chief of Staff, steering the batch (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\<munged-scratch-path>\cl-demo.jsonl)
+  | Chief of Staff, grill and specifications with the user (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\<munged-scratch-path>\cl-demo.jsonl)
+  | Chief of Staff, whole session: unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\<munged-scratch-path>\cl-demo.jsonl)
   | Not counted: compaction calls, which leave no record (about $0.12 each)
   exit 0
 $ [claude] chantier seat take cl-demo --env Mac
@@ -142,9 +142,9 @@ $ [claude] chantier close
   | final cost, up to now (nothing runs):
   | Total: none: no session steered it
   | Foreman or steering: none: no session steered it
-  | Chief of Staff, steering the batch (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-gaeta-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-d-demo\cl-demo.jsonl)
-  | Chief of Staff, grill and specifications with the user (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-gaeta-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-d-demo\cl-demo.jsonl)
-  | Chief of Staff, whole session: unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-gaeta-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-d-demo\cl-demo.jsonl)
+  | Chief of Staff, steering the batch (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\<munged-scratch-path>\cl-demo.jsonl)
+  | Chief of Staff, grill and specifications with the user (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\<munged-scratch-path>\cl-demo.jsonl)
+  | Chief of Staff, whole session: unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\<munged-scratch-path>\cl-demo.jsonl)
   | Not counted: compaction calls, which leave no record (about $0.12 each)
   | ask the user, then `chantier close --yes`
   exit 0
@@ -158,9 +158,9 @@ $ [claude] chantier close --yes
   | final cost, up to now (nothing runs):
   | Total: none: no session steered it
   | Foreman or steering: none: no session steered it
-  | Chief of Staff, steering the batch (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-gaeta-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-d-demo\cl-demo.jsonl)
-  | Chief of Staff, grill and specifications with the user (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-gaeta-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-d-demo\cl-demo.jsonl)
-  | Chief of Staff, whole session: unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-gaeta-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-d-demo\cl-demo.jsonl)
+  | Chief of Staff, steering the batch (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\<munged-scratch-path>\cl-demo.jsonl)
+  | Chief of Staff, grill and specifications with the user (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\<munged-scratch-path>\cl-demo.jsonl)
+  | Chief of Staff, whole session: unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\<munged-scratch-path>\cl-demo.jsonl)
   | Not counted: compaction calls, which leave no record (about $0.12 each)
   exit 0
 $ [claude] chantier seat take cl-demo --env Mac
