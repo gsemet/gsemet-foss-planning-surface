@@ -1,0 +1,1 @@
+{"verdict":"APPROVE","head":"181a0fafbda3292b55db9a06beeea1531f6367c0","blocking":[],"minor":["scripts/version.py:187: carried from 4430b71: stray version file case, `just version <old>` prints already and the next release refuses again.","CONTRIBUTING.md:495: carried from 4430b71: killed is simply run again may not hold for a run killed mid-bump."],"confidence":0.95}

@@ -57,10 +57,10 @@ Release notes written with the default template are longer and explain each new 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at ``: the PR's CI is the pre-push gate
+- [x] New or changed tests: the release template card test reads the new text and refuses the removed sentences
+- [ ] Local gates at `f9eda22`: None: the PR's CI is the pre-push gate
 - [ ] Evidence: a sample of release notes written from the changed template, read by someone who did not write it
-- [ ] Review: approved at ``
+- [x] Review: approved at `19ec4d0` (the state reviewed, committed unchanged as `f9eda22`)
 - [ ] Verified at ``
 - [ ] CI green at ``
 

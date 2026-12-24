@@ -36,6 +36,7 @@ Grade: 2
 - `scripts/version.py`: `next`, `commit-release`, and the version read from `HEAD`; `check-claims` uses it.
 - `scripts/release_notes.py`: `--check --version X.Y.Z`.
 - `skills/chantier/references/release-driver.md`, `CONTRIBUTING.md` ("Release", step 2) and the tests.
+- `test_help_topics.py`: `REFERENCES_TOTAL` goes to 723,000; stacked on its base, the cards measure 722,908 bytes.
 
 ## Impacts
 
@@ -46,14 +47,14 @@ Tried on Windows in throwaway clones: the dry run lists the new order under Powe
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `0a63aab`: None: the PR's CI is the pre-push gate
+- [x] Local gates at `50db1c3`: None: the PR's CI is the pre-push gate
 - [x] Evidence: before at `40216bd`, after at `0a63aab` (carried from `3def993`: clean rebase)
-- [x] Review: approved at `0a63aab` (carried from `4430b71`, the reviewed uncommitted diff)
-- [x] Verified at `0a63aab` (carried from `3def993`: clean rebase)
-- [x] CI green at `0a63aab`
+- [x] Review: approved at `0a63aab` (carried from `4430b71`, the reviewed uncommitted diff); the figure change on top committed as `50db1c3`
+- [ ] Verified at `50db1c3`
+- [ ] CI green at `50db1c3`
 
 </details>
 
 ## Internal references
 
-CR-663, batch 37; stacked on CR-661's branch.
+CR-663, batch 37; stacked on CR-660's branch.
