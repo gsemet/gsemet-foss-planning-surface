@@ -1,0 +1,8 @@
+test: fail the equality tests on a page they cannot edit
+
+A shipped test document that gives the equality tests nothing to edit now
+fails them instead of passing, and the review comments guide is really
+edited. A pull request that changes only one of these documents runs the
+equality job, without the rest of the visual stage.
+
+Assisted-by: Claude:Sonnet-5.6

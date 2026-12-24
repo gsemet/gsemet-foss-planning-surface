@@ -22,6 +22,7 @@ A shipped document with nothing to edit now fails the tests, and the message nam
 - `scripts/visual-scope.sh`: prints `visual=` and `equality=`.
 - `.github/workflows/ci.yml`: the `equality` job follows its own verdict; `checks` accepts the skipped jobs of the two cases only.
 - Requirements, contributor documentation and comments that say when `equality` runs.
+- Existing assertions change only for the second verdict: stdout has two lines, the last line on stderr names both verdicts, the message for a run that is not a pull request names the equality tests, the outputs of `visual-scope` include `equality`, the condition of `equality` reads that output, and the `checks` cases set it and expect it in the log line.
 
 ## Impacts
 

@@ -17,7 +17,7 @@ Grade: 1
 
 ## Autonomous decisions
 
-No user answer covers this work; these are defaults to review here.
+No user answer covers this work; these are defaults to review here. How each finding is fixed is the specification writer's reading of the code.
 
 - Findings 1 to 3 are fixed. Finding 4 changes nothing unless a real leak is shown.
 - Lease times stay in UTC and say so, because the Board and a Driver may be on two machines.
@@ -28,7 +28,7 @@ No user answer covers this work; these are defaults to review here.
 
 ## Known gaps
 
-- Finding 4: `status` prints the public read-only link on purpose, and only that key: it shows the board and acts on nothing. Only the `status` command prints it, and the reader in the trial already had more access than the link gives. Nothing changes.
+- Finding 4: `status` prints the public read-only link on purpose, and only that key: it shows the board and acts on nothing. Only the `status` command prints it, and the reader in the trial already had more access than the link gives. An existing test checks that the private key is never printed, and a search of the tracked planning files found neither of the running board's keys. Nothing changes.
 - A wrong Foreman id already recorded is not corrected, and the typed id is not checked on Claude Code or Copilot.
 - `seat take` run through a profile may record the Board's own thread id (read in the code only).
 - The T3 Code row on reloading after a compaction may be wrong for the same reason as the write guard row; nobody has seen that hook run on T3 Code.
@@ -51,8 +51,9 @@ A T3 Code Foreman that types another id sees one more line. Everyone who reads a
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
-- [ ] Review
+- [x] Local gates: `just check-changed` passed on the content committed as `9972929`; the full checks are the PR's CI, which is the pre-push gate
+- [ ] Evidence: by hand on a test batch
+- [x] Review: approved, committed as `9972929`
 - [ ] Verified
 - [ ] CI green
 
