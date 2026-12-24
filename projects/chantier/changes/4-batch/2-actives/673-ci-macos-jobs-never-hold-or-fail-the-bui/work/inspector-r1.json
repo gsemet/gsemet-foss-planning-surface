@@ -1,0 +1,1 @@
+{"verdict":"APPROVE","head":"312e962ae20e305a9d48601b5ddefb156d367c37","blocking":[],"minor":[".github/workflows/macos.yml:1: header wording","ci.yml:15: matrix key os unused"],"confidence":0.94}

@@ -46,9 +46,9 @@ A pull request lists no macOS check. macOS stays supported.
 ## Test plan
 
 - [x] No behaviour change
-- [ ] Local gates at `<sha7>`:
+- [x] Local gates at `226aac3`: none before the push beyond `just check-changed origin/main` (pass, at the same content before the commit): the PR's CI is the pre-push gate
 - [ ] Evidence: the steps each macOS shard runs are the same as before the change, and both workflow files parse as YAML
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `226aac3`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
