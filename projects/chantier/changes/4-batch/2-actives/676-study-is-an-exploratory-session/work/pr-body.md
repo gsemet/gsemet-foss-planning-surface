@@ -31,6 +31,7 @@ Grade: 2
 ## Known gaps
 
 - **UNVERIFIED:** no real run on T3 Code (a Researcher thread started from another session, corrected midway, reviewed on demand). Starting a Researcher from another session is marked untested on the three hosts; where it is refused, you get a block to paste.
+- On a study an earlier version recorded and finished: the line told when its wait is met still ends in a `take` that is now refused, and outside a stack one that carries a dropped change's commits says not to merge it and offers no way to clean it.
 - The diagrams in `docs/` and Chantier Web's help texts do not show the Researcher yet.
 
 <details>
