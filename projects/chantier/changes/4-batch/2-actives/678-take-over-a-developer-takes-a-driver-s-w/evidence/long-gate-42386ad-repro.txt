@@ -1,0 +1,20 @@
+Probes of 2026-12-24 for the failed local long gate at 42386ad (scripts: work/debugger/).
+
+live_state_column.py, CR head (STATE_W=8), then the same render at STATE_W=7:
+  STATE_W=8: scenario predicate FAIL; row '| working  CR-101  Board working           |'
+  STATE_W=7: scenario predicate PASS; row '| working CR-101  Board working            |'
+live_state_column.py, base export (STATE_W = 7):
+  STATE_W=7: scenario predicate PASS
+
+gate_order.py, CR head, nothing delayed:
+  slot takes, last 4: CR-101 CR-102 CR-103 CR-104
+  gate events, last 4: CR-102 CR-103 CR-104 CR-101
+  E2 second check: PASS; checks 23 pass, 0 fail (129 s)
+gate_order.py, CR head, --delay-record 5:
+  slot takes, last 4: CR-101 CR-102 CR-103 CR-104
+  gate events, last 4: CR-102 CR-104 CR-103 CR-101
+  E2 second check: FAIL; checks 22 pass, 1 fail
+gate_order.py, base export, --delay-record 5:
+  slot takes, last 4: CR-101 CR-102 CR-103 CR-104
+  gate events, last 4: CR-102 CR-104 CR-103 CR-101
+  E2 second check: FAIL; checks 22 pass, 1 fail
