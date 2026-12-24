@@ -92,9 +92,9 @@ Grade: 2. It changes how every comment is saved, the preview page's comment edit
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`. Added: SwRS-MDOKFSTUDIO-REVIEW-084 (`src/core/comments/followPassage.ts`, `sameBlock.ts`; `test/core/comments/followPassage.test.ts`, `test/session/concurrentComments.test.ts`) and REVIEW-085 (`src/page/modules/commentDrafts.ts`, `src/session/features/commentBoxes.ts`; `test/page/modules/commentKeptText.test.ts`, `test/session/commentBoxes.test.ts`). Changed: DELIV-044, DELIV-045, REVIEW-013, 015, 017, 018, 027, 038, 048, 049, 050, 069, TRUST-012, 013, 016 and StRS DELIV-006.
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` at 9f63a42 on a loaded Windows machine failed in `release-tests` (2 tests) and `unit` (one 120 s test timeout, one Chromium test file over its 30 minute limit); each of those files passes when run alone, and every other step passed. The new real-window test passed in a real VS Code window at 9f63a42.
-- [x] Review: approved at ea6babe6; the rebase that produced 9f63a42 approved too
-- [x] Verified at 9f63a42
-- [x] CI green at 9f63a42: pull request checks, and the [run with the real VS Code jobs](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/51479423810)
+- [x] Review: approved at ea6babe6; the rebases that produced 9f63a42 and a81680c approved too
+- [x] Verified at a81680c
+- [x] CI green at a81680c: pull request checks. Before the restack (at 9f63a42), the [run with the real VS Code jobs](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/51479423810) passed too; it was not run again
 
 ## Changed existing assertions
 

@@ -70,9 +70,9 @@ Grade: 3 (it changes which CI jobs run on a pull request and what the final chec
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: No user-facing change
 - [x] Local gates: `just check` passed on this change before its rebase onto #793 (first commit), and `just ci-equality 4` passed before that commit. Not run again after the rebase: the CI run below is the gate
-- [x] Review: approved at `462e7ae`
-- [x] Verified at `462e7ae`
-- [x] CI green at `462e7ae` (run 51508501862, started by hand since the conflict with the base stops the pull request runs)
+- [x] Review: approved at `462e7ae`, and the restack at `5ea21cc`
+- [x] Verified at `5ea21cc`
+- [x] CI green at `5ea21cc` (pull request run 51534151127). The timing table above was measured before the restack, at `462e7ae`
 
 ## Internal references
 
