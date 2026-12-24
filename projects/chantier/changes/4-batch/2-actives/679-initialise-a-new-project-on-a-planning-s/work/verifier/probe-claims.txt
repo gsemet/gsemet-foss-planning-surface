@@ -1,0 +1,227 @@
+head 824f590550406153d133657ef2df7251531373c4
+base (main checkout) 98be76dfa9de3edb50c4f29dc0a5d8285ac656e6
+
+===== before (base) against after (head): a folder that does not exist
+$ base: init on projects/new  (exit 2)
+  [stderr] error: no git repository found (no project folder <scratch>\base\s\projects\new in a planning surface): chantier needs one; run `git init` first
+$ head: init on projects/new  (exit 0)
+  created projects/ in <scratch>/base/s, taken as the planning surface
+  created projects/new/project.md
+  created projects/new/checkout.yml
+  created projects/new/chantier.yaml
+  created projects/new/changes/1-inbox
+  created projects/new/changes/2-backlog
+  created projects/new/changes/3-ready
+  created projects/new/changes/4-batch/1-pending
+  created projects/new/changes/4-batch/2-actives
+  created projects/new/changes/4-batch/3-done
+  created projects/new/changes/5-archives
+  created projects/new/changes/6-trash
+  propose <scratch>/base/new/AGENTS.md: - planning: https://github.com/example/surface.git, projects/new
+  propose README.md: | [new](projects/new/project.md) | <description> |
+  left: no remote: create one, then run init again with --remote <url>
+  left: nothing at <scratch>/base/new: edit repo: and worktrees: in projects/new/checkout.yml
+  left: planning sync not running: what was written is not published until a Chantier Board starts
+  planning sync: not running: written on this machine, not published; a Chantier Board started later publishes it
+
+===== C1: --remote of a local bare repository, default branch trunk
+- init: exit 0
+    created projects/ in <scratch>/c1/s, taken as the planning surface
+    created projects/widget/project.md
+    created projects/widget/checkout.yml
+    created projects/widget/chantier.yaml
+    created projects/widget/changes/1-inbox
+    created projects/widget/changes/2-backlog
+    created projects/widget/changes/3-ready
+    created projects/widget/changes/4-batch/1-pending
+    created projects/widget/changes/4-batch/2-actives
+    created projects/widget/changes/4-batch/3-done
+    created projects/widget/changes/5-archives
+    created projects/widget/changes/6-trash
+    left: clone missing: on the user's yes, run git clone <scratch>/remote/widget.git "<scratch>/c1/widget"
+    left: planning sync not running: what was written is not published until a Chantier Board starts
+--- project.md
+# widget
+
+Replace this line with the project's description.
+
+## Repository
+
+- Remote: [remote/widget](<scratch>/remote/widget.git)
+- Default branch: `trunk`.
+- Checkout: [checkout.yml](checkout.yml)
+- Archive in the PR: no
+
+## Rules for changes
+
+The project's own `AGENTS.md` rules every change.
+
+--- checkout.yml
+repo: ../../../widget/
+worktrees: ../../../widget.worktrees/
+
+--- chantier.yaml
+# The chantier configuration of this project: what a key set here changes for its batches.
+# No key is set, so the shipped defaults apply. `/chantier:configure` fills this file.
+
+--- changes/.gitignore
+# chantier: local files of a running batch and detailed logs, never published
+STATUS.md
+STATUS.json
+.lock
+.lifecycle.lock
+.long-gate.lock
+.long-gate.run
+.long-gate.stop
+.long-gate.*.lock
+.long-gate.*.run
+.long-gate.*.stop
+.long-gate.queue/
+.lease-hold.*.run
+.batch-number
+.closing-*
+seat.json
+board-journal.jsonl
+board-seen.jsonl
+forge-journal.jsonl
+/issues.json
+arrivals-told.json
+/4-batch/batch.json
+/4-batch/events.jsonl
+/4-batch/brief.md
+**/work/gates/
+**/work/scratch/
+**/work/**/artifacts-*/
+*.log
+*.tmp
+
+===== C3: second run, and the two partial shapes
+- second run: exit 0, 16 lines, exists 11, created 0, surface unchanged True
+- only changes/1-inbox/idea/request.md: exit 0; kept byte for byte True; created ['project.md', 'checkout.yml', 'chantier.yaml']; chantier.yaml there True; project.md there True
+- only project.md: exit 0; kept byte for byte True; created ['checkout.yml', 'chantier.yaml', 'changes/1-inbox']; chantier.yaml there True; project.md there True
+- only chantier.yml: exit 0; kept byte for byte True; created ['project.md', 'checkout.yml', 'changes/1-inbox']; chantier.yaml there False; project.md there True
+
+===== C4: differs; the https and ssh forms of one remote
+- --remote against another clone origin and another project.md remote and branch: exit 0
+    differs projects/demo/checkout.yml: the clone at <scratch>/c4/demo has origin https://github.com/acme/other.git, the remote is https://github.com/octocat/Hello-World
+    differs projects/demo/project.md: says Remote: https://github.com/acme/else; put: - Remote: [octocat/Hello-World](https://github.com/octocat/Hello-World)
+    differs projects/demo/project.md: says Default branch: `dev`.; put: - Default branch: `master`.
+    both files unchanged True
+- project.md git@github.com:octocat/Hello-World.git against https: exit 0, differs lines []
+- project.md ssh://git@github.com/octocat/Hello-World against https: exit 0, differs lines []
+
+===== C5: a clone at .repo, no checkout.yml
+- exit 0; checkout.yml: 'repo: .repo/\nworktrees: .worktrees/\n'
+- an empty .repo (not a clone): checkout.yml 'repo: ../../../demo/\nworktrees: ../../../demo.worktrees/\n'; Remote line: ['- Remote: to be filled in']
+
+===== C6: each left: line
+- no remote, nothing at the path: exit 0
+    left: no remote: create one, then run init again with --remote <url>
+    left: nothing at <scratch>/c6/demo: edit repo: and worktrees: in projects/demo/checkout.yml
+    left: planning sync not running: what was written is not published until a Chantier Board starts
+    project.md: ['- Remote: to be filled in', '- Default branch: to be filled in.']
+- remote unreachable (missing local path): exit 0
+    left: remote unreachable: fatal: '<scratch>/nope.git' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct acc
+    left: clone missing: on the user's yes, run git clone <scratch>/nope.git "<scratch>/c6u/nope"
+    left: planning sync not running: what was written is not published until a Chantier Board starts
+- remote that asks for a password (local 401): exit 0
+    left: remote unreachable: warning: use of unencrypted HTTP remote URLs is not recommended; see https://aka.ms/gcm/unsaferemotes for more information. fatal: Cannot prompt because user interactivity has been disabled. fatal: unable to get password from user
+    ended in 0.9 s
+- remote that does not answer: exit 0
+    left: remote unreachable: no answer in 20 s
+    ended in 20.6 s
+    PATH without gh: gh found there False
+- gh absent from PATH: exit 0
+    left: clone missing: on the user's yes, run git clone https://github.com/octocat/Hello-World "<scratch>/c6g/Hello-World"
+    left: planning sync not running: what was written is not published until a Chantier Board starts
+    left: gh not found: install it, then run gh auth login --hostname github.com
+- gh not logged in (empty GH_CONFIG_DIR): exit 0
+    left: clone missing: on the user's yes, run git clone https://github.com/octocat/Hello-World "<scratch>/c6h/Hello-World"
+    left: planning sync not running: what was written is not published until a Chantier Board starts
+    left: gh is not logged in on github.com: run gh auth login --hostname github.com
+- GitLab remote (glab on PATH: False): exit 0
+    left: clone missing: on the user's yes, run git clone https://gitlab.com/gitlab-org/cli "<scratch>/c6l/cli"
+    left: planning sync not running: what was written is not published until a Chantier Board starts
+    left: glab not found: install it, then run glab auth login --hostname gitlab.com
+- complete project, planning sync live: exit 0
+    left: nothing
+
+===== C7: propose lines, then in place
+- first run: exit 0
+    propose <scratch>/c7/demo/AGENTS.md: - planning: https://github.com/acme/plan.git, projects/demo
+    propose README.md: | [demo](projects/demo/project.md) | <description> |
+    neither file changed True
+- both texts put in place: exit 0
+    declaration reader reads: https://github.com/acme/plan.git demo
+- surface with no origin: exit 0
+    propose <scratch>/c7n/demo/AGENTS.md: the surface has no origin, which the `- planning:` line needs: add one, then run init again
+    propose README.md: | [demo](projects/demo/project.md) | <description> |
+
+===== C8 and C15: planning sync off, then stopped
+- off: init exit 0, project.md written True
+    left: planning sync not running: what was written is not published until a Chantier Board starts
+    planning sync: not running: written on this machine, not published; a Chantier Board started later publishes it
+- file --unpublished: exit 0
+    filed projects/demo/changes/1-inbox/an-idea; write the intent and grill the CR here
+    planning sync: not running: written on this machine, not published; a Chantier Board started later publishes it
+- triage CR-1 --ready: exit 1
+    error: triage expects a CR folder: 1-inbox/<item>, 2-backlog/P<n>/<item> or 3-ready/<item>; got <scratch>\c8\s\projects\demo\changes\CR-1
+    surface unchanged by it True
+- status (the planning sync: line): exit 2
+- stopped: init exit 0, project.md written True
+    left: planning sync not running: what was written is not published until a Chantier Board starts
+    planning sync: stopped: unknown: written on this machine, not published; a Chantier Board started later publishes it
+- file --unpublished: exit 0
+    filed projects/demo/changes/1-inbox/an-idea; write the intent and grill the CR here
+    planning sync: stopped: unknown: written on this machine, not published; a Chantier Board started later publishes it
+- triage CR-1 --ready: exit 1
+    error: triage expects a CR folder: 1-inbox/<item>, 2-backlog/P<n>/<item> or 3-ready/<item>; got <scratch>\c8\s\projects\demo\changes\CR-1
+    surface unchanged by it True
+- status (the planning sync: line): exit 2
+
+===== C9: refusals, nothing written
+- not under projects/: exit 1, unchanged True
+    error: init: <scratch>/c9/s/other/x is not <scratch>/c9/s/projects/<name> (a name of letters, digits, `_`, `.` and `-`, not starting with `.` or `-`): nothing written
+- too deep: exit 1, unchanged True
+    error: init: <scratch>/c9/s/projects/a/b is not <scratch>/c9/s/projects/<name> (a name of letters, digits, `_`, `.` and `-`, not starting with `.` or `-`): nothing written
+- name starts with a dot: exit 1, unchanged True
+    error: init: <scratch>/c9/s/projects/.hid is not <scratch>/c9/s/projects/<name> (a name of letters, digits, `_`, `.` and `-`, not starting with `.` or `-`): nothing written
+- name starts with -: exit 1, unchanged True
+    error: init: <scratch>/c9/s/projects/-x is not <scratch>/c9/s/projects/<name> (a name of letters, digits, `_`, `.` and `-`, not starting with `.` or `-`): nothing written
+- name with a space: exit 1, unchanged True
+    error: init: <scratch>/c9/s/projects/a b is not <scratch>/c9/s/projects/<name> (a name of letters, digits, `_`, `.` and `-`, not starting with `.` or `-`): nothing written
+- the surface root: exit 1, unchanged True
+    error: init: <scratch>/c9/s is not <scratch>/c9/s/projects/<name> (a name of letters, digits, `_`, `.` and `-`, not starting with `.` or `-`): nothing written
+- credentials in --remote: exit 1, unchanged True, password repeated False
+    error: init: the remote's URL (--remote) holds a user name or a password, which project.md would publish: nothing written; run init with --remote <url> without them
+- linked worktree of the surface: exit 2, unchanged True
+    error: init: <scratch>/c9/wt is a linked worktree: run init in the surface's main checkout: nothing written
+- git root holding .agents/changes/: exit 2, unchanged True
+    error: init: <scratch>/c9c/s holds .agents/changes/: a repository that plans in its own folder is not made a planning surface: nothing written
+- --remote with no surface: exit 1, unchanged True
+    error: init: --remote goes with a planning surface (--project <surface>/projects/<name>): nothing written
+- git root with neither projects/ nor .agents/changes/: exit 0, created projects/ in <scratch>/c9f/s, taken as the planning surface
+- another command on a missing folder: exit 1, unchanged True
+    error: no project folder <scratch>\c9f\s\projects\gone in a planning surface
+
+===== C10: in-project init, base against head
+- base: exits 0, 0; 8 lines; first line: created .agents/changes/1-inbox
+- head: exits 0, 0; 8 lines; first line: created .agents/changes/1-inbox
+- output and files identical at base and head: True
+
+===== C13: no remote, then --remote
+- second run, --remote: exit 0
+    differs projects/demo/project.md: says Remote: to be filled in; put: - Remote: [remote/widget](<scratch>/remote/widget.git)
+    differs projects/demo/project.md: says Default branch: to be filled in.; put: - Default branch: `trunk`.
+    left: clone missing: on the user's yes, run git clone <scratch>/remote/widget.git "<scratch>/c13/demo"
+    left: planning sync not running: what was written is not published until a Chantier Board starts
+    project.md unchanged byte for byte True
+- third run, the lines in place: exit 0
+
+===== C14: preflight's missing-clone line
+- head, the link init wrote: exit 2
+    P8 FAIL no clone of the project at <scratch>/c14/Hello-World (remote https://github.com/octocat/Hello-World): clone it there
+- base, the link init wrote: exit 2
+    P8 FAIL no clone of the project at <scratch>/c14/Hello-World (remote octocat/Hello-World](https://github.com/octocat/Hello-World)): clone it there
+- head, a bare URL: exit 2
+    P8 FAIL no clone of the project at <scratch>/c14/Hello-World (remote https://github.com/octocat/Hello-World): clone it there
