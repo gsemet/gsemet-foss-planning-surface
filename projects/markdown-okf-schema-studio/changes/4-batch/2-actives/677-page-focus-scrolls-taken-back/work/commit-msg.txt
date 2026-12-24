@@ -1,0 +1,10 @@
+fix: keep the page in place when the focus moves or is given back
+
+Closing the find bar, a confirmation or the file picker no longer scrolls the
+page back to what had the focus, so you stay on the match or where you read.
+
+Right after the page changed height, a radio option or tab chosen with the
+keys, a list field item, a code block reached back from its Copy button and
+the reply box now stay in the window.
+
+Assisted-by: Claude:Sonnet-5.6
