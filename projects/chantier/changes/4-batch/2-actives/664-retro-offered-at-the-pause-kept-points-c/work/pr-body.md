@@ -10,6 +10,78 @@ Today a retrospective is written and criticised at every batch pause without bei
 - The line the CLI prints at the pause says the retro is offered. No new command, flag or record key.
 - Cards, user docs, diagrams and eval runbooks say the same.
 
+### Diagrams, before (`19ec4d0`) and after (`d8243f0`)
+
+**Batch lifecycle: the retro is offered at the pause, written only on a yes**
+
+Before `19ec4d0`:
+
+![batch-lifecycle before](verifier/evidence/batch-lifecycle-before.png)
+
+After `d8243f0`:
+
+![batch-lifecycle after](verifier/evidence/batch-lifecycle-after.png)
+
+**CR lifecycle: the release records problem notes; the user picks what is filed**
+
+Before `19ec4d0`:
+
+![cr-lifecycle before](verifier/evidence/cr-lifecycle-before.png)
+
+After `d8243f0`:
+
+![cr-lifecycle after](verifier/evidence/cr-lifecycle-after.png)
+
+**Simple CR lifecycle: retro only on your yes**
+
+Before `19ec4d0`:
+
+![cr-lifecycle-simple before](verifier/evidence/cr-lifecycle-simple-before.png)
+
+After `d8243f0`:
+
+![cr-lifecycle-simple after](verifier/evidence/cr-lifecycle-simple-after.png)
+
+**Release agent: problem notes instead of a retro file**
+
+Before `19ec4d0`:
+
+![release-driver before](verifier/evidence/release-driver-before.png)
+
+After `d8243f0`:
+
+![release-driver after](verifier/evidence/release-driver-after.png)
+
+**Release folder: no retro file in its work folder**
+
+Before `19ec4d0`:
+
+![cr-folder-lifecycle before](verifier/evidence/cr-folder-lifecycle-before.png)
+
+After `d8243f0`:
+
+![cr-folder-lifecycle after](verifier/evidence/cr-folder-lifecycle-after.png)
+
+**Batch flow: the critic checks a retro you ask for**
+
+Before `19ec4d0`:
+
+![batch-flow before](verifier/evidence/batch-flow-before.png)
+
+After `d8243f0`:
+
+![batch-flow after](verifier/evidence/batch-flow-after.png)
+
+**Batch flow, board variant: the same change**
+
+Before `19ec4d0`:
+
+![batch-flow-server before](verifier/evidence/batch-flow-server-before.png)
+
+After `d8243f0`:
+
+![batch-flow-server after](verifier/evidence/batch-flow-server-after.png)
+
 ## Blast radius
 
 Mostly agent instructions and documentation; the CLI change is printed text only. It changes how every batch ends. A plain `git revert` restores the previous behaviour.
@@ -49,11 +121,11 @@ A retro now costs nothing unless the user asks for it, and the offer says it add
 
 ## Test plan
 
-- [ ] New or changed tests: the pause prints the new `next:` line and writes no retro file; the shipped cards tie the retro to the user's yes
+- [x] New or changed tests: the pause prints the new `next:` line and writes no retro file; the shipped cards tie the retro to the user's yes (they fail against the base)
 - [x] Local gates at `d8243f0`: None: the PR's CI is the pre-push gate
-- [ ] Evidence: diagrams before at `19ec4d0`, after at `d8243f0`
+- [x] Evidence: diagrams before at `19ec4d0`, after at `d8243f0`
 - [x] Review: approved at `d8243f0` (carried from `40216bd`)
-- [ ] Verified at `d8243f0`
+- [x] Verified at `d8243f0`
 - [ ] CI green at `d8243f0`
 
 </details>
