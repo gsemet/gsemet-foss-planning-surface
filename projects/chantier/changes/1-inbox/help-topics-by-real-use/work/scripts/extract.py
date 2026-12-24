@@ -215,6 +215,9 @@ def scan(job):
                                     if "--for" in plain:
                                         i = plain.index("--for") + 1
                                         fors.append(plain[i] if i < len(plain) and WORD.fullmatch(plain[i]) else "other")
+                                elif w and w[0] == "brief" and "--pass" in plain[:-1]:
+                                    kind = plain[plain.index("--pass") + 1]
+                                    e["pass"] = kind if kind in ("normal", "matrix", "description", "image") else "other"
                                 elif "--help" in plain or "-h" in plain:
                                     dash += 1
                             if words:

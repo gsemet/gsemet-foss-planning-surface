@@ -19,7 +19,7 @@ def main():
         for role in ("cr-driver", "stack-driver", "foreman"):
             A = [a for a in agents if a["role"] == role]
             if not A: continue
-            n = co = bb = quiet = retry = ue = rf = h = ho = setup = 0; money = 0.0
+            n = co = bb = quiet = retry = ue = rf = h = ho = setup = 0; money = mout = 0.0
             for a in A:
                 prev = None
                 for c in a["calls"]:
@@ -32,14 +32,14 @@ def main():
                     for f in fails: tmpl[f][(g, role)] += 1
                     if prev is not None and not c["woke"] and only(c) and only(prev):
                         bb += 1; q = not c["think"] and not c["text"]; quiet += q
-                        money += c["usd"][3] + c["usd"][4] if c["usd"] else 0
+                        money += c["usd"][3] if c["usd"] else 0; mout += c["usd"][4] if c["usd"] else 0
                         seqs[(role, " + ".join(dict.fromkeys(keys(prev))), " + ".join(dict.fromkeys(k)))][g] += 1
                     if prev is not None and not c["woke"] and only(c):
                         pf = [t for t in prev["tools"] if failed(t)]
                         if pf and set(k) & {key(x["words"], x["plain"]) for t in pf for x in t["chantier"]}: retry += 1
                     prev = c
             crs = len({a["what"] for a in A}) if role == "cr-driver" else (5 if g != "batch37" else 16)
-            print(f"| {g} | {role} | {len(A)} | {crs} | {n} | {co} | {bb} ({bb/crs:.1f} per CR) | {quiet} | {money:.3f} | {retry} | {ue} | {rf} | {h} | {ho} | {setup} |")
+            print(f"| {g} | {role} | {len(A)} | {crs} | {n} | {co} | {bb} ({bb/crs:.1f} per CR) | {quiet} | {money:.3f} re-read + {mout:.3f} output | {retry} | {ue} | {rf} | {h} | {ho} | {setup} |")
     print("\nsequences A -> B, all groups, 2 or more")
     for (role, x, y), c in sorted(seqs.items(), key=lambda z: -sum(z[1].values())):
         if sum(c.values()) >= 2: print(sum(c.values()), role, "|", x, "->", y, "|", dict(c))

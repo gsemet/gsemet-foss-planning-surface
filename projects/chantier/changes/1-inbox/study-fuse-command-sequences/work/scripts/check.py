@@ -8,7 +8,7 @@ for run, folder in RUNS.items():
     print("##", run)
     for role in score:
         g = [a for a in agents if a["role"] == role]; s = score[role]
-        mine = (len(g), sum(len(a["calls"]) for a in g), sum(len(t["chantier"]) for a in g for c in a["calls"] for t in c["tools"]),
+        mine = (len(g), sum(len(a["calls"]) for a in g), sum(t["kit"] for a in g for c in a["calls"] for t in c["tools"]),
                 sum(c["tokens"][3] for a in g for c in a["calls"]), round(sum(usd(a["calls"]) for a in g), 4))
         want = (s["agents"], s["calls"], s["chantier_commands"], s["cache_read_tokens"], s["usd"])
         print(f"{role:18} mine {mine}  scorecard {want}  {'SAME' if mine == want else 'DIFF'}")

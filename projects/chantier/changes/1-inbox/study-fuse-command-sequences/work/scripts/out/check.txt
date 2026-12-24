@@ -1,0 +1,51 @@
+## run9
+foreman            mine (1, 87, 121, 12211016, 2.3955)  scorecard (1, 87, 121, 12211016, 2.3955)  SAME
+cr-driver          mine (6, 238, 272, 24655339, 6.1145)  scorecard (6, 238, 272, 24655339, 6.1145)  SAME
+stack-driver       mine (1, 33, 2, 2861490, 0.7291)  scorecard (1, 33, 2, 2861490, 0.7291)  SAME
+retro-critic       mine (1, 6, 0, 77330, 0.1561)  scorecard (1, 6, 0, 77330, 0.1561)  SAME
+verifier           mine (16, 176, 71, 6657531, 4.2623)  scorecard (16, 176, 71, 6657531, 4.2623)  SAME
+inspector          mine (11, 73, 23, 1590852, 1.4411)  scorecard (11, 73, 23, 1590852, 1.4411)  SAME
+coder              mine (6, 59, 3, 1470403, 1.1186)  scorecard (6, 59, 3, 1470403, 1.1186)  SAME
+conflict-resolver  mine (3, 24, 1, 599473, 0.3962)  scorecard (3, 24, 1, 599473, 0.3962)  SAME
+   extra roles: Counter()
+## run10
+foreman            mine (1, 75, 128, 9979725, 2.0048)  scorecard (1, 75, 128, 9979725, 2.0048)  SAME
+cr-driver          mine (5, 195, 203, 20352237, 4.8673)  scorecard (5, 195, 203, 20352237, 4.8673)  SAME
+stack-driver       mine (1, 57, 102, 6659315, 1.503)  scorecard (1, 57, 102, 6659315, 1.503)  SAME
+retro-critic       mine (1, 5, 0, 59584, 0.1758)  scorecard (1, 5, 0, 59584, 0.1758)  SAME
+verifier           mine (16, 280, 84, 14936909, 7.2037)  scorecard (16, 280, 84, 14936909, 7.2037)  SAME
+coder              mine (6, 59, 5, 1487341, 1.127)  scorecard (6, 59, 5, 1487341, 1.127)  SAME
+inspector          mine (9, 80, 25, 2218236, 1.7572)  scorecard (9, 80, 25, 2218236, 1.7572)  SAME
+conflict-resolver  mine (1, 8, 0, 199493, 0.1541)  scorecard (1, 8, 0, 199493, 0.1541)  SAME
+   extra roles: Counter()
+## run11
+foreman            mine (1, 79, 119, 9907404, 1.9146)  scorecard (1, 79, 119, 9907404, 1.9146)  SAME
+cr-driver          mine (5, 234, 265, 22560755, 5.3002)  scorecard (5, 234, 265, 22560755, 5.3002)  SAME
+stack-driver       mine (1, 8, 14, 514748, 0.293)  scorecard (1, 8, 14, 514748, 0.293)  SAME
+retro-critic       mine (1, 20, 4, 883316, 1.3326)  scorecard (1, 20, 4, 883316, 1.3326)  SAME
+verifier           mine (18, 261, 84, 11472831, 5.9905)  scorecard (18, 261, 84, 11472831, 5.9905)  SAME
+inspector          mine (11, 74, 24, 1481577, 1.482)  scorecard (11, 74, 24, 1481577, 1.482)  SAME
+coder              mine (7, 63, 2, 1409440, 1.0809)  scorecard (7, 63, 2, 1409440, 1.0809)  SAME
+conflict-resolver  mine (4, 39, 1, 976756, 0.5911)  scorecard (4, 39, 1, 976756, 0.5911)  SAME
+   extra roles: Counter()
+## run12
+foreman            mine (1, 89, 118, 9896255, 1.767)  scorecard (1, 89, 118, 9896255, 1.767)  SAME
+cr-driver          mine (6, 210, 218, 17661045, 4.2001)  scorecard (6, 210, 218, 17661045, 4.2001)  SAME
+stack-driver       mine (3, 90, 97, 6576314, 1.6)  scorecard (3, 90, 97, 6576314, 1.6)  SAME
+retro-critic       mine (1, 8, 2, 193501, 0.8138)  scorecard (1, 8, 2, 193501, 0.8138)  SAME
+coder              mine (7, 41, 0, 741685, 0.5498)  scorecard (7, 41, 0, 741685, 0.5498)  SAME
+inspector          mine (12, 74, 3, 1138742, 0.7327)  scorecard (12, 74, 3, 1138742, 0.7327)  SAME
+verifier           mine (21, 230, 51, 5692094, 3.0116)  scorecard (21, 230, 51, 5692094, 3.0116)  SAME
+conflict-resolver  mine (3, 29, 0, 535279, 0.2603)  scorecard (3, 29, 0, 535279, 0.2603)  SAME
+   extra roles: Counter()
+## run13
+foreman            mine (1, 67, 88, 7153797, 1.3833)  scorecard (1, 67, 88, 7153797, 1.3833)  SAME
+cr-driver          mine (5, 173, 205, 13615415, 3.3865)  scorecard (5, 173, 205, 13615415, 3.3865)  SAME
+stack-driver       mine (1, 62, 57, 5124343, 1.0537)  scorecard (1, 62, 57, 5124343, 1.0537)  SAME
+retro-critic       mine (1, 9, 1, 230100, 0.7437)  scorecard (1, 9, 1, 230100, 0.7437)  SAME
+inspector          mine (10, 50, 0, 830356, 0.6626)  scorecard (10, 50, 0, 830356, 0.6626)  SAME
+verifier           mine (15, 184, 35, 4965177, 2.4837)  scorecard (15, 184, 35, 4965177, 2.4837)  SAME
+investigator       mine (2, 14, 0, 253542, 0.2314)  scorecard (2, 14, 0, 253542, 0.2314)  SAME
+coder              mine (5, 46, 0, 1025383, 0.661)  scorecard (5, 46, 0, 1025383, 0.661)  SAME
+conflict-resolver  mine (4, 38, 0, 764941, 0.3574)  scorecard (4, 38, 0, 764941, 0.3574)  SAME
+   extra roles: Counter()
