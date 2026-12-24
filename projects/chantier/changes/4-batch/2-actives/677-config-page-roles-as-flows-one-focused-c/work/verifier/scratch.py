@@ -85,12 +85,39 @@ def make() -> None:
     print("made", SURFACE.name)
 
 
+PLAIN = SCRATCH / "r"
+
+
+def plain_env() -> dict[str, str]:
+    return {k: v for k, v in env().items() if k != "CHANTIER_ROOT"} | {
+        "CHANTIER_CONFIG_HOME": str(HOME / "cfg-plain")
+    }
+
+
+def plain_make() -> None:
+    """A repository with its own .agents/changes/ and no planning surface."""
+    if PLAIN.exists():
+        shutil.rmtree(PLAIN, onexc=_writable)
+    PLAIN.mkdir(parents=True)
+    git("init", "-q", "-b", "main", cwd=PLAIN)
+    (PLAIN / "AGENTS.md").write_text("# plain\n", encoding="utf-8")
+    (PLAIN / "chantier.yaml").write_text("specifying:\n  parallel: 2\n", encoding="utf-8")
+    git("add", "-A", cwd=PLAIN)
+    git("commit", "-q", "-m", "plain", cwd=PLAIN)
+
+
 def main() -> int:
     what, rest = sys.argv[1], sys.argv[2:]
     if what == "make":
         make()
         return 0
     run = ["uv", "run", "--locked", "--project", str(HEAD), "chantier"]
+    if what == "plain-make":
+        plain_make()
+        return subprocess.run([*run, "init"], cwd=PLAIN, env=plain_env()).returncode
+    if what == "plain-board":
+        cmd = [*run, "board", "--host", "127.0.0.1", "--port", "0", "--stop-idle"]
+        return subprocess.run(cmd, cwd=PLAIN, env=plain_env()).returncode
     if what == "cli":
         return subprocess.run([*run, "--project", str(PROJECT), *rest], cwd=SURFACE, env=env()).returncode
     if what == "board":
