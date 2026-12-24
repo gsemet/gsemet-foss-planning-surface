@@ -1,6 +1,6 @@
 ## Summary
 
-A specification can ask for several points to be proved, and nothing noticed when one of them was forgotten: `verdict <cr> VERIFIED` only checked that `work/verify.md` existed and named the head. Each point now carries an id (`C1`, `C2`, ...) and `VERIFIED` is refused while an id has no line. A point that cannot be proved is not a trap: an `UNVERIFIED: <reason>` line is enough.
+A specification can ask for several points to be proved, and nothing noticed when one of them was forgotten: `verdict <cr> VERIFIED` only checked that `work/verify.md` existed and named the head. The specification writer now numbers each point to prove (`C1`, `C2`, ...) and `VERIFIED` is refused while an id has no line. A point that cannot be proved is not a trap: a line starting with its id, such as `C3: UNVERIFIED: <reason>`, is enough.
 
 ## Deliverables
 
@@ -8,12 +8,12 @@ A specification can ask for several points to be proved, and nothing noticed whe
 - The specification writer's card asks for ids on the points to prove; the Verifier's card asks for a line per id.
 - Tests, a scenario step, the gates page and the scorecard line that describe the refusal.
 
-The same prepared CR, with three numbered points and no line for the third.
+One prepared change request, run before and after, with three numbered points and no line for the third.
 
 Before (exit 0):
 
 ```text
-verdict CR-101 VERIFIED at 4cf07c1
+verdict CR-101 VERIFIED at 20f085b
 ```
 
 After (exit 2, no event):
@@ -44,7 +44,7 @@ Defaults taken without the project owner's answer, to be confirmed at review:
 
 - The check only asks that a line exists: it does not judge the proof, nor compare its SHA with the head.
 - A code block indented by four spaces or more (fenced or not) is not skipped, so a quoted line in it can answer an id, or add a point in a specification.
-- A line opening a new fence inside an open fence closes the first one, so later lines can be hidden and an answered id reported as missing.
+- Inside an open fence, a line with the same fence mark, at least as long, followed by a language name (a `text` block quoted inside another) closes the block, unlike Markdown: a quoted line after it can then answer an id, or a later real line can be hidden and its id reported as missing.
 - **UNVERIFIED:** the macOS check jobs had not finished when this was written.
 - No Windows run of the long gate was made locally: in a stack, only the pull request on top owes it.
 
@@ -64,7 +64,7 @@ A Verifier answers each numbered point with its own line; one line answers one i
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code)
+- [x] New tests in `test_verdict_note.py` and the new scenario checks (they fail on the previous code)
 - [x] Local gates at `ecf11ff`: None: the PR's CI is the pre-push gate
 - [x] Evidence: before at `19ec4d0`, after at `ecf11ff`
 - [x] Review: approved at `ecf11ff`
