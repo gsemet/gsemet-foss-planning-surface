@@ -1,13 +1,14 @@
 {
   "schema": 1,
   "title": "The skills run the CLI through the launcher",
-  "summary": "Filed 2026-12-23 from the mechanics review, not grilled. The launcher ships since v0.19.0 but the four skills still carry the 2.3 KB CLI paragraph; the skills should call the launcher. To check first: the P10 allow rule and the dev-mode sync.",
+  "summary": "Each skill's 2.3 KB paragraph on how to run the CLI becomes a short one: the launcher runs at the session's start (--sync for the steering session, then --print) and its printed line is the CLI. One new allow rule for it, written only on the user's yes.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "70201c1db777ede8c0a4f7610ee84eaadba576b62dd1f9dfb579bf5f5eb72107",
+    "02-answers.md": "d7534eeac610fd1a8b326dc8c261c12ac55b4c71a4cecea38dc409ba7eb1837c",
+    "03-change-spec.md": "1111eb052e5d9b9e6dd1b1e6305f1388f46403d4accb43ded649bd2eedb55544",
     "intake/request.md": "f0690ddbd9b633d5050d9eed0cced2d07d2574e54b62ff6b73bd22449c607d25"
   },
-  "summarized": "2026-12-24T11:07:50Z"
+  "summarized": "2026-12-24T13:08:25Z"
 }

@@ -1,13 +1,14 @@
 {
   "schema": 1,
   "title": "Spec-writer card gives the summary commands; help answers known names",
-  "summary": "Filed 2026-12-24 from the study of help topics, for batch-37. 227 of 307 spec-writers looked up summary's syntax; 217 help calls were refused whole for one unknown name. The card gives the commands; help prints what it knows. After CR-674. Intent not written yet.",
+  "summary": "Specified for batch-37. The spec-writer's card gives summary lint and summary set whole. help prints the topics it knows, answers a command's name with its --help, and ends with a line naming the unknown ones (reverses CR-577, owner's yes). Two questions open on exit codes.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "fb3fe8df0207c922299b6adeb9fb9104b94103776d1ce64211fd65645273f11f",
+    "02-answers.md": "b6ba6c10bb62faa7a454c47ca93d1b35ec0c3073fba1e98b09b804789e5b600b",
+    "03-change-spec.md": "59e6e9256eb8f6492f0b3093e1d6ace60dc2b46a3f14f9c2a98763fbabb4b7a8",
     "intake/request.md": "c0bd1a9306d92b6a0ffbe88a7639484abcc826899b114c3a3a63de282ed14d1b"
   },
-  "summarized": "2026-12-24T11:07:37Z"
+  "summarized": "2026-12-24T13:10:59Z"
 }

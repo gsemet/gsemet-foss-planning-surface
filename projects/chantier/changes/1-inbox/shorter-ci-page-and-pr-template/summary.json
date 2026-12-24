@@ -1,13 +1,14 @@
 {
   "schema": 1,
   "title": "A shorter ci page and Driver list; the PR template served by project",
-  "summary": "Filed 2026-12-24 from the study of help topics, for batch-37. A third of the ci page explains a setting no project uses; Drivers read the shipped PR template beside their project's own. Shorter page and list; take names the template. Intent not written yet.",
+  "summary": "Drivers read only what applies to their project: help ci drops the text on a setting no project uses, the CR Driver's list of rare cases goes from 16 topics to 5, and take names the project's own PR template or the shipped one.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "02-answers.md": "34243abcccb64d62dfef2a3b549534e19c3294d7c7f720d2522d4059e1e2b722",
+    "03-change-spec.md": "fb79dafdad78400e43404cd05101435f99fe08a37942cecf163dc312afa1095e",
     "intake/request.md": "4f5fd72a6ee071d54381fa381bba8d8547f7dcd255846175cf4b93e11ac85b83"
   },
-  "summarized": "2026-12-24T11:07:38Z"
+  "summarized": "2026-12-24T13:09:19Z"
 }

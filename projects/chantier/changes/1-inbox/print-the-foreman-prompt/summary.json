@@ -1,13 +1,14 @@
 {
   "schema": 1,
-  "title": "A command prints the Foreman's start prompt, Team and Needs included",
-  "summary": "Filed 2026-12-23 from the mechanics review, not grilled. Eval run 13 found the Foreman's prompt built by hand, its Team and Needs lines written by the operator. The CLI should print it whole. To check first: what brief foreman prints today.",
+  "title": "Print the Foreman's whole start prompt from brief foreman",
+  "summary": "brief foreman prints the Foreman's whole prompt (numbered first line, title, brief to read), passed unchanged. Team, Needs, CLI and Repository stay in the brief file, which gains the review steps. The Foreman reruns brief only after a compaction.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "02-answers.md": "d2be50d431df37d106eecf263b884dd21ae3ee8cea694dfc1034c6ee7c66266e",
+    "03-change-spec.md": "fd33db6c39f4d5635e57df68c7ad3b6de83575c325da5873f33c0d27284ecb42",
     "intake/request.md": "da340511cc3a0512fdbf7b3001d3aaaa7e6157e7097403461c410153881e8d37"
   },
-  "summarized": "2026-12-24T11:07:58Z"
+  "summarized": "2026-12-24T13:08:21Z"
 }

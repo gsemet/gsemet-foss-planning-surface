@@ -1,13 +1,14 @@
 {
   "schema": 1,
   "title": "A worker's start in one command, with no guess",
-  "summary": "Filed 2026-12-24 from the study of calls, for batch-37. The workers line prints the exact provider and offered model, brief and round record the phase, handback prints how to end. 14 usage errors and a few calls per CR go. Intent not written yet.",
+  "summary": "A Driver starts each worker with one command copied from its brief: exact T3 Code provider and models, the step recorded by brief itself, the lease held. handback prints how to end the turn. Removes the --offered errors and 4 to 5 phase commands per CR. Specified; three questions open.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "02-answers.md": "60f0883cca0bf806c701b96d96194ada1fda924813b4ff0611beb82023695648",
+    "03-change-spec.md": "409e3a447423fd01fc4d68715d9afc18cebcc3ff3f996d24366f7d542b085b9e",
     "intake/request.md": "239b2922890b5e603fb290a08bb64c67955995e21ac1f9dd1498f546d0164e3e"
   },
-  "summarized": "2026-12-24T11:07:45Z"
+  "summarized": "2026-12-24T13:08:21Z"
 }
