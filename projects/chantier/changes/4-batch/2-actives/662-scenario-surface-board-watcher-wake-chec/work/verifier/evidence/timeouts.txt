@@ -1,0 +1,126 @@
+functions reached by the surface-board cases: remote_board, forge_hub, restart_board, seatless_griller, one_board, board_and_web, several_boards, remote_cli, outside_poller, typed_waits, surface_server, note, prepare_cr, driver_round, timed, start_driver, check, fetch, op, settled_live, settled_op, folder_state, live_once, board_writes, board_prs, board_api, free_port, already_running, exits, close_code, jget, sibling, watch_times, board_port, forge_pr, surface_link, forge_calls, started, ended, surface_kill, surface_alive, surface_entry, surface_pid, taken_port_lines, two_keys, frame_of, typed_waits_gitlab, commit, ship, check_driver_start, unit_name, filed, board_running_lane, record_pr, push, forge_base, open_pr, brief_start, brief_facts, short_prompt
+4344:remote_board: procs.append(BoardProc(w, *args, cwd=cwd))
+4364:remote_board: and first.line(0.5) is None,
+4556:remote_board: text=True, encoding="utf-8", timeout=30)
+4572:remote_board: text=True, encoding="utf-8", timeout=30)
+4583:remote_board: encoding="utf-8", timeout=30)
+4590:remote_board: capture_output=True, text=True, encoding="utf-8", timeout=30)
+4642:remote_board: text=True, encoding="utf-8", timeout=30)
+4654:remote_board: capture_output=True, text=True, encoding="utf-8", timeout=30)
+4677:remote_board: text=True, encoding="utf-8", timeout=30)
+4702:remote_board: and (mine.line() or "").startswith("board: ") and mine.line(0.5) is None, str(mine_head))
+4704:remote_board: env=w.env, capture_output=True, text=True, encoding="utf-8", timeout=30)
+2611:forge_hub: quick = watch_times()  # the forge reader reads every 1 s, a watcher ends 4 s on
+2645:forge_hub: end = time.monotonic() + timeout
+2647:forge_hub: time.sleep(0.25)
+2662:forge_hub: procs.append(BoardProc(sw, "--project", project, "watch", *args, cwd=sw.surface, env=env))
+2729:forge_hub: sw.chantier("watch", "--after", base + 5, expect=1)
+2734:forge_hub: wa = watcher("demo")
+2746:forge_hub: wb = watcher("other")
+2798:forge_hub: slow = watch_times(quiet=20)  # the shipped quiet: the second merge is told within it
+2799:forge_hub: wa = watcher("demo", "--after", base + 1, env=slow)
+2800:forge_hub: wg = watcher("demo", "--after", base + 1, "--for", "role:griller", env=slow)
+2808:forge_hub: and wa.line(2) is None, start)
+2821:forge_hub: wa = watcher("demo", "--after", base + 3)
+2847:forge_hub: time.sleep(4)  # four of the forge reader's 1 s cycles
+2858:forge_hub: wa = watcher("demo", "--after", base + 4)
+2868:forge_hub: wa = watcher("demo", "--after", base + 5)
+2874:forge_hub: time.sleep(7)  # longer than a watcher's quiet and than the forge reader's cycle
+2886:forge_hub: _, out = sw.chantier("watch", "--once", "--after", base + 5)
+2892:forge_hub: sw.chantier("watch", "--once", expect=1)
+2895:forge_hub: wa = watcher("demo", "--after", base + 6)
+2898:forge_hub: time.sleep(7)
+2910:forge_hub: wn = watcher("other")
+2918:forge_hub: board = BoardProc(sw, "board", "--project", "other", "--host", "127.0.0.1", "--port", 0,
+2928:forge_hub: wb = watcher("other", "--after", 1)
+2955:forge_hub: _, out = sw.chantier("watch", "--once", "--after", 2, project="other")
+3008:forge_hub: ws = watcher("third", "--after", base_c, "--stream", env=watch_times(idle_end=6))
+3028:forge_hub: time.sleep(8)  # past the watcher's quick idle end (6 s)
+3030:forge_hub: ws.p.poll() is None and ws.line(1) is None, str(ws.p.poll()))
+3037:forge_hub: time.sleep(8)
+3062:forge_hub: wf = watcher("third", "--after", base_f, "--stream", env={**watch_times(idle_end=6), **fm})
+3085:forge_hub: got = wf.line(4)
+3160:forge_hub: ws4 = watcher("fourth", "--after", base_s, "--stream", env=watch_times(idle_end=6))
+3161:forge_hub: wf4 = watcher("fourth", "--after", base_s, "--stream",
+3162:forge_hub: env={**watch_times(idle_end=6), "CLAUDE_CODE_SESSION_ID": "uuid-fm4"})
+3178:forge_hub: again = ws4.line(12)
+3182:forge_hub: while (x := wf4.line(2)) is not None:
+3254:restart_board: old = BoardProc(sw, "--project", "demo", "board", "--host", "127.0.0.1", cwd=sw.surface)
+3259:restart_board: new = BoardProc(sw, "--project", "demo", "board", "--restart", "--host", "127.0.0.1",
+3273:restart_board: until = time.monotonic() + EVENT_WAIT_S
+3275:restart_board: time.sleep(0.25)
+3289:restart_board: watch = BoardProc(sw, "--project", "demo", "watch", cwd=sw.surface,
+3290:restart_board: env=watch_times())
+3312:seatless_griller: sw.env["CHANTIER_PLANSYNC_TEST_TIMES"] = "1:1:3:2:60"
+3318:seatless_griller: quick = watch_times()
+3323:seatless_griller: end = time.monotonic() + timeout
+3325:seatless_griller: time.sleep(0.5)
+3351:seatless_griller: mine = BoardProc(sw, "--project", "demo", "watch", "--no-seat", "--after", 0, "--stream",
+3375:seatless_griller: theirs = BoardProc(sw, "--project", "demo", "watch", cwd=sw.surface, env=chief)
+3414:one_board: quick = watch_times()
+3419:one_board: end = time.monotonic() + timeout
+3421:one_board: time.sleep(0.25)
+3455:one_board: by_hand = BoardProc(sw, "--project", "demo", "board", "--host", "127.0.0.1", cwd=sw.surface)
+3457:one_board: watch = BoardProc(sw, "--project", "demo", "watch", cwd=sw.surface, env=quick)
+3486:one_board: again = BoardProc(sw, "--project", "demo", "watch", "--after", after, cwd=sw.surface, env=quick)
+3489:one_board: new = BoardProc(sw, "--project", "demo", "board", "--restart", "--host", "127.0.0.1",
+3524:board_and_web: first = BoardProc(sw, "--project", "demo", "board", "--host", "127.0.0.1", cwd=sw.surface)
+3539:board_and_web: second = BoardProc(sw2, "--project", "demo", "board", "--host", "127.0.0.1", cwd=sw2.surface)
+3572:board_and_web: end = time.monotonic() + 20
+3574:board_and_web: time.sleep(0.25)
+3624:several_boards: with opener.open(req, timeout=10) as r:
+3631:several_boards: return BoardProc(world, "--project", "demo", "board", "--host", "127.0.0.1", "--port",
+3668:several_boards: origin=API_ORIGIN(first.port), compression=None, proxy=None, open_timeout=10)
+3692:several_boards: read_line = procs[0].read_only.get(timeout=10)
+3743:remote_cli: board = BoardProc(sw, "board", "--project", "demo", "--host", "127.0.0.1", "--port", 0, cwd=sw.surface)
+3763:remote_cli: found = re.search(r"http://\S+", board.read_only.get(timeout=10) or "")
+3814:remote_cli: end = time.monotonic() + 20
+3816:remote_cli: time.sleep(0.25)
+3859:outside_poller: board = BoardProc(sw, "board", "--project", "demo", "--host", "127.0.0.1", "--port", 0,
+3860:outside_poller: cwd=sw.surface, env=watch_times())
+3864:outside_poller: watcher = BoardProc(sw, "--project", "demo", "watch", cwd=sw.surface,
+3865:outside_poller: env=watch_times())
+4004:typed_waits: end = time.monotonic() + timeout
+4006:typed_waits: time.sleep(0.25)
+4032:typed_waits: board = BoardProc(sw, "board", "--project", "demo", "--host", "127.0.0.1", "--port", 0,
+4033:typed_waits: "--forge-always", cwd=sw.surface, env={"CHANTIER_FORGE_TEST_TIMES": "1:4"})
+4041:typed_waits: time.sleep(4)
+4074:surface_server: quick = watch_times()
+4082:surface_server: end = time.monotonic() + timeout
+4084:surface_server: time.sleep(0.25)
+4098:surface_server: procs.append(BoardProc(sw, "--project", "demo", "watch", *args, cwd=sw.surface, env=env))
+4102:surface_server: procs.append(BoardProc(sw, "board", "--project", "demo", "--host", "127.0.0.1", "--port", 0,
+4110:surface_server: encoding="utf-8", timeout=60)
+4165:surface_server: origin=API_ORIGIN(link.port), compression=None, proxy=None, open_timeout=10)
+4198:surface_server: wa = watcher()
+4213:surface_server: wa = watcher("--after", base + 1)
+4232:surface_server: time.sleep(3)
+4248:surface_server: short = {**watch_times(idle_end=6), "CHANTIER_API_TEST_TIMES": "1:6:5:5:5:8"}
+4249:surface_server: wi = watcher("--after", base + 2, env=short)
+1952:fetch: conn = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
+1999:settled_live: def settled_live(port: int, link: Link, project: str, timeout: float = 30) -> dict:
+2001:settled_live: end = time.monotonic() + timeout
+2007:settled_live: time.sleep(0.3)
+2010:settled_op: def settled_op(port: int, link: Link, name: str, args: dict, ok, timeout: float = 30) -> dict:
+2013:settled_op: end = time.monotonic() + timeout
+2018:settled_op: time.sleep(0.3)
+2437:board_prs: end = time.monotonic() + KEPT_READ_S + 30
+2452:board_prs: time.sleep(1)
+2074:board_api: open_timeout=10)
+2127:board_api: end = time.monotonic() + 15
+2163:board_api: end = time.monotonic() + 30
+2176:board_api: time.sleep(1)  # the poll is held
+2197:board_api: keyless = connect(url, compression=None, proxy=None, open_timeout=10)
+2021:exits: def exits(proc: BoardProc, timeout: float = 25) -> int | None:
+2032:close_code: def close_code(ws, timeout: float = 15) -> int | None:
+1835:watch_times: def watch_times(quiet: int = 4, idle_end: int = 7200) -> dict[str, str]:
+1838:watch_times: return {"CHANTIER_FORGE_TEST_TIMES": f"1:{quiet}:{idle_end}:{WATCH_STALE_S}"}
+2044:frame_of: def frame_of(ws, kind: str, match=None, timeout: float = 15) -> dict | None:
+2046:frame_of: end = time.monotonic() + timeout
+3928:typed_waits_gitlab: def until(then, timeout: float = 40) -> bool:
+3929:typed_waits_gitlab: end = time.monotonic() + timeout
+3931:typed_waits_gitlab: time.sleep(0.25)
+3953:typed_waits_gitlab: board = BoardProc(sw, "board", "--project", "demo", "--host", "127.0.0.1", "--port", 0,
+3954:typed_waits_gitlab: "--forge-always", cwd=sw.surface, env={"CHANTIER_FORGE_TEST_TIMES": "1:4"})
+3957:typed_waits_gitlab: time.sleep(4)
+3962:typed_waits_gitlab: time.sleep(4)

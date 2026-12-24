@@ -1,0 +1,22 @@
+check(...) calls: base 1344, head 1344
+labels identical, in order: True
+
+base:2887 head:2907 condition of "the board A's watcher started stops once A's seat, the one it follows, is another session's"
+  - ['until(lambda: not surface_alive(sw), 45)']
+  + ['until(lambda: not surface_alive(sw))']
+
+base:4195 head:4200 condition of "a watcher of A started while the board runs subscribes, starts no board, and registers A's seat (the board's `seats` count grows)"
+  - ["start.startswith(f'watch: demo from cursor {base}') and 'started the board' not in start and until(lambda: seats() > held, 10)"]
+  + ["start.startswith(f'watch: demo from cursor {base}') and 'started the board' not in start and until(lambda: seats() > held)"]
+
+base:4215 head:4220 condition of "the board killed hard, A's watcher starts a new one within its next reconnection"
+  - ['until(lambda: surface_alive(sw) and surface_pid(sw) != pid, 60)']
+  + ['until(lambda: surface_alive(sw) and surface_pid(sw) != pid)']
+
+base:4231 head:4236 condition of 'it stops once its seat is released, its `board` entry removed'
+  - ["until(lambda: 'board' not in state() and (not psutil.pid_exists(new)), 45)"]
+  + ["until(lambda: 'board' not in state() and (not psutil.pid_exists(new)))"]
+
+base:4255 head:4260 condition of 'the board then stops by itself with no subscriber, its `board` entry removed'
+  - ["until(lambda: 'board' not in state() and (not psutil.pid_exists(idle_pid or 0)), 60)"]
+  + ["until(lambda: 'board' not in state() and (not psutil.pid_exists(idle_pid or 0)))"]
