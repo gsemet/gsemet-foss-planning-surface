@@ -1,0 +1,58 @@
+﻿== window.log (10 lines)
+TRUSTED LAUNCH: trusted-suite.js
+STEP start: setup
+STEP done: setup (818 ms)
+STEP start: preview-smoke
+STEP done: preview-smoke (2411 ms)
+STEP start: real-input
+CHANGE EVENTS of the outside write: [{"reason":null,"dirty":false,"changes":[{"from":[2,0],"to":[3,0],"replaced":21,"inserted":44}]}]
+CHANGE EVENTS of the write on the commented passage: [{"reason":null,"dirty":false,"changes":[{"from":[12,0],"to":[13,0],"replaced":21,"inserted":28}]}]
+STEP done: real-input (7693 ms)
+Exit code:   0
+== window-base.log (14 lines)
+TRUSTED LAUNCH: trusted-suite.js
+STEP start: setup
+STEP done: setup (90 ms)
+STEP start: preview-smoke
+STEP done: preview-smoke (860 ms)
+STEP start: real-input
+BEFORE alert after Save: The document changed meanwhile. Try again.
+BEFORE document unchanged: true; Save buttons: 1
+BEFORE second Save: boxes 1; written false
+BEFORE box buttons: Save,Cancel
+BEFORE box after Cancel: 0
+BEFORE popovers after the thread is removed: 0
+STEP done: real-input (10076 ms)
+Exit code:   0
+== window-mine.log (31 lines)
+TRUSTED LAUNCH: trusted-suite.js
+STEP start: setup
+STEP done: setup (203 ms)
+STEP start: preview-smoke
+STEP done: preview-smoke (1011 ms)
+STEP start: real-input
+MINE box, comments hidden by button: box=0 popover=0 discard=0 input=<absent> reply=<absent>
+MINE box, comments shown by button: box=1 popover=0 discard=0 input=Hidden draft reply=<absent>
+MINE document unchanged: true
+MINE box, hidden by setting: box=0 popover=0 discard=0 input=<absent> reply=<absent>
+MINE box, shown by setting: box=1 popover=0 discard=0 input=Hidden draft reply=<absent>
+MINE Cancel in a refused box: box=1 popover=0 discard=1 input=Hidden draft reply=<absent>
+MINE question: Discard this comment?DiscardKeep editing
+MINE Keep editing: box=1 popover=0 discard=0 input=Hidden draft reply=<absent>
+MINE folded, after a full page load: box=0 popover=0 discard=0 input=<absent> reply=<absent>
+MINE box opened after the reload: box=1 popover=0 discard=0 input=Hidden draft reply=<absent>
+MINE Cancel again: box=1 popover=0 discard=1 input=Hidden draft reply=<absent>
+MINE Discard: box=0 popover=0 discard=0 input=<absent> reply=<absent>
+MINE box opened after Discard: box=1 popover=0 discard=0 input= reply=<absent>
+MINE Cancel of an ordinary empty box: box=0 popover=0 discard=0 input=<absent> reply=<absent>
+MINE popover, comments hidden: box=0 popover=0 discard=0 input=<absent> reply=<absent>
+MINE popover, comments shown: box=0 popover=1 discard=0 input=<absent> reply=Hidden reply
+MINE Ctrl+Alt+M over a typed reply: box=0 popover=1 discard=1 input=<absent> reply=Hidden reply
+MINE question: Discard this reply?DiscardKeep editing
+MINE thread removed while hidden: box=0 popover=0 discard=0 input=<absent> reply=<absent>
+MINE shown again after the thread went: box=0 popover=1 discard=0 input=<absent> reply=Hidden reply
+MINE alert: This thread was removed. Your reply was not sent.; reply buttons: 0
+MINE thread posted again: box=0 popover=1 discard=0 input=<absent> reply=Hidden reply
+MINE alert: <none>; reply buttons: 1
+STEP done: real-input (35182 ms)
+Exit code:   0

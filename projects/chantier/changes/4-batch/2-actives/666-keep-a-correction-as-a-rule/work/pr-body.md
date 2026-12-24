@@ -13,17 +13,17 @@ A correction you give an agent in a session can be lost, so you have to give it 
 | "Keep this as a rule" | Kept with no question; one line says where |
 | Correction about chantier itself | Not asked; it goes to the retro (from a Griller, by way of the Chief of Staff) |
 
-The retro's list of problems now names corrections. The change is in the cards only: no new command and no CLI change.
+The retro's list of problems now names corrections. The change is in the cards and the role list: no new command and no CLI code change.
 
 ## Blast radius
 
-The rule changes how two roles behave in live sessions. It touches no code, and a plain `git revert` restores the previous behaviour.
+The rule changes how two roles behave in live sessions. It touches no CLI code, and a plain `git revert` restores the previous behaviour.
 
 Grade: 1
 
 ## Autonomous decisions
 
-The change was not discussed with the owner beforehand; these readings were taken by default, please check them.
+The owner asked for this change as proposed; its open points were not discussed, and these readings were taken by default, please check them.
 
 - Only the Chief of Staff and a Griller ask. On a yes the line goes to `AGENTS.md` on a branch and PR, or becomes an inbox item during a batch.
 - A correction about chantier reaches the retro as a note on the change request it came up on.
@@ -50,6 +50,7 @@ The change was not discussed with the owner beforehand; these readings were take
 
 ## Human decisions
 
+- The owner ordered the proposal: ask only after a correction that would hold next time, once per correction; keep it without asking when asked outright; no new command.
 - The owner asked for default readings to be taken on every open point, to be reviewed here.
 
 ## Impacts
@@ -60,10 +61,10 @@ The Chief of Staff and the Griller may ask one more question after a correction.
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Local gates at `64ca686`: None: the PR's CI is the pre-push gate
-- [x] Evidence: the new test's phrase checks fail on the cards at `19ec4d0` and pass with the changes at `cbaea57`
+- [x] Evidence: the new test's phrase checks fail on the cards at `19ec4d0` and pass with the changes at `64ca686` (carried from `cbaea57`: neither the test nor the cards changed since)
 - [x] Review: approved at `64ca686`
-- [ ] Verified at `64ca686`
-- [ ] CI green at `64ca686`
+- [x] Verified at `64ca686`
+- [x] CI green at `64ca686`
 
 </details>
 
