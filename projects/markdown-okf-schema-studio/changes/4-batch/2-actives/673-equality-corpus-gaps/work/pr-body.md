@@ -71,7 +71,7 @@ Grade: 3 (it changes which CI jobs run on a pull request and what the final chec
 - [x] Changelog: No user-facing change
 - [x] Local gates: `just check` passed on this change before its rebase onto #793 (first commit), and `just ci-equality 4` passed before that commit. Not run again after the rebase: the CI run below is the gate
 - [x] Review: approved at `462e7ae`
-- [ ] Verified at `462e7ae`
+- [x] Verified at `462e7ae`
 - [x] CI green at `462e7ae` (run 51508501862, started by hand since the conflict with the base stops the pull request runs)
 
 ## Internal references

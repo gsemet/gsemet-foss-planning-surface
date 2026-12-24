@@ -29,7 +29,8 @@ The owner asked for the defaults to be taken on every open point. To check:
 - A restarted watcher may still tell once more that a stack nobody has tried to make is overdue.
 - `forge-stack create` still calls GitHub for a one-PR stack, which GitHub refuses.
 - **UNVERIFIED:** the state that made the reminder repeat in the reported run (its event log was not kept), and the real GitHub refusal: a fake forge and tests stand for them.
-- The scenario's `stack` unit took 601.5 s against its 750 s budget on the last run, and between 601.5 s and 863.5 s over this change's runs: the margin depends on the machine's load.
+- When a CR joins the due ones after a stack driver's take, the 30 minutes count from the latest event on it or on a CR it waits for, so a later note restarts them and moves the `ready since` time shown.
+- The scenario's `stack` unit took 601.5 s against its 750 s budget on the last run and 718.3 s on an earlier run of this change (863.5 s, over budget, on the unfixed code): the margin depends on the machine's load.
 
 <details>
 <summary>Details</summary>
@@ -50,12 +51,12 @@ A stack driver sees which study or pruning PRs it has not placed and must name t
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
-- [ ] Evidence: before and after
-- [ ] Review
-- [ ] Verified
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates: none is asked before the push at `f214b49`, the PR's CI is the pre-push gate
+- [x] Evidence: before on the unfixed code at `19ec4d0`, after on the code committed as `f214b49` (`stack` unit 331/337, then 337/337)
+- [x] Review: approved, committed as `f214b49`
+- [ ] Verified at `f214b49`
+- [ ] CI green at `f214b49`
 
 </details>
 
