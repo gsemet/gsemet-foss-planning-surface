@@ -1,0 +1,334 @@
+worktree head of the scratch CR: 20f085be0b2f5760d8879ed68d45af2d14a0db93
+
+=== PR case: one point left out
+--- 03-change-spec.md:
+# Note one
+
+## Evidence
+
+- **C1**: one.
+- **C2**: two.
+- **C3**: three.
+--- work/verify.md (after its Head: line):
+C1: proved at 20f085b: the output
+C2: proved at 20f085b: the output
+--- base: verdict CR-101 VERIFIED -> exit 0, verdict events +1
+verdict CR-101 VERIFIED at 20f085b
+next: `round CR-101 --lease 1` before the round's Coder
+--- head: verdict CR-101 VERIFIED -> exit 2, verdict events +0
+error: CR-101: verdict VERIFIED needs a line in <project>/.agents/changes/4-batch/2-actives/101-note-one/work/verify.md for each point of 03-change-spec.md; none for C3: start a line with the id, then its proof, "carried from <sha7>: <reason>" or "UNVERIFIED: <reason>"
+
+=== C1: answers one of three
+--- 03-change-spec.md:
+# Note one
+
+## Evidence
+
+- **C1**: one.
+- **C2**: two.
+- **C3**: three.
+--- work/verify.md (after its Head: line):
+C1: proved at 20f085b: the output
+--- base: verdict CR-101 VERIFIED -> exit 0, verdict events +1
+verdict CR-101 VERIFIED at 20f085b
+next: `round CR-101 --lease 1` before the round's Coder
+--- head: verdict CR-101 VERIFIED -> exit 2, verdict events +0
+error: CR-101: verdict VERIFIED needs a line in <project>/.agents/changes/4-batch/2-actives/101-note-one/work/verify.md for each point of 03-change-spec.md; none for C2, C3: start a line with the id, then its proof, "carried from <sha7>: <reason>" or "UNVERIFIED: <reason>"
+
+=== C1: NOT VERIFIED in the same state
+--- 03-change-spec.md:
+# Note one
+
+## Evidence
+
+- **C1**: one.
+- **C2**: two.
+- **C3**: three.
+--- work/verify.md (after its Head: line):
+C1: proved at 20f085b: the output
+--- base: verdict CR-101 NOT VERIFIED -> exit 0, verdict events +1
+verdict CR-101 NOT VERIFIED at 20f085b
+next: `round CR-101 --lease 1` before the round's Coder
+--- head: verdict CR-101 NOT VERIFIED -> exit 0, verdict events +1
+verdict CR-101 NOT VERIFIED at 20f085b
+next: `round CR-101 --lease 1` before the round's Coder
+
+=== C2: proved, carried, UNVERIFIED
+--- 03-change-spec.md:
+# Note one
+
+## Evidence
+
+- **C1**: one.
+- **C2**: two.
+- **C3**: three.
+--- work/verify.md (after its Head: line):
+C1: proved at 20f085b: the output
+C2: carried from 5d6e7f8: not touched
+C3: UNVERIFIED: no macOS here
+--- base: verdict CR-101 VERIFIED -> exit 0, verdict events +1
+verdict CR-101 VERIFIED at 20f085b
+next: `round CR-101 --lease 1` before the round's Coder
+--- head: verdict CR-101 VERIFIED -> exit 0, verdict events +1
+verdict CR-101 VERIFIED at 20f085b
+next: `round CR-101 --lease 1` before the round's Coder
+
+=== C3a: no ids
+--- 03-change-spec.md:
+# Note one
+
+## Evidence
+
+- the gate passes.
+--- work/verify.md (after its Head: line):
+(nothing)
+--- base: verdict CR-101 VERIFIED -> exit 0, verdict events +1
+verdict CR-101 VERIFIED at 20f085b
+next: `round CR-101 --lease 1` before the round's Coder
+--- head: verdict CR-101 VERIFIED -> exit 0, verdict events +1
+verdict CR-101 VERIFIED at 20f085b
+next: `round CR-101 --lease 1` before the round's Coder
+
+=== C3b: no evidence section
+--- 03-change-spec.md:
+# Note one
+
+## What changes
+
+- **C1**: a line.
+--- work/verify.md (after its Head: line):
+(nothing)
+--- base: verdict CR-101 VERIFIED -> exit 0, verdict events +1
+verdict CR-101 VERIFIED at 20f085b
+next: `round CR-101 --lease 1` before the round's Coder
+--- head: verdict CR-101 VERIFIED -> exit 0, verdict events +1
+verdict CR-101 VERIFIED at 20f085b
+next: `round CR-101 --lease 1` before the round's Coder
+
+=== C3c: no specification file
+--- 03-change-spec.md:
+(no file)
+--- work/verify.md (after its Head: line):
+(nothing)
+--- base: verdict CR-101 VERIFIED -> exit 0, verdict events +1
+verdict CR-101 VERIFIED at 20f085b
+next: `round CR-101 --lease 1` before the round's Coder
+--- head: verdict CR-101 VERIFIED -> exit 0, verdict events +1
+verdict CR-101 VERIFIED at 20f085b
+next: `round CR-101 --lease 1` before the round's Coder
+
+=== C3d: ids only outside the evidence section
+--- 03-change-spec.md:
+# Note one
+
+- C6: before
+
+## Evidence
+
+None.
+
+## Out of scope
+
+- C11: after
+--- work/verify.md (after its Head: line):
+(nothing)
+--- base: verdict CR-101 VERIFIED -> exit 0, verdict events +1
+verdict CR-101 VERIFIED at 20f085b
+next: `round CR-101 --lease 1` before the round's Coder
+--- head: verdict CR-101 VERIFIED -> exit 0, verdict events +1
+verdict CR-101 VERIFIED at 20f085b
+next: `round CR-101 --lease 1` before the round's Coder
+
+=== C3e: ids only in a code block
+--- 03-change-spec.md:
+# Note one
+
+## Evidence
+
+```text
+- C1: a form
+```
+--- work/verify.md (after its Head: line):
+(nothing)
+--- base: verdict CR-101 VERIFIED -> exit 0, verdict events +1
+verdict CR-101 VERIFIED at 20f085b
+next: `round CR-101 --lease 1` before the round's Coder
+--- head: verdict CR-101 VERIFIED -> exit 0, verdict events +1
+verdict CR-101 VERIFIED at 20f085b
+next: `round CR-101 --lease 1` before the round's Coder
+
+=== C4a: C10 does not answer C1
+--- 03-change-spec.md:
+# Note one
+
+## Evidence
+
+- **C1**: one.
+- **C10**: ten.
+--- work/verify.md (after its Head: line):
+C10: proved at 20f085b: the output
+--- base: verdict CR-101 VERIFIED -> exit 0, verdict events +1
+verdict CR-101 VERIFIED at 20f085b
+next: `round CR-101 --lease 1` before the round's Coder
+--- head: verdict CR-101 VERIFIED -> exit 2, verdict events +0
+error: CR-101: verdict VERIFIED needs a line in <project>/.agents/changes/4-batch/2-actives/101-note-one/work/verify.md for each point of 03-change-spec.md; none for C1: start a line with the id, then its proof, "carried from <sha7>: <reason>" or "UNVERIFIED: <reason>"
+
+=== C4b: mid-line, fenced, then a real line
+--- 03-change-spec.md:
+# Note one
+
+## Evidence
+
+- **C1**: one.
+- **C2**: two.
+- **C3**: three.
+--- work/verify.md (after its Head: line):
+As C1: says, see below
+
+```text
+C2: quoted output
+```
+
+C3: proved at 20f085b: the output
+--- base: verdict CR-101 VERIFIED -> exit 0, verdict events +1
+verdict CR-101 VERIFIED at 20f085b
+next: `round CR-101 --lease 1` before the round's Coder
+--- head: verdict CR-101 VERIFIED -> exit 2, verdict events +0
+error: CR-101: verdict VERIFIED needs a line in <project>/.agents/changes/4-batch/2-actives/101-note-one/work/verify.md for each point of 03-change-spec.md; none for C1, C2: start a line with the id, then its proof, "carried from <sha7>: <reason>" or "UNVERIFIED: <reason>"
+
+=== E1a: C2 only inside a fence indented 2 spaces (under a list item)
+--- 03-change-spec.md:
+# Note one
+
+## Evidence
+
+- **C1**: one.
+- **C2**: two.
+--- work/verify.md (after its Head: line):
+C1: proved at 20f085b: the output
+- output:
+
+  ```text
+  C2: quoted output
+  ```
+--- head: verdict CR-101 VERIFIED -> exit 2, verdict events +0
+error: CR-101: verdict VERIFIED needs a line in <project>/.agents/changes/4-batch/2-actives/101-note-one/work/verify.md for each point of 03-change-spec.md; none for C2: start a line with the id, then its proof, "carried from <sha7>: <reason>" or "UNVERIFIED: <reason>"
+
+=== E1b: C2 only inside a fence indented 4 spaces (nested list item)
+--- 03-change-spec.md:
+# Note one
+
+## Evidence
+
+- **C1**: one.
+- **C2**: two.
+--- work/verify.md (after its Head: line):
+C1: proved at 20f085b: the output
+- output:
+  - nested:
+
+    ```text
+    C2: quoted output
+    ```
+--- head: verdict CR-101 VERIFIED -> exit 0, verdict events +1
+verdict CR-101 VERIFIED at 20f085b
+next: `round CR-101 --lease 1` before the round's Coder
+
+=== E1c: C2 only in an indented (4 spaces) code block, no fence
+--- 03-change-spec.md:
+# Note one
+
+## Evidence
+
+- **C1**: one.
+- **C2**: two.
+--- work/verify.md (after its Head: line):
+C1: proved at 20f085b: the output
+
+Output:
+
+    C2: quoted output
+--- head: verdict CR-101 VERIFIED -> exit 0, verdict events +1
+verdict CR-101 VERIFIED at 20f085b
+next: `round CR-101 --lease 1` before the round's Coder
+
+=== E1d: specification, a nested example in a 4-space fence adds a point
+--- 03-change-spec.md:
+# Note one
+
+## Evidence
+
+- **C1**: one.
+  - example:
+
+    ```text
+    - C7: an example
+    ```
+--- work/verify.md (after its Head: line):
+C1: proved at 20f085b: the output
+--- head: verdict CR-101 VERIFIED -> exit 2, verdict events +0
+error: CR-101: verdict VERIFIED needs a line in <project>/.agents/changes/4-batch/2-actives/101-note-one/work/verify.md for each point of 03-change-spec.md; none for C7: start a line with the id, then its proof, "carried from <sha7>: <reason>" or "UNVERIFIED: <reason>"
+
+=== E2a: a ```text line inside an open ``` fence, real C2 line after the block
+--- 03-change-spec.md:
+# Note one
+
+## Evidence
+
+- **C1**: one.
+- **C2**: two.
+--- work/verify.md (after its Head: line):
+C1: proved at 20f085b: the output
+
+```
+a quoted card:
+```text
+something
+```
+
+C2: proved at 20f085b: the output
+--- head: verdict CR-101 VERIFIED -> exit 2, verdict events +0
+error: CR-101: verdict VERIFIED needs a line in <project>/.agents/changes/4-batch/2-actives/101-note-one/work/verify.md for each point of 03-change-spec.md; none for C2: start a line with the id, then its proof, "carried from <sha7>: <reason>" or "UNVERIFIED: <reason>"
+
+=== E2b: same, C2 only quoted after the inner ```text line
+--- 03-change-spec.md:
+# Note one
+
+## Evidence
+
+- **C1**: one.
+- **C2**: two.
+--- work/verify.md (after its Head: line):
+C1: proved at 20f085b: the output
+
+```
+a quoted card:
+```text
+C2: quoted, still inside the outer block
+```
+--- head: verdict CR-101 VERIFIED -> exit 0, verdict events +1
+verdict CR-101 VERIFIED at 20f085b
+next: `round CR-101 --lease 1` before the round's Coder
+
+=== E2c: same content with a longer outer fence (````)
+--- 03-change-spec.md:
+# Note one
+
+## Evidence
+
+- **C1**: one.
+- **C2**: two.
+--- work/verify.md (after its Head: line):
+C1: proved at 20f085b: the output
+
+````
+```text
+C2: quoted
+```
+````
+
+C2: proved at 20f085b: the output
+--- head: verdict CR-101 VERIFIED -> exit 0, verdict events +1
+verdict CR-101 VERIFIED at 20f085b
+next: `round CR-101 --lease 1` before the round's Coder
+
