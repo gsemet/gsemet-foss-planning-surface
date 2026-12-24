@@ -1,0 +1,65 @@
+## Summary
+
+After **Replace** in the preview's find bar, the page stayed where it was: the next match could be far below or above the window. Replacing the last match went back to the one before it instead of the first, and replacing a match by the same text did not move on at all.
+
+Replace now moves on to the next match and shows it, wherever it is in the document.
+
+## Deliverables
+
+| After Replace | Before | Now |
+| --- | --- | --- |
+| Next match out of view | the page stays | the page scrolls to it, placed as with Enter in the find field |
+| Last match replaced | the bar goes back to the previous one | the bar goes to the first match |
+| Replaced by the same text | the bar does not move | the bar moves on and the note still says "Replaced 1 match" |
+| Replace all | the page does not move | unchanged |
+
+```mermaid
+sequenceDiagram
+    participant Bar as Find bar
+    participant Host
+    participant Page
+    Bar->>Host: replace the current match
+    Host-->>Bar: done, or "unchanged" when the source would stay the same
+    Host->>Page: new content, with the previous reading place
+    Page->>Page: restore the reading place
+    Page->>Page: scroll to the next match, once
+```
+
+No screenshot: the change is where the page scrolls after an action.
+
+## Changes
+
+- The find bar keeps the next match of a replacement for one content update, and shows it after the reading place is restored.
+- Replacing the last match selects the first one.
+- The host writes nothing for a replacement that leaves the Markdown source as it is, and answers with a new optional field, `unchanged`.
+- A replacement answered after the reader searched again moves nothing.
+- Requirements, the scroll anchoring document, the find user guide and the changelog describe the behaviour.
+
+## Impacts
+
+The page follows the find bar after Replace. When the preview leads the text editor, the editor follows to the next match.
+
+No visual change: no style or layout changes, only the scroll position.
+
+## Blast radius
+
+The find bar's replace path, the content update of the page and the host's replace handling. A plain revert restores the previous behaviour; the other scroll rules are unchanged.
+
+Grade: 2
+
+## Autonomous decisions
+
+- After a reader types, changes an option or reopens the bar while a replacement is still being answered, that late answer moves nothing: the reader's newer search wins.
+
+## Known gaps
+
+- **UNVERIFIED:** the test in a real VS Code window (the text editor following the preview included) has not run yet.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates
+- [ ] Review
+- [ ] CI green
