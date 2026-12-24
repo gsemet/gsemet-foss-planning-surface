@@ -48,10 +48,10 @@ Tried on Windows in throwaway clones: the dry run lists the new order under Powe
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Local gates at `50db1c3`: None: the PR's CI is the pre-push gate
-- [x] Evidence: before at `40216bd`, after at `0a63aab` (carried from `3def993`: clean rebase)
-- [x] Review: approved at `0a63aab` (carried from `4430b71`, the reviewed uncommitted diff); the figure change on top committed as `50db1c3`
-- [ ] Verified at `50db1c3`
-- [ ] CI green at `50db1c3`
+- [x] Evidence: before on the base code, after on the change, both taken before the restack (carried to `50db1c3`: clean rebases and one test-figure commit)
+- [x] Review: approved at `50db1c3` (first round carried by clean rebases; the figure change was reviewed before its commit)
+- [x] Verified at `50db1c3`
+- [x] CI green at `50db1c3`
 
 </details>
 
