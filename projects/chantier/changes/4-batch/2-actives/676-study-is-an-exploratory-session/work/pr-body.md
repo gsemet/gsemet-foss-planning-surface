@@ -32,7 +32,6 @@ Grade: 2
 
 - **UNVERIFIED:** no real run on T3 Code (a Researcher thread started from another session, corrected midway, reviewed on demand). Starting a Researcher from another session is marked untested on the three hosts; where it is refused, you get a block to paste.
 - A recorded study that already has a PR still reads "ready to merge" as its state word, though no line offers to merge it and each says to `order drop` it.
-- The line the forge reader sends when a wait clears still says to take the CR back; for a recorded study `take` then refuses and names `order drop`.
 - The diagrams in `docs/` and Chantier Web's help texts do not show the Researcher yet.
 
 <details>
