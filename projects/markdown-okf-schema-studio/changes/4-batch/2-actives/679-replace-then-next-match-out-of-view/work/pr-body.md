@@ -55,12 +55,20 @@ Grade: 2
 ## Known gaps
 
 - The test in a real VS Code window (the text editor following the preview included) passed locally on Windows; it was not run against the previous code.
+- If the new content is rendered before the replacement is answered, and Enter is pressed between the two, the late answer moves the current match back. This order was not seen from a real host.
+- A Replace all that changes nothing keeps the current match, where the requirement's row says the first match left becomes current.
 
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates
-- [ ] Review
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` at `8765e1e`: pass
+- [x] Review: approved at `8765e1e`
 - [ ] CI green
+
+## Internal references
+
+CR-679 replace-then-next-match-out-of-view. Stacked on the branch of PR #801.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
