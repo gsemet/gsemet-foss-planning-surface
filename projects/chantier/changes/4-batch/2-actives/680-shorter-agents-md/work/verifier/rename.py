@@ -13,15 +13,16 @@ scratch, worktree = Path(sys.argv[1]), sys.argv[2]
 target = scratch / "CONSTITUTION.md"
 test = scratch / "skills/chantier/scripts/cli/tests/test_rules_pointers.py"
 original = target.read_bytes()
+newline = b"\r\n" if b"\r\n" in original else b"\n"  # git archive converts on Windows
 names = ("No setup, the files written and the network", "The package and how it runs")
 try:
     for name in names:
         for kind, prefix in (("heading", "## "), ("index line", "- ")):
-            lines = original.split(b"\n")
+            lines = original.split(newline)
             old = (prefix + name).encode()
             assert lines.count(old) == 1, old
             lines[lines.index(old)] = old + b" (renamed)"
-            target.write_bytes(b"\n".join(lines))
+            target.write_bytes(newline.join(lines))
             run = subprocess.run(
                 ["uv", "run", "--no-sync", "--project", worktree, "python", "-B", "-m", "pytest",
                  "-p", "no:cacheprovider", "-q", "--tb=no", "-rf", "--rootdir", str(scratch), str(test)],

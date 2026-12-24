@@ -1,6 +1,13 @@
+== heading renamed: 'No setup, the files written and the network': pytest exit 1
+   FAILED ..\..\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\680-shorter-agents-md\work\scratch\c4\skills\chantier\scripts\cli\tests\test_rules_pointers.py::test_a_section_age
+   1 failed, 1 passed in 2.31s
+== index line renamed: 'No setup, the files written and the network': pytest exit 1
+   FAILED ..\..\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\680-shorter-agents-md\work\scratch\c4\skills\chantier\scripts\cli\tests\test_rules_pointers.py::test_a_section_age
+   1 failed, 1 passed in 0.13s
+== heading renamed: 'The package and how it runs': pytest exit 1
+   FAILED ..\..\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\680-shorter-agents-md\work\scratch\c4\skills\chantier\scripts\cli\tests\test_rules_pointers.py::test_a_section_age
+   1 failed, 1 passed in 0.15s
+== index line renamed: 'The package and how it runs': pytest exit 1
+   FAILED ..\..\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\680-shorter-agents-md\work\scratch\c4\skills\chantier\scripts\cli\tests\test_rules_pointers.py::test_a_section_age
+   1 failed, 1 passed in 0.13s
 restored: True
-Traceback (most recent call last):
-  File "C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\680-shorter-agents-md\work\verifier\rename.py", line 22, in <module>
-    assert lines.count(old) == 1, old
-           ^^^^^^^^^^^^^^^^^^^^^
-AssertionError: b'## No setup, the files written and the network'
