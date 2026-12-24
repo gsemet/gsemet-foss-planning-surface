@@ -1,0 +1,33 @@
+C8: just requirements-lint passed (alone, and inside both just check runs where it finished).
+just check at head, twice, on a machine other test runs held at 100% CPU. Neither run is green.
+
+== Run 1: security failed on one timing case (50k removals took 2999 ms); the run was stopped at a 30 min limit
+before its summary; its unit runner ended later: 6 failed, 7 cancelled, on time limits and highlighted code.
+ℹ tests 8480
+ℹ pass 8425
+ℹ fail 6
+ℹ cancelled 7
+ℹ todo 14
+
+== Run 2: every step passed but unit
+check: unit FAILED (1776.4 s), log: out/reports/check/unit.log
+check:   unit                   FAILED   1776.4 s
+check: total wall time 1819.4 s
+check: FAILED (unit)
+ℹ tests 8560
+ℹ pass 8512
+ℹ fail 4
+ℹ cancelled 0
+ℹ todo 16
+Failed: plantUmlJarIncludes (linear time), renderReq code blocks (label Python colours the string),
+host-web equality blocks: insert a line (middle), and its suite.
+
+== The failed cases run again alone at head: all pass
+ℹ tests 29
+ℹ pass 29
+ℹ fail 0
+  ✔ insert a line (middle) (10863.5827ms)
+ℹ tests 31
+ℹ pass 28
+ℹ fail 0
+ℹ todo 3

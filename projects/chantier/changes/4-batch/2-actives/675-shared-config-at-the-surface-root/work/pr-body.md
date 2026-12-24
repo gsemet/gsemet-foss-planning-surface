@@ -55,7 +55,7 @@ A role's model or escalation list meant for all projects of a surface can be wri
 - [x] Review: approved at `2b48d4b` (carried over a clean restack)
 - [x] Verified at `2b48d4b` (carried over a clean restack)
 - [x] CI green at `2b48d4b`
-- [ ] Local long gate `scenario` (Windows) at `2b48d4b`: stopped by the tool's 30-minute limit, no pass
+- [ ] Local long gate `scenario` (Windows) at `2b48d4b`: not passed, its units hit their time limits on a fully loaded machine; no check failed
 
 </details>
 

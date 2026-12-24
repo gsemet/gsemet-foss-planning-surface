@@ -1,0 +1,47 @@
+## Summary
+
+In edit mode, the page shows insert points ("+" bars between blocks) and handles only for the blocks near the view. When the reader scrolled a little and then turned edit mode on, they were built for the earlier scroll position. After an edit was undone, they were built for the current one, so the page was not the one a fresh load gives. The difference was out of view. It kept nine edit equality tests (edit, undo, compare with a fresh load) marked as to-do.
+
+## Deliverables
+
+Edit mode now builds the bars and handles around the position the page is at when the reader turns it on, as after an undo.
+
+```ts
+// Measured while the mode is still off: the zone's listener builds nothing,
+// so the build that follows is the only one.
+if (enabled && buildHandles) rt.scroll.measure();
+state.editMode = enabled;
+```
+
+The nine edit equality cases of the review comments page pass and count, and so do the nine of the testing page.
+
+## Changes
+
+- `src/page/features/editMode.ts`: the zone near the view is measured when the reader turns edit mode on.
+- `test/host-web/editEqualityInChromium.test.ts`: the cases of the two shipped documents are no longer to-dos. The comparison itself is unchanged.
+- `test/page/editHandlesNearViewportInChromium.test.ts`: a new test for edit mode turned on after a scroll.
+- Requirements and their log follow.
+
+## Impacts
+
+No visual change: the bars that were missing are below the view. The page does not move, and the handles are still built once per toggle.
+
+Time to turn edit mode on, medians of 30 runs each, base and this change interleaved on one machine: 47 ms and 45 ms (1,000 blocks, top), 45 ms and 42 ms (1,000 blocks, scrolled), 211 ms and 208 ms (4,000 blocks, top), 279 ms and 281 ms (4,000 blocks, scrolled).
+
+## Blast radius
+
+Grade: 1. One added measure when edit mode is turned on; a plain `git revert` restores the previous behaviour.
+
+## Known gaps
+
+- A page where edit mode was turned on, then scrolled by less than one viewport, can still gain bars out of view at the next edit.
+- Some edit equality and rendering tests sometimes show a code span coloured differently from a fresh page. It happens on the base too, its cause is not established, and this change does not fix it.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [ ] Changelog: No user-facing change
+- [ ] Local gates:
+- [ ] Review
+- [ ] CI green
