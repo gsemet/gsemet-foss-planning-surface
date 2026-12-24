@@ -1,0 +1,74 @@
+machine code from `hostname`: Battle
+
+=== CLAIM 2: the printed then: line, run as printed in sh and Windows PowerShell
+  shell sh: found
+  shell powershell: found
+  shell pwsh: NOT FOUND
+
+--- apostrophe / sh
+  then: $CHANTIER seat take mcp:demo-thread --env Mac --title "[Battle] 💬 Demo · CoS" --link "[L'état](t3-thread://v2/env/demo)"
+  exit 0; stdout lines: 2
+  seat.json: {"session": "mcp:demo-thread", "transcript": "cl-demo", "env": "Mac", "title": "[Battle] 💬 Demo · CoS", "link": "[L'état](t3-thread://v2/env/demo)"}
+  [ok] apostrophe/sh: title, env, link recorded; no title lines on the rerun
+
+--- apostrophe / powershell
+  then: $CHANTIER seat take mcp:demo-thread --env Mac --title "[Battle] 💬 Demo · CoS" --link "[L'état](t3-thread://v2/env/demo)"
+  exit 0; stdout lines: 2
+  seat.json: {"session": "mcp:demo-thread", "transcript": "cl-demo", "env": "Mac", "title": "[Battle] 💬 Demo · CoS", "link": "[L'état](t3-thread://v2/env/demo)"}
+  [ok] apostrophe/powershell: title, env, link recorded; no title lines on the rerun
+
+--- curly-dollar-backtick / sh
+  then: $CHANTIER seat take mcp:demo-thread --env Mac --title "[Battle] 💬 Demo · CoS" --link='[L'"’"'état $HOME `id` $(id)](t3-thread://v2/env/x)'
+  exit 0; stdout lines: 2
+  seat.json: {"session": "mcp:demo-thread", "transcript": "cl-demo", "env": "Mac", "title": "[Battle] 💬 Demo · CoS", "link": "[L’état $HOME `id` $(id)](t3-thread://v2/env/x)"}
+  [ok] curly-dollar-backtick/sh: title, env, link recorded; no title lines on the rerun
+
+--- curly-dollar-backtick / powershell
+  then: $CHANTIER seat take mcp:demo-thread --env Mac --title "[Battle] 💬 Demo · CoS" --link='[L'"’"'état $HOME `id` $(id)](t3-thread://v2/env/x)'
+  exit 0; stdout lines: 2
+  seat.json: {"session": "mcp:demo-thread", "transcript": "cl-demo", "env": "Mac", "title": "[Battle] 💬 Demo · CoS", "link": "[L’état $HOME `id` $(id)](t3-thread://v2/env/x)"}
+  [ok] curly-dollar-backtick/powershell: title, env, link recorded; no title lines on the rerun
+
+--- double-quote / sh
+  then: $CHANTIER seat take mcp:demo-thread --env Mac --title "[Battle] 💬 Demo · CoS" --link='[it'"'"'s &quot;done&quot;, '"''"'$x'"''"'](t3-thread://v2/env/x)'
+  exit 0; stdout lines: 2
+  seat.json: {"session": "mcp:demo-thread", "transcript": "cl-demo", "env": "Mac", "title": "[Battle] 💬 Demo · CoS", "link": "[it's &quot;done&quot;, ''$x''](t3-thread://v2/env/x)"}
+  [ok] double-quote/sh: title, env, link recorded; no title lines on the rerun
+
+--- double-quote / powershell
+  then: $CHANTIER seat take mcp:demo-thread --env Mac --title "[Battle] 💬 Demo · CoS" --link='[it'"'"'s &quot;done&quot;, '"''"'$x'"''"'](t3-thread://v2/env/x)'
+  exit 0; stdout lines: 2
+  seat.json: {"session": "mcp:demo-thread", "transcript": "cl-demo", "env": "Mac", "title": "[Battle] 💬 Demo · CoS", "link": "[it's &quot;done&quot;, ''$x''](t3-thread://v2/env/x)"}
+  [ok] double-quote/powershell: title, env, link recorded; no title lines on the rerun
+
+--- meta / sh
+  then: $CHANTIER seat take mcp:demo-thread --env "My Mac's" --title "[Battle] 💬 Demo · CoS" --link '[a & b | c ; %PATH% (d) <e> \f !g](t3-thread://v2/env/x?a=1&b=2)'
+  exit 0; stdout lines: 2
+  seat.json: {"session": "mcp:demo-thread", "transcript": "cl-demo", "env": "My Mac's", "title": "[Battle] 💬 Demo · CoS", "link": "[a & b | c ; %PATH% (d) <e> \\f !g](t3-thread://v2/env/x?a=1&b=2)"}
+  [ok] meta/sh: title, env, link recorded; no title lines on the rerun
+
+--- meta / powershell
+  then: $CHANTIER seat take mcp:demo-thread --env "My Mac's" --title "[Battle] 💬 Demo · CoS" --link '[a & b | c ; %PATH% (d) <e> \f !g](t3-thread://v2/env/x?a=1&b=2)'
+  exit 0; stdout lines: 2
+  seat.json: {"session": "mcp:demo-thread", "transcript": "cl-demo", "env": "My Mac's", "title": "[Battle] 💬 Demo · CoS", "link": "[a & b | c ; %PATH% (d) <e> \\f !g](t3-thread://v2/env/x?a=1&b=2)"}
+  [ok] meta/powershell: title, env, link recorded; no title lines on the rerun
+
+--- no-link / sh
+  then: $CHANTIER seat take mcp:demo-thread --title "[Battle] 💬 Demo · CoS"
+  exit 0; stdout lines: 2
+  seat.json: {"session": "mcp:demo-thread", "transcript": "cl-demo", "env": null, "title": "[Battle] 💬 Demo · CoS", "link": null}
+  [ok] no-link/sh: title, env, link recorded; no title lines on the rerun
+
+--- no-link / powershell
+  then: $CHANTIER seat take mcp:demo-thread --title "[Battle] 💬 Demo · CoS"
+  exit 0; stdout lines: 2
+  seat.json: {"session": "mcp:demo-thread", "transcript": "cl-demo", "env": null, "title": "[Battle] 💬 Demo · CoS", "link": null}
+  [ok] no-link/powershell: title, env, link recorded; no title lines on the rerun
+
+--- a project folder whose name a shell would read ($, apostrophe, space)
+  then: $CHANTIER seat take s-1 --title='[Battle] 💬 My $pro'"'"'s `x · CoS'
+  [ok] odd folder name / sh: recorded
+  then: $CHANTIER seat take s-1 --title='[Battle] 💬 My $pro'"'"'s `x · CoS'
+  [ok] odd folder name / powershell: recorded
+
+FAILED CHECKS: 0

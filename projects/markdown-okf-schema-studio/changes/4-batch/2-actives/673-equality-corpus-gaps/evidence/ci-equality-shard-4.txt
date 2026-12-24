@@ -1,0 +1,65 @@
+just ci-equality 4 (local, Windows, head cc2e3a2b plus the uncommitted change of CR-673): ci-equality: passed, exit 0
+tests 159, pass 133, fail 0, skipped 0, todo 26, duration_ms 520431
+
+Cases of the two shipped documents (state, seconds, case):
+  todo, passes          3.7  an edited Studio is the loaded Studio: docs/how-we-test.md > replace a word (first)
+  todo, passes          3.3  an edited Studio is the loaded Studio: docs/how-we-test.md > insert a block (first)
+  todo, passes          3.5  an edited Studio is the loaded Studio: docs/how-we-test.md > delete a block (first)
+  todo, passes          4.4  an edited Studio is the loaded Studio: docs/how-we-test.md > replace a word (middle)
+  todo, passes          3.7  an edited Studio is the loaded Studio: docs/how-we-test.md > insert a block (middle)
+  todo, passes          3.5  an edited Studio is the loaded Studio: docs/how-we-test.md > delete a block (middle)
+  todo, passes          4.1  an edited Studio is the loaded Studio: docs/how-we-test.md > replace a word (last)
+  todo, passes          3.3  an edited Studio is the loaded Studio: docs/how-we-test.md > insert a block (last)
+  todo, passes          3.2  an edited Studio is the loaded Studio: docs/how-we-test.md > delete a block (last)
+  todo, fails inside   10.7  an edited Studio is the loaded Studio: docs/user/review-comments.md > replace a word (first)
+  todo, fails inside   11.9  an edited Studio is the loaded Studio: docs/user/review-comments.md > insert a block (first)
+  todo, fails inside   10.2  an edited Studio is the loaded Studio: docs/user/review-comments.md > delete a block (first)
+  todo, fails inside   11.7  an edited Studio is the loaded Studio: docs/user/review-comments.md > replace a word (middle)
+  todo, fails inside   11.4  an edited Studio is the loaded Studio: docs/user/review-comments.md > insert a block (middle)
+  todo, fails inside   10.9  an edited Studio is the loaded Studio: docs/user/review-comments.md > delete a block (middle)
+  todo, fails inside   11.5  an edited Studio is the loaded Studio: docs/user/review-comments.md > replace a word (last)
+  todo, fails inside   12.6  an edited Studio is the loaded Studio: docs/user/review-comments.md > insert a block (last)
+  todo, fails inside   11.4  an edited Studio is the loaded Studio: docs/user/review-comments.md > delete a block (last)
+  pass                  2.1  an edited page is the loaded page: docs/how-we-test.md > replace a word (first)
+  pass                  2.9  an edited page is the loaded page: docs/how-we-test.md > insert a block (first)
+  pass                  2.2  an edited page is the loaded page: docs/how-we-test.md > delete a block (first)
+  pass                  2.4  an edited page is the loaded page: docs/how-we-test.md > replace a word (middle)
+  pass                  3.0  an edited page is the loaded page: docs/how-we-test.md > insert a block (middle)
+  pass                  2.1  an edited page is the loaded page: docs/how-we-test.md > delete a block (middle)
+  pass                  2.2  an edited page is the loaded page: docs/how-we-test.md > replace a word (last)
+  pass                  2.1  an edited page is the loaded page: docs/how-we-test.md > insert a block (last)
+  pass                  2.4  an edited page is the loaded page: docs/how-we-test.md > delete a block (last)
+  pass                  2.1  an edited page is the loaded page: docs/user/review-comments.md > replace a word (first)
+  pass                  1.8  an edited page is the loaded page: docs/user/review-comments.md > insert a block (first)
+  pass                  1.7  an edited page is the loaded page: docs/user/review-comments.md > delete a block (first)
+  pass                  1.7  an edited page is the loaded page: docs/user/review-comments.md > replace a word (middle)
+  pass                  1.8  an edited page is the loaded page: docs/user/review-comments.md > insert a block (middle)
+  pass                  1.9  an edited page is the loaded page: docs/user/review-comments.md > delete a block (middle)
+  pass                  1.9  an edited page is the loaded page: docs/user/review-comments.md > replace a word (last)
+  pass                  1.7  an edited page is the loaded page: docs/user/review-comments.md > insert a block (last)
+  pass                  1.6  an edited page is the loaded page: docs/user/review-comments.md > delete a block (last)
+
+Seconds per document (local run):
+    33.9  an edited Studio is the loaded Studio: references: footnote
+    32.2  an edited Studio is the loaded Studio: references: ref role
+    30.2  an edited Studio is the loaded Studio: references: numref role
+    62.3  an edited Studio is the loaded Studio: references: eq role
+    58.4  an edited Studio is the loaded Studio: references: link definition
+    55.6  an edited Studio is the loaded Studio: references: target label
+    24.4  an edited Studio is the loaded Studio: references: table of contents marker
+    86.8  an edited Studio is the loaded Studio: included files
+    32.8  an edited Studio is the loaded Studio: docs/how-we-test.md
+   102.6  an edited Studio is the loaded Studio: docs/user/review-comments.md
+    26.4  an edited page is the loaded page: references: footnote
+    20.0  an edited page is the loaded page: references: ref role
+    17.6  an edited page is the loaded page: references: numref role
+    17.1  an edited page is the loaded page: references: eq role
+    18.5  an edited page is the loaded page: references: link definition
+    17.8  an edited page is the loaded page: references: target label
+    15.8  an edited page is the loaded page: references: table of contents marker
+    33.0  an edited page is the loaded page: included files
+    21.5  an edited page is the loaded page: docs/how-we-test.md
+    16.3  an edited page is the loaded page: docs/user/review-comments.md
+
+Message of the first to-do failure of the Studio on docs/user/review-comments.md (all nine are alike; left = edited Studio, right = freshly loaded one):
+  after undo: the edited Studio is not the loaded one: content, token 254: ["</p>","<div class=\"sphinx-preview-insert-point\" data-sphinx-insert-after-line=\"86\">","<button aria-label=\"Insert a block here\" type=\"button\">+"] <> ["</p>","<p data-end-line=\"96\" data-line=\"88\" data-sphinx-preview-block=\"source-block-27\" data-sphinx-preview-document=\"file:///project/doc.md\" data-sphinx-source-end-line=\"96\" data-sphinx-source-file=\"/project/doc.md\" data-sphinx-source-line=\"88\" dir=\"auto\" tabindex=\"0\">A passage that starts or ends inside a code span, a role or inline math, even one that wraps over\nseveral lines, takes that whole construct: its marker goes just outside it, never inside, and the\nhighlight covers the whole construct. An image, an ","<code>&lt;img&gt;"]

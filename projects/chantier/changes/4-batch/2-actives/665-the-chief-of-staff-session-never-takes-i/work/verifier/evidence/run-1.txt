@@ -1,0 +1,134 @@
+machine code from `hostname`: Battle
+
+=== CLAIM 1: seat take with no --title, each host
+$ [t3code] chantier seat take mcp:s-t3code --env Mac --link "[A thread](t3-thread://v2/env/demo)"
+  | seat mcp:s-t3code
+  | title: none given; this session's title is "[Battle] 💬 Demo · CoS"
+  | rename it now ($CHANTIER host set-own-title): `t3_thread_update` with `action: "rename"` and `title: "[Battle] 💬 Demo · CoS"` (omit `threadId` for the current thread).
+  | then: $CHANTIER seat take mcp:s-t3code --env Mac --title "[Battle] 💬 Demo · CoS" --link "[A thread](t3-thread://v2/env/demo)"
+  | watch: not running: for the Chief of Staff, start in the background: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --after 0; after the user's no, at each user message: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --once --after 0
+  exit 0
+  [ok] t3code: exit 0
+  [ok] t3code: seat recorded, title null
+  [ok] t3code: title line exact
+  [ok] t3code: means is the first means of set-own-title in the head's t3code.json
+  [ok] t3code: then line with --env and --link
+  [ok] t3code: right after `seat <id>`
+  [ok] t3code: watcher / sync lines after the three
+  seat.json: {"session": "mcp:s-t3code", "transcript": "th-demo", "env": "Mac", "title": null, "link": "[A thread](t3-thread://v2/env/demo)"}
+$ [t3code] chantier seat take mcp:s-t3code --title ""
+  | seat mcp:s-t3code
+  | title: none given; this session's title is "[Battle] 💬 Demo · CoS"
+  | rename it now ($CHANTIER host set-own-title): `t3_thread_update` with `action: "rename"` and `title: "[Battle] 💬 Demo · CoS"` (omit `threadId` for the current thread).
+  | then: $CHANTIER seat take mcp:s-t3code --title "[Battle] 💬 Demo · CoS"
+  | watch: not running: for the Chief of Staff, start in the background: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --after 0; after the user's no, at each user message: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --once --after 0
+  exit 0
+  [ok] t3code: --title "" counts as none
+  [ok] t3code: --title "" records title null
+  [ok] t3code: then omits --env/--link not given
+$ [claude] chantier seat take mcp:s-claude --env Mac --link "[A thread](t3-thread://v2/env/demo)"
+  | seat mcp:s-claude
+  | title: none given; this session's title is "[Battle] 💬 Demo · CoS"
+  | rename it now ($CHANTIER host set-own-title): `set_session_title` renames the session itself (the Chief of Staff, a Griller, the Foreman).
+  | then: $CHANTIER seat take mcp:s-claude --env Mac --title "[Battle] 💬 Demo · CoS" --link "[A thread](t3-thread://v2/env/demo)"
+  | watch: not running: for the Chief of Staff, start in the background: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --after 0 --stream; after the user's no, at each user message: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --once --after 0
+  exit 0
+  [ok] claude: exit 0
+  [ok] claude: seat recorded, title null
+  [ok] claude: title line exact
+  [ok] claude: means is the first means of set-own-title in the head's claude-code.json
+  [ok] claude: then line with --env and --link
+  [ok] claude: right after `seat <id>`
+  [ok] claude: watcher / sync lines after the three
+  seat.json: {"session": "mcp:s-claude", "transcript": "cl-demo", "env": "Mac", "title": null, "link": "[A thread](t3-thread://v2/env/demo)"}
+$ [claude] chantier seat take mcp:s-claude --title ""
+  | seat mcp:s-claude
+  | title: none given; this session's title is "[Battle] 💬 Demo · CoS"
+  | rename it now ($CHANTIER host set-own-title): `set_session_title` renames the session itself (the Chief of Staff, a Griller, the Foreman).
+  | then: $CHANTIER seat take mcp:s-claude --title "[Battle] 💬 Demo · CoS"
+  | watch: not running: for the Chief of Staff, start in the background: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --after 0 --stream; after the user's no, at each user message: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --once --after 0
+  exit 0
+  [ok] claude: --title "" counts as none
+  [ok] claude: --title "" records title null
+  [ok] claude: then omits --env/--link not given
+$ [copilot] chantier seat take mcp:s-copilot --env Mac --link "[A thread](t3-thread://v2/env/demo)"
+  | seat mcp:s-copilot
+  | title: none given; this session's title is "[Battle] 💬 Demo · CoS"
+  | rename it now ($CHANTIER host set-own-title): When the host offers a way, the session sets its own title (the Foreman first); else the title stays.
+  | then: $CHANTIER seat take mcp:s-copilot --env Mac --title "[Battle] 💬 Demo · CoS" --link "[A thread](t3-thread://v2/env/demo)"
+  | watch: not running: for the Chief of Staff, start in the background: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --after 0; after the user's no, at each user message: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --once --after 0
+  exit 0
+  [ok] copilot: exit 0
+  [ok] copilot: seat recorded, title null
+  [ok] copilot: title line exact
+  [ok] copilot: means is the first means of set-own-title in the head's copilot.json
+  [ok] copilot: then line with --env and --link
+  [ok] copilot: right after `seat <id>`
+  [ok] copilot: watcher / sync lines after the three
+  seat.json: {"session": "mcp:s-copilot", "transcript": "co-demo", "env": "Mac", "title": null, "link": "[A thread](t3-thread://v2/env/demo)"}
+$ [copilot] chantier seat take mcp:s-copilot --title ""
+  | seat mcp:s-copilot
+  | title: none given; this session's title is "[Battle] 💬 Demo · CoS"
+  | rename it now ($CHANTIER host set-own-title): When the host offers a way, the session sets its own title (the Foreman first); else the title stays.
+  | then: $CHANTIER seat take mcp:s-copilot --title "[Battle] 💬 Demo · CoS"
+  | watch: not running: for the Chief of Staff, start in the background: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --after 0; after the user's no, at each user message: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --once --after 0
+  exit 0
+  [ok] copilot: --title "" counts as none
+  [ok] copilot: --title "" records title null
+  [ok] copilot: then omits --env/--link not given
+
+--- --env Remote
+$ [claude] chantier seat take s-r --env Remote
+  | seat s-r
+  | title: none given; this session's title is "[Remote] 💬 Demo · CoS"
+  | rename it now ($CHANTIER host set-own-title): `set_session_title` renames the session itself (the Chief of Staff, a Griller, the Foreman).
+  | then: $CHANTIER seat take s-r --env Remote --title "[Remote] 💬 Demo · CoS"
+  | watch: not running: for the Chief of Staff, start in the background: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --after 0 --stream; after the user's no, at each user message: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --once --after 0
+  exit 0
+  [ok] --env Remote gives code Remote
+
+--- with --title: nothing new (head vs base, same arguments)
+$ [claude] chantier seat take s-t --env Mac --title "[Battle] 💬 Demo · CoS" --link "[A thread](t3-thread://v2/env/demo)"
+  | seat s-t
+  | watch: not running: for the Chief of Staff, start in the background: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --after 0 --stream; after the user's no, at each user message: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --once --after 0
+  exit 0
+  [ok] --title '[Battle] 💬 Demo · CoS': same lines as base (watch line aside), no title lines
+  [ok] title recorded as given
+$ [claude] chantier seat take s-t --env Mac --title "anything else" --link "[A thread](t3-thread://v2/env/demo)"
+  | seat s-t
+  | watch: not running: for the Chief of Staff, start in the background: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --after 0 --stream; after the user's no, at each user message: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --once --after 0
+  exit 0
+  [ok] --title 'anything else': same lines as base (watch line aside), no title lines
+  [ok] title recorded as given
+
+--- BEFORE (base), no --title
+$ [claude, BASE 19ec4d0] chantier seat take s-t --env Mac
+  | seat s-t
+  | watch: not running: for the Chief of Staff, start in the background: uvx --from "<scratch>/b" chantier --skill "<scratch>/b/skills/chantier" watch --after 0 --stream; after the user's no, at each user message: uvx --from "<scratch>/b" chantier --skill "<scratch>/b/skills/chantier" watch --once --after 0
+  exit 0
+
+--- unchanged: refusal of a seat held by another, get, leave
+$ [claude] chantier seat take s-2
+  ! error: the seat is held by s-1 (unknown): take it over only on the user's word, with --over s-1
+  exit 2
+  [ok] held by another: exit 2, no title lines, seat kept
+$ [claude] chantier seat get
+  | seat s-1 env unknown title "" link unknown
+  | transcript cl-demo
+  | watch: not running: for the Chief of Staff, start in the background: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --after 0 --stream; after the user's no, at each user message: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --once --after 0
+  exit 0
+  [ok] seat get: no title lines
+$ [claude] chantier seat take s-2 --over s-1
+  | seat s-2
+  | title: none given; this session's title is "[Battle] 💬 Demo · CoS"
+  | rename it now ($CHANTIER host set-own-title): `set_session_title` renames the session itself (the Chief of Staff, a Griller, the Foreman).
+  | then: $CHANTIER seat take s-2 --title "[Battle] 💬 Demo · CoS"
+  | watch: not running: for the Chief of Staff, start in the background: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --after 0 --stream; after the user's no, at each user message: uvx --from "<head>" chantier --skill "<head>/skills/chantier" watch --once --after 0
+  exit 0
+  [ok] --over: then line has no --over, and the seat is s-2's
+$ [claude] chantier seat leave s-2
+  | seat none
+  exit 0
+  [ok] seat leave: no title lines
+
+FAILED CHECKS: 0
