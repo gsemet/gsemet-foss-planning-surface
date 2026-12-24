@@ -40,6 +40,8 @@ None of these is an answer of the owner; they are defaults to review here.
 - No real release was prepared with the changed template: the first real proof is the next release written with the default template.
 - The sample holds three highlights only, with no smaller changes and no folded sections.
 - The sample's one picture is the published 0.19.0 one, wider than the changed element alone; two of its items have no picture.
+- The sample's DAG tab item leaves two things out: that the Graph tab stays, and where to type `chantier web`, which is not on the path.
+- **UNVERIFIED:** `just check` on macOS at `f9eda22`. Its two jobs were still queued when this was written; macOS does not fail a run in this project.
 
 <details>
 <summary>Details</summary>
@@ -59,10 +61,10 @@ Release notes written with the default template are longer and explain each new 
 
 - [x] New or changed tests: the release template card test reads the new text and refuses the removed sentences
 - [ ] Local gates at `f9eda22`: None: the PR's CI is the pre-push gate
-- [ ] Evidence: a sample of release notes written from the changed template, read by someone who did not write it
+- [x] Evidence: a sample of release notes written from the changed template at `f9eda22`, read cold by someone who did not write it: all three items understood; ten of the eleven self-check questions pass, the picture question fails (see Known gaps). No before and after run: the change is to a text template
 - [x] Review: approved at `19ec4d0` (the state reviewed, committed unchanged as `f9eda22`)
-- [ ] Verified at ``
-- [ ] CI green at ``
+- [x] Verified at `f9eda22` (the updated test passes there and fails on the base)
+- [ ] CI green at `f9eda22`: Linux, Windows, the scenario and both eval dry runs passed; the two macOS check jobs were still queued
 
 </details>
 
