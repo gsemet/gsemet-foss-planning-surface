@@ -5,9 +5,9 @@ A study or pruning CR with a PR that the stack driver placed with `stack <cr>…
 ## Deliverables
 
 - A study or pruning CR that is placed in a stack and has a PR now stands in the chain: its base, `push --unit stack`, `forge-stack`, the readiness word and the release checks follow.
-- `stack` prints the chain's recorded order and says why a named CR takes no place (`not in the chain: <cr> (<why>)`). `stack` with no CR and `take stack` list the open study and pruning CRs with a PR that are not placed.
+- `stack` prints the chain's recorded order and says why a named CR takes no place (`not in the chain: <cr> (<why>)`). `stack` with no CR and `take stack` list the open study and pruning CRs with a PR that are not placed (not one held or parked, or waiting for such a CR).
 - When a CR joins below a PR that is already out of draft, the refusal of `ship` gives the stack's way out (back to draft, `stack --draft`, ship, `forge-stack rebuild`) and does not offer to rebase without the other CR's commits.
-- After a stack driver ends without placing the due CRs, the watcher does not say `stack overdue` again; `status` says `stack not formed: …` until one of those CRs has something new or another CR becomes ready.
+- After a stack driver ends without placing the due CRs, the watcher does not say `stack overdue` again; `status` says `stack not formed: …` until one of those CRs has something new or another CR joins the due ones.
 
 ## Blast radius
 
@@ -29,8 +29,8 @@ The owner asked for the defaults to be taken on every open point. To check:
 - A restarted watcher may still tell once more that a stack nobody has tried to make is overdue.
 - `forge-stack create` still calls GitHub for a one-PR stack, which GitHub refuses.
 - **UNVERIFIED:** the state that made the reminder repeat in the reported run (its event log was not kept), and the real GitHub refusal: a fake forge and tests stand for them.
-- When a CR joins the due ones after a stack driver's take, the 30 minutes count from the latest event on it or on a CR it waits for, so a later note restarts them and moves the `ready since` time shown.
-- The scenario's `stack` unit took 601.5 s against its 750 s budget on the last run and 718.3 s on an earlier run of this change (863.5 s, over budget, on the unfixed code): the margin depends on the machine's load.
+- When a CR that was already ready before a stack driver's take joins the due ones after it, the 30 minutes count from the latest event on it or on a CR it waits for, so a later note restarts them and moves the `ready since` time shown.
+- The scenario's `stack` unit took 601.5 s against its 750 s budget on the last run and 718.9 s on an earlier run of this change (863.5 s, over budget, on the unfixed code): the margin depends on the machine's load.
 - The whole scenario was not run on Windows for this change, only its `stack` unit: the CI's Ubuntu scenario job is the long gate here, and the Windows run is owed by the PR on top of the stack.
 
 <details>
