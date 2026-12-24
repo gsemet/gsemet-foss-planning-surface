@@ -1,0 +1,10 @@
+python -X utf8 ../tests_on_base.py <archive of 35cb2da> <empty scratch folder> <worktree> f9f9156
+(the base's files, then the head's test_card_homes.py, test_help_topics.py, test_launch_modes.py and test_rules_pointers.py; only the new and changed tests)
+pytest exit 1
+FAILED test_card_homes.py::test_the_rules_name_the_configure_session_and_no_page_says_four_skills
+FAILED test_card_homes.py::test_an_eval_launch_is_a_sync_moment_and_its_build_check_the_one_uvx_exception
+FAILED test_launch_modes.py::test_the_shipped_docs_state_the_dev_mode_rule_and_the_checkout_build
+FAILED test_help_topics.py::test_agents_md_stays_short
+FAILED test_rules_pointers.py::test_a_section_agents_md_points_to_is_in_the_constitution[No setup, the files written and the network]
+FAILED test_rules_pointers.py::test_a_section_agents_md_points_to_is_in_the_constitution[The package and how it runs]
+6 failed in 6.52s

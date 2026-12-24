@@ -25,7 +25,7 @@ Grade: 1
 
 ## Known gaps
 
-The introduction of `CONSTITUTION.md` sums up when to read the package section in fewer words than the bullet in `AGENTS.md`, which lists every case, syncing the checkout included.
+- The introduction of `CONSTITUTION.md` sums up when to read the package section in fewer words than the bullet in `AGENTS.md`, which lists every case, syncing the checkout included.
 
 <details>
 <summary>Details</summary>
@@ -49,7 +49,7 @@ An agent that touches configuration, written files, the network or the way the C
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Local gates at `f9f9156` (carried from `59ecf6a`): `just scenario` on Windows, passed. The other checks are the PR's CI, which is the pre-push gate
-- [x] Evidence: before at `35cb2da`, after at `f9f9156` (carried from `59ecf6a`)
+- [x] Evidence: before at `35cb2da` (carried from `b0979ff`, same tree), after at `f9f9156` (carried from `59ecf6a`)
 - [x] Review: approved, at `f9f9156` (carried from `59ecf6a`)
 - [x] Verified at `f9f9156` (carried from `59ecf6a`)
 - [x] CI green at `f9f9156`
