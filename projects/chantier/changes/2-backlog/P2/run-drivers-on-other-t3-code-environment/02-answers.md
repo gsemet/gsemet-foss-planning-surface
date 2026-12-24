@@ -213,3 +213,24 @@ Destination: running batch batch-37.
 ## Q47 The Configuration page is being redesigned in another CR (2026-12-24)
 The user: this CR depends on the redesign of the Configuration page (`config-page-roles-as-flows-one-focused-c`, grilled in another session). The two Grillers agree on which depends on the other (for example this one after the redesign), then send both to the Chief of Staff, all of it for the running batch.
 Proposed by this Griller to the other, no answer yet: the redesign first; the page part of this CR as a small CR of its own after it; the rest does not touch the page and does not wait.
+
+## Q47, continued: agreed with the Griller of the page's redesign (2026-12-24)
+The redesign goes first and owns the page's layout, navigation and components. The page part of this work is a small CR after it: tab "Settings", section "Environments", after "All projects". The rest does not wait for the redesign.
+
+## Q48 Network (2026-12-24, closes Q9)
+The user accepts the connection to the Board as it is, on a trusted network. Elsewhere the user sets up a VPN or a tunnel. The documentation says so clearly.
+
+## Q49 Files through the Board (2026-12-24, replaces Q15)
+The user confirms: the CR's files and the batch's state go through the Board; only the code goes through git.
+
+## Q50 Cut (2026-12-24, replaces Q36's single CR)
+Four CRs, one after the other: (A) a Driver works from another machine, this folder; (B) environments, tags, slots and the Foreman's choice, `describe-environments-foreman-chooses`; (C) the cost of a Driver elsewhere, `cost-of-a-driver-elsewhere`; (D) the section in the Configuration page, after the redesign, `environments-in-the-configuration-page`.
+
+## Q51 The real run (2026-12-24)
+On mediacenter. Preparing chantier and the project there needs the user's yes at that time.
+
+Defaults told to the user, not asked: only CR Drivers go elsewhere for now (release, study, pruning and QA later); `evidence/` and `delivery.md` come back to the main machine, since they are published with the CR.
+
+Spec critic: yes (it changes roles' contracts, the CLI's refusals and a host's behaviour). One run, on the whole specification before the cut.
+
+Destination: running batch batch-37 (the four CRs).

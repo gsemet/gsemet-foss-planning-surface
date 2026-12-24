@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Run a CR's Driver on another machine, chosen by the Foreman",
-  "summary": "P2, specified, bound for batch-37. Four parts: a Driver works from another machine; environments with tags and slots; its cost; the Configuration page (proposed apart). Before the start, the user confirms: network in clear (Q9), files through the Board (Q15). Next: critic.",
+  "summary": "P2, grilled, bound for batch-37: a Driver works from another machine (part A of four CRs). Specification written for the four parts; critic next, then the cut.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "586bc8886ebb41911348ca670466d0c6940bc4c7c8aedaad029d4268b5ef3eb7",
-    "02-answers.md": "1411f3a5570619d6cc668b3e52ac9b5e5267e9362eaeb4ef356af8bb7da75e3d",
+    "02-answers.md": "09a2485d49ad0a0341dea63bbbeee70f9a239abdc375bf5b2df7470e192f0fa3",
     "03-change-spec.md": "f905bf066438e6ac1131637ed27cbd9b30eef915e1ca0edc21e328d9fda1f62c",
     "intake/request.md": "f5b2770fc937b9a1c411c0ea92763cdcaef1eec7c78072baf5e292b6d825f8a8"
   },
-  "summarized": "2026-12-24T11:29:53Z"
+  "summarized": "2026-12-24T12:25:25Z"
 }

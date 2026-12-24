@@ -89,3 +89,13 @@ Destination: running batch batch-37.
 - handover (2026-12-24): **The Chief of Staff takes this CR and specifies it.** The owner, asked in the Chief of Staff's thread who plans the eleven CRs kept for batch-37, answered "Je les prends (Recommended)" (the Chief of Staff takes them). The Chief of Staff relayed it to the Griller through the Griller's pending question: stop the per-CR restatements, start no spec-writer, ask nothing more. The Griller read the owner's answer in that thread before complying. No restatement was accepted by the owner for this CR; the detail answers are the advisors' and the studies' recommendations, on the owner's word "Recommandations des advisors".
 
 Destination: the running batch (batch-37).
+
+## Q13. Reduced scope accepted (2026-12-24, the owner, asked by the Griller)
+
+The two cuts are accepted: no `--create-repo` (creating the repository becomes its own CR if still wanted) and no migration from `.agents/changes/` (its own CR if still wanted). This overrides Q5 and Q7 for this CR and removes the need for Q9's named exception and Q10.
+
+## Q14. The agent clones
+
+`init` prints the exact `git clone` command; the agent runs it on the user's yes. The CLI does not clone (no new git exception in `CONSTITUTION.md`). This overrides Q9.
+
+Destination: running batch batch-37.

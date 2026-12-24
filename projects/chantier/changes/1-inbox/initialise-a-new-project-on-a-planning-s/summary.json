@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Initialise a new project on a planning surface",
-  "summary": "chantier init --project creates a surface project (project.md, checkout.yml, chantier.yaml, folders), re-runnable, never overwrites, ends with what is left. Specified for batch-37 on the reduced scope: no repo creation, no migration. The owner still has to confirm these cuts.",
+  "summary": "Specified on the owner-accepted reduced scope: init creates project.md, checkout.yml, chantier.yaml, never overwrites, prints propose/left lines; no repo creation, no migration; agent clones. Spec critic running; batch-37.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "283c0a645eee905e528f59cdf988f9ae21c1dec97e12a980636a8ad38ed33349",
-    "02-answers.md": "9f25eada2cdeae958165f403b204c4d3dc66c1da60ed39aa1e098fdd9fb0a2b4",
-    "03-change-spec.md": "d552f0f6f0daa1079e9792e15bed83f6ed594086952098cb8aa26c4a2c01f22c",
+    "02-answers.md": "c1e2089db349ca26631aac6cf09ae29f956440a354539885eb0b233e583048e7",
+    "03-change-spec.md": "d6520a289a59a62244c0853824c3d2a8ef6a53ba8756dc6ab5dea37f2fa91d5f",
     "intake/request.md": "1f94cae72f90aff9ce72742e1da43f0f8353b25f73ad068f893e8c9a5fdd0f5b"
   },
-  "summarized": "2026-12-24T11:11:06Z"
+  "summarized": "2026-12-24T12:24:12Z"
 }

@@ -71,7 +71,8 @@ button.card:hover{border-color:var(--accent-light)}
 .val input{width:92px;border:1px solid var(--line);border-radius:9px;padding:6px 10px;text-align:right;background:#fff}
 .val .u{color:var(--ink3);width:54px}
 .val .ro{width:92px;text-align:right;padding-right:10px}
-.env{display:grid;grid-template-columns:150px 170px 64px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 0}
+.env{display:grid;grid-template-columns:150px 170px 64px minmax(0,1fr) 112px;gap:8px;align-items:center;padding:5px 0}
+.mainm{color:var(--accent);font-size:12px;padding:4px 8px}
 .env.h{color:var(--ink3);font-size:12px;padding-top:12px}
 .env input{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;padding:6px 10px;background:#fff}
 .add.e{margin-left:0}
@@ -89,7 +90,7 @@ button.card:hover{border-color:var(--accent-light)}
  .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:6px 0}.r>.l{grid-column:1/-1}.add{margin-left:0}
  .r .seg{grid-column:1/-1!important}
 }
-@media(max-width:760px){.env.h{display:none}.env{grid-template-columns:minmax(0,1fr) 64px auto;padding:10px 0}.env [data-c=tags],.env [data-c=note]{grid-column:1/-1}.env [data-c=slots]{grid-row:1;grid-column:2}.env .ic{grid-row:1;grid-column:3}}
+@media(max-width:760px){.env.h{display:none}.env{grid-template-columns:minmax(0,1fr) 64px 112px;padding:10px 0}.env [data-c=tags],.env [data-c=note]{grid-column:1/-1}.env [data-c=slots]{grid-row:1;grid-column:2}.env .ic,.env .mainm{grid-row:1;grid-column:3}}
 @media(max-width:480px){.arr{display:none}.step,.flow>.card{width:calc(50% - 4px)}.step .card{width:100%}.val .u{width:auto}}
 </style></head><body><div id="page"></div>
 <script>
@@ -136,7 +137,7 @@ const base=h=>{const c={},t3=h==='t3';for(const r in ROLES){let m=[S,'carbon','t
  if(h==='cc')m=/critic|reviewer/.test(r)?[F,O]:[m[0]];
  if(h==='cp'&&!/critic|reviewer/.test(r))m=[{coder:'sol',inspector:'sol','conflict-resolver':'terra',debugger:'terra',verifier:'terra',investigator:'luna','release-driver':O,'stack-driver':O}[r]||m[0]];
  c[r]={model:m,hard:['coder','debugger','conflict-resolver'].includes(r)?[O]:null,effort:h!=='cp'&&med.has(r)?'Medium':'Default'}}return c};
-const fresh=()=>({t3:base('t3'),cc:base('cc'),cp:base('cp'),lim:{spec:'4',slots:'4',compact:'300',max:'400',drivers:'',keep:'3'},env:[{name:'Desktop',tags:'windows, gpu',slots:'3',note:'Example: the main machine.'},{name:'Laptop',tags:'mac',slots:'1',note:''}]});
+const fresh=()=>({t3:base('t3'),cc:base('cc'),cp:base('cp'),lim:{spec:'4',slots:'4',compact:'300',max:'400',drivers:'',keep:'3'},env:[{main:true,name:'Desktop',tags:'windows, gpu',slots:'3',note:'Example: the main machine.'},{name:'Laptop',tags:'mac',slots:'1',note:''}]});
 let saved=fresh(),cur=fresh(),tab='team',host='t3',open={flow:1,role:'coder'},menu=null,exact=false,msg='';
 const EFF=['Default','Low','Medium','High','X-high','Max'];
 const LIM=[['Batches',[['spec','Changes specified at once','','changes'],['slots','Drivers in a new batch','A running batch keeps its own number.','drivers']]],
@@ -164,7 +165,7 @@ const editor=i=>{if(!open||open.flow!==i)return'';const r=open.role,c=cur[host][
  return `<div class="ed"><p class="what"><b>${ROLES[r][0]}.</b> ${ROLES[r][1]}${oth.length?` Also used in ${oth.join(' and ')}: a change here applies there too.`:''}</p>${rows('model','First choice')}${c.hard?`<div class="hr"></div>${rows('hard','If the task is hard')}`:''}${host==='cp'?'':`<div class="hr"></div><div class="r"><span class="l">Effort</span><div class="seg eff" style="justify-self:start;grid-column:2/-1">${EFF.map(e=>`<button data-a="eff" data-v="${e}" aria-pressed="${c.effort===e}">${e}</button>`).join('')}</div></div>`}</div>`};
 const team=()=>FLOWS.map(([n,s,f,extra,loose],i)=>`<section><h2>${n}</h2><span class="sub">${s}</span>${f?`<div class="flow">${f.map((r,j)=>`<div class="step">${card(r,i)}${j<f.length-1?'<span class="arr">\u203a</span>':''}</div>`).join('')}</div>`:''}${extra?`<div class="if">When something goes wrong</div><div class="flow">${extra.map(r=>card(r,i)).join('')}</div>`:''}${loose?`<div class="flow">${loose.map(r=>card(r,i)).join('')}</div>`:''}${editor(i)}</section>`).join('');
 const EC=[['name','Name'],['tags','Tags'],['slots','Slots'],['note','Note (optional)']],esc=t=>t.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-const envs=()=>`<section><h2>Environments</h2><span class="sub">The machines Drivers can run on, for every project.</span><div class="env h">${EC.map(c=>`<span>${c[1]}</span>`).join('')}<span></span></div>${cur.env.map((v,i)=>`<div class="env">${EC.map(([c,n])=>`<input data-e="${i}" data-c="${c}" aria-label="${n}" placeholder="${n}" value="${esc(v[c])}">`).join('')}<button class="ic" data-a="envrm" data-i="${i}" aria-label="Remove ${esc(v.name)}" title="Remove">\u00d7</button></div>`).join('')}<button class="add e" data-a="envadd">+ Add an environment</button></section>`;
+const envs=()=>`<section><h2>Environments</h2><span class="sub">The machines Drivers can run on, for every project.</span><div class="env h">${EC.map(c=>`<span>${c[1]}</span>`).join('')}<span></span></div>${cur.env.map((v,i)=>`<div class="env">${EC.map(([c,n])=>`<input data-e="${i}" data-c="${c}" aria-label="${n}" placeholder="${n}" value="${esc(v[c])}">`).join('')}${v.main?'<span class="mainm" title="This machine runs the Board">Runs the Board</span>':`<button class="ic" style="justify-self:start" data-a="envrm" data-i="${i}" aria-label="Remove ${esc(v.name)}" title="Remove">\u00d7</button>`}</div>`).join('')}<button class="add e" data-a="envadd">+ Add an environment</button></section>`;
 const settings=()=>LIM.map(([n,l])=>`<section><h2>${n}</h2>${n==='All projects'?'<span class="sub">Shared by every project of the planning surface.</span>':''}${l.map(([k,t,p,u])=>`<div class="set"><label for="l-${k}">${t}${p?`<p>${p}</p>`:''}</label><span class="val"><input id="l-${k}" data-l="${k}" inputmode="numeric" value="${cur.lim[k]}" placeholder="No limit"><span class="u">${u}</span></span></div>`).join('')}</section>`).join('')+envs()+
 `<section><h2>Waiting, on ${HOSTS[host][0]}</h2><span class="sub">For information.</span>${TIME[host].map(([t,v])=>`<div class="set"><span>${t}</span><span class="val"><span class="ro">${v}</span><span class="u"></span></span></div>`).join('')}${host==='t3'?'<span class="warn">The wake is longer than the cache: each wake starts cold.</span>':''}</section>`;
 function draw(focus){const ch=changes(),hosts=`<div class="seg" role="group" aria-label="Where the agents run">${Object.entries(HOSTS).map(([k,v])=>`<button data-a="host" data-v="${k}" aria-pressed="${host===k}">${v[0]}</button>`).join('')}</div>`;

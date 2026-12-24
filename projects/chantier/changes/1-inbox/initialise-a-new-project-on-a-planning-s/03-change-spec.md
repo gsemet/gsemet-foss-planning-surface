@@ -2,7 +2,7 @@
 
 From `intake/request.md`, `01-intent.md` and `02-answers.md`.
 
-**Scope, to confirm before the launch (question 1).** This specification is written on the advisor's reduced scope, because the owner's last word on the detail is "Recommandations des advisors" (`handover`). That scope sets aside answers the owner gave earlier: creating the repository (Q5, Q9, Q10) and migrating a project from `.agents/changes/` (Q7). `init-surface-open` records that the owner has not confirmed these cuts. They are listed under "Answers set aside".
+**Scope, confirmed by the owner on 2026-12-24 (Q13, Q14).** The owner accepted the reduced scope: creating the repository (Q5, Q9, Q10) and migrating a project from `.agents/changes/` (Q7) are each their own CR if still wanted, and the agent, not the CLI, runs the clone (Q9). They are listed under "Answers set aside".
 
 ## Goal
 
@@ -105,18 +105,19 @@ Finding the project's gates stays the agent's work, as `init.md` and `help init-
 | Q6 re-running | sections 2 and 3 |
 | Q8 planning sync off | section 5 |
 | Q11, Q12 destination | batch-37, the running batch |
+| Q13, Q14 scope cuts, the agent clones | "Answers set aside" |
 | Mechanics review, gates proposed at init | section 6: stays with the agent, as the advisor recommends |
 
 ### Answers set aside
 
-By the advisor's recommendation, not by the owner:
+Set aside by the owner's own word (Q13, Q14):
 
 - **Q5, Q9, Q10**: `--create-repo`, with the CLI running `gh repo create` (private by default) and `git clone`. Instead, the user creates the repository, and the agent runs the printed clone command on the user's yes.
 - **Q7**: moving the CRs of a project tracked in `.agents/changes/` to the surface, blocked by a running batch. Instead, nothing is moved.
 
 ## Out of scope
 
-- Creating a repository on the forge, and the migration (question 1).
+- Creating a repository on the forge, and the migration (Q13).
 - Creating the surface itself, and the source of its default branch: `2-backlog/P2/surface-getting-started`.
 - Repairing the existing projects of the owner's surface.
 - The Chantier Board's pages and Chantier Web.
@@ -142,5 +143,4 @@ Gates: the CR changes the CLI and a card, so it owes the long gate: the `just sc
 
 ## Questions for the Chief of Staff
 
-1. **For the owner: are the two cuts accepted?** Repository creation (Q5, Q9, Q10) and the migration (Q7) were the owner's own answers. Recommended: accept both here and file each as its own CR if still wanted. Creating a repository adds a forge write and a git write to the CLI, and the migration moves CR folders between two repositories; each needs its own refusals and tests. If the owner refuses a cut, this specification must be extended before the launch.
-2. **For the owner: is it right that the agent runs the clone, not the CLI?** Q9 gave the clone to the CLI together with the repository's creation. With that cut, the specification keeps today's rule: the agent clones on the user's word. Recommended: yes.
+None open. The owner answered both on 2026-12-24: the two cuts are accepted (Q13) and the agent runs the clone (Q14).

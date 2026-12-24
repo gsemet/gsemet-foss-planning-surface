@@ -50,3 +50,21 @@ The human goes on with `handoff` and `log`, without the Driver. The Driver is ma
 Grilled enough: yes, after the full restatement. Destination: the running batch (the user's word: not the next batch). The specification is written now; the Chief of Staff is told once it is final.
 
 Destination: running batch
+
+## Q15 P1, the slot (2026-12-24)
+A handed-over CR frees its Driver's slot, in the batch and on the surface. At the return the new Driver takes the first free slot, before queued CRs.
+
+## Q16 P2, who amends the specification (2026-12-24)
+The user's own session, before `order return`, shown to the user for approval; no spec-writer.
+
+## Q17 P3, the rounds (2026-12-24)
+The user's session asks how many rounds to grant and uses the existing `order rounds`. The count does not restore itself at a return; `order return` prints the command at the round limit.
+
+## Q18 P4, hosts (2026-12-24)
+Direct conversation with the paused Driver on T3 Code only. On Claude Code and Copilot, the unreachable path (`handoff` and `log`).
+
+## Q19 P5, which CRs (2026-12-24)
+`working` and `blocked`. A `ready` CR is taken back first; a release CR is never handed over.
+
+## Q20 P6, a stack (2026-12-24)
+The CR keeps its place; the CRs above wait for the return; nobody rebases or pushes its branch meanwhile.
