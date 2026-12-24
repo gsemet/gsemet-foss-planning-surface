@@ -1,17 +1,20 @@
 """CR-675 verifier: the real flow of `models set --surface` on a throwaway surface.
 
-Phases (argument): setup | nosync | board | flow | after | clean.
+Phases (argument): setup | nosync | board | flow | page <url> <key> | after | stop <url> <key> | clean.
 Every chantier call runs the worktree's CLI as a subprocess, aimed at the scratch projects only.
 """
 
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import shutil
 import stat
 import subprocess
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -59,75 +62,41 @@ def command(*args: object) -> list[str]:
     return ["uv", "run", "--no-sync", "--project", str(WORKTREE), "chantier", *map(str, args)]
 
 
-def ch(project: Path, *args: object) -> tuple[int, str]:
+def run(label: str, words: list[str], cwd: Path) -> tuple[int, str, str]:
     done = subprocess.run(
-        command("--project", project, *args),
-        cwd=SCRATCH,
-        env=ENV,
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
+        command(*words), cwd=cwd, env=ENV, capture_output=True, text=True, encoding="utf-8"
     )
+    say(label)
+    for line in done.stdout.splitlines():
+        say(f"    {line}")
+    for line in done.stderr.splitlines():
+        say(f"    [stderr] {line}")
+    say(f"    [exit {done.returncode}]")
+    return done.returncode, done.stdout, done.stderr
+
+
+def ch(project: Path, *args: object) -> tuple[int, str, str]:
     name = project.relative_to(SCRATCH).as_posix()
-    say(f"$ chantier --project <scratch>/{name} {' '.join(map(str, args))}")
-    for line in done.stdout.splitlines():
-        say(f"    {line}")
-    for line in done.stderr.splitlines():
-        say(f"    [stderr] {line}")
-    say(f"    [exit {done.returncode}]")
-    return done.returncode, done.stdout
-
-
-def here(folder: Path, *args: object) -> None:
-    done = subprocess.run(
-        command(*args), cwd=folder, env=ENV, capture_output=True, text=True, encoding="utf-8"
+    words = [str(a) for a in args]
+    return run(
+        f"$ chantier --project <scratch>/{name} {' '.join(words)}",
+        ["--project", str(project), *words],
+        SCRATCH,
     )
-    say(f"<scratch>/{folder.name}$ chantier {' '.join(map(str, args))}")
-    for line in done.stdout.splitlines():
-        say(f"    {line}")
-    for line in done.stderr.splitlines():
-        say(f"    [stderr] {line}")
-    say(f"    [exit {done.returncode}]")
 
 
-def tree(folder: Path) -> dict[str, str]:
+def here(folder: Path, *args: str) -> tuple[int, str, str]:
+    return run(f"<scratch>/{folder.name}$ chantier {' '.join(args)}", list(args), folder)
+
+
+def every_file() -> dict[str, str]:
+    """Every file of the scratch surface and repositories, by content; git's own folders, the
+    user's config folder left out."""
     return {
-        p.relative_to(folder).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()[:12]
-        for p in sorted(folder.rglob("*"))
-        if p.is_file() and ".git" not in p.parts
+        p.relative_to(SCRATCH).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()[:10]
+        for p in sorted(SCRATCH.rglob("*"))
+        if p.is_file() and ".git" not in p.parts and p.relative_to(SCRATCH).parts[0] not in ("cfg", "o.git")
     }
-
-
-def inrepo() -> None:
-    (INREPO / "chantier.yaml").unlink(missing_ok=True)
-    say("== Point 6, in-repository project (working folder r, no --project)")
-    here(INREPO, "models", "set", "coder", "sonnet", "--host", "claude")
-    show(INREPO / "chantier.yaml")
-    say("== Point 5 and 6: --surface refused there, with and without --reset/--escalation")
-    for extra in ([], ["--escalation"]):
-        before = tree(INREPO)
-        here(INREPO, "models", "set", "coder", "opus", "--host", "claude", "--surface", *extra)
-        say(f"  every file of r unchanged: {tree(INREPO) == before} {before}")
-    before = tree(INREPO)
-    here(INREPO, "models", "set", "coder", "--reset", "--host", "claude", "--surface")
-    say(f"  every file of r unchanged: {tree(INREPO) == before}")
-    say("  surface root file untouched by r: " + str(sorted(configs())))
-
-
-def drop() -> None:
-    say("== docs: a project's copy is dropped with --reset, and the surface root applies again")
-    (DEMO / "chantier.yaml").write_bytes((HEAD + "        model: haiku\n").encode())
-    ch(DEMO, "models", "coder", "--host", "claude")
-    ch(DEMO, "models", "set", "coder", "--reset", "--host", "claude")
-    ch(DEMO, "models", "coder", "--host", "claude")
-    show(DEMO / "chantier.yaml")
-
-
-def configs() -> dict[str, str]:
-    found = {}
-    for path in sorted(SCRATCH.rglob("chantier.y*ml")):
-        found[path.relative_to(SCRATCH).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
-    return found
 
 
 def show(path: Path) -> None:
@@ -138,11 +107,14 @@ def show(path: Path) -> None:
     say(f"  <{name}: {path.read_bytes()!r}>")
 
 
-def refused(label: str, project: Path, *args: object) -> None:
+def refused(label: str, project: Path, *args: str) -> str:
     say(f"-- refusal: {label}")
-    before = configs()
-    ch(project, *args)
-    say(f"  configuration files unchanged: {configs() == before} {before}")
+    before = every_file()
+    _, _, err = ch(project, *args)
+    after = every_file()
+    held = sorted(k for k in before if "chantier.y" in k)
+    say(f"  every file's bytes unchanged: {after == before} ({len(before)} files; configuration files {held})")
+    return err
 
 
 def make_repo(path: Path) -> None:
@@ -177,32 +149,34 @@ def setup() -> None:
     say("setup done: surface s (projects demo, other), bare remote o.git, in-repository project r")
 
 
-def nosync() -> None:
-    say("== Point 5: no planning sync running (no board started)")
-    refused("no planning sync, --surface", DEMO, "models", "set", "coder", "opus", "--host", "claude", "--surface")
-    say("  root file exists: " + str(ROOT.exists()))
-
-
-def board() -> None:
-    os.chdir(SCRATCH)
-    done = subprocess.run(
-        command("--project", SURF, "board", "--port", "0", "--stop-idle"), env=ENV
-    )
-    sys.exit(done.returncode)
-
-
 SET = ("models", "set", "coder")
 CL = ("--host", "claude", "--surface")
 READ = ("models", "coder", "--host", "claude")
 
 
+def nosync() -> None:
+    say("== Point 5: no planning sync running (no board started)")
+    surface = refused("no planning sync, --surface", DEMO, *SET, "opus", *CL)
+    project = refused("no planning sync, project file", DEMO, *SET, "opus", "--host", "claude")
+    say(f"  same refusal text with and without --surface: {surface == project}")
+    say("  root file exists: " + str(ROOT.exists()))
+
+
+def board() -> None:
+    os.chdir(SCRATCH)
+    done = subprocess.run(command("--project", SURF, "board", "--port", "0", "--stop-idle"), env=ENV)
+    sys.exit(done.returncode)
+
+
 def flow() -> None:
     say("== Point 1: creates the root file; the project's stays absent; a second project reads it")
+    say("-- reset on an absent root file")
     ch(DEMO, *SET, "--reset", *CL)
     show(ROOT)
     ch(DEMO, *SET, "opus", "sonnet", *CL)
     show(ROOT)
     show(DEMO / "chantier.yaml")
+    show(OTHER / "chantier.yaml")
     ch(OTHER, *READ)
 
     say("== Point 2: a root file holding surface.slots and a comment keeps both")
@@ -214,6 +188,7 @@ def flow() -> None:
     say("== Point 3: the key also in the project's file: named as override, project's list stays")
     (DEMO / "chantier.yaml").write_bytes((HEAD + "        model: haiku\n").encode())
     ch(DEMO, *SET, "sonnet", "opus", *CL)
+    show(DEMO / "chantier.yaml")
     ch(DEMO, *READ)
     ch(OTHER, *READ)
     say("-- the code repository's file holds it too: the strongest is named")
@@ -222,25 +197,32 @@ def flow() -> None:
     say("-- only the code repository's file holds it")
     (DEMO / "chantier.yaml").unlink()
     ch(DEMO, *SET, "opus", "haiku", *CL)
-    say("-- the project's file holds `default`: no override")
     (CODE / "chantier.yaml").unlink()
+    say("-- the project's file holds `model: default`")
     (DEMO / "chantier.yaml").write_bytes((HEAD + "        model: default\n").encode())
-    ch(DEMO, *SET, "opus", *CL)
+    ch(DEMO, *SET, "haiku", "opus", *CL)
+    ch(DEMO, *READ)
     (DEMO / "chantier.yaml").unlink()
+    say("-- only ANOTHER project's file holds it, and that file is broken: neither read nor named")
+    (OTHER / "chantier.yaml").write_bytes(b"hosts: [not, a, map\n")
+    ch(DEMO, *SET, "opus", *CL)
+    (OTHER / "chantier.yaml").write_bytes((HEAD + "        model: haiku\n").encode())
+    ch(DEMO, *SET, "sonnet", *CL)
+    (OTHER / "chantier.yaml").unlink()
 
     say("== Point 4: --reset --surface removes the key; absent key: nothing written, root named")
     ch(DEMO, *SET, "--reset", *CL)
     show(ROOT)
-    before = configs()
+    before = every_file()
     ch(DEMO, *SET, "--reset", *CL)
-    say(f"  configuration files unchanged: {configs() == before}")
+    say(f"  every file's bytes unchanged: {every_file() == before}")
 
     say("== --surface --escalation (no test covers it)")
     (DEMO / "chantier.yaml").write_bytes((HEAD + "        model: haiku\n").encode())
     say("-- project holds `model` only: an escalation write has no override")
     ch(DEMO, *SET, "opus", "--escalation", *CL)
     show(ROOT)
-    say("-- project holds `escalation`: override line names the project's file")
+    say("-- project holds `escalation`: the override line names the project's file")
     (DEMO / "chantier.yaml").write_bytes((HEAD + "        escalation: sonnet\n").encode())
     ch(DEMO, *SET, "opus", "fable", "--escalation", *CL)
     show(ROOT)
@@ -254,19 +236,28 @@ def flow() -> None:
     say("-- reset of the escalation, then again: nothing written")
     ch(DEMO, *SET, "--reset", "--escalation", *CL)
     show(ROOT)
+    before = every_file()
     ch(DEMO, *SET, "--reset", "--escalation", *CL)
+    say(f"  every file's bytes unchanged: {every_file() == before}")
 
-    say("== Point 5: refusals, every configuration file unchanged")
+    say("== Point 5: refusals, every file's bytes unchanged (planning sync running)")
     (DEMO / "chantier.yaml").write_bytes((HEAD + "        model: haiku\n").encode())
     refused("--surface on a read", DEMO, "models", "coder", "--surface")
     refused("--surface on a read of all roles", DEMO, "models", "--surface", "--host", "claude")
     refused("unknown model on Claude Code", DEMO, *SET, "nope-model", *CL)
     refused("unknown escalation model", DEMO, *SET, "nope-model", "--escalation", *CL)
+    refused("model named default", DEMO, *SET, "default", *CL)
+    refused("inherit on Claude Code", DEMO, *SET, "inherit", *CL)
+    refused("models and --reset together", DEMO, *SET, "opus", "--reset", *CL)
     refused("--surface without --host", DEMO, *SET, "opus", "--surface")
     refused("no surface (in-repository project)", INREPO, *SET, "opus", *CL)
     (SURF / "chantier.yml").write_bytes(b"surface:\n  slots: 2\n")
     refused("both root files present", DEMO, *SET, "opus", *CL)
     (SURF / "chantier.yml").unlink()
+    kept = ROOT.read_bytes()
+    ROOT.write_bytes(b"hosts: [not, a, map\n")
+    refused("root file not valid", DEMO, *SET, "opus", *CL)
+    ROOT.write_bytes(kept)
     (DEMO / "chantier.yaml").unlink()
 
     say("== chantier.yml when that is the one present (BOM and comment kept)")
@@ -281,35 +272,107 @@ def flow() -> None:
     yml.unlink()
 
     say("== Point 6: where the write goes")
+    say("-- external surface, without --surface: the project's file")
     ch(DEMO, *SET, "sonnet", "--host", "claude")
     show(DEMO / "chantier.yaml")
     show(ROOT)
     (DEMO / "chantier.yaml").unlink()
-    ch(INREPO, *SET, "sonnet", "--host", "claude")
+    say("-- external surface, with --surface: the root file")
+    ch(DEMO, *SET, "opus", *CL)
+    show(ROOT)
+    show(DEMO / "chantier.yaml")
+    ROOT.unlink()
+    say("-- in-repository, without --surface: the repository's root file (working folder r)")
+    here(INREPO, *SET, "sonnet", "--host", "claude")
     show(INREPO / "chantier.yaml")
-    status = git("status", "--porcelain", "--untracked-files=all", cwd=INREPO)
-    refused("in-repository project with --surface", INREPO, *SET, "opus", *CL)
-    say(f"  r git status unchanged: {git('status', '--porcelain', '--untracked-files=all', cwd=INREPO) == status}")
+    say("-- in-repository, with --surface: refused (with --escalation and --reset too)")
+    for extra in (["opus"], ["opus", "--escalation"], ["--reset"]):
+        before = every_file()
+        status = git("status", "--porcelain", "--untracked-files=all", cwd=INREPO)
+        here(INREPO, *SET, *extra, *CL)
+        same = git("status", "--porcelain", "--untracked-files=all", cwd=INREPO) == status
+        say(f"  every file's bytes unchanged: {every_file() == before}; r git status unchanged: {same}")
 
-    say("== another host, and the configure card's other keys at the root")
+    say("== a project's copy is dropped with --reset, and the surface root applies again (docs)")
+    ch(DEMO, *SET, "opus", "sonnet", *CL)
+    (DEMO / "chantier.yaml").write_bytes((HEAD + "        model: haiku\n").encode())
+    ch(DEMO, *READ)
+    ch(DEMO, *SET, "--reset", "--host", "claude")
+    ch(DEMO, *READ)
+    show(DEMO / "chantier.yaml")
+
+    say("== another host, and the help text")
     ch(DEMO, *SET, "inherit", "--host", "t3code", "--surface")
     show(ROOT)
-    ROOT.write_bytes(
-        (HEAD + "        model: opus\n        effort: low\ncontext:\n  autocompact: 250000\n").encode()
-    )
-    ch(OTHER, "playbook", "--host", "claude")
+    ch(DEMO, "models", "--help")
 
     say("== left for the planning sync: the root file with one list")
     ROOT.unlink()
+    (DEMO / "chantier.yaml").unlink(missing_ok=True)
     ch(DEMO, *SET, "opus", "sonnet", *CL)
+
+
+def api(url: str, key: str, op: str, body: dict) -> tuple[int, dict]:
+    request = urllib.request.Request(
+        f"{url}/api/v1/call/{op}",
+        data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json", "X-Chantier-Board-Key": key},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=60) as reply:
+            return reply.status, json.loads(reply.read() or b"{}")
+    except urllib.error.HTTPError as error:
+        return error.code, json.loads(error.read() or b"{}")
+
+
+def page(url: str, key: str) -> None:
+    say("== D3: the board's Configuration page writes a role in the project's file, as before")
+    status, listed = api(url, key, "board.board", {})
+    found = [p["id"] for p in listed.get("projects", [])]
+    say(f"board.board -> {status}, projects {found}")
+    demo = next(p for p in found if "demo" in p)
+    show(ROOT)
+    change = {"host": "claude", "role": "coder", "key": "model", "value": ["claude-haiku-5-5"]}
+    status, body = api(url, key, "config.put", {"project": demo, "changes": [change]})
+    say(f"config.put role -> {status}, lines {body.get('lines')}, journal ok {bool(body.get('journal'))}, error {body.get('error')}")
+    show(DEMO / "chantier.yaml")
+    show(ROOT)
+    say("-- and the surface key still goes to the root file, its role list kept")
+    status, body = api(url, key, "config.put", {"project": demo, "changes": [{"key": "surface.slots", "value": 3}]})
+    say(f"config.put surface.slots -> {status}, lines {body.get('lines')}, error {body.get('error')}")
+    show(ROOT)
+    say("-- config.get on the other project reads the root's list")
+    other = next(p for p in found if "other" in p)
+    status, view = api(url, key, "config.get", {"project": other})
+    row = next(r for r in view["hosts"]["claude"]["roles"] if r["role"] == "coder")
+    say(f"config.get other -> {status}, coder model layer {row['model']['layer']}, list {[m['id'] for m in row['model']['list']]}")
 
 
 def after() -> None:
     say("== the planning sync published the root file to the bare remote")
-    say("remote main log: " + git("-C", SCRATCH / "o.git", "log", "--oneline", "-5", "main"))
+    say("remote main log:\n" + git("-C", SCRATCH / "o.git", "log", "--oneline", "-5", "main"))
     say("remote main:chantier.yaml:\n" + git("-C", SCRATCH / "o.git", "show", "main:chantier.yaml"))
     say("local == remote: " + str(git("rev-parse", "main", cwd=SURF) == git("-C", SCRATCH / "o.git", "rev-parse", "main")))
     say("surface status: " + repr(git("status", "--porcelain", cwd=SURF)))
+
+
+def stop(url: str, key: str) -> None:
+    status, body = api(url, key, "board.stop", {})
+    say(f"POST /api/v1/call/board.stop (X-Chantier-Board-Key: <key>) -> {status} {body}")
+
+
+def gone(url: str) -> None:
+    held = SURF / ".git" / "chantier" / "board.json"
+    data = json.loads(held.read_text(encoding="utf-8")) if held.is_file() else {}
+    say(f"board entry in the scratch surface's chantier/board.json: {'present' if data.get('board') else 'gone'}")
+    try:
+        urllib.request.urlopen(url, timeout=5)
+        say("the address still answers")
+    except urllib.error.HTTPError as error:
+        say(f"the address still answers: {error.code}")
+    except (urllib.error.URLError, OSError) as error:
+        say(f"the address no longer answers: {type(error).__name__}")
 
 
 def clean() -> None:
@@ -323,4 +386,5 @@ def clean() -> None:
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    {f.__name__: f for f in (setup, nosync, board, flow, inrepo, drop, after, clean)}[sys.argv[1]]()
+    phases = (setup, nosync, board, flow, page, after, stop, gone, clean)
+    {f.__name__: f for f in phases}[sys.argv[1]](*sys.argv[2:])
