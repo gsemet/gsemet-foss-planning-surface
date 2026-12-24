@@ -7,7 +7,7 @@ A trial with a Windows Board and a Driver on a Mac left four small findings: the
 - On T3 Code, `foreman set` records this session's own thread id. When the typed value differs, it says so in one more line.
 - Every lease time the CLI builds says `UTC`, for example `lease 1 until 00:10:00 UTC`.
 - The T3 Code host rows `write-guard` and `driver-start-folder` say when the plugin's guard applies and when the `writes:` line is only advisory.
-- `status` is unchanged.
+- `status` keeps its code and its link; only the lease lines it shows now say `UTC`.
 
 ## Blast radius
 

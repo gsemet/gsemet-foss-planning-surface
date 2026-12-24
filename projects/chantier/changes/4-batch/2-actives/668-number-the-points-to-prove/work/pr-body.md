@@ -43,8 +43,9 @@ Defaults taken without the project owner's answer, to be confirmed at review:
 ## Known gaps
 
 - The check only asks that a line exists: it does not judge the proof, nor compare its SHA with the head.
-- A fenced block indented by four spaces or more (nested in a list item) is not skipped, so a quoted line in it can answer an id, or add a point in a specification.
+- A code block indented by four spaces or more (fenced or not) is not skipped, so a quoted line in it can answer an id, or add a point in a specification.
 - A line opening a new fence inside an open fence closes the first one, so later lines can be hidden and an answered id reported as missing.
+- **UNVERIFIED:** the macOS check jobs had not finished when this was written.
 - No Windows run of the long gate was made locally: in a stack, only the pull request on top owes it.
 
 <details>
@@ -67,8 +68,8 @@ A Verifier answers each numbered point with its own line; one line answers one i
 - [x] Local gates at `ecf11ff`: None: the PR's CI is the pre-push gate
 - [x] Evidence: before at `19ec4d0`, after at `ecf11ff`
 - [x] Review: approved at `ecf11ff`
-- [ ] Verified at `ecf11ff`
-- [ ] CI green at `ecf11ff`
+- [x] Verified at `ecf11ff`
+- [x] CI green at `ecf11ff`: the Linux and Windows jobs, the long gate included; macOS pending (see Known gaps)
 
 </details>
 

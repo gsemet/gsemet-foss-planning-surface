@@ -2,6 +2,8 @@
 
 The edit equality tests check that a page that took an edit is the page a fresh load gives. Two of their documents are shipped documentation pages, and one of them, the review comments guide, gave the tests nothing to edit: its test passed by comparing a page with itself. A pull request that changed only one of these two documents also did not run the tests.
 
+This pull request is stacked on #790, which creates the `equality` job.
+
 ## Deliverables
 
 A shipped document with nothing to edit now fails the tests, and the message names the file and the cause. The review comments guide is really edited: paragraphs wrapped over several lines, or holding `: ; ( ) "`, now count as editable. The documentation text does not change.
@@ -49,16 +51,22 @@ Grade: 3 (it changes which CI jobs run on a pull request and what the final chec
 
 ## Known gaps
 
-- **UNVERIFIED:** the case where `equality` runs alone on the real CI. This pull request is in the visual scope, so the whole stage runs; tests prove the verdicts and the final check.
+- **UNVERIFIED:** the case where `equality` runs alone on the real CI. This pull request is in the visual scope, so the whole stage runs; tests prove the verdicts and the final check. The first later pull request that changes only one of the two documents will confirm it.
 - The nine Studio to-do cases of the review comments guide differ after undo (an extra insert point stays before a paragraph). This is not the reason their to-do states, and its cause is not investigated.
 - The paragraphs picked in `docs/how-we-test.md` differ from before, because the pattern is wider and this change edits that page.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: No user-facing change
-- [ ] Local gates:
-- [ ] Review
-- [ ] Verified
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code): with the previous editable-paragraph pattern, the new check fails on the review comments guide, and it passes with the new one (run before the commit)
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: No user-facing change
+- [x] Local gates at `aa193c3`: `just check` passed. On the same tree before the commit, `just ci-equality 4` passed (159 tests, 133 passed, 0 failed, 26 to-do; the review comments guide shows 9 page cases passed and 9 Studio to-dos)
+- [x] Review: approved at `cc2e3a2` with the change uncommitted, committed as `aa193c3`
+- [ ] Verified at `aa193c3`
+- [ ] CI green at `aa193c3`
+
+## Internal references
+
+CR-673.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

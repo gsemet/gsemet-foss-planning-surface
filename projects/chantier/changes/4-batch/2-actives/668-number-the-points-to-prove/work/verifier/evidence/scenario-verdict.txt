@@ -1,0 +1,25 @@
+== one case (handback_proofs) at ecf11ff, local
+# chantier scenario, unit gates on github: 39/39 checks passed
+refused: no verdict VERIFIED at fc3a8300087726609e2a2be6a0088ee679f582f7 (the last verdict there: none)
+      stderr: error: refused: no verdict VERIFIED at fc3a8300087726609e2a2be6a0088ee679f582f7 (the last verdict there: none)
+- [x] `verdict VERIFIED` with no work/verify.md is refused, naming the file and `no such file`, and logs no event
+- [x] `verdict VERIFIED` with a stale `Head:` line is refused, naming the other head, and logs no event
+      stderr: error: CR-101: verdict VERIFIED needs a line in <tmp>/proj/.agents/changes/4-batch/2-actives/101-proof-one/work/verify.md for each point of 03-change-spec.md; none for C2: start a line with the id, then its proof, "carried from <sha7>: <reason>" or "UNVERIFIED: <reason>"
+- [x] `verdict VERIFIED` with a numbered point that has no line in work/verify.md is refused, naming its id, and logs no event
+- [x] with a line for each point, an UNVERIFIED one included, `verdict VERIFIED` is accepted
+      stderr: error: refused: no verdict VERIFIED at fc3a8300087726609e2a2be6a0088ee679f582f7 (the last verdict there: NOT VERIFIED)
+refused: no verdict VERIFIED at 8f2811bba2ae573893322c2c4131b0730f25dc3a (the verdict VERIFIED at fc3a830 does not carry: the rebase changed the patch (own commits: 1 at fc3a830 above e0a32ff, 2 at 8f2811b above e0a32ff)) (the last verdict there: none)
+      stderr: error: refused: no verdict VERIFIED at 8f2811bba2ae573893322c2c4131b0730f25dc3a (the verdict VERIFIED at fc3a830 does not carry: the rebase changed the patch (own commits: 1 at fc3a830 above e0a32ff, 2 at 8f2811b above e0a32ff)) (the last verdict there: none)
+refused: no verdict VERIFIED at 8f2811bba2ae573893322c2c4131b0730f25dc3a (the verdict VERIFIED at fc3a830 does not carry: the rebase changed the patch (own commits: 1 at fc3a830 above e0a32ff, 2 at 8f2811b above e0a32ff)) (the last verdict there: none)
+- [x] after a passed gate and `verdict VERIFIED` at the head, `handback ready` is accepted
+      stderr: error: refused: the worktree's head d8ce868 is not the head ship recorded (8f2811bba2ae573893322c2c4131b0730f25dc3a): ship CR-101 https://github.com/acme/demo/pull/40 again, then the long gate and a verdict VERIFIED at the new head
+      stderr: error: refused: the worktree's head d8ce868 is not the head ship recorded (8f2811bba2ae573893322c2c4131b0730f25dc3a): ship CR-101 https://github.com/acme/demo/pull/40 again, then the long gate and a verdict VERIFIED at the new head
+refused: no verdict VERIFIED at d8ce868e66ff943ec3ffba849ddc462e1a9097ad (the verdict VERIFIED at 8f2811b does not carry: the rebase changed the patch (own commits: 2 at 8f2811b above e0a32ff, 3 at d8ce868 above e0a32ff)) (the last verdict there: none)
+      stderr: error: refused: no verdict VERIFIED at f265f31d96a6c263ff99a04e0db1772a3872e42e (the verdict VERIFIED at d8ce868 does not carry: the rebase changed the patch (own commits: 3 at d8ce868 above e0a32ff, 4 at f265f31 above e0a32ff)) (the last verdict there: none)
+- [x] a ready hand-back from a blocked CR still wants a verdict VERIFIED at its head: refused, the CR still blocked
+
+== CI job `just scenario (ubuntu-latest)`
+base (PR 697, 19ec4d0 merged): HEAD is now at ff23b46 Merge 19ec4d0d4c14f5e401eebcbe253d15a7e3a8ef41 into 312e962ae20e305a9d48601b5ddefb156d367c37
+base (PR 697, 19ec4d0 merged): ok  gates (github): 177/177 checks, 224.1 s
+head (PR 712, ecf11ff merged): HEAD is now at 287f730 Merge ecf11ff7b348c0a33902eccfaf01695ac25738b6 into 19ec4d0d4c14f5e401eebcbe253d15a7e3a8ef41
+head (PR 712, ecf11ff merged): ok  gates (github): 179/179 checks, 232.3 s
