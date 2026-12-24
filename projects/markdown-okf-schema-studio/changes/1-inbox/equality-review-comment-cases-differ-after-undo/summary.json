@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Undo gives back the same edit bars after a scroll",
+  "summary": "Specified, two open questions. Undo is right: a page scrolled before edit mode is turned on builds too few insert bars, out of view. Edit mode will measure the view when turned on, so the nine to-do cases of the review comments guide pass and count.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "ae691a1a78b069b23a77037411b4d2a9b38b97c6d0a57b4e5884b9b72f9966ba",
+    "03-change-spec.md": "7c28deabe4d86af2bd98c1a2731e7e1dc41da3eebff8de77098b75bec7aa2430",
+    "intake/request.md": "699e3f147594843991f563226a1567a1e3ef78916c6acbc7ad4f94e52fa5daec"
+  },
+  "summarized": "2026-12-24T09:14:02Z"
+}

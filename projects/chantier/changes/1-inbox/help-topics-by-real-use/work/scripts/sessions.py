@@ -6,10 +6,12 @@ counts once. A subagent's transcript is a session of its own.
 """
 import collections
 import json
+import os
 import re
 
 SINCE = "2026-12-04"
-PROJECTS = ("chantier", "markdown-okf-schema-studio", "okf-schema", "print-family-photo")
+# Another project of the machine: its folder name in TSTUDY_PROJECTS (separated by a space).
+PROJECTS = ("chantier", "markdown-okf-schema-studio", "okf-schema", *os.environ.get("TSTUDY_PROJECTS", "").split())
 STEERING = ("chief-of-staff", "griller", "foreman")
 SKILLS = {"chief-of-staff": "chief-of-staff", "griller": "griller", "chantier": "router",
           "status": "status", "configure": "configure"}

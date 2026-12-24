@@ -47,12 +47,12 @@ A setting meant for all projects of a surface can live in one file. A project th
 
 ## Test plan
 
-- [ ] New or changed tests in `test_models_command.py`
-- [ ] Local gates
-- [ ] Evidence
-- [ ] Review
-- [ ] Verified
-- [ ] CI green
+- [x] New or changed tests in `test_models_command.py`
+- [ ] Local gates at `165b6c0`: `just check-changed origin/main`, passed before the commit; the PR's CI is the pre-push gate
+- [ ] Evidence: before at `6408774`, after at `165b6c0`
+- [x] Review: approved at `6408774` (the reviewed uncommitted change, committed as `165b6c0`)
+- [ ] Verified at `165b6c0`
+- [ ] CI green at `165b6c0`
 
 </details>
 

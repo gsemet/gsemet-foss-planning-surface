@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "640877451b50b58ad5579fd26bb0ce9e2a704d5c", "blocking": [], "minor": ["edit_write.py:172: the lock is the project's, so a --surface write and another project's root write at the same moment can lose one; disclosed in the PR body.", "test_models_command.py:431: no test runs --surface with --escalation."], "confidence": 0.85}
