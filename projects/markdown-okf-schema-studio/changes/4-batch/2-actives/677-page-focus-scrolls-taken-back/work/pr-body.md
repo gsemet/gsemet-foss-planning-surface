@@ -69,8 +69,9 @@ Requirements changed (all `SwRS-MDOKFSTUDIO-`), with their source and test files
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates at `a5db4e5`: `just check` passed
 - [x] Review: approved, committed as `a5db4e5`
-- [ ] Verified
-- [ ] CI green
+- [x] Evidence: before at `2ad9205`, after at `a5db4e5`
+- [x] Verified at `a5db4e5`
+- [x] CI green at `a5db4e5`
 
 ## Internal references
 
