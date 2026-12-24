@@ -1,0 +1,252 @@
+machine code from `hostname`: Battle
+=== CLAIMS 3 and 4, second run: paused, closed, numbered and T3 Code batches
+
+--- foreman batch born paused (no CR), then closed
+$ [claude] chantier open --default-branch main
+  | opened batch-01 on claude: no CR, paused, 4 slots, parallel, steering foreman
+  | next: complete the brief .agents/changes/4-batch/brief.md, then start the Foreman: its first step is `brief foreman --batch <b> --epoch <n>` (direct mode: steer it yourself); each CR joins it by `order add --note <folder> --batch batch-01`
+  exit 0
+$ [claude] chantier seat take cl-demo --env Mac
+  | seat cl-demo
+  | title: none given; this session's title is "[Battle] 💬 Demo · CoS"
+  | rename it now ($CHANTIER host set-own-title): `set_session_title` renames the session itself (the Chief of Staff, a Griller, the Foreman).
+  | then: $CHANTIER seat take cl-demo --env Mac --title "[Battle] 💬 Demo · CoS"
+  | watch: (watcher start line, cut)
+  exit 0
+  record: batch-01 status=paused steering=foreman
+  [ok] foreman batch, paused: the batch is as intended (batch-01 status=paused steering=foreman)
+  [ok] foreman batch, paused: CoS title is `[Battle] 💬 Demo · CoS`
+
+--- foreman paused / claude / chief-of-staff
+$ [claude] chantier brief chief-of-staff
+  | Read <scratch>/t/f/demo/.git/chantier/briefs/demo/batch-01/none-chief-of-staff.md whole, first.
+  exit 0
+  [ok] foreman paused/claude/chief-of-staff: exit 0
+  brief file `session title` lines: ['session title: [Battle] 💬 Demo · CoS']
+  [ok] foreman paused/claude/chief-of-staff: file holds ['session title: [Battle] 💬 Demo · CoS']
+
+--- foreman paused / claude / foreman
+$ [claude] chantier brief foreman --epoch 1
+  | session title: [Battle] ⚙️ Demo · Foreman (Batch 01)
+  | Read <scratch>/t/f/demo/.git/chantier/briefs/demo/batch-01/none-foreman.md whole, first.
+  | === start (not part of the prompt)
+  | model: sonnet (claude-sonnet-5-6, Claude Sonnet 5.6)
+  | effort: medium
+  exit 0
+  [ok] foreman paused/claude/foreman: exit 0
+  brief file `session title` lines: ['session title: [Battle] ⚙️ Demo · Foreman (Batch 01)']
+  [ok] foreman paused/claude/foreman: file holds ['session title: [Battle] ⚙️ Demo · Foreman (Batch 01)']
+  [ok] foreman paused/claude/foreman: output holds 1 title line(s), just above the Read line
+$ [claude] chantier close
+  | close batch-01 deletes its files in .agents/changes/4-batch: .lock, batch.json, brief.md, events.jsonl, STATUS.json, STATUS.md
+  | 0 CRs move from 3-done to 5-archives: none
+  | retro: no retro
+  | record: .agents/changes/5-archives/batches/batch-01.json and batch-01.md
+  | the trashed CRs and the merged and done CRs' leftovers, to remove on the same word where they still exist (`git worktree remove --force`, `git branch -D`; for a folder git no longer knows, `git worktree prune` once it is deleted): none
+  | kept, moved out with their work: none
+  | final cost, up to now (nothing runs):
+  | Total: none: no session steered it
+  | Foreman or steering: none: no session steered it
+  | Chief of Staff, steering the batch (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-user-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-f-demo\cl-demo.jsonl)
+  | Chief of Staff, grill and specifications with the user (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-user-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-f-demo\cl-demo.jsonl)
+  | Chief of Staff, whole session: unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-user-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-f-demo\cl-demo.jsonl)
+  | Not counted: compaction calls, which leave no record (about $0.12 each)
+  | ask the user, then `chantier close --yes`
+  exit 0
+$ [claude] chantier close --yes
+  | closed batch-01: its files are deleted, 0 CRs archived
+  | 0 CRs move from 3-done to 5-archives: none
+  | retro: no retro
+  | record: .agents/changes/5-archives/batches/batch-01.json closed
+  | the trashed CRs and the merged and done CRs' leftovers, to remove on the same word where they still exist (`git worktree remove --force`, `git branch -D`; for a folder git no longer knows, `git worktree prune` once it is deleted): none
+  | kept, moved out with their work: none
+  | final cost, up to now (nothing runs):
+  | Total: none: no session steered it
+  | Foreman or steering: none: no session steered it
+  | Chief of Staff, steering the batch (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-user-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-f-demo\cl-demo.jsonl)
+  | Chief of Staff, grill and specifications with the user (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-user-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-f-demo\cl-demo.jsonl)
+  | Chief of Staff, whole session: unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-user-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-f-demo\cl-demo.jsonl)
+  | Not counted: compaction calls, which leave no record (about $0.12 each)
+  exit 0
+$ [claude] chantier seat take cl-demo --env Mac
+  | seat cl-demo
+  | title: none given; this session's title is "[Battle] 💬 Demo · CoS"
+  | rename it now ($CHANTIER host set-own-title): `set_session_title` renames the session itself (the Chief of Staff, a Griller, the Foreman).
+  | then: $CHANTIER seat take cl-demo --env Mac --title "[Battle] 💬 Demo · CoS"
+  | watch: (watcher start line, cut)
+  exit 0
+  record: none
+  [ok] foreman batch, closed: no batch
+  [ok] foreman batch, closed: CoS title is `[Battle] 💬 Demo · CoS`
+
+--- the next batch after the close (foreman): number 02
+$ [claude] chantier open --default-branch main
+  | opened batch-02 on claude: no CR, paused, 4 slots, parallel, steering foreman
+  | next: complete the brief .agents/changes/4-batch/brief.md, then start the Foreman: its first step is `brief foreman --batch <b> --epoch <n>` (direct mode: steer it yourself); each CR joins it by `order add --note <folder> --batch batch-02`
+  exit 0
+$ [claude] chantier seat take cl-demo --env Mac
+  | seat cl-demo
+  | title: none given; this session's title is "[Battle] 💬 Demo · CoS"
+  | rename it now ($CHANTIER host set-own-title): `set_session_title` renames the session itself (the Chief of Staff, a Griller, the Foreman).
+  | then: $CHANTIER seat take cl-demo --env Mac --title "[Battle] 💬 Demo · CoS"
+  | watch: (watcher start line, cut)
+  exit 0
+  record: batch-02 status=paused steering=foreman
+  [ok] second foreman batch: the batch is as intended (batch-02 status=paused steering=foreman)
+  [ok] second foreman batch: CoS title is `[Battle] 💬 Demo · CoS`
+
+--- direct batch born paused (no CR), then closed
+$ [claude] chantier open --default-branch main --direct
+  | opened batch-01 on claude: no CR, paused, 4 slots, parallel, steering direct
+  | next: complete the brief .agents/changes/4-batch/brief.md, then start the Foreman: its first step is `brief foreman --batch <b> --epoch <n>` (direct mode: steer it yourself); each CR joins it by `order add --note <folder> --batch batch-01`
+  exit 0
+$ [claude] chantier seat take cl-demo --env Mac
+  | seat cl-demo
+  | title: none given; this session's title is "[Battle] 💬 Demo · CoS (Batch 01)"
+  | rename it now ($CHANTIER host set-own-title): `set_session_title` renames the session itself (the Chief of Staff, a Griller, the Foreman).
+  | then: $CHANTIER seat take cl-demo --env Mac --title "[Battle] 💬 Demo · CoS (Batch 01)"
+  | watch: (watcher start line, cut)
+  exit 0
+  record: batch-01 status=paused steering=direct
+  [ok] direct batch, paused: the batch is as intended (batch-01 status=paused steering=direct)
+  [ok] direct batch, paused: CoS title is `[Battle] 💬 Demo · CoS (Batch 01)`
+
+--- direct paused / claude / chief-of-staff
+$ [claude] chantier brief chief-of-staff
+  | Read <scratch>/t/d/demo/.git/chantier/briefs/demo/batch-01/none-chief-of-staff.md whole, first.
+  exit 0
+  [ok] direct paused/claude/chief-of-staff: exit 0
+  brief file `session title` lines: ['session title: [Battle] 💬 Demo · CoS (Batch 01)']
+  [ok] direct paused/claude/chief-of-staff: file holds ['session title: [Battle] 💬 Demo · CoS (Batch 01)']
+
+--- direct paused / claude / foreman
+$ [claude] chantier brief foreman --epoch 1
+  | session title (the Chief of Staff, steering): [Battle] 💬 Demo · CoS (Batch 01)
+  | session title (a Foreman you start): [Battle] ⚙️ Demo · Foreman (Batch 01)
+  | Read <scratch>/t/d/demo/.git/chantier/briefs/demo/batch-01/none-foreman.md whole, first.
+  | === start (not part of the prompt)
+  | model: sonnet (claude-sonnet-5-6, Claude Sonnet 5.6)
+  | effort: medium
+  exit 0
+  [ok] direct paused/claude/foreman: exit 0
+  brief file `session title` lines: ['session title (the Chief of Staff, steering): [Battle] 💬 Demo · CoS (Batch 01)', 'session title (a Foreman you start): [Battle] ⚙️ Demo · Foreman (Batch 01)']
+  [ok] direct paused/claude/foreman: file holds ['session title (the Chief of Staff, steering): [Battle] 💬 Demo · CoS (Batch 01)', 'session title (a Foreman you start): [Battle] ⚙️ Demo · Foreman (Batch 01)']
+  [ok] direct paused/claude/foreman: output holds 2 title line(s), just above the Read line
+$ [claude] chantier close
+  | close batch-01 deletes its files in .agents/changes/4-batch: .lock, batch.json, brief.md, events.jsonl, STATUS.json, STATUS.md
+  | 0 CRs move from 3-done to 5-archives: none
+  | retro: no retro
+  | record: .agents/changes/5-archives/batches/batch-01.json and batch-01.md
+  | the trashed CRs and the merged and done CRs' leftovers, to remove on the same word where they still exist (`git worktree remove --force`, `git branch -D`; for a folder git no longer knows, `git worktree prune` once it is deleted): none
+  | kept, moved out with their work: none
+  | final cost, up to now (nothing runs):
+  | Total: none: no session steered it
+  | Foreman or steering: none: no session steered it
+  | Chief of Staff, steering the batch (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-user-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-d-demo\cl-demo.jsonl)
+  | Chief of Staff, grill and specifications with the user (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-user-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-d-demo\cl-demo.jsonl)
+  | Chief of Staff, whole session: unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-user-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-d-demo\cl-demo.jsonl)
+  | Not counted: compaction calls, which leave no record (about $0.12 each)
+  | ask the user, then `chantier close --yes`
+  exit 0
+$ [claude] chantier close --yes
+  | closed batch-01: its files are deleted, 0 CRs archived
+  | 0 CRs move from 3-done to 5-archives: none
+  | retro: no retro
+  | record: .agents/changes/5-archives/batches/batch-01.json closed
+  | the trashed CRs and the merged and done CRs' leftovers, to remove on the same word where they still exist (`git worktree remove --force`, `git branch -D`; for a folder git no longer knows, `git worktree prune` once it is deleted): none
+  | kept, moved out with their work: none
+  | final cost, up to now (nothing runs):
+  | Total: none: no session steered it
+  | Foreman or steering: none: no session steered it
+  | Chief of Staff, steering the batch (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-user-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-d-demo\cl-demo.jsonl)
+  | Chief of Staff, grill and specifications with the user (outside the budget): unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-user-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-d-demo\cl-demo.jsonl)
+  | Chief of Staff, whole session: unknown (Chief of staff transcript not found: <scratch>\t\h\USERPROFILE\.claude\projects\C--Users-user-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-665-the-chief-of-staff-session-never-takes-i-work-scratch-t-d-demo\cl-demo.jsonl)
+  | Not counted: compaction calls, which leave no record (about $0.12 each)
+  exit 0
+$ [claude] chantier seat take cl-demo --env Mac
+  | seat cl-demo
+  | title: none given; this session's title is "[Battle] 💬 Demo · CoS"
+  | rename it now ($CHANTIER host set-own-title): `set_session_title` renames the session itself (the Chief of Staff, a Griller, the Foreman).
+  | then: $CHANTIER seat take cl-demo --env Mac --title "[Battle] 💬 Demo · CoS"
+  | watch: (watcher start line, cut)
+  exit 0
+  record: none
+  [ok] direct batch, closed: no batch
+  [ok] direct batch, closed: CoS title is `[Battle] 💬 Demo · CoS`
+
+--- the next batch after the close (direct): number 02
+$ [claude] chantier open --default-branch main --direct
+  | opened batch-02 on claude: no CR, paused, 4 slots, parallel, steering direct
+  | next: complete the brief .agents/changes/4-batch/brief.md, then start the Foreman: its first step is `brief foreman --batch <b> --epoch <n>` (direct mode: steer it yourself); each CR joins it by `order add --note <folder> --batch batch-02`
+  exit 0
+$ [claude] chantier seat take cl-demo --env Mac
+  | seat cl-demo
+  | title: none given; this session's title is "[Battle] 💬 Demo · CoS (Batch 02)"
+  | rename it now ($CHANTIER host set-own-title): `set_session_title` renames the session itself (the Chief of Staff, a Griller, the Foreman).
+  | then: $CHANTIER seat take cl-demo --env Mac --title "[Battle] 💬 Demo · CoS (Batch 02)"
+  | watch: (watcher start line, cut)
+  exit 0
+  record: batch-02 status=paused steering=direct
+  [ok] second direct batch: the batch is as intended (batch-02 status=paused steering=direct)
+  [ok] second direct batch: CoS title is `[Battle] 💬 Demo · CoS (Batch 02)`
+
+--- foreman batch opened on T3 Code
+$ [t3code] chantier open <scratch>\t\tf\demo\.agents\changes\1-inbox\x --default-branch main
+  | opened batch-01 on t3code: 1 CRs, 4 slots, parallel, steering foreman
+  | next: complete the brief .agents/changes/4-batch/brief.md, then start the Foreman: its first step is `brief foreman --batch <b> --epoch <n>`
+  | CR-101 x: 1-inbox/x -> 4-batch/1-pending/101-x
+  | watch: (watcher start line, cut)
+  exit 0
+
+--- foreman batch / t3code / chief-of-staff
+$ [t3code] chantier brief chief-of-staff
+  | Read <scratch>/t/tf/demo/.git/chantier/briefs/demo/batch-01/none-chief-of-staff.md whole, first.
+  exit 0
+  [ok] foreman batch/t3code/chief-of-staff: exit 0
+  brief file `session title` lines: ['session title: [Battle] 💬 Demo · CoS']
+  [ok] foreman batch/t3code/chief-of-staff: file holds ['session title: [Battle] 💬 Demo · CoS']
+
+--- foreman batch / t3code / foreman
+$ [t3code] chantier brief foreman --epoch 1 --offered claudeAgent/claude-sonnet-5-6
+  | session title: [Battle] ⚙️ Demo · Foreman (Batch 01)
+  | Read <scratch>/t/tf/demo/.git/chantier/briefs/demo/batch-01/none-foreman.md whole, first.
+  | === start (not part of the prompt)
+  | model: claudeAgent/claude-sonnet-5-6 skipped=gemini-4-carbon (not offered), gpt-6.1-terra (not offered)
+  | effort: medium
+  exit 0
+  [ok] foreman batch/t3code/foreman: exit 0
+  brief file `session title` lines: ['session title: [Battle] ⚙️ Demo · Foreman (Batch 01)']
+  [ok] foreman batch/t3code/foreman: file holds ['session title: [Battle] ⚙️ Demo · Foreman (Batch 01)']
+  [ok] foreman batch/t3code/foreman: output holds 1 title line(s), just above the Read line
+
+--- direct batch opened on T3 Code
+$ [t3code] chantier open <scratch>\t\td\demo\.agents\changes\1-inbox\x --default-branch main --direct
+  | opened batch-01 on t3code: 1 CRs, 4 slots, parallel, steering direct
+  | next: complete the brief .agents/changes/4-batch/brief.md, then steer it yourself
+  | CR-101 x: 1-inbox/x -> 4-batch/1-pending/101-x
+  | watch: (watcher start line, cut)
+  exit 0
+
+--- direct batch / t3code / chief-of-staff
+$ [t3code] chantier brief chief-of-staff
+  | Read <scratch>/t/td/demo/.git/chantier/briefs/demo/batch-01/none-chief-of-staff.md whole, first.
+  exit 0
+  [ok] direct batch/t3code/chief-of-staff: exit 0
+  brief file `session title` lines: ['session title: [Battle] 💬 Demo · CoS (Batch 01)']
+  [ok] direct batch/t3code/chief-of-staff: file holds ['session title: [Battle] 💬 Demo · CoS (Batch 01)']
+
+--- direct batch / t3code / foreman
+$ [t3code] chantier brief foreman --epoch 1 --offered claudeAgent/claude-sonnet-5-6
+  | session title (the Chief of Staff, steering): [Battle] 💬 Demo · CoS (Batch 01)
+  | session title (a Foreman you start): [Battle] ⚙️ Demo · Foreman (Batch 01)
+  | Read <scratch>/t/td/demo/.git/chantier/briefs/demo/batch-01/none-foreman.md whole, first.
+  | === start (not part of the prompt)
+  | model: claudeAgent/claude-sonnet-5-6 skipped=gemini-4-carbon (not offered), gpt-6.1-terra (not offered)
+  | effort: medium
+  exit 0
+  [ok] direct batch/t3code/foreman: exit 0
+  brief file `session title` lines: ['session title (the Chief of Staff, steering): [Battle] 💬 Demo · CoS (Batch 01)', 'session title (a Foreman you start): [Battle] ⚙️ Demo · Foreman (Batch 01)']
+  [ok] direct batch/t3code/foreman: file holds ['session title (the Chief of Staff, steering): [Battle] 💬 Demo · CoS (Batch 01)', 'session title (a Foreman you start): [Battle] ⚙️ Demo · Foreman (Batch 01)']
+  [ok] direct batch/t3code/foreman: output holds 2 title line(s), just above the Read line
+
+FAILED CHECKS: 0

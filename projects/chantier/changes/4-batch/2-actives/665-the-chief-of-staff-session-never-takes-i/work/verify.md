@@ -1,76 +1,56 @@
 # CR-665 verify: VERIFIED
 
-Head: fce40a70e667cf301df60846f184ba007ebe940d
+Head: b7ea7036e3aeb01a7cc96caa4ad07e9e67f0fcd9
 
-PR 706, base 19ec4d0 (CR-661's branch). Claims 1 to 6 are proved by the head's real CLI, its diff and the forge's check list.
+PR 706, base e8f7fb0 (CR-664's branch). Delta pass of the restack fce40a7..b7ea703. Claims 1 to 6 hold.
+Claims 3, 4 and 6 are judged again, claims 1, 2 and 5 carried. macOS `just check` still pending at read time.
 Not in the plan, not judged: whether an agent obeys the printed lines.
 
 open: none
 
 ## Method
 
-All claims are judged at `fce40a70e667cf301df60846f184ba007ebe940d` (worktree clean, `git status --porcelain` empty).
-The CLI is the head's (`<head>/.venv` console script, source in `<head>`), run in throwaway git repositories under `scratch:`, each with its own `HOME`, config folders and a local bare `origin`. The host is detected from the host's own variables (`T3CODE_THREAD_ID`, `CLAUDE_CODE_ENTRYPOINT`, `COPILOT_CLI`), not from `CHANTIER_HOST`. The base for before and after is a `git archive` of 19ec4d0 in scratch. No board or watcher was started. The real `seat.json` has the same SHA-256 before and after. The throwaways are removed; the two probe scripts stay in `work/scratch/v/`.
+- Worktree at `b7ea7036`, clean (`git status --porcelain` empty). Previous judgment: `fce40a70`, base `19ec4d0`.
+- `git range-diff 19ec4d0..fce40a70 e8f7fb0..b7ea7036`: commit 2 identical (`fce40a70 = b7ea7036`). Commit 1 (`1586fdcb ! e4811012`) differs only by an import context line in `brief.py` and by the resolved byte figures and docstrings of `test_brief_bytes.py` and `test_help_topics.py`.
+- The base move also changed `brief.py` (a stderr warning when `--project` is absent), `chief-of-staff.md`, and model rows of the host files. Claims 3 and 4 were run again for that reason.
+- Probe `work/scratch/v/delta.py`: the head's real CLI in throwaway repositories with their own `HOME`, and the base as a `git archive` of e8f7fb0. No board or watcher started. The throwaways and the base tree are removed.
+- First run of the probe: 2 failed checks, both mine (it offered T3 Code the former `claude-sonnet-5-5`; the new base ships 5.6). With `claude-sonnet-5-6`: 32 ok, 0 failed.
+- Outputs, user paths replaced: `verifier/evidence/delta-run-34.txt`, `delta-order-sizes.txt`; earlier `run-*.txt`.
 
-Raw outputs, user paths replaced, in `verifier/evidence/`: `run-1.txt`, `run-2.txt`, `run-34.txt`, `run-34b.txt`, `run-order-sizes.txt`.
+## Claim 1: `seat take` with no `--title`, each host
 
-`run-34.txt` ends with 8 failed checks, all from my probe, none from the CR: T3 Code's `--offered` on a batch recorded on Claude (exit 2), and `pause` and `close` refused while a CR was queued, so the paused and closed states were never reached. `run-34b.txt` reruns those cases by valid routes: 32 ok, 0 failed.
+Carried from fce40a7: the CR's `seat.py`, `session_title.py` and tests are unchanged, and the base changed no `set-own-title` row.
 
-## Claim 1: `seat take` with no `--title`, each host (fce40a7)
+- `chantier seat take mcp:s-<host> --env Mac --link "[A thread](t3-thread://v2/env/demo)"`, on T3 Code, Claude and Copilot (`run-1.txt`, 39 ok, 0 failed): exit 0, the seat recorded with title `null`, then `title:`, `rename it now` (the first `means` of the host's row) and `then:` with the `--env` and `--link` given.
+- `--title ""` counts as none; `--env Remote` gives `[Remote]`; with `--title` nothing new is printed; `seat get`, `seat leave` and the held-seat refusal are unchanged.
+- Run again at b7ea703 (`delta-order-sizes.txt`): `seat take s-9 --env Mac` prints `seat s-9`, `batch-01: Chief of Staff transcript cl-other`, the three title lines, then the watch line. Exit 0.
 
-Command: `chantier seat take mcp:s-<host> --env Mac --link "[A thread](t3-thread://v2/env/demo)"` (`run-1.txt`, 39 ok, 0 failed). T3 Code:
+## Claim 2: the printed `then:` line, run as printed
 
-```text
-seat mcp:s-t3code
-title: none given; this session's title is "[Battle] 💬 Demo · CoS"
-rename it now ($CHANTIER host set-own-title): `t3_thread_update` with `action: "rename"` and `title: "[Battle] 💬 Demo · CoS"` (omit `threadId` for the current thread).
-then: $CHANTIER seat take mcp:s-t3code --env Mac --title "[Battle] 💬 Demo · CoS" --link "[A thread](t3-thread://v2/env/demo)"
-watch: (watcher start line)
-exit 0
-seat.json: session mcp:s-t3code, env Mac, title null, link as given
-```
+Carried from fce40a7: the code that prints and records the line is unchanged.
 
-- Claude and Copilot give the same, each with the first `means` of `set-own-title` read from the head's `claude-code.json` and `copilot.json`. Copilot prints the row's sentence as is.
-- `--title ""` on each host: the three lines, title recorded `null`, `then:` without `--env` and `--link`.
-- `--env Remote`: `[Remote] 💬 Demo · CoS`.
-- With `--title` (the exact one, and `anything else`): `seat s-t` and the watch line only, the same lines as the base CLI; the title is recorded as given. Base with no title prints no title line.
-- Unchanged: a seat held by another exits 2 with its text and keeps the seat; `seat get` and `seat leave` print no title line.
-- Order with a transcript line (`run-order-sizes.txt`): `seat`, `batch-01: Chief of Staff transcript …`, the three lines, then the watch line. On a planning surface the planning sync line stays last (`run-34.txt`).
+- `run-2.txt` (12 ok, 0 failed), by `sh` and Windows PowerShell 5.1: exit 0, no title line, title, env and link recorded unchanged.
+- A `"` in `--link` is printed and recorded as `&quot;`, as the PR says. `pwsh`, Linux and macOS not run by me.
 
-## Claim 2: the printed `then:` line, run as printed (fce40a7)
+## Claim 3: only a direct batch, open or paused, numbers the Chief of Staff's title
 
-`$CHANTIER` alone replaced by the head's CLI; the rest of the line untouched; run by `sh` and by Windows PowerShell 5.1 (`run-2.txt`, 12 ok, 0 failed). Each run exits 0, prints no title line and records title, env and link.
+Judged at b7ea703 (`delta-run-34.txt`, batches made by the real `open` and `close --yes`), `chantier seat take cl-demo --env Mac`:
 
-```text
-then: $CHANTIER seat take mcp:demo-thread --env Mac --title "[Battle] 💬 Demo · CoS" --link "[L'état](t3-thread://v2/env/demo)"
-seat.json (sh and PowerShell): env "Mac", title "[Battle] 💬 Demo · CoS", link "[L'état](t3-thread://v2/env/demo)"
-```
-
-- Also: a curly apostrophe with `$HOME`, backticks and `$(id)`; `& | ; %PATH% < > !` with env `My Mac's`; no env and no link; a project folder named ``my $pro's `x``. All recorded unchanged.
-- One difference, by design and named in the PR's Autonomous decisions: a `"` in `--link` is printed, and then recorded, as `&quot;`.
-- Not run by me: `pwsh` (not installed here), Linux and macOS. CI's `just check` passes there (below); its log was not read for the shells found.
-
-## Claim 3: the Chief of Staff's title names only a direct batch, open or paused (fce40a7)
-
-Batches opened by the real `open`, `pause` not needed: a batch opened with no CR is born paused (`run-34.txt`, `run-34b.txt`).
-
-| State, as `batch.json` reads | Title printed by `seat take` |
+| State | Title printed |
 | --- | --- |
-| no batch | `[Battle] 💬 Demo · CoS` |
-| running, steering foreman | `[Battle] 💬 Demo · CoS` |
-| paused, steering foreman | `[Battle] 💬 Demo · CoS` |
-| running, steering direct | `[Battle] 💬 Demo · CoS (Batch 01)` |
-| paused, steering direct | `[Battle] 💬 Demo · CoS (Batch 01)` |
-| direct batch closed by `close --yes` | `[Battle] 💬 Demo · CoS` |
+| foreman batch, paused | `[Battle] 💬 Demo · CoS` |
+| direct batch, paused | `[Battle] 💬 Demo · CoS (Batch 01)` |
+| either, closed | `[Battle] 💬 Demo · CoS` |
+| second foreman batch | `[Battle] 💬 Demo · CoS` |
 | second direct batch | `[Battle] 💬 Demo · CoS (Batch 02)` |
 
-On a planning surface, `--project myproj seat take s-p` gives `[Battle] 💬 Myproj · CoS`.
+Running batches and a planning surface's project name: carried from fce40a7 (`run-34.txt`), same code.
 
-## Claim 4: the briefs (fce40a7)
+## Claim 4: the briefs
 
-`brief chief-of-staff` and `brief foreman --epoch 1` (on T3 Code with `--offered`), batches recorded on Claude and on T3 Code, read with each host's variables.
+Judged at b7ea703 (`delta-run-34.txt`): `brief chief-of-staff` and `brief foreman --epoch 1`, on Claude and, for batches opened on T3 Code, with `--offered claudeAgent/claude-sonnet-5-6`; all exit 0.
 
-- `brief chief-of-staff` file: `session title: [Battle] 💬 Demo · CoS`, with ` (Batch 01)` on a direct batch, open and paused.
+- Chief of Staff file: `session title: [Battle] 💬 Demo · CoS`, with ` (Batch 01)` on a direct batch.
 - Foreman batch, output (just above `Read … whole, first.`) and file: `session title: [Battle] ⚙️ Demo · Foreman (Batch 01)`.
 - Direct batch, output and file:
 
@@ -79,28 +59,31 @@ session title (the Chief of Staff, steering): [Battle] 💬 Demo · CoS (Batch 0
 session title (a Foreman you start): [Battle] ⚙️ Demo · Foreman (Batch 01)
 ```
 
-- No batch: `brief foreman` prints no `session title` line, in output or file.
-- `brief griller`: `session title: [Battle] 💬 Demo · Griller` at head and at base.
+No title line with no batch, and the Griller's line unchanged: carried from fce40a7.
 
-## Claim 5: the cards, host rows and code (fce40a7)
+## Claim 5: the cards, host rows and code
 
-- `references/chief-of-staff.md` line 5 holds the start step; `titles` stays in "Rare cases" (line 58). `references/foreman.md` has no diff (`git diff --quiet 19ec4d0..HEAD` exit 0) and keeps its title step (line 6).
-- `help titles first-turn foreman-start` prints: the sentence "`brief` and `seat take` print the exact title."; the first-turn line before the introduction; step 4 copying the title from `brief foreman`'s line, in direct mode the `(a Foreman you start)` one.
-- `host start-foreman` on each host prints `title:` the brief's session title.
-- `session_title` is defined once (`commands/session_title.py`); `brief.py`, `brief_issue.py` and `seat.py` use that module. A grep of the added source lines for host tool names, new arguments, network calls and file writes finds none (exit 1). `AGENTS.md` and `CONSTITUTION.md` are not in the diff.
+Carried from fce40a7: the CR's lines in the cards, topics, host rows and code are unchanged by the range-diff.
 
-## Claim 6: tests, byte figures and gates (fce40a7)
+- Checked again at b7ea703: `chief-of-staff.md` line 5 holds the start step and `titles` stays in "Rare cases" (now line 60); `git diff --quiet e8f7fb0..b7ea703 -- foreman.md AGENTS.md CONSTITUTION.md` exit 0; `foreman.md` line 6 keeps its title step; one `def session_title` (`commands/session_title.py:17`).
+- A grep of the added source lines for host tool names, new arguments, network calls and writes matches only `import socket` and `socket.gethostname()`, the machine's name.
+- `help titles first-turn foreman-start` and `host start-foreman` as judged at fce40a7.
 
-- No suite or gate run by me. `gh pr checks 706` at head fce40a70 (`gh pr view` `headRefOid` confirms), read after the probes:
+## Claim 6: tests, byte figures and gates
+
+Judged at b7ea703.
+
+- Card totals, CRLF counted as LF, e8f7fb0 to b7ea703: `references/topics` 384,761 to 385,055, `references` 726,297 to 726,848. `TOPICS_TOTAL` 385_100 and `REFERENCES_TOTAL` 726_900 are those sizes rounded up to the next 100; the docstring gives the reason.
+- Briefs, same repository: Chief of Staff 12,571 to 12,835 (+264), Foreman 8,043 to 8,101 (+58), only the card step and the `session title:` lines. Figures 12_700 to 12_900 and 8_172 to 8_300.
+- No suite or gate run by me. `gh pr checks 706`, `headRefOid` b7ea7036, read after the probe:
 
 ```text
 just check (ubuntu-latest)            pass
 just check (windows-latest, 1/2, 2/2) pass
-just check (macos-latest, 1/2, 2/2)   pass
+just check (macos-latest, 1/2, 2/2)   pending
 just eval-dry-run (ubuntu, windows)   pass
-just scenario (ubuntu-latest)         pass  run 51480454230, job 159091467368
+just scenario (ubuntu-latest)         pass  run 51500795452, job 159158638816
 ```
 
-- Long gate: the project's rules name the `just scenario (ubuntu-latest)` job, green at the head. `handoff CR-665` at that head shows `long gate -` (no local pass recorded). The local Windows `scenario` run is owed by the stack's top only; CR-667 and others sit above CR-665 in the recorded order, so none was run.
-- The tests named by the specification's evidence 1 to 5 are in the diff (`test_session_titles.py`, and the changed assertions of `test_brief.py`).
-- Byte figures: measured in one repository, the Chief of Staff's brief grows 264 bytes (11,998 to 12,262) and the Foreman's 58 (8,167 to 8,225), only by the card step and the `session title:` lines. The figures move to 12,400 and 8,300, and the docstring says why. `TOPICS_TOTAL` and `REFERENCES_TOTAL` rise by 100 and 300.
+- Long gate: the `just scenario (ubuntu-latest)` job, green at this head; `status` shows CR-665 `long gate exempt` on that rule, and `handoff CR-665` shows the head b7ea703. The local Windows `scenario` run is owed by the stack's top only, and CR-662 and others sit above CR-665.
+- The tests of the specification's evidence 1 to 5 are in the diff (`test_session_titles.py`, `test_brief.py`).

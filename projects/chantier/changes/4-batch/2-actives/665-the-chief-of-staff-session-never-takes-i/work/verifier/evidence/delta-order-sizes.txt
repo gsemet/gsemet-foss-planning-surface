@@ -1,0 +1,19 @@
+=== CLAIM 1: title lines after a `Chief of Staff transcript` line
+$ [claude] chantier seat take s-9 --env Mac
+  | seat s-9
+  | batch-01: Chief of Staff transcript cl-other
+  | title: none given; this session's title is "[Battle] 💬 Demo · CoS"
+  | rename it now ($CHANTIER host set-own-title): `set_session_title` renames the session itself (the Chief of Staff, a Griller, the Foreman).
+  | then: $CHANTIER seat take s-9 --env Mac --title "[Battle] 💬 Demo · CoS"
+  | watch: (watcher start line, cut)
+  exit 0
+  [ok] seat, transcript line, the three title lines, then the watch line
+
+=== size of the two briefs, head and base, same throwaway repository
+  chief-of-staff: base 12571 -> head 12835 (+264 bytes)
+    + As soon as the role is set, rename the session to the facts' `session title:` line (`$CHANTIER host set-own-title`) and give that title to `seat take --title`; when your role or the batch you steer changes, `help titles`.
+    + session title: [Battle] 💬 Demo · CoS
+  foreman: base 8043 -> head 8101 (+58 bytes)
+    + session title: [Battle] ⚙️ Demo · Foreman (Batch 01)
+
+FAILED CHECKS: 0
