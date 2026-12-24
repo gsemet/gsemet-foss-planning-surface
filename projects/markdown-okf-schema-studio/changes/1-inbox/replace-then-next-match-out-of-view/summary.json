@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Show the next match after Replace in the find bar",
+  "summary": "Specified, three open questions. Reproduced in Chromium: after Replace the bar moves to the next match but the page stays put, because the new render restores the old reading place. The page will scroll to that match and stay there. Replace all, wrapping and same-text replacement are asked.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "f17d8e92afc4d764038d06f5fcb2f407e370703784f1d857bb764f017e8ddb37",
+    "03-change-spec.md": "180f116766d060385aa1e217bf29b3af6b761d042f559ce6d535358117622da9",
+    "intake/request.md": "9bb03a1f96fa926227ad4f54eeed817ff05957e54014e522e2abd419d2eae8f8"
+  },
+  "summarized": "2026-12-24T09:15:56Z"
+}
