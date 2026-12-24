@@ -29,7 +29,7 @@ No screenshot: the change is where the page scrolls after an action.
 
 ## Changes
 
-- The find bar keeps the next match of a replacement for one content update, and shows it after the reading place is restored.
+- The find bar keeps the next match of a replacement until the render that holds it, and shows it after the reading place is restored.
 - Replacing the last match selects the first one.
 - The host writes nothing for a replacement that leaves the Markdown source as it is, and answers with a new optional field, `unchanged`.
 - A replacement answered after the reader searched again moves nothing.
@@ -50,6 +50,7 @@ Grade: 2
 ## Autonomous decisions
 
 - After a reader types, changes an option or reopens the bar while a replacement is still being answered, that late answer moves nothing: the reader's newer search wins.
+- Enter, F3 or the arrows while a replacement is in flight: the match the reader moves to stays current and is the one shown, not the one the late answer would pick.
 
 ## Known gaps
 
