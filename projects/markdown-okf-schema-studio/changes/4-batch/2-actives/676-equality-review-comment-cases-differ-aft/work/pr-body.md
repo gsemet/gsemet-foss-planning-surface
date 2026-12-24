@@ -32,9 +32,14 @@ Time to turn edit mode on, medians of 30 runs each, base and this change interle
 
 Grade: 1. One added measure when edit mode is turned on; a plain `git revert` restores the previous behaviour.
 
+## Autonomous decisions
+
+- No changelog line and a `refactor` commit: the reader sees no difference.
+
 ## Known gaps
 
 - A page where edit mode was turned on, then scrolled by less than one viewport, can still gain bars out of view at the next edit.
+- The view is measured just before edit mode applies. Where edit mode makes the page taller, a page may keep some extra bars out of view. This is read from the code and was not reproduced.
 - Some edit equality and rendering tests sometimes show a code span coloured differently from a fresh page. It happens on the base too, its cause is not established, and this change does not fix it.
 
 ## Test plan

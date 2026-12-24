@@ -1,13 +1,14 @@
 {
   "schema": 1,
-  "title": "A shorter AGENTS.md: two bullets' detail moves to the constitution",
-  "summary": "Filed 2026-12-24 from the study of calls, for batch-37. Two bullets are 56 % of chantier's AGENTS.md, re-read by every agent at each call. Their detail moves to CONSTITUTION.md, two lines stay; computed gain 0.21 dollar per CR. Intent not written yet.",
+  "title": "Shorter AGENTS.md: the detail of two bullets moves to CONSTITUTION.md",
+  "summary": "Two bullets are 56 % of chantier's AGENTS.md, re-read by every agent at each call. Their text moves word for word to two new sections of CONSTITUTION.md; two short bullets stay and say when to read them. Computed gain: 0.21 dollar per CR. Goes above CR-675, CR-676 and CR-677.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "02-answers.md": "e9d5e29f6e231936097049850648caa6737cc2d195ae7ef31db2fc4fa41e55a1",
+    "03-change-spec.md": "3019660d2f93c6e32aea4332f3123e6bcea0de92fcd7faae646f50e99c3ce5d4",
     "intake/request.md": "367a710a4aac993d6708974d020cccf05c2be155aecad58edae3f72ef7ac7ec2"
   },
-  "summarized": "2026-12-24T11:07:35Z"
+  "summarized": "2026-12-24T13:06:32Z"
 }

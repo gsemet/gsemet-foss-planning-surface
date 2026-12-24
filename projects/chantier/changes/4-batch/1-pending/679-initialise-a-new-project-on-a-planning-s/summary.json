@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Initialise a new project on a planning surface",
-  "summary": "Specified and critic applied on the owner-accepted reduced scope: init creates project.md, checkout.yml, chantier.yaml, never overwrites, prints differs/propose/left lines; no repo creation or migration; agent clones. Batch-37.",
+  "summary": "init --project creates a project's project.md, checkout.yml, chantier.yaml and stage folders on a surface, never overwrites, and prints differs, propose and left lines. No repository creation, no migration; the agent runs the printed clone.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "283c0a645eee905e528f59cdf988f9ae21c1dec97e12a980636a8ad38ed33349",
     "02-answers.md": "1478641f8c53f1568925ce86646339afce5a2ce5aef844ac87b4a016f88b4206",
-    "03-change-spec.md": "bc2201ecf87da764bd4c4af6d9444113562ee9432247d55fbae684e9b501e3ef",
+    "03-change-spec.md": "c2904cb8cec18802e007c61ef64c2a53222cd9fdf6fae9fa978543f1ac4d841f",
     "intake/request.md": "1f94cae72f90aff9ce72742e1da43f0f8353b25f73ad068f893e8c9a5fdd0f5b"
   },
-  "summarized": "2026-12-24T12:40:29Z"
+  "summarized": "2026-12-24T13:06:20Z"
 }

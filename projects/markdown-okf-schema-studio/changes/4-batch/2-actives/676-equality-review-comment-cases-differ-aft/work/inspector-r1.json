@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "2ad92058611a341eb5c810e127b5763cb5f01bc6", "blocking": [], "minor": ["src/page/features/editMode.ts:95: the zone is measured before edit mode applies, a patch measures after; where edit mode adds height (blank-line blocks), a toggled page may keep extra out-of-view bars. Read from code, not reproduced."], "confidence": 0.85}

@@ -1,0 +1,7 @@
+refactor: build edit bars for the current view when edit mode starts
+
+After a short scroll, edit mode built its insert points and handles for the
+earlier position, while an undo builds them for the current one. Undoing an
+edit now gives back the page a fresh load gives, edit bars included.
+
+Assisted-by: Claude:Sonnet-5.6

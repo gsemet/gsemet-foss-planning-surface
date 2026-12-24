@@ -24,11 +24,12 @@ Code paths are relative to `skills/chantier/scripts/cli/src/chantier/`.
 
 ### 1. The command
 
-`init` gains `--remote <url>` (`declare/intake.py`). The surface part goes in a new module, `commands/surface_init.py`. Without a surface, `init` keeps its behaviour and its output; `--remote` there is a usage error (`EXIT_USAGE`).
+`init` gains `--remote <url>` (`declare/intake.py`), and its help text there, "changes nothing else", is corrected. The surface part goes in a new module, `commands/surface_init.py`. Without a surface, `init` keeps its behaviour and its output; `--remote` there is a usage error (`EXIT_USAGE`).
 
 - **A folder that does not exist** is accepted by `init` alone, when it is exactly `<git root>/projects/<name>`, `<name>` has the form the `- planning:` declaration accepts (`\w[\w.-]*`), and the git root is a main checkout. A bare name works as today. `projects/` is created when absent; the command then prints the git root it took as the surface, and refuses, writing nothing, when that root holds `.agents/changes/` (a code repository is not made a surface; Q18). Every other command keeps today's refusal.
 - **Refusals come before any write.** The linked-worktree refusals stay.
 - **The remote** is `--remote`, else the `origin` of the clone at `checkout.yml`'s path, else the URL on `project.md`'s `Remote:` line, else none. An http(s) URL that holds a user name or a password is refused, without printing it: `project.md` is published.
+- **One reader of the `Remote:` line.** `Repo.missing_clone` (`core/repo.py`) takes the first word after `Remote:`, so on the form `init` writes, `[<owner>/<repo>](<url>)`, preflight would print `<owner>/<repo>](<url>)`. Both use one reader that gives the URL, of a link or a bare one.
 
 ### 2. What it creates
 
@@ -78,7 +79,7 @@ The starting cases of Q2 that remain:
 
 ### 5. With the planning sync off
 
-`init` on a surface no longer refuses when the planning sync is off or stopped. It writes on this machine and prints the existing "written on this machine, not published" line (`plansync/lines.py`). `init` needs no `--unpublished` flag. The permission covers only the paths `init` creates; every other published write is refused as today.
+`init` on a surface no longer refuses when the planning sync is off or stopped. It writes on this machine and prints the existing "written on this machine, not published" line (`plansync/lines.py`). `init` needs no `--unpublished` flag. The permission covers only the paths `init` creates; every other published write is refused as today. The text `REFUSED` in `plansync/lines.py`, which `status` and `seat` print while no planning sync runs, names `init` beside the inbox and the backlog.
 
 ### 6. Who does what
 
@@ -89,11 +90,10 @@ Finding the project's gates stays the agent's work, as `init.md` and `help init-
 ### 7. Cards, docs and rules
 
 - `skills/chantier/references/init.md`: section 1 (the new form, `created`, `exists`, `differs`, `propose`, `left:`; "it writes neither `project.md` nor `checkout.yml`" goes away), the introduction, which says the tour writes only stage folders, and section 5 (go through the `propose` and `left:` lines with the user).
-- `skills/chantier/references/topics/planning-sync-off.md`: `init` writes unpublished.
-- The texts that say that with no planning sync only the inbox and backlog are written, each under `--unpublished`, gain the `init` exception: `chief-of-staff.md` (the "record nothing" line), `topics/planning-sync.md`, `docs/planning-folder.md`, `docs/planning-modes.md` (its planning sync section), `docs/protective-rules.md` (P18) and `docs/use-cases.md`.
+- The texts that say that with no planning sync only the inbox and backlog are written, each under `--unpublished`, gain the `init` exception: `chief-of-staff.md` (the "record nothing" line), `topics/planning-sync.md`, `docs/planning-folder.md`, `docs/planning-modes.md` (its planning sync section, and "What stays local, what is pushed": "chantier writes nothing to the surface"), `docs/protective-rules.md` (P18) and `docs/use-cases.md`.
 - `docs/planning-modes.md`, "Setting one up" (rewritten in place here; `surface-getting-started` moves these steps to its own page when it is specified again) and "Pointing a project to its surface" ("You write the line"); `docs/use-cases.md`, the `chantier init` paragraph.
 - `CONSTITUTION.md`, "The commands": a section `init`, in the index too, naming the files it writes, its write with no planning sync, and its two reads that use the network (`git ls-remote`, the forge tool's login status).
-- `AGENTS.md`, "no setup" bullet: the same network use and the three files. The CR `shorter-agents-md` moves that bullet's detail to `CONSTITUTION.md`: if it lands first, the text goes where it put the detail.
+- `AGENTS.md`, "no setup" bullet: the same network use and the three files. The CR `shorter-agents-md` moves that bullet's detail to `CONSTITUTION.md`: if it lands first, the text goes where it put the detail. CR-675, in progress in batch-37, edits the same bullet: a rebase keeps both.
 - The byte figures of `test_help_topics.py` are raised if the card text grows past them.
 
 ## Decisions
@@ -127,7 +127,7 @@ Set aside by the owner's own word (Q13, Q14):
 
 ## Evidence
 
-Tests call the CLI in-process on temporary surfaces, parametrized, in a new `tests/test_surface_init.py`. A local bare repository stands for the remote; the forge tool is a fake. No test uses the network.
+Tests call the CLI in-process on temporary surfaces, parametrized, in a new `skills/chantier/scripts/cli/tests/test_surface_init.py`. A local bare repository stands for the remote; the forge tool is a fake. No test uses the network.
 
 - **C1**: on a folder that does not exist, with `--remote`, `init` creates `project.md`, `checkout.yml`, `chantier.yaml`, the eight stage folders and the `.gitignore`. The default branch is the remote's, tested with a name other than `main`.
 - **C2**: `chantier validate` and `chantier playbook` accept the created project, `Repo.find` resolves the clone and worktrees to the expected paths, and `Archive in the PR` reads as no.
@@ -137,13 +137,16 @@ Tests call the CLI in-process on temporary surfaces, parametrized, in a new `tes
 - **C6**: each row of section 4's first table prints its `left:` line, and a complete project prints `left: nothing`. With no remote, no branch is written as if it were known.
 - **C7**: both `propose` texts are printed, neither file is changed, and each disappears once its text is in place. The proposed `- planning:` line, put in a project's `AGENTS.md`, is read back by the declaration reader.
 - **C8**: with the planning sync off, then stopped, `init` writes and prints the "not published" line, while `triage … --ready` is still refused as today.
-- **C9**: these are refused with nothing written: a path that is not `<git root>/projects/<name>`, an invalid name, a linked worktree of the surface, `--remote` with no surface, and a URL holding credentials (which the output does not repeat), and a git root that holds `.agents/changes/` (a git root with no `projects/` and none of it gets `projects/` created and the root named, Q18). Another command on a missing project folder keeps today's refusal.
+- **C9**: these are refused with nothing written: a path that is not `<git root>/projects/<name>`, an invalid name, a linked worktree of the surface, `--remote` with no surface, a URL holding credentials (which the output does not repeat), and a git root that holds `.agents/changes/` (Q18). A git root with neither `projects/` nor `.agents/changes/` is accepted: `projects/` is created and the output names the root. Another command on a missing project folder keeps today's refusal.
 - **C10**: the existing `init` tests in `test_cli_runs.py`, `test_session_folder.py` and `test_store_command_table.py` pass; in-project output is unchanged.
 - **C11**: `init.md`, `CONSTITUTION.md` and `AGENTS.md`, read at the head under test, describe the files written and the network reads as the command makes them.
 - **C12**: a real run on a temporary surface, never the owner's, with a public GitHub remote and the real `gh`: `init`, the printed `git clone`, then `init` again. The two outputs are kept, with no user name or home folder in them.
+- **C13**: a project created with no remote, then `init` again with `--remote`: `project.md` is unchanged byte for byte, and `differs` prints the exact `Remote:` and `Default branch:` lines to put (Q16). Once they are in place, a third run prints no `differs`.
+- **C14**: with the created `project.md` and no clone, preflight's missing-clone line gives the remote's URL alone, and a bare URL on the `Remote:` line still reads as today.
+- **C15**: with the planning sync off, the `planning sync:` line names `init` among the writes that are not refused.
 
 Gates: the CR changes the CLI and a card, so it owes the long gate: the `just scenario (ubuntu-latest)` job green at the PR's head, and the local Windows `scenario` run as `AGENTS.md` asks for the batch's mode. CR-659 and CR-661, which it must sit above, are both done in batch-37.
 
 ## Questions for the Chief of Staff
 
-None open. The owner answered both on 2026-12-24: the two cuts are accepted (Q13) and the agent runs the clone (Q14).
+None open: the owner's answers of 2026-12-24 (Q13 to Q19) settle every point.
