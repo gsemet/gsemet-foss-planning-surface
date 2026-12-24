@@ -1,0 +1,5 @@
+# Cost scorecard targets: calls per Driver and text read per agent
+
+From the mechanics review (proposal A3, 2-backlog/P2/cognitive-load-budget, load-budget-Q1) and the study of calls (2026-12-24), kept by the user for batch-37 ('Les onze'); detail questions take the advisors' recommended answers.
+
+The target driver-commands < 25 (evals/kit/cost-targets.json) measures the wrong thing: commands share their model calls, so fewer commands would not lower the cost. Asked: replace it by calls per Driver (or back-to-back chantier-only calls per CR), and add a per-agent 'text read' figure (brief plus help characters) with a target for the CR Driver, the stack driver and the Foreman, set at run 13's measure as 'no higher than'. A target only, no new test. Eval kit only (cost_scorecard.py, cost-targets.json, evals/SCORECARD.md): no long gate. To land before the batch's closing eval. The report should also say that the eval does not show a real CR's cost (2.19 dollars against 8.82 in batch-37: no long wait, a small AGENTS.md, no spec-writer). The cognitive budget of 2-backlog/P2/cognitive-load-budget stays there, ungrilled.

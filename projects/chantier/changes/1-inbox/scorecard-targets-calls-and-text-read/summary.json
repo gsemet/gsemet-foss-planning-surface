@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Cost scorecard targets: calls per Driver and text read per agent",
+  "summary": "Filed 2026-12-24 from the mechanics review and the study of calls, for batch-37. The target on Driver commands measures the wrong thing; replace it by calls per Driver and add a text-read figure. Eval kit only, before the closing eval. Intent not written yet.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "11b655349e7a786469a6ea51c6b23c9bb66383c6543e79eca35d3c760a5d2b1c"
+  },
+  "summarized": "2026-12-24T10:59:59Z"
+}

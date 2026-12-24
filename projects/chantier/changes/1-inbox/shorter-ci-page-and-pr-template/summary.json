@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "A shorter ci page and Driver list; the PR template served by project",
+  "summary": "Filed 2026-12-24 from the study of help topics, for batch-37. A third of the ci page explains a setting no project uses; Drivers read the shipped PR template beside their project's own. Shorter page and list; take names the template. Intent not written yet.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "4f5fd72a6ee071d54381fa381bba8d8547f7dcd255846175cf4b93e11ac85b83"
+  },
+  "summarized": "2026-12-24T10:59:19Z"
+}

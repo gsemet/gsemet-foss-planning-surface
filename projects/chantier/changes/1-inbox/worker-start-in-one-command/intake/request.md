@@ -1,0 +1,5 @@
+# A worker's start in one command, with no guess
+
+From the study of calls and Driver start (2026-12-24, 1-inbox/study-fuse-command-sequences/work/study-report.md), kept by the user for batch-37 ('Les onze'). The detail questions take the study's and the advisors' recommended answers (the user: 'Recommandations des advisors').
+
+Study proposal 6, with the advisor's finding that 4 of run 13's 7 usage errors were 'brief: argument --offered: expected one argument' (14 such errors counted by the study). Asked: (a) the workers: line prints the exact --provider and --offered <provider>/<model> to use, and cr-path shows both with their values; (b) brief <role> and round record the phase, so the card drops those lines (4 to 5 phase commands fewer per CR); (c) handback prints how to end the turn. Saves about 1 to 1.4 retry calls and up to 1.7 lookup calls per CR, 0.05 to 0.07 dollar. Keep: a Driver may still run phase by hand (a restart, a rebase); brief run again for the same role must not record the step twice; carry keeps the SHAs of phase rebase. Risk: a brief printed only to be read would move the Step column. Shown by usage-errors and driver-calls.

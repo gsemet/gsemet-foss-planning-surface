@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Spec-writer card gives the summary commands; help answers known names",
+  "summary": "Filed 2026-12-24 from the study of help topics, for batch-37. 227 of 307 spec-writers looked up summary's syntax; 217 help calls were refused whole for one unknown name. The card gives the commands; help prints what it knows. After CR-674. Intent not written yet.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "c0bd1a9306d92b6a0ffbe88a7639484abcc826899b114c3a3a63de282ed14d1b"
+  },
+  "summarized": "2026-12-24T10:59:12Z"
+}

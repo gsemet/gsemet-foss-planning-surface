@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Workers wait for a long command in slices, so their cache stays warm",
+  "summary": "Filed 2026-12-24 from the study of calls, for batch-37. A worker waiting 8 to 10 minutes in one command loses its 5-minute cache: 70 waits in batch-37. Wait in calls of 4 minutes at most; simulated gain 0.73 dollar per CR. Needs one real trial. Intent not written yet.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "bb92100afecbd0f537327e1fafb51d972370300bc5e8b89966450de254b8fdd3"
+  },
+  "summarized": "2026-12-24T10:58:56Z"
+}

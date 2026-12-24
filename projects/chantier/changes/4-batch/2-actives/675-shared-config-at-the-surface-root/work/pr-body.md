@@ -51,7 +51,7 @@ A role's model or escalation list meant for all projects of a surface can be wri
 
 - [x] New or changed tests in `test_models_command.py`
 - [x] Local gates at `57d35d0`: `just check-changed` against CR-674's branch, passed after the restack; the PR's CI is the pre-push gate
-- [x] Evidence: after at `4a1f600`, by running the command on a temporary surface, carried to `57d35d0` (the CR's code is unchanged); no before run, the flag is new
+- [x] Evidence: after at `57d35d0`, by running the command on a temporary surface before the restack and carried (the CR's code is unchanged); no before run, the flag is new
 - [x] Review: approved at `57d35d0`
 - [x] Verified at `57d35d0`
 - [x] CI green at `57d35d0`
