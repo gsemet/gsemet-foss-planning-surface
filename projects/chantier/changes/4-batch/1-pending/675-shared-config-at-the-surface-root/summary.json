@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Set a role's models once for every project of a surface",
+  "summary": "models set gets --surface: it writes a role's list in the surface root's chantier.yaml, for all projects; configure asks which. The 2026-12-22 copies now repeat CR-660's defaults (4 of 6 files exactly); removing them is the owner's step after the merge. Not grilled.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "e69d48cebf1edcfd493d3fe6ce413244d85fa766d6ab8d53a1ad4a38e4612edf",
+    "intake/request.md": "fd1471d34c052647e9eb2b75452a613492cd1c462757d46540f1608a5db034c6"
+  },
+  "summarized": "2026-12-24T08:46:03Z"
+}
