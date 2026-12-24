@@ -106,7 +106,7 @@ const code = (lines) => page("```text\n" + Array.from({ length: lines }, (_, ind
 const thread = page("A passage with a thread.", "<!-- THREAD\nAda (2026-10-21 10:00):\n  Why?\n-->");
 const finding = ["# Focus run", paragraphs("Lead", 6), "```text\nthe block that has the focus\n```", paragraphs("Middle", 40),
   "The word zebra is far from the block.", paragraphs("Tail", 30), ""].join("\n\n");
-const labelled = page("(a-label)=\n## A labelled heading", paragraphs("Between", 3));
+const labelled = page(paragraphs("Before", 20), "(a-label)=\n## A labelled heading", paragraphs("Between", 3));
 const commented = page("A passage to select and comment on, in one paragraph.");
 const postedThreads = page(
   "Some <!-- COMMENT:t_1a2b3c4d:start -->Commented passage<!-- COMMENT:t_1a2b3c4d:end -->",

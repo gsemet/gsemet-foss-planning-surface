@@ -21,7 +21,7 @@ Grade: 2
 
 These defaults were not discussed with the owner and are to be reviewed here:
 
-- The command is added although the per-project copies now repeat the shipped defaults, so that the next shared list is not copied again. The flag is `--surface`; without it nothing changes.
+- The command is added although four of the six per-project copies now repeat the shipped defaults (the other two differ in a few entries), so that the next shared list is not copied again. The flag is `--surface`; without it nothing changes.
 - With an external planning surface, `/chantier:configure` asks once whether the changes are for this project (the recommendation) or for all the surface's projects.
 - The Configuration page is unchanged: it still writes role lists in the project's file only.
 - Existing per-project copies are left as they are; removing them is a later step for the owner.
