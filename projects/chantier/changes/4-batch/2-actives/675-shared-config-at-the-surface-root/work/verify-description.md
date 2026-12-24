@@ -1,37 +1,31 @@
-# CR-675 description pass 2: NOT VERIFIED
+# CR-675 description pass 3: VERIFIED
 
 Head: 4a1f600250897e0157999ba131799065c336871e
-PR: https://github.com/gsemet/chantier/pull/722 (draft), the description as posted.
-Failed: "Autonomous decisions" says the per-project copies repeat the shipped defaults; two of the six do not.
-open: the failed claim above
+PR: https://github.com/gsemet/chantier/pull/722 (ready for review), the description as posted.
+open: none
 
-The D2 bullet, the item of the first pass, is fixed. Only the posted text was judged.
+Only the item the second pass failed and the change since its copy were judged.
 
-## Failed: a stated fact is false (4a1f600)
+## Fixed: the first bullet of "Autonomous decisions" (4a1f600)
 
-Posted: "The command is added although the per-project copies now repeat the shipped defaults, so that the next shared list is not copied again."
+Posted: "The command is added although four of the six per-project copies now repeat the shipped defaults (the other two differ in a few entries), so that the next shared list is not copied again."
 
-This sentence is the first `Wording` line of the first pass, which I wrote from the specification's D5 without checking it against the specification's own table or the files. The fault is that pass's, not the Driver's who applied it.
+True. Each of the six `projects/*/chantier.yaml` of the surface was compared by value with the worktree's `config/chantier.defaults.yml` at 4a1f600, under `hosts` (`uv run --no-sync --project <chantier> python -I -c ...`, `ruamel.yaml`):
 
-The specification ("Facts read on 2026-12-24") already says `okf-schema` and `chantier` differ. Read again in this pass: each `projects/*/chantier.yaml` of the surface compared by value with the worktree's `chantier.defaults.yml` at 4a1f600, every `hosts.<host>.roles.<role>.<key>` (`uv run --no-sync --project <chantier> python -I -c ...`):
+    files 6, root chantier.yaml: none
+    agentic-planning-surface     diffs 0
+    markdown-okf-schema-studio   diffs 0
+    mcp-router                   diffs 0
+    print-family-photo           diffs 0
+    chantier                     diffs 3: t3code escalation of coder, conflict-resolver, debugger
+    okf-schema                   diffs 1: t3code coder.model
 
-    agentic-planning-surface     no difference
-    markdown-okf-schema-studio   no difference
-    mcp-router                   no difference
-    print-family-photo           no difference
-    chantier                     t3code escalation of coder, conflict-resolver, debugger: claude-opus-5-6 alone,
-                                 shipped: claude-opus-5-6, gemini-4-neon, gpt-6.2-astra
-    okf-schema                   t3code coder.model has a fourth entry, claude-opus-5-6
+The same run shows no root `chantier.yaml` on the surface (the last bullet).
 
-Fix, in "Autonomous decisions", the first sentence of the first bullet:
+## The rest (4a1f600)
 
-    The command is added although four of the six per-project copies now repeat the shipped defaults (the other two differ in a few entries), so that the next shared list is not copied again.
-
-## The rest holds (4a1f600)
-
-- D2: the new bullet matches `03-change-spec.md` D2 and the card's question 3 (`git diff origin/main...HEAD`, `references/configure.md`: "only with an external planning surface and something to change, once: this project (the recommendation), or all the surface's projects"). D1 to D5 are all listed.
-- The second `Wording` line of the first pass is applied in "Impacts".
-- Change since `work/scratch/pr-body.checked-1.md`: those three lines only (`git diff --no-index`).
-- Posted text: `gh pr view 722 --json body` equals `work/pr-body.md` (`diff`: rc 0, CR and blank lines aside). `headRefOid` and the worktree's `rev-parse HEAD` are 4a1f600.
+- Change since `work/scratch/pr-body.checked-2.md`: that one line only (`git diff --no-index`).
+- Posted text: `gh pr view 722 --json body` equals `work/pr-body.md` (`diff`: rc 0, CR and blank lines aside).
+- `headRefOid` and the worktree's `rev-parse HEAD` are 4a1f600; the PR is open, not a draft, `mergeStateStatus` CLEAN.
 - CI: `gh pr checks 722`: all six jobs `pass`.
-- Carried from 4a1f600 (first pass, text unchanged, same head): rendering, no image, Summary, Deliverables, Changes against the diff, Blast radius, Known gaps, Test plan, Title, Grade, Internal references.
+- Carried from 4a1f600 (first and second passes, text unchanged, same head): rendering, no image, Summary, Deliverables, Changes against the diff, Blast radius, the D2 bullet, Impacts, Known gaps, Test plan, Title, Grade, Internal references.

@@ -13,7 +13,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve()
 CR = HERE.parents[2]
-SURFACE = CR.parents[4]
+SURFACE = CR.parents[5]
+assert (SURFACE / "projects" / "chantier" / "changes").is_dir()
 PROJECT = SURFACE / "projects" / "chantier"
 S = CR / "work" / "scratch" / "v"
 EVID = CR / "evidence"
@@ -159,10 +160,14 @@ def lookups() -> list[str]:
     """E2: the git calls each `help` makes (GIT_TRACE), from the CLI itself."""
     out = []
     for topics in (["lease"], ["sync"], ["sync", "lease", "sync"], ["topics"], ["--for", "foreman"]):
-        for label, cwd in (("other repository", S / "other"), ("ambiguous surface", S)):
+        for label, cwd, root in (
+            ("other repository", S / "other", []),
+            ("ambiguous surface", S, []),
+            ("--project the live surface project", S / "other", ["--project", str(PROJECT)]),
+        ):
             trace = S / "trace.log"
             trace.unlink(missing_ok=True)
-            done = run(devform("help", *topics), cwd, {"GIT_TRACE": trace.as_posix()})
+            done = run(devform(*root, "help", *topics), cwd, {"GIT_TRACE": trace.as_posix()})
             lines = trace.read_text("utf-8", "replace").splitlines() if trace.exists() else []
             calls = [ln.split("built-in: ", 1)[1] for ln in lines if "built-in: " in ln]
             out.append(
@@ -179,7 +184,7 @@ def refusals() -> list[str]:
     skill = S / "p" / "skills" / "chantier"
     path = skill / "references" / "topics.json"
     original = path.read_bytes()
-    (skill / "references" / "v.md").write_text("# V\n\n## Void\n", "utf-8")
+    (skill / "references" / "v.md").write_text("# V\n\n## Void\n\n## Full\n\ntext\n", "utf-8")
     cases = [
         ("dev file missing", {"dev": "gone.md"}),
         ("dev section empty", {"dev": "v.md#Void"}),
@@ -189,7 +194,7 @@ def refusals() -> list[str]:
         ("dev plus a host key", {"dev": "sync-checkout.md", "claude": "sync-checkout.md"}),
         ("dev value empty", {"dev": ""}),
         ("dev value not a string", {"dev": ["sync-checkout.md"]}),
-        ("control: dev#heading valid", {"dev": "sync-checkout.md#Sync the checkout"}),
+        ("control: dev#heading valid", {"dev": "v.md#Full"}),
     ]
     out = []
     try:
@@ -202,6 +207,14 @@ def refusals() -> list[str]:
             if done.returncode == 0:
                 said = done.stdout.decode("utf-8").replace("\r\n", "\n").strip().split("\n")[-1]
             out.append(f"{label} {json.dumps(reading)} | exit {done.returncode} | {scrub(said)}")
+        subprocess.run(["git", "init", "-q", str(S / "p")], check=True)  # the copy as a checkout
+        done = run(devform("--skill", str(skill), "help", "sync"), S / "chan")
+        tail = done.stdout.decode("utf-8").replace("\r\n", "\n").strip().split("\n")[-3:]
+        shutil.rmtree(S / "p" / ".git", onexc=lambda f, p, e: (os.chmod(p, 0o700), f(p)))
+        out.append(
+            "same dev#heading reading, the copy made a checkout, chantier project | "
+            f"exit {done.returncode} | last three lines: {[t[:60] for t in tail]}"
+        )
     finally:
         path.write_bytes(original)
         (skill / "references" / "v.md").unlink()
