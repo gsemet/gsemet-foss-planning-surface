@@ -1,28 +1,21 @@
 # CR-671 description check, PR 718
-Result: VERIFIED (the posted body matches the diff and its stated facts have proof; 4 wording points)
-Head: f214b49a456f56e8740d206f9c9b21dca5b223d9
-failed: none
-open: none
+Result: NOT VERIFIED (one item: the Review box names SHAs that no Driver's note of an approved pass records)
+Head: 1e52a7c583e40235d19aed215d2706605ac79771
+failed: Review box: no approved-pass note at 46a4422 or 1e52a7c
+open: the Review box item
 
-## As posted (f214b49)
-- `gh pr view 718 --json body,headRefOid`: head f214b49a, unchanged. `diff` of the posted body and `work/pr-body.md`: one trailing empty line only.
-- GraphQL `bodyHTML` (edited 2026-12-24T05:09:58Z): headings, lists, task list, `<details>` fold and `<cr>` in code spans render. No image.
+## Failed
+- Posted: "Review: approved, committed as `46a4422`; the later move of the refusal to its own module approved, committed as `1e52a7c`".
+- `chantier log CR-671` has these approvals only: `r3 inspector approved at 19ec4d0d...`, `r3 approved at 19ec4d0, committed as f214b49a`, `r4 inspector approved at 2996046178f2...`, `move f214b49..fcb339c (restack) inspector approved at fcb339c6ddef...`. No note names 46a4422 or 1e52a7c (no `committed as`, no `carried from`): the card refuses the box.
+- The substance holds: `git range-diff 030746f8..fcb339c6 eb06a9e0..1e52a7c5` shows both commits `=` (29960461 = 46a4422a, fcb339c6 = 1e52a7c5); `git patch-id --stable` gives 28838e54da70 for both 030746f8..29960461 and eb06a9e0..46a4422a.
+- Fix, no body or code change needed: a Driver's note recording the carry, e.g. `46a4422 carried from 2996046, 1e52a7c carried from fcb339c: clean rebase, identical patches`.
 
-## Against the diff (19ec4d0..f214b49)
-- Deliverables and Changes match `git diff` of the CLI, `docs/`, the size limits (`TOPICS_TOTAL`, `REFERENCES_TOTAL`, `pruning-driver` brief) and the scenario. The SVG change is one phrase in `<desc>`. `stack` refuses a batch that is not a stack (`delivery.py`), so "series and parallel keep the previous behaviour" holds. An old `take` event with no `crs` reads as None (`EventRecord.__getattr__`), so the plain overdue rule applies.
-- Autonomous decisions: the owner's ask for defaults is in `02-answers.md`; Q1-Q3 and the `crs` field are listed. No `issue:` line in `STATUS.md`.
-
-## Stated facts and boxes
-- "New or changed tests fail on the previous code": the base 19ec4d0 exported (`git archive`) to a temporary folder in the worktree, the head's tests laid over it, then removed. `pytest -c <export>/pyproject.toml --rootdir <export> -o pythonpath=skills/chantier/scripts/cli/src test_study_stack.py test_stack_due.py test_watch_stack.py test_next_stack_upkeep.py` -> `16 failed, 95 passed`. The failures are the new cases: the placed study and pruning CR in the chain, the release over a placed study, the `not in the chain:` lines, the unplaced-stack overdue rows, the watcher, and `take` recording `crs`. The scenario case: `evidence/scenario-before.md`, 331/337.
-- "Local gates: none is asked": AGENTS.md (the PR's CI is the pre-push gate).
-- "Evidence": `evidence/scenario-before.md` (HEAD 19ec4d0, unfixed, 331/337), `evidence/scenario-after.md` (337/337, 601.5 s); my run at f214b49 337/337 (`verify.md`).
-- "Review": `chantier log CR-671`: `r3 inspector approved at 19ec4d0d...`, `r3 approved at 19ec4d0, committed as f214b49a`.
-- "Verified": `verify.md`, claims 1-4.
-- "CI green" unchecked: `gh pr checks 718`: every Ubuntu and Windows job passes (windows 2/2 completed 05:09:21Z, before the body was posted); macOS 1/2 and 2/2 still pending.
-- Unit times: saved runs in the worktree's `scenario/results/`: 863.5 s unfixed (331/337), 718.9 s wall and 718.3 s unit (second run, 337/337), 601.5 s (third run).
+## The rest, against the copy of the last check (pr-body.checked-1.md), holds
+- As posted: `gh pr view 718 --json body` differs from `work/pr-body.md` by one trailing empty line; head 1e52a7c; `bodyHTML` renders headings, one `<details>` fold, six checked boxes; no image.
+- Diff: the `foreign_head.py` bullet matches `git show 1e52a7c5`. The four earlier wording points are applied.
+- Times: `scenario/results/`: 693.8 s last (also `verify.md`), 594.6 s, 601.5 s, 718.9 s earlier; 863.5 s unfixed.
+- No macOS check: `gh pr checks 718` lists none; commit 226aac3a, below this branch, moved the macOS jobs to `.github/workflows/macos.yml`.
+- `gh pr checks 718`: all 6 pass at 1e52a7c. Verified box: `verify.md` at 1e52a7c. Local gates box: AGENTS.md. Evidence box: `evidence/scenario-before.md`, `scenario-after.md`.
 
 ## Wording
-Wording: Known gaps: "718.3 s on an earlier run of this change" -> "718.9 s on an earlier run of this change"
-Wording: Known gaps: "When a CR joins the due ones after a stack driver's take, the 30 minutes count" -> "When a CR that was already ready before a stack driver's take joins the due ones after it, the 30 minutes count"
-Wording: Deliverables: "list the open study and pruning CRs with a PR that are not placed." -> "list the open study and pruning CRs with a PR that are not placed (not one held or parked, or waiting for such a CR)."
-Wording: Deliverables: "or another CR becomes ready." -> "or another CR joins the due ones."
+Wording: Test plan: "carried from the pass before the restack" -> "carried from the pass before the restack, the later commits touching no reminder or watcher file"
