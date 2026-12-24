@@ -34,6 +34,18 @@ watch: not running: for the Chief of Staff, start in the background: uvx --from 
 }
 ```
 
+## Round 2: the `then:` line's quoting, a link with an apostrophe
+
+The two outputs above are round 1's: the `then:` line now quotes that link `"..."`, not `'...'`.
+Same kind of throwaway repository, removed after; the printed `then:` arguments, unchanged, run by
+Windows PowerShell 5.1 and by `sh`.
+
+```text
+then: $CHANTIER seat take mcp:demo-thread --env Mac --title "[Battle] 💬 Demo · CoS" --link "[L'état](t3-thread://v2/env/demo)"
+```
+
+`seat.json` after each of the two runs: `"title": "[Battle] 💬 Demo · CoS"`, `"link": "[L'état](t3-thread://v2/env/demo)"`.
+
 ## `brief foreman` on an open batch
 
 ```text

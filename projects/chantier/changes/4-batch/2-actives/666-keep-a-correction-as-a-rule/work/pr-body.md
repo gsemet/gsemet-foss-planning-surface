@@ -1,0 +1,67 @@
+## Summary
+
+A correction you give an agent in a session can be lost, so you have to give it again. With this change, the Chief of Staff and the Griller offer once to keep a lasting correction as one line of the project's `AGENTS.md`, which every role reads.
+
+## Deliverables
+
+| Case | Outcome |
+| --- | --- |
+| Lasting correction, no batch open, yes | One line of `AGENTS.md`, on a branch and its PR |
+| Lasting correction, batch open, yes | An inbox item; the main checkout is not edited |
+| Lasting correction, no | Nothing written, not asked again, not in the retro |
+| Typo, wrong name or single value | No question |
+| "Keep this as a rule" | Kept with no question; one line says where |
+| Correction about chantier itself | Not asked; it goes to the retro (from a Griller, by way of the Chief of Staff) |
+
+The retro's list of problems now names corrections. The change is in the cards only: no new command and no CLI change.
+
+## Blast radius
+
+The rule changes how two roles behave in live sessions. It touches no code, and a plain `git revert` restores the previous behaviour.
+
+Grade: 1
+
+## Autonomous decisions
+
+The change was not discussed with the owner beforehand; these readings were taken by default, please check them.
+
+- Only the Chief of Staff and a Griller ask. On a yes the line goes to `AGENTS.md` on a branch and PR, or becomes an inbox item during a batch.
+- A correction about chantier reaches the retro as a note on the change request it came up on.
+- With no change request or batch to carry such a correction, the card adds nothing: it is left to the retro's offer.
+- The user is not asked before a chantier correction is noted.
+- "During a batch" includes a paused one.
+- A Griller working in a worktree commits nothing, so it sends the line to the Chief of Staff.
+
+## Known gaps
+
+- **UNVERIFIED:** the tests prove that the cards say the rule, not that a live session asks at the right moment.
+- A correction about chantier with no change request to carry it has no written route in the card.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- `chief-of-staff.md` and `griller-skill.md`: one paragraph each. The Griller's sits outside its "How you grill" section, which the board's Griller reads.
+- `topics/retro.md`: a correction by the user counts as a problem, except one they declined to keep.
+- `docs/use-cases.md`: two sentences for the user.
+- A new test checks the key phrases in the cards. The size caps of the cards and of the two briefs are raised.
+
+## Impacts
+
+The Chief of Staff and the Griller may ask one more question after a correction. Their briefs are a few hundred bytes longer.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Local gates
+- [ ] Evidence
+- [ ] Review
+- [ ] Verified
+- [ ] CI green
+
+</details>
+
+## Internal references
+
+CR-666 "Offer to keep a user's correction as a project rule".
