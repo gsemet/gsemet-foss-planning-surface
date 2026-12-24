@@ -31,3 +31,18 @@ Spec critic: yes, once the second pass is written (it changes what the user sees
 - Owner (2026-12-24, asked by the Chief of Staff): the CR follows `prototypes/01-flows`, not `02-one-page` (Q1 of the specification).
 - Owner (same ask): "change a model everywhere" is the replacement the specification describes, on the shown host only (Q3).
 - Chief of Staff, not the owner's answers: the specification's other defaults are taken.
+
+## Answers after the spec critic, 2026-12-24, 13:45 to 14:00 (question tool, in the Griller's session)
+
+NOT yet in `03-change-spec.md`, which was added to the batch before its critic was applied. These lines win over it, and over the "01-flows" line above.
+
+- Mock: the corrected `prototypes/02-one-page/` is the reference, not `01-flows` (asked again with the corrected page described: one single page, the fallback on each card).
+- "Newest" on T3 Code, for GPT and Gemini: the highest version chantier's catalogue knows, the same meaning on every host ("Newest Sol" is 6.2 today, "Newest Astra" 6.3). If T3 Code does not offer it, the next entry of the list is taken.
+- "Newest" on Copilot: offered, with a warning. The card and the notification say when a role becomes a generic agent, with every tool.
+- Notification: at the first start that uses the newer model, and on the Configuration page.
+- What the mock does not show: one closed "Details" per role (the agent, where each value comes from). "Other settings" and "Files read" leave the page.
+
+From the critic, told to the owner by the Griller (not the owner's own answers):
+
+- The Study flow follows CR-676: Researcher › Study Reviewer. This CR needs CR-676's result.
+- Claude Code: chantier starts an agent there with `opus` or `sonnet`, and Claude Code picks the version. The page offers families only on that host, says so in one line, and offers no pin.

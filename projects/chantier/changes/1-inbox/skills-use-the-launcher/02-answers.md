@@ -19,3 +19,7 @@ Destination: the running batch (batch-37).
 - handover (2026-12-24): **The Chief of Staff takes this CR and specifies it.** The owner, asked in the Chief of Staff's thread who plans the eleven CRs kept for batch-37, answered "Je les prends (Recommended)" (the Chief of Staff takes them). The Chief of Staff relayed it to the Griller through the Griller's pending question: stop the per-CR restatements, start no spec-writer, ask nothing more. The Griller read the owner's answer in that thread before complying. No restatement was accepted by the owner for this CR; the detail answers are the advisors' and the studies' recommendations, on the owner's word "Recommandations des advisors".
 
 Destination: the running batch (batch-37).
+
+## Owner's answer (2026-12-24, asked by the Chief of Staff)
+
+Yes: accept one new allow rule for the launcher. It is written to the user's settings only on their yes.
