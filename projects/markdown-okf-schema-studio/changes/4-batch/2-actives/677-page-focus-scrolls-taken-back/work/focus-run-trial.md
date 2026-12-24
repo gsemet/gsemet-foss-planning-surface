@@ -29,3 +29,20 @@
 | code copy: Tab to the button then Shift+Tab, tall block cut by the window's top | modules/codeCopy.ts:221 | pre, partly | 1020 -> 864 | yes | 864; reported | 984 (828); modules/codeCopy.ts:221 1020->828; pending 1, lost 37 px above; reported no [] (control yes) | yes |
 | code copy: Tab to the button then Shift+Tab, short block, 45 px of it left | none | | 449 -> 1273 | | no focus() call | | |
 | inline thread: Reply pressed with an empty field above the window | modules/inlineThread.ts:103 | textarea, above | 532 -> 191 | yes | 191; reported | 496 (154); modules/inlineThread.ts:103 532->154; pending 1, lost 36 px above; reported no [] (control yes) | yes |
+| find bar: Escape, the block that had the focus far above the match | modules/findBar.ts:649 | code.language-text, above | 1543 -> 41 | yes | 41; reported | 1507 (41); modules/findBar.ts:649 1543->41; pending 1, lost 36 px above; reported no [] (control yes) | yes |
+| find bar: Close button, the block that had the focus far above the match | modules/findBar.ts:649 | code.language-text, above | 1543 -> 41 | yes | 41; reported | 1507 (41); modules/findBar.ts:649 1543->41; pending 1, lost 36 px above; reported no [] (control yes) | yes |
+| find bar: Ctrl+F again from the bar, page scrolled | modules/findBar.ts:588 | input, inside | 1543 -> 1543 | no | 1543; not scrolled |  |  |
+| find bar: window focused again with the focus on the page | modules/findBar.ts:670 | input, inside | 1543 -> 1543 | no | 1543; not scrolled |  |  |
+| dialog: confirmation closed with Cancel, the focused block above the window | features/hostDialogs.ts:99 | code.language-text, above | 1500 -> 41 | yes | 41; reported | 1464 (41); features/hostDialogs.ts:99 1500->41; pending 1, lost 36 px above; reported no [] (control yes) | yes |
+| dialog: confirmation closed with Escape, the focused block above the window | features/hostDialogs.ts:99 | code.language-text, above | 1500 -> 41 | yes | 41; reported | 1464 (41); features/hostDialogs.ts:99 1500->41; pending 1, lost 36 px above; reported no [] (control yes) | yes |
+| dialog: confirmation answered, the focused block above the window | features/hostDialogs.ts:99 | code.language-text, above | 1500 -> 41 | yes | 41; reported | 1464 (41); features/hostDialogs.ts:99 1500->41; pending 1, lost 36 px above; reported no [] (control yes) | yes |
+| dialog: Tab and Shift+Tab round the dialog's ends | features/hostDialogs.ts:133 | button, inside | 1500 -> 1500 | no | 1500; not scrolled |  |  |
+| dialog: Tab and Shift+Tab round the dialog's ends | features/hostDialogs.ts:132 | button, inside | 1500 -> 1500 | no | 1500; not scrolled |  |  |
+| dialog: file picker opened, the focused block above the window | features/hostDialogs.ts:234 | input, inside | 1500 -> 1500 | no | 1500; not scrolled |  |  |
+| comment box: opened with Ctrl+Alt+M, the selection scrolled away | modules/commentCompose.ts:593 | textarea, above | 1200 -> 1200 | no | 1200; not scrolled |  |  |
+| comment box: Escape with a draft, page scrolled away (Keep editing focused) | modules/commentCompose.ts:366 | button, above | 1200 -> 1200 | no | 1200; not scrolled |  |  |
+| comment box: Keep editing by Escape, page scrolled away | modules/commentCompose.ts:351 | textarea, above | 1200 -> 1200 | no | 1200; not scrolled |  |  |
+| thread popover: Escape with a typed reply, page scrolled away | ERROR | page.waitForSelector: Timeout 8000ms exceeded. | | | | | |
+| thread popover: Keep editing, page scrolled away | ERROR | page.waitForSelector: Timeout 8000ms exceeded. | | | | | |
+| label rename: opened on a label at the window's bottom | modules/labelRename.ts:161 | input, inside | 0 -> 0 | no | 0; not scrolled |  |  |
+| contents column: Escape with the focus inside the open overlay | none | | 900 -> 900 | | no focus() call | | |
