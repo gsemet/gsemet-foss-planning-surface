@@ -25,6 +25,8 @@ sequenceDiagram
     Page->>Page: scroll to the next match, once
 ```
 
+Tried in a real VS Code window on Windows with the text editor beside the preview: on the previous code the next match stays outside the window after Replace; at `8765e1e` it is in view.
+
 No screenshot: the change is where the page scrolls after an action.
 
 ## Changes
@@ -54,18 +56,19 @@ Grade: 2
 
 ## Known gaps
 
-- The test in a real VS Code window (the text editor following the preview included) passed locally on Windows; it was not run against the previous code.
 - If the new content is rendered before the replacement is answered, and Enter is pressed between the two, the late answer moves the current match back. This order was not seen from a real host.
 - A Replace all that changes nothing keeps the current match, where the requirement's row says the first match left becomes current.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (they fail on the previous code): Chromium, page, session and real VS Code window tests; the tests of what must not move pass on both, as intended
+- [x] Evidence: before at `e3d7080`, after at `8765e1e`
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` at `8765e1e`: pass
 - [x] Review: approved at `8765e1e`
-- [ ] CI green
+- [x] Verified at `8765e1e`
+- [x] CI green at `8765e1e`
 
 ## Internal references
 
