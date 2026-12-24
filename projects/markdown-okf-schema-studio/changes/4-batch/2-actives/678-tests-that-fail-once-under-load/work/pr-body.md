@@ -65,7 +65,7 @@ Grade: 2
 
 ## Known gaps
 
-- A contrived line can now cost far more than before: a 20,000-character Markdown line made of `*a ` repeated takes about 19 to 30 s to colour, as measured twice, where the time limit cut it at about 1 s. A shorter length would bound it.
+- A contrived line can now cost far more than before: a 20,000-character Markdown line made of `*a ` repeated takes about 19 to 30 s to colour, as measured by two readings, where the time limit cut it at about 1 s. A shorter length would bound it.
 - When the system cannot say which process is the parent of an overdue record, the runner still stops that process id.
 - Failures 7 and 10 are not reproduced, and neither is the gitleaks event of failure 9.
 - **UNVERIFIED:** that the missing byte order mark caused the CI failure of failure 8.
@@ -83,8 +83,9 @@ Grade: 2
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates at `f3664a6`: every step of `just check` passed; the unit step ran 8423 tests, 0 failed
-- [x] Review: approved, committed as `f3664a6`
+- [x] Local gates at `31f60ba`: `just check` passed
+- [x] Verified at `31f60ba`
+- [x] Review: approved at `31f60ba`
 - [ ] CI green
 
 ## Internal references
