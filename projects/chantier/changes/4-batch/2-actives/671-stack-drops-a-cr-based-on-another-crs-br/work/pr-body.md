@@ -59,7 +59,7 @@ A stack driver sees which study or pruning PRs it has not placed and must name t
 - [x] Evidence: before on the unfixed code, after on the code now committed as `46a4422` (`stack` unit 331/337, then 337/337)
 - [x] Review: approved, committed as `46a4422`; the later move of the refusal to its own module approved, committed as `1e52a7c`
 - [x] Verified at `1e52a7c`: the chain, push, forge stack and `ship` refusal by the scenario's `stack` unit (337/337); the overdue reminder by the real CLI on hand-written PR and hand-back records, carried from the pass before the restack
-- [ ] CI green at `fcb339c`
+- [x] CI green at `1e52a7c` (every check listed on the PR passed)
 
 </details>
 
