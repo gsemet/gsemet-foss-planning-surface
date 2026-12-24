@@ -1,0 +1,6 @@
+restored: True
+Traceback (most recent call last):
+  File "C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\680-shorter-agents-md\work\verifier\rename.py", line 22, in <module>
+    assert lines.count(old) == 1, old
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'## No setup, the files written and the network'

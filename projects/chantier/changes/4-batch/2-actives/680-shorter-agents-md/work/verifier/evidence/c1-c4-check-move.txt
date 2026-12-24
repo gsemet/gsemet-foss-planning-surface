@@ -1,0 +1,62 @@
+== C1: word-by-word, AGENTS.md bullets at b0979ff vs CONSTITUTION.md sections at 59ecf6a
+-- No setup, the files written and the network: 918 words before, 932 after
+   replace: '`CONSTITUTION.md`),' -> '"`login` and `logout`"),'
+      context: ... the user's profiles (`chantier login`, see "`login` and `logout`"), only say where ...
+   replace: '`CONSTITUTION.md`),' -> '"The forge calls of the batch\'s commands"),'
+      context: ... user's own `gh` or `glab` (see "The forge calls of the batch's commands"), `chantier push`'s push ...
+   replace: '`CONSTITUTION.md`),' -> '"The end of a batch\'s last CR"),'
+      context: ... branches at a batch's end (see "The end of a batch's last CR"), and, on the ...
+   edits: 3
+   paragraphs: 1; each ends a sentence: True
+   lines that Markdown would read as list, heading, quote or code: []
+-- The package and how it runs: 492 words before, 492 after
+   edits: 0
+   paragraphs: 3; each ends a sentence: True
+   lines that Markdown would read as list, heading, quote or code: []
+
+== C1b: the rest of CONSTITUTION.md (new sections removed) against the base
+   --- 
+   +++ 
+   @@ -4,4 +4,8 @@
+   -Chantier Board, the forge reader, the watchers and the planning sync read, write or run. It is part
+   -of the project's rules, with the same rank as `AGENTS.md`, which sends here. It is read by section:
+   -before you change what a command, the Chantier Board, a watcher or the planning sync reads, writes
+   -or runs, read its section. A new exception is written here, not in `AGENTS.md`.
+   +Chantier Board, the forge reader, the watchers and the planning sync read, write or run. It also
+   +holds the no-setup rule (the configuration, the files written, the network, the tool to install) and
+   +how the CLI's Python package is built and run. It is part of the project's rules, with the same rank
+   +as `AGENTS.md`, which sends here. It is read by section: before you change what a command, the
+   +Chantier Board, a watcher or the planning sync reads, writes or runs, read its section. Read "No
+   +setup, the files written and the network" before you add or change a configuration, a written file,
+   +a use of the network or a tool to install, and "The package and how it runs" before you run chantier
+   +another way or change its package. A new exception is written here, not in `AGENTS.md`.
+   @@ -11,0 +16,2 @@
+   +- No setup, the files written and the network
+   +- The package and how it runs
+
+== C2: AGENTS.md
+   bullet equals the specification's, words: True
+   bullet equals the specification's, words: True
+   replace: base lines 31-63 (33) -> head lines 31-33 (3)
+   replace: base lines 85-85 (1) -> head lines 55-55 (1)
+   replace: base lines 87-121 (35) -> head lines 57-60 (4)
+   markdown link to CONSTITUTION.md in AGENTS.md: []
+   section named by the moved text: `login` and `logout`: ['### `login` and `logout`']
+   section named by the moved text: The forge calls of the batch's commands: ["## The forge calls of the batch's commands"]
+   section named by the moved text: The end of a batch's last CR: ["## The end of a batch's last CR"]
+
+== C3: bytes of the blobs (git show)
+   AGENTS.md at b0979ff: 16914 bytes, CR bytes 0, lines 155
+   AGENTS.md at 59ecf6a: 8084 bytes, CR bytes 0, lines 94
+
+== C4: names, headings, index
+   'No setup, the files written and the network': in AGENTS.md 2, heading 1, index 1
+   'The package and how it runs': in AGENTS.md 1, heading 1, index 1
+   index equals the headings in order: True
+   index order: ['The scope of the CLI and how a tool is added', 'No setup, the files written and the network', 'The package and how it runs', "The end of a batch's last CR"]
+
+== C8: the PR body as read from the forge
+   quoted bullets: 2
+   quoted bullet equals AGENTS.md at 59ecf6a, words: True
+   quoted bullet equals AGENTS.md at 59ecf6a, words: True
+   sizes line: `AGENTS.md`, counted with LF line ends: 16,914 bytes before, 8,084 after.
