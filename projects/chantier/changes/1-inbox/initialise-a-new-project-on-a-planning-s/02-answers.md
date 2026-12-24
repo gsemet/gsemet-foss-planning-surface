@@ -77,3 +77,15 @@ Destination: the running batch (batch-37).
 - eleven-answer (2026-12-24): **After the two studies, the user chose the CRs for batch-37.** Asked which of eleven proposed CRs go in batch-37 (1 workers wait in slices, 2 native spec-writer on T3 Code, 3 shorter AGENTS.md, 4 summary commands and help, 5 ci page and PR template, 6 a worker's start, 7 launcher, 8 Foreman prompt, 9 scorecard targets, 10 lighter Driver card in reduced form, 11 init), the user answered "(Recommandé) Les onze". Asked how to end the grill: "(Recommandé) Recommandations des advisors" (the Griller applies the advisors' recommended answers, shows a restatement per CR and asks only what is truly the user's choice). Note: the message holding the table of the eleven (gain, architecture, impact) was refused by the host for its length, so the user answered on the questions' own text; the detail is shown again in each CR's restatement.
 
 Destination: the running batch (batch-37).
+
+## Q12. Grilled enough, destination confirmed (2026-12-24)
+
+The user: "c'est bon, tu peux l'envoyer dans ce batch". Grilled enough. batch-36 is closed; the running batch is batch-37.
+
+Destination: running batch batch-37.
+
+- init-surface-open: **Choices still the owner's.** The advisor's reduced scope reverses answers the owner gave: no `--create-repo` (Q5, Q9, Q10), no migration from `.agents/changes/` (Q7), and `surface-getting-started` kept apart. It keeps: `init --project` creates the project folder with `checkout.yml` and a `project.md` skeleton, never overwrites (Q6), and ends with `left:` lines (Q4), one of them a missing long gate command; gate detection stays the agent's (`init-checks`). The owner has not confirmed these cuts, and the restatement refused at Q11 is still owed. Above CR-659 and CR-661.
+
+- handover (2026-12-24): **The Chief of Staff takes this CR and specifies it.** The owner, asked in the Chief of Staff's thread who plans the eleven CRs kept for batch-37, answered "Je les prends (Recommended)" (the Chief of Staff takes them). The Chief of Staff relayed it to the Griller through the Griller's pending question: stop the per-CR restatements, start no spec-writer, ask nothing more. The Griller read the owner's answer in that thread before complying. No restatement was accepted by the owner for this CR; the detail answers are the advisors' and the studies' recommendations, on the owner's word "Recommandations des advisors".
+
+Destination: the running batch (batch-37).

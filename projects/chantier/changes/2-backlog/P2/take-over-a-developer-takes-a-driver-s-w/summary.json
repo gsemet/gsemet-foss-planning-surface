@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Take over: a human takes a Driver's work, then hands it back",
-  "summary": "Grill open: user-only trigger; handover state; paused Driver read-only but the human's session can talk with it; same worktree; push, then a new Driver re-checks all.",
+  "summary": "Grilled; destination running batch. Handover state, paused Driver talks with the human, amendments noted, new Driver re-proves. Spec next.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "d46ebcbe5495fe92232f2e9f0ea3b6ff94ac16c20d92002983e8fc66bf4ff910",
-    "02-answers.md": "224814aa23480a8c5f9514251734dc00f3943fbe80e2aefcb1a7049dc19a4c11",
+    "02-answers.md": "a9a077a545deb8ed5dc2ac95d073264e8ee6095f324f5269ed7f6f913d80e775",
     "intake/request.md": "9713aaade96068c2ddd4803fda52aec768086124e6ae7a7d80b528b06b7580b4"
   },
-  "summarized": "2026-12-19T23:51:28Z"
+  "summarized": "2026-12-24T11:07:37Z"
 }

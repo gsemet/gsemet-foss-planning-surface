@@ -1,0 +1,11 @@
+$ chantier file Why is it slow --title Why is it slow
+filed .agents/changes/1-inbox/why-is-it-slow; write the intent and grill the CR here
+(exit 0)
+# the study wrote 04-study-report.md
+folders:
+  1-inbox/why-is-it-slow: 04-study-report.md, intake
+$ chantier triage why-is-it-slow --done --note the owner's words
+archived .agents/changes/5-archives/261224-1107-why-is-it-slow: done with no PR, no batch
+(exit 0)
+folders:
+  5-archives/261224-1107-why-is-it-slow: 04-study-report.md, delivery.md, intake

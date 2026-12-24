@@ -193,3 +193,10 @@ The user corrects the Griller's model (strict matching by the CLI, tags required
 
 ## Q44 Slots are a hard limit (2026-12-24)
 The user: yes, slots protect an environment and allot a number of places; they are a limit we set ourselves. The Foreman does not go over them. Tags advise, slots limit.
+
+## Q45 Grilled enough, destination (2026-12-24)
+The user: finalize the grill and send it to the Chief of Staff, to be planned in the current batch. This replaces Q39.
+
+Proposed by the Griller, not answered by the user (the specification must not state them as the user's decisions): a free sentence per environment beside its tags; one line from the Foreman saying why it chose an environment; how an environment's slots combine with `surface.slots`.
+
+Destination: running batch batch-37.

@@ -33,3 +33,20 @@ The user's requirement: the session that has the hand during a handover must be 
 
 ## Destination (2026-12-20)
 Destination: next batch (the user's answer at the first "grilled enough?"; the user then said "not enough", so the grill goes on and the CR is not yet placed).
+
+## Q10 The human may amend the work during the handover (2026-12-24)
+The user's words: a handover is a session the user creates to attach to the Driver's worktree, take what they want from the environment of their choice (under the Griller's, i.e. chantier's, advice), carry on, then hand back. The new Driver takes the work back, checks it against the specification and brings it to the expected quality. Care point: during the handover the user may have amended the specification or added their own features or changes. The Driver must take them into account and they must be recorded clearly (what the user added or changed, where it departs from the specification), so the Driver neither reverts them as deviations nor leaves them unproved. Refines Q8: the re-check is made against the specification as amended. Open for the spec: where the amendment is written (the CR's specification, a handover note), who amends the specification, and how the Verifier proves an addition the specification did not have.
+
+## Q11 How the human's amendments are recorded (2026-12-24)
+The human's session writes a dated handover note in the CR (what was added or changed, why). At the return, the specification is amended to reflect it, and the new Driver reads the amended specification as its reference.
+
+## Q12 An addition outside the specification (2026-12-24)
+The new Driver keeps it and proves it like the rest: review, long gate and Verifier cover it, and the report marks it as the user's addition.
+
+## Q13 Paused Driver unreachable (2026-12-24)
+The human goes on with `handoff` and `log`, without the Driver. The Driver is marked unreachable and its lease stays suspended; the hand-back is the usual one.
+
+## Q14 Grilled enough, and destination (2026-12-24)
+Grilled enough: yes, after the full restatement. Destination: the running batch (the user's word: not the next batch). The specification is written now; the Chief of Staff is told once it is final.
+
+Destination: running batch
