@@ -59,7 +59,7 @@ Grade: 2. The scroll anchoring of the preview is shared by many features; a plai
 - [x] New or changed tests (they fail on the previous code). On the previous code, the three new headless Chromium tests fail (folded section: page stays at the top; heading at 118 px instead of 82 px; next match: page goes back), and the extended find test fails in a real VS Code window. The new Chromium file passes 10 runs of 10, 6 to 8 s per run; the script that runs it (`test:breakout`) went from 130 s to 133 s.
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates at `6cb2f62`: `just preflight` failed on this Windows machine. Its unit step failed on 2 tests, and its security scan because the secret scanner was not found for the packaged extension. The two test files pass alone, and `just security-scan` run alone passes with 0 blocking findings. Earlier `just check` runs failed the same way, on a different timing or highlighting test each time. **UNVERIFIED:** `just preflight` has not passed in a single run on this machine.
+- [ ] Local gates at `6cb2f62`: `just preflight` failed on this Windows machine. Its unit step failed on 3 tests, and its security scan because the secret scanner was not found for the packaged extension. The three test files pass alone, and `just security-scan` run alone passes with 0 blocking findings. Earlier local `just check` runs also failed, on other timing or load tests or on faults since fixed. **UNVERIFIED:** `just preflight` has not passed in a single run on this machine.
 - [x] Review: approved at `6cb2f62`
 - [x] CI green at `6cb2f62`: pull request checks and the full run with real VS Code windows
 
