@@ -70,8 +70,8 @@ class Board:
         )
         return res.status, res.json()
 
-    def settle(self, ms=700):
-        self.page.wait_for_load_state("networkidle")
+    def settle(self, ms=1800):
+        # the HTTP binding polls, so the network never goes idle: a fixed wait
         self.page.wait_for_timeout(ms)
 
     def card(self, role):
