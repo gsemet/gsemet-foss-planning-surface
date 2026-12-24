@@ -1,8 +1,6 @@
-test: fail the equality tests on a page they cannot edit
+test: record the new durations of the equality shards
 
-A shipped test document that gives the equality tests nothing to edit now
-fails them instead of passing, and the review comments guide is really
-edited. A pull request that changes only one of these documents runs the
-equality job, without the rest of the visual stage.
+Contributors who rebalance the equality shards start from the durations
+measured with the review comments guide really edited.
 
 Assisted-by: Claude:Sonnet-5.6

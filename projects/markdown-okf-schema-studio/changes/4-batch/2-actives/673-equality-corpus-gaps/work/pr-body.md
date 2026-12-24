@@ -28,7 +28,16 @@ A shipped document with nothing to edit now fails the tests, and the message nam
 
 ## Impacts
 
-No visual change and no product change: only tests, CI, requirements and documentation. A pull request that changes only one of the two shipped test documents now runs the `equality` job. The job takes longer, since the review comments guide now has cases.
+No visual change and no product change: only tests, CI, requirements and documentation. A pull request that changes only one of the two shipped test documents now runs the `equality` job. The review comments guide now has cases, in shard 4. Durations of the four `equality` jobs:
+
+| Shard | Before (CI run 51473419657) | With this change (CI run 51498131829, `aa193c3`) |
+| --- | --- | --- |
+| 1 | 413 s | 441 s |
+| 2 | 379 s | 348 s |
+| 3 | 356 s | 304 s |
+| 4 | 402 s | 430 s |
+
+One run each, and runs vary. Shard 4 is not the slowest, so no document moves between shards. Each shard runs the same cases as before; shard 4 also runs the nine Studio cases of the review comments guide, and its nine page cases now edit it.
 
 ## Blast radius
 
@@ -60,10 +69,10 @@ Grade: 3 (it changes which CI jobs run on a pull request and what the final chec
 - [x] New or changed tests (they fail on the previous code): with the previous editable-paragraph pattern, the new check fails on the review comments guide, and it passes with the new one (run before the commit)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [x] Local gates at `aa193c3`: `just check` passed. On the same tree before the commit, `just ci-equality 4` passed (159 tests, 133 passed, 0 failed, 26 to-do; the review comments guide shows 9 page cases passed and 9 Studio to-dos)
-- [x] Review: approved at `cc2e3a2` with the change uncommitted, committed as `aa193c3`
-- [ ] Verified at `aa193c3`
-- [ ] CI green at `aa193c3`
+- [x] Local gates at `aa193c3`: `just check` passed. On the same tree before the commit, `just ci-equality 4` passed (159 tests, 133 passed, 0 failed, 26 to-do; the review comments guide shows 9 page cases passed and 9 Studio to-dos). The later commit `9d7df50` changes one comment: `just compile`, `just format` and `just check-limits` passed
+- [x] Review: approved at `aa193c3` with the comment uncommitted, committed as `9d7df50`
+- [ ] Verified at `9d7df50`
+- [ ] CI green at `9d7df50`
 
 ## Internal references
 
