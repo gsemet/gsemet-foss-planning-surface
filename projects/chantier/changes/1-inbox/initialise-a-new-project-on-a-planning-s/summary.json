@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "title": "Initialise a new project on a planning surface",
-  "summary": "Grilled enough, bound for batch-37. CLI init creates a surface project (project.md, checkout.yml, chantier.yaml, clone, optional repo creation, migration by move), re-runnable, checks what is left. Spec being written.",
+  "summary": "chantier init --project creates a surface project (project.md, checkout.yml, chantier.yaml, folders), re-runnable, never overwrites, ends with what is left. Specified for batch-37 on the reduced scope: no repo creation, no migration. The owner still has to confirm these cuts.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "283c0a645eee905e528f59cdf988f9ae21c1dec97e12a980636a8ad38ed33349",
     "02-answers.md": "9f25eada2cdeae958165f403b204c4d3dc66c1da60ed39aa1e098fdd9fb0a2b4",
+    "03-change-spec.md": "d552f0f6f0daa1079e9792e15bed83f6ed594086952098cb8aa26c4a2c01f22c",
     "intake/request.md": "1f94cae72f90aff9ce72742e1da43f0f8353b25f73ad068f893e8c9a5fdd0f5b"
   },
-  "summarized": "2026-12-24T11:08:03Z"
+  "summarized": "2026-12-24T11:11:06Z"
 }

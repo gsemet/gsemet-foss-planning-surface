@@ -209,3 +209,7 @@ Answered by the user; the three points Q45 listed as only proposed are now decid
 4. The Foreman gives its reason in one line only when a Driver goes elsewhere than the user's main machine ("CR-612 -> Mac, needs the GPU"); nothing for the ordinary case.
 
 Destination: running batch batch-37.
+
+## Q47 The Configuration page is being redesigned in another CR (2026-12-24)
+The user: this CR depends on the redesign of the Configuration page (`config-page-roles-as-flows-one-focused-c`, grilled in another session). The two Grillers agree on which depends on the other (for example this one after the redesign), then send both to the Chief of Staff, all of it for the running batch.
+Proposed by this Griller to the other, no answer yet: the redesign first; the page part of this CR as a small CR of its own after it; the rest does not touch the page and does not wait.
