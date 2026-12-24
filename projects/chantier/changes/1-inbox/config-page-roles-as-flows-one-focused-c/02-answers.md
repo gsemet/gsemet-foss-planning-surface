@@ -16,3 +16,15 @@ Subject: the Configuration page (Models tab) of Chantier Web, drawn as flows of 
 - Owner (2026-12-24): the configuration pages are too long and too complex. Reorganise the whole configuration UI, not the Models tab alone, after the reference picture, so that it is simple and direct to use. A free hand for the mock: `prototypes/02-one-page/`. What the mock proposes is not yet approved.
 - The other Griller (CR `run-drivers-on-other-t3-code-environment`), 2026-12-24: this CR goes first and owns the page's layout and components; an "Environments" section comes after it, in a small CR of its own, under Settings. Agreed between the two Grillers, for the owner to confirm. This CR's destination is not decided.
 - The same Griller, 2026-12-24: the section writes the `environments` key of the surface root's `chantier.yaml` (`name`, `tags`, `slots`, `about`, and `main` on the entry that runs the Board; the mock marks it). They declare the dependency. They relay that the owner asked for both CRs to go to the running batch once the two Grillers agree; the owner has not confirmed it in this session yet.
+
+## Go of 2026-12-24, 13:27 (asked by the Griller)
+
+The Griller showed mock 02 (then with two tabs, and no fallback on the cards) and asked three questions, each with its recommendation. The owner answered "ok lance", read as yes to all three:
+
+- Which mock holds (the specification's Q1): `prototypes/02-one-page/` is the reference; `01-flows` is not any more. It was then changed to keep the owner's answers to the Chief of Staff of the same day: one single page (Team and Settings are jump links, not tabs), the first fallback on each card, a model replaced everywhere on the host shown.
+- "Newest <family>": a newer model is used at once when chantier knows it, with a notification to the owner; no yes is asked first. An exact version can be pinned. This is the owner's yes, by family, to the rule "no model outside the role's list".
+- Order (Q2): this CR first, the "Environments" section in the later small CR of `run-drivers-on-other-t3-code-environment`.
+- The model replaced everywhere (Q3): on one host at a time, as drawn. The effort is set per role in the editor; the mock offers none in that line.
+
+Destination: running batch batch-37.
+Spec critic: yes, once the second pass is written (it changes what the user sees, the models' names and what a start uses).

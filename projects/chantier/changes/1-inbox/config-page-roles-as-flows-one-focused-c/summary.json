@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Configuration on one page: role flows, one focused card, latest models",
-  "summary": "Specified: one page per host with role cards in flows (fallback visible), choices and effort edited below, 'latest Opus' aliases, a model replaced everywhere, then Limits and Timing. Open: which mock holds, 01-flows or the unapproved 02-one-page.",
+  "summary": "One Configuration page per host: role cards in flows (fallback visible), choices and effort edited below, 'Newest Opus' by family with a notification, a model replaced everywhere, then the settings. Mock 02 approved; specification to update to it.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "b02dda95c6018eaa8fa381e0ecbc359bfe2a85fa6932a2374932b3b3a957939e",
-    "02-answers.md": "91ccc059774dfe57df752877364db9e4159b7f89be41814b1908c2af462d4fee",
+    "02-answers.md": "2d6f1039671086e6aba0b06eb03a32954291573d4927b22d101044b5c63b2638",
     "03-change-spec.md": "67a0c7f937e0524c3afe96a793e1a221e8063a4a9fdf3ea441720a22e315f712",
     "intake/request.md": "b32682861f0b06d74ff2727a389d417319b25e3961e32a196169a24a615c2d62"
   },
-  "summarized": "2026-12-24T12:24:36Z"
+  "summarized": "2026-12-24T12:30:15Z"
 }

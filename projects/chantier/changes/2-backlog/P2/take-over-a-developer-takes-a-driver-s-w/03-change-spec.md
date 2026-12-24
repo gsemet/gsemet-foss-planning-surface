@@ -23,7 +23,13 @@ From `02-answers.md`:
 - **Q12**: an addition outside the first specification is kept and proved like the rest, and the report marks it as the user's addition.
 - **Q13**: when the Driver cannot be reached, the user goes on with `handoff` and `log`. The Driver is marked unreachable, its lease stays suspended, and the return is the usual one.
 
-Points the answers leave open are written below as **proposed (P1 to P6)**. Each one is a question at the end.
+- **Q14**: grilled enough; destination, the running batch.
+- **Q15**: a handed-over CR frees its Driver's slot, in the batch and on the surface. At the return the new Driver takes the first free slot, before queued CRs.
+- **Q16**: the user's own session amends the specification, before `order return`, and shows it to the user for approval. No spec-writer.
+- **Q17**: the user's session asks how many rounds to grant and uses the existing `order rounds`. A return never restores the count; at the round limit, `order return` prints the command.
+- **Q18**: direct conversation with the paused Driver on T3 Code only. On Claude Code and Copilot, the unreachable path (`handoff` and `log`).
+- **Q19**: only a `working` or `blocked` CR is handed over. A `ready` CR is taken back first; a release CR never is.
+- **Q20**: the CR keeps its place in the stack. The CRs above wait for the return, and nobody else rebases or pushes its branch meanwhile.
 
 ## What changes
 
@@ -31,7 +37,7 @@ Points the answers leave open are written below as **proposed (P1 to P6)**. Each
 
 `order handover <cr> [--note "<why>"]` is an order like the others: the user's word, recorded at once, from any session where the user gives it.
 
-**From which state** (proposed, P5): a `working` CR, or a `blocked` one. Every other case is refused (exit 2), nothing written, with its way out:
+**From which state** (Q19): a `working` CR, or a `blocked` one. Every other case is refused (exit 2), nothing written, with its way out:
 
 | CR | Way out named |
 | --- | --- |
@@ -52,7 +58,7 @@ Points the answers leave open are written below as **proposed (P1 to P6)**. Each
 
 A Driver that does not answer the pause is stopped by the host's means (`host stop-driver`) before `order done`, and marked unreachable. A CR that was `blocked`, with no Driver at work, is given at once.
 
-**What the command prints**: the line for the steering session, then one block for the user to paste in the session they open. The block holds the CR and its title, the worktree and branch, the CR's folder, the specification, how to reach the Driver, the `CLI ($CHANTIER):` line, and `Read $CHANTIER help cr-handover first`. chantier starts no session: the user creates it (Q10).
+**What the command prints**: the line for the steering session, then one block for the user to paste in the session they open. The block holds the CR and its title, the worktree and branch, the CR's folder, the specification, how to reach the Driver (or, on a host where the user's session cannot, that it cannot, and to use `handoff` and `log`), the `CLI ($CHANTIER):` line, and `Read $CHANTIER help cr-handover first`. chantier starts no session: the user creates it (Q10).
 
 ### 2. While the CR is handed over
 
@@ -68,9 +74,9 @@ A Driver that does not answer the pause is stopped by the host's means (`host st
 - Allowed, read-only, and renewing nothing: `handoff`, `log`, `lease <cr>`, `next <cr>`, `access <cr>`, `status`.
 - `order note`, `order rounds`, `order drop` and `order merged` stay the user's. A drop or a merge ends the handover.
 
-**Slot** (proposed, P1): the CR holds no slot, in the batch or on the surface (`rails.held`, `core/slot_series.py`). After the return it takes the first free slot, before any queued CR, as an unheld CR does.
+**Slot** (Q15): the CR holds no slot, in the batch or on the surface, from the order on (`rails.held`, `core/surface_slots.py`, `core/slot_series.py`). After the return it takes the first free slot, before any queued CR: the return is one more ground in `status/takeable.py`, beside the unheld CR's. If no slot is free, it waits for one.
 
-**Stack or series** (proposed, P6): the CR keeps its place, like any `blocked` CR. Nobody rebases or pushes its branch while the user has it. A `rebase:` that falls due waits for the return.
+**Stack or series** (Q20): the CR keeps its place, unlike under `order hold`. Only the user's session rebases or pushes its branch: the Driver, the stack driver and a conflict resolver do not. The CRs above it wait to be restacked until the return, and a `rebase:` that falls due on the CR waits for it too.
 
 **No false alarm**: a handed-over CR is never shown as a lost Driver, a stale lease, a free slot's takeable CR or an ask waiting for the user. The batch does not end while one is open.
 
@@ -85,10 +91,12 @@ A new host row, `message-paused-driver`, in the three `references/hosts/*.json`,
 | Host | Means | Mark |
 | --- | --- | --- |
 | T3 Code | `t3_thread_send` to the Driver's thread, with its `environmentId` when it is on another linked environment; the Driver answers the same way | untested until C9 |
-| Claude Code | only the session that started a Driver can message it, so the user's session cannot (proposed, P4): the unreachable path | untested |
-| Copilot | as Claude Code (P4) | untested |
+| Claude Code | only the session that started a Driver can message it, so the user's session cannot (Q18): the unreachable path | untested |
+| Copilot | the unreachable path (Q18); a direct message was never tried there | untested |
 
-**Unreachable (Q13)**: when the host refuses the message or no answer comes, the session tells the user and runs `order handover <cr> --unreachable --note "<the host's text, or no answer>"`. It adds the mark to the open handover, changes nothing else, and is shown wherever the state is. The user goes on with `handoff` and `log`.
+The steering session still pauses the Driver by its own means on every host (section 1). Nothing relays the user's questions through the Foreman.
+
+**Unreachable (Q13)**: when the host has no direct message (Claude Code, Copilot), refuses it, or no answer comes, the session tells the user and runs `order handover <cr> --unreachable --note "<the host's text, or no answer>"`. It adds the mark to the open handover, changes nothing else, and is shown wherever the state is. The user goes on with `handoff` and `log`.
 
 ### 4. What the user's session does
 
@@ -98,8 +106,8 @@ New topic `topics/cr-handover.md`, the page the pasted block names. It is advice
 - Read the specification, `handoff` and `log`, then ask the Driver what is missing.
 - Commit on the CR's branch and push it with git. Rebase rather than merge. After a rebase, `--force-with-lease` on this branch only. chantier's own `push` is the Driver's and stays refused.
 - Write `work/handover-<YYYYMMDD-HHMM>.md` in the CR's folder: each thing added or changed, why, and where it departs from the specification. One note per handover, completed as the work goes.
-- Before the return, the specification is amended (proposed, P2: by this session, shown to the user). A section `## Amended by the user, <date>` lists each addition or change. A sentence it replaces is corrected in place. Each addition gets its own new evidence id; no id is renumbered or reused. `02-answers.md` gets the user's decisions, then `summary lint` and `summary set`.
-- Tell the user when the CR is at its round limit, and ask how many rounds the new Driver gets (proposed, P3).
+- Before the return, this session amends the specification itself, from the note, and shows the text to the user for approval (Q16). No spec-writer is started. A section `## Amended by the user, <date>` lists each addition or change. A sentence it replaces is corrected in place. Each addition gets its own new evidence id; no id is renumbered or reused. `02-answers.md` gets the user's decisions, then `summary lint` and `summary set`.
+- Before the return, tell the user how many rounds the CR has left, ask how many to grant the new Driver, and record the answer with `order rounds <cr> --note <n>` (Q17).
 - Give the CR back on the user's word only.
 
 The topic is named `cr-handover` because `help handover` already means the Chief of Staff's seat. That page gets one line pointing here, and this one points back.
@@ -117,23 +125,24 @@ The topic is named `cr-handover` because `help handover` already means the Chief
 
 When the specification did not change although the head did, the command goes through and prints one line asking whether the note's additions are in it. When the worktree is not on this machine, the git checks are skipped, and the output and the event say `not checked: the worktree is not on this machine`.
 
-**What it records**, so that a push made by hand is known to the Board (Q4): an event with the head before and after, the commits between them, the pushed head, the note's path, and whether the specification changed. The suspended lease ends, so the old Driver's number is `claim lost`. The CR reads `blocked`, `returned: order O-<n>`, and is takeable at once.
+**What it records**, so that a push made by hand is known to the Board (Q4): an event with the head before and after, the commits between them, the pushed head, the note's path, and whether the specification changed. The suspended lease ends, so the old Driver's number is `claim lost`. The CR reads `blocked`, `returned: order O-<n>`, and is takeable at once, a free slot permitting.
 
-**Proofs (Q8)**: when the head or the specification changed, no earlier long gate pass, verdict or review carries over the return, not even across a clean rebase. The cut works as `conflict_cut` does for `ship --conflict` (`commands/crs.py`). When neither changed, the user changed nothing and the usual rules hold.
+**Proofs (Q8)**: no earlier long gate pass, verdict or review carries over a return, not even across a clean rebase, and whether or not the head or the specification changed. The cut works as `conflict_cut` does for `ship --conflict` (`commands/crs.py`).
+
+**Rounds (Q17)**: the count does not change. At the round limit, the command goes through and prints the `order rounds <cr> --note <n>` command to run.
 
 **Telling the steering session**: `order handover` and `order return` may run in a session that is not the steering one. Both append one `msg@1` line to the project's journal, addressed to the steering session, that wakes its watcher. With no watcher subscribed they print the `not delivered` words of `msg`, and the line to send by hand.
 
 ### 6. The new Driver
 
 - The steering session ends the old Driver by the host's means, runs `agents set <cr> -`, then `take <cr> --note "resume: handover <O-n> returned" --epoch <n>`, and starts a new Driver. No round is counted.
-- `handoff` and the brief gain lines for a returned CR: the order and date, the user's commits, the note's path, `specification: amended by the user` or `unchanged`, and `proofs: all owed again` when section 5 cut them.
+- `handoff` and the brief gain lines for a returned CR: the order and date, the user's commits, the note's path, `specification: amended by the user` or `unchanged`, and `proofs: all owed again`.
 - `topics/restart.md` gains `resume: handover ...`:
   - Read the note, then the amended specification: it is the reference.
   - What the user added or changed is not a deviation. Never revert it to match the older text. A conflict between the note and the specification is a `blocked question:`, not a guess.
   - Start with an `inspector` on the whole diff against the base. A round follows only for what it finds.
   - Then the long gate, the push, `ship` and a full `verifier` pass, which proves the new evidence ids like the others.
 - The report marks the additions: the PR body lists each one under Human decisions as asked for by the user, with no internal reference, and the ready hand-back names them, so the ask to the user does too.
-- Rounds (proposed, P3): the count does not change. At the limit, `order return` prints the `order rounds <cr> --note <n>` command.
 
 ### 7. chantier may propose it
 
@@ -172,9 +181,9 @@ Tests read the shipped files at the head under test. A prepared record is used o
 - **C2**: during a handover, each command listed as refused in section 2 is refused with the text given, with the right lease number, with a wrong one and with none, and records nothing. `gate --stop` and the read-only commands work, and renew nothing.
 - **C3**: past the usual lease life and past a `lease hold`, the lease still reads `suspended`. `status`, `next --epoch` and the watcher report no lost Driver, no stale lease and no takeable CR for it.
 - **C4**: the CR is shown as `requested`, then as given after `order done`. A CR handed over from `blocked` with no Driver at work is given at once.
-- **C5**: slots and place in the order match the answers to P1 and P6, in the batch, on the surface and in the Board's slot history.
+- **C5**: a handover frees the slot in the batch, on the surface and in the Board's slot history. With a queued CR waiting, the returned CR takes the first free slot before it; with none free, it waits. In a stack, the CR keeps its place through a handover and a return, and until the return no restack of it or of the CRs above it is asked for, and `push --unit stack` on it is refused.
 - **C6**: `order return` on a real git worktree: each refusal of section 5; a normal return with commits pushed by plain git, whose event names both heads, the commits and the note; a return with nothing changed; a return whose worktree is not on this machine.
-- **C7**: after a return with a new head, an earlier gate pass and verdict do not let `handback ready` through, a clean rebase included. The same holds with the head unchanged and the specification amended. With neither changed, they still count.
+- **C7**: after a return with a new head, an earlier gate pass and verdict do not let `handback ready` through, a clean rebase included. The same holds with the head unchanged, the specification amended or not. The round count is the same before and after the return; at the limit, `order return` prints the `order rounds` command, and once it is run the new Driver can start a round.
 - **C8**: both orders wake the steering session's watcher in Foreman and in direct mode, and print `not delivered` and the line to send when none is subscribed.
 - **C9**: a real run on T3 Code, transcripts kept, on a scratch project. A Driver at work is paused. A session opened by hand with the pasted block asks it a question and gets the answer in its own thread. The Driver refuses a request to write. The session adds a feature the specification did not have, writes the note, amends the specification, pushes and returns. A new Driver keeps the addition, proves it under its new id, and names it in the PR body as the user's.
 - **C10**: the unreachable path, on a Driver whose thread was ended: the mark is recorded and shown, the lease stays suspended, and the return and the new `take` work.
@@ -199,9 +208,4 @@ CR-676 (a study is an exploratory session) edits some of the same cards and comm
 
 ## Questions for the Chief of Staff
 
-1. **P1, the slot.** Does a handed-over CR free its Driver's slot? Recommended: yes. No agent works on it and a handover may last days. The cost is that the new Driver may wait for a free slot at the return.
-2. **P2, who amends the specification.** Q11 says it is amended at the return, not by whom. Recommended: the user's own session, before `order return`, because it knows what changed and the user is there to approve the text. The alternative is a spec-writer started from the note: a more even text, at the price of one more agent and a wait.
-3. **P3, the rounds.** A handover often starts at the round limit, and the new Driver could then start no round. Recommended: the user's session asks how many rounds to grant, and uses the existing `order rounds`. The alternative is that each return restores a full set of rounds by itself.
-4. **P4, Claude Code and Copilot.** Q9 asks for a direct conversation. On Claude Code only the session that started the Driver can message it, and the Copilot path was never tried. Recommended: T3 Code only for now, the unreachable path elsewhere. The alternative relays each question through the Foreman, which costs its context.
-5. **P5, which CRs.** Are `working` and `blocked` enough? Recommended: yes. A `ready` CR is taken back first, and a release is never handed over.
-6. **P6, the stack.** Does the CR keep its place, so that the CRs above it wait to be restacked until the return? Recommended: yes. The alternative takes it out of the stack as `order hold` does: the others go on, and it comes back on top.
+None: Q15 to Q20 answer the six points the first draft left open.

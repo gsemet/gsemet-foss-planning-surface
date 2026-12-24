@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Take over: a human takes a Driver's work, then hands it back",
-  "summary": "Grilled; spec written, six open points answered (Q15-Q20), spec-writer run again to finalize. Destination: running batch.",
+  "summary": "The user takes a working or blocked CR in hand (order handover) in its own worktree: the Driver pauses and still answers, the slot is freed. order return gives it back; a new Driver keeps the user's changes and proves everything again.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "d46ebcbe5495fe92232f2e9f0ea3b6ff94ac16c20d92002983e8fc66bf4ff910",
     "02-answers.md": "64efcd521d5c1c99518e923b852b96d831d15f2e1ea769217e36751f546c7a6e",
-    "03-change-spec.md": "88f360d3e947060a79a88f900c4e4edb7cec33d81e98135b232431fa7c4bed17",
+    "03-change-spec.md": "2a1b9f814cce216369bebf8006f81bf586a7f1927434488c70ba51b94008c330",
     "intake/request.md": "9713aaade96068c2ddd4803fda52aec768086124e6ae7a7d80b528b06b7580b4"
   },
-  "summarized": "2026-12-24T12:25:48Z"
+  "summarized": "2026-12-24T12:30:03Z"
 }

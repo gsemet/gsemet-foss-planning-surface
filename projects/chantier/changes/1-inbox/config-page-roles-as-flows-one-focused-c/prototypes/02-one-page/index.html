@@ -22,7 +22,11 @@ h2{font-size:14px;font-weight:600;margin:0;display:inline}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:500;box-shadow:0 1px 2px rgb(16 24 40/10%)}
 .tabs{display:flex;gap:6px}
 .tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 14px;color:var(--ink2)}
-.tabs button[aria-selected=true]{background:var(--accent-tint);border-color:var(--accent-line);color:var(--accent);font-weight:500}
+.tabs button:hover{background:var(--hover);color:var(--ink)}
+h2.big{display:block;font-size:20px;font-weight:500;letter-spacing:-.02em;border-top:1px solid var(--line);padding-top:28px;margin-top:10px}
+#settings section:first-of-type{border-top:0}
+.every{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0 2px;color:var(--ink2)}
+.every select{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:9px;background:#fff;padding:5px 8px}
 .sub{color:var(--ink3);margin-left:8px}
 section{padding:18px 0;border-top:1px solid var(--line)}
 section:first-child{border-top:0}
@@ -37,6 +41,7 @@ button.card:hover{border-color:var(--accent-light)}
 .card b{display:flex;justify-content:space-between;align-items:center;font-weight:600;white-space:nowrap}
 .card .m{display:flex;align-items:center;gap:6px;margin-top:3px;color:var(--ink2);white-space:nowrap}
 .card .m em{font-style:normal;color:var(--ink3)}
+.card .fb{display:block;color:var(--ink3);font-size:12px;margin:1px 0 0 21px}
 .logo{width:15px;height:15px;flex:none}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .if{color:var(--ink3);margin:14px 0 -4px;font-size:12px}
@@ -151,7 +156,7 @@ const changes=()=>{const o=[];for(const h in HOSTS)for(const r in ROLES)if(!eq(s
  for(const [,l] of LIM)for(const [k,n] of l)if(saved.lim[k]!==cur.lim[k])o.push(n);if(!eq(saved.env,cur.env))o.push('Environments');return o};
 const card=(r,i)=>{if(r[0]==='@'){const [n,w]=r.slice(1).split('|');return `<div class="card lead"><b>${n}</b><span class="m">${w}</span></div>`}
  const c=cur[host][r],on=open&&open.role===r,here=on&&open.flow===i,m=parse(c.model[0]);
- return `<button class="card ${here?'on':on?'same':''}" data-a="card" data-r="${r}" data-f="${i}" aria-expanded="${here}"><b>${ROLES[r][0]}${eq(c,saved[host][r])?'':'<i class="dot" title="Not saved yet"></i>'}</b><span class="m">${logo(m.p)}${short(c.model[0])}${c.effort!=='Default'?` <em>${c.effort}</em>`:''}</span></button>`};
+ return `<button class="card ${here?'on':on?'same':''}" data-a="card" data-r="${r}" data-f="${i}" aria-expanded="${here}"><b>${ROLES[r][0]}${eq(c,saved[host][r])?'':'<i class="dot" title="Not saved yet"></i>'}</b><span class="m">${logo(m.p)}${short(c.model[0])}${c.effort!=='Default'?` <em>${c.effort}</em>`:''}</span>${c.model[1]?`<span class="fb">then ${short(c.model[1])}</span>`:''}</button>`};
 const picker=(k,i,id)=>{const key=k+i,isO=menu===key,m=id&&parse(id);
  let h=`<div class="pw"><button class="pick" data-a="menu" data-k="${key}" aria-haspopup="listbox" aria-expanded="${isO}">${m?`${logo(m.p)}<span class="n">${m.v?`${m.n} ${m.v}`:`Newest ${m.n}`}</span><span class="now">${m.v?'pinned':`now ${m.new}`}</span>`:'<span class="n">Choose a model</span>'}${CH}</button>`;
  if(isO){h+='<div class="menu" role="listbox">';const used=cur[host][open.role][k];
@@ -163,19 +168,22 @@ const rows=(k,first)=>{const l=cur[host][open.role][k];return l.map((id,i)=>`<di
  (menu===k+l.length?`<div class="r"><span class="l">Then</span>${picker(k,l.length,null)}</div>`:`<button class="add" data-a="addrow" data-k="${k}">+ Add a choice</button>`)};
 const editor=i=>{if(!open||open.flow!==i)return'';const r=open.role,c=cur[host][r],oth=FLOWS.map((f,j)=>j!==i&&[...(f[2]||[]),...(f[3]||[]),...(f[4]||[])].includes(r)?f[0]:0).filter(Boolean);
  return `<div class="ed"><p class="what"><b>${ROLES[r][0]}.</b> ${ROLES[r][1]}${oth.length?` Also used in ${oth.join(' and ')}: a change here applies there too.`:''}</p>${rows('model','First choice')}${c.hard?`<div class="hr"></div>${rows('hard','If the task is hard')}`:''}${host==='cp'?'':`<div class="hr"></div><div class="r"><span class="l">Effort</span><div class="seg eff" style="justify-self:start;grid-column:2/-1">${EFF.map(e=>`<button data-a="eff" data-v="${e}" aria-pressed="${c.effort===e}">${e}</button>`).join('')}</div></div>`}</div>`};
+const full=id=>{const m=parse(id);return m.v?`${m.n} ${m.v}`:`Newest ${m.n}`};
+const every=()=>{const u=[...new Set(Object.values(cur[host]).flatMap(c=>[...c.model,...(c.hard||[])]))];return `<div class="every"><label for="ev-a">Everywhere, replace</label><select id="ev-a">${u.map(x=>`<option value="${x}">${full(x)}</option>`).join('')}</select><label for="ev-b">by</label><select id="ev-b">${Object.keys(FAM).filter(f=>HOSTS[host][1].includes(FAM[f][0])).map(x=>`<option value="${x}">${full(x)}</option>`).join('')}</select><button class="btn" data-a="every">Replace</button></div>`};
 const team=()=>FLOWS.map(([n,s,f,extra,loose],i)=>`<section><h2>${n}</h2><span class="sub">${s}</span>${f?`<div class="flow">${f.map((r,j)=>`<div class="step">${card(r,i)}${j<f.length-1?'<span class="arr">\u203a</span>':''}</div>`).join('')}</div>`:''}${extra?`<div class="if">When something goes wrong</div><div class="flow">${extra.map(r=>card(r,i)).join('')}</div>`:''}${loose?`<div class="flow">${loose.map(r=>card(r,i)).join('')}</div>`:''}${editor(i)}</section>`).join('');
 const EC=[['name','Name'],['tags','Tags'],['slots','Slots'],['note','Note (optional)']],esc=t=>t.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const envs=()=>`<section><h2>Environments</h2><span class="sub">The machines Drivers can run on, for every project.</span><div class="env h">${EC.map(c=>`<span>${c[1]}</span>`).join('')}<span></span></div>${cur.env.map((v,i)=>`<div class="env">${EC.map(([c,n])=>`<input data-e="${i}" data-c="${c}" aria-label="${n}" placeholder="${n}" value="${esc(v[c])}">`).join('')}${v.main?'<span class="mainm" title="This machine runs the Board">Runs the Board</span>':`<button class="ic" style="justify-self:start" data-a="envrm" data-i="${i}" aria-label="Remove ${esc(v.name)}" title="Remove">\u00d7</button>`}</div>`).join('')}<button class="add e" data-a="envadd">+ Add an environment</button></section>`;
 const settings=()=>LIM.map(([n,l])=>`<section><h2>${n}</h2>${n==='All projects'?'<span class="sub">Shared by every project of the planning surface.</span>':''}${l.map(([k,t,p,u])=>`<div class="set"><label for="l-${k}">${t}${p?`<p>${p}</p>`:''}</label><span class="val"><input id="l-${k}" data-l="${k}" inputmode="numeric" value="${cur.lim[k]}" placeholder="No limit"><span class="u">${u}</span></span></div>`).join('')}</section>`).join('')+envs()+
 `<section><h2>Waiting, on ${HOSTS[host][0]}</h2><span class="sub">For information.</span>${TIME[host].map(([t,v])=>`<div class="set"><span>${t}</span><span class="val"><span class="ro">${v}</span><span class="u"></span></span></div>`).join('')}${host==='t3'?'<span class="warn">The wake is longer than the cache: each wake starts cold.</span>':''}</section>`;
 function draw(focus){const ch=changes(),hosts=`<div class="seg" role="group" aria-label="Where the agents run">${Object.entries(HOSTS).map(([k,v])=>`<button data-a="host" data-v="${k}" aria-pressed="${host===k}">${v[0]}</button>`).join('')}</div>`;
- document.getElementById('page').innerHTML=`<div class="top"><h1>Configuration</h1>${hosts}</div><div class="bar"><div class="tabs" role="tablist"><button role="tab" data-a="tab" data-v="team" aria-selected="${tab==='team'}">Team</button><button role="tab" data-a="tab" data-v="settings" aria-selected="${tab==='settings'}">Settings</button></div></div><main>${tab==='team'?team():settings()}</main>${ch.length?`<div class="save" role="status"><div class="t">${ch.length===1?'1 change':ch.length+' changes'}: ${ch.slice(0,3).join(', ')}${ch.length>3?'\u2026':''}<span>Applies the next time an agent starts.</span></div><button class="btn" data-a="cancel">Cancel</button><button class="btn pri" data-a="save">Save</button></div>`:`<div class="foot" role="status">${msg||(tab==='team'?'Saved in this project\u2019s chantier.yaml.':'All projects and Environments are saved for the whole planning surface, the rest for this project.')}</div>`}`;
+ document.getElementById('page').innerHTML=`<div class="top"><h1>Configuration</h1>${hosts}</div><div class="bar"><nav class="tabs" aria-label="On this page"><button data-a="tab" data-v="team">Team</button><button data-a="tab" data-v="settings">Settings</button></nav></div><main><div id="team">${every()}${team()}</div><div id="settings"><h2 class="big">Settings</h2>${settings()}</div></main>${ch.length?`<div class="save" role="status"><div class="t">${ch.length===1?'1 change':ch.length+' changes'}: ${ch.slice(0,3).join(', ')}${ch.length>3?'\u2026':''}<span>Applies the next time an agent starts.</span></div><button class="btn" data-a="cancel">Cancel</button><button class="btn pri" data-a="save">Save</button></div>`:`<div class="foot" role="status">${msg||'Saved in this project\u2019s chantier.yaml. All projects and Environments: for the whole planning surface.'}</div>`}`;
  if(focus){const e=document.querySelector(focus);e&&e.focus({preventScroll:true})}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b){if(menu&&!e.target.closest('.menu')){menu=null;draw()}return}
  const d=b.dataset,L=()=>cur[host][open.role][d.k];let f=null;msg='';
  if(d.a==='card'){const i=+d.f;open=open&&open.role===d.r&&open.flow===i?null:{role:d.r,flow:i};menu=null;f=`.card[data-r="${d.r}"][data-f="${i}"]`}
  if(d.a==='host'){host=d.v;menu=null;f=`[data-a=host][data-v=${d.v}]`}
- if(d.a==='tab'){tab=d.v;menu=null;f=`[data-a=tab][data-v=${d.v}]`}
+ if(d.a==='tab'){document.getElementById(d.v).scrollIntoView();return}
+ if(d.a==='every'){const a=document.getElementById('ev-a').value,b=document.getElementById('ev-b').value;if(a!==b)for(const r in ROLES)for(const k of['model','hard']){const l=cur[host][r][k];if(l&&l.includes(a))cur[host][r][k]=[...new Set(l.map(x=>x===a?b:x))]}}
  if(d.a==='menu'){menu=menu===d.k?null:d.k;exact=false;f=menu?'.menu button[aria-selected=true]':`.pick[data-k=${d.k}]`}
  if(d.a==='addrow'){menu=d.k+L().length;exact=false;f='.menu button'}
  if(d.a==='exact'){exact=!exact;f='.menu button'}
@@ -190,6 +198,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  draw(f)});
 document.addEventListener('change',e=>{const x=e.target.dataset;if(x.e){cur.env[+x.e][x.c]=e.target.value.trim();draw()}const k=x.l;if(k){cur.lim[k]=e.target.value.trim();draw()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu){const k=menu;menu=null;draw(`.pick[data-k=${k}]`)}});
-const q=new URLSearchParams(location.search);if(q.get('tab'))tab=q.get('tab');
+const q=new URLSearchParams(location.search);
 draw();
 </script></body></html>
