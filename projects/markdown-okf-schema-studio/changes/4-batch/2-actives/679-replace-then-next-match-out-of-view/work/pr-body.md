@@ -54,7 +54,7 @@ Grade: 2
 
 ## Known gaps
 
-- **UNVERIFIED:** the test in a real VS Code window (the text editor following the preview included) has not run yet.
+- The test in a real VS Code window (the text editor following the preview included) passed locally on Windows; it was not run against the previous code.
 
 ## Test plan
 
