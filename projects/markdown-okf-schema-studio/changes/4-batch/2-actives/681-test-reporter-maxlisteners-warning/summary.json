@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Test suites run without the MaxListenersExceededWarning",
+  "summary": "Specified, no open question. Cause: each of the runner's three test reporters adds 4 listeners to Node's event stream, 12 for a limit of 10. Fix: one reporter prints the spec report and the signal line, so two remain; the limit is not touched.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "7ba9047babf395d816041f89db58a4f46a82f626dd4566f71b37c14563ac1268",
+    "03-change-spec.md": "f449e1aa3b4208d6cbf0a6c89e7782f00fb135fab05afc757d5a4d7432296dae",
+    "intake/request.md": "19cbfe8fe8c98ecc51196903b90f2508e1216a3b1e1fce1dd26f75b01264be4d"
+  },
+  "summarized": "2026-12-25T15:04:52Z"
+}

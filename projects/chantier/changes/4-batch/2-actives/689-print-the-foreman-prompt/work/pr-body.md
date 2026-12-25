@@ -15,6 +15,8 @@ Read <git folder>/chantier/briefs/<project>/<batch>/none-foreman.md whole, first
 - The Foreman's brief file gains the project's extra review steps and the cache warning, which the hand-written prompt carried and the file did not.
 - The Foreman reads that file at its start and runs `brief` again only after a compaction.
 
+No screenshot: the change is plain printed text, quoted above.
+
 ## Blast radius
 
 The change touches how a Foreman is started and what `brief foreman`, `foreman set` and `open` print. It writes no new file format; a plain `git revert` restores the previous behaviour.
@@ -50,15 +52,15 @@ The Chief of Staff passes one command's output instead of composing a prompt. Th
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (they fail on the previous code): run at `78da278` with the new test files, they fail
 - [x] Local gates at `ecf3b0e`: `just check-changed origin/main` passed; the local Windows `scenario` run passed
-- [ ] Evidence
+- [x] Evidence: before at `78da278`, after at `ecf3b0e`, the printed output of both compared by the CLI on a throwaway project
 - [x] Review: approved at `ecf3b0e`
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `ecf3b0e`
+- [x] CI green at `ecf3b0e`
 
 </details>
 
 ## Internal references
 
-CR-689 (batch-37), stacked above CR-665.
+CR-689 (batch-37), following CR-665.
