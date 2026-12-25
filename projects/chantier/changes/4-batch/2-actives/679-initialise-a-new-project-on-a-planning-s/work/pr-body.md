@@ -10,7 +10,7 @@ Starting a project on a planning surface meant making `project.md`, `checkout.ym
 - It creates, only when absent, `project.md`, `checkout.yml`, `chantier.yaml` (comments only) and the stage folders. Running it again completes a half-initialised project and overwrites nothing.
 - It prints `differs` for a file that says something else than what is found, `propose` for the two files it never writes (the code repository's `- planning:` line, the surface README's row), and one `left:` line per missing thing, or `left: nothing`.
 - With the planning sync off or stopped, `init` writes on this machine and says it is not published.
-- A remote URL that holds a user name or a password is refused: nothing is written and the URL is not printed.
+- A remote URL that holds a password, or an http(s) URL that holds a user name, is refused: nothing is written and the URL is not printed. `git@host:path` and `ssh://git@host/path` are accepted.
 
 No screenshot: `init` prints plain text and no board page or diagram changes.
 
@@ -28,14 +28,14 @@ Grade: 2
 
 - `init` is in the commands whose output is printed whole: the ten-line cut hid the `left:` lines.
 - In a surface, the `<git root>/projects/<name>` form and the refusal of a root that holds `.agents/changes/` apply to an existing folder too, not only to a new one, so no file is written into a code repository.
-- A user name or password in the surface's `origin` is removed from the proposed `- planning:` line, which goes into the code repository.
+- A password in the surface's `origin`, and the user name of an http(s) one, are removed from the proposed `- planning:` line, which goes into the code repository.
 
 ## Known gaps
 
 - **UNVERIFIED:** the `glab auth status` form was not run against a real `glab`.
 - **UNVERIFIED:** that no credential window can open during the default-branch read.
 - **UNVERIFIED:** publication of the new files by a real planning sync (the real run had none).
-- Some contrived invalid URLs are still not handled: a password holding a space can pass the check on credentials: with no scheme (`user:pa ss@host:path`) it is then written to `project.md`; on a bare `Remote:` line the part before the space is printed, and an unusual `Remote:` line or prose with a port can be shortened wrongly.
+- Some contrived invalid URLs are still not handled: a password holding a space can pass the check on credentials. With no scheme (`user:pa ss@host:path`) it is then written to `project.md`; on a bare `Remote:` line the part before the space is printed, and an unusual `Remote:` line or prose with a port can be shortened wrongly.
 - CI's `just check` on ubuntu and on Windows shard 1 stops at lint, on two errors from #725: the tests of those two jobs did not run at this head.
 
 <details>
@@ -43,10 +43,10 @@ Grade: 2
 
 ## Changes
 
-- New `commands/surface_init.py`: the checks, the remote, the four paths, `differs`, `propose` and `left:`.
+- New `commands/surface_init.py` (the checks, the four paths, `differs`, `propose` and `left:`) and `commands/surface_remote.py` (the remote and its two network reads).
 - One reader of the `Remote:` line, shared with preflight's missing-clone line, which now prints the URL of a link.
 - The default branch comes from one `git ls-remote --symref`, bounded in time and never prompting.
-- `init.md`, the other texts about writes with no planning sync, `CONSTITUTION.md` describe the files and network reads.
+- `init.md`, the other texts about writes with no planning sync and `CONSTITUTION.md` describe the files and network reads.
 
 ## Human decisions
 
