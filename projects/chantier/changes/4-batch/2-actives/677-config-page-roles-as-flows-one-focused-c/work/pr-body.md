@@ -25,9 +25,6 @@ Grade: 3
 
 ## Known gaps
 
-- **Not working yet:** an address ending in `#limits` or `#timing` opens the page at its top, not at its section.
-- **Not working yet:** with changes pending for both the project's file and the surface root's file, and the root file changed meanwhile, Save drops the surface change with no message.
-- **Not working yet:** the first record of a family's model, meant to be told to no one, is shown by the watcher as a newer model in use, from "None".
 - Update every machine that reads a shared `chantier.yaml` before writing `newest-` in it: an older chantier refuses it on Claude Code and Copilot and takes it for a model's name on T3 Code.
 - On Claude Code nothing is told about a newer model: Claude Code picks the version of a family.
 - The page does not edit the model lists at the planning surface's root; they stay read-only.
@@ -61,11 +58,11 @@ Grade: 3
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `5e3d40b`: `just scenario` on Windows: pass; the fast checks are the PR's CI
+- [ ] Local gates at `<sha7>`
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [x] Review: approved at `5e3d40b`
-- [ ] Verified at `5e3d40b`: not verified, see Known gaps
-- [x] CI green at `5e3d40b`
+- [ ] Review: approved at `<sha7>`
+- [ ] Verified at `<sha7>`
+- [ ] CI green at `<sha7>`
 
 </details>
 
