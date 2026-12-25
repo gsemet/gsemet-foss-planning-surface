@@ -16,3 +16,10 @@ Routine points (Griller):
 5. A neighbouring scan of the same shape found on the way is reported, not fixed here.
 
 Spec critic: not due (two scans, same output, tests that fail on the old code).
+
+Griller (2026-12-25), on the specification:
+
+- Reviewed against the five points: nothing dropped, nothing invented.
+- Correction of routine point 2: the tests CR-666 shipped (`test/core/render/linearScans.test.ts`) have limits in milliseconds; the model of a test with no clock is CR-668 (`test/core/comments/inFileReadCost.test.ts`), as the specification says. The decision stands: no clock.
+- The four neighbouring scans the writer found (`FOOTNOTE_SYNTAX`, `DIRECTIVE_NAME_OR_LABEL`, `BRACKET_TEXT`, `normalizeAnchors`) are reported in the pull request of this change and filed as the inbox item `renderer-long-line-scans-footnote-directive-bracket`, not grilled, with no destination.
+

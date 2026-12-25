@@ -16,3 +16,9 @@ Routine points (Griller):
 5. The link with the edit freezes of the 2026-12-11 report is an assumption: the pull request says whether the measure confirms it.
 
 Spec critic: not due (page code, same behaviour, counted tests).
+
+Griller (2026-12-25), on the specification:
+
+- Reviewed against the five points: nothing dropped. Added by the writer and kept: `movedBlockAtLine` gets its own counted test and a scenario in `SwRS-MDOKFSTUDIO-EDIT-024`; the two new times join the campaign as detailed figures, not KPIs.
+- The writer's proposal: the repeated page scans of `src/page/features/blankRunHosts.ts` stay out of this change and are filed as the inbox item `blank-run-placement-without-page-scans`, not grilled, with no destination.
+

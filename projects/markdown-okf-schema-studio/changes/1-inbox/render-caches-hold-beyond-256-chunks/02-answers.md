@@ -19,4 +19,20 @@ Routine points (Griller):
 
 Spec critic: due (three caches in two processes, and a memory rule that replaces a fixed bound).
 
-Griller (2026-12-25), on the specification's second question, a routine point: a render stopped by a newer edit ends the worker and empties its caches. Out of this change; the pull request names it with the two other out-of-scope points (it is the same family as the idle stop of the worker). The first question (two large previews side by side) waits for the critic and goes to the owner with its findings.
+Griller (2026-12-25), on the specification's second question, a routine point, corrected after the critic (finding 2): a render that ends the worker empties its caches. That is out of this change, and the pull request names it as the third out-of-scope point, with the idle stop and the whole document sent on each keystroke. The wording must be exact (`src/session/buildQueue.ts`): a render is stopped only when a newer request waits and it ran longer than max(1000 ms, twice the last build); the first build always finishes. The real case is a cold render after a warm one, for example the first render after the worker's 5-minute idle stop. The specification's own "Questions" section loses this question.
+
+Owner's answers (2026-12-25), after the critic:
+
+2. cache-cliff-Q2: **Two large previews open side by side.** The owner chose "A. Seul le dernier rendu": only the document rendered last keeps all its chunks. The first keystroke after going from one large document to the other renders the evicted part again; the next ones are fast. No new message between the host and the worker. The same holds for the side-by-side view with the HEAD text of the same document, which uses the same cache. Option not taken: every open preview kept whole.
+3. cache-cliff-Q3: **Memory after a very large preview is closed.** The owner chose "A. Jusqu'au rendu d'un autre grand document": its entries stay until another document cut into chunks is rendered, as specified. That is about one document more than today's bound; the pull request gives the number of characters held. No signal of the close from the host. Options not taken: eviction when the preview closes; eviction at the close or after a time with no render.
+4. cache-cliff-Q4: **One CR or two.** The owner chose "A. Deux CR": this CR ships the cache rule with its tests and measures (C1 to C9, C11, C12 of the first specification); the document of about 400 chunks in the performance campaign (C10) is a second CR, after this one merges. Filed as `perf-campaign-document-over-the-cache-bound`. Routine point 6 above now reads: the pull request of this CR gives the one-time measure at 400 chunks, before and after; the campaign document is the other CR's.
+
+Spec critic (2026-12-25): 7 points, 5 fixes applied without the owner, 2 questions (Q3 and Q4 above; Q2 was the specification's own question). The fixes, for the writer's next run:
+
+- Finding 1: the out-of-scope list holds three points, as C12 says; the second question leaves the "Questions" section.
+- Finding 2: the stopped render is worded as above.
+- Finding 4: "no longer previewed" is defined by the fact: another render uses that cache (another document, or the HEAD text of the same one). The side-by-side baseline case (`baselineDiff.ts`, `incomingChanges.ts`) is named in the pull request with the answer to Q2.
+- Finding 5: the specification says where the `@implements_req` marker of the new `WORK-015` scenario goes (`incrementalSanitize.ts` carries only `TRUST-022` today, `boundedCache.ts` none), or puts the sanitize half in `TRUST-022`.
+- Finding 6: the specification names the two changes that touch the same files: CR-684 (`csharp-hostile-line…`, in the running batch) and `renderer-labels-and-long-tag-line-linear` (`highlight.ts`, `incrementalRender.ts`, `SwRS-MDOKFSTUDIO-GFM-007.md`, `requirements/tiers/log.md`, `CHANGELOG.md`).
+
+The critic does not run again: the three answers keep the behaviour the first specification had.
