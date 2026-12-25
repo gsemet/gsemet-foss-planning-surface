@@ -1,0 +1,17 @@
+CR-688: the head's changed test files over the base's code, 2026-12-25, Windows 11.
+Base a9d5782d7c279efda7355783308a252e31a401ba, tests from 05ae198c8d959eac50808cb3033bff2233a0d511.
+Command (<wt> the CR's worktree, <work> the CR's work folder):
+  uv run --no-sync --project "<wt>" python <work>/verifier/tests_on_base.py "<wt>" a9d5782 05ae198
+A copy of the base tree under <work>/scratch, the head's tests folder over it, removed after.
+
+chantier imported from the base copy: True
+ERROR collecting test_launcher.py: AttributeError: module 'chantier.launcher' has no attribute 'FLAGS'
+13 failed, 105 passed, 1 error; pytest exit 1
+
+test_allow_rules.py    3 failed (plugin, dev, other): P10 rows of the launcher's rule missing
+test_cli_stop.py       6 failed: each SKILL.md but lacks the new stop sentence
+test_command_names.py  1 failed: StopIteration, the sync page's board-holder line
+test_launch_modes.py   2 failed: the skills spell out the old launch form; the sync page lacks the launcher call
+test_plugin_files.py   1 failed: the skills lack the launcher line
+test_launcher.py       does not collect on the base
+test_help_topics.py    no failure: the diff only raises its two size budgets

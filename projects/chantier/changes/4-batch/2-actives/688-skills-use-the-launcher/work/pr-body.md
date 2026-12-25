@@ -6,7 +6,7 @@ The gain is first that the mode comes from code, then less text at each skill lo
 
 ## Deliverables
 
-- The six skills (`chantier`, `chief-of-staff`, `configure`, `griller`, `researcher`, `status`) hold one identical, shorter paragraph: run the launcher with `--print` and carry the printed line as `$CHANTIER`; the steering session runs `--sync` once before it. Each `SKILL.md` is 1214 or 1215 bytes smaller.
+- The six skills (`chantier`, `chief-of-staff`, `configure`, `griller`, `researcher`, `status`) hold one identical, shorter paragraph: run the launcher with `--print` and carry the printed line as `$CHANTIER`; the steering session (the one that runs a batch) runs `--sync` once before it. Each `SKILL.md` is 1214 or 1215 bytes smaller.
 - The launcher takes `--print` and `--sync` before or after `--project`, so a session that writes the two in the other order is not stopped by a usage error.
 - `sync-checkout.md` replaces its four manual steps with one `--sync` call and a next step for each result.
 - One new allow rule for the launcher, in Bash and PowerShell forms. It is written to the user's settings only on their yes. The launcher runs any chantier subcommand, so the rule lets through what the `$CHANTIER` rule already does, plus the dev mode's sync.
@@ -56,7 +56,7 @@ Grade: 2
 - **UNVERIFIED:** how Claude Code, auto mode included, matches the new quoted rule.
 - Sessions whose project sat inside another project's planning folder, a test-setup placement, sometimes passed that enclosing project with `--project`.
 - Copilot and T3 Code sessions were not run; they get the same skill text.
-- The two `uv sync` allow rules stay, although no skill makes an agent type that command any more.
+- The two `uv sync` allow rules stay. No skill makes an agent type either command any more; the `--check` one is still typed before an eval's launch and audit, the other covers a sync typed by hand.
 
 <details>
 <summary>Details</summary>
@@ -66,7 +66,7 @@ Grade: 2
 - `skills/*/SKILL.md`, `references/sync-checkout.md`, `references/topics/reload.md` (a reload runs no `--sync`).
 - `commands/allow_samples.py` and `commands/permissions.py`: the launcher rule rows and the stale-rule check.
 - `references/hosts/claude-code.md`, `references/topics/host-allow-broad.md`, `docs/proofs/claude-code.md`.
-- `CONSTITUTION.md`, `CONTRIBUTING.md`, `docs/protective-rules.md` (quotes only).
+- `CONSTITUTION.md` and `CONTRIBUTING.md`; `docs/protective-rules.md` (quotes only).
 - `scenario/run_scenario.py` and the tests. `launcher.py` finds its own flag among the root options that precede a command; a command's own flag or an option's value is passed on unchanged.
 
 ## Human decisions
