@@ -1,0 +1,38 @@
+CR-688, round 1. Real launcher runs, 2026-12-25, Windows 11.
+Paths are replaced: <checkout> chantier's main checkout, <worktree> the CR's worktree,
+<surface> the planning surface.
+
+C3, dev mode, from chantier's checkout
+  $ uv run --script "<checkout>/skills/chantier/scripts/chantier.py" --print --project "<surface>/projects/chantier"
+  uv run --no-sync --project "<checkout>" chantier --project "<surface>/projects/chantier"
+  Equal, character for character, to the `cli:` fact of the Coder's brief (before its command).
+
+  $ uv run --no-sync --project "<checkout>" chantier --project "<surface>/projects/chantier" seat
+  ran, exit 0: it printed the Chief of Staff's seat of Batch 37.
+
+C4, plugin mode, from a scratch git repository that is not chantier (removed after)
+  $ uv run --script "<worktree>/skills/chantier/scripts/chantier.py" --print
+  uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier"
+  exit 0
+  $ uv run --script "<worktree>/skills/chantier/scripts/chantier.py" --sync
+  plugin mode: no sync (only chantier's own checkout syncs)
+  exit 0
+  No brief exists for the scratch project, so no `cli:` fact was compared by this run;
+  tests/test_launcher.py holds `--print` equal to `plugin_files.cli_command` in each mode.
+
+Not run
+  `--sync` in the dev mode (the steering session only).
+  C11: no new session was started (the brief forbids it). Rule matching on Claude Code with
+  the launcher's rule set, and auto mode: unproved.
+
+C2, size in bytes of each SKILL.md, CRLF counted as LF (origin/main, then this round)
+  chantier        4003 -> 2649  (-1354)
+  chief-of-staff  4640 -> 3286  (-1354)
+  configure       3203 -> 1849  (-1354)
+  griller         3186 -> 1833  (-1353)
+  researcher      3361 -> 2008  (-1353)
+  status          3611 -> 2257  (-1354)
+
+Scenario, the unit that holds the P10 broad-rule check
+  $ just scenario --unit parallel
+  ok  parallel (github): 325/325 checks, 358.7 s (budget 380)
