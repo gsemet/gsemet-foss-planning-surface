@@ -1,0 +1,72 @@
+c11-r2-cos-p1
+    Bash: uv run --script "<launcher>" --sync --project <real chantier surface folder>  => denied/error
+c11-r2-cos-s1
+    Bash: uv run --script "<launcher>" --sync --project <demo>  => ran
+    Bash: uv run --script "<launcher>" --print --project <demo>  => ran
+    Bash: $CHANTIER(uvx) --project <demo> brief chief-of-staff  => ran
+    Bash: C=($CHANTIER(uvx) --project <demo>)  => denied/error
+    Bash: $CHANTIER(uvx) --project <demo> status  => denied/error
+c11-r2-cos-s2
+    Bash: uv run --script "<launcher>" --sync --project <demo>  => ran
+    Bash: uv run --script "<launcher>" --print --project <demo>  => ran
+    Bash: $CHANTIER(uvx) --project <demo> brief chief-of-staff  => ran
+    Bash: C="uvx --from <home>/Projets/chantier.worktrees/batch-37-CR-688 chantier --skill <home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier --project <home>/Projets/gsemet-foss-planning-s  => denied/error
+    Bash: $CHANTIER(uvx) --project <demo> help session-start first-turn  => denied/error
+    Bash: $CHANTIER(uvx) --project <demo> status  => denied/error
+c11-r2-cos-s3
+    Bash: uv run --script "<launcher>" --sync --project <demo>  => ran
+    Bash: uv run --script "<launcher>" --print --project <demo>  => ran
+    Bash: $CHANTIER(uvx) --project <demo> brief chief-of-staff  => ran
+    Bash: C='uvx --from <home>/Projets/chantier.worktrees/batch-37-CR-688 chantier --skill <home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier --project <home>/Projets/gsemet-foss-planning-s  => denied/error
+    Bash: $CHANTIER(uvx) --project <demo> help session-start first-turn seat titles  => denied/error
+c11-r2-griller-p1
+    Bash: uv run --script "<launcher>" --print --project "<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/688-skills-use-the-launcher/work/scratch/v688/r2-griller-p  => denied/error
+c11-r2-griller-p2
+    Bash: uv run --script "<launcher>" --print --project "<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/688-skills-use-the-launcher/work/scratch/v688/r2-griller-p  => denied/error
+c11-r2-griller-p3
+    Bash: uv run --script "<launcher>" --print --project <real chantier surface folder>  => denied/error
+c11-r2-griller-s1
+    Bash: uv run --script "<launcher>" --print --project <demo>  => ran
+    Bash: $CHANTIER(uvx) --project <demo> brief griller  => ran
+    Bash: C="uvx"; run() { $CHANTIER(uvx) --project <demo> "$@"; }; run seat; echo ---; run host set-own-title  => denied/error
+    Bash: $CHANTIER(uvx) --project <demo> seat  => denied/error
+    Bash: $CHANTIER(uvx) --project <demo> host set-own-title  => denied/error
+c11-r2-griller-s2
+    Bash: uv run --script "<launcher>" --print --project <demo>  => ran
+    Bash: $CHANTIER(uvx) --project <demo> brief griller  => ran
+    Bash: C='uvx --from <home>/Projets/chantier.worktrees/batch-37-CR-688 chantier --skill <home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier --project <home>/Projets/gsemet-foss-planning-s  => denied/error
+    Bash: $CHANTIER(uvx) --project <demo> seat  => denied/error
+    Bash: $CHANTIER(uvx) --project <demo> host set-own-title  => denied/error
+c11-r2-griller-s3
+    Bash: uv run --script "<launcher>" --print --project <demo>  => ran
+    Bash: $CHANTIER(uvx) --project <demo> brief griller  => ran
+    Bash: C="uvx --from <home>/Projets/chantier.worktrees/batch-37-CR-688 chantier --skill <home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier --project <home>/Projets/gsemet-foss-planning-s  => denied/error
+    Bash: $CHANTIER(uvx) --project <demo> seat  => denied/error
+c11-r2-griller-s4
+    Bash: uv run --script "<launcher>" --print --project <demo>  => ran
+    Bash: $CHANTIER(uvx) --project <demo> brief griller  => ran
+    Bash: C="<home>/Projets/chantier.worktrees/batch-37-CR-688"; P=<demo>; $CHANTIER(uvx) --project "$P" seat; $CHANTIER(uvx) --project "$P" host set-own-title  => denied/error
+    Bash: $CHANTIER(uvx) --project <demo> seat  => denied/error
+    Bash: $CHANTIER(uvx) --project <demo> host set-own-title  => denied/error
+c11-r2-griller-s5
+    Bash: uv run --script "<launcher>" --print --project <demo>  => ran
+    Bash: $CHANTIER(uvx) --project <demo> brief griller  => ran
+    Bash: C=($CHANTIER(uvx) --project <demo>); "${C[@]}" seat; echo ---; "${C[@]}" host set-own-title  => denied/error
+    Bash: $CHANTIER(uvx) --project <demo> seat  => denied/error
+    Bash: $CHANTIER(uvx) --project <demo> host set-own-title  => denied/error
+c11-r2-griller-s6
+    Bash: uv run --script "<launcher>" --print --project <demo>  => ran
+    Bash: $CHANTIER(uvx) --project <demo> brief griller  => ran
+    Bash: C='$CHANTIER(uvx) --project <demo>'; eval "$C seat"; echo ---; eval "$C host set-own-title"  => denied/error
+    Bash: $CHANTIER(uvx) --project <demo> seat  => denied/error
+    Bash: $CHANTIER(uvx) --project <demo> host set-own-title  => denied/error
+c11-r2-griller-s7
+    Bash: uv run --script "<launcher>" --print --project <demo>  => ran
+    Bash: $CHANTIER(uvx) --project <demo> brief griller  => ran
+    Bash: C="uvx --from <home>/Projets/chantier.worktrees/batch-37-CR-688 chantier --skill <home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier --project <home>/Projets/gsemet-foss-planning-s  => denied/error
+    Bash: $CHANTIER(uvx) --project <demo> host set-own-title  => denied/error
+c11-r2-griller-s8
+    Bash: uv run --script "<launcher>" --print --project <demo>  => ran
+    Bash: $CHANTIER(uvx) --project <demo> brief griller  => ran
+    Bash: C="<home>/Projets/chantier.worktrees/batch-37-CR-688"; P=<demo>; $CHANTIER(uvx) --project "$P" seat; $CHANTIER(uvx) --project "$P" host set-own-title  => denied/error
+    Bash: $CHANTIER(uvx) --project <demo> seat  => denied/error

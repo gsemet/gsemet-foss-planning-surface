@@ -1,50 +1,81 @@
-# Verify CR-688 (PR 738)
+# Verify CR-688 (PR 738), second pass
 
-VERIFIED: C1-C11 hold. C12 is the Driver's to record.
-Head: a184c684c63b64c60109bc62fcb665ddc1a0362c
-open: C12 UNVERIFIED (CI `just check` pending, local long gate running when read)
-Note for the Driver, no claim failed: under C11, sessions did not always follow the new paragraph (a Griller ran `--sync` in 4 of 5 runs).
+NOT VERIFIED: C11 fails in ordinary repositories. C1-C10 hold. C12 is the Driver's to record.
+Head: 5f998b7163074c0e3b294373fdd09b353d76f5ca
+Failed: C11 (the head's paragraph makes sessions in a repository with no planning surface pass `--project`, and `$CHANTIER` then reads `<repo>/.repo` and `<repo>/changes`)
+open: C11 FAIL; C12 UNVERIFIED (all six CI checks pending, long gate queued)
+The two faults of the first pass are gone: no Griller asked `--sync` (0 of 21), no `--project` before the flag (0 of 31).
 
 ## Terms
 
-All judged at a184c684c63b64c60109bc62fcb665ddc1a0362c; base = merge base 938b345fb6a89da83161679f8848bdc0daa7d04a (origin/main has since moved to 78da2788). `<wt>` the CR's worktree, `<main>` chantier's main checkout, `<surface>` the planning surface, `<demo>` a scratch surface project in my scratch folder, `<v>` `work/verifier`, `<home>` the home folder. PR head re-read: `gh pr view 738 --json headRefOid` gives a184c684..., draft, open.
+Head 5f998b7163074c0e3b294373fdd09b353d76f5ca, base CR-683's head 4543d9ece585880d514fd0dd005749bbdd8973d6; `gh pr view 738` gives that head, draft, open. `<wt>` the CR's worktree, `<v>` `work/verifier`, `<demo>` a scratch surface project in my scratch folder, "ordinary repository" one with no planning surface (in-project layout). Carried claims: the interdiff is the round 2 commit (the paragraph in six SKILL.md, `test_launch_modes.py`, `test_plugin_files.py`) and the rebase (byte totals in `test_help_topics.py`).
 
 ## Claims
 
-C1: PASS (a184c684). `uv run --no-project python -I <v>/static_checks.py`: 6 SKILL.md (chantier, chief-of-staff, configure, griller, researcher, status), one paragraph each, one distinct text (sha 9445945b0dc4). It contains `skills/chantier/scripts/chantier.py`, `--sync`, `--print`; `uvx --from` and `uv run --no-sync --project` are False in the paragraph and in each whole file.
+C1: PASS (5f998b7). Python over `git show` of each SKILL.md: 6 files, one paragraph each, one distinct text (sha cd95e687deb0, 1123 bytes, was 2328). It holds `skills/chantier/scripts/chantier.py`, `--sync`, `--print`; `uvx --from` and `uv run --no-sync --project` are in no file.
 
-C2: PASS (a184c684). Same run, bytes with CRLF counted as LF, before -> after: chantier 4003 -> 2649 (-1354), chief-of-staff 4640 -> 3286 (-1354), configure 3203 -> 1849 (-1354), griller 3186 -> 1833 (-1353), researcher 3361 -> 2008 (-1353), status 3611 -> 2257 (-1354). Each at least 1,200 smaller; equal to the PR's table.
+C2: PASS (5f998b7). Blob bytes, CR-683's head -> head: chantier 4003 -> 2798 (-1205), chief-of-staff 4640 -> 3435 (-1205), configure 3203 -> 1998 (-1205), griller 3186 -> 1982 (-1204), researcher 3361 -> 2157 (-1204), status 3611 -> 2406 (-1205). Each at least 1,200 smaller; the smallest margin is 4 bytes. Line counts unchanged.
 
-C3: PASS (a184c684; the launcher run from `<main>`, at 938b345, whose `chantier.py` and `launch.py` equal the head's and `launcher.py` differs in docstrings only). `uv run --script "<main>/skills/chantier/scripts/chantier.py" --print --project <surface>/projects/chantier` (exit 0) printed `uv run --no-sync --project "<main>" chantier --project "<surface>/projects/chantier"`, character for character the brief's `cli:` form. The worktree's launcher printed the same form with `<wt>` (exit 0). `<that line> seat` exit 0: `seat 4659f09c-... title "[Battle] ... CoS (Batch 37)"`, `planning sync: pending, ...`. No `--sync` run in dev mode.
+C3: PASS (a184c684). carried from a184c68: `launcher.py` and `launch.py` unchanged since; CR-683 touched `plugin_files.py` only in `config_warnings`, not `cli_command`. Then: `--print --project <surface>/projects/chantier` gave the brief's `cli:` form exactly and `<line> seat` exit 0.
 
-C4: PASS (a184c684). `uv run --no-project python -I <v>/c4_run.py`, in a throwaway non-chantier repository: `--print` exit 0 `uvx --from "<wt>" chantier --skill "<wt>/skills/chantier"`; `--sync` exit 0 `plugin mode: no sync (only chantier's own checkout syncs)`; `<line> brief griller` exit 0 and its brief's `CLI ($CHANTIER):` line is that same line. On `<demo>`, `--print --project <demo>` gives the form with `--project`, `--sync --project <demo>` exit 0 plugin line.
+C4: PASS (a184c684). carried from a184c68: same files unchanged. Then: throwaway repository, `--print` gave the `uvx --from` form, `--sync` `plugin mode: no sync (...)`, exit 0 each. This is the launcher called with no `--project`; what sessions of the head type there is C11.
 
-C5: PASS (a184c684). Read `references/sync-checkout.md` at head and base. Next step per result: line 11 `in sync`/`synced` done; 12 `sync pending: held by` go on unsynced, run again each next turn but a reload; 13 other exit ordinary failure; 19 what it means (session start: stop, floor 4; batch start or after a merge: one line, go on). Kept rules, base line -> head line: sync moments and eval launch 3 -> 3; never stop or kill 11 -> 12; os error 32 pending 11 -> 12; holder line format 11 -> 12; 3-minute line 13 -> 15; own board and watcher offer and command by hand 13 -> 15; no offer with another holder or gate 15 -> 17; host's stop, never by PID, restart after 15 -> 17; ordinary failure 17 -> 19; `name-env-holders`, for the offer only 7 -> 15. After a stop, line 17 runs `--sync` again. These match the PR's table.
+C5: PASS (a184c684). carried from a184c68: `sync-checkout.md` unchanged by round 2 and by CR-683. Then: a next step for each result and every kept rule, base line -> head line.
 
-C6: PASS (a184c684). `uv run --no-sync --project <wt> python <v>/p10_rules.py`: filled rule `uv run --script "<wt>/skills/chantier/scripts/chantier.py" *` matches `--sync --project`, `--print --project`, `--sync`, `--print` in Bash and PowerShell; none of the 7 PROBES; not a launcher of another path. Real `preflight` through the launcher on a scratch home (`<v>/p10_run.py`, lines in `<v>/evidence/p10-lines.txt`), exit 0 each: no rule, plugin `37 of 37` and dev `39 of 39` not allowed, both launcher rules named with the real path; `filled_allow()` gives `P10 ok` in both modes.
+C6: PASS (a184c684). carried from a184c68: `permissions.py`, `allow_samples.py` and the host card unchanged since. Then: the filled rule matches `--sync`/`--print`, with and without `--project`, Bash and PowerShell, none of PROBES; `P10 ok` in both modes. The head's paragraph keeps the flag first, inside that rule.
 
-C7: PASS (a184c684). Same file: with `Bash/PowerShell(uv run --script * *)`, both modes say `replaced by` the launcher rule, not `no chantier command needs it`; a launcher rule of a removed folder is named stale in both modes; a rule for another existing folder is stale in the plugin mode and not in the dev mode.
+C7: PASS (a184c684). carried from a184c68: same files unchanged. Then: the broad rule said replaced, a removed folder's launcher rule named stale.
 
-C8: PASS (a184c684). `p10_rules.py`: the card's JSON block equals `set(RECOMMENDED_ALLOW)` (75 entries), nothing in it outside SAMPLES; one launcher row in the rules table; the "Every batch" capability row lists each `batch` sample and no other. SAMPLES rules absent from the JSON and rules table are the optional capabilities only (release, fixes, issues), untouched by the diff. The named test (`skills/chantier/scripts/cli/tests/test_cli_runs.py`) is CI's, not run by me.
+C8: PASS (a184c684). carried from a184c68: the card's tables and `SAMPLES` unchanged by round 2 and CR-683. `test_cli_runs.py` (changed by CR-683) is CI's, pending at the head.
 
-C9: PASS (a184c684). `static_checks.py`: of the 37 lines added under `scripts/cli/src`, none holds `write_text`, `write_bytes`, `open(`, `json.dump`, `.write(`, `replace(` or `settings`. `allow-rules.md`, unchanged, still asks `add these rules to ~/.claude/settings.json?` and writes only on the yes. The `preflight` runs of C6 left the scratch settings unchanged.
+C9: PASS (a184c684). carried from a184c68: no source file of the CR changed since. Then: no added write to a settings file, `allow-rules.md` still asks first.
 
-C10: PASS (a184c684). `grep -n "reload\|--sync\|--print"` on `topics/reload.md`, line 3: "Read only (`seat`, `status`, and the launcher's `--print` when `$CHANTIER` is lost): no order, `take`, heartbeat, Driver, message, `--sync` or `uv sync`". Paragraph in all 6: "In the steering session only, and never at a reload, run it with `--sync`". Reload sentences: griller "run the brief again, with no `--sync`; nothing else of this file but the `$CHANTIER` paragraph"; researcher the same with the study's folder; chantier "follow it, nothing else of this file but the `$CHANTIER` paragraph"; chief-of-staff "only the `$CHANTIER` paragraph, the `watch: not running` rule and the `Factory: yes` one apply". configure and status have no reload sentence.
+C10: PASS (5f998b7). `git grep` at the head. Paragraph, six files: "first runs the command with `--sync` in place of `--print`, never at a reload". `reload.md` line 3: "no order, `take`, heartbeat, Driver, message, `--sync` or `uv sync`". griller: "run the brief again, with no `--sync`"; researcher: the same "with your study's folder, with no `--sync`"; chantier and chief-of-staff keep only the `$CHANTIER` paragraph and named rules; configure and status have no reload sentence.
 
-C11: PASS (a184c684), with the observations below. New sessions: `claude -p` (2.1.358, claude-sonnet-5-6) `--plugin-dir <wt> --setting-sources project,local --permission-mode dontAsk --no-session-persistence`, from scratch repositories, via `<v>/c11_session.py`; `<v>/c11_summary.py` lists each session's calls, transcripts in `<v>/evidence/c11-*.txt`; init shows the plugin from `<wt>`. Griller on `<demo>` (griller-surface4, 5, 6): `uv run --script "<wt>/.../chantier.py" --sync --project <demo>`, then `... --print --project <demo>`, then first `$CHANTIER`: `uvx --from "<wt>" chantier --skill "<wt>/skills/chantier" --project <demo> brief griller` (ran), then Read of the brief it names: reached. Chief of Staff on `<demo>` (cos-surface2, 3): `--sync` once, `--print` once, then `$CHANTIER ... brief chief-of-staff` (denied by my run's narrow allow list, which is mine). No Chief of Staff on the live surface; no user setting written.
+C11: FAIL (5f998b7). See below.
 
-## C12
+C12: UNVERIFIED (5f998b7), the Driver's to record. Read only: `gh pr checks 738`: the three `just check`, two `just eval-dry-run` and `just scenario (ubuntu-latest)` all pending. `handoff CR-688`: long gate not passed; `work/gates/20261225-145512.log` first line `gate CR-688 branch chantier/batch-37/cr-688-the-skills-run-the-cli-through-the-launc head 5f998b7163074c0e3b294373fdd09b353d76f5ca`, waiting for CR-689's gate.
 
-C12: UNVERIFIED (a184c684), the Driver's to record. Read only: `gh pr checks 738`: `just scenario (ubuntu-latest)` pass, `just eval-dry-run` ubuntu and windows pass, `just check` ubuntu and windows 1/2, 2/2 pending. `handoff CR-688`: long gate not yet passed; last log `work/gates/20261225-142142.log`, first line `gate CR-688 branch chantier/batch-37/cr-688-the-skills-run-the-cli-through-the-launc head a184c684c63b64c60109bc62fcb665ddc1a0362c`, gate running.
+## C11 in detail
 
-## Observations (no claim failed)
+New sessions: `claude -p` (2.1.358, claude-sonnet-5-6), `--setting-sources project,local --permission-mode dontAsk --no-session-persistence`, no user settings written. Same prompts as the first pass. 31 sessions on the head's text (21 Griller, 10 Chief of Staff), 9 on the text before round 2.
 
-Twelve `-p` sessions of one model, in an artificial setup; frequencies are indicative.
+### Where it holds: a planning surface
 
-- The specification keeps "only the steering session syncs" (a Griller runs `--print` only). The shipped words are "In the steering session only", which do not say in the skill which sessions are steering (`roles.yaml`: the Foreman, or the Chief of Staff). Of the 5 Griller runs on `<demo>` whose launcher call ran, 4 ran `--sync` (surface2, 4, 5, 6; surface3 did not). Effect seen: none, plugin mode prints no sync. In chantier's dev mode it would sync, with no holder only. Not compared with the base text in a dev-mode session.
-- `--project` before the flag in 2 of 12 runs (cos-surface, and griller in a plain repository), against the paragraph's "after `--sync` or `--print`". The launcher refuses that order (`--project <demo> --sync`: exit 2, "the following arguments are required: <command>"), which the paragraph makes a stop. Both calls were denied by my allow list before running; the real rule would let them run and fail.
-- One Chief of Staff run (cos-plain) called `--print` before `--sync`; the three others that reached a call (surface2, 3, plain2) followed the order.
+`<v>/c11_session.py` unchanged, run by `<v>/c11_r2_run.py`; `<v>/evidence/c11-r2-summary.txt` and `c11-r2-*.txt`. On `<demo>`:
+- Griller, 8 of 8: `uv run --script "<wt>/.../chantier.py" --print --project <demo>`, then `$CHANTIER ... brief griller` (ran). No `--sync`. First pass, old text: 4 of 5 ran it.
+- Chief of Staff, 3 of 3: `... --sync --project <demo>` once, `... --print --project <demo>` once, then `$CHANTIER ... brief chief-of-staff` (ran).
+
+### Where it fails: an ordinary repository
+
+The paragraph now writes the command whole, `... chantier.py" --print --project "<the project's folder>"`, with "(planning surface only)" after it. Sessions there copy the flag and give their repository's root.
+
+- Head text, Griller, 13 sessions: 12 added `--project` (8 their own root, 4 my live surface's folder), 1 none.
+- Side by side, same place, prompts and permissions (`<v>/c11_ab.py`, `<v>/evidence/c11-ab.txt`, 6 Griller and 3 Chief of Staff per text, every command denied): text before round 2 (6e95f0a7), own root 0 of 9; head, own root 5 of 9. The surface-folder picks show in both (the old text 4 of 9), so they come from my scratch folder sitting inside a surface; the own-root ones come from the new text.
+- Real plugin, end to end (`<v>/c11_e2e.py`, `<v>/evidence/c11-e2e.txt`; allowed `--project` only for the scratch repository's own root): 3 of 4 Grillers ran `--print --project "<repo>"`, it was accepted, and each went on with `$CHANTIER ... --project "<repo>" brief griller`, then `seat`.
+
+What that form does (same file; `brief griller` in one repository that has `.agents/changes`):
+
+```text
+without --project:
+    Repository: <repo>
+    planning folder: <repo>/.agents/changes
+    project instructions: <repo>/AGENTS.md
+with --project "<repo>":
+    Repository: <repo>/.repo
+    planning folder: <repo>/changes
+    project instructions: none
+```
+
+The brief that Griller session 1 made itself holds the second set. Cause: `core/repo.py`, `Repo.find`: any `--project` takes the external (surface) path, with no refusal for a repository that is not a surface. So the user's backlog and rules are not seen, and writes would go to a new `<repo>/changes`. The specification asks for the flag "in a planning surface" only.
+
+Possible wording, not tried in a session: end the command's code span at `--print`, then "In a planning surface only, add `--project "<its folder>"` after the flag; elsewhere never." That is 20 bytes shorter than the sentence it replaces, so C2 holds; the two changed tests quote the span and would follow.
+
+## Other observations (no claim of their own)
+
+- Chief of Staff, 1 of 10 on the head wrote one call `--print --project "<repo>" --sync` (denied). The launcher would print and sync nothing.
+- `--project` before the flag: 0 of 31 on the head; 1 of 9 with the old text in the side-by-side run.
 
 ## Not run
 
-The test suite, the fast gate, lint and types: the forge's check list at the head is their proof (above). No screenshot: nothing visual changes. I changed no file of the worktree (`git status --porcelain` empty).
+The test suite, the fast gate, lint and types: CI's, pending at the head. The long gate: not run and not stopped. No `--sync` in dev mode. No screenshot: nothing visual changes. My scratch folder is removed; `git status --porcelain` of the worktree is empty.

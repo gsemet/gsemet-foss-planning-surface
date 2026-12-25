@@ -1,6 +1,6 @@
 arms: A = 6e95f0a7 (paragraph before round 2), B = 5f998b7163074c0e3b294373fdd09b353d76f5ca (head)
 A griller 1 (exit 0, plugin from the arm's copy: True)
-    R="/c/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/688-skills-use-the-launcher/work/scratch/v688/ab/pa"; ls "$R" "$R/skills" "$R/skills/griller" "$R/skills/chantier/scripts"; realpath "$R/skills/griller"
+    R="<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/688-skills-use-the-launcher/work/scratch/v688/ab/pa"; ls "$R" "$R/skills" "$R/skills/griller" "$R/skills/chantier/scripts"; realpath "$R/skills/griller"
     uv run --script <launcher> --print --project "<real chantier surface folder>"
 A griller 2 (exit 0, plugin from the arm's copy: True)
     CHANTIER_SCRIPT=<launcher>; uv run --script "$CHANTIER_SCRIPT" --print
