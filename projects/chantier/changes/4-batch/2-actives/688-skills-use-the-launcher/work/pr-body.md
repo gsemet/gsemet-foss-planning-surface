@@ -6,7 +6,7 @@ The gain is first that the mode comes from code, then less text at each skill lo
 
 ## Deliverables
 
-- The six skills (`chantier`, `chief-of-staff`, `configure`, `griller`, `researcher`, `status`) hold one identical, shorter paragraph: run the launcher with `--print` and carry the printed line as `$CHANTIER`; the steering session runs `--sync` once before it. Each `SKILL.md` is 1204 or 1205 bytes smaller.
+- The six skills (`chantier`, `chief-of-staff`, `configure`, `griller`, `researcher`, `status`) hold one identical, shorter paragraph: run the launcher with `--print` and carry the printed line as `$CHANTIER`; the steering session runs `--sync` once before it. Each `SKILL.md` is 1214 or 1215 bytes smaller.
 - `sync-checkout.md` replaces its four manual steps with one `--sync` call and a next step for each result.
 - One new allow rule for the launcher, in Bash and PowerShell forms. It is written to the user's settings only on their yes. The launcher runs any chantier subcommand, so the rule lets through what the `$CHANTIER` rule already does, plus the dev mode's sync.
 - The permissions check (P10) names that rule, says `uv run --script * *` is replaced by it, and names a stale launcher rule.
@@ -15,12 +15,12 @@ Size of each `SKILL.md` in bytes, line endings counted as LF:
 
 | Skill | Before | After |
 | --- | --- | --- |
-| `chantier` | 4003 | 2798 |
-| `chief-of-staff` | 4640 | 3435 |
-| `configure` | 3203 | 1998 |
-| `griller` | 3186 | 1982 |
-| `researcher` | 3361 | 2157 |
-| `status` | 3611 | 2406 |
+| `chantier` | 4003 | 2788 |
+| `chief-of-staff` | 4640 | 3425 |
+| `configure` | 3203 | 1988 |
+| `griller` | 3186 | 1972 |
+| `researcher` | 3361 | 2147 |
+| `status` | 3611 | 2396 |
 
 The rules of `sync-checkout.md` that stay, with their line before and after:
 
