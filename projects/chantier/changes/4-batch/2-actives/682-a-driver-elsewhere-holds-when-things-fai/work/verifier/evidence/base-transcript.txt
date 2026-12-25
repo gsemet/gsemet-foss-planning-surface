@@ -191,3 +191,35 @@ $ [main, clock +1680 s] chantier next --epoch 1
   out| due: CR-102: lease not confirmed since 11:27 UTC (18 min ago); check with the host that its Driver ended, then `take CR-102 --reclaim --note "resume: lease not confirmed" --epoch 1`
   out| due: CR-103: lease not confirmed since 11:26 UTC (18 min ago); check with the host that its Driver ended, then `take CR-103 --reclaim --note "resume: lease not confirmed" --epoch 1`
   out| due: CR-104: lease not confirmed since 11:27 UTC (18 min ago); check with the host that its Driver ended, then `take CR-104 --reclaim --note "resume: lease not confirmed" --epoch 1`
+
+=== C7: `handback CR-101 blocked` typed on the Mac
+  journal handback lines (before): 0 []
+$ [mac] chantier handback CR-101 blocked the forge is down --lease 1
+[mac] exit 0
+  out| [driver CR-101→foreman] hand-back blocked the forge is down
+  out| CR-101 blocked; the Foreman asks the Chief of Staff
+  out| next: send the hand-back line above to the Foreman; nothing else is due from you
+  journal handback lines (after): 0 []
+
+--- from the main machine
+$ [main] chantier handback CR-103 blocked stuck here --lease 1
+[main] exit 0
+  out| [driver CR-103→foreman] hand-back blocked stuck here
+  out| CR-103 blocked; the Foreman asks the Chief of Staff
+  out| next: send the hand-back line above to the Foreman; nothing else is due from you
+  journal handback lines (after the main machine's): 0 []
+
+=== C7: `handback CR-102 ready` typed on the Mac
+  journal handback lines (before): 0 []
+$ [mac] chantier handback CR-102 ready done --no-pr --lease 1
+[mac] exit 0
+  out| [driver CR-102→foreman] hand-back findings ready, no verdict: done
+  out| CR-102 findings ready, no verdict: it opens no PR; the user's `order accept CR-102` ends it done
+  out| warning: no worktree at <scratch>/mac/c.worktrees/batch-01-CR-102 on Mac: its files were not checked
+  out| warning: no verdict: the findings are not verified; the user decides
+  out| warning: own commits not counted: chantier/batch-01/cr-102-also-there or origin/main cannot be read; the branch and worktree will be kept
+  out| show the user the verdict and each warning before `order accept CR-102 --note "<the user's words>"` (`help no-pr-accept`)
+  out| next: send the hand-back line above to the Foreman; nothing else is due from you
+  journal handback lines (after): 0 []
+$ POST /api/v1/call/board.stop (key <key>) -> 200
+  board| address answers: False; board entry left: True

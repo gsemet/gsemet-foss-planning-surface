@@ -307,3 +307,5 @@ $ [main] chantier watch --once --after 5
   out| message from CR-104's Driver (handback, seq 8): "[driver CR-104→foreman] hand-back blocked no network here"; for the steering session: act on it, then inbox --read 8 --epoch <n>
   out| message from CR-101's Driver (handback, seq 9): "[driver CR-101→foreman] hand-back findings ready, no verdict: done"; for the steering session: act on it, then inbox --read 9 --epoch <n>
   out| watch: cursor 9; next, at the user's next message: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" watch --once --after 9
+$ POST /api/v1/call/board.stop (key <key>) -> 200
+  board| address answers: False; board entry left: True
