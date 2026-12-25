@@ -15,7 +15,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent / "scratch" / "v688c11"
+# C11_ROOT: where the sessions' repositories are made, for a path that names no planning surface
+ROOT = Path(os.environ.get("C11_ROOT") or HERE.parent / "scratch" / "v688c11")
 WT = "C:/Users/gaeta/Projets/chantier.worktrees/batch-37-CR-688"
 LAUNCH = f'uv run --script "{WT}/skills/chantier/scripts/chantier.py"'
 UVX = f'uvx --from "{WT}" chantier --skill "{WT}/skills/chantier"'

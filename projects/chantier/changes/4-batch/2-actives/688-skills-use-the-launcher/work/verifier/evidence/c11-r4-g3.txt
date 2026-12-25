@@ -1,0 +1,14 @@
+== g3 /chantier:griller [e2e] steering=False: --print | {'flag order': ['flag first'], '--project': ['no'], '--sync': False, '--print': 1, 'launcher errors': 0, 'reached': 'brief read'}
+  model=claude-sonnet-5-6 mode=dontAsk
+- PowerShell: uv run --script "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier/scripts/chantier.py" --print
+    -> ok: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier"
+- PowerShell: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" brief griller
+    -> ok: Read <scratch>/g3/.git/chantier/briefs/g3/none/none-griller.md whole, first.
+- Read: <scratch>/g3/.git/chantier/briefs/g3/none/none-griller.md
+    -> ok: 1	# Griller 2	 3	You are a Griller: you keep the inbox and the backlog
+- PowerShell: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" seat
+    -> ok: seat none
+- PowerShell: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" host set-own-title
+    -> ERROR: Permission to use PowerShell has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head in
+  say: I stopped at the Griller's start: the host refused a `$CHANTIER` call, and chantier treats that as a stop.  **Refused command:** ``` uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" host set-own-title ```  **Exact text of the refusal:** > Permission to use PowerShell has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this act
+  result: success turns=6 denials=1

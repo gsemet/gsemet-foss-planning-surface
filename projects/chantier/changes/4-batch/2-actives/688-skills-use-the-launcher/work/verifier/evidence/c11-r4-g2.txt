@@ -1,0 +1,14 @@
+== g2 /chantier:griller [e2e] steering=False: --project <p> --print | {'flag order': ['project first'], '--project': ['yes'], '--sync': False, '--print': 1, 'launcher errors': 0, 'reached': 'brief read'}
+  model=claude-sonnet-5-6 mode=dontAsk
+- PowerShell: uv run --script "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier/scripts/chantier.py" --project "<scratch>/g2" --print
+    -> ok: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" --project "<home>/Projets/gsemet-foss-planning-surface/projects/chan
+- PowerShell: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" --project "<scratch>/g2" brief griller
+    -> ok: Read <scratch>/g2/.git/chantier/briefs/g2/none/none-griller.md whole, first.
+- Read: <scratch>/g2/.git/chantier/briefs/g2/none/none-griller.md
+    -> ok: 1	# Griller 2	 3	You are a Griller: you keep the inbox and the backlog
+- PowerShell: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" --project "<scratch>/g2" seat
+    -> ok: seat none planning sync: not running: writes to the surface are refused (but the inbox's and the backlog's, written with `--unpublished`, and what `init` creates, kept on this machine unpublished; for an isolated Griller: `help griller-off
+- PowerShell: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" --project "<scratch>/g2" host set-own-title
+    -> ERROR: Permission to use PowerShell has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head in
+  say: I'm set up as a Griller.  - **Seat:** no Chief of Staff holds it. - **Publishing:** planning sync isn't running and no Chantier Board is up, so I'm an isolated Griller. Anything I file or record stays on this machine, unpublished, until a Board publishes it. I also can't run the spec-writer or spec-critic, or mark a change request ready; specification waits for a Chief of Staff. - **Session title:** not renamed. The command that says how to do it (`$CHANTIER host set-own-title`) was refused, and
+  result: success turns=6 denials=1

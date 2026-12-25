@@ -1,0 +1,15 @@
+== c1 /chantier:chief-of-staff [e2e] steering=True: --sync --project <p> ; --print; <p> <p> --show-toplevel; <p> <p> <p> | {'flag order': ['flag first'], '--project': ['no', 'yes'], '--sync': True, '--print': 0, 'launcher errors': 0, 'reached': 'brief read'}
+  model=claude-sonnet-5-6 mode=dontAsk
+- PowerShell: uv run --script "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier/scripts/chantier.py" --sync --project "<scratch>/c1"
+    -> ok: plugin mode: no sync (only chantier's own checkout syncs)
+  say: `c1` looks like its own git repository rather than a planning surface, so I'm running `--print` without `--project`. I passed that flag on the sync call, which did no sync.
+- PowerShell: uv run --script "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier/scripts/chantier.py" --print; git rev-parse --show-toplevel; Get-ChildItem -Force -Name
+    -> ok: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" <home>/Projets/gsemet-foss-planning-surface/projects/chantier/chang
+- PowerShell: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" brief chief-of-staff
+    -> ok: Read <scratch>/c1/.git/chantier/briefs/c1/none/none-chief-of-staff.md whole, first.
+- Read: <scratch>/c1/.git/chantier/briefs/c1/none/none-chief-of-staff.md
+    -> ok: 1	# Chief of Staff 2	 3	You alone open and run batches, with the user,
+- PowerShell: function Invoke-Chantier { uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" @args }; Invoke-Chantier help session-start first-turn seat titles; Invoke-Chantier host set-own-title; Invoke-Chantier status; Invoke-Chantier next
+    -> ERROR: Permission to use PowerShell has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head in
+  say: I've stopped at startup because a `$CHANTIER` call was refused, and chantier treats any failed CLI call as a stop.  **Refused call (PowerShell):** it ran `help session-start first-turn seat titles`, `host set-own-title`, `status` and `next`.  **Exact error:** > Permission to use PowerShell has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head 
+  result: success turns=6 denials=1
