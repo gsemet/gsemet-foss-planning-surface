@@ -91,7 +91,7 @@ watch: not running: for the Chief of Staff, take the seat first (uvx --from "<tr
  "crs": [
   {
    "agent": null,
-   "archive_stamp": "261225-1059",
+   "archive_stamp": "261225-1104",
    "blocked_reason": null,
    "branch": "chantier/batch-01/cr-101-a",
    "context_limits": {
@@ -124,11 +124,11 @@ watch: not running: for the Chief of Staff, take the seat first (uvx --from "<tr
    "status": "working",
    "title": "A",
    "updated": "<time>",
-   "worktree": "C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\chantier\\changes\\4-batch\\2-actives\\683-describe-environments-foreman-chooses\\work\\scratch\\nb4\\wt\\batch-01-CR-101"
+   "worktree": "<case>\\wt\\batch-01-CR-101"
   },
   {
    "agent": null,
-   "archive_stamp": "261225-1059",
+   "archive_stamp": "261225-1104",
    "blocked_reason": null,
    "branch": "chantier/batch-01/cr-102-b",
    "context_limits": {
@@ -154,7 +154,7 @@ watch: not running: for the Chief of Staff, take the seat first (uvx --from "<tr
    "status": "working",
    "title": "B",
    "updated": "<time>",
-   "worktree": "C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\chantier\\changes\\4-batch\\2-actives\\683-describe-environments-foreman-chooses\\work\\scratch\\nb4\\wt\\batch-01-CR-102"
+   "worktree": "<case>\\wt\\batch-01-CR-102"
   },
   {
    "agent": null,
@@ -170,7 +170,7 @@ watch: not running: for the Chief of Staff, take the seat first (uvx --from "<tr
    "status": "queued",
    "title": "C",
    "updated": "<time>",
-   "worktree": "C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\chantier\\changes\\4-batch\\2-actives\\683-describe-environments-foreman-chooses\\work\\scratch\\nb4\\wt\\batch-01-CR-103"
+   "worktree": "<case>\\wt\\batch-01-CR-103"
   }
  ],
  "delivery": null,

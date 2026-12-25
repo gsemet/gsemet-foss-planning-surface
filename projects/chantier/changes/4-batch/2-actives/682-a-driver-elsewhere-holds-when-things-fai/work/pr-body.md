@@ -62,9 +62,9 @@ Grade: 2
 ## Test plan
 
 - [ ] New or changed tests
-- [ ] Local gates at `<sha7>`
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Local gates at `0a335d7` (carried from `40ee33f`): `just scenario` on Windows, every unit passed
+- [ ] Evidence: before at `abae305`, after at `0a335d7`
+- [x] Review: approved at `0a335d7` (carried from `40ee33f`)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
@@ -73,3 +73,5 @@ Grade: 2
 ## Internal references
 
 CR-682, batch-37. Stacked on CR-681's branch.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

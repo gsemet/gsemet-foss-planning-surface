@@ -345,6 +345,7 @@ def normalise(lines: list[str], case: Case) -> list[str]:
             line = line.replace(a, b)
         line = re.sub(r"\d{4}-\d\d-\d\d[T ]\d\d:\d\d(:\d\d(\.\d+)?)?(Z|\+\d\d:\d\d)?", "<time>", line)
         line = re.sub(r"\b\d\d:\d\d(:\d\d)?\b", "<hm>", line)
+        line = re.sub(r"\b\d{6}-\d{4}\b", "<stamp>", line)
         line = re.sub(r"\b[0-9a-f]{7,40}\b", "<sha>", line)
         line = re.sub(r"\b\d+ ?(s|min) ago\b", "<ago>", line)
         out.append(line)
