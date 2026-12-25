@@ -17,3 +17,9 @@ From the grill of `strs-walks-trust` (the owner, 2026-12-25), whose specificatio
 - One test may carry both markers when the product under test is the built package itself (walks-trust-Q2).
 - The waiver shows at the final coverage-mode switch, not before (walks-trust-Q1).
 - Any other exception to the strict marker rule is a question to the owner.
+
+## Questions of the specification (the owner, 2026-12-25)
+
+1. walks-delivery-Q1: **Yes**, one test may give both columns for DELIV-002, 003 and 004: it runs on the product itself.
+2. walks-delivery-Q2: **Yes**, for DELIV-002 only, the test supplies the results of the GitHub jobs; the shipped workflow conditions and scripts decide whether to tag.
+3. walks-delivery-Q3: **Yes**, for DELIV-001 and DELIV-005 to 007 only: copying the plugin's files stands for the install, and a stand-in replaces Copilot's SDK.

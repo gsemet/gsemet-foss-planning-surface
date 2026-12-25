@@ -17,3 +17,4 @@ From the grill of `strs-walks-trust` (the owner, 2026-12-25), whose specificatio
 - One test may carry both markers when the product under test is the built package itself (walks-trust-Q2).
 - The waiver shows at the final coverage-mode switch, not before (walks-trust-Q1).
 - Any other exception to the strict marker rule is a question to the owner.
+- One test may give both columns when it runs on the product itself, as for the release and the site (walks-delivery-Q1, 2026-12-25).
