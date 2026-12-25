@@ -18,3 +18,5 @@ Routine points (Griller):
 7. Out, named in the pull request: the render worker stopped after 5 idle minutes loses its cache; the whole document sent from the worker to the host on each keystroke.
 
 Spec critic: due (three caches in two processes, and a memory rule that replaces a fixed bound).
+
+Griller (2026-12-25), on the specification's second question, a routine point: a render stopped by a newer edit ends the worker and empties its caches. Out of this change; the pull request names it with the two other out-of-scope points (it is the same family as the idle stop of the worker). The first question (two large previews side by side) waits for the critic and goes to the owner with its findings.

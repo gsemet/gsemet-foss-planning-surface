@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Colour every C# line in a fraction of a second",
+  "summary": "Specified, no open question. A short C# line such as f(var .var . blocks the preview for about a minute: a space in a type name can be read in two places. The type pattern is rewritten without the ambiguity, for all 26 rules that hold it. Ordinary C# keeps its colours.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "ae1acc6759f679902026006ff317f4a2cbe5dce0b8cb9f6bf9499ba9329aae27",
+    "03-change-spec.md": "a94bc26af60b6b10b3fde95004e5c162727db15d5efb1b337eaa000477def9c2",
+    "intake/request.md": "53066157c599f64a0d28450521c43ff1fcc09f386072848fe6fb98713290d63d"
+  },
+  "summarized": "2026-12-25T15:20:53Z"
+}

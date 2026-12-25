@@ -1,13 +1,14 @@
 {
   "schema": 1,
   "title": "Keep typing fast in a document larger than the render caches",
-  "summary": "Grilled: over 256 chunks every chunk misses the render, sanitize and highlight caches (2 to 4 s per keystroke). Owner's answer: the open document keeps all its chunks, the fixed bound applies to the others. For the running batch; waits for its specification.",
+  "summary": "Specified: past 256 chunks each keystroke renders the whole document (2 to 4 s). The three caches keep all that the last render used; the fixed bound applies to the rest, evicted only when a render ends. Two questions open. Spec critic due.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "02-answers.md": "557988e8cf994ae7a458ea0ac48f3a9e51c009ef3fb602d162895f2a9774db7c",
+    "03-change-spec.md": "f84a9c64f000471600f8e46f2a87d83b3d0cbae7f33783935d9ed4370461a0db",
     "intake/request.md": "55bbd4dfed152b5bd31078ad15d356f4e347b47e231a46758af7a515d44238ca"
   },
-  "summarized": "2026-12-25T15:15:37Z"
+  "summarized": "2026-12-25T15:20:44Z"
 }
