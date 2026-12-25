@@ -1,0 +1,7 @@
+docs: film three comment clips again so each tells its whole story
+
+Readers of the review comments page now see what a comment on part of a
+picture writes in the file, how a comment is created and then stretched with
+its grips, and a discussion that ends with a change and a resolved thread.
+
+Assisted-by: Claude:Sonnet-5.6

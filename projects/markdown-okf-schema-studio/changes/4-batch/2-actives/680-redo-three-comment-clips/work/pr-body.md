@@ -29,7 +29,7 @@ Grade: 1, documentation files only.
 
 ## Autonomous decisions
 
-- The stored frame numbers have decimals (for example `y="234"` or `x="213.99"`); the clip shows them as Studio writes them.
+- The stored frame numbers have decimals (for example `x="213.99"`); the clip shows them as Studio writes them.
 - At the end of the discussion clip the reopened comment box covers part of the new picture, which is in full view for about 4 s before that.
 - The agent in the discussion clip is scripted: the scenario writes the file. Nothing on screen says a model ran.
 
