@@ -60,6 +60,6 @@ Grade: 1, documentation files only.
 - [ ] Changelog: no user-facing change in the extension
 - [x] Local gates: `just check` on the same files as 28e9ccb (run before the last rebase), and `just clip <clip> check` for the three clips
 - [x] Review: at 28e9ccb (carried from f4e41b5)
-- [ ] CI green
+- [x] CI green: every job that ran passed at 28e9ccb
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
