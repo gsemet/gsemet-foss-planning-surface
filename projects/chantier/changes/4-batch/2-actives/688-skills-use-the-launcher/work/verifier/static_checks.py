@@ -6,7 +6,7 @@ import sys
 
 WT = "C:/Users/gaeta/Projets/chantier.worktrees/batch-37-CR-688"
 HEAD = "a184c684c63b64c60109bc62fcb665ddc1a0362c"
-BASE = "origin/main"
+BASE = "938b345fb6a89da83161679f8848bdc0daa7d04a"  # merge base
 
 
 def git(*args):

@@ -53,3 +53,4 @@ row = next(ln for ln in card.splitlines() if ln.startswith(names["batch"]))
 cells = [c.strip() for c in row.split(" | ")]
 listed = set(re.findall(r"`([^`]+)`", cells[3]))
 print("Every batch capability: not listed:", sorted(caps["batch"] - listed), " listed, no sample:", sorted(listed - caps["batch"]))
+print("JSON block == set(RECOMMENDED_ALLOW):", set(allow) == set(s.RECOMMENDED_ALLOW), "entries:", len(allow))
