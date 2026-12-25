@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "029ff381338e91d814ca202a4d637ab10868f2d4", "blocking": [], "minor": ["scenario/run_scenario.py:251: docstring line past 100 characters.", "brief.py: carried from 411c0a2."], "confidence": 0.93}
