@@ -25,6 +25,7 @@ Grade: 2
 
 ## Known gaps
 
+- **UNVERIFIED:** the local Windows `scenario` run has not passed at 26ef49a; its runs here timed out on a loaded machine or were stopped.
 - Comments written inside an entry are lost when that entry changes or is removed.
 - A comment after an empty list (`environments: []  # none yet`) is dropped when the first machine is added.
 - If the Board mark is moved off a machine that another writer removed at the same time, the merged list brings that machine back; it is shown before anything is written.
@@ -51,9 +52,9 @@ A change counts from the next `take` and stops no Driver. A renamed machine must
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
+- [ ] Local gates at `26ef49a`: None: the PR's CI is the pre-push gate
 - [ ] Evidence
-- [ ] Review
+- [x] Review: approved at `26ef49a` (carried from `a9d5782`, the reviewed changes committed and rebased without conflict)
 - [ ] Verified
 - [ ] CI green
 

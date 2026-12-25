@@ -32,7 +32,7 @@ Grade: 2
 ## Known gaps
 
 - **UNVERIFIED:** a real read on another machine. It was not run; what each machine's T3 Code store holds for a task delegated across machines is known from made-up stores only.
-- **UNVERIFIED:** the whole scenario on Windows. The local run at `8b6dbac` failed: most units timed out with no check run, on a fully loaded machine. The cause is not proven; the units that did finish passed all their checks.
+- **UNVERIFIED:** the whole scenario on Windows. A local run at `8b6dbac` failed: most units timed out with no check run, on a fully loaded machine; the cause is not proven, and the units that finished passed all their checks. It was not rerun: in a stacked batch only the top change owes that run. CI runs the scenario on Linux.
 - Only a Driver in a T3 Code thread sends figures, and only transcripts chantier already reads are priced.
 - What the Driver spends to end its turn is not seen, so the line stays `at least`.
 
