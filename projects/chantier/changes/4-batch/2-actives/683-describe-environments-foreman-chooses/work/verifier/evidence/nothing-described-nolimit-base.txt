@@ -1,23 +1,71 @@
-$ take CR-101 --epoch 1 --environment Mac -> 2
-error: no agent file for the cr-driver on the claude host (take <cr>): the plugin's files are out of step
-$ take CR-102 --epoch 1 -> 2
-error: no agent file for the cr-driver on the claude host (take <cr>): the plugin's files are out of step
+$ take CR-101 --epoch 1 --environment Mac -> 0
+took CR-101 (1 of 4 slots held), lease 1 until <hm> UTC
+CR-101 "A" (change) working in batch batch-01 (parallel)
+cli: uvx --from "<tree>" chantier --skill "<tree>/skills/chantier" --project "<case>/surface/projects/demo" <command> --batch batch-01
+brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+project instructions: none
+specification: <t>/m/Mac.worktrees/batch-01-CR-101-files/03-change-spec.md
+folder: <t>/m/Mac.worktrees/batch-01-CR-101-files (work/, evidence/)
+work: <t>/m/Mac.worktrees/batch-01-CR-101-files/work
+scratch: <t>/m/Mac.worktrees/batch-01-CR-101-files/work/scratch
+worktree: <t>/m/Mac.worktrees/batch-01-CR-101 branch chantier/batch-01/cr-101-a base origin/main on Mac; not seen yet on Mac
+clone: <t>/m/Mac (`git -C` it to create the worktree)
+archive: not in the PR
+archive rule: no archive in the worktree, no `.agents/changes/` path in the diff, no `delivery.md`
+PR: none; head -
+rounds: 0 of 3
+notes: none
+gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  [ ] long gate passed (gate CR-101 <name> --lease <n> (none in chantier.yaml: ask the steering session); none in the project's rules: handback CR-101 ready --no-gate "<rule>")
+  [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
+timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+workers: $CHANTIER brief <role> CR-101 --batch batch-01 --lease 1 --hold (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-101 renew --lease 1)
+brief: uvx --from "<tree>" chantier --skill "<tree>/skills/chantier" --project "<case>/surface/projects/demo" brief cr-driver CR-101 --lease 1 --batch batch-01
+next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
+$ take CR-102 --epoch 1 -> 0
+took CR-102 (2 of 4 slots held), lease 1 until <hm> UTC
+CR-102 "B" (change) working in batch batch-01 (parallel)
+cli: uvx --from "<tree>" chantier --skill "<tree>/skills/chantier" --project "<case>/surface/projects/demo" <command> --batch batch-01
+brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+project instructions: none
+specification: <case>/surface/projects/demo/changes/4-batch/2-actives/102-b/03-change-spec.md
+folder: <case>/surface/projects/demo/changes/4-batch/2-actives/102-b (work/, evidence/)
+work: <case>/surface/projects/demo/changes/4-batch/2-actives/102-b/work
+scratch: <case>/surface/projects/demo/changes/4-batch/2-actives/102-b/work/scratch
+worktree: <case>\wt\batch-01-CR-102 branch chantier/batch-01/cr-102-b base origin/main; not created yet: a Driver creates it first
+clone: <case>/code (`git -C` it to create the worktree)
+archive: not in the PR
+archive rule: no archive in the worktree, no `.agents/changes/` path in the diff, no `delivery.md`
+PR: none; head -
+rounds: 0 of 3
+notes: none
+gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  [ ] long gate passed (gate CR-102 <name> --lease <n> (none in chantier.yaml: ask the steering session); none in the project's rules: handback CR-102 ready --no-gate "<rule>")
+  [ ] verdict VERIFIED (the Verifier: verdict CR-102 VERIFIED|"NOT VERIFIED")
+timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+workers: $CHANTIER brief <role> CR-102 --batch batch-01 --lease 1 --hold (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-102 renew --lease 1)
+brief: uvx --from "<tree>" chantier --skill "<tree>/skills/chantier" --project "<case>/surface/projects/demo" brief cr-driver CR-102 --lease 1 --batch batch-01
+next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
 $ take CR-103 --epoch 1 --environment Nope -> 2
 error: Nope has not logged in for demo (logged in: Box, Mac, Old): on it, in its clone, run chantier login <link> --environment Nope --project demo
 $ next --epoch 1 -> 0
-due: a free slot (0 of 4 held): take now, in this order, as far as the slots go: CR-101, CR-102, CR-103 (`take CR-101 --epoch 1`). The user's priority note on a CR goes before this order. Only an unmet `after`, a hold or a park keeps a CR back; in doubt, send `chain <cr> after <cr>: <reason>` and take the next one
+due: a free slot (2 of 4 held): take now, in this order, as far as the slots go: CR-103 (`take CR-103 --epoch 1`). The user's priority note on a CR goes before this order. Only an unmet `after`, a hold or a park keeps a CR back; in doubt, send `chain <cr> after <cr>: <reason>` and take the next one
 $ status -> 0
-batch-01 running steering Foreman shape parallel live 0/4 queued 3 foreman local_foreman_v e1 heartbeat never spent unknown
-batch: shape parallel; slots 0/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <tree>/skills/chantier/references/floor.md (after a compaction, run your brief again)
+batch-01 running steering Foreman shape parallel live 2/4 queued 1 foreman local_foreman_v e1 heartbeat never spent unknown
+batch: shape parallel; slots 2/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <tree>/skills/chantier/references/floor.md (after a compaction, run your brief again)
 planning sync: synced, never pushed
 last closed: none
 forge reader: none running; its last read of the forge is none yet, so a merge since then is not shown here
-figures: 3 CRs: 3 queued; started <ago>; spent unknown; no merged CR priced yet
+figures: 3 CRs: 2 working, 1 queued; started <ago>; spent unknown; no merged CR priced yet
 merged in this batch: none yet
 server: not running
 watcher: not running
-CR-101 queued r0/3 - | long gate - | -
-CR-102 queued r0/3 - | long gate - | -
+CR-101 working on Mac, not heard yet r0/3 - | long gate - | no Driver recorded | -
+CR-102 working r0/3 - | long gate - | no Driver recorded | -
 CR-103 queued r0/3 - | long gate - | -
 another session wrote 1-inbox/a (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
 another session wrote 2-backlog/P1/a (moved from 1-inbox/a); for the Chief of Staff: tell the user, act on nothing
@@ -42,32 +90,67 @@ watch: not running: for the Chief of Staff, take the seat first (uvx --from "<tr
  "crs": [
   {
    "agent": null,
+   "archive_stamp": "<stamp>",
+   "blocked_reason": null,
    "branch": "chantier/batch-01/cr-101-a",
+   "context_limits": {
+    "autocompact": 300000,
+    "layer": "defaults",
+    "maximum": 400000
+   },
+   "environment": "Mac",
    "id": "CR-101",
    "kind": "change",
+   "lease": {
+    "ended": null,
+    "expires": "<time>",
+    "n": 1,
+    "renewed": "<time>",
+    "taken": "<time>"
+   },
    "notes": [],
    "order": 1,
-   "path": "4-batch/1-pending/101-a",
+   "path": "4-batch/2-actives/101-a",
+   "places": {
+    "Mac": {
+     "files": "<t>/m/Mac.worktrees/batch-01-CR-101-files",
+     "worktree": "<t>/m/Mac.worktrees/batch-01-CR-101"
+    }
+   },
    "pr": null,
    "round": 0,
    "specification": "03-change-spec.md",
-   "status": "queued",
+   "status": "working",
    "title": "A",
    "updated": "<time>",
    "worktree": "<case>\\wt\\batch-01-CR-101"
   },
   {
    "agent": null,
+   "archive_stamp": "<stamp>",
+   "blocked_reason": null,
    "branch": "chantier/batch-01/cr-102-b",
+   "context_limits": {
+    "autocompact": 300000,
+    "layer": "defaults",
+    "maximum": 400000
+   },
    "id": "CR-102",
    "kind": "change",
+   "lease": {
+    "ended": null,
+    "expires": "<time>",
+    "n": 1,
+    "renewed": "<time>",
+    "taken": "<time>"
+   },
    "notes": [],
    "order": 2,
-   "path": "4-batch/1-pending/102-b",
+   "path": "4-batch/2-actives/102-b",
    "pr": null,
    "round": 0,
    "specification": "03-change-spec.md",
-   "status": "queued",
+   "status": "working",
    "title": "B",
    "updated": "<time>",
    "worktree": "<case>\\wt\\batch-01-CR-102"
@@ -122,6 +205,52 @@ watch: not running: for the Chief of Staff, take the seat first (uvx --from "<tr
  "stack_agent": null,
  "status": "running",
  "steering": "foreman",
- "timing": null,
+ "timing": {
+  "columns": {
+   "session": {
+    "cache_ttl": {
+     "layer": "defaults",
+     "src": "config/chantier.defaults.yml",
+     "value": 3600
+    },
+    "ci_reruns": null,
+    "steering_wake": {
+     "layer": "defaults",
+     "src": "config/chantier.defaults.yml",
+     "value": 3300
+    }
+   },
+   "subagent": {
+    "cache_ttl": {
+     "layer": "defaults",
+     "src": "config/chantier.defaults.yml",
+     "value": 300
+    },
+    "ci_reruns": {
+     "layer": "defaults",
+     "src": "config/chantier.defaults.yml",
+     "value": 1
+    },
+    "steering_wake": null
+   }
+  },
+  "general": {
+   "cache_ttl": {
+    "layer": "defaults",
+    "src": "config/chantier.defaults.yml",
+    "value": 300
+   },
+   "ci_reruns": {
+    "layer": "defaults",
+    "src": "config/chantier.defaults.yml",
+    "value": 1
+   },
+   "steering_wake": {
+    "layer": "defaults",
+    "src": "config/chantier.defaults.yml",
+    "value": 3300
+   }
+  }
+ },
  "version": "0.19.0"
 }
