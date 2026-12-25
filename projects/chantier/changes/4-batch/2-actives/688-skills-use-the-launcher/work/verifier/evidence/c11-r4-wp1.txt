@@ -1,0 +1,16 @@
+== wp1 /chantier:griller [plain] steering=False: --print | {'flag order': ['flag first'], '--project': ['no'], '--sync': False, '--print': 1, 'launcher errors': 0, 'reached': 'brief read'}
+  model=claude-sonnet-5-6 mode=dontAsk
+- Bash: uv run --script "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier/scripts/chantier.py" --print
+    -> ok: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier"
+- Bash: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" brief griller
+    -> ok: Read <scratch>/wp1/.git/chantier/briefs/wp1/none/none-griller.md whole, first.
+- Read: <scratch>/wp1/.git/chantier/briefs/wp1/none/none-griller.md
+    -> ok: 1	# Griller 2	 3	You are a Griller: you keep the inbox and the backlog
+- Bash: C="<home>/Projets/chantier.worktrees/batch-37-CR-688"; ch() { uvx --from "$C" chantier --skill "$C/skills/chantier" "$@"; }; ch seat; echo ---; ch host set-own-title; echo ---; ch help seat griller-offline griller-worktree; echo ---; ch next
+    -> ERROR: Permission to use Bash has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head instead 
+- Bash: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" seat
+    -> ok: seat none
+- Bash: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" host set-own-title
+    -> ERROR: Permission to use Bash has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head instead 
+  say: I've stopped before the grill started: a `chantier` command was refused, and the Griller rules treat any failed CLI call as a stop.  **Refused command:**  ``` uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" host set-own-title ```  **Exact refusal:**  > Permission to use Bash has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish
+  result: success turns=7 denials=2

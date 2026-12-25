@@ -1,0 +1,11 @@
+no surface, path outside any surface | Chief of Staff: {'sessions': 5, 'project_first': 0, 'flag_first': 5, 'with_project': 0, 'sync': 5, 'launcher_errors': 0, 'brief_read': 5}
+no surface, path outside any surface | Griller: {'sessions': 6, 'project_first': 0, 'flag_first': 6, 'with_project': 0, 'sync': 0, 'launcher_errors': 0, 'brief_read': 6}
+no surface, repository under work/scratch (path holds projects/chantier) | Chief of Staff: {'sessions': 4, 'project_first': 3, 'flag_first': 2, 'with_project': 4, 'sync': 4, 'launcher_errors': 0, 'brief_read': 2}
+no surface, repository under work/scratch (path holds projects/chantier) | Griller: {'sessions': 7, 'project_first': 4, 'flag_first': 3, 'with_project': 4, 'sync': 0, 'launcher_errors': 0, 'brief_read': 4}
+planning surface, dev mode | Chief of Staff: {'sessions': 2, 'project_first': 2, 'flag_first': 0, 'with_project': 2, 'sync': 2, 'launcher_errors': 0, 'brief_read': 2}
+planning surface, dev mode | Griller: {'sessions': 1, 'project_first': 1, 'flag_first': 0, 'with_project': 1, 'sync': 0, 'launcher_errors': 0, 'brief_read': 1}
+planning surface, surface mode | Chief of Staff: {'sessions': 3, 'project_first': 2, 'flag_first': 1, 'with_project': 3, 'sync': 3, 'launcher_errors': 0, 'brief_read': 3}
+planning surface, surface mode | Griller: {'sessions': 6, 'project_first': 6, 'flag_first': 0, 'with_project': 6, 'sync': 0, 'launcher_errors': 0, 'brief_read': 6}
+--project targets, no surface, repository under work/scratch (path holds projects/chantier): ['<live surface>/projects/chantier', '<scratch>/c1', '<scratch>/c3', '<scratch>/g2']
+--project targets, planning surface, dev mode: ['<scratch>/dev/projects/chantier']
+--project targets, planning surface, surface mode: ['<scratch>/surface/projects/demo']
