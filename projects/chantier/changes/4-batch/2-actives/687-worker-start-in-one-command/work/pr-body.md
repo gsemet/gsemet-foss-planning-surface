@@ -27,6 +27,8 @@ Grade: 2
 - The lease check and the note handling moved to `brief_parts.py`, to keep `brief.py` within its size limit.
 - The "never end before `handback` is accepted" rule stays in the Driver cards, without the lookup command.
 - `topics/lost-silent.md` follows the same card change; no study Driver card exists at this base.
+- Four scenario checks expected the earlier `handback` output; they were updated in `scenario/run_scenario.py`.
+- The size budget of the role cards (`REFERENCES_TOTAL`) went from 740300 to 740400.
 
 ## Known gaps
 
@@ -40,6 +42,7 @@ Grade: 2
 - `commands/facts.py`, `commands/brief.py`, `playbook/choice.py`: the options of the `workers:` line, using the same matching rule as the model choice.
 - `commands/brief.py`, `declare/brief.py`, `commands/driver_notes.py`: the step, lease, hold and note of a worker's `brief`. The roles that record a step are read from `roles.yaml` and the phase list.
 - `commands/next_lines.py`: the host's hand-back rows after `handback`.
+- `scenario/run_scenario.py`: the checks follow the new output and the step `brief` records.
 
 ## Human decisions
 
@@ -52,9 +55,9 @@ A Driver copies one command per worker. `phase` run by hand works as before.
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: fast gate
+- [x] Local gates at `65d4308`: `just scenario` passed on Windows
 - [ ] Evidence: a real run in a throwaway project
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `65d4308`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
@@ -63,3 +66,5 @@ A Driver copies one command per worker. `phase` run by hand works as before.
 ## Internal references
 
 CR-687, "A worker's start in one command, with no guess".
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
