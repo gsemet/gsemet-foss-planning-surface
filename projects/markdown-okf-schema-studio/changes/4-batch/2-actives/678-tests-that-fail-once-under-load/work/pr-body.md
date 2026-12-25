@@ -46,7 +46,7 @@ The ten failures:
 
 ## Impacts
 
-No visual change for ordinary code blocks. A longer line than the table above allows, a minified file for example, loses its colours. This includes lines of 3,001 to 20,000 characters in every language but Markdown, Haml and JSON.
+No visual change for ordinary code blocks. A longer line than the table above allows, a minified file for example, loses its colours. This includes lines of 3,001 to 20,000 characters in every language but JSON (in Markdown and Haml, every line over 1,000).
 
 The length is there for lines that are very slow to colour. One line of 20,000 characters, in milliseconds, on one machine, several readings, with other work running (processor 71 to 100 %):
 
@@ -56,11 +56,11 @@ The length is there for lines that are very slow to colour. One line of 20,000 c
 | Markdown, `*.log ` repeated | 3,782 to 4,075 | 4,035 to 5,139 | 0 (plain) |
 | C++, `enum ` repeated | 1,011 to 1,026 (cut) | 30,201 to 33,536 | 0 (plain) |
 
-On `main`, that `*a ` line takes about 17 s on this machine (about 16 to 28 s across readings, depending on load); it is now plain in under 0.2 s.
+On `main`, that `*a ` line takes about 17 s on this machine (about 16 to 27 s across readings, depending on load); it is now plain in under 0.2 s.
 
 The time limit never bounded the first line: it is only checked between two pattern searches, and the first search of that line alone takes seconds.
 
-Lines found that are still coloured, at their length: Markdown `~~<**` 833 to 1,081 ms (before: 929 to 984), HTML `<script>{[` 1,066 to 1,175 ms, C++ `enum ` 673 to 846 ms. Some Markdown shapes take about 3 s on a loaded machine, as before this change. C# is not bounded, see Known gaps.
+Lines found that are still coloured, at their length: Markdown `~~<**` 833 to 1,081 ms (before: 929 to 984), HTML `<script>{[` 1,066 to 1,175 ms, C++ `enum ` 673 to 846 ms. Some Markdown shapes take about 3 s on a loaded machine, as before this change. The length does not bound the time C# takes, see Known gaps.
 
 ## Blast radius
 
@@ -75,10 +75,10 @@ Grade: 2
 
 ## Known gaps
 
-- C# lines can still be very slow to colour: a line such as `f(var .var .` takes about a minute at 140 characters, the same before this change, and no length above about 100 characters avoids it. C# stays unbounded here and is tracked as a separate item.
+- C# lines can still be very slow to colour: a line such as `f(var .var .` takes about a minute at 140 characters, the same before this change, and no length above about 100 characters avoids it. The 3,000 length applies to C# but does not bound its time; this is tracked as a separate item.
 - The search for slow lines is by generated shapes, not a proof: apart from C#, the slowest found take about 3 s on a loaded machine, and a block with many such lines adds them up.
 - When the system cannot say which process is the parent of an overdue record, the runner still stops that process id. The read has no time limit, so one that never answers holds the run.
-- An older test of the runner's file limit keeps a 120 s give-up that a very loaded machine can reach.
+- An older test of the runner's file limit keeps a 120 s give-up that a very loaded machine can reach; the parent check added here reads processes with PowerShell on Windows, which brings it closer.
 - The test reporter added here makes every suite run print a `MaxListenersExceededWarning`.
 - Failures 7 and 10 are not reproduced, and neither is the gitleaks event of failure 9.
 - **UNVERIFIED:** that the missing byte order mark caused the CI failure of failure 8.
@@ -90,6 +90,7 @@ Grade: 2
 
 - A very long code line is bounded by a fixed length and shown without colours above it, instead of a time limit.
 - Coloured characters per line: 1,000 for Markdown, Haml and blocks with a HAML heredoc, 20,000 for JSON (no slow shape found, long one-line files are common), 3,000 for every other language (several took 3 to 30 s on a contrived 20,000-character line).
+- C# lines can stay very slow to colour in this change; a fix is a separate item.
 
 ## Test plan
 
