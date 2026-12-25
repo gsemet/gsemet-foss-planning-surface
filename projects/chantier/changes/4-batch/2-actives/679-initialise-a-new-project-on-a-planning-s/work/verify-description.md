@@ -1,67 +1,54 @@
 # CR-679 description pass
 
-Result: NOT VERIFIED (two posted statements overstate the refusal of user names; text only, no code change asked)
+Result: VERIFIED (the two failed items and the three Wording lines, as posted)
 Head: 78921b14e04feb7af8bb17c70c0724982b9a0d84
 PR: https://github.com/gsemet/chantier/pull/728
-Failed: "PR description, Deliverables"; "PR description, Autonomous decisions"
-open: PR description only
+open: none
 
-## Failed
+All judged at `78921b14...`. `gh pr view 728 --json headRefOid,body`: that head, the two items and
+the three lines posted as below. `diff work/scratch/pr-body.checked-1.md work/pr-body.md`: only
+those five lines changed. C1 to C15 stay in `verify.md`, carried from 78921b1: same head; no test
+or gate run again.
 
-Both say a user name is refused or removed. That holds for http(s) only (specification, "The
-remote": "An http(s) URL that holds a user name or a password is refused"). An SSH user name is
-accepted and kept. At `78921b14...`, `python -B -c` with `chantier.core.origin` of the worktree:
+## PR description, Deliverables
+
+Posted: "A remote URL that holds a password, or an http(s) URL that holds a user name, is refused:
+nothing is written and the URL is not printed. `git@host:path` and `ssh://git@host/path` are
+accepted." Proof: `python -B -c` with `chantier.core.origin` of the worktree (input, `public_url`,
+`has_credentials`; True is refused by `commands/surface_remote.py`, `find_remote`, before any
+write, with a message that holds no URL):
 
 ```text
-git@github.com:owner/plan.git -> git@github.com:owner/plan.git False
-ssh://git@github.com/owner/plan.git -> ssh://git@github.com/owner/plan.git False
+git@github.com:owner/plan.git -> unchanged False
+ssh://git@github.com/owner/plan.git -> unchanged False
+ssh://git@github.com:22/owner/plan.git -> unchanged False
+https://github.com/owner/plan.git -> unchanged False
 https://me@github.com/owner/plan.git -> https://github.com/owner/plan.git True
+http://me@host/o/p.git -> http://host/o/p.git True
+https://me:tok@github.com/owner/plan.git -> https://github.com/owner/plan.git True
+ssh://git:pw@github.com/owner/plan.git -> ssh://git@github.com/owner/plan.git True
+git:pw@github.com:owner/plan.git -> git@github.com:owner/plan.git True
+git://me:pw@host/p.git -> git://me@host/p.git True
 ```
 
-(input, `public_url`, `has_credentials`.) `verify.md`'s proof says the same ("`git@host:path`,
-`ssh://git@host[:22]/path`, https with no user: accepted"; `verifier/probe-r3.txt`, section E:
-`init --remote git@github.com:octocat/Hello-World.git`, exit 0, written to `project.md`).
+The contrived forms that pass are in Known gaps.
 
-### PR description, Deliverables
+## PR description, Autonomous decisions
 
-Posted: "A remote URL that holds a user name or a password is refused: nothing is written and the
-URL is not printed." A reader takes the usual `git@github.com:owner/repo.git` as refused. This line
-is the one the previous pass suggested: the error was in that suggestion.
-Fix: "A remote URL that holds a password, or an http(s) URL that holds a user name, is refused:
-nothing is written and the URL is not printed. `git@host:path` and `ssh://git@host/path` are
-accepted."
+Posted: "A password in the surface's `origin`, and the user name of an http(s) one, are removed
+from the proposed `- planning:` line, which goes into the code repository." Proof:
+`commands/surface_init.py`, `_declarable` builds the line from `public_url(origin)`; the output
+above shows it removes a password and an http(s) user name and keeps an SSH user name.
 
-### PR description, Autonomous decisions
+## Wording lines of the previous pass
 
-Posted: "A user name or password in the surface's `origin` is removed from the proposed
-`- planning:` line, which goes into the code repository." `surface_init.py:197` builds that line
-with `public_url(origin)`, which keeps an SSH user name. The previous pass missed it.
-Fix: "A password in the surface's `origin`, and the user name of an http(s) one, are removed from
-the proposed `- planning:` line, which goes into the code repository."
+- Changes, first bullet: applied. `commands/surface_init.py` holds the checks, the paths,
+  `differs`, `propose` and `left:`; `commands/surface_remote.py` holds `find_remote` and the two
+  network reads, `remote_head` and `forge_status`.
+- Changes, last bullet ("... and `CONSTITUTION.md` describe ..."): applied.
+- Known gaps ("... on credentials. With no scheme ..."): applied.
 
-## Wording (posted description)
+## The head's checks
 
-Wording: Changes: "New `commands/surface_init.py`: the checks, the remote, the four paths, `differs`, `propose` and `left:`." -> "New `commands/surface_init.py` (the checks, the four paths, `differs`, `propose` and `left:`) and `commands/surface_remote.py` (the remote and its two network reads)."
-Wording: Changes: "`init.md`, the other texts about writes with no planning sync, `CONSTITUTION.md` describe the files and network reads." -> "`init.md`, the other texts about writes with no planning sync and `CONSTITUTION.md` describe the files and network reads."
-Wording: Known gaps: "can pass the check on credentials: with no scheme" -> "can pass the check on credentials. With no scheme"
-
-## The previous items, as posted
-
-- Changes no longer names `AGENTS.md`: applied (the "and" left out, Wording above).
-- Test plan: no `STALE` mark; Evidence names `78921b1` (`evidence/c12-real-run.md`, line 3: that
-  head); the local `scenario` is said passed (`work/gates/20261225-003856.log`): applied.
-- The four Wording lines: applied.
-
-## The rest, as posted
-
-- `gh pr view 728 --json headRefOid,body` against `work/pr-body.md`: head `78921b14...`, one
-  trailing blank line apart. It renders (sections, fold); no image. PR #725 still open at `3e5aa98`.
-- CI box: the check list at the head gives `scenario`, both `eval-dry-run`, Windows 2/2 success,
-  ubuntu and Windows 1/2 failure. `gh run view --job ... --log-failed` on both failures: "Found 2
-  errors", `recipe lint failed` (ubuntu: `leftover.py:82`, `words.py:177`). Tests did not run there.
-- Local gates box: three tests (`test_host_rows`, `conflict-resolver/conflicts.md`: "at 78921b14
-  ... the same 3 host_rows failed; lint as above"; none of those sources is in the PR's files).
-- Before in the Evidence box: `verifier/evidence/before-after.md`, pair 1 (exit 2 at the old base).
-- Review box: `log CR-679`, "move 1250da9..78921b1 (conflict) inspector approved at 78921b14...".
-- Verified box: C1 to C15 are proved at `78921b1` in `verify.md`; the recorded verdict is
-  NOT VERIFIED until a description pass says VERIFIED.
+`gh pr view 728 --json statusCheckRollup`: `scenario`, both `eval-dry-run` and Windows 2/2 success;
+ubuntu and Windows 1/2 failure, as the unchecked CI box says. PR #725 open at `3e5aa98`.
