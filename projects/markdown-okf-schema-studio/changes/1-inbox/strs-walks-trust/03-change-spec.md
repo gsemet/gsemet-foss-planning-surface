@@ -4,14 +4,9 @@
 
 On the published requirements site, every path of the seven trust use cases shows a test under "Tested by" and a test under "Accepted by". Today the 9 paths have no "Tested by", and 4 have no "Accepted by".
 
-This change goes first of 13, one per product scope. It also builds the two things the other 12 need:
-
-- **a walk bench**: a test page in Chromium driven by the Studio's real host logic, over files in memory;
-- **the waiver in both columns**: a use case that cannot be tested shows "waived" and the reason under "Tested by" too, not only under "Accepted by".
+This change goes first of 13, one per product scope. It also builds what the other 12 share: **a walk bench**, a test page in Chromium driven by the Studio's real host logic, over files in memory.
 
 The product does not change: nothing under `src/` is edited.
-
-Three points are open (see "Questions" at the end). The text below follows the recommended answer to each and names the question where it does.
 
 ## Words
 
@@ -20,7 +15,24 @@ Three points are open (see "Questions" at the end). The text below follows the r
 - **Tested by**: a walk marked `@tests_req <StRS-ID>#S<n>`, outside `test/integration/`.
 - **Accepted by**: a walk marked `@accepts_req <StRS-ID>#S<n>`, in real VS Code, or on the product itself for the few use cases whose product is not the editor.
 
-## State at `ac9561e8`
+## Decisions
+
+All are the owner's, from the grill of the parent item and of this change.
+
+| Decision | What it means here |
+| --- | --- |
+| Every declared path, both columns | The 9 paths of the 7 trust use cases each get a "Tested by" and an "Accepted by". |
+| A use case that cannot be tested takes a waiver | None is planned. The owner agrees to each one, one by one; being slow or expensive is no reason. |
+| One change per product scope (strs-acceptance-Q1) | Only the `trust` scope is walked here. |
+| "Tested by" comes from the real host logic in memory (Q2) | The walk bench, section 1. |
+| Existing partial tests first, SwRS markers kept (Q3) | Sections 2 and 3 say which tests are completed; new tests fill the gaps only. |
+| CI unchanged (Q4) | Acceptance and integration run on pushes to `main` and on demand. |
+| Strict marker rule unchanged (2026-11-26) | A walk makes every step through the product, with the single exception below. |
+| The waiver shows at the final switch only (walks-trust-Q1) | Nothing about the waiver is built here, not even temporarily: it belongs to the last change of the series. |
+| One test may carry both markers when the product is the built VSIX (walks-trust-Q2) | TRUST-006 S1: one real install and package gives both columns. |
+| TRUST-005 S2 is "Tested by" a test that reads the packaged VSIX (walks-trust-Q3) | An exception to the strict marker rule, limited to this path. The acceptance test walks the real view. |
+
+## State at `c1884361`
 
 | Path (`StRS-MDOKFSTUDIO-...`) | Tested by | Accepted by |
 | --- | --- | --- |
@@ -85,8 +97,8 @@ Each walk reuses the fixture of its acceptance test where there is one (`test/in
 | TRUST-004 S2 | Edit the document. The page shows the new paragraph through a content patch: a mark set on the window before the edit is still there, and the page carries the identity of the new render. |
 | TRUST-005 S1 | Open a document and read the Studio's own texts in the page: visible text, `title`, `aria-label`, `data-tooltip` and `placeholder` outside the document's content. None names Sphinx, and at least one speaks of the preview ("Refresh preview"). |
 | TRUST-007 S1 | Open a document with a code block, maths, a Mermaid and a PlantUML diagram. Neither the host process nor the page opens a connection, except the bench's own. |
-| TRUST-005 S2 | In `test/security/`: read the packaged VSIX as the Extensions view does (question 3). |
-| TRUST-006 S1 | In `test/security/`: the same test as its acceptance (question 2). |
+| TRUST-005 S2 | In `test/security/`: read the VSIX that the TRUST-006 test writes, as the Extensions view does. Its manifest declares the product name and the icon `images/logo.png`, and that icon is in the package as a 256 by 256 PNG (walks-trust-Q3). |
+| TRUST-006 S1 | In `test/security/`: the same test as its acceptance, with both markers (walks-trust-Q2). |
 
 The TRUST-007 walk also shows that its recorder works: a connection the test opens on purpose is recorded.
 
@@ -112,7 +124,7 @@ The file still never loads the repository's extension bundle, so it imports neit
 
 #### TRUST-006 S1: a real install and package
 
-One test in `test/security/` walks the path on the product itself (question 2):
+One test in `test/security/` walks the path on the product itself. It carries both `@tests_req` and `@accepts_req` for this path (walks-trust-Q2):
 
 1. copy the files git tracks, as they are in the checkout, to a temporary folder;
 2. run `npm ci` there on the pinned Node.js 24, preferring npm's cache;
@@ -123,27 +135,15 @@ It also checks what `assertPinnedInstall` and `assertExactEngine` check, on the 
 
 The Python checks of the package step run with `uv run --no-sync`: the test points them at the checkout's environment, as the copy has none. Nothing is written to the checkout.
 
-### 4. The waiver in both columns
-
-A waiver is `acceptance_exemption: true` with a reason, on a whole StRS. okf-schema 0.21 writes the use case pages. It shows the waiver under "Accepted by" only, and only in the coverage mode `linked-swrs-and-acceptance-paths`.
-
-- `test/site/requirementsSite/frame.ts`: on a use case page, each path that okf-schema shows as waived gets the same badge and reason under "Tested by", in place of the test files, as "Accepted by" already does. This follows `homeBody`, which already adapts a page body.
-- If a waived path no longer has the two columns this step expects, the site build fails and says so. A change of okf-schema cannot then drop the badge unnoticed.
-- In the project's present mode okf-schema ignores the waiver, so nothing changes on the site until the last change of the series switches the mode (question 1).
-- `SwRS-MDOKFSTUDIO-DELIV-036`: the statement and S2 say that the waiver and its reason stand under both "Tested by" and "Accepted by". The code carries its `@implements_req`.
-
-No StRS gets a waiver in this change. If a trust path proves impossible to test, the coder stops and reports: each waiver is the owner's decision, one by one, and being slow or expensive is no reason.
-
-### 5. Marker repairs
+### 4. Marker repairs
 
 The 111 trust scenarios have a marker, but the scopes were renumbered on 2026-12-16. The coder reads each `@tests_req` of the 25 trust SwRS against its test. A marker that names the wrong scenario is moved to the right one, and a scenario left without a test gets one. The pull request lists the corrections, or says there were none.
 
-### 6. Requirements and documentation
+### 5. Requirements and documentation
 
-- `requirements/guidelines/project.guidelines.md`, "Benches": the walk bench, its rule, where a scope's walks go, and the evidence for TRUST-005 S2 and TRUST-006 (questions 2 and 3).
-- `docs/how-we-test.md`: name `test/walks`, the installed VSIX window and what `trust-security` now accepts. The paragraph saying that the VSIX checks accept no path goes away. `test/site/howWeTest.test.ts` checks the folder name.
-- `.agents/glossary/common.md`: add "Walk bench"; update "Bench", "Simulated VS Code host" and "Waiver".
-- `CONTRIBUTING.md`: the paragraph on the use case page (around line 658) says where the waiver shows.
+- `requirements/guidelines/project.guidelines.md`, "Benches": the walk bench, its rule and where a scope's walks go; one test may carry both markers when the product is the built VSIX; the exception for TRUST-005 S2, limited to that path.
+- `docs/how-we-test.md`: name `test/walks`, the installed VSIX window, what `trust-security` now accepts, and which StRS paths the security tests carry. The paragraph saying that the VSIX checks accept no path goes away. `test/site/howWeTest.test.ts` checks the folder name.
+- `.agents/glossary/common.md`: add "Walk bench"; update "Bench" and "Simulated VS Code host", which speak of a mock host only.
 - `SwRS-MDOKFSTUDIO-DELIV-035`: S1 says that the VSIX window installs the package. Its row on unpacking stays true for the script.
 - `just requirements-update`, its generated files, and a dated entry in `requirements/tiers/log.md`.
 
@@ -167,14 +167,14 @@ The triggers do not change: acceptance runs on a push to `main` and on demand, t
 ## Out of scope
 
 - Any change under `src/`. A bug found on the way is reported, not fixed here.
-- The other 12 scopes, the switch of the coverage mode, and the check that refuses a path with no "Tested by" (the last change of the series).
-- A change to okf-schema, or an upgrade of it.
+- The other 12 scopes.
+- The last change of the series: the switch of the coverage mode, the check that refuses a path with no "Tested by", and the waiver shown under both columns (walks-trust-Q1). The requirements site code (`test/site/requirementsSite/`) and `SwRS-MDOKFSTUDIO-DELIV-036` are not touched here.
 - A waiver on any StRS.
 - A new CI job or trigger.
 
 ## Evidence
 
-Every check reads the files of the head under test.
+Every check reads the files of the head under test. C10 and C11 were about the waiver display and left with it; their ids are not reused.
 
 - **C1**: a count over the declared paths of the live trust StRS gives 9 paths, 9 with a `@tests_req` outside `test/integration/` and 9 with an `@accepts_req`. Over all scopes, paths without "Tested by" go from 177 to 168, and paths without "Accepted by" from 150 to 146.
 - **C2**: the built site (`just requirements-chunks`, then the site step) shows, on each of the seven trust use case pages, at least one file under "Tested by" and one under "Accepted by" for every path.
@@ -185,23 +185,20 @@ Every check reads the files of the head under test.
 - **C7**: a screenshot of the Extensions view from that run shows the Studio with its icon. It shows no user name and no home folder.
 - **C8**: both TRUST-007 walks record a connection made on purpose, and none of the Studio.
 - **C9**: the TRUST-006 test passes in `static` and `static-windows`. Its output gives the Node.js version, the result of `npm ci` and the VSIX it read, and `git status` of the checkout is unchanged after it.
-- **C10**: on the scratch requirements bundle of `okfreqChunks.test.ts`, run through the real okf-schema and then the site's page step, each path of a waived use case shows the badge and the reason under both columns, whether or not a marker names it. In the present coverage mode the same use case shows no badge. The existing assertions on okf-schema's own output do not change.
-- **C11**: a waived path whose columns the site step does not recognise stops the build with a message. This uses a prepared text, as okf-schema cannot produce it today; C10 is the check on its real output.
 - **C12**: every scenario of the 25 trust SwRS has a test, and the pull request lists the markers corrected.
 - **C13**: `just check` passes, `check-markers` and `requirements-lint` included, with no growth of a baseline.
 - **C14**: the pull request CI is green at the final head. The pull request gives the time of `visual`, `static` and `static-windows` before and after, and the time of each walk, so the next 12 changes can be sized.
-- **C15**: the difference with `main` holds no file under `src/`.
+- **C15**: the difference with `main` holds no file under `src/` or `test/site/requirementsSite/`, and no StRS carries `acceptance_exemption: true`.
+- **C16**: the "Tested by" test of TRUST-005 S2 reads the VSIX written at the head under test and prints the product name, the icon path and the icon size it found. It fails on a VSIX whose icon is missing or not 256 by 256; that broken VSIX is a prepared copy, as the package step does not produce one.
 
 ## The coder stops and reports when
 
 - a path cannot be walked because the product does not do what the path says;
-- a trust path seems impossible to test;
+- a trust path seems impossible to test: a waiver is the owner's decision, never the coder's;
 - a walk would need a message posted by the test, or an answer faked, to pass;
 - the installed extension does not appear in the Extensions view of a test window, or the VSIX cannot be installed without a network;
 - a job goes past three quarters of its time limit with the new tests.
 
 ## Questions for the Chief of Staff
 
-1. **May the waiver stay invisible until the coverage mode is switched?** okf-schema ignores a waiver in the present mode, and no use case has one. Recommended: yes. The last change of the series switches the mode, and both columns then show it. The other choice is to read the waiver from the requirement files and show it now, a second reading of the same fact, to remove after the switch.
-2. **May one test carry both markers for TRUST-006 (the built VSIX)?** Its product is the package, not the editor. A simulated install would prove less than the real one, which already runs on every pull request. Recommended: yes, one real install and package gives both columns. The same question will come back for the delivery and embedded Studio use cases.
-3. **What gives "Tested by" to TRUST-005 S2 (find the Studio in the Extensions view)?** That view exists only in VS Code, and a waiver covers a whole use case, while S1 can be tested. Recommended: a test that reads the packaged VSIX as the view does, meaning the product name and the icon its manifest declares, and that this icon is a 256 by 256 picture in the package. The real view is walked by the acceptance test. This is less than the strict rule asks of a walk, so it needs a yes.
+None. The owner answered the three questions of the first version on 2026-12-25 (walks-trust-Q1 to Q3, see "Decisions").

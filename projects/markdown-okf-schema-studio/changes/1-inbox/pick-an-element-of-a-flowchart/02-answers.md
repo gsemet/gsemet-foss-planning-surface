@@ -11,3 +11,10 @@ Every decision of the parent's `02-answers.md` (`comments-on-an-element-of-a-dia
 
 Destination: running batch batch-16.
 Spec critic: no (the parent's critic read this part whole, before the split).
+
+## Questions of the specification (2026-12-25), settled by the Griller as routine
+
+- pick-element-Q2: an element renamed while its comment is being written makes Save a **conflict that keeps the typed text**, the shipped rule of `SwRS-MDOKFSTUDIO-REVIEW-084`.
+- pick-element-Q3: the Comment button's screen-reader name on an element is **"Add a comment on this element"**.
+- pick-element-Q1 (the boundary with the parent): checked by the Griller once the parent's new specification is written.
+- pick-element-Q1 checked: the parent specification (read side) brings every piece of the left column of "What the read side brings", the target written as text and the format in the user guide included. All three questions are closed; the specification already follows them.

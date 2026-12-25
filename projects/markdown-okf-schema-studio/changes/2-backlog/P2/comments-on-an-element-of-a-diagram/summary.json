@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "title": "Comment a box, an arrow or a subgraph of a Mermaid flowchart",
-  "summary": "For batch-16, narrowed to the read side after the critic: diagram target format, finding again, highlight, Target not found, CFM 0.2. Picking is in pick-an-element-of-a-flowchart. Specification being updated.",
+  "title": "Read and show a comment on an element of a Mermaid flowchart",
+  "summary": "The preview highlights a thread's box, arrow or subgraph, finds it again after edits, else says Target not found. Adds the target format, the review skill part and CFM 0.2. Read side only: picking an element is pick-an-element-of-a-flowchart, stacked on it. For batch-16, after CR-689.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "02-answers.md": "b28313a2afb80a02eac0a16383e2cffb14f5bbc467eea699745fe4e957699ab1",
-    "03-change-spec.md": "7436688d998af37c2051cb108aa8b3f04282db283e5d2627221e4cd49eaffac4",
+    "03-change-spec.md": "8f743e2629e87f259eab7837c32fe8dbda29565090b16a58df2e85855cb2a2c2",
     "intake/request.md": "bb3332ab80b36556f2d8d5d6684ed83d5cd729c8ca5dcf1eaa719f34a892546a"
   },
-  "summarized": "2026-12-25T21:14:13Z"
+  "summarized": "2026-12-25T21:30:31Z"
 }
