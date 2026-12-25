@@ -1,0 +1,38 @@
+Head tests (accfcaa) copied onto the detached base 68cc7eb, run with pytest; short summary.
+E   ImportError: cannot import name 'elsewhere' from 'chantier.clients' 
+E   ImportError: cannot import name 'holder' from 'chantier.commands' 
+E   ImportError: cannot import name 'steps' from 'chantier.clients' 
+E   ModuleNotFoundError: No module named 'chantier.commands.tree'. Did you mean: 'chantier.commands.brief'?
+E   ModuleNotFoundError: No module named 'chantier.commands.tree'. Did you mean: 'chantier.commands.brief'?
+E   ModuleNotFoundError: No module named 'chantier.commands.tree'. Did you mean: 'chantier.commands.brief'?
+FAILED skills/chantier/scripts/cli/tests/test_host_rows.py::test_only_t3code_starts_a_driver_on_another_machine
+FAILED skills/chantier/scripts/cli/tests/test_host_rows.py::test_every_row_has_means_and_a_one_word_mark[claude]
+FAILED skills/chantier/scripts/cli/tests/test_host_rows.py::test_every_row_has_means_and_a_one_word_mark[copilot]
+FAILED skills/chantier/scripts/cli/tests/test_host_rows.py::test_every_row_has_means_and_a_one_word_mark[t3code]
+FAILED skills/chantier/scripts/cli/tests/test_push.py::test_a_lease_that_ends_during_the_push_still_says_it_pushed[the-stacks-number]
+FAILED skills/chantier/scripts/cli/tests/test_push.py::test_a_lease_that_ends_during_the_push_still_says_it_pushed[claim-lost]
+FAILED skills/chantier/scripts/cli/tests/test_server_api_calls.py::test_a_good_call_of_every_op_answers_the_data_its_route_gave_or_the_store_holds
+ERROR skills/chantier/scripts/cli/tests/test_remote_driver.py - ImportError w...
+ERROR skills/chantier/scripts/cli/tests/test_remote_brief.py - ImportError wh...
+ERROR skills/chantier/scripts/cli/tests/test_remote_steps.py - ImportError wh...
+ERROR skills/chantier/scripts/cli/tests/test_gate_waiver_handback.py - Import...
+ERROR skills/chantier/scripts/cli/tests/test_handback_text.py - ImportError w...
+ERROR skills/chantier/scripts/cli/tests/test_next_advice.py - ImportError whi...
+ERROR skills/chantier/scripts/cli/tests/test_remote_delivery.py::test_a_link_is_not_sent
+ERROR skills/chantier/scripts/cli/tests/test_remote_delivery.py::test_verdict_ship_and_handback_from_the_machine
+ERROR skills/chantier/scripts/cli/tests/test_remote_delivery.py::test_what_is_not_taken_records_nothing[evidence\\\\x-change]
+ERROR skills/chantier/scripts/cli/tests/test_remote_delivery.py::test_a_note_draft_is_carried
+ERROR skills/chantier/scripts/cli/tests/test_remote_delivery.py::test_the_base_is_the_one_the_machine_sits_on
+ERROR skills/chantier/scripts/cli/tests/test_remote_delivery.py::test_ship_refuses_a_head_off_the_chain_or_with_a_merge_commit
+ERROR skills/chantier/scripts/cli/tests/test_remote_delivery.py::test_what_is_not_taken_records_nothing[third machine-None]
+ERROR skills/chantier/scripts/cli/tests/test_remote_delivery.py::test_a_pass_at_a_head_never_pushed_does_not_carry
+ERROR skills/chantier/scripts/cli/tests/test_remote_delivery.py::test_a_failed_fetch_records_and_saves_nothing
+ERROR skills/chantier/scripts/cli/tests/test_remote_delivery.py::test_what_is_not_taken_records_nothing[uncommitted work-None]
+ERROR skills/chantier/scripts/cli/tests/test_remote_delivery.py::test_what_is_not_taken_records_nothing[old lease-None]
+ERROR skills/chantier/scripts/cli/tests/test_remote_delivery.py::test_a_note_at_another_head_or_lacking_a_point_is_no_pass
+ERROR skills/chantier/scripts/cli/tests/test_remote_delivery.py::test_what_is_not_taken_records_nothing[work/state.json-change]
+ERROR skills/chantier/scripts/cli/tests/test_remote_delivery.py::test_what_is_not_taken_records_nothing[evidence/../../x-change]
+ERROR skills/chantier/scripts/cli/tests/test_remote_delivery.py::test_what_is_not_taken_records_nothing[another branch-None]
+ERROR skills/chantier/scripts/cli/tests/test_remote_delivery.py::test_what_is_not_taken_records_nothing[main machine-None]
+ERROR skills/chantier/scripts/cli/tests/test_remote_delivery.py::test_what_is_not_taken_records_nothing[/x-change]
+7 failed, 79 passed, 23 errors in 14.22s
