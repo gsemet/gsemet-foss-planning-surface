@@ -7,8 +7,8 @@ MEASURE = """() => ({
   hash: location.hash,
   query: location.search.replace(/k=[^&]*/, 'k=<key>'),
   view: innerHeight,
-  scrollY: Math.round(scrollY),
-  max: Math.round(document.documentElement.scrollHeight - innerHeight),
+  scroller: (() => { let e = document.getElementById('cfg-waiting'); while (e && !(/(auto|scroll)/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight)) e = e.parentElement; return e ? [Math.round(e.scrollTop), e.scrollHeight - e.clientHeight] : null; })(),
+
   settingsTop: Math.round(document.getElementById('cfg-settings')?.getBoundingClientRect().top ?? -1),
   waitingTop: Math.round(document.getElementById('cfg-waiting')?.getBoundingClientRect().top ?? -1),
 })"""
