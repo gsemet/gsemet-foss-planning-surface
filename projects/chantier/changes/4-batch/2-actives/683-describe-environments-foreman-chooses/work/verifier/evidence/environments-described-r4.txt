@@ -1,0 +1,560 @@
+===== r4-cli.log
+$ [nothing described] chantier --project <scratch>\cli\surface\projects\demo models coder --host claude  -> exit 0
+    models (claude)
+    coder: claude-sonnet-5-6 (defaults)
+    coder escalation: claude-opus-5-6 (defaults)
+$ [nothing described] chantier --project <scratch>\cli\surface\projects\demo models --host claude  -> exit 0
+    models (claude)
+    board-griller: claude-opus-5-6 (defaults)
+    coder: claude-sonnet-5-6 (defaults)
+    coder escalation: claude-opus-5-6 (defaults)
+    conflict-resolver: claude-sonnet-5-6 (defaults)
+    conflict-resolver escalation: claude-opus-5-6 (defaults)
+    cr-driver: claude-sonnet-5-6 (defaults)
+    debugger: claude-sonnet-5-6 (defaults)
+    debugger escalation: claude-opus-5-6 (defaults)
+    demo-driver: claude-sonnet-5-6 (defaults)
+    foreman: claude-sonnet-5-6 (defaults)
+    inspector: claude-sonnet-5-6 (defaults)
+    investigator: claude-sonnet-5-6 (defaults)
+    pruning-driver: claude-sonnet-5-6 (defaults)
+    qa-driver: claude-sonnet-5-6 (defaults)
+    release-driver: claude-sonnet-5-6 (defaults)
+    researcher: claude-opus-5-6 (defaults)
+    retro-critic: claude-fable-5-2, claude-opus-5-6 (defaults)
+    spec-critic: claude-fable-5-2, claude-opus-5-6 (defaults)
+    spec-writer: claude-opus-5-6 (defaults)
+    stack-driver: claude-sonnet-5-6 (defaults)
+    study-reviewer: claude-fable-5-2, claude-opus-5-6 (defaults)
+    verifier: claude-sonnet-5-6 (defaults)
+    issue-griller: claude-opus-5-6 (board-griller's list)
+$ [surface] chantier --project <scratch>\cli\surface\projects\demo models coder --host claude  -> exit 0
+    models (claude)
+    coder: claude-sonnet-5-6 (defaults)
+    coder escalation: claude-opus-5-6 (defaults)
+$ [surface] chantier --project <scratch>\cli\surface\projects\demo models --host claude  -> exit 0
+    models (claude)
+    board-griller: claude-opus-5-6 (defaults)
+    coder: claude-sonnet-5-6 (defaults)
+    coder escalation: claude-opus-5-6 (defaults)
+    conflict-resolver: claude-sonnet-5-6 (defaults)
+    conflict-resolver escalation: claude-opus-5-6 (defaults)
+    cr-driver: claude-sonnet-5-6 (defaults)
+    debugger: claude-sonnet-5-6 (defaults)
+    debugger escalation: claude-opus-5-6 (defaults)
+    demo-driver: claude-sonnet-5-6 (defaults)
+    foreman: claude-sonnet-5-6 (defaults)
+    inspector: claude-sonnet-5-6 (defaults)
+    investigator: claude-sonnet-5-6 (defaults)
+    pruning-driver: claude-sonnet-5-6 (defaults)
+    qa-driver: claude-sonnet-5-6 (defaults)
+    release-driver: claude-sonnet-5-6 (defaults)
+    researcher: claude-opus-5-6 (defaults)
+    retro-critic: claude-fable-5-2, claude-opus-5-6 (defaults)
+    spec-critic: claude-fable-5-2, claude-opus-5-6 (defaults)
+    spec-writer: claude-opus-5-6 (defaults)
+    stack-driver: claude-sonnet-5-6 (defaults)
+    study-reviewer: claude-fable-5-2, claude-opus-5-6 (defaults)
+    verifier: claude-sonnet-5-6 (defaults)
+    issue-griller: claude-opus-5-6 (board-griller's list)
+PASS surface: `models coder` exits 0 and says what it says with nothing described
+PASS surface: `models` (every role) exits 0 and says what it says with nothing described
+--- surface root chantier.yaml before (193 chars):
+      environments:
+        - name: Battle Station
+          main: yes
+          tags: [windows]
+          slots: 2
+        - name: Mac
+          tags: [mac, gpu]
+          slots: 1
+          about: my laptop, often closed in the evening, no CUDA
+$ [surface] chantier --project <scratch>\cli\surface\projects\demo models set coder claude-sonnet-5 --host claude  -> exit 0
+    wrote projects/demo/chantier.yaml
+    coder: claude-sonnet-5-6 (surface project)
+    applies at the next start
+--- projects/demo/chantier.yaml after `models set coder` (251 chars):
+      # The chantier configuration of this project: what a key set here changes for its batches.
+      # No key is set, so the shipped defaults apply. `/chantier:configure` fills this file.
+      
+      hosts:
+        claude:
+          roles:
+            coder:
+              model: claude-sonnet-5
+PASS surface: `models set` (the project's file) exits 0 and writes it
+$ [surface] chantier --project <scratch>\cli\surface\projects\demo models coder --host claude  -> exit 0
+    models (claude)
+    coder: claude-sonnet-5-6 (surface project)
+    coder escalation: claude-opus-5-6 (defaults)
+PASS surface: `models coder` then reads the model set
+$ [surface] chantier --project <scratch>\cli\surface\projects\demo models set inspector claude-opus-5-6 --surface --host claude  -> exit 0
+    wrote chantier.yaml
+    inspector: claude-opus-5-6 (surface)
+    applies at the next start
+--- surface root chantier.yaml after `models set inspector --surface` (269 chars):
+      environments:
+        - name: Battle Station
+          main: yes
+          tags: [windows]
+          slots: 2
+        - name: Mac
+          tags: [mac, gpu]
+          slots: 1
+          about: my laptop, often closed in the evening, no CUDA
+      hosts:
+        claude:
+          roles:
+            inspector:
+              model: claude-opus-5-6
+PASS surface: `models set inspector --surface` exits 0, writes the root file, keeps the block
+$ [surface] chantier --project <scratch>\cli\surface\projects\demo models inspector --host claude  -> exit 0
+    models (claude)
+    inspector: claude-opus-5-6 (surface)
+PASS surface: `models inspector` then reads it
+$ [surface] chantier --project <scratch>\cli\surface\projects\demo models set verifier claude-sonnet-5 --surface --host claude  -> exit 0
+    wrote chantier.yaml
+    verifier: claude-sonnet-5-6 (surface)
+    applies at the next start
+--- surface root chantier.yaml after `models set verifier --surface` (316 chars):
+      environments:
+        - name: Battle Station
+          main: yes
+          tags: [windows]
+          slots: 2
+        - name: Mac
+          tags: [mac, gpu]
+          slots: 1
+          about: my laptop, often closed in the evening, no CUDA
+      hosts:
+        claude:
+          roles:
+            inspector:
+              model: claude-opus-5-6
+            verifier:
+              model: claude-sonnet-5
+PASS surface: `models set verifier --surface` exits 0, writes the root file, keeps the block
+$ [surface] chantier --project <scratch>\cli\surface\projects\demo models verifier --host claude  -> exit 0
+    models (claude)
+    verifier: claude-sonnet-5-6 (surface)
+PASS surface: `models verifier` then reads it
+$ [surface] chantier --project <scratch>\cli\surface\projects\demo environments  -> exit 0
+    Battle Station [windows]: 0 of 2 held, 2 free; the main machine
+    Mac [mac, gpu]: 0 of 1 held, 1 free; not logged in; my laptop, often closed in the evening, no CUDA
+PASS surface: `environments` still lists both after the writes
+$ [surface] chantier --project <scratch>\cli\surface\projects\demo status  -> exit 2
+  ! error: no running batch: run `chantier open` first; no batch closed yet
+PASS surface: `status` shows no traceback
+$ [surface] chantier --project <scratch>\cli\surface\projects\demo next  -> exit 0
+    no running batch
+    watch: not running: for the Chief of Staff, take the seat first (uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-683" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-683/skills/chantier" --project "<scratch>/cl
+PASS surface: `next` shows no traceback
+$ [surface] chantier --project <scratch>\cli\surface\projects\demo help config  -> exit 0
+    topic config: `chantier.yaml`, `playbook`, a role's agent or model (chief-of-staff)
+    --- references/topics/config.md ---
+    # The configuration and the team
+    
+    Nothing else is configured but the project's rules and `chantier.yaml`; every role runs the plugin's agent on its shipped model list unless the configuration says otherwise. Four layers, weakest to strongest: the plugin's `config/chanti
+    
+    - The `chantier` section of `AGENTS.md` keeps the extra review steps (any other name is a review step the CR Driver runs after the Inspector), the release pointer, the `demo:` pointer (how to start the project for a demo; a file in it i
+    - Required skills and tools: at your first turn's preflight, at step 1 and before you start a subagent of your own, compare each skill or tool a role names with your session (host row "Skills and tools of a session", `$CHANTIER host ses
+    - Your own subagents (spec-writer, spec-critic, retro-critic, demo-driver) start with the agent, model and effort of `brief`'s start block, as printed, and the prompt above it, passed unchanged.
+PASS surface: `help config` shows no traceback
+$ [surface] chantier --project <scratch>\cli\surface\projects\demo playbook  -> exit 0
+    playbook: chantier.yaml, projects/demo/chantier.yaml, valid, host claude
+    board-griller: agent=chantier:board-griller model=opus (claude-opus-5-6, Claude Opus 5.6)
+    coder: agent=chantier:coder model=sonnet (claude-sonnet-5-6, Claude Sonnet 5.6) [surface project] escalation=opus (claude-opus-5-6, Claude Opus 5.6)
+    conflict-resolver: agent=chantier:conflict-resolver model=sonnet (claude-sonnet-5-6, Claude Sonnet 5.6) escalation=opus (claude-opus-5-6, Claude Opus 5.6)
+    cr-driver: agent=chantier:cr-driver model=sonnet (claude-sonnet-5-6, Claude Sonnet 5.6) effort=medium
+    debugger: agent=chantier:debugger model=sonnet (claude-sonnet-5-6, Claude Sonnet 5.6) escalation=opus (claude-opus-5-6, Claude Opus 5.6)
+    demo-driver: agent=chantier:demo-driver model=sonnet (claude-sonnet-5-6, Claude Sonnet 5.6) effort=medium
+    inspector: agent=chantier:inspector model=opus (claude-opus-5-6, Claude Opus 5.6) [surface]
+    investigator: agent=chantier:investigator model=sonnet (claude-sonnet-5-6, Claude Sonnet 5.6)
+    pruning-driver: agent=chantier:pruning-driver model=sonnet (claude-sonnet-5-6, Claude Sonnet 5.6) effort=medium
+    qa-driver: agent=chantier:qa-driver model=sonnet (claude-sonnet-5-6, Claude Sonnet 5.6) effort=medium
+    release-driver: agent=chantier:release-driver model=sonnet (claude-sonnet-5-6, Claude Sonnet 5.6) effort=medium
+    retro-critic: agent=chantier:retro-critic model=fable (claude-fable-5-2, Claude Fable 5.2) next=opus (claude-opus-5-6, Claude Opus 5.6) effort=medium
+    spec-critic: agent=chantier:spec-critic model=fable (claude-fable-5-2, Claude Fable 5.2) next=opus (claude-opus-5-6, Claude Opus 5.6)
+    spec-writer: agent=chantier:spec-writer model=opus (claude-opus-5-6, Claude Opus 5.6)
+    stack-driver: agent=chantier:stack-driver model=sonnet (claude-sonnet-5-6, Claude Sonnet 5.6) effort=medium
+    study-reviewer: agent=chantier:study-reviewer model=fable (claude-fable-5-2, Claude Fable 5.2) next=opus (claude-opus-5-6, Claude Opus 5.6) effort=medium
+    verifier: agent=chantier:verifier model=sonnet (claude-sonnet-5-6, Claude Sonnet 5.6) [surface]
+    foreman: model=sonnet (claude-sonnet-5-6, Claude Sonnet 5.6) effort=medium
+    researcher: model=opus (claude-opus-5-6, Claude Opus 5.6) effort=high
+    long gate: none named in chantier.yaml (long_gate.commands)
+    timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+    timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+    limits: specifying 4, markers 0; batch slots 4
+    context: autocompact 300000, maximum 400000
+    On Claude Code this value acts only through your own Driver agent's file; the plugin's Drivers carry the shipped value.
+    events: wake every 20s
+    demo-driver prompt, first line: chantier demo-driver for the Chief of Staff, in the project <scratch>/cli/code.
+    retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <scratch>/cli/code.
+    spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <scratch>/cli/code.
+    spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <scratch>/cli/code.
+    escalate: coder opus (claude-opus-5-6, Claude Opus 5.6); conflict-resolver opus (claude-opus-5-6, Claude Opus 5.6); debugger opus (claude-opus-5-6, Claude Opus 5.6)
+PASS surface: `playbook` shows no traceback
+$ [surface] chantier --project <scratch>\cli\surface\projects\demo rules  -> exit 0
+    project:
+    surface:
+    <scratch>/cli/surface/AGENTS.md (3 lines)
+PASS surface: `rules` shows no traceback
+$ [surface] chantier --project <scratch>\cli\surface\projects\demo models coder --host claude  -> exit 2
+    models: the configuration (chantier.yaml, projects/demo/chantier.yaml) is not valid (1 problems)
+    chantier.yaml:8: environments: "slots" is a whole number, 0 or more
+PASS surface: a wrong form is refused with its file and line through `models`
+$ [own repository] chantier models coder --host claude  -> exit 0
+    models (claude)
+    coder: claude-sonnet-5-6 (defaults)
+    coder escalation: claude-opus-5-6 (defaults)
+PASS own repository: `models coder --host claude` exits 0
+$ [own repository] chantier models --host claude  -> exit 0
+    models (claude)
+    board-griller: claude-opus-5-6 (defaults)
+    coder: claude-sonnet-5-6 (defaults)
+    coder escalation: claude-opus-5-6 (defaults)
+    conflict-resolver: claude-sonnet-5-6 (defaults)
+    conflict-resolver escalation: claude-opus-5-6 (defaults)
+    cr-driver: claude-sonnet-5-6 (defaults)
+    debugger: claude-sonnet-5-6 (defaults)
+    debugger escalation: claude-opus-5-6 (defaults)
+    demo-driver: claude-sonnet-5-6 (defaults)
+    foreman: claude-sonnet-5-6 (defaults)
+    inspector: claude-sonnet-5-6 (defaults)
+    investigator: claude-sonnet-5-6 (defaults)
+    pruning-driver: claude-sonnet-5-6 (defaults)
+    qa-driver: claude-sonnet-5-6 (defaults)
+    release-driver: claude-sonnet-5-6 (defaults)
+    researcher: claude-opus-5-6 (defaults)
+    retro-critic: claude-fable-5-2, claude-opus-5-6 (defaults)
+    spec-critic: claude-fable-5-2, claude-opus-5-6 (defaults)
+    spec-writer: claude-opus-5-6 (defaults)
+    stack-driver: claude-sonnet-5-6 (defaults)
+    study-reviewer: claude-fable-5-2, claude-opus-5-6 (defaults)
+    verifier: claude-sonnet-5-6 (defaults)
+    issue-griller: claude-opus-5-6 (board-griller's list)
+PASS own repository: `models --host claude` exits 0
+$ [own repository] chantier models set coder claude-sonnet-5 --host claude  -> exit 0
+    wrote chantier.yaml
+    coder: claude-sonnet-5-6 (repository)
+    chantier.yaml is in the code repository: it is yours to commit; until it is committed, the main checkout may not be fast-forwarded after a merge
+    applies at the next start
+--- own repository chantier.yaml after `models set coder claude-sonnet-5` (265 chars):
+      environments:
+        - name: Battle Station
+          main: yes
+          tags: [windows]
+          slots: 2
+        - name: Mac
+          tags: [mac, gpu]
+          slots: 1
+          about: my laptop, often closed in the evening, no CUDA
+      hosts:
+        claude:
+          roles:
+            coder:
+              model: claude-sonnet-5
+PASS own repository: `models set coder` (1) exits 0 and keeps the block
+$ [own repository] chantier models coder --host claude  -> exit 0
+    models (claude)
+    coder: claude-sonnet-5-6 (repository)
+    coder escalation: claude-opus-5-6 (defaults)
+PASS own repository: `models coder` (1) then reads it
+$ [own repository] chantier models set inspector claude-opus-5-6 --host claude  -> exit 0
+    wrote chantier.yaml
+    inspector: claude-opus-5-6 (repository)
+    chantier.yaml is in the code repository: it is yours to commit; until it is committed, the main checkout may not be fast-forwarded after a merge
+    applies at the next start
+--- own repository chantier.yaml after `models set inspector claude-opus-5-6` (313 chars):
+      environments:
+        - name: Battle Station
+          main: yes
+          tags: [windows]
+          slots: 2
+        - name: Mac
+          tags: [mac, gpu]
+          slots: 1
+          about: my laptop, often closed in the evening, no CUDA
+      hosts:
+        claude:
+          roles:
+            coder:
+              model: claude-sonnet-5
+            inspector:
+              model: claude-opus-5-6
+PASS own repository: `models set inspector` (2) exits 0 and keeps the block
+$ [own repository] chantier models inspector --host claude  -> exit 0
+    models (claude)
+    inspector: claude-opus-5-6 (repository)
+PASS own repository: `models inspector` (2) then reads it
+$ [own repository] chantier models set coder claude-opus-5-6 --host claude  -> exit 0
+    wrote chantier.yaml
+    coder: claude-opus-5-6 (repository)
+    chantier.yaml is in the code repository: it is yours to commit; until it is committed, the main checkout may not be fast-forwarded after a merge
+    applies at the next start
+--- own repository chantier.yaml after `models set coder claude-opus-5-6` (313 chars):
+      environments:
+        - name: Battle Station
+          main: yes
+          tags: [windows]
+          slots: 2
+        - name: Mac
+          tags: [mac, gpu]
+          slots: 1
+          about: my laptop, often closed in the evening, no CUDA
+      hosts:
+        claude:
+          roles:
+            coder:
+              model: claude-opus-5-6
+            inspector:
+              model: claude-opus-5-6
+PASS own repository: `models set coder` (3) exits 0 and keeps the block
+$ [own repository] chantier models coder --host claude  -> exit 0
+    models (claude)
+    coder: claude-opus-5-6 (repository)
+    coder escalation: claude-opus-5-6 (defaults)
+PASS own repository: `models coder` (3) then reads it
+$ [own repository] chantier environments  -> exit 0
+    Battle Station [windows]: 0 of 2 held, 2 free; the main machine
+    Mac [mac, gpu]: 0 of 1 held, 1 free; not logged in; my laptop, often closed in the evening, no CUDA
+PASS own repository: `environments` still lists both
+$ [own repository] chantier models set coder claude-sonnet-5 --host claude  -> exit 0
+    wrote chantier.yaml
+    coder: claude-sonnet-5-6 (repository)
+    chantier.yaml is in the code repository: it is yours to commit; until it is committed, the main checkout may not be fast-forwarded after a merge
+    applies at the next start
+--- own repository, list after `hosts`, after `models set` (293 chars):
+      hosts:
+        claude:
+          roles:
+            coder:
+              effort: low
+              model: claude-sonnet-5
+      environments:
+        - name: Battle Station
+          main: yes
+          tags: [windows]
+          slots: 2
+        - name: Mac
+          tags: [mac, gpu]
+          slots: 1
+          about: my laptop, often closed in the evening, no CUDA
+        # end
+PASS own repository: list after `hosts`: written inside `hosts`, the list whole
+$ [own repository] chantier environments  -> exit 0
+    Battle Station [windows]: 0 of 2 held, 2 free; the main machine
+    Mac [mac, gpu]: 0 of 1 held, 1 free; not logged in; my laptop, often closed in the evening, no CUDA
+PASS own repository: and both machines still listed
+
+===== r4-api-surface.log
+board at http://127.0.0.1:64291, PID 33084
+$ POST /api/v1/call/board.get {} -> 200 (3111 bytes)
+    projects: ["demo", "other"]
+$ POST /api/v1/call/config.get {"project": "demo"} -> 200 (74468 bytes)
+PASS surface: `config.get` of demo answers 200
+    others: []
+    surface group: {"file": "chantier.yaml", "sha256": "dd31181947d2033daffadf101ce540c6ebf1361e27f43c2a81d96cdef80fd772", "slots": {"value": null, "effective": null, "layer": null, "default": false}, "reservation": {"value": null, "effecti
+    file: "projects/demo/chantier.yaml"
+PASS surface: demo: no `environments` row in the page's values
+$ POST /api/v1/call/config.get {"project": "other"} -> 200 (74470 bytes)
+PASS surface: `config.get` of other answers 200
+    others: []
+    surface group: {"file": "chantier.yaml", "sha256": "dd31181947d2033daffadf101ce540c6ebf1361e27f43c2a81d96cdef80fd772", "slots": {"value": null, "effective": null, "layer": null, "default": false}, "reservation": {"value": null, "effecti
+    file: "projects/other/chantier.yaml"
+PASS surface: other: no `environments` row in the page's values
+$ POST /api/v1/call/project.state {"project": "demo"} -> 200 (1873 bytes)
+PASS surface: `project.state` answers 200
+$ POST /api/v1/call/griller.get {"project": "demo", "item": "a"} -> 200 (240 bytes)
+    griller.get: {"available": true, "reason": null, "host": "claude", "cli": "claude", "model": "claude-opus-5-6", "machine": "<machine>", "running": null, "conversation": null, "now": "2026-12-25T15:54:00Z"}
+PASS surface: `griller.get` answers 200, available, with a model
+$ POST /api/v1/call/config.get {"project": "demo"} -> 200 (74468 bytes)
+--- surface: the project's file before `config.put` (178 chars):
+      # The chantier configuration of this project: what a key set here changes for its batches.
+      # No key is set, so the shipped defaults apply. `/chantier:configure` fills this file.
+$ POST /api/v1/call/config.put {"project": "demo", "changes": [{"host": "claude", "role": "coder", "key": "model", "value": "claude-opus-5-6"}], "base_sha256": "6169102eff1fae9aab56496764a423f744683f2649f055d314f8dcb1e9632426", "dry_run": t
+    answer: {"ok": true, "dry_run": true, "lines": [], "journal": [], "sha256": "6169102eff1fae9aab56496764a423f744683f2649f055d314f8dcb1e9632426"}
+--- surface: the project's file after `config.put` dry_run=True (178 chars):
+      # The chantier configuration of this project: what a key set here changes for its batches.
+      # No key is set, so the shipped defaults apply. `/chantier:configure` fills this file.
+PASS surface: `config.put` of a model, dry_run=True, answers 200
+$ POST /api/v1/call/config.put {"project": "demo", "changes": [{"host": "claude", "role": "coder", "key": "model", "value": "claude-opus-5-6"}], "base_sha256": "6169102eff1fae9aab56496764a423f744683f2649f055d314f8dcb1e9632426", "dry_run": f
+    answer: {"ok": true, "dry_run": false, "lines": ["wrote projects/demo/chantier.yaml", "applies at the next start"], "journal": [{"t": "2026-12-25T15:54:08Z", "kind": "config", "items": [], "text": "coder.model = claude-opus-5-6 (claude)
+--- surface: the project's file after `config.put` dry_run=False (251 chars):
+      # The chantier configuration of this project: what a key set here changes for its batches.
+      # No key is set, so the shipped defaults apply. `/chantier:configure` fills this file.
+      
+      hosts:
+        claude:
+          roles:
+            coder:
+              model: claude-opus-5-6
+PASS surface: `config.put` of a model, dry_run=False, answers 200
+$ POST /api/v1/call/config.get {"project": "demo"} -> 200 (74479 bytes)
+$ POST /api/v1/call/config.put {"project": "demo", "changes": [{"key": "surface.slots", "value": 4}], "base_sha256": "dd31181947d2033daffadf101ce540c6ebf1361e27f43c2a81d96cdef80fd772", "dry_run": true} -> 200 (74612 bytes)
+    answer: {"ok": true, "dry_run": true, "lines": [], "journal": [], "sha256": "e3565e7bddd45311ae4f377163c5399eef5e63364ed2b50d19ea11a11cdeaebe"}
+--- surface root file after `config.put` surface.slots dry_run=True (193 chars):
+      environments:
+        - name: Battle Station
+          main: yes
+          tags: [windows]
+          slots: 2
+        - name: Mac
+          tags: [mac, gpu]
+          slots: 1
+          about: my laptop, often closed in the evening, no CUDA
+PASS surface: `config.put` surface.slots, dry_run=True, answers 200 and keeps the block
+$ POST /api/v1/call/config.put {"project": "demo", "changes": [{"key": "surface.slots", "value": 4}], "base_sha256": "dd31181947d2033daffadf101ce540c6ebf1361e27f43c2a81d96cdef80fd772", "dry_run": false} -> 200 (74765 bytes)
+    answer: {"ok": true, "dry_run": false, "lines": ["wrote chantier.yaml", "surface.slots not set -> 4: from the next take"], "journal": [{"t": "2026-12-25T15:54:15Z", "kind": "config", "items": [], "text": "surface.slots = 4"}], "sha256":
+--- surface root file after `config.put` surface.slots dry_run=False (213 chars):
+      environments:
+        - name: Battle Station
+          main: yes
+          tags: [windows]
+          slots: 2
+        - name: Mac
+          tags: [mac, gpu]
+          slots: 1
+          about: my laptop, often closed in the evening, no CUDA
+      surface:
+        slots: 4
+PASS surface: `config.put` surface.slots, dry_run=False, answers 200 and keeps the block
+$ POST /api/v1/call/config.get {"project": "demo"} -> 200 (74478 bytes)
+PASS surface: `config.get` after the saves answers 200 with slots 4
+$ POST /api/v1/call/griller.get {"project": "demo", "item": "a"} -> 200 (240 bytes)
+PASS surface: `griller.get` after the saves answers 200, available
+$ POST /api/v1/call/board.stop {} -> 200 (90 bytes)
+    board.stop: {"stopping": true, "pid": 33084}
+PASS surface: the scratch board is told to stop
+
+===== r4-api-solo.log
+board at http://127.0.0.1:57455, PID 17204
+$ POST /api/v1/call/board.get {} -> 200 (1057 bytes)
+    projects: ["solo"]
+$ POST /api/v1/call/config.get {"project": "solo"} -> 200 (73995 bytes)
+PASS own repository: `config.get` of solo answers 200
+    others: []
+    surface group: null
+    file: null
+PASS own repository: solo: no `environments` row in the page's values
+$ POST /api/v1/call/project.state {"project": "solo"} -> 200 (640 bytes)
+PASS own repository: `project.state` answers 200
+$ POST /api/v1/call/griller.get {"project": "solo", "item": "alpha"} -> 200 (240 bytes)
+    griller.get: {"available": true, "reason": null, "host": "claude", "cli": "claude", "model": "claude-opus-5-6", "machine": "<machine>", "running": null, "conversation": null, "now": "2026-12-25T15:54:23Z"}
+PASS own repository: `griller.get` answers 200, available, with a model
+$ POST /api/v1/call/config.get {"project": "solo"} -> 200 (73995 bytes)
+--- own repository: the project's file before `config.put` (193 chars):
+      environments:
+        - name: Battle Station
+          main: yes
+          tags: [windows]
+          slots: 2
+        - name: Mac
+          tags: [mac, gpu]
+          slots: 1
+          about: my laptop, often closed in the evening, no CUDA
+$ POST /api/v1/call/config.put {"project": "solo", "changes": [{"host": "claude", "role": "coder", "key": "model", "value": "claude-opus-5-6"}], "base_sha256": null, "dry_run": true} -> 409 (362 bytes)
+    answer: {"ok": false, "error": "the configuration is read-only with no planning surface: edit chantier.yaml by hand (the board writes only a planning surface's file)"}
+--- own repository: the project's file after `config.put` dry_run=True (193 chars):
+      environments:
+        - name: Battle Station
+          main: yes
+          tags: [windows]
+          slots: 2
+        - name: Mac
+          tags: [mac, gpu]
+          slots: 1
+          about: my laptop, often closed in the evening, no CUDA
+PASS own repository: `config.put`, dry_run=True, answers without a crash and keeps the block
+$ POST /api/v1/call/config.put {"project": "solo", "changes": [{"host": "claude", "role": "coder", "key": "model", "value": "claude-opus-5-6"}], "base_sha256": null, "dry_run": false} -> 409 (362 bytes)
+    answer: {"ok": false, "error": "the configuration is read-only with no planning surface: edit chantier.yaml by hand (the board writes only a planning surface's file)"}
+--- own repository: the project's file after `config.put` dry_run=False (193 chars):
+      environments:
+        - name: Battle Station
+          main: yes
+          tags: [windows]
+          slots: 2
+        - name: Mac
+          tags: [mac, gpu]
+          slots: 1
+          about: my laptop, often closed in the evening, no CUDA
+PASS own repository: `config.put`, dry_run=False, answers without a crash and keeps the block
+$ POST /api/v1/call/griller.get {"project": "solo", "item": "alpha"} -> 200 (240 bytes)
+PASS own repository: `griller.get` after the saves answers 200, available
+$ POST /api/v1/call/board.stop {} -> 200 (90 bytes)
+    board.stop: {"stopping": true, "pid": 17204}
+PASS own repository: the scratch board is told to stop
+
+===== r4-restart.log
+$ [lost] chantier --project <scratch>\lost\surface\projects\demo open <scratch>\lost\surface\projects\demo\changes\2-backlog\P1\a <scratch>\lost\surface\projects\demo\changes\2-backlog\P1\b --default-branch main --slots 8  -> exit 0
+    opened batch-01 on claude: 2 CRs, 8 slots, parallel, steering foreman
+    next: complete the brief projects/demo/changes/4-batch/brief.md, then start the Foreman: its first step is `brief foreman --batch <b> --epoch <n>`
+    CR-101 A: 2-backlog/P1/a -> 4-batch/1-pending/101-a
+    CR-102 B: 2-backlog/P1/b -> 4-batch/1-pending/102-b
+    watch: not running: for the Chief of Staff, take the seat first (uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-683" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-683/skills/chantier" --project "<scratch>/lo
+$ [lost] chantier --project <scratch>\lost\surface\projects\demo foreman set local_foreman_v --epoch 1  -> exit 0
+    foreman local_foreman_v epoch 1
+    next: $CHANTIER brief foreman --batch batch-01 --epoch 1
+$ [lost] chantier --project <scratch>\lost\surface\projects\demo take CR-101 --epoch 1 --environment Mac --why needs Xcode  -> exit 0
+    took CR-101 (1 of 8 slots held), lease 1 until 16:20:03 UTC
+    started CR-101 -> Mac: needs Xcode
+    CR-101 "A" (change) working in batch batch-01 (parallel)
+    cli: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-683" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-683/skills/chantier" --project "<scratch>/lost/surface/projects/demo" <command> --batch batch-01
+    brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+    project instructions: none
+    specification: <scratch>/t/m/Mac.worktrees/batch-01-CR-101-files/03-change-spec.md
+    folder: <scratch>/t/m/Mac.worktrees/batch-01-CR-101-files (work/, evidence/)
+    work: <scratch>/t/m/Mac.worktrees/batch-01-CR-101-files/work
+    scratch: <scratch>/t/m/Mac.worktrees/batch-01-CR-101-files/work/scratch
+    worktree: <scratch>/t/m/Mac.worktrees/batch-01-CR-101 branch chantier/batch-01/cr-101-a base origin/main on Mac; not seen yet on Mac
+    clone: <scratch>/t/m/Mac (`git -C` it to create the worktree)
+    archive: not in the PR
+    archive rule: no archive in the worktree, no `.agents/changes/` path in the diff, no `delivery.md`
+    PR: none; head -
+    rounds: 0 of 3
+    notes: none
+    gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+      [ ] long gate passed (gate CR-101 <name> --lease <n> (none in chantier.yaml: ask the steering session); none in the project's rules: handback CR-101 ready --no-gate "<rule>")
+      [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
+    timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+    timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+    workers: $CHANTIER brief <role> CR-101 --batch batch-01 --lease 1 --hold (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+    lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-101 renew --lease 1)
+    brief: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-683" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-683/skills/chantier" --project "<scratch>/lost/surface/projects/demo" brief cr-driver CR-101 --lease 1
+    next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
+PASS restart: a CR runs on the Mac, its one slot
+$ [lost] chantier --project <scratch>\lost\surface\projects\demo take CR-101 --epoch 1 --environment Mac --note resume: lost  -> exit 1
+  ! error: a take elsewhere gives its reason: `take <cr> --environment <name> --why "<reason>" --epoch <n>`
+PASS restart: the same take there without --why is a usage error that gives the form
+$ [lost] chantier --project <scratch>\lost\surface\projects\demo take CR-101 --epoch 1 --environment Mac --why needs Xcode --note resume: lost --reclaim  -> exit 0
+    took CR-101 (1 of 8 slots held), lease 2 until 16:20:32 UTC
+    started CR-101 -> Mac: needs Xcode
+    CR-101 "A" (change) working in batch batch-01 (parallel)
+    cli: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-683" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-683/skills/chantier" --project "<scratch>/lost/surface/projects/demo" <command> --batch batch-01
+    brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+    project instructions: none
+    specification: <scratch>/t/m/Mac.worktrees/batch-01-CR-101-files/03-change-spec.md
+    folder: <scratch>/t/m/Mac.worktrees/batch-01-CR-101-files (work/, evidence/)
+    work: <scratch>/t/m/Mac.worktrees/batch-01-CR-101-files/work
+    scratch: <scratch>/t/m/Mac.worktrees/batch-01-CR-101-files/work/scratch
+    worktree: <scratch>/t/m/Mac.worktrees/batch-01-CR-101 branch chantier/batch-01/cr-101-a base origin/main on Mac; not seen yet on Mac
+    clone: <scratch>/t/m/Mac (`git -C` it to create the worktree)
+    archive: not in the PR
+    archive rule: no archive in the worktree, no `.agents/changes/` path in the diff, no `delivery.md`
+    PR: none; head -
+    rounds: 0 of 3
+    notes:
+      back to a Driver: resume: lost
+    gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+      [ ] long gate passed (gate CR-101 <name> --lease <n> (none in chantier.yaml: ask the steering session); none in the project's rules: handback CR-101 ready --no-gate "<rule>")
+      [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
+    timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+    timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+    workers: $CHANTIER brief <role> CR-101 --batch batch-01 --lease 2 --hold (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+    lease: 2 (pass --lease 2 on your commands, each renews it; at a wake that runs none: lease CR-101 renew --lease 2)
+    brief: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-683" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-683/skills/chantier" --project "<scratch>/lost/surface/projects/demo" brief cr-driver CR-101 --lease 2
+    next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
+PASS restart: with --why it is taken there again, its own slot not counted against it
+$ [lost] chantier --project <scratch>\lost\surface\projects\demo take CR-102 --epoch 1 --environment Mac --why needs Xcode  -> exit 2
+  ! error: no slot on Mac for CR-102: 1 of 1 (demo 1); other environments: PC 2 of 2 free [windows], Box 2 of 2 free
+PASS restart: the Mac still takes no second CR

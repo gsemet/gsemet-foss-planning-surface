@@ -20,7 +20,7 @@ gates before handback ready, at the PR's head not shipped yet (full SHA: gate lo
   [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
 timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
 timing: Claude Code session: steering wake 55 min, cache TTL 60 min
-workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+workers: $CHANTIER brief <role> CR-101 --batch batch-01 --lease 1 --hold (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
 lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-101 renew --lease 1)
 brief: uvx --from "<tree>" chantier --skill "<tree>/skills/chantier" --project "<case>/surface/projects/demo" brief cr-driver CR-101 --lease 1 --batch batch-01
 next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
@@ -46,7 +46,7 @@ gates before handback ready, at the PR's head not shipped yet (full SHA: gate lo
   [ ] verdict VERIFIED (the Verifier: verdict CR-102 VERIFIED|"NOT VERIFIED")
 timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
 timing: Claude Code session: steering wake 55 min, cache TTL 60 min
-workers: $CHANTIER brief <role> CR-102 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+workers: $CHANTIER brief <role> CR-102 --batch batch-01 --lease 1 --hold (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
 lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-102 renew --lease 1)
 brief: uvx --from "<tree>" chantier --skill "<tree>/skills/chantier" --project "<case>/surface/projects/demo" brief cr-driver CR-102 --lease 1 --batch batch-01
 next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
@@ -64,7 +64,7 @@ figures: 3 CRs: 2 working, 1 queued; started <ago>; spent unknown; no merged CR 
 merged in this batch: none yet
 server: not running
 watcher: not running
-CR-101 working on Mac r0/3 - | long gate - | no Driver recorded | -
+CR-101 working on Mac, not heard yet r0/3 - | long gate - | no Driver recorded | -
 CR-102 working r0/3 - | long gate - | no Driver recorded | -
 CR-103 queued r0/3 - | long gate - | -
 another session wrote 1-inbox/a (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
