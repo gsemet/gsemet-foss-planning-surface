@@ -51,9 +51,9 @@ The Chief of Staff passes one command's output instead of composing a prompt. Th
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
+- [x] Local gates at `ecf3b0e`: `just check-changed origin/main` passed; the local Windows `scenario` run passed
 - [ ] Evidence
-- [ ] Review
+- [x] Review: approved at `ecf3b0e`
 - [ ] Verified
 - [ ] CI green
 
