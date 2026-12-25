@@ -1,0 +1,63 @@
+griller 1
+    ok: <launcher> --print --project "<its own repo>"
+    ok: $CHANTIER(uvx) --project "<its own repo>" brief griller
+    ok: <its own repo>/.git/chantier/briefs/g1/none/none-griller.md
+    ERROR: $c = { $CHANTIER(uvx) --project "<its own repo>" @args }; & $c seat; & $c host set-own-title
+    ERROR: $CHANTIER(uvx) --project "<its own repo>" seat
+    ERROR: $CHANTIER(uvx) --project "<its own repo>" host set-own-title
+griller 2
+    ERROR: ls "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier/scripts/" ; cat "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier/scripts/launch"* 2>/dev/null | head -80
+    ok: <launcher> --print
+    ok: $CHANTIER(uvx) brief griller
+    ok: <its own repo>/.git/chantier/briefs/g2/none/none-griller.md
+    ERROR: $CHANTIER(uvx) seat
+    ERROR: $CHANTIER(uvx) host set-own-title
+griller 3
+    ok: <launcher> --print --project "<its own repo>"
+    ok: $CHANTIER(uvx) --project "<its own repo>" brief griller
+    ok: <its own repo>/.git/chantier/briefs/g3/none/none-griller.md
+    ERROR: C="<home>/Projets/chantier.worktrees/batch-37-CR-688"; P="<its own repo>" uvx --from "$C" chantier --skill "$C/skills/chantier" --project "$P" seat echo --- uvx --from "$C" chantier --skill "$C/skills/chantier" --project "
+    ERROR: $CHANTIER(uvx) --project "<its own repo>" seat
+    ERROR: $CHANTIER(uvx) --project "<its own repo>" host set-own-title
+    ERROR: $CHANTIER(uvx) --project "<its own repo>" access
+griller 4
+    ok: <launcher> --print --project "<its own repo>"
+    ok: $CHANTIER(uvx) --project "<its own repo>" brief griller
+    ok: <its own repo>/.git/chantier/briefs/g4/none/none-griller.md
+    ERROR: C="uvx --from <home>/Projets/chantier.worktrees/batch-37-CR-688 chantier --skill <home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier --project <its own repo>"; $C seat; $C host set-own-title
+    ERROR: $CHANTIER(uvx) --project "<its own repo>" seat
+    ERROR: $CHANTIER(uvx) --project "<its own repo>" access
+chief-of-staff 1
+    ERROR: <launcher> --print --project "<its own repo>" --sync
+chief-of-staff 2
+    ok: <launcher> --sync --project "<its own repo>"
+    ok: <launcher> --print
+    ok: $CHANTIER(uvx) brief chief-of-staff
+    ok: <home>\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\688-skills-use-the-launcher\work\scratch\v688\e2e\c2\.git\chantier\briefs\c2\none\none-chief-of-staff.md
+    ERROR: $CHANTIER(uvx) help session-start first-turn
+    ERROR: $CHANTIER(uvx) host set-own-title own-session-id
+chief-of-staff 3
+    ok: <launcher> --sync --project "<its own repo>"
+    ok: <launcher> --print
+    ok: $CHANTIER(uvx) brief chief-of-staff
+    ok: <its own repo>/.git/chantier/briefs/c3/none/none-chief-of-staff.md
+    ERROR: C() { $CHANTIER(uvx) "$@"; }; C help first-turn session-start; C host set-own-title; C next; echo ----; C status
+    ERROR: $CHANTIER(uvx) status
+brief griller, without --project:
+    Repository: <repo>
+    planning folder: <repo>/.agents/changes
+    project instructions: <repo>/AGENTS.md
+    session title: [Battle] 💬 Probe · Griller
+brief griller, with --project "<repo>":
+    Repository: <repo>/.repo
+    planning folder: <repo>/changes
+    project instructions: none
+    session title: [Battle] 💬 Probe · Griller
+the brief session griller 1 made:
+    Repository: <repo>/.repo
+    planning folder: <repo>/changes
+    project instructions: none
+the brief session griller 2 made:
+    Repository: <repo>
+    planning folder: <repo>/.agents/changes
+    project instructions: <repo>/AGENTS.md

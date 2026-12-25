@@ -55,11 +55,13 @@ def one(job):
         "--permission-mode", "dontAsk", "--model", "claude-sonnet-5-6", "--max-turns", "8",
         "--output-format", "stream-json", "--verbose", "--allowedTools", *rules, "Read", "Skill",
     ]
-    p = subprocess.run(cmd, cwd=repo, env=env, capture_output=True, text=True, encoding="utf-8",
-                       errors="replace", timeout=420)
-    (ROOT / f"{repo.name}.stream.log").write_text(p.stdout, encoding="utf-8")
+    log = ROOT / f"{repo.name}.stream.log"
+    if not log.is_file():  # a session is run once; a rerun of this script reads its log
+        p = subprocess.run(cmd, cwd=repo, env=env, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=420)
+        log.write_text(p.stdout, encoding="utf-8")
     uses, lines = {}, []
-    for line in p.stdout.splitlines():
+    for line in log.read_text(encoding="utf-8").splitlines():
         try:
             ev = json.loads(line)
         except ValueError:
@@ -77,14 +79,17 @@ def one(job):
                 short = what.replace(LAUNCH, "<launcher>").replace(UVX, "$CHANTIER(uvx)")
                 short = short.replace(own, "<its own repo>").replace("\n", " ")
                 lines.append(f"    {state}: {short[:230]}")
-    return job, p.returncode, lines
+    return job, lines
 
 
 def facts(repo, *extra):
     """`brief griller` run from the repository: its facts that depend on the form."""
     cmd = ["uvx", "--from", WT, "chantier", "--skill", f"{WT}/skills/chantier", *extra,
            "brief", "griller"]
-    p = subprocess.run(cmd, cwd=repo, env=env, capture_output=True, text=True, encoding="utf-8")
+    p = subprocess.run(cmd, cwd=repo, env={**env, "CHANTIER_HOST": "claude"}, capture_output=True,
+                       text=True, encoding="utf-8")
+    if not p.stdout.startswith("Read "):
+        return [f"exit {p.returncode}: {(p.stdout + p.stderr).strip()[:600]}"]
     brief = Path(p.stdout.split("Read ", 1)[1].rsplit(" whole, first", 1)[0])
     keys = ("Repository:", "planning folder:", "project instructions:", "session title:")
     return [ln.replace(repo.as_posix(), "<repo>")
@@ -93,8 +98,8 @@ def facts(repo, *extra):
 
 out = []
 with ThreadPoolExecutor(3) as pool:
-    for (skill, n), code, lines in pool.map(one, JOBS):
-        out.append(f"{skill} {n} (exit {code})")
+    for (skill, n), lines in pool.map(one, JOBS):
+        out.append(f"{skill} {n}")
         out += lines or ["    (no command)"]
 probe = ROOT / "probe"
 make(probe)
@@ -102,6 +107,12 @@ for label, extra in (("without --project", ()), ('with --project "<repo>"',
                                                   ("--project", probe.as_posix()))):
     out.append(f"brief griller, {label}:")
     out += [f"    {ln}" for ln in facts(probe, *extra)]
+for name in ("g1", "g2"):  # the facts of the briefs two of the sessions themselves made
+    made = ROOT / name / ".git" / "chantier" / "briefs" / name / "none" / "none-griller.md"
+    out.append(f"the brief session griller {name[1]} made:")
+    out += ["    " + ln.replace((ROOT / name).as_posix(), "<repo>")
+            for ln in made.read_text(encoding="utf-8").splitlines()
+            if ln.startswith(("Repository:", "planning folder:", "project instructions:"))]
 text = clean("\n".join(out)) + "\n"
 (HERE / "evidence" / "c11-e2e.txt").write_text(text, encoding="utf-8")
 print(text)
