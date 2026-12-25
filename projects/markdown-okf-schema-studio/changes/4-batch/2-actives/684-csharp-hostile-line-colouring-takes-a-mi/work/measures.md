@@ -21,17 +21,18 @@ over 10 s.
 
 | Sweep | Lines | At once | Slowest | Over 3 s |
 | --- | --- | --- | --- | --- |
-| one piece repeated (`sweep.cjs`, `sweep-final.log`) | 36,540 | 14 | 4,074 ms | 10 |
+| one piece repeated (`sweep.cjs`, `sweep-final.log`) | 36,540 | 6 | 753 ms | 0 |
 | two pieces repeated (`sweep-pairs.cjs`, `sweep-pairs-final.log`) | 30,000 | 8 | 1,432 ms | 0 |
 | one long run (`sweep-spaces.cjs`, `sweep-spaces.log`) | 11,280 | 14 | 1,759 ms | 0 |
 | word, run, word, run, tail (`sweep-runs.cjs same`) | 49,280 | 12 | 2,882 ms | 0 |
 | two runs, random words (`sweep-runs.cjs two`) | 90,000 | 14 | 1,499 ms | 0 |
 | three runs (`sweep-runs.cjs three`) | 100,000 | 12 to 14 | 1,864 ms | 0 |
 | four to seven runs (`sweep-runs.cjs five`) | 80,000 | 12 | 2,277 ms | 0 |
-| mixed pieces repeated (`sweep-runs.cjs mixed`) | 60,000 | 14 | 5,776 ms | 138 |
+| mixed pieces repeated (`sweep-runs.cjs mixed`) | 60,000 | 8 | 1,406 ms | 0 |
 
-The same two-piece sweep with 14 at once had one line stopped at 10 s and six more over 3 s; with 8
-at once, none.
+With 14 at once, some sweeps had lines over 3 s: one piece 10 (up to 4,074 ms,
+`sweep-final-14.log`), mixed 138 (up to 5,776 ms, `sweep-runs-mixed-14.log`), two pieces one line
+stopped at 10 s and six more. The rows above are their runs with fewer at once.
 
 Each alone:
 

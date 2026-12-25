@@ -26,7 +26,7 @@ Times of one line, in milliseconds unless said otherwise (Windows 11, one proces
 | `class A : B { public ` then `[] ` | over 120 s | over 120 s | 19 | 21 | 35 |
 | `f(int[` then `, ` | over 120 s | over 120 s | 3 | 5 | 11 |
 
-Sweeps of repeated pieces and of several long runs of spaces or tabs at 3,000 characters found no line that takes 2 s or more on its own. Run 12 to 14 at once on a loaded machine, some lines took up to 6 s.
+Sweeps of repeated pieces and of several long runs of spaces or tabs at 3,000 characters found no line that takes 2 s or more on its own. With 14 sweep processes at once on a loaded machine, some lines took several seconds.
 
 ## Changes
 
