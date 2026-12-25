@@ -4,192 +4,192 @@ side head: chantier package at 0a335d73c33b9be0f5ddaeabf7b640a175d4bd11
 
 === setup: login, take CR-101/102/104 --environment Mac, CR-103 on the main machine
 $ [mac] chantier login <link> --environment Mac --project p
-  | logged in: profile default → http://127.0.0.1:51381/ (chantier 0.19.0 over <scratch>/p/.agents/changes) for p, private, the default
+  | logged in: profile default → http://127.0.0.1:61773/ (chantier 0.19.0 over <scratch>/p/.agents/changes) for p, private, the default
   | registered as Mac: take <cr> --environment Mac
   | every chantier command for p now runs on that server; other projects run here; --profile local runs one here, chantier logout ends it
   exit 0
-$ [main] chantier take CR-101 --epoch 1 --environment Mac
-[main] exit 0
-  out| took CR-101 (1 of 4 slots held), lease 1 until 11:20:41 UTC
-  out| CR-101 "On the Mac" (change) working in batch batch-01 (parallel)
-  out| cli: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" <command> --batch batch-01
-  out| brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
-  out| project instructions: <scratch>/mac/c/AGENTS.md
-  out| specification: <scratch>/mac/c.worktrees/batch-01-CR-101-files/03-change-spec.md
-  out| folder: <scratch>/mac/c.worktrees/batch-01-CR-101-files (work/, evidence/)
-  out| work: <scratch>/mac/c.worktrees/batch-01-CR-101-files/work
-  out| scratch: <scratch>/mac/c.worktrees/batch-01-CR-101-files/work/scratch
-  out| worktree: <scratch>/mac/c.worktrees/batch-01-CR-101 branch chantier/batch-01/cr-101-on-the-mac base origin/main on Mac; not seen yet on Mac
-  out| PR: none; head -
-  out| rounds: 0 of 3
-  out| notes: none
-  out| gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
-  out|   [ ] long gate passed (gate CR-101 held ok --lease <n>; none in the project's rules: handback CR-101 ready --no-gate "<rule>")
-  out|   [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
-  out| timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
-  out| timing: Claude Code session: steering wake 55 min, cache TTL 60 min
-  out| workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
-  out| lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-101 renew --lease 1)
-  out| brief: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" brief cr-driver CR-101 --lease 1 --batch batch-01
-  out| next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
-$ [main] chantier take CR-102 --epoch 1 --environment Mac
-[main] exit 0
-  out| took CR-102 (2 of 4 slots held), lease 1 until 11:20:42 UTC
-  out| CR-102 "Also there" (change) working in batch batch-01 (parallel)
-  out| cli: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" <command> --batch batch-01
-  out| brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
-  out| project instructions: <scratch>/mac/c/AGENTS.md
-  out| specification: <scratch>/mac/c.worktrees/batch-01-CR-102-files/03-change-spec.md
-  out| folder: <scratch>/mac/c.worktrees/batch-01-CR-102-files (work/, evidence/)
-  out| work: <scratch>/mac/c.worktrees/batch-01-CR-102-files/work
-  out| scratch: <scratch>/mac/c.worktrees/batch-01-CR-102-files/work/scratch
-  out| worktree: <scratch>/mac/c.worktrees/batch-01-CR-102 branch chantier/batch-01/cr-102-also-there base origin/main on Mac; not seen yet on Mac
-  out| PR: none; head -
-  out| rounds: 0 of 3
-  out| notes: none
-  out| gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
-  out|   [ ] long gate passed (gate CR-102 held ok --lease <n>; none in the project's rules: handback CR-102 ready --no-gate "<rule>")
-  out|   [ ] verdict VERIFIED (the Verifier: verdict CR-102 VERIFIED|"NOT VERIFIED")
-  out| timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
-  out| timing: Claude Code session: steering wake 55 min, cache TTL 60 min
-  out| workers: $CHANTIER brief <role> CR-102 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
-  out| lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-102 renew --lease 1)
-  out| brief: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" brief cr-driver CR-102 --lease 1 --batch batch-01
-  out| next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
-$ [main] chantier take CR-104 --epoch 1 --environment Mac
-[main] exit 0
-  out| took CR-104 (3 of 4 slots held), lease 1 until 11:20:43 UTC
-  out| CR-104 "Fourth" (change) working in batch batch-01 (parallel)
-  out| cli: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" <command> --batch batch-01
-  out| brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
-  out| project instructions: <scratch>/mac/c/AGENTS.md
-  out| specification: <scratch>/mac/c.worktrees/batch-01-CR-104-files/03-change-spec.md
-  out| folder: <scratch>/mac/c.worktrees/batch-01-CR-104-files (work/, evidence/)
-  out| work: <scratch>/mac/c.worktrees/batch-01-CR-104-files/work
-  out| scratch: <scratch>/mac/c.worktrees/batch-01-CR-104-files/work/scratch
-  out| worktree: <scratch>/mac/c.worktrees/batch-01-CR-104 branch chantier/batch-01/cr-104-fourth base origin/main on Mac; not seen yet on Mac
-  out| PR: none; head -
-  out| rounds: 0 of 3
-  out| notes: none
-  out| gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
-  out|   [ ] long gate passed (gate CR-104 held ok --lease <n>; none in the project's rules: handback CR-104 ready --no-gate "<rule>")
-  out|   [ ] verdict VERIFIED (the Verifier: verdict CR-104 VERIFIED|"NOT VERIFIED")
-  out| timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
-  out| timing: Claude Code session: steering wake 55 min, cache TTL 60 min
-  out| workers: $CHANTIER brief <role> CR-104 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
-  out| lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-104 renew --lease 1)
-  out| brief: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" brief cr-driver CR-104 --lease 1 --batch batch-01
-  out| next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
-$ [main] chantier take CR-103 --epoch 1
-[main] exit 0
-  out| took CR-103 (4 of 4 slots held), lease 1 until 11:20:44 UTC
-  out| CR-103 "On the main machine" (change) working in batch batch-01 (parallel)
-  out| cli: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" <command> --batch batch-01
-  out| brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
-  out| project instructions: <scratch>/p/AGENTS.md
-  out| specification: <scratch>/p/.agents/changes/4-batch/2-actives/103-on-the-main-machine/03-change-spec.md
-  out| folder: <scratch>/p/.agents/changes/4-batch/2-actives/103-on-the-main-machine (work/, evidence/)
-  out| work: <scratch>/p/.agents/changes/4-batch/2-actives/103-on-the-main-machine/work
-  out| scratch: <scratch>/p/.agents/changes/4-batch/2-actives/103-on-the-main-machine/work/scratch
-  out| worktree: <scratch>\p.worktrees\batch-01-CR-103 branch chantier/batch-01/cr-103-on-the-main-machine base origin/main; not created yet: a Driver creates it first
-  out| PR: none; head -
-  out| rounds: 0 of 3
-  out| notes: none
-  out| gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
-  out|   [ ] long gate passed (gate CR-103 held ok --lease <n>; none in the project's rules: handback CR-103 ready --no-gate "<rule>")
-  out|   [ ] verdict VERIFIED (the Verifier: verdict CR-103 VERIFIED|"NOT VERIFIED")
-  out| timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
-  out| timing: Claude Code session: steering wake 55 min, cache TTL 60 min
-  out| workers: $CHANTIER brief <role> CR-103 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
-  out| lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-103 renew --lease 1)
-  out| brief: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" brief cr-driver CR-103 --lease 1 --batch batch-01
-  out| next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
+$ [main] chantier take CR-101 --environment Mac -> took CR-101 (1 of 4 slots held), lease 1 until 11:26:20 UTC
+$ [main] chantier take CR-102 --environment Mac -> took CR-102 (2 of 4 slots held), lease 1 until 11:26:21 UTC
+$ [main] chantier take CR-104 --environment Mac -> took CR-104 (3 of 4 slots held), lease 1 until 11:26:23 UTC
 
-=== parallel 1: a second and a third gate on the Mac
-$ [mac] chantier gate CR-101 held --lease 1   (left running)
-  first started: False
-$ [mac] chantier gate CR-104 held --lease 1   (left running)
-  CR-104 queued: False
-$ [mac] chantier gate CR-102 held --lease 1   (left running)
-  CR-102 queued: False
-$ [main] chantier status   (CR-101 runs, CR-104 then CR-102 asked)
-  out| CR-101 working on Mac, heard 2 min ago r0/3 - | long gate - | no Driver recorded | -
-  out| CR-102 working on Mac, heard 0 min ago r0/3 - | long gate - | no Driver recorded | -
-  out| CR-103 working r0/3 - | long gate - | no Driver recorded | -
-  out| CR-104 working on Mac, heard 1 min ago r0/3 - | long gate - | no Driver recorded | -
-$ [mac] chantier lease CR-101
+=== C5: working, with the time left on the lease line
+$ [mac] chantier lease CR-101 renew --lease 1
 [mac] exit 0
-  out| lease 1 of CR-101: live until 11:20:46 UTC, 7 min left (renewed 11:10:46 UTC)
+  out| lease 1 of CR-101: live until 11:26:25 UTC, 9 min left (renewed 11:16:25 UTC)
+$ [main] chantier status
+[main] exit 0
+  out| batch-01 running steering Foreman shape parallel live 4/4 queued 0 foreman local_foreman_t e1 heartbeat never spent unknown
+  out| batch: shape parallel; slots 4/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier/references/floor.md (after a compaction, run your brief again)
+  out| last closed: none
+  out| forge reader: PID 50108, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
+  out| figures: 4 CRs: 4 working; started 0 min ago; spent unknown; no merged CR priced yet
+  out| merged in this batch: none yet
+  out| server: running, PID 50108, chantier 0.19.0, <home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61773/?k=h7PrTeAO5y-a6Rw-exUpy5IAaTGvnXUbccZ_1HVDDtc (it shows the board and acts on nothing; it can be shared)
+  out| watcher: not running
+  out| CR-101 working on Mac, heard 0 min ago r0/3 - | long gate - | no Driver recorded | -
+  out| CR-102 working on Mac, not heard yet r0/3 - | long gate - | no Driver recorded | -
+  out| CR-103 working r0/3 - | long gate - | no Driver recorded | -
+  out| CR-104 working on Mac, not heard yet r0/3 - | long gate - | no Driver recorded | -
+  out| another session wrote 1-inbox/on-the-mac (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+  out| another session wrote 1-inbox/also-there (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+  out| another session wrote 1-inbox/on-the-main-machine (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+  out| another session wrote 1-inbox/fourth (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+  out| watch: not running: for the Chief of Staff, take the seat first (uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" seat take <session id>), then start in the background: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" watch --after 4 --stream; after the user's no, at each user message: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" watch --once --after 4
+$ [main] chantier lease CR-101
+[main] exit 0
+  out| lease 1 of CR-101: live until 11:26:25 UTC, 9 min left (renewed 11:16:25 UTC)
+$ [main] chantier lease CR-103
+[main] exit 0
+  out| lease 1 of CR-103: live until 11:26:24 UTC (renewed 11:16:24 UTC)
+$ [main, clock +180 s] chantier status
+[main] exit 0
+  out| batch-01 running steering Foreman shape parallel live 4/4 queued 0 foreman local_foreman_t e1 heartbeat never spent unknown
+  out| batch: shape parallel; slots 4/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier/references/floor.md (after a compaction, run your brief again)
+  out| last closed: none
+  out| forge reader: PID 50108, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
+  out| figures: 4 CRs: 4 working; started 3 min ago; spent unknown; no merged CR priced yet
+  out| merged in this batch: none yet
+  out| server: running, PID 50108, chantier 0.19.0, <home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61773/?k=h7PrTeAO5y-a6Rw-exUpy5IAaTGvnXUbccZ_1HVDDtc (it shows the board and acts on nothing; it can be shared)
+  out| watcher: not running
+  out| CR-101 working on Mac, heard 3 min ago r0/3 - | long gate - | no Driver recorded | -
+  out| CR-102 working on Mac, not heard yet r0/3 - | long gate - | no Driver recorded | -
+  out| CR-103 working r0/3 - | long gate - | no Driver recorded | -
+  out| CR-104 working on Mac, not heard yet r0/3 - | long gate - | no Driver recorded | -
+  out| watch: not running: for the Chief of Staff, take the seat first (uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" seat take <session id>), then start in the background: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" watch --after 4 --stream; after the user's no, at each user message: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" watch --once --after 4
 
---- C1: the main machine's gate does not wait for the Mac's
-$ [main] chantier gate CR-103 ok --lease 1
-[main] exit 4
-  err| error: git rev-list --count 44cb301d73e9db4e425914ba5d3394083d156cdf..44cb301d73e9db4e425914ba5d3394083d156cdf: fatal: failed to stat '44cb301d73e9db4e425914ba5d3394083d156cdf..44cb301d73e9db4e425914ba5d3394083d156cdf': Filename too long
-
---- C2: --stop and --first typed on the main machine, a gate of a Mac CR typed there
+=== C2: --stop and --first typed on the main machine for a CR held on the Mac
 $ [main] chantier gate CR-101 --stop
 [main] exit 2
   err| error: gate CR-101 --stop: its gate is on Mac, not stopped from here: its Driver there runs gate CR-101 --stop
 $ [main] chantier gate CR-101 --first --epoch 1
 [main] exit 2
   err| error: gate CR-101 --first: its gate is on Mac, whose queue is in arrival order: nothing moved
-$ [main] chantier gate CR-104 --first --epoch 1
-[main] exit 2
-  err| error: gate CR-104 --first: its gate is on Mac, whose queue is in arrival order: nothing moved
-$ [main] chantier gate CR-101 held
+$ [main] chantier gate CR-101 ok
 [main] exit 2
   err| error: gate CR-101: held on Mac: run it there
-$ [main] chantier gate CR-101 --resend
-[main] exit 1
-  err| error: gate CR-101 --resend: a result is kept on a Driver's machine elsewhere: run it there
-$ [mac] chantier gate CR-101 --first --lease 1
-[mac] exit 1
-  err| error: gate CR-101 --first orders the main machine's queue: run it there
-  first still running: False
 
---- a waiting gate and --stop from the Driver
-$ [mac] chantier gate CR-102 --stop
+=== C6: the Mac's clock 7 min ahead, behind, then 30 s
+$ [mac, its clock +420 s] chantier lease CR-101 renew --lease 1
 [mac] exit 0
-  out| no long gate running for CR-102: nothing to stop
-
---- C2: the Driver stops its running gate
-$ [mac] chantier gate CR-101 --stop
-[mac] exit 0
-  out| no long gate running for CR-101: nothing to stop
-[mac gate CR-101 (the stopped command)] exit 2
-  err| warning: the worktree <scratch>/mac/c.worktrees/batch-01-CR-101 could not be read (git rev-list --count 44cb301d73e9db4e425914ba5d3394083d156cdf..7d33f2e86cd5de41bbe14a312142f0f86cb38291: fatal: failed to stat '44cb301d73e9db4e425914ba5d3394083d156cdf..7d33f2e86cd5de41bbe14a312142f0f86cb38291': Filename too long): the Board answers from what it was told before
-  err| error: CR-101: no worktree at <scratch>/mac/c.worktrees/batch-01-CR-101 on Mac: create it first (`git worktree add -b chantier/batch-01/cr-101-on-the-mac <worktree> <base>`)
-  next started CR-104: False
-$ [main] chantier status   (after the stop)
+  out| lease 1 of CR-101: live until 11:26:31 UTC, 9 min left (renewed 11:16:31 UTC)
+  err| clock: Mac is 7 min ahead of the Board; lease times are the Board's
+  record| lease renewed 2026-12-25T11:16:31Z expires 2026-12-25T11:26:31Z
+$ [main] chantier status
+[main] exit 0
+  out| batch-01 running steering Foreman shape parallel live 4/4 queued 0 foreman local_foreman_t e1 heartbeat never spent unknown
+  out| batch: shape parallel; slots 4/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier/references/floor.md (after a compaction, run your brief again)
+  out| clock: Mac is 7 min ahead of the Board; lease times are the Board's
+  out| last closed: none
+  out| forge reader: PID 50108, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
+  out| figures: 4 CRs: 4 working; started 0 min ago; spent unknown; no merged CR priced yet
+  out| merged in this batch: none yet
+  out| server: running, PID 50108, chantier 0.19.0, <home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61773/?k=h7PrTeAO5y-a6Rw-exUpy5IAaTGvnXUbccZ_1HVDDtc (it shows the board and acts on nothing; it can be shared)
+  out| watcher: not running
   out| CR-101 working on Mac, heard 0 min ago r0/3 - | long gate - | no Driver recorded | -
-  out| CR-102 working on Mac, heard 1 min ago r0/3 - | long gate - | no Driver recorded | -
+  out| CR-102 working on Mac, not heard yet r0/3 - | long gate - | no Driver recorded | -
   out| CR-103 working r0/3 - | long gate - | no Driver recorded | -
-  out| CR-104 working on Mac, heard 2 min ago r0/3 - | long gate - | no Driver recorded | -
-[mac gate CR-104] exit 2
-  err| warning: the worktree <scratch>/mac/c.worktrees/batch-01-CR-104 could not be read (git rev-list --count 44cb301d73e9db4e425914ba5d3394083d156cdf..abf46704cb7517d88ff520f3774a264d7e50bf55: fatal: failed to stat '44cb301d73e9db4e425914ba5d3394083d156cdf..abf46704cb7517d88ff520f3774a264d7e50bf55': Filename too long): the Board answers from what it was told before
-  err| error: CR-104: no worktree at <scratch>/mac/c.worktrees/batch-01-CR-104 on Mac: create it first (`git worktree add -b chantier/batch-01/cr-104-fourth <worktree> <base>`)
-  next started CR-102: False
-$ [main] chantier status   (CR-104 done)
-  out| CR-101 working on Mac, heard 1 min ago r0/3 - | long gate - | no Driver recorded | -
-  out| CR-102 working on Mac, heard 2 min ago r0/3 - | long gate - | no Driver recorded | -
-  out| CR-103 working r0/3 - | long gate - | no Driver recorded | -
-  out| CR-104 working on Mac, heard 2 min ago r0/3 - | long gate - | no Driver recorded | -
-[mac gate CR-102] exit 2
-  err| warning: the worktree <scratch>/mac/c.worktrees/batch-01-CR-102 could not be read (git rev-list --count 44cb301d73e9db4e425914ba5d3394083d156cdf..26a75e9a42509717bd63fefddfac32a8e130bf84: fatal: failed to stat '44cb301d73e9db4e425914ba5d3394083d156cdf..26a75e9a42509717bd63fefddfac32a8e130bf84': Filename too long): the Board answers from what it was told before
-  err| error: CR-102: no worktree at <scratch>/mac/c.worktrees/batch-01-CR-102 on Mac: create it first (`git worktree add -b chantier/batch-01/cr-102-also-there <worktree> <base>`)
-  runs.log| []
-  record| CR-101 gate events: []
-  record| CR-102 gate events: []
-  record| CR-103 gate events: []
-  record| CR-104 gate events: []
-$ [mac] chantier gate CR-101 --stop
+  out| CR-104 working on Mac, not heard yet r0/3 - | long gate - | no Driver recorded | -
+  out| watch: not running: for the Chief of Staff, take the seat first (uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" seat take <session id>), then start in the background: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" watch --after 4 --stream; after the user's no, at each user message: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" watch --once --after 4
+$ [mac, its clock -420 s] chantier lease CR-101 renew --lease 1
 [mac] exit 0
-  out| no long gate running for CR-101: nothing to stop
-$ [main] chantier status   (all ended)
-  out| CR-101 working on Mac, heard 1 min ago r0/3 - | long gate - | no Driver recorded | -
-  out| CR-102 working on Mac, heard 2 min ago r0/3 - | long gate - | no Driver recorded | -
+  out| lease 1 of CR-101: live until 11:26:33 UTC, 9 min left (renewed 11:16:33 UTC)
+  err| clock: Mac is 7 min behind the Board; lease times are the Board's
+  record| lease renewed 2026-12-25T11:16:33Z expires 2026-12-25T11:26:33Z
+$ [main] chantier status
+[main] exit 0
+  out| batch-01 running steering Foreman shape parallel live 4/4 queued 0 foreman local_foreman_t e1 heartbeat never spent unknown
+  out| batch: shape parallel; slots 4/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier/references/floor.md (after a compaction, run your brief again)
+  out| clock: Mac is 7 min behind the Board; lease times are the Board's
+  out| last closed: none
+  out| forge reader: PID 50108, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
+  out| figures: 4 CRs: 4 working; started 1 min ago; spent unknown; no merged CR priced yet
+  out| merged in this batch: none yet
+  out| server: running, PID 50108, chantier 0.19.0, <home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61773/?k=h7PrTeAO5y-a6Rw-exUpy5IAaTGvnXUbccZ_1HVDDtc (it shows the board and acts on nothing; it can be shared)
+  out| watcher: not running
+  out| CR-101 working on Mac, heard 0 min ago r0/3 - | long gate - | no Driver recorded | -
+  out| CR-102 working on Mac, not heard yet r0/3 - | long gate - | no Driver recorded | -
   out| CR-103 working r0/3 - | long gate - | no Driver recorded | -
-  out| CR-104 working on Mac, heard 2 min ago r0/3 - | long gate - | no Driver recorded | -
+  out| CR-104 working on Mac, not heard yet r0/3 - | long gate - | no Driver recorded | -
+  out| watch: not running: for the Chief of Staff, take the seat first (uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" seat take <session id>), then start in the background: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" watch --after 4 --stream; after the user's no, at each user message: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" watch --once --after 4
+$ [mac, its clock +30 s] chantier lease CR-101 renew --lease 1
+[mac] exit 0
+  out| lease 1 of CR-101: live until 11:26:35 UTC, 9 min left (renewed 11:16:35 UTC)
+  record| lease renewed 2026-12-25T11:16:35Z expires 2026-12-25T11:26:35Z
+$ [main] chantier status
+[main] exit 0
+  out| batch-01 running steering Foreman shape parallel live 4/4 queued 0 foreman local_foreman_t e1 heartbeat never spent unknown
+  out| batch: shape parallel; slots 4/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier/references/floor.md (after a compaction, run your brief again)
+  out| last closed: none
+  out| forge reader: PID 50108, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
+  out| figures: 4 CRs: 4 working; started 1 min ago; spent unknown; no merged CR priced yet
+  out| merged in this batch: none yet
+  out| server: running, PID 50108, chantier 0.19.0, <home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61773/?k=h7PrTeAO5y-a6Rw-exUpy5IAaTGvnXUbccZ_1HVDDtc (it shows the board and acts on nothing; it can be shared)
+  out| watcher: not running
+  out| CR-101 working on Mac, heard 0 min ago r0/3 - | long gate - | no Driver recorded | -
+  out| CR-102 working on Mac, not heard yet r0/3 - | long gate - | no Driver recorded | -
+  out| CR-103 working r0/3 - | long gate - | no Driver recorded | -
+  out| CR-104 working on Mac, not heard yet r0/3 - | long gate - | no Driver recorded | -
+  out| watch: not running: for the Chief of Staff, take the seat first (uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" seat take <session id>), then start in the background: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" watch --after 4 --stream; after the user's no, at each user message: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" watch --once --after 4
+$ [mac, its clock +420 s] chantier lease CR-101 renew --lease 1
+[mac] exit 0
+  out| lease 1 of CR-101: live until 11:26:37 UTC, 9 min left (renewed 11:16:37 UTC)
+  err| clock: Mac is 7 min ahead of the Board; lease times are the Board's
+$ [main, clock +660 s] chantier lease CR-101
+[main] exit 0
+  out| lease 1 of CR-101: not confirmed since 11:26 UTC (1 min ago)
+$ [mac, its clock +0 s] chantier lease CR-101 renew --lease 1
+[mac] exit 0
+  out| lease 1 of CR-101: live until 11:26:39 UTC, 9 min left (renewed 11:16:39 UTC)
 
-=== C1 reverse: the main machine's slot taken, a Mac gate runs at once
-$ [main] chantier gate CR-103 held --lease 1   (left running)
+=== C5: CR-102 says it waits (wait), CR-104 (msg steering blocked), CR-101 says nothing
+$ [mac] chantier wait CR-102 add answer --ref q7 --note which one? --lease 1
+[mac] exit 0
+  out| CR-102 w1 answer added
+$ [mac] chantier msg steering blocked the forge is down --cr CR-104 --lease 1
+[mac] exit 2
+  out| msg: seq 5 blocked from CR-104 to the Foreman (batch-01)
+  out| not delivered: no watcher subscribed; the steering session reads it with inbox; reach it by your host's means (`chantier host driver-messages-steering-direct`) or hand back
+$ [main, clock +1680 s] chantier status
+[main] exit 0
+  out| batch-01 running steering Foreman shape parallel live 4/4 queued 0 foreman local_foreman_t e1 heartbeat never spent unknown
+  out| batch: shape parallel; slots 4/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier/references/floor.md (after a compaction, run your brief again)
+  out| last closed: none
+  out| forge reader: PID 50108, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
+  out| figures: 4 CRs: 4 working; started 29 min ago; spent unknown; no merged CR priced yet
+  out| merged in this batch: none yet
+  out| server: running, PID 50108, chantier 0.19.0, <home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61773/?k=h7PrTeAO5y-a6Rw-exUpy5IAaTGvnXUbccZ_1HVDDtc (it shows the board and acts on nothing; it can be shared)
+  out| watcher: not running
+  out| CR-101 working on Mac, heard 28 min ago r0/3 - | long gate - | no Driver recorded | lease not confirmed since 11:26 UTC (18 min ago) | -
+  out| CR-102 working on Mac, waiting: answer q7, since 11:16 UTC; lease not confirmed: it said it waits, it is not lost r0/3 - | long gate - | waits: answer | no Driver recorded | -
+  out| CR-103 working r0/3 - | long gate - | no Driver recorded | lease not confirmed since 11:26 UTC (18 min ago) | -
+  out| CR-104 working on Mac, waiting: the forge is down, since 11:16 UTC; lease not confirmed: it said it waits, it is not lost r0/3 - | long gate - | no Driver recorded | -
+  out| watch: not running: for the Chief of Staff, take the seat first (uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" seat take <session id>), then start in the background: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" watch --after 5 --stream; after the user's no, at each user message: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" watch --once --after 5
+$ [main, clock +1680 s] chantier next --epoch 1
+[main] exit 0
+  out| due: CR-101's Driver on Mac: not heard for 28 min, lease not confirmed since 11:26 UTC: message it; refused or no answer at the next wake: help remote-driver
+  out| due: CR-103: lease not confirmed since 11:26 UTC (18 min ago); check with the host that its Driver ended, then `take CR-103 --reclaim --note "resume: lease not confirmed" --epoch 1`
+
+--- the message read by the steering session: CR-104 is silent like CR-101
+$ [main] chantier inbox --read all --epoch 1
+[main] exit 0
+  out| inbox: 1 read; nothing unread
+$ [main, clock +1680 s] chantier status
+[main] exit 0
+  out| batch-01 running steering Foreman shape parallel live 4/4 queued 0 foreman local_foreman_t e1 heartbeat never spent unknown
+  out| batch: shape parallel; slots 4/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier/references/floor.md (after a compaction, run your brief again)
+  out| last closed: none
+  out| forge reader: PID 50108, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
+  out| figures: 4 CRs: 4 working; started 29 min ago; spent unknown; no merged CR priced yet
+  out| merged in this batch: none yet
+  out| server: running, PID 50108, chantier 0.19.0, <home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61773/?k=h7PrTeAO5y-a6Rw-exUpy5IAaTGvnXUbccZ_1HVDDtc (it shows the board and acts on nothing; it can be shared)
+  out| watcher: not running
+  out| CR-101 working on Mac, heard 28 min ago r0/3 - | long gate - | no Driver recorded | lease not confirmed since 11:26 UTC (18 min ago) | -
+  out| CR-102 working on Mac, waiting: answer q7, since 11:16 UTC; lease not confirmed: it said it waits, it is not lost r0/3 - | long gate - | waits: answer | no Driver recorded | -
+  out| CR-103 working r0/3 - | long gate - | no Driver recorded | lease not confirmed since 11:26 UTC (18 min ago) | -
+  out| CR-104 working on Mac, heard 28 min ago r0/3 - | long gate - | no Driver recorded | lease not confirmed since 11:26 UTC (18 min ago) | -
+  out| watch: not running: for the Chief of Staff, take the seat first (uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" seat take <session id>), then start in the background: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" watch --after 5 --stream; after the user's no, at each user message: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" watch --once --after 5
+$ [main, clock +1680 s] chantier next --epoch 1
+[main] exit 0
+  out| due: CR-101's Driver on Mac: not heard for 28 min, lease not confirmed since 11:26 UTC: message it; refused or no answer at the next wake: help remote-driver
+  out| due: CR-103: lease not confirmed since 11:26 UTC (18 min ago); check with the host that its Driver ended, then `take CR-103 --reclaim --note "resume: lease not confirmed" --epoch 1`
+  out| due: CR-104's Driver on Mac: not heard for 28 min, lease not confirmed since 11:26 UTC: message it; refused or no answer at the next wake: help remote-driver

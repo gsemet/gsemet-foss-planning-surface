@@ -1,3 +1,193 @@
 side base: chantier package at abae30528555b4245a6c2e8c54379b23becdf86a
   package| <scratch0>\b\skills\chantier\scripts\cli\src\chantier\__init__.py
   crs| ['CR-101', 'CR-102', 'CR-103', 'CR-104']
+
+=== setup: login, take CR-101/102/104 --environment Mac, CR-103 on the main machine
+$ [mac] chantier login <link> --environment Mac --project p
+  | logged in: profile default → http://127.0.0.1:61778/ (chantier 0.19.0 over <scratch>/p/.agents/changes) for p, private, the default
+  | registered as Mac: take <cr> --environment Mac
+  | every chantier command for p now runs on that server; other projects run here; --profile local runs one here, chantier logout ends it
+  exit 0
+$ [main] chantier take CR-101 --environment Mac -> took CR-101 (1 of 4 slots held), lease 1 until 11:26:49 UTC
+$ [main] chantier take CR-102 --environment Mac -> took CR-102 (2 of 4 slots held), lease 1 until 11:26:50 UTC
+$ [main] chantier take CR-104 --environment Mac -> took CR-104 (3 of 4 slots held), lease 1 until 11:26:52 UTC
+
+=== C5: working, with the time left on the lease line
+$ [mac] chantier lease CR-101 renew --lease 1
+[mac] exit 0
+  out| lease 1 of CR-101: live until 11:26:56 UTC (renewed 11:16:56 UTC)
+$ [main] chantier status
+[main] exit 0
+  out| batch-01 running steering Foreman shape parallel live 4/4 queued 0 foreman local_foreman_t e1 heartbeat never spent unknown
+  out| batch: shape parallel; slots 4/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <scratch0>/b/skills/chantier/references/floor.md (after a compaction, run your brief again)
+  out| last closed: none
+  out| forge reader: PID 31836, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
+  out| figures: 4 CRs: 4 working; started 1 min ago; spent unknown; no merged CR priced yet
+  out| merged in this batch: none yet
+  out| server: running, PID 31836, chantier 0.19.0, <scratch0>/b/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61778/?k=ESawNH5Fnvfze0aTUo1CcZJjJ0ZGcot9lGsAoHrxNFc (it shows the board and acts on nothing; it can be shared)
+  out| watcher: not running
+  out| CR-101 working on Mac r0/3 - | long gate - | no Driver recorded | -
+  out| CR-102 working on Mac r0/3 - | long gate - | no Driver recorded | -
+  out| CR-103 working r0/3 - | long gate - | no Driver recorded | -
+  out| CR-104 working on Mac r0/3 - | long gate - | no Driver recorded | -
+  out| another session wrote 1-inbox/on-the-mac (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+  out| another session wrote 1-inbox/also-there (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+  out| another session wrote 1-inbox/on-the-main-machine (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+  out| another session wrote 1-inbox/fourth (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+  out| watch: not running: for the Chief of Staff, take the seat first (uvx --from "<scratch0>/b" chantier --skill "<scratch0>/b/skills/chantier" seat take <session id>), then start in the background: uvx --from "<scratch0>/b" chantier --skill "<scratch0>/b/skills/chantier" watch --after 4 --stream; after the user's no, at each user message: uvx --from "<scratch0>/b" chantier --skill "<scratch0>/b/skills/chantier" watch --once --after 4
+$ [main] chantier lease CR-101
+[main] exit 0
+  out| lease 1 of CR-101: live until 11:26:56 UTC (renewed 11:16:56 UTC)
+$ [main] chantier lease CR-103
+[main] exit 0
+  out| lease 1 of CR-103: live until 11:26:54 UTC (renewed 11:16:54 UTC)
+$ [main, clock +180 s] chantier status
+[main] exit 0
+  out| batch-01 running steering Foreman shape parallel live 4/4 queued 0 foreman local_foreman_t e1 heartbeat never spent unknown
+  out| batch: shape parallel; slots 4/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <scratch0>/b/skills/chantier/references/floor.md (after a compaction, run your brief again)
+  out| last closed: none
+  out| forge reader: PID 31836, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
+  out| figures: 4 CRs: 4 working; started 4 min ago; spent unknown; no merged CR priced yet
+  out| merged in this batch: none yet
+  out| server: running, PID 31836, chantier 0.19.0, <scratch0>/b/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61778/?k=ESawNH5Fnvfze0aTUo1CcZJjJ0ZGcot9lGsAoHrxNFc (it shows the board and acts on nothing; it can be shared)
+  out| watcher: not running
+  out| CR-101 working on Mac r0/3 - | long gate - | no Driver recorded | -
+  out| CR-102 working on Mac r0/3 - | long gate - | no Driver recorded | -
+  out| CR-103 working r0/3 - | long gate - | no Driver recorded | -
+  out| CR-104 working on Mac r0/3 - | long gate - | no Driver recorded | -
+  out| watch: not running: for the Chief of Staff, take the seat first (uvx --from "<scratch0>/b" chantier --skill "<scratch0>/b/skills/chantier" seat take <session id>), then start in the background: uvx --from "<scratch0>/b" chantier --skill "<scratch0>/b/skills/chantier" watch --after 4 --stream; after the user's no, at each user message: uvx --from "<scratch0>/b" chantier --skill "<scratch0>/b/skills/chantier" watch --once --after 4
+
+=== C2: --stop and --first typed on the main machine for a CR held on the Mac
+$ [main] chantier gate CR-101 --stop
+[main] exit 2
+  err| error: gate CR-101 --stop: its gate runs on Mac, not stopped from here: end the `gate` command you started there, by its id; it then records nothing
+$ [main] chantier gate CR-101 --first --epoch 1
+[main] exit 0
+  out| no long gate of CR-101 waiting: nothing to move
+$ [main] chantier gate CR-101 ok
+[main] exit 2
+  err| error: gate CR-101: held on Mac: run it there
+
+=== C6: the Mac's clock 7 min ahead, behind, then 30 s
+$ [mac, its clock +420 s] chantier lease CR-101 renew --lease 1
+[mac] exit 0
+  out| lease 1 of CR-101: live until 11:27:04 UTC (renewed 11:17:04 UTC)
+  record| lease renewed 2026-12-25T11:17:04Z expires 2026-12-25T11:27:04Z
+$ [main] chantier status
+[main] exit 0
+  out| batch-01 running steering Foreman shape parallel live 4/4 queued 0 foreman local_foreman_t e1 heartbeat never spent unknown
+  out| batch: shape parallel; slots 4/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <scratch0>/b/skills/chantier/references/floor.md (after a compaction, run your brief again)
+  out| last closed: none
+  out| forge reader: PID 31836, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
+  out| figures: 4 CRs: 4 working; started 1 min ago; spent unknown; no merged CR priced yet
+  out| merged in this batch: none yet
+  out| server: running, PID 31836, chantier 0.19.0, <scratch0>/b/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61778/?k=ESawNH5Fnvfze0aTUo1CcZJjJ0ZGcot9lGsAoHrxNFc (it shows the board and acts on nothing; it can be shared)
+  out| watcher: not running
+  out| CR-101 working on Mac r0/3 - | long gate - | no Driver recorded | -
+  out| CR-102 working on Mac r0/3 - | long gate - | no Driver recorded | -
+  out| CR-103 working r0/3 - | long gate - | no Driver recorded | -
+  out| CR-104 working on Mac r0/3 - | long gate - | no Driver recorded | -
+  out| watch: not running: for the Chief of Staff, take the seat first (uvx --from "<scratch0>/b" chantier --skill "<scratch0>/b/skills/chantier" seat take <session id>), then start in the background: uvx --from "<scratch0>/b" chantier --skill "<scratch0>/b/skills/chantier" watch --after 4 --stream; after the user's no, at each user message: uvx --from "<scratch0>/b" chantier --skill "<scratch0>/b/skills/chantier" watch --once --after 4
+$ [mac, its clock -420 s] chantier lease CR-101 renew --lease 1
+[mac] exit 0
+  out| lease 1 of CR-101: live until 11:27:07 UTC (renewed 11:17:07 UTC)
+  record| lease renewed 2026-12-25T11:17:07Z expires 2026-12-25T11:27:07Z
+$ [main] chantier status
+[main] exit 0
+  out| batch-01 running steering Foreman shape parallel live 4/4 queued 0 foreman local_foreman_t e1 heartbeat never spent unknown
+  out| batch: shape parallel; slots 4/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <scratch0>/b/skills/chantier/references/floor.md (after a compaction, run your brief again)
+  out| last closed: none
+  out| forge reader: PID 31836, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
+  out| figures: 4 CRs: 4 working; started 1 min ago; spent unknown; no merged CR priced yet
+  out| merged in this batch: none yet
+  out| server: running, PID 31836, chantier 0.19.0, <scratch0>/b/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61778/?k=ESawNH5Fnvfze0aTUo1CcZJjJ0ZGcot9lGsAoHrxNFc (it shows the board and acts on nothing; it can be shared)
+  out| watcher: not running
+  out| CR-101 working on Mac r0/3 - | long gate - | no Driver recorded | -
+  out| CR-102 working on Mac r0/3 - | long gate - | no Driver recorded | -
+  out| CR-103 working r0/3 - | long gate - | no Driver recorded | -
+  out| CR-104 working on Mac r0/3 - | long gate - | no Driver recorded | -
+  out| watch: not running: for the Chief of Staff, take the seat first (uvx --from "<scratch0>/b" chantier --skill "<scratch0>/b/skills/chantier" seat take <session id>), then start in the background: uvx --from "<scratch0>/b" chantier --skill "<scratch0>/b/skills/chantier" watch --after 4 --stream; after the user's no, at each user message: uvx --from "<scratch0>/b" chantier --skill "<scratch0>/b/skills/chantier" watch --once --after 4
+$ [mac, its clock +30 s] chantier lease CR-101 renew --lease 1
+[mac] exit 0
+  out| lease 1 of CR-101: live until 11:27:09 UTC (renewed 11:17:09 UTC)
+  record| lease renewed 2026-12-25T11:17:09Z expires 2026-12-25T11:27:09Z
+$ [main] chantier status
+[main] exit 0
+  out| batch-01 running steering Foreman shape parallel live 4/4 queued 0 foreman local_foreman_t e1 heartbeat never spent unknown
+  out| batch: shape parallel; slots 4/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <scratch0>/b/skills/chantier/references/floor.md (after a compaction, run your brief again)
+  out| last closed: none
+  out| forge reader: PID 31836, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
+  out| figures: 4 CRs: 4 working; started 1 min ago; spent unknown; no merged CR priced yet
+  out| merged in this batch: none yet
+  out| server: running, PID 31836, chantier 0.19.0, <scratch0>/b/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61778/?k=ESawNH5Fnvfze0aTUo1CcZJjJ0ZGcot9lGsAoHrxNFc (it shows the board and acts on nothing; it can be shared)
+  out| watcher: not running
+  out| CR-101 working on Mac r0/3 - | long gate - | no Driver recorded | -
+  out| CR-102 working on Mac r0/3 - | long gate - | no Driver recorded | -
+  out| CR-103 working r0/3 - | long gate - | no Driver recorded | -
+  out| CR-104 working on Mac r0/3 - | long gate - | no Driver recorded | -
+  out| watch: not running: for the Chief of Staff, take the seat first (uvx --from "<scratch0>/b" chantier --skill "<scratch0>/b/skills/chantier" seat take <session id>), then start in the background: uvx --from "<scratch0>/b" chantier --skill "<scratch0>/b/skills/chantier" watch --after 4 --stream; after the user's no, at each user message: uvx --from "<scratch0>/b" chantier --skill "<scratch0>/b/skills/chantier" watch --once --after 4
+$ [mac, its clock +420 s] chantier lease CR-101 renew --lease 1
+[mac] exit 0
+  out| lease 1 of CR-101: live until 11:27:12 UTC (renewed 11:17:12 UTC)
+$ [main, clock +660 s] chantier lease CR-101
+[main] exit 0
+  out| lease 1 of CR-101: not confirmed since 11:27 UTC (1 min ago)
+$ [mac, its clock +0 s] chantier lease CR-101 renew --lease 1
+[mac] exit 0
+  out| lease 1 of CR-101: live until 11:27:14 UTC (renewed 11:17:14 UTC)
+
+=== C5: CR-102 says it waits (wait), CR-104 (msg steering blocked), CR-101 says nothing
+$ [mac] chantier wait CR-102 add answer --ref q7 --note which one? --lease 1
+[mac] exit 0
+  out| CR-102 w1 answer added
+$ [mac] chantier msg steering blocked the forge is down --cr CR-104 --lease 1
+[mac] exit 2
+  out| msg: seq 5 blocked from CR-104 to the Foreman (batch-01)
+  out| not delivered: no watcher subscribed; the steering session reads it with inbox; reach it by your host's means (`chantier host driver-messages-steering-direct`) or hand back
+$ [main, clock +1680 s] chantier status
+[main] exit 0
+  out| batch-01 running steering Foreman shape parallel live 4/4 queued 0 foreman local_foreman_t e1 heartbeat never spent unknown
+  out| batch: shape parallel; slots 4/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <scratch0>/b/skills/chantier/references/floor.md (after a compaction, run your brief again)
+  out| last closed: none
+  out| forge reader: PID 31836, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
+  out| figures: 4 CRs: 4 working; started 29 min ago; spent unknown; no merged CR priced yet
+  out| merged in this batch: none yet
+  out| server: running, PID 31836, chantier 0.19.0, <scratch0>/b/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61778/?k=ESawNH5Fnvfze0aTUo1CcZJjJ0ZGcot9lGsAoHrxNFc (it shows the board and acts on nothing; it can be shared)
+  out| watcher: not running
+  out| CR-101 working on Mac r0/3 - | long gate - | no Driver recorded | lease not confirmed since 11:27 UTC (18 min ago) | -
+  out| CR-102 working on Mac r0/3 - | long gate - | waits: answer | no Driver recorded | lease not confirmed since 11:27 UTC (18 min ago) | -
+  out| CR-103 working r0/3 - | long gate - | no Driver recorded | lease not confirmed since 11:26 UTC (18 min ago) | -
+  out| CR-104 working on Mac r0/3 - | long gate - | no Driver recorded | lease not confirmed since 11:27 UTC (18 min ago) | -
+  out| watch: not running: for the Chief of Staff, take the seat first (uvx --from "<scratch0>/b" chantier --skill "<scratch0>/b/skills/chantier" seat take <session id>), then start in the background: uvx --from "<scratch0>/b" chantier --skill "<scratch0>/b/skills/chantier" watch --after 5 --stream; after the user's no, at each user message: uvx --from "<scratch0>/b" chantier --skill "<scratch0>/b/skills/chantier" watch --once --after 5
+$ [main, clock +1680 s] chantier next --epoch 1
+[main] exit 0
+  out| due: CR-101: lease not confirmed since 11:27 UTC (18 min ago); check with the host that its Driver ended, then `take CR-101 --reclaim --note "resume: lease not confirmed" --epoch 1`
+  out| due: CR-102: lease not confirmed since 11:27 UTC (18 min ago); check with the host that its Driver ended, then `take CR-102 --reclaim --note "resume: lease not confirmed" --epoch 1`
+  out| due: CR-103: lease not confirmed since 11:26 UTC (18 min ago); check with the host that its Driver ended, then `take CR-103 --reclaim --note "resume: lease not confirmed" --epoch 1`
+  out| due: CR-104: lease not confirmed since 11:27 UTC (18 min ago); check with the host that its Driver ended, then `take CR-104 --reclaim --note "resume: lease not confirmed" --epoch 1`
+
+--- the message read by the steering session: CR-104 is silent like CR-101
+$ [main] chantier inbox --read all --epoch 1
+[main] exit 0
+  out| inbox: 1 read; nothing unread
+$ [main, clock +1680 s] chantier status
+[main] exit 0
+  out| batch-01 running steering Foreman shape parallel live 4/4 queued 0 foreman local_foreman_t e1 heartbeat never spent unknown
+  out| batch: shape parallel; slots 4/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <scratch0>/b/skills/chantier/references/floor.md (after a compaction, run your brief again)
+  out| last closed: none
+  out| forge reader: PID 31836, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
+  out| figures: 4 CRs: 4 working; started 29 min ago; spent unknown; no merged CR priced yet
+  out| merged in this batch: none yet
+  out| server: running, PID 31836, chantier 0.19.0, <scratch0>/b/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61778/?k=ESawNH5Fnvfze0aTUo1CcZJjJ0ZGcot9lGsAoHrxNFc (it shows the board and acts on nothing; it can be shared)
+  out| watcher: not running
+  out| CR-101 working on Mac r0/3 - | long gate - | no Driver recorded | lease not confirmed since 11:27 UTC (18 min ago) | -
+  out| CR-102 working on Mac r0/3 - | long gate - | waits: answer | no Driver recorded | lease not confirmed since 11:27 UTC (18 min ago) | -
+  out| CR-103 working r0/3 - | long gate - | no Driver recorded | lease not confirmed since 11:26 UTC (18 min ago) | -
+  out| CR-104 working on Mac r0/3 - | long gate - | no Driver recorded | lease not confirmed since 11:27 UTC (18 min ago) | -
+  out| watch: not running: for the Chief of Staff, take the seat first (uvx --from "<scratch0>/b" chantier --skill "<scratch0>/b/skills/chantier" seat take <session id>), then start in the background: uvx --from "<scratch0>/b" chantier --skill "<scratch0>/b/skills/chantier" watch --after 5 --stream; after the user's no, at each user message: uvx --from "<scratch0>/b" chantier --skill "<scratch0>/b/skills/chantier" watch --once --after 5
+$ [main, clock +1680 s] chantier next --epoch 1
+[main] exit 0
+  out| due: CR-101: lease not confirmed since 11:27 UTC (18 min ago); check with the host that its Driver ended, then `take CR-101 --reclaim --note "resume: lease not confirmed" --epoch 1`
+  out| due: CR-102: lease not confirmed since 11:27 UTC (18 min ago); check with the host that its Driver ended, then `take CR-102 --reclaim --note "resume: lease not confirmed" --epoch 1`
+  out| due: CR-103: lease not confirmed since 11:26 UTC (18 min ago); check with the host that its Driver ended, then `take CR-103 --reclaim --note "resume: lease not confirmed" --epoch 1`
+  out| due: CR-104: lease not confirmed since 11:27 UTC (18 min ago); check with the host that its Driver ended, then `take CR-104 --reclaim --note "resume: lease not confirmed" --epoch 1`
