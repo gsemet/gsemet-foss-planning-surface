@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "938b345fb6a89da83161679f8848bdc0daa7d04a", "blocking": [], "minor": ["pr-body.md: the draft lacks the per-file before/after sizes (C2) and the kept-rules line table (C5) that the spec puts in the PR."], "confidence": 0.85}

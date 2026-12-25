@@ -11,6 +11,34 @@ The gain is first that the mode comes from code, then less text at each skill lo
 - One new allow rule for the launcher, in Bash and PowerShell forms. It is written to the user's settings only on their yes. The launcher runs any chantier subcommand, so the rule lets through what the `$CHANTIER` rule already does, plus the dev mode's sync.
 - The permissions check (P10) names that rule, says `uv run --script * *` is replaced by it, and names a stale launcher rule.
 
+Size of each `SKILL.md` in bytes, line endings counted as LF:
+
+| Skill | Before | After |
+| --- | --- | --- |
+| `chantier` | 4003 | 2649 |
+| `chief-of-staff` | 4640 | 3286 |
+| `configure` | 3203 | 1849 |
+| `griller` | 3186 | 1833 |
+| `researcher` | 3361 | 2008 |
+| `status` | 3611 | 2257 |
+
+The rules of `sync-checkout.md` that stay, with their line before and after:
+
+| Rule | Before | After |
+| --- | --- | --- |
+| Sync moments; at an eval's launch a pending or failed sync means the operator does not start | 3 | 3 |
+| Never stop or kill a process and ask no one to; go on unsynced and say the sync is pending | 11 | 12 |
+| A held sync that fails with os error 32 is pending, not a failure | 11 | 12 |
+| A holder is waited on by a retry at each next turn but a reload | 11 | 12 |
+| Holder line format | 11 | 12 |
+| The 3-minute line | 13 | 15 |
+| The web board's stop command is run by the user only | 13 | 15 |
+| The offer to stop the session's own board and watcher, with its conditions and cost | 13 | 15 |
+| No offer with another holder or a gate; no third line; after a no, not asked again | 15 | 17 |
+| Stop by the host's stop, never by PID; restart the board and watcher after it | 15 | 17 |
+| What an ordinary failure means at each moment | 17 | 19 |
+| The host row `name-env-holders`, now read for the offer only | 7 | 15 |
+
 ## Blast radius
 
 How every skill starts the CLI changes, so a fault would stop sessions at their start. A plain `git revert` restores the previous text; a user who accepted the new rule keeps it until they remove it.
