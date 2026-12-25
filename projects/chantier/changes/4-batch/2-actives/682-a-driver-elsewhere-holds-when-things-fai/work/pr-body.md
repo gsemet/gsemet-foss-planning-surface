@@ -5,7 +5,7 @@ A change request's Driver can work from another machine, but only the path where
 ## Deliverables
 
 - **Long gates elsewhere** run `long_gate.parallel` at once on that machine, then in arrival order. A gate waits instead of being refused, and `gate --stop` works there. While one runs or waits, its command renews the lease every 5 minutes, and `status` says `gate running on <name>` or `gate queued on <name>`.
-- **A result the Board did not get** is kept on the Driver's machine. `gate <cr> --resend --lease <n>` sends it, runs no gate, and the Board records each run once.
+- **A result the Board did not get** is kept on the Driver's machine. `gate <cr> --resend --lease <n>` sends it, runs no gate, and the Board records each run once. Each gate run has its own id, even two within one second.
 - **What `status` and `next --epoch` say** of a Driver elsewhere: working (`heard N min ago`), waiting for an answer, silent past its lease, and clocks more than 60 s apart.
 - **A ready or blocked hand-back** from elsewhere wakes the steering session's watcher.
 - **The end of a batch and `close`** print a `cleanup:` line with what is left on that machine, and no removal command when work there is not pushed.
@@ -35,6 +35,7 @@ Grade: 2
 
 - **UNVERIFIED:** no real second machine was used. A second clone on one machine, a stopped Board and test seams stand in for it, so a machine's sleep, a real network loss and real clock drift are not proved.
 - Two other checks of the scenario's `gates` unit compare the recording order the same way and could fail by timing; not reproduced, left unchanged.
+- The `delivery-time` help topic still gives the run id as `<yyyymmdd>-<hhmmss>-<pid>`; a gate run elsewhere also puts the fraction of the second in it.
 
 <details>
 <summary>Details</summary>
@@ -62,9 +63,9 @@ Grade: 2
 ## Test plan
 
 - [ ] New or changed tests
-- [x] Local gates at `0a335d7` (carried from `40ee33f`): `just scenario` on Windows, every unit passed
-- [ ] Evidence: before at `abae305`, after at `0a335d7`
-- [x] Review: approved at `0a335d7` (carried from `40ee33f`)
+- [ ] Local gates at `36e8427`: `just scenario` on Windows, only if this PR is still the top of its stack
+- [ ] Evidence: before at `b486bd6`, after at `36e8427`
+- [x] Review: approved at `36e8427` (carried from `d2f9bbc`)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 

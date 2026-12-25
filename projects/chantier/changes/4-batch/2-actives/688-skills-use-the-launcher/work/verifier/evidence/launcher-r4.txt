@@ -1,0 +1,62 @@
+== plugin mode, planning surface: --project <scratch>/surface/projects/demo
+  --print --project <scratch>/surface/projects/demo -> exit 0: er.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" --project "<scratch>/surface/projects/demo"
+  --project <scratch>/surface/projects/demo --print -> exit 0: er.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" --project "<scratch>/surface/projects/demo"
+  --project=<scratch>/surface/projects/demo --print -> exit 0: er.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" --project "<scratch>/surface/projects/demo"
+  --print --project=<scratch>/surface/projects/demo -> exit 0: er.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" --project "<scratch>/surface/projects/demo"
+  --profile local --project <scratch>/surface/projects/demo --print -> exit 0: er.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" --project "<scratch>/surface/projects/demo"
+  --project <scratch>/surface/projects/demo --profile local --print -> exit 0: er.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" --project "<scratch>/surface/projects/demo"
+  --print: distinct (exit, stdout) over the six orders: 1
+  --sync --project <scratch>/surface/projects/demo -> exit 0: plugin mode: no sync (only chantier's own checkout syncs)
+  --project <scratch>/surface/projects/demo --sync -> exit 0: plugin mode: no sync (only chantier's own checkout syncs)
+  --project=<scratch>/surface/projects/demo --sync -> exit 0: plugin mode: no sync (only chantier's own checkout syncs)
+  --sync --project=<scratch>/surface/projects/demo -> exit 0: plugin mode: no sync (only chantier's own checkout syncs)
+  --profile local --project <scratch>/surface/projects/demo --sync -> exit 0: plugin mode: no sync (only chantier's own checkout syncs)
+  --project <scratch>/surface/projects/demo --profile local --sync -> exit 0: plugin mode: no sync (only chantier's own checkout syncs)
+  --sync: distinct (exit, stdout) over the six orders: 1
+  worktree .venv (files, newest mtime) unchanged by these calls: True
+== dev mode, planning surface: --project <scratch>/surfdev/projects/chantier
+  --print --project <scratch>/surfdev/projects/chantier -> exit 0: uv run --no-sync --project "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --project "<scratch>/surfdev/projects/chantier"
+  --project <scratch>/surfdev/projects/chantier --print -> exit 0: uv run --no-sync --project "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --project "<scratch>/surfdev/projects/chantier"
+  --project=<scratch>/surfdev/projects/chantier --print -> exit 0: uv run --no-sync --project "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --project "<scratch>/surfdev/projects/chantier"
+  --print --project=<scratch>/surfdev/projects/chantier -> exit 0: uv run --no-sync --project "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --project "<scratch>/surfdev/projects/chantier"
+  --profile local --project <scratch>/surfdev/projects/chantier --print -> exit 0: uv run --no-sync --project "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --project "<scratch>/surfdev/projects/chantier"
+  --project <scratch>/surfdev/projects/chantier --profile local --print -> exit 0: uv run --no-sync --project "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --project "<scratch>/surfdev/projects/chantier"
+  --print: distinct (exit, stdout) over the six orders: 1
+  --sync --project <scratch>/surfdev/projects/chantier -> exit 0: in sync
+  --project <scratch>/surfdev/projects/chantier --sync -> exit 0: in sync
+  --project=<scratch>/surfdev/projects/chantier --sync -> exit 0: in sync
+  --sync --project=<scratch>/surfdev/projects/chantier -> exit 0: in sync
+  --profile local --project <scratch>/surfdev/projects/chantier --sync -> exit 0: in sync
+  --project <scratch>/surfdev/projects/chantier --profile local --sync -> exit 0: in sync
+  --sync: distinct (exit, stdout) over the six orders: 1
+  worktree .venv (files, newest mtime) unchanged by these calls: True
+== no surface, no --project (cwd plain repository)
+  --print -> exit 0: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier"
+  --sync -> exit 0: plugin mode: no sync (only chantier's own checkout syncs)
+== a command's own flag, or an option's value, reaches the CLI (no line printed, no sync)
+  --project <scratch>/surface/projects/demo status --print -> exit 2: usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE] |                 [--skill SKILL] |                 <command> ... | chantier: error: unrecognized arguments: --print
+  --project <scratch>/surface/projects/demo status --sync -> exit 2: usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE] |                 [--skill SKILL] |                 <command> ... | chantier: error: unrecognized arguments: --sync
+  status --print -> exit 2: usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE] |                 [--skill SKILL] |                 <command> ... | chantier: error: unrecognized arguments: --print
+  --profile --print --project <scratch>/surface/projects/demo status -> exit 2: usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE] |                 [--skill SKILL] |                 <command> ... | chantier: error: argument --profile: expected one argument
+  --version --sync -> exit 0: chantier 0.19.0
+== --project added with no surface: both orders, then the printed line run as is
+  --print --project <scratch>/plain -> exit 0: a/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" --project "<scratch>/plain"
+  --project <scratch>/plain --print -> exit 0: a/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" --project "<scratch>/plain"
+  --project <scratch>/plain --sync -> exit 0: plugin mode: no sync (only chantier's own checkout syncs)
+  distinct printed lines: 1
+  <printed line> seat -> exit 0: seat none | planning sync: not running: writes to the surface are refused (but the inbox's and the backlog's, written with `--unpublished`, and what `init` creates, kept on this machine unpublished; for an isolated Griller: `help griller-offline`); for the Chi
+  <printed line> brief griller -> exit 0: Read <scratch>/plain/.git/chantier/briefs/plain/none/none-griller.md whole, first.
+== C3 (dev mode): printed line against the brief's cli: fact
+  --print --project <scratch>/surfdev/projects/chantier -> exit 0: uv run --no-sync --project "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --project "<scratch>/surfdev/projects/chantier"
+  <printed line> seat -> exit 0: seat none | planning sync: not running: writes to the surface are refused (but the inbox's and the backlog's, written with `--unpublished`, and what `init` creates, kept on this machine unpublished; for an isolated Griller: `help griller-offline`); for the Chi
+  <printed line> brief griller -> exit 0: Read <scratch>/surfdev/.git/chantier/briefs/chantier/none/none-griller.md whole, first.
+  dev brief: CLI ($CHANTIER): uv run --no-sync --project "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --project "<scratch>/surfdev/projects/chantier" <command>
+  brief's CLI fact == printed line, character for character: False
+== C4 (plugin mode): printed line against the brief's cli: fact, --sync
+  --sync -> exit 0: plugin mode: no sync (only chantier's own checkout syncs)
+  --print -> exit 0: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier"
+  <printed line> seat -> exit 0: seat none
+  <printed line> brief griller -> exit 0: Read <scratch>/plain/.git/chantier/briefs/plain/none/none-griller.md whole, first.
+  plugin brief: CLI ($CHANTIER): uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" <command>
+  brief's CLI fact == printed line, character for character: False
+== worktree git status --porcelain: (empty)
