@@ -37,3 +37,5 @@ Spec critic (2026-12-25): 7 points, 5 fixes applied without the owner, 2 questio
 - Finding 7: C1 and C4 name Chromium as the browser of the proof. The sentence of `docs/user/toolbar.md` says what the file carries (its own policy, no remote reference), not a result in every browser.
 
 The critic does not run again: both answers are options it drafted.
+
+Griller (2026-12-25), on the second specification: reviewed against points 1 to 10, the five fixes and both answers applied, nothing dropped, no question left. Kept from the writer: `srcset` is read as a browser reads it (a comma inside a `data:` URI does not end the address), since the existing `srcsetCandidates` would make the guard drop embedded images; a SMIL value is also dropped when the address is inside a `url(`, and keeps `data:`; the sanitizer reuses its own check, so the new module serves the export only. The proof C12 needs the processor-time `within` of CR-682 (`other-timing-tests-that-fail-under-load`, active in batch-16): `depends.json` says so. The specification is final.

@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Release: build the VSIX in a job that cannot publish",
-  "summary": "First specification written: package builds with a read-only token, a new job publish checks the sha256 of the files and publishes; publish tools get a lock of their own; a dry_run input. Critic running. One point for the owner: who starts the dry run of the release workflow.",
+  "summary": "Grilled, critic run (5 fixes, 2 questions answered). package builds without rights, publish checks the sha256 and publishes. The owner restricts the release environment before the dry run, which the Driver starts on the owner's word. Writer's second run under way.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "7b15c099be03770bc6236f429ce3098c60ed67edaecac827dd113935403b4023",
+    "02-answers.md": "87c0aafa0c09b5ce49b6f6d23ab620aff8a3657e4f56a0c0e45a28b7b9540eeb",
     "03-change-spec.md": "f06e6fc7aaf1447e1e6039c68a4977c659464e0bb4e15c90bda16c4f8aca001c",
     "intake/request.md": "e6a6309afa7cb10aebca3d015c1d2a043971ca217dcf6a4d9f96023e805576c8"
   },
-  "summarized": "2026-12-25T17:36:23Z"
+  "summarized": "2026-12-25T20:13:32Z"
 }

@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "An exported HTML file makes no remote request",
-  "summary": "Specified. The exported file carries its own policy (data: only, no script); the export drops every remote reference an attribute can hold, SMIL values only when they are addresses; the preview sanitizer is hardened too, left out if it changes a rendering. Links the reader clicks stay.",
+  "summary": "Specified, for the running batch, critic applied. The exported file carries its own policy; the export drops remote references in every attribute, SMIL values only when they are addresses; the sanitizer is hardened too. After CR-682 for the linear-time proof.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "70cf0603113ff3a73c7a8b521dd431f989dbf4b87ace411233f98e70536cc7a8",
+    "02-answers.md": "673927f706b3c813c4be5d8fdfbc26d3d25e2492f0c97b3d8931490e7dfc94a4",
     "03-change-spec.md": "179396f9682ff7c33c78df2dfca7055494388435b6597f334778cb4362d27746",
     "intake/request.md": "1d2f994cbf165133cb1f63a3fa72c94ae68c8832ae440f3fcc06ab90640ea45c"
   },
-  "summarized": "2026-12-25T20:08:13Z"
+  "summarized": "2026-12-25T20:13:15Z"
 }

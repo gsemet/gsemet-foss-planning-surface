@@ -42,3 +42,7 @@ Spec critic (2026-12-25): 9 points, 7 fixes applied without the owner, 2 questio
 - Finding 9: the changelog line says what the skill now tells the agent to ask in the chat, not what an agent does.
 
 The critic does not run again: the three answers are options it examined, and two are the ones it drafted.
+
+Owner's answer (2026-12-25), on the second specification's question:
+
+5. review-scope-Q5: **The writing skill's copy against its guideline.** `writing-skill-maintenance.guideline.md` says "A change that touches no rendered syntax leaves it alone", and a project guideline ranks above a grill point. The owner chose "A. Garder, dit dans la PR": routine point 8 stands. The pull request reports the conflict and says why the edit is made: the sentence of the guideline is about keeping the skill in step with the renderer; this edit keeps two shipped copies of the same guidance from saying two things. Option not taken: that copy left out of this CR.

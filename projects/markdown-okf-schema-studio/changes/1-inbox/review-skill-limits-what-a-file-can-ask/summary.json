@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Review skill: limit what a watched file can make the agent do",
-  "summary": "Specified with the owner's three answers and the critic's fixes. A watched file can ask only for an edit of the watched files or a reply; the rest is asked in the chat. A picture in the file's folder opens unasked; a comment may stop the review. One question open, on the writing skill's guideline.",
+  "summary": "Grilled, critic applied, five owner's answers. A watched file can make the agent edit the watched files and reply; the writing skill's copy gets the rule too, reported in the PR against its guideline. Writer's third run under way for that answer.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "facdbf088bde69e943d636e32566864faa122d9549cb9631f16908f5c4368f1a",
+    "02-answers.md": "2d4a5401f0e91f49cd57fae06e483c1053050b4ef79251dd6e17e0bb82fa422e",
     "03-change-spec.md": "cb6dbcceb17b19137556b91f4d3187872f99049fc8edbbba339c678f6945f4a7",
     "intake/request.md": "b0fefcbe30fa19b681113e29309198a1a3b16850f00c3f1c16cb1a1701d3cfc1"
   },
-  "summarized": "2026-12-25T18:25:26Z"
+  "summarized": "2026-12-25T20:13:48Z"
 }
