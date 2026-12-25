@@ -1,0 +1,55 @@
+CR-682, gates unit, check E2 "the waiters took a slot in arrival order": runs of
+work/debugger/repro_gate_order.py (2026-12-25, output copied as printed). The scratch world numbers
+its CRs from CR-101, so CR-101..104 are CR-102..105 of the failed run. Base = 819fd0a, head = 90b9cb4.
+
+=== base, --delay
+  t+  0.00s CR-101 slot-taken
+  t+  1.06s CR-102 slot-taken
+  t+  4.31s CR-102 slot-freed
+  t+  4.54s CR-102 recorded
+  t+  5.17s CR-103 slot-taken
+  t+  5.24s CR-103 slot-freed
+  t+  5.32s CR-104 slot-taken
+  t+  5.39s CR-104 slot-freed
+  t+  5.57s CR-104 recorded
+  t+ 11.40s CR-103 recorded
+  t+ 11.58s CR-101 slot-freed
+  t+ 11.68s CR-101 recorded
+exit codes [0, 0, 0, 0]; waiters took the slot in order ['CR-103', 'CR-104']; gate events recorded in order ['CR-102', 'CR-104', 'CR-103', 'CR-101']
+E2's order assertion (events == [CR-102, CR-103, CR-104, CR-101]): FAIL
+
+=== head, --delay
+  t+  5.86s CR-103 slot-taken
+  t+  5.93s CR-103 slot-freed
+  t+  6.20s CR-104 slot-taken
+  t+  6.28s CR-104 slot-freed
+  t+  6.45s CR-104 recorded
+  t+ 12.21s CR-103 recorded
+exit codes [0, 0, 0, 0]; waiters took the slot in order ['CR-103', 'CR-104']; gate events recorded in order ['CR-102', 'CR-104', 'CR-103', 'CR-101']
+E2's order assertion (events == [CR-102, CR-103, CR-104, CR-101]): FAIL
+
+=== base, no delay: passes, the two records 10 ms from inverting
+  t+  5.39s CR-103 slot-taken
+  t+  5.47s CR-103 slot-freed
+  t+  5.66s CR-104 slot-taken
+  t+  5.74s CR-104 slot-freed
+  t+  5.75s CR-103 recorded
+  t+  5.92s CR-104 recorded
+E2's order assertion (events == [CR-102, CR-103, CR-104, CR-101]): PASS
+
+=== head, no delay
+  t+  5.82s CR-103 slot-freed
+  t+  6.25s CR-103 recorded
+  t+  6.36s CR-104 slot-taken
+  t+  6.79s CR-104 recorded
+E2's order assertion (events == [CR-102, CR-103, CR-104, CR-101]): PASS
+
+=== head, --delay --fixed (the proposed scenario change)
+a3 runs and a4 does not: True
+  t+  5.22s CR-103 slot-taken
+  t+  5.33s CR-103 slot-freed
+  t+  6.29s CR-104 slot-taken
+  t+ 11.52s CR-103 recorded
+  t+ 11.70s CR-104 slot-freed
+  t+ 11.85s CR-104 recorded
+E2's order assertion (events == [CR-102, CR-103, CR-104, CR-101]): PASS
