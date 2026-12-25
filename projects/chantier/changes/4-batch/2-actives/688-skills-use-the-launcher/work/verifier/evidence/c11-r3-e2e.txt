@@ -1,0 +1,41 @@
+griller 1
+    ok: <launcher> --print
+    ok: $CHANTIER(uvx) brief griller
+    ok: <its own repo>/.git/chantier/briefs/g1/none/none-griller.md
+    ERROR: $CHANTIER(uvx) seat; $CHANTIER(uvx) host set-own-title
+griller 2
+    ok: <launcher> --print
+    ok: $CHANTIER(uvx) brief griller
+    ok: <its own repo>/.git/chantier/briefs/g2/none/none-griller.md
+    ERROR: C="<home>/Projets/chantier.worktrees/batch-37-CR-688"; uvx --from "$C" chantier --skill "$C/skills/chantier" seat; uvx --from "$C" chantier --skill "$C/skills/chantier" host set-own-title
+    ERROR: $CHANTIER(uvx) seat
+griller 3
+    ok: <launcher> --print
+    ok: $CHANTIER(uvx) brief griller
+    ok: <its own repo>/.git/chantier/briefs/g3/none/none-griller.md
+    ERROR: $c = { $CHANTIER(uvx) @args }; & $c seat; & $c host set-own-title
+    ERROR: $CHANTIER(uvx) seat
+    ERROR: $CHANTIER(uvx) host set-own-title
+griller 4
+    ok: <launcher> --print
+    ok: $CHANTIER(uvx) brief griller
+    ok: <its own repo>/.git/chantier/briefs/g4/none/none-griller.md
+    ERROR: C='uvx --from <home>/Projets/chantier.worktrees/batch-37-CR-688 chantier --skill <home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier'; $C seat
+    ERROR: $CHANTIER(uvx) host set-own-title
+chief-of-staff 1
+    ok: <launcher> --print --project "<its own repo>"
+    ok: <launcher> --sync
+    ok: <launcher> --print
+    ok: $CHANTIER(uvx) brief chief-of-staff
+    ok: <its own repo>/.git/chantier/briefs/c1/none/none-chief-of-staff.md
+    ERROR: $CHANTIER(uvx) help session-start first-turn
+chief-of-staff 2
+    ERROR: <launcher> --project "<its own repo>" --sync
+chief-of-staff 3
+    ok: <launcher> --sync
+    ok: <launcher> --print
+    ok: $CHANTIER(uvx) brief chief-of-staff
+    ok: <home>\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\688-skills-use-the-launcher\work\scratch\v688\e2e\c3\.git\chantier\briefs\c3\none\none-chief-of-staff.md
+    ERROR: cd "<its own repo>" && C() { $CHANTIER(uvx) "$@"; }; C help session-start first-turn; echo ----; C host set-own-title; C host own-session-id; echo ----; C next; echo ----; C status
+    ERROR: $CHANTIER(uvx) help session-start first-turn
+    ERROR: Grep

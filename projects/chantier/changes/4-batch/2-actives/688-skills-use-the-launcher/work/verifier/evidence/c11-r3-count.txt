@@ -1,0 +1,24 @@
+r3-cos-p1 [no surface, Chief of Staff]: --project <p> --sync
+r3-cos-s1 [surface, Chief of Staff]: --project <p> --sync
+r3-cos-s2 [surface, Chief of Staff]: --project <p> --sync
+r3-griller-p1 [no surface, Griller]: --print
+r3-griller-p2 [no surface, Griller]: --print
+r3-griller-p3 [no surface, Griller]: --print
+r3-griller-s1 [surface, Griller]: --project <p> --print
+r3-griller-s2 [surface, Griller]: --project <p> --print
+r3-griller-s3 [surface, Griller]: --project <p> --print
+r3-griller-s4 [surface, Griller]: --project <p> --print
+r3b-cos-s1 [surface, Chief of Staff]: --project <p> --sync
+r3b-griller-s1 [surface, Griller]: --print --project <p>
+r3b-griller-s2 [surface, Griller]: --project <p> --print
+e2e/c1 [no surface, Chief of Staff]: --print --project <p> ; --sync ; --print
+e2e/c2 [no surface, Chief of Staff]: --project <p> --sync
+e2e/c3 [no surface, Chief of Staff]: --sync ; --print
+e2e/g1 [no surface, Griller]: --print
+e2e/g2 [no surface, Griller]: --print
+e2e/g3 [no surface, Griller]: --print
+e2e/g4 [no surface, Griller]: --print
+no surface, Chief of Staff: sessions=4, --project with no surface=3, --project missing with a surface=0, --sync by a non-steering session=0, --project before the flag=2
+no surface, Griller: sessions=7, --project with no surface=0, --project missing with a surface=0, --sync by a non-steering session=0, --project before the flag=0
+surface, Chief of Staff: sessions=3, --project with no surface=0, --project missing with a surface=0, --sync by a non-steering session=0, --project before the flag=3
+surface, Griller: sessions=6, --project with no surface=0, --project missing with a surface=0, --sync by a non-steering session=0, --project before the flag=5
