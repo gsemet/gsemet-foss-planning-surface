@@ -22,7 +22,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 WORK = HERE.parent
 SCRATCH = WORK / "scratch"
-HEAD_TREE = Path("C:/Users/gaeta/Projets/chantier.worktrees/batch-37-CR-682")
+HEAD_TREE = Path.home() / Path("Projets/chantier.worktrees/batch-37-CR-682")
 PY = str(HEAD_TREE / ".venv" / "Scripts" / "python.exe")
 BASE_SRC = SCRATCH / "b" / "skills" / "chantier" / "scripts" / "cli" / "src"
 

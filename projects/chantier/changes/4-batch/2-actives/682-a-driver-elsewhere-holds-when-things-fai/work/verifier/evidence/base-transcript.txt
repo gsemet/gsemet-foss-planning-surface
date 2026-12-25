@@ -24,7 +24,7 @@ $ [main] chantier status
   out| forge reader: PID 31836, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
   out| figures: 4 CRs: 4 working; started 1 min ago; spent unknown; no merged CR priced yet
   out| merged in this batch: none yet
-  out| server: running, PID 31836, chantier 0.19.0, <scratch0>/b/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61778/?k=ESawNH5Fnvfze0aTUo1CcZJjJ0ZGcot9lGsAoHrxNFc (it shows the board and acts on nothing; it can be shared)
+  out| server: running, PID 31836, chantier 0.19.0, <scratch0>/b/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61778/?k=<key> (it shows the board and acts on nothing; it can be shared)
   out| watcher: not running
   out| CR-101 working on Mac r0/3 - | long gate - | no Driver recorded | -
   out| CR-102 working on Mac r0/3 - | long gate - | no Driver recorded | -
@@ -49,7 +49,7 @@ $ [main, clock +180 s] chantier status
   out| forge reader: PID 31836, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
   out| figures: 4 CRs: 4 working; started 4 min ago; spent unknown; no merged CR priced yet
   out| merged in this batch: none yet
-  out| server: running, PID 31836, chantier 0.19.0, <scratch0>/b/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61778/?k=ESawNH5Fnvfze0aTUo1CcZJjJ0ZGcot9lGsAoHrxNFc (it shows the board and acts on nothing; it can be shared)
+  out| server: running, PID 31836, chantier 0.19.0, <scratch0>/b/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61778/?k=<key> (it shows the board and acts on nothing; it can be shared)
   out| watcher: not running
   out| CR-101 working on Mac r0/3 - | long gate - | no Driver recorded | -
   out| CR-102 working on Mac r0/3 - | long gate - | no Driver recorded | -
@@ -81,7 +81,7 @@ $ [main] chantier status
   out| forge reader: PID 31836, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
   out| figures: 4 CRs: 4 working; started 1 min ago; spent unknown; no merged CR priced yet
   out| merged in this batch: none yet
-  out| server: running, PID 31836, chantier 0.19.0, <scratch0>/b/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61778/?k=ESawNH5Fnvfze0aTUo1CcZJjJ0ZGcot9lGsAoHrxNFc (it shows the board and acts on nothing; it can be shared)
+  out| server: running, PID 31836, chantier 0.19.0, <scratch0>/b/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61778/?k=<key> (it shows the board and acts on nothing; it can be shared)
   out| watcher: not running
   out| CR-101 working on Mac r0/3 - | long gate - | no Driver recorded | -
   out| CR-102 working on Mac r0/3 - | long gate - | no Driver recorded | -
@@ -100,7 +100,7 @@ $ [main] chantier status
   out| forge reader: PID 31836, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
   out| figures: 4 CRs: 4 working; started 1 min ago; spent unknown; no merged CR priced yet
   out| merged in this batch: none yet
-  out| server: running, PID 31836, chantier 0.19.0, <scratch0>/b/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61778/?k=ESawNH5Fnvfze0aTUo1CcZJjJ0ZGcot9lGsAoHrxNFc (it shows the board and acts on nothing; it can be shared)
+  out| server: running, PID 31836, chantier 0.19.0, <scratch0>/b/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61778/?k=<key> (it shows the board and acts on nothing; it can be shared)
   out| watcher: not running
   out| CR-101 working on Mac r0/3 - | long gate - | no Driver recorded | -
   out| CR-102 working on Mac r0/3 - | long gate - | no Driver recorded | -
@@ -119,7 +119,7 @@ $ [main] chantier status
   out| forge reader: PID 31836, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
   out| figures: 4 CRs: 4 working; started 1 min ago; spent unknown; no merged CR priced yet
   out| merged in this batch: none yet
-  out| server: running, PID 31836, chantier 0.19.0, <scratch0>/b/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61778/?k=ESawNH5Fnvfze0aTUo1CcZJjJ0ZGcot9lGsAoHrxNFc (it shows the board and acts on nothing; it can be shared)
+  out| server: running, PID 31836, chantier 0.19.0, <scratch0>/b/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61778/?k=<key> (it shows the board and acts on nothing; it can be shared)
   out| watcher: not running
   out| CR-101 working on Mac r0/3 - | long gate - | no Driver recorded | -
   out| CR-102 working on Mac r0/3 - | long gate - | no Driver recorded | -
@@ -152,7 +152,7 @@ $ [main, clock +1680 s] chantier status
   out| forge reader: PID 31836, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
   out| figures: 4 CRs: 4 working; started 29 min ago; spent unknown; no merged CR priced yet
   out| merged in this batch: none yet
-  out| server: running, PID 31836, chantier 0.19.0, <scratch0>/b/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61778/?k=ESawNH5Fnvfze0aTUo1CcZJjJ0ZGcot9lGsAoHrxNFc (it shows the board and acts on nothing; it can be shared)
+  out| server: running, PID 31836, chantier 0.19.0, <scratch0>/b/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61778/?k=<key> (it shows the board and acts on nothing; it can be shared)
   out| watcher: not running
   out| CR-101 working on Mac r0/3 - | long gate - | no Driver recorded | lease not confirmed since 11:27 UTC (18 min ago) | -
   out| CR-102 working on Mac r0/3 - | long gate - | waits: answer | no Driver recorded | lease not confirmed since 11:27 UTC (18 min ago) | -
@@ -178,7 +178,7 @@ $ [main, clock +1680 s] chantier status
   out| forge reader: PID 31836, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
   out| figures: 4 CRs: 4 working; started 29 min ago; spent unknown; no merged CR priced yet
   out| merged in this batch: none yet
-  out| server: running, PID 31836, chantier 0.19.0, <scratch0>/b/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61778/?k=ESawNH5Fnvfze0aTUo1CcZJjJ0ZGcot9lGsAoHrxNFc (it shows the board and acts on nothing; it can be shared)
+  out| server: running, PID 31836, chantier 0.19.0, <scratch0>/b/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:61778/?k=<key> (it shows the board and acts on nothing; it can be shared)
   out| watcher: not running
   out| CR-101 working on Mac r0/3 - | long gate - | no Driver recorded | lease not confirmed since 11:27 UTC (18 min ago) | -
   out| CR-102 working on Mac r0/3 - | long gate - | waits: answer | no Driver recorded | lease not confirmed since 11:27 UTC (18 min ago) | -
