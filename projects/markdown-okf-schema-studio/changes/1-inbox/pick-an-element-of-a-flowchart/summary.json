@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Pick an element of a Mermaid flowchart to comment it",
+  "summary": "Split of comments-on-an-element-of-a-diagram, stacked on it, for batch-16: hover, click, Comment and Set target on a box, arrow or subgraph. Specification being written.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "d08628d7c0d2aa038ffa7cffb3f45217f091dec01a90905487d39177524107f9",
+    "02-answers.md": "ea9b75754c4b8c471bc34acb666c2499e72a312f64e32bdb07a3fd368746d116",
+    "intake/request.md": "027151bf0f7fd7b39b45864dd4f68d9e710565925597ef71591f2e21b8ec20e8"
+  },
+  "summarized": "2026-12-25T21:14:09Z"
+}

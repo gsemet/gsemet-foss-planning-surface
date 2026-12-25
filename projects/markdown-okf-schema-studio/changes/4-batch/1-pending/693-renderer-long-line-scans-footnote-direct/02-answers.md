@@ -18,3 +18,5 @@ Routine points (Griller):
 7. The specification names the changes of the batch that touch the same files (`linear-scans`, `cache-cliff`, CR-684) and looks once for other scans of the same shape in the two files: found ones are reported, not fixed.
 
 Spec critic: not due (four scans, same output, tests that fail on the old code; the same shape as `linear-scans`, which had none).
+
+Griller (2026-12-25), on the specification: reviewed against the seven points, nothing dropped, no question. The four scans are in, each with a prototype that gives the same output on random inputs. Corrected by the writer's measures: `BRACKET_TEXT` does finish (26 s alone at 100 KB), and `normalizeAnchors` takes 3 to 7 s of a render with 8,000 labels. The gain is uneven: the footnote and bracket lines stay at seconds because of two scans out of this change (`expandWikiLinks`, and the citations rule of `markdown-it-myst`); the changelog must not claim more. Those two, and the two smaller ones of `prepareDollarAmounts`, are reported to the owner and not filed (point 7). The specification is final.

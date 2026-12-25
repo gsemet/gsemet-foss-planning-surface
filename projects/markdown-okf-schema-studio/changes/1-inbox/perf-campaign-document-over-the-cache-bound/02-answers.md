@@ -19,3 +19,7 @@ Routine points (Griller):
 Spec critic: not due (one document added to a manual campaign, no product behaviour).
 
 The owner (2026-12-25, Griller session "revue perf et sécurité"), verbatim, on the items filed during the specification of the lot (the two splits and the two findings of the writers): "Tu mets les nouvelles CR dans le batch"
+
+Griller (2026-12-25), on the first specification: reviewed against the six points, nothing dropped. Kept from the writer: the document is named `chunks`, stays near 2 MB with no diagram and no comment thread, runs last with the `live` journey only; the budget of 38 minutes is not raised; C7 adds one launch on the product code from before CR-687, not committed. Its one question is a routine point:
+
+7. If the timed run shows that three launches of `chunks` do not fit in the 45 minutes but one does, `chunks` runs with one launch by default, and the two commands are timed again with that. The report and `CONTRIBUTING.md` say that its figure comes from one launch. The fallback is used only on that measure, never chosen first; the other documents keep their three launches. If one launch does not fit either, "If it does not fit" applies as written.

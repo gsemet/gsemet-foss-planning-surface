@@ -33,3 +33,19 @@ Spec critic (2026-12-25, one run): 9 findings. Four touch behaviour or the batch
 - Critic finding 8 (fix): the override's lock entries and the first records are regenerated and read again on the rebased base, not copied from the measure at `ac9561e8`: `release-split` takes `ovsx` out of the root manifest and lock, and CR-683 stacks Dependabot pull requests on the same files.
 - Critic finding 9 (fix): the Goal and "State today" say what C1 and C2 prove (git shows a text diff of the pin files), not what the forge shows; no forge view is added to the evidence.
 - Whatever the owner answers to Q3: C9 is also run on Windows, where `just preflight` runs `ci-static` whole, audit included.
+
+The owner (2026-12-25), on the critic's four questions:
+
+- supply-chain-Q1 (a recorded package, which does not ship, gets a new advisory below high: does the audit fail?): "A. Un seul seuil (Recommended)". High and critical fail, the rest is printed: one threshold everywhere. Point 4 is read with the threshold of point 7.
+- supply-chain-Q2 (a recorded package changes version in the lock file, its recorded advisory still applies and it still does not ship): "A. Échec jusqu'à mise à jour (Recommended)". The audit fails until the record is updated in the same pull request: the record is per version, the watch per package name.
+- supply-chain-Q3 (`just audit` on a checkout whose `out/bundle` holds files of an earlier build): "A. Comme un dépôt propre (Recommended)". The audit judges only what the build of the head produces; leftovers never fail it. The rule "a JavaScript file no recorded build accounts for is an error" applies to the files that build writes, not to what the folder held before.
+- supply-chain-Q4 (split into two change requests?): "A. Deux CR (Recommended)". A first: visible pins, `.env`, the `nanoid` override. B on top: the audit of what ships.
+
+Griller (2026-12-25), after supply-chain-Q4: this item is now the second half, **the audit of what ships** (sections 4 to 6 of the first specification, their lines of section 7, the CI section, C5 to C9, C11 and C12). The first half is filed as `vendor-pins-visible-env-ignored-nanoid-fixed` (short name `pins-env`): the visible pins, `.env`, and the `nanoid` override. This item starts after it is merged (`depends.json`): point 5 (green on day one) needs the override. The writer's next run:
+
+- takes sections 1 to 3, C1 to C4 and C10 out, and the critic's fixes 7 and 9 with them (they are points of `pins-env`);
+- keeps the proof that the audit sees the shipped `nanoid` (C8: with the override removed in a temporary copy, the audit fails and names it);
+- applies the owner's answers Q1 to Q3, points 7 to 10 and the critic's fixes 4, 6 and 8;
+- the title becomes "Supply chain: the audit covers every shipped package".
+
+The critic does not run again: the answers choose among its own options and add no behaviour it has not read.

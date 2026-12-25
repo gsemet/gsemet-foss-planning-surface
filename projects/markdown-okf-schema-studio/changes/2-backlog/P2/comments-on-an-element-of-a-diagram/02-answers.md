@@ -50,3 +50,19 @@ The questions for the Chief of Staff of the 2026-12-10 specification are all set
 
 Question 5 of the specification (the stored text leaves the id out): accepted as the Griller's reading of answer 13, which the owner delegated; no new question.
 22. diagram-comments-Q22: **Yes**: CFM 0.2 states the search for a diagram element as a rule for every tool (identity, then exact text, then position to break ties, else not found), for diagram elements only.
+
+## Spec critic of 2026-12-25 (9 points)
+
+23. diagram-comments-Q23: **An arrow whose end was renamed is found by its link text when it carries a label** (`-->|yes|`, `-- yes -->`), the nearest stored position on a tie (the one after at equal distance); a bare link (`-->`) stays not found. Same rule in CFM 0.2 and C4.
+24. diagram-comments-Q24: **A subgraph written without an id (`subgraph Two words`) can be picked** like any other; it is tied to its source element although Mermaid invents its name; C7 gets the case.
+25. diagram-comments-Q25: **`box`, `arrow` and `subgraph` serve every diagram type** (a participant or a class is a box, a message or a relation an arrow, a group a subgraph); the specification and CFM 0.2 say so. Targets are still offered on flowcharts only (Q10).
+26. diagram-comments-Q26: **Two stacked changes in batch-16.** This item keeps the read side: format, source reader, finding again, highlight, "Target not found", review skill, CFM 0.2 and its pages (C1-C4, C8, C9, C11-C13, C16, C21, C22). `1-inbox/pick-an-element-of-a-flowchart` takes the write side: hover, click, Comment, create, Set target, reading mode only, the approved StRS change (answers 15 and 20), user documentation of picking, real VS Code (C5-C7, C10, C14, C15, C17, C19, C20), after this one.
+
+Critic fixes to apply, no question (each part takes those that concern it):
+- Both skill additions (`skills/review/SKILL.md`, limit 160 lines, filled to 160 by CR-689 of batch-16; the writing skill's `SKILL.md`, 178 of 179) fit the existing limits, neither raised; say where the `kind="diagram"` paragraph goes once CR-689 is in.
+- Add `SwRS-MDOKFSTUDIO-REVIEW-080` (a scenario for a diagram target) and the two lines quoting its title (`-053`, `StRS-MDOKFSTUDIO-REVIEW-008`) to the requirements to update.
+- C3 becomes a counted test with no clock, in its own file, on the model of `test/core/comments/inFileReadCost.test.ts` (as CR-686).
+- `DELIV-038`: add it to the SwRS to update ("every version"), or limit C21's wording to what it states.
+- Real paths: `src/core/preview/styles/reviewCommentStyles.ts`; `src/session/features/comments.ts` (760 lines) belongs to the Host section.
+
+Spec critic: ran on 2026-12-25, applied by the writer's next run; none again.

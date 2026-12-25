@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Comment a box, an arrow or a subgraph of a Mermaid flowchart",
-  "summary": "In reading mode: hover, click, Comment on one box, arrow or subgraph of a Mermaid flowchart, source unchanged. Found again by id, then text, else \"Target not found\"; Set target moves it. Adds CFM 0.2, with an example and this search as a rule for every tool. No open question.",
+  "summary": "For batch-16, narrowed to the read side after the critic: diagram target format, finding again, highlight, Target not found, CFM 0.2. Picking is in pick-an-element-of-a-flowchart. Specification being updated.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "099ebd8aa7b45e267529a411240727b4e0e3b59da9f5f19599ef06c4fd60049d",
+    "02-answers.md": "b28313a2afb80a02eac0a16383e2cffb14f5bbc467eea699745fe4e957699ab1",
     "03-change-spec.md": "7436688d998af37c2051cb108aa8b3f04282db283e5d2627221e4cd49eaffac4",
     "intake/request.md": "bb3332ab80b36556f2d8d5d6684ed83d5cd729c8ca5dcf1eaa719f34a892546a"
   },
-  "summarized": "2026-12-25T20:16:52Z"
+  "summarized": "2026-12-25T21:14:13Z"
 }

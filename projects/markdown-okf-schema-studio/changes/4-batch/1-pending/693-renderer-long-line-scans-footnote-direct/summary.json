@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Read footnotes, labels and brackets of a long line in linear time",
+  "summary": "Specified, for the running batch. Four scans made linear with the same HTML: the directive line goes from 2.9 s to 25 ms at 50 KB; footnote and bracket lines only halve, since two other scans, out of this change, read the same line. No critic due.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "1a13204ab61037afd77082ce960841efe3074581c989f88ccd567e06efd300f3",
+    "03-change-spec.md": "4c2513114dd1a1709da22c21d0c83c65048a47be0ef5ba08b2d9a98aa3135d42",
+    "intake/request.md": "94cbc23d9a53105714bd4815c64f04878f33cd8c5e10f21b87dd21fc83bacfd3"
+  },
+  "summarized": "2026-12-25T21:14:10Z"
+}
