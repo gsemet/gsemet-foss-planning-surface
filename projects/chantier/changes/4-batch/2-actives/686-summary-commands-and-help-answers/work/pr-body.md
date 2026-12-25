@@ -21,7 +21,7 @@ Grade: 1
 
 - A call with at least one known name exits 0, so that the host does not show an answered call as failed. A call with no known name stays an error (exit 2) with nothing on stdout.
 - A name that is both a topic and a command prints the topic, as before.
-- Near matches use a stricter likeness (0.8 instead of 0.6): over topics and commands, the looser one guessed unrelated names. A looser typo now gets no suggestion.
+- Near matches use a stricter likeness (0.77 instead of 0.6): over topics and commands, the looser one guessed unrelated names. A looser typo now gets no suggestion.
 - The new tests are in `tests/test_help_names.py`: the existing test file is at the size limit of test files.
 - The size figures are not raised: the figure on the base branch already holds the card's growth.
 
@@ -51,11 +51,11 @@ Grade: 1
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`:
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Local gates at `83e622b`: the long gate `scenario` on Windows, passed; the PR's CI is the pre-push gate for the rest
+- [ ] Evidence: the Verifier's run at the pushed head
+- [x] Review: approved at `83e622b`
+- [ ] Verified at the pushed head
+- [ ] CI green at the pushed head
 
 </details>
 
