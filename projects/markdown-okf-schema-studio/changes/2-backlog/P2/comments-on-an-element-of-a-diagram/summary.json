@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Comment an element of a diagram",
-  "summary": "Specified with 9 open questions: comment a box or arrow of a drawn diagram; markers around the block, a <target kind=diagram> names the element by id, text and source position; Target not found as for code. Kinds, picking, order of search and moving the target await answers.",
+  "summary": "Grilled for batch-16: comment a box, arrow or subgraph of a Mermaid flowchart (hover outline, click, Comment), source unchanged; found by id, else text; Set target; StRS text approved. Spec being rewritten.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "857a7b92fc5826bcaf852fe857752074ad65de63f44e8d0a8dcadd6f5864d548",
+    "02-answers.md": "371b305d96f73b552a88d203c8efa9a49f3c07245817fd4ef14cf27730468486",
     "03-change-spec.md": "4605f9d14856c076a68db23b8c95ed5a39ca25b38340b1d834b9ba957d7cc58b",
     "intake/request.md": "bb3332ab80b36556f2d8d5d6684ed83d5cd729c8ca5dcf1eaa719f34a892546a"
   },
-  "summarized": "2026-12-10T12:23:43Z"
+  "summarized": "2026-12-25T15:19:09Z"
 }

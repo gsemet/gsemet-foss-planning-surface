@@ -34,3 +34,9 @@ Checked against main `ab2b3c5a`: code passages (CR-588, CR-589) and image frames
 14. diagram-comments-Q14: **Moving the target is in this change**: with the popover open, click another element, then "Set target", as for code.
 15. diagram-comments-Q15: **StRS text approved** by the owner (2026-12-25), for `StRS-MDOKFSTUDIO-REVIEW-002`, replacing the sentence "Selections in diagrams, ..., the code left unchanged.": "Selections in diagrams, math, the properties table and open editors offer no comment; picking a box, an arrow or a subgraph of a Mermaid flowchart comments on that element, and a selection inside one code block comments on that exact passage, the source left unchanged in both cases."
 16. diagram-comments-Q16: **File a follow-up** in the inbox for the other diagrams.
+17. diagram-comments-Q17: grilled enough.
+
+Destination: running batch batch-16.
+Spec critic: yes (what the user sees, a stored format, several areas).
+
+The questions for the Chief of Staff of the 2026-12-10 specification are all settled above or by shipped precedent (highlight look, not-found popover line, not listed as Orphaned): rewrite the specification against the current main, not from the old text. A diagram that fails to draw keeps its thread on the block with the same "Target not found" badge.
