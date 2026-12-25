@@ -29,8 +29,11 @@ This change comes after `strs-walks-trust`, which builds the walk bench `test/wa
 | A path that goes through the host is "Tested by" the bench running the real host logic in memory (Q2) | DELIV-001. The other six use cases do not go through VS Code. |
 | Existing partial tests first; new tests for the gaps only; SwRS markers kept (Q3) | The canvas and CFM tests are completed. DELIV-001, 002 and 003 have no test that joins their steps, so each gets a new walk. |
 | CI unchanged: acceptance and integration run on pushes to `main` and on demand (Q4) | No trigger changes. |
-| Strict marker rule unchanged (2026-11-26) | A walk makes every step through the product. Any other exception is a question to the owner: see the end. |
-| One test may carry both markers when the product under test is the built package itself (walks-trust-Q2) | The canvas walks, which run the built Copilot plugin. |
+| Strict marker rule unchanged (2026-11-26) | A walk makes every step through the product, with only the exceptions of walks-delivery-Q2 and Q3 below. Any other exception is a question to the owner. |
+| One test may carry both markers when the product under test is the built package itself (walks-trust-Q2) | The canvas walks (DELIV-005 to 007), which run the built Copilot plugin. |
+| One test may give both columns for DELIV-002, 003 and 004, because it runs on the product itself (walks-delivery-Q1) | The release walk, the site walk and the CFM walk each carry both markers. No second walk is written for them. |
+| For DELIV-002 only, the test supplies the results of the GitHub jobs (walks-delivery-Q2) | The walk gives "green" or "red" for each job. The shipped workflow conditions and scripts decide whether to tag. |
+| For DELIV-001 and DELIV-005 to 007 only, copying the plugin's files stands for the install, and a stand-in replaces Copilot's SDK (walks-delivery-Q3) | DELIV-001 copies the skill's files. The canvas walks copy the built plugin, and the stand-in passes the agent's calls to it and records its messages. |
 | The waiver shows at the final switch only (walks-trust-Q1) | Nothing about the waiver is built here. |
 | Running batch: batch-16. Spec critic: no | |
 
@@ -80,7 +83,7 @@ Both walks make the same steps:
 
 ### 2. DELIV-002: the release
 
-A new file, `test/build/test_release_walk.py`, added to the `release-tests` recipe of the `justfile`. One walk, in a scratch repository with a bare remote:
+A new file, `test/build/test_release_walk.py`, added to the `release-tests` recipe of the `justfile`. One walk with both markers, in a scratch repository with a bare remote:
 
 1. **Set the version.** Run `scripts/version.py`. One commit holds the new version in every manifest, and there is no tag. `scripts/release_notes.py --check` refuses the version while it has no notes. With the reviewed notes, given by the test, it passes.
 2. **Green heavy run.** Push to the remote's `main`; `--bump-since` reports a version change.
@@ -88,13 +91,13 @@ A new file, `test/build/test_release_walk.py`, added to the `release-tests` reci
    - With all of them green, the conditions choose the tag step. Its command tags the version commit on the remote, and the condition of the `release` job is true.
 3. **Release notes.** On that tag, the "Verify release tag" script of the shipped `release.yml` passes, and the notes command prepares the release text and its images from the reviewed file. In `release.yml`, that step comes before any publication. For a tag without notes the command fails and writes nothing.
 
-The walk stops there: it publishes nothing and calls no network.
+The walk stops there: it publishes nothing and calls no network. The job results are the only answers the test supplies in place of GitHub.
 
 The workflow files are read at the head under test. The helpers that read them and evaluate their conditions are shared with `test_workflows.py` and `test_release.py`, not copied. The tag command runs with the test's own Python instead of `uv run --group release`, which would install packages; the rest of the command is the shipped one.
 
 ### 3. DELIV-003: the site
 
-One new walk in `test/site/siteLayout.browser.test.ts`, on the site that file already builds from the real requirements. After the first page, the reader only clicks or types:
+One new walk with both markers in `test/site/siteLayout.browser.test.ts`, on the site that file already builds from the real requirements. After the first page, the reader only clicks or types:
 
 1. open the site's home and follow its link to the requirements: the chain and the report figures are shown;
 2. open the `delivery` area: its use cases are listed; the search also finds StRS-MDOKFSTUDIO-DELIV-003;
@@ -152,7 +155,10 @@ The scopes were renumbered on 2026-12-16. The coder therefore also reads each ma
 
 ### 7. Requirements and documentation
 
-- `requirements/guidelines/project.guidelines.md`, "Benches": which delivery walks carry both markers and why; the canvas walks run the built plugin with a stand-in for Copilot's SDK; the answers to the questions below.
+- `requirements/guidelines/project.guidelines.md`, "Benches":
+  - DELIV-002 to 007 carry both markers on one test, because it runs on the product itself;
+  - the test supplies the results of the GitHub jobs, for DELIV-002 only;
+  - copying the plugin's files stands for the install, and a stand-in replaces Copilot's SDK, for DELIV-001 and DELIV-005 to 007 only.
 - `docs/how-we-test.md`: the table rows and paragraphs on DELIV-002 to 007, and the new acceptance shard.
 - `SwRS-MDOKFSTUDIO-DELIV-042` to `045`: their verification notes name the plugin walks. The rules do not change.
 - `.agents/guidelines/ci.guidelines.md` and the acceptance text of `AGENTS.md`, only where they name the shards.
@@ -209,25 +215,16 @@ Every check reads the files of the head under test.
 - **C13**: `just check` passes, `check-markers` and `requirements-lint` included, with no growth of a baseline.
 - **C14**: the pull request CI is green at the final head. The pull request gives the times of `visual`, `static`, `static-windows`, `viewer-graph` and `embed` before and after, and the size of the `embed` artifact, which does not hold the plugin folder.
 - **C15**: the difference with `main` holds no file under `src/`, `skills/` or `com.github.copilot/`, and no StRS carries `acceptance_exemption: true`.
+- **C16**: "Benches" in `requirements/guidelines/project.guidelines.md` states the three owner answers (walks-delivery-Q1 to Q3), each with the use cases it is limited to. The pull request lists what the walks put in place of GitHub, an agent host or Copilot App. The list holds only the job results and the bare remote (DELIV-002), the copy that stands for the install (DELIV-001 and DELIV-005 to 007) and the stand-in for Copilot's SDK (DELIV-005 to 007).
 
 ## The coder stops and reports when
 
 - a path cannot be walked because the product does not do what the path says, for example an include or a schema that the canvas does not show;
 - a path seems impossible to test: a waiver is the owner's decision, never the coder's;
-- a walk would need a message posted by the test, or an answer faked, beyond what the questions below allow;
+- a walk would need a message posted by the test, or an answer faked, beyond what walks-delivery-Q2 and Q3 allow;
 - the walk bench of `strs-walks-trust` is not on the base, or cannot open a document from the skill;
 - a job goes past three quarters of its time limit with the new tests.
 
 ## Questions for the Chief of Staff
 
-The specification is written with the recommended answer to each question. All three are exceptions that only the owner can agree to.
-
-1. **May one test give both columns for the release, the site and the CFM pages (DELIV-002, 003 and 004)?** The owner's answer walks-trust-Q2 speaks of a built package, and these three products are not packages.
-   - Recommended: yes. Each test already runs on the product itself, so a second one would repeat it.
-   - If no: each of the three needs a second, different walk, still to be designed.
-2. **In DELIV-002, may the test supply the results of the GitHub jobs?** A test cannot run a real heavy run on GitHub. The walk gives "green" or "red" for each job, and the shipped workflow conditions and scripts decide whether to tag.
-   - Recommended: yes, limited to this path.
-   - If no: step 2 of the path cannot be walked, and DELIV-002 becomes a waiver to discuss.
-3. **May the tests stand in for the agent host, in two places?** In DELIV-001, copying the plugin's files stands for the install in an agent host. In DELIV-005 to 007, a stand-in for Copilot's SDK passes the agent's calls to the plugin and records its messages.
-   - Recommended: yes, limited to these four use cases. No agent host can run in the tests, and everything the project ships is real.
-   - If no: these four use cases can only be walked by hand, so each becomes a waiver to discuss.
+None. The owner answered the three questions of the first version on 2026-12-25 (walks-delivery-Q1 to Q3, see "Decisions").
