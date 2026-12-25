@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Place blank-line runs after a render without page-wide scans",
+  "summary": "Specified, for the running batch, after CR-685 merges. Counted: a whole content render makes up to 455 page scans with 50 blank-line runs in nested containers. After: one page scan per placement, same blocks in the same places. No critic due.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "55022940e5b9a2d479a58be3e1cc9d13e0f97d636492e4b3e1791f2c82c3b3f5",
+    "03-change-spec.md": "f4189704c43e5517fec461e26fdf4fa0cd86515de3353dc560bb11a0fe34f80a",
+    "intake/request.md": "51097a755dcea41549ed813ade6d94e7aa02fc4af14c4e4970ca342e54bf42af"
+  },
+  "summarized": "2026-12-25T20:32:18Z"
+}

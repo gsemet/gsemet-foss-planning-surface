@@ -16,3 +16,5 @@ Routine points (Griller):
 5. No existing assertion changes; the requirement that covers blank-line runs keeps its tests.
 
 Spec critic: not due (page code, same behaviour, a counted test).
+
+Griller (2026-12-25), on the specification: reviewed against the five points, nothing dropped, no question. Point 2 is answered by a count at `main` `ac9561e8`: one whole content render makes 5 page scans with runs at the top level, and 455 with 50 runs in a list inside an admonition, so the change is made. Kept from the writer, under point 3: the front matter section is looked for at most once per placement; `SwRS-MDOKFSTUDIO-EDIT-049` gets one boundary scenario. The writer's proposal (the loops of `locateRun` over the top-level blocks, runs times blocks) is out of this change and is not filed: it is reported to the owner, who decides. The specification is final.
