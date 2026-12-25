@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "waits": [
+    {
+      "id": "w1",
+      "type": "answer",
+      "ref": "Who rebases and pushes the four Dependabot branches of CR-683",
+      "link": null,
+      "since": "2026-12-25T17:24:41Z",
+      "note": "needs a decision from the Chief of Staff. The spec (03-change-spec.md) asks to rebase and force-push with lease the four dependabot/* branches of PRs 759, 796, 797 and 798, change their bases and link them in their own gh stack on main. A CR Driver may rebase only its own branch (floor rule 2) and publish only by chantier push, and help refused-push-steering refuses a push of any non-chantier branch, so I cannot do it and did not try. Options: (1) recommended: the Chief of Staff, or a session the owner starts outside the Driver role, carries out the spec under the owner's authorization recorded in 02-answers.md; (2) respecify as one PR from the CR's chantier branch holding all four updates, which drops the four separate PRs and needs the owner's yes. Also: the spec puts PR 759 on main, not on the batch chain base (the CR-681 branch), so this stack should stay out of batch-16's stack. Nothing changed: no worktree, commit, push or PR edit.",
+      "cleared_at": null,
+      "cleared_by": null
+    }
+  ]
+}

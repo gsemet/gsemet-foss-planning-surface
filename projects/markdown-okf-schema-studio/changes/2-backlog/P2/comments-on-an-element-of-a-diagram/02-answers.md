@@ -40,3 +40,12 @@ Destination: running batch batch-16.
 Spec critic: yes (what the user sees, a stored format, several areas).
 
 The questions for the Chief of Staff of the 2026-12-10 specification are all settled above or by shipped precedent (highlight look, not-found popover line, not listed as Orphaned): rewrite the specification against the current main, not from the old text. A diagram that fails to draw keeps its thread on the block with the same "Target not found" badge.
+
+## Questions of the specification of 2026-12-25
+
+18. diagram-comments-Q18: **Picking in reading mode only.** In edit mode a click on a diagram opens the block editor as today; saved highlights still open their thread.
+19. diagram-comments-Q19: **An element that already has a thread**: a click opens that thread, nothing else (no second thread, no Set target onto it).
+20. diagram-comments-Q20: **Approved** by the owner (2026-12-25): in `StRS-MDOKFSTUDIO-REVIEW-002` (description and normative sentence) "text or image frames" becomes "text, image frames or a diagram element", with one more option in path S1 for picking an element.
+21. diagram-comments-Q21: **Write CFM version 0.2 in this change**, with one more example and its picture (not the recommended 0.1 and a follow-up).
+
+Question 5 of the specification (the stored text leaves the id out): accepted as the Griller's reading of answer 13, which the owner delegated; no new question.
