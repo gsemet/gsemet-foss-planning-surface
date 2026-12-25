@@ -39,7 +39,7 @@ date: 2026-12-25
 
 | Field | Content |
 | --- | --- |
-| Time | 5.9 to 11.0 s |
+| Time | 5.9 to 11.3 s |
 | Shot *(filmed)* | The highlight is clicked: the thread opens with a grip at each end. The grip of the end is dragged further in the paragraph. |
 | Text 2 *(on screen)* | Open it and **drag a grip** to move where it ends |
 
@@ -51,7 +51,7 @@ date: 2026-12-25
 
 | Field | Content |
 | --- | --- |
-| Time | 11.0 to 15.5 s |
+| Time | 11.3 to 15.5 s |
 | Shot *(filmed)* | The grip of the start is dragged. |
 | Text 3 *(on screen)* | …and where it starts: the **markers** move in the file |
 

@@ -1,0 +1,29 @@
+CR-678 round 4: "the record of an overdue file never stops a process the runner did not start"
+Windows 11, 16 processors, Node 24.22.2. "HEAD" is e3d70802's test and runner (45173b49 after the rebase).
+
+Artificial delays (temporary, removed; the deterministic proof)
+  Where                               HEAD                                        Fixed
+  parent read + 25 s                  fails: inner file stopped at 20 s           passes (28 s)
+  parent read + 45 s                  fails: stranger stopped (read cut at 30 s)  passes 3 of 3 (47 s)
+                                      and inner file stopped
+  parent read + 200 s                 not run                                     passes (202 s)
+  inner file + 45 s                   not run                                     passes (45 s)
+
+Parent check removed from scripts/node-test.mjs, fixed test
+  no delay: fails (actual 1, expected 0; "gone.test.mjs ... stopping it")
+  inner file + 45 s: fails, same message
+
+Load by 128 busy processes of the run (not to be repeated: it took the whole machine)
+  Fixed, stranger and signal tests: 10 of 10 pass; stranger test 26 to 68 s.
+  HEAD, stranger test: 3 of 3 fail, "stale.test.mjs is still running after the limit of 20 s"; 55 to 96 s.
+Other pytest suites ran on the machine from 09:38 to 09:49: timings of different versions are not
+strictly comparable.
+
+Unloaded, whole file, fixed, through scripts/node-test.mjs: 5 of 5 pass (stranger test 2 s).
+
+The older first test ("a test file over its time limit is stopped ...", not changed), under the same
+128-process load, runner given up after 120 s ("no end"):
+  origin/main: passed 5 of 5, at the edge (120 and 121 s from the start of the test process in the two timed runs)
+  HEAD: failed 3 of 4 runs
+  fixed: failed 3 of 4 runs
+The loads differed between runs (see above).
