@@ -1,0 +1,19 @@
+GET of the Configuration page's data on the scratch board over a surface that describes PC and Mac:
+  call.py config.get '{"project":"demo"}' -> 500 (21 bytes) Internal Server Error
+  the same with the surface's chantier.yaml removed -> 200 (74309 bytes); restored -> 500
+The board's own output, last frames:
+  File "<tree>/skills\chantier\scripts\cli\src\chantier\board\api\ops.py", line 208, in _config
+    return Result(200, edit.config_view(project.repo))
+                       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<tree>/skills\chantier\scripts\cli\src\chantier\playbook\edit.py", line 381, in config_view
+    return _view(repo, user, defaults, [*problems, *found], (target, data))
+  File "<tree>/skills\chantier\scripts\cli\src\chantier\playbook\edit.py", line 357, in _view
+    "others": _flat(last.merged.tree, ()),
+              ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/skills\chantier\scripts\cli\src\chantier\playbook\edit.py", line 303, in _flat
+    leaf for key, (_, child) in node.value.items() for leaf in _flat(child, (*path, key))
+                                                               ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/skills\chantier\scripts\cli\src\chantier\playbook\edit.py", line 311, in _flat
+    value = ", ".join(n.value for n in node.value) if node.kind == "list" else node.value
+            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found

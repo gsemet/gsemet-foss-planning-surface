@@ -1,0 +1,109 @@
+side head: chantier package at 0a335d73c33b9be0f5ddaeabf7b640a175d4bd11
+  package| <home>\Projets\chantier.worktrees\batch-37-CR-682\skills\chantier\scripts\cli\src\chantier\__init__.py
+  crs| ['CR-101', 'CR-102', 'CR-103', 'CR-104']
+
+=== setup: login, take CR-101/102/104 --environment Mac, CR-103 on the main machine
+$ [mac] chantier login <link> --environment Mac --project p
+  | logged in: profile default → http://127.0.0.1:51381/ (chantier 0.19.0 over <scratch>/p/.agents/changes) for p, private, the default
+  | registered as Mac: take <cr> --environment Mac
+  | every chantier command for p now runs on that server; other projects run here; --profile local runs one here, chantier logout ends it
+  exit 0
+$ [main] chantier take CR-101 --epoch 1 --environment Mac
+[main] exit 0
+  out| took CR-101 (1 of 4 slots held), lease 1 until 11:20:41 UTC
+  out| CR-101 "On the Mac" (change) working in batch batch-01 (parallel)
+  out| cli: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" <command> --batch batch-01
+  out| brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+  out| project instructions: <scratch>/mac/c/AGENTS.md
+  out| specification: <scratch>/mac/c.worktrees/batch-01-CR-101-files/03-change-spec.md
+  out| folder: <scratch>/mac/c.worktrees/batch-01-CR-101-files (work/, evidence/)
+  out| work: <scratch>/mac/c.worktrees/batch-01-CR-101-files/work
+  out| scratch: <scratch>/mac/c.worktrees/batch-01-CR-101-files/work/scratch
+  out| worktree: <scratch>/mac/c.worktrees/batch-01-CR-101 branch chantier/batch-01/cr-101-on-the-mac base origin/main on Mac; not seen yet on Mac
+  out| PR: none; head -
+  out| rounds: 0 of 3
+  out| notes: none
+  out| gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  out|   [ ] long gate passed (gate CR-101 held ok --lease <n>; none in the project's rules: handback CR-101 ready --no-gate "<rule>")
+  out|   [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
+  out| timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+  out| timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+  out| workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+  out| lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-101 renew --lease 1)
+  out| brief: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" brief cr-driver CR-101 --lease 1 --batch batch-01
+  out| next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
+$ [main] chantier take CR-102 --epoch 1 --environment Mac
+[main] exit 0
+  out| took CR-102 (2 of 4 slots held), lease 1 until 11:20:42 UTC
+  out| CR-102 "Also there" (change) working in batch batch-01 (parallel)
+  out| cli: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" <command> --batch batch-01
+  out| brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+  out| project instructions: <scratch>/mac/c/AGENTS.md
+  out| specification: <scratch>/mac/c.worktrees/batch-01-CR-102-files/03-change-spec.md
+  out| folder: <scratch>/mac/c.worktrees/batch-01-CR-102-files (work/, evidence/)
+  out| work: <scratch>/mac/c.worktrees/batch-01-CR-102-files/work
+  out| scratch: <scratch>/mac/c.worktrees/batch-01-CR-102-files/work/scratch
+  out| worktree: <scratch>/mac/c.worktrees/batch-01-CR-102 branch chantier/batch-01/cr-102-also-there base origin/main on Mac; not seen yet on Mac
+  out| PR: none; head -
+  out| rounds: 0 of 3
+  out| notes: none
+  out| gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  out|   [ ] long gate passed (gate CR-102 held ok --lease <n>; none in the project's rules: handback CR-102 ready --no-gate "<rule>")
+  out|   [ ] verdict VERIFIED (the Verifier: verdict CR-102 VERIFIED|"NOT VERIFIED")
+  out| timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+  out| timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+  out| workers: $CHANTIER brief <role> CR-102 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+  out| lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-102 renew --lease 1)
+  out| brief: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" brief cr-driver CR-102 --lease 1 --batch batch-01
+  out| next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
+$ [main] chantier take CR-104 --epoch 1 --environment Mac
+[main] exit 0
+  out| took CR-104 (3 of 4 slots held), lease 1 until 11:20:43 UTC
+  out| CR-104 "Fourth" (change) working in batch batch-01 (parallel)
+  out| cli: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" <command> --batch batch-01
+  out| brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+  out| project instructions: <scratch>/mac/c/AGENTS.md
+  out| specification: <scratch>/mac/c.worktrees/batch-01-CR-104-files/03-change-spec.md
+  out| folder: <scratch>/mac/c.worktrees/batch-01-CR-104-files (work/, evidence/)
+  out| work: <scratch>/mac/c.worktrees/batch-01-CR-104-files/work
+  out| scratch: <scratch>/mac/c.worktrees/batch-01-CR-104-files/work/scratch
+  out| worktree: <scratch>/mac/c.worktrees/batch-01-CR-104 branch chantier/batch-01/cr-104-fourth base origin/main on Mac; not seen yet on Mac
+  out| PR: none; head -
+  out| rounds: 0 of 3
+  out| notes: none
+  out| gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  out|   [ ] long gate passed (gate CR-104 held ok --lease <n>; none in the project's rules: handback CR-104 ready --no-gate "<rule>")
+  out|   [ ] verdict VERIFIED (the Verifier: verdict CR-104 VERIFIED|"NOT VERIFIED")
+  out| timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+  out| timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+  out| workers: $CHANTIER brief <role> CR-104 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+  out| lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-104 renew --lease 1)
+  out| brief: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" brief cr-driver CR-104 --lease 1 --batch batch-01
+  out| next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
+$ [main] chantier take CR-103 --epoch 1
+[main] exit 0
+  out| took CR-103 (4 of 4 slots held), lease 1 until 11:20:44 UTC
+  out| CR-103 "On the main machine" (change) working in batch batch-01 (parallel)
+  out| cli: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" <command> --batch batch-01
+  out| brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+  out| project instructions: <scratch>/p/AGENTS.md
+  out| specification: <scratch>/p/.agents/changes/4-batch/2-actives/103-on-the-main-machine/03-change-spec.md
+  out| folder: <scratch>/p/.agents/changes/4-batch/2-actives/103-on-the-main-machine (work/, evidence/)
+  out| work: <scratch>/p/.agents/changes/4-batch/2-actives/103-on-the-main-machine/work
+  out| scratch: <scratch>/p/.agents/changes/4-batch/2-actives/103-on-the-main-machine/work/scratch
+  out| worktree: <scratch>\p.worktrees\batch-01-CR-103 branch chantier/batch-01/cr-103-on-the-main-machine base origin/main; not created yet: a Driver creates it first
+  out| PR: none; head -
+  out| rounds: 0 of 3
+  out| notes: none
+  out| gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  out|   [ ] long gate passed (gate CR-103 held ok --lease <n>; none in the project's rules: handback CR-103 ready --no-gate "<rule>")
+  out|   [ ] verdict VERIFIED (the Verifier: verdict CR-103 VERIFIED|"NOT VERIFIED")
+  out| timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+  out| timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+  out| workers: $CHANTIER brief <role> CR-103 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+  out| lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-103 renew --lease 1)
+  out| brief: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" brief cr-driver CR-103 --lease 1 --batch batch-01
+  out| next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
+
+=== parallel 1: a second and a third gate on the Mac
+$ [mac] chantier gate CR-101 held --lease 1   (left running)

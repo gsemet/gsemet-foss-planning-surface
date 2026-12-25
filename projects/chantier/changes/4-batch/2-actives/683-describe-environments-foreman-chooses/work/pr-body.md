@@ -25,6 +25,7 @@ Grade: 2
 
 ## Known gaps
 
+- **Defect, not fixed yet:** once any environment is described, `chantier models`, `models set` and the board's Configuration page fail (`models set` writes the file before failing). Do not describe environments with this build.
 - A real second machine, or one switched off, was not exercised: the Foreman reads that by the host's means.
 - Two surfaces that share one machine each count their own Drivers only.
 - A restarted watcher times a freed machine slot again from its first look, so the idle alarm for CRs that only wait can come late.
@@ -59,8 +60,8 @@ Users may describe their machines by hand in `chantier.yaml`. The Configuration 
 - [x] Local gates at `42f232a`: `just scenario` passed on Windows (two units over their time budget, a warning only); `just check-changed` passed on the same content before the commit
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
 - [x] Review: approved at `42f232a`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [ ] Verified at `42f232a`: not passed, see Known gaps; the other points of the specification's evidence were verified
+- [x] CI green at `42f232a`
 
 </details>
 

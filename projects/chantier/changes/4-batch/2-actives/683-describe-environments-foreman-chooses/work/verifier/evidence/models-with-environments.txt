@@ -1,0 +1,21 @@
+$ [cfg] chantier --project <scratch>/cfg\surface\projects\demo models coder --host claude  -> exit 0
+PASS `models`, nothing described
+$ [cfg] chantier --project <scratch>/cfg\surface\projects\demo models set coder claude-sonnet-5 --host claude  -> exit 0
+PASS `models set` (the project's file), nothing described
+$ [cfg] chantier --project <scratch>/cfg\surface\projects\demo models set coder claude-sonnet-5 --surface --host claude  -> exit 0
+PASS `models set --surface`, nothing described
+$ [cfg] chantier --project <scratch>/cfg\surface\projects\demo models coder --host claude  -> exit 1
+  ! TypeError: sequence item 0: expected str instance, dict found
+FAIL `models`, environments described :: exit 1: ['TypeError: sequence item 0: expected str instance, dict found']
+$ [cfg] chantier --project <scratch>/cfg\surface\projects\demo models set coder claude-sonnet-5 --host claude  -> exit 1
+  ! TypeError: sequence item 0: expected str instance, dict found
+FAIL `models set` (the project's file), environments described :: exit 1: ['TypeError: sequence item 0: expected str instance, dict found']; the project's file written anyway: True
+$ [cfg] chantier --project <scratch>/cfg\surface\projects\demo models set coder claude-sonnet-5 --surface --host claude  -> exit 1
+  ! TypeError: sequence item 0: expected str instance, dict found
+FAIL `models set --surface`, environments described :: exit 1: ['TypeError: sequence item 0: expected str instance, dict found']; the block kept: True; written: True
+$ [solo] chantier init  -> exit 0
+$ [solo] chantier models coder --host claude  -> exit 0
+PASS `models` in a repository that plans for itself, nothing described
+$ [solo] chantier models coder --host claude  -> exit 1
+  ! TypeError: sequence item 0: expected str instance, dict found
+FAIL `models` in a repository that plans for itself, environments described :: exit 1: ['TypeError: sequence item 0: expected str instance, dict found']
