@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+.app{background:#1f1f1f;color:#ccc;font:13px "Segoe UI",sans-serif;padding:16px;border-radius:8px}
+.tabs button{background:#2b2b2b;color:#ccc;border:1px solid #454545;border-radius:4px;padding:4px 10px;margin-right:6px;cursor:pointer}
+.tabs button.on{background:#0e639c;color:#fff;border-color:#0e639c}
+.note{color:#9d9d9d;margin:10px 0}
+svg text{fill:#ddd;font:13px "Segoe UI",sans-serif}
+.node rect{fill:#2b2b3a;stroke:#9a8cc0}
+.edge{stroke:#aaa;stroke-width:1.5;fill:none}
+.hover rect{stroke:#3794ff;stroke-width:2;stroke-dasharray:4 3}
+.mark{fill:rgba(234,92,0,.33);stroke:#ea5c00;stroke-width:4}
+.btn rect{fill:#0e639c}
+</style></head><body>
+<div class="app">
+<div class="tabs"><button class="on" onclick="s('a',this)">A. Pointer une boîte</button><button onclick="s('b',this)">B. Commentaire posé</button></div>
+<svg width="640" height="170" viewBox="0 0 640 170">
+<defs><marker id="h" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#aaa"/></marker></defs>
+<path class="edge" d="M140 90H248" marker-end="url(#h)"/><path class="edge" d="M370 90H478" marker-end="url(#h)"/>
+<g class="node"><rect x="30" y="68" width="110" height="44" rx="4"/><text x="62" y="95">Request</text></g>
+<g class="node"><rect id="m" x="250" y="68" width="120" height="44" rx="4"/><text x="288" y="95">Review</text></g>
+<g class="node"><rect x="480" y="68" width="110" height="44" rx="4"/><text x="515" y="95">Merge</text></g>
+<g id="pick"><rect x="250" y="68" width="120" height="44" rx="4" fill="none" stroke="#3794ff" stroke-width="2" stroke-dasharray="5 3"/><g class="btn"><rect x="330" y="34" width="86" height="26" rx="4"/><text x="343" y="52" style="fill:#fff">Comment</text></g></g>
+<rect id="mk" class="mark" x="250" y="68" width="120" height="44" rx="4" style="display:none"/>
+</svg>
+<div class="note" id="n">Survol d'une boîte : contour pointillé. Clic : le bouton Comment apparaît.</div>
+</div>
+<script>
+function s(v,b){document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+pick.style.display=v=='a'?'':'none';mk.style.display=v=='b'?'':'none';
+n.textContent=v=='a'?"Survol d'une boîte : contour pointillé. Clic : le bouton Comment apparaît.":"Le commentaire existant surligne la boîte (couleur des correspondances de recherche) ; un clic ouvre la bulle."}
+</script></body></html>
