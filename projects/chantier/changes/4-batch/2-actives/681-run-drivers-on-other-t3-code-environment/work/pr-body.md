@@ -29,7 +29,7 @@ Grade: 2
 
 ## Autonomous decisions
 
-- For a change held elsewhere, `verdict`, `ship` and `handback ready` run on the main machine are refused with `held on <env>: run it there`.
+- For a change held elsewhere, `verdict`, `ship` and `handback ready` run on the main machine are refused; the text is `held on <env>: run it there`, except that `ship` while the Driver's lease is live names the lease or the Driver's machine.
 - Carried files are saved on the main machine before the command's own checks, so a later refusal records no event but leaves the files.
 - `note --draft` from outside the files folder is saved as `work/<name>`.
 - `gate --first` is refused on a named machine.
@@ -39,6 +39,7 @@ Grade: 2
 ## Known gaps
 
 - **UNVERIFIED:** the real run between two machines (a Linux machine driven from a Windows one) was not done: the T3 Code host row stays `untested`.
+- The line a move prints comes from the last observation the Board kept, so it can be stale: a commit or an edit followed by no command that claims the lease is not in it, and `lease renew` sends none.
 - A change of the reviewed copies is not seen for a change held elsewhere: the copies are on its machine.
 - A user's edit of a carried draft on the main machine does not go back to the Driver's copy.
 - The new help topic says to run the command the prompt "starts with", but it is the prompt's last line.
@@ -76,8 +77,8 @@ Grade: 2
 - [x] Local gates at `accfcaa`: long gate `scenario` on Windows passed
 - [x] Evidence: no before capture (the base has no `--environment`); after at `accfcaa`, the two-machine tests and scenario unit
 - [x] Review: approved at `accfcaa`
-- [ ] Verified at `accfcaa`
-- [ ] CI green at `accfcaa`
+- [x] Verified at `accfcaa`
+- [x] CI green at `accfcaa`
 
 </details>
 
