@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Review skill: limit what a watched file can make the agent do",
-  "summary": "Grilled, critic run (7 fixes, 2 questions answered). A watched file can make the agent edit the watched files and reply; a picture in the file's folder is opened unasked; a comment may stop the review. The canvas's own texts are another CR. Writer's second run under way.",
+  "summary": "Specified with the owner's three answers and the critic's fixes. A watched file can ask only for an edit of the watched files or a reply; the rest is asked in the chat. A picture in the file's folder opens unasked; a comment may stop the review. One question open, on the writing skill's guideline.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "02-answers.md": "facdbf088bde69e943d636e32566864faa122d9549cb9631f16908f5c4368f1a",
-    "03-change-spec.md": "e8f8f153bab68a6636c4086bde4a1a392ea03bddfabf3c264cc608b8d6c8e1ae",
+    "03-change-spec.md": "cb6dbcceb17b19137556b91f4d3187872f99049fc8edbbba339c678f6945f4a7",
     "intake/request.md": "b0fefcbe30fa19b681113e29309198a1a3b16850f00c3f1c16cb1a1701d3cfc1"
   },
-  "summarized": "2026-12-25T18:21:02Z"
+  "summarized": "2026-12-25T18:25:26Z"
 }

@@ -1,10 +1,9 @@
 # Comment a box, an arrow or a subgraph of a Mermaid flowchart
 
 Short name: `diagram-comments`. Repository: `markdown-okf-schema-studio`, base `origin/main` (written
-against `ab2b3c5a`). Destination: batch-16.
+against `ac9561e8`). Destination: batch-16.
 
-"Answer N" is entry N of `02-answers.md`; "question N" is an entry of the last section, where nothing is
-decided. "As for code" and "as for frames" name shipped behaviour: comments on a passage of a code block
+"Answer N" is entry N of `02-answers.md`. "As for code" and "as for frames" name shipped behaviour: comments on a passage of a code block
 (SwRS-MDOKFSTUDIO-REVIEW-057 to -064) and on frames of a picture (-065 to -075). Requirement ids are
 shortened to `REVIEW-NNN`.
 
@@ -13,12 +12,13 @@ shortened to `REVIEW-NNN`.
 Today a reviewer can comment on a whole diagram only, through **Thread** in its block editor. They cannot
 say "this box" or "this arrow".
 
-After this change, a reviewer who reads a Mermaid flowchart points at a box, an arrow or a subgraph (a
-dotted outline shows it), clicks it and presses **Comment**. The comment highlights that element in the
+After this change, a reviewer who reads a Mermaid flowchart in reading mode points at a box, an arrow or a
+subgraph (a dotted outline shows it), clicks it and presses **Comment**. The comment highlights that element in the
 drawing. The source of the diagram is never altered: the two markers stand around the whole block, and
 the hidden thread block names the element. The element is found again when the diagram changes; when it is
 gone, the thread stays on the diagram with "Target not found", and the reviewer can give it another
-element with **Set target**.
+element with **Set target**. The form is written in version 0.2 of the Collaborative Flavored Markdown
+(CFM) specification, so another tool can read it.
 
 Visual reference: `prototypes/01-pick-element/index.html` (tab A: hover outline, click, **Comment**;
 tab B: the saved highlight). Its colours are approximate; its texts are in French and are not shipped.
@@ -42,6 +42,8 @@ tab B: the saved highlight). Its colours are approximate; its texts are in Frenc
 12. Answer 13: the id when the source gives one; otherwise, or when the id is gone, the exact text of the
     element's source; the stored position only breaks a tie between identical texts (the nearest, the one
     after on a tie, as REVIEW-058); otherwise "Target not found". It reads the source only, no drawing.
+    The stored text leaves the id out: this reading of answer 13 is accepted (closing note of
+    `02-answers.md`).
 13. Answer 14: with the popover open, click another element, then **Set target**, as for code.
 14. Answer 15: the owner approved the new text of `StRS-MDOKFSTUDIO-REVIEW-002` ("Requirements" below).
 15. Answer 16: the other diagrams are a follow-up, already filed in the inbox
@@ -49,6 +51,13 @@ tab B: the saved highlight). Its colours are approximate; its texts are in Frenc
 16. Closing note of the grill: the highlight look, the popover line and "not listed as orphaned" follow
     the shipped precedent; a diagram that fails to draw keeps its thread on the block with the same
     "Target not found" badge.
+17. Answer 18: picking in reading mode only. In edit mode a click on a diagram opens its block editor as
+    today; saved highlights still open their thread.
+18. Answer 19: a click on an element that already has a thread opens that thread, nothing else: no second
+    thread, no **Set target** onto it.
+19. Answer 20: the owner approved "text, image frames or a diagram element" in the description and the
+    normative sentence of `StRS-MDOKFSTUDIO-REVIEW-002`, and one more option in its path S1.
+20. Answer 21: CFM version 0.2 is written in this change, with one more example and its picture.
 
 ## Words
 
@@ -105,8 +114,8 @@ The body, per element:
   `A & D --> E`, both arrows have the same link text and differ by `from`;
 - **subgraph**: its title as written after its id (`[Group one]`), else what follows the word `subgraph`.
 
-Leaving the id out of the body is what lets answer 12's fallback work: a text that held the id could never
-be found once the id is gone (question 5).
+Leaving the id out of the body is what lets answer 13's fallback work: a text that held the id could never
+be found once the id is gone.
 
 A thread block is not valid, so it is listed as orphaned and never rewritten, when its diagram target has
 an unknown, repeated or missing attribute, an unknown `element`, `from` or `to` on something else than an
@@ -184,14 +193,24 @@ export do not change.
   (`subGraph2`): an element that cannot be tied to exactly one source element is not offered. The
   geometry is read only for a diagram the pointer enters or a thread targets, and kept with the drawing,
   so other pages do no more work than today.
-- **Hover.** In a flowchart that takes comments, the element under the pointer gets a dotted outline
-  (mock, tab A): a box or a subgraph around its area, an arrow along its path. A box wins over an arrow,
-  an arrow over a subgraph, the innermost subgraph over the one around it. An arrow is under the pointer
-  within 6 CSS pixels of its path as shown, or on its label. No outline elsewhere.
-- **Click.** A click (no movement beyond the 3 pixels of a drag) on an element keeps the outline and shows
-  **Comment** beside it; the shortcut Cmd/Ctrl+Alt+M then opens the box too. Another click elsewhere,
-  Escape, a text selection, a new drawing or a new render removes both. In reading mode the click still
-  reveals the source line in the text editor, as today. Edit mode is question 1.
+- **Element under the pointer.** A box wins over an arrow, an arrow over a subgraph, the innermost subgraph
+  over the one around it. An arrow is under the pointer within 6 CSS pixels of its path as shown, or on its
+  label. In reading mode this rule decides every click, highlighted or not: a click on a box without a
+  thread inside a highlighted subgraph picks the box, and does not open the thread of the subgraph.
+- **Hover** (reading mode). In a flowchart that takes comments, the element under the pointer gets a dotted
+  outline (mock, tab A): a box or a subgraph around its area, an arrow along its path. No outline
+  elsewhere, nor on an element that already has a thread, which shows its highlight.
+- **Click** (reading mode). A click (no movement beyond the 3 pixels of a drag) on an element without a
+  thread keeps the outline and shows **Comment** beside it; the shortcut Cmd/Ctrl+Alt+M then opens the box
+  too. Another click elsewhere, Escape, a text selection, a new drawing or a new render removes both. The
+  click still reveals the source line in the text editor, as today.
+- **An element that already has a thread**, open or resolved: a click opens that thread as any highlight
+  does (REVIEW-010) and shows neither **Comment** nor **Set target**, also while another thread is open. A
+  whole-diagram thread is not the thread of an element: it keeps its badge, and the elements of its diagram
+  can be picked.
+- **Edit mode.** No hover outline, no **Comment** and no **Set target** on an element. A click on a saved
+  highlight opens its thread (the smallest one under the pointer); any other click on the diagram opens its
+  block editor, as today. A switch to edit mode removes a pending outline and its button.
 - **Comment box.** As for a selection (`commentCompose.ts`): it quotes the element as the source writes it
   (`B[Review]`, `B -->|yes| C`, `subgraph sg1 [Group one]`), follows the element on scroll and keeps its
   text. The outline stays until the box closes. A reload brings a typed text back on its element
@@ -200,18 +219,20 @@ export do not change.
   and a subgraph with the border of a frame, an arrow with a wide stroke along its path; dotted when
   resolved. A click, or Tab then Enter, opens the thread. It follows the zoom, the width and a new drawing
   (theme, edit), and shows in reading and edit mode. While the diagram is being drawn, nothing shows.
-  Where highlights overlap, the smaller is on top. When two threads name one element, the first takes
-  the highlight and the other shows its badge beside the diagram, as for code.
+  Where highlights overlap, the smaller is on top. The page never offers a second thread on an element, but
+  a file can hold one (written by another tool, or after an edit of the diagram): the first takes the
+  highlight and the other shows its badge beside the diagram, as for code. The highlight carries
+  `data-okf-comment-thread`, as the others do: the page and the CFM pictures find it by this attribute.
 - **Target not found.** The badge stands beside the diagram of the stored rank, else beside the first diagram
   between the markers, else on the block. The popover shows "Target not found: the commented element is no
   longer in this diagram." above the messages. The same badge and line show when the diagram fails to draw,
   or when the drawing holds no element for the one found in the source. The thread is not listed under
   Orphaned comments.
-- **Set target.** With the popover of a thread open, or just closed by that click, a click on an element
-  shows **Set target** beside **Comment** when the thread can take it (rule above). It works as for code: a
-  typed reply is kept, the button waits for the answer, a refusal shows its reason beside it. An element
-  that already has a thread is question 2.
-- **Not offered**: every other Mermaid type and diagram kind, diagram files, a diagram that failed to draw,
+- **Set target** (reading mode). With the popover of a thread open, or just closed by that click, a click on
+  an element without a thread shows **Set target** beside **Comment** when the open thread can take it (rule
+  above). It works as for code: a typed reply is kept, the button waits for the answer, a refusal shows its
+  reason beside it.
+- **Not offered**: edit mode, every other Mermaid type and diagram kind, diagram files, a diagram that failed to draw,
   included content, the old side of a comparison card, comments hidden or turned off, a block editor open or
   blocks selected, a preview that cannot write. There is no keyboard way to pick an element.
 - `commentPlan.ts` gets a `diagram` entry beside `code` and `image`; `commentPopoverView.ts` the new line;
@@ -226,27 +247,74 @@ export do not change.
 - `SKILL.md`: a paragraph on `kind="diagram"` beside those of code and image: what it names, never write or
   edit it, keep it as it is when changing the diagram.
 
+### CFM specification, version 0.2 (`docs/cfm/`, `test/site/`)
+
+Version 0.1 was published with 1.18.0 and says that it does not define a target on an element of a diagram.
+By the version rule of `CONTRIBUTING.md` ("The CFM specification"), a new rule makes a new version and the old
+folder stays.
+
+- `docs/cfm/0.1/` and `test/core/render/cfm-spec-examples/0.1.json` do not change, not by one byte.
+- New `docs/cfm/0.2/`: a copy of 0.1 as it stands on the base (its edits made after 1.18.0 included: the owner
+  kept them in 0.1, CR-653), with its `files/` and `_schema/`, then:
+  - every "0.1" that names the version becomes "0.2": the version line, "Where CFM 0.1 differs from GFM" (the
+    heading, its mention and the table header), "CFM 0.1" and "CFM 0.1, Annotations module", and the list of
+    what the version does not define;
+  - "What a thread can be attached to" gains the row "A box, an arrow or a subgraph of a Mermaid flowchart":
+    "The markers around the diagram, and a `target` of kind `diagram`";
+  - after the example of a whole diagram (25), a part "An element of a diagram" gives the rules of "The
+    format" above, without the names of the Studio's files: the attributes, the rank and what counts in it,
+    the body per element, the positions and the limits. The element stands before the first message, at most
+    once, as the other targets;
+  - a new example 26 follows it: the box of "The format" above, with the result "the box "Review" of the
+    diagram is highlighted, with an open thread from Ada." The examples after it move by one, to 64;
+  - the list of what the version does not define loses the element of a flowchart. It names a target on an
+    element of any other diagram, a thread on an image from the web, and how a tool finds a passage again
+    once the code above it has changed. Whether it also names "or an element" is question 1 of the last
+    section.
+- New `test/core/render/cfm-spec-examples/0.2.json`: the results of 0.1 renumbered, plus example 26 with its
+  diagram target. `cfmSpecExamples.test.ts` compares that target (rank, element, id, start, end, text) and
+  checks that the element is found.
+- `test/site/cfmSource.ts` holds the heading "Where CFM 0.1 differs from GFM" as a constant: it must accept the
+  heading of each version, or the differences of 0.2 are no longer read and their check passes on nothing.
+- `test/site/cfmCapture.ts`: the picture of example 26 is taken once the highlight is over the drawn box, with
+  its thread open; the build stops, naming the example, when the element has no highlight.
+- `test/site/cfmSpec.browser.test.ts`: its last example (`#example-63`) follows the number of examples, and
+  it also checks that `cfm/0.1/` is still written and names `cfm/` as the latest.
+- The site then publishes 0.2 at `cfm/` and `cfm/0.2/`, and keeps `cfm/0.1/`. The build takes the pictures of
+  both versions: about one more minute in the job `viewer-graph` (5 minutes 26 on `main` on 2026-12-25, of
+  which 61 seconds for the pages of 0.1; its limit is 15 minutes). No CI job is added or changed.
+
 ## Requirements
 
 Read `requirements/guidelines/requirements.guidelines.md` and `project.guidelines.md` ("During a change")
 first.
 
-- **Approved StRS, agreement recorded (answer 15, owner, 2026-12-25)**: in
-  `StRS-MDOKFSTUDIO-REVIEW-002`, "Rationale and constraints", the line "Selections in diagrams, math, the
-  properties table and open editors offer no comment; a selection inside one code block comments on that
-  exact passage, the code left unchanged." becomes, word for word:
+- **Approved StRS, agreement recorded (answers 15 and 20, owner, 2026-12-25)**: three places of
+  `StRS-MDOKFSTUDIO-REVIEW-002` change, and no other authored text of it.
+  - "Rationale and constraints": the line "Selections in diagrams, math, the properties table and open editors
+    offer no comment; a selection inside one code block comments on that exact passage, the code left
+    unchanged." becomes, word for word:
 
-  > Selections in diagrams, math, the properties table and open editors offer no comment; picking a box, an
-  > arrow or a subgraph of a Mermaid flowchart comments on that element, and a selection inside one code
-  > block comments on that exact passage, the source left unchanged in both cases.
+    > Selections in diagrams, math, the properties table and open editors offer no comment; picking a box, an
+    > arrow or a subgraph of a Mermaid flowchart comments on that element, and a selection inside one code
+    > block comments on that exact passage, the source left unchanged in both cases.
 
-  `approved_by` and `approved_at` are set again, the PR body lists it under "Approved requirements changed",
-  and the owner's review is requested. No other authored text of this StRS changes without question 3.
+  - The description and the normative sentence: "saves a comment on text or image frames" becomes "saves a
+    comment on text, image frames or a diagram element" (60 words in all, the limit).
+  - Path S1, step 1, after the option of REVIEW-069: one option (nominal) with the id of the new SwRS on
+    picking: "the reader clicks a box, an arrow or a subgraph of a Mermaid flowchart, and a Comment button
+    appears beside it".
+
+  `approved_by` and `approved_at` are set again, the PR body lists it under "Approved requirements changed"
+  with the text of the option, and the owner's review is requested.
 - **SwRS to update**: `REVIEW-010` (what opens a popover), `-012` and `-014` (a comment without selection,
   what is sent), `-015` (invalid messages, conflict), `-047` (posted, never orphaned), `-057` (S2, the known
   kinds), `-062` (Set target), `-063` (accepted targets), `-064` and `-075` (refused kinds), `-076` (create
   and retarget without a render), `-084` and `-085` (followed, kept). The text of `-012` S2, `-058` S4 and
   `-066` stays true. Check every SwRS whose `@implements_req` sits in a touched function.
+- **SwRS of the CFM pages**: `SwRS-MDOKFSTUDIO-DELIV-013` S1 names `cfm/0.2/` beside `cfm/0.1/`;
+  `SwRS-MDOKFSTUDIO-DELIV-040` S1 adds the element of a diagram to what stops the build. The text of
+  `DELIV-038`, `-039` and `-041` stays true with two versions.
 - **New SwRS** (`okfreq new … --lifecycle proposed`, scope `review`, derived from
   `StRS-MDOKFSTUDIO-REVIEW-002`): the diagram target format; finding the element again; picking an element
   and commenting it; its highlight; target not found or not drawn; Set target on an element and its write.
@@ -255,18 +323,20 @@ first.
 ## Documentation
 
 - `docs/user/review-comments.md`: a section "Comment on an element of a flowchart" (how, the example above,
-  how it is found again, Set target, what takes none), and the two sentences that say diagrams take no
-  comment.
+  how it is found again, Set target, reading mode only, what takes none), and the sentences that say
+  diagrams take no comment or no target.
 - Writing skill `skills/writing-for-markdown-okf-schema-studio/` (constitution 6): the Review row and
   "Review threads" of `SKILL.md`, one example in `references/examples.md`.
 - `.agents/glossary/common.md`: "Comment target", "Comment target not found" and "Set target" gain the
   diagram element; new term "Diagram element".
-- `CHANGELOG.md`, `## Unreleased`: one `feat` line. The CFM specification is question 4.
+- `CHANGELOG.md`, `## Unreleased`: one `feat` line, which also names CFM 0.2.
 
 ## Out of scope
 
 - Other Mermaid types, PlantUML, charts, draw.io, Excalidraw and diagram files (follow-up, answer 16).
-- Several elements in one thread; a comment on a part of a label.
+- Several elements in one thread; a second thread on one element; a comment on a part of a label.
+- Picking an element, or **Set target** on one, in edit mode.
+- Any other change of CFM between 0.1 and 0.2.
 - Changing the source, the drawing or the source panel of a diagram.
 - Showing the element in VS Code's text editor; a feature clip.
 
@@ -321,26 +391,33 @@ broken input, and named as such.
   is compared with `prototypes/01-pick-element/index.html`, tabs A and B, and differences are named in the PR.
 - **C16** No cost elsewhere: a page of flowcharts with no diagram target and no pointer over them reads no
   geometry and lays out no SVG more than before (counted in Chromium); REVIEW-043, -044 and -051 still pass.
-- **C17** Requirements: `just requirements-lint` passes, the approved line is word for word the one above,
-  and each new or changed SwRS has its source and test markers.
+- **C17** Requirements: `just requirements-lint` passes, the approved line, sentence and description of
+  `StRS-MDOKFSTUDIO-REVIEW-002` are word for word those above, its diff holds no other authored change, and
+  each new or changed SwRS has its source and test markers.
 - **C18** `just check` before the push, then green CI at the same commit (or `just preflight`).
+- **C19** Modes, in Chromium on the real page: in edit mode, no outline, no **Comment** and no **Set target**
+  over a flowchart, a click on an element without a thread opens the block editor, and a click on a
+  highlight opens its thread; a switch to edit mode drops a pending outline.
+- **C20** An element with a thread, in reading mode, for a box, an arrow and a subgraph, open and resolved: a
+  click opens its thread and shows no **Comment** and no **Set target**, also with another thread open. A
+  click on a box without a thread inside a highlighted subgraph, or in a diagram with a whole-diagram
+  thread, picks the box.
+- **C21** CFM 0.2 (`cfmSpecExamples.test.ts`): every example of 0.1 and of 0.2 gives its stated result, the
+  target of example 26 is the stated one and is found, and each of the three differences from GFM is read
+  from the table of both versions. `git diff origin/main -- docs/cfm/0.1
+  test/core/render/cfm-spec-examples/0.1.json` is empty, and the diff between the two `index.md` holds only
+  the changes listed above.
+- **C22** CFM pages (`test/site/cfmSpec.browser.test.ts`, job `viewer-graph`): `cfm/` and `cfm/0.2/` show 0.2,
+  `cfm/0.1/` is kept and names the latest; the picture of example 26 shows the box "Review" highlighted and
+  its thread open, looked at by eye and joined to the evidence; a stated element that is not highlighted
+  fails, naming the example.
 
 ## Questions for the Chief of Staff
 
-1. **Edit mode.** A click on a diagram there opens its block editor today, so "click on the element" cannot
-   mean both. Proposed: picking and Set target work in reading mode only; edit mode keeps its click, shows no
-   hover outline, and saved highlights still open their thread. The other choice: in edit mode a click on an
-   element picks it, and only a click beside the elements opens the editor.
-2. **An element that already has a thread.** A click on its highlight opens that thread. Proposed: that is
-   all it does, so a second thread on the same element, or Set target onto it, is not offered (reply in the
-   thread instead). The other choice: the click also shows **Comment**, and **Set target** for an open thread.
-3. **`StRS-MDOKFSTUDIO-REVIEW-002`, for the owner.** Answer 15 approves one line. Its normative sentence
-   still says "saves a comment on text or image frames". Proposed: "saves a comment on text, image frames or a
-   diagram element" (60 words, the limit), in the description too, and one option in path S1 for picking an
-   element, beside the one for frames. Without approval, both stay as they are.
-4. **CFM specification.** Version 0.1 shipped with 1.18.0 and lists "a target on an element of a diagram"
-   among what it does not define. Proposed: leave 0.1 as it is, which stays true, and file a follow-up for a
-   version 0.2. The other choice: write 0.2 in this change, with one more example and its picture.
-5. **Text of a box (reading of answer 13, to confirm).** The stored text leaves the id out (`[Review]`, with
-   `id="B"`), so a box whose id is renamed is still found by its label. With the id in the text, that fallback
-   could never match.
+The five questions of the previous version are settled by answers 18 to 21 and the closing note of
+`02-answers.md`.
+
+1. **Does CFM 0.2 say how an element is found again?** 0.1 leaves this undefined for a passage of code.
+   Proposed: 0.2 does the same for an element ("how a tool finds a passage or an element again once its source
+   has changed"), and "Finding the element again" stays the behaviour of the Studio, described in its user
+   guide. The other choice: 0.2 gives the four steps as a rule every tool must follow, for an element only.
