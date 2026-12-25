@@ -1,0 +1,6 @@
+12:18:55 watch: p from cursor 5 for project, session:localforemant
+12:18:55 board: watches the planning files
+12:20:08 message from CR-104's Driver (handback, seq 8): "[driver CR-104→foreman] hand-back blocked no network here"; for the steering session: act on it, then inbox --read 8 --epoch <n>
+12:20:08 message from CR-101's Driver (handback, seq 9): "[driver CR-101→foreman] hand-back findings ready, no verdict: done"; for the steering session: act on it, then inbox --read 9 --epoch <n>
+12:20:08 state: batch-01 running e1 | ready 2, blocked 2 | slots 0/4 | due 2
+12:20:08 watch: batch-01 told up to cursor 9; still watching (if this watcher stops, start again: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" watch --after 9 --stream)

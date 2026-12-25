@@ -235,6 +235,23 @@ class Rig:
                 print(self.clean(line.rstrip()), flush=True)
         print(f"board ended, exit {p.wait()}", flush=True)
 
+    def watch(self, after: int) -> None:
+        """The main session's watcher (a host background task), its lines kept apart."""
+        p = subprocess.Popen(
+            [PY, "-u", "-m", "chantier", "watch", "--stream", "--after", str(after)], cwd=self.main,
+            env=self.env("main"), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+            encoding="utf-8",
+        )
+        out = HERE / "evidence" / f"{self.side}-watch.txt"
+        out.write_text("", encoding="utf-8")
+        for line in p.stdout:
+            if "k=" not in line:
+                text = self.clean(line.rstrip())
+                print(text, flush=True)
+                with open(out, "a", encoding="utf-8") as f:
+                    f.write(f"{time.strftime('%H:%M:%S')} {text}\n")
+        print(f"watch ended, exit {p.wait()}", flush=True)
+
     # -- the project
 
     def build(self) -> None:
@@ -310,6 +327,8 @@ def main() -> None:
         rig.build()
     elif what == "serve":
         rig.serve(int(rest[0]) if rest else 0, rest[1] if len(rest) > 1 else None)
+    elif what == "watch":
+        rig.watch(int(rest[0]))
     elif what == "stopboard":
         rig.stopboard()
     elif what == "login":

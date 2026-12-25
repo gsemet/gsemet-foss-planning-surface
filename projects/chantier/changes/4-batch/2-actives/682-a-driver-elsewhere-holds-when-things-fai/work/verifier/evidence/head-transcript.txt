@@ -193,3 +193,117 @@ $ [main, clock +1680 s] chantier next --epoch 1
   out| due: CR-101's Driver on Mac: not heard for 28 min, lease not confirmed since 11:26 UTC: message it; refused or no answer at the next wake: help remote-driver
   out| due: CR-103: lease not confirmed since 11:26 UTC (18 min ago); check with the host that its Driver ended, then `take CR-103 --reclaim --note "resume: lease not confirmed" --epoch 1`
   out| due: CR-104's Driver on Mac: not heard for 28 min, lease not confirmed since 11:26 UTC: message it; refused or no answer at the next wake: help remote-driver
+$ [main] chantier watch --help
+[main] exit 0
+  out| usage: chantier watch [-h] [--after SEQ] [--for AUDIENCE] [--once] [--stream]
+  out|                       [--no-seat]
+  out| 
+  out| options:
+  out|   -h, --help      show this help message and exit
+  out|   --after SEQ     count the events whose seq is greater than this, including
+  out|                   those written while no watcher ran (default: the journal's
+  out|                   highest seq now)
+  out|   --for AUDIENCE  also read the lines for this audience (repeatable): project,
+  out|                   role:<name>, cr:<id>, session:<key> or user; none is the
+  out|                   default, the project and this session
+  out|   --once          the pull path: print the journal's lines past --after and
+  out|                   the next command, take no lock, reach no server, start
+  out|                   nothing
+  out|   --stream        run through several events: print each block with a still
+  out|                   watching line and run on, ending only on another session's
+  out|                   seat, the 2 h with no batch in flight or a lost board (the
+  out|                   form the CLI prints on Claude Code); not with --once
+  out|   --no-seat       the seatless watcher of an isolated Griller (`help griller-
+  out|                   offline`): take no seat; not with --once
+
+=== C7: `handback CR-101 blocked` typed on the Mac
+  journal handback lines (before): 0 []
+$ [mac] chantier handback CR-101 blocked the forge is down --lease 1
+[mac] exit 0
+  out| [driver CR-101→foreman] hand-back blocked the forge is down
+  out| CR-101 blocked; the Foreman asks the Chief of Staff
+  out| next: send the hand-back line above to the Foreman; nothing else is due from you
+  journal handback lines (after): 1 [('CR-101', 'msg@1', True, '[driver CR-101→foreman] hand-back blocked the forge is down')]
+
+--- from the main machine
+$ [main] chantier handback CR-103 blocked stuck here --lease 1
+[main] exit 0
+  out| [driver CR-103→foreman] hand-back blocked stuck here
+  out| CR-103 blocked; the Foreman asks the Chief of Staff
+  out| next: send the hand-back line above to the Foreman; nothing else is due from you
+  journal handback lines (after the main machine's): 1 [('CR-101', 'msg@1', True, '[driver CR-101→foreman] hand-back blocked the forge is down')]
+
+=== C7: `handback CR-102 ready` typed on the Mac
+  journal handback lines (before): 1 [('CR-101', 'msg@1', True, '[driver CR-101→foreman] hand-back blocked the forge is down')]
+$ [mac] chantier handback CR-102 ready done --no-pr --lease 1
+[mac] exit 0
+  out| [driver CR-102→foreman] hand-back findings ready, no verdict: done
+  out| CR-102 findings ready, no verdict: it opens no PR; the user's `order accept CR-102` ends it done
+  out| warning: no worktree at <scratch>/mac/c.worktrees/batch-01-CR-102 on Mac: its files were not checked
+  out| warning: no verdict: the findings are not verified; the user decides
+  out| warning: own commits not counted: chantier/batch-01/cr-102-also-there or origin/main cannot be read; the branch and worktree will be kept
+  out| show the user the verdict and each warning before `order accept CR-102 --note "<the user's words>"` (`help no-pr-accept`)
+  out| next: send the hand-back line above to the Foreman; nothing else is due from you
+  journal handback lines (after): 2 [('CR-101', 'msg@1', True, '[driver CR-101→foreman] hand-back blocked the forge is down'), ('CR-102', 'msg@1', True, '[driver CR-102→foreman] hand-back findings ready, no verdict: done')]
+$ [main] chantier watch --once --after 5
+[main] exit 0
+  out| watch: cursor 7; next, at the user's next message: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" watch --once --after 7
+
+=== C7, with the Foreman's transcript recorded (as its brief has it do), its watcher running
+$ [main] chantier foreman transcript local_foreman_t --epoch 1
+[main] exit 0
+  out| transcript local_foreman_t
+  out| steering direct: the Chief of Staff steers batch-01 as Foreman n°1
+$ [mac] chantier handback CR-104 blocked no network here --lease 1
+[mac] exit 0
+  out| [driver CR-104→foreman] hand-back blocked no network here
+  out| CR-104 blocked; the Foreman asks the Chief of Staff
+  out| next: send the hand-back line above to the Chief of Staff; nothing else is due from you
+$ [mac] chantier handback CR-101 ready done --no-pr --lease 1
+[mac] exit 2
+  err| error: CR-101 is blocked: no Driver holds it until the steering session takes it back (take CR-101 --note "<why>"), then hand back again
+$ [main] chantier handback CR-103 blocked stuck again --lease 1
+[main] exit 2
+  err| error: CR-103 is blocked: no Driver holds it until the steering session takes it back (take CR-103 --note "<why>"), then hand back again
+  journal| seq 8 CR-104 ['session:localforemant'] wakes=True [driver CR-104→foreman] hand-back blocked no network here
+$ [main] chantier take CR-101 --environment Mac --note network back --epoch 1
+[main] exit 0
+  out| took CR-101 (1 of 4 slots held), lease 2 until 11:29:46 UTC
+  out| CR-101 "On the Mac" (change) working in batch batch-01 (parallel)
+  out| cli: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" <command> --batch batch-01
+  out| brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+  out| project instructions: <scratch>/mac/c/AGENTS.md
+  out| specification: <scratch>/mac/c.worktrees/batch-01-CR-101-files/03-change-spec.md
+  out| folder: <scratch>/mac/c.worktrees/batch-01-CR-101-files (work/, evidence/)
+  out| work: <scratch>/mac/c.worktrees/batch-01-CR-101-files/work
+  out| scratch: <scratch>/mac/c.worktrees/batch-01-CR-101-files/work/scratch
+  out| worktree: <scratch>/mac/c.worktrees/batch-01-CR-101 branch chantier/batch-01/cr-101-on-the-mac base origin/main on Mac; not seen yet on Mac
+  out| PR: none; head -
+  out| rounds: 0 of 3
+  out| notes:
+  out|   back to a Driver: network back
+  out| gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  out|   [ ] long gate passed (gate CR-101 held ok --lease <n>; none in the project's rules: handback CR-101 ready --no-gate "<rule>")
+  out|   [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
+  out| timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+  out| timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+  out| workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+  out| lease: 2 (pass --lease 2 on your commands, each renews it; at a wake that runs none: lease CR-101 renew --lease 2)
+  out| brief: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" brief cr-driver CR-101 --lease 2 --batch batch-01
+  out| next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
+$ [mac] chantier handback CR-101 ready done --no-pr --lease 2
+[mac] exit 0
+  out| [driver CR-101→foreman] hand-back findings ready, no verdict: done
+  out| CR-101 findings ready, no verdict: it opens no PR; the user's `order accept CR-101` ends it done
+  out| warning: no worktree at <scratch>/mac/c.worktrees/batch-01-CR-101 on Mac: its files were not checked
+  out| warning: no verdict: the findings are not verified; the user decides
+  out| warning: own commits not counted: chantier/batch-01/cr-101-on-the-mac or origin/main cannot be read; the branch and worktree will be kept
+  out| show the user the verdict and each warning before `order accept CR-101 --note "<the user's words>"` (`help no-pr-accept`)
+  out| next: send the hand-back line above to the Chief of Staff; nothing else is due from you
+  journal| seq 8 CR-104 ['session:localforemant'] wakes=True [driver CR-104→foreman] hand-back blocked no network here
+  journal| seq 9 CR-101 ['session:localforemant'] wakes=True [driver CR-101→foreman] hand-back findings ready, no verdict: done
+$ [main] chantier watch --once --after 5
+[main] exit 0
+  out| message from CR-104's Driver (handback, seq 8): "[driver CR-104→foreman] hand-back blocked no network here"; for the steering session: act on it, then inbox --read 8 --epoch <n>
+  out| message from CR-101's Driver (handback, seq 9): "[driver CR-101→foreman] hand-back findings ready, no verdict: done"; for the steering session: act on it, then inbox --read 9 --epoch <n>
+  out| watch: cursor 9; next, at the user's next message: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-682" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-682/skills/chantier" watch --once --after 9
