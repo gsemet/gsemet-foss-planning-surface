@@ -36,7 +36,7 @@ date: 2026-12-25
 | --- | --- |
 | Time | 5.3 to 7.6 s |
 | Shot *(filmed)* | Save: the frame stays on the picture, and the markers and the thread block appear in the raw Markdown. |
-| Text 2 *(on screen)* | **Save**: the thread is written in the Markdown file |
+| Text 2 *(on screen)* | **Save**: the frame stays, and the file holds the thread |
 
 ![The frame stays on the picture and the raw text holds the thread](frames/saved.png)
 
