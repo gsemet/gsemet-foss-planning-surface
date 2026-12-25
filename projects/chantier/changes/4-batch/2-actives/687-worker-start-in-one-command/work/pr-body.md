@@ -24,15 +24,16 @@ Grade: 2
 ## Autonomous decisions
 
 - `brief` prints its whole output (it joins the commands exempt from the ten-line cut), so that the step and `context:` lines are not dropped.
-- The lease check and the note handling moved to `brief_parts.py`, to keep `brief.py` within its size limit.
+- The lease check and the read of `take`'s note moved to `brief_parts.py`, to keep `brief.py` within its size limit.
 - The "never end before `handback` is accepted" rule stays in the Driver cards, without the lookup command.
 - `topics/lost-silent.md` follows the same card change; no study Driver card exists at this base.
+- `pr` and `ci` are not listed as steps to record by hand with `phase`: `push` and `ship` record them.
 - Four scenario checks expected the earlier `handback` output; they were updated in `scenario/run_scenario.py`.
-- The size budget of the role cards (`REFERENCES_TOTAL`) went from 740300 to 740400.
+- The size budget of the role cards (`REFERENCES_TOTAL`) went from 744700 to 744800.
 
 ## Known gaps
 
-- **UNVERIFIED:** no behaviour check of the specification has run on the final head.
+- When none of the offered models matches a listed role, the `workers:` line still carries one offered pair; the worker's `brief` then refuses it and records nothing.
 - The expected saving in calls and commands is not measured by this PR.
 
 <details>
@@ -43,7 +44,7 @@ Grade: 2
 - `commands/facts.py`, `commands/brief.py`, `playbook/choice.py`: the options of the `workers:` line, using the same matching rule as the model choice.
 - `commands/brief.py`, `declare/brief.py`, `commands/driver_notes.py`: the step, lease, hold and note of a worker's `brief`. The roles that record a step are read from `roles.yaml` and the phase list.
 - `commands/next_lines.py`: the host's hand-back rows after `handback`.
-- `scenario/run_scenario.py`: the checks follow the new output and the step `brief` records.
+- `scenario/run_scenario.py`: the checks follow the new `workers:` line and `handback` output.
 
 ## Human decisions
 
@@ -56,11 +57,11 @@ A Driver copies one command per worker. `phase` run by hand works as before.
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates: `just scenario` on Windows at the head
-- [ ] Evidence: a real run in a throwaway project
+- [x] Local gates: `just scenario` passed on Windows, carried to `be72b3f` over a clean rebase
+- [x] Evidence: a real run in a throwaway project at `be72b3f`
 - [x] Review: approved, carried to `be72b3f` over a clean rebase
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `be72b3f`
+- [x] CI green at `be72b3f`
 
 </details>
 

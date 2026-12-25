@@ -13,7 +13,7 @@ specification: <v3>/e1/.agents/changes/4-batch/2-actives/101-add-a-greeting/03-c
 folder: <v3>/e1/.agents/changes/4-batch/2-actives/101-add-a-greeting (work/, evidence/)
 work: <v3>/e1/.agents/changes/4-batch/2-actives/101-add-a-greeting/work
 scratch: <v3>/e1/.agents/changes/4-batch/2-actives/101-add-a-greeting/work/scratch
-worktree: ~/Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\687-worker-start-in-one-command\work\scratch\v3\e1.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-add-a-greeting base origin/main; not created yet: a Driver creates it first
+worktree: <v3>/e1.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-add-a-greeting base origin/main; not created yet: a Driver creates it first
 PR: none; head -
 rounds: 0 of 3
 notes: none
@@ -31,7 +31,7 @@ next: run it; pass its output above `=== start`, unchanged, as the Driver's whol
 $ $CHANTIER brief cr-driver CR-101 --lease 1 --batch batch-01 --provider claudeAgent --offered claudeAgent/claude-sonnet-5-6 --offered claudeAgent/claude-opus-5-6 --offered claudeAgent/claude-haiku-4-5 --offered claudeAgent/claude-fable-5-2
 chantier cr-driver for CR-101 "add a greeting" of batch batch-01, in the project <v3>/e1.
 writes: <v3>/e1/.agents/changes/4-batch/2-actives/101-add-a-greeting
-worktree: ~/Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\687-worker-start-in-one-command\work\scratch\v3\e1.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-add-a-greeting base origin/main; not created yet: a Driver creates it first
+worktree: <v3>/e1.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-add-a-greeting base origin/main; not created yet: a Driver creates it first
 Read <v3>/e1/.git/chantier/briefs/e1/batch-01/CR-101-cr-driver.md whole, first.
 === start (not part of the prompt)
 agent: cr-driver
@@ -52,7 +52,7 @@ specification: <v3>/e1/.agents/changes/4-batch/2-actives/101-add-a-greeting/03-c
 folder: <v3>/e1/.agents/changes/4-batch/2-actives/101-add-a-greeting (work/, evidence/)
 work: <v3>/e1/.agents/changes/4-batch/2-actives/101-add-a-greeting/work
 scratch: <v3>/e1/.agents/changes/4-batch/2-actives/101-add-a-greeting/work/scratch
-worktree: ~/Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\687-worker-start-in-one-command\work\scratch\v3\e1.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-add-a-greeting base origin/main; not created yet: a Driver creates it first
+worktree: <v3>/e1.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-add-a-greeting base origin/main; not created yet: a Driver creates it first
 PR: none; head -
 rounds: 1 of 3
 notes: none
@@ -63,13 +63,13 @@ timing: T3 Code subagent: cache TTL 5 min, CI re-runs 1
 timing: T3 Code session: steering wake 30 min, cache TTL 5 min
 workers: $CHANTIER brief <role> CR-101 --batch batch-01 --lease 1 --hold --provider <provider> --offered <provider>/<model> (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier; provider and offered: your brief's `workers:` line, else `$CHANTIER host models`)
 context: not measured
-next: the round's Coder, then its reviews; commit in ~/Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\687-worker-start-in-one-command\work\scratch\v3\e1.worktrees\batch-01-CR-101; then the hand-back: chantier.yaml names no long gate: the hand-back takes --no-gate "<the project's rule>"
+next: the round's Coder, then its reviews; commit in <v3>/e1.worktrees\batch-01-CR-101; then the hand-back: chantier.yaml names no long gate: the hand-back takes --no-gate "<the project's rule>"
 [exit 0]
 
 $ $CHANTIER brief coder CR-101 --batch batch-01 --lease 1 --hold --provider claudeAgent --offered claudeAgent/claude-sonnet-5-6 --offered claudeAgent/claude-opus-5-6
 chantier coder for CR-101 "add a greeting" of batch batch-01, in the project <v3>/e1.
 writes: <v3>/e1.worktrees/batch-01-CR-101; <v3>/e1/.agents/changes/4-batch/2-actives/101-add-a-greeting
-worktree: ~/Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\687-worker-start-in-one-command\work\scratch\v3\e1.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-add-a-greeting base origin/main; not created yet: a Driver creates it first
+worktree: <v3>/e1.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-add-a-greeting base origin/main; not created yet: a Driver creates it first
 Read <v3>/e1/.git/chantier/briefs/e1/batch-01/CR-101-coder.md whole, first.
 === start (not part of the prompt)
 agent: coder
@@ -82,7 +82,7 @@ step: coder, already recorded
 $ $CHANTIER brief inspector CR-101 --batch batch-01 --lease 1 --hold --provider claudeAgent --offered claudeAgent/claude-sonnet-5-6 --offered claudeAgent/claude-opus-5-6
 chantier inspector for CR-101 "add a greeting" of batch batch-01, in the project <v3>/e1.
 writes: <v3>/e1.worktrees/batch-01-CR-101; <v3>/e1/.agents/changes/4-batch/2-actives/101-add-a-greeting
-worktree: ~/Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\687-worker-start-in-one-command\work\scratch\v3\e1.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-add-a-greeting base origin/main; not created yet: a Driver creates it first
+worktree: <v3>/e1.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-add-a-greeting base origin/main; not created yet: a Driver creates it first
 Read <v3>/e1/.git/chantier/briefs/e1/batch-01/CR-101-inspector.md whole, first.
 === start (not part of the prompt)
 agent: inspector
