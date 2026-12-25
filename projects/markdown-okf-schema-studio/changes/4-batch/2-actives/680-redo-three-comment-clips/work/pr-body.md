@@ -10,7 +10,23 @@ Three clips of the review comments page did not tell their whole story: the pict
 | `comment-edge-grips` (15.5 s) | A plain sentence is commented, then both edges of the comment are moved with the grips |
 | `discussions-in-markdown` (23 s) | A reader comments, a scripted agent replies, the reader asks for a change and a picture, both appear, the reader resolves the thread |
 
-GIFS_PENDING
+### `comment-picture-frame`
+
+![comment-picture-frame](https://github.com/gsemet/markdown-okf-schema-studio/raw/28e9ccbec5c730aff49abd9d834d987f547f8e70/docs/demo-video/clips/comment-picture-frame/comment-picture-frame.gif)
+
+[MP4](https://github.com/gsemet/markdown-okf-schema-studio/raw/28e9ccbec5c730aff49abd9d834d987f547f8e70/docs/demo-video/clips/comment-picture-frame/comment-picture-frame.mp4), [WebM](https://github.com/gsemet/markdown-okf-schema-studio/raw/28e9ccbec5c730aff49abd9d834d987f547f8e70/docs/demo-video/clips/comment-picture-frame/comment-picture-frame.webm)
+
+### `comment-edge-grips`
+
+![comment-edge-grips](https://github.com/gsemet/markdown-okf-schema-studio/raw/28e9ccbec5c730aff49abd9d834d987f547f8e70/docs/demo-video/clips/comment-edge-grips/comment-edge-grips.gif)
+
+[MP4](https://github.com/gsemet/markdown-okf-schema-studio/raw/28e9ccbec5c730aff49abd9d834d987f547f8e70/docs/demo-video/clips/comment-edge-grips/comment-edge-grips.mp4), [WebM](https://github.com/gsemet/markdown-okf-schema-studio/raw/28e9ccbec5c730aff49abd9d834d987f547f8e70/docs/demo-video/clips/comment-edge-grips/comment-edge-grips.webm)
+
+### `discussions-in-markdown`
+
+![discussions-in-markdown](https://github.com/gsemet/markdown-okf-schema-studio/raw/28e9ccbec5c730aff49abd9d834d987f547f8e70/docs/demo-video/clips/discussions-in-markdown/discussions-in-markdown.gif)
+
+[MP4](https://github.com/gsemet/markdown-okf-schema-studio/raw/28e9ccbec5c730aff49abd9d834d987f547f8e70/docs/demo-video/clips/discussions-in-markdown/discussions-in-markdown.mp4), [WebM](https://github.com/gsemet/markdown-okf-schema-studio/raw/28e9ccbec5c730aff49abd9d834d987f547f8e70/docs/demo-video/clips/discussions-in-markdown/discussions-in-markdown.webm)
 
 ## Changes
 
@@ -42,8 +58,8 @@ Grade: 1, documentation files only.
 - [ ] New or changed tests: none; the existing site test of the clips on this page passes unchanged
 - [ ] Requirements: no behaviour change
 - [ ] Changelog: no user-facing change in the extension
-- [ ] Local gates: `just check`, and `just clip <clip> check` for the three clips
-- [ ] Review
+- [x] Local gates: `just check` on the same files as 28e9ccb (run before the last rebase), and `just clip <clip> check` for the three clips
+- [x] Review: at 28e9ccb (carried from f4e41b5)
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
