@@ -107,3 +107,64 @@ $ [main] chantier take CR-103 --epoch 1
 
 === parallel 1: a second and a third gate on the Mac
 $ [mac] chantier gate CR-101 held --lease 1   (left running)
+  first started: False
+$ [mac] chantier gate CR-104 held --lease 1   (left running)
+  CR-104 queued: False
+$ [mac] chantier gate CR-102 held --lease 1   (left running)
+  CR-102 queued: False
+$ [main] chantier status   (CR-101 runs, CR-104 then CR-102 asked)
+  out| CR-101 working on Mac, heard 2 min ago r0/3 - | long gate - | no Driver recorded | -
+  out| CR-102 working on Mac, heard 0 min ago r0/3 - | long gate - | no Driver recorded | -
+  out| CR-103 working r0/3 - | long gate - | no Driver recorded | -
+  out| CR-104 working on Mac, heard 1 min ago r0/3 - | long gate - | no Driver recorded | -
+$ [mac] chantier lease CR-101
+[mac] exit 0
+  out| lease 1 of CR-101: live until 11:20:46 UTC, 7 min left (renewed 11:10:46 UTC)
+
+--- C1: the main machine's gate does not wait for the Mac's
+$ [main] chantier gate CR-103 ok --lease 1
+[main] exit 4
+  err| error: git rev-list --count 44cb301d73e9db4e425914ba5d3394083d156cdf..44cb301d73e9db4e425914ba5d3394083d156cdf: fatal: failed to stat '44cb301d73e9db4e425914ba5d3394083d156cdf..44cb301d73e9db4e425914ba5d3394083d156cdf': Filename too long
+
+--- C2: --stop and --first typed on the main machine, a gate of a Mac CR typed there
+$ [main] chantier gate CR-101 --stop
+[main] exit 2
+  err| error: gate CR-101 --stop: its gate is on Mac, not stopped from here: its Driver there runs gate CR-101 --stop
+$ [main] chantier gate CR-101 --first --epoch 1
+[main] exit 2
+  err| error: gate CR-101 --first: its gate is on Mac, whose queue is in arrival order: nothing moved
+$ [main] chantier gate CR-104 --first --epoch 1
+[main] exit 2
+  err| error: gate CR-104 --first: its gate is on Mac, whose queue is in arrival order: nothing moved
+$ [main] chantier gate CR-101 held
+[main] exit 2
+  err| error: gate CR-101: held on Mac: run it there
+$ [main] chantier gate CR-101 --resend
+[main] exit 1
+  err| error: gate CR-101 --resend: a result is kept on a Driver's machine elsewhere: run it there
+$ [mac] chantier gate CR-101 --first --lease 1
+[mac] exit 1
+  err| error: gate CR-101 --first orders the main machine's queue: run it there
+  first still running: False
+
+--- a waiting gate and --stop from the Driver
+$ [mac] chantier gate CR-102 --stop
+[mac] exit 0
+  out| no long gate running for CR-102: nothing to stop
+
+--- C2: the Driver stops its running gate
+$ [mac] chantier gate CR-101 --stop
+[mac] exit 0
+  out| no long gate running for CR-101: nothing to stop
+[mac gate CR-101 (the stopped command)] exit 2
+  err| warning: the worktree <scratch>/mac/c.worktrees/batch-01-CR-101 could not be read (git rev-list --count 44cb301d73e9db4e425914ba5d3394083d156cdf..7d33f2e86cd5de41bbe14a312142f0f86cb38291: fatal: failed to stat '44cb301d73e9db4e425914ba5d3394083d156cdf..7d33f2e86cd5de41bbe14a312142f0f86cb38291': Filename too long): the Board answers from what it was told before
+  err| error: CR-101: no worktree at <scratch>/mac/c.worktrees/batch-01-CR-101 on Mac: create it first (`git worktree add -b chantier/batch-01/cr-101-on-the-mac <worktree> <base>`)
+  next started CR-104: False
+$ [main] chantier status   (after the stop)
+  out| CR-101 working on Mac, heard 0 min ago r0/3 - | long gate - | no Driver recorded | -
+  out| CR-102 working on Mac, heard 1 min ago r0/3 - | long gate - | no Driver recorded | -
+  out| CR-103 working r0/3 - | long gate - | no Driver recorded | -
+  out| CR-104 working on Mac, heard 2 min ago r0/3 - | long gate - | no Driver recorded | -
+[mac gate CR-104] exit 2
+  err| warning: the worktree <scratch>/mac/c.worktrees/batch-01-CR-104 could not be read (git rev-list --count 44cb301d73e9db4e425914ba5d3394083d156cdf..abf46704cb7517d88ff520f3774a264d7e50bf55: fatal: failed to stat '44cb301d73e9db4e425914ba5d3394083d156cdf..abf46704cb7517d88ff520f3774a264d7e50bf55': Filename too long): the Board answers from what it was told before
+  err| error: CR-104: no worktree at <scratch>/mac/c.worktrees/batch-01-CR-104 on Mac: create it first (`git worktree add -b chantier/batch-01/cr-104-fourth <worktree> <base>`)
