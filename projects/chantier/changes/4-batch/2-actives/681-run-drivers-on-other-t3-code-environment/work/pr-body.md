@@ -63,7 +63,6 @@ Grade: 2
 - One Driver at a time holds a change, which may move to another machine.
 - The connection to the Board is accepted as it is on a trusted network; elsewhere the user sets up a VPN or a tunnel.
 - In a stack, a Driver goes elsewhere only when the main machine can build and test the project.
-- This change gets five rounds.
 
 ## Impacts
 
@@ -74,9 +73,9 @@ Grade: 2
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `accfcaa`: long gate `scenario` (running)
-- [ ] Evidence: before at `68cc7eb`, after at `accfcaa`
-- [x] Review: approved at `ccf4106`
+- [x] Local gates at `accfcaa`: long gate `scenario` on Windows passed
+- [x] Evidence: no before capture (the base has no `--environment`); after at `accfcaa`, the two-machine tests and scenario unit
+- [x] Review: approved at `accfcaa`
 - [ ] Verified at `accfcaa`
 - [ ] CI green at `accfcaa`
 
