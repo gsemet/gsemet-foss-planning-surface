@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Render thousands of labels and one long tag line in linear time",
+  "summary": "Specified, for the running batch: label ids and the tags of one long line are read in linear time, same HTML byte for byte, two tests with no clock. No critic due. Four neighbouring scans are a separate inbox item.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "eccbd11148fe8d175b2acad697bf23e74834a07312b056181d05d0cfcd6164f8",
+    "03-change-spec.md": "766d4017326a8e87a71587d820fe452dc72e65414465db7892c99cfcd090d476",
+    "intake/request.md": "7b891bbf36d0bafc5da77b69f17cca0fbe81abb79682ab7d39e7951fb77773f1"
+  },
+  "summarized": "2026-12-25T17:27:37Z"
+}

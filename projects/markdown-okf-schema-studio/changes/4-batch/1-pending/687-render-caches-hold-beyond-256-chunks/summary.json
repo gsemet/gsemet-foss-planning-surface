@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Keep typing fast in a document larger than the render caches",
+  "summary": "Specified, for the running batch, critic applied. The rendered document keeps all its chunks; other entries are evicted at the end of a render to the fixed bound. Only the last rendered document stays whole. The campaign document is another CR.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "c0300174751c179f4e667376c023081f1308129c2cf7f4d62496df3f11cb18e2",
+    "03-change-spec.md": "a581f3964f3cfb5c7bcb8623270f728faedb7740d856e58144ed6883558415d7",
+    "intake/request.md": "55bbd4dfed152b5bd31078ad15d356f4e347b47e231a46758af7a515d44238ca"
+  },
+  "summarized": "2026-12-25T17:30:28Z"
+}

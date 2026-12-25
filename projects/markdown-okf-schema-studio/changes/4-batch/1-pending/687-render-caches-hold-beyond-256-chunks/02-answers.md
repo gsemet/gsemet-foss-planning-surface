@@ -19,7 +19,7 @@ Routine points (Griller):
 
 Spec critic: due (three caches in two processes, and a memory rule that replaces a fixed bound).
 
-Griller (2026-12-25), on the specification's second question, a routine point, corrected after the critic (finding 2): a render that ends the worker empties its caches. That is out of this change, and the pull request names it as the third out-of-scope point, with the idle stop and the whole document sent on each keystroke. The wording must be exact (`src/session/buildQueue.ts`): a render is stopped only when a newer request waits and it ran longer than max(1000 ms, twice the last build); the first build always finishes. The real case is a cold render after a warm one, for example the first render after the worker's 5-minute idle stop. The specification's own "Questions" section loses this question.
+Griller (2026-12-25), on the specification's second question, a routine point, corrected after the critic (finding 2): a render that ends the worker empties its caches. That is out of this change, and the pull request names it as the third out-of-scope point, with the idle stop and the whole document sent on each keystroke. The wording must be exact (`src/core/render/buildQueue.ts`): a render is stopped only when a newer request waits and it ran longer than max(1000 ms, twice the last build); the first build always finishes. The real case is a cold render after a warm one, for example the first render after the worker's 5-minute idle stop. The specification's own "Questions" section loses this question.
 
 Owner's answers (2026-12-25), after the critic:
 
@@ -36,3 +36,11 @@ Spec critic (2026-12-25): 7 points, 5 fixes applied without the owner, 2 questio
 - Finding 6: the specification names the two changes that touch the same files: CR-684 (`csharp-hostile-line…`, in the running batch) and `renderer-labels-and-long-tag-line-linear` (`highlight.ts`, `incrementalRender.ts`, `SwRS-MDOKFSTUDIO-GFM-007.md`, `requirements/tiers/log.md`, `CHANGELOG.md`).
 
 The critic does not run again: the three answers keep the behaviour the first specification had.
+
+Griller (2026-12-25), on the second specification:
+
+- Reviewed against the answers above: the five fixes and the three owner's answers are applied, nothing dropped. No question left.
+- Added by the writer and kept, a routine point that makes the definition of finding 4 exact: a render that reads and writes no entry of a cache evicts nothing from it (a document without code blocks does not evict the highlighted code of a large one). Its evidence is in C5.
+- The path of the build queue was wrong in this file (`src/session/…`); corrected above to `src/core/render/buildQueue.ts`, as the specification cites it.
+- The specification is final: the critic ran once and does not run again.
+

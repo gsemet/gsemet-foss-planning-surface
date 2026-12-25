@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Edit mode: bounded page scans on a block click and on each key",
+  "summary": "Specified, for the running batch: a click on another block and each key in edit mode read the page a fixed number of times. Same result, three counted tests, a measure in a real window. No critic due. The blankRunHosts scans are a separate inbox item.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "bc638ad5626c24a3b91ba37b2977a5f3f3420f505741a0eb3cbe87f90406871c",
+    "03-change-spec.md": "e384f22ecd4dd9f723d1e625c865678664275ea69ce12c0e7f9d34583703f5e4",
+    "intake/request.md": "09b6fd10d52ec1235d8ffe3f030c18a99d3e5590d59de6da56e2a4e67f5f789d"
+  },
+  "summarized": "2026-12-25T17:27:36Z"
+}

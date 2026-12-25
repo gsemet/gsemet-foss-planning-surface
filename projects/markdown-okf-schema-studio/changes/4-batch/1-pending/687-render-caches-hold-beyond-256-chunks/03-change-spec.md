@@ -8,9 +8,17 @@ Typing in a very large document costs what it costs in a smaller one: only the c
 rendered, sanitized and highlighted again. Today, past 256 chunks, each keystroke renders the whole
 document (2 to 4 s at 400 chunks, 44 800 lines).
 
-The owner's rule (2026-12-25): **the document being rendered keeps all its chunks; the fixed bound
-applies only to the entries of other documents.** Higher fixed bounds, and a ceiling with a message,
-were not chosen.
+The owner's decisions (2026-12-25):
+
+- **The document being rendered keeps all its chunks; the fixed bound applies only to the other
+  entries.** Not chosen: higher fixed bounds, and a ceiling with a message.
+- **Only the document rendered last is kept whole**, even with two large previews open side by side,
+  or with the HEAD text of the same document beside it. Not chosen: every open preview kept whole.
+- **After a large preview is closed, its entries stay** until another document cut into chunks is
+  rendered. The host sends no signal of the close. Not chosen: eviction when the preview closes, or
+  after a time with no render.
+- **The performance campaign is another change**, `perf-campaign-document-over-the-cache-bound`,
+  after this one merges.
 
 ## State on 2026-12-25 (`main` at `ab2b3c5a`)
 
@@ -50,6 +58,8 @@ evicted inside each `set`.
    what any of them used stays.
 5. **A render that fails or falls back** to the whole-document render also ends. A cache never stays
    without eviction because of an error.
+6. **A render that reads and writes no entry of a cache does not count for that cache**: it evicts
+   nothing there, and the last render that used the cache stays whole.
 
 For the sanitize cache, a "render" is one call of `rewriteSphinxHtmlChunks`, which is synchronous.
 For the highlight cache, it is one whole `renderMyst` call, by chunks or not: a document with a
@@ -57,16 +67,29 @@ footnote is never cut in chunks and depends on this cache alone.
 
 ### What "no longer previewed" means
 
-The same definition holds for each cache, in its own process: a document stops being kept whole
-**when a render of another document uses that cache**. Until then its last render stays, even if its
-preview is closed. No message about open or closed previews is added between the host and the worker.
+It is defined by a fact each cache can see in its own process: a text stops being kept whole **when
+another render uses that cache**, for another document or for the HEAD text of the same one.
 
-So each cache holds at most the entries of the last render that used it, plus its fixed bound. While
-a render runs, it can also hold what that render adds. The render worker still frees its two caches
-when it stops.
+| Cache | The render that ends the protection |
+| --- | --- |
+| Render chunks | the next render of a document cut in chunks, in the same process |
+| Highlighted code | the next render of a document with a highlighted code block, in the same process |
+| Sanitized chunks | the next page sanitized by chunks, in the host |
 
-Consequence, to state in the pull request: with two previews open, both over the bound, the first
-edit after switching from one to the other can cost a full render. The next ones are fast.
+Until then the last render stays, even if its preview is closed. No message about open or closed
+previews is added between the host and the worker.
+
+So each cache holds at most the entries of the last render that used it (or of the last overlapping
+ones), plus its fixed bound. While a render runs, it can also hold what that render adds. That is
+about one document more than today. The render worker still frees its two caches when it stops.
+
+The pull request states two consequences:
+
+- With two previews open, both over the bound, the first keystroke after going from one to the other
+  renders the evicted part again. The next ones are fast.
+- The same holds for the side-by-side view of changed blocks. `src/session/features/incomingChanges.ts`
+  has the HEAD text rendered through `src/session/features/baselineDiff.ts`, with the same caches.
+  The chunks that both texts have are used by both renders and stay.
 
 ### Code
 
@@ -89,41 +112,57 @@ named in the pull request as not done.
 
 ### Requirements and changelog
 
-- `SwRS-MDOKFSTUDIO-WORK-015`: a new scenario, a one-word edit in a document of more than 256 chunks
-  renders and sanitizes again only the changed chunk; and the memory rule in its verification notes.
+- `SwRS-MDOKFSTUDIO-WORK-015`: a new scenario, with the next free number at the time of the change.
+  A one-word edit in a document of more than 256 chunks renders and sanitizes again only the changed
+  chunk. The memory rule goes in its verification notes.
 - `SwRS-MDOKFSTUDIO-GFM-007`: its "Internal (cache)" note says "400 blocks, about 4 million
   characters"; it takes the new rule.
+- `@implements_req` markers:
+
+| Code | Markers today | Marker to add |
+| --- | --- | --- |
+| `renderChunkedDocument`, `incrementalRender.ts` | none (`WORK-015` is on `splitIntoRenderChunks`) | `SwRS-MDOKFSTUDIO-WORK-015` |
+| `rewriteSphinxHtmlChunks`, `incrementalSanitize.ts` | `TRUST-022` | `SwRS-MDOKFSTUDIO-WORK-015`, beside it |
+| the eviction at the end of a render, `boundedCache.ts` | none | `SwRS-MDOKFSTUDIO-WORK-015` and `SwRS-MDOKFSTUDIO-GFM-007` |
+
+- `SwRS-MDOKFSTUDIO-TRUST-022` does not change: it states that the page is the same, not what is
+  sanitized again.
 - `@tests_req` markers on the new tests, `just requirements-update`, and a dated entry in
   `requirements/tiers/log.md`.
 - One `perf:` line under `## Unreleased` in `CHANGELOG.md`, with the figures before and after.
+- No rendered syntax changes, so the writing skill and `docs/cfm/` stay as they are.
 
-### Performance campaign
+### Changes that touch the same files
 
-- `test/probe/perfComplexDocument.ts` gets one more document, about 400 chunks, that the renderer
-  does cut in chunks (no footnote, no table of contents marker). The existing documents keep their
-  bytes, which `test/build/perfComplexDocument.test.ts` pins by SHA-256.
-- The default run of `just perf-campaign` measures it after the 2 MB launches, with the source-editor
-  keystroke journey (`live`). Its figures go in the detailed tables. It is not a KPI: that would need
-  a limit and a repeat margin.
-- It stays only if `just perf-campaign` and `just perf-kpi` together still end in 45 minutes,
-  measured. The last recorded default runs took about 25 minutes of their 38. If it does not fit, the
-  document and its launch are not added, and the pull request gives the one-time measure and says so.
-- If it stays, "Performance campaign" in `CONTRIBUTING.md` describes it.
+Both are in batch-16. Whichever merges later is rebased and keeps the intent of the others.
+
+| Change | Shared files |
+| --- | --- |
+| CR-684 `csharp-hostile-line-colouring-takes-a-mi` | `highlight.ts` (language list, comment of `MAX_COLOURED_LINE_LENGTH`), `SwRS-MDOKFSTUDIO-GFM-007.md` (new scenario, C# known issue removed), `requirements/tiers/log.md`, `CHANGELOG.md` |
+| CR-686 `renderer-labels-and-long-tag-line-linear` | `incrementalRender.ts` (`splitIntoRenderChunks`), `SwRS-MDOKFSTUDIO-WORK-015.md` (it also adds a scenario: the numbers must differ), `requirements/tiers/log.md`, `CHANGELOG.md` |
 
 ## Out of scope
 
 Named in the pull request:
 
-- The render worker stops after 5 idle minutes and loses its caches: the next render is a full one.
-- The whole document is sent from the worker to the host on each keystroke.
+1. The render worker stops after 5 idle minutes and loses its caches: the next render is a full one.
+2. The whole document is sent from the worker to the host on each keystroke.
+3. A render that is stopped ends the worker, which empties its caches
+   (`src/node-services/renderWorker.ts`). By `src/core/render/buildQueue.ts`, a newer request stops a
+   running render only when that render has run longer than max(1000 ms, twice the last build). The
+   first build always finishes. The real case is a cold render after a warm one, for example the
+   first render after the 5-minute idle stop.
 
-Also unchanged: the formula and heading caches, where chunks are cut, and which constructs send a
-document to the whole-document render.
+Also out: a document over the bound in the performance campaign or the KPIs (the other change named
+in "Goal"). This pull request gives the one-time measure at 400 chunks instead.
+
+Unchanged: the formula and heading caches, where chunks are cut, and which constructs send a document
+to the whole-document render.
 
 ## Evidence
 
-Tests C1 to C7 do not depend on the clock: they count calls. C1 to C4 fail on the old code; the pull
-request shows that failure.
+Tests C1 to C7 do not depend on the clock: they count calls or entries. C1 to C4 fail on the old
+code; the pull request shows that failure.
 
 - **C1**: render chunks. A document of more than 256 chunks (the test asserts the count) is rendered
   twice: the second render renders no chunk.
@@ -137,9 +176,10 @@ request shows that failure.
 - **C5**: memory. For each of the three caches: after a document over the bound, then another
   document that uses the cache, the entries kept beyond those of the last render fit the fixed bound,
   in count and in cost. Rendering the first document again recomputes part of it, which proves that
-  it was evicted.
-- **C6**: a render that throws, and two overlapping renders, leave the cache evicting normally
-  afterwards; neither overlapping render loses an entry it used.
+  it was evicted. A render that uses no entry of the cache evicts nothing from it.
+- **C6**: a render that throws, one that falls back to the whole-document render, and two overlapping
+  renders leave the cache evicting normally afterwards; neither overlapping render loses an entry it
+  used.
 - **C7**: same HTML. For a document of more than 256 chunks, the page after an edit with warm caches,
   and after the edit is undone, equals a render with empty caches, rendered and sanitized. The
   existing equality tests pass with no assertion changed: `chunkedRenderEqualsWhole`,
@@ -149,25 +189,15 @@ request shows that failure.
   document without a code block still does not load the highlighter.
 - **C9**: measures in the pull request, before and after on the same machine, at 200 and 400 chunks:
   one-word edit in the middle with a warm cache, for the render and for the sanitize pass; and the
-  second render of 1 600 code blocks. The pull request also gives the characters each cache holds at
-  400 chunks.
-- **C10**: campaign. Either the total times of `just perf-campaign` and `just perf-kpi` at the head,
-  45 minutes at most together, with the figure of the new document, and a test that the generated
-  document has more than 256 chunks; or the statement that it was not added, with the one-time
-  measure. The run needs an unlocked, idle Windows screen.
-- **C11**: `just check` passes on the rebased head, with the two requirements, the log and the
-  changelog line updated, and the pull request CI is green at that head.
-- **C12**: the pull request names the two out-of-scope points and the two-preview consequence.
+  second render of 1 600 code blocks. The pull request also gives the number of characters each cache
+  holds after the render of the 400-chunk document, which is what stays once its preview is closed.
+- **C11**: `just check` passes on the rebased head, with the two requirements, their markers, the log
+  and the changelog line updated, and the pull request CI is green at that head.
+- **C12**: the pull request names the three out-of-scope points, the two-preview consequence with the
+  side-by-side view of the HEAD text, and the campaign document left to the other change.
+
+C10 (the campaign document) went to the other change; its number is not used again.
 
 ## Questions for the Chief of Staff
 
-1. **Two large previews open side by side.** The specification keeps only the last rendered document
-   whole, which follows "the document being rendered keeps all its chunks". The example given to the
-   owner said "while it is shown", which could mean every open preview. Keeping them all needs the
-   host to tell the worker which previews are open, and memory then grows with their number.
-   Recommended: keep the specification as written.
-2. **A render stopped by a newer edit.** An edit that arrives while a render runs stops the worker
-   (`src/node-services/renderWorker.ts`), which empties its caches, so the next render is a full one.
-   With this change, renders of a large document become short and this becomes rare, but typing during
-   the first render of a 400-chunk document can still restart it. The answers do not mention it.
-   Recommended: out of scope, named in the pull request with the other two points.
+None.

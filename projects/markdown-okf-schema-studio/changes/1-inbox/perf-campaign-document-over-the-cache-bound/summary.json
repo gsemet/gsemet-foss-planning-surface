@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Performance campaign: a document larger than the render cache bound",
+  "summary": "Split from cache-cliff on the owner's word. Grilled, for the running batch, after render-caches-hold-beyond-256-chunks merges. Specification not written yet. Joins the campaign only if it still ends in 45 minutes.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "db7628d8e2418783307fe8851bc79926f28e6a5957447c0c71a859a36e98041b",
+    "intake/request.md": "1c209c1f344ef7faa58b8e98f98bf09ac46f0e264fae75fdb14721ad90fb631a"
+  },
+  "summarized": "2026-12-25T17:27:34Z"
+}

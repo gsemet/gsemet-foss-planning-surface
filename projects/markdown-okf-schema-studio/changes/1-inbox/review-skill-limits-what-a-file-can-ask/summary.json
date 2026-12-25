@@ -1,13 +1,14 @@
 {
   "schema": 1,
   "title": "Review skill: limit what a watched file can make the agent do",
-  "summary": "Grilled. Owner's answer: a comment or note in a watched file can only make the agent edit the watched files and reply; anything else is asked in the chat first. For the running batch; waits for its specification.",
+  "summary": "A comment or note in a watched file can only make the agent edit the watched files and reply; anything else is asked in the chat first. Specification written; four questions are open, two of them to answer before the work starts.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "02-answers.md": "3ca1d83d791af889c1bbe4676c20480804e7864e9c8053a0e43172b7e710dad3",
+    "03-change-spec.md": "e8f8f153bab68a6636c4086bde4a1a392ea03bddfabf3c264cc608b8d6c8e1ae",
     "intake/request.md": "b0fefcbe30fa19b681113e29309198a1a3b16850f00c3f1c16cb1a1701d3cfc1"
   },
-  "summarized": "2026-12-25T15:15:38Z"
+  "summarized": "2026-12-25T17:30:31Z"
 }
