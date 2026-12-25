@@ -1,0 +1,3 @@
+# Flaky scenario check: surface board remote status differs from local
+
+Reported by CR-682's Driver through the Foreman (batch-37, 2026-12-25). The scenario's surface-board check comparing the remote status with the local one is flaky on the base branch: a planning sync can run between the two reads, so the 'N paths changed' and 'N min ago' figures differ. Proposed fix: mask these two figures in the comparison, near line 3786 of run_scenario.py (not checked by the Chief of Staff).
