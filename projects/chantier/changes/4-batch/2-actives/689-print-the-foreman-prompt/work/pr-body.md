@@ -28,12 +28,12 @@ Grade: 2
 - The brief file gains the review steps and the cache warning, so nothing the old prompt carried is lost.
 - In direct mode the printed prompt holds the Foreman's title alone; the brief file keeps both titles.
 - The first line's template is data in `roles.yaml`, and `brief` joins the Foreman's commands there, since its card runs it.
-- The Foreman's part of `brief` moved to its own module, to keep files under the size limit.
+- The Foreman's part of `brief` moved to its own module, and its new tests to their own file, to keep files under the size limit.
 
 ## Known gaps
 
-- **UNVERIFIED:** the brief file's `Needs:` line for a Foreman is not exercised: `chantier.yaml` refuses `skills` and `tools` on that role, so no project setting produces it. The code of that line is unchanged.
-- No real Foreman was started with the new prompt; the batch's closing cost eval is its first real run.
+- The brief file's `Needs:` line for a Foreman has no test and prints only from a batch record edited by hand: `chantier.yaml` refuses `skills` and `tools` on that role, so no project setting produces it. The code of that line is unchanged.
+- No real Foreman was started with the new prompt; the next cost eval is its first real run.
 
 <details>
 <summary>Details</summary>
@@ -52,9 +52,9 @@ The Chief of Staff passes one command's output instead of composing a prompt. Th
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): run at `78da278` with the new test files, they fail
+- [x] New or changed tests (they fail on the previous code): run at `78da278` with the head's test files, 13 cases fail and 73 pass
 - [x] Local gates at `ecf3b0e`: `just check-changed origin/main` passed; the local Windows `scenario` run passed
-- [x] Evidence: before at `78da278`, after at `ecf3b0e`, the printed output of both compared by the CLI on a throwaway project
+- [x] Evidence: before at `78da278`, after at `ecf3b0e`, the output the CLI printed at each compared, on a throwaway project
 - [x] Review: approved at `ecf3b0e`
 - [x] Verified at `ecf3b0e`
 - [x] CI green at `ecf3b0e`

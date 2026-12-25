@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Fix the other timing tests that fail under load, at their cause",
-  "summary": "Specified, one open question. Thirteen timing failures from the gate logs are fixed at their cause: tests wait for the result they check, or measure processor time instead of elapsed time. No limit is raised; what cannot be reproduced is listed. Tests only, apart from small product defects.",
+  "summary": "Specified, no open question. Thirteen timing failures from the gate logs are fixed at their cause: tests wait for the result they check, or measure processor time instead of elapsed time. No limit is raised; what cannot be reproduced is listed. Tests only, apart from small product defects.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "92222c54158b149e0cf11a5ddcd786fdebdc8dc2e991a37555e89c738f8a7375",
-    "03-change-spec.md": "c1f3e1418707be0746e2fc92ee208cb301170f5dbe982834c5ea429c6d68be82",
+    "02-answers.md": "515b136ec6adceb0e8df60d33795876ceff5251d09931fc4065d3cbe7bcf1e30",
+    "03-change-spec.md": "867b71e04332512ba76f5d808c22ff98465ad02d55795b6fdf167e0b8ab2c957",
     "intake/request.md": "66becbb66a2e95439a7c070d80613580c0c5ad3840675a3b30feda39ee7e9ab8"
   },
-  "summarized": "2026-12-25T15:09:32Z"
+  "summarized": "2026-12-25T15:14:40Z"
 }

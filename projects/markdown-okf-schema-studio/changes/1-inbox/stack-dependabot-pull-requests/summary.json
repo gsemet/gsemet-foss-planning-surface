@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Put the four open Dependabot pull requests in one green stack",
+  "summary": "Specified. The four open Dependabot updates become one stack, rebased on main and green, that the owner merges bottom to top. Both Playwright packages move together in #797: split between #797 and #798, they make both fail. Four questions are open for the Chief of Staff.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "508854ed9b93f0a6ac62252f8ce2f104184d0864c2a5c92ab968b49fd8840544",
+    "03-change-spec.md": "d933554981c9924476080add16c37d8c5834f44ab358ebda0c12aa98d6be4d3c",
+    "intake/request.md": "e2c19258d4239893de9385f26f5283ee2f7978c5a18f89cfa5496807ebe2a765"
+  },
+  "summarized": "2026-12-25T15:13:26Z"
+}

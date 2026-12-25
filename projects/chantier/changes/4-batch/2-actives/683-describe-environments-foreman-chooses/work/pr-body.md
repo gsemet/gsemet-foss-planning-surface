@@ -25,7 +25,6 @@ Grade: 2
 
 ## Known gaps
 
-- **Defect, not fixed yet:** once any environment is described, `chantier models`, `models set` and the board's Configuration page fail (`models set` writes the file before failing). Do not describe environments with this build.
 - A real second machine, or one switched off, was not exercised: the Foreman reads that by the host's means.
 - Two surfaces that share one machine each count their own Drivers only.
 - A restarted watcher times a freed machine slot again from its first look, so the idle alarm for CRs that only wait can come late.

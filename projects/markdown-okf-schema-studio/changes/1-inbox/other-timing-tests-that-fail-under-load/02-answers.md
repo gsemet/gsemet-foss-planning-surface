@@ -10,3 +10,7 @@ is fixed if small, else reported. A failure that cannot be reproduced is listed 
 for the proof stays moderate: the owner complained that 128 busy processes slowed their PC.
 
 Destination: running batch batch-16.
+
+## Spec question (2026-12-25)
+
+May the tests of linear work keep their limits, measured in processor time instead of elapsed time (GFM-013 and REVIEW-021 then say so)? Owner: **"Oui, temps CPU"**.

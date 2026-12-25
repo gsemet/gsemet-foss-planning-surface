@@ -52,7 +52,7 @@ A probe on the owner's machine, already busy with other work, shows the differen
 
 There is no later result to wait for here: the work is one computation, and its cost is what the test checks.
 
-**Change**, subject to question 1:
+**Change** (owner's decision: processor time):
 
 - The limit applies to the processor time of the test's thread (`process.threadCpuUsage()`, in Node.js 24). The limits keep their values.
 - `within` in `test/shared/hostileInputs.ts` measures that way, and gets a form for asynchronous work. `quickly` in `linearScans.test.ts` and the hand-written measures use it. The failure message gives both times.
@@ -105,7 +105,7 @@ This change is about tests. A product defect that shows up is fixed here if it i
 
 ### 9. Requirements
 
-Two requirements give a limit in seconds that these tests check: `SwRS-MDOKFSTUDIO-GFM-013`, scenario S7 (under 1 s), and `SwRS-MDOKFSTUDIO-REVIEW-021`, scenario S7 (under 5 seconds). If question 1 is answered yes, they say that the time is processor time. The values stay.
+Two requirements give a limit in seconds that these tests check: `SwRS-MDOKFSTUDIO-GFM-013`, scenario S7 (under 1 s), and `SwRS-MDOKFSTUDIO-REVIEW-021`, scenario S7 (under 5 seconds). Both now say that the time is processor time (owner's decision). The values stay.
 
 A `@tests_req` marker moves with its test. `CHANGELOG.md` gets no line, unless a product defect is fixed.
 
@@ -145,8 +145,8 @@ The body has one line per row of the first table: the cause, the fix and the pro
 - **C10**: The names of the tests before and after are compared: none is missing, none is newly skipped. No limit in the changed tests is higher than before.
 - **C11**: `just check` passes on the rebased head, and the pull request CI is green at the same commit, on Linux (`static-unit`, `visual`, `equality`) and on Windows (`static-windows-unit`).
 - **C12**: The pull request body has the thirteen lines of section 10.
-- **C13**: `GFM-013` and `REVIEW-021` say what their tests measure, and `just requirements-lint` passes.
+- **C13**: `GFM-013` and `REVIEW-021` say that their limits are processor time, with the same values, and `just requirements-lint` passes.
 
 ## Questions for the Chief of Staff
 
-1. The answers say that a test waits for its result instead of a time budget. For the tests of section 1 there is nothing to wait for: the cost is the result. May they keep their limits, measured in processor time instead of elapsed time, and may `GFM-013` and `REVIEW-021` say so? Recommended: yes. The other way is to count the characters read, which needs counters in the product code.
+None. The one earlier question is answered in `02-answers.md`, and the answer is applied above.
