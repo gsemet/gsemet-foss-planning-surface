@@ -53,8 +53,8 @@ Grade: 2
 
 ## Known gaps
 
-- **UNVERIFIED:** no new Claude Code session was started on this head, so the new skill text has not been run by a session from its start.
 - **UNVERIFIED:** how Claude Code, auto mode included, matches the new quoted rule.
+- Sessions whose project sat inside another project's planning folder, a test-setup placement, sometimes passed that enclosing project with `--project`.
 - Copilot and T3 Code sessions were not run; they get the same skill text.
 - The two `uv sync` allow rules stay, although no skill makes an agent type that command any more.
 
@@ -79,14 +79,22 @@ Grade: 2
 - A steering session's first start after the update meets two permission prompts, any other session one, until the rule is accepted. A missing rule does not stop the session.
 - A session that lost the printed line runs `--print` again; it writes nothing.
 
+## Commands a new session runs
+
+At `05ae198`, up to the first `$CHANTIER` command, with `<L>` = `uv run --script "<plugin root>/skills/chantier/scripts/chantier.py"`. Most sessions in a planning surface wrote `--project` before the flag, which the launcher now accepts.
+
+- Chief of Staff, planning surface: `<L> --project "<folder>" --sync`, `<L> --project "<folder>" --print`, `$CHANTIER brief chief-of-staff`.
+- Griller, planning surface: `<L> --project "<folder>" --print`, `$CHANTIER brief griller`.
+- No planning surface: `<L> --sync` (Chief of Staff only), `<L> --print`, `$CHANTIER brief <role>`.
+
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
-- [ ] Evidence
-- [ ] Review
-- [ ] Verified
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates: None: the PR's CI is the pre-push gate
+- [x] Evidence: before at `d4fbaed` (`--project` first gave a usage error), after at `05ae198`
+- [x] Review: approved at `05ae198` (carried from `677a1b7`)
+- [x] Verified at `05ae198`
+- [ ] CI green at `05ae198`
 
 </details>
 
