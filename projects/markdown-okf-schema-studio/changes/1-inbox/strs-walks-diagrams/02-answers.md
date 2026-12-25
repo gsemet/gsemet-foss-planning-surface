@@ -17,3 +17,8 @@ From the grill of `strs-walks-trust` (the owner, 2026-12-25), whose specificatio
 - One test may carry both markers when the product under test is the built package itself (walks-trust-Q2).
 - The waiver shows at the final coverage-mode switch, not before (walks-trust-Q1).
 - Any other exception to the strict marker rule is a question to the owner.
+
+## Questions of the specification (2026-12-25), settled by the Griller, told to the owner
+
+1. walks-diagrams-Q1: the `acceptance (diagrams)` job takes PlantUML from the **Ubuntu `plantuml` package**, as the `visual` job does; no download, no constitution exception. The coder checks the JAR's path on a runner.
+2. walks-diagrams-Q2: **removing an engine's file to reach "the engine is missing" is within the strict marker rule**: it sets the state the path names, on a throwaway copy; every step after it goes through the product.
