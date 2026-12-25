@@ -24,6 +24,8 @@ for tool in ("Bash", "PowerShell"):
         f'{line} --print --project "C:/s/projects/chantier"',
         f"{line} --sync",
         f"{line} --print",
+        f'{line} --project "C:/s/projects/chantier" --sync',
+        f'{line} --project "C:/s/projects/chantier" --print',
     ):
         print(tool, rule_matches(f"{tool}({rule})", tool, cmd), "<-", cmd[len(line):])
     print(tool, "PROBES matched:", [p for p in PROBES if rule_matches(f"{tool}({rule})", tool, p)], "of", len(PROBES))

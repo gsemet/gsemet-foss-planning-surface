@@ -51,12 +51,12 @@
   <printed line> seat -> exit 0: seat none | planning sync: not running: writes to the surface are refused (but the inbox's and the backlog's, written with `--unpublished`, and what `init` creates, kept on this machine unpublished; for an isolated Griller: `help griller-offline`); for the Chi
   <printed line> brief griller -> exit 0: Read <scratch>/surfdev/.git/chantier/briefs/chantier/none/none-griller.md whole, first.
   dev brief: CLI ($CHANTIER): uv run --no-sync --project "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --project "<scratch>/surfdev/projects/chantier" <command>
-  brief's CLI fact == printed line, character for character: False
+  brief's CLI fact == printed line + ' <command>', character for character: True
 == C4 (plugin mode): printed line against the brief's cli: fact, --sync
   --sync -> exit 0: plugin mode: no sync (only chantier's own checkout syncs)
   --print -> exit 0: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier"
   <printed line> seat -> exit 0: seat none
   <printed line> brief griller -> exit 0: Read <scratch>/plain/.git/chantier/briefs/plain/none/none-griller.md whole, first.
   plugin brief: CLI ($CHANTIER): uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" <command>
-  brief's CLI fact == printed line, character for character: False
+  brief's CLI fact == printed line + ' <command>', character for character: True
 == worktree git status --porcelain: (empty)
