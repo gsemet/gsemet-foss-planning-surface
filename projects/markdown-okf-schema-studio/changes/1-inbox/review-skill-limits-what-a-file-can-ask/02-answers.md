@@ -18,3 +18,5 @@ Routine points (Griller):
 7. The skill ships in the plugin: the change follows the release rules of the plugin (version, changelog line, the Copilot plugin check), and `SECURITY.md` gets a sentence if its scope paragraph needs one.
 
 Spec critic: due (the contract of a shipped skill: what an agent does unattended on the user's machine).
+
+Griller (2026-12-25), on the first specification: reviewed against the points above, nothing dropped. Its four questions wait for the critic and go to the owner with its findings, in one series.
