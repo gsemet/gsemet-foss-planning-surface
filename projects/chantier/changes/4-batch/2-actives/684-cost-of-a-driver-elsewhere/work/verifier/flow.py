@@ -115,7 +115,7 @@ def worker_calls(tag: str) -> list[dict]:
 
 def subagent(projects: Path, repo: Path, session: str) -> None:
     transcript(projects, repo, f"{session}/subagents/agent-sub-{session}",
-               [{"id": "s0", "model": "claude-haiku-4-5", "out": 700}])
+               [{"id": "s0", "model": "claude-haiku-5-5", "out": 700}])
     meta = projects / slug(repo) / session / "subagents" / f"agent-sub-{session}.meta.json"
     meta.write_text(json.dumps({"agentType": "general-purpose", "description": MARK_TEXT}),
                     encoding="utf-8")
@@ -206,6 +206,7 @@ def main() -> None:
     names = ["Held here", "On the Mac", "Moved", "Never sends", "Store gone", "Store junk",
              "Store locked", "Other provider", "Past maximum", "Queued"]
     sw.chantier("init")
+    sw.sync_gates()
     items = [sw.prepare(n) for n in names]
     m("open", *items, "--mode", "parallel", "--slots", 12, "--budget", 100, *rs.FROM_AGENTS_MD,
       show=r"^batch|budget")
@@ -218,7 +219,8 @@ def main() -> None:
 
     # the main machine's own store: the steering thread, and H's Driver with its two workers
     store(ROOT / "mt3",
-          [("thread-steer", "claudeAgent", "uuid-steer"), ("thread-loc", "claudeAgent", "uuid-loc"),
+          [("thread-steer", "claudeAgent", "uuid-steer"), ("thread-mac", "claudeAgent", "uuid-not-here"),
+           ("thread-loc", "claudeAgent", "uuid-loc"),
            ("thread-locw", "claudeAgent", "uuid-locw")],
           [("task-loc", "thread-steer", "thread-loc"), ("task-locw", "thread-loc", "thread-locw"),
            ("task-mac", "thread-steer", "thread-mac")])
@@ -300,7 +302,7 @@ def main() -> None:
         on(mac, "round", M, *lease(M), thread="thread-mac", show=r"round|context")
         cost(H, M, label="(H = same calls read on the main machine)")
         m("cost", show=r".")
-        m("cost", "--by", "driver", show=r".")
+        m("cost", "--explain", show=r"^Driver|^CR-102|Orchestr")
 
         def held_figures():
             for x in sw.batch().get("driver_figures", []):
@@ -434,14 +436,26 @@ def main() -> None:
         title("C6: close and pause pass; one CR with old figures, some with none")
         on(mac, "handback", X, "blocked", "moved and parked", *lease(X), show=r"handback|blocked")
         cost(X, N, label="(X handed back from a shell with no thread: older figures; N never sent)")
+        for x in sw.batch().get("driver_figures", []):
+            if x["cr"] == X:
+                say(f"    X figures: machine={x['machine']} received={x['received']}")
+        events = (sw.state / "4-batch" / "events.jsonl").read_text("utf-8").splitlines()
+        for e in map(json.loads, events):
+            if e.get("cr") == X and e["kind"] == "handback":
+                say("    X handback event:", json.dumps(e)[:200])
+        _, merged = rs.merge_pr(sw, pr)
+        sw.sh("git", "fetch", "--quiet", "origin", cwd=sw.work)
         for cr in (H, M, X, N, GONE, JUNK, LOCK, CODEX, BIG):
             m("agents", "set", cr, "-", "--epoch", 1, quiet=True)
-        for cr in (H, M, X, N, GONE, JUNK, LOCK, CODEX, BIG, QUEUED):
-            m("order", "abandon", cr, "--note", "probe end", quiet=True)
+        m("order", "merged", M, "--epoch", 1, show=r".")
+        for cr in (H, X, N, GONE, JUNK, LOCK, CODEX, BIG, QUEUED):
+            m("order", "drop", cr, "--note", "P1", "--epoch", 1, show=r"paused|pause|refused")
         say("batch status now:", sw.batch().get("status"),
             "| CR statuses:", sorted({c["status"] for c in sw.batch()["crs"]}))
-        m("pause", show=r".")
+        if sw.batch().get("status") != "paused":
+            m("pause", "--epoch", 1, show=r".")
         say("batch status now:", sw.batch().get("status"))
+        cost(M, X, N, label="(batch ended, before close)")
         m("close", "--yes", show=r".")
         archives = sorted((sw.state / "5-archives").rglob("batch-*.json"))
         if archives:
