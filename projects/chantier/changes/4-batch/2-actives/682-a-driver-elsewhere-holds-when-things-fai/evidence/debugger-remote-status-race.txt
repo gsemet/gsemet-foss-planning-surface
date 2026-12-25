@@ -1,0 +1,24 @@
+repro_remote_status.py (in work/debugger/), the `remote_cli` case alone; `status` lines trimmed.
+P = "planning sync: pending, <n> paths changed since <time>, 0 commits to push"
+
+base 819fd0a, --cycle
+t+13.1s status                  stored pending=9  last_cycle=09:28:24Z  git files 10          P n=9
+t+14.5s status                  stored pending=9  last_cycle=09:28:24Z  git files 10, none new  P n=9
+t+40.1s status --profile local  stored pending=10 last_cycle=09:28:55Z  git files 10, none new  P n=10
+result: 11 passed, 1 failed: a remote `status` prints what `status --profile local` prints, less the `watch:` line
+        (differences: n=9/10, and "started 0 min ago"/"started 1 min ago")
+
+head 90b9cb4, --cycle
+t+12.9s status                  stored pending=9  last_cycle=09:29:19Z  git files 10          P n=9
+t+14.4s status                  stored pending=9  last_cycle=09:29:19Z  git files 10, none new  P n=9
+t+39.6s status --profile local  stored pending=10 last_cycle=09:29:50Z  git files 10, none new  P n=10
+result: 11 passed, 1 failed: the same check, the same two differences
+
+head 90b9cb4, no option
+result: 12 passed, 0 failed, 23.8 s (the three reads: n=9, one cycle only)
+
+head 90b9cb4, one sync cycle only (first try of a fix, dropped)
+result: 11 passed, 1 failed: n=9 at both reads, "started 0 min ago" against "started 1 min ago"
+
+head 90b9cb4, --cycle --fixed (path count and age in minutes masked)
+result: 12 passed, 0 failed, 50.0 s (a cycle fell between the reads: n=9, then 10)
