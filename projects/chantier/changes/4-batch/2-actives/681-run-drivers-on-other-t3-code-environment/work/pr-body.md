@@ -74,14 +74,14 @@ Grade: 2
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `accfcaa`: long gate `scenario` on Windows passed
-- [x] Evidence: no before capture (the base has no `--environment`); after at `accfcaa`, the two-machine tests and scenario unit
-- [x] Review: approved at `accfcaa`
-- [x] Verified at `accfcaa`
-- [x] CI green at `accfcaa`
+- [x] Local gates at `819fd0a`: long gate `scenario` on Windows passed
+- [x] Evidence: no before capture (the base has no `--environment`); after at `819fd0a`, the two-machine tests and scenario unit
+- [x] Review: approved at `819fd0a`
+- [x] Verified at `819fd0a`
+- [x] CI green at `819fd0a`
 
 </details>
 
 ## Internal references
 
-CR-681 `run-drivers-on-other-t3-code-environment`, batch 37, stacked on the CR-679 branch. Specification criteria C1 to C15.
+CR-681 `run-drivers-on-other-t3-code-environment`, batch 37, stacked on the CR-686 branch. Specification criteria C1 to C15.
