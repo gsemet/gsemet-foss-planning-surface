@@ -43,9 +43,9 @@ Grade: 2
 - **UNVERIFIED:** talking to the paused Driver from another session on T3 Code (same or linked environment): it needs a session opened by hand by the user. The host rows stay marked untested.
 - **UNVERIFIED:** direct messages on Claude Code and Copilot; those hosts use the unreachable path.
 - If the forge sees a handed-over change's open wait met, `status` still prints the line that tells the steering session to take it back; clearing that wait is refused until the return, which clears it.
-- The pane does not read waits: a returned change given a new question before it is taken is not listed under "Waiting for you" there; status, Chantier Web and notifications count it.
+- Chantier Pane, the in-session board, does not read waits: a returned change given a new question before it is taken is not listed under "Waiting for you" there; status, Chantier Web and notifications count it.
 - The `cr-handover` page does not say that `order return` clears every open wait of the change, including pipeline and merge ones.
-- A timing race in the long gate's `gates` unit (two waiters for a gate slot) also happens on the base branch; it failed once here and passed on the next run.
+- A timing race in the long gate's `gates` unit (two waiters for a gate slot) also happens on the base branch; its check failed once here with the order this race gives (cause inferred, that run's workspace is gone) and passed on the next run.
 - At this head the long gate is CI's Ubuntu `scenario` job; the local Windows run passed only on an earlier state of the change, and macOS is not run before the merge.
 - `order handover` accepts a study recorded by an earlier version, which no Driver can take back after `order return`; dropping it is the way out.
 - That no agent runs the two orders without the user's word is enforced by the cards, not by the CLI.
