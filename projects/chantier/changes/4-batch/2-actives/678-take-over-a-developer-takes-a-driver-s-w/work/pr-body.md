@@ -18,18 +18,18 @@ Grade: 2
 ## Autonomous decisions
 
 - A long gate waiver given before the handover does not survive the return: the gate is owed on the user's changes unless they waive it again.
+- A handed-over change's open pipeline and merge waits still show in Chantier Web, since they ask the user nothing; its answer and approval waits are not shown.
 - The record keeps the change `blocked` with a handover object; only the published state reads `handover`, so no new record status is needed.
 
 ## Known gaps
 
-- **Open defect:** in Chantier Web a handed-over change that still has an open answer or approval wait is counted as "waiting for you", and its card keeps the waits chip. It must be fixed before merge.
-- **UNVERIFIED:** no screenshots are attached yet; they are retaken once the defect above is fixed.
 - **UNVERIFIED:** talking to the paused Driver from another session on T3 Code (same or linked environment): it needs a session opened by hand by the user. The host rows stay marked untested.
 - **UNVERIFIED:** direct messages on Claude Code and Copilot; those hosts use the unreachable path.
 - The pane does not read waits: a returned change given a new question before it is taken is not listed under "Waiting for you" there; status, Chantier Web and notifications count it.
 - The `cr-handover` page does not say that `order return` clears every open wait of the change, including pipeline and merge ones.
 - A timing race in the long gate's `gates` unit (two waiters for a gate slot) also happens on the base branch; it failed once here and passed on the next run.
-- The long gate ran on Windows here and on Ubuntu in CI; macOS is not run before the merge.
+- At this head the long gate is CI's Ubuntu `scenario` job; the local Windows run passed only on an earlier state of the change, and macOS is not run before the merge.
+- `order handover` accepts a study recorded by an earlier version, which no Driver can take back after `order return`; dropping it is the way out.
 - That no agent runs the two orders without the user's word is enforced by the cards, not by the CLI.
 
 <details>
@@ -39,6 +39,7 @@ Grade: 2
 
 - `core/handover.py` and `core/handover_record.py`: the record and the one refusal text; the proof cut at a return is in `core/heads.py` and `commands/crs.py`.
 - `commands/orders_handover.py`: the two orders.
+- Chantier Web: a handed-over change's answer and approval waits are left out of the "waiting for you" count and of its card.
 - Leases gain `suspended`; takeable, restack and due logic hold the change and those stacked above it.
 
 ## Human decisions
@@ -52,16 +53,16 @@ Grade: 2
 
 ## Impacts
 
-A new order pair, a new published state, and a new suspended lease state. The skill references grow from 731,336 to 739,510 bytes; the CR Driver's brief budget goes from 8,200 to 8,300 bytes and the Pruning Driver's from 11,100 to 11,300.
+A new order pair, a new published state, and a new suspended lease state. The skill references grow from 730,953 to 739,127 bytes; the CR Driver's brief budget goes from 8,200 to 8,300 bytes and the Pruning Driver's from 11,100 to 11,300.
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): `test_order_handover.py`, `test_order_handover_records.py`, the handover case of the scenario
-- [x] Local gates at `d6ad733`: `just mod` pass (135/135), local long gate `just scenario` (Windows) pass
+- [x] New or changed tests (they fail on the previous code): `test_order_handover.py`, `test_order_handover_records.py`, `test_web_triage.py`, the handover case of the scenario
+- [x] Local gates at `44914f4`: `just mod` pass (137/137)
 - [ ] Evidence
-- [x] Review: approved at `d6ad733`
-- [ ] Verified (at `d6ad733`: not verified, see the open defect)
-- [x] CI green at `d6ad733`
+- [x] Review: approved at `44914f4`
+- [ ] Verified
+- [ ] CI green
 
 </details>
 
