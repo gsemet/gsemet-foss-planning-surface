@@ -1,0 +1,7 @@
+test: run the test suites without the MaxListeners warning
+
+Test runs no longer start with MaxListenersExceededWarning, which looked like
+a leak and hid the start of the run. The spec report, the JUnit file and the
+name of a test file ended by a signal are unchanged.
+
+Assisted-by: Claude:Sonnet-5.6
