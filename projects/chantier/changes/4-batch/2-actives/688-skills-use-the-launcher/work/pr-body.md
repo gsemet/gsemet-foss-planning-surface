@@ -7,6 +7,7 @@ The gain is first that the mode comes from code, then less text at each skill lo
 ## Deliverables
 
 - The six skills (`chantier`, `chief-of-staff`, `configure`, `griller`, `researcher`, `status`) hold one identical, shorter paragraph: run the launcher with `--print` and carry the printed line as `$CHANTIER`; the steering session runs `--sync` once before it. Each `SKILL.md` is 1214 or 1215 bytes smaller.
+- The launcher takes `--print` and `--sync` before or after `--project`, so a session that writes the two in the other order is not stopped by a usage error.
 - `sync-checkout.md` replaces its four manual steps with one `--sync` call and a next step for each result.
 - One new allow rule for the launcher, in Bash and PowerShell forms. It is written to the user's settings only on their yes. The launcher runs any chantier subcommand, so the rule lets through what the `$CHANTIER` rule already does, plus the dev mode's sync.
 - The permissions check (P10) names that rule, says `uv run --script * *` is replaced by it, and names a stale launcher rule.
@@ -66,11 +67,12 @@ Grade: 2
 - `commands/allow_samples.py` and `commands/permissions.py`: the launcher rule rows and the stale-rule check.
 - `references/hosts/claude-code.md`, `references/topics/host-allow-broad.md`, `docs/proofs/claude-code.md`.
 - `CONSTITUTION.md`, `CONTRIBUTING.md`, `docs/protective-rules.md` (quotes only).
-- `scenario/run_scenario.py` and the tests. `launcher.py` changes in docstrings only.
+- `scenario/run_scenario.py` and the tests. `launcher.py` finds its own flag among the root options that precede a command; a command's own flag or an option's value is passed on unchanged.
 
 ## Human decisions
 
 - One new allow rule for the launcher is accepted, written only on the user's yes.
+- The launcher accepts `--project` before or after its flag, a change added to the planned scope.
 
 ## Impacts
 

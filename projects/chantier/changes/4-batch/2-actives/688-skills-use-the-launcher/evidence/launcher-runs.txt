@@ -36,3 +36,12 @@ C2, size in bytes of each SKILL.md, CRLF counted as LF (base: CR-683's branch, t
 Scenario, the unit that holds the P10 broad-rule check
   $ just scenario --unit parallel
   ok  parallel (github): 325/325 checks, 358.7 s (budget 380)
+
+Round 4, --project before or after the flag: real runs from the worktree (not committed), 2026-12-25, Windows 11
+  $ uv run --script "<worktree>/skills/chantier/scripts/chantier.py" --project <surface>/projects/chantier --print
+  $ uv run --script "<worktree>/skills/chantier/scripts/chantier.py" --print --project <surface>/projects/chantier
+  $ uv run --script "<worktree>/skills/chantier/scripts/chantier.py" --project=<surface>/projects/chantier --print
+  each: uv run --no-sync --project "<worktree>" chantier --project "<surface>/projects/chantier", exit 0
+  $ uv run --script "<worktree>/skills/chantier/scripts/chantier.py" --project <surface>/projects/chantier --version
+  chantier 0.19.0, exit 0
+  `--sync` in the dev mode was not run for real: tests/test_launcher.py runs both orders with a fake runner.
