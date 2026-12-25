@@ -17,3 +17,5 @@ Routine points (Griller):
 6. It starts after `render-caches-hold-beyond-256-chunks` is merged (`depends.json`): before, the figure would only show the known slowdown.
 
 Spec critic: not due (one document added to a manual campaign, no product behaviour).
+
+The owner (2026-12-25, Griller session "revue perf et sécurité"), verbatim, on the items filed during the specification of the lot (the two splits and the two findings of the writers): "Tu mets les nouvelles CR dans le batch"

@@ -1,12 +1,13 @@
 {
   "schema": 1,
   "title": "Place blank-line runs after a render without page-wide scans",
-  "summary": "Filed from the page-scans specification: blankRunHosts.ts scans the whole page for each blank-line run after a render. Read in the code, not measured. Not grilled, no destination; would come after page-scans.",
+  "summary": "Grilled, for the running batch on the owner's word, after page-scans merges. The specification first counts the page scans per blank-line run; if they do not grow, the item closes. Specification not written yet.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "02-answers.md": "bcb2011495ecd37adfbe41691bf6874120117d293780fc1f29017831a438c9f5",
     "intake/request.md": "51097a755dcea41549ed813ade6d94e7aa02fc4af14c4e4970ca342e54bf42af"
   },
-  "summarized": "2026-12-25T17:27:35Z"
+  "summarized": "2026-12-25T18:22:58Z"
 }
