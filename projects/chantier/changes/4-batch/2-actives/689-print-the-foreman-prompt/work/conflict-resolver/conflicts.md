@@ -1,16 +1,23 @@
-# CR-689 conflicts
-rebase: done, 49aaba2 onto origin/main 78da278, new head ecf3b0e2a8e98d026bc1dcb7643a5cf1d28bce2d (one commit)
-gate: `just check-changed origin/main` passed (1137 passed, 72 of 286 test files selected; format, lint, mypy, lock, web, release notes ok)
+# CR-689 conflicts (restack on CR-688)
+rebase: done, ecf3b0e onto d4fbaed8, new head 2fefcfcba50b24d66bf86d40a58855161b4da159 (one commit), not pushed
+gate: `just check-changed chantier/batch-37/cr-688-the-skills-run-the-cli-through-the-launc` passed (1165 passed, 73 of 293 test files; format, lint, mypy, lock, web, release notes ok)
 open: none
 
 ## CONSTITUTION.md, section `brief` (one hunk, both intents kept)
-- main (HEAD): `brief` records nothing and runs no git write, "but for the `newest@1` line below" and the copies in `work/scratch/`.
-- CR-689: for the Foreman the printed prompt opens with its numbered first line and the command reads the seat; it still records nothing and runs no git write, but for those copies.
-- Choice: CR-689's Foreman sentence, then its "It still records nothing ..." sentence with main's `newest@1` exception added; lines rewrapped. CRLF working-tree endings, no BOM, as before.
+- base: `brief` records nothing and runs no git write, except a worker's step, note and lease with `--lease <n>`; its other writes are the `newest@1` line and the `work/scratch/` copies.
+- CR-689: for the Foreman the printed prompt opens with its numbered first line, and the command reads the seat for it; it still records nothing.
+- Choice: the base's text, with CR-689's Foreman sentence before the worker's one. "It still records nothing" is dropped: the sentence just before already says so.
 
-## Auto-merged files, both sides checked (diffs against the old base 938b345 and against 78da278)
-- roles.yaml: main's `message-paused-driver` rows; CR's `session_first` (comment and foreman role) and `brief` in the foreman commands.
-- commands/brief.py: main's `inspector_lines(repo, batch, c, ...)`; CR's `foreman_facts` call, removed helpers and `session_first` template.
-- roles_data.py: main's `default_effort` and `WORKER_EFFORT` import; CR's `session_first` field and check.
-- references/concepts.md: main's Handover entry; CR's Foreman prompt sentence.
-- The other staged files were not changed by main.
+## skills/chantier/roles.yaml, foreman `commands` (one hunk)
+- base added `environments`, CR-689 added `brief`. Choice: both.
+
+## commands/brief.py (two hunks)
+- Module docstring: CR-689's reads (the Foreman's review steps and seat) with the base's exception for a worker's `--lease`. The CR's "renews no lease, appends no journal line" is dropped: untrue with that exception.
+- Imports: the base's `take_stack.stack_block`, `observation` and `places`; CR-689's removal of `foreman_title` (now used in `brief_foreman.py`).
+
+## commands/brief.py, outside the markers (auto-merge leftover)
+- `read_events` stayed imported and unused (the base moved its other user to `brief_parts`, CR-689 the last one to `brief_foreman`): lint failed, import removed.
+- Folded into the CR's commit by a second rebase on d4fbaed8 stopped on that commit (`edit`), then `git rebase --continue`.
+
+## Auto-merged files
+- The other staged files keep CR-689's changes on top of the base's; no contradiction seen.
