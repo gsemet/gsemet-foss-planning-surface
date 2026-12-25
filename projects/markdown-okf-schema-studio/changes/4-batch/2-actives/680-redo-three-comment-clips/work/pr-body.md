@@ -35,7 +35,7 @@ Three clips of the review comments page did not tell their whole story: the pict
 
 ## Impacts
 
-Readers of the review comments page see the new clips. No change to the extension. The videos were filmed on Windows only.
+Readers of the review comments page see the new clips. No visual change in the extension: only documentation files change, and on that page each of the three GIFs is replaced by the new one shown above. The videos were filmed on Windows only.
 
 ## Blast radius
 
@@ -47,7 +47,7 @@ Grade: 1, documentation files only.
 
 - The stored frame numbers have decimals (for example `x="213.99"`); the clip shows them as Studio writes them.
 - At the end of the discussion clip the reopened comment box covers part of the new picture, which is in full view for about 4 s before that.
-- The agent in the discussion clip is scripted: the scenario writes the file. Nothing on screen says a model ran.
+- The agent in the discussion clip is scripted: the script that films the clip writes the file. Nothing on screen says a model ran.
 
 ## Known gaps
 
@@ -55,11 +55,11 @@ Grade: 1, documentation files only.
 
 ## Test plan
 
-- [ ] New or changed tests: none; the existing site test of the clips on this page passes unchanged
-- [ ] Requirements: no behaviour change
-- [ ] Changelog: no user-facing change in the extension
-- [x] Local gates: `just check` on the same files as 28e9ccb (run before the last rebase), and `just clip <clip> check` for the three clips
-- [x] Review: at 28e9ccb (carried from f4e41b5)
+- [x] New or changed tests: none; the existing site test of the clips on this page passes unchanged at 28e9ccb
+- [x] Requirements: no behaviour change (only documentation files differ at 28e9ccb)
+- [x] Changelog: no user-facing change in the extension (only documentation files differ at 28e9ccb)
+- [x] Local gates: `just clip <clip> check` passed at 28e9ccb for the three clips; `just check` passed on the same files before the last rebase
+- [x] Review: at 28e9ccb (carried from f4e41b5: the rebase left the patch identical)
 - [x] CI green: every job that ran passed at 28e9ccb
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
