@@ -22,3 +22,5 @@ Routine points (Griller):
 11. The changelog line gives the figures measured and claims no more than them.
 
 Spec critic: not due (two scans, same output, tests that fail on the old code, the same shape as `long-line-scans`; the dependency patch follows an existing one of the same package).
+
+Griller (2026-12-25), on the specification: reviewed against the eleven points, nothing dropped, no question. Kept from the writer: a third scan of the same citations rule is in, under point 2 (the citation expression on a long key followed by a line break: 14.4 s at 50 KB today), with its own cost test, whose counting method was not tried; `parseLinkLabel` stays called exactly as today; `SwRS-MDOKFSTUDIO-PREVIEW-011` gets a wider title and statement, since it speaks of directives only. Measured on the prototype of CR-693 applied in memory, one run each, with times that varied by up to a factor of three: a 50 KB line of `[` goes from 5.3 s to 0.1 to 0.3 s; the pull request measures again on the merged code. No other scan then holds such a line at seconds. The specification is final.

@@ -21,7 +21,7 @@ This change comes after `strs-walks-trust` (CR-697), which builds the walk bench
 
 ## Decisions
 
-All are the owner's, from the grill of the parent item and of `strs-walks-trust`.
+The first ten are the owner's, from the grill of the parent item and of `strs-walks-trust`. The last two answer the questions of this specification's first version; the Griller settled them on 2026-12-25 and told the owner.
 
 | Decision | What it means here |
 | --- | --- |
@@ -34,7 +34,9 @@ All are the owner's, from the grill of the parent item and of `strs-walks-trust`
 | Strict marker rule unchanged (2026-11-26) | A walk makes every step through the product: no page message posted by the test, no test hook, no faked answer of the host. |
 | One test may carry both markers when the product is the built package (walks-trust-Q2) | Not used: the product of these eight use cases is the editor. |
 | The waiver shows at the final coverage-mode switch (walks-trust-Q1) | Nothing about the waiver is built here. |
-| Any other exception to the strict marker rule goes to the owner | See the questions at the end. |
+| Any other exception to the strict marker rule goes to the owner | None is needed. The coder stops if one seems to be. |
+| The `acceptance (diagrams)` job takes PlantUML from the Ubuntu package `plantuml`, as `visual` does (walks-diagrams-Q1) | Section 5. No download and no exception in the constitution. The coder checks the path of the JAR on a runner. |
+| Removing an engine's file to reach "the engine is missing" is within the strict marker rule (walks-diagrams-Q2) | DIAG-006 S3 and DIAG-008 S3. It sets the state the path names, on a throwaway copy. Every step after it goes through the product. |
 
 ## State at `c1884361`
 
@@ -53,7 +55,7 @@ These are additions to `test/walks/bench.ts`, each one an option that the other 
 | **Files that change.** A file written through the bench tells the session's watchers, as a disk does. | DIAG-004 S1, DIAG-007 S1 |
 | **User settings that change.** The walk sets a setting as the writer does, and the session hears of it. | DIAG-003 S1 |
 | **Programs that really run.** The process port is the product's own `createNodeProcessRunner()` (`src/node-services/processRunner.ts`), wrapped only to record what was started. | DIAG-003 S1 |
-| **An engine that is not there.** The bench does not serve one named file of `out/bundle/`. | DIAG-006 S3, DIAG-008 S3 |
+| **An engine that is not there.** The bench does not serve one named file of `out/bundle/`; the file itself stays on the disk (walks-diagrams-Q2). | DIAG-006 S3, DIAG-008 S3 |
 | **Documents opened.** What the host was asked to open is recorded at the `Navigation` port. | DIAG-007 S3 |
 
 For DIAG-003 S1 only, the workspace folder is a real temporary folder, because the program starts in it. Files outside that folder (the JAR, Java) are read from the disk.
@@ -99,14 +101,14 @@ Notes for the coder:
 
 **`test/integration/realInput/liveChart.ts`**: `scenarioLiveChart` already draws a chart in the real window, changes the theme, hovers a bar and listens for policy violations. It is completed in place into the walk of DIAG-005 S1: the directive and image link forms, a Vega chart, the CSV file and the check of the colours. It takes `@accepts_req`, and keeps its two SwRS markers, its assertions and its capture `diagrams/r01-live-chart-hover`. It stays in the integration run, as the other accepted walks of `test/integration/realInput/` do.
 
-**`test/integration/acceptance/diagrams.vsix.acceptance.ts`**, the window with the VSIX really installed (built by CR-697): DIAG-006 S3 and DIAG-008 S3. Their last step needs an engine that is not there. The test deletes `out/bundle/excalidrawPreview.js`, then `out/bundle/drawioPreview.js`, from the installed copy (`STUDIO_ACCEPTANCE_EXTENSION`), and opens the document again. That copy is in the launch's temporary folder and is removed with it. The checkout's own `out/bundle/` is never touched. As in every VSIX file, neither `extensionApi.ts` nor `support.ts` is imported.
+**`test/integration/acceptance/diagrams.vsix.acceptance.ts`**, the window with the VSIX really installed (built by CR-697): DIAG-006 S3 and DIAG-008 S3. Their last step needs an engine that is not there. The test deletes `out/bundle/excalidrawPreview.js`, then `out/bundle/drawioPreview.js`, from the installed copy (`STUDIO_ACCEPTANCE_EXTENSION`), and opens the document again as a user does (walks-diagrams-Q2). That copy is in the launch's temporary folder and is removed with it. The checkout's own `out/bundle/` is never touched: before it deletes, the test checks that the file lies outside the checkout. Each acceptance file has its own launch and its own copy, so the missing engine cannot reach the checks of another file. Within this one, each walk deletes only its own engine, after its other steps. As in every VSIX file, neither `extensionApi.ts` nor `support.ts` is imported.
 
 No other existing test can be completed into a walk. The page tests of a click, a broken source or a missing engine (`test/page/excalidraw*.test.ts`, `drawio*.test.ts`, `diagramFile*.test.ts`) have no host. They stay, with their markers.
 
 **The real JAR (DIAG-003 S1).** Both walks run a real PlantUML JAR with a real Java. They take the JAR from the variable `STUDIO_PLANTUML_JAR`, else from the Ubuntu package (`/usr/share/plantuml/plantuml.jar`; the coder checks this path on a runner).
 
 - With no JAR or no Java, the walk is skipped with a message on a developer's machine. It fails in CI.
-- The job `visual` already installs the package (`just dev-ci visual`). The job `acceptance` does not: see question 1.
+- The job `visual` already installs the package (`just dev-ci visual`). The diagrams shard of `acceptance` installs it too, see section 5.
 - The settings are put back at the end of the acceptance walk.
 
 ### 4. The 31 scenarios with no test marker
@@ -138,16 +140,26 @@ The rules are those of CR-505:
 
 ### 5. CI wiring
 
-- `.github/workflows/ci.yml`: the matrix of `acceptance` becomes `[diagrams, trust-security]`, the order of `e2eGroups.ts`. `test/build/test_workflows.py` checks it.
+**The matrix and the time limits**
+
+- `.github/workflows/ci.yml`: `diagrams` joins the matrix of `acceptance`, in the order of `e2eGroups.ts`. With no other new group, it becomes `[diagrams, trust-security]`; another walk change may have added its own group by then. `test/build/test_workflows.py` checks it.
 - The job allows 5 minutes and its test step 3, set from the trust shard alone. The diagrams shard has 17 walks and two windows, so both limits are set again from the first heavy run, by the existing rule: about twice the slowest shard's healthy time, never above 30 and 20 minutes, and never raised to make a red run pass.
 - For that first run, the limits are set to 30 and 20 on the branch, then lowered before the pull request is ready.
 - The "Tested by" walks run in the job `visual`, by the pattern CR-697 adds to `test:breakout`. No job and no trigger is added.
 
+**PlantUML in the diagrams shard (walks-diagrams-Q1)**
+
+- `justfile`: `just dev-ci` gets a stage `plantuml`. It does what `just dev-ci` does, then installs the Ubuntu packages `plantuml` and `graphviz` with the code of the `visual` stage: from the cached archives first, from the mirror only when they are not enough. It installs no Playwright Chromium, which this job does not use (rule 4 of `ci.guidelines.md`). The code is shared, not copied, and the `visual` stage behaves as before.
+- `ci.yml`, job `acceptance`: for `diagrams` only, the job names the runner image and restores the archives that `visual` saves (`apt-archives-visual-...`), then calls `just dev-ci plantuml`. It never saves that cache, as `visual` is its only writer. The other groups keep `just dev-ci` and install nothing more.
+- Two tests ask today for the same set-up steps in several jobs: `test_the_acceptance_job_runs_one_window_job_per_group_within_its_own_budget` (`test/build/test_workflows.py`, against `integration`) and `test_the_perf_step_runs_ci_perf_under_xvfb_and_the_reports_are_uploaded_whatever_happens` (`test/build/test_perf_workflows.py`, `perf` against `acceptance`). They keep that intent: apart from the PlantUML set-up, the steps are still equal. A new assertion says that this set-up is for `diagrams` only. The pull request says why the two assertions change (constitution, section 3).
+- The coder checks the path of the JAR on a runner with `dpkg -L plantuml`, in the first heavy run. If it is not `/usr/share/plantuml/plantuml.jar`, both walks take the path found.
+
 ### 6. Requirements and documentation
 
-- `requirements/guidelines/project.guidelines.md`, "Benches": the groups with an acceptance file are now `diagrams` and `trust-security`.
+- `requirements/guidelines/project.guidelines.md`, "Benches": `diagrams` joins the groups with an acceptance file. The section also says that a walk may remove an engine's file from a throwaway copy to reach "the engine is missing" (walks-diagrams-Q2).
 - `docs/how-we-test.md`: the line "Groups with acceptance files", what the VSIX window now accepts, and the real JAR. `test/site/howWeTest.test.ts` checks the line.
 - `CONTRIBUTING.md`: `STUDIO_PLANTUML_JAR`, beside the other test variables.
+- The stage `just dev-ci plantuml` is named where the stages are described: the comment above the recipe in the `justfile`, `AGENTS.md`, `.agents/guidelines/ci.guidelines.md` (rule 4, and the limits of rule 11 when they change) and the comment of `ci.yml` that lists the jobs installing Ubuntu packages.
 - SwRS notes that stop being true are corrected. Two are known: `SwRS-MDOKFSTUDIO-DIAG-036` says that no test clicks in a real window, and `SwRS-MDOKFSTUDIO-DIAG-012` that the wait for an open editor has no session test.
 - `just requirements-update`, its generated files, and a dated entry in `requirements/tiers/log.md`.
 
@@ -162,9 +174,11 @@ The text of the eight StRS does not change. DIAG-001 and DIAG-002 are approved, 
 | Windows, pull request | not run | not run | not run |
 | Linux, push to `main` | `visual` | `visual`, never skipped | `acceptance (diagrams)`; the live chart in `integration` |
 
-**What a runner lacks** compared with a developer's machine: an installed VS Code (it is downloaded), a real display (Xvfb stands in) and, in the job `acceptance`, PlantUML.
+**What a runner lacks** compared with a developer's machine: an installed VS Code (it is downloaded), a real display (Xvfb stands in) and PlantUML, which `visual` and the diagrams shard of `acceptance` install from the Ubuntu package.
 
-**What only CI can prove**: the JAR of the Ubuntu package in both columns, the installed VSIX under Xvfb, and the time added to `visual`, `integration` and `acceptance`.
+**What is proved before the push**: the workflow tests (`test_workflows.py`, `test_perf_workflows.py`), and the JAR walk on a machine with a JAR and Java.
+
+**What only CI can prove**: `just dev-ci plantuml` on a runner, with the archives `visual` cached; the path of the JAR and its drawings in both columns; the installed VSIX under Xvfb; and the time added to `visual`, `integration` and `acceptance`.
 
 ## Out of scope
 
@@ -191,6 +205,7 @@ Every check reads the files of the head under test.
 - **C11**: `just check` passes, `check-markers` and `requirements-lint` included, with no growth of a baseline.
 - **C12**: the pull request CI is green at the final head. The pull request gives the time of `visual` before and after (440 s of its 12 minutes on `main` at run 51828128037, before CR-697).
 - **C13**: the difference with the base holds no file under `src/`, and no StRS carries `acceptance_exemption: true`.
+- **C14**: in the heavy run of C5, the log of `acceptance (diagrams)` shows `just dev-ci plantuml`, the version of the Ubuntu package and the path of its JAR, which is the one the DIAG-003 S1 walk ran. The log of `acceptance (trust-security)` shows no PlantUML install. The workflow tests fail when the PlantUML set-up is removed from the diagrams shard or given to every group. The difference with the base adds no download address and does not touch the constitution.
 
 ## The coder stops and reports when
 
@@ -203,9 +218,4 @@ Every check reads the files of the head under test.
 
 ## Questions for the Chief of Staff
 
-1. **Where does the `acceptance (diagrams)` job get PlantUML?** DIAG-003 S1 needs a real JAR in real VS Code, and that job installs none. The grill says "CI unchanged" about when jobs run, not about what they install.
-   - **Recommended:** the diagrams shard installs the Ubuntu package `plantuml`, as `visual` already does, through a new stage of `just dev-ci`. No new source of dependencies. `test_workflows.py` asks today for the same set-up steps as `integration`, so that test changes with it.
-   - Otherwise: a JAR downloaded from the PlantUML release at a pinned checksum. That needs a new exception in the constitution, section 5.
-   - Until this is answered, the "Accepted by" of DIAG-003 S1 cannot run in CI. The other 17 paths do not depend on it.
-2. **May the "engine is missing" step be made by taking the engine's file away?** DIAG-006 S3 and DIAG-008 S3 name that state, and no action of a user leads to it. The walks delete the file from the disposable installed copy, and the bench does not serve it. Nothing is posted, hooked or faked, so this specification reads it as inside the strict marker rule.
-   - **Recommended:** yes. If it counts as an exception, it is the owner's to agree, limited to these two paths.
+None. The two questions of the first version were settled on 2026-12-25 (walks-diagrams-Q1 and Q2, see "Decisions").

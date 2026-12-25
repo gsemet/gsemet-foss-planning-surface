@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Read wiki links and citations of a long line in linear time",
+  "summary": "Specified, for the running batch, after CR-693 merges. Wiki links and the citations rule of markdown-it-myst (an in-memory patch) read a long line once: on a prototype, a 50 KB line of brackets goes from about 5 s to under 0.3 s, same HTML. No critic due.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "3234e175bfb2e2cae065e414b250bb7e1ca210af417b0254d2c29b1052af2fdc",
+    "03-change-spec.md": "690b8f63ad7a6500349763931cf8305eddb8f8c1f25f195530119e22994b850f",
+    "intake/request.md": "e964203418d00ae7a0921017f10076c227dcd75a1dab82080045dae12d5f4ec9"
+  },
+  "summarized": "2026-12-25T22:00:48Z"
+}
