@@ -196,7 +196,8 @@ class Api:
             status, raw = e.code, e.read().decode()
         log(f"$ POST /api/v1/call/{op} {json.dumps(body or {})[:300]} -> {status} ({len(raw)} bytes)")
         try:
-            return status, json.loads(raw)
+            frame = json.loads(raw)
+            return status, frame['data'] if isinstance(frame.get('data'), dict) else frame
         except ValueError:
             log(f"    {raw[:200]}")
             return status, raw
@@ -234,12 +235,7 @@ def api(which: str) -> None:
     check(f"{label}: `project.state` answers 200", status == 200, f"{status}")
 
     # the Griller's read of its model
-    item = "alpha"
-    if surface_side:
-        stage = root / "projects" / "demo" / "changes"
-        item = next(p.name for p in sorted(stage.rglob("*")) if p.is_dir() and p.name.endswith("-a"))
-    else:
-        item = next(p.parent.name for p in sorted((root / ".agents").rglob("01-intent.md")))
+    item = "a" if surface_side else "alpha"
     status, got = call("griller.get", {"project": home, "item": item})
     keep("griller.get", got)
     check(f"{label}: `griller.get` answers 200, available, with a model",
