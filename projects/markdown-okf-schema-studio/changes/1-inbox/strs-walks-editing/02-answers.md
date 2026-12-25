@@ -12,3 +12,8 @@ Decisions of the parent item's grill (its `02-answers.md`, 2026-11-26 to 2026-12
 
 Destination: running batch batch-16.
 Spec critic: no (tests and requirement markers).
+
+From the grill of `strs-walks-trust` (the owner, 2026-12-25), whose specification defines the shared bench `test/walks/`; read it:
+- One test may carry both markers when the product under test is the built package itself (walks-trust-Q2).
+- The waiver shows at the final coverage-mode switch, not before (walks-trust-Q1).
+- Any other exception to the strict marker rule is a question to the owner.

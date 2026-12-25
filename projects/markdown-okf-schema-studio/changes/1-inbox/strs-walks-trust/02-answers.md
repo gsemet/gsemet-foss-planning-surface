@@ -12,3 +12,11 @@ Decisions of the parent item's grill (its `02-answers.md`, 2026-11-26 to 2026-12
 
 Destination: running batch batch-16.
 Spec critic: no (tests and requirement markers).
+
+## Questions of the specification (the owner, 2026-12-25)
+
+1. walks-trust-Q1: **The waiver shows at the final switch only** (last change of the series); nothing temporary now. Replaces strs-acceptance-Q6's "in the first change".
+2. walks-trust-Q2: **Yes, one test may carry both markers when the product is the built VSIX**: one real install and package gives both columns.
+3. walks-trust-Q3: **TRUST-005 S2 gets its "Tested by" from a test that reads the packaged VSIX** (name and icon), an exception to the strict marker rule limited to this path; the real view is walked by the acceptance test.
+
+The specification already follows these three answers: its questions are closed.

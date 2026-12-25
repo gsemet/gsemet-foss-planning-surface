@@ -59,3 +59,6 @@ The split: one change per product scope (13, `embed` included: it has no "Tested
 
 Destination: running batch batch-16.
 Spec critic: no (tests and a requirements check).
+
+- 2026-12-25, the owner, walks-trust-Q1: the waiver under both columns shows with the coverage-mode switch, so **in this last change** (replaces strs-acceptance-Q6's "in the first change"); okf-schema draws the pages and ignores waivers in the present mode.
+- 2026-12-25, the owner, walks-trust-Q2 and Q3: one test may carry both markers when the product is the built VSIX; TRUST-005 S2 takes its "Tested by" from a test reading the packaged VSIX, an exception limited to that path.

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Read wiki links and citations of a long line in linear time",
+  "summary": "Grilled, for the running batch on the owner's answer; starts after CR-693 merges. Two scans keep a 50 KB line of brackets at about 5 s: the wiki link expression and the citations rule of markdown-it-myst (an in-memory patch). Writer waits for a slot.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "5bd8914e1bd5960c613d4b095a61e088847de666cdd6116518ab04f45faec21e",
+    "intake/request.md": "e964203418d00ae7a0921017f10076c227dcd75a1dab82080045dae12d5f4ec9"
+  },
+  "summarized": "2026-12-25T21:24:40Z"
+}
