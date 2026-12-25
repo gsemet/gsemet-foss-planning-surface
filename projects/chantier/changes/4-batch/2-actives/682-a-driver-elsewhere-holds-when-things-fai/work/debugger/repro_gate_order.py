@@ -114,10 +114,11 @@ def e2(w) -> None:
         while time.monotonic() < deadline and len(tickets()) < n:
             time.sleep(0.05)
 
-    w.sh("git", "config", "core.autocrlf", "false")
     (w.work / "chantier.yaml").write_text("long_gate:\n  parallel: 2\n", encoding="utf-8")
     first = spawn(one, "a1")
-    s.lock_names(w, f"{one} pid")
+    if not s.lock_names(w, f"{one} pid"):
+        first.kill()
+        raise SystemExit(f"the first gate took no slot: {first.communicate()}")
     second = spawn(two, "a2")
     s.lock_names(w, f"{two} pid", 2) and s.lock_names(w, " pg", 2)
     wait3 = spawn(three, "a3", hold=False)
