@@ -1,11 +1,13 @@
 """Run only the E2 block of the gates unit's `gate_parallel` case, in a scratch world.
 
-usage: uv run --no-sync --project <any checkout with a .venv> python repro_gate_order.py <checkout> [--delay]
+usage: uv run --no-sync --project <any checkout with a .venv> python repro_gate_order.py <checkout> [--delay] [--fixed]
 
 `--delay` makes CR-104's `gate` wait 6 s after it has released its slot and before it records its
 result (in `_finish`, outside the lock), as it may on a loaded machine. No file of the checkout is
 changed: the four `gate` commands go through this file (`--shim`), which wraps `_finish` and the
 lock and writes when each gate took its slot, freed it and recorded its result.
+`--fixed` tries the proposed change of the scenario: the two waiters' suites are held too, and
+each is released only once the one before it has recorded.
 """
 
 import argparse
@@ -63,6 +65,7 @@ if sys.argv[1] == "--shim":
 
 checkout = Path(sys.argv[1]).resolve()
 DELAY = "--delay" in sys.argv[2:]
+FIXED = "--fixed" in sys.argv[2:]
 sys.dont_write_bytecode = True
 os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
 sys.path.insert(0, str(checkout / "scenario"))
@@ -121,13 +124,25 @@ def e2(w) -> None:
         raise SystemExit(f"the first gate took no slot: {first.communicate()}")
     second = spawn(two, "a2")
     s.lock_names(w, f"{two} pid", 2) and s.lock_names(w, " pg", 2)
-    wait3 = spawn(three, "a3", hold=False)
+    wait3 = spawn(three, "a3", hold=FIXED)
     wait_tickets(1)
     time.sleep(1.1)
-    wait4 = spawn(four, "a4", hold=False)
+    wait4 = spawn(four, "a4", hold=FIXED)
     wait_tickets(2)
     release("a2")
-    outs = [p.communicate(timeout=240) for p in (second, wait3, wait4)]
+    if FIXED:
+        outs = [second.communicate(timeout=240)]
+        deadline = time.monotonic() + 30
+        while time.monotonic() < deadline and not (w.root / "par_a3.pid").exists():
+            time.sleep(0.05)
+        alone = (w.root / "par_a3.pid").exists() and not (w.root / "par_a4.pid").exists()
+        print(f"a3 runs and a4 does not: {alone}")
+        release("a3")
+        outs.append(wait3.communicate(timeout=240))
+        release("a4")
+        outs.append(wait4.communicate(timeout=240))
+    else:
+        outs = [p.communicate(timeout=240) for p in (second, wait3, wait4)]
     release("a1")
     outs.append(first.communicate(timeout=240))
     events = (w.folder() / "events.jsonl").read_text("utf-8").splitlines()
@@ -155,5 +170,5 @@ try:
     e2(world)
 finally:
     left = s.remove_tree(tmp)
-    print(f"{checkout.name} delay={DELAY}: {time.monotonic() - began:.1f} s; "
+    print(f"{checkout.name} delay={DELAY} fixed={FIXED}: {time.monotonic() - began:.1f} s; "
           f"scratch {left or 'removed'}")
