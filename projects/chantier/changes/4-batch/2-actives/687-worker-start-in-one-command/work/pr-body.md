@@ -41,14 +41,14 @@ Grade: 2
 
 ## Changes
 
-- `commands/facts.py`, `commands/brief.py`, `playbook/choice.py`: the options of the `workers:` line, using the same matching rule as the model choice.
+- `commands/facts.py`, `commands/brief.py`, `commands/brief_start.py`, `playbook/choice.py`: the options of the `workers:` line, using the same matching rule as the model choice.
 - `commands/brief.py`, `declare/brief.py`, `commands/driver_notes.py`: the step, lease, hold and note of a worker's `brief`. The roles that record a step are read from `roles.yaml` and the phase list.
 - `commands/next_lines.py`: the host's hand-back rows after `handback`.
 - `scenario/run_scenario.py`: the checks follow the new `workers:` line and `handback` output.
 
 ## Human decisions
 
-- The details follow the recommendations of the study of calls, on the project owner's word; no restatement was asked.
+- The details follow the recommendations of an earlier analysis of agents' command errors, on the project owner's word; no restatement of them was put to the owner.
 
 ## Impacts
 
@@ -57,9 +57,9 @@ A Driver copies one command per worker. `phase` run by hand works as before.
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [x] Local gates: `just scenario` passed on Windows, carried to `be72b3f` over a clean rebase
+- [x] Local gates: `just scenario` passed on Windows at `be72b3f` (carried from `c446ecf`)
 - [x] Evidence: a real run in a throwaway project at `be72b3f`
-- [x] Review: approved, carried to `be72b3f` over a clean rebase
+- [x] Review: approved at `be72b3f` (carried from `c446ecf`)
 - [x] Verified at `be72b3f`
 - [x] CI green at `be72b3f`
 
