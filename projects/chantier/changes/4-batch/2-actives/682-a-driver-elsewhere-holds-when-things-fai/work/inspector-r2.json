@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "accfcaadd01bc73e9f8ea52e801c91d6d0cc1c85", "blocking": [], "minor": ["commands/take_environment.py:97: no defect, a same-machine retake builds a new Place without the gate mark.", "commands/gate.py:150: no defect; both r1 findings are closed (51 passed in the three test_remote_* files)."], "confidence": 0.88}
