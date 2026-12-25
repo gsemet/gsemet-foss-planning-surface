@@ -23,7 +23,7 @@ flowchart LR
 | Long hostile PlantUML line | same | same |
 | Tens of thousands of sibling elements | same | same |
 | Two PlantUML JAR processes at once | a 50 ms sleep, while file data are read before a process starts | waits for the processes; a 300 ms delay on that read fails the old test only |
-| Deferred render once the inline editor closes | a fixed number of event loop turns | waits for the render, then the message; a 600 ms delay fails the old test only |
+| Deferred render once the inline editor closes | a fixed number of event loop turns | waits for the render, then the message; renders held longer than the old turn count fail the old test only |
 | CFM examples shown in the Cream theme | highlights read once, before the threads are placed | waits for highlights, target and frames; threads delivered 3 s late fail the old check only |
 | Standalone page tests (three files) | the asset build ran inside the first test's 180 s | built in a `before` hook; the build alone took 124 to 455 s on a loaded machine |
 | Saving and replying to comments on a large document | **not reproduced** in 5 runs of each with 8 busy (dropped: wrong character set, script not running); a page without a byte order mark can be read in the wrong character set, shown on a made page | page written with the mark; a timeout reports what the page held |
@@ -65,6 +65,8 @@ Grade: 1. No product code changes; the risk is a test that now lets a slow or mi
 
 - The edit equality tests once stopped three cases in a row at exactly 180 s, after cases of 8 to 20 s. That stall was not identified and this change does not claim to fix it.
 - The original cause of the other rows marked **not reproduced** is unproven.
+- The autolink selection test still ran past its 120 s limit once in 20 runs on a saturated machine, where opening its two pages took about 42 s each.
+- The repeated runs under load were made before the dependency bumps now on `main` (a newer Chromium and highlighter); CI passes with them.
 - Processor time still grows somewhat on a loaded machine; the smallest margin measured under load is 8 times the time used.
 - No timing was measured on an idle machine.
 - Seen and left unchanged: with a slow render, closing the cell editor can show the held older render before the newest one. The newest always arrives.
@@ -78,10 +80,11 @@ Grade: 1. No product code changes; the risk is a test that now lets a slow or mi
 - [x] Changed tests: with a delay or fault put in on purpose, the old tests of the reproduced causes fail and the new ones pass, as the table says
 - [x] Requirements: two SwRS updated, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [x] Local gates at `a94586b`: `just check` passed, on Windows
-- [x] Review: approved at `a94586b` (carried from `587f537`)
-- [ ] Verified
-- [ ] CI green
+- [x] Local gates at `0a076aa` (carried from `a94586b`): `just check` passed, on Windows
+- [x] Review: approved at `0a076aa`
+- [x] Repeated runs with 8 busy processes added: 20 of 20 for the unit, host and site tests of the table and the earlier fixes, 5 of 5 for the standalone pages, 19 of 20 for the autolink selection, at `0a076aa` (carried from `a94586b`)
+- [x] Verified at `0a076aa`
+- [x] CI green at `0a076aa`
 
 ## Internal references
 
