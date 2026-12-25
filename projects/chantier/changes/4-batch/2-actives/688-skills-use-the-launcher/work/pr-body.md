@@ -94,7 +94,7 @@ At `05ae198`, up to the first `$CHANTIER` command, with `<L>` = `uv run --script
 - [x] Evidence: before at `d4fbaed` (`--project` first gave a usage error), after at `05ae198`
 - [x] Review: approved at `05ae198` (carried from `677a1b7`)
 - [x] Verified at `05ae198`
-- [ ] CI green at `05ae198`
+- [x] CI green at `05ae198`
 
 </details>
 
