@@ -20,14 +20,22 @@ if not repo.is_dir():
     (repo / "AGENTS.md").write_text("# scratch\n", encoding="utf-8")
 WT = "C:/Users/gaeta/Projets/chantier.worktrees/batch-37-CR-688"
 LAUNCH = f'uv run --script "{WT}/skills/chantier/scripts/chantier.py"'
-rules = [f"{t}({LAUNCH} {flag})" for t in ("Bash", "PowerShell") for flag in ("--sync", "--print")]
+surface = "surface" in sys.argv[3:]
+prompt = f"/chantier:{skill}"
+tails = [""]
+if surface:  # a throwaway planning surface with one project, `demo` (made beforehand)
+    repo = HERE.parent / "scratch" / "v688" / "surface"
+    demo = (repo / "projects" / "demo").as_posix()
+    prompt += f" The session's project is {demo} , in the planning surface {repo.as_posix()} ."
+    tails = [f' --project "{demo}"']
+rules = [f"{t}({LAUNCH} {flag}{tail})" for t in ("Bash", "PowerShell") for flag in ("--sync", "--print") for tail in tails]
 if "brief" in sys.argv[3:]:
     rules += [
-        f'{t}(uvx --from "{WT}" chantier --skill "{WT}/skills/chantier" brief *)'
-        for t in ("Bash", "PowerShell")
+        f'{t}(uvx --from "{WT}" chantier --skill "{WT}/skills/chantier"{tail} brief *)'
+        for t in ("Bash", "PowerShell") for tail in tails
     ]
 cmd = [
-    "claude", "-p", f"/chantier:{skill}",
+    "claude", "-p", prompt,
     "--plugin-dir", WT,
     "--setting-sources", "project,local",
     "--strict-mcp-config",
@@ -44,6 +52,7 @@ env = {
 }
 p = subprocess.run(cmd, cwd=repo, env=env, capture_output=True, text=True, encoding="utf-8",
                    errors="replace", timeout=570)
+(HERE.parent / "scratch" / "v688" / f"{name}.stream.log").write_text(p.stdout, encoding="utf-8")
 home = str(Path.home())
 
 
@@ -63,7 +72,8 @@ for line in p.stdout.splitlines():
     if ev.get("type") == "system" and ev.get("subtype") == "init":
         plugins = [(x.get("name"), x.get("path")) for x in ev.get("plugins", [])]
         out.append(f"model={ev.get('model')} mode={ev.get('permissionMode')} plugins={plugins}")
-    content = (ev.get("message") or {}).get("content")
+    msg = ev.get("message")
+    content = msg.get("content") if isinstance(msg, dict) else None
     if ev.get("type") == "assistant" and isinstance(content, list):
         for c in content:
             if c.get("type") == "tool_use":
