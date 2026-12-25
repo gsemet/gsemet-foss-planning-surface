@@ -91,7 +91,7 @@ watch: not running: for the Chief of Staff, take the seat first (uvx --from "<tr
  "crs": [
   {
    "agent": null,
-   "archive_stamp": "261225-1105",
+   "archive_stamp": "<stamp>",
    "blocked_reason": null,
    "branch": "chantier/batch-01/cr-101-a",
    "context_limits": {
@@ -128,7 +128,7 @@ watch: not running: for the Chief of Staff, take the seat first (uvx --from "<tr
   },
   {
    "agent": null,
-   "archive_stamp": "261225-1105",
+   "archive_stamp": "<stamp>",
    "blocked_reason": null,
    "branch": "chantier/batch-01/cr-102-b",
    "context_limits": {
