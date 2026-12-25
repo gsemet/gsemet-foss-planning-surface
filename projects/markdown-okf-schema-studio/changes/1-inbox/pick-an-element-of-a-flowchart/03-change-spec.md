@@ -1,8 +1,8 @@
 # Pick an element of a Mermaid flowchart to comment it
 
 Short name: `pick-element`. Repository: `markdown-okf-schema-studio`. Destination: batch-16, stacked on
-`comments-on-an-element-of-a-diagram` (the **read side** below): its branch is the base of this one.
-Checked against `origin/main` at `c1884361`, before the read side.
+CR-696, `comments-on-an-element-of-a-diagram` (the **read side** below): its branch is the base of this one.
+Checked against `origin/main` at `c1884361`, before the read side, and against the read side's specification.
 
 "Answer N" is entry N of the read side's `02-answers.md`; its decisions hold here. Requirement ids are
 shortened: `REVIEW-NNN` is `SwRS-MDOKFSTUDIO-REVIEW-NNN`.
@@ -41,7 +41,12 @@ highlight, from the read side). Its colours are approximate; its French texts ar
     flowcharts only.
 12. Answer 26: this change is the write side, after the read side. Answers 13, 21, 22 and 23 (finding an
     element again, CFM 0.2, a renamed arrow end) belong to the read side and are not changed here.
-13. The other answers concern shipped work (3, 4, 5: code and image frames) or are replaced by later ones (7
+13. pick-element-Q2: an element renamed while its comment is being written makes Save a conflict that keeps the
+    typed text, the shipped rule of REVIEW-084.
+14. pick-element-Q3: on an element, the screen-reader name of the **Comment** button is "Add a comment on this
+    element".
+15. pick-element-Q1: the read side brings every piece of the left column of "What the read side brings".
+16. The other answers concern shipped work (3, 4, 5: code and image frames) or are replaced by later ones (7
     and the two of 2026-12-10 on "no element picking" and arrows).
 
 ## Words
@@ -71,6 +76,7 @@ highlight, from the read side). Its colours are approximate; its French texts ar
 | the count of the diagrams between two markers (`walk` in `inFileSource.ts`), and the element posted to the page | the number of diagrams before a start marker (`shownCode.ts`); whether the markers wrap one diagram and nothing else |
 | `src/page/modules/diagramElements.ts`: where each element is drawn, tied to its source element | the element under the pointer |
 | the highlight, its click in both modes, the badge, "Target not found" | hover, click, **Comment**, **Set target** |
+| a thread with a diagram target takes no code passage and no frame, on the page and in the host | a thread with a code or picture target takes no diagram target |
 | review skill, writing skill, CFM 0.2, the format in the user guide | picking and **Set target** in the user guide |
 
 Nothing of the left column is written a second time. A piece missing there at the head of the base branch is
@@ -82,7 +88,9 @@ reported before the first round, not rebuilt here.
 
 - `pageToHost.ts`, `pageToHostMessages.ts` and `commentMessages.ts` accept a diagram target in
   `previewCommentCreate`, `previewCommentRetarget`, `previewCommentBoxLocate` and the `place` of its answer. The
-  check is the read side's (`isDiagramTarget`); a malformed target drops the message, as for code.
+  check is the read side's, in `diagramTarget.ts`; a malformed target drops the message, as for code. The read
+  side drops every message with a diagram target and tests it (its C24): that assertion changes here, and the PR
+  says why.
 - A posted thread without a target says when its markers wrap one diagram and nothing else, on the model of
   `wrapsOnePicture`; `commentThreadData.ts` reads it.
 
@@ -95,15 +103,19 @@ reported before the first round, not rebuilt here.
   a conflict with the shipped alert "The document changed and this passage can no longer be found for sure.
   Your text is kept."
 - **The document changed while the box was open**: the element's source text is followed with the rules of a
-  passage of code (REVIEW-084), with their two alerts.
+  passage of code (REVIEW-084), with their two alerts. The element found there must still have the id, or the two
+  ends, it was picked with. If it was renamed meanwhile (`B[Review]` became `X[Review]`, or an end of the arrow
+  changed), Save is a conflict: nothing is written and the typed text is kept. The read side's search by text
+  does not apply to Save, so an arrow with a label is a conflict too.
 - **Set target** (`handleRetarget` of `comments.ts`): writes the `<target>` element alone, as one undo step. The
   element must stand at its positions in a flowchart between the markers. The thread must either have a diagram
   target, found or not, or have no target and markers that wrap that diagram and nothing else. Every refusal
   has its shipped text (REVIEW-064), "The document changed meanwhile. Try again." first.
-- **Kinds never mix.** A thread with a code or picture target takes no diagram target, and a thread with a
-  diagram target takes no code passage and no frame. Today `planCodeRetarget` and the page's `offer`
-  (`codeRetarget.ts`) look at `thread.retarget` only, and `findRetargetable` skips picture targets only: a
-  diagram thread around a note that also holds code would accept a code passage. Both sides must refuse it.
+- **Kinds never mix.** A thread with a code or picture target takes no diagram target: the page does not offer it
+  and the host refuses it. The reverse is the read side's work (`findRetargetable`, `planCodeRetarget`,
+  `planImageRetarget`, `imageRetarget.ts`) and stays as it is. `findRetargetable` skips a thread with a diagram
+  target, so its `retarget` field cannot tell whether such a thread takes another element: the rule above
+  decides.
 - A create or a retarget on an element updates the shown page without a render (REVIEW-076).
 
 ### Page (`src/page/modules/`)
@@ -122,6 +134,9 @@ Markdown copy and the HTML export do not change.
   without a thread keeps the outline and shows **Comment** beside it. Cmd/Ctrl+Alt+M then opens the box too. A
   click elsewhere, Escape, a text selection, a new drawing, a new render or a switch to edit mode removes the
   outline and the button. The click still reveals the source line in the text editor, as today.
+- **Name of the button.** On an element, **Comment** is announced "Add a comment on this element". On a text
+  selection it keeps "Add a comment on the selected text", which `showButton` (`commentCompose.ts`) sets only when
+  it creates the button: a button that goes from one to the other must change its name.
 - **An element that already has a thread**, open or resolved: a click opens that thread and shows neither
   **Comment** nor **Set target**, also while another thread is open. With two threads on one element (written
   by another tool), it opens the one that has the highlight. A thread on the whole diagram is not the thread of
@@ -166,10 +181,10 @@ Read `requirements/guidelines/requirements.guidelines.md` and `project.guideline
   with the text of the option, and the owner's review is requested on the PR.
 - **SwRS to update**: `REVIEW-010` (which click opens a thread when an element without one lies on a highlight),
   `-012` (a button without a selection), `-014` (what is sent), `-015` (invalid messages, conflict), `-062`
-  (**Set target** on an element, and not for another kind), `-063` (accepted targets), `-064` and `-075` (refused
-  kinds), `-076` (create and retarget without a render), `-084` and `-085` (followed, kept). The rows of `-012`
-  S2 and `-062` S3 on a **selection** in a diagram stay true. Check every SwRS whose `@implements_req` sits in a
-  touched function.
+  (**Set target** on an element, and not for another kind), `-063` (accepted targets), `-064` (the write and the
+  refusals of a diagram target), `-076` (create and retarget without a render), `-084` (an element followed, or
+  renamed and refused) and `-085` (its text kept). The rows of `-012` S2 and `-062` S3 on a **selection** in a
+  diagram stay true. Check every SwRS whose `@implements_req` sits in a touched function.
 - **New SwRS** (`okfreq new … --lifecycle proposed`, scope `review`, derived from
   `StRS-MDOKFSTUDIO-REVIEW-002`): picking an element and commenting it; **Set target** on an element and its write.
 - `just requirements-update`, and a dated entry in `requirements/tiers/log.md`.
@@ -201,7 +216,8 @@ shipped files read them at the head under test, never a copy.
 - **C5** Create (`test/session/`): a fence, a directive with options, and a diagram inside a list item and a
   note; the second of two diagrams of one block; markers around the top-level block, every byte of the diagram
   unchanged, one undo step, no render queued; each refusal with its text; an element followed after lines were
-  added above and after another line of the diagram changed; a conflict when its own text changed.
+  added above and after another line of the diagram changed; a conflict when its own text changed, and when only
+  its id, or an end of an arrow with or without a label, changed. Each conflict leaves the document byte for byte.
 - **C6** Messages (`test/core/protocol/`): each malformed diagram target drops the create, the retarget and the
   locate; a valid box, arrow and subgraph, with and without id, are accepted.
 - **C7** Picking, in Chromium on the real page (new file in `test/page/`): the outline is within 1.5 CSS pixels
@@ -210,12 +226,15 @@ shipped files read them at the head under test, never a copy.
   subgraph; click, **Comment**, Save posts the right target, by the button and by the shortcut; a drag, a text
   selection and each "Not offered" case, `preview.showComments` off included, show no outline and no button;
   Escape and a click elsewhere drop it; the Markdown copy and the HTML export hold no outline and no button; a
-  reload brings a typed text back on its element.
+  reload brings a typed text back on its element; a conflict on Save shows its alert and keeps the typed text. The
+  button is named "Add a comment on this element" on an element and "Add a comment on the selected text" on a
+  selection, also when one follows the other. A flowchart that the pointer never enters and no thread targets has
+  none of its places read (counted).
 - **C10** Set target (`test/session/`, `test/page/`): moves a found target, replaces a lost one, narrows a thread
   on the whole diagram; not offered, and refused by the host, on a code, picture or text thread or for a diagram
-  outside the markers; a diagram thread around a note that also holds code takes no code passage, on the page
-  and in the host; the reply draft is kept; a refusal and a missing answer are shown; only the `<target>` bytes
-  change.
+  outside the markers; a diagram thread around a note that also holds code takes another element but still no code
+  passage, on the page and in the host; the reply draft is kept; a refusal and a missing answer are shown; only the
+  `<target>` bytes change.
 - **C14** Real VS Code (new scenario in `test/integration/realInput/`, called from `run.ts`): comment a box with
   the mouse, the file holds the markers, the target and the unchanged source, one undo removes it; rename the
   label in the text editor, the highlight stays; delete the box, the badge and the line show; **Set target** on
@@ -238,13 +257,4 @@ shipped files read them at the head under test, never a copy.
 
 ## Questions for the Chief of Staff
 
-1. **The boundary with the read side.** Its specification on disk was still the one from before the split when
-   this one was written, and its writer was at work. Does its new version bring everything in the left column of
-   "What the read side brings"? The doubtful pieces are the target written as text and the user guide's
-   description of the thread.
-2. **An element renamed while its comment is being written.** The element's own text is unchanged, but its id,
-   or an end of the arrow, was changed in the document (`B[Review]` became `X[Review]`). Should Save be a
-   conflict that keeps the text, or save on the element as it is now named? Proposed: a conflict, because
-   REVIEW-084 saves only where the passage is found without doubt.
-3. **The button's name for screen readers.** The shipped **Comment** button is announced "Add a comment on the
-   selected text", which is wrong for an element. Proposed: "Add a comment on this element".
+None. pick-element-Q1 to -Q3 are settled in `02-answers.md` (decisions 13 to 15).

@@ -1,103 +1,107 @@
-# Supply chain: visible vendor pins, ignored .env, audit of what ships
+# Supply chain: the audit covers every shipped package
 
 ## Goal
 
-A reviewer sees every change to the pins of `vendor/`. A `.env` file cannot be committed or packaged by accident. The CI audit covers every npm package whose code ships in the VSIX or in the embed package, including those listed as development dependencies.
+`just audit`, and so the CI, covers every npm package whose code ships in the VSIX, in the embed package or in the Copilot canvas plugin, including packages listed as development dependencies. An advisory on a package that does not ship can be recorded with its proof, and that record never hides a new high or critical advisory.
 
 The user of the extension sees no difference.
 
+This is the second half of a split. It starts once the first half, `vendor-pins-visible-env-ignored-nanoid-fixed` (`pins-env`), is merged: that change fixes the shipped `nanoid`, without which this audit would fail on its first day.
+
 ## State today
 
-Read and measured on 2026-12-25 at `main` `ac9561e8`.
+Read and measured on 2026-12-25 at `main` `c1884361`, before `pins-env`.
 
-- `.gitattributes` marks all of `vendor/**` as `-diff`, so `vendor/drawio/SOURCE.json` and `vendor/gitleaks/SOURCE.json` show as binary files in a pull request.
-- `justfile` loads `.env`. Neither `.gitignore` nor `.vscodeignore` names it. No `.env` file is tracked.
-- `just audit` runs `npm audit --omit=dev --audit-level=high`, on the project and on `examples/embed-vite`. It skips development dependencies, but 75 of the packages bundled in the VSIX or the embed package are marked `dev` in the lock file. Most come through `@excalidraw/excalidraw`.
+`just audit` runs `npm audit --omit=dev --audit-level=high`, on the project and on `examples/embed-vite`. It skips development dependencies, but 73 of the bundled packages are marked `dev` in the lock file. Most come through `@excalidraw/excalidraw`.
 
-The full `npm audit` reports 15 affected packages, 9 of them high. They come from 9 advisories on 5 packages; the other 10 are listed only because they depend on one of those. Compared with the packages esbuild puts in the bundles:
+| What ships | npm packages bundled, by name and version (the vendored draw.io viewer counted as one) |
+| --- | --- |
+| VSIX | 274 |
+| Embed package | 282 |
+| Copilot canvas plugin | 284: those of the embed package, plus `devlop` 1.1.0 and `js-yaml` 4.3.2 |
+
+The full `npm audit` reports 15 affected packages, 9 of them high. They come from 9 advisories on 5 packages. The other 10 packages are listed only because they depend on one of those.
 
 | Package and version | Advisories | Ships |
 | --- | --- | --- |
-| `nanoid` 3.3.3, under `@excalidraw/excalidraw` | GHSA-mwcw-c2x4-8c55 (moderate), GHSA-28wg-ghj8-5hjv, GHSA-2v37-7h3g-55p8, GHSA-xwg4-73v4-xw9w (high) | **yes**, in both |
+| `nanoid` 3.3.3, under `@excalidraw/excalidraw` | GHSA-mwcw-c2x4-8c55 (moderate), GHSA-28wg-ghj8-5hjv, GHSA-2v37-7h3g-55p8, GHSA-xwg4-73v4-xw9w (high) | **yes**, in all three |
 | `nanoid` 4.0.2, under `@excalidraw/mermaid-to-excalidraw` | the same four | no |
 | `lodash-es` 4.17.21, under `langium` | GHSA-r5fr-rjxr-66jc (high), GHSA-xxjr-mmjv-4gpg (moderate) | no |
 | `minimatch` 10.2.6 | GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4 (moderate) | no |
 | `katex` 0.16.47, under `@excalidraw/mermaid-to-excalidraw` | GHSA-238p-pmpm-9mq7 (low) | no |
 
-`nanoid` 3.3.3 must therefore be fixed: it cannot be recorded as not shipped.
+`pins-env` removes the `nanoid` advisories with an override. The five others remain.
 
 ## What changes
 
-### 1. Vendor pins (`.gitattributes`)
+### 1. The lists of shipped packages (the build)
 
-- `vendor/**` keeps `-text` (the upstream bytes are not converted) and `linguist-vendored`, and loses `-diff`.
-- Only the large minified files stay `-diff`: `vendor/drawio/stencils.min.js` and `vendor/drawio/viewer-static.min.js`.
-- The other files show as text: both `SOURCE.json`, both `LICENSE` and `vendor/gitleaks/gitleaks.toml`.
-- The comment above the rule says this. No file of `vendor/` changes.
+The build gives three lists, each with the name and version of every npm package whose code is in the output. `bundledPackages` in `scripts/embed-page-assets.mjs` already computes this from an esbuild metafile.
 
-### 2. `.env` (`.gitignore`, `.vscodeignore`)
-
-- `.gitignore` ignores `.env` and `.env.*`, in every folder.
-- `.vscodeignore` leaves the same names out of the VSIX, in every folder. Its patterns are matched against the whole path, so a nested file needs `**/`.
-- There is no negated rule. An example file, if one is ever wanted, takes a name the rule lets through, such as `example.env`. This change adds none.
-
-### 3. The shipped `nanoid` (`package.json`, `package-lock.json`)
-
-Add an npm override, scoped to `@excalidraw/excalidraw`, that gives `nanoid` 3.3.18 or later in the 3.x line. This task allows that override and the lock entries it changes, and no other dependency change.
-
-Tried in a temporary copy: the scoped override moves both nested copies to 3.3.20, changes nothing else in the lock file, and removes the four `nanoid` advisories. The five others remain, none on a shipped package.
-
-### 4. The list of shipped packages (the build)
-
-- The build produces one list for the VSIX and one for the embed package, with the name and version of each npm package. `bundledPackages` in `scripts/embed-page-assets.mjs` already computes this from an esbuild metafile.
 - **VSIX:** every build of `esbuild.mjs` whose output ships. The extension, the render worker, the lazy Shiki and KaTeX files and the split Mermaid build produce no metafile today, so they need one.
-- **Embed package:** the host bundle, the render worker and the page assets. `buildPackage` in `scripts/embed-package.mjs` already gathers the host bundle and the `out/embed/page/*.packages.json` lists.
-- A package counts by name **and version**: `lodash-es` 4.18.1 is a production dependency while 4.17.21 is a development one.
-- A JavaScript file of `out/bundle` that no recorded build accounts for is an error, so a bundle added later cannot escape the audit. `drawioPreview.js` is assembled from its parts, whose metafiles count.
-- The lists are written outside `out/bundle`, so they do not ship.
+- **Embed package:** the host bundle, the render worker and the page assets. `buildPackage` in `scripts/embed-package.mjs` already gathers them, from the host's metafile and the `out/embed/page/*.packages.json` lists.
+- **Copilot canvas plugin:** the host bundle, the browser bundle and the same page assets. `scripts/copilot-canvas.mjs` already has both metafiles and builds the list for its notices.
 
-### 5. The audit (`just audit`, a new script in `scripts/`)
+Rules for all three:
 
-`just audit` keeps its two current commands and adds the audit of what ships. That step builds the lists from the current sources, so it never reads a missing or old one, then compares them with the full `npm audit --json`, development dependencies included.
+- A package counts by name **and version**: `lodash-es` 4.18.1 ships while 4.17.21 does not.
+- A JavaScript file that the build of the head writes for one of the three, and that no recorded build accounts for, is an error that names the file. A bundle added later therefore cannot escape the audit. `drawioPreview.js` is assembled from parts, whose metafiles count.
+- That rule looks only at the files this build writes. Files left in `out/bundle` by an earlier build, such as old Mermaid chunks, never fail the audit and never enter a list: the result is that of a clean checkout. `buildBundles` in `test/security/builtPackage.test.ts` already runs the project's bundle step in an empty temporary folder.
+- The lists are not part of anything that ships.
+
+### 2. The audit (`just audit`, a new script in `scripts/`)
+
+`just audit` keeps its two current commands and adds the audit of what ships. That step builds the lists from the current sources, so it never reads a missing or old one. It then compares them with the full `npm audit --json` of the project, development dependencies included.
+
+There is one threshold everywhere: high and critical advisories fail, lower ones are printed. A record is per package version; the watch on a recorded package is per package name.
 
 | Case | Result |
 | --- | --- |
-| An advisory, high or critical, on a shipped package | fails, whether or not it is recorded |
-| A recorded advisory on a package version that does not ship | passes, and is printed as recorded |
-| A new advisory, high or critical, on a package that has a record | fails |
-| A record whose package version is in a shipped list | fails: its proof is false |
-| Any other advisory (package neither shipped nor recorded, or below high) | printed, passes |
-| A record that matches no advisory any more | printed, passes |
+| An advisory, high or critical, on a shipped package version | fails, whether or not it is recorded |
+| An advisory below high on a shipped package version | printed, passes |
+| A recorded advisory, on the recorded version, which does not ship | printed as recorded, passes |
+| A new advisory, high or critical, on a recorded package that does not ship | fails |
+| A new advisory below high on a recorded package that does not ship | printed, passes |
+| A recorded advisory that still applies after the package changed version, and the new version does not ship | fails until the same pull request updates the record |
+| A record whose advisory still applies, but whose package version now ships | fails: its proof is false |
+| An advisory of any severity on a package that neither ships nor has a record | printed, passes |
+| A record that matches no advisory any more | printed, passes; the next pull request that touches the file removes it |
 | The registry gives no usable answer | fails, and says that the audit did not run |
 
-- Only a package's own advisories count, not those it is listed for through a dependency. In the npm report these are the `via` entries that are objects, matched by `range` with the installed version.
+- Only a package's own advisories count, not those it is listed for through a dependency. In the npm report these are the `via` entries that are objects. One advisory can have several entries, one per range; each `range` is matched with the installed version.
 - `npm audit` also exits with an error code when it finds advisories. The script tells that apart from a failed request by reading the JSON.
-- A failure names the advisory, its severity, its link, the package and version, and the package it ships in (VSIX, embed package or both).
+- A failure on an advisory names the advisory, its severity, its link, the package and version, and where it ships (VSIX, embed package, Copilot canvas plugin) or that it does not ship. A failure on a record names the record and what to correct.
 
-### 6. The recorded exceptions
+### 3. The recorded exceptions
 
-One JSON file next to the script, read by the audit. Each entry names one advisory, one package with its version, and the reason it does not ship. There is no wildcard and no entry for a whole package. The proof is the build's own list, checked again at each run.
+One JSON file next to the script, read by the audit. Each entry names one advisory, one package with its version, and the reason it does not ship. There is no wildcard and no entry for a whole package. The proof is the build's own lists, checked again at each run.
 
-It starts with the five advisories left after the override: two for `lodash-es`, two for `minimatch`, one for `katex`. The reasons:
+The first records are written from an audit run on the rebased base, not copied from the table above: other changes of the batch touch the same manifest and lock file (`release-split` takes `ovsx` out, CR-683 stacks Dependabot updates). Each advisory found then is fixed, if this task allows it, or recorded as not shipped.
 
-- `lodash-es` and `katex`: they come only through `@excalidraw/mermaid-to-excalidraw`, which `scripts/excalidraw-bundle.mjs` replaces with an empty module.
+On today's lock file with `nanoid` fixed, that gives five records: two for `lodash-es`, two for `minimatch`, one for `katex`. Their reasons:
+
+- `lodash-es` and `katex`: these versions come only through `@excalidraw/mermaid-to-excalidraw`, which `scripts/excalidraw-bundle.mjs` replaces with an empty module.
 - `minimatch`: only development tools use it (`@vscode/vsce`, `@stryker-mutator/core`).
 
-### 7. Requirements and documents
+This task allows no dependency change. If a shipped package has a new high or critical advisory by then, the Driver reports it instead of upgrading on its own.
 
-- A new SwRS for the audit of shipped packages, created with `okfreq new` and derived from `StRS-MDOKFSTUDIO-TRUST-006`.
-- `SwRS-MDOKFSTUDIO-DELIV-031`: scenarios S3 and S4 gain the `.env` patterns.
-- The visible vendor pins get their SwRS or scenario, as `requirements/guidelines/project.guidelines.md` asks.
-- The comment of the `audit` recipe, "Security tests" in `docs/how-we-test.md`, and a short passage in `CONTRIBUTING.md` on what to do when the audit fails: fix first, record only what does not ship.
-- "Dependency overrides" in `CONTRIBUTING.md` gains the `nanoid` override, with its reason and when to remove it.
+### 4. Requirements and documents
+
+- A new SwRS for the audit of shipped packages, in the scope `delivery`, created with `okfreq new` and derived from `StRS-MDOKFSTUDIO-TRUST-006`, with its markers and a dated entry in `requirements/tiers/log.md`.
+- The comment of the `audit` recipe in the `justfile`, and the comment of `ci-static` where it explains why the audit runs on Linux only: the audit now also builds.
+- "Security tests" in `docs/how-we-test.md`, which speaks of an audit of the production dependencies.
+- A short passage in `CONTRIBUTING.md` on what to do when the audit fails: fix first, record only what does not ship, update a record when its package changes version.
+- `.agents/guidelines/ci.guidelines.md`, rule 11: the figures of `static` (see "CI").
 
 ## CI
 
-No job is added. The audit still runs in the job `static` only, through `just ci-static checks`: `ubuntu-latest`, Node.js from `.nvmrc`, dependencies from `just dev-ci`, Git LFS files present, no earlier `out/`, access to the npm registry.
+No job is added. The audit still runs in the job `static` only, through `just ci-static checks`: `ubuntu-latest`, Node.js from `.nvmrc`, dependencies from `just dev-ci`, Git LFS files present, no earlier `out/bundle`, access to the npm registry. On a developer's machine, `just ci-static` and `just preflight` run it too, on Windows included.
 
-The new step builds the bundles there, so the job gets longer. Its limit is 8 minutes, and it took 3.4 minutes (median) and 4.6 (maximum) in the runs recorded in `.agents/guidelines/ci.guidelines.md`. The limit is not raised. Only the first CI run can prove the duration.
+The new step builds the bundles, so the job gets longer. It took 3.4 to 5.0 minutes in the last five runs on `main`, with a limit of 8. On a Windows machine the bundle step took 73 seconds and the canvas step 23; this says nothing about the CI runner, and only the pull request's own runs prove the duration.
 
-The job must be green on `main` at the merge. Advisories change without a commit, so the audit is run again on the rebased head just before the merge. A new advisory found then is handled as above.
+Rule 11 of `.agents/guidelines/ci.guidelines.md` sets a job's limit at about twice its healthy duration, and forbids raising one to make a slow or flaky run pass. The `static` figures in that rule (median 3.4, maximum 4.6) and the job's limit are therefore restated from the pull request's runs, by the rule's own "about twice". When the limit changes, `.github/workflows/ci.yml` and the guideline change together, and the pull request gives the measured durations.
+
+The job must be green on `main` at the merge. Advisories change without a commit, so the audit is run again on the rebased head just before the merge. A new advisory found then is handled as in section 3.
 
 ## Out of scope
 
@@ -107,30 +111,25 @@ The pull request names the first three:
 - the unpinned `npm-check-updates` of `just update`;
 - the Claude Code and Codex plugin catalogs that serve `main`.
 
-Also unchanged: the draw.io viewer, which is vendored and unknown to npm, so this audit does not cover it; and any upgrade other than `nanoid`.
+Also out: the visible vendor pins, the `.env` rules and the `nanoid` override, which are `pins-env`; the draw.io viewer, which is vendored and unknown to npm, so this audit does not cover it; and any dependency change.
 
 ## Evidence
 
-Checks on `.gitattributes`, `.gitignore`, `.vscodeignore`, the lock file and the exceptions read the repository's own files at the head under test. Prepared reports and lists serve only for cases those files cannot hold.
+Checks on the lock file, the lists and the records read the repository's own files at the head under test. Prepared reports and lists serve only for cases those files cannot hold. The missing ids belong to `pins-env`.
 
-- **C1**: `git check-attr diff` on every tracked file of `vendor/` gives `unset` for the two minified files and only for them; `text` stays `unset` for all. The test fails on the code before this change.
-- **C2**: in a temporary repository with the project's `.gitattributes`, a changed `SOURCE.json` gives a text diff with its old and new lines, and a changed `.min.js` gives a binary one.
-- **C3**: with the project's `.gitignore` alone, without the machine's own excludes, git ignores `.env`, `.env.local` and `examples/embed-vite/.env`, and does not ignore `example.env`. The test fails on the code before this change.
-- **C4**: the packaging tool's file listing, with the project's `.vscodeignore`, leaves out `.env` and `.env.local` at the root and in a folder that ships. The contract test in `test/security/package-contract.test.ts` fails when a pattern is removed.
-- **C5**: the lists built at the head hold `@excalidraw/excalidraw` and a `nanoid` of at least 3.3.18, for the VSIX and for the embed package. They hold none of the recorded package versions.
-- **C6**: a JavaScript file in `out/bundle` that no recorded build accounts for makes the list step fail and is named.
-- **C7**: one test per row of the table in section 5, on prepared npm reports and lists. It includes a package listed only through a dependency, and two versions of one package of which one ships.
-- **C8**: with the real build and registry, and the override removed in a temporary copy, the audit fails and names `nanoid` 3.3.3 and its high advisories. The pull request quotes the output.
-- **C9**: `just audit` passes at the head, starting without `out/`. The pull request quotes the output, with the five recorded advisories.
-- **C10**: the Excalidraw tests and the visual jobs pass with no reference picture changed.
-- **C11**: the CI job `static` is green at the final head within its 8 minutes. The pull request gives its duration and that of the audit step.
+- **C5**: the three lists built at the head hold `@excalidraw/excalidraw` and a `nanoid` of at least 3.3.18 in the 3.x line. The list of the canvas plugin also holds `js-yaml`, which the two others do not. None holds a recorded package version.
+- **C6**: for each of the three targets, a JavaScript file that the build writes and that no recorded build accounts for makes the list step fail and is named.
+- **C7**: one test per row of the table in section 2, on prepared npm reports and lists. The set also has a package listed only through a dependency, two versions of one package of which one ships, and one advisory with two ranges.
+- **C8**: with the real build and registry, and the `nanoid` override removed in a temporary copy (manifest, lock file and installed packages), the audit fails. It names `nanoid` 3.3.3, its high advisories and the three places it ships in. The pull request quotes the output.
+- **C9**: `just audit` passes at the head, starting without `out/bundle`, on Linux and on Windows. The pull request quotes the output, with the recorded advisories.
+- **C11**: the CI job `static` is green at the final head. The pull request gives its duration and that of the audit step, next to the job's limit. If the limit is no longer about twice the healthy duration, it is restated as "CI" says; if the added time is a wait and not the build, the wait is fixed and the limit stays.
 - **C12**: `just requirements-lint` passes, and no existing assertion changes its intent. `test/build/test_workflows.py` and `test/build/test_embed_workflow.py` still find the two current audit commands.
+- **C13**: with a leftover JavaScript file and an old Mermaid chunk placed in `out/bundle` before the run, `just audit` gives the same result and the same lists as in C9.
+- **C14**: the change to the build does not change what ships: the VSIX, the embed package and the canvas plugin hold the same file names as before it, and none holds a package list or the records. The visual jobs, which run because `esbuild.mjs` changes, pass with no reference picture changed.
 
 ## Questions for the Chief of Staff
 
 Each one says what this specification assumes until answered.
 
-1. **Which severity fails the audit of shipped packages?** Assumed: high and critical, as `just audit` does today. A moderate advisory on a shipped package would be printed only. Nothing shipped has one after the override, so a stricter level would also pass today.
-2. **Should a new high advisory on a development tool that does not ship and has no record fail the CI?** Assumed: no, it is printed, since the answers limit the audit to what ships. As a result, a package with a record is watched more strictly than one without.
-3. **Should a record that matches no advisory any more fail the audit?** Assumed: no, it is printed, so that a change in the registry alone does not turn pull requests red. The gitleaks allowances do fail in that case.
-4. **Should the Copilot canvas plugin be audited too?** It also ships bundled npm code, but the answers name only the VSIX and the embed package. Assumed: no. It bundles two packages that the others do not, `devlop` 1.1.0 and `js-yaml` 4.3.2, with no advisory today.
+1. **Does the failure on a changed version (supply-chain-Q2) also apply to a recorded advisory below high?** Q1 sets one threshold everywhere, and Q2 names no severity. Assumed: yes, as Q2 is worded, because the record itself is out of date. As a result, an update that moves `minimatch` to another affected version fails until its records are updated, although both advisories are moderate. The other reading prints it and passes.
+2. **May the script use a new declared development dependency to compare versions with advisory ranges?** `semver` is installed, but only through other packages, and the constitution (section 5) asks for a task's permission to add one. Assumed: no. The script then compares the ranges itself, and a range it cannot read fails the audit instead of being skipped.

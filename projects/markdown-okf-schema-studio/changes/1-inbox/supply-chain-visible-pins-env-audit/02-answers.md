@@ -49,3 +49,8 @@ Griller (2026-12-25), after supply-chain-Q4: this item is now the second half, *
 - the title becomes "Supply chain: the audit covers every shipped package".
 
 The critic does not run again: the answers choose among its own options and add no behaviour it has not read.
+
+Griller (2026-12-25), on the second specification: reviewed against points 3 to 10, the owner's answers Q1 to Q3 and the critic's fixes 4, 6 and 8; nothing dropped. Kept from the writer: C13 (leftovers of an earlier build) and C14 (what ships does not change); the three lists hold 274, 282 and 284 packages at `main` `c1884361`. Its two questions are routine points, for a third and last run:
+
+11. The failure of supply-chain-Q2 applies to every record, whatever the severity of its advisory, as the specification assumes. Q1 is about a new advisory on a recorded package; Q2 is about a record whose written version is no longer the installed one, and the owner chose that such a record is corrected in the same pull request and not left false. So an update that moves `minimatch` to another affected version fails until its two records are updated, although both advisories are moderate. The table of section 2 says so in its row.
+12. The script compares versions with advisory ranges through `semver`, and this task allows that one addition (constitution, section 5): `semver` as a declared development dependency, at the version the lock file already holds for it, with no other change to the manifest or the lock file beyond that declaration. A gate on security advisories does not carry a version comparison of its own. A range `semver` cannot read still fails the audit instead of being skipped. "This task allows no dependency change" in section 3 becomes "no other dependency change".

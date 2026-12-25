@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Pick an element of a Mermaid flowchart to comment it",
-  "summary": "In reading mode, hover, click and Comment a box, an arrow or a subgraph of a Mermaid flowchart; Set target moves an open thread there. Write side of comments-on-an-element-of-a-diagram, stacked on it, for batch-16. Specification written, 3 questions open.",
+  "summary": "In reading mode, hover, click and Comment a box, an arrow or a subgraph of a Mermaid flowchart; Set target moves an open thread there. Write side of CR-696, stacked on it, for batch-16. Specification complete, no question open.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "d08628d7c0d2aa038ffa7cffb3f45217f091dec01a90905487d39177524107f9",
     "02-answers.md": "cb78eaa351a08002ec77fd2f3d2d6e3fc89e2da8cba00ebca48a808852307ab0",
-    "03-change-spec.md": "b6a9902d96ac5bccf9710580aeb10fe879fd74b69ea26c6f95f6e8bbeffcebc8",
+    "03-change-spec.md": "891ec8e89ab0889d74a1d47bc2fe0f3754cebf31a661d587aaa030c27308be5d",
     "intake/request.md": "027151bf0f7fd7b39b45864dd4f68d9e710565925597ef71591f2e21b8ec20e8"
   },
-  "summarized": "2026-12-25T21:31:56Z"
+  "summarized": "2026-12-25T21:37:53Z"
 }

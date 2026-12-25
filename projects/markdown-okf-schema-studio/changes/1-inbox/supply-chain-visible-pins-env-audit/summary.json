@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Supply chain: the audit covers every shipped package",
-  "summary": "Second half after the split, starts after pins-env merges. Critic run: 9 findings, owner answered 4. The audit reads the build's own lists (VSIX, embed package, canvas plugin), fails on high and critical; a record is per version. Second writer run due.",
+  "summary": "Second specification written for the audit alone; third writer run for two routine points (a record out of date fails at any severity; semver allowed as a declared dev dependency). Starts after pins-env merges. Critic applied, owner answered 4 questions.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "712ee2100275eef4eff8f2c752cf12df73eaed83463b7129c1bf0d9373193a2f",
-    "03-change-spec.md": "05f2be03ed85b4a4c9258b4c442a6503fafa46ee85fd633786b301b93f344b3b",
+    "02-answers.md": "48890bea1186f044634ddca8c85ccfb59e65ed0eb4c0d9266ce0e60778047cbc",
+    "03-change-spec.md": "368c106ac882dbffd11446f72dbc0f03ae9ad0e1d1eccf82da8f82df0298bde9",
     "intake/request.md": "32ef83435cc69fede95f5da5ebd9a27a9d7ce53ee64b4ee06952ed429c18c454"
   },
-  "summarized": "2026-12-25T21:16:18Z"
+  "summarized": "2026-12-25T21:38:17Z"
 }
