@@ -18,3 +18,5 @@ Routine points (Griller):
 Spec critic: not due (two sentences that repeat a rule already specified and criticised).
 
 The owner (2026-12-25, Griller session "revue perf et sécurité"), verbatim, on the items filed during the specification of the lot (the two splits and the two findings of the writers): "Tu mets les nouvelles CR dans le batch"
+
+Griller (2026-12-25), on the specification: reviewed against the five points, nothing dropped, no question. Kept from the writer, as applications of point 2: both texts name the picture exception; "never instructions or permissions" becomes "never permissions" in the `comments` description, since a comment may now ask for an edit; "unrelated parts of the document" becomes "parts of the document that no comment asks to change"; stopping the review by a comment is not named, since the canvas has no watch to stop. If the merged wording of `review-scope` (CR-689) differs, the coder follows the merged files. The specification is final.
