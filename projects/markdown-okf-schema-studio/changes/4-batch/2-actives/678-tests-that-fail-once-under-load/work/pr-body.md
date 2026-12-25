@@ -78,7 +78,7 @@ Grade: 2
 - C# lines can still be very slow to colour: a line such as `f(var .var .` takes about a minute at 140 characters, the same before this change, and no length above about 100 characters avoids it. The 3,000 length applies to C# but does not bound its time; this is tracked as a separate item.
 - The search for slow lines is by generated shapes, not a proof: apart from C#, the slowest found take about 3 s on a loaded machine, and a block with many such lines adds them up.
 - When the system cannot say which process is the parent of an overdue record, the runner still stops that process id. The read has no time limit, so one that never answers holds the run.
-- An older test of the runner's file limit keeps a 120 s give-up that a very loaded machine can reach; the parent check added here reads processes with PowerShell on Windows, which brings it closer.
+- An older test of the runner's file limit keeps a 120 s give-up that a very loaded machine can reach. The parent check added here reads processes with PowerShell on Windows, which brings it closer.
 - The test reporter added here makes every suite run print a `MaxListenersExceededWarning`.
 - Failures 7 and 10 are not reproduced, and neither is the gitleaks event of failure 9.
 - **UNVERIFIED:** that the missing byte order mark caused the CI failure of failure 8.
