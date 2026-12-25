@@ -17,3 +17,8 @@ Routine points (Griller):
 6. `SECURITY.md` keeps its sentence; the release notes get one line.
 
 Spec critic: due (a security promise, the export and the sanitizer, what a reader of an exported file gets).
+
+Griller (2026-12-25), on the first specification: reviewed against the six points, nothing dropped. The writer measured that a mark's colour leaks as the `cursor` does; both are in. Its two questions are routine points, settled here for the writer's next run:
+
+7. The last guard of the export covers every place an address can sit, by the same rule (kept: `#id` and `data:`): also `src`, `srcset` and `poster` on media elements, `background`, `href` on `feImage`, and the SMIL animation values (`to`, `from`, `by`, `values`). The request asks that no attribute names a remote resource; point 2 named only the cases known then. One test case per place. The policy stays the first barrier; this one holds when the content is pasted into a page without it.
+8. `docs/security-evidence.md` (the item on the exported file) names the policy and its test, and "Export to HTML" in `docs/user/toolbar.md` says that opening the file contacts no server: one sentence each.

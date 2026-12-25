@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "An exported HTML file makes no remote request",
-  "summary": "A chart's cursor or colour can make an exported file call a remote server when opened. The file gets its own policy, the export drops remote references, and the preview's sanitizer is hardened the same way. Specified for batch-16; two minor questions, spec critic due.",
+  "summary": "First specification written: the exported file carries its own policy and the export removes remote references of CSS and SVG. The writer showed in Chromium that a chart colour leaks too. Critic running; two routine points settled by the Griller for the next run.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "cda0571b6e619826c7d9429f1cebf807f9a8956711282a5ca3bba3dc511b47f9",
+    "02-answers.md": "72ecd867d4e0225947aab0ee0831f9c9c042d6cdf35b4d85229e49165778a3d3",
     "03-change-spec.md": "53cb99b4e2fa4c54875c87a7801ea2b390734625af63f1108a3ca3e77a332c5d",
     "intake/request.md": "1d2f994cbf165133cb1f63a3fa72c94ae68c8832ae440f3fcc06ab90640ea45c"
   },
-  "summarized": "2026-12-25T17:33:43Z"
+  "summarized": "2026-12-25T17:34:47Z"
 }

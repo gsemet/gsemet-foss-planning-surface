@@ -1,13 +1,14 @@
 {
   "schema": 1,
   "title": "Release: build the VSIX in a job that cannot publish",
-  "summary": "Grilled, no owner question: release.yml builds and publishes in one job that holds the publish token. Split in a build job without rights and a publish job that checks the artifact. For the running batch; waits for its specification.",
+  "summary": "First specification written: package builds with a read-only token, a new job publish checks the sha256 of the files and publishes; publish tools get a lock of their own; a dry_run input. Critic running. One point for the owner: who starts the dry run of the release workflow.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "e98896e20e3c2dea10f8a1c790f9f1c8afd69873b320dd14d49106861fe6be94",
+    "02-answers.md": "7b15c099be03770bc6236f429ce3098c60ed67edaecac827dd113935403b4023",
+    "03-change-spec.md": "f06e6fc7aaf1447e1e6039c68a4977c659464e0bb4e15c90bda16c4f8aca001c",
     "intake/request.md": "e6a6309afa7cb10aebca3d015c1d2a043971ca217dcf6a4d9f96023e805576c8"
   },
-  "summarized": "2026-12-25T15:11:09Z"
+  "summarized": "2026-12-25T17:36:23Z"
 }

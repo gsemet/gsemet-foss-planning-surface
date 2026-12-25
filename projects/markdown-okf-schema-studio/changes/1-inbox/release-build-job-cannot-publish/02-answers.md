@@ -19,3 +19,9 @@ Routine points (Griller):
 8. The tag job of `ci.yml` and `copilot-plugin-candidate.yml` are out; the pull request names them as the same shape, not done.
 
 Spec critic: due (the release workflow: a shared, irreversible step that only the next release proves).
+
+Griller (2026-12-25), on the first specification: reviewed against the eight points, nothing dropped. Its choice for point 3 is a lock file of its own for the publish tools (`.github/release-tools/`). Its question, a routine point:
+
+9. The `dry_run` input of `release.yml`, off by default, is accepted: point 6 asks for a run of the build job on a branch, and without the input that run would publish.
+
+One point waits for the critic and then goes to the owner: the proof C4 dispatches the release workflow itself on a branch with an existing tag (`v1.18.0`); who starts that run, and on whose word.
