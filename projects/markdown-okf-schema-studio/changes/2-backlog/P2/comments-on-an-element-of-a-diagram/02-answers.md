@@ -49,3 +49,4 @@ The questions for the Chief of Staff of the 2026-12-10 specification are all set
 21. diagram-comments-Q21: **Write CFM version 0.2 in this change**, with one more example and its picture (not the recommended 0.1 and a follow-up).
 
 Question 5 of the specification (the stored text leaves the id out): accepted as the Griller's reading of answer 13, which the owner delegated; no new question.
+22. diagram-comments-Q22: **Yes**: CFM 0.2 states the search for a diagram element as a rule for every tool (identity, then exact text, then position to break ties, else not found), for diagram elements only.

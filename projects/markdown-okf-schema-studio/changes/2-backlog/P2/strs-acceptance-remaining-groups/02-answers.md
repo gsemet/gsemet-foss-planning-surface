@@ -49,3 +49,6 @@ Facts at `origin/main` `ab2b3c5a`: 108 live StRS, 184 paths; 177 lack a "Tested 
 2. strs-acceptance-Q2: for a path that goes through the host, **"Tested by" comes from the simulated bench running the real host logic in memory** (as the embedded web Studio does), not a mock host.
 3. strs-acceptance-Q3: **Existing tests first**: complete or merge partial tests into whole walks; new tests only for the gaps.
 4. strs-acceptance-Q4: **CI unchanged**: acceptance and integration run on pushes to `main` and on demand.
+5. strs-acceptance-Q5: **Strict mode plus a check of our own on "Tested by"**: the last change switches the coverage mode and adds a check refusing a path with no "Tested by".
+6. strs-acceptance-Q6: the waiver shown under both columns is fixed **in the first change**; every proposed waiver goes back to the owner, one by one.
+7. strs-acceptance-Q7: **All changes go to the next batch**, none to batch-16 (replaces the batch-16 mark of 2026-12-25).
