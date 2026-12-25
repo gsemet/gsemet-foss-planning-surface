@@ -13,6 +13,7 @@ import shutil
 import stat
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -174,6 +175,19 @@ def envs(pc: int = 2, box: int = 2, mac: int = 1, mac_tags: str = "mac, gpu") ->
             "    about: my laptop, often closed in the evening, no CUDA\n")
 
 
+def writer_up(surface: Path) -> None:
+    """Stand for the planning sync in a copy that no board serves (as scenario/run_scenario.py's
+    SurfaceWorld.writer_up does): a live `plansync` entry of board.json for this process."""
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    entry = {"pid": os.getpid(), "version": "0", "started": now, "state": "synced", "reason": "",
+             "text": "", "since": now, "last_cycle": now, "pending": 0, "pending_since": None,
+             "ahead": 0, "unpushed_since": None, "last_commit": None, "last_push": None,
+             "last_fetch": None, "conflict": None, "failure": None}
+    file = surface / ".git" / "chantier" / "board.json"
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_text(json.dumps({"plansync": entry}), encoding="utf-8")
+
+
 class Case:
     def __init__(self, name: str, tree: Path, yaml: str = "", limit: int | None = None,
                  folder: str | None = None):
@@ -186,6 +200,8 @@ class Case:
         self.leases: dict[str, str] = {}
         self.ids: dict[str, list[str]] = {}
         self.describe(yaml, limit)
+        if folder != "t":
+            writer_up(self.surface)
 
     def describe(self, yaml: str, limit: int | None = None) -> None:
         cap = f"surface:\n  slots: {limit}\n" if limit is not None else ""
@@ -275,7 +291,6 @@ def c1(head: Path) -> None:
         check(f"C1 wrong form refused with file and line: {label} (line {line})",
               code != 0 and f"chantier.yaml:{line}: " in err and said in err, f"{code} {err} {out}")
     case.describe("environments:\n  - name: Mac\n    slots: many\n")
-    ids = case.open("ab") if False else None
     case.describe("")
     ids = case.open("ab")
     case.describe("environments:\n  - name: Mac\n    slots: many\n")
