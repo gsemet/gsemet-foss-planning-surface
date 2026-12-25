@@ -75,11 +75,11 @@ Grade: 1. No product code changes; the risk is a test that now lets a slow or mi
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, `just requirements-update`
-- [ ] Changelog: No user-facing change
-- [ ] Local gates
-- [ ] Review
+- [x] Changed tests: with a delay or fault put in on purpose, the old tests of the reproduced causes fail and the new ones pass, as the table says
+- [x] Requirements: two SwRS updated, `just requirements-update`
+- [x] Changelog: No user-facing change
+- [x] Local gates at `a94586b`: `just check` passed, on Windows
+- [x] Review: approved at `a94586b` (carried from `587f537`)
 - [ ] Verified
 - [ ] CI green
 
