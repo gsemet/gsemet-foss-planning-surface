@@ -40,7 +40,7 @@ The ten failures:
 - `src/core/render/highlight.ts`: no time limit; a coloured length per grammar, 3,000 by default (a line of exactly that length is coloured).
 - Host and web tests wait for the result they check.
 - `scripts/install_gitleaks.py`: one message per cause.
-- `scripts/node-test.mjs` and `node-test-signals.mjs`: parent check before stopping a process, signal reported.
+- `scripts/node-test.mjs` and `node-test-signals.mjs`: parent check before stopping a process (the read is not cut short on a busy machine), signal reported.
 - `test/page/pageWait.ts`: page written with the byte order mark, state reported on a timeout.
 - Requirements (highlighting, render worker, gitleaks, test runner), `CHANGELOG.md` and the writing skill say the new behaviour.
 
@@ -56,6 +56,8 @@ The length is there for lines that are very slow to colour. One line of 20,000 c
 | Markdown, `*.log ` repeated | 3,782 to 4,075 | 4,035 to 5,139 | 0 (plain) |
 | C++, `enum ` repeated | 1,011 to 1,026 (cut) | 30,201 to 33,536 | 0 (plain) |
 
+On `main`, that `*a ` line takes about 17 s on this machine (about 16 to 28 s across readings, depending on load); it is now plain in under 0.2 s.
+
 The time limit never bounded the first line: it is only checked between two pattern searches, and the first search of that line alone takes seconds.
 
 Lines found that are still coloured, at their length: Markdown `~~<**` 833 to 1,081 ms (before: 929 to 984), HTML `<script>{[` 1,066 to 1,175 ms, C++ `enum ` 673 to 846 ms. Some Markdown shapes take about 3 s on a loaded machine, as before this change. C# is not bounded, see Known gaps.
@@ -68,15 +70,16 @@ Grade: 2
 
 ## Autonomous decisions
 
-- Lengths per language: 3,000 by default, because several languages took 3 to 30 s on a contrived 20,000-character line; 1,000 for Markdown and Haml; 20,000 for JSON, where no slow shape was found and long one-line files are common. The other choice was a higher default, which leaves more slow shapes.
 - The test runner checks that an overdue process is still its child before stopping it, although no run showed it stopping a stranger.
 - The requirement "the abort settles in under 50 ms" is replaced by "the abort does not wait for the render": a time bound measured how busy the machine was.
 
 ## Known gaps
 
-- C# lines can still be very slow to colour: a line such as `f(var .var .` takes about a minute at 140 characters, the same before this change, and no length above about 100 characters avoids it.
+- C# lines can still be very slow to colour: a line such as `f(var .var .` takes about a minute at 140 characters, the same before this change, and no length above about 100 characters avoids it. C# stays unbounded here and is tracked as a separate item.
 - The search for slow lines is by generated shapes, not a proof: apart from C#, the slowest found take about 3 s on a loaded machine, and a block with many such lines adds them up.
-- When the system cannot say which process is the parent of an overdue record, the runner still stops that process id.
+- When the system cannot say which process is the parent of an overdue record, the runner still stops that process id. The read has no time limit, so one that never answers holds the run.
+- An older test of the runner's file limit keeps a 120 s give-up that a very loaded machine can reach.
+- The test reporter added here makes every suite run print a `MaxListenersExceededWarning`.
 - Failures 7 and 10 are not reproduced, and neither is the gitleaks event of failure 9.
 - **UNVERIFIED:** that the missing byte order mark caused the CI failure of failure 8.
 - Other test files still write their pages without the byte order mark.
@@ -86,15 +89,16 @@ Grade: 2
 ## Human decisions
 
 - A very long code line is bounded by a fixed length and shown without colours above it, instead of a time limit.
+- Coloured characters per line: 1,000 for Markdown, Haml and blocks with a HAML heredoc, 20,000 for JSON (no slow shape found, long one-line files are common), 3,000 for every other language (several took 3 to 30 s on a contrived 20,000-character line).
 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates
+- [x] Local gates at `ca3b8c0`: `just check` passed; the unit step ran 8448 tests, 0 failed
 - [ ] Verified
-- [ ] Review
+- [x] Review: approved, committed as `ca3b8c0`
 - [ ] CI green
 
 ## Internal references
