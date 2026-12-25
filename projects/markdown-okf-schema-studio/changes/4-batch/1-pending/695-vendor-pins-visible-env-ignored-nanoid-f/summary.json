@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Supply chain: visible vendor pins, ignored .env, shipped nanoid fixed",
+  "summary": "Specified, for the running batch; first half of the supply chain item. Vendor pin files show as text in a git diff, .env is ignored, and the shipped nanoid 3.3.3 (three high advisories) is fixed by an override scoped to Excalidraw. No critic due.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "68f6d136e7c97bd6603a7b9cda44931a2288430cd38cb1bb99f0103204bf34a4",
+    "03-change-spec.md": "a91a9415e1bde20b1b1de8347efca7badbb06472bb8401d61bf44f85778b62a1",
+    "intake/request.md": "0f70c336c94197bc323f41c9a90ba516fb2d7df7ec9f4191b813203d243b862b"
+  },
+  "summarized": "2026-12-25T21:26:28Z"
+}

@@ -21,3 +21,5 @@ Routine points (Griller):
 8. `just audit` and the CI are not changed here.
 
 Spec critic: not due (four small files and one override; the critic's findings on the first specification that concern this half are points 4 to 6).
+
+Griller (2026-12-25), on the specification: reviewed against the eight points, nothing dropped, no question. Kept from the writer: the scoped override also moves the `nanoid` copy under `@excalidraw/mermaid-to-excalidraw` from 4.0.2 down to 3.x, a copy that does not ship (the build replaces that package with an empty module), and C7 covers it; until the audit of the second half merges, no automated check guards the override, which the specification says; two passages of `CONTRIBUTING.md` are corrected ("Vendored code", the opening of "Dependency overrides"); the vendor pins and the git-ignored `.env` get their requirement in the `delivery` scope. The state was read again at `main` `c1884361`: the same nine advisories. The specification is final.
