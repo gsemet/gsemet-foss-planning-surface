@@ -14,6 +14,8 @@ flowchart LR
   G[timeout with no detail] --> H[timeout that reports the page or the step]
 ```
 
+"8 busy" means 8 busy processes added on a 16-processor machine already at 100 %.
+
 | Failing test | Cause | Fix and proof |
 | --- | --- | --- |
 | 100,000 characters of unclosed tags | limit on elapsed time, which counts the wait for a processor | processor time; a pause with no work fails the old test only, slow code fails the new one |
@@ -24,25 +26,27 @@ flowchart LR
 | Deferred render once the inline editor closes | a fixed number of event loop turns | waits for the render, then the message; a 600 ms delay fails the old test only |
 | CFM examples shown in the Cream theme | highlights read once, before the threads are placed | waits for highlights, target and frames; threads delivered 3 s late fail the old check only |
 | Standalone page tests (three files) | the asset build ran inside the first test's 180 s | built in a `before` hook; the build alone took 124 to 455 s on a loaded machine |
-| Saving and replying to comments on a large document | **not reproduced**; a page without a byte order mark can be read in the wrong character set, shown on a made page | page written with the mark; a timeout reports what the page held |
-| Drawio, image retarget and Excalidraw figures | **not reproduced** | same mark; a timeout reports errors, console, load state and each figure |
+| Saving and replying to comments on a large document | **not reproduced** in 5 runs of each with 8 busy (dropped: wrong character set, script not running); a page without a byte order mark can be read in the wrong character set, shown on a made page | page written with the mark; a timeout reports what the page held |
+| Drawio, image retarget and Excalidraw figures | **not reproduced** in 5, 5 and 4 runs with 8 busy (same two leads dropped) | same mark; a timeout reports errors, console, load state and each figure |
 | Selection around an autolink | closing four browsers in one test took 28 s of 43 s | one browser per file; 43.2 s before, 6.7 s after |
-| Edit equality: math, included files, diagnostics | **not reproduced** (see Known gaps) | a failure names the step it was in |
-| A test file over its time limit is stopped | **not reproduced** past 120 s; slow process commands on a loaded machine | the runner prints how long its two process commands took |
+| Edit equality: math, included files, diagnostics | **not reproduced**: each case run once per file at 93 to 100 % load, slowest 8.6 s under limits of 120 and 180 s (dropped: cases that only grow slower; see Known gaps) | a failure names the step it was in |
+| A test file over its time limit is stopped | **not reproduced** past 120 s: 1 run at the machine's ambient load (21.7 s), 3 with 8 busy (38 to 56 s); process commands are slow under load (dropped: one query for all processes, which weakens the check before a stop) | the runner prints each of its two process commands before it runs and its time after |
 
 ## Changes
 
 - `test/shared/hostileInputs.ts`: limits apply to the processor time of the test's thread; the message gives both times. The limits keep their values.
 - Tests that proved "it did not wait for the timeout" by a stopwatch now use a mocked clock or a state.
-- Host tests that expect a message wait for it; tests that expect nothing keep their settling time.
+- Host tests that expect a message wait for it; tests that expect nothing keep their settling time. The deferred render test now lets each render end while the editor is open, so that exactly one message follows.
+- A further load failure found on the way is fixed: a line recorded for a Studio tab waits 5 s of real time, so the three tests that expect it taken now hold the clock.
 - `test/site/cfmCapture.ts` waits for the highlights; the site build uses the same function.
 - `test/shared/testSteps.ts` (new) names the step a long test was in.
-- `scripts/node-test.mjs`: one log line with the time of its process commands.
+- `scripts/node-test.mjs`: log lines around its process commands, with their times.
+- A browser kept for a test file is replaced if it has disconnected.
 - Two requirements (`SwRS-MDOKFSTUDIO-GFM-013`, `SwRS-MDOKFSTUDIO-REVIEW-021`) now say their limits are processor time.
 
 ## Impacts
 
-No visual change: tests, one test runner log line and requirement wording only.
+No visual change: tests, test runner log lines and requirement wording only.
 
 The CFM display test takes about 90 s longer: its three cases that must fail each wait 30 s before they do.
 
