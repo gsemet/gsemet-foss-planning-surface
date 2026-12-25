@@ -67,13 +67,13 @@ Grade: 2
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): Chromium, page, session and real VS Code window tests; the tests of what must not move pass on both, as intended
-- [x] Evidence: before at `e3d7080`, after at `8765e1e`
+- [x] Evidence: before at `e3d7080`, after at `8765e1e` (both taken before the restack onto `ca3b8c0`)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` at `8765e1e`: pass
-- [x] Review: approved at `8765e1e`
-- [x] Verified at `8765e1e`
-- [x] CI green at `8765e1e`
+- [x] Local gates: `just check` at `8765e1e`, before the restack: pass
+- [x] Review: approved at `8765e1e`, carried to `cd015f9` (clean rebase)
+- [x] Verified at `8765e1e`, carried to `cd015f9` (clean rebase)
+- [x] CI green at `cd015f9`
 
 ## Internal references
 
