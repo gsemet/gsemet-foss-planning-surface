@@ -32,6 +32,7 @@ Grade: 2
 ## Known gaps
 
 - **UNVERIFIED:** a real read on another machine. It was not run; what each machine's T3 Code store holds for a task delegated across machines is known from made-up stores only.
+- **UNVERIFIED:** the whole scenario on Windows. The local run at `8b6dbac` failed: most units timed out with no check run, on a fully loaded machine. The cause is not proven; the units that did finish passed all their checks.
 - Only a Driver in a T3 Code thread sends figures, and only transcripts chantier already reads are priced.
 - What the Driver spends to end its turn is not seen, so the line stays `at least`.
 
@@ -57,11 +58,11 @@ A batch with a Driver on another machine shows an amount for it, and that Driver
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [ ] Local gates at `8b6dbac`: the long scenario failed by unit timeouts (see Known gaps); the PR's CI is the pre-push gate
+- [ ] Evidence: before at `7247439`, after at `8b6dbac`
+- [x] Review: approved at `8b6dbac` (carried from `39aa32f`)
+- [ ] Verified at `8b6dbac`
+- [ ] CI green at `8b6dbac`
 
 </details>
 
