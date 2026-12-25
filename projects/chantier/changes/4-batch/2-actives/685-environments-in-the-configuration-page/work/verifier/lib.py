@@ -54,6 +54,8 @@ def board(url, name, size="pc", lang="en", height=None, project="shop-api"):
         ctx.route_web_socket("**/api/v1/ws", ds.fix_board_socket)
         ctx.route("**/api/v1/call/board.get", ds.fix_board_call)
         page = ctx.new_page()
+        OPEN.clear()
+        page.on("websocket", _watch)
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         base = url.split("#", 1)[0]
@@ -68,8 +70,35 @@ def board(url, name, size="pc", lang="en", height=None, project="shop-api"):
             browser.close()
 
 
-def wait(page, ms=1500):
-    page.wait_for_timeout(ms)
+OPEN = {}
+
+
+def _sent(payload):
+    f = json.loads(payload)
+    if f.get("t") == "call" and f["op"].startswith("config"):
+        OPEN[f["id"]] = f["op"]
+
+
+def _got(payload):
+    f = json.loads(payload)
+    if f.get("t") == "result":
+        OPEN.pop(f.get("id"), None)
+
+
+def _watch(ws):
+    ws.on("framesent", _sent)
+    ws.on("framereceived", _got)
+
+
+def wait(page, ms=800):
+    """Until no config call is out for `ms`."""
+    quiet = 0
+    for _ in range(600):
+        page.wait_for_timeout(100)
+        quiet = 0 if OPEN else quiet + 100
+        if quiet >= ms:
+            return
+    print("calls still out:", OPEN)
 
 
 def headings(page):
