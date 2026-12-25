@@ -9,13 +9,13 @@ Changing a model is what Chantier Web's Configuration page is used for most, and
 - A `newest@1` line in the project's journal at the first start that uses a newer model, a line printed by `brief`, the same notice to the sessions watching the project, and a banner on the page.
 - The effort of a role can be changed from the page (not on Copilot, which refuses the key).
 
-| Before `b0979ff` | After `5e3d40b` (the page is unchanged at `268ed75`) |
+| Before `938b345` | After `c875867` (the page is unchanged at `268ed75`) |
 | --- | --- |
 | <img src="https://github.com/user-attachments/assets/0f6fc77f-35c4-4153-8ed1-250e77f89f1f" alt="before-pc" width="420"> | <img src="https://github.com/user-attachments/assets/9a2a0965-011e-4d81-9aac-849797606a0b" alt="after-pc" width="420"> |
 | <img src="https://github.com/user-attachments/assets/2210f2f0-9567-465c-bd2c-c2d3cd2b52c7" alt="before-phone" width="220"> | <img src="https://github.com/user-attachments/assets/3e111f4d-ffbe-405e-8cbf-ed863051d2da" alt="after-phone" width="220"> |
 | <img src="https://github.com/user-attachments/assets/8c8f8699-bc75-447f-ba58-3d4f30d4a51d" alt="before-limits" width="420"> | <img src="https://github.com/user-attachments/assets/b270be56-0a54-4473-aef4-a5fdfa6ad235" alt="after-settings" width="420"> |
 
-New controls, at `5e3d40b`: the model menu and the Save bar.
+New controls, at `c875867`: the model menu and the Save bar.
 
 <img src="https://github.com/user-attachments/assets/1a9bd378-4037-4c8d-b523-f551dcdea347" alt="after-menu" width="600">
 
@@ -77,7 +77,7 @@ Grade: 3
 
 - [ ] New or changed tests (**UNVERIFIED:** that they fail on the previous code)
 - [x] Local gates at `268ed75`: `just scenario` on Windows: pass; the fast checks are the PR's CI
-- [x] Evidence: before at `b0979ff`, after at `268ed75` (carried from `5e3d40b`: the page is unchanged)
+- [x] Evidence: before at `938b345`, after at `268ed75` (carried from `c875867`: the page is unchanged)
 - [x] Review: approved at `268ed75` (carried from `e00cc97`: the same patches restacked onto main)
 - [x] Verified at `268ed75`
 - [x] CI green at `268ed75`
