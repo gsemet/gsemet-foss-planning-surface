@@ -665,6 +665,45 @@ def cases(head: Path, base: Path) -> None:
             check(f"{fn.__name__} ran", False, repr(e))
 
 
+# ------------------------------------------------------------------ the configuration readers
+
+def config_views(head: Path) -> None:
+    """`models`, `models set` and the data of the board's Configuration page (`config.get` returns
+    `edit.config_view`) with and without environments described."""
+    for label, yaml in (("nothing described", ""), ("environments described", EXAMPLE)):
+        case = Case("cfg", head, yaml)
+        code, out, err = case.cli("models", "coder", "--host", "claude")
+        check(f"`models`, {label}", code == 0, f"exit {code}: {err.strip().splitlines()[-1:]}")
+        proj = case.surface / "projects" / "demo" / "chantier.yaml"
+        code, out, err = case.cli("models", "set", "coder", "claude-sonnet-5", "--host", "claude")
+        check(f"`models set` (the project's file), {label}", code == 0,
+              f"exit {code}: {err.strip().splitlines()[-1:]}; the project's file written anyway: {proj.exists()}")
+        before = (case.surface / "chantier.yaml").read_text("utf-8") if yaml else ""
+        code, out, err = case.cli("models", "set", "coder", "claude-sonnet-5", "--surface",
+                                  "--host", "claude")
+        root = case.surface / "chantier.yaml"
+        after = root.read_text("utf-8") if root.exists() else ""
+        log(f"    surface root chantier.yaml after `models set --surface`:")
+        for line in after.splitlines():
+            log(f"      {line}")
+        check(f"`models set --surface`, {label}", code == 0,
+              f"exit {code}: {err.strip().splitlines()[-1:]}; the block kept: {before in after}; written: {after != before}")
+
+    solo = SCRATCH / "solo"
+    rmtree(solo)
+    repo_init(solo)
+    env = env_for(head, solo)
+    env["CHANTIER_CONFIG_HOME"] = str(solo / ".cfg")
+    (solo / "AGENTS.md").write_text("# rules\n", encoding="utf-8")
+    run(["init"], solo, env, "solo")
+    for label, yaml in (("nothing described", ""), ("environments described", EXAMPLE)):
+        if yaml:
+            (solo / "chantier.yaml").write_text(yaml, encoding="utf-8")
+        code, out, err = run(["models", "coder", "--host", "claude"], solo, env, "solo")
+        check(f"`models` in a repository that plans for itself, {label}", code == 0,
+              f"exit {code}: {err.strip().splitlines()[-1:]}")
+
+
 # ------------------------------------------------------------------ C10, through the board
 
 def remote(head: Path) -> None:
@@ -707,6 +746,8 @@ def main() -> None:
             setup(Path(args[0]))
         elif part == "login":
             login(Path(args[0]), args[1])
+        elif part == "config":
+            config_views(Path(args[0]))
         elif part == "remote":
             remote(Path(args[0]))
         else:
