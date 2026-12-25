@@ -6,7 +6,7 @@ Changing a model is what Chantier Web's Configuration page is used for most, and
 
 - One page per host (T3 Code, Claude Code, Copilot) with "Team" and "Settings" jump links, "Everywhere, replace", five role flows, an editor under the focused card (model rows, effort, a closed "Details") and one Save bar. The tabs are gone.
 - `newest-<family>` as a model name in every list, resolved from the catalogue shipped with chantier, never from the network. `chantier models`, `playbook` and a start show the exact model it stands for, and every write keeps the alias as written.
-- A `newest@1` line in the project's journal at the first start that uses a newer model, a line printed by `brief`, and a banner on the page.
+- A `newest@1` line in the project's journal at the first start that uses a newer model, a line printed by `brief`, the same notice to the sessions watching the project, and a banner on the page.
 - The effort of a role can be changed from the page (not on Copilot, which refuses the key).
 
 | Before `b0979ff` | After `5e3d40b` (the page is unchanged at `268ed75`) |
@@ -23,7 +23,7 @@ New controls, at `5e3d40b`: the model menu and the Save bar.
 
 ## Blast radius
 
-Model names are resolved at every agent start, the board's configuration API and the journal gain fields, and the whole Configuration page is rewritten. A revert restores the previous behaviour, except that a `chantier.yaml` already holding `newest-<family>` must be edited back.
+Model names are resolved at every agent start, the board's configuration API and the journal gain fields, and the whole Configuration page is rewritten. A revert restores the previous behaviour, except that a `chantier.yaml` already holding `newest-<family>` must be edited back; the `newest@1` lines left in a journal are then of an unknown type and wake no one.
 
 Grade: 3
 
@@ -34,12 +34,16 @@ Grade: 3
 - The notification goes through the journal and the Configuration page, not the Inbox, which holds only what needs an action.
 - The "Default" effort means the inherited value; the page cannot remove a shipped effort.
 - The shipped lists keep exact models.
+- On Claude Code the page offers families only, with no exact version to pin, since Claude Code picks the version of a family.
 
 ## Known gaps
 
 - **Not working yet:** if someone else changes both files while you have changes pending for both, one more change to a project setting before Save drops the pending change for the surface root's file with no message; nothing is overwritten.
+- **UNVERIFIED:** no run of the new or changed tests on the previous code is recorded.
+- The "Waiting" rows keep today's words, the long-wake warning is red text where the mock has an amber badge, and the effort control adds "Default here: `<effort>`".
 - "Everywhere, replace" preselects the first other model family, and the inherit entry of a pinned model's menu reads "Parent's model".
-- Update every machine that reads a shared `chantier.yaml` before writing `newest-` in it: an older chantier refuses it on Claude Code and Copilot and takes it for a model's name on T3 Code.
+- Update every machine that reads a shared `chantier.yaml` before writing `newest-` in it: an older chantier refuses it on Claude Code and takes it for a model's name on T3 Code and Copilot.
+- `docs/agents-and-models.md` wrongly says that an older chantier refuses `newest-` on Copilot: it accepts it as a model's name. The sentence still needs correcting.
 - On Claude Code nothing is told about a newer model: Claude Code picks the version of a family.
 - The page does not edit the model lists at the planning surface's root; they stay read-only.
 
@@ -58,7 +62,7 @@ Grade: 3
 ## Human decisions
 
 - One single page, no tabs; a role card also shows the first fallback.
-- A "Newest <family>" choice is used at once when chantier knows a newer model, with a notification and no question first; that is the yes, by family, to the rule that no model outside a role's list is used.
+- A "Newest `<family>`" choice is used at once when chantier knows a newer model, with a notification and no question first; that is the yes, by family, to the rule that no model outside a role's list is used. An exact version can be pinned.
 - "Newest" on T3 Code for GPT and Gemini is the highest version chantier's catalogue knows; if T3 Code does not offer it, the next entry is taken.
 - "Newest" is offered on Copilot with a warning when the role becomes a generic agent.
 - One closed "Details" per role; "Other settings" and "Files read" leave the page.
@@ -71,10 +75,10 @@ Grade: 3
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code)
+- [ ] New or changed tests (**UNVERIFIED:** that they fail on the previous code)
 - [x] Local gates at `268ed75`: `just scenario` on Windows: pass; the fast checks are the PR's CI
-- [x] Evidence: before at `b0979ff`, after at `268ed75` (carried from `5e3d40b`)
-- [x] Review: approved at `268ed75` (carried from `e00cc97`)
+- [x] Evidence: before at `b0979ff`, after at `268ed75` (carried from `5e3d40b`: the page is unchanged)
+- [x] Review: approved at `268ed75` (carried from `e00cc97`: the same patches restacked onto main)
 - [x] Verified at `268ed75`
 - [x] CI green at `268ed75`
 
@@ -82,4 +86,4 @@ Grade: 3
 
 ## Internal references
 
-CR-677, batch-37, stacked above CR-675 and CR-676.
+CR-677, batch-37, after CR-675, CR-676 and CR-680, all on main.
