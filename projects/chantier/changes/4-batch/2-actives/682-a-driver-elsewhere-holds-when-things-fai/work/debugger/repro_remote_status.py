@@ -4,12 +4,13 @@ usage: uv run --no-sync --project <checkout> python repro_remote_status.py <chec
 
 `--cycle` holds `status --profile local` until one more planning sync cycle has run (45 s at
 most), so the 30 s cycle falls between the remote `status` and the local one, as it may on a slow
-run. `--fixed` tries the proposed fix without editing the checkout: the planning sync of the
-case's world runs its first cycle and no other.
+run. `--fixed` tries the proposed fix without editing the checkout: the path count and the age
+in minutes are masked in each `status` output before the case compares them.
 """
 
 import argparse
 import os
+import re
 import sys
 import tempfile
 import time
@@ -50,18 +51,12 @@ def observed(self, *args, **kw):
           f"git lists {len(paths)} files, new since the last status: "
           f"{sorted(paths - last_paths) if last_paths else '-'}; printed: {line}")
     last_paths = paths
+    if FIXED:
+        out = [re.sub(r"\d+ (paths changed|min ago)", r"N \1", x) for x in out]
     return code, out
 
 
 s.SurfaceWorld.chantier = observed
-if FIXED:
-    init = s.SurfaceWorld.__init__
-
-    def one_cycle(self, root):
-        init(self, root)
-        self.env["CHANTIER_PLANSYNC_TEST_TIMES"] = "3600:3600:3600:3600:7200"
-
-    s.SurfaceWorld.__init__ = one_cycle
 tmp = Path(tempfile.mkdtemp(prefix="cs-debugger-"))
 config = tmp / "gitconfig"
 config.write_text("[user]\n\tname = scenario\n\temail = scenario@example.com\n", encoding="utf-8")
