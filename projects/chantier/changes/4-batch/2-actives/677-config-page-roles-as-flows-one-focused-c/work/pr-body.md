@@ -9,6 +9,18 @@ Changing a model is what Chantier Web's Configuration page is used for most, and
 - A `newest@1` line in the project's journal at the first start that uses a newer model, a line printed by `brief`, and a banner on the page.
 - The effort of a role can be changed from the page (not on Copilot, which refuses the key).
 
+| Before `b0979ff` | After `5e3d40b` (the page is unchanged at `268ed75`) |
+| --- | --- |
+| <img src="https://github.com/user-attachments/assets/0f6fc77f-35c4-4153-8ed1-250e77f89f1f" alt="before-pc" width="420"> | <img src="https://github.com/user-attachments/assets/9a2a0965-011e-4d81-9aac-849797606a0b" alt="after-pc" width="420"> |
+| <img src="https://github.com/user-attachments/assets/2210f2f0-9567-465c-bd2c-c2d3cd2b52c7" alt="before-phone" width="220"> | <img src="https://github.com/user-attachments/assets/3e111f4d-ffbe-405e-8cbf-ed863051d2da" alt="after-phone" width="220"> |
+| <img src="https://github.com/user-attachments/assets/8c8f8699-bc75-447f-ba58-3d4f30d4a51d" alt="before-limits" width="420"> | <img src="https://github.com/user-attachments/assets/b270be56-0a54-4473-aef4-a5fdfa6ad235" alt="after-settings" width="420"> |
+
+New controls, at `5e3d40b`: the model menu and the Save bar.
+
+<img src="https://github.com/user-attachments/assets/1a9bd378-4037-4c8d-b523-f551dcdea347" alt="after-menu" width="600">
+
+<img src="https://github.com/user-attachments/assets/76d42fc0-0200-4479-aac3-983084ed613a" alt="after-savebar" width="600">
+
 ## Blast radius
 
 Model names are resolved at every agent start, the board's configuration API and the journal gain fields, and the whole Configuration page is rewritten. A revert restores the previous behaviour, except that a `chantier.yaml` already holding `newest-<family>` must be edited back.
@@ -25,6 +37,8 @@ Grade: 3
 
 ## Known gaps
 
+- **Not working yet:** if someone else changes both files while you have changes pending for both, one more change to a project setting before Save drops the pending change for the surface root's file with no message; nothing is overwritten.
+- "Everywhere, replace" preselects the first other model family, and the inherit entry of a pinned model's menu reads "Parent's model".
 - Update every machine that reads a shared `chantier.yaml` before writing `newest-` in it: an older chantier refuses it on Claude Code and Copilot and takes it for a model's name on T3 Code.
 - On Claude Code nothing is told about a newer model: Claude Code picks the version of a family.
 - The page does not edit the model lists at the planning surface's root; they stay read-only.
@@ -58,11 +72,11 @@ Grade: 3
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Local gates at `268ed75`: `just scenario` on Windows: pass; the fast checks are the PR's CI
+- [x] Evidence: before at `b0979ff`, after at `268ed75` (carried from `5e3d40b`)
+- [x] Review: approved at `268ed75` (carried from `e00cc97`)
+- [x] Verified at `268ed75`
+- [x] CI green at `268ed75`
 
 </details>
 
