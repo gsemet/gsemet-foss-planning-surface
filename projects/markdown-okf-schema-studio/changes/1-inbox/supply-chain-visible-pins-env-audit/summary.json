@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Supply chain: the audit covers every shipped package",
-  "summary": "Second specification written for the audit alone; third writer run for two routine points (a record out of date fails at any severity; semver allowed as a declared dev dependency). Starts after pins-env merges. Critic applied, owner answered 4 questions.",
+  "summary": "Specified, for the running batch, after pins-env merges; critic applied, owner answered 4 questions. just audit covers every package shipped in the VSIX, the embed package and the canvas plugin, from the build's own lists; high and critical fail; records are per version.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "48890bea1186f044634ddca8c85ccfb59e65ed0eb4c0d9266ce0e60778047cbc",
-    "03-change-spec.md": "368c106ac882dbffd11446f72dbc0f03ae9ad0e1d1eccf82da8f82df0298bde9",
+    "02-answers.md": "6324e08d9ee0f22dc897e13d79e9ae8577d785418b321b58b2a011c70b210862",
+    "03-change-spec.md": "68edb73be8def9300abf5a63d76f14a1606e40a97372c6b1522bb024eebd78d6",
     "intake/request.md": "32ef83435cc69fede95f5da5ebd9a27a9d7ce53ee64b4ee06952ed429c18c454"
   },
-  "summarized": "2026-12-25T21:38:17Z"
+  "summarized": "2026-12-25T21:42:07Z"
 }

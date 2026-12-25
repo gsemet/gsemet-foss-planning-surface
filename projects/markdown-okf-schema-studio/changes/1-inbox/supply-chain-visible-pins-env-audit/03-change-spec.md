@@ -53,7 +53,7 @@ Rules for all three:
 
 `just audit` keeps its two current commands and adds the audit of what ships. That step builds the lists from the current sources, so it never reads a missing or old one. It then compares them with the full `npm audit --json` of the project, development dependencies included.
 
-There is one threshold everywhere: high and critical advisories fail, lower ones are printed. A record is per package version; the watch on a recorded package is per package name.
+There is one threshold for advisories everywhere: high and critical fail, lower ones are printed. A record whose advisory still applies, but whose version or proof is no longer right, fails whatever the severity of that advisory. A record is per package version; the watch on a recorded package is per package name.
 
 | Case | Result |
 | --- | --- |
@@ -62,13 +62,16 @@ There is one threshold everywhere: high and critical advisories fail, lower ones
 | A recorded advisory, on the recorded version, which does not ship | printed as recorded, passes |
 | A new advisory, high or critical, on a recorded package that does not ship | fails |
 | A new advisory below high on a recorded package that does not ship | printed, passes |
-| A recorded advisory that still applies after the package changed version, and the new version does not ship | fails until the same pull request updates the record |
+| A recorded advisory of any severity that still applies after the package changed version, and the new version does not ship | fails until the same pull request updates the record. Example: an update of `minimatch` to another affected version fails until its two records are updated, although both advisories are moderate |
 | A record whose advisory still applies, but whose package version now ships | fails: its proof is false |
 | An advisory of any severity on a package that neither ships nor has a record | printed, passes |
 | A record that matches no advisory any more | printed, passes; the next pull request that touches the file removes it |
+| An advisory whose range `semver` cannot read | fails, and names the advisory and the range; it is never skipped |
 | The registry gives no usable answer | fails, and says that the audit did not run |
 
 - Only a package's own advisories count, not those it is listed for through a dependency. In the npm report these are the `via` entries that are objects. One advisory can have several entries, one per range; each `range` is matched with the installed version.
+- The comparison of a version with a range is done by `semver`, never by code of the script. It uses the options npm itself uses for advisories (`includePrerelease` and `loose`): by default, `semver` leaves an installed pre-release out of most ranges, and its advisory would be missed.
+- `semver` becomes a declared development dependency, at the exact version the lock file already holds for it on the rebased base (7.8.6 at `c1884361`, where other development tools bring it in). This task allows that one addition (constitution, section 5). The declaration is the only change to `package.json` and `package-lock.json`.
 - `npm audit` also exits with an error code when it finds advisories. The script tells that apart from a failed request by reading the JSON.
 - A failure on an advisory names the advisory, its severity, its link, the package and version, and where it ships (VSIX, embed package, Copilot canvas plugin) or that it does not ship. A failure on a record names the record and what to correct.
 
@@ -83,7 +86,7 @@ On today's lock file with `nanoid` fixed, that gives five records: two for `loda
 - `lodash-es` and `katex`: these versions come only through `@excalidraw/mermaid-to-excalidraw`, which `scripts/excalidraw-bundle.mjs` replaces with an empty module.
 - `minimatch`: only development tools use it (`@vscode/vsce`, `@stryker-mutator/core`).
 
-This task allows no dependency change. If a shipped package has a new high or critical advisory by then, the Driver reports it instead of upgrading on its own.
+Apart from the declaration of `semver` (section 2), this task allows no other dependency change. If a shipped package has a new high or critical advisory by then, the Driver reports it instead of upgrading on its own.
 
 ### 4. Requirements and documents
 
@@ -111,25 +114,23 @@ The pull request names the first three:
 - the unpinned `npm-check-updates` of `just update`;
 - the Claude Code and Codex plugin catalogs that serve `main`.
 
-Also out: the visible vendor pins, the `.env` rules and the `nanoid` override, which are `pins-env`; the draw.io viewer, which is vendored and unknown to npm, so this audit does not cover it; and any dependency change.
+Also out: the visible vendor pins, the `.env` rules and the `nanoid` override, which are `pins-env`; the draw.io viewer, which is vendored and unknown to npm, so this audit does not cover it; and any dependency change other than the declaration of `semver`.
 
 ## Evidence
 
-Checks on the lock file, the lists and the records read the repository's own files at the head under test. Prepared reports and lists serve only for cases those files cannot hold. The missing ids belong to `pins-env`.
+Checks on the lock file, the lists and the records read the repository's own files at the head under test. Prepared reports and lists serve only for cases those files cannot hold. C1 to C4 and C10 left with the split and are not reused; `pins-env` numbers its own points.
 
 - **C5**: the three lists built at the head hold `@excalidraw/excalidraw` and a `nanoid` of at least 3.3.18 in the 3.x line. The list of the canvas plugin also holds `js-yaml`, which the two others do not. None holds a recorded package version.
 - **C6**: for each of the three targets, a JavaScript file that the build writes and that no recorded build accounts for makes the list step fail and is named.
-- **C7**: one test per row of the table in section 2, on prepared npm reports and lists. The set also has a package listed only through a dependency, two versions of one package of which one ships, and one advisory with two ranges.
+- **C7**: one test per row of the table in section 2, on prepared npm reports and lists. The set also has a package listed only through a dependency, two versions of one package of which one ships, one advisory with two ranges, an installed pre-release inside a range, and the changed-version row once with a moderate advisory and once with a high one.
 - **C8**: with the real build and registry, and the `nanoid` override removed in a temporary copy (manifest, lock file and installed packages), the audit fails. It names `nanoid` 3.3.3, its high advisories and the three places it ships in. The pull request quotes the output.
 - **C9**: `just audit` passes at the head, starting without `out/bundle`, on Linux and on Windows. The pull request quotes the output, with the recorded advisories.
 - **C11**: the CI job `static` is green at the final head. The pull request gives its duration and that of the audit step, next to the job's limit. If the limit is no longer about twice the healthy duration, it is restated as "CI" says; if the added time is a wait and not the build, the wait is fixed and the limit stays.
 - **C12**: `just requirements-lint` passes, and no existing assertion changes its intent. `test/build/test_workflows.py` and `test/build/test_embed_workflow.py` still find the two current audit commands.
 - **C13**: with a leftover JavaScript file and an old Mermaid chunk placed in `out/bundle` before the run, `just audit` gives the same result and the same lists as in C9.
 - **C14**: the change to the build does not change what ships: the VSIX, the embed package and the canvas plugin hold the same file names as before it, and none holds a package list or the records. The visual jobs, which run because `esbuild.mjs` changes, pass with no reference picture changed.
+- **C15**: against the rebased base, the diff of `package.json` holds only the `semver` line in `devDependencies`, and the diff of `package-lock.json` holds only the same line in its root entry. The installed version of `semver` is the one the base already had, and `npm ci` accepts the pair.
 
 ## Questions for the Chief of Staff
 
-Each one says what this specification assumes until answered.
-
-1. **Does the failure on a changed version (supply-chain-Q2) also apply to a recorded advisory below high?** Q1 sets one threshold everywhere, and Q2 names no severity. Assumed: yes, as Q2 is worded, because the record itself is out of date. As a result, an update that moves `minimatch` to another affected version fails until its records are updated, although both advisories are moderate. The other reading prints it and passes.
-2. **May the script use a new declared development dependency to compare versions with advisory ranges?** `semver` is installed, but only through other packages, and the constitution (section 5) asks for a task's permission to add one. Assumed: no. The script then compares the ranges itself, and a range it cannot read fails the audit instead of being skipped.
+None.

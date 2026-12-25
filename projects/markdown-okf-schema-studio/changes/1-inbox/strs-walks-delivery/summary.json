@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "title": "Use case walks: the delivery area, Tested by and Accepted by",
-  "summary": "Grilled, for batch-16; specification to write. Every path of the delivery area gets a Tested by and an Accepted by: 10 paths, 10 without a walk, 3 without an acceptance. Waits for strs-walks-trust.",
+  "summary": "Specified, for batch-16; three questions to the owner are open. The 10 delivery paths get a Tested by and an Accepted by: new walks for the writing skill, the release and the site; the CFM and Copilot canvas tests are completed. Waits for strs-walks-trust.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "c118b646c3f618f1ab9467976c9eec3cab8498da1deedb3c61eb97ace1b63cd8",
     "02-answers.md": "d71e8b83acee6ad63b9c4784bc31d22bbc75240dfbdf5a7ea8258c34c9c249fa",
+    "03-change-spec.md": "98784cb3edfcc70290b98c37d5659f1310ed4e30a9bf485f936303ef840e49c1",
     "intake/request.md": "05e6ccbd0570fc038051539bf1f499b0c891680abf39df1992fae470595caae3"
   },
-  "summarized": "2026-12-25T21:22:43Z"
+  "summarized": "2026-12-25T21:41:12Z"
 }
