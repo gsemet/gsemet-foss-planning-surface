@@ -1,6 +1,6 @@
 ## Summary
 
-On a busy machine, `just check` still failed on tests that pass alone, so a sound change looked broken. This makes those tests wait for the result they check, or measure the work itself. It follows the first list of such fixes and covers the other timing failures seen since.
+On a busy machine, `just check` still failed on tests that pass alone, so a sound change looked broken. This makes those tests wait for the result they check, or measure the work itself. It follows an earlier change that fixed a first set of such failures, and covers the others seen since.
 
 ## Deliverables
 
@@ -24,7 +24,7 @@ flowchart LR
 | Tens of thousands of sibling elements | same | same |
 | Two PlantUML JAR processes at once | a 50 ms sleep, while file data are read before a process starts | waits for the processes; a 300 ms delay on that read fails the old test only |
 | Deferred render once the inline editor closes | a fixed number of event loop turns | waits for the render, then the message; renders held longer than the old turn count fail the old test only |
-| CFM examples shown in the Cream theme | highlights read once, before the threads are placed | waits for highlights, target and frames; threads delivered 3 s late fail the old check only |
+| CFM (Collaborative Flavored Markdown, the project's specification) examples shown in the Cream theme | highlights read once, before the threads are placed | waits for highlights, target and frames; threads delivered 3 s late fail the old check only |
 | Standalone page tests (three files) | the asset build ran inside the first test's 180 s | built in a `before` hook; the build alone took 124 to 455 s on a loaded machine |
 | Saving and replying to comments on a large document | **not reproduced** in 5 runs of each with 8 busy (dropped: wrong character set, script not running); a page without a byte order mark can be read in the wrong character set, shown on a made page | page written with the mark; a timeout reports what the page held |
 | Drawio, image retarget and Excalidraw figures | **not reproduced** in 5, 5 and 4 runs with 8 busy (same two leads dropped) | same mark; a timeout reports errors, console, load state and each figure |
@@ -77,12 +77,12 @@ Grade: 1. No product code changes; the risk is a test that now lets a slow or mi
 
 ## Test plan
 
-- [x] Changed tests: with a delay or fault put in on purpose, the old tests of the reproduced causes fail and the new ones pass, as the table says
-- [x] Requirements: two SwRS updated, `just requirements-update`
+- [x] Changed tests: with a delay or fault put in on purpose, the old tests of the first seven rows fail and the new ones pass, as the table says, at `0a076aa` (carried from `a94586b`: clean rebase onto dependency bumps)
+- [x] Requirements: two SwRS updated, `just requirements-update`, verified at `0a076aa`
 - [x] Changelog: No user-facing change
-- [x] Local gates at `0a076aa` (carried from `a94586b`): `just check` passed, on Windows
+- [x] Local gates at `0a076aa` (carried from `a94586b`: clean rebase onto dependency bumps): `just check` passed, on Windows
 - [x] Review: approved at `0a076aa`
-- [x] Repeated runs with 8 busy processes added: 20 of 20 for the unit, host and site tests of the table and the earlier fixes, 5 of 5 for the standalone pages, 19 of 20 for the autolink selection, at `0a076aa` (carried from `a94586b`)
+- [x] Repeated runs with 8 busy processes added: 20 of 20 for the tests of the first seven rows of the table and of the earlier fixes, 5 of 5 for the standalone pages, 19 of 20 for the autolink selection, at `0a076aa` (carried from `a94586b`: clean rebase onto dependency bumps)
 - [x] Verified at `0a076aa`
 - [x] CI green at `0a076aa`
 
