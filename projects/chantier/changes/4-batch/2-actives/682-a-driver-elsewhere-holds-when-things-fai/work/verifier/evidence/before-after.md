@@ -40,3 +40,19 @@ From this folder's parent, with the worktree's `.venv` Python; the base needs a 
   (C1, C3, C4, C8): the Mac worktree could not be read in the scratch folder, a Windows path
   length limit (`../../verify.md`, "Not proved by the real flow"). Proved in-process instead.
 - No screenshot: the CR adds no visual element, only lines of text.
+
+## The delta: one id per gate run (`36e8427`)
+
+Before: `e2d61645` (the parent commit). After: `36e84274`. No worktree for the before:
+`../old_gate_step.py` (`git show e2d61645:.../clients/gate_step.py`) is run into the imported module
+by the plugin `../old_ids.py`. The tests are the head's in both.
+
+| Case (in-process, second held fixed) | Before | After |
+|---|---|---|
+| Fail then pass, sent at once | events `['fail']`: the pass dropped | `['fail', 'pass']` |
+| Fail then pass, both kept, then `--resend` | events `['pass']`: the fail overwritten | `['fail', 'pass']` |
+| Gate and push test with `-p same_second` | `assert 0 == 4` | 1 passed |
+
+`python -B ../run_with.py [-p old_ids] -q -n0 tests/test_remote_steps.py -k
+two_runs_within_one_second` and `[-p old_ids] -p same_second ... -k
+test_gate_and_push_run_on_the_machine`, from `skills/chantier/scripts/cli` in the worktree.
