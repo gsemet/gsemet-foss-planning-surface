@@ -97,9 +97,9 @@ Grade: 2
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates at `ca3b8c0`: `just check` passed; the unit step ran 8448 tests, 0 failed
-- [ ] Verified
+- [x] Verified at `ca3b8c0`
 - [x] Review: approved, committed as `ca3b8c0`
-- [ ] CI green
+- [x] CI green at `ca3b8c0`
 
 ## Internal references
 
