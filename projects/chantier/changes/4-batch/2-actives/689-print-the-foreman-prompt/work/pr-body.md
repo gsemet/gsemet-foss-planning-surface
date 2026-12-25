@@ -52,12 +52,12 @@ The Chief of Staff passes one command's output instead of composing a prompt. Th
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): run at `78da278` with the head's test files, 13 cases fail and 73 pass
-- [x] Local gates at `ecf3b0e`: `just check-changed origin/main` passed; the local Windows `scenario` run passed
-- [x] Evidence: before at `78da278`, after at `ecf3b0e`, the output the CLI printed at each compared, on a throwaway project
-- [x] Review: approved at `ecf3b0e`
-- [x] Verified at `ecf3b0e`
-- [x] CI green at `ecf3b0e`
+- [x] New or changed tests (they fail on the previous code): run on the base before the restack with the head's test files, 13 cases fail and 73 pass
+- [x] Local gates at `da23d6f`: the local Windows `scenario` run passed
+- [x] Evidence: captured before the restack onto the stack (before on the old base, after on the then head), the output the CLI printed at each compared, on a throwaway project
+- [x] Review: approved at `da23d6f` (the conflict resolution inspected, then carried by clean restacks)
+- [x] Verified at `da23d6f`
+- [x] CI green at `da23d6f`
 
 </details>
 
