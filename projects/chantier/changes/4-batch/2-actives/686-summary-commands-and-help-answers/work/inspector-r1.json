@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "78921b14e04feb7af8bb17c70c0724982b9a0d84", "blocking": [], "minor": ["help.py:25: NEAR = 0.8 loses the hint help heartbeat -> host-heartbeat; 0.77 keeps it", "test_help_names.py:31: no case suggests a command-only name"], "confidence": 0.88}
