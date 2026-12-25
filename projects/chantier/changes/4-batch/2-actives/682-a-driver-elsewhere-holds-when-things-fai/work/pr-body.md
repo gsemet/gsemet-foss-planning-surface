@@ -36,6 +36,7 @@ Grade: 2
 - **UNVERIFIED:** no real second machine was used. A second clone on one machine, a stopped Board and test seams stand in for it, so a machine's sleep, a real network loss and real clock drift are not proved.
 - Two other checks of the scenario's `gates` unit compare the recording order the same way and could fail by timing; not reproduced, left unchanged.
 - Two gate runs within one second are proved by tests only: one command makes one run, so no real flow reaches that case.
+- No before and after by a real run for a gate elsewhere, its kept result, `--resend` and the cleanup line: the second clone's worktree path was too long for Windows. Tests prove them, and the CI scenario also runs the gates and the resend; the cleanup line is proved by tests only.
 - The local Windows long gate did not run at this head; the pull request on top of the stack owes it.
 - The `delivery-time` help topic still gives the run id as `<yyyymmdd>-<hhmmss>-<pid>`; a gate run elsewhere also puts the fraction of the second in it.
 
@@ -66,7 +67,7 @@ Grade: 2
 
 - [x] New or changed tests
 - [x] Long gate: `just scenario (ubuntu-latest)` green at `36e8427`; no local Windows run, another PR of the stack sits on this one
-- [x] Evidence: before at `b486bd6`, after at `36e8427`
+- [x] Evidence: before at `abae305`, after at `0a335d7`, carried to `36e8427` (the commit added since changes only the gate's run id); one id per gate run: before at `e2d6164`, after at `36e8427`
 - [x] Review: approved at `36e8427` (carried from `d2f9bbc`)
 - [x] Verified at `36e8427`
 - [x] CI green at `36e8427`
