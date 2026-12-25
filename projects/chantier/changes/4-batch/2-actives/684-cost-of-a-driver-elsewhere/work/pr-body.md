@@ -59,10 +59,10 @@ A batch with a Driver on another machine shows an amount for it, and that Driver
 
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Local gates at `8b6dbac`: the long scenario failed by unit timeouts (see Known gaps); the PR's CI is the pre-push gate
-- [ ] Evidence: before at `7247439`, after at `8b6dbac`
-- [x] Review: approved at `8b6dbac` (carried from `39aa32f`)
-- [ ] Verified at `8b6dbac`
-- [ ] CI green at `8b6dbac`
+- [ ] Evidence: before at `7247439`, after at `268c91a`
+- [x] Review: approved at `8b6dbac`, then the regenerated protocol schema at `268c91a`
+- [ ] Verified at `268c91a`
+- [ ] CI green at `268c91a`
 
 </details>
 
