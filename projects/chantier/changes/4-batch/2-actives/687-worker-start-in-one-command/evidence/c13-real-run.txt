@@ -1,0 +1,106 @@
+$ chantier take CR-101 --note "first Driver" --epoch 1
+took CR-101 (1 of 4 slots held), lease 1 until 04:16:08 UTC
+CR-101 "Fix login" (change) working in batch batch-01 (parallel)
+cli: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" <command> --batch batch-01
+brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+project instructions: <project>/AGENTS.md
+specification: <project>/.agents/changes/4-batch/2-actives/101-fix-login/03-change-spec.md
+folder: <project>/.agents/changes/4-batch/2-actives/101-fix-login (work/, evidence/)
+work: <project>/.agents/changes/4-batch/2-actives/101-fix-login/work
+scratch: <project>/.agents/changes/4-batch/2-actives/101-fix-login/work/scratch
+worktree: <project>.worktrees/batch-01-CR-101 branch chantier/batch-01/cr-101-fix-login base origin/main; not created yet: a Driver creates it first
+PR: none; head -
+rounds: 0 of 3
+notes: none
+gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  [ ] long gate passed (gate CR-101 <name> --lease <n> (none in chantier.yaml: ask the steering session); none in the project's rules: handback CR-101 ready --no-gate "<rule>")
+  [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
+timing: T3 Code subagent: cache TTL 5 min, CI re-runs 1
+timing: T3 Code session: steering wake 30 min, cache TTL 5 min
+workers: $CHANTIER brief <role> CR-101 --batch batch-01 --lease 1 --hold --provider <provider> --offered <provider>/<model> (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier; provider and offered: your brief's `workers:` line, else `$CHANTIER host models`)
+lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-101 renew --lease 1)
+brief: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" brief cr-driver CR-101 --lease 1 --batch batch-01
+next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
+(exit 0)
+
+$ chantier brief cr-driver CR-101 --lease 1 --provider claudeAgent --offered claudeAgent/claude-sonnet-5-6 --offered claudeAgent/claude-opus-5-6
+chantier cr-driver for CR-101 "Fix login" of batch batch-01, in the project <project>.
+writes: <project>/.agents/changes/4-batch/2-actives/101-fix-login
+worktree: <project>.worktrees/batch-01-CR-101 branch chantier/batch-01/cr-101-fix-login base origin/main; not created yet: a Driver creates it first
+Read <project>/.git/chantier/briefs/proj/batch-01/CR-101-cr-driver.md whole, first.
+=== start (not part of the prompt)
+agent: cr-driver
+model: claudeAgent/claude-sonnet-5-6 skipped=gemini-4-carbon (not offered), gpt-6.1-terra (not offered)
+effort: medium
+(exit 0)
+
+# the workers: line of the Driver's brief file
+workers: $CHANTIER brief <role> CR-101 --batch batch-01 --lease 1 --hold --provider claudeAgent --offered claudeAgent/claude-sonnet-5-6 --offered claudeAgent/claude-opus-5-6 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+
+$ chantier round CR-101 --note "round 1" --lease 1
+round 1 of 3 for CR-101
+CR-101 "Fix login" (change) working in batch batch-01 (parallel)
+cli: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" <command> --batch batch-01
+brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+project instructions: <project>/AGENTS.md
+specification: <project>/.agents/changes/4-batch/2-actives/101-fix-login/03-change-spec.md
+folder: <project>/.agents/changes/4-batch/2-actives/101-fix-login (work/, evidence/)
+work: <project>/.agents/changes/4-batch/2-actives/101-fix-login/work
+scratch: <project>/.agents/changes/4-batch/2-actives/101-fix-login/work/scratch
+worktree: <project>.worktrees/batch-01-CR-101 branch chantier/batch-01/cr-101-fix-login base origin/main; not created yet: a Driver creates it first
+PR: none; head -
+rounds: 1 of 3
+notes: none
+gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  [ ] long gate passed (gate CR-101 <name> --lease <n> (none in chantier.yaml: ask the steering session); none in the project's rules: handback CR-101 ready --no-gate "<rule>")
+  [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
+timing: T3 Code subagent: cache TTL 5 min, CI re-runs 1
+timing: T3 Code session: steering wake 30 min, cache TTL 5 min
+workers: $CHANTIER brief <role> CR-101 --batch batch-01 --lease 1 --hold --provider <provider> --offered <provider>/<model> (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier; provider and offered: your brief's `workers:` line, else `$CHANTIER host models`)
+context: not measured
+next: the round's Coder, then its reviews; commit in <project>.worktrees/batch-01-CR-101; then the hand-back: chantier.yaml names no long gate: the hand-back takes --no-gate "<the project's rule>"
+(exit 0)
+
+$ chantier brief coder CR-101 --batch batch-01 --lease 1 --hold --provider claudeAgent --offered claudeAgent/claude-sonnet-5-6 --offered claudeAgent/claude-opus-5-6
+chantier coder for CR-101 "Fix login" of batch batch-01, in the project <project>.
+writes: <project>.worktrees/batch-01-CR-101; <project>/.agents/changes/4-batch/2-actives/101-fix-login
+worktree: <project>.worktrees/batch-01-CR-101 branch chantier/batch-01/cr-101-fix-login base origin/main; not created yet: a Driver creates it first
+Read <project>/.git/chantier/briefs/proj/batch-01/CR-101-coder.md whole, first.
+=== start (not part of the prompt)
+agent: coder
+model: claudeAgent/claude-sonnet-5-6 skipped=gemini-4-carbon (not offered), gpt-6.1-sol (not offered)
+escalation: claudeAgent/claude-opus-5-6 skipped=gemini-4-neon (not offered), gpt-6.2-astra (not offered)
+effort: high
+step: coder, already recorded
+(exit 0)
+
+$ chantier brief inspector CR-101 --batch batch-01 --lease 1 --hold --provider claudeAgent --offered claudeAgent/claude-sonnet-5-6 --offered claudeAgent/claude-opus-5-6
+chantier inspector for CR-101 "Fix login" of batch batch-01, in the project <project>.
+writes: <project>.worktrees/batch-01-CR-101; <project>/.agents/changes/4-batch/2-actives/101-fix-login
+worktree: <project>.worktrees/batch-01-CR-101 branch chantier/batch-01/cr-101-fix-login base origin/main; not created yet: a Driver creates it first
+Read <project>/.git/chantier/briefs/proj/batch-01/CR-101-inspector.md whole, first.
+=== start (not part of the prompt)
+agent: inspector
+model: claudeAgent/claude-sonnet-5-6 skipped=gemini-4-carbon (not offered), gpt-6.1-sol (not offered)
+effort: high
+step: inspector recorded
+(exit 0)
+
+$ chantier handback CR-101 blocked "stop here" --lease 1
+[driver CR-101→foreman] hand-back blocked stop here
+CR-101 blocked; the Foreman asks the Chief of Staff
+next: send the hand-back line above to the Foreman; nothing else is due from you
+driver-hand-back: A Driver's final report to a Foreman's Desktop session (proved)
+  The Driver's final reply is returned as `summary` from `delegate_task` (or `task_status` once woken by completion).
+  Both Foreman and direct mode receive the delegated child's final reply the same way.
+(exit 0)
+
+$ chantier log CR-101
+2026-12-25T04:06:06Z chief-of-staff add title=Fix login path=4-batch/1-pending/101-fix-login origin=1-inbox/fix-login
+2026-12-25T04:06:08Z foreman take note=first Driver lease=1
+2026-12-25T04:06:10Z driver round round=1 note=round 1
+2026-12-25T04:06:12Z driver lease lease=1 minutes=45
+2026-12-25T04:06:14Z driver phase phase=inspector
+2026-12-25T04:06:14Z driver lease lease=1 minutes=45
+2026-12-25T04:06:14Z driver handback result=blocked note=stop here
+(exit 0)
