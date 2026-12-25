@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "title": "Use case walks: the diagrams area, Tested by and Accepted by",
-  "summary": "Grilled, for batch-16; specification to write. Every path of the diagrams area gets a Tested by and an Accepted by: 18 paths, 18 without a walk, 18 without an acceptance. Waits for strs-walks-trust.",
+  "summary": "Specified for batch-16, 2 open questions (PlantUML in the acceptance job, the missing-engine step). The 18 diagram paths get a Tested by on the walk bench and an Accepted by in real VS Code; 31 unmarked scenarios get a test. No product change. Waits for strs-walks-trust.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "8b1d658a52d34f37001ea34e06d112f40725e112dba8a0508138fa6c7ef3aa5b",
     "02-answers.md": "39440492a5b7fa31e5f1392572e1105aa51380f237488918ecfefe452cd15eaf",
+    "03-change-spec.md": "6c027c451658fde4d9a1b3465f18c932d4acd5209eac80952affac9cb5fc9775",
     "intake/request.md": "8bdc8dae758264cb33c4f36bfed591c6a690b196d7a8b11e3bb2ac7280dbe079"
   },
-  "summarized": "2026-12-25T21:22:54Z"
+  "summarized": "2026-12-25T21:43:22Z"
 }
