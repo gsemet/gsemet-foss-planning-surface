@@ -17,8 +17,8 @@ subgraph (a dotted outline shows it), clicks it and presses **Comment**. The com
 drawing. The source of the diagram is never altered: the two markers stand around the whole block, and
 the hidden thread block names the element. The element is found again when the diagram changes; when it is
 gone, the thread stays on the diagram with "Target not found", and the reviewer can give it another
-element with **Set target**. The form is written in version 0.2 of the Collaborative Flavored Markdown
-(CFM) specification, so another tool can read it.
+element with **Set target**. Version 0.2 of the Collaborative Flavored Markdown (CFM) specification gives the
+form and the way an element is found again, so another tool reads the same thread on the same element.
 
 Visual reference: `prototypes/01-pick-element/index.html` (tab A: hover outline, click, **Comment**;
 tab B: the saved highlight). Its colours are approximate; its texts are in French and are not shipped.
@@ -58,6 +58,9 @@ tab B: the saved highlight). Its colours are approximate; its texts are in Frenc
 19. Answer 20: the owner approved "text, image frames or a diagram element" in the description and the
     normative sentence of `StRS-MDOKFSTUDIO-REVIEW-002`, and one more option in its path S1.
 20. Answer 21: CFM version 0.2 is written in this change, with one more example and its picture.
+21. Answer 22: CFM 0.2 states the search for a diagram element as a rule for every tool: identity, then exact
+    text, then position to break ties, else not found. For diagram elements only: how a passage of code is
+    found again stays undefined, as in 0.1.
 
 ## Words
 
@@ -103,7 +106,7 @@ The arrow of line 3 is
 | `id` | The id the source writes. Always there for a box; for a subgraph, only when it has one (`subgraph Two words` has none); for an arrow, only when it is named (`e1@-->`). |
 | `from`, `to` | An arrow only, both required: the ids of its two ends as written, a subgraph id included. |
 | `start`, `end` | `line:column` of the first and last character of the text below, in the source of the diagram, counted as for code: from 1, both included, in Unicode code points. |
-| Body | The source text of the element without what its attributes already name, escaped as a message, 1 to 10 000 characters. |
+| Body | The source text of the element without what its attributes already name, escaped as a message, 1 to 10 000 UTF-16 code units once the escapes are undone, as for code. |
 
 The body, per element:
 
@@ -142,6 +145,9 @@ of the diagram of that rank between the markers, and nowhere else, among the ele
 
 Nothing is drawn for this and the stored target is never rewritten by a read. A thread with broken markers
 stays orphaned with its reason and its target is not looked for.
+
+The four steps are also a rule of CFM 0.2 (answer 22). The code, the new SwRS on finding the element and the
+text of CFM 0.2 therefore say the same thing; once 0.2 is published, changing a step makes a new version of CFM.
 
 ## What changes, by area
 
@@ -262,15 +268,21 @@ folder stays.
   - "What a thread can be attached to" gains the row "A box, an arrow or a subgraph of a Mermaid flowchart":
     "The markers around the diagram, and a `target` of kind `diagram`";
   - after the example of a whole diagram (25), a part "An element of a diagram" gives the rules of "The
-    format" above, without the names of the Studio's files: the attributes, the rank and what counts in it,
-    the body per element, the positions and the limits. The element stands before the first message, at most
-    once, as the other targets;
+    format" above, without the names of the Studio's files: what a flowchart and an element are ("Words"), the
+    attributes, the rank and what counts in it, the body per element, the positions and the limits. The
+    `target` stands before the first message, at most once, as the other targets;
+  - the same part then states, as a rule for every tool, how the element is found: the four steps of "Finding
+    the element again", in that order, in the source of the diagram of that rank only and among the elements
+    of the same kind, with the arrow's own case (its ends, never its link text alone), the distance in code
+    points and the tie that goes to the one after. An element that is not found leaves the thread valid, on the
+    whole diagram. What a tool shows then is its own behaviour, as 0.1 already says for invalid threads: the
+    badge, the words "Target not found" and **Set target** are not in CFM. The rule says that it is for
+    diagram elements only;
   - a new example 26 follows it: the box of "The format" above, with the result "the box "Review" of the
     diagram is highlighted, with an open thread from Ada." The examples after it move by one, to 64;
-  - the list of what the version does not define loses the element of a flowchart. It names a target on an
-    element of any other diagram, a thread on an image from the web, and how a tool finds a passage again
-    once the code above it has changed. Whether it also names "or an element" is question 1 of the last
-    section.
+  - the list of what the version does not define ("The first three things that version …") loses the element
+    of a flowchart and keeps three entries: a target on an element of any other diagram; a thread on an image
+    from the web; and how a tool finds a passage of code again once the code above it has changed.
 - New `test/core/render/cfm-spec-examples/0.2.json`: the results of 0.1 renumbered, plus example 26 with its
   diagram target. `cfmSpecExamples.test.ts` compares that target (rank, element, id, start, end, text) and
   checks that the element is found.
@@ -336,7 +348,7 @@ first.
 - Other Mermaid types, PlantUML, charts, draw.io, Excalidraw and diagram files (follow-up, answer 16).
 - Several elements in one thread; a second thread on one element; a comment on a part of a label.
 - Picking an element, or **Set target** on one, in edit mode.
-- Any other change of CFM between 0.1 and 0.2.
+- Any other change of CFM between 0.1 and 0.2, a rule for finding a passage of code again included.
 - Changing the source, the drawing or the source panel of a diagram.
 - Showing the element in VS Code's text editor; a feature clip.
 
@@ -357,7 +369,8 @@ broken input, and named as such.
   labels (nearest, then the one after), parallel arrows told apart by text then position, parallel arrows
   whose text changed (not found), renamed arrow end (not found), deleted element, diagram turned into a
   sequence diagram, same element in another diagram (never taken), and rank 2 in a list holding a code
-  block and two diagrams of different kinds.
+  block and two diagrams of different kinds. Every step and every "not found" case of the rule in
+  `docs/cfm/0.2/index.md` has its case here.
 - **C5** Create (`test/session/`): a fence, a directive with options, and a diagram inside a list item and a
   note; markers around the top-level block, every byte of the diagram unchanged, one undo step, no render
   queued; each refusal with its text; an element followed after lines were added above and after another
@@ -406,7 +419,9 @@ broken input, and named as such.
   target of example 26 is the stated one and is found, and each of the three differences from GFM is read
   from the table of both versions. `git diff origin/main -- docs/cfm/0.1
   test/core/render/cfm-spec-examples/0.1.json` is empty, and the diff between the two `index.md` holds only
-  the changes listed above.
+  the changes listed above. Read side by side, the rule of `docs/cfm/0.2/index.md` on finding an element, the
+  new SwRS and the code give the same steps in the same order, and the list of what 0.2 does not define still
+  names finding a passage of code again.
 - **C22** CFM pages (`test/site/cfmSpec.browser.test.ts`, job `viewer-graph`): `cfm/` and `cfm/0.2/` show 0.2,
   `cfm/0.1/` is kept and names the latest; the picture of example 26 shows the box "Review" highlighted and
   its thread open, looked at by eye and joined to the evidence; a stated element that is not highlighted
@@ -414,10 +429,5 @@ broken input, and named as such.
 
 ## Questions for the Chief of Staff
 
-The five questions of the previous version are settled by answers 18 to 21 and the closing note of
+None. The questions of the earlier versions are settled by answers 18 to 22 and the closing note of
 `02-answers.md`.
-
-1. **Does CFM 0.2 say how an element is found again?** 0.1 leaves this undefined for a passage of code.
-   Proposed: 0.2 does the same for an element ("how a tool finds a passage or an element again once its source
-   has changed"), and "Finding the element again" stays the behaviour of the Studio, described in its user
-   guide. The other choice: 0.2 gives the four steps as a rule every tool must follow, for an element only.

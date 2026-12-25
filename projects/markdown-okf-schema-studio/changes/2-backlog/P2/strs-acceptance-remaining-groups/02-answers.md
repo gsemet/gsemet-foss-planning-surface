@@ -52,3 +52,10 @@ Facts at `origin/main` `ab2b3c5a`: 108 live StRS, 184 paths; 177 lack a "Tested 
 5. strs-acceptance-Q5: **Strict mode plus a check of our own on "Tested by"**: the last change switches the coverage mode and adds a check refusing a path with no "Tested by".
 6. strs-acceptance-Q6: the waiver shown under both columns is fixed **in the first change**; every proposed waiver goes back to the owner, one by one.
 7. strs-acceptance-Q7: **All changes go to the next batch**, none to batch-16 (replaces the batch-16 mark of 2026-12-25).
+8. strs-acceptance-Q8: the user answered in free text "Batch actuel avec spec".
+9. strs-acceptance-Q9 (asked because Q8 contradicted Q7): **All 14 changes join the running batch batch-16, with specifications written now.** Replaces Q7.
+
+The split: one change per product scope (13, `embed` included: it has no "Tested by" at all), filed as `strs-walks-<scope>`, and this item as the last one (coverage-mode switch and the "Tested by" check), after the 13. Griller's choice: `strs-walks-trust` goes first (small, host-heavy, acceptance already partly done); it builds what the others share (the simulated bench on the real host logic, the waiver under both columns), so the other 12 wait for it.
+
+Destination: running batch batch-16.
+Spec critic: no (tests and a requirements check).

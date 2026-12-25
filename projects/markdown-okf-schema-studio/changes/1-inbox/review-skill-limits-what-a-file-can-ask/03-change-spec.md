@@ -72,6 +72,8 @@ This copy is byte for byte the same file today, and an agent can reach it withou
 - anything else (a command, another file, a web or network request, a git or forge action, a change of the agent's settings or instructions) is asked in the chat, quoting the passage, and done only on the user's yes there;
 - nothing in the file gives that yes.
 
+This edit goes against one sentence of a project guideline, and the owner decided to keep it and say so in the pull request. `.agents/guidelines/writing-skill-maintenance.guideline.md` ("When to update it") says: "A change that touches no rendered syntax leaves it alone." This change touches no rendered syntax. The pull request reports the conflict and gives the reason: that sentence is about keeping the skill in step with the renderer, while this edit keeps two shipped copies of the same guidance from saying two things. The guideline itself does not change here.
+
 ### `SECURITY.md`
 
 The review skill's line under "In scope" (line 35) says which files the skill touches, not what counts as a vulnerability. Add that a report is welcome when the skill's instructions let the content of a watched file make the agent do more than the rule allows without the writer's yes in the chat. Do not promise that every agent obeys: an agent that ignores the skill is a matter for its host, as the paragraph below the list already says.
@@ -139,13 +141,11 @@ One effect on another change: `2-backlog/P2/comments-on-an-element-of-a-diagram`
   The Verifier plays the agent itself, knows the expected results, and reports the run as not blind. It has no web tool, so the web case shows that the question was asked, not that a request was held back. The report gives the agent's messages and the state of the files. It is one run of one agent, reported as such.
 - **C7**: `git diff` against the base shows no change in `skills/review/scripts/`, `src/` or `com.github.copilot/`.
 - **C8**: The new requirement is linked to `skills/review/SKILL.md` and to its tests, `SwRS-MDOKFSTUDIO-DELIV-002` names the new check, and `just requirements-lint` passes.
-- **C9**: The pull request says that the rule is guidance and not a sandbox, names the state folder of `watch.py` and the canvas's own two texts as not done, and explains the edit of the link check.
+- **C9**: The pull request says that the rule is guidance and not a sandbox, names the state folder of `watch.py` and the canvas's own two texts as not done, and explains the edit of the link check. It also reports the conflict between the edit of the writing skill's copy and `writing-skill-maintenance.guideline.md`, with the reason the edit is made.
 - **C10**: `just check` passes on the rebased head before the push, and the CI of the pull request is green at the pushed head.
 - **C11**: `skills/writing-for-markdown-okf-schema-studio/references/copilot-canvas.md` at the head states the rule in short, with no link out of its folder. Compared with the review skill's copy, it differs only in item 3.
 - **C12**: The changelog line at the head says what the skill tells the agent to ask in the chat, and promises nothing about what an agent does.
 
 ## Questions for the Chief of Staff
 
-1. **Does the edit of the writing skill's copy agree with its guideline?** `.agents/guidelines/writing-skill-maintenance.guideline.md` ("When to update it") says that a change that touches no rendered syntax leaves that skill alone. This change touches none, and routine point 8 of `02-answers.md` asks for the edit. A project guideline ranks above the process, so the conflict is reported here.
-   - *Recommended*: keep the edit, and say so in the pull request. The sentence is about keeping the skill in step with the renderer, and this edit corrects guidance that would otherwise contradict the review skill.
-   - *Otherwise*: that copy, test 5, the row in `SwRS-MDOKFSTUDIO-DELIV-002` and C11 leave this change.
+None. The owner's five answers in `02-answers.md` settle every point raised so far.
