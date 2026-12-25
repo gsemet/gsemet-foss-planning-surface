@@ -19,7 +19,9 @@ Grade: 2
 - The page keeps its existing width; the visual reference draws the section wider.
 - A changed or removed entry loses the comments inside it; a changed entry keeps the comments above it.
 - When the list in the file is already invalid, the section only says where to correct it and refuses changes, so a save cannot erase the user's entries.
-- A wholly empty added row is not sent.
+- A wholly empty added row is not sent; an emptied row of the file is refused on its row.
+- When the surface's file changed under a Save, the edits are put on the new list, which is shown before anything is written; on the same field, the user's value wins, as for "All projects".
+- A comment above the first entry heads the list and stays when that entry is removed.
 
 ## Known gaps
 
