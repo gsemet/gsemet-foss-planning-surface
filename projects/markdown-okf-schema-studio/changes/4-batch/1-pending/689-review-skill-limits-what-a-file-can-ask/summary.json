@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Review skill: limit what a watched file can make the agent do",
+  "summary": "Specified, for the running batch, critic applied. A watched file can make the agent edit the watched files, reply and stop; a picture in the file's folder is opened unasked; anything else is asked in the chat. The canvas's own texts are another CR.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "a4b59f6145498b543192588c16f7e4ebb688f939258c1d42b7c9efd6e0b1cc8b",
+    "03-change-spec.md": "8a4d33384342572194abfd079e917fa6a03363686b47882c0c286fc0d7b6e4ab",
+    "intake/request.md": "b0fefcbe30fa19b681113e29309198a1a3b16850f00c3f1c16cb1a1701d3cfc1"
+  },
+  "summarized": "2026-12-25T20:18:43Z"
+}

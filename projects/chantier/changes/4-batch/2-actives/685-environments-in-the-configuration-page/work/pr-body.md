@@ -26,6 +26,8 @@ Grade: 2
 ## Known gaps
 
 - Comments written inside an entry are lost when that entry changes or is removed.
+- A comment after an empty list (`environments: []  # none yet`) is dropped when the first machine is added.
+- If the Board mark is moved off a machine that another writer removed at the same time, the merged list brings that machine back; it is shown before anything is written.
 
 <details>
 <summary>Details</summary>

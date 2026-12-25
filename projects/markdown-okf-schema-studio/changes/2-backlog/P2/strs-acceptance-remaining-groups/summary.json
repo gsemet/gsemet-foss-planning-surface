@@ -1,13 +1,14 @@
 {
   "schema": 1,
   "title": "Use case walks: every StRS path shows Tested by and Accepted by",
-  "summary": "P1. Every path shows Tested by and Accepted by; a waived StRS shows waived in both (owner). At b9b29c5a, 150 of 156 paths lack a simulated walk, 134 an acceptance; 59 of 68 StRS with no walk have a partial test. One change per e2e group, mode switch last.",
+  "summary": "Grilled 2026-12-25 for batch-16: split into 13 strs-walks-<scope> changes (trust first); this one is last: strict coverage mode plus a check refusing a path with no Tested by.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "4a239544b05bc358eff1e2113d3f77709c92796b79ad743d1933e6b87bb6bcc1",
+    "01-intent.md": "59b061a582e1d205bc3cb96299f5c8e1592fafba4ec7c175ee72d6a9a76ba10e",
+    "02-answers.md": "a7943414fddba5ec825518e82ba3d10876019c009d4014bee929e3e91051f7dd",
     "intake/request.md": "13d7d9fcc5ce15e78339e3f44d734e75787e4537668be2ddad970580f51fb243"
   },
-  "summarized": "2026-11-27T13:03:44Z"
+  "summarized": "2026-12-25T20:20:09Z"
 }

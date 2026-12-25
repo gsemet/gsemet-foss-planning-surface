@@ -46,3 +46,5 @@ The critic does not run again: the three answers are options it examined, and tw
 Owner's answer (2026-12-25), on the second specification's question:
 
 5. review-scope-Q5: **The writing skill's copy against its guideline.** `writing-skill-maintenance.guideline.md` says "A change that touches no rendered syntax leaves it alone", and a project guideline ranks above a grill point. The owner chose "A. Garder, dit dans la PR": routine point 8 stands. The pull request reports the conflict and says why the edit is made: the sentence of the guideline is about keeping the skill in step with the renderer; this edit keeps two shipped copies of the same guidance from saying two things. Option not taken: that copy left out of this CR.
+
+Griller (2026-12-25), on the third specification: reviewed against the five owner's answers, the eight routine points and the critic's seven fixes; nothing dropped, no question left. Kept from the writer: the guideline `writing-skill-maintenance.guideline.md` itself does not change in this CR; `skills/review/SKILL.md` ends at exactly its 160 lines. The specification is final.
