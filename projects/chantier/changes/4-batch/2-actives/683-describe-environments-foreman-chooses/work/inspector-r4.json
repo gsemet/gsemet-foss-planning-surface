@@ -1,0 +1,1 @@
+{"verdict":"APPROVE","head":"4543d9ece585880d514fd0dd005749bbdd8973d6","blocking":[],"minor":["skills/chantier/scripts/cli/src/chantier/forge/watch_stack.py:82: carried from 819fd0a: freed_at lives in one watcher run, so a restarted watcher times an already freed slot again from zero."],"confidence":0.9}
