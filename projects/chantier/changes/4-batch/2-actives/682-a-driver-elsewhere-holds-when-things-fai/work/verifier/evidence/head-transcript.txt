@@ -168,3 +168,28 @@ $ [main] chantier status   (after the stop)
 [mac gate CR-104] exit 2
   err| warning: the worktree <scratch>/mac/c.worktrees/batch-01-CR-104 could not be read (git rev-list --count 44cb301d73e9db4e425914ba5d3394083d156cdf..abf46704cb7517d88ff520f3774a264d7e50bf55: fatal: failed to stat '44cb301d73e9db4e425914ba5d3394083d156cdf..abf46704cb7517d88ff520f3774a264d7e50bf55': Filename too long): the Board answers from what it was told before
   err| error: CR-104: no worktree at <scratch>/mac/c.worktrees/batch-01-CR-104 on Mac: create it first (`git worktree add -b chantier/batch-01/cr-104-fourth <worktree> <base>`)
+  next started CR-102: False
+$ [main] chantier status   (CR-104 done)
+  out| CR-101 working on Mac, heard 1 min ago r0/3 - | long gate - | no Driver recorded | -
+  out| CR-102 working on Mac, heard 2 min ago r0/3 - | long gate - | no Driver recorded | -
+  out| CR-103 working r0/3 - | long gate - | no Driver recorded | -
+  out| CR-104 working on Mac, heard 2 min ago r0/3 - | long gate - | no Driver recorded | -
+[mac gate CR-102] exit 2
+  err| warning: the worktree <scratch>/mac/c.worktrees/batch-01-CR-102 could not be read (git rev-list --count 44cb301d73e9db4e425914ba5d3394083d156cdf..26a75e9a42509717bd63fefddfac32a8e130bf84: fatal: failed to stat '44cb301d73e9db4e425914ba5d3394083d156cdf..26a75e9a42509717bd63fefddfac32a8e130bf84': Filename too long): the Board answers from what it was told before
+  err| error: CR-102: no worktree at <scratch>/mac/c.worktrees/batch-01-CR-102 on Mac: create it first (`git worktree add -b chantier/batch-01/cr-102-also-there <worktree> <base>`)
+  runs.log| []
+  record| CR-101 gate events: []
+  record| CR-102 gate events: []
+  record| CR-103 gate events: []
+  record| CR-104 gate events: []
+$ [mac] chantier gate CR-101 --stop
+[mac] exit 0
+  out| no long gate running for CR-101: nothing to stop
+$ [main] chantier status   (all ended)
+  out| CR-101 working on Mac, heard 1 min ago r0/3 - | long gate - | no Driver recorded | -
+  out| CR-102 working on Mac, heard 2 min ago r0/3 - | long gate - | no Driver recorded | -
+  out| CR-103 working r0/3 - | long gate - | no Driver recorded | -
+  out| CR-104 working on Mac, heard 2 min ago r0/3 - | long gate - | no Driver recorded | -
+
+=== C1 reverse: the main machine's slot taken, a Mac gate runs at once
+$ [main] chantier gate CR-103 held --lease 1   (left running)
