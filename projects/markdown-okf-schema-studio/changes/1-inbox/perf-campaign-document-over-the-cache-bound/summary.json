@@ -1,13 +1,14 @@
 {
   "schema": 1,
   "title": "Performance campaign: a document larger than the render cache bound",
-  "summary": "Split from cache-cliff on the owner's word. Grilled, for the running batch, after render-caches-hold-beyond-256-chunks merges. Specification not written yet. Joins the campaign only if it still ends in 45 minutes.",
+  "summary": "just perf-campaign also times a keystroke in a generated document of about 400 render chunks, so a return of the slowdown shows. Joins only if the campaign and perf-kpi still end in 45 minutes; else the item closes with no commit. After CR-687 merges. Specification written, one question.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "02-answers.md": "f6497884e7137a1659c35765fe2b97102e1f4992da03ec2c00425b007ccdbbdd",
+    "03-change-spec.md": "ab2da6ba3cab29f62e11014f542eea7bdfbecb5a2f5701b513deb87cb5e41ba7",
     "intake/request.md": "1c209c1f344ef7faa58b8e98f98bf09ac46f0e264fae75fdb14721ad90fb631a"
   },
-  "summarized": "2026-12-25T18:23:12Z"
+  "summarized": "2026-12-25T20:45:01Z"
 }
