@@ -1,63 +1,55 @@
 # CR-683 verification
 
-Result: NOT VERIFIED
-Head: 42f232a06c4773bb58460a7126a87c97673770d5
-Failed:
-- C1, "With environments described, `models`, `models set` and the Configuration page crash"
-C2 to C12: verified at this head. UNVERIFIED: none.
+Result: VERIFIED
+Head: 3c30038e8a060078a1e2f6ab2e45a90f9cadf861
+open: none
+Note: `just check (ubuntu-latest)` is red at this head by one test inherited from the base (C12); it has to turn green before a merge (CR-682's fix).
 
-## C1 With environments described, `models`, `models set` and the Configuration page crash
+C1 to C12: judged at this head, against base `baff6199171024b5be6161cdb53a865aa29731ba`; nothing carried, nothing `UNVERIFIED`.
 
-C1 FAILED at 42f232a. The key itself is read and refused as specified, but once any environment is described, three readers of the same files crash. A regression of the CR: they work with nothing described.
+## Claims
 
-Command: `flow.py config <tree>` (output in `verifier/evidence/models-with-environments.txt`), over a scratch surface whose root `chantier.yaml` holds the specification's example, then over a repository that plans for itself.
+C1 VERIFIED at 3c30038. The key is read and refused as specified, and the three readers that crashed at 42f232a now work with the specification's example described. Output: `verifier/evidence/environments-described-r4.txt`.
+- `r4.py cli`, 26 of 26, scratch surface: `models coder` and `models` exit 0 and say what they say with nothing described. `models set coder claude-sonnet-5` -> `wrote projects/demo/chantier.yaml`, root untouched. `models set inspector claude-opus-5-6 --surface`, then `verifier ... --surface` -> `wrote chantier.yaml`, the `environments` block kept byte for byte, `hosts` appended. `models <role>` reads each back. `environments` lists both machines.
+- The same run, repository that plans for itself: `models`, `models coder` and three `models set` exit 0 (`wrote chantier.yaml`), block kept; with `hosts` before the block and a comment after it, the write lands in `hosts` and the list stays whole.
+- `r4.py api surface`, 13 of 13, scratch board: `config.get` 200 for both projects, no `environments` row; `project.state` 200; `griller.get` (the board's Griller's model read) 200, available, with a model; `config.put` of a model and of `surface.slots`, dry run and real, 200, the block kept; `config.get` and `griller.get` after the saves 200.
+- `r4.py api solo`, 8 of 8, repository that plans for itself: `config.get`, `project.state`, `griller.get` 200; `config.put` answers 409 "the configuration is read-only with no planning surface: edit chantier.yaml by hand", file unchanged (the board writes a surface's file only).
+- A wrong form through `models`: `chantier.yaml:8: environments: "slots" is a whole number, 0 or more`, exit 2, no traceback.
+- `flow.py cases`, the 16 C1 lines all PASS: the example read as written; nine wrong forms refused with `chantier.yaml:<line>:` (no name, names equal but for case, no slots, slots not a number, negative, two `main`, unknown key, tags not a list, `main: maybe`); a `take` under a malformed key records nothing; a project's file on a surface refuses the key; `playbook` accepts it beside `surface`; with nothing described `environments` says so and names the key.
 
-| Command | Nothing described | Example described |
-|---|---|---|
-| `models coder --host claude` | exit 0 | exit 1, `TypeError: sequence item 0: expected str instance, dict found` |
-| `models set coder claude-sonnet-5 --host claude` | exit 0 | the same traceback, exit 1, after the project's file was written |
-| `models set ... --surface --host claude` | exit 0 | the same traceback, exit 1, after the surface's file was written (the block is kept) |
-| `models` in a repository that plans for itself | exit 0 | the same traceback |
+C2 VERIFIED at 3c30038 (`flow.py cases` and `r4_c2.py`, real `take` on scratch records).
+- None described, `surface.slots` unset and 4: exits, outputs and record equal to the base, but for the take line of `next`, which gains "or a wait for an environment" (section 5): `verifier/evidence/nothing-described-*`.
+- 2+2+1: the full main machine refuses naming the others; Box takes two and Mac one; full Mac and Box refuse, recording nothing; `environments` counts 2, 2, 1. With limit 4 the fifth is refused by the surface though the Mac is free. A machine at 0 slots takes no one.
+- The first `flow.py cases` run had 3 failures of the probe: its base export had no `agents/` folder ("no agent file for the cr-driver on the claude host"). With the export completed, `r4_c2.py` passes 19 of 19.
 
-The board's Configuration page (`config.get` on a scratch board, `verifier/evidence/config-page-500.txt`): 500 `Internal Server Error` with PC and Mac described; 200 (74309 bytes) with the file removed; 500 again once restored.
+C3 VERIFIED at 3c30038 (`flow.py cases`): 10 rounds of two concurrent `take ... --environment Mac`, one per project, exactly one got the slot each time (demo 8, other 2). Another project's open QA order counts on the main machine; `order qa` on a full one is refused; the QA order holds no slot elsewhere.
 
-Cause: `_flat` in `skills/chantier/scripts/cli/src/chantier/playbook/edit.py:311` joins every list of the merged configuration as texts; `environments` is a list of maps. The same view also feeds `config.put` and the board's Griller (`board/griller_host.py:216`): read in the code, not run.
+C4 VERIFIED at 3c30038 (`flow.py cases`): a logged-in name not described is refused with the key to add; a described name that never logged in keeps the first CR's refusal; `--later` refuses an undescribed name; nothing recorded.
 
-C1's other points, all at 42f232a (`flow.py cases`, 16 checks, the one failure being the row above):
-- The example: `environments` -> `Battle Station [windows]: 0 of 2 held, 2 free; the main machine` and `Mac [mac, gpu]: 0 of 1 held, 1 free; logged in; my laptop, often closed in the evening, no CUDA`.
-- Refused with `chantier.yaml:<line>:`: no name (2), names equal but for case (4), no slots (2), slots not a number (3), negative (3), two `main` (6), unknown key (4), tags not a list (4), `main: maybe` (4). A `take` under a malformed key is refused and records nothing.
-- A project's file on a surface: `chantier.yaml:1: environments: set in the planning surface's root ...`. A repository planning for itself: `environments` lists both. `playbook` accepts the key beside `surface`.
+C5 VERIFIED at 3c30038 (`flow.py cases`): `environments` shows tags, sentence, held and free slots and the login; `next --epoch` ends with the `machine:` line; a quoted or later-section `machine:` is not a need; a tag and a need of one word change neither order nor result; no line recommends a machine.
 
-## Claims verified
+C6 VERIFIED at 3c30038 (`flow.py cases`): elsewhere with no or a blank `--why`, a usage error with the form; on the main machine, by default or by name, no line; elsewhere the ask line with the reason; `take stack --environment` refused; `--later` without `--why` or `--environment` refused.
+- `r4_restart.py`, 4 of 4: a CR already working on the full Mac, taken there again without `--why` -> usage error giving the form; with `--why --reclaim` -> taken, its own slot not counted; a second CR -> `no slot on Mac`.
 
-C2 VERIFIED at 42f232a (`flow.py cases`, real `take` on scratch records).
-- None described, `surface.slots` unset and 4: exits, outputs and record equal to base 819fd0a, but for the take line of `next`, which gains "or a wait for an environment" (section 5 of the specification): `verifier/evidence/nothing-described-*`.
-- 2+2+1: `no slot on PC for CR-103: 2 of 2 (demo 2); other environments: Box 2 of 2 free, Mac 1 of 1 free [mac, gpu]`; Box takes two and Mac one; full Mac and Box refuse, recording nothing.
-- 2+2+1 with limit 4: the fifth is refused `no surface slot for ...` though the Mac is free. A machine at 0 slots: `0 of 0`, the CR stays queued.
+C7 VERIFIED at 3c30038 (`flow.py cases`): `--later` prints the ask, takes no slot and keeps the status; `next` goes on with the following CRs, asks at each call to check the machine that was not full, and names the CR again when a slot frees; `status` shows the wait; a later `take` ends it; refused on a working CR and with nothing described.
 
-C3 VERIFIED at 42f232a: 10 rounds of two concurrent `take ... --environment Mac`, one per project: exactly one exit 0 each time (demo 4, other 6), the other `no slot on Mac for CR-101: 1 of 1`. Another project's open QA order fills PC: `no slot on PC for CR-101: 1 of 1 (other 1)`; `order qa` on a full PC is refused; the QA order holds no slot elsewhere.
+C8 VERIFIED at 3c30038 (`flow.py cases`): a waiting CR gets no reservation of the freed slot, which the other project takes. Control without `--later`: the slot stays demo's and the other project is refused.
 
-C4 VERIFIED at 42f232a: `Old is not described: add it under environments in <file> (name, slots)`; described and never logged in: `Ghost has not logged in for demo (...)`, the base's text; `--later` refuses an undescribed name; record unchanged.
+C9 VERIFIED at 3c30038 (`flow.py cases`): slots lowered under the running number refuse the next `take`; both Drivers keep working; no `take` is due and `next` says why; a new Driver for a CR already working there passes.
 
-C5 VERIFIED at 42f232a: `environments` and the end of `next --epoch` show tags, sentence, held and free slots, the login and `CR-102 machine: gpu`; a quoted or later-section `machine:` is not a need; with tag `gpu` removed, `next` differs by the tag alone; no line matches recommend, suggest, prefer, best or should.
+C10 VERIFIED at 3c30038: own run through a scratch board (`flow.py login` 4 of 4, `flow.py remote` 7 of 7, `flow-remote.log`), stopped and confirmed ended. CI's `just scenario (ubuntu-latest)`: unit `remote-driver` 14/14, 40.6 s of a 110 s budget.
 
-C6 VERIFIED at 42f232a: elsewhere with no or a blank `--why`, exit 1 with the form; on the main machine, by default or by name, no line; elsewhere `started CR-103 -> Mac: needs the GPU`; `take stack --environment` refused; `--later` without `--why` or `--environment`, exit 1.
+C11 VERIFIED at 3c30038: `git diff baff619 3c30038` on `foreman.md`, `griller.md`, `griller-skill.md`, `spec-writer.md`, `concepts.md` and `topics/remote-driver.md` adds the rules (choice by need, tags, sentence and slots; one-line reason; `--later`; the need in plain words; the `machine:` line; the stack rule). Agent bodies of the two hosts: 17 of 17 identical; the CR touches no agent file. `test_brief_bytes.py` raises spec-writer to 3800, board-griller 3700, griller 9200, foreman 8700, run by CI's tests.
 
-C7 VERIFIED at 42f232a: `--later` prints `CR-102 waits for Mac: needs Xcode`, holds no slot and leaves the CR queued; `next` names the following CRs, asks at each call to check the machine that was not full, and names a waiting CR `(a slot freed on PC)` once its machine frees; `status` shows the wait; a later `take` ends it; `--later` on a working CR, or with nothing described, is refused.
-
-C8 VERIFIED at 42f232a, limit 1: after a hand-back, the waiting CR gets no reservation, `other` is told and takes the slot. Control without `--later`, same order: the slot stays reserved for `demo` and `other` is refused `reserved for demo`.
-
-C9 VERIFIED at 42f232a: PC lowered to 1 with two working: the next `take` is refused `2 of 1 (demo 2)`, both stay working, `next` shows no due take and `no environment has a free slot (PC 0 of 1 free)`; a reclaim of a working CR passes.
-
-C10 VERIFIED at 42f232a, own run through a scratch board (`flow.py remote`, 7 of 7): Mac at one slot; first taken there, second refused, then `--later`, `next` names the third, taken on PC; the first handed back from the Mac's clone; the second named `(a slot freed on Mac)` and taken. The gate's unit `remote-driver`: 12/12.
-
-C11 VERIFIED at 42f232a: `git diff 819fd0a HEAD` on `foreman.md`, `griller.md`, `griller-skill.md`, `spec-writer.md` and `concepts.md` adds the rules (choice by need, tags, sentence and slots; one-line reason; `--later`; the need in plain words; the `machine:` line); the stack rule is in `topics/remote-driver.md`. Agent bodies of the two hosts: 17 pairs, 17 identical. `test_brief_bytes.py`: spec-writer 3800, board-griller 3700, griller 9200, foreman 8700, run by CI's `just check`.
-
-C12 VERIFIED at 42f232a. `gh pr checks 735` (`headRefOid` 42f232a): `just check` ubuntu, windows 1/2 and 2/2, `eval-dry-run` ubuntu and windows, `just scenario (ubuntu-latest)`: all pass. Windows long gate, `work/gates/20261225-104155.log`: `gate CR-683 branch chantier/batch-37/cr-683-describe-the-environments-the-foreman-ch head 42f232a06c4773bb58460a7126a87c97673770d5`, `result: pass` (`handoff CR-683`: long gate passed; two budget warnings, `stack` and `surface-board`). `just mod` is not owed.
+C12 VERIFIED at 3c30038 for what is the CR's. `gh pr checks 735` (`headRefOid` 3c30038):
+- pass: `just check (windows-latest, 1/2)` (lint and release notes) and `2/2`, `just eval-dry-run` ubuntu and windows, `just scenario (ubuntu-latest)`.
+- fail: `just check (ubuntu-latest)`, `1 failed, 5241 passed, 71 skipped`: `test_remote_steps.py::test_gate_and_push_run_on_the_machine_and_are_recorded` (`assert 0 == 4`, line 107). The base's PR 736 at baff619 fails the same single test (`1 failed, 5205 passed, 71 skipped`): inherited, not this CR's.
+- Windows run of `scenario`: not run at this head and not owed by this CR. It is a stack batch, where only the top owes it (AGENTS.md): CR-688 and CR-689 sit on this branch, and `status` reads `long gate owed: CR-689`. `handoff CR-683` shows the long gate unticked, its last pass (`work/gates/20261225-104155.log`) at 42f232a.
+- `just mod` is not owed.
 
 ## Before and after, and limits
 
-- `verifier/evidence/before-after.md`. At base: no `environments` command, `take --why` and `--later` are unrecognized, `tests/test_environments.py` fails to import `environment_slots`.
-- `tests/test_environments.py` run alone because the CR adds it: `python -m pytest -p no:cacheprovider .../tests/test_environments.py -q` -> `33 passed`. No test of it reaches the crash of C1.
-- The C1 to C9 cases run on copies of one scratch surface with a stand-in `plansync` entry in `board.json` (as `scenario/run_scenario.py` does), since no board serves them; C10 and `config.get` used a real scratch board, stopped and confirmed ended.
+- `verifier/evidence/before-after.md`. At the base: no `environments` command, `take --why` and `--later` unrecognized, a machine at 0 slots not limited. C1's crash at 42f232a against the same calls now.
+- The C1 to C9 cases run on copies of one scratch surface with a stand-in `plansync` entry in `board.json` (as `scenario/run_scenario.py` does); C10 and the `config.*` and `griller.get` calls used real scratch boards, all stopped and confirmed ended.
 - A real second machine was not shown: "another machine" is a second clone. The PR's description is not judged.
+- Outside the claims: `topics/remote-driver.md` says a lost Driver is taken again with `--environment <name>` and does not name `--why`, which that `take` needs; the usage error gives the form.
