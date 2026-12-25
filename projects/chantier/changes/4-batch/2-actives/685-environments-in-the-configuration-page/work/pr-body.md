@@ -1,0 +1,60 @@
+## Summary
+
+The machines that can run Drivers were described by editing the planning surface's `chantier.yaml` by hand. Chantier Web's Configuration page now describes them too: add, change, remove, and say which one runs the Board. Both ways write the same `environments` list.
+
+## Deliverables
+
+- An "Environments" section under "Settings", after "All projects", with one row per machine (Name, Tags, Slots, Note) and a "Runs the Board" mark.
+- It goes through the page's dry run and Save bar; a refusal shows the hand-written file's words on the row concerned.
+- The file's other keys and comments are kept, and untouched list entries stay byte for byte.
+
+## Blast radius
+
+The change adds a write path to the planning surface's `chantier.yaml`; a plain `git revert` restores the previous page and API.
+
+Grade: 2
+
+## Autonomous decisions
+
+- The page keeps its existing width; the visual reference draws the section wider.
+- A changed or removed entry loses the comments inside it; a changed entry keeps the comments above it.
+- When the list in the file is already invalid, the section only says where to correct it and refuses changes, so a save cannot erase the user's entries.
+- A wholly empty added row is not sent.
+
+## Known gaps
+
+- Comments written inside an entry are lost when that entry changes or is removed.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- `config.get` and `config.put` take `environments` (the whole list, or null) with the other surface keys, saved in one request.
+- A new list writer (`playbook/edit_environments.py`) splices the file text.
+- One `config@1` journal line with the names only.
+- English and French words, design notes, constitution and docs, and the `config` screenshots.
+
+## Human decisions
+
+- Per environment: a name, free tags, a number of slots and an optional sentence; chantier offers and guesses no tag.
+- The section sits under "Settings", after "All projects".
+
+## Impacts
+
+A change counts from the next `take` and stops no Driver. A renamed machine must log in again under its new name.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Local gates
+- [ ] Evidence
+- [ ] Review
+- [ ] Verified
+- [ ] CI green
+
+</details>
+
+## Internal references
+
+CR-685, "An Environments section in the Configuration page" (stacked on CR-683).

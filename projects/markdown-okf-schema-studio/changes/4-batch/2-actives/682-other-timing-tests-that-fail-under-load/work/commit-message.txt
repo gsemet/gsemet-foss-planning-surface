@@ -1,0 +1,7 @@
+test: stop the other timing tests failing on a busy machine
+
+Contributors can run the checks on a loaded machine with fewer false
+failures: tests wait for the result they check, time limits count processor
+time, and a failure that could not be reproduced now says where it stopped.
+
+Assisted-by: Claude:Sonnet-5.6
