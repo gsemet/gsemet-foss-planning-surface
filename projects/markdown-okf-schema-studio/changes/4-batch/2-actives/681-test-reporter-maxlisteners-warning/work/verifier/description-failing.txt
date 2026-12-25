@@ -1,0 +1,5 @@
+✖ a Studio tab that opens with a pending line asks its page to reveal it, once; without one it asks nothing (16249.093ms)
+✖ a content patch of one paragraph on a large document with edit mode on keeps the bars and the table handles and prints the restyle count (41319.836ms)
+✖ edit mode: a plain click on a draw.io drawing written in the document edits its block (67380.4041ms)
+✖ a page stored compressed (deflate and base64) is drawn like a plain one (66843.1875ms)
+✖ with no port, useJar true starts the JAR, an outside link resolves and no status line shows (7447.4939ms)

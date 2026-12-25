@@ -47,7 +47,8 @@ Grade: 1. Only the output of the test runner could change.
 - [x] Changelog: No user-facing change
 - [x] Local gates on Windows at `0e201c1`: `just check` failed on 5 tests of `unit` and 1 of `release-tests` while all its steps ran in parallel, and every other step passed. The files of those 6 tests pass when run alone (one of them needed a second run; it then passed 3 times). A solo `just unit` on the same change, before the commit, had 0 failures. Neither `just unit` nor `npm run test:clip-kit` printed the warning
 - [x] Review: approved at `ab2b3c5` plus the working tree then committed as `0e201c1`
-- [ ] CI green
+- [x] Verified at `0e201c1`
+- [x] CI green at `0e201c1`. `static-windows-unit` failed on its first attempt: the unit run stopped after about 10 seconds with no error and no totals. It passed on one re-run. The cause is not proven, and nothing traced it to this change
 
 ## Internal references
 
