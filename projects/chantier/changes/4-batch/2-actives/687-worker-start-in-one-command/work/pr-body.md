@@ -32,7 +32,6 @@ Grade: 2
 
 ## Known gaps
 
-- CI is red at `65d4308`: `just check` on Ubuntu and on Windows (shard 2/2) fails one test, `test_step_folds.py`, on the step-recording sentence of `topics/cr-path.md`.
 - **UNVERIFIED:** no behaviour check of the specification has run on the final head.
 - The expected saving in calls and commands is not measured by this PR.
 
@@ -57,9 +56,9 @@ A Driver copies one command per worker. `phase` run by hand works as before.
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [x] Local gates at `65d4308`: `just scenario` passed on Windows
+- [ ] Local gates: `just scenario` on Windows at the head
 - [ ] Evidence: a real run in a throwaway project
-- [x] Review: approved at `65d4308`
+- [x] Review: approved, carried to `be72b3f` over a clean rebase
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
