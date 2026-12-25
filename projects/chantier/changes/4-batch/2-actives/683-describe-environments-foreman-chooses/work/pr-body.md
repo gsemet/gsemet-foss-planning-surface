@@ -56,11 +56,11 @@ Users may describe their machines by hand in `chantier.yaml`. The Configuration 
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [x] Local gates at `42f232a`: `just scenario` passed on Windows (two units over their time budget, a warning only); `just check-changed` passed on the same content before the commit
+- [x] Local gates at `3c30038`: `just check-changed` passed on Windows on the same content before the commit
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [x] Review: approved at `42f232a`
-- [ ] Verified at `42f232a`: not passed, see Known gaps; the other points of the specification's evidence were verified
-- [x] CI green at `42f232a`
+- [x] Review: approved at `3c30038`
+- [ ] Verified
+- [ ] CI green
 
 </details>
 
