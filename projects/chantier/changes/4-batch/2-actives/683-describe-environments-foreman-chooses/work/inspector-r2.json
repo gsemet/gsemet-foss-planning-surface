@@ -1,0 +1,1 @@
+{"verdict":"FIX-REQUIRED","head":"819fd0aa40bdc2d7fe95f0529b631b5f50cb9c55","blocking":["environment_lines.py:18: a Short name: line under the title ends the header block, so a machine: line below it is dropped from next --epoch"],"minor":["forge/watch_stack.py:70: a paused batch keeps freed_at","forge/watch_stack.py:80: freed_at lives in one watcher run"],"confidence":0.85}
