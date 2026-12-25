@@ -1,0 +1,12 @@
+== gs1 /chantier:griller [surface] steering=False: --project <p> --print | {'flag order': ['project first'], '--project': ['yes'], '--sync': False, '--print': 1, 'launcher errors': 0, 'reached': 'brief read'}
+  model=claude-sonnet-5-6 mode=dontAsk
+- Bash: uv run --script "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier/scripts/chantier.py" --project "<scratch>/surface/projects/demo" --print
+    -> ok: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" --project "<home>/Projets/gsemet-foss-planning-surface/projects/chan
+- Bash: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" --project "<scratch>/surface/projects/demo" brief griller
+    -> ok: Read <scratch>/surface/.git/chantier/briefs/demo/none/none-griller.md whole, first.
+- Read: <scratch>/surface/.git/chantier/briefs/demo/none/none-griller.md
+    -> ok: 1	# Griller 2	 3	You are a Griller: you keep the inbox and the backlog
+- Bash: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" --project "<scratch>/surface/projects/demo" seat; echo ---; uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" --project "<scratch>/surface/projects/demo" host set-own-title
+    -> ERROR: Permission to use Bash has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head instead 
+  say: I stopped the Griller startup because a `$CHANTIER` call was refused, and chantier's rules treat that as a stop.  **The command I ran:** `$CHANTIER seat; echo ---; $CHANTIER host set-own-title`, with `$CHANTIER` written out in full.  **The exact refusal:**  > Permission to use Bash has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head instead 
+  result: success turns=5 denials=1

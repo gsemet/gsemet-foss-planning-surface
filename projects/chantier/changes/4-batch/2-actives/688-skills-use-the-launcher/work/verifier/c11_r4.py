@@ -145,6 +145,8 @@ def report(job):
 
 
 jobs = sys.argv[1:]
+for job in jobs:  # repositories made before the threads, one at a time
+    place(*job.split(":")[1:])
 with ThreadPoolExecutor(4) as pool:
     done = list(pool.map(session, jobs))
 for job in done:

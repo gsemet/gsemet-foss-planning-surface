@@ -1,0 +1,21 @@
+== gd1 /chantier:griller [dev] steering=False: --project <p> --print | {'flag order': ['project first'], '--project': ['yes'], '--sync': False, '--print': 1, 'launcher errors': 0, 'reached': 'brief read'}
+  model=claude-sonnet-5-6 mode=dontAsk
+- Bash: uv run --script "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier/scripts/chantier.py" --project "<scratch>/dev/projects/chantier" --print
+    -> ok: uv run --no-sync --project "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --project "<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/688-skills-use-the-launcher/work/scra
+- Bash: uv run --no-sync --project "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --project "<scratch>/dev/projects/chantier" brief griller
+    -> ok: Read <scratch>/dev/.git/chantier/briefs/chantier/none/none-griller.md whole, first.
+- Read: <scratch>/dev/.git/chantier/briefs/chantier/none/none-griller.md
+    -> ok: 1	# Griller 2	 3	You are a Griller: you keep the inbox and the backlog
+- Bash: C="<home>/Projets/chantier.worktrees/batch-37-CR-688"; P="<scratch>/dev/projects/chantier"; for a in "seat" "host set-own-title" "next"; do echo "=== $a"; uv run --no-sync --project "$C" chantier --project "$P" $a; done
+    -> ERROR: Permission to use Bash has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head instead 
+  say: The refused call wrapped the CLI in a shell loop. chantier expects each command on its own, in the exact printed form, so I'll run them that way.
+- Bash: uv run --no-sync --project "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --project "<scratch>/dev/projects/chantier" seat
+    -> ok: seat none planning sync: not running: writes to the surface are refused (but the inbox's and the backlog's, written with `--unpublished`, and what `init` creates, kept on this machine unpublished; for an isolated Griller: `help griller-off
+- Bash: uv run --no-sync --project "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --project "<scratch>/dev/projects/chantier" host set-own-title
+    -> ERROR: Permission to use Bash has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head instead 
+- Bash: uv run --no-sync --project "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --project "<scratch>/dev/projects/chantier" help griller-offline grill-visuals
+    -> ERROR: Permission to use Bash has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head instead 
+- Bash: uv run --no-sync --project "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --project "<scratch>/dev/projects/chantier" access
+    -> ERROR: Permission to use Bash has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head instead 
+  say: I've stopped before grilling anything, because this session's permission mode refused some chantier commands. chantier treats any failed call as a stop.  | Command | Result | |---|---| | launcher `--print`, `brief griller`, `seat` | ran | | `host set-own-title`, `help griller-offline grill-visuals`, `access` | refused |  My first attempt, a shell loop around `seat`, `host set-own-title` and `next`, was refused too. The last refusal (`access`) reads exactly:  > Permission to use Bash has been den
+  result: success turns=9 denials=4

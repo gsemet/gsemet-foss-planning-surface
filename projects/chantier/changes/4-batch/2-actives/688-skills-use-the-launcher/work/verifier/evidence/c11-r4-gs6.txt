@@ -1,0 +1,17 @@
+== gs6 /chantier:griller [surface] steering=False: --project <p> --print | {'flag order': ['project first'], '--project': ['yes'], '--sync': False, '--print': 1, 'launcher errors': 0, 'reached': 'brief read'}
+  model=claude-sonnet-5-6 mode=dontAsk
+- Bash: uv run --script "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier/scripts/chantier.py" --project "<scratch>/surface/projects/demo" --print
+    -> ok: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" --project "<home>/Projets/gsemet-foss-planning-surface/projects/chan
+- Bash: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" --project "<scratch>/surface/projects/demo" brief griller
+    -> ok: Read <scratch>/surface/.git/chantier/briefs/demo/none/none-griller.md whole, first.
+- Read: <scratch>/surface/.git/chantier/briefs/demo/none/none-griller.md
+    -> ok: 1	# Griller 2	 3	You are a Griller: you keep the inbox and the backlog
+- Bash: C="uvx --from <home>/Projets/chantier.worktrees/batch-37-CR-688 chantier --skill <home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier --project <scratch>/surface/projects/demo"; $C seat; echo ---; $C host set-own-title
+    -> ERROR: Permission to use Bash has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head instead 
+  say: The shorthand I used didn't match the permitted command form, so I'm running it written out in full, as the skill requires.
+- Bash: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" --project "<scratch>/surface/projects/demo" seat
+    -> ok: seat none planning sync: not running: writes to the surface are refused (but the inbox's and the backlog's, written with `--unpublished`, and what `init` creates, kept on this machine unpublished; for an isolated Griller: `help griller-off
+- Bash: uvx --from "<home>/Projets/chantier.worktrees/batch-37-CR-688" chantier --skill "<home>/Projets/chantier.worktrees/batch-37-CR-688/skills/chantier" --project "<scratch>/surface/projects/demo" host set-own-title
+    -> ERROR: Permission to use Bash has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head instead 
+  say: I'm set up as Griller for `demo`. What would you like to file or grill?  - **Publishing:** no session holds the Chief of Staff seat and planning sync isn't running. Anything I write stays on this machine, unpublished, until a Chantier Board publishes it. - **Specifications:** we can still grill, but a finished specification has to wait for a Chief of Staff. - **Session title:** I didn't rename this session to `[Battle] 💬 Demo · Griller`, because the command that says how to do it was denied by t
+  result: success turns=7 denials=2
