@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "90b9cb47267b973b5214dc7d4d4ed056eb2722a4", "blocking": [], "minor": ["scenario/run_scenario.py:7421: E5 (and the queue case near 7259) still compare event order; race predates the CR, not reproduced."], "confidence": 0.9}

@@ -29,10 +29,12 @@ Grade: 2
 - A gate elsewhere that still waits for a slot is not stopped by `--stop`, as on the main machine: the Driver ends its `gate` command.
 - The scenario unit `remote-driver` has a budget of 110 s instead of 90 s, for its two new cases.
 - The hand-back's wake-up uses an existing `msg@1` journal line, so the published types do not change.
+- Two scenario checks that failed by timing on a loaded machine are steadied here (the remote `status` comparison and the order of two waiting long gates); both failures reproduce without this change.
 
 ## Known gaps
 
 - **UNVERIFIED:** no real second machine was used. A second clone on one machine, a stopped Board and test seams stand in for it, so a machine's sleep, a real network loss and real clock drift are not proved.
+- Two other checks of the scenario's `gates` unit compare the recording order the same way and could fail by timing; not reproduced, left unchanged.
 
 <details>
 <summary>Details</summary>
@@ -44,6 +46,7 @@ Grade: 2
 - `core/environments.py`, `board/cli_run.py`: the time each machine and each CR there was last heard, and the clock difference.
 - `status/away.py`, `core/lease_line.py` (new): the waiting, silent and lease lines.
 - `commands/tidy.py`, `commands/closing.py`: the `cleanup:` lines.
+- `scenario/run_scenario.py`: the remote case and the two timing fixes.
 - The `remote-driver`, gate and lease topics, `CONSTITUTION.md`, `docs/gates.md`, `docs/server-api.md`, `scenario/README.md` and the protocol schema.
 
 ## Human decisions
