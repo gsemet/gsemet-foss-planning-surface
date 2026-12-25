@@ -29,3 +29,14 @@ The owner (2026-12-25), on the specification's two open questions on `discussion
 Spec critic: not due (documentation and clips only).
 
 Destination: running batch batch-16.
+
+## Storyboard approval
+
+The Chief of Staff (2026-12-25), under redo-clips-Q4: the three storyboard drafts of round 1
+(`work/storyboards/`) are approved as they are.
+
+- Frame numbers with decimals: accepted. They are what Studio stores; the scenario does not rewrite
+  them and nothing changes outside this CR.
+- The popover covering part of the timeline at the end of `discussions-in-markdown`: accepted. The
+  picture is in full view for about 4 s before it.
+- The unused files of the old stage go in the final round, with the committed `clip.md`.
