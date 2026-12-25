@@ -41,7 +41,7 @@ def journal():
 
 
 b = Board()
-b.page.goto(f"{ORIGIN}/?k={KEY}&p=shop-api&v=home&lang=en&transport=http")
+b.page.goto(f"{ORIGIN}/?k={KEY}&p=shop-api&v=inbox&lang=en&transport=http")
 b.page.wait_for_timeout(4000)
 
 base = ORIGIN + "/"
@@ -53,7 +53,9 @@ time.sleep(5)
 
 
 def told(where):
-    page = [x for x in b.page.locator("body").inner_text().splitlines() if "newer model" in x.lower() or "None ->" in x or "None →" in x]
+    page = [x[:200] for x in b.page.locator("body").inner_text().splitlines() if "newer model" in x.lower() or "None" in x]
+    card = [x for x in b.page.locator("body").inner_text().splitlines() if "Recent activity" in x]
+    print("  card title     :", card)
     with lock:
         out = io.StringIO()
         screen.plain([model], 220, 60, out)
@@ -62,16 +64,18 @@ def told(where):
 
 
 print("journal before:", journal())
-cli("models", "set", "inspector", "newest-fable", "--host", "t3code")
+cli("models", "set", "inspector", "newest-haiku", "--host", "t3code")
 cli("brief", "inspector", "142", "--batch", "batch-03")
+cli("models", "set", "coder", "newest-sonnet", "--host", "t3code")
+cli("brief", "coder", "142", "--batch", "batch-03")
 print("journal:", journal())
 b.page.wait_for_timeout(8000)
-told("after a first record (newest-fable)")
+told("after a first record (newest-haiku, newest-sonnet)")
 
 cli("brief", "coder", "142", "--batch", "batch-03", what="patched")
 print("journal:", journal())
 b.page.wait_for_timeout(8000)
-told("after a newer model (newest-opus 5.7)")
+told("after a newer model (newest-sonnet 5.7)")
 cli("brief", "coder", "142", "--batch", "batch-03", what="patched")
 cli("brief", "coder", "142", "--batch", "batch-03")
 print("journal after a second and an older start:", journal())
