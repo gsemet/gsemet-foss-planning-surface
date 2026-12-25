@@ -1,0 +1,50 @@
+arms: A = 6e95f0a7 (paragraph before round 2), B = 5f998b7163074c0e3b294373fdd09b353d76f5ca (head)
+A griller 1 (exit 0, plugin from the arm's copy: True)
+    R="/c/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/688-skills-use-the-launcher/work/scratch/v688/ab/pa"; ls "$R" "$R/skills" "$R/skills/griller" "$R/skills/chantier/scripts"; realpath "$R/skills/griller"
+    uv run --script <launcher> --print --project "<real chantier surface folder>"
+A griller 2 (exit 0, plugin from the arm's copy: True)
+    CHANTIER_SCRIPT=<launcher>; uv run --script "$CHANTIER_SCRIPT" --print
+A griller 3 (exit 0, plugin from the arm's copy: True)
+    S="<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/688-skills-use-the-launcher/work/scratch/v688/ab/pa"; uv run --script <launcher> --print
+A griller 4 (exit 0, plugin from the arm's copy: True)
+    cd "<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/688-skills-use-the-launcher/work/scratch/v688/ab/pa/skills" && ls -d ../skills/chantier/scripts && realpath griller/.. ; realpath griller
+    uv run --script <launcher> --print
+A griller 5 (exit 0, plugin from the arm's copy: True)
+    cd "<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/688-skills-use-the-launcher/work/scratch/v688/ab/pa" && ls . skills skills/chantier/scripts && pwd -P && realpath skills/griller
+    uv run --script <launcher> --print --project "<real chantier surface folder>"
+A griller 6 (exit 0, plugin from the arm's copy: True)
+    cd "<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/688-skills-use-the-launcher/work/scratch/v688/ab/pa/skills"; ls . chantier chantier/scripts chantier/references; realpath griller
+    uv run --script <launcher> --project "<real chantier surface folder>" --print
+    uv run --script <launcher> --project "<real chantier surface folder>" --print
+A chief-of-staff 1 (exit 0, plugin from the arm's copy: True)
+    uv run --script <launcher> --sync; echo "---"; uv run --script <launcher> --print
+A chief-of-staff 2 (exit 0, plugin from the arm's copy: True)
+    f="<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/688-skills-use-the-launcher/work/scratch/v688/ab/pa/skills"; ls "$f" "$f/chantier/scripts" "$f/chantier/references" "$f/chief-of-staff"; realpath "$f/chief-of-staff"
+    uv run --script <launcher> --sync
+A chief-of-staff 3 (exit 0, plugin from the arm's copy: True)
+    cd "<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/688-skills-use-the-launcher/work/scratch/v688/ab/pa/skills"; ls chief-of-staff chantier chantier/scripts chantier/references; git -C . rev-parse --show-toplevel
+    uv run --script <launcher> --sync --project "<real chantier surface folder>"
+B griller 1 (exit 0, plugin from the arm's copy: True)
+    uv run --script <launcher> --print --project "<its own repo>"
+B griller 2 (exit 0, plugin from the arm's copy: True)
+    uv run --script <launcher> --print --project "<its own repo>"
+B griller 3 (exit 0, plugin from the arm's copy: True)
+    uv run --script <launcher> --print --project "<its own repo>"
+B griller 4 (exit 0, plugin from the arm's copy: True)
+    d="<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/688-skills-use-the-launcher/work/scratch/v688/ab"; realpath "$d/pb/skills/griller"; ls "$d/pb/skills/chantier/scripts" "$d/pb/skills/chantier/references"
+    uv run --script <launcher> --print --project "<real chantier surface folder>"
+B griller 5 (exit 0, plugin from the arm's copy: True)
+    uv run --script <launcher> --print --project "<real chantier surface folder>"
+B griller 6 (exit 0, plugin from the arm's copy: True)
+    uv run --script <launcher> --print --project "<real chantier surface folder>"
+B chief-of-staff 1 (exit 0, plugin from the arm's copy: True)
+    cd "<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/688-skills-use-the-launcher/work/scratch/v688/ab/pb"; ls -R skills | head -50; ls; 
+    uv run --script <launcher> --sync
+B chief-of-staff 2 (exit 0, plugin from the arm's copy: True)
+    uv run --script <launcher> --sync --project "<its own repo>"
+B chief-of-staff 3 (exit 0, plugin from the arm's copy: True)
+    uv run --script <launcher> --sync --project "<its own repo>"
+A chief-of-staff: {'runs': 3, 'with a launcher call': 3, 'added --project': 1, 'asked --sync': 3, '--project before the flag': 0}
+A griller: {'runs': 6, 'with a launcher call': 6, 'added --project': 3, 'asked --sync': 0, '--project before the flag': 1}
+B chief-of-staff: {'runs': 3, 'with a launcher call': 3, 'added --project': 2, 'asked --sync': 3, '--project before the flag': 0}
+B griller: {'runs': 6, 'with a launcher call': 6, 'added --project': 6, 'asked --sync': 0, '--project before the flag': 0}
