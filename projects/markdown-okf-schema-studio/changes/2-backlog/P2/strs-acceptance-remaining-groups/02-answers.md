@@ -38,3 +38,14 @@ Facts for that point (`origin/main` `b9b29c5a`, 2026-11-27, not decisions):
 - The site shows "waived" and the reason in place of "Accepted by"; "Tested by" still shows its files or its count (`test/site/requirementsViewer/pages.ts`, SwRS-MDOKFSTUDIO-CORE-080 S4).
 - CR-505 (Q32, D15): a waiver is only for a StRS with no step that can be automated, with no candidate then. The owner's answer of 2026-11-26 above asks for tests, not a waiver, on the three paths CR-505 could not accept.
 - 2026-11-27, the owner, asked whether the waiver of a StRS that cannot be tested also covers "Tested by": « Oui, les deux ». A waived StRS shows "waived" and the reason under both "Tested by" and "Accepted by"; the site shows it under "Accepted by" only today, so the viewer and SwRS-MDOKFSTUDIO-CORE-080 S4 change.
+
+## Grill of 2026-12-25
+
+Short name: `strs-acceptance`
+
+Facts at `origin/main` `ab2b3c5a`: 108 live StRS, 184 paths; 177 lack a "Tested by", 150 lack an "Accepted by", 143 lack both. No StRS carries a waiver. The requirements are now grouped in 13 product scopes, which no longer match the 16 e2e groups.
+
+1. strs-acceptance-Q1: **One change per product scope** (the site's areas), not per e2e group. Replaces the 2026-11-26 "one change per e2e group".
+2. strs-acceptance-Q2: for a path that goes through the host, **"Tested by" comes from the simulated bench running the real host logic in memory** (as the embedded web Studio does), not a mock host.
+3. strs-acceptance-Q3: **Existing tests first**: complete or merge partial tests into whole walks; new tests only for the gaps.
+4. strs-acceptance-Q4: **CI unchanged**: acceptance and integration run on pushes to `main` and on demand.
