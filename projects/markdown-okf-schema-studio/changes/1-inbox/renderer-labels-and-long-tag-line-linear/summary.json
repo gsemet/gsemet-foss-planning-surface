@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Render thousands of labels and one long tag line in linear time",
+  "summary": "Grilled, no owner question: two quadratic scans of the renderer (one HTML scan per label, a tag regex on one long line) become linear with the same output. For the running batch; waits for its specification.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "0398912d81a315c4f1d1f90a1d0a256450f971bde384cfd2aeffbf2d52b01052",
+    "intake/request.md": "7b891bbf36d0bafc5da77b69f17cca0fbe81abb79682ab7d39e7951fb77773f1"
+  },
+  "summarized": "2026-12-25T15:11:00Z"
+}

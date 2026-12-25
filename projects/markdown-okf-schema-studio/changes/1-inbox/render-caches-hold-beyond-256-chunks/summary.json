@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Keep typing fast in a document larger than the render caches",
+  "summary": "Over 256 chunks every chunk misses the render, sanitize and highlight caches: 2 to 4 s per keystroke at 45 000 lines. One question open to the owner: what bounds the memory. For the running batch once answered.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "3f6b6c4107925b2738ce31af02f6c10dc5e4ef5f74ca1716a7b6d6c3bc286385",
+    "intake/request.md": "55bbd4dfed152b5bd31078ad15d356f4e347b47e231a46758af7a515d44238ca"
+  },
+  "summarized": "2026-12-25T15:11:14Z"
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Supply chain: visible vendor pins, ignored .env, audit of what ships",
+  "summary": "Grilled, no owner question: vendor pin files show in diffs, .env is ignored, and the npm audit covers bundled packages such as Excalidraw. For the running batch; waits for its specification.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "86d54f699d6da762dd0a9821a03280538dc99a8e1c043bb054c604ef95774b71",
+    "intake/request.md": "32ef83435cc69fede95f5da5ebd9a27a9d7ce53ee64b4ee06952ed429c18c454"
+  },
+  "summarized": "2026-12-25T15:11:12Z"
+}

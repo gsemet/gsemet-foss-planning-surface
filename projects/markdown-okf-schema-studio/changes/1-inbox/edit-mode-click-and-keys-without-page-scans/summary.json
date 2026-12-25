@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Edit mode: click another block or press a key without page-wide scans",
+  "summary": "Grilled, no owner question: a click on another block with an editor open and each arrow key scan the whole page once per block; both get a bounded number of scans, same result. For the running batch; waits for its specification.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "4df4bf7be0b0247ee3d1f64bc965ac84f3a78180d540de054698d57b6ce694b6",
+    "intake/request.md": "09b6fd10d52ec1235d8ffe3f030c18a99d3e5590d59de6da56e2a4e67f5f789d"
+  },
+  "summarized": "2026-12-25T15:11:03Z"
+}
