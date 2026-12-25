@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "title": "Review skill: limit what a watched file can make the agent do",
-  "summary": "The review skill tells the agent to do any clear instruction found in the watched file, with no limit. One question open to the owner: which actions need no question in the chat. For the running batch once answered.",
+  "summary": "Grilled. Owner's answer: a comment or note in a watched file can only make the agent edit the watched files and reply; anything else is asked in the chat first. For the running batch; waits for its specification.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "5891889408b1cc3e4759c05cfd8187291f0eb8249c19f34c98fb78adc8f2cbff",
+    "02-answers.md": "3ca1d83d791af889c1bbe4676c20480804e7864e9c8053a0e43172b7e710dad3",
     "intake/request.md": "b0fefcbe30fa19b681113e29309198a1a3b16850f00c3f1c16cb1a1701d3cfc1"
   },
-  "summarized": "2026-12-25T15:11:18Z"
+  "summarized": "2026-12-25T15:15:38Z"
 }

@@ -65,6 +65,27 @@ Add `playwright-core` 1.66.0 to 1.66.1 to #797, in `package.json` and `package-l
 separate commit above Dependabot's own, for example
 `build: keep both Playwright packages on one version`. No other npm package moves in it.
 
+### #797: Dependabot no longer splits the pair
+
+The owner wants this configuration change in this stack. It goes in #797, with the pair it protects,
+as its own commit. In `.github/dependabot.yml`:
+
+- the npm entry of `/` ignores `playwright-core`, and the uv entry of `/` ignores `playwright` (this
+  entry has no `ignore` list yet), each with the three `update-types`
+  `version-update:semver-patch`, `version-update:semver-minor` and `version-update:semver-major`;
+- a comment on each says why: both packages must use the same Chromium build, so they move together
+  with `just update`.
+
+`just update` already upgrades both packages and installs the matching Chromium. One line in
+"Dependency Updates" of `CONTRIBUTING.md` says that Dependabot leaves the two Playwright packages to it.
+Consequence, to state in the pull request: Dependabot no longer proposes Playwright version updates.
+
+Why not one Dependabot group for both: `multi-ecosystem-groups` can join npm and uv, but GitHub allows
+no second entry for the same ecosystem and directory, so the group would have to take every npm and
+Python update of the root, not only Playwright. Limited to minor and patch updates, such a group is
+reported to open no pull request for major ones (dependabot-core issue 17013, open), against the rule
+at the top of the file that a major update comes alone.
+
 ### #798: the other seven npm updates
 
 After the rebase on #797, `playwright-core` is no longer in this diff. Its title, its body and its
@@ -75,7 +96,8 @@ commit message say seven updates and no longer list `playwright-core`.
 - No check enforces the commit message guideline (none in the `justfile`, the workflows or
   `scripts/`), so Dependabot's commits keep their messages, except for the correction in #798. A
   commit added by this change follows `git-commit-message.guidelines.md`.
-- #797 and #798 get a short note at the top of their body saying what moved between them and why.
+- The four bodies follow `.github/PULL_REQUEST_TEMPLATE.md`, every section filled, with Dependabot's
+  release information kept below. The Summary of #797 and #798 says what moved between them and why.
 - A pull request that is not green is a draft; it is marked ready once it is mergeable
   (`pull-request.guidelines.md`).
 
@@ -84,16 +106,25 @@ commit message say seven updates and no longer list `playwright-core`.
 - Fix it in the pull request of the update that causes it. Never weaken an assertion, raise a timeout
   or re-run until green.
 - If it is not fixed there, leave that update out of the stack and report it with its exact error.
-  Playwright is left out as a pair: both packages stay at 1.66.0.
+  Playwright is left out as a pair: both packages stay at 1.66.0, and the `dependabot.yml` change stays.
+- If an update changes a reference picture, the owner sees before and after, and the new picture is
+  accepted only on the owner's word. The pull request stays a draft until then.
 - A branch that Dependabot has moved, closed or replaced since the table above is reported before
   anything is pushed to it.
+
+### Real VS Code jobs, once, before the merge
+
+A pull request never runs them, and #798 updates packages shipped in the extension. Once the four pull
+requests are green, run them on the top branch:
+`gh workflow run ci.yml --ref dependabot/npm_and_yarn/npm-minor-and-patch-21eaf23669 -f heavy=true`.
+A red job is handled as in "When an update breaks a check". If the top branch then changes, run them
+again at its new head.
 
 ## Out of scope
 
 - Merging: the owner merges. No auto-merge.
 - Any update not already proposed by these four pull requests.
-- `.github/dependabot.yml`. Dependabot will split the two Playwright packages again at their next
-  release (question 1).
+- Any other change to `.github/dependabot.yml`: groups, schedules and the other entries stay as they are.
 - Requirements, `CHANGELOG.md` and the writing skill: no behaviour change is intended.
 
 ## Evidence
@@ -120,16 +151,14 @@ commit message say seven updates and no longer list `playwright-core`.
   as left out with its error.
 - **C9**: `just check` passes on the top branch, rebased, before the push (after `just dev` in the
   worktree).
-
-## Questions for the Chief of Staff
-
-1. Dependabot cannot group an npm and a Python package, so the red pair will come back. File a
-   separate change request for it? Recommended: yes.
-2. #798 updates packages shipped in the extension (`shiki`, `vega`), and a pull request never runs the
-   real VS Code jobs. Run them once on the top branch before the owner merges
-   (`gh workflow run ci.yml --ref <branch of #798> -f heavy=true`)? Recommended: yes; `ci.guidelines.md`
-   (rule 13) asks for it when the extension host or the webview changes.
-3. If the new Chromium, `shiki` or `vega` changes reference pictures, may they be updated in that pull
-   request, or does the owner look first? Recommended: the owner sees before and after first.
-4. `ci.guidelines.md` (rule 10) asks every pull request to use the template. Keep Dependabot's bodies
-   with the short note, or rewrite all four? Recommended: keep them.
+- **C10**: `.github/dependabot.yml`, read at the head of #797, parses as YAML and ignores
+  `playwright-core` in the npm entry of `/` and `playwright` in the uv entry of `/`, each with the
+  three `update-types`; its other entries and groups are those of `main`. GitHub applies the file only
+  once it is on `main`, so no pull request CI proves its effect: say so in the report.
+- **C11**: a `heavy=true` run at the final head of #798: the result of each `integration`,
+  `acceptance`, `stress` and `perf` job by name, all `success`, with the run URL. `stress` and `perf`
+  do not turn `checks` red, so read them one by one.
+- **C12**: each reference picture the stack changes is shown before and after, with the owner's word
+  accepting it; or the report says that no reference picture changed.
+- **C13**: each of the four bodies has every section of the template filled, with Dependabot's release
+  information below, and the numbers of updates in the titles of #797 and #798 match their diffs.

@@ -22,3 +22,12 @@ Spec critic: yes (what the user sees, a stored format, several areas).
 - Owner (2026-12-10): take it out of the batch.
 
 Destination: backlog P2.
+
+## Grill of 2026-12-25 (owner asked to do the item; marked for running batch-16)
+
+Checked against main `ab2b3c5a`: code passages (CR-588, CR-589) and image frames (CR-590, CR-591) have shipped; the approved StRS is now `StRS-MDOKFSTUDIO-REVIEW-002` (ids renumbered). The specification of 2026-12-10 is stale on these points. Mock: `prototypes/01-pick-element/index.html`.
+
+10. diagram-comments-Q10: **Mermaid flowcharts only** in this change (fences and directives in the document, no diagram files). Other diagrams keep the whole-diagram comment.
+11. diagram-comments-Q11: **Hover outline, click on the element, then the Comment button.** No mode.
+12. diagram-comments-Q12: **Boxes, arrows and subgraphs.** An arrow is identified by its two ends.
+13. diagram-comments-Q13: delegated to the Griller. The user: "je ne sais pas, trouve l solution la plus generique pour tout type toute taille de diagran". Chosen: the id when the source gives one; otherwise (or when the id is gone) the exact text of the element's source; the stored position only breaks a tie between identical texts (nearest, the one after on a tie, as for code, `SwRS-MDOKFSTUDIO-REVIEW-058`); otherwise "Target not found". Works for any diagram type (no id needed) and any size (reads the source only, no drawing).

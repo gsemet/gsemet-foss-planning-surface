@@ -15,3 +15,12 @@ the project's commit guideline if the checks require it. The owner merges.
 Spec critic: not due (dependency updates only).
 
 Destination: running batch batch-16.
+
+## Spec questions (2026-12-25)
+
+1. Stop Dependabot from splitting the Playwright pair (npm `playwright-core` and Python `playwright`)? Owner: **"Dans cette stack"**: the Dependabot configuration change is part of one of the four pull requests.
+
+Decided by the Chief of Staff:
+2. The real VS Code jobs run once on the top branch before the owner merges.
+3. If reference pictures change, the owner sees before and after before they are accepted.
+4. The pull request bodies follow the project template (CI rule 10), keeping the Dependabot release information below it.
