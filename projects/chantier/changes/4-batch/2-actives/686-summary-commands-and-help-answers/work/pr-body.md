@@ -7,9 +7,19 @@ Agents spent calls looking up a command's syntax, or repeated a `help` call beca
 - The spec-writer's card gives both `summary` commands whole.
 - `chantier help` prints what it knows: a topic as before, a command's name as that command's `--help`, and one last line naming what is neither:
 
+`help lease nope leese`, before (exit 2, nothing printed):
+
+```text
+error: no topics nope, leese (did you mean lease?); nothing printed; help lists them all
+```
+
+After (exit 0), the `lease` topic, then:
+
 ```text
 no topic or command: nope, leese (did you mean lease?); help lists the topics, chantier --help the commands
 ```
+
+No screenshot: the output is plain text.
 
 ## Blast radius
 
@@ -50,12 +60,12 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [x] Local gates at `83e622b`: the long gate `scenario` on Windows, passed; the PR's CI is the pre-push gate for the rest
-- [ ] Evidence: the Verifier's run at the pushed head
-- [x] Review: approved at `83e622b`
-- [ ] Verified at the pushed head
-- [ ] CI green at the pushed head
+- [x] New or changed tests (they fail on the previous code): the new `test_help_names.py` over the previous `help.py`: 7 failed, 1 passed (the `--for` refusal, kept behaviour)
+- [x] Local gates at `411c0a2`: the long gate `scenario` on Windows, passed; the PR's CI is the pre-push gate for the rest
+- [x] Evidence: before at `68cc7eb`, after at `411c0a2`
+- [x] Review: approved at `411c0a2`
+- [x] Verified at `411c0a2`
+- [x] CI green at `411c0a2`
 
 </details>
 
