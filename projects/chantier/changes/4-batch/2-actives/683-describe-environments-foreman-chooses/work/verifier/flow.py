@@ -13,6 +13,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -338,7 +339,7 @@ def c1(head: Path) -> None:
 def normalise(lines: list[str], case: Case) -> list[str]:
     out = []
     for line in lines:
-        for a, b in ((str(case.root), "<case>"), (case.root.as_posix(), "<case>"),
+        for a, b in ((str(case.root).replace("\\", "\\\\"), "<case>"), (str(case.root), "<case>"), (case.root.as_posix(), "<case>"),
                      (str(case.tree), "<tree>"), (case.tree.as_posix(), "<tree>"),
                      (str(P), "<p>"), (P.as_posix(), "<p>"), (str(T), "<t>"), (T.as_posix(), "<t>")):
             line = line.replace(a, b)
@@ -369,7 +370,11 @@ def c2(head: Path, base: Path) -> None:
     for limit in (None, 4):
         before = nothing_flow("b", base, limit)
         after = nothing_flow("h", head, limit)
-        diff = [f"{a!r} != {b!r}" for a, b in zip(before, after) if a != b]
+        # the one wording the specification changes (section 5): the take line gains the wait
+        wording = ("a hold, a park or a wait for an environment keeps", "a hold or a park keeps")
+        changed = sum(wording[0] in x for x in after)
+        diff = [f"{a!r} != {b!r}" for a, b in zip(before, after) if a != b.replace(*wording)]
+        log(f"    [c2 {limit}] lines carrying the specification's new take wording at the head: {changed}")
         label = f"C2 none described, surface.slots {limit or 'not set'}"
         check(f"{label}: take, refusal, next, status and record as at the base",
               len(before) == len(after) and not diff,
@@ -476,8 +481,8 @@ def c4(head: Path) -> None:
           and "(name, slots)" in err, f"{code} {err}")
     code, _, err = case.away(a, "Ghost")
     check("C4 a described name that never logged in keeps the first CR's refusal",
-          code == 2 and "Ghost has not logged in for demo: on that machine, in its clone, run chantier "
-          "login <link> --environment Ghost --project demo" in err, f"{code} {err}")
+          code == 2 and "Ghost has not logged in for demo (logged in: Box, Mac, Old): on it, in its clone, run "
+          "chantier login <link> --environment Ghost --project demo" in err, f"{code} {err}")
     code, _, err = case.away(a, "Nope", "--later")
     check("C4 `--later` refuses a name not described too", code == 2 and "Nope is not described" in err, err)
     check("C4 nothing recorded", case.record() == before)
@@ -600,8 +605,9 @@ def c8(head: Path) -> None:
     for name, waits in (("c8", True), ("c8c", False)):
         case = Case(name, head, envs(), 1)
         a, b = case.open("ab")
-        (x,) = case.open("x", project="other")
         assert case.take(a)[0] == 0
+        time.sleep(2)  # so demo's last take is older than the other batch: demo ranks first
+        (x,) = case.open("x", project="other")
         if waits:
             code, _, err = case.away(b, "Mac", "--later")
             assert code == 0, err
@@ -618,8 +624,11 @@ def c8(head: Path) -> None:
             code, out, err = case.take(x, project="other")
             check("C8 and the other project takes it", code == 0, err)
         else:
-            check("C8 control, no `--later`: the freed slot is not given to the other project",
-                  "surface-slot@1" not in told, f"{kept} {told}")
+            check("C8 control, no `--later`: demo ranks first, the freed slot stays demo's and the "
+                  "other project is told nothing", '"demo"' in kept and "surface-slot@1" not in told,
+                  f"{kept} {told}")
+            code, _, err = case.take(x, project="other")
+            check("C8 control: and the other project is refused it", code == 2 and "reserved for demo" in err, err)
 
 
 def c9(head: Path) -> None:
