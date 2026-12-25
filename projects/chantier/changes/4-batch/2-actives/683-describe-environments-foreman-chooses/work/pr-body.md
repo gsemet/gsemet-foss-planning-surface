@@ -25,6 +25,8 @@ Grade: 2
 
 ## Known gaps
 
+- The `just check (ubuntu-latest)` job fails on one test of the pull request below this one in the stack, which fails there the same way. It has to be fixed there before a merge.
+- The note on taking a lost Driver again does not say that this also needs `--why`; the command's usage error gives the form.
 - A real second machine, or one switched off, was not exercised: the Foreman reads that by the host's means.
 - Two surfaces that share one machine each count their own Drivers only.
 - A restarted watcher times a freed machine slot again from its first look, so the idle alarm for CRs that only wait can come late.
@@ -55,15 +57,15 @@ Users may describe their machines by hand in `chantier.yaml`. The Configuration 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (they fail on the previous code)
 - [x] Local gates at `3c30038`: `just check-changed` passed on Windows on the same content before the commit
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [x] Evidence: before at `baff619`, after at `3c30038`
 - [x] Review: approved at `3c30038`
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `3c30038`
+- [ ] CI green at `3c30038`: one Ubuntu check fails, see Known gaps; every other check passed
 
 </details>
 
 ## Internal references
 
-CR-683 (describe-environments-foreman-chooses), stacked on CR-681.
+CR-683 (describe-environments-foreman-chooses), stacked on CR-682.
