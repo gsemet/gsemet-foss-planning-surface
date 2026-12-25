@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "title": "Use case walks: the trust area, Tested by and Accepted by",
-  "summary": "Grilled, for batch-16; specification to write. Every path of the trust area gets a Tested by and an Accepted by: 9 paths, 9 without a walk, 4 without an acceptance. Goes first: builds the simulated bench on the real host logic and the waiver in both columns.",
+  "summary": "Specified, for batch-16; 3 questions open. All 9 trust paths get a Tested by and an Accepted by (today 0 and 5). Goes first of 13: builds the walk bench (real host logic in memory, page in Chromium) and shows a waiver under both columns. No product change.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "803c924e7f62b4e77f61e83ea5c5690c00f2bffb543ed386c40146d128a2e977",
     "02-answers.md": "864a616263840e4f77462d34fe71f13836e788ed925a3c97c50e90957e2b680b",
+    "03-change-spec.md": "24c4c0868d8c57668dbf794daf33f4544b8b02aec5ab8eee5805049f8f4a5aae",
     "intake/request.md": "9dc24806b6d179bcfc06d602d19928548ad9dbf4077671286ec435ed4927d1e0"
   },
-  "summarized": "2026-12-25T20:22:29Z"
+  "summarized": "2026-12-25T20:36:23Z"
 }
