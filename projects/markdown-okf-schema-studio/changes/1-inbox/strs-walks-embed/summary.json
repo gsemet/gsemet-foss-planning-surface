@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Use case walks: the embed area, Tested by and Accepted by",
+  "summary": "Grilled, for batch-16; specification to write. Every path of the embed area gets a Tested by and an Accepted by: 4 paths, 4 without a walk, 0 without an acceptance. Waits for strs-walks-trust.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "ac26c689eb8966c3178a65abafad34c99cd5c74341574310b4bf7656e8b6c0c0",
+    "02-answers.md": "9cc2c313914d3c75b7973e18e6160a4b4b5d93b6f57f23ae5f8254271a11e8b7",
+    "intake/request.md": "abfafbc8e11432d8e21900ece3a2ce01013a11eba2162d6c750173d6d130d625"
+  },
+  "summarized": "2026-12-25T20:21:36Z"
+}

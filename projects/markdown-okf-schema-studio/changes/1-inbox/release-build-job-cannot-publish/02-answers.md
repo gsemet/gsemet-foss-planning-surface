@@ -40,3 +40,5 @@ Spec critic (2026-12-25): 7 points, 5 fixes applied without the owner, 2 questio
 - Finding 7: "What the change does not promise" and C10 say that the job that holds the token still installs and runs the packages of the publish tools (about 195).
 
 The critic does not run again: both answers are options it drafted, and the first one adds a guard, not a behaviour of the workflow.
+
+Griller (2026-12-25), on the second specification: reviewed against points 1 to 11 and the critic's five fixes; nothing dropped, no question left. Kept from the writer: the exception to rule 1 of `ci.guidelines.md` also names the two steps of `release.yml` that are already inline; "Coordination" also names the `ignore` CR-683 adds to the uv entry of `dependabot.yml`. Read on GitHub by the writer on 2026-12-25: the environment `release` has no branch restriction yet, so the proof C4 waits for the owner's step 1. The specification is final.

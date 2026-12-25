@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Release: build the VSIX in a job that cannot publish",
-  "summary": "Grilled, critic run (5 fixes, 2 questions answered). package builds without rights, publish checks the sha256 and publishes. The owner restricts the release environment before the dry run, which the Driver starts on the owner's word. Writer's second run under way.",
+  "summary": "Specified, for the running batch, critic applied. package builds without rights; publish checks the sha256 and publishes. The dry run on the branch waits for the owner: restrict the release environment to main and v* tags, then give the word to the Driver.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "87c0aafa0c09b5ce49b6f6d23ab620aff8a3657e4f56a0c0e45a28b7b9540eeb",
-    "03-change-spec.md": "f06e6fc7aaf1447e1e6039c68a4977c659464e0bb4e15c90bda16c4f8aca001c",
+    "02-answers.md": "5232cf618a1b476d2eb1e7cf863d455056bac961adcd9c602d18a85cd0d89bcb",
+    "03-change-spec.md": "e19ebb932861e4b72db6ab438ba50d5a26173c4a74c2af18b3c28132fb21cf7c",
     "intake/request.md": "e6a6309afa7cb10aebca3d015c1d2a043971ca217dcf6a4d9f96023e805576c8"
   },
-  "summarized": "2026-12-25T20:13:32Z"
+  "summarized": "2026-12-25T20:23:47Z"
 }

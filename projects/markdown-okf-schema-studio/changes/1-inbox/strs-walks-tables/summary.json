@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Use case walks: the tables area, Tested by and Accepted by",
+  "summary": "Grilled, for batch-16; specification to write. Every path of the tables area gets a Tested by and an Accepted by: 12 paths, 12 without a walk, 8 without an acceptance. Waits for strs-walks-trust.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "00fcd9314fa49d42cbf9bb4ee6d80d644f948969988d48d4a636aa63c5ab01b7",
+    "02-answers.md": "133f1fea7071ce0f83244cf223894a20f8f5871e43f2868c40bc0741014f0b78",
+    "intake/request.md": "8c585c951102b9acc7cb877af5cc5d2bda1a11308d6d49465514f3babb11fe84"
+  },
+  "summarized": "2026-12-25T20:22:20Z"
+}

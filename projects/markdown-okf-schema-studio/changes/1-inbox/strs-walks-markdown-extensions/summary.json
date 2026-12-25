@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Use case walks: the markdown-extensions area, Tested by and Accepted by",
+  "summary": "Grilled, for batch-16; specification to write. Every path of the markdown-extensions area gets a Tested by and an Accepted by: 2 paths, 2 without a walk, 1 without an acceptance. Waits for strs-walks-trust.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "e4e0b756aae54b9a8b4eabf2e7827586a8909c1db2715656311f0abc4ea473e1",
+    "02-answers.md": "4fd556f9579657cdf68d4099277c3ce4895295b94a0b7a37ed430a0ecde8b2af",
+    "intake/request.md": "876d508943dc47fd8b2c1ef020ebbc1a11fd8047f5e8b4fee6d49f4f24374ee3"
+  },
+  "summarized": "2026-12-25T20:21:42Z"
+}

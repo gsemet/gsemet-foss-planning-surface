@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Use case walks: the editing area, Tested by and Accepted by",
+  "summary": "Grilled, for batch-16; specification to write. Every path of the editing area gets a Tested by and an Accepted by: 33 paths, 33 without a walk, 29 without an acceptance. Waits for strs-walks-trust.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "2e805fb45244be4126d70dc0c6253e6fb83cf9f348c6c6c4ff94866d8111a0d2",
+    "02-answers.md": "fffec411e0182b0ad35ca0208c62c6384f8e6fb44556ed28ba618f48b0ba3741",
+    "intake/request.md": "75b87f18f6320bb4f7391b3baada8e7f2bb9022d1098a675749777b05ae795dd"
+  },
+  "summarized": "2026-12-25T20:21:34Z"
+}

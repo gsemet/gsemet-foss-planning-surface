@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Use case walks: the delivery area, Tested by and Accepted by",
+  "summary": "Grilled, for batch-16; specification to write. Every path of the delivery area gets a Tested by and an Accepted by: 10 paths, 10 without a walk, 3 without an acceptance. Waits for strs-walks-trust.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "c118b646c3f618f1ab9467976c9eec3cab8498da1deedb3c61eb97ace1b63cd8",
+    "02-answers.md": "6fbbfeacdd5fbfacbf72b13389b5a733b3ba349e0a8b0bd535a0c16ddf6e5fa5",
+    "intake/request.md": "05e6ccbd0570fc038051539bf1f499b0c891680abf39df1992fae470595caae3"
+  },
+  "summarized": "2026-12-25T20:21:31Z"
+}

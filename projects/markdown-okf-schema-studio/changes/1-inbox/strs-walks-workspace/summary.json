@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Use case walks: the workspace area, Tested by and Accepted by",
+  "summary": "Grilled, for batch-16; specification to write. Every path of the workspace area gets a Tested by and an Accepted by: 21 paths, 21 without a walk, 19 without an acceptance. Waits for strs-walks-trust.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "cc7c96da669a7a51f0caaf84884ee72fc9615f4f0d2c4d50322a98a4dd3d2567",
+    "02-answers.md": "cb1b714b1f1b32a16bb15c968961501b2aaad1d3b7c896342ada0517255c1b91",
+    "intake/request.md": "31355f1e3e4050bf25b1a00e590dbc39951157a5d6b80829c28d7d494ef8c90b"
+  },
+  "summarized": "2026-12-25T20:22:35Z"
+}

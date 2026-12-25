@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Use case walks: the gfm area, Tested by and Accepted by",
+  "summary": "Grilled, for batch-16; specification to write. Every path of the gfm area gets a Tested by and an Accepted by: 5 paths, 4 without a walk, 5 without an acceptance. Waits for strs-walks-trust.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "d252fc2834b7143e962aea12effc3fbddbfd3ce21d7f2503c1102dfc55f462e0",
+    "02-answers.md": "c6bc58d5298e70e0688d3c2cec573fcd8b91cba524231a6948b1af7f388fa6f6",
+    "intake/request.md": "c24e600bc74c7c297b5e413021c9dfca8a0ca86297e2c41fe7ef769355706714"
+  },
+  "summarized": "2026-12-25T20:21:40Z"
+}

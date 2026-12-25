@@ -1,13 +1,14 @@
 {
   "schema": 1,
   "title": "Supply chain: visible vendor pins, ignored .env, audit of what ships",
-  "summary": "Grilled, no owner question: vendor pin files show in diffs, .env is ignored, and the npm audit covers bundled packages such as Excalidraw. For the running batch; waits for its specification.",
+  "summary": "Specified. Vendor pin files show in diffs, .env is ignored, and the npm audit covers all bundled packages. nanoid 3.3.3 ships with three high advisories and gets an override; five others are recorded as not shipped. Four questions for the Chief of Staff.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "02-answers.md": "86d54f699d6da762dd0a9821a03280538dc99a8e1c043bb054c604ef95774b71",
+    "03-change-spec.md": "05f2be03ed85b4a4c9258b4c442a6503fafa46ee85fd633786b301b93f344b3b",
     "intake/request.md": "32ef83435cc69fede95f5da5ebd9a27a9d7ce53ee64b4ee06952ed429c18c454"
   },
-  "summarized": "2026-12-25T15:11:12Z"
+  "summarized": "2026-12-25T20:23:34Z"
 }

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Use case walks: the frontmatter area, Tested by and Accepted by",
+  "summary": "Grilled, for batch-16; specification to write. Every path of the frontmatter area gets a Tested by and an Accepted by: 11 paths, 11 without a walk, 10 without an acceptance. Waits for strs-walks-trust.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "3b556e635b68aabe7046c0e3466bedf8a71d851c91dd3cad75490312731aa065",
+    "02-answers.md": "2a1033aebf8f9124c8096f80ac910f1599d9fa41d63c2637b6851dd52dedce8c",
+    "intake/request.md": "19e9caa8069a143a4da1c26c061d3edbed1c1dc1f6b6eadd92bda46f9356b680"
+  },
+  "summarized": "2026-12-25T20:21:38Z"
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Comment an element of the other diagram kinds",
+  "summary": "Not grilled. Follow-up of the Mermaid flowchart change: comment one element of PlantUML, draw.io, Excalidraw and other Mermaid diagrams.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "8f8f1dbd2a331f6138955041a934e5ac3d223918068f620946dc167995885339"
+  },
+  "summarized": "2026-12-25T20:22:38Z"
+}

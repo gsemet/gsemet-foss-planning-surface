@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Use case walks: the diagrams area, Tested by and Accepted by",
+  "summary": "Grilled, for batch-16; specification to write. Every path of the diagrams area gets a Tested by and an Accepted by: 18 paths, 18 without a walk, 18 without an acceptance. Waits for strs-walks-trust.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "8b1d658a52d34f37001ea34e06d112f40725e112dba8a0508138fa6c7ef3aa5b",
+    "02-answers.md": "c3f781f4873020fcde977943556bdb17b7c0d233f55111293abc8e1f3b60c83c",
+    "intake/request.md": "8bdc8dae758264cb33c4f36bfed591c6a690b196d7a8b11e3bb2ac7280dbe079"
+  },
+  "summarized": "2026-12-25T20:21:33Z"
+}
