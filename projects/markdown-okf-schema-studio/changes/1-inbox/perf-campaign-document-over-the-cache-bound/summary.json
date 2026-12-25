@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Performance campaign: a document larger than the render cache bound",
-  "summary": "Specified. A generated document of about 400 chunks joins just perf-campaign, last, keystroke journey only, if the campaign and just perf-kpi still end in 45 minutes. Three launches, or one if the timed run shows three do not fit; else the item closes. Starts after CR-687 merges.",
+  "summary": "Specified, for the running batch, after CR-687 merges. A document of about 400 chunks joins just perf-campaign, last, keystroke journey only; it joins only if the two commands still end in 45 minutes, with one launch as a measured fallback. No critic due.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "2ec00eff137a0f9c7d7d4f1dbd36c80b706e7ac348d7989fb2848729ce2041c4",
+    "02-answers.md": "645c3a5eb8dd2510a49d31d548af6dd8b27a71aea773b1a21c88c8c1e6a97e8d",
     "03-change-spec.md": "f1e258f6576b19f4d92fd91c364a9937d1abcd8a01974aee69a02cc604717bd7",
     "intake/request.md": "1c209c1f344ef7faa58b8e98f98bf09ac46f0e264fae75fdb14721ad90fb631a"
   },
-  "summarized": "2026-12-25T21:17:31Z"
+  "summarized": "2026-12-25T21:19:19Z"
 }
