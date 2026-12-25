@@ -25,13 +25,13 @@ Not run
   C11: no new session was started (the brief forbids it). Rule matching on Claude Code with
   the launcher's rule set, and auto mode: unproved.
 
-C2, size in bytes of each SKILL.md, CRLF counted as LF (origin/main, then this round)
-  chantier        4003 -> 2649  (-1354)
-  chief-of-staff  4640 -> 3286  (-1354)
-  configure       3203 -> 1849  (-1354)
-  griller         3186 -> 1833  (-1353)
-  researcher      3361 -> 2008  (-1353)
-  status          3611 -> 2257  (-1354)
+C2, size in bytes of each SKILL.md, CRLF counted as LF (origin/main, then round 2)
+  chantier        4003 -> 2798  (-1205)
+  chief-of-staff  4640 -> 3435  (-1205)
+  configure       3203 -> 1998  (-1205)
+  griller         3186 -> 1982  (-1204)
+  researcher      3361 -> 2157  (-1204)
+  status          3611 -> 2406  (-1205)
 
 Scenario, the unit that holds the P10 broad-rule check
   $ just scenario --unit parallel
