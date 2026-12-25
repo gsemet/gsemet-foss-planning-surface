@@ -32,6 +32,8 @@ Grade: 2
 
 ## Known gaps
 
+- CI is red at `65d4308`: `just check` on Ubuntu and on Windows (shard 2/2) fails one test, `test_step_folds.py`, on the step-recording sentence of `topics/cr-path.md`.
+- **UNVERIFIED:** no behaviour check of the specification has run on the final head.
 - The expected saving in calls and commands is not measured by this PR.
 
 <details>
