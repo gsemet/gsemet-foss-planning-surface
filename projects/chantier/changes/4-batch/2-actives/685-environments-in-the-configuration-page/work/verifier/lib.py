@@ -163,6 +163,8 @@ def click(page, selector):
 
 
 def capture(page, name):
+    if os.environ.get("NOCAPTURE"):  # a re-run whose images are carried
+        return
     text = page.inner_text("body") + " ".join(
         page.eval_on_selector_all("input", "els => els.map(e => e.value)")
     )
