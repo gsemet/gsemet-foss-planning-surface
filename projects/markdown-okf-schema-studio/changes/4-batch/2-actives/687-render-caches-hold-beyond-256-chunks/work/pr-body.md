@@ -74,7 +74,7 @@ Grade: 2. The cache class and the three render paths are shared by the preview, 
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at `ae90f3a`
 - [x] Review: approved, committed as `ae90f3a`
-- [ ] CI green
+- [x] CI green at `ae90f3a`
 
 ## Internal references
 

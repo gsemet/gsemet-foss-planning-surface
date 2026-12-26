@@ -31,7 +31,9 @@ async function main() {
   const CHUNKS = Number(process.argv[3] ?? 300);
   const documentOf = (word) => Array.from({ length: CHUNKS }, (_, i) =>
     `## Heading ${i}\n\nParagraph ${i} about the ${i === (CHUNKS >> 1) ? word : "thing"} with a [link](https://example.org/${i}).\n\n` +
-    `\`\`\`python\nfirst_${i} = ${i}\n\`\`\`\n\n\`\`\`python\nsecond_${i} = ${i}\n\`\`\`\n${"\n".repeat(60)}`).join("");
+    `\`\`\`python\nfirst_${i} = ${i}\n\`\`\`\n\n\`\`\`python\nsecond_${i} = ${i}\n\`\`\`\n${"\n".repeat(60)}`).join("") +
+    // PROBE_FOOTNOTE: a footnote keeps the document rendered whole, on the highlight cache alone.
+    (process.env.PROBE_FOOTNOTE ? "A note.[^one]\n\n[^one]: The note.\n" : "");
 
   const file = path.join(workspaceRoot, "note.md");
   fs.writeFileSync(file, documentOf("thing"), "utf8");

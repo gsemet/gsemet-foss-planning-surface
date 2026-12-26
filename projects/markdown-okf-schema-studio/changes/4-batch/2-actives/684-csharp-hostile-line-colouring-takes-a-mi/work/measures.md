@@ -94,7 +94,18 @@ faster than the length of a line; the slowest line above is the slowest found, n
 
 ## C1: the test lines, limit 5,000 ms
 
-C1_TABLE
+With the published grammar given to `highlightCodeBlocks`, each line in its own process, stopped
+after 15 s, one other compute process running (`r4/published-times.cjs`, `published-times.log`): every
+timed test line takes more than 10 s, at least twice the limit.
+
+| Test lines | Published grammar |
+| --- | --- |
+| `class A : B { public ` + spaces (1,500 characters) | 10.5 s |
+| the U+200B line (3,000) | 13.2 s |
+| `f(int[` + `, ` (64) | 14.2 s |
+| the 14 others | still running when stopped |
+
+C1_DURATIONS
 
 ## C5: replacements removed
 
