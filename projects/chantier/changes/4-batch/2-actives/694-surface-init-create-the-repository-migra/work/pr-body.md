@@ -8,6 +8,8 @@ Two starts on a planning surface were left to the user. A project with no reposi
 - `init` says when the code repository still holds CRs or batch records while the surface's project holds none, with the `migrate` command to run.
 - `migrate` checks and lists what would move and be deleted, and changes nothing. `migrate --yes` moves the plan to the surface, then deletes the code repository's `.agents/changes/`. The CLI makes no commit there: the removal goes through a PR.
 - `migrate` refuses, before any write, while a batch is running or paused, the surface's project already has CRs, or a Chantier Board, watcher or specification writing is live on the old folder, among other cases.
+- A file changed or added in the old folder while the move runs is kept there and named, and the command does not report success.
+- `init` on a surface now refuses a link anywhere in the planning folder's layout, and names it.
 
 No screenshot: the change is command output in plain text and documentation.
 
@@ -28,13 +30,17 @@ Grade: 2
 - **UNVERIFIED:** the printed `glab repo create` command was not run (`glab` is not installed); its form comes from GitLab's documentation.
 - **UNVERIFIED:** the printed `gh repo create` command was not run against GitHub; only its flags were checked against `gh repo create --help`.
 - The move between two drives is simulated in tests, not run on a second drive.
+- **UNVERIFIED:** the whole flow on real repositories (bare remote, removal merged, fast-forward pull) was not run.
+- A write landing between a file's last comparison and its removal would not be seen.
+- If the process is killed while it deletes the old folder, a second run refuses without giving a way out; nothing is lost.
 
 <details>
 <summary>Details</summary>
 
 ## Changes
 
-- `commands/migrate.py` (new): the refusals, the copy, rollback, deletion and the closing lines.
+- `commands/migrate.py` (new): the refusals and the closing lines.
+- `lifecycle/plan_move.py` (new): the copy, rollback and deletion.
 - `lifecycle/plan_survey.py` (new): what a planning folder holds, read from disk so that links are seen.
 - `commands/surface_init.py`: the creation lines and the `run migrate` line.
 - `store/folder.py`: the lock's file handling is reusable, so the source is locked without rewriting its `.gitignore`.
@@ -55,10 +61,10 @@ A new command, `migrate`, and new lines in `init`'s output. It is refused throug
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`:
+- [x] New or changed tests (they fail on the previous code)
+- [ ] Local gates at `<sha7>`: None yet: the PR's CI is the pre-push gate
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `ed1b0cd`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
