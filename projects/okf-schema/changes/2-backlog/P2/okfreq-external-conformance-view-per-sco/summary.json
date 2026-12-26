@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "okfreq: the standard a scope follows, and its known deviations",
+  "summary": "Specified, 3 open questions. A scope names its standard (follows), a requirement its known_deviation; the reports gather them under the standard's name. W008 when the scope follows none. Nothing changes without the fields. Lands after guideline-form.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "f926882921235d36b045af21f7e21635e9405bdb11f6379334cd252c4b33e273",
+    "03-change-spec.md": "6ce179281338fc367648340308d1f403b4e13da0660d2fd2a9c8c6e75341af9f",
+    "intake/request.md": "d5703848530356dddd3dc0959ec798f33ae6ac12320a793fc031ffb841f78988"
+  },
+  "summarized": "2026-12-26T17:40:47Z"
+}
