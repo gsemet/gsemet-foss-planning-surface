@@ -1,7 +1,6 @@
-test: walk every trust use case path in simulation and on the product
+test: keep the install and package check within its Windows job
 
-Readers of the requirements site can see, for each path of the trust use
-cases, a test that walks it on the simulated host and one that walks it on
-the product. Contributors get a walk bench to reuse for the other areas.
+Contributors get a Windows static check that reports the time of each part
+of the install and package test and reuses the cache of the runner.
 
 Assisted-by: Claude:Sonnet-5.6
