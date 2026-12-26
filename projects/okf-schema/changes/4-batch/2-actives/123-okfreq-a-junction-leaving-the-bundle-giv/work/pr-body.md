@@ -25,10 +25,10 @@ Medium: every okfreq command that loads requirements goes through the changed lo
 
 ## Checklist
 
-- [ ] I have run `just preflight` and all checks pass
+- [x] I have run `just preflight` and all checks pass (at c3f2234)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
-- [ ] My changes generate no new warnings
+- [x] My changes generate no new warnings (documentation build with warnings as errors)
 
 ## Human decisions
 
@@ -36,6 +36,16 @@ Medium: every okfreq command that loads requirements goes through the changed lo
 - Links to files are refused too; the refusal is printed alone; the Python API raises `BundleBoundaryError`.
 - A link whose name, or parent folder name, starts with a dot is not checked; this limit is documented.
 
+## Autonomous decisions
+
+- `validate --json` prints its JSON object on standard output and also the refusal line on standard error.
+- `generate-report` with no output option no longer creates `dist/` before loading the requirements; writing the report creates it.
+- The changed behaviour is marked as changed in version 0.22.0, the next minor release.
+
 ## Known gaps
 
 - A link whose name, or parent folder name, starts with a dot is not seen by the check and behaves as before.
+
+## Internal references
+
+- CR-123, batch-03.
