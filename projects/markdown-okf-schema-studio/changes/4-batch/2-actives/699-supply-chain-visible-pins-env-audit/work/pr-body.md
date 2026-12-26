@@ -39,7 +39,7 @@ A record names one advisory, one package version and why it does not ship. Five 
 
 No visual change: build and CI tooling only. The VSIX, the embed package and the canvas plugin hold the same file names as before.
 
-`just audit`, and so `just ci-static` and `just preflight`, now build the artifacts and take longer. In CI, the `static` job took 3 min 3 s with about 8 s for the audit (at `a5604ca`), so its limit stays at 8 minutes; the CI guideline records the figure.
+`just audit`, and so `just ci-static` and `just preflight`, now build the artifacts and take longer. In CI, the `static` job took 3 min 3 s with about 8 s for the audit (at `a5604ca`), and 3 min 23 s at `f8b0fb6`, so its limit stays at 8 minutes; the CI guideline records the figure.
 
 With the `nanoid` override removed (in a temporary copy), the audit fails (excerpt):
 
@@ -88,5 +88,5 @@ Grade: 2
 - [x] Requirements: `SwRS-MDOKFSTUDIO-DELIV-052` added (`scripts/audit-shipped.mjs`, `test/build/auditShipped.test.ts`), markers in code and tests, `just requirements-update`
 - [x] Changelog: no user-facing change
 - [x] Local gates: at `a5604ca`, `just audit` passed, `pytest test/build` 1026 passed, `just requirements-ids-check` passed, `just check` passed every step but `unit`, where one page test timed out on an older race unrelated to this change; `just unit` run again: 8623 passed, 0 failed
-- [x] Review: at a5604ca (carried from f1423db)
-- [ ] CI green
+- [x] Review: at f8b0fb6 (first round at a5604ca, carried from f1423db)
+- [x] CI green: at f8b0fb6
