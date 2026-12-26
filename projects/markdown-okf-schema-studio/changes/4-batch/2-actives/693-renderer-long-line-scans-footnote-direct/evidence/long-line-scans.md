@@ -1,6 +1,7 @@
 # CR-693 long-line-scans: proof
 
-Head: the CR's changes over `98d52a9f` (the base). One machine, Windows, Node 24.
+Head: the CR's changes over `98d52a9f` (the base), except the times (C8), measured again after the
+rebase (head `c0d32648`, base `17f10de5`). One machine, Windows, Node 24.
 
 ## Cost tests, no clock (C1 to C5)
 
@@ -40,19 +41,22 @@ chunks), rendered by the base and the head builds. Identical HTML, diagnostics a
 
 ## Times (C8)
 
-A 260-line document holding the line or the labels, two runs of each build. "Scan" is
+Head `c0d32648`, base `origin/main` `17f10de5`, two runs of each build
+(`work/coder/measure-scans.js`, `measure-base-17f10de5*.log`, `measure-head-c0d32648*.log`). The
+document has 514 lines (518 with the link definition, 8,514 with the labels) and holds the line or the
+labels; one warm-up render comes first, so the other lines' chunks are cached. "Scan" is
 `splitIntoRenderChunks` for the three lines and `normalizeAnchors` for the labels.
 
 | Input | Scan, base | Scan, head | Whole render, base | Whole render, head |
 | --- | --- | --- | --- | --- |
-| `[^` 50 KB | 0.84 to 1.45 s | 1 ms | 2.2 to 4.6 s | 1.9 to 3.0 s |
-| `[^` 100 KB | 3.5 to 4.3 s | 1 ms | 9.2 to 9.4 s | 5.1 to 5.6 s |
-| `:name:` and spaces 50 KB | 1.4 to 1.6 s | 1 ms | 1.4 to 1.6 s | 10 ms or less |
-| `:name:` and spaces 100 KB | 5.7 to 6.7 s | 1 ms or less | 5.7 to 6.7 s | 10 ms or less |
-| `[` with a link definition 50 KB | 2.9 to 3.6 s | 1 ms | 5.5 to 6.4 s | 2.7 to 2.8 s |
-| `[` with a link definition 100 KB | 12.3 to 13.1 s | 1 ms | 24.4 to 25.2 s | 10.6 to 12.3 s |
-| 8,000 labels before a paragraph | 164 to 166 ms | 6 ms | 3.0 s | 2.8 s |
-| 8,000 labels before a heading | 749 to 897 ms | 7 ms | 3.6 to 3.8 s | 2.9 s |
+| `[^` 50 KB | 1.06 to 1.25 s | 1 ms | 2.6 to 3.4 s | 1.8 to 1.9 s |
+| `[^` 100 KB | 4.1 to 4.3 s | 1 ms | 10.6 to 11.0 s | 6.7 to 7.4 s |
+| `:name:` and spaces 50 KB | 1.7 to 2.0 s | 1 ms | 1.7 to 2.0 s | 10 ms or less |
+| `:name:` and spaces 100 KB | 7.0 to 8.2 s | 2 ms or less | 7.0 to 8.2 s | 10 ms or less |
+| `[` with a link definition 50 KB | 3.9 to 4.0 s | 1 ms | 7.3 to 7.6 s | 3.8 to 4.2 s |
+| `[` with a link definition 100 KB | 16.4 to 17.4 s | 1 ms | 30.6 to 31.3 s | 13.4 to 14.4 s |
+| 8,000 labels before a paragraph | 218 to 240 ms | 7 to 10 ms | 0.37 to 0.45 s | 0.16 to 0.17 s |
+| 8,000 labels before a heading | 0.99 to 1.01 s | 8 to 13 ms | 1.15 to 1.23 s | 0.17 to 0.20 s |
 
 The base times of the label pass are far lower here than in the specification (3.3 s and 7.1 s).
 The input was checked: one run of 8,000 consecutive labels and 8,000 icons in the page.
