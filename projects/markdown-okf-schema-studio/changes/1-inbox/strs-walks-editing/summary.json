@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Use case walks: the editing area, Tested by and Accepted by",
-  "summary": "Specified, for batch-16, after strs-walks-trust. The 33 paths of the editing area get a Tested by and an Accepted by (29 to add, 15 from existing tests), and 207 unmarked scenarios get a test. Three questions open, one for the owner: what reopening a document in edit mode should do.",
+  "summary": "Specified, for batch-16, after strs-walks-trust. The 33 paths of the editing area get a Tested by and an Accepted by (29 to add, 16 from existing tests). The EDIT-002 text is corrected: a new preview opens in reading mode. The 207 unmarked scenarios are strs-scenarios-editing. No open question.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "2e805fb45244be4126d70dc0c6253e6fb83cf9f348c6c6c4ff94866d8111a0d2",
     "02-answers.md": "0da6cef9d7220b2b8abfec546252271e6690a1140190421f2b43f47f5959e740",
-    "03-change-spec.md": "6d9b831a65e9bd4cf7edae7ffe4c9d82ac6dda8f0982b5ef1bb0a6c07e7bc3aa",
+    "03-change-spec.md": "ff1ca5fbc42e2b051144c38c01380bb26f9cf61aff8e45c43274939ff0defe82",
     "intake/request.md": "75b87f18f6320bb4f7391b3baada8e7f2bb9022d1098a675749777b05ae795dd"
   },
-  "summarized": "2026-12-26T08:11:01Z"
+  "summarized": "2026-12-26T08:19:17Z"
 }
