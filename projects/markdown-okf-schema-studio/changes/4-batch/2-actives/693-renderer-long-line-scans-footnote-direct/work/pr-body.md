@@ -51,9 +51,15 @@ Shared rendering code that every preview goes through; a plain `git revert` rest
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check`
-- [ ] Review
+- [x] New or changed tests: cost tests with no clock fail on the previous code and pass at bfe1290; seeded comparisons with the former code pass at bfe1290
+- [x] Requirements: SwRS updated, markers in tests, `just requirements-update` (at bfe1290)
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md` (at bfe1290)
+- [x] Local gates: `just check` passed at bfe1290
+- [x] Review: approved, committed as bfe1290
 - [ ] CI green
+
+## Internal references
+
+CR-693 `long-line-scans`.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
