@@ -129,7 +129,7 @@ const failures = (page) => page.evaluate(() => window.__posted.filter((m) => m.t
     ["lines removed above", (t) => t.replace("More.\n\n", "")],
     ["a card changed", (t) => t.replace("Card 8 b.", "Card 8 b changed.")],
     ["footnote changed", (t) => t.replace("Foot 20 b.", "Foot 20 b changed.")],
-    ["dropdown changed", (t) => t.replace("DO 18 b.", "DO 18 b changed.")],
+    ["dropdown changed", (t) => t.replace("DO 17 b.", "DO 17 b changed.")],
     ["last changed", (t) => t.replace("Last.", "Last!")],
     ["a container removed", (t) => t.replace(/```\{note\}\nNote 3 a\.[\s\S]*?```\n/, "")],
     ["heading level changed", (t) => t.replace("## Section B", "### Section B")],
