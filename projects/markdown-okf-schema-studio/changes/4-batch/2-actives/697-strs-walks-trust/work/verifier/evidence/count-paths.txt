@@ -1,0 +1,26 @@
+== base f9f3f08b StRS lifecycles {'proposed': 91, 'approved': 17}
+all scopes: 184 paths, without Tested by 177, without Accepted by 150
+trust: 9 paths in 7 StRS, with tests_req outside test/integration/ 0, with accepts_req 5
+  StRS-MDOKFSTUDIO-TRUST-001#S1: tested [] accepted ['docs/how-we-test.md', 'test/integration/acceptance/trust-security.restricted.acceptance.ts']
+  StRS-MDOKFSTUDIO-TRUST-002#S1: tested [] accepted ['test/integration/acceptance/trust-security.acceptance.ts']
+  StRS-MDOKFSTUDIO-TRUST-003#S1: tested [] accepted ['test/integration/acceptance/trust-security.acceptance.ts']
+  StRS-MDOKFSTUDIO-TRUST-004#S1: tested [] accepted ['test/integration/acceptance/trust-security.acceptance.ts']
+  StRS-MDOKFSTUDIO-TRUST-004#S2: tested [] accepted ['test/integration/acceptance/trust-security.acceptance.ts']
+  StRS-MDOKFSTUDIO-TRUST-005#S1: tested [] accepted []
+  StRS-MDOKFSTUDIO-TRUST-005#S2: tested [] accepted []
+  StRS-MDOKFSTUDIO-TRUST-006#S1: tested [] accepted []
+  StRS-MDOKFSTUDIO-TRUST-007#S1: tested [] accepted []
+== head faf5868e StRS lifecycles {'proposed': 91, 'approved': 17}
+all scopes: 184 paths, without Tested by 168, without Accepted by 146
+trust: 9 paths in 7 StRS, with tests_req outside test/integration/ 9, with accepts_req 9
+  StRS-MDOKFSTUDIO-TRUST-001#S1: tested ['test/walks/trust.test.ts'] accepted ['docs/how-we-test.md', 'test/integration/acceptance/trust-security.restricted.acceptance.ts']
+  StRS-MDOKFSTUDIO-TRUST-002#S1: tested ['test/walks/trust.test.ts'] accepted ['test/integration/acceptance/trust-security.acceptance.ts']
+  StRS-MDOKFSTUDIO-TRUST-003#S1: tested ['test/walks/trust.test.ts'] accepted ['test/integration/acceptance/trust-security.acceptance.ts']
+  StRS-MDOKFSTUDIO-TRUST-004#S1: tested ['test/walks/trust.test.ts'] accepted ['test/integration/acceptance/trust-security.acceptance.ts']
+  StRS-MDOKFSTUDIO-TRUST-004#S2: tested ['test/walks/trust.test.ts'] accepted ['test/integration/acceptance/trust-security.acceptance.ts']
+  StRS-MDOKFSTUDIO-TRUST-005#S1: tested ['test/walks/trust.test.ts'] accepted ['test/integration/acceptance/trust-security.vsix.acceptance.ts']
+  StRS-MDOKFSTUDIO-TRUST-005#S2: tested ['test/security/installAndPackage.test.ts'] accepted ['test/integration/acceptance/trust-security.vsix.acceptance.ts']
+  StRS-MDOKFSTUDIO-TRUST-006#S1: tested ['test/security/installAndPackage.test.ts'] accepted ['test/security/installAndPackage.test.ts']
+  StRS-MDOKFSTUDIO-TRUST-007#S1: tested ['test/walks/trust.test.ts'] accepted ['test/integration/acceptance/trust-security.vsix.acceptance.ts']
+== base trust SwRS: 25 live, 112 scenarios, with tests_req 112, without [], markers naming no live scenario []
+== head trust SwRS: 25 live, 112 scenarios, with tests_req 112, without [], markers naming no live scenario []
