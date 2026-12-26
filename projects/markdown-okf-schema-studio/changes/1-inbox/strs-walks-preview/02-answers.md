@@ -26,3 +26,6 @@ Rules of the whole series (2026-12-26):
 ## Questions of the specification
 
 1. walks-preview-Q1 (the owner, 2026-12-26): **correct the text of PREVIEW-003 S1** here (path steps and diagram): the last good page stays, marked stale, with the reason.
+2. walks-preview-Q2 (Griller, 2026-12-26): **yes, it waits for `strs-walks-workspace` (CR-703)** (`depends.json` updated): the five walks use its window, no second in-memory text editor is built.
+3. walks-preview-Q3 (Griller): **yes**, in the acceptance of PREVIEW-007 S2 the reduced-motion preference is set by Playwright's emulation: a state set before the walk; the page of the real VS Code window reacts to it itself.
+4. walks-preview-Q4 (Griller, from walks-preview-Q1): **yes**, the title of `SwRS-MDOKFSTUDIO-PREVIEW-008`, and its text where it makes the same promise, is corrected in this change.

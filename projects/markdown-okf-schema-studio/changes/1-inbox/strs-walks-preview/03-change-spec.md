@@ -6,7 +6,7 @@ On the published requirements site, every path of the 18 preview use cases shows
 
 The change also gives a test to each of the 92 preview scenarios (SwRS) that no test marks today.
 
-It corrects one sentence of the contract: the use case PREVIEW-003 promises a list that the product does not show after a failed render (section 6).
+It also corrects the text of one use case: PREVIEW-003 promises a list of diagnostics that the product does not show after a failed render (section 6).
 
 The product does not change: nothing under `src/` is edited.
 
@@ -192,35 +192,48 @@ The rules are those of CR-505:
 - `.github/workflows/ci.yml`: the matrix of `acceptance` gains `rendering-core`, `layout-width`, `theme-zoom` and `toolbar-navigation`, in the order of `e2eGroups.ts`. `test/build/test_workflows.py` checks it. If another change of the series has already added a group and its file, the walks join that file.
 - The job allows 5 minutes and its test step 3, set from the trust shard alone (another change may have changed them by then). For the first heavy run the branch uses 30 and 20. They are then set from that run by the existing rule: about twice the slowest shard's healthy time, never above 30 and 20, and never raised to make a red run pass.
 - `toolbar-navigation` has 11 walks. It is split into a second file when its healthy time passes 7.5 minutes, half its launch deadline.
-- The bench walks run where the walks of CR-697 run, by its pattern in `test:breakout`. At `c1884361` that is the job `visual`, which took 332 s of its 12 minutes (run 51848920697). `strs-walks-workspace` asks where the walks of the whole series should run; this change follows the answer.
+- The bench walks run by `test:walks`, in the job `visual-3` (`just ci-visual 3`). CR-697 creates the script, so this change adds only its test files, and none goes in `test:breakout`.
+- `visual-3` allows 12 minutes. On `main`, before any walk, it took 282 s (run 51917245573). The mark is three quarters of the limit, 540 s. If these walks take the job past it, this change spreads the walk files over the four visual jobs, each file in one job only. The limit is not raised.
 - No new job in the workflow, and no new trigger. The matrix makes four more shards on each push to `main`.
 
 ### 6. Requirements and documentation
 
-- `requirements/guidelines/project.guidelines.md`, "Benches": the text editor in memory and its rule, and the four groups among those with an acceptance file.
-- `docs/how-we-test.md`: the line "Groups with acceptance files". `test/site/howWeTest.test.ts` checks it.
-- `.agents/glossary/common.md`: the text editor in memory, under "Walk bench".
-- SwRS notes that stop being true are corrected. One is known: the notes of PREVIEW-026, 027 and 028 name `test/integration/realInput/markers.ts`, which no longer exists.
-- `just requirements-update`, its generated files, and a dated entry in `requirements/tiers/log.md`.
+**The text of `StRS-MDOKFSTUDIO-PREVIEW-003`, path S1** (walks-preview-Q1). When a render really fails, the renderer stops before it returns any diagnostic (`renderPreviewDocument` in `src/core/render/renderPipeline.ts`). The page stays and shows "Preview is stale" with the reason, and the list is empty. The text says so:
 
-The text of the 18 StRS does not change, except PREVIEW-003 if question 1 is accepted.
+| Place | Today | Corrected |
+| --- | --- | --- |
+| Step 1, the line of PREVIEW-008 | the next render fails and the status region lists each diagnostic while the previous page stays | the next render fails and the status region says that the preview is stale, with the reason, while the previous page stays |
+| Step 2 | The last good page stays with the diagnostics listed | The last good page stays, marked stale, with the reason |
+| Diagram, `StalePage` | Last good page stays, diagnostics listed | Last good page stays, marked stale, with the reason |
+| The sentence under the diagram | the last good page with its diagnostics when a later render fails | the last good page, marked stale, with the reason, when a later render fails |
+
+The id and title of S1, its `Option` lines, path S2, the normative text and the lifecycle `proposed` do not change. The StRS is not approved, so the correction needs no new approval. The text of the other 17 StRS does not change.
+
+**The rest:**
+
+- `requirements/guidelines/project.guidelines.md`, "Benches": the four groups among those with an acceptance file; the text editor in memory and its rule, if it is built; and the rule on simulated inputs (see "Decisions"), unless another change of the series has written it by then.
+- `docs/how-we-test.md`: the line "Groups with acceptance files". `test/site/howWeTest.test.ts` checks it.
+- `.agents/glossary/common.md`: the text editor in memory, under "Walk bench", if it is built.
+- SwRS notes that stop being true are corrected. One is known: the notes of PREVIEW-026, 027 and 028 name `test/integration/realInput/markers.ts`, which no longer exists.
+- `just requirements-update`, its generated files, and a dated entry in `requirements/tiers/log.md`, which names the correction of PREVIEW-003 and its reason.
 
 ## Where each part runs
 
 | Host | Walks (bench) | New acceptance files | Completed real-window tests |
 | --- | --- | --- | --- |
-| Windows, developer | run with Chromium | `npm run test:acceptance -- --group <group>` | `npm run test:integration` |
-| Linux, pull request | `visual` | on demand (`-f heavy=true`) | on demand (`-f heavy=true`) |
+| Windows, developer | `npm run test:walks`, with Chromium | `npm run test:acceptance -- --group <group>` | `npm run test:integration` |
+| Linux, pull request | `visual-3`, in the visual scope | on demand (`-f heavy=true`) | on demand (`-f heavy=true`) |
 | Windows, pull request | not run | not run | not run |
-| Linux, push to `main` | `visual` | `acceptance (<group>)`, four shards | `integration` |
+| Linux, push to `main` | `visual-3` | `acceptance (<group>)`, four shards | `integration` |
 
 **What a runner lacks** compared with a developer's machine: an installed VS Code (it is downloaded) and a real display (Xvfb stands in).
 
-**What only CI can prove**: the save dialog and the reduced-motion preference under Xvfb, the text that makes a render fail on Linux, and the time added to `visual`, `integration` and `acceptance`.
+**What only CI can prove**: the save dialog and the reduced-motion preference under Xvfb, the text that makes a render fail on Linux, and the time added to `visual-3`, `integration` and `acceptance`.
 
 ## Out of scope
 
 - Any change under `src/`. A bug found on the way is reported, not fixed here.
+- Making the product list diagnostics after a failed render: the text is corrected instead (walks-preview-Q1).
 - The other 12 scopes, and the `Option` lines of the paths.
 - The switch of the coverage mode, the check that refuses a path with no "Tested by", and the waiver display: they are the last change of the series.
 - A waiver on any StRS.
@@ -232,9 +245,9 @@ Every check reads the files of the head under test.
 
 - **C1**: a count over the declared paths of the live preview StRS gives 28 paths, 28 with a `@tests_req` outside `test/integration/` and 28 with an `@accepts_req`. Over all scopes, paths without "Tested by" are 26 fewer than on the base of the pull request, and paths without "Accepted by" 27 fewer.
 - **C2**: the built site shows, on each of the 18 use case pages, at least one file under "Tested by" and one under "Accepted by" for every path.
-- **C3**: `STUDIO_REQUIRE_CHROMIUM=1` with `npm run test:breakout` runs the 27 walks of `test/walks/preview.test.ts`, none skipped, on Windows locally and in the CI job.
+- **C3**: `STUDIO_REQUIRE_CHROMIUM=1` with `npm run test:walks` runs the 27 preview walks, none skipped, on Windows locally and in the job `visual-3` (or in the visual jobs that share the walks). No walk file is in `test:breakout`.
 - **C4**: each bench walk fails when its path is broken. For each one the pull request names the temporary break in `src/` and the assertion that failed; the breaks are not committed.
-- **C5**: no walk, in either column, posts a page message, sets a render hook, stubs a dialog or calls a session. The pull request gives the search that shows it.
+- **C5**: no walk, in either column, posts a page message, sets a render hook or calls a session, and no acceptance stubs a dialog. The pull request gives the search that shows it, and lists the simulated inputs of the bench walks.
 - **C6**: a heavy run on the branch is green for the four new shards of `acceptance` and the three parts of `integration`. The logs name the 27 new acceptances. The pull request gives the run's link, the measured times and the limits set from them.
 - **C7**: both PREVIEW-003 S1 walks show that the render failed for real: the reason in the status region is the renderer's own error, and a normal text renders again after it.
 - **C8**: both PREVIEW-007 S2 walks record no transition and no animation. The recorder is shown to work: with the preference off, the same press records the colour transition.
@@ -242,8 +255,9 @@ Every check reads the files of the head under test.
 - **C10**: the completed tests of section 3 still make all their earlier assertions, and the captures `theme-zoom/r01` to `r08`, `toolbar-navigation/r02` and `r03` and those of the scroll suite are still produced.
 - **C11**: every scenario of the 77 preview SwRS has a test marker. The pull request has a table of the 92: the test marked, completed or written, or the removal with its reason. It also lists the markers corrected.
 - **C12**: `just check` passes, `check-markers` and `requirements-lint` included, with no growth of a baseline.
-- **C13**: the pull request CI is green at the final head. The pull request gives the time of the job that runs the walks before and after, and the time of each walk.
+- **C13**: the pull request CI is green at the final head. The pull request gives the time of `visual-3` before and after, and the time of each walk. Every visual job that runs walks stays under 540 s.
 - **C14**: the difference with the base holds no file under `src/`, and no StRS carries `acceptance_exemption: true`.
+- **C15**: in the difference with the base, the only StRS whose written text changes is `StRS-MDOKFSTUDIO-PREVIEW-003`, at the four places of section 6. Neither its path S1 nor its diagram speaks of listed diagnostics any more, and its page on the built site shows the new text.
 
 ## The coder stops and reports when
 
@@ -252,11 +266,19 @@ Every check reads the files of the head under test.
 - a walk would need a message posted by the test, a test hook or a faked answer to pass;
 - the text editor in memory would need a rule of its own about following, pairing or scrolling;
 - a bench walk passes and the acceptance of the same path fails, or the reverse;
-- the job that runs the walks goes past three quarters of its limit (9 minutes for `visual`).
+- the base has no `test/walks/bench.ts` or no `test:walks` when the change starts;
+- the walks, once spread over the four visual jobs, still take one of them past three quarters of its limit (540 s).
 
 ## Questions for the Chief of Staff
 
-1. **PREVIEW-003 S1 says more than the product shows. Is its text corrected?** The path ends with "The last good page stays with the diagnostics listed". When a render really fails, the page stays and shows "Preview is stale" with the reason, but the list of diagnostics is empty: the renderer stops before it returns any (`renderPreviewDocument` in `src/core/render/renderPipeline.ts`). Only the test hook can fill that list.
-   - **Recommended:** correct the text here, in the two steps of the path and in the use case diagram: the last good page stays, marked stale, with the reason. The rules say that a path states what the extension does today, and this StRS is proposed, not approved.
-   - Otherwise: the product lists the diagnostics after a failure. That is a change under `src/`, so another change request, and this path waits for it.
-   - Until this is answered, the other 27 paths can be written.
+The question of the first version, on PREVIEW-003 S1, is answered (walks-preview-Q1, see "Decisions"). Three remain. None stops the change: without an answer, it is written as this specification says.
+
+1. **Does this change wait for `strs-walks-workspace` (CR-703)?** It waits for `strs-walks-trust` only today. Five walks need a text editor beside the preview, and CR-703 builds one in its simulated window.
+   - **Recommended:** yes, add it to `depends.json`. Otherwise this change may build a second text editor in memory, which the series does not need.
+   - Without an answer: the coder uses the window if CR-703 is merged at the start, and builds the text editor of section 1 if not.
+2. **Is Playwright's reduced-motion preference real enough for the acceptance of PREVIEW-007 S2?** The series rule says that the acceptance makes for real a state set before the walk. A CI runner gives the test no simple way to change the system's own preference.
+   - **Recommended:** yes. The window and the page are real; only the answer to `prefers-reduced-motion` is set.
+   - Otherwise: another way to set it is to be found, or the exception goes to the owner.
+3. **Is the title of `SwRS-MDOKFSTUDIO-PREVIEW-008` corrected too?** It says "A failed render keeps the previous page and lists its diagnostics", the same promise as the text corrected in PREVIEW-003. Its scenarios are right: S3 speaks of the stale mark and the message only. The owner's answer names PREVIEW-003 only.
+   - **Recommended:** yes, in the same change: "A failed render keeps the previous page and gives the reason; diagnostics are listed".
+   - Without an answer: the title stays.
