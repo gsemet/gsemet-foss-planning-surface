@@ -98,7 +98,7 @@ function random(seed) {
 
   // The cut alone, with line breaks of every kind.
   const cutPieces = [...pieces, "\n", "\n\n", "\r", "\r\n", "\u2029", "\ud800", "\n## H\n", "\n:name: ", "\n[far]: u\n", "\n(a)=\n", "{ref}`a`"];
-  const lines = Array.from({ length: 250 }, (_, i) => (i % 30 === 0 ? `## S${i}` : i % 2 ? "" : `Words of line ${i}, long enough to fill a page of the preview, and more.`));
+  const lines = Array.from({ length: 700 }, (_, i) => (i % 30 === 0 ? `## S${i}` : i % 2 ? "" : `Words of line ${i}, long enough to fill a page of the preview, and more.`));
   let cut = 0;
   let differ = 0;
   const runs = 20000;
