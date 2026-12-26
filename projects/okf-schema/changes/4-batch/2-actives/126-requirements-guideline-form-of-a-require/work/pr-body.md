@@ -7,10 +7,11 @@ The requirements guideline that `okfreq init` installs explained identities, lif
 - Two shipped texts that said the opposite are corrected: the `title` description in the schema of a new project (it asked for an imperative) and the "Scopes" row of the `okfreq-setup` skill (it proposed test groups as scopes).
 - The titles in the commands people copy (README, how-to, tutorial, `okfreq` skill, help of `okfreq new`) are now present tense, without imperative or final period, for example `okfreq new strs "A user reads the requirement coverage"`.
 - Scenario S5 of `SwRS-OKFSCHEMA-OKFREQ-002` states what the installed guideline teaches, and a test reads the shipped guideline for it.
+- The how-to's summary of the baseline guideline, the `title` row of the frontmatter reference and the feature coverage map follow; the repository's and the example's copies of the guideline and the example's schema are regenerated.
 
-To get the new guideline in an existing project, run `okfreq init --force`: it replaces the guideline and leaves the schema, the configuration and the requirements as they are.
+To get the new guideline in an existing project, run `okfreq init --force` (add the bundle's folder if it is not `requirements/`, `.agents/requirements/` or `.github/requirements/`): it replaces the guideline and leaves the schema, the configuration and the requirements as they are.
 
-Surfaces left alone: packaging and CI (no file added or moved, no dependency or recipe changed); the other skills (they send the agent to the installed guideline and copy none of its text); this repository's project guideline (no rule to add); release notes and changelog (they belong to the release).
+Surfaces left alone: packaging and CI (no file added or moved, no dependency or recipe changed); the other `okfreq` skills (they send the agent to the installed guideline and copy none of its text); the other skill families (they do not deal with requirements); this repository's project guideline (no rule to add); release notes and changelog (they belong to the release).
 
 This pull request is stacked on #100.
 
