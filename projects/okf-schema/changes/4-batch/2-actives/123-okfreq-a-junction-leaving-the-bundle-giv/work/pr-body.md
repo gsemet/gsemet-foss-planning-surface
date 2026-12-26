@@ -16,7 +16,7 @@ The check is the one `okf-schema` already uses, now called by the okfreq loader 
 - A symbolic link to a single file outside the bundle is refused too.
 - `validate` and `lint` print the refusal alone; other errors appear once the link is removed. `validate --json` still prints its JSON object.
 - Python functions that load the requirements now raise `BundleBoundaryError`, which is not a `RequirementError`.
-- `okfreq.core.is_boundary_finding` is removed; nothing used it.
+- `okfreq.core.is_boundary_finding` is removed; its only user, the old exit-code choice in the CLI, is gone.
 - A link that stays inside the bundle behaves as before.
 
 ## Blast radius
@@ -44,6 +44,8 @@ Medium: every okfreq command that loads requirements goes through the changed lo
 
 ## Known gaps
 
+- The commit is not marked as breaking (no `!`, no `BREAKING CHANGE:` section), although the commit guideline asks for it. With the marker the version tool computes 1.0.0, so the choice is left to the maintainer before merging.
+- The documentation says this behaviour changed in 0.22.0, while the version tool would compute a patch release from these commits; releasing as 0.22.0 needs the version to be given explicitly (`just version 0.22.0`).
 - A link whose name, or parent folder name, starts with a dot is not seen by the check and behaves as before.
 
 ## Internal references

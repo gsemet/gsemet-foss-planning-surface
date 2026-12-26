@@ -26,6 +26,11 @@ The runtime, the agent skills, the scaffold guidance, the requirements and the e
 - [x] I have updated the documentation accordingly
 - [x] My changes generate no new warnings (at 6740cb9)
 
+## Autonomous decisions
+
+- The introduction lists several known cases that pass `validate --strict`, where one exception was planned: the review found that there are others.
+- The `W4` row of the findings table in `docs/spec/okf-schema.md` was reworded, although that table was meant to stay unchanged.
+
 ## Known gaps
 
 - `validate` still does not report the cases the page lists (root `index.md` frontmatter, `index.md` without a section of entries, `log.md` entries without date headings, concept frontmatter ended early by a `----` line); this change only documents them.
@@ -33,6 +38,7 @@ The runtime, the agent skills, the scaffold guidance, the requirements and the e
 - `docs/source/index.md` still says that OKF-Schema bundles are OKF-compliant.
 - The `W4` row of the findings table in `docs/spec/okf-schema.md` says any folder below the root; a folder with only assets or subfolders gets no `W4` (rule 6 of the same file is exact).
 - "Known gaps" of `docs/spec/okf-schema.md` does not name the cases the page lists.
+- The page says that a warning fails the run only with `--strict`. That is true of `validate`; `lint --check` also fails on `W5`, and `kb validate` on `W1` and `W5`.
 
 ## Internal references
 
