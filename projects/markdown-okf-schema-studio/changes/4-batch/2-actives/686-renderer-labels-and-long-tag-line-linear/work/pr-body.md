@@ -24,7 +24,7 @@ Each step timed alone, on one machine (AMD Ryzen 7 7800X3D, Windows, Node 24.22.
 
 ## Impacts
 
-No visual change: the HTML is identical. 1,321 documents rendered before and after (every tracked Markdown file and 180 generated ones) gave no difference in HTML or number of chunks.
+No visual change: the HTML is identical. At `f819ef2`, 1,786 documents rendered before and after (1,141 tracked Markdown files and 645 generated ones) gave no difference in HTML, chunks or diagnostics.
 
 ## Blast radius
 
@@ -51,13 +51,13 @@ Grade: 1
 
 ## Test plan
 
-- [x] New or changed tests: one cost test per step, with no clock. Characters read per character, at two sizes: labels 101 then 201 before, 2 then 2 after; tags 109 then 209 before, 8 then 8 after. Both fail on the previous code. Two seeded comparisons with the previous code (20,000 texts; 600 documents) give the same results.
+- [x] New or changed tests: one cost test per step, with no clock. Characters read per character, at two sizes: labels 101 then 201 before, 2 then 2 after; tags 109 then 209 before, 8 then 8 after (before at `0a076aa`, after at `f819ef2`). Both fail on the previous code. Two seeded comparisons with the previous code (20,000 texts; 600 documents) give the same results.
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at `f819ef2`
 - [x] Review: approved at `f819ef2`
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `f819ef2`
+- [x] CI green at `f819ef2`
 
 ## Internal references
 
