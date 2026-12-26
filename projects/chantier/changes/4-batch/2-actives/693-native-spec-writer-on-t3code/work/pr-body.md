@@ -33,7 +33,6 @@ Grade: 2
 - Not seen: several native spec-writer starts sent in one message.
 - Untested: the `delegate_task` way of the three rows.
 - The cost gain per specification is not measured.
-- The local Windows `scenario` run was not made: in a stack only the change on top owes it; this one is not yet stacked and owes it if it joins on top.
 - On T3 Code, the list of roles of the `model-at-start` row does not name the Griller, although a Griller now reads it for these starts.
 
 <details>
@@ -60,11 +59,11 @@ On T3 Code, a session that writes or checks a specification waits for the reply 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `8d2f77c`: None: the PR's CI is the pre-push gate
-- [x] Evidence: before at `7247439` (the new test fails for the three rows), after at `8d2f77c` (it passes)
-- [x] Review: approved, then committed as `8d2f77c`
-- [x] Verified at `8d2f77c`
-- [x] CI green at `8d2f77c`
+- [x] Local gates at `d46ebab`: `scenario` passed (Windows), owed as the top of the stack
+- [x] Evidence, recorded before the restack: the new test failed for the three rows on the old base and passed with the change
+- [x] Review: approved; the conflict resolution of the restack approved at `d46ebab`
+- [x] Verified at `d46ebab`
+- [x] CI green at `d46ebab`
 
 </details>
 
