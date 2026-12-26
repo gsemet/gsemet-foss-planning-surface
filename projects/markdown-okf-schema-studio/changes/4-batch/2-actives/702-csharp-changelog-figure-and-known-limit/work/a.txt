@@ -1,0 +1,16 @@
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+-- fix: some lines of C# no longer hold up the preview: a line such as `f(var .var .var …` of 140 characters, or `((((a<(a)>v)x){} ((a<(a)>v)x){} …` of 240, took a minute or more to colour, as did a short binary literal such as `0b1_1_1_…z` and lines with several long runs of spaces; the slowest line found at 3,000 characters, the longest that is coloured, now takes under a second and a half on its own, and the colours are unchanged (CR-684 csharp-line)
++- fix: some lines of C# no longer hold up the preview: a line such as `f(var .var .var …` of 140 characters, or `((((a<(a)>v)x){} ((a<(a)>v)x){} …` of 240, took a minute or more to colour, as did a short binary literal such as `0b1_1_1_…z`, and now takes milliseconds, as do lines with several long runs of spaces, which took over 15 seconds; a line of 3,000 characters, the longest that is coloured, with a very long name in a non-Latin script can still take several seconds, as before (4.1 to 7.2 s measured on a loaded machine); the colours are unchanged (CR-684 csharp-line)
+--- a/requirements/tiers/log.md
++++ b/requirements/tiers/log.md
+-- SwRS-MDOKFSTUDIO-GFM-007 (proposed): S13 states that such lines are coloured in seconds at most, with the colours of the C# grammar of Shiki; the known issue on C# is removed; statement unchanged.
++- SwRS-MDOKFSTUDIO-GFM-007 (proposed): S13 states that such lines are coloured in seconds at most, with the colours of the C# grammar of Shiki; the known issue on C# is narrowed to very long names in a non-Latin script (4.1 to 7.2 s for one 3,000-character line, as with the published grammar), which S13 does not cover; statement unchanged.
+--- a/requirements/tiers/swrs/gfm/SwRS-MDOKFSTUDIO-GFM-007.md
++++ b/requirements/tiers/swrs/gfm/SwRS-MDOKFSTUDIO-GFM-007.md
++- Known issue: a very long name in a non-Latin script can still make a C# line take several seconds: `struct S { catch (` then `ж` repeated, 3,000 characters in all, takes 4.1 to 7.2 s on a loaded machine, as with the published grammar of Shiki. S13 does not cover this shape.
+--- a/src/core/render/highlight.ts
++++ b/src/core/render/highlight.ts
+- * machine.
++ * machine, except C# with a very long name in a non-Latin script: 4.1 to 7.2 s, as with the
++ * published grammar.

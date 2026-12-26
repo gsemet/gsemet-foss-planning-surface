@@ -1,0 +1,6 @@
+docs: name the C# lines that can still take seconds to colour
+
+A very long name in a non-Latin script can still make a line of C# take
+several seconds to colour, as it did before.
+
+Assisted-by: Claude:Sonnet-5.6
