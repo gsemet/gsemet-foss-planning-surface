@@ -31,10 +31,18 @@ The scaffold guidance and default configuration, `README.md` and the two `okf-re
 
 ## Checklist
 
-- [ ] I have run `just preflight` and all checks pass
+- [x] I have run `just preflight` and all checks pass (at 74cae2f)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
-- [ ] My changes generate no new warnings
+- [x] My changes generate no new warnings (at 74cae2f)
+
+## Test plan
+
+- [x] New tests in `tests/test_okfreq_trace_compare.py`; the command and `marker_counts` do not exist without this change
+- [x] Local gate at `74cae2f`: `just preflight`: pass
+- [x] Review: approved at `74cae2f`
+- [ ] Verified at `74cae2f`
+- [ ] CI green at `74cae2f`
 
 ## Blast radius
 
