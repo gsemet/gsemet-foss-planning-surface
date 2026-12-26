@@ -455,6 +455,11 @@ def main() -> None:
             m("order", "drop", cr, "--note", "P1", quiet=True)
         for cr in (X, N):
             m("order", "accept", cr, "--note", "keep it", show=r".")
+        for k in range(1, 16):
+            done = sw.chantier("order", "done", f"O-{k}", "--epoch", 1, expect=None, lease=False,
+                               named=False)
+            if not done[0]:
+                say(f"[main] $ chantier order done O-{k} --epoch 1 -> exit 0")
         say("batch status now:", sw.batch().get("status"),
             "| CR statuses:", sorted({c["status"] for c in sw.batch()["crs"]}))
         if sw.batch().get("status") != "paused":
@@ -463,6 +468,8 @@ def main() -> None:
         cost(M, X, N, label="(batch ended, before close)")
         m("close", "--yes", show=r".")
         archives = sorted((sw.state / "5-archives").rglob("batch-*.json"))
+        say("batch record still in 4-batch:", (sw.folder() / "batch.json").exists() if sw.folder().exists() else False,
+            "| closed records:", [a.relative_to(sw.state).as_posix() for a in archives])
         if archives:
             text = archives[0].read_text("utf-8")
             data = json.loads(text)
