@@ -241,8 +241,27 @@ async function stable(page, frame) {
         const opened = await frame.evaluate(() => document.querySelectorAll("#sphinx-myst-preview-content textarea").length);
         const marker = `Rewritten ${pick}.`;
         const rewritten = text.replace("Intro.", marker).replace("Sep 0.", "Sep zero.").replace("Last.", `Last ${pick}.`);
-        await setText(page, frame, rewritten, marker);
-        await record(page, frame, `${key}: open editor ${pick} (textareas ${opened}), content rendered again`);
+        const state = () => frame.evaluate(([wanted]) => {
+          const content = document.querySelector("#sphinx-myst-preview-content");
+          return `rendered=${content.textContent.includes(wanted)} textareas=${content.querySelectorAll("textarea").length}`;
+        }, [marker]);
+        await setText(page, frame, rewritten);
+        await record(page, frame, `${key}: open editor ${pick} (textareas ${opened}), text changed: ${await state()}`);
+        await frame.evaluate(() => {
+          const select = document.querySelector("select.sphinx-preview-edit-palette-mode");
+          if (!select) return;
+          select.selectedIndex = (select.selectedIndex + 1) % select.options.length;
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        await page.waitForTimeout(500);
+        await record(page, frame, `${key}: open editor ${pick}, palette mode changed: ${await state()}`);
+        await page.evaluate(() => window.__app.studio.setTheme("dark"));
+        await page.waitForTimeout(500);
+        await record(page, frame, `${key}: open editor ${pick}, theme changed: ${await state()}`);
+        await page.evaluate(() => window.__app.studio.setTheme("light"));
+        await page.evaluate(() => window.__app.studio.refresh());
+        await page.waitForTimeout(500);
+        await record(page, frame, `${key}: open editor ${pick}, refreshed: ${await state()}`);
         await frame.evaluate(() => {
           const area = document.querySelector("#sphinx-myst-preview-content textarea");
           area?.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
