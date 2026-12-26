@@ -1,0 +1,10 @@
+ M examples/okfreq-examples/dist/requirements-manifest.json
+ M examples/okfreq-examples/dist/requirements-manifest.schema.json
+ M examples/okfreq-examples/dist/requirements-report.json
+ M examples/okfreq-examples/dist/requirements-report.md
+ M examples/okfreq-examples/dist/requirements-use-case-diagram.svg
+ M examples/okfreq-examples/requirements/config.yml
+ M examples/okfreq-examples/requirements/tiers/strs/StRS-CORE-001.md
+ M examples/okfreq-examples/requirements/tiers/swrs/SwRS-CORE-001.md
+ M examples/okfreq-examples/requirements/tiers/swrs/SwRS-CORE-002.md
+ M examples/okfreq-examples/requirements/tiers/swrs/SwRS-CORE-003.md
