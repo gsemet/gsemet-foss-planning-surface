@@ -1,9 +1,6 @@
 ## Summary
 
-Three supply-chain gaps are closed. A change to the pinned versions and checksums of the vendored
-files showed in git as a binary change. No ignore rule named `.env`, which the build recipes load.
-And the `nanoid` release that ships inside Excalidraw has known advisories. Users of the extension
-see no difference.
+Three supply-chain gaps are closed. A change to the pinned versions and checksums of the vendored files showed in git as a binary change. No ignore rule named `.env`, which the build recipes load. And the `nanoid` release that ships inside Excalidraw has known advisories. Users of the extension see no difference.
 
 ## Deliverables
 
@@ -16,12 +13,9 @@ see no difference.
 
 ## Changes
 
-- `.gitattributes`: `vendor/**` keeps its bytes (`-text`) and stays marked as vendored; `-diff` is
-  limited to `viewer-static.min.js` and `stencils.min.js`.
+- `.gitattributes`: `vendor/**` keeps its bytes (`-text`) and stays marked as vendored; `-diff` is limited to `viewer-static.min.js` and `stencils.min.js`.
 - `.gitignore` and `.vscodeignore`: the `.env` patterns.
-- `package.json`: one `overrides` entry, `nanoid` `^3.3.18`, scoped to `@excalidraw/excalidraw`.
-  The lock file moves two `nanoid` entries: 3.3.3 to 3.3.20, and 4.0.2 to 3.3.20 for a copy that
-  does not ship (the build replaces its parent package with an empty module).
+- `package.json`: one `overrides` entry, `nanoid` `^3.3.18`, scoped to `@excalidraw/excalidraw`. The lock file moves two `nanoid` entries: 3.3.3 to 3.3.20, and 4.0.2 to 3.3.20 for a copy that does not ship (the build replaces its parent package with an empty module).
 - `CONTRIBUTING.md`: "Vendored code" and "Dependency overrides".
 - Requirements:
 
@@ -29,13 +23,11 @@ see no difference.
   |---|---|---|
   | `SwRS-MDOKFSTUDIO-DELIV-051` (new, vendored pins) | `src/core/security/vendorAttributes.markers.ts` | `test/build/repositoryFiles.test.ts` |
   | `SwRS-MDOKFSTUDIO-DELIV-050` (new, ignored `.env`) | `src/core/security/environmentIgnore.markers.ts` | `test/build/repositoryFiles.test.ts` |
-  | `SwRS-MDOKFSTUDIO-DELIV-031` (S3 and S4 extended, S5 new) | `src/page/modules/plantumlBundle.markers.ts` | `test/security/package-contract.test.ts`, `test/security/builtPackage.test.ts` |
+  | `SwRS-MDOKFSTUDIO-DELIV-031` (extended for the two `.env` patterns and the packaging file listing) | `src/page/modules/plantumlBundle.markers.ts` | `test/security/package-contract.test.ts`, `test/security/builtPackage.test.ts` |
 
 ## Impacts
 
-No visual change: the Excalidraw visual scenarios pass in CI (cream and dark) with no
-reference picture changed. For maintainers: a pin change can be read in a
-diff, and `just package` now leaves a `.env` file out silently where it used to fail.
+No visual change: the Excalidraw visual scenarios pass in CI (cream and dark) with no reference picture changed. For maintainers: a pin change can be read in a diff, and `just package` now leaves a `.env` file out silently where it used to fail.
 
 ## Blast radius
 
@@ -48,16 +40,12 @@ Grade: 1
 ## Autonomous decisions
 
 - The change is typed `build` and adds no changelog line, since users see no difference.
-- The `//overrides` note of `package.json` is not extended, so that its diff holds the override
-  only; `CONTRIBUTING.md` documents the entry.
+- The `//overrides` note of `package.json` is not extended, so that its diff holds the override only; `CONTRIBUTING.md` documents the entry.
 
 ## Known gaps
 
-- Five advisories remain, none on a shipped package: `lodash-es` 4.17.21 (GHSA-r5fr-rjxr-66jc,
-  GHSA-xxjr-mmjv-4gpg), `minimatch` 10.2.6 (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4) and `katex`
-  0.16.47 (GHSA-238p-pmpm-9mq7).
-- No automated check guards the override until the audit of what ships is added, which is the next
-  change.
+- Five advisories remain, none on a shipped package: `lodash-es` 4.17.21 (GHSA-r5fr-rjxr-66jc, GHSA-xxjr-mmjv-4gpg), `minimatch` 10.2.6 (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4) and `katex` 0.16.47 (GHSA-238p-pmpm-9mq7).
+- No automated check guards the override until the audit of what ships is added, which is the next change.
 - The evidence about diffs covers git only, not how the forge displays them.
 
 ## Test plan
@@ -73,7 +61,6 @@ Grade: 1
 
 ## Internal references
 
-CR-695 (batch-16), first half of the supply-chain item; the audit of what ships is
-`supply-chain-visible-pins-env-audit`.
+CR-695 (batch-16), first half of the supply-chain item; the audit of what ships is `supply-chain-visible-pins-env-audit`.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
