@@ -1,5 +1,6 @@
 // C8: time of the whole render, and of the scan inside it, for one long line or one run of labels in a
-// 260-line document. One render per input, after one warm-up render.
+// 514-line document (518 with the link definition, 8,514 with the labels). One render per input, after
+// one warm-up render.
 // Usage, from the repository: node --import ./scripts/register-myst-patches.mjs measure-scans.js <compiled src>
 const path = require("node:path");
 
