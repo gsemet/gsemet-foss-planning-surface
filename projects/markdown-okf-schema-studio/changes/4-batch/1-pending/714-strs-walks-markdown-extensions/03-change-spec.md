@@ -10,7 +10,7 @@ The change also gives a test to the 5 scenarios (SwRS) of the area that no test 
 
 The product does not change: nothing under `src/` is edited.
 
-This change comes after `strs-walks-trust` (CR-697), which builds the walk bench and the script that runs the walks.
+The walk bench and the script that runs the walks are on `main` since `strs-walks-trust` (CR-697, https://github.com/gsemet/markdown-okf-schema-studio/pull/835), merged on 2026-12-26.
 
 ## Words
 
@@ -41,10 +41,10 @@ They come from the grill of the parent item, of `strs-walks-trust`, of the serie
 | A walk may run over a simulated VS Code window, built by `strs-walks-workspace` (walks-workspace-Q2) | Allowed, not needed. This change does not wait for `strs-walks-workspace`. |
 | The walks run by `test:walks`, in the job `visual-3` (Griller) | No job is added. Past three quarters of its limit, the walks are spread over the visual jobs. |
 | Acts outside the page and states set before the walk are simulated inputs (Griller) | Neither bench walk needs one. The undo in the text editor is made for real by the radio acceptance. |
-| The steps of MDEXT-001 S1 are written in this change, from what its SwRS already say (Griller) | Section 5 gives the text. This StRS is approved, so the text waits for the owner's agreement (question 1). |
+| The steps of MDEXT-001 S1, an approved StRS, are approved by the owner, with the text of section 5, word for word (walks-markdown-extensions-Q1, 2026-12-26) | The coder copies the text of section 5 as it is. Any other wording needs a new agreement. |
 | Running batch: batch-16. Spec critic: no | |
 
-## State at `98d52a9f`
+## State at `8ff00b5e`
 
 | Path (`StRS-MDOKFSTUDIO-...`) | StRS | Tested by | Accepted by |
 | --- | --- | --- | --- |
@@ -64,7 +64,8 @@ The coder counts again on the base of the pull request. A path or an unmarked sc
 
 - **"Tested by"**: `test/walks/markdown-extensions.test.ts`, one test per path.
 - **"Accepted by"** for MDEXT-001 S1: `test/integration/acceptance/gfm.acceptance.ts`, a trusted window, with the helpers of `support.ts`. `strs-walks-gfm` works in the same e2e group: if the file exists when this change starts, the walk is added to it.
-- Both walks of MDEXT-001 S1 use the same new fixture, `test/integration/fixtures/acceptance/gfm/bold-alerts-and-colours.md`.
+- The documents of the walks are new fixtures in `test/integration/fixtures/acceptance/gfm/`, as "Benches" in `requirements/guidelines/project.guidelines.md` asks. `bold-alerts-and-colours.md` serves both walks of MDEXT-001 S1. `radio-plan.md` serves the bench walk of MDEXT-002 S1.
+- `test/walks/trust.test.ts` and `trust-security.acceptance.ts` are the models: how a walk opens a fixture, and how it records the requests of the page.
 - A walk covers the steps of its path, with every state a step names. It does not cover the `Option` lines: the SwRS tests do.
 - A result is read in the page as the reader sees it: text, computed style, position. A class name or a data attribute alone is not enough.
 
@@ -85,14 +86,16 @@ The walk opens the document and checks that:
 
 #### MDEXT-002 S1, choose a radio option (bench)
 
-The document is the plan of `radioChoice.test.ts`: a paragraph, then three options, the first one selected. The walk:
+The document, `radio-plan.md`, has the text of the plan of `radioChoice.test.ts` (its constant `SOURCE`): a paragraph, then three options, the first one selected. The walk:
 
 1. opens the document. The page shows one group of three round controls, the first one selected, and no `( )` or `(x)` in the text of the options;
 2. clicks the third control with the mouse;
-3. checks the document in memory: `( )` on the first option, `(x)` on the third, every other character the same. The host made one edit, asked as an undo step of its own;
+3. checks the document in memory: `( )` on the first option, `(x)` on the third, every other character the same. The host changed the document once, and asked for that change to be an undo step of its own;
 4. waits for the page to show the render of the new text: the third option is the only one selected, it has the focus, and no block editor is open.
 
-The memory host has no undo history. The bench walk therefore checks the single edit, and the acceptance keeps the real undo.
+The memory host has no undo history. The bench walk therefore checks the single change, and the acceptance keeps the real undo.
+
+**The bench needs one thing more**: today a walk cannot read how many times the host changed the document, nor whether a change asked for its own undo step (`ownUndoStep`). The memory store of the bench already keeps both (`applied`, in `src/host-memory/memoryDocumentStore.ts`). `test/walks/bench.ts` shows them as a reading, not as an act. `strs-walks-tables` and `strs-walks-editing` need the same kind of reading: if one of them has added it, it is reused, not doubled.
 
 ### 2. The existing tests
 
@@ -119,7 +122,7 @@ The coder reads the test against the scenario, completes it if a row is missing,
 | MDEXT-002 S3, markers that stay literal | `checkboxMarkers.test.ts:35` and `checkboxRendering.test.ts`, "markers stay literal in code, math..." The row on directive arguments is to write. |
 | MDEXT-002 S4, a defined `[x]` label | `checkboxMarkers.test.ts`, "a defined [x] reference label..." It reads the prepared source only: the rendered link and checkbox are to write. |
 | MDEXT-002 S5, the sanitized page keeps the boxes | `checkboxRendering.test.ts`, "the webview sanitizer keeps checkbox inputs..." The unchecked box is to write. |
-| MDEXT-004 S3, the diagnostic | `test/security/html-policy.test.ts:463`, which checks both rows, and the end of `test/core/render/mystFeatures.test.ts:963` |
+| MDEXT-004 S3, the diagnostic | `test/security/html-policy.test.ts:462`, which checks both rows, and the end of `test/core/render/mystFeatures.test.ts:963` |
 
 One scenario has a marker but no test for a part of it: MDEXT-001 S1 says that the marker works "in any case". A test with `**note**` and `**WARNING**` is written in `test/core/render/alertTitle.test.ts`.
 
@@ -141,12 +144,12 @@ The scopes were renumbered on 2026-12-16. The coder reads each `@tests_req` of t
 | `documents.test.ts:75`, MDEXT-006 S3 | One undo step: S1 |
 | `mystFeatures.test.ts:961`, MDEXT-004 S1 and S4 | Kept colours, a removed one and its diagnostic: S1, S2 and S3 |
 | `mystPaletteRendering.test.ts:423`, MDEXT-004 S4 and S5 | Kept and removed colours: S1 and S2 |
-| `html-policy.test.ts:462`, MDEXT-004 S1 only | Also the removed values and the diagnostic: S2 and S3 |
+| `html-policy.test.ts:461`, MDEXT-004 S1 only | Also the removed values and the diagnostic: S2 and S3 |
 | `test/core/security/spanColors.test.ts:20`, `:33` and `:47`, MDEXT-004 S4 | The colour grammar, which runs no page: S1 for the accepted values, S2 for the refused ones and the space form |
 | `test/page/modules/spanColors.test.ts:16`, MDEXT-004 S2 | The page applies valid colours: S4. S5 stays. |
 | `radioGroups.test.ts:66`, `:76`, `:89`, `:101`, `:117`, `:126` and `:138`, MDEXT-005 S1 | Which items form a group: S2 |
 | `radioGroups.test.ts:102` and `:118`, MDEXT-005 S3 | Nothing is sanitized there: the marker goes. |
-| `html-policy.test.ts:329`, MDEXT-005 S1 | A block that keeps its `tabindex`: S3, already marked |
+| `html-policy.test.ts:328`, MDEXT-005 S1 | A block that keeps its `tabindex`: S3, already marked |
 | `runtimeRadioGroups.test.ts:229`, MDEXT-005 S1 | The focus after a choice: MDEXT-006 S2, already marked |
 | `radioSelect.test.ts:30`, MDEXT-006 S2 | A choice that moves the `x`: S1, already marked |
 | `radioSelect.test.ts:48` and `runtimeRadioGroups.test.ts:90`, MDEXT-006 S1 | Two selected options: S2 |
@@ -180,11 +183,11 @@ The marker of `radioGroups.test.ts:35` (MDEXT-005 S1) does not move: the home pa
 3. The coloured text is shown in its safe colours only
 ```
 
-**The approval.** This StRS is approved, and its paths are its scenarios. The project's rule asks for the owner's agreement before they change ("Approved requirements" in `requirements/guidelines/project.guidelines.md`). It was applied to one option line of `StRS-MDOKFSTUDIO-GFM-003` on 2026-12-18. Once the owner agrees (question 1):
+**The approval.** This StRS is approved, and its paths are its scenarios. The project's rule asks for the owner's agreement before they change ("Approved requirements" in `requirements/guidelines/project.guidelines.md`). The owner agreed on 2026-12-26 to the text above, word for word (walks-markdown-extensions-Q1). So:
 
-- `approved_by` stays the owner's address, and `approved_at` takes the date and time of the change, with its UTC offset;
+- `approved_by` stays the owner's address, and `approved_at` takes the date and time of the change, with its UTC offset. `just requirements-update` writes `verified` again from them;
 - the pull request lists the StRS under "Approved requirements changed", with the text before and after, and asks for the owner's review;
-- the log entry names the agreement.
+- the log entry names the agreement and its date, as the entry on `StRS-MDOKFSTUDIO-GFM-003` of 2026-12-18 does.
 
 **Other texts.**
 
@@ -196,10 +199,10 @@ The text of `StRS-MDOKFSTUDIO-MDEXT-002` does not change.
 
 ### 6. CI wiring
 
-- **The walks**: CR-697 makes `test:walks`, which runs every file of `test/walks/` in `visual-3`. This change only adds its file.
-- `visual-3` allows 12 minutes. On `main`, before any walk, it took 282 s (run 51917245573). Past 9 minutes, the walk files are spread over the four visual jobs, each file in one job only. The limit is not raised.
+- **The walks**: `test:walks` runs every file of `test/walks/` in `visual-3`. This change only adds its file, with no change to the script or the job.
+- `visual-3` allows 12 minutes. With the trust walks it took 291 s (run 51963048467), about 6 s of them for the walks. Past 9 minutes, the walk files are spread over the four visual jobs, each file in one job only. The limit is not raised.
 - **The acceptance**: in `.github/workflows/ci.yml`, the matrix of `acceptance` gains `gfm`, in the order of `e2eGroups.ts`, if `strs-walks-gfm` has not added it. `test/build/test_workflows.py` checks it.
-- The `acceptance` job allows 5 minutes and its test step 3, set from the trust shard alone. If another change of the series has not set them again by then, they are checked against the first heavy run by the existing rule: about twice the slowest shard's healthy time, never above 30 and 20, and never raised to make a red run pass.
+- The `acceptance` job allows 5 minutes and its test step 3, set from the trust shard alone (95 s and 62 s, same run). If another change of the series has not set them again by then, they are checked against the first heavy run by the existing rule: about twice the slowest shard's healthy time, never above 30 and 20, and never raised to make a red run pass.
 - No job and no trigger is added.
 
 ## Where each part runs
@@ -234,14 +237,14 @@ Every check reads the files of the head under test.
 - **C4**: each bench walk fails when its path is broken. For each break the pull request names the temporary change in `src/` and the assertion that failed; the breaks are not committed. There is at least one in each of `src/core/render/mystGithubAlerts.ts`, `src/core/security/html-sanitizer.ts` (an unsafe declaration kept), `src/page/modules/spanColors.ts`, `src/page/features/checkboxes.ts` and `src/session/features/sourceEdits.ts`.
 - **C5**: no walk, in either column, posts a page message, sets a hook, or calls a controller or a session. The pull request gives the search that shows it.
 - **C6**: both MDEXT-001 S1 walks print the computed colours of the two spans, and record no request to `example.invalid`. Each recorder is shown to work on a request made on purpose.
-- **C7**: the MDEXT-002 S1 bench walk compares the whole document before and after: two characters differ, on two lines, in one edit.
+- **C7**: the MDEXT-002 S1 bench walk compares the whole document before and after: two characters differ, on two lines. The bench shows one change of the document, with its own undo step.
 - **C8**: a heavy run on the branch is green for `acceptance (gfm)` and for the three parts of `integration`. The logs name the MDEXT-001 acceptance and the radio choice steps. The pull request gives the run's link and the measured times.
 - **C9**: a screenshot of the preview from that run shows the three panels and the two coloured spans. It shows no user name and no home folder.
 - **C10**: `radioChoice.test.ts` and `checkboxToggle.test.ts` change by their markers only, and the captures `gfm/r01` to `r04` are still produced.
 - **C11**: every scenario of the 6 SwRS has a test marker. The pull request has a table of the 5 of section 3: the test marked, completed or written, or the removal with its reason. It also lists the markers corrected, those of section 4 included.
 - **C12**: a test shows `**note**` and `**WARNING**` rendered as panels of their type.
-- **C13**: the "Main paths" of MDEXT-001 holds the text the owner agreed to. Its use case page shows the three steps. `just requirements-lint` passes, and its `main paths:` line counts the 4 citations this text adds.
-- **C14**: the owner's agreement is recorded in `02-answers.md`, with its date. The pull request lists MDEXT-001 under "Approved requirements changed", and `approved_at` is the time of the change.
+- **C13**: the "Main paths" of MDEXT-001 holds the text of section 5, word for word; a comparison of the two shows no difference. Its use case page shows the three steps. `just requirements-lint` passes, and its `main paths:` line counts the 4 citations this text adds.
+- **C14**: the pull request lists MDEXT-001 under "Approved requirements changed", with the text before and after and the owner's agreement of 2026-12-26 (walks-markdown-extensions-Q1), and the owner's review is requested. The log entry names the same agreement. `approved_at` is the time of the change.
 - **C15**: `just check` passes, `check-markers` and `requirements-lint` included, with no growth of a baseline.
 - **C16**: the pull request CI is green at the final head. The pull request gives the time of `visual-3` before and after, and the time of each walk. `visual-3` stays under 540 s, or the walks are spread and each visual job stays under it.
 - **C17**: the difference with the base holds no file under `src/`, no text change in a StRS other than MDEXT-001, and no StRS with `acceptance_exemption: true`.
@@ -253,13 +256,9 @@ Every check reads the files of the head under test.
 - a walk would need a message posted by the test, a test hook or a faked answer to pass;
 - a scenario of section 3 says something the product does not do;
 - the bench walk of MDEXT-001 S1 passes and its acceptance fails, or the reverse;
-- `02-answers.md` holds no agreement of the owner to the text of section 5 when the StRS is to be edited;
-- the base has no `test/walks/bench.ts` or no `test:walks` when the change starts;
+- the text of section 5 cannot go into the StRS word for word (a check refuses it, or the product says otherwise);
 - `visual-3` goes past three quarters of its limit and the walks cannot be spread.
 
 ## Questions for the Chief of Staff
 
-1. **Does the owner agree to the steps of section 5 being added to `StRS-MDOKFSTUDIO-MDEXT-001`, which is approved?** The answers ask for this text. They take the case from `strs-walks-myst`, where the Griller could say yes alone because that StRS is only `proposed`. This one was approved by the owner on 2026-12-16, and a change to its paths needs their agreement.
-   - **Recommended:** yes. The steps repeat what its two SwRS already say. The statement, the user need and the rationale do not change, and the approval takes the date of the change.
-   - Otherwise: the section stays empty and the two walks of MDEXT-001 S1 wait, as the path has no agreed step to follow. The goal is then met for MDEXT-002 only.
-   - Everything else in this specification can start without the answer.
+None is open. The one question, on the steps of MDEXT-001 S1, was answered by the owner on 2026-12-26: approved (walks-markdown-extensions-Q1).

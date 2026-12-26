@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Use case walks: the markdown-extensions area, Tested by and Accepted by",
+  "summary": "Specified, for batch-16, no open question. The 2 markdown-extensions paths get a Tested by, and MDEXT-001 its Accepted by and its missing steps, approved by the owner. 5 unmarked scenarios get a test and wrong markers are corrected. No product change. The walk bench it needs is on main.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "e4e0b756aae54b9a8b4eabf2e7827586a8909c1db2715656311f0abc4ea473e1",
+    "02-answers.md": "54a6b8c0a6d8a83ea8ad4b8d72d1e177c3fa7da5377beb30a5cb7a40c2a2ede8",
+    "03-change-spec.md": "1a0a7b47e5ca2fb79a8d8dec138c271489813eddeeaeddc8a3b18e45298556e3",
+    "intake/request.md": "876d508943dc47fd8b2c1ef020ebbc1a11fd8047f5e8b4fee6d49f4f24374ee3"
+  },
+  "summarized": "2026-12-26T17:06:12Z"
+}

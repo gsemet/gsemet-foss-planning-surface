@@ -5,3 +5,4 @@ Short name: `receipt-short-image`
 
 Destination: the running batch (batch-37).
 Spec critic: no, one small menu in one view, cheap to correct.
+- barcode (2026-12-26): **The short image keeps the ticket's foot.** The restatement the user accepted as "grilled enough" ("Oui, lance (Recommended)") said the short version ends with the foot of the ticket, the barcode (the "thank you · N PRs" line under it included).

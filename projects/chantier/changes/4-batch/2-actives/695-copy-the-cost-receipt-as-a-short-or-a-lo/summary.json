@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Copy the cost receipt as a short or a long image",
+  "summary": "Specified for batch-37, no open question. \"Copy as image\" on the Costs page asks on every click, in a small menu: long (the whole receipt, as today) or short (all but the per-CR detail, the barcode and the thanks kept).",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "6498286f4bcbd91c75da0fcb041b30e41009ad83da7e334c69b256760c134fbe",
+    "03-change-spec.md": "cea356c47df86b3dd9995813843efe3ff0a0eec6ab049033559e9a047c0655ca",
+    "intake/request.md": "a0b356e95e5dc1914e8f4811c45616e6d5c7060a1ab1c82a59160675217bc73e"
+  },
+  "summarized": "2026-12-26T17:06:02Z"
+}
