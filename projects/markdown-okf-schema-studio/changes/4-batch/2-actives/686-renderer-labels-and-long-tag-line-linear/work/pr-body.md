@@ -51,11 +51,12 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests: one cost test per step, with no clock. Characters read per character, at two sizes: labels 101 then 201 before, 2 then 2 after; tags 109 then 209 before, 8 then 8 after. Both fail on the previous code. Two seeded comparisons with the previous code (20,000 texts; 600 documents) give the same results.
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at `f819ef2`
+- [x] Review: approved at `f819ef2`
+- [ ] Verified
 - [ ] CI green
 
 ## Internal references
