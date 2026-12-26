@@ -1,0 +1,48 @@
+## Summary
+
+In edit mode, each extra blank line shows as a "Blank line" block. When many of them sit inside lists, quotes, admonitions or cards, placing these blocks read the whole page again for each group of blank lines. One placement now reads the page once, however many groups there are.
+
+## Deliverables
+
+A *page scan* is one pass over every block of the page that maps to a source line. Counts for one kind of container, 5 and 50 groups of blank lines (counts, not times; no time was measured):
+
+| Where the blank lines are | One placement, before | One placement, after | Whole content render, before | Whole content render, after |
+| --- | --- | --- | --- | --- |
+| top level | 1 / 1 | 1 / 1 | 5 / 5 | 5 / 5 |
+| quote, or admonition | 6 / 51 | 1 / 1 | 20 / 155 | 5 / 5 |
+| list item, or between two items | 11 / 101 | 1 / 1 | 35 / 305 | 5 / 5 |
+| card | 11 / 101 | 1 / 1 | 35 / 305 | 5 / 5 |
+| list inside an admonition | 16 / 151 | 1 / 1 | 50 / 455 | 5 / 5 |
+
+## Changes
+
+- `src/page/features/blankLines.ts`: one read of the block tree per placement, shared by every group of blank lines, and the front matter section is looked up at most once.
+- `src/page/features/blankRunHosts.ts`: the children of a container come from that read instead of a new page scan each time.
+- `test/page/runtimeBlankLinesContainers.test.ts`: three counted tests, on a small and a larger page, with no clock.
+- Requirement `SwRS-MDOKFSTUDIO-EDIT-049` gets one scenario for this behaviour.
+
+## Impacts
+
+No visual change: every "Blank line" block is in the same container, at the same place and in the same order; only the number of page reads changes.
+
+Known gaps:
+
+- One page scan per placement remains, and it still grows with the document. A whole content render still places the blocks three times.
+- The loops that find the neighbours of each group among the top-level blocks still grow with the number of groups times the number of blocks.
+
+## Blast radius
+
+The change is local to the placement of blank-line blocks in edit mode; a plain `git revert` restores the previous behaviour.
+
+Grade: 1
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates: `just check`
+- [ ] Review
+- [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
