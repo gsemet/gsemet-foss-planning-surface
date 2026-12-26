@@ -1,0 +1,65 @@
+== real-foreman-2026-12-17 (record: closed, loader failures: 0)
+keys added to the saved figures (16):
+  text_read: 6
+  text_read_highest: 10
+figures differing from the saved file (7):
+  figures.quality.audit: saved {'passed': 436, 'checks': 436, 'exit': 0} | now 'unknown: not given (the audit cannot run on a closed batch)'
+  figures.quality.audit_failed: saved 0 | now 'unknown: not given (the audit cannot run on a closed batch)'
+  figures.quality.judge: saved {'CR-101': 'pass', 'CR-102': 'pass', 'CR-103': 'pass', 'CR-104': 'pass', 'CR-105': 'pass', 'main': 'pass'} | now 'unknown: not given (the audit cannot run on a closed batch)'
+  figures.quality.judge_fails: saved 0 | now 'unknown: not given (the audit cannot run on a closed batch)'
+  figures.quality.rounds: saved {'CR-101': 1, 'CR-102': 1, 'CR-103': 1, 'CR-104': 1, 'CR-105': 1} | now "unknown: `close` removed the batch's events.jsonl (the record is the closed one)"
+  figures.quality.not_verified: saved 2 | now "unknown: `close` removed the batch's events.jsonl (the record is the closed one)"
+  figures.wall_clock_minutes: saved 27.2 | now "unknown: `close` removed the batch's events.jsonl (the record is the closed one)"
+schema: 1
+role | cr | brief | help | card | text_read (highest agent per steering and Driver role)
+foreman | batch | 19309 | 26874 | 0 | 46183
+  highest: briefs+help+cards 46183, briefs+help 46183, scope figure 46183
+cr-driver | CR-101 | 15701 | 25753 | 0 | 41454
+cr-driver | CR-102 | 13250 | 23027 | 0 | 36277
+cr-driver | CR-103 | 16633 | 27892 | 0 | 44525
+cr-driver | CR-104 | 27114 | 25207 | 0 | 52321
+cr-driver | CR-105 | 15117 | 34963 | 0 | 50080
+  highest: briefs+help+cards 52321, briefs+help 52321, scope figure 52321
+stack-driver | batch | 11406 | 29537 | 0 | 40943
+  highest: briefs+help+cards 40943, briefs+help 40943, scope figure 40943
+- `missed` driver-calls (bookkeeping): calls_highest 51; target: model calls per CR Driver <= 45 (the highest Driver)
+- `met` driver-text-read (targets): text_read_highest 52321; target: characters of briefs, help and cards read per CR Driver <= 52,321 (the highest agent), run 13's measure
+- `met` stack-driver-text-read (targets): text_read_highest 40943; target: characters of briefs, help and cards read by the stack driver <= 40,943 (the highest agent), run 13's measure
+- `met` foreman-text-read (targets): text_read_highest 46183; target: characters of briefs, help and cards read by the Foreman <= 46,183 (the highest agent), run 13's measure
+== real-foreman-2026-12-12 (record: closed, loader failures: 0)
+role | cr | brief | help | card | text_read (highest agent per steering and Driver role)
+foreman | batch | 21774 | 23304 | 0 | 45078
+  highest: briefs+help+cards 45078, briefs+help 45078, scope figure 45078
+cr-driver | CR-101 | 18546 | 18986 | 0 | 37532
+cr-driver | CR-102 | 18968 | 23957 | 0 | 42925
+cr-driver | CR-103 | 14048 | 27454 | 0 | 41502
+cr-driver | CR-104 | 10121 | 17620 | 0 | 27741
+cr-driver | CR-105 | 17613 | 31962 | 0 | 49575
+cr-driver | CR-104 | 10750 | 22047 | 0 | 32797
+  highest: briefs+help+cards 49575, briefs+help 49575, scope figure 49575
+stack-driver | batch | 16098 | 26799 | 0 | 42897
+stack-driver | batch | 9363 | 9655 | 0 | 19018
+stack-driver | batch | 8977 | 27414 | 0 | 36391
+  highest: briefs+help+cards 42897, briefs+help 42897, scope figure 42897
+- `missed` driver-calls (bookkeeping): calls_highest 62; target: model calls per CR Driver <= 45 (the highest Driver)
+- `met` driver-text-read (targets): text_read_highest 49575; target: characters of briefs, help and cards read per CR Driver <= 52,321 (the highest agent), run 13's measure
+- `missed` stack-driver-text-read (targets): text_read_highest 42897; target: characters of briefs, help and cards read by the stack driver <= 40,943 (the highest agent), run 13's measure
+- `met` foreman-text-read (targets): text_read_highest 45078; target: characters of briefs, help and cards read by the Foreman <= 46,183 (the highest agent), run 13's measure
+== real-foreman-2026-12-03-run8 (record: closed, loader failures: 0)
+role | cr | brief | help | card | text_read (highest agent per steering and Driver role)
+foreman | batch | 36887 | 74469 | 27506 | 138862
+  highest: briefs+help+cards 138862, briefs+help 111356, scope figure 138862
+cr-driver | CR-101 | 27617 | 39287 | 12530 | 79434
+cr-driver | CR-102 | 35638 | 56196 | 26362 | 118196
+cr-driver | CR-103 | 27479 | 36848 | 12530 | 76857
+cr-driver | CR-104 | 15241 | 41506 | 12530 | 69277
+cr-driver | CR-105 | 19131 | 50672 | 12530 | 82333
+  highest: briefs+help+cards 118196, briefs+help 91834, scope figure 118196
+stack-driver | batch | 25368 | 20349 | 1666 | 47383
+stack-driver | batch | 12595 | 59990 | 30 | 72615
+stack-driver | batch | 8035 | 45112 | 29755 | 82902
+  highest: briefs+help+cards 82902, briefs+help 72585, scope figure 82902
+- `missed` driver-calls (bookkeeping): calls_highest 94; target: model calls per CR Driver <= 45 (the highest Driver)
+- `missed` driver-text-read (targets): text_read_highest 118196; target: characters of briefs, help and cards read per CR Driver <= 52,321 (the highest agent), run 13's measure
+- `missed` stack-driver-text-read (targets): text_read_highest 82902; target: characters of briefs, help and cards read by the stack driver <= 40,943 (the highest agent), run 13's measure
+- `missed` foreman-text-read (targets): text_read_highest 138862; target: characters of briefs, help and cards read by the Foreman <= 46,183 (the highest agent), run 13's measure

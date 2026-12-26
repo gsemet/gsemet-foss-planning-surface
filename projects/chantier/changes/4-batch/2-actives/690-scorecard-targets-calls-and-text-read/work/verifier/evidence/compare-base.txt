@@ -1,0 +1,11 @@
+== real-foreman-2026-12-17 (record: closed, loader failures: 0)
+keys added to the saved figures (0):
+figures differing from the saved file (7):
+  figures.quality.audit: saved {'passed': 436, 'checks': 436, 'exit': 0} | now 'unknown: not given (the audit cannot run on a closed batch)'
+  figures.quality.audit_failed: saved 0 | now 'unknown: not given (the audit cannot run on a closed batch)'
+  figures.quality.judge: saved {'CR-101': 'pass', 'CR-102': 'pass', 'CR-103': 'pass', 'CR-104': 'pass', 'CR-105': 'pass', 'main': 'pass'} | now 'unknown: not given (the audit cannot run on a closed batch)'
+  figures.quality.judge_fails: saved 0 | now 'unknown: not given (the audit cannot run on a closed batch)'
+  figures.quality.rounds: saved {'CR-101': 1, 'CR-102': 1, 'CR-103': 1, 'CR-104': 1, 'CR-105': 1} | now "unknown: `close` removed the batch's events.jsonl (the record is the closed one)"
+  figures.quality.not_verified: saved 2 | now "unknown: `close` removed the batch's events.jsonl (the record is the closed one)"
+  figures.wall_clock_minutes: saved 27.2 | now "unknown: `close` removed the batch's events.jsonl (the record is the closed one)"
+schema: 1
