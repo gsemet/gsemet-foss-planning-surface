@@ -1,0 +1,3 @@
+# validate: report an unreadable root index.md
+
+Found by the spec-writer of vs-spec-page-gaps on 0.21.0 (2026-12-26). When the root index.md has frontmatter that cannot be read, okf-schema validate calls the bundle conformant, even with --strict, although OKF 0.3 section 11.1 says it is not. Wanted: an error (or a warning, to decide at the grill) that names the file and the cause. To check at the grill: okfkb and okfreq, which run the same base checks.

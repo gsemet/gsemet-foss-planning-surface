@@ -13,3 +13,6 @@ The request was written against OKF 0.2 and 0.18.1. Checked by the Chief of Staf
 Decided (told to the user): correct `docs/source/reference/okf-schema-vs-spec.md` against the shipped OKF 0.3 text (`skills/okf-schema/references/okf-v0.3.md`): every quotation verbatim, every section number right, every rule stricter than 0.3 listed (from the validation codes in force), sections in a readable order ("See also" sits in the middle today). Documentation only: no change of behaviour. Fix the same mistakes in `docs/source/specifications/` and `docs/spec/` if they are there.
 
 Destination: running batch batch-03.
+
+Specification's questions, settled by the Chief of Staff as recommended, shown to the user with the approval: Q1 yes, filed as its own inbox item (`validate-unreadable-root-index`), this CR only documents it; Q2 yes, the three tests; Q3 yes, the fixed commit; Q4 yes, both outdated facts are fixed in this CR. No question is left: update the specification to say so.
+Spec critic: none (documentation and tests).

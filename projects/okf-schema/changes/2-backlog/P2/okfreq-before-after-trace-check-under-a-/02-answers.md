@@ -23,3 +23,6 @@ Decided by the Chief of Staff, on top of Series 1:
 - Read-only command. This CR lands before `move` and `bulk-purge`.
 
 Destination: running batch batch-03.
+
+Specification's questions, settled by the Chief of Staff as recommended, shown to the user with the approval: Q1 A, an old ID still in the bundle is accepted while it has no marker left; Q2 A, a mapping naming an ID absent from the before file is unusable input, exit 2. The technical choices (key `marker_counts`, counts per verb and fragment, `okfreq trace-compare BEFORE AFTER --mapping FILE`, a gain is a difference) are accepted.
+Spec critic: none (new read-only command).

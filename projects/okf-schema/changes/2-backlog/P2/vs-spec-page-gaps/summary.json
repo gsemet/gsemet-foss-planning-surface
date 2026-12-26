@@ -1,12 +1,14 @@
 {
   "schema": 1,
-  "title": "docs: the vs-spec page omits stricter rules and misquotes OKF 0.2",
-  "summary": "Filed, not grilled. The OKF-Schema vs spec page does not list the stricter rules (E5, E3 on log.md, E6, E7), misquotes section 4.1 and gives cross-linking the 0.1 section number.",
+  "title": "docs: correct the OKF-Schema vs spec page against OKF 0.3",
+  "summary": "Specification written, 4 questions open. The page will quote OKF 0.3 word for word, cite the right sections, list all 13 stricter codes plus two rules without a code, and put its sections in order. Same list fixed in docs/spec/okf-schema.md. No behaviour change.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "02-answers.md": "ff1ae52f9c7bbdee0460a85a6fc101613baef49c5d6e96d100687f625960cc20",
+    "03-change-spec.md": "05564c9ff083c5046f68e27038d17cc070824e4099a95258a0f773df914c6707",
     "intake/request.md": "bc291dfb3668c46165625b74a36d0f5511ae552fe8590739fc6165c6ef27af38"
   },
-  "summarized": "2026-11-25T21:10:42Z"
+  "summarized": "2026-12-26T17:12:02Z"
 }

@@ -21,3 +21,4 @@ Decided by the Chief of Staff:
 - Depends on `trace-compare`.
 
 Destination: running batch batch-03.
+The mapping file and the check it runs are specified in `trace-compare`: `../okfreq-before-after-trace-check-under-a-/03-change-spec.md`; follow it.
