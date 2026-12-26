@@ -49,7 +49,7 @@ A run compared `--against` a result saved before this change shows the new figur
 - [x] Local gates at `6d443cd`: none, the PR's CI is the pre-push gate
 - [x] Evidence on runs 12 and 13 at `6d443cd`: before at `7247439`, after at `6d443cd`
 - [x] Review: approved at `6d443cd`
-- [ ] Verified at `<sha7>`
+- [x] Verified at `6d443cd`
 - [x] CI green at `6d443cd`
 
 </details>
