@@ -20,6 +20,7 @@ def git(*args):
 
 
 copy.mkdir(parents=True)
+subprocess.run(["git", "init", "-q", str(copy)], check=True)  # its own repository
 with tarfile.open(fileobj=io.BytesIO(git("archive", BASE, "skills/chantier", "pyproject.toml"))) as t:
     t.extractall(copy, filter="data")
 for name in ("test_board_config_surface.py", "test_web_config.py", "web_config.mjs"):
