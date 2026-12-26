@@ -1,0 +1,7 @@
+fix(render): colour every C# line in a fraction of a second
+
+A document holding one short C# line of a certain shape, such as a repeated
+part of a type or a long binary literal, no longer holds up the preview for a
+minute or more. The colours of C# stay as they were.
+
+Assisted-by: Claude:Sonnet-5.6
