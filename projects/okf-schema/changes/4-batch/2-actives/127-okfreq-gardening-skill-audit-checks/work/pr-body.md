@@ -10,7 +10,7 @@ A software requirement in force could have no `@implements_req` marker and no ok
 
 `okfreq trace`, `okfreq update-coverage` and the keys of the reports are unchanged. The reports still list drafts and retired requirements as missing markers, so their counts can be higher than the number of `W006`.
 
-**Upgrade note:** a project with requirements in force that lack a marker now sees warnings, and its JSON report has them in `warnings`.
+**Upgrade note:** a project with requirements in force that lack a marker now sees warnings, and `okfreq validate --json` lists them in `warnings`.
 
 This pull request is stacked on #103.
 
