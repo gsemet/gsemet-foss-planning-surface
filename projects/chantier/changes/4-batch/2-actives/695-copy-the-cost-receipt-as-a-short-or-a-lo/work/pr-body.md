@@ -8,6 +8,20 @@ On Chantier Web's Costs page, "Copy as image" copies the whole receipt. With man
 - The short image holds everything above the per-CR list, then ends like the long one: barcode, thanks and scalloped edge.
 - The long image goes through the same path as before, and the receipt on the page does not change.
 
+Laptop, before (`aa0946a`) and after with the menu open (`cecd606`):
+
+![Laptop, before](verifier/evidence/before-pc-mobile-app.png)
+![Laptop, menu open](verifier/evidence/after-pc-mobile-app.png)
+
+Phone, before (`aa0946a`) and after with the menu open (`cecd606`):
+
+![Phone, before](verifier/evidence/before-phone-mobile-app.png)
+![Phone, menu open](verifier/evidence/after-phone-mobile-app.png)
+
+Short and long images of a running batch, as copied at `cecd606` (before, at `aa0946a`, there was only the long one, and it is unchanged):
+
+![Short and long receipt images](verifier/evidence/side-by-side-shop-api.png)
+
 ## Blast radius
 
 - **1**: local and isolated; a plain `git revert` restores the previous behaviour.
@@ -49,12 +63,12 @@ Copying the receipt takes one more click. Where the page cannot copy an image, t
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests: the open-menu tests fail with the web client of `aa0946a`; the greyed-button tests pass on both, since the button was already greyed
 - [x] Local gates at `cecd606`: `just scenario`: pass. A first run failed checks in two units under load; both units passed alone, then the whole run passed.
-- [ ] Evidence: before and after
+- [x] Evidence: before at `aa0946a`, after at `cecd606`
 - [x] Review: approved, committed as `cecd606`
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `cecd606`, in Chromium only
+- [x] CI green at `cecd606`
 
 </details>
 

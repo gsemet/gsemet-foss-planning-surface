@@ -1,0 +1,11 @@
+feat(okfreq): prove no trace evidence was lost after a renumbering
+
+After requirements are renumbered or merged, `okfreq trace-compare` takes
+the `okfreq trace --json` output from before and from after, plus a file that
+maps each old ID to its new one, and answers OK or lists what differs:
+files, marker counts, scenario fragments, and requirements that came or went
+outside the mapping. The JSON of `okfreq trace` now carries marker counts for
+every requirement; a trace made by an older version has to be made again.
+
+Assisted-by: Claude:Sonnet-5.6
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>

@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "6740cb91d7db0cc407d3cb3888cbf564d11c561a", "blocking": [], "minor": ["tests/test_okfreq_trace_compare.py:1: carried from 6740cb9: C1-C15 claims and H1-H7 cells untouched by the interdiff are not re-judged; their files were rerun with the H8 ones (363 passed), and update-coverage and lint --check change nothing."], "confidence": 0.92}
