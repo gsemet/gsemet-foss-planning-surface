@@ -10,8 +10,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-WT = Path(r"C:\Users\gaeta\Projets\chantier.worktrees\batch-37-CR-691")
-MAIN = Path(r"C:\Users\gaeta\Projets\chantier")  # origin/main at a7b5f42: the "before"
+WT = Path.home() / "Projets/chantier.worktrees/batch-37-CR-691"
+MAIN = Path.home() / "Projets/chantier"  # origin/main at a7b5f42: the "before"
 WORK = Path(__file__).resolve().parent.parent
 V = WORK / "scratch" / "v"
 DROP = ("CHANTIER", "CLAUDE", "T3CODE", "COPILOT", "AI_AGENT", "VIRTUAL_ENV", "GIT_")

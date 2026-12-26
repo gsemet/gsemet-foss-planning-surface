@@ -51,11 +51,11 @@ Shared rendering code that every preview goes through; a plain `git revert` rest
 
 ## Test plan
 
-- [x] New or changed tests: cost tests with no clock fail on the previous code and pass at bfe1290; seeded comparisons with the former code pass at bfe1290
-- [x] Requirements: SwRS updated, markers in tests, `just requirements-update` (at bfe1290)
-- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md` (at bfe1290)
-- [x] Local gates: `just check` passed at bfe1290
-- [x] Review: approved, committed as bfe1290
+- [x] New or changed tests: cost tests with no clock fail on the previous code and pass at f9f3f08; seeded comparisons with the former code pass at f9f3f08
+- [x] Requirements: SwRS updated, markers in tests, `just requirements-update` (at f9f3f08)
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md` (at f9f3f08)
+- [x] Local gates: `just check` passed at f9f3f08
+- [x] Review: approved, committed as f9f3f08
 - [ ] CI green
 
 ## Internal references

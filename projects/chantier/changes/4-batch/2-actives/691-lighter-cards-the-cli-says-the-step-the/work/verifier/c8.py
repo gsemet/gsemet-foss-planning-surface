@@ -5,7 +5,7 @@ import argparse
 import sys
 from pathlib import Path
 
-WT = Path(r"C:\Users\gaeta\Projets\chantier.worktrees\batch-37-CR-691")
+WT = Path.home() / "Projets/chantier.worktrees/batch-37-CR-691"
 sys.path.insert(0, str(WT / "skills/chantier/scripts/cli/tests"))
 import test_cli_shape as shape  # noqa: E402
 
