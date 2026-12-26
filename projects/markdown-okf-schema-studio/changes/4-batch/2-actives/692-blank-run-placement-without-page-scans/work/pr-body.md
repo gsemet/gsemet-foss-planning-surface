@@ -1,10 +1,10 @@
 ## Summary
 
-In edit mode, each extra blank line shows as a "Blank line" block. When many of them sit inside lists, quotes, admonitions or cards, placing these blocks read the whole page again for each group of blank lines. One placement now reads the page once, however many groups there are.
+In edit mode, each extra blank line shows as a "Blank line" block. When many of them sit inside lists, quotes, admonitions or cards, placing these blocks read the whole page again for each group of blank lines. One placement now reads all the blocks of the page once, however many groups there are.
 
 ## Deliverables
 
-A *page scan* is one pass over every block of the page that maps to a source line. Counts for one kind of container, 5 and 50 groups of blank lines (counts, not times; no time was measured; counted before at 83f57f8 and after at ae49ff1):
+A *page scan* is one pass over every block of the page that maps to a source line. Page scans with the blank lines in one kind of place at a time; each cell reads "with 5 groups / with 50 groups" (counts, not times; no time was measured; counted before at 83f57f8 and after at ae49ff1):
 
 | Where the blank lines are | One placement, before | One placement, after | Whole content render, before | Whole content render, after |
 | --- | --- | --- | --- | --- |
