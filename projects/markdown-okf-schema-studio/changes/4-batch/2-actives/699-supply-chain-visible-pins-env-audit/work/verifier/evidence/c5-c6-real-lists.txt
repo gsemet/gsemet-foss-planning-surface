@@ -1,0 +1,18 @@
+head f8b0fb6b1f6a86d33b692f224bc0a67a28737d6a
+== C5: the lists of the real builds
+vsix: 273 packages, 121 JavaScript files; @excalidraw/excalidraw@0.18.1, katex@0.18.10, katex@0.19.1, lodash-es@4.18.1, nanoid@3.3.20, nanoid@5.1.16
+  nanoid 3.x all >= 3.3.18: true; recorded versions listed: none
+embed: 281 packages, 29 JavaScript files; @excalidraw/excalidraw@0.18.1, katex@0.18.10, katex@0.19.1, lodash-es@4.18.1, nanoid@3.3.20, nanoid@5.1.16
+  nanoid 3.x all >= 3.3.18: true; recorded versions listed: none
+canvas: 283 packages, 29 JavaScript files; @excalidraw/excalidraw@0.18.1, devlop@1.1.0, js-yaml@4.3.2, katex@0.18.10, katex@0.19.1, lodash-es@4.18.1, nanoid@3.3.20, nanoid@5.1.16
+  nanoid 3.x all >= 3.3.18: true; recorded versions listed: none
+== C6: a stray JavaScript file added to the real output of each target
+vsix: no recorded build of the VSIX accounts for out/bundle/zz-verifier-stray.mjs: its build (esbuild.mjs) has to add the metafile of the build that writes it to the list
+vsix without the stray: 273 packages, accepted
+embed: no recorded build of the embed package accounts for out/embed/package/zz-verifier-stray.mjs: its build (scripts/embed-package.mjs) has to add the metafile of the build that writes it to the list
+embed: no recorded build of the embed package accounts for out/embed/page/zz-verifier-stray.mjs: its build (scripts/embed-package.mjs) has to add the metafile of the build that writes it to the list
+embed without the stray: 281 packages, accepted
+canvas: no recorded build of the Copilot canvas plugin accounts for com.github.copilot/extensions/markdown-studio/build/zz-verifier-stray.mjs: its build (scripts/copilot-canvas.mjs) has to add the metafile of the build that writes it to the list
+canvas: no recorded build of the Copilot canvas plugin accounts for out/embed/page/zz-verifier-stray.mjs: its build (scripts/copilot-canvas.mjs) has to add the metafile of the build that writes it to the list
+canvas without the stray: 283 packages, accepted
+exit 0

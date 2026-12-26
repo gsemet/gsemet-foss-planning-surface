@@ -1,0 +1,35 @@
+head f8b0fb6b1f6a86d33b692f224bc0a67a28737d6a
+start 2026-12-26 20:50:50
+leftovers placed:
+com.github.copilot/extensions/markdown-studio/build/assets/zz-old.js
+out/bundle/mermaid-chunks/chunk-OLDOLD00.js
+out/bundle/zz-leftover.js
+out/embed/package/zz-old.js
+out/embed/page/zz-old.js
+out/embed/page/zz-old.packages.json
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ audit --omit=dev --audit-level=high
+found 0 vulnerabilities
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ --prefix examples/embed-vite audit --omit=dev --audit-level=high
+found 0 vulnerabilities
+fnm exec -- node scripts/audit-shipped.mjs
+audit of what ships: building the VSIX (esbuild.mjs)
+audit of what ships: building the embed package (scripts/embed-package.mjs)
+audit of what ships: building the Copilot canvas plugin (scripts/copilot-canvas.mjs)
+audit of what ships: VSIX 273 packages, embed package 281 packages, Copilot canvas plugin 283 packages
+  low advisory GHSA-238p-pmpm-9mq7 (https://github.com/advisories/GHSA-238p-pmpm-9mq7, KaTeX: Existing prototype pollution can bypass trust restrictions) on katex@0.16.47, which does not ship, recorded: This version comes only through @excalidraw/mermaid-to-excalidraw, which scripts/excalidraw-bundle.mjs replaces with an empty module.
+  high advisory GHSA-r5fr-rjxr-66jc (https://github.com/advisories/GHSA-r5fr-rjxr-66jc, lodash vulnerable to Code Injection via `_.template` imports key names) on lodash-es@4.17.21, which does not ship, recorded: This version comes only through @excalidraw/mermaid-to-excalidraw, which scripts/excalidraw-bundle.mjs replaces with an empty module.
+  moderate advisory GHSA-xxjr-mmjv-4gpg (https://github.com/advisories/GHSA-xxjr-mmjv-4gpg, Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions) on lodash-es@4.17.21, which does not ship, recorded: This version comes only through @excalidraw/mermaid-to-excalidraw, which scripts/excalidraw-bundle.mjs replaces with an empty module.
+  moderate advisory GHSA-c859-jr93-m5j4 (https://github.com/advisories/GHSA-c859-jr93-m5j4, minimatch: minimatch.escape() output matches more or less than the literal input) on minimatch@10.2.6, which does not ship, recorded: Only the development tools @vscode/vsce and @stryker-mutator/core use it; no build puts it in what ships.
+  moderate advisory GHSA-g3hv-75wg-m249 (https://github.com/advisories/GHSA-g3hv-75wg-m249, minimatch has potential denial of service via globparts amplification) on minimatch@10.2.6, which does not ship, recorded: Only the development tools @vscode/vsce and @stryker-mutator/core use it; no build puts it in what ships.
+audit of what ships: passed
+exit 0
+leftovers after the run:
+ls: cannot access 'out/bundle/zz-leftover.js': No such file or directory
+ls: cannot access 'out/bundle/mermaid-chunks/chunk-OLDOLD00.js': No such file or directory
+ls: cannot access 'out/embed/page/zz-old.js': No such file or directory
+ls: cannot access 'out/embed/package/zz-old.js': No such file or directory
+ls: cannot access 'com.github.copilot/extensions/markdown-studio/build/assets/zz-old.js': No such file or directory
+== lists compared with the clean run
+vsix: identical
+embed: identical
+canvas: identical

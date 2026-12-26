@@ -9,7 +9,9 @@ loopback. Each board is stopped by its own process id before the script ends."""
 
 import base64
 import io
+import os
 import shutil
+import stat
 import sys
 from getpass import getuser
 from pathlib import Path
@@ -35,9 +37,18 @@ def check(claim, name, ok, detail=""):
     print(f"{'PASS' if ok else 'FAIL'} {claim} {name} {detail}", flush=True)
 
 
+def remove(path):
+    """rmtree that also takes git's read-only objects (Windows)."""
+    def writable(func, name, _):
+        os.chmod(name, stat.S_IWRITE)
+        func(name)
+    if path.exists():
+        shutil.rmtree(path, onexc=writable)
+
+
 def board(root, work):
     ds.Cfg.root, ds.Cfg.demo = root, root / "docs" / "demo"
-    shutil.rmtree(work, ignore_errors=True)
+    remove(work)
     work.mkdir(parents=True)
     surface = ds.make_surface(work)
     (work / "home").mkdir()
@@ -194,7 +205,7 @@ def main():
                 ds.stop(proc)
                 print("board stopped, pid", proc.pid, "exit", proc.poll())
         for w in (hw, bw):
-            shutil.rmtree(w, ignore_errors=True)
+            remove(w)
             print("removed", w.name, not w.exists())
     failed = [c for c, ok in RESULTS if not ok]
     print("TOTAL", len(RESULTS), "FAILED", len(failed), sorted(set(failed)))
