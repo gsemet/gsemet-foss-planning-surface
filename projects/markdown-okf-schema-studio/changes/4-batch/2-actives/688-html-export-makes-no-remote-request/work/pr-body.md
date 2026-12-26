@@ -56,6 +56,9 @@ address. An animation value that is a remote address is dropped, whatever it ani
 
 ## Known gaps
 
+- The export's last pass reads attributes, not elements: a `<meta http-equiv="refresh">` put into the
+  content after the preview's sanitizer would be kept, and the policy does not stop a refresh. The
+  sanitizer removes it from a Markdown document, so no document reaches the export with one.
 - An animation value that is a relative path shaped like a CSS call, such as `image(copy(2)).png`,
   is dropped, although relative paths are otherwise kept in animation values.
 - Unchanged by this pull request: the export splits `srcset` at every comma when it embeds images,
@@ -63,8 +66,9 @@ address. An animation value that is a remote address is dropped, whatever it ani
 
 ## Impacts
 
-No visual change is intended: the policy and the guard leave local references, embedded images and
-fonts as they were. On the Markdown documents of `docs/` and of the test fixtures, the hardened
+No visual change: a page with a local image, formulas, a Mermaid diagram, a chart with a gradient and
+tabs, exported before and after and opened in Chromium, gives identical screenshots and no policy
+violation. Its links keep their address, and the in-page link moves to its heading. On the Markdown documents of `docs/` and of the test fixtures, the hardened
 sanitizer gives the same HTML as before.
 
 ## Blast radius
@@ -79,5 +83,5 @@ remote would lose a style or an image. A `git revert` restores the previous beha
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates at `015252d`: `just check` passed
 - [x] Review: approved, committed as `015252d`
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `015252d`
+- [x] CI green at `015252d`
