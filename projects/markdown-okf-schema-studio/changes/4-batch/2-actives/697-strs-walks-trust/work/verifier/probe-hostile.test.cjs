@@ -15,7 +15,7 @@ test("probe", async (t) => {
     return {
       ran: String(window.hostileRan),
       scripts: Array.from(content.querySelectorAll("script")).map((element) => element.outerHTML.slice(0, 120)),
-      head: content.innerHTML.slice(0, 600),
+      head: (content.innerHTML.match(/.{0,80}(hostile\.js|hostileRan|frame\.html).{0,80}/g) || []),
     };
   }), null, 1));
 });
