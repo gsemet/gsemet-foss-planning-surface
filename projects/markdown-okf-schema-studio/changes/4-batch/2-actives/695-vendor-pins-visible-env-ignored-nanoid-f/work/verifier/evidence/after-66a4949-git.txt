@@ -1,0 +1,53 @@
+checkout HEAD 66a494917dc167c2d1480695fba8b64b95a9795c
+
+== C1: git check-attr on every tracked file of vendor/
+vendor/drawio/LICENSE  diff=unspecified text=unset linguist-vendored=set
+vendor/drawio/SOURCE.json  diff=unspecified text=unset linguist-vendored=set
+vendor/drawio/stencils.min.js  diff=unset text=unset linguist-vendored=set
+vendor/drawio/viewer-static.min.js  diff=unset text=unset linguist-vendored=set
+vendor/gitleaks/LICENSE  diff=unspecified text=unset linguist-vendored=set
+vendor/gitleaks/SOURCE.json  diff=unspecified text=unset linguist-vendored=set
+vendor/gitleaks/gitleaks.toml  diff=unspecified text=unset linguist-vendored=set
+files=7 diff-unset=2
+
+== C2: temporary repository with this checkout's .gitattributes, real vendor files
+--- vendor/drawio/SOURCE.json
+diff --git a/vendor/drawio/SOURCE.json b/vendor/drawio/SOURCE.json
+index 18a4b75..8b5da86 100644
+--- a/vendor/drawio/SOURCE.json
++++ b/vendor/drawio/SOURCE.json
+@@ -6,7 +6,7 @@
+-      "sha256": "b17e28a0ba1c598698123eadd2cfeecfd961c1f2678a6ade6f5ddff5f055d5f9"
++      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+--- vendor/gitleaks/SOURCE.json
+diff --git a/vendor/gitleaks/SOURCE.json b/vendor/gitleaks/SOURCE.json
+index feb9f2e..0ba2335 100644
+--- a/vendor/gitleaks/SOURCE.json
++++ b/vendor/gitleaks/SOURCE.json
+@@ -1,6 +1,6 @@
+-  "tag": "v8.30.1",
++  "tag": "v0.0.0-changed",
+--- vendor/drawio/viewer-static.min.js
+diff --git a/vendor/drawio/viewer-static.min.js b/vendor/drawio/viewer-static.min.js
+index aedd35b..58f5fea 100644
+Binary files a/vendor/drawio/viewer-static.min.js and b/vendor/drawio/viewer-static.min.js differ
+--- vendor/drawio/stencils.min.js
+diff --git a/vendor/drawio/stencils.min.js b/vendor/drawio/stencils.min.js
+index da3326f..23be838 100644
+Binary files a/vendor/drawio/stencils.min.js and b/vendor/drawio/stencils.min.js differ
+numstat:
+1	1	vendor/drawio/SOURCE.json
+-	-	vendor/drawio/stencils.min.js
+-	-	vendor/drawio/viewer-static.min.js
+1	1	vendor/gitleaks/SOURCE.json
+
+== C3: temporary repository with this checkout's .gitignore files, git check-ignore
+ignore files copied: .gitignore, docs/demo-video/clip-kit/.gitignore, docs/demo-video/short-demo-01/.gitignore
+.env  exit=0  ignored by .gitignore:18:.env
+.env.local  exit=0  ignored by .gitignore:19:.env.*
+examples/embed-vite/.env  exit=0  ignored by .gitignore:18:.env
+examples/embed-vite/.env.local  exit=0  ignored by .gitignore:19:.env.*
+src/core/.env  exit=0  ignored by .gitignore:18:.env
+example.env  exit=1  not ignored
+examples/embed-vite/example.env  exit=1  not ignored
+tracked files matching .env: none

@@ -1,0 +1,22 @@
+Use case walks of the trust area, Windows, STUDIO_REQUIRE_CHROMIUM=1 npm run test:walks
+Result: 9 tests, 9 pass, 0 fail, 0 skipped, about 6.9 s
+
+TRUST-001 S1            1781 ms
+TRUST-002 S1             335 ms
+TRUST-003 S1             243 ms
+TRUST-004 S1            1533 ms
+TRUST-004 S2             267 ms
+TRUST-005 S1             164 ms
+TRUST-007 S1             615 ms
+bench check (folders)    186 ms
+bench check (untrusted)  317 ms
+
+Installed VSIX window (npm run test:acceptance -- --group trust-security, VS Code 1.151.1, two runs, both exit 0)
+vsix window: 46 s, then 38 s
+  TRUST-007 S1 installed-offline       3732 ms (2 s of it a wait)
+  TRUST-005 S1 installed-visible-texts  410 ms
+  TRUST-005 S2 installed-icon           289 ms
+
+Security tests (node scripts/node-test.mjs security, installAndPackage and builtPackage, total 1 min 52 s)
+  npm ci and package (TRUST-006 S1)  101 s
+  TRUST-005 S2 on that VSIX          3.3 s

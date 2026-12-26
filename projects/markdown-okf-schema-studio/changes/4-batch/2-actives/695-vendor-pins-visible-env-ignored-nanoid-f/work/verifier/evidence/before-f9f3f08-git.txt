@@ -1,0 +1,45 @@
+checkout HEAD f9f3f08b56655dcfc823715423e16ae850d16665
+
+== C1: git check-attr on every tracked file of vendor/
+vendor/drawio/LICENSE  diff=unset text=unset linguist-vendored=set
+vendor/drawio/SOURCE.json  diff=unset text=unset linguist-vendored=set
+vendor/drawio/stencils.min.js  diff=unset text=unset linguist-vendored=set
+vendor/drawio/viewer-static.min.js  diff=unset text=unset linguist-vendored=set
+vendor/gitleaks/LICENSE  diff=unset text=unset linguist-vendored=set
+vendor/gitleaks/SOURCE.json  diff=unset text=unset linguist-vendored=set
+vendor/gitleaks/gitleaks.toml  diff=unset text=unset linguist-vendored=set
+files=7 diff-unset=7
+
+== C2: temporary repository with this checkout's .gitattributes, real vendor files
+--- vendor/drawio/SOURCE.json
+diff --git a/vendor/drawio/SOURCE.json b/vendor/drawio/SOURCE.json
+index 18a4b75..8b5da86 100644
+Binary files a/vendor/drawio/SOURCE.json and b/vendor/drawio/SOURCE.json differ
+--- vendor/gitleaks/SOURCE.json
+diff --git a/vendor/gitleaks/SOURCE.json b/vendor/gitleaks/SOURCE.json
+index feb9f2e..0ba2335 100644
+Binary files a/vendor/gitleaks/SOURCE.json and b/vendor/gitleaks/SOURCE.json differ
+--- vendor/drawio/viewer-static.min.js
+diff --git a/vendor/drawio/viewer-static.min.js b/vendor/drawio/viewer-static.min.js
+index aedd35b..58f5fea 100644
+Binary files a/vendor/drawio/viewer-static.min.js and b/vendor/drawio/viewer-static.min.js differ
+--- vendor/drawio/stencils.min.js
+diff --git a/vendor/drawio/stencils.min.js b/vendor/drawio/stencils.min.js
+index da3326f..23be838 100644
+Binary files a/vendor/drawio/stencils.min.js and b/vendor/drawio/stencils.min.js differ
+numstat:
+-	-	vendor/drawio/SOURCE.json
+-	-	vendor/drawio/stencils.min.js
+-	-	vendor/drawio/viewer-static.min.js
+-	-	vendor/gitleaks/SOURCE.json
+
+== C3: temporary repository with this checkout's .gitignore files, git check-ignore
+ignore files copied: .gitignore, docs/demo-video/clip-kit/.gitignore, docs/demo-video/short-demo-01/.gitignore
+.env  exit=1  not ignored
+.env.local  exit=1  not ignored
+examples/embed-vite/.env  exit=1  not ignored
+examples/embed-vite/.env.local  exit=1  not ignored
+src/core/.env  exit=1  not ignored
+example.env  exit=1  not ignored
+examples/embed-vite/example.env  exit=1  not ignored
+tracked files matching .env: none
