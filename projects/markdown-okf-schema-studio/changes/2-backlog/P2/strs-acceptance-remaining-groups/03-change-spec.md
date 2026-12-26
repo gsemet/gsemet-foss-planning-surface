@@ -138,9 +138,20 @@ No StRS changes, except its generated fields.
 - `.agents/glossary/common.md`: "Waiver", shown under both columns and accepted by the check.
 - `AGENTS.md`, "Main targets", and the comment of the recipe in the `justfile`: what `just requirements-lint` refuses.
 
-### 7. Commits
+### 7. Gaps from outside the series
 
-The switch, its generated files, the check with its SwRS and the documentation that depends on the mode are one commit: each part fails without the others. The waiver on the site can come before it, in a commit of its own.
+Another change of batch-16 may add a path or a scenario with no test before this one starts. The switch cannot pass with such a gap, so this change fills it (strs-acceptance-Q10). The changes of the series fill the gaps of their scope that are on the base of their own pull request, late additions included. A gap is therefore from outside the series when the path or the scenario reached `main` after the pull request of its scope, or is in a scope whose change did not have to fill it. `git log -S` on the requirement file shows which. Any other gap is a stop (see the end).
+
+The rules of the series apply:
+
+- **Existing tests first.** A test that already proves the scenario takes its marker. A test that proves a part of it is completed, and keeps its assertions and its markers. A new test is written only when no test comes close.
+- **Strict marker rule.** Every state and outcome that the path or the scenario names is checked by the tests marked for it. A marker is never placed by guess.
+- **A path** is filled only by completing an existing test into the whole walk, or an existing walk in real VS Code into its acceptance. If a new use case walk is needed, in simulation or in real VS Code, the coder stops and reports.
+- A difference between the requirement and the product is reported. Neither `src/` nor the text of a StRS is changed here.
+
+### 8. Commits
+
+The gaps of section 7, if any, come first, in a commit of their own. The switch, its generated files, the check with its SwRS and the documentation that depends on the mode are one commit: each part fails without the others. The waiver on the site can come before it, in a commit of its own.
 
 ## What it changes for the next pull requests
 
@@ -165,6 +176,7 @@ The site is published with a release: the owner sees the result on GitHub Pages 
 - Any change under `src/` or `.github/`.
 - A waiver on any StRS.
 - A walk, an acceptance or a scenario test that belongs to one of the 14 other changes.
+- A new use case walk, for any path (strs-acceptance-Q10).
 - The text of a StRS.
 - A change in okf-schema, or an upgrade of it.
 - When the acceptance and integration jobs run (Q4).
@@ -177,7 +189,7 @@ Every check reads the files of the head under test, unless a prepared copy is na
 - **C1**: `requirements/config.yml` has `strs_test_coverage_mode: linked-swrs-and-acceptance-paths`, and `just requirements-lint` passes. The pull request quotes the last line of the check: every path tested and accepted, 0 waived.
 - **C2**: `okfreq validate` prints no error, no `W003` and no `W004`.
 - **C3**: a count made apart from the script, from `okfreq trace requirements --json` and the declared `scenarios:`, gives the same numbers of use cases, paths and scenarios as the line of C1.
-- **C4**: on a throwaway copy of the head, three markers are removed one at a time: the only `@tests_req` of a path, the only `@accepts_req` of a path, the only `@tests_req` of a SwRS scenario. Each time `just requirements-lint` fails, and the check names the file, the requirement and the scenario.
+- **C4**: on a throwaway copy of the head, three markers are removed one at a time: the only `@tests_req` of a path, the only `@accepts_req` of a path, the only `@tests_req` of a SwRS scenario. Each time, `just requirements-update` is run on the copy, since a stale generated field would stop the recipe before the check. Then `just requirements-lint` fails, and the check names the file, the requirement and the scenario.
 - **C5**: `test/build/test_check_scenario_coverage.py` passes. On prepared bundles, as the shipped one holds no such case, it covers each rule, a waived StRS with no marker, a waiver with a blank reason, an exempt SwRS, a retired requirement, another coverage mode, and a trace that is missing or broken.
 - **C6**: each path of the table of exceptions of section 3 passes the check, and the script names none of these requirements and no test folder.
 - **C7**: on the page of a waived use case, drawn by okfreq from a prepared bundle (no shipped StRS is waived) and put in the frame, each path shows "waived" and the reason under "Tested by" and under "Accepted by", with and without test markers. A screenshot is in the pull request.
@@ -189,15 +201,16 @@ Every check reads the files of the head under test, unless a prepared copy is na
 - **C13**: the new SwRS and DELIV-036 have a marker on each scenario, and `just check` passes with no growth of a baseline.
 - **C14**: the pull request CI is green at the final head. The pull request gives the time of `requirements-lint` and of `static` before and after.
 - **C15**: the difference with the base holds no file under `src/` or `.github/`, no change of the version of okf-schema, and no StRS with `acceptance_exemption: true`.
+- **C16**: the pull request lists each gap filled under section 7: the path or the scenario, the change that added it, and the test that now proves it. It says "none" when there was none. Each of these tests checks every state and outcome its path or scenario names, and passes in the CI of the final head. For a test that runs only on `main` or on demand, the pull request links a run of `gh workflow run ci.yml --ref <branch> -f heavy=true` at that head.
 
 ## The coder stops and reports when
 
 - one of the 14 changes of `depends.json` is not in the base;
 - the check finds, on the base, a gap that one of them had to fill: the report lists the paths and scenarios, and no marker is placed to silence the check;
+- a gap from outside the series needs a new use case walk (section 7);
 - a use case seems to need a waiver: it is the owner's decision, never the coder's;
 - okfreq does not behave as "State" says: the fields of the trace, the pages, or the generated fields.
 
 ## Questions for the Chief of Staff
 
-1. **Gaps from outside the series.** Other changes of batch-16 may add a path or a scenario with no test before this one starts. The switch cannot pass with such a gap, and the answers do not say who fills it. Proposal: this change fills it, by the rules of the series (existing tests first, strict marker rule), and stops if a new use case walk is needed. Is that right?
-2. **Where the waiver is drawn.** The answers put the waiver display in this change and do not say how. Section 2 does it in the site of this project. Doing it in okf-schema would change its rule for every project (there, a waiver is about acceptance only) and would need a release of it, then an upgrade here. Is section 2 right?
+None. The two questions of the first version are answered by strs-acceptance-Q10 (section 7) and strs-acceptance-Q11 (section 2).

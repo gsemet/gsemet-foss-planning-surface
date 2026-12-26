@@ -16,3 +16,4 @@ Destination: running batch batch-03.
 
 Specification's questions, settled by the Chief of Staff as recommended, shown to the user with the approval: Q1 yes, filed as its own inbox item (`validate-unreadable-root-index`), this CR only documents it; Q2 yes, the three tests; Q3 yes, the fixed commit; Q4 yes, both outdated facts are fixed in this CR. No question is left: update the specification to say so.
 Spec critic: none (documentation and tests).
+Second run: Q1 yes, the "version 0.19.0" lines of `docs/spec/okf-kb.md` and `docs/spec/okf-rec.md` are corrected the same way.

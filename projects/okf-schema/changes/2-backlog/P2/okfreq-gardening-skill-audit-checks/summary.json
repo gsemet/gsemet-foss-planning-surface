@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "okfreq: warn on missing markers, and a deeper gardening audit",
+  "summary": "Specified, no open question. validate and lint warn (W006) when a SwRS in force lacks an implementation or test marker; missing_markers: error makes it an error, on for okf-schema itself. The gardening skill gains seven audit checks in a reference file. Lands before wording-checks.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "012740fef4940b8970bb717d92d87f7c0877a32edfa7c0eee4a1588a6ac95657",
+    "03-change-spec.md": "784e0f323b8235cec71c670428184c92421b132ce05d6e7ddbdf03c314e8070f",
+    "intake/request.md": "94d1a5e1bb9474a465b1d468f09b1596f10e6e4172ada816ac82a72dfbe71e2d"
+  },
+  "summarized": "2026-12-26T17:17:24Z"
+}

@@ -225,7 +225,12 @@ guideline asks.
 - Any automatic check of these rules (`wording-checks`).
 - Any field, configuration entry or report about a standard (`conformance-view`).
 - Rewriting existing requirements: this repository's own, the example's or Studio's. Many titles
-  here are imperative ("Validate OKF bundle structures") and stay as they are.
+  here are imperative ("Validate OKF bundle structures") and stay as they are, and so do the
+  `justfile` commands that rebuild the example's requirements.
+- Old-form titles outside the commands of section 4: the sample documents and reports in
+  `docs/source/reference/` and `docs/source/how-to/write-custom-schema.md`, the shortened
+  `okfreq new` lines about retired numbers in `docs/source/reference/okfreq-cli.md`, the
+  published specifications, the Python example of `create_requirement` in `core.py`, and test data.
 - New sections in the bodies that `okfreq new` generates.
 - Rules in `requirements/guidelines/project.guidelines.md`: this repository adds none.
 - The release and its notes.
@@ -233,8 +238,8 @@ guideline asks.
 ## Evidence
 
 - **C1**: the maintained guideline at the head has the three sections, in order, between
-  "Granularity" and "Identities", and a reader finds each rule of decisions 3, 4, 5 and 6 in them.
-  The check quotes the sentence that carries each rule.
+  "Granularity" and "Identities", and a reader finds in them each rule of decisions 3 to 6 and 11
+  to 13. The check quotes the sentence that carries each rule.
 - **C2**: the new test reads the shipped guideline and passes. It fails when the guideline of
   `5bfe42a` is put in its place.
 - **C3**: the new text is generic. It holds no Studio name, scope, actor or limit, and no mention
@@ -256,33 +261,13 @@ guideline asks.
   and `okfreq update-coverage requirements --check` pass.
 - **C10**: `just preflight` passes, the documentation build included. Any step that cannot run on
   the machine is named with its reason.
+- **C11**: at the head, the nine commands of section 4 of "What changes" carry a present-tense
+  title with no imperative and no final period; `okfreq new strs --help` and
+  `okfreq new swrs --help` print the new one. In the tutorial, each title is identical to the
+  heading of its body, and
+  `test_traceability_tutorial_runs_from_existing_feature_to_updated_contract` passes.
 
-## Questions for the Chief of Staff
+## Questions
 
-1. **Other texts that show the old form.** Two parts:
-   - Section 3 corrects the schema description and the setup skill, which state the opposite of
-     the new rules. Do you confirm? If not, section 3, C8 and the schema part of C5 go away.
-   - The commands that people and agents copy still use imperative or noun titles ("Export
-     report", "Write CSV", "Readable reports"): `README.md:267`,
-     `docs/source/how-to/okfreq-build-requirement-base.md:49` and `:58`,
-     `docs/source/tutorials/okfreq-traceability.md:187`, `:190` and `:440`,
-     `skills/okfreq/references/operations.md:14` and `:17`, and the help of `okfreq new`
-     (`src/okf_schema/okfreq/cli.py:196`). Should this CR change them? They are not in the
-     specification today. Recommended: yes, here. `wording-checks` turns its rules on as warnings
-     in new projects, where these commands could then trigger one.
-2. **Requirements about the project's own release or tooling.** Decision 4 says that a scope is
-   not a process, but okfreq already documents `apart: true` for a scope that "is not a product
-   area, such as the project's own release" (`docs/source/reference/okfreq-configuration.md:297`
-   and the setup skill). Recommended sentence: "A project that keeps requirements about its own
-   release or tooling puts them in a scope marked `apart: true`, never in a product scope."
-   Without it, the guideline and the documentation disagree.
-3. **Where the presumption of conformance is written.** Only additions and deviations have a
-   requirement, so neither the presumption nor an example that simply passes has a requirement to
-   attach to. Recommended: the scope's `description` in `config.yml` names the standard and its
-   version, and the project guideline links the test that runs the examples. The alternative is
-   one SwRS per standard ("conforms to X, except …") that carries the markers, which bends
-   decision 5.
-4. **Rationale of a SwRS.** The answers ask for a place in each tier without naming it. The text
-   proposed in section 1 follows the existing rules: the parent StRS for the reason, and
-   `tiers/log.md` for the choice of a behaviour. Do you confirm? The alternative is an optional
-   rationale section in the SwRS.
+None is left. The four questions of the first version are settled in `02-answers.md` and carried
+as decisions 10 to 13.

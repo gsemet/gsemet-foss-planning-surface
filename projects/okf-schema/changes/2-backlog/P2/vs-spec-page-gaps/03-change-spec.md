@@ -255,3 +255,7 @@ fourth one again on the baseline showed one more:
    559, "None known at version 0.19.0") have the same outdated version, under a header that says 0.21.0.
    Correct these two lines in this change too? Recommendation: yes, one line in each file. Without a
    yes, they stay as they are.
+
+## Addendum (Chief of Staff, 2026-12-26)
+
+The last open question is answered yes: the "version 0.19.0" sentences of `docs/spec/okf-kb.md` and `docs/spec/okf-rec.md` are corrected in the same way as the one of `docs/spec/okf-schema.md`, and check C12 covers the three files.
