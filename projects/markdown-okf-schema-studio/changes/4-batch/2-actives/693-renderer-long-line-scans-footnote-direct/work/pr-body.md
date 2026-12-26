@@ -1,6 +1,6 @@
 ## Summary
 
-One very long line, or thousands of `(label)=` lines in a row, delayed the preview by seconds: four steps of the renderer took a time that grows with the square of the length. They now take a time proportional to the text. The rendered HTML, and the places where a large document is cut into chunks, are unchanged.
+One very long line delayed the preview by seconds, and thousands of `(label)=` lines in a row by up to about a second: four steps of the renderer took a time that grows with the square of the length. They now take a time proportional to the text. The rendered HTML, and the places where a large document is cut into chunks, are unchanged.
 
 The gain differs by input. A line of spaces after `:name:` becomes instant. Long lines of `[^` or `[` render about 1.5 to 2 times as fast, but still take seconds, because other steps read the same line (see Known gaps).
 
@@ -13,7 +13,7 @@ The gain differs by input. A line of spaces after `:name:` becomes instant. Long
 | Find bracket texts for link definitions | each `[` read up to the next `]` | one pass |
 | Place anchor icons before the block after a run of labels | the run was walked once per label | once per run |
 
-The times of each step and of the whole render, measured on one machine (Windows, Node 24) on a 514-line document (8,514 lines with the labels) that holds the line or the labels, two runs of each build:
+The times of each step and of the whole render, measured on one machine (Windows, Node 24) on a 514-line document (518 lines with the link definition, 8,514 with the labels) that holds the line or the labels, two runs of each build:
 
 | Input | Step, before | Step, after | Whole render, before | Whole render, after |
 | --- | --- | --- | --- | --- |
@@ -45,9 +45,8 @@ Shared rendering code that every preview goes through; a plain `git revert` rest
 
 ## Known gaps
 
-- A long line of `[^` or of `[` still takes seconds to render: the citations rule of the `markdown-it-myst` package (`isUrlContext`) and the `[[target]]` expression of `expandWikiLinks` read it too.
+- A long line of `[^` or of `[` still takes seconds to render: the citations rule of the `markdown-it-myst` package (`isUrlContext`) reads it too, and for `[` so does the `[[target]]` expression of `expandWikiLinks`.
 - Two smaller steps of the same shape are left as they are: the search for a closing fence and for `>` in `prepareDollarAmounts`, for documents that hold a `$`.
-- On the former code, the label step took 0.2 s and 1 s in these measures, much less than first estimated; the figures above are the measured ones.
 
 ## Test plan
 

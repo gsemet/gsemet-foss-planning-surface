@@ -6,7 +6,7 @@ An agent finds its next step on its screen when it needs it, so its instruction 
 
 - Past the context maximum, the `context:` line says what to do, with the unit and lease number filled in: `; maximum reached: <step>`.
 - The hand-back step that `next` prints now says to stop background tasks first.
-- `stack` (its writing forms) and `release start|go|published` end with one `next:` line.
+- `stack` (its writing forms) and `release start|go|published` end with one `next:` line; after `stack --draft` it names each case in which a CR cannot leave draft again.
 - A test freezes the command shapes: a removed, renamed, reordered or newly required command, argument, choice or option fails it; new ones pass.
 - The Driver cards are shorter where the CLI now prints the step. The pruning Driver's card grows by one short line: it had no context rule.
 
@@ -34,7 +34,9 @@ Grade: 2
 
 ## Known gaps
 
-- **UNVERIFIED:** The scenario units `parallel` and `stack` were edited but not run locally; the pipeline's scenario job runs them.
+- **UNVERIFIED:** The hand-back step's new words were checked by calling the step function directly, not through a whole run of the command: the test repository's path was too long for Windows.
+- The command-shape test does not catch a newly required group of exclusive options.
+- On Windows, one scenario run failed because the Chantier Board took more than 20 s to start on a loaded machine; a second run at the same commit passed. No board code changes here.
 - The effect on Drivers' model calls is not proved here; a later cost eval judges it.
 
 <details>
@@ -60,11 +62,11 @@ Grade: 2
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `af47f2a`: none since the commit: the PR's CI is the pre-push gate
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [x] Review: approved at `af47f2a`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Local gates at `23f9cc2`: `scenario` on Windows passed (second run; see Known gaps)
+- [x] Evidence: before at `a7b5f42`, after at `23f9cc2`
+- [x] Review: approved at `23f9cc2`
+- [x] Verified at `23f9cc2`
+- [x] CI green at `23f9cc2`
 
 </details>
 
