@@ -434,22 +434,27 @@ def main() -> None:
         m("take", QUEUED, "--epoch", 1)
 
         title("C6: close and pause pass; one CR with old figures, some with none")
-        on(mac, "handback", X, "blocked", "moved and parked", *lease(X), show=r"handback|blocked")
-        cost(X, N, label="(X handed back from a shell with no thread: older figures; N never sent)")
+        for cr, box in ((X, mac), (N, pc)):
+            tree(cr, box)
+            on(box, "gate", cr, rs.GATE_NAME, *lease(cr), show=r"gate|pass|fail|error")
+            on(box, "handback", cr, "ready", "done", "--no-pr", *lease(cr), show=r"handback|ready")
+        cost(X, N, label="(both handed back from a shell with no thread: X older figures, N none)")
         for x in sw.batch().get("driver_figures", []):
             if x["cr"] == X:
                 say(f"    X figures: machine={x['machine']} received={x['received']}")
         events = (sw.state / "4-batch" / "events.jsonl").read_text("utf-8").splitlines()
         for e in map(json.loads, events):
-            if e.get("cr") == X and e["kind"] == "handback":
-                say("    X handback event:", json.dumps(e)[:200])
+            if e.get("cr") in (X, N) and e["kind"] == "handback":
+                say("    handback event:", json.dumps(e)[:200])
         _, merged = rs.merge_pr(sw, pr)
         sw.sh("git", "fetch", "--quiet", "origin", cwd=sw.work)
         for cr in (H, M, X, N, GONE, JUNK, LOCK, CODEX, BIG):
             m("agents", "set", cr, "-", "--epoch", 1, quiet=True)
         m("order", "merged", M, "--epoch", 1, show=r".")
-        for cr in (H, X, N, GONE, JUNK, LOCK, CODEX, BIG, QUEUED):
-            m("order", "drop", cr, "--note", "P1", "--epoch", 1, show=r"paused|pause|refused")
+        for cr in (H, GONE, JUNK, LOCK, CODEX, BIG, QUEUED):
+            m("order", "drop", cr, "--note", "P1", quiet=True)
+        for cr in (X, N):
+            m("order", "accept", cr, "--note", "keep it", show=r".")
         say("batch status now:", sw.batch().get("status"),
             "| CR statuses:", sorted({c["status"] for c in sw.batch()["crs"]}))
         if sw.batch().get("status") != "paused":

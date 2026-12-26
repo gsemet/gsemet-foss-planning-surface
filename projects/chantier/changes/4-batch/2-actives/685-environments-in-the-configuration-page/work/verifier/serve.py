@@ -8,7 +8,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 base = HERE.parent / "scratch" / sys.argv[1]
-WORKTREE = "C:/Users/gaeta/Projets/chantier.worktrees/batch-37-CR-685"
+WORKTREE = os.environ["VERIFIED_WORKTREE"]
 env = {
     **{k: v for k, v in os.environ.items() if k not in ("VIRTUAL_ENV", "CHANTIER_PROJECT")},
     "HOME": str(base / "home"),

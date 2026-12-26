@@ -1,5 +1,6 @@
 """Drive the Configuration page of a scratch board in Chromium (the real flow)."""
 
+import os
 import getpass
 import hashlib
 import json
@@ -8,7 +9,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-WORKTREE = Path("C:/Users/gaeta/Projets/chantier.worktrees/batch-37-CR-685")
+WORKTREE = Path(os.environ["VERIFIED_WORKTREE"])
 sys.path.insert(0, str(WORKTREE / "scripts"))
 sys.dont_write_bytecode = True
 import docs_screenshots as ds  # noqa: E402

@@ -9,7 +9,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 base = HERE.parent / "scratch" / "p"
 repo = base / "plain"
-WORKTREE = "C:/Users/gaeta/Projets/chantier.worktrees/batch-37-CR-685"
+WORKTREE = os.environ["VERIFIED_WORKTREE"]
 (base / "home" / "t").mkdir(parents=True, exist_ok=True)
 if not repo.exists():
     repo.mkdir(parents=True)

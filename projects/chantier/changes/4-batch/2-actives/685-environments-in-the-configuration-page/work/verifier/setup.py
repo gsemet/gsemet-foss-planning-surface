@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SCRATCH = HERE.parent / "scratch"
-WORKTREE = Path("C:/Users/gaeta/Projets/chantier.worktrees/batch-37-CR-685")
+WORKTREE = Path(os.environ["VERIFIED_WORKTREE"])
 
 ROOT_FILE = """# The team's planning surface.
 surface:
