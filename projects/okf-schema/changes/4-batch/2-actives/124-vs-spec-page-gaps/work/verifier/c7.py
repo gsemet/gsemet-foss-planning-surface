@@ -14,7 +14,7 @@ WT, COPY, PY = Path(sys.argv[1]), Path(sys.argv[2]) / "copy", sys.argv[3]
 shutil.rmtree(COPY, ignore_errors=True)
 COPY.mkdir(parents=True)
 data = subprocess.run(
-    ["git", "-C", str(WT), "archive", "HEAD", "tests", "docs", "skills", "src", "pyproject.toml"],
+    ["git", "-C", str(WT), "archive", "HEAD", "tests", "docs", "skills", "src", "pyproject.toml", "README.md"],
     capture_output=True, check=True,
 ).stdout
 with tarfile.open(fileobj=io.BytesIO(data)) as tar:

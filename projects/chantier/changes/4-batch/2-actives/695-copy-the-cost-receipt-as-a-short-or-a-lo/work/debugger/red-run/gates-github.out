@@ -1,0 +1,2 @@
+FAIL a cancel stops the suite and moves the CR while its gate runs; the gate ends cleanly:  error: batch batch-03 is locked for over 30 s
+ ['cancelled CR-105; stopped 1: pg6932', 'paused batch-03: every CR is merged or cancelled; cost to date below', 'report: C:\\Users\\gaeta\\AppData\\Local\\Temp\\cs-gates-liooa_30\\proj\\.agents\\changes\\4-batch\\STATUS.md', 'Spent: unknown (no Foreman transcript recorded)', "next: the retro is offered to the user, drafted only on their yes; then offer the close (`chantier close`, then `close --yes` on the user's yes)"]
