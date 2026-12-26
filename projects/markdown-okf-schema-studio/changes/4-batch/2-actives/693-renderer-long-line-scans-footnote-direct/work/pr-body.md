@@ -56,7 +56,7 @@ Shared rendering code that every preview goes through; a plain `git revert` rest
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md` (at f9f3f08)
 - [x] Local gates: `just check` passed at f9f3f08
 - [x] Review: approved, committed as f9f3f08
-- [ ] CI green
+- [x] CI green at f9f3f08
 
 ## Internal references
 
