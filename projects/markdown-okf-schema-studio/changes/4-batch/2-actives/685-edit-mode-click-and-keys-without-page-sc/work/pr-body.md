@@ -11,7 +11,7 @@ Median times in a real VS Code window on a 2 MB mixed document, on a loaded mach
 | Click on another block, a changed editor open, to that block's editor (save and render included) | 11.3 s | 2.1 s | 6 / 9 |
 | Arrow key in edit mode, no editor open, to the new selection | 60 s | 132 ms | 8 / 12 |
 
-Before is commit `0a076aa7`, timed in short launches; after is that commit with this change's `src/` (stable patch id `82133a01`), timed in the full performance campaign. Document: the `2m` document of `just perf-campaign`, 2,026,526 bytes, 15,415 lines. Machine: AMD Ryzen 7 7800X3D, 31 GB, Windows 11, VS Code 1.151.1.
+Before is commit `0a076aa7`, timed in short launches; after is `f640522` (same `src/` as measured, stable patch id `82133a01`), timed in the full performance campaign. Document: the `2m` document of `just perf-campaign`, about 2 MB. Machine: AMD Ryzen 7 7800X3D, 31 GB, Windows 11, VS Code 1.151.1.
 
 ```mermaid
 flowchart LR
@@ -27,7 +27,7 @@ flowchart LR
 - `editMode.ts`: the block to open after a save is searched in that read.
 - `structuralNavigationView.ts`, `blockSelectionView.ts`: a key looks for tables only on its path, and the selection reads the blocks once instead of twice.
 - `blockMoves.ts`: a moved block inside an admonition is found again in that read.
-- The performance campaign times the two actions after the steps it already had, as figures of its detailed tables, not KPIs.
+- The performance campaign times the two actions after the steps it already had, as figures of its detailed tables, not KPIs. A failure or a time-budget cut of these new steps keeps the figures already measured, and the report says so.
 
 ## Impacts
 
@@ -47,18 +47,21 @@ Grade: **2**. Shared code of edit mode (block click, structural keys, block move
 - The link with the edit freezes of the 2026-12-11 performance report is not confirmed: that report times other actions.
 - The repeated page scans of `blankRunHosts.ts`, which can also run after a click that saves, are not changed.
 - A refused move still reads the page once per ancestor of the block (`finishMoveRefusal`).
+- A time-budget cut of the new campaign steps is covered by unit tests only; no real run was cut.
+- The full campaign was not run again after the last change to its own code; one short real launch was.
 - Enter and Escape were not timed in the real window; the page tests count their page reads.
 - Each remaining read still grows with the size of the document.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in tests, `just requirements-update`
+- [x] New or changed tests (they fail on the previous code): the number of page reads for a block click, for each kind of structural key and for a move inside an admonition is the same on a small and a larger page; one comparison of the new read with the two previous helpers
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates at `f640522`: `just check` passed (unit: 8423 passed, 0 failed, 74 skipped)
+- [x] Review: approved, committed as `f640522`
+- [ ] Verified
 - [ ] CI green
 
 ## Internal references
 
-CR-685 (page-scans).
+CR-685 (page-scans). Stacked on the pull request #807.
