@@ -24,10 +24,10 @@ def refused(label: str) -> None:
 
 batch = ("--batch", "1", "--epoch", "0")
 if sys.argv[1] == "paused":
-    ch("order", "drop", "CR-107", "--note", "ready", *batch, cwd=code)
+    ch("order", "drop", "CR-107", "--note", "ready", "--batch", "1", cwd=code)
     ch("cancel", "CR-107", *batch, cwd=code)
     ch("pause", *batch, cwd=code)
     refused("paused batch")
 else:
-    ch("close", *batch, "--yes", "--unpriced", cwd=code)
+    ch("close", "--batch", "1", "--yes", "--unpriced", cwd=code)
     print(sorted(p for p in tree(changes) if p.count("/") < 2 or p.startswith("4-batch")))
