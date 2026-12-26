@@ -59,8 +59,8 @@ Grade: 2
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed at c4d3476
-- [x] Review: approved; the last pass, on a move of tests to another file, was recorded as committed as c4d3476
+- [x] Local gates: `just check` passed at 9160101 (carried from c4d3476)
+- [x] Review: approved, recorded at 9160101 (the rebased commit)
 - [ ] CI green
 
 ## Known gaps
