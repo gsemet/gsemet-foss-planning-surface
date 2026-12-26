@@ -1,0 +1,1 @@
+{"verdict":"APPROVE","head":"f3b8c6815ef99757d4789b82dffe4d8b63f0abc6","blocking":[],"minor":["skills/chantier/scripts/cli/src/chantier/commands/facts.py:147: `elsewhere:` tests only `c.environment`, so a main-machine `handoff` still says `its Driver runs on <env>` after that lease ended."],"confidence":0.86}

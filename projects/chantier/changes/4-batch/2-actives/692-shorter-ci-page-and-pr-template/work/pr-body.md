@@ -37,6 +37,7 @@ Grade: 1
 ## Known gaps
 
 - A project whose PR rules are only a guideline reads `template: shipped`; its Driver may still read a template it will not use.
+- The `elsewhere:` line depends only on the CR having an environment, so a `handoff` from the main machine still shows it after that Driver's lease has ended.
 
 <details>
 <summary>Details</summary>
