@@ -18,7 +18,7 @@ An agent finds its next step on its screen when it needs it, so its instruction 
 | stack-driver | 8358 | 8225 |
 | qa-driver | 3459 | 3369 |
 
-Both sides measured in one scratch batch, with run paths counted as one byte; this is not the size test's own method, so compare the differences rather than the totals with its ceilings.
+Each row's two sides measured in the same scratch batch, with run paths counted as one byte; this is not the size test's own method, so compare the differences rather than the totals with its ceilings.
 
 ## Blast radius
 
