@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "title": "Use case walks: the embed area, Tested by and Accepted by",
-  "summary": "Grilled, for batch-16; specification to write. Every path of the embed area gets a Tested by and an Accepted by: 4 paths, 4 without a walk, 0 without an acceptance. Waits for strs-walks-trust.",
+  "summary": "Specified for batch-16, after strs-walks-trust. The 4 paths of the embedded Studio get a Tested by. The 8 existing Chromium walks are completed: real keys, text not yet written, end of session. 4 markers corrected. No product change. One question: which CI job runs the walks.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "ac26c689eb8966c3178a65abafad34c99cd5c74341574310b4bf7656e8b6c0c0",
-    "02-answers.md": "856d991bd33078bc020b2dab04975da7e40a49e4d7abbe2f7eb036223210104a",
+    "02-answers.md": "b2737eec7db467a13164693358fc4b1e167073e99e4ad31205b3fcc4ab2a53b8",
+    "03-change-spec.md": "7b4d441336d4fc46a1813b4bc42f86624b2618e181015b5bb8e78f55995b5e9e",
     "intake/request.md": "abfafbc8e11432d8e21900ece3a2ce01013a11eba2162d6c750173d6d130d625"
   },
-  "summarized": "2026-12-26T07:46:53Z"
+  "summarized": "2026-12-26T08:43:33Z"
 }

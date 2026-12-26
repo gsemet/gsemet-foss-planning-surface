@@ -6,6 +6,8 @@ On the published requirements site, every path of the seven frontmatter use case
 
 The change also gives a test to each of the 63 frontmatter scenarios (SwRS) that no test marks today.
 
+Two requirement rows that contradict the product are corrected (section 7).
+
 The product does not change: nothing under `src/` is edited.
 
 This change comes after `strs-walks-trust` (CR-697), which builds the walk bench and the script `test:walks`.
@@ -22,7 +24,7 @@ This change comes after `strs-walks-trust` (CR-697), which builds the walk bench
 
 ## Decisions
 
-They come from the grill of the parent item, of `strs-walks-trust` and of the series. All are the owner's, except those marked "Griller".
+They come from the grill of the parent item, of `strs-walks-trust`, of the series and of this change. All are the owner's, except those marked "Griller".
 
 | Decision | What it means here |
 | --- | --- |
@@ -39,6 +41,7 @@ They come from the grill of the parent item, of `strs-walks-trust` and of the se
 | A walk may run over a simulated VS Code window, built by `strs-walks-workspace` (walks-workspace-Q2) | Allowed, not needed. This change does not wait for `strs-walks-workspace`. |
 | The walks run by `test:walks`, in the job `visual-3` (Griller) | Not in `test:breakout` of `visual`. No job is added. Past three quarters of its limit, the walks are spread over the visual jobs. |
 | Acts outside the page and states set before the walk are simulated inputs (Griller) | On the bench: an edit of the document in the text editor, and an edit of the schema file. The acceptances make them for real. |
+| "No field is editable" leaves the Restricted Mode rows of FM-003 S2 and FM-006 S6 (walks-frontmatter-Q1, Griller) | Section 7 gives the new rows. The rest of each row stays. |
 | Running batch: batch-16. Spec critic: no | |
 
 ## State at `98d52a9f`
@@ -66,7 +69,7 @@ Each is an option that the other walks do not see. If another change of the seri
 
 ### 2. The 11 walks
 
-- **"Tested by"**: `test/walks/frontmatter.test.ts`, one test per path.
+- **"Tested by"**: `test/walks/frontmatter.test.ts`, one test per path. The file also holds the Restricted Mode test of section 7, which is not a walk.
 - **"Accepted by"**: the place in the last column. "New" is `test/integration/acceptance/frontmatter-schema.acceptance.ts`, a trusted window with the helpers of `support.ts`. A name is an existing test, completed as section 3 says.
 - The two walks of a path use the same document text where they can. New fixtures go in `test/integration/fixtures/acceptance/frontmatter-schema/`.
 - A walk covers the steps of its path, with every state a step names. It does not cover the `Option` lines: the SwRS tests do.
@@ -196,11 +199,19 @@ The scopes were renumbered on 2026-12-16. The coder reads each `@tests_req` of t
 ### 7. Requirements and documentation
 
 - `requirements/guidelines/project.guidelines.md`, "Benches", and `docs/how-we-test.md`, "Groups with acceptance files": add `frontmatter-schema`. `test/site/howWeTest.test.ts` checks the second.
-- SwRS notes that are not true, or stop being true, are corrected. Known ones: FM-010, FM-011 and FM-015 name `test/integration/realInput/markers.ts`, which no longer exists. FM-007 says that rows have no test.
-- The two rows of question 1, if it is accepted.
+- SwRS notes that are not true, or stop being true, are corrected. Known ones: FM-010, FM-011, FM-015 and FM-028 name `test/integration/realInput/markers.ts`, which no longer exists. FM-007 says that rows have no test. FM-003 says that no test asserts the info row in Restricted Mode.
 - `just requirements-update`, its generated files, and a dated entry in `requirements/tiers/log.md`.
 
 The text of the seven StRS does not change.
+
+**The two Restricted Mode rows (walks-frontmatter-Q1).** Both say that no field is editable. The product does the opposite: `src/core/frontmatter/propertiesTable.ts` never looks at trust to decide whether a field can be edited. `StRS-MDOKFSTUDIO-FM-007` says the same: "Trust does not refuse a metadata edit". Both SwRS are `proposed`, so no approval is touched.
+
+| Row | Outcome today | Outcome after |
+| --- | --- | --- |
+| `SwRS-MDOKFSTUDIO-FM-003` S2, a schema exists and the workspace is in Restricted Mode | The table is generic and no field is editable | The table is generic |
+| `SwRS-MDOKFSTUDIO-FM-006` S6, the same with `type: Note` | No schema is looked up and no field is editable; the generic table shows the info row "Schema validation requires a trusted workspace; showing generic frontmatter." and an info badge | No schema is looked up; the generic table shows the info row "Schema validation requires a trusted workspace; showing generic frontmatter." and an info badge |
+
+One test on the walk bench shows it. The workspace is untrusted and has a schema for the type of the document. The table is generic, with the info row and the info badge. With edit mode on, a click on the value of a text field opens its editor. The test is marked `@tests_req` for FM-003 S2, FM-006 S6 and `SwRS-MDOKFSTUDIO-TRUST-001` S2, which says that this click opens the field editor. Today `test/session/readOnlyFirstLoad.test.ts` checks only that the cells can be edited; it stays.
 
 ## Where each part runs
 
@@ -243,14 +254,14 @@ Every check reads the files of the head under test.
 - **C13**: `just check` passes, `check-markers` and `requirements-lint` included, with no growth of a baseline.
 - **C14**: the pull request CI is green at the final head. The pull request gives the time of `visual-3` before and after, and the time of each walk. `visual-3` stays under 540 s, or the walks are spread and each visual job stays under it.
 - **C15**: the difference with the base holds no file under `src/`, no text change in a StRS, and no StRS with `acceptance_exemption: true`.
-- **C16**: if question 1 is accepted, no frontmatter SwRS says that fields cannot be edited in Restricted Mode, and a test shows a field of an untrusted workspace open its editor.
+- **C16**: `SwRS-MDOKFSTUDIO-FM-003` S2 and `SwRS-MDOKFSTUDIO-FM-006` S6 have the rows of section 7, and no frontmatter SwRS says that fields cannot be edited in Restricted Mode. The bench test of section 7 passes: in an untrusted workspace, the generic table shows the info row and a field opens its editor.
 
 ## The coder stops and reports when
 
 - a path cannot be walked because the product does not do what the path says;
 - a path seems impossible to test: a waiver is the owner's decision, never the coder's;
 - a walk would need a message posted by the test, a test hook or a faked answer to pass;
-- a scenario of section 4 says something the product does not do;
+- a scenario of section 4, or a corrected row of section 7, says something the product does not do;
 - a bench walk passes and the acceptance of the same path fails, or the reverse;
 - no document makes the table of FM-001 S2 appear steadily before the next render;
 - the base has no `test/walks/bench.ts` or no `test:walks` when the change starts;
@@ -258,7 +269,4 @@ Every check reads the files of the head under test.
 
 ## Questions for the Chief of Staff
 
-1. **Two requirement rows say that no field can be edited in Restricted Mode. Are they corrected here?** They are in `SwRS-MDOKFSTUDIO-FM-003` S2 and `SwRS-MDOKFSTUDIO-FM-006` S6. The product does the opposite: the table never looks at trust to decide whether a field can be edited (`src/core/frontmatter/propertiesTable.ts`). The use case FM-007 says the same: "Trust does not refuse a metadata edit". Both SwRS are `proposed`, not approved.
-   - **Recommended:** yes. "No field is editable" leaves both rows, and the rest of each row stays.
-   - Otherwise: the rows stay as they are, and the correction is filed on its own.
-   - Everything else in this specification can start without the answer.
+None. The question of the first version was answered on 2026-12-26 (walks-frontmatter-Q1, see "Decisions").

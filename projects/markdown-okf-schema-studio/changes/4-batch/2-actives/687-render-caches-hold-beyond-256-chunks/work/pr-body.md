@@ -72,9 +72,9 @@ Grade: 2. The cache class and the three render paths are shared by the preview, 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed at `ae90f3a`
-- [x] Review: approved, committed as `ae90f3a`
-- [x] CI green at `ae90f3a`
+- [x] Local gates, before the restack: `just check` passed at `ae90f3a`
+- [x] Review: approved, committed as `ae90f3a`; the restack approved at `fe4af87`
+- [x] CI green at `fe4af87`
 
 ## Internal references
 

@@ -57,10 +57,10 @@ Grade: **2**. Shared code of edit mode (block click, structural keys, block move
 - [x] New or changed tests (they fail on the previous code): the number of page reads for a block click, for each kind of structural key and for a move inside an admonition is the same on a small and a larger page; one comparison of the new read with the two previous helpers
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates at `f640522`: `just check` passed (unit: 8423 passed, 0 failed, 74 skipped)
-- [x] Review: approved, committed as `f640522`
-- [x] Verified at `f640522`
-- [x] CI green at `f640522` (the real VS Code jobs do not run on pull requests)
+- [x] Local gates, before the restack at `f640522`: `just check` passed (unit: 8423 passed, 0 failed, 74 skipped)
+- [x] Review: approved, committed as `f640522`; the restack approved at `83f57f8`
+- [x] Verified at `83f57f8`
+- [x] CI green at `83f57f8` (the real VS Code jobs do not run on pull requests)
 
 ## Internal references
 

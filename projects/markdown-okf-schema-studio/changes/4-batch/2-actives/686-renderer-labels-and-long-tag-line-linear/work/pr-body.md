@@ -59,9 +59,9 @@ Grade: 1
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at `f819ef2`, before the restack
-- [x] Review: approved at `f819ef2`, and the restack at `5d28578`
-- [x] Verified at `5d28578`
-- [x] CI green at `5d28578`
+- [x] Review: approved at `f819ef2`, and the restack at `5d28578`; the restack approved at `dd299b5`
+- [x] Verified at `dd299b5`
+- [x] CI green at `dd299b5`
 
 ## Internal references
 

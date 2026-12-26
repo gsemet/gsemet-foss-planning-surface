@@ -80,11 +80,11 @@ Grade: 1. No product code changes; the risk is a test that now lets a slow or mi
 - [x] Changed tests: with a delay or fault put in on purpose, the old tests of the first seven rows fail and the new ones pass, as the table says, at `0a076aa` (carried from `a94586b`: clean rebase onto dependency bumps)
 - [x] Requirements: two SwRS updated, `just requirements-update`, verified at `0a076aa`
 - [x] Changelog: No user-facing change
-- [x] Local gates at `0a076aa` (carried from `a94586b`: clean rebase onto dependency bumps): `just check` passed, on Windows
-- [x] Review: approved at `0a076aa`
+- [x] Local gates, before the restack at `0a076aa` (carried from `a94586b`: clean rebase onto dependency bumps): `just check` passed, on Windows
+- [x] Review: approved at `0a076aa`, carried to `e8a3a29` (clean rebase)
 - [x] Repeated runs with 8 busy processes added: 20 of 20 for the tests of the first seven rows of the table and of the earlier fixes, 5 of 5 for the standalone pages, 19 of 20 for the autolink selection, at `0a076aa` (carried from `a94586b`: clean rebase onto dependency bumps)
-- [x] Verified at `0a076aa`
-- [x] CI green at `0a076aa`
+- [x] Verified at `0a076aa`, carried to `e8a3a29` (clean rebase)
+- [x] CI green at `e8a3a29`
 
 ## Internal references
 
