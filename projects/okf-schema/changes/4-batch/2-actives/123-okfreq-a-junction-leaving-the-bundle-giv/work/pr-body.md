@@ -4,6 +4,8 @@ A directory junction under `tiers/` that leads outside the bundle made okfreq ex
 
 The check is the one `okf-schema` already uses, now called by the okfreq loader before it lists any file. The commands concerned are `validate`, `lint`, `index`, `search`, `trace`, `status`, `graph`, `update-coverage`, `generate-report`, `new strs`, `new swrs`, `archive`, `retire` and `supersede`.
 
+Requirements SwRS-OKFSCHEMA-OKFREQ-014 and SwRS-OKFSCHEMA-CORE-010 are updated. The reference documentation, the public specification, the okfreq and okf-schema skill references and the installed requirements guideline state the new rule. No example is added: making such a link depends on the host.
+
 ## Type of Change
 
 - [x] Bug fix
@@ -28,7 +30,7 @@ Medium: every okfreq command that loads requirements goes through the changed lo
 - [x] I have run `just preflight` and all checks pass (at c3f2234)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
-- [x] My changes generate no new warnings (documentation build with warnings as errors)
+- [x] My changes generate no new warnings (documentation build with warnings as errors, at c3f2234)
 
 ## Human decisions
 

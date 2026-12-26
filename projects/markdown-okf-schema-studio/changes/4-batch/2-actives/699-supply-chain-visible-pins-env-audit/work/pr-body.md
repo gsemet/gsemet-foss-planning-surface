@@ -39,7 +39,7 @@ A record names one advisory, one package version and why it does not ship. Five 
 
 No visual change: build and CI tooling only. The VSIX, the embed package and the canvas plugin hold the same file names as before.
 
-`just audit`, and so `just ci-static` and `just preflight`, now build the artifacts and take longer.
+`just audit`, and so `just ci-static` and `just preflight`, now build the artifacts and take longer. In CI, the `static` job took 3 min 3 s with about 8 s for the audit (at `a5604ca`), so its limit stays at 8 minutes; the CI guideline records the figure.
 
 With the `nanoid` override removed (in a temporary copy), the audit fails (excerpt):
 

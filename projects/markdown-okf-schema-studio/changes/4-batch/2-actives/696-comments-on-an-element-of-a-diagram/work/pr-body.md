@@ -40,6 +40,23 @@ A flowchart element named by a thread is highlighted in the preview, in reading 
 
 Compared with the design mock: a box or a subgraph gets a border only, without a tinted fill; the colour is the translucent one of search matches, not an opaque orange; an arrow gets a wide stroke along its line and a filled label.
 
+The same document with four threads (a box, an arrow, a subgraph and a deleted element), before at ede76b7 and after at 9160101. Before, the four threads are listed as orphaned.
+
+| | Before (ede76b7) | After (9160101) |
+| --- | --- | --- |
+| Light | ![Before, light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/7a9bc16593974a360ba0bbf0f8853acf15b4713b/before-light.png) | ![After, light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/7a9bc16593974a360ba0bbf0f8853acf15b4713b/after-light.png) |
+| Dark | ![Before, dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/7a9bc16593974a360ba0bbf0f8853acf15b4713b/before-dark.png) | ![After, dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/7a9bc16593974a360ba0bbf0f8853acf15b4713b/after-dark.png) |
+
+A click on the highlight opens the thread, and a deleted element says so (both at 9160101):
+
+| Highlighted box | Deleted element |
+| --- | --- |
+| ![Thread opened on a box](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/7a9bc16593974a360ba0bbf0f8853acf15b4713b/after-open-box-click-light.png) | ![Target not found](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/7a9bc16593974a360ba0bbf0f8853acf15b4713b/after-open-not-found-light.png) |
+
+Example 26 of CFM 0.2, as the specification site shows it (at 9160101):
+
+![CFM 0.2 example 26](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/7a9bc16593974a360ba0bbf0f8853acf15b4713b/after-cfm-example-26.png)
+
 ## Blast radius
 
 The thread file format gains a target kind and shared comment code changes; a `git revert` restores the previous behaviour, and documents already written with a diagram target then list those threads as orphaned.
@@ -61,7 +78,7 @@ Grade: 2
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at 9160101 (carried from c4d3476)
 - [x] Review: approved, recorded at 9160101 (the rebased commit)
-- [ ] CI green
+- [x] CI green at 9160101
 
 ## Known gaps
 
