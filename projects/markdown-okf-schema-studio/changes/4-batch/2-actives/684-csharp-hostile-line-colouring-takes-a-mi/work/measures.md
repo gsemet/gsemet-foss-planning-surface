@@ -77,6 +77,10 @@ grows faster than the length of a line; the slowest line above is the slowest fo
 
 ## C1: the test lines, limit 5,000 ms
 
+Margin: on the final code the timed tests took 9 to 455 ms in the `unit` step of `just check`, so the
+limit is at least 10 times above them; the published grammar's times below are at least 4 times above
+the limit.
+
 With a grammar module that gives the published grammar (round 2, `c1-old.log`):
 
 | Test line | Length | Published grammar |
