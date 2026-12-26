@@ -1,0 +1,15 @@
+feat(okfreq): warn on a requirement in force with no marker
+
+okfreq validate and lint now say when a software requirement in force has no
+implementation or test marker (W006). It does not change the exit code.
+Set missing_markers: error in config.yml to make it fail the check.
+
+The okfreq-gardening skill now also audits whether markers, scenarios,
+parents and user requirements mean what they claim. The audit changes no
+file.
+
+A scope folder given as an absolute path outside the project is no longer
+scanned, and the scan warnings name it.
+
+Assisted-by: Claude:Sonnet-5.6
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
