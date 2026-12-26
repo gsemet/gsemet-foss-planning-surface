@@ -1,0 +1,4 @@
+figures compared with the saved run 13 file, quality apart
+keys added: ['text_read', 'text_read_highest']
+differences: ['figures.wall_clock_minutes: saved 27.2, now "unknown: `close` removed the batch\'s events.jsonl (the record is the closed one)"']
+quality keys that differ (given from the report in the saved file): ['audit', 'audit_failed', 'judge', 'judge_fails', 'not_verified', 'rounds']
