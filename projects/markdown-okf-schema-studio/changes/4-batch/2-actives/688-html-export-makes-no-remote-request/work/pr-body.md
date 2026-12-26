@@ -50,6 +50,16 @@ address. An animation value that is a remote address is dropped, whatever it ani
   `cross-fade()`), a function the export does not know drops the attribute. A list of the functions
   that can hand over an address would miss the next one (`if()` was such a case). No value a chart
   writes is concerned.
+- The same holds for SVG animation values: one that puts such a function inside a loading function,
+  for example `image-set(var(--x) 1x)`, is dropped although it writes no address itself, because
+  the address can sit in a style property of the page.
+
+## Known gaps
+
+- An animation value that is a relative path shaped like a CSS call, such as `image(copy(2)).png`,
+  is dropped, although relative paths are otherwise kept in animation values.
+- Unchanged by this pull request: the export splits `srcset` at every comma when it embeds images,
+  so an `img` whose `srcset` already holds a `data:` URI is counted as a missing image.
 
 ## Impacts
 
@@ -64,10 +74,10 @@ remote would lose a style or an image. A `git revert` restores the previous beha
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates at `015252d`: `just check` passed
+- [x] Review: approved, committed as `015252d`
 - [ ] Verified
 - [ ] CI green
