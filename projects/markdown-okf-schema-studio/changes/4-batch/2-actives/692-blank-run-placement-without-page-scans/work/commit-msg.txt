@@ -1,0 +1,8 @@
+perf: edit mode places blank-line blocks with fewer page reads
+
+On a document with many groups of blank lines inside lists, quotes,
+admonitions or cards, edit mode no longer reads the whole page again for
+each group. The blank-line blocks stay at the same place and in the same
+order.
+
+Assisted-by: Claude:Sonnet-5.6

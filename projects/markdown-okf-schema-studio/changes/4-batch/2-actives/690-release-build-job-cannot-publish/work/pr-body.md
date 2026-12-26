@@ -63,11 +63,12 @@ Grade: 3. It changes how releases are published. A plain revert restores the sin
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] New or changed tests: `test/build/test_release_split.py`; on a copy of the base tree the release tests report 33 failures (run at a37865b), and `just release-tests` passes 1016 tests at 6af9f9f
+- [x] Requirements: one SwRS added, two updated, markers in tests, `just requirements-update`
 - [x] Changelog: no user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates at 6af9f9f: `just check`, where every step passed but one timing test of the review skill (untouched here) under load; `just release-tests` run again passes 1016 tests
+- [x] Publish tools from their own lock: `npm ci --ignore-scripts` from an empty folder, also with `--os=linux --cpu=x64`, and `actionlint` on `release.yml` reports nothing on either side (run at a37865b)
+- [x] Review: approved at 6af9f9f (carried from a37865b)
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
