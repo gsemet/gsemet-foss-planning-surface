@@ -1,0 +1,32 @@
+# CR-128 C20 and C22: example refresh and preflight (Windows, Python 3.12)
+
+## C20
+
+$ just refresh-okfreq-examples        (twice)
+Both runs exit 0. The sha256 of the 26 example files is the same after the first and the second run.
+
+$ uv run --no-sync -- python examples/okfreq-examples/showcase.py
+  "move_requirement": "previewed, then moved with its markers and a trace check; the old number is not reused"
+
+## C22
+
+The recipes of `just preflight`, run in three parts because one command of this host is limited
+to 10 minutes. All three exit 0.
+
+$ just style-check lint requirements-lint release-notes-check changelog typecheck refresh-requirements-guideline
+ruff clean; 0 indexes and 0 projections would change; 0 coverage files would change; release
+notes ok; ty "All checks passed!"; mypy "Success: no issues found in 42 source files"; guideline
+up to date.
+
+$ just test
+2658 passed, 17 skipped in 500.60s; total coverage 95.93% (95% required)
+
+$ just refresh-all-examples requirements-report docs
+exit 0; Sphinx "build succeeded."
+
+## Generated differences, reviewed and restored
+
+- CHANGELOG.md: `cz changelog` adds the line of the base branch's trace check commit. Not this
+  change's edit.
+- examples/okfreq-examples/dist, requirements/config.yml and requirements/tiers: line endings only
+  on Windows, and an SVG that is byte-exact on Linux only.

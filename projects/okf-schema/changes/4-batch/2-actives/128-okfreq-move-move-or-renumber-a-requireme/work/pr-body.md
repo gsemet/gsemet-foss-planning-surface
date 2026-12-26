@@ -1,0 +1,66 @@
+## Description
+
+A new command, `okfreq move`, moves one requirement or many to another scope. The requirement gets a new ID and stays the same requirement: same UUID, same text, same approval. Relations, citations in requirement files and markers in code and tests follow it; the old ID is retired and never reused; a mapping file records which old ID became which new one; and the before/after trace check runs on the result. Until now the only way was `okfreq new` plus `okfreq supersede`, which leaves a retired file behind for every move.
+
+```console
+$ okfreq move SwRS-DEMO-CORE-004 --scope export
+SwRS-DEMO-CORE-004 -> SwRS-DEMO-EXPORT-001 (scope core -> export, approval kept)
+  requirements/tiers/swrs/core/SwRS-DEMO-CORE-004.md
+  -> requirements/tiers/swrs/export/SwRS-DEMO-EXPORT-001.md
+  owner: alice@example.org -> bob@example.org
+Requirements that name it: 2
+  requirements/tiers/strs/core/StRS-DEMO-CORE-001.md
+  requirements/tiers/swrs/core/SwRS-DEMO-CORE-006.md (approved, approval kept)
+Markers: 5 in 2 files
+  src/export.py: 1
+  tests/test_export.py: 4
+Cited elsewhere, not changed: 2
+  docs/export.md:12: SwRS-DEMO-CORE-004
+  requirements/config.yml:31: SwRS-DEMO-CORE-004
+Nothing was written. Pass --yes to apply.
+```
+
+- `okfreq move ID --scope SCOPE` moves one requirement; `okfreq move --from FILE` moves many from a mapping of ID to scope.
+- Nothing is written without `--yes`.
+- A failure or a Ctrl-C puts every file back; a file that cannot be put back is named with its copy.
+- The reference page, the shipped requirements guideline and the `okfreq` skills name the command as the only way to change an ID.
+- `okfreq new` and `okfreq retire` now share their allocation, `retired_ids` and log code with `move`. One visible difference for `retire`: it adds the retired IDs to `config.yml` as text, so long values and lists are no longer folded again.
+
+## Type of Change
+
+- [ ] Bug fix
+- [x] New feature
+- [ ] Breaking change
+- [x] Documentation update
+- [ ] Refactoring
+
+## Checklist
+
+- [ ] I have run `just preflight` and all checks pass
+- [x] I have added tests that prove my fix is effective or my feature works
+- [x] I have updated the documentation accordingly
+- [ ] My changes generate no new warnings
+
+## Review
+
+- [ ] Independent review of the diff
+
+## Deliverables
+
+- The command, its tests, the new requirement `SwRS-OKFSCHEMA-OKFREQ-022` (proposed), and the showcase outcome `move_requirement`.
+
+## Human decisions
+
+- Moving an approved requirement keeps `approved_by` and `approved_at`; the log names the old and the new ID.
+- Nothing stays at the old ID but its retired entry and the mapping file: no forwarding requirement.
+- When the move gives an approved requirement another owner, it is moved, the approval is kept, and the preview and the log name both owners.
+
+## Autonomous decisions
+
+- The bulk file maps each old ID to its target scope; `okfreq` gives the numbers.
+- Each run writes a new mapping file under `requirements/mappings/`, or where `--mapping` says.
+- `retire` writes `config.yml` the same way as `move` (see Description).
+
+## Known gaps
+
+- **UNVERIFIED:** on Linux, a source file keeps its executable bit and line endings; the CI jobs run only for pull requests against `main`.

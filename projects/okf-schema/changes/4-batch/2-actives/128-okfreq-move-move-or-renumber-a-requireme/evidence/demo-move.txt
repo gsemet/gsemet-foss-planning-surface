@@ -1,0 +1,194 @@
+# CR-128: okfreq move on a disposable demo project
+
+## One requirement: preview
+
+$ okfreq move SwRS-DEMO-CORE-004 --scope export
+SwRS-DEMO-CORE-004 -> SwRS-DEMO-EXPORT-001 (scope core -> export, approval kept)
+  requirements/tiers/swrs/core/SwRS-DEMO-CORE-004.md
+  -> requirements/tiers/swrs/export/SwRS-DEMO-EXPORT-001.md
+  owner: alice@example.org -> bob@example.org
+Requirements that name it: 2
+  requirements/tiers/strs/core/StRS-DEMO-CORE-001.md
+  requirements/tiers/swrs/core/SwRS-DEMO-CORE-006.md (approved, approval kept)
+Markers: 5 in 2 files
+  src/export.py: 1
+  tests/test_export.py: 4
+Cited elsewhere, not changed: 2
+  docs/export.md:12: SwRS-DEMO-CORE-004
+  requirements/config.yml:31: SwRS-DEMO-CORE-004
+Nothing was written. Pass --yes to apply.
+(exit 0)
+
+$ git status --short
+
+(exit 0)
+
+## The same, applied
+
+$ okfreq move SwRS-DEMO-CORE-004 --scope export --yes
+SwRS-DEMO-CORE-004 -> SwRS-DEMO-EXPORT-001 (scope core -> export, approval kept)
+  requirements/tiers/swrs/core/SwRS-DEMO-CORE-004.md
+  -> requirements/tiers/swrs/export/SwRS-DEMO-EXPORT-001.md
+  owner: alice@example.org -> bob@example.org
+Requirements that name it: 2
+  requirements/tiers/strs/core/StRS-DEMO-CORE-001.md
+  requirements/tiers/swrs/core/SwRS-DEMO-CORE-006.md (approved, approval kept)
+Markers: 5 in 2 files
+  src/export.py: 1
+  tests/test_export.py: 4
+Cited elsewhere, not changed: 2
+  docs/export.md:12: SwRS-DEMO-CORE-004
+  requirements/config.yml:31: SwRS-DEMO-CORE-004
+Moved 1 requirement. Trace check: OK: 3 requirements before, 3 after, 1 mapped; files, marker counts and scenario fragments are the same.
+Mapping: requirements/mappings/move-2026-12-26-1.yml
+Run okfreq update-coverage and okfreq lint to refresh generated fields and indexes.
+(exit 0)
+
+$ git diff --cached --stat -M
+ requirements/config.yml                                                                | 2 +-
+ requirements/mappings/move-2026-12-26-1.yml                                            | 1 +
+ requirements/tiers/log.md                                                              | 6 ++++++
+ requirements/tiers/strs/core/StRS-DEMO-CORE-001.md                                     | 4 ++--
+ requirements/tiers/swrs/core/SwRS-DEMO-CORE-006.md                                     | 2 +-
+ requirements/tiers/swrs/{core/SwRS-DEMO-CORE-004.md => export/SwRS-DEMO-EXPORT-001.md} | 4 ++--
+ src/export.py                                                                          | 2 +-
+ tests/test_export.py                                                                   | 8 ++++----
+ 8 files changed, 18 insertions(+), 11 deletions(-)
+(exit 0)
+
+$ git diff --cached -M -- requirements/tiers/swrs requirements/config.yml requirements/tiers/log.md src
+diff --git a/requirements/config.yml b/requirements/config.yml
+index a0d39dd..21993c5 100644
+--- a/requirements/config.yml
++++ b/requirements/config.yml
+@@ -14,7 +14,7 @@ markers:
+ generated_fields: [derived_by, supersedes, implemented_in_files, tested_in_files,
+   accepted_in_files, default_owner_email, status, verified]
+ # Retired IDs are never reused.
+-retired_ids: []
++retired_ids: [SwRS-DEMO-CORE-004]
+ scopes:
+   core: # the first scope
+     folder: core
+diff --git a/requirements/tiers/log.md b/requirements/tiers/log.md
+index 167a3e5..a1121fe 100644
+--- a/requirements/tiers/log.md
++++ b/requirements/tiers/log.md
+@@ -1,5 +1,11 @@
+ # Update Log
+ 
++## 2026-12-26
++
++- Moved SwRS-DEMO-CORE-004 (Export rows) from scope core to export; it is now
++  SwRS-DEMO-EXPORT-001, approval kept. Its owner was alice@example.org and is now bob@example.org.
++  Also edited, approval kept: SwRS-DEMO-CORE-006. The old number is never reused.
++
+ ## 2026-01-01
+ 
+ - Started.
+diff --git a/requirements/tiers/swrs/core/SwRS-DEMO-CORE-006.md b/requirements/tiers/swrs/core/SwRS-DEMO-CORE-006.md
+index 1597bc7..ea08fc2 100644
+--- a/requirements/tiers/swrs/core/SwRS-DEMO-CORE-006.md
++++ b/requirements/tiers/swrs/core/SwRS-DEMO-CORE-006.md
+@@ -26,7 +26,7 @@ default_owner_email: alice@example.org
+ 
+ ## Count rows
+ 
+-It counts the rows of SwRS-DEMO-CORE-004.
++It counts the rows of SwRS-DEMO-EXPORT-001.
+ 
+ <!-- okf:links:start -->
+ ### Links
+diff --git a/requirements/tiers/swrs/core/SwRS-DEMO-CORE-004.md b/requirements/tiers/swrs/export/SwRS-DEMO-EXPORT-001.md
+similarity index 95%
+rename from requirements/tiers/swrs/core/SwRS-DEMO-CORE-004.md
+rename to requirements/tiers/swrs/export/SwRS-DEMO-EXPORT-001.md
+index 2dbf3ac..8db343e 100644
+--- a/requirements/tiers/swrs/core/SwRS-DEMO-CORE-004.md
++++ b/requirements/tiers/swrs/export/SwRS-DEMO-EXPORT-001.md
+@@ -1,11 +1,11 @@
+ ---
+ type: SwRS
+-id: SwRS-DEMO-CORE-004
++id: SwRS-DEMO-EXPORT-001
+ uuid: 62cefaab-d616-4659-961f-ad1e6e6a5b94
+ title: Export rows
+ description: The tool SHALL export rows.
+ project: DEMO
+-scope: core
++scope: export
+ req_lifecycle: approved
+ status: stable
+ origin: native
+diff --git a/src/export.py b/src/export.py
+index eeb940c..9425e82 100644
+--- a/src/export.py
++++ b/src/export.py
+@@ -1,3 +1,3 @@
+-# @implements_req SwRS-DEMO-CORE-004
++# @implements_req SwRS-DEMO-EXPORT-001
+ def export():
+     pass
+(exit 0)
+
+$ cat requirements/mappings/move-2026-12-26-1.yml
+SwRS-DEMO-CORE-004: SwRS-DEMO-EXPORT-001
+
+
+## Refusals: nothing is written
+
+$ okfreq move SwRS-DEMO-CORE-099 --scope exprot
+Error: unknown requirement: SwRS-DEMO-CORE-099
+unknown scope: exprot; config.yml has: core, export
+(exit 1)
+
+$ okfreq move SwRS-DEMO-EXPORT-001 --scope export
+Error: SwRS-DEMO-EXPORT-001 is already in scope export.
+(exit 1)
+
+$ okfreq move --from ../list.yml
+Error: ../list.yml is not a mapping of requirement ID to scope.
+(exit 2)
+
+$ okfreq move --from ../none.yml
+Usage: okfreq move [OPTIONS] [ID]
+Try 'okfreq move --help' for help.
+
+Error: Invalid value for '--from': File '../none.yml' does not exist.
+(exit 2)
+
+$ git status --short
+
+(exit 0)
+
+## Bulk mode
+
+$ cat ../moves.yml
+SwRS-DEMO-CORE-006: export
+(exit 0)
+
+$ okfreq move --from ../moves.yml
+SwRS-DEMO-CORE-006 -> SwRS-DEMO-EXPORT-002 (scope core -> export, approval kept)
+  requirements/tiers/swrs/core/SwRS-DEMO-CORE-006.md
+  -> requirements/tiers/swrs/export/SwRS-DEMO-EXPORT-002.md
+  owner: alice@example.org -> bob@example.org
+Requirements that name it: 1
+  requirements/tiers/strs/core/StRS-DEMO-CORE-001.md
+Markers: 0 in 0 files
+Cited elsewhere, not changed: 0
+Nothing was written. Pass --yes to apply.
+(exit 0)
+
+$ okfreq move --from ../moves.yml --yes
+SwRS-DEMO-CORE-006 -> SwRS-DEMO-EXPORT-002 (scope core -> export, approval kept)
+  requirements/tiers/swrs/core/SwRS-DEMO-CORE-006.md
+  -> requirements/tiers/swrs/export/SwRS-DEMO-EXPORT-002.md
+  owner: alice@example.org -> bob@example.org
+Requirements that name it: 1
+  requirements/tiers/strs/core/StRS-DEMO-CORE-001.md
+Markers: 0 in 0 files
+Cited elsewhere, not changed: 0
+Moved 1 requirement. Trace check: OK: 3 requirements before, 3 after, 1 mapped; files, marker counts and scenario fragments are the same.
+Mapping: requirements/mappings/move-2026-12-26-2.yml
+Run okfreq update-coverage and okfreq lint to refresh generated fields and indexes.
+(exit 0)

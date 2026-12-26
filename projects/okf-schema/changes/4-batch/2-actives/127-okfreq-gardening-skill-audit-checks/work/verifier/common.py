@@ -8,7 +8,7 @@ import stat
 import subprocess
 from pathlib import Path
 
-WORKTREE = Path("C:/Users/gaeta/Projets/okf-schema.worktrees/batch-03-CR-127")
+WORKTREE = Path.home() / "Projets/okf-schema.worktrees/batch-03-CR-127"
 HERE = Path(__file__).resolve().parent
 SCRATCH = HERE.parent / "scratch"
 OKFREQ = WORKTREE / ".venv/Scripts/okfreq.exe"

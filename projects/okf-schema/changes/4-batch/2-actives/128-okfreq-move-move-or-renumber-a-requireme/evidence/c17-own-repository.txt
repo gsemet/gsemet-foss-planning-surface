@@ -1,0 +1,86 @@
+# CR-128 C17: SwRS-OKFSCHEMA-CORE-010 moved to okfreq on a disposable copy of this repository
+
+Markers before: 2 @implements_req, 26 @tests_req, 6 files, 28 naming the old ID
+  src/okf_schema/_internal/utils.py: 1
+  src/okf_schema/api.py: 1
+  tests/test_api.py: 10
+  tests/test_cli_remaining.py: 2
+  tests/test_edge_cases.py: 1
+  tests/test_okf03_boundary.py: 13
+
+$ okfreq move SwRS-OKFSCHEMA-CORE-010 --scope okfreq
+SwRS-OKFSCHEMA-CORE-010 -> SwRS-OKFSCHEMA-OKFREQ-023 (scope core -> okfreq)
+  requirements/tiers/swrs/core/SwRS-OKFSCHEMA-CORE-010.md
+  -> requirements/tiers/swrs/okfreq/SwRS-OKFSCHEMA-OKFREQ-023.md
+Requirements that name it: 3
+  requirements/tiers/strs/core/StRS-OKFSCHEMA-CORE-002.md
+  requirements/tiers/swrs/core/SwRS-OKFSCHEMA-CORE-005.md
+  requirements/tiers/swrs/core/SwRS-OKFSCHEMA-CORE-006.md
+Markers: 28 in 6 files
+  src/okf_schema/_internal/utils.py: 1
+  src/okf_schema/api.py: 1
+  tests/test_api.py: 10
+  tests/test_cli_remaining.py: 2
+  tests/test_edge_cases.py: 1
+  tests/test_okf03_boundary.py: 13
+Cited elsewhere, not changed: 1
+  docs/source/explanation/project-feature-coverage.md:46: SwRS-OKFSCHEMA-CORE-010
+tiers/log.md keeps 4 links to the old files; okfreq validate reports them as W2 warnings.
+Nothing was written. Pass --yes to apply.
+(exit 0)
+
+$ okfreq move SwRS-OKFSCHEMA-CORE-010 --scope okfreq --yes
+SwRS-OKFSCHEMA-CORE-010 -> SwRS-OKFSCHEMA-OKFREQ-023 (scope core -> okfreq)
+  requirements/tiers/swrs/core/SwRS-OKFSCHEMA-CORE-010.md
+  -> requirements/tiers/swrs/okfreq/SwRS-OKFSCHEMA-OKFREQ-023.md
+Requirements that name it: 3
+  requirements/tiers/strs/core/StRS-OKFSCHEMA-CORE-002.md
+  requirements/tiers/swrs/core/SwRS-OKFSCHEMA-CORE-005.md
+  requirements/tiers/swrs/core/SwRS-OKFSCHEMA-CORE-006.md
+Markers: 28 in 6 files
+  src/okf_schema/_internal/utils.py: 1
+  src/okf_schema/api.py: 1
+  tests/test_api.py: 10
+  tests/test_cli_remaining.py: 2
+  tests/test_edge_cases.py: 1
+  tests/test_okf03_boundary.py: 13
+Cited elsewhere, not changed: 1
+  docs/source/explanation/project-feature-coverage.md:46: SwRS-OKFSCHEMA-CORE-010
+tiers/log.md keeps 4 links to the old files; okfreq validate reports them as W2 warnings.
+Moved 1 requirement. Trace check: OK: 43 requirements before, 43 after, 1 mapped; files, marker counts and scenario fragments are the same.
+Mapping: requirements/mappings/move-2026-12-26-1.yml
+Run okfreq update-coverage and okfreq lint to refresh generated fields and indexes.
+(exit 0)
+
+Markers after: 2 @implements_req, 26 @tests_req, 6 files, 0 naming the old ID
+  src/okf_schema/_internal/utils.py: 1
+  src/okf_schema/api.py: 1
+  tests/test_api.py: 10
+  tests/test_cli_remaining.py: 2
+  tests/test_edge_cases.py: 1
+  tests/test_okf03_boundary.py: 13
+
+Same files, numbers and fragments, only the ID changed: True
+
+$ okfreq trace-compare ../trace-before.json ../trace-after.json --mapping requirements/mappings/move-2026-12-26-1.yml
+OK: 43 requirements before, 43 after, 1 mapped; files, marker counts and scenario fragments are the same.
+(exit 0)
+
+$ git diff --numstat requirements/config.yml
+2	0	requirements/config.yml
+(exit 0)
+
+After update-coverage and lint, `okfreq lint --check --check-links` reports:
+  4 W2 warnings, all in tiers/log.md: True
+  0 indexes would change
+  0 requirement OKF projections would change
+
+$ okfreq update-coverage requirements --check
+0 files would change
+(exit 0)
+
+## The repository itself
+
+SwRS-OKFSCHEMA-CORE-010.md still there: True
+changes under requirements/tiers/swrs/core: none
+mappings folder created: False
