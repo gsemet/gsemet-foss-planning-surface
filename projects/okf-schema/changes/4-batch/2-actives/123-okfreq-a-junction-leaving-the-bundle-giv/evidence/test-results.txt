@@ -1,0 +1,23 @@
+Windows, Python 3.12.10: uv run --no-sync -- pytest -n 16
+TOTAL                                          7323    201   2826    170    96%
+Required test coverage of 95% reached. Total coverage: 96.19%
+SKIPPED [1] tests\test_acceptance_core.py:82: Acceptance tests run the installed POSIX console scripts
+SKIPPED [1] tests\test_acceptance_core.py:101: Acceptance tests run the installed POSIX console scripts
+SKIPPED [1] tests\test_acceptance_core.py:124: Acceptance tests run the installed POSIX console scripts
+SKIPPED [1] tests\test_acceptance_core.py:167: Acceptance tests run the installed POSIX console scripts
+SKIPPED [1] tests\test_acceptance_core.py:224: Acceptance tests run the installed POSIX console scripts
+SKIPPED [1] tests\test_acceptance_core.py:251: Acceptance tests run the installed POSIX console scripts
+SKIPPED [1] tests\test_acceptance_core.py:272: Acceptance tests run the installed POSIX console scripts
+SKIPPED [1] tests\test_acceptance_core.py:355: Acceptance tests run the installed POSIX console scripts
+SKIPPED [1] tests\test_acceptance_core.py:411: Acceptance tests run the installed POSIX console scripts
+SKIPPED [1] tests\test_acceptance_okfkb.py:59: Acceptance tests run the installed POSIX console scripts
+SKIPPED [1] tests\test_acceptance_okfkb.py:99: Acceptance tests run the installed POSIX console scripts
+SKIPPED [1] tests\test_acceptance_okfreq.py:97: Acceptance tests run the installed POSIX console scripts
+SKIPPED [1] tests\test_acceptance_okfreq.py:133: Acceptance tests run the installed POSIX console scripts
+SKIPPED [1] tests\test_acceptance_okfreq.py:181: Acceptance tests run the installed POSIX console scripts
+SKIPPED [1] tests\test_acceptance_okfreq.py:250: Acceptance tests run the installed POSIX console scripts
+SKIPPED [1] tests\test_acceptance_okfreq.py:336: Acceptance tests run the installed POSIX console scripts
+================ 2468 passed, 16 skipped in 287.35s (0:04:47) =================
+
+Windows, Python 3.13.18: uv run --isolated --python 3.13 --all-groups pytest tests/test_okfreq_boundary.py tests/test_okf03_boundary.py tests/test_public_specs.py -n 4 (diagram extra not needed by these files)
+489 passed in 95.69s (0:01:35)

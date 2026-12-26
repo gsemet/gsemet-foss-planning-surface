@@ -1,0 +1,41 @@
+## Description
+
+A directory junction under `tiers/` that leads outside the bundle made okfreq exit 1 with "missing or invalid mapping frontmatter", blaming a file the project does not own. Every okfreq command that loads the requirements now gives the same refusal as `okf-schema`, "Concept path is outside the bundle", with exit code 2. It reads nothing behind the link and writes nothing.
+
+The check is the one `okf-schema` already uses, now called by the okfreq loader before it lists any file. The commands concerned are `validate`, `lint`, `index`, `search`, `trace`, `status`, `graph`, `update-coverage`, `generate-report`, `new strs`, `new swrs`, `archive`, `retire` and `supersede`.
+
+## Type of Change
+
+- [x] Bug fix
+- [x] Breaking change
+- [x] Documentation update
+
+## Impacts
+
+- With a symbolic link that leaves the bundle, `index`, `search`, `trace`, `graph`, `update-coverage`, `status`, `generate-report` and the commands that change requirements now exit 2 where they used to work.
+- A symbolic link to a single file outside the bundle is refused too.
+- `validate` and `lint` print the refusal alone; other errors appear once the link is removed. `validate --json` still prints its JSON object.
+- Python functions that load the requirements now raise `BundleBoundaryError`, which is not a `RequirementError`.
+- `okfreq.core.is_boundary_finding` is removed; nothing used it.
+- A link that stays inside the bundle behaves as before.
+
+## Blast radius
+
+Medium: every okfreq command that loads requirements goes through the changed loader, but only a bundle holding a link that leaves it behaves differently.
+
+## Checklist
+
+- [ ] I have run `just preflight` and all checks pass
+- [x] I have added tests that prove my fix is effective or my feature works
+- [x] I have updated the documentation accordingly
+- [ ] My changes generate no new warnings
+
+## Human decisions
+
+- Refuse junctions and every other directory link leaving the bundle, reusing the existing `okf-schema` check.
+- Links to files are refused too; the refusal is printed alone; the Python API raises `BundleBoundaryError`.
+- A link whose name, or parent folder name, starts with a dot is not checked; this limit is documented.
+
+## Known gaps
+
+- A link whose name, or parent folder name, starts with a dot is not seen by the check and behaves as before.

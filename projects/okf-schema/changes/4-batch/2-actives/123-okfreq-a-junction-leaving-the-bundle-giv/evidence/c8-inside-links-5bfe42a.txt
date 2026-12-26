@@ -1,0 +1,18 @@
+== junction validate: exit 1
+Error: duplicate requirement ID: SwRS-default-001
+
+== junction index: exit 1
+Error: duplicate requirement ID: SwRS-default-001
+
+== junction trace: exit 1
+Error: duplicate requirement ID: SwRS-default-001
+
+== symlink validate: exit 0
+2 requirements, 0 errors, 0 warnings
+
+== symlink index: exit 0
+StRS-default-001
+SwRS-default-001
+
+== symlink trace: exit 0
+implemented: 0; tested: 0; accepted: 0; missing IDs: 0
