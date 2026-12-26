@@ -1,0 +1,7 @@
+✖ an edit of the document reaches the page as a content patch (343.5972ms)
+ℹ tests 9
+ℹ pass 8
+ℹ fail 1
+✖ failing tests:
+✖ an edit of the document reaches the page as a content patch (343.5972ms)
+AssertionError [ERR_ASSERTION]: the page does not carry the identity of the new render

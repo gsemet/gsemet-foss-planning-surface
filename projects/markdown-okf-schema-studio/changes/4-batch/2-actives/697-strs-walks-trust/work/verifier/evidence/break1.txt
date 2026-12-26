@@ -1,0 +1,5 @@
+✖ in an untrusted workspace, the preview opens with restricted reads and the edited text reaches the file (32757.2986ms)
+ℹ tests 9
+ℹ pass 8
+ℹ fail 1
+Error: Timed out after 30000 ms waiting for the save to write the edited text.

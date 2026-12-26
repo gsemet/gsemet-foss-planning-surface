@@ -1,0 +1,18 @@
+faf5868e3da9e5797f2c2cc1c8c64514db5ab5c2
+✔ in an untrusted workspace, the preview opens with restricted reads and the edited text reaches the file (10351.5076ms)
+✔ an image beside the document is shown from an allowed folder (295.7181ms)
+✔ a document with scripts and unsafe HTML is shown without running or loading anything of it (281.3094ms)
+✔ the Copy button of a code block makes the host write the clipboard (1699.4242ms)
+✔ an edit of the document reaches the page as a content patch (327.0379ms)
+✔ the texts Studio shows in the preview speak of the preview and never of Sphinx (234.151ms)
+✔ showing code, maths and diagrams opens no connection (1818.1762ms)
+✔ the bench serves a file only from a folder the session allows (244.963ms)
+✔ the bench gives an untrusted workspace restricted reads (459.2932ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26631.4535
