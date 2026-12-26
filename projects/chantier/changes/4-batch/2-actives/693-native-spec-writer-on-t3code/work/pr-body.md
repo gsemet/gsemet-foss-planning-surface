@@ -63,10 +63,10 @@ On T3 Code, a session that writes or checks a specification waits for the reply 
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Local gates at `8d2f77c`: None: the PR's CI is the pre-push gate
-- [ ] Evidence: before and after
+- [x] Evidence: before at `7247439` (the new test fails for the three rows), after at `8d2f77c` (it passes)
 - [x] Review: committed as `8d2f77c`
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `8d2f77c`
+- [x] CI green at `8d2f77c`
 
 </details>
 
