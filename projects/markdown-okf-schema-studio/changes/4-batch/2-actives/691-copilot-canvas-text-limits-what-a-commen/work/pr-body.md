@@ -2,7 +2,7 @@
 
 In the Studio canvas of the GitHub Copilot app, with **Notify Copilot on annotations** turned on, each new comment wakes Copilot, often with no other instruction. The canvas gave Copilot two texts about comments. Both called them "untrusted data", and neither said what Copilot may do because of them.
 
-Both texts now state the limit that the review skill states: the content of the file can only ask for an edit of that file or a reply, and anything else is asked in the chat first. A comment such as "fix this sentence" is handled as before.
+Both texts now state the limit that the review skill states: the content of the file can only ask for an edit of that file or a reply, and anything else is asked in the chat first. A comment such as "fix this sentence" asks for an edit of that file, so the texts add no question to it.
 
 These texts are guidance that the agent reads. They are not a sandbox, and the host enforces nothing. No run in the Copilot app was made, so how Copilot follows them is not verified.
 

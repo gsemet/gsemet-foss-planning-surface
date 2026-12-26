@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "a37865b3ed453504ada30493f2d858da84d51c4d", "blocking": [], "minor": ["SwRS-DELIV-045.md:46: clause omits the picture exception and puts the static description under While notifications are enabled", "CHANGELOG.md:24: does not say what the picture is an exception to", "pr-body.md:5: states Copilot behaviour"], "confidence": 0.9}
