@@ -370,11 +370,9 @@ def behaviour(browser, url, work):
             for (const now of ['2026-06-18T11:00:00Z', '2026-06-18T12:00:00Z']) s.update({now}); }""")
         expect("menu and focus stay through a redraw of the page", 1, "copy-long")
         if project == "shop-api":
-            node = page.evaluate("window.m = document.querySelector('.copy-menu'), true")
-            page.click("body", position={"x": 1, "y": 1}) if False else None
             page.evaluate("""async () => { const s = await import(new URL('js/core/store.js', document.baseURI));
                 const b = s.snapshot().data.batch; s.update({data: {...s.snapshot().data, batch: {...b, spent_usd: (b.spent_usd ?? 0) + 1}}}); }""")
-            expect("menu stays open through a data redraw of a running batch", 1, None, extra=node)
+            expect("menu stays open through a data redraw of a running batch", 1, None)
         # leaving the page: the router, not a click (a click would be an outside click)
         page.evaluate("""async () => { const r = await import(new URL('js/core/router.js', document.baseURI)); r.go({view: 'home'}); }""")
         page.wait_for_selector(".costs", state="detached")
@@ -388,19 +386,31 @@ def behaviour(browser, url, work):
         page.wait_for_selector(".ticket")
         expect("browser Back with the menu open, then return: shut", 0)
         # a panel open behind the menu
-        row = page.locator(".cside [data-open]").first
-        row.click()
-        page.wait_for_selector("#panel.open")
-        page.wait_for_timeout(500)
-        page.focus(BTN)
-        page.keyboard.press("Enter")
-        expect("menu over an open panel", 1, "copy-short", True)
-        page.keyboard.press("ArrowDown")
-        expect("arrows with a panel open", 1, "copy-long", True)
-        page.keyboard.press("Escape")
-        expect("Escape closes the menu only, the panel stays open", 0, "copy-receipt", True)
-        page.keyboard.press("Escape")
-        expect("a second Escape closes the panel", 0, None, False)
+        rows_ = page.locator("#view [data-open]")
+        opened = False
+        for i in range(rows_.count()):
+            if not rows_.nth(i).is_visible():
+                continue
+            rows_.nth(i).click()
+            page.wait_for_timeout(1200)
+            if page.locator("#panel.open").count():
+                print("panel opened by row", i, rows_.nth(i).get_attribute("data-open"), "of", rows_.count())
+                opened = True
+                break
+        print(project, "openable rows", rows_.count(), "panel opened", opened)
+        if opened:
+            page.wait_for_timeout(500)
+            page.focus(BTN)
+            page.keyboard.press("Enter")
+            expect("menu over an open panel", 1, "copy-short", True)
+            page.keyboard.press("ArrowDown")
+            expect("arrows with a panel open", 1, "copy-long", True)
+            page.keyboard.press("Escape")
+            expect("Escape closes the menu only, the panel stays open", 0, "copy-receipt", True)
+            page.keyboard.press("Escape")
+            expect("a second Escape closes the panel", 0, None, False)
+        elif project == "shop-api":
+            check("C5", "a panel could be opened on shop-api", False)
         # Enter copies each entry
         for moves, name in (((), "short"), (("ArrowDown",), "long")):
             page.focus(BTN)

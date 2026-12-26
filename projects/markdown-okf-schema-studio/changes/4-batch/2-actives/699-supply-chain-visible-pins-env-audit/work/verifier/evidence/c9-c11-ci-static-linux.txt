@@ -1,0 +1,18 @@
+head f8b0fb6b1f6a86d33b692f224bc0a67a28737d6a, CI run 51998280793, job static (ubuntu-26.04), 19:38:03Z to 19:41:26Z
+2026-12-26T19:40:18.0709606Z check:   release-tests          passed   76.2 s
+2026-12-26T19:40:18.0718359Z check:   requirements-lint      passed   103.1 s
+2026-12-26T19:40:18.0829689Z npm --registry=https://registry.npmjs.org/ audit --omit=dev --audit-level=high
+2026-12-26T19:40:18.4266648Z found 0 vulnerabilities
+2026-12-26T19:40:18.4324883Z npm --registry=https://registry.npmjs.org/ --prefix examples/embed-vite audit --omit=dev --audit-level=high
+2026-12-26T19:40:18.6973627Z found 0 vulnerabilities
+2026-12-26T19:40:18.7015214Z node scripts/audit-shipped.mjs
+2026-12-26T19:40:18.7413316Z audit of what ships: building the VSIX (esbuild.mjs)
+2026-12-26T19:40:22.1789746Z audit of what ships: building the embed package (scripts/embed-package.mjs)
+2026-12-26T19:40:25.1935209Z audit of what ships: building the Copilot canvas plugin (scripts/copilot-canvas.mjs)
+2026-12-26T19:40:26.4018236Z audit of what ships: VSIX 273 packages, embed package 281 packages, Copilot canvas plugin 283 packages
+2026-12-26T19:40:26.4019850Z   low advisory GHSA-238p-pmpm-9mq7 (https://github.com/advisories/GHSA-238p-pmpm-9mq7, KaTeX: Existing prototype pollution can bypass trust restrictions) on katex@0.16.47, which does not ship, recorded: This version comes only through @excalidraw/mermaid-to-excalidraw, which scripts/excalidraw-bundle.mjs replaces with an empty module.
+2026-12-26T19:40:26.4021837Z   high advisory GHSA-r5fr-rjxr-66jc (https://github.com/advisories/GHSA-r5fr-rjxr-66jc, lodash vulnerable to Code Injection via `_.template` imports key names) on lodash-es@4.17.21, which does not ship, recorded: This version comes only through @excalidraw/mermaid-to-excalidraw, which scripts/excalidraw-bundle.mjs replaces with an empty module.
+2026-12-26T19:40:26.4023867Z   moderate advisory GHSA-xxjr-mmjv-4gpg (https://github.com/advisories/GHSA-xxjr-mmjv-4gpg, Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions) on lodash-es@4.17.21, which does not ship, recorded: This version comes only through @excalidraw/mermaid-to-excalidraw, which scripts/excalidraw-bundle.mjs replaces with an empty module.
+2026-12-26T19:40:26.4026194Z   moderate advisory GHSA-c859-jr93-m5j4 (https://github.com/advisories/GHSA-c859-jr93-m5j4, minimatch: minimatch.escape() output matches more or less than the literal input) on minimatch@10.2.6, which does not ship, recorded: Only the development tools @vscode/vsce and @stryker-mutator/core use it; no build puts it in what ships.
+2026-12-26T19:40:26.4028072Z   moderate advisory GHSA-g3hv-75wg-m249 (https://github.com/advisories/GHSA-g3hv-75wg-m249, minimatch has potential denial of service via globparts amplification) on minimatch@10.2.6, which does not ship, recorded: Only the development tools @vscode/vsce and @stryker-mutator/core use it; no build puts it in what ships.
+2026-12-26T19:40:26.4029156Z audit of what ships: passed
