@@ -1,0 +1,44 @@
+### C10: the target holds only a killed run's copies
+### its refusal
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\x migrate
+error: migrate: <tmp>/s/projects/x/changes already holds a plan (1-inbox/alpha): nothing written; each of its files is the source's one or its start, as a migrate stopped while copying leaves them: the source holds every byte of that plan, so remove <tmp>/s/projects/x/changes, then run migrate again
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\x migrate --yes
+error: migrate: <tmp>/s/projects/x/changes already holds a plan (1-inbox/alpha): nothing written; each of its files is the source's one or its start, as a migrate stopped while copying leaves them: the source holds every byte of that plan, so remove <tmp>/s/projects/x/changes, then run migrate again
+-> exit 2
+
+clone and surface project unchanged: True 
+
+### the way out, as worded: remove the target's changes/, then run migrate again
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\x migrate --yes
+from <tmp>/x/.agents/changes
+to   <tmp>/s/projects/x/changes
+moved 2 CRs: 1-inbox 2
+deleted, not moved: .gitignore, .lifecycle.lock, STATUS.json, STATUS.md, forge-journal.jsonl
+deleted <tmp>/x/.agents/changes
+left: publication: the planning sync publishes the plan: wait for `planning sync: synced` (`uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/x" sync now`) before the removal's PR
+left: removal: git tracks no file of .agents/changes/ in <tmp>/x: there is nothing to commit
+left: declaration: propose <tmp>/x/AGENTS.md: - planning: file:///<tmp>/s.git, projects/x
+-> exit 0
+
+target .gitignore: True
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\x sync now
+planning sync: synced, pushed 06:58
+-> exit 0
+
+published under projects/x/changes/:
+  projects/x/changes/.gitignore
+  projects/x/changes/1-inbox/alpha/intake/request.md
+  projects/x/changes/1-inbox/beta/intake/request.md
+$ [s] git status --porcelain --ignored projects/x
+!! projects/x/changes/.lifecycle.lock
+!! projects/x/changes/1-inbox/alpha/STATUS.json
+!! projects/x/changes/1-inbox/alpha/work/
+-> exit 0
+
+$ [s] git check-ignore -v projects/x/changes/1-inbox/alpha/work/scratch/kept.txt
+projects/x/changes/.gitignore:26:**/work/scratch/	projects/x/changes/1-inbox/alpha/work/scratch/kept.txt
+-> exit 0
+
+

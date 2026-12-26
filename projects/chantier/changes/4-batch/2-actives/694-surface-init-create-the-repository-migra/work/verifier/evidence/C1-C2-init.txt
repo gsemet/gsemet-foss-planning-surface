@@ -1,0 +1,136 @@
+$ [.] git init --bare -q code.git
+
+-> exit 0
+
+$ [.] git init --bare -q s.git
+
+-> exit 0
+
+$ [demo] git add -A
+warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+-> exit 0
+
+$ [demo] git commit -qm start
+
+-> exit 0
+
+$ [demo] git push -q -u origin main
+
+-> exit 0
+
+$ [demo] git remote set-head origin main
+
+-> exit 0
+
+$ [s] git add -A
+warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+-> exit 0
+
+$ [s] git commit -qm start
+
+-> exit 0
+
+$ [s] git push -q -u origin main
+
+-> exit 0
+
+$ [s] git remote set-head origin main
+
+-> exit 0
+
+### C1: no remote and nothing at checkout.yml's path
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\fresh init
+created projects/fresh/project.md
+created projects/fresh/checkout.yml
+created projects/fresh/chantier.yaml
+created projects/fresh/changes/1-inbox
+created projects/fresh/changes/2-backlog
+created projects/fresh/changes/3-ready
+created projects/fresh/changes/4-batch/1-pending
+created projects/fresh/changes/4-batch/2-actives
+created projects/fresh/changes/4-batch/3-done
+created projects/fresh/changes/5-archives
+created projects/fresh/changes/6-trash
+propose <tmp>/fresh/AGENTS.md: - planning: file:///<tmp>/s.git, projects/fresh
+propose README.md: | [fresh](projects/fresh/project.md) | <description> |
+left: no remote: create one, then run init again with --remote <url>
+left: nothing at <tmp>/fresh: edit repo: and worktrees: in projects/fresh/checkout.yml
+left: to create it, on the user's yes: gh repo create fresh --private --add-readme
+left: (on GitLab instead: glab repo create fresh --private --readme --skipGitInit)
+left: then clone it: git clone <the URL it printed> "<tmp>/fresh"
+left: then run: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/fresh" init --remote <the URL it printed>
+left: planning sync not running: what was written is not published until a Chantier Board starts
+planning sync: not running: written on this machine, not published; a Chantier Board started later publishes it
+-> exit 0
+
+### C1: fresh exists on disk: False
+### C2: a repository at that path with no origin
+$ [.] git init -q fresh
+
+-> exit 0
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\fresh init
+exists  projects/fresh/project.md
+exists  projects/fresh/checkout.yml
+exists  projects/fresh/chantier.yaml
+exists  projects/fresh/changes/1-inbox
+exists  projects/fresh/changes/2-backlog
+exists  projects/fresh/changes/3-ready
+exists  projects/fresh/changes/4-batch/1-pending
+exists  projects/fresh/changes/4-batch/2-actives
+exists  projects/fresh/changes/4-batch/3-done
+exists  projects/fresh/changes/5-archives
+exists  projects/fresh/changes/6-trash
+propose <tmp>/fresh/AGENTS.md: - planning: file:///<tmp>/s.git, projects/fresh
+propose README.md: | [fresh](projects/fresh/project.md) | <description> |
+left: no remote: create one, then run init again with --remote <url>
+left: no long gate command: the clone's root chantier.yaml has no long_gate.commands; see help init-checks
+left: planning sync not running: what was written is not published until a Chantier Board starts
+planning sync: not running: written on this machine, not published; a Chantier Board started later publishes it
+-> exit 0
+
+### the surface's project of the real run
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\demo init --remote <tmp>\code.git
+created projects/demo/project.md
+created projects/demo/checkout.yml
+created projects/demo/chantier.yaml
+created projects/demo/changes/1-inbox
+created projects/demo/changes/2-backlog
+created projects/demo/changes/3-ready
+created projects/demo/changes/4-batch/1-pending
+created projects/demo/changes/4-batch/2-actives
+created projects/demo/changes/4-batch/3-done
+created projects/demo/changes/5-archives
+created projects/demo/changes/6-trash
+propose <tmp>/code/AGENTS.md: - planning: file:///<tmp>/s.git, projects/demo
+propose README.md: | [demo](projects/demo/project.md) | <description> |
+left: clone missing: on the user's yes, run git clone <tmp>/code.git "<tmp>/code"
+left: planning sync not running: what was written is not published until a Chantier Board starts
+planning sync: not running: written on this machine, not published; a Chantier Board started later publishes it
+-> exit 0
+
+$ [s] git add -A
+warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'projects/demo/changes/.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'projects/demo/chantier.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'projects/demo/checkout.yml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'projects/demo/project.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'projects/fresh/changes/.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'projects/fresh/chantier.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'projects/fresh/checkout.yml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'projects/fresh/project.md', LF will be replaced by CRLF the next time Git touches it
+-> exit 0
+
+$ [s] git commit -qm projects
+
+-> exit 0
+
+$ [s] git push -q
+
+-> exit 0
+
+repo: ../../../code/
+worktrees: ../../../code.worktrees/

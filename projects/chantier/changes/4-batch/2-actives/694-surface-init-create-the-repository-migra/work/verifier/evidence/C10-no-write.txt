@@ -1,0 +1,36 @@
+### C10: a live Board entry (prepared, this probe's own process)
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+error: migrate: a Chantier Board of <tmp>/t runs (PID 24864, 127.0.0.1:1): nothing written; stop it (Ctrl-C where it runs, or taskkill /PID 24864 /T /F on the user's yes), then run migrate again
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate --yes
+error: migrate: a Chantier Board of <tmp>/t runs (PID 24864, 127.0.0.1:1): nothing written; stop it (Ctrl-C where it runs, or taskkill /PID 24864 /T /F on the user's yes), then run migrate again
+-> exit 2
+
+clone (every byte, .git too) and surface project unchanged: True 
+
+### C10: a specification being written (work/specifying)
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+error: migrate: a specification is being written in <tmp>/t/.agents/changes (work/specifying: alpha): nothing written; end it, or remove a marker no agent writes under, then run migrate again
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate --yes
+error: migrate: a specification is being written in <tmp>/t/.agents/changes (work/specifying: alpha): nothing written; end it, or remove a marker no agent writes under, then run migrate again
+-> exit 2
+
+clone (every byte, .git too) and surface project unchanged: True 
+
+### the profile row's way out: --profile local
+$ [s] uv run --no-sync --project <worktree> chantier --profile local --project <tmp>\s\projects\t migrate
+dry run: nothing changed; on the user's yes: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/t" migrate --yes
+from <tmp>/t/.agents/changes
+to   <tmp>/s/projects/t/changes
+would move 1 CR: 1-inbox 1
+would delete, not moved: .gitignore, .lifecycle.lock, STATUS.json, STATUS.md, forge-journal.jsonl
+would delete <tmp>/t/.agents/changes
+left: publication: the planning sync will publish the plan on the surface, what was kept only on this machine until now included: wait for `planning sync: synced` (`uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/t" sync now`) before the removal's PR
+left: removal: git tracks no file of .agents/changes/ in <tmp>/t: there is nothing to commit
+left: declaration: propose <tmp>/t/AGENTS.md: - planning: file:///<tmp>/s.git, projects/t
+-> exit 0
+
+surface state restored

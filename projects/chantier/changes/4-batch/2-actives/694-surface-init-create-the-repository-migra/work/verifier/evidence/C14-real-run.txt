@@ -1,0 +1,68 @@
+### C14: the checkout before the removal
+$ [code] git status --short --branch
+## main...origin/main
+ D .agents/changes/.gitignore
+ D .agents/changes/1-inbox/101-inbox-one/intake/request.md
+ D .agents/changes/5-archives/105-archived-one/intake/request.md
+ D .agents/changes/kept-notes.md
+-> exit 0
+
+$ [code] git worktree add -q <tmp>\removal -b remove-plan origin/main
+
+-> exit 0
+
+$ [removal] git rm -qr .agents/changes
+
+-> exit 0
+
+$ [removal] git commit -qm remove the plan, moved to the surface
+
+-> exit 0
+
+$ [removal] git show --stat --format=%s HEAD
+remove the plan, moved to the surface
+
+ .agents/changes/.gitignore                         | 29 ----------------------
+ .../1-inbox/101-inbox-one/intake/request.md        |  3 ---
+ .../5-archives/105-archived-one/intake/request.md  |  3 ---
+ .agents/changes/kept-notes.md                      |  1 -
+ 4 files changed, 36 deletions(-)
+-> exit 0
+
+$ [removal] git push -q origin remove-plan
+
+-> exit 0
+
+$ [removal] git push -q origin remove-plan:main
+
+-> exit 0
+
+$ [code] git worktree remove <tmp>\removal
+
+-> exit 0
+
+### C14: the fast-forward pull
+$ [code] git pull --ff-only
+Updating 6a4fd9b..dda74c4
+Fast-forward
+ .agents/changes/.gitignore                         | 29 ----------------------
+ .../1-inbox/101-inbox-one/intake/request.md        |  3 ---
+ .../5-archives/105-archived-one/intake/request.md  |  3 ---
+ .agents/changes/kept-notes.md                      |  1 -
+ 4 files changed, 36 deletions(-)
+ delete mode 100644 .agents/changes/.gitignore
+ delete mode 100644 .agents/changes/1-inbox/101-inbox-one/intake/request.md
+ delete mode 100644 .agents/changes/5-archives/105-archived-one/intake/request.md
+ delete mode 100644 .agents/changes/kept-notes.md
+-> exit 0
+
+$ [code] git status --short --branch
+## main...origin/main
+-> exit 0
+
+$ [code] git ls-files .agents
+
+-> exit 0
+
+.agents/changes exists in the main checkout: False
+main == origin/main: ['dda74c4a82179bcd065cb793d771dc208614d969', 'dda74c4a82179bcd065cb793d771dc208614d969']

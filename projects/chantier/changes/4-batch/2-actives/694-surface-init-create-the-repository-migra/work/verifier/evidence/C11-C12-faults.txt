@@ -1,0 +1,60 @@
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\demo sync now
+planning sync: synced, pushed 06:57
+-> exit 0
+
+### C11: a source file cannot be read while copying (byte-range lock on the last CR)
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\c migrate --yes
+error: migrate: the copy failed ([Errno 13] Permission denied): the source is whole and what this run copied was removed; fix the cause, then run migrate again
+-> exit 4
+
+source byte-identical: True
+target as before, no CR: True
+### C11: the second run; C13: git ignores the folder
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\c migrate --yes
+from <tmp>/c/.agents/changes
+to   <tmp>/s/projects/c/changes
+moved 3 CRs: 1-inbox 3
+deleted, not moved: .gitignore, .lifecycle.lock, STATUS.json, STATUS.md, forge-journal.jsonl
+deleted <tmp>/c/.agents/changes
+left: publication: the planning sync publishes the plan: wait for `planning sync: synced` (`uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/c" sync now`) before the removal's PR
+left: removal: git tracks no file of .agents/changes/ in <tmp>/c: there is nothing to commit
+left: declaration: propose <tmp>/c/AGENTS.md: - planning: file:///<tmp>/s.git, projects/c
+-> exit 0
+
+source folder exists: False
+clone status before and after: '' ''
+### C11: a copied source file cannot be deleted (held open)
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\d migrate --yes
+from <tmp>/d/.agents/changes
+to   <tmp>/s/projects/d/changes
+moved 3 CRs: 1-inbox 3
+deleted, not moved: .gitignore, .lifecycle.lock, STATUS.json, STATUS.md, forge-journal.jsonl
+not complete: the plan is in <tmp>/s/projects/d/changes, but <tmp>/d/.agents/changes is not empty
+could not delete, do it by hand:
+  <tmp>/d/.agents/changes/1-inbox/beta/intake/request.md
+left: publication: the planning sync publishes the plan: wait for `planning sync: synced` (`uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/d" sync now`) before the removal's PR
+left: removal: git tracks no file of .agents/changes/ in <tmp>/d: there is nothing to commit
+left: declaration: propose <tmp>/d/AGENTS.md: - planning: file:///<tmp>/s.git, projects/d
+-> exit 4
+
+plan whole in the target: True
+left in the source: ['1-inbox', '1-inbox/beta', '1-inbox/beta/intake', '1-inbox/beta/intake/request.md']
+### the next run, file released
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\d migrate
+error: migrate: <tmp>/s/projects/d/changes already holds a plan (1-inbox/alpha and 2 more): nothing written; migrate merges nothing, and no command moves one plan into another
+-> exit 2
+
+### C12: no rename possible between the clone and the surface
+probe: rename across the two folders raises EXDEV
+from <tmp>/e/.agents/changes
+to   <tmp>/s/projects/e/changes
+moved 3 CRs: 1-inbox 3
+deleted, not moved: .gitignore, .lifecycle.lock, STATUS.json, STATUS.md, forge-journal.jsonl
+deleted <tmp>/e/.agents/changes
+left: publication: the planning sync publishes the plan: wait for `planning sync: synced` (`uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/e" sync now`) before the removal's PR
+left: removal: git tracks no file of .agents/changes/ in <tmp>/e: there is nothing to commit
+left: declaration: propose <tmp>/e/AGENTS.md: - planning: file:///<tmp>/s.git, projects/e
+-> exit 0
+every file in the target: True
+source folder exists: False
+

@@ -1,0 +1,18 @@
+from <tmp>/y/.agents/changes
+to   <tmp>/s/projects/y/changes
+moved 1 CR: 1-inbox 1
+deleted, not moved: .gitignore, .lifecycle.lock, STATUS.json, STATUS.md, forge-journal.jsonl
+git repository in 1-inbox/alpha/work/nested: it blocks the planning sync while it is there
+not complete: the plan is in <tmp>/s/projects/y/changes, but <tmp>/y/.agents/changes is not empty
+kept, changed or new since the copy (not in the target as it is): copy there what you want of it, then delete:
+  <tmp>/y/.agents/changes/1-inbox/alpha/intake/request.md
+  <tmp>/y/.agents/changes/1-inbox/alpha/late.md
+left: publication: the planning sync publishes the plan: wait for `planning sync: synced` (`uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/y" sync now`) before the removal's PR
+left: removal: git tracks no file of .agents/changes/ in <tmp>/y: there is nothing to commit
+left: declaration: propose <tmp>/y/AGENTS.md: - planning: file:///<tmp>/s.git, projects/y
+planning sync: pending: not pushed yet (4 paths)
+-> exit 4
+left in the source: ['1-inbox/alpha/intake/request.md', '1-inbox/alpha/late.md']
+the changed file keeps the late line: True
+nested repository moved: True
+

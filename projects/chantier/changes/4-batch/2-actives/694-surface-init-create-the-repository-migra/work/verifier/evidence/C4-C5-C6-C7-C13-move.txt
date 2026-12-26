@@ -1,0 +1,180 @@
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\demo sync now
+planning sync: synced, never pushed
+-> exit 0
+
+### C4: the clone holds CRs, the surface's project none
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\demo init
+exists  projects/demo/project.md
+exists  projects/demo/checkout.yml
+exists  projects/demo/chantier.yaml
+exists  projects/demo/changes/1-inbox
+exists  projects/demo/changes/2-backlog
+exists  projects/demo/changes/3-ready
+exists  projects/demo/changes/4-batch/1-pending
+exists  projects/demo/changes/4-batch/2-actives
+exists  projects/demo/changes/4-batch/3-done
+exists  projects/demo/changes/5-archives
+exists  projects/demo/changes/6-trash
+propose <tmp>/code/AGENTS.md: - planning: file:///<tmp>/s.git, projects/demo
+propose README.md: | [demo](projects/demo/project.md) | <description> |
+left: 6 CRs still in <tmp>/code/.agents/changes/: run migrate: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/demo" migrate
+left: no long gate command: the clone's root chantier.yaml has no long_gate.commands; see help init-checks
+-> exit 0
+
+$ [code] git status --porcelain
+?? .agents/changes/2-backlog/
+?? .agents/changes/3-ready/
+?? .agents/changes/6-trash/
+?? .agents/changes/my-folder/
+?? .agents/changes/restored.json
+-> exit 0
+
+### C10: a specification being written
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\demo migrate
+error: migrate: a specification is being written in <tmp>/code/.agents/changes (work/specifying: 104-ready-one): nothing written; end it, or remove a marker no agent writes under, then run migrate again
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\demo migrate --yes
+error: migrate: a specification is being written in <tmp>/code/.agents/changes (work/specifying: 104-ready-one): nothing written; end it, or remove a marker no agent writes under, then run migrate again
+-> exit 2
+
+$ [.] cmd /c mklink /J <tmp>\code\.agents\changes\3-ready\107-ready-one\work\out <tmp>\outside
+Jonction cr��e pour <tmp>\code\.agents\changes\3-ready\107-ready-one\work\out <<===>> <tmp>\outside
+-> exit 0
+
+$ [.] cmd /c mklink /J <tmp>\code\.agents\changes\shared <tmp>\outside
+Jonction cr��e pour <tmp>\code\.agents\changes\shared <<===>> <tmp>\outside
+-> exit 0
+
+### validate on the source
+$ [code] uv run --no-sync --project <worktree> chantier validate
+7 gap(s) in 6 CRs
+gap 1-inbox/101-inbox-one: no summary → summary set 1-inbox/101-inbox-one --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 2-backlog/P1/102-backlog-one: no summary → summary set 2-backlog/P1/102-backlog-one --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 2-backlog/P4/103-backlog-four: no summary → summary set 2-backlog/P4/103-backlog-four --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 3-ready/107-ready-one: no summary → summary set 3-ready/107-ready-one --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 3-ready/107-ready-one/empty: not in a CR folder's layout (concepts.md, "Change Request")
+gap 3-ready/107-ready-one/notes.md: not in a CR folder's layout (concepts.md, "Change Request")
+gap 3-ready/107-ready-one/seat.json: not in a CR folder's layout (concepts.md, "Change Request")
+-> exit 0
+
+### C5: the dry run
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\demo migrate
+dry run: nothing changed; on the user's yes: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/demo" migrate --yes
+from <tmp>/code/.agents/changes
+to   <tmp>/s/projects/demo/changes
+would move 6 CRs: 1-inbox 1, 2-backlog/P1 1, 2-backlog/P4 1, 3-ready 1, 5-archives 1, 6-trash 1
+would move: 1 batch record, restored.json, .batch-number, issues.json
+would move, unknown to chantier: kept-notes.md, my-folder/
+would delete, not moved: .closing-batch-00, .gitignore, .lifecycle.lock, STATUS.json, STATUS.md, arrivals-told.json, board-seen.jsonl, forge-journal.jsonl, seat.json
+link 3-ready/107-ready-one/work/out: not followed and not moved; its target is untouched
+link shared: not followed and not moved; its target is untouched
+would delete <tmp>/code/.agents/changes
+left: publication: the planning sync will publish the plan on the surface, what was kept only on this machine until now included: wait for `planning sync: synced` (`uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/demo" sync now`) before the removal's PR
+left: removal: git tracks 4 files of .agents/changes/ in <tmp>/code: commit the removal on a branch, from a worktree of the clone, and open a PR; until it is merged and pulled the checkout shows them deleted: restore none
+left: declaration: propose <tmp>/code/AGENTS.md: - planning: file:///<tmp>/s.git, projects/demo
+-> exit 0
+
+clone unchanged, every byte, .git too: True
+surface project unchanged: True
+### C6: migrate --yes
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\demo migrate --yes
+from <tmp>/code/.agents/changes
+to   <tmp>/s/projects/demo/changes
+moved 6 CRs: 1-inbox 1, 2-backlog/P1 1, 2-backlog/P4 1, 3-ready 1, 5-archives 1, 6-trash 1
+moved: 1 batch record, restored.json, .batch-number, issues.json
+moved, unknown to chantier: kept-notes.md, my-folder/
+deleted, not moved: .closing-batch-00, .gitignore, .lifecycle.lock, STATUS.json, STATUS.md, arrivals-told.json, board-seen.jsonl, forge-journal.jsonl, seat.json
+link 3-ready/107-ready-one/work/out: not followed and not moved; its target is untouched
+link shared: not followed and not moved; its target is untouched
+deleted <tmp>/code/.agents/changes
+left: publication: the planning sync publishes the plan: wait for `planning sync: synced` (`uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/demo" sync now`) before the removal's PR
+left: removal: git tracks 4 files of .agents/changes/ in <tmp>/code: commit the removal on a branch, from a worktree of the clone, and open a PR; until it is merged and pulled the checkout shows them deleted: restore none
+left: declaration: propose <tmp>/code/AGENTS.md: - planning: file:///<tmp>/s.git, projects/demo
+-> exit 0
+
+C13: clone HEAD, refs and index bytes unchanged: True
+source folder exists: False
+outside the link: ['kept.txt']
+C6: entries that must move: 53, missing or different in the target: []
+  moved .batch-number 4355a46b19d3
+  moved 1-inbox/101-inbox-one/intake/request.md 44e6eefb275f
+  moved 2-backlog/P1/102-backlog-one/intake/request.md 8dfdd47327b1
+  moved 2-backlog/P4/103-backlog-four/intake/request.md e39b910392df
+  moved 3-ready/107-ready-one/03-change-spec.md a833d088f991
+  moved 3-ready/107-ready-one/STATUS.json 95e31ea229bd
+  moved 3-ready/107-ready-one/STATUS.md 19eebf75fdae
+  moved 3-ready/107-ready-one/formerly.json dec8e5caf4c2
+  moved 3-ready/107-ready-one/intake/request.md 4744d63fa1c5
+  moved 3-ready/107-ready-one/notes.md 1e2663a23e78
+  moved 3-ready/107-ready-one/seat.json 4710650c1463
+  moved 3-ready/107-ready-one/work/gates/g.log b53de24efca8
+  moved 3-ready/107-ready-one/work/notes.md c7885f374722
+  moved 3-ready/107-ready-one/work/run.log f238eb515393
+  moved 3-ready/107-ready-one/work/scratch/kept.txt a27110a155b1
+  moved 5-archives/105-archived-one/intake/request.md 1790b368a869
+  moved 5-archives/batches/batch-01.json f0877fbb7471
+  moved 5-archives/batches/batch-01.md 3a8960508b52
+  moved 6-trash/106-dropped/intake/request.md 26132b41fb23
+  moved issues.json ca3d163bab05
+  moved kept-notes.md a70b89b29140
+  moved my-folder/deep/x.bin 4c6a777d3256
+  moved restored.json 3da17e273702
+in the target and not moved from the source: ['.gitignore', '.lifecycle.lock']
+links in the target: []
+target .gitignore differs from the source's: False
+### C7: validate on the target
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\demo validate
+7 gap(s) in 6 CRs
+gap 1-inbox/101-inbox-one: no summary → summary set 1-inbox/101-inbox-one --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 2-backlog/P1/102-backlog-one: no summary → summary set 2-backlog/P1/102-backlog-one --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 2-backlog/P4/103-backlog-four: no summary → summary set 2-backlog/P4/103-backlog-four --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 3-ready/107-ready-one: no summary → summary set 3-ready/107-ready-one --title "<at most 72 characters>" --summary "<at most 300 characters: the CR's state now>"
+gap 3-ready/107-ready-one/empty: not in a CR folder's layout (concepts.md, "Change Request")
+gap 3-ready/107-ready-one/notes.md: not in a CR folder's layout (concepts.md, "Change Request")
+gap 3-ready/107-ready-one/seat.json: not in a CR folder's layout (concepts.md, "Change Request")
+-> exit 0
+
+### the planning sync publishes
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\demo sync now
+planning sync: synced, pushed 06:52
+-> exit 0
+
+$ [s] git status --porcelain
+
+-> exit 0
+
+published under projects/demo/changes/ on the bare remote:
+  .gitignore
+  1-inbox/101-inbox-one/intake/request.md
+  2-backlog/P1/102-backlog-one/intake/request.md
+  2-backlog/P4/103-backlog-four/intake/request.md
+  3-ready/107-ready-one/03-change-spec.md
+  3-ready/107-ready-one/formerly.json
+  3-ready/107-ready-one/intake/request.md
+  3-ready/107-ready-one/notes.md
+  3-ready/107-ready-one/work/notes.md
+  5-archives/105-archived-one/intake/request.md
+  5-archives/batches/batch-01.json
+  5-archives/batches/batch-01.md
+  6-trash/106-dropped/intake/request.md
+  kept-notes.md
+  my-folder/deep/x.bin
+  restored.json
+### init again
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\demo init
+exists  projects/demo/project.md
+exists  projects/demo/checkout.yml
+exists  projects/demo/chantier.yaml
+exists  projects/demo/changes/1-inbox
+exists  projects/demo/changes/2-backlog
+exists  projects/demo/changes/3-ready
+exists  projects/demo/changes/4-batch/1-pending
+exists  projects/demo/changes/4-batch/2-actives
+exists  projects/demo/changes/4-batch/3-done
+exists  projects/demo/changes/5-archives
+exists  projects/demo/changes/6-trash
+propose <tmp>/code/AGENTS.md: - planning: file:///<tmp>/s.git, projects/demo
+propose README.md: | [demo](projects/demo/project.md) | <description> |
+left: no long gate command: the clone's root chantier.yaml has no long_gate.commands; see help init-checks
+-> exit 0

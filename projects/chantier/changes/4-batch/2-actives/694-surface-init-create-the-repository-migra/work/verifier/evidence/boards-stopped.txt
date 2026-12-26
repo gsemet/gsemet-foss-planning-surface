@@ -1,0 +1,14 @@
+board of code: PID 47372, port 51305: POST board.stop (<key>)
+answer 200
+board entry in board.json: gone
+address no longer answers: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+board of t: PID 16504, port 8766: POST board.stop (<key>)
+answer 200
+board entry in board.json: gone
+address no longer answers: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+board of s: PID 55336, port 51245: POST board.stop (<key>)
+answer 200
+board entry in board.json: gone
+address no longer answers: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée

@@ -1,0 +1,85 @@
+### C8: running batch
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\demo migrate
+error: migrate: batch-01 is running in <tmp>/code/.agents/changes: nothing written; end the batch and close it from a session in the clone, then run migrate again
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\demo migrate --yes
+error: migrate: batch-01 is running in <tmp>/code/.agents/changes: nothing written; end the batch and close it from a session in the clone, then run migrate again
+-> exit 2
+
+fingerprint of the source and the target unchanged: True 
+
+$ [code] uv run --no-sync --project <worktree> chantier pause --batch 1
+error: pause --epoch <n>: the steering session's command; <n> is your number as Foreman of the batch (Foreman n°<n>)
+-> exit 2
+
+### C8: paused batch
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\demo migrate
+error: migrate: batch-01 is running in <tmp>/code/.agents/changes: nothing written; end the batch and close it from a session in the clone, then run migrate again
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\demo migrate --yes
+error: migrate: batch-01 is running in <tmp>/code/.agents/changes: nothing written; end the batch and close it from a session in the clone, then run migrate again
+-> exit 2
+
+fingerprint of the source and the target unchanged: True 
+
+$ [code] uv run --no-sync --project <worktree> chantier close --batch 1 --yes --unpriced
+error: cannot close batch-01, something still runs: CR-107 is queued, not merged, done or cancelled. Nothing was deleted. Run `close` again once none of these runs.
+-> exit 2
+
+['3-ready', '4-batch', '4-batch/.lock', '4-batch/1-pending', '4-batch/1-pending/107-ready-one', '4-batch/1-pending/107-ready-one/03-change-spec.md', '4-batch/1-pending/107-ready-one/STATUS.json', '4-batch/1-pending/107-ready-one/STATUS.md', '4-batch/1-pending/107-ready-one/intake', '4-batch/1-pending/107-ready-one/intake/request.md', '4-batch/1-pending/107-ready-one/seat.json', '4-batch/1-pending/107-ready-one/work', '4-batch/1-pending/107-ready-one/work/gates', '4-batch/1-pending/107-ready-one/work/gates/g.log', '4-batch/1-pending/107-ready-one/work/notes.md', '4-batch/1-pending/107-ready-one/work/run.log', '4-batch/1-pending/107-ready-one/work/scratch', '4-batch/1-pending/107-ready-one/work/scratch/kept.txt', '4-batch/2-actives', '4-batch/3-done', '4-batch/STATUS.json', '4-batch/STATUS.md', '4-batch/batch.json', '4-batch/brief.md', '4-batch/events.jsonl', '5-archives', '5-archives/105-archived-one', '5-archives/105-archived-one/intake', '5-archives/105-archived-one/intake/request.md', '5-archives/batches', '5-archives/batches/batch-01.json']
+
+$ [code] uv run --no-sync --project <worktree> chantier order drop CR-107 --note ready --batch 1
+[chief-of-staff→foreman] order O-1: drop CR-107 3-ready
+dropped CR-107 to 3-ready: 3-ready/107-ready-one
+paused batch-01: every CR is merged or cancelled; cost to date below
+report: <tmp>\code\.agents\changes\4-batch\STATUS.md
+Spent: unknown (no steering transcript recorded)
+next: the retro is offered to the user, drafted only on their yes; then offer the close (`chantier close`, then `close --yes` on the user's yes)
+-> exit 0
+
+$ [code] uv run --no-sync --project <worktree> chantier cancel CR-107 --batch 1 --epoch 0
+cancelled CR-107 to 3-ready; stopped 0: none
+-> exit 0
+
+$ [code] uv run --no-sync --project <worktree> chantier pause --batch 1 --epoch 0
+error: batch-01 is already paused (at 2026-12-26T05:51:34Z): `order add` adds work, the first `take` sets it running again, then `pause --epoch <n>` runs again
+-> exit 2
+
+### C8: paused batch
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\demo migrate
+error: migrate: batch-01 is paused in <tmp>/code/.agents/changes: nothing written; end the batch and close it from a session in the clone, then run migrate again
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\demo migrate --yes
+error: migrate: batch-01 is paused in <tmp>/code/.agents/changes: nothing written; end the batch and close it from a session in the clone, then run migrate again
+-> exit 2
+
+fingerprint of the source and the target unchanged: True
+
+$ [code] uv run --no-sync --project <worktree> chantier close --batch 1 --epoch 0 --yes --unpriced
+usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+                [--skill SKILL]
+                <command> ...
+chantier: error: unrecognized arguments: --epoch 0
+-> exit 2
+
+['.batch-number', '.closing-batch-00', '.gitignore', '.lifecycle.lock', '1-inbox', '1-inbox/101-inbox-one', '2-backlog', '2-backlog/P1', '2-backlog/P4', '3-ready', '3-ready/107-ready-one', '4-batch', '4-batch/.lock', '4-batch/1-pending', '4-batch/2-actives', '4-batch/3-done', '4-batch/STATUS.json', '4-batch/STATUS.md', '4-batch/batch.json', '4-batch/brief.md', '4-batch/events.jsonl', '5-archives', '5-archives/105-archived-one', '5-archives/batches', '6-trash', '6-trash/106-dropped', 'STATUS.json', 'STATUS.md', 'arrivals-told.json', 'board-seen.jsonl', 'forge-journal.jsonl', 'issues.json', 'kept-notes.md', 'my-folder', 'my-folder/deep', 'restored.json', 'seat.json']
+
+$ [code] uv run --no-sync --project <worktree> chantier close --batch 1 --yes --unpriced
+closed batch-01: its files are deleted, 0 CRs archived
+0 CRs move from 3-done to 5-archives: none
+retro: no retro
+record: .agents/changes/5-archives/batches/batch-01.json closed
+the trashed CRs and the merged and done CRs' leftovers, to remove on the same word where they still exist (`git worktree remove --force`, `git branch -D`; for a folder git no longer knows, `git worktree prune` once it is deleted): none
+kept, moved out with their work: CR-107 (3-ready/107-ready-one) worktree <tmp>\code.worktrees\batch-01-CR-107 branch chantier/batch-01/cr-107-ready-one PR none
+final cost, up to now (nothing runs):
+Spent: unknown: no steering transcript recorded
+Chief of Staff, steering the batch (outside the budget): unknown (the Chief of Staff transcript is not found)
+Chief of Staff, grill and specifications with the user (outside the budget): unknown (the Chief of Staff transcript is not found)
+Chief of Staff, whole session: unknown (the Chief of Staff transcript is not found)
+Closed with its final cost unknown, on the user's word: no steering transcript recorded
+-> exit 0
+
+['.batch-number', '.closing-batch-00', '.gitignore', '.lifecycle.lock', '1-inbox', '1-inbox/101-inbox-one', '2-backlog', '2-backlog/P1', '2-backlog/P4', '3-ready', '3-ready/107-ready-one', '4-batch', '4-batch/1-pending', '4-batch/2-actives', '4-batch/3-done', '5-archives', '5-archives/105-archived-one', '5-archives/batches', '6-trash', '6-trash/106-dropped', 'STATUS.json', 'STATUS.md', 'arrivals-told.json', 'board-seen.jsonl', 'forge-journal.jsonl', 'issues.json', 'kept-notes.md', 'my-folder', 'my-folder/deep', 'restored.json', 'seat.json']

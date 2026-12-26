@@ -1,0 +1,31 @@
+### C7: source (copy)
+$ [copy] uv run --no-sync --project <worktree> chantier file Number probe text --title Number probe
+filed .agents/changes/1-inbox/number-probe; write the intent and grill the CR here
+-> exit 0
+
+$ [copy] uv run --no-sync --project <worktree> chantier open --direct --default-branch main <tmp>\copy\.agents\changes\3-ready\number-probe
+opened batch-02 on claude: 1 CRs, 4 slots, parallel, steering direct
+next: complete the brief .agents/changes/4-batch/brief.md, then steer it yourself
+CR-108 Number probe: 3-ready/number-probe -> 4-batch/1-pending/108-number-probe
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" seat take <session id>), then start in the background: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" watch --after 7 --stream; after the user's no, at each user message: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" watch --once --after 7
+-> exit 0
+
+3-ready: ['107-ready-one']
+actives: []
+.batch-number: 2 
+
+### C7: moved plan (surface)
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\demo file Number probe text --title Number probe
+filed projects/demo/changes/1-inbox/number-probe; write the intent and grill the CR here
+-> exit 0
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\demo open --direct --default-branch main <tmp>\s\projects\demo\changes\3-ready\number-probe
+opened batch-02 on claude: 1 CRs, 4 slots, parallel, steering direct
+next: complete the brief projects/demo/changes/4-batch/brief.md, then steer it yourself
+CR-108 Number probe: 3-ready/number-probe -> 4-batch/1-pending/108-number-probe
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/demo" seat take <session id>), then start in the background: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/demo" watch --after 1 --stream; after the user's no, at each user message: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/demo" watch --once --after 1
+-> exit 0
+
+3-ready: ['107-ready-one']
+actives: []
+.batch-number: 2

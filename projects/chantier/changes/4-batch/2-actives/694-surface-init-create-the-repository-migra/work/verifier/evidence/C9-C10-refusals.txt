@@ -1,0 +1,434 @@
+### the fixture's dry run passes
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+dry run: nothing changed; on the user's yes: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/t" migrate --yes
+from <tmp>/t/.agents/changes
+to   <tmp>/s/projects/t/changes
+would move 1 CR: 1-inbox 1
+would delete, not moved: .gitignore, .lifecycle.lock, STATUS.json, STATUS.md, forge-journal.jsonl
+would delete <tmp>/t/.agents/changes
+left: publication: the planning sync will publish the plan on the surface, what was kept only on this machine until now included: wait for `planning sync: synced` (`uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/t" sync now`) before the removal's PR
+left: removal: git tracks no file of .agents/changes/ in <tmp>/t: there is nothing to commit
+left: declaration: propose <tmp>/t/AGENTS.md: - planning: file:///<tmp>/s.git, projects/t
+-> exit 0
+
+### C4: clone holds a CR, surface project none
+init lines about migrate or creation: ['left: 1 CR still in <tmp>/t/.agents/changes/: run migrate: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/t" migrate'] 
+
+### C10: no --project
+$ [s] uv run --no-sync --project <worktree> chantier migrate
+error: migrate: no --project names a project of a planning surface: nothing written; run migrate --project <surface>/projects/<name>
+-> exit 1
+
+$ [s] uv run --no-sync --project <worktree> chantier migrate --yes
+error: migrate: no --project names a project of a planning surface: nothing written; run migrate --project <surface>/projects/<name>
+-> exit 1
+
+$ [s/projects/t] uv run --no-sync --project <worktree> chantier migrate
+error: migrate: no --project names a project of a planning surface: nothing written; run migrate --project <surface>/projects/<name>
+-> exit 1
+
+unchanged: True 
+
+### C10: missing project folder
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\nope migrate
+error: migrate: no project folder <tmp>/s/projects/nope: nothing written; create it first: init --project "<tmp>/s/projects/nope"
+-> exit 1
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\nope migrate --yes
+error: migrate: no project folder <tmp>/s/projects/nope: nothing written; create it first: init --project "<tmp>/s/projects/nope"
+-> exit 1
+
+clone and surface project unchanged: True 
+
+### C10: no clone at checkout.yml's path
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+error: migrate: no clone of the project at <tmp>/t (remote <tmp>/t.git): clone it there: nothing written; clone the project there, or set repo: in <tmp>/s/projects/t/checkout.yml to its checkout
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate --yes
+error: migrate: no clone of the project at <tmp>/t (remote <tmp>/t.git): clone it there: nothing written; clone the project there, or set repo: in <tmp>/s/projects/t/checkout.yml to its checkout
+-> exit 2
+
+clone and surface project unchanged: True 
+
+### C10: no CR and no batch record in the source
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+error: migrate: no CR and no batch record in <tmp>/t/.agents/changes: nothing written; there is nothing to migrate
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate --yes
+error: migrate: no CR and no batch record in <tmp>/t/.agents/changes: nothing written; there is nothing to migrate
+-> exit 2
+
+clone and surface project unchanged: True 
+
+### C4: clone with no CR and no record
+init lines about migrate or creation: none 
+
+### C10: a CR folder left under 4-batch/
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+error: migrate: CR folders left under 4-batch/ with no batch in <tmp>/t/.agents/changes: 4-batch/2-actives/alpha: nothing written; move each to 3-ready/ or 5-archives/ by hand, then run migrate again
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate --yes
+error: migrate: CR folders left under 4-batch/ with no batch in <tmp>/t/.agents/changes: 4-batch/2-actives/alpha: nothing written; move each to 3-ready/ or 5-archives/ by hand, then run migrate again
+-> exit 2
+
+clone and surface project unchanged: True 
+
+### its way out: moved to 3-ready/ by hand
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+dry run: nothing changed; on the user's yes: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/t" migrate --yes
+from <tmp>/t/.agents/changes
+to   <tmp>/s/projects/t/changes
+would move 1 CR: 3-ready 1
+would delete, not moved: .gitignore, .lifecycle.lock, STATUS.json, STATUS.md, forge-journal.jsonl
+would delete <tmp>/t/.agents/changes
+left: publication: the planning sync will publish the plan on the surface, what was kept only on this machine until now included: wait for `planning sync: synced` (`uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/t" sync now`) before the removal's PR
+left: removal: git tracks no file of .agents/changes/ in <tmp>/t: there is nothing to commit
+left: declaration: propose <tmp>/t/AGENTS.md: - planning: file:///<tmp>/s.git, projects/t
+-> exit 0
+
+### C9: the target holds a CR in 1-inbox
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+error: migrate: <tmp>/s/projects/t/changes already holds a plan (1-inbox/900-other): nothing written; migrate merges nothing, and no command moves one plan into another
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate --yes
+error: migrate: <tmp>/s/projects/t/changes already holds a plan (1-inbox/900-other): nothing written; migrate merges nothing, and no command moves one plan into another
+-> exit 2
+
+clone and surface project unchanged: True 
+
+### C9: the target holds a CR in 5-archives
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+error: migrate: <tmp>/s/projects/t/changes already holds a plan (5-archives/900-other): nothing written; migrate merges nothing, and no command moves one plan into another
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate --yes
+error: migrate: <tmp>/s/projects/t/changes already holds a plan (5-archives/900-other): nothing written; migrate merges nothing, and no command moves one plan into another
+-> exit 2
+
+clone and surface project unchanged: True 
+
+### C9: the target holds a CR in 6-trash
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+error: migrate: <tmp>/s/projects/t/changes already holds a plan (6-trash/900-other): nothing written; migrate merges nothing, and no command moves one plan into another
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate --yes
+error: migrate: <tmp>/s/projects/t/changes already holds a plan (6-trash/900-other): nothing written; migrate merges nothing, and no command moves one plan into another
+-> exit 2
+
+clone and surface project unchanged: True 
+
+### C9: the target holds a CR in 2-backlog/P1
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+error: migrate: <tmp>/s/projects/t/changes already holds a plan (2-backlog/P1/900-other): nothing written; migrate merges nothing, and no command moves one plan into another
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate --yes
+error: migrate: <tmp>/s/projects/t/changes already holds a plan (2-backlog/P1/900-other): nothing written; migrate merges nothing, and no command moves one plan into another
+-> exit 2
+
+clone and surface project unchanged: True 
+
+### C4: surface project holds a CR
+init lines about migrate or creation: none 
+
+### C10: the target holds a batch trace (batch record)
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+error: migrate: <tmp>/s/projects/t/changes already holds a plan (5-archives/batches/batch-07.json): nothing written; migrate merges nothing, and no command moves one plan into another
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate --yes
+error: migrate: <tmp>/s/projects/t/changes already holds a plan (5-archives/batches/batch-07.json): nothing written; migrate merges nothing, and no command moves one plan into another
+-> exit 2
+
+clone and surface project unchanged: True 
+
+### C10: the target holds a batch trace (.batch-number)
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+error: migrate: <tmp>/s/projects/t/changes already holds a plan (.batch-number): nothing written; migrate merges nothing, and no command moves one plan into another
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate --yes
+error: migrate: <tmp>/s/projects/t/changes already holds a plan (.batch-number): nothing written; migrate merges nothing, and no command moves one plan into another
+-> exit 2
+
+clone and surface project unchanged: True 
+
+### C10: a file that would move exists in the target
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+error: migrate: <tmp>/s/projects/t/changes/kept.md already exists: nothing written; remove or rename it, or the source's one, then run migrate again
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate --yes
+error: migrate: <tmp>/s/projects/t/changes/kept.md already exists: nothing written; remove or rename it, or the source's one, then run migrate again
+-> exit 2
+
+clone and surface project unchanged: True 
+
+### its way out: renamed
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+dry run: nothing changed; on the user's yes: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/t" migrate --yes
+from <tmp>/t/.agents/changes
+to   <tmp>/s/projects/t/changes
+would move 1 CR: 1-inbox 1
+would move, unknown to chantier: kept.md
+would delete, not moved: .gitignore, .lifecycle.lock, STATUS.json, STATUS.md, forge-journal.jsonl
+would delete <tmp>/t/.agents/changes
+left: publication: the planning sync will publish the plan on the surface, what was kept only on this machine until now included: wait for `planning sync: synced` (`uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/t" sync now`) before the removal's PR
+left: removal: git tracks no file of .agents/changes/ in <tmp>/t: there is nothing to commit
+left: declaration: propose <tmp>/t/AGENTS.md: - planning: file:///<tmp>/s.git, projects/t
+-> exit 0
+
+### C10: the clone is a linked worktree
+$ [t] git worktree add -q <tmp>\t-wt -b wt
+
+-> exit 0
+
+repo: ../../../t-wt/
+worktrees: ../../../t.worktrees/
+
+### C10: repo: names a linked worktree
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+error: migrate: <tmp>/t-wt is a linked worktree of <tmp>/t: nothing written; set repo: in checkout.yml to the main checkout, <tmp>/t
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate --yes
+error: migrate: <tmp>/t-wt is a linked worktree of <tmp>/t: nothing written; set repo: in checkout.yml to the main checkout, <tmp>/t
+-> exit 2
+
+clone and surface project unchanged: True 
+
+$ [t] git worktree remove --force <tmp>\t-wt
+
+-> exit 0
+
+$ [s] git worktree add -q <tmp>\s-wt -b s-wt
+
+-> exit 0
+
+### C10: the surface folder is a linked worktree
+$ [s-wt] uv run --no-sync --project <worktree> chantier --project <tmp>\s-wt\projects\t migrate
+error: migrate: <tmp>/s-wt is a linked worktree of <tmp>/s: nothing written; pass --project <<tmp>/s>/projects/t
+-> exit 2
+
+$ [s-wt] uv run --no-sync --project <worktree> chantier --project <tmp>\s-wt\projects\t migrate --yes
+error: migrate: <tmp>/s-wt is a linked worktree of <tmp>/s: nothing written; pass --project <<tmp>/s>/projects/t
+-> exit 2
+
+unchanged: True 
+
+$ [s] git worktree remove --force <tmp>\s-wt
+
+-> exit 0
+
+### C10: .agents/changes is a link
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+error: migrate: <tmp>/t/.agents/changes is a link, which migrate does not follow: nothing written; put the folder it points to in its place, then run migrate again
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate --yes
+error: migrate: <tmp>/t/.agents/changes is a link, which migrate does not follow: nothing written; put the folder it points to in its place, then run migrate again
+-> exit 2
+
+clone and surface project unchanged: True 
+
+### C10: 5-archives/batches of the source is a link
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+error: migrate: <tmp>/t/.agents/changes/5-archives/batches is a link, which migrate does not follow: nothing written; put what it points to in its place, then run migrate again
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate --yes
+error: migrate: <tmp>/t/.agents/changes/5-archives/batches is a link, which migrate does not follow: nothing written; put what it points to in its place, then run migrate again
+-> exit 2
+
+clone and surface project unchanged: True 
+
+### C10: 5-archives/batches of the target is a link
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+error: migrate: <tmp>/s/projects/t/changes/5-archives/batches is a link, which migrate does not follow: nothing written; put what it points to in its place, then run migrate again
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate --yes
+error: migrate: <tmp>/s/projects/t/changes/5-archives/batches is a link, which migrate does not follow: nothing written; put what it points to in its place, then run migrate again
+-> exit 2
+
+clone and surface project unchanged: True 
+
+### init on the same link
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t init
+error: init: <tmp>/s/projects/t/changes/5-archives/batches is a link, which init does not write through (put what it points to in its place): nothing written
+-> exit 2
+
+### C10: through a profile
+$ [s] uv run --no-sync --project <worktree> chantier --profile away --project <tmp>\s\projects\t migrate
+error: migrate runs on the machine that holds the clone and the planning surface, not through a profile: run it there, or here with --profile local
+-> exit 1
+
+$ [s] uv run --no-sync --project <worktree> chantier --profile away --project <tmp>\s\projects\t migrate --yes
+error: migrate runs on the machine that holds the clone and the planning surface, not through a profile: run it there, or here with --profile local
+-> exit 1
+
+unchanged: True
+### its way out: --profile local (the default profile file still there)
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+dry run: nothing changed; on the user's yes: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/t" migrate --yes
+from <tmp>/t/.agents/changes
+to   <tmp>/s/projects/t/changes
+would move 1 CR: 1-inbox 1
+would delete, not moved: .gitignore, .lifecycle.lock, STATUS.json, STATUS.md, forge-journal.jsonl
+would delete <tmp>/t/.agents/changes
+left: publication: the planning sync will publish the plan on the surface, what was kept only on this machine until now included: wait for `planning sync: synced` (`uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/t" sync now`) before the removal's PR
+left: removal: git tracks no file of .agents/changes/ in <tmp>/t: there is nothing to commit
+left: declaration: propose <tmp>/t/AGENTS.md: - planning: file:///<tmp>/s.git, projects/t
+-> exit 0
+
+### the fixture's dry run still passes
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+dry run: nothing changed; on the user's yes: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/t" migrate --yes
+from <tmp>/t/.agents/changes
+to   <tmp>/s/projects/t/changes
+would move 1 CR: 1-inbox 1
+would delete, not moved: .gitignore, .lifecycle.lock, STATUS.json, STATUS.md, forge-journal.jsonl
+would delete <tmp>/t/.agents/changes
+left: publication: the planning sync will publish the plan on the surface, what was kept only on this machine until now included: wait for `planning sync: synced` (`uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/t" sync now`) before the removal's PR
+left: removal: git tracks no file of .agents/changes/ in <tmp>/t: there is nothing to commit
+left: declaration: propose <tmp>/t/AGENTS.md: - planning: file:///<tmp>/s.git, projects/t
+-> exit 0
+
+
+
+### C10: a live Chantier Board of the code repository
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\demo migrate
+error: migrate: a Chantier Board of <tmp>/code runs (PID 47372, 127.0.0.1:51305): nothing written; stop it (Ctrl-C where it runs, or taskkill /PID 47372 /T /F on the user's yes), then run migrate again
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\demo migrate --yes
+error: migrate: a Chantier Board of <tmp>/code runs (PID 47372, 127.0.0.1:51305): nothing written; stop it (Ctrl-C where it runs, or taskkill /PID 47372 /T /F on the user's yes), then run migrate again
+-> exit 2
+
+### C10: a live watcher of the clone
+watcher process still running: True (PID 28412)
+### C10: watcher
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+error: migrate: a Chantier Board of <tmp>/t runs (PID 16504, 127.0.0.1:8766): nothing written; stop it (Ctrl-C where it runs, or taskkill /PID 16504 /T /F on the user's yes), then run migrate again
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate --yes
+error: migrate: a Chantier Board of <tmp>/t runs (PID 16504, 127.0.0.1:8766): nothing written; stop it (Ctrl-C where it runs, or taskkill /PID 16504 /T /F on the user's yes), then run migrate again
+-> exit 2
+
+clone and surface project unchanged: False 
+
+watcher ended, exit code set: True
+### after the watcher ended
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+error: migrate: a Chantier Board of <tmp>/t runs (PID 16504, 127.0.0.1:8766): nothing written; stop it (Ctrl-C where it runs, or taskkill /PID 16504 /T /F on the user's yes), then run migrate again
+-> exit 2
+
+### C10: planning sync off (a second surface, no Board)
+### no Board
+$ [s2] uv run --no-sync --project <worktree> chantier --project <tmp>\s2\projects\u migrate
+error: migrate: the planning sync is not running: nothing written; for the Chief of Staff: start the watcher, which starts the Chantier Board (the "watch: not running" line's command), or, on a host that cannot run the watcher, $CHANTIER board --seat <session id> --forge-always
+-> exit 2
+
+$ [s2] uv run --no-sync --project <worktree> chantier --project <tmp>\s2\projects\u migrate --yes
+error: migrate: the planning sync is not running: nothing written; for the Chief of Staff: start the watcher, which starts the Chantier Board (the "watch: not running" line's command), or, on a host that cannot run the watcher, $CHANTIER board --seat <session id> --forge-always
+-> exit 2
+
+clone and surface project unchanged: True 
+
+### C10: planning sync stopped (prepared entry of a live process)
+### stopped
+$ [s2] uv run --no-sync --project <worktree> chantier --project <tmp>\s2\projects\u migrate
+error: migrate: the planning sync is not running: nothing written; for the Chief of Staff: start the watcher, which starts the Chantier Board (the "watch: not running" line's command), or, on a host that cannot run the watcher, $CHANTIER board --seat <session id> --forge-always
+-> exit 2
+
+$ [s2] uv run --no-sync --project <worktree> chantier --project <tmp>\s2\projects\u migrate --yes
+error: migrate: the planning sync is not running: nothing written; for the Chief of Staff: start the watcher, which starts the Chantier Board (the "watch: not running" line's command), or, on a host that cannot run the watcher, $CHANTIER board --seat <session id> --forge-always
+-> exit 2
+
+clone and surface project unchanged: True 
+
+s2 state restored: <tmp>\s2\.git\chantier\board.json
+
+
+### after the watcher and its Board ended
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+dry run: nothing changed; on the user's yes: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/t" migrate --yes
+from <tmp>/t/.agents/changes
+to   <tmp>/s/projects/t/changes
+would move 1 CR: 1-inbox 1
+would delete, not moved: .gitignore, .lifecycle.lock, STATUS.json, STATUS.md, forge-journal.jsonl
+would delete <tmp>/t/.agents/changes
+left: publication: the planning sync will publish the plan on the surface, what was kept only on this machine until now included: wait for `planning sync: synced` (`uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/t" sync now`) before the removal's PR
+left: removal: git tracks no file of .agents/changes/ in <tmp>/t: there is nothing to commit
+left: declaration: propose <tmp>/t/AGENTS.md: - planning: file:///<tmp>/s.git, projects/t
+-> exit 0
+
+### C10: a watcher's lock held (WatcherLock, no Board)
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+error: migrate: a watcher of <tmp>/t runs (session 00000000-0000-4000-8000-000000000002): nothing written; end that watcher or its session, then run migrate again
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate --yes
+error: migrate: a watcher of <tmp>/t runs (session 00000000-0000-4000-8000-000000000002): nothing written; end that watcher or its session, then run migrate again
+-> exit 2
+
+clone and surface project unchanged: True 
+
+### C10: a watcher's lock held (SeatlessLock, no Board)
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+error: migrate: a watcher of <tmp>/t runs (session 00000000-0000-4000-8000-000000000002): nothing written; end that watcher or its session, then run migrate again
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate --yes
+error: migrate: a watcher of <tmp>/t runs (session 00000000-0000-4000-8000-000000000002): nothing written; end that watcher or its session, then run migrate again
+-> exit 2
+
+clone and surface project unchanged: True 
+
+### released
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\t migrate
+dry run: nothing changed; on the user's yes: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/t" migrate --yes
+from <tmp>/t/.agents/changes
+to   <tmp>/s/projects/t/changes
+would move 1 CR: 1-inbox 1
+would delete, not moved: .gitignore, .lifecycle.lock, STATUS.json, STATUS.md, forge-journal.jsonl
+would delete <tmp>/t/.agents/changes
+left: publication: the planning sync will publish the plan on the surface, what was kept only on this machine until now included: wait for `planning sync: synced` (`uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/t" sync now`) before the removal's PR
+left: removal: git tracks no file of .agents/changes/ in <tmp>/t: there is nothing to commit
+left: declaration: propose <tmp>/t/AGENTS.md: - planning: file:///<tmp>/s.git, projects/t
+-> exit 0
+
+
+
+### C10: planning sync off (a second surface, no Board)
+### no Board (again, before the entry)
+$ [s2] uv run --no-sync --project <worktree> chantier --project <tmp>\s2\projects\u migrate
+error: migrate: the planning sync is not running: nothing written; for the Chief of Staff: start the watcher, which starts the Chantier Board (the "watch: not running" line's command), or, on a host that cannot run the watcher, $CHANTIER board --seat <session id> --forge-always
+-> exit 2
+
+$ [s2] uv run --no-sync --project <worktree> chantier --project <tmp>\s2\projects\u migrate --yes
+error: migrate: the planning sync is not running: nothing written; for the Chief of Staff: start the watcher, which starts the Chantier Board (the "watch: not running" line's command), or, on a host that cannot run the watcher, $CHANTIER board --seat <session id> --forge-always
+-> exit 2
+
+clone and surface project unchanged: True 
+
+### C10: planning sync stopped (prepared entry of a live process)
+### stopped
+$ [s2] uv run --no-sync --project <worktree> chantier --project <tmp>\s2\projects\u migrate
+error: migrate: the planning sync is stopped: prepared by the verifier; for the Chief of Staff: restart: start the watcher, which starts the Chantier Board (the "watch: not running" line's command), or, on a host that cannot run the watcher, $CHANTIER board --seat <session id> --forge-always: nothing written
+-> exit 2
+
+$ [s2] uv run --no-sync --project <worktree> chantier --project <tmp>\s2\projects\u migrate --yes
+error: migrate: the planning sync is stopped: prepared by the verifier; for the Chief of Staff: restart: start the watcher, which starts the Chantier Board (the "watch: not running" line's command), or, on a host that cannot run the watcher, $CHANTIER board --seat <session id> --forge-always: nothing written
+-> exit 2
+
+clone and surface project unchanged: True 
+
+s2 state restored: <tmp>\s2\.git\chantier\board.json
+

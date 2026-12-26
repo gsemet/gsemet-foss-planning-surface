@@ -1,0 +1,195 @@
+base 129930463329c37f593bb51de5f1b95b2da1904e imports <home>\Projets\chantier.worktrees\batch-37-CR-692\skills\chantier\scripts\cli\src\chantier\__init__.py
+head ed1b0cd3b7622ce657690b9ba07169f8549e6641 imports <worktree>\skills\chantier\scripts\cli\src\chantier\__init__.py
+### no remote, nothing at checkout.yml's path
+--- base
+created projects/r1/project.md
+created projects/r1/checkout.yml
+created projects/r1/chantier.yaml
+created projects/r1/changes/1-inbox
+created projects/r1/changes/2-backlog
+created projects/r1/changes/3-ready
+created projects/r1/changes/4-batch/1-pending
+created projects/r1/changes/4-batch/2-actives
+created projects/r1/changes/4-batch/3-done
+created projects/r1/changes/5-archives
+created projects/r1/changes/6-trash
+propose <tmp>/r1/AGENTS.md: - planning: file:///<tmp>/s.git, projects/r1
+propose README.md: | [r1](projects/r1/project.md) | <description> |
+left: no remote: create one, then run init again with --remote <url>
+left: nothing at <tmp>/r1: edit repo: and worktrees: in projects/r1/checkout.yml
+-> exit 0
+--- head
+created projects/r1/project.md
+created projects/r1/checkout.yml
+created projects/r1/chantier.yaml
+created projects/r1/changes/1-inbox
+created projects/r1/changes/2-backlog
+created projects/r1/changes/3-ready
+created projects/r1/changes/4-batch/1-pending
+created projects/r1/changes/4-batch/2-actives
+created projects/r1/changes/4-batch/3-done
+created projects/r1/changes/5-archives
+created projects/r1/changes/6-trash
+propose <tmp>/r1/AGENTS.md: - planning: file:///<tmp>/s.git, projects/r1
+propose README.md: | [r1](projects/r1/project.md) | <description> |
+left: no remote: create one, then run init again with --remote <url>
+left: nothing at <tmp>/r1: edit repo: and worktrees: in projects/r1/checkout.yml
+left: to create it, on the user's yes: gh repo create r1 --private --add-readme
+left: (on GitLab instead: glab repo create r1 --private --readme --skipGitInit)
+left: then clone it: git clone <the URL it printed> "<tmp>/r1"
+left: then run: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/r1" init --remote <the URL it printed>
+-> exit 0
+same output: False 
+
+### no remote, a repository at that path with no origin
+--- base
+created projects/r2/project.md
+created projects/r2/checkout.yml
+created projects/r2/chantier.yaml
+created projects/r2/changes/1-inbox
+created projects/r2/changes/2-backlog
+created projects/r2/changes/3-ready
+created projects/r2/changes/4-batch/1-pending
+created projects/r2/changes/4-batch/2-actives
+created projects/r2/changes/4-batch/3-done
+created projects/r2/changes/5-archives
+created projects/r2/changes/6-trash
+propose <tmp>/r2/AGENTS.md: - planning: file:///<tmp>/s.git, projects/r2
+propose README.md: | [r2](projects/r2/project.md) | <description> |
+left: no remote: create one, then run init again with --remote <url>
+left: no long gate command: the clone's root chantier.yaml has no long_gate.commands; see help init-checks
+-> exit 0
+--- head
+created projects/r2/project.md
+created projects/r2/checkout.yml
+created projects/r2/chantier.yaml
+created projects/r2/changes/1-inbox
+created projects/r2/changes/2-backlog
+created projects/r2/changes/3-ready
+created projects/r2/changes/4-batch/1-pending
+created projects/r2/changes/4-batch/2-actives
+created projects/r2/changes/4-batch/3-done
+created projects/r2/changes/5-archives
+created projects/r2/changes/6-trash
+propose <tmp>/r2/AGENTS.md: - planning: file:///<tmp>/s.git, projects/r2
+propose README.md: | [r2](projects/r2/project.md) | <description> |
+left: no remote: create one, then run init again with --remote <url>
+left: no long gate command: the clone's root chantier.yaml has no long_gate.commands; see help init-checks
+-> exit 0
+same output: True 
+
+### a remote, clone missing
+--- base
+created projects/r3/project.md
+created projects/r3/checkout.yml
+created projects/r3/chantier.yaml
+created projects/r3/changes/1-inbox
+created projects/r3/changes/2-backlog
+created projects/r3/changes/3-ready
+created projects/r3/changes/4-batch/1-pending
+created projects/r3/changes/4-batch/2-actives
+created projects/r3/changes/4-batch/3-done
+created projects/r3/changes/5-archives
+created projects/r3/changes/6-trash
+propose <tmp>/r3/AGENTS.md: - planning: file:///<tmp>/s.git, projects/r3
+propose README.md: | [r3](projects/r3/project.md) | <description> |
+left: remote unreachable: fatal: '<tmp>\r3.git' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct acces
+left: clone missing: on the user's yes, run git clone '<tmp>\r3.git' "<tmp>/r3"
+-> exit 0
+--- head
+created projects/r3/project.md
+created projects/r3/checkout.yml
+created projects/r3/chantier.yaml
+created projects/r3/changes/1-inbox
+created projects/r3/changes/2-backlog
+created projects/r3/changes/3-ready
+created projects/r3/changes/4-batch/1-pending
+created projects/r3/changes/4-batch/2-actives
+created projects/r3/changes/4-batch/3-done
+created projects/r3/changes/5-archives
+created projects/r3/changes/6-trash
+propose <tmp>/r3/AGENTS.md: - planning: file:///<tmp>/s.git, projects/r3
+propose README.md: | [r3](projects/r3/project.md) | <description> |
+left: remote unreachable: fatal: '<tmp>\r3.git' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct acces
+left: clone missing: on the user's yes, run git clone '<tmp>\r3.git' "<tmp>/r3"
+-> exit 0
+same output: True 
+
+### a remote, clone present, no .agents/changes
+--- base
+created projects/r4/project.md
+created projects/r4/checkout.yml
+created projects/r4/chantier.yaml
+created projects/r4/changes/1-inbox
+created projects/r4/changes/2-backlog
+created projects/r4/changes/3-ready
+created projects/r4/changes/4-batch/1-pending
+created projects/r4/changes/4-batch/2-actives
+created projects/r4/changes/4-batch/3-done
+created projects/r4/changes/5-archives
+created projects/r4/changes/6-trash
+propose <tmp>/r4/AGENTS.md: - planning: file:///<tmp>/s.git, projects/r4
+propose README.md: | [r4](projects/r4/project.md) | <description> |
+left: no long gate command: the clone's root chantier.yaml has no long_gate.commands; see help init-checks
+-> exit 0
+--- head
+created projects/r4/project.md
+created projects/r4/checkout.yml
+created projects/r4/chantier.yaml
+created projects/r4/changes/1-inbox
+created projects/r4/changes/2-backlog
+created projects/r4/changes/3-ready
+created projects/r4/changes/4-batch/1-pending
+created projects/r4/changes/4-batch/2-actives
+created projects/r4/changes/4-batch/3-done
+created projects/r4/changes/5-archives
+created projects/r4/changes/6-trash
+propose <tmp>/r4/AGENTS.md: - planning: file:///<tmp>/s.git, projects/r4
+propose README.md: | [r4](projects/r4/project.md) | <description> |
+left: no long gate command: the clone's root chantier.yaml has no long_gate.commands; see help init-checks
+-> exit 0
+same output: True 
+
+### a remote, clone present with a CR in .agents/changes
+--- base
+exists  projects/r5/project.md
+exists  projects/r5/checkout.yml
+exists  projects/r5/chantier.yaml
+exists  projects/r5/changes/1-inbox
+exists  projects/r5/changes/2-backlog
+exists  projects/r5/changes/3-ready
+exists  projects/r5/changes/4-batch/1-pending
+exists  projects/r5/changes/4-batch/2-actives
+exists  projects/r5/changes/4-batch/3-done
+exists  projects/r5/changes/5-archives
+exists  projects/r5/changes/6-trash
+propose <tmp>/r5/AGENTS.md: - planning: file:///<tmp>/s.git, projects/r5
+propose README.md: | [r5](projects/r5/project.md) | <description> |
+left: no long gate command: the clone's root chantier.yaml has no long_gate.commands; see help init-checks
+-> exit 0
+--- head
+created projects/r5/project.md
+created projects/r5/checkout.yml
+created projects/r5/chantier.yaml
+created projects/r5/changes/1-inbox
+created projects/r5/changes/2-backlog
+created projects/r5/changes/3-ready
+created projects/r5/changes/4-batch/1-pending
+created projects/r5/changes/4-batch/2-actives
+created projects/r5/changes/4-batch/3-done
+created projects/r5/changes/5-archives
+created projects/r5/changes/6-trash
+propose <tmp>/r5/AGENTS.md: - planning: file:///<tmp>/s.git, projects/r5
+propose README.md: | [r5](projects/r5/project.md) | <description> |
+left: 1 CR still in <tmp>/r5/.agents/changes/: run migrate: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" --project "<tmp>/s/projects/r5" migrate
+left: no long gate command: the clone's root chantier.yaml has no long_gate.commands; see help init-checks
+-> exit 0
+same output: False 
+
+### migrate on the base
+usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+                [--skill SKILL]
+                <command> ...
+chantier: error: argument <command>: invalid choice: 'migrate', maybe you meant 'gate'? (choose from 'preflight', 'init', 'file', 'triage', 'abandon', 'restore', 'open', 'order', 'park', 'foreman', 'seat', 'board', 'web', 'live', 'status', 'asks', 'agents', 'brief', 'take', 'round', 'handback', 'note', 'phase', 'log', 'lease', 'wait', 'access', 'next', 'msg', 'inbox', 'judge', 'conflicts', 'host', 'rules', 'playbook', 'models', 'environments', 'help', 'handoff', 'gate', 'verdict', 'ship', 'push', 'stack', 'forge-stack', 'release', 'cancel', 'login', 'logout', 'pause', 'close', 'retro', 'cost', 'summary', 'interests', 'issues', 'journal', 'sync', 'validate', 'watch')
+-> exit 2
+
