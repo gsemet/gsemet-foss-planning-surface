@@ -1,0 +1,7 @@
+test: time a keystroke in a very large document in the campaign
+
+The performance campaign now shows how long a keystroke takes in a document
+of about 400 render chunks, so a return of the slowdown on very large
+documents is seen in a real VS Code window.
+
+Assisted-by: Claude:Sonnet-5.6
