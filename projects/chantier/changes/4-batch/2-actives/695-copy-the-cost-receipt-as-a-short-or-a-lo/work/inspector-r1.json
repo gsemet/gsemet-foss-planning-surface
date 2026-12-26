@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "aa0946a6832e2b9b0f77d89a1ff11a22c4c16d4f", "blocking": [], "minor": ["js/views/costs.js:203: the menu shift is not recomputed on window resize", "tests/web_cost_shares_render.mjs:3: one long comment line", "work/scratch/probe.py: the inspector run left scrubbed PNGs in /tmp/tmp.Sn3X4lnd2C (removal refused by the write guard)"], "confidence": 0.88}
