@@ -1,0 +1,8 @@
+ci: build the release VSIX in a job that cannot publish
+
+A compromised build dependency can no longer ask for the token that publishes
+a release: the build runs with read access only, and the job that publishes
+installs only the publish tools and checks every file before it sends it.
+A dry run builds the release files without publishing anything.
+
+Assisted-by: Claude:Sonnet-5.6
