@@ -22,7 +22,8 @@ The picture a comment thread is about is opened with no question only when it is
 - `skills/review/SKILL.md`: a new section "What a watched file may ask" before the procedure; the default mode, the inline mode and the picture sentence follow it.
 - The Copilot canvas guide of both skills states the same rule; the writing skill's copy writes it out in short, since it cannot link to the other skill.
 - `SECURITY.md`: a report is welcome when the skill's instructions let file content make the agent do more than the rule allows.
-- Tests and a new requirement for the rule. The "no link leaves the skill folder" check now resolves each link instead of refusing any `..`, so that the canvas guide can link back to `SKILL.md`; a link that leaves the folder still fails.
+- Requirements: `SwRS-MDOKFSTUDIO-REVIEW-086` (new), `SwRS-MDOKFSTUDIO-DELIV-002` and `StRS-MDOKFSTUDIO-REVIEW-008` (updated); implemented in `skills/review/SKILL.md`, tested in `test/build/test_review_skill.py` and `test/core/render/writingSkill.test.ts`.
+- Tests for the rule. The "no link leaves the skill folder" check now resolves each link instead of refusing any `..`, so that the canvas guide can link back to `SKILL.md`; a link that leaves the folder still fails.
 
 ## Impacts
 
@@ -44,9 +45,9 @@ Grade: **1**. Text of two shipped skills and their tests; a plain `git revert` r
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates at `6585849`: `just check` passed (every step). A first run failed on one social card screenshot test (a browser capture error); that test passes alone and in the second full run.
+- [x] Review: approved at `6585849`
 - [ ] CI green
