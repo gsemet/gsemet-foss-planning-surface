@@ -1,0 +1,7 @@
+perf: read long lines and runs of labels in linear time
+
+A long line of spaces after `:name:` no longer delays the preview, and long
+lines of `[^` or `[`, or thousands of labels in a row, delay it less. Pages
+are unchanged.
+
+Assisted-by: Claude:Sonnet-5.6
