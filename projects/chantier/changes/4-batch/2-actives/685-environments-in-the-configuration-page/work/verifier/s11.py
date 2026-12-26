@@ -147,6 +147,7 @@ def show(page):
     for r in rows(page):
         print("    row:", r)
     d = dock(page)
+    print("    section:", " / ".join(page.locator(".envs").all_inner_texts()).replace("\n", " ")[:600])
     print("    bar:", d["bar"], "| save enabled:", d["save"])
     for n in d["notes"]:
         print("    ", n)
