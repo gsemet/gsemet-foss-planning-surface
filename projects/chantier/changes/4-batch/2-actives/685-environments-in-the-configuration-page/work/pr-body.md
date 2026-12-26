@@ -20,12 +20,14 @@ Grade: 2
 - A changed or removed entry loses the comments inside it; a changed entry keeps the comments above it.
 - When the list in the file is already invalid, the section only says where to correct it and refuses changes, so a save cannot erase the user's entries.
 - A wholly empty added row is not sent; an emptied row of the file is refused on its row.
-- When the surface's file changed under a Save, the edits are put on the new list, which is shown before anything is written; on the same field, the user's value wins, as for "All projects".
+- When the surface's file changed under a Save and project changes were pending too, or rows were edited while the Save ran, the edits are put on the new list, which is shown before anything is written; on the same field, the user's value wins. Otherwise the stale edits are dropped with a message, as for "All projects".
+- What is done on the section while a Save is in flight stays on screen and is judged by a new dry run.
 - A comment above the first entry heads the list and stays when that entry is removed.
 
 ## Known gaps
 
-- **UNVERIFIED:** the local Windows `scenario` run has not passed at 26ef49a; its runs here timed out on a loaded machine or were stopped.
+- **UNVERIFIED:** the local Windows `scenario` run has not passed at 6dc4df2; earlier runs at 26ef49a timed out on a loaded machine or were stopped.
+- After a stale or refused Save with an edit made meanwhile, the new dry run clears the refusal message; only the Save bar says nothing was written.
 - Comments written inside an entry are lost when that entry changes or is removed.
 - A comment after an empty list (`environments: []  # none yet`) is dropped when the first machine is added.
 - If the Board mark is moved off a machine that another writer removed at the same time, the merged list brings that machine back; it is shown before anything is written.
@@ -52,9 +54,9 @@ A change counts from the next `take` and stops no Driver. A renamed machine must
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `26ef49a`: None: the PR's CI is the pre-push gate
+- [ ] Local gates at `6dc4df2`: None: the PR's CI is the pre-push gate
 - [ ] Evidence
-- [x] Review: approved at `26ef49a` (carried from `a9d5782`, the reviewed changes committed and rebased without conflict)
+- [x] Review: approved at `6dc4df2` (the reviewed changes, committed)
 - [ ] Verified
 - [ ] CI green
 

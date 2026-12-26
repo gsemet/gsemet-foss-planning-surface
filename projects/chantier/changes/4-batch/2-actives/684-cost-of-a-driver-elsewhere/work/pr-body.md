@@ -5,8 +5,8 @@ A batch's cost was incomplete as soon as one change's Driver ran on another mach
 ## Deliverables
 
 - The Driver's machine reads its own T3 Code thread and the agents it started, read-only, and sends figures with `round`, a gate's end, `ship` and `handback`. No command is added, and a failed read never fails the command: its cause is sent.
-- The CR's line in `cost` and `status` reads `at least $X (Mac, figures of HH:MM)`, during the change and after its hand-back. With no figures it reads `unknown: a Driver's thread: no figures from Mac`, never $0.00.
-- `close` and `pause` pass with old figures or none; the budget rail counts them.
+- The change's line in `cost` and `status` reads `at least $X (Mac, figures of HH:MM)`, during the change and after its hand-back. With no figures it reads `unknown: a Driver's thread: no figures from Mac`, never $0.00.
+- `close` and `pause` are not refused for old or missing figures, and the batch's budget counts the figures received.
 - `round`, `note` and `phase --note` print the Driver's `context:` line from the size received.
 
 ```text
@@ -26,7 +26,7 @@ after   at least $0.099 (Mac, figures of 01:08; 7 calls; ...)
 
 ## Blast radius
 
-Cost figures and the `cli.run` payload between machines are shared code: the cost readers, the budget rail and the batch record change. A revert is possible; the figures already stored in a running batch's `batch.json` would then be ignored.
+Cost figures and the `cli.run` payload between machines are shared code: the cost readers, the budget check and the batch record change. A revert is possible; the figures already stored in a running batch's `batch.json` would then be ignored.
 
 Grade: 2
 
@@ -35,12 +35,14 @@ Grade: 2
 - Figures are sent per call (model, time, token counts by kind), not only summed per agent: a price depends on each call's size and on the batch's time window, so sums could not give the amount the main machine would.
 - The counts the existing cost readers use (calls, compactions and the like) are sent too: numbers only.
 - Figures are stored before the command's checks run, so a refused command keeps them.
+- A later send does not drop what an earlier one held: calls already received are kept when the Driver's machine can no longer read them (a transcript gone), and a call in both counts once.
 
 ## Known gaps
 
 - **UNVERIFIED:** a real read on another machine. It was not run; what each machine's T3 Code store holds for a task delegated across machines is known from made-up stores only.
 - **UNVERIFIED:** the whole scenario on Windows. A local run at `8b6dbac` failed: most units timed out with no check run, on a fully loaded machine; the cause is not proven, and the units that finished passed all their checks. It was not rerun: in a stacked batch only the top change owes that run. CI runs the scenario on Linux.
 - Only a Driver in a T3 Code thread sends figures, and only transcripts chantier already reads are priced.
+- Figures above 2,000,000 bytes for one Driver's thread are not sent, only that cause.
 - What the Driver spends to end its turn is not seen, so the line stays `at least`.
 
 <details>
