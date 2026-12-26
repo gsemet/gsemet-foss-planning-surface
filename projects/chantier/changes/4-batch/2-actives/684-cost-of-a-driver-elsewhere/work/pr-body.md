@@ -15,7 +15,14 @@ T3 Code store + transcripts --read--> figures per call --> batch.json --> cost, 
    (read-only)                        (numbers, no text)    priced with the batch's prices
 ```
 
-No screenshot: the change is in command text.
+No screenshot: the change is in command text. The same flow with made-up stores, on a second clone named `Mac`, before at `7247439` and after at `268c91a`:
+
+```text
+before  unknown: a Driver's thread: its Claude transcript is gone
+        context: not measured
+after   at least $0.099 (Mac, figures of 01:08; 7 calls; ...)
+        context: 182010 tokens (agent task-mac); autocompact 300000 (T3 Code compacts), maximum 400000
+```
 
 ## Blast radius
 
@@ -42,6 +49,7 @@ Grade: 2
 ## Changes
 
 - `commands/cost/sent.py` reads and builds the figures; `commands/cost/sent_rows.py` turns the stored ones into cost rows; `core/driver_record.py` is the stored record.
+- `board/api/protocol.json` holds the new fields; the grill-cost rules moved to `costs/grill.py` to keep a file under its size limit.
 - `CONSTITUTION.md` says what is read, sent and kept; `docs/costs.md`, `docs/server-api.md`, `docs/proofs/t3code.md` and the `remote-driver` topic follow.
 
 ## Human decisions
@@ -57,12 +65,12 @@ A batch with a Driver on another machine shows an amount for it, and that Driver
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (they fail on the previous code)
 - [ ] Local gates at `8b6dbac`: the long scenario failed by unit timeouts (see Known gaps); the PR's CI is the pre-push gate
-- [ ] Evidence: before at `7247439`, after at `268c91a`
+- [x] Evidence: before at `7247439`, after at `268c91a`
 - [x] Review: approved at `8b6dbac`, then the regenerated protocol schema at `268c91a`
-- [ ] Verified at `268c91a`
-- [ ] CI green at `268c91a`
+- [x] Verified at `268c91a`
+- [x] CI green at `268c91a`
 
 </details>
 

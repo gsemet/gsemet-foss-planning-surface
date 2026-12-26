@@ -13,7 +13,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-HEAD = Path("C:/Users/gaeta/Projets/chantier.worktrees/batch-37-CR-684")
+HEAD = Path.home() / "Projets" / "chantier.worktrees" / "batch-37-CR-684"
 WORK = Path(__file__).resolve().parent.parent
 SIDE = sys.argv[1]
 SRC_ROOT = HEAD if SIDE == "h" else WORK / "scratch" / "base"
