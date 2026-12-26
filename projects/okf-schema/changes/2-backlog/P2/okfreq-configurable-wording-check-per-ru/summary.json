@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "okfreq: configurable wording checks, one level per rule",
+  "summary": "Specified, 3 open questions (limits, where the actor is read, exemption). Ten rules under wording in config.yml, each off, warning (W007) or error. Off for existing projects, warnings in a new okfreq init project. okf-schema turns on the four it meets. Lands after guideline-form and gardening-audit.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "929071df9ad90e24bedccb94517e84e522e2a632ef4085259bce1c4dd918c1c0",
+    "03-change-spec.md": "3882afe53f5d2028233e156e23b353d739228402009f80f58108c5fe303e16dd",
+    "intake/request.md": "b8083ebf78c6c67bcc488d975ef6ef99f14a377e970354c2422546d69afa451a"
+  },
+  "summarized": "2026-12-26T17:47:59Z"
+}

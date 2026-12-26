@@ -1,0 +1,9 @@
+feat(render): show a comment on one element of a flowchart
+
+A review thread can now name one box, arrow or subgraph of a Mermaid
+flowchart. The preview highlights it in the drawing, a click on the
+highlight opens the thread, and a deleted element is marked "Target not
+found". The review skill lists such threads, and version 0.2 of
+Collaborative Flavored Markdown defines their form for other tools.
+
+Assisted-by: Claude:Sonnet-5.6
