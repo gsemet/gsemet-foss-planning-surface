@@ -1,0 +1,8 @@
+perf: keys and block clicks in large documents answer much faster
+
+In edit mode, an arrow key, Enter or Escape with no editor open, and a
+click on another block while an editor is open, read the page a fixed
+number of times instead of once per block, so large documents no longer
+make them wait.
+
+Assisted-by: Claude:Sonnet-5.6

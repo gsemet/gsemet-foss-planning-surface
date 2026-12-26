@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "0a076aa77e3a522374d22c4dfd48b3b1a6be79e0", "blocking": [], "minor": ["evidence/measure.md:64: the spec asks for the same idle machine but it was loaded; disclosed in the PR body."], "confidence": 0.88}

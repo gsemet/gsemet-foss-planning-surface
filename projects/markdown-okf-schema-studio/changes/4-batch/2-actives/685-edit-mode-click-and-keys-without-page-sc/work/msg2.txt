@@ -1,0 +1,6 @@
+test: time block clicks and arrow keys in the performance campaign
+
+The campaign's detailed tables show both times on very complex documents,
+and a failure of these new timings keeps the figures already measured.
+
+Assisted-by: Claude:Sonnet-5.6
