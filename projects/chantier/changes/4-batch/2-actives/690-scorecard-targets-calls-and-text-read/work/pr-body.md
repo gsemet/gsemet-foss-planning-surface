@@ -1,10 +1,10 @@
 ## Summary
 
-The cost scorecard of an eval run aimed at the wrong things. Its target "fewer than 25 chantier commands per CR Driver" pushes toward fewer commands, but commands share model calls, so meeting it would not lower the cost. And no target limited the text an agent reads: the byte tests cap a brief alone, so text moved from a brief to a help topic escaped them.
+The cost scorecard of an eval run aimed at the wrong things. Its target "fewer than 25 chantier commands per CR Driver" pushes toward fewer commands, but commands share model calls, so meeting it would not lower the cost. And no target limited the text an agent reads: for a role, the byte tests cap only its brief (the others cap shipped files, not what an agent reads), so text moved from a brief to a help topic left that cap.
 
 ## Deliverables
 
-- The Driver-commands target is gone. The existing target on model calls per CR Driver (at most 45, the highest Driver) is the one that stays in its place, unchanged.
+- The Driver-commands target is gone. The existing target on model calls per CR Driver (at most 45, the highest Driver) replaces it, unchanged.
 - The scorecard shows the text each agent read (briefs, help and cards, in characters): the highest agent of each role and of the run, and a column per Driver.
 - Three targets limit it to cost eval run 13's measure: CR Driver 52,321, stack driver 40,943, Foreman 46,183.
 - The printed block says that the eval's cost per CR is not a real change's cost.
@@ -37,7 +37,7 @@ Grade: 1
 
 ## Human decisions
 
-- The owner asked for these advisor recommendations to be applied, without restating this change one by one: a target only, no failing test; CR Driver, stack driver and Foreman; run 13's measure as "no higher than"; calls per Driver replaces the Driver-commands target.
+- The owner asked for these advisor recommendations to be applied for the batch as a whole (this change was not restated to the owner for approval): a target only, no failing test; CR Driver, stack driver and Foreman; run 13's measure as "no higher than"; calls per Driver replaces the Driver-commands target.
 
 ## Impacts
 
