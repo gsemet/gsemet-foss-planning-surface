@@ -148,7 +148,14 @@ The rules are those of CR-505:
 - `.github/workflows/ci.yml`: `diagrams` joins the matrix of `acceptance`, in the order of `e2eGroups.ts`. With no other new group, it becomes `[diagrams, trust-security]`; another walk change may have added its own group by then. `test/build/test_workflows.py` checks it.
 - The job allows 5 minutes and its test step 3, set from the trust shard alone. The diagrams shard has 17 walks and two windows, so both limits are set again from the first heavy run, by the existing rule: about twice the slowest shard's healthy time, never above 30 and 20 minutes, and never raised to make a red run pass.
 - For that first run, the limits are set to 30 and 20 on the branch, then lowered before the pull request is ready.
-- The "Tested by" walks run in the job `visual`, by the pattern CR-697 adds to `test:breakout`. No job and no trigger is added.
+
+**The script and the job of the "Tested by" walks**
+
+- `package.json`: the script `test:walks` runs `"out/test/walks/*.test.js"` through `scripts/node-test.mjs`, as the suite `walks`. Its report is in `out/reports/walks/`, which `visual-3` already uploads with the rest of `out/reports/`.
+- `justfile`, `ci-visual`: part 3 runs `test:walks` after its scenarios, with `STUDIO_REQUIRE_CHROMIUM=1`. A run with no part, as in `just preflight`, runs it once.
+- `test:breakout` holds no file of `test/walks/`. No job and no trigger is added.
+- CR-697's specification was written before this rule and puts its walks in `test:breakout`. If the base has no `test:walks` when this change starts, this change adds it and moves the walks already there (question 1). It then also updates `test/build/test_workflows.py` (the calls of parts 1 and 3, the list of `test:breakout`), `test/build/visualScope.test.ts` (it reads the files of `test:walks` too), and the texts that say where the Chromium tests run: the comment above `ci-visual`, `CONTRIBUTING.md` and `docs/how-we-test.md`. If the base has the script, nothing of this is redone.
+- `visual-3` allows 12 minutes and took 275 s on `main` (run 51828128037, before any walk). Past 9 minutes, the walk files are shared out between the four visual jobs. The JAR walk can go to any of them, since all four install PlantUML.
 
 **PlantUML in the diagrams shard (walks-diagrams-Q1)**
 
@@ -159,7 +166,7 @@ The rules are those of CR-505:
 
 ### 6. Requirements and documentation
 
-- `requirements/guidelines/project.guidelines.md`, "Benches": `diagrams` joins the groups with an acceptance file. The section also says that a walk may remove an engine's file from a throwaway copy to reach "the engine is missing" (walks-diagrams-Q2).
+- `requirements/guidelines/project.guidelines.md`, "Benches": `diagrams` joins the groups with an acceptance file. The section also gives the rule on simulated inputs (see "Decisions"), with the missing engine file as its example (walks-diagrams-Q2), unless another change of the series has written it by then.
 - `docs/how-we-test.md`: the line "Groups with acceptance files", what the VSIX window now accepts, and the real JAR. `test/site/howWeTest.test.ts` checks the line.
 - `CONTRIBUTING.md`: `STUDIO_PLANTUML_JAR`, beside the other test variables.
 - The stage `just dev-ci plantuml` is named where the stages are described: the comment above the recipe in the `justfile`, `AGENTS.md`, `.agents/guidelines/ci.guidelines.md` (rule 4, and the limits of rule 11 when they change) and the comment of `ci.yml` that lists the jobs installing Ubuntu packages.
@@ -173,15 +180,15 @@ The text of the eight StRS does not change. DIAG-001 and DIAG-002 are approved, 
 | Host | Walks (bench) | JAR walk (bench) | Acceptance |
 | --- | --- | --- | --- |
 | Windows, developer | run with Chromium | runs when `STUDIO_PLANTUML_JAR` and Java are there, else skipped | `npm run test:acceptance -- --group diagrams` |
-| Linux, pull request | `visual` | `visual`, never skipped | on demand (`-f heavy=true`) |
+| Linux, pull request in the visual scope | `visual-3` | `visual-3`, never skipped | on demand (`-f heavy=true`) |
 | Windows, pull request | not run | not run | not run |
-| Linux, push to `main` | `visual` | `visual`, never skipped | `acceptance (diagrams)`; the live chart in `integration` |
+| Linux, push to `main` | `visual-3` | `visual-3`, never skipped | `acceptance (diagrams)`; the live chart in `integration` |
 
-**What a runner lacks** compared with a developer's machine: an installed VS Code (it is downloaded), a real display (Xvfb stands in) and PlantUML, which `visual` and the diagrams shard of `acceptance` install from the Ubuntu package.
+**What a runner lacks** compared with a developer's machine: an installed VS Code (it is downloaded), a real display (Xvfb stands in) and PlantUML, which `visual-3` and the diagrams shard of `acceptance` install from the Ubuntu package.
 
 **What is proved before the push**: the workflow tests (`test_workflows.py`, `test_perf_workflows.py`), and the JAR walk on a machine with a JAR and Java.
 
-**What only CI can prove**: `just dev-ci plantuml` on a runner, with the archives `visual` cached; the path of the JAR and its drawings in both columns; the installed VSIX under Xvfb; and the time added to `visual`, `integration` and `acceptance`.
+**What only CI can prove**: `just dev-ci plantuml` on a runner, with the archives `visual` cached; the path of the JAR and its drawings in both columns; the installed VSIX under Xvfb; and the time added to `visual-3`, `integration` and `acceptance`.
 
 ## Out of scope
 
@@ -197,7 +204,7 @@ Every check reads the files of the head under test.
 
 - **C1**: a count over the declared paths of the live diagrams StRS gives 18 paths, 18 with a `@tests_req` outside `test/integration/` and 18 with an `@accepts_req`. Over all scopes, each of the two gaps is 18 smaller than on the base of the pull request.
 - **C2**: the built site shows, on each of the eight use case pages, at least one file under "Tested by" and one under "Accepted by" for every path.
-- **C3**: `STUDIO_REQUIRE_CHROMIUM=1` with `npm run test:breakout` runs every walk of `test/walks/diagrams.test.ts`, none skipped, in the job `visual`. On Windows locally, only the JAR walk may be skipped, with its message.
+- **C3**: `STUDIO_REQUIRE_CHROMIUM=1` with `npm run test:walks` runs every walk of `test/walks/diagrams.test.ts`, none skipped, in the job `visual-3` (or in the visual jobs that share the walks). On Windows locally, only the JAR walk may be skipped, with its message.
 - **C4**: each bench walk fails when its path is broken. For each one the pull request names the temporary break in `src/` and the assertion that failed; the breaks are not committed.
 - **C5**: a heavy run on the branch is green for `acceptance (diagrams)` and for the `integration` part that runs the live chart. The logs name the 18 walks. The pull request gives the run's link, the measured times and the limits set from them.
 - **C6**: both DIAG-003 S1 walks show that the real JAR ran. The log gives the Java command, the path of the JAR, its version, one start per diagram and never more than two at once. The pictures are the JAR's, not those of the built-in engine.
@@ -206,9 +213,10 @@ Every check reads the files of the head under test.
 - **C9**: every scenario of the 48 diagram SwRS has a test marker. The pull request has a table of the 31: the test marked, completed or written, or the removal with its reason. It also lists the markers corrected.
 - **C10**: `scenarioLiveChart` still makes all its earlier assertions, and the capture `diagrams/r01-live-chart-hover` is still produced.
 - **C11**: `just check` passes, `check-markers` and `requirements-lint` included, with no growth of a baseline.
-- **C12**: the pull request CI is green at the final head. The pull request gives the time of `visual` before and after (440 s of its 12 minutes on `main` at run 51828128037, before CR-697).
+- **C12**: the pull request CI is green at the final head. The pull request gives the time of `visual-3` before and after, and the time of each walk. Every visual job stays under 9 of its 12 minutes.
 - **C13**: the difference with the base holds no file under `src/`, and no StRS carries `acceptance_exemption: true`.
 - **C14**: in the heavy run of C5, the log of `acceptance (diagrams)` shows `just dev-ci plantuml`, the version of the Ubuntu package and the path of its JAR, which is the one the DIAG-003 S1 walk ran. The log of `acceptance (trust-security)` shows no PlantUML install. The workflow tests fail when the PlantUML set-up is removed from the diagrams shard or given to every group. The difference with the base adds no download address and does not touch the constitution.
+- **C15**: `test/build/test_workflows.py` and `test/build/visualScope.test.ts` read `package.json` and the `justfile` of the head, and fail when `test:walks` leaves `ci-visual`, when a walk file is in `test:breakout`, or when a file the walks import is missing from `scripts/visual-scope-paths.txt`. `ci.yml` has the same jobs and triggers as the base.
 
 ## The coder stops and reports when
 
@@ -217,8 +225,13 @@ Every check reads the files of the head under test.
 - a walk would need a message posted by the test, a test hook or a faked answer to pass;
 - the JAR of the Ubuntu package cannot draw the diagrams of DIAG-003 S1;
 - a page keeps drawing after its engine file was deleted from the installed copy;
-- the job `visual` goes past three quarters of its limit (9 minutes) with the new walks.
+- a visual job still goes past three quarters of its limit (9 minutes) once the walks are spread over the four.
 
 ## Questions for the Chief of Staff
 
-None. The two questions of the first version were settled on 2026-12-25 (walks-diagrams-Q1 and Q2, see "Decisions").
+1. **Which change creates `test:walks`?** The rule of 2026-12-26 puts the walks of the series in `test:walks`, run by `visual-3`. CR-697 goes first, but its specification still puts them in `test:breakout`, run by `visual`.
+   - **Recommended:** correct CR-697 before it starts. The 12 others then only add their walk files.
+   - Otherwise, the first of the 12 to start makes the move, as section 5 says. Two of them running side by side could both make it and conflict.
+   - This does not block the start: section 5 covers both cases.
+
+The two questions of the first version were settled on 2026-12-25 (walks-diagrams-Q1 and Q2, see "Decisions").

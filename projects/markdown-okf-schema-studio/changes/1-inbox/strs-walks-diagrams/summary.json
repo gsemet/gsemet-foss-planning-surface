@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Use case walks: the diagrams area, Tested by and Accepted by",
-  "summary": "Specified for batch-16, no open question. The 18 diagram paths get a Tested by on the walk bench and an Accepted by in real VS Code; 31 unmarked scenarios get a test. The diagrams acceptance shard installs Ubuntu's PlantUML. No product change. Waits for strs-walks-trust.",
+  "summary": "Specified for batch-16. The 18 diagram paths get a Tested by on the walk bench, run by test:walks in visual-3, and an Accepted by in real VS Code; 31 unmarked scenarios get a test. No product change. Waits for strs-walks-trust. One open question, not blocking: which change creates test:walks.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "8b1d658a52d34f37001ea34e06d112f40725e112dba8a0508138fa6c7ef3aa5b",
     "02-answers.md": "b324b57a92d41366ae1021e38fd5e622c5939a8e2186e1d058e10ebf2b948894",
-    "03-change-spec.md": "62e908df8056932950671e1fcd73f15caf9188da7caf8565b61b4c1b6335c4d0",
+    "03-change-spec.md": "462920c85b52b4ca457593c8e8772a26c5ce6d33f00b05317da70c8ec825e15c",
     "intake/request.md": "8bdc8dae758264cb33c4f36bfed591c6a690b196d7a8b11e3bb2ac7280dbe079"
   },
-  "summarized": "2026-12-26T07:46:11Z"
+  "summarized": "2026-12-26T07:51:09Z"
 }
