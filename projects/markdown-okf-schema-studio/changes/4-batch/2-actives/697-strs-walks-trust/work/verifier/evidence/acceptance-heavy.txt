@@ -1,0 +1,26 @@
+Heavy run 51963048467, job acceptance (trust-security), head 73c9c54
+ci-acceptance "trust-security"
+ci-acceptance "trust-security"^[[0m
+STEP start: trust-004-s1-local-image
+STEP done: trust-004-s1-local-image (2529 ms)
+STEP start: trust-006-s1-hostile-document
+STEP done: trust-006-s1-hostile-document (1807 ms)
+STEP start: trust-009-s1-page-message
+STEP done: trust-009-s1-page-message (2385 ms)
+STEP start: trust-009-s2-content-patch
+STEP done: trust-009-s2-content-patch (2285 ms)
+ACCEPTANCE passed: trust-security.acceptance (trusted) in 18 s
+STEP start: trust-001-s1-restricted-edit
+STEP done: trust-001-s1-restricted-edit (3098 ms)
+ACCEPTANCE passed: trust-security.restricted.acceptance (restricted) in 7 s
+Extension 'markdown-okf-schema-studio.vsix' was successfully installed.
+STEP start: installed-offline
+connections while the document was shown: []
+requests of the page: 44
+STEP done: installed-offline (4313 ms)
+STEP start: installed-visible-texts
+STEP done: installed-visible-texts (340 ms)
+STEP start: installed-icon
+STEP done: installed-icon (269 ms)
+ACCEPTANCE passed: trust-security.vsix.acceptance (vsix) in 29 s
+ci-acceptance: passed

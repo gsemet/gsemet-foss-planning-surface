@@ -1,0 +1,14 @@
+CI run 51970492335, job visual-3, head faf5868
+✔ in an untrusted workspace, the preview opens with restricted reads and the edited text reaches the file (1873.049729ms)
+✔ an image beside the document is shown from an allowed folder (248.254003ms)
+✔ a document with scripts and unsafe HTML is shown without running or loading anything of it (242.105765ms)
+✔ the Copy button of a code block makes the host write the clipboard (1734.930836ms)
+✔ an edit of the document reaches the page as a content patch (290.141055ms)
+✔ the texts Studio shows in the preview speak of the preview and never of Sphinx (216.082187ms)
+✔ showing code, maths and diagrams opens no connection (816.620204ms)
+✔ the bench serves a file only from a folder the session allows (226.588605ms)
+✔ the bench gives an untrusted workspace restricted reads (432.358498ms)
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
+ℹ skipped 0

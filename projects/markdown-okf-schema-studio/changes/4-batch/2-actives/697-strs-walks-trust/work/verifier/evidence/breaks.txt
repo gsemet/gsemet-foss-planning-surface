@@ -1,0 +1,68 @@
+Temporary breaks of src/ (by the Verifier, at faf5868, all restored; git status clean after)
+== break1
+✖ in an untrusted workspace, the preview opens with restricted reads and the edited text reaches the file (32757.2986ms)
+ℹ tests 9
+ℹ pass 8
+ℹ fail 1
+Error: Timed out after 30000 ms waiting for the save to write the edited text.
+== break2
+✖ an edit of the document reaches the page as a content patch (343.5972ms)
+ℹ tests 9
+ℹ pass 8
+ℹ fail 1
+✖ failing tests:
+✖ an edit of the document reaches the page as a content patch (343.5972ms)
+AssertionError [ERR_ASSERTION]: the page does not carry the identity of the new render
+== break3-002S1
++    localResourceRoots.splice(0, localResourceRoots.length, ...(bundleRoot === undefined ? [] : [bundleRoot]));
+✖ an image beside the document is shown from an allowed folder (265.318ms)
+✖ the bench serves a file only from a folder the session allows (260.291ms)
+✖ the bench gives an untrusted workspace restricted reads (391.9017ms)
+  AssertionError [ERR_ASSERTION]: no allowed folder holds C:\studio-walk\workspace: ~\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-697\out\bundle
+      at TestContext.<anonymous> (~\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-697\out\test\walks\trust.test.js:87:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+== break4-003S1
+-          removeAttr(node, attribute.name);
++          void 0;
+✖ a document with scripts and unsafe HTML is shown without running or loading anything of it (254.3445ms)
+ℹ pass 8
+ℹ fail 1
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      active: [],
+== break5-004S1
+-    return this.manager.host.ui.writeClipboard(message.text).then(
++    return Promise.resolve().then(
+✖ the Copy button of a code block makes the host write the clipboard (31734.5537ms)
+ℹ pass 8
+ℹ fail 1
+  Error: Timed out after 30000 ms waiting for the host to write the code and the page to say Copied.
+      at until (~\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-697\out\test\walks\bench.js:136:19)
+      at async TestContext.<anonymous> (~\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-697\out\test\walks\trust.test.js:136:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+== break6-005S1
+-const REFRESH_BUTTON = `<button type="button" data-sphinx-preview-refresh aria-label="Refresh preview" title="Refresh preview" data-tooltip="Refresh preview"><
++const REFRESH_BUTTON = `<button type="button" data-sphinx-preview-refresh aria-label="Refresh Sphinx preview" title="Refresh preview" data-tooltip="Refresh pre
+✖ the texts Studio shows in the preview speak of the preview and never of Sphinx (275.8858ms)
+ℹ pass 8
+ℹ fail 1
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'Refresh Sphinx preview'
+== break7-007S1
++    void fetch("http://127.0.0.1:59998").catch(() => undefined);
+✖ showing code, maths and diagrams opens no connection (880.4561ms)
+ℹ pass 8
+ℹ fail 1
+  AssertionError [ERR_ASSERTION]: the host process opened a connection
+  + actual - expected
+  
+  + [
+  +   '127.0.0.1:59998'

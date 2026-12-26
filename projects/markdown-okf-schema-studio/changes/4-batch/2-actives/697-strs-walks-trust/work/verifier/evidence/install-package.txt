@@ -1,0 +1,48 @@
+== CI run 51970492335, head-static check/security.log, head faf5868
+install-package: copying the tracked files: 1.6 s
+install-package: work folder /home/runner/work/_temp/studio-install-package-RLVj0Q, npm cache /home/runner/.npm
+install-package: npm ci: 27.7 s
+install-package: npm run package: 76.9 s
+install-package: unpacking the VSIX: 0.2 s
+install-package: removing the work folder: 8.5 s
+✔ a maintainer installs from the pinned dependencies and packages the bundles the preview loads (106708.274364ms)
+ℹ Node.js 24.24.0: npm ci succeeded on the files git tracks
+ℹ VSIX read: /home/runner/work/_temp/studio-install-package-RLVj0Q/copy/out/reports/package/markdown-okf-schema-studio.vsix (14548902 bytes)
+✔ the packaged extension declares its product name and its own 256 pixel icon (3143.470483ms)
+ℹ product name "Markdown OKF-Schema Studio", icon images/logo.png, 256 by 256 pixels
+ℹ tests 190
+ℹ pass 190
+ℹ fail 0
+ℹ skipped 0
+== CI run 51970492335, head-static-windows check/security.log, head faf5868
+install-package: copying the tracked files: 3.5 s
+install-package: work folder D:\a\_temp\studio-install-package-JwE6gy, npm cache C:\npm\cache
+install-package: npm ci: 126.9 s
+install-package: npm run package: 71.9 s
+install-package: unpacking the VSIX: 0.4 s
+install-package: removing the work folder: 4.8 s
+✔ a maintainer installs from the pinned dependencies and packages the bundles the preview loads (203125.6022ms)
+ℹ Node.js 24.24.0: npm ci succeeded on the files git tracks
+ℹ VSIX read: D:\a\_temp\studio-install-package-JwE6gy\copy\out\reports\package\markdown-okf-schema-studio.vsix (14548902 bytes)
+✔ the packaged extension declares its product name and its own 256 pixel icon (4372.5524ms)
+ℹ product name "Markdown OKF-Schema Studio", icon images/logo.png, 256 by 256 pixels
+ℹ tests 190
+ℹ pass 190
+ℹ fail 0
+ℹ skipped 0
+== local, head faf5868 (git status --short --ignored identical before and after)
+install-package: copying the tracked files: 4.7 s
+install-package: work folder ~\AppData\Local\Temp\studio-install-package-GYDxCK, npm cache ~\AppData\Local\npm-cache
+install-package: npm ci: 62.3 s
+install-package: npm run package: 82.4 s
+install-package: unpacking the VSIX: 0.4 s
+install-package: removing the work folder: 9.2 s
+✔ a maintainer installs from the pinned dependencies and packages the bundles the preview loads (151958.2869ms)
+ℹ Node.js 24.22.2: npm ci succeeded on the files git tracks
+ℹ VSIX read: ~\AppData\Local\Temp\studio-install-package-GYDxCK\copy\out\reports\package\markdown-okf-schema-studio.vsix (14548902 bytes)
+✔ the packaged extension declares its product name and its own 256 pixel icon (4290.224ms)
+ℹ product name "Markdown OKF-Schema Studio", icon images/logo.png, 256 by 256 pixels
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+ℹ skipped 0
