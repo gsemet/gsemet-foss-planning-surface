@@ -455,6 +455,8 @@ def main() -> None:
             m("order", "drop", cr, "--note", "P1", quiet=True)
         for cr in (X, N):
             m("order", "accept", cr, "--note", "keep it", show=r".")
+        for cr in (H, GONE, JUNK, LOCK, CODEX, BIG):
+            m("cancel", cr, "--epoch", 1, show=r"cancel|refused|error")
         for k in range(1, 16):
             done = sw.chantier("order", "done", f"O-{k}", "--epoch", 1, expect=None, lease=False,
                                named=False)
