@@ -5,7 +5,7 @@ A software requirement in force could have no `@implements_req` marker and no ok
 - **Warning `W006`**: a requirement of a leaf tier that is not `draft`, `deprecated` or `superseded`, has no annotation exemption, and lacks an implementation marker, a test marker or both. It does not change the exit code. The marker scan now runs in every coverage mode.
 - **Setting `missing_markers`** in `config.yml`: `warning` (default) or `error`; any other value is refused. `okfreq init` does not write it. This repository sets `error`.
 - **Audit reference** `skills/okfreq-gardening/references/audit.md`: marker placement, tests against scenarios, parent fit, StRS consistency, missing StRS, readability of StRS, large bundles. The audit is read-only.
-- Fixed on paths the scan now reaches in every mode: an empty `derives_from:` in a tier, a `markers.id_pattern` with leading inline flags or one that cannot be used in a marker pattern, a `scopes` that is not a mapping, and a scope folder given as an absolute path outside the project. Such a folder is no longer scanned: a scan warning names the scope and the key, and no absolute path reaches a generated field. It crashed `okfreq trace` and `okfreq update-coverage` before.
+- Fixed on paths the scan now reaches in every mode: an empty `derives_from:` in a tier, a `markers.id_pattern` with leading inline flags or one that cannot be used in a marker pattern, a `scopes` that is not a mapping, and a scope folder given as an absolute path outside the project. Such a folder is no longer scanned and no such path is written into a requirement; when it exists, the scan warning names the scope and the key, not the path. It crashed `okfreq trace` and `okfreq update-coverage` before.
 - Documentation, the public specification, the `okfreq` and `okfreq-setup` skills, the shipped requirements guideline, two requirement scenarios and the `okfreq` showcase example follow.
 
 `okfreq trace`, `okfreq update-coverage` and the keys of the reports are unchanged. The reports still list drafts and retired requirements as missing markers, so their counts can be higher than the number of `W006`.
@@ -24,14 +24,23 @@ This pull request is stacked on #103.
 
 ## Checklist
 
-- [x] I have run `just preflight` and all checks pass (at `bac9373`, Windows, Python 3.12)
+- [x] I have run `just preflight` and all checks pass (at `f062ed3`, Windows, Python 3.12)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
 
 ## Verification
 
-- Review approved at `bac9373` (carried from `daf5f8f`).
+- Review approved at `bac9373` (carried from `daf5f8f`), and the documentation correction on top of it, committed as `f062ed3`.
+- Behaviour verified at `bac9373` by the real commands on disposable projects, and by following the installed gardening skill on a project with planted defects (the same agent planted and audited them, so it was not a blind audit).
+- No CI: no check listed at `f062ed3`.
+
+## Known gaps
+
+- No CI run at this head, because the workflow only runs for pull requests against `main`.
+- A scope folder given as an absolute path outside the project that does not exist still gives the `missing directory` warning with its full path, which the wording of the configuration reference does not cover.
+- The JSON report still copies the configured scope folders, absolute ones included, as before this change.
+- With a `(?i)` `markers.id_pattern` and StRS main paths, `okfreq generate-report --html-single` still fails; it already failed on such a pattern before.
 
 ## Internal references
 
