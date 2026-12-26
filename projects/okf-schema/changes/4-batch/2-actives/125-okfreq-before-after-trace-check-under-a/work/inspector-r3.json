@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "9409eb261d290f1ac1566382b299c563538c3b13", "blocking": [], "minor": ["tests/test_okfreq_trace_compare.py:1: carried from 74cae2f: claims the delta does not touch are not re-judged (range-diff to 9409eb2 is =); the round adds one uncommitted assertion change, checked on Windows with reordered listings, not on Linux."], "confidence": 0.94}
