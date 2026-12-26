@@ -2,7 +2,7 @@
 
 The dependency audit skipped development dependencies, yet 73 packages bundled into the extension are marked as development dependencies in the lock file, so an advisory on one of them went unreported. The audit now covers every npm package whose code ships in the VSIX, the embed package or the Copilot canvas plugin.
 
-This builds on the previous change, which patches the shipped `nanoid`.
+This builds on #833, which patches the shipped `nanoid`.
 
 ## Deliverables
 
@@ -32,6 +32,7 @@ A record names one advisory, one package version and why it does not ship. Five 
 - `scripts/shipped-list.mjs`, used by the three build scripts: each writes the list of what it bundles under `out/reports/`. A JavaScript file that no recorded build accounts for is an error.
 - `scripts/audit-shipped.mjs`: runs the three builds from a clean `out/bundle` and judges the advisories.
 - `scripts/audit-exceptions.json`: the recorded advisories.
+- `scripts/visual-scope-paths.txt` names the new list script, so the visual jobs run when it changes.
 - `semver` is declared as a development dependency, at the version the lock file already held.
 - Requirements, `CONTRIBUTING.md` (what to do when the audit fails), `docs/how-we-test.md` and `justfile` comments.
 
@@ -41,7 +42,7 @@ No visual change: build and CI tooling only. The VSIX, the embed package and the
 
 `just audit`, and so `just ci-static` and `just preflight`, now build the artifacts and take longer. In CI, the `static` job took 3 min 3 s with about 8 s for the audit (at `a5604ca`), and 3 min 23 s at `f8b0fb6`, so its limit stays at 8 minutes; the CI guideline records the figure.
 
-With the `nanoid` override removed (in a temporary copy), the audit fails (excerpt):
+At `f8b0fb6`, with the `nanoid` override removed (in a temporary copy), the audit fails (excerpt):
 
 ```text
 audit of what ships: failed
@@ -50,7 +51,7 @@ audit of what ships: failed
   high advisory GHSA-xwg4-73v4-xw9w (...) on nanoid@3.3.3, which ships in the VSIX, embed package, Copilot canvas plugin
 ```
 
-At `a5604ca`, on Windows, starting without `out/bundle`, `just audit` passes (excerpt, advisory titles and links cut):
+At `a5604ca`, on Windows, starting without `out/bundle`, `just audit` passes (excerpt, advisory titles, links and reasons cut):
 
 ```text
 audit of what ships: VSIX 273 packages, embed package 281 packages, Copilot canvas plugin 283 packages
@@ -61,6 +62,14 @@ audit of what ships: VSIX 273 packages, embed package 281 packages, Copilot canv
   moderate advisory GHSA-g3hv-75wg-m249 on minimatch@10.2.6, which does not ship, recorded
 audit of what ships: passed
 ```
+
+## Autonomous decisions
+
+- An advisory on a package that neither ships nor has a record is printed and does not fail, even when high: the audit is about what ships.
+- A record that matches no advisory any more is printed and does not fail, so that a change in the registry alone does not turn CI red.
+- A record whose version or proof is no longer right fails whatever the severity of its advisory.
+- The Copilot canvas plugin is audited too, from its own build list, because it ships bundled npm code.
+- `semver` is added as a development dependency, so that the audit does not compare versions with code of its own.
 
 ## Human decisions
 
@@ -78,7 +87,7 @@ audit of what ships: passed
 
 ## Blast radius
 
-`scripts/` build steps and the `static` CI job; a plain revert restores the previous audit. A new advisory published upstream can now turn `static` red without a commit here.
+The build scripts (`esbuild.mjs`, `scripts/`) and the `static` CI job; a plain revert restores the previous audit. A new advisory published upstream can now turn `static` red without a commit here.
 
 Grade: 2
 
@@ -88,5 +97,5 @@ Grade: 2
 - [x] Requirements: `SwRS-MDOKFSTUDIO-DELIV-052` added (`scripts/audit-shipped.mjs`, `test/build/auditShipped.test.ts`), markers in code and tests, `just requirements-update`
 - [x] Changelog: no user-facing change
 - [x] Local gates: at `a5604ca`, `just audit` passed, `pytest test/build` 1026 passed, `just requirements-ids-check` passed, `just check` passed every step but `unit`, where one page test timed out on an older race unrelated to this change; `just unit` run again: 8623 passed, 0 failed
-- [x] Review: at f8b0fb6 (first round at a5604ca, carried from f1423db)
+- [x] Review: approved at `f8b0fb6` (first approval at `a5604ca`, carried from `f1423db`)
 - [x] CI green: at f8b0fb6
