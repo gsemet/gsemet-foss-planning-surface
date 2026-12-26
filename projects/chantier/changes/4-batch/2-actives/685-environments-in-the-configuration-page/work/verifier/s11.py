@@ -95,7 +95,7 @@ def env_slots(page):
 
 def project_change(page):
     el = page.locator('[data-set="batch.slots"]')
-    el.fill("6")
+    el.fill(str(int(el.input_value() or "0") % 7 + 2))  # never what the project file holds
     el.press("Tab")
     wait(page)
 
