@@ -1,111 +1,85 @@
-# CR-685 verification: NOT VERIFIED
-Result: NOT VERIFIED (PR 745, base 72474399)
-Head: 26ef49a1bc7cff5cf3630a58a2a2fe1c08930d6a
-open: C2 (heading "C2. Dry run, Save, Cancel"): what is done on the section while a Save is in flight is silently discarded.
+# CR-685 verification: VERIFIED
+Result: VERIFIED (PR 745, base 72474399; second normal pass)
+Head: 6dc4df23e3a73bcf089f91338d3664aed6b424ec
+open: none
 
-Every claim below is judged at `26ef49a1bc7cff5cf3630a58a2a2fe1c08930d6a` (the PR's `headRefOid`; `git status --short` empty in the worktree). "Before" is `72474399ac441a3310a5037b345778944fc04070`.
+`6dc4df23` is the PR's `headRefOid`; `git status --short` is empty in the worktree. The delta from the first pass is `git diff 26ef49a1..6dc4df23`: `js/views/config-save.js`, `js/model/environments.js`, one sentence of `DESIGN.md`, two test files. A claim marked "carried" keeps its SHA.
 
-How the real flow was run (scripts in `verifier/`, scratch surface in its own git repository with a local bare origin and a made-up home):
+Real flow (scripts in `verifier/`, Playwright on a board over a scratch planning surface with a made-up home; surfaces removed and both boards stopped, `board.stop` 200, `board.json` empty, address refused):
 
     export VERIFIED_WORKTREE=<the CR's worktree>
-    python verifier/setup.py a
-    python verifier/serve.py a                     (host background task)
-    uv run --script verifier/sN.py "<url>" a       (Playwright in the browser)
+    python verifier/setup.py <a|b>
+    python verifier/serve.py <a|b>                   (host background task)
+    uv run --script verifier/sN.py "<url>" <a|b>
 
-The hand-written root `chantier.yaml` has comments, `surface.slots`, `batch.slots` and three machines: Workstation (main), Laptop, Spare.
+`NOCAPTURE=1` was set for `s1`, `s2`, `s4`, `s5`, so their images are the first pass's.
 
 ## C1. Place of the section
 
-C1: PASS.
-- `s1.py`: headings `['Settings','Batches','Driver context','All projects','Environments','Waiting, on T3 Code']`; subtitle and publication line exact; labels Name, Tags, Slots, Note (optional).
-- `serve_plain.py` then `s7.py` (no planning surface): headings `['Settings','Batches','Driver context','Waiting, on T3 Code']`, `.envs` count 0, `config.get` 200 with surface None, `config.put environments` dry and write 409 "the configuration is read-only with no planning surface: edit chantier.yaml by hand (the board writes only a planning surface's file)", no root file created.
+C1: PASS, judged at `6dc4df23` (`s1.py`: headings `['Settings','Batches','Driver context','All projects','Environments','Waiting, on T3 Code']`, subtitle, publication line and labels exact). Absent with no planning surface: carried from 26ef49a1: no view file is in the interdiff (`s7.py`).
 
 ## C2. Dry run, Save, Cancel
 
-C2: FAILED (the normal flow passes; a Save in flight drops later edits).
+C2: PASS, judged at `6dc4df23`. The first pass's failure (edits made during a Save were dropped) is fixed.
 
-Passing part (`s1.py`, `s1b.py`, `s1c.py`, `s2.py`, `s4.py`):
-- Add an empty row: name focused, no bar. Partial row: refused on the row, Save disabled. Full row: "1 change: Environments", "A limit applies from the next start or take.".
-- Change, remove, rename, mark, unmark: file sha unchanged (`11d3c6cf868e`) until Save. Cancel: original rows, bytes unchanged, journal `[]`.
-- Save: the expected list; comments and other keys kept; LF kept; only changed entries differ. CRLF with BOM: "BOM kept: True CR left: False".
-- A changed entry is re-rendered (its inner comment is lost, as the specification allows and `docs/chantier-web.md` says). Removing the first entry leaves "# the desk one" above the list (cosmetic).
-
-Failing part (`s8.py`: click Save, act 200 ms later, wait 9 s; dry run about 1.5 s, put 1.6 s, get 1 s on this machine):
-
-    == during the save: note typed   config.put sent: ['WRITE']   the note reverts to "often closed in the evening"; bar None, no notes
-    == during the save: Remove       config.put sent: ['WRITE']   the Spare row comes back; bar None, no notes
-    == during the save: mark         config.put sent: ['WRITE']   the mark returns to Workstation; bar None, no notes
-    == during the save: Add          config.put sent: ['WRITE']   the typed row "Rig" is gone; bar None, no notes
-
-Comparison (`s1d.py`): a number typed in an "All projects" field during a Save stays, with the bar "1 change: Drivers at once, all projects together". The note of a machine: "typed 'typed during the save' / field now: 'often closed in the evening' / bar: None [] / file holds it: False".
-
-So an edit of an environment then makes no dry run and no Save bar, and the user is not told. The specification (section 2) says "Every change goes through the page's dry run and Save bar".
-
-Cause, read in the code (`clients/web/js/views/`): `config-environments.js` queues `ask = () => [{key: ENVIRONMENTS, value: listValue(rows())}]`, evaluated after the Save; `config-save.js` `drop(surface)` and `reload()` call `forgetRows()` first, so `rows()` returns the file's list and the dry run answers "unchanged". The other fields capture their value when the event fires.
+- Normal flow, `s1.py`: add, change, remove, rename, mark, unmark each leave the file sha `11d3c6cf868e`; Cancel: original rows, bytes unchanged, journal `[]`; Save: the expected list, comments and other keys kept.
+- `s8.py` (the script that failed): typed note, Remove, mark, Add each stay on screen with "1 change: Environments". For "mark" only `WRITE` was logged: the write outlasted its 9 s wait on this machine, so `s10.py` waits until no call is out.
+- `s10.py`, the same four and a rename, each call timed: `WRITE>; act; <WRITE; config.get; dry>; <dry` in all five (the write answered 3.1 to 11.5 s after the click). Each action stays on screen, is named in the bar, is not in the file before the next Save, and is in it after: `about: typed during the save`; Spare gone; `main: yes` on Laptop only; `- name: Rig`; `- name: Portable`.
+- `s11.py rename added-removed added-edited`: renamed before the Save and renamed again during it: `Portable` written, then `Notebook`, one entry. A row added before the Save and removed during it: written, then removed by the next Save. The same row's slots changed during it: `slots: 2`, then `7`, one entry.
+- `s11.py surface-slots project-moved`: an edit during a `surface.slots` save, and during a project-only save with the surface file changed by another writer (`ByHand` kept): kept, then written by the next Save.
+- `s12.py`: 54 characters typed from before to after the file's write: whole text in the field, focus and caret kept (`env-e1-about caret=54`), Tab moves to the mark, Save writes it. Cancel after an edit made during a Save: the file's rows, no bar, the Save's write kept, the cancelled text not written.
 
 ## C3. Page-written and hand-written lists
 
-C3: PASS.
-- `s3.py`: a hand file (other key order, quotes, block tags, `slots: 0`) shows as written (`Workstation | linux, fast | 3 | BOARD`, `Laptop | mac, a, b | 2 | often closed in the evening`, `Rig | gpu | 0 | under the stairs`); editing one entry kept the other entries' bytes.
-- `python -B verifier/cli.py a same` (`chantier environments` on both lists): both exit 0, identical output, "SAME: True".
+C3: PASS. The page's side judged at `6dc4df23` (`s4.py`: the hand file shows as written, `Workstation | linux, fast | 3`, `Laptop | mac, a, b | 2`, `Rig | gpu | 0`; untouched entries' bytes kept; BOM kept, LF after a CRLF file as at the first pass). `chantier environments` equality: carried from 26ef49a1: no CLI file is in the interdiff (`cli.py a same`, "SAME: True").
 
 ## C4. Refusals
 
-C4: PASS (`s2.py`, `s2b.py`, `s4.py`; `python -B verifier/cli.py a refusals`). On the row, Save disabled, file unchanged:
-- no name: `chantier.yaml:20: environments: an entry has no "name"`;
-- two equal names: `:20: environments: "laptop" is described twice (case is not compared)`;
-- slots `many`, `-1`, `1.5`: `environments: "slots" is a whole number, 0 or more`; no slots: `environments: "Laptop" has no "slots"`; 0 is accepted;
-- two marks sent by a client: 409 `chantier.yaml:14: environments: "main: yes" is on one entry at most`, `rows [{row:1}]`.
-- The same hand files give the same words from `chantier environments` (exit 2).
-- A wholly emptied row of the file is refused with no file and line: "environments: an entry holds `name:` and `slots:`".
-- An invalid list in the file: "The list in chantier.yaml cannot be shown: correct it in the file.", 0 controls, the server's line in the banner; a `surface.slots` change is refused, file unchanged.
-- Noted: while a row is refused, Save is disabled even with a project change pending.
+C4: PASS, judged at `6dc4df23` (`s2.py`, `s2b.py`, `s4.py`). On the row, Save disabled, "file unchanged: True": no name (`:20:` added row, `:14:` file row), `"laptop" is described twice`, `"slots" is a whole number, 0 or more` (`many`, `-1`, `1.5`), `"Laptop" has no "slots"`, a wholly emptied row; 0 accepted; two marks sent by a client: 409, `"main: yes" is on one entry at most`, dry and write. An invalid list in the file: "cannot be shown", 0 controls, file unchanged. The CLI's words for the same files: carried from 26ef49a1: no CLI file changed.
 
 ## C5. One Save, two files
 
-C5: PASS (`s2.py`, `s2b.py`).
-- One Save wrote both files (specifying 4 to 7, `surface.slots` 4 to 5, the list).
-- Surface file stale: project written, the other writer's surface kept, "chantier.yaml changed since you read it: reload it" and "The project's changes are saved.", merged rows shown; the second Save wrote them.
-- Surface refused (`chantier.yml` beside): project written, surface unchanged, "chantier.yaml and chantier.yml are both present: keep one", changes pending, written once the twin is removed.
-- Noted: a stale file with only surface changes pending drops the edits with the stale message, as "All projects" alone does. The PR body's "edits are put on the new list" was seen only with project changes pending too.
+C5: PASS, judged at `6dc4df23` (`s11.py`, project `batch.slots` plus surface).
+
+- No edit during the Save (`two-moved-idle`, `two-refused-idle`): project written; surface file unchanged; "The project's changes are saved." and "chantier.yaml changed since you read it: reload it" (or "chantier.yaml and chantier.yml are both present: keep one"); the rest pending, merged rows with `ByHand`; the next Save writes `slots: 9`.
+- Edit during either write (`two-first`, `two-second`, `two-refused`): kept and written by the next Save, with the change made before the click.
+- Edit during the Save, surface file changed by another writer (`two-moved`, `two-moved-second`): surface unchanged by the first Save; rows show the user's changes on the other writer's list; the next Save writes both and keeps `ByHand`.
+- One file: `stale` with an edit keeps the whole list as shown, merged, nothing written before a second Save; `stale-idle` drops the edits with the stale message, as before; `refused`, `refused-idle` keep them pending.
+
+Noted, not failed:
+
+- With an edit made during a stale or refused Save, the queued dry run clears the earlier messages (`two-moved` ends with the bar and no note). An "All projects" field edited during a refused save does the same (`refused-allprojects`: "2 changes", no note), so it is the page's way, and the PR draft lists it under "Known gaps".
+- `two-refused` with an edit: while `chantier.yml` sits beside, the section says "The list in chantier.yaml cannot be shown: correct it in the file." with the refusal; the rows and the edit return with the next Save once it is removed (file holds `slots: 9` and the typed note). The refusal branch that does this is unchanged by the interdiff.
 
 ## C6. Journal
 
-C6: PASS (`s2.py`, journal `changes/forge-journal.jsonl`).
-- A changed list: one `config@1` line, key `environments`, old "Workstation, Laptop, Spare", new "Workstation, Laptop, Rig" (names only, source board).
-- A `surface.slots` save added no `environments` line; Cancel and dry runs added none. A change of a machine's slots gives one line with the same old and new names.
+C6: PASS, judged at `6dc4df23` (`s1.py`, `changes/forge-journal.jsonl`): none after Cancel; one `config@1` line `environments`, old "Workstation, Laptop, Spare", new "Workstation, Laptop, Rig" (names only); a `surface.slots` save adds only its own line; a slots-only change of a machine adds one with equal old and new names.
 
 ## C7. Read-only, keyboard, phone
 
-C7: PASS.
-- Keyboard only (`s5.py`): Tab goes name, tags, slots, note, mark, remove on each row, 2 px focus outline; Enter on "Add" focuses the new name; fast typing kept every value; Space toggles the mark; Enter on "Remove Spare" removes and focuses "Add"; Tab to Save and Enter saves.
-- Read-only key (`s5.py`): controls enabled as every other field of the page; typing gives "refused: the read-only key acts on nothing: use the private link"; `config.put` dry and write 403; file unchanged.
-- Read-only page (`s6.py`, newer board): 18 of 18 controls of the section disabled, no bar, file unchanged.
-- 375 px, write and read links (`s5.py`): clientWidth 375 = scrollWidth 375, nothing outside, no sideways scroller, with a very long name and a refusal too; every field has its label.
+C7: PASS, judged at `6dc4df23` (`s5.py`): Tab through every control with a 2 px outline, Enter on "Add" focuses the new name, fast typing keeps every value, Space toggles the mark, "Remove Spare" by Enter, Save by Enter. Read-only key: `config.put` dry and write 403, file unchanged. 375 px, both links: clientWidth 375 = scrollWidth 375, nothing outside.
+Read-only page (newer board), 18 of 18 controls disabled: carried from 26ef49a1: no view or markup file in the interdiff (`s6.py`).
 
 ## C8. Captures and mock
 
-C8: PASS. `just docs-screenshots-pr <out> <checkout> config,config-settings` at base and head; pairs, after-only images and each difference from the mock are in `verifier/evidence/before-after.md`. Differences (a) and (b) are those the specification lists; (c) to (f) (720 px column and clipped note, boxed cross and dashed "Add", placeholders, stacked phone fields) follow the page's own components, and the mock's README says only the place is drawn there: reported, not failed.
-
-Looks: every image of `verifier/evidence/` was opened, and the PR's three `docs/chantier-web/config*.png`: none shows the user name or a home folder. The PR body carries no image.
+C8: PASS, judged at `6dc4df23`: `just docs-screenshots-pr <scratch> <worktree> config,config-settings` gives the same bytes as `verifier/evidence/after/` for `config-settings-pc`, `config-settings-phone`, `config-phone`; `config-pc` differs by 47 pixels of 2.1 million. Both `config-pc` images were opened: the same to the eye, no user name or home folder.
+The comparison with the mock and the looks of the other images: carried from 26ef49a1: no view, style or word file changed, so no image changed. The pairs and the four files the PR should carry are in `verifier/evidence/before-after.md`.
 
 ## C9. Words and tokens
 
-C9: PASS.
-- `s5.py` in French: every word of the section is translated, bar "1 changement: Environnements", label "Retirer Portable"; `en-board.js` and `fr-board.js` add the same 15 `config.group_environments*` and `config.env_*` keys.
-- `git diff 72474399..26ef49a1`: `config-settings.css` uses existing `var()` tokens only, 0 new declaration; `tests/test_board_design.py` unchanged, run by the green `check` jobs.
-- Docs updated: `CONSTITUTION.md`, `docs/server-api.md`, `docs/chantier-web.md`, `docs/configuring-a-project.md`, `references/topics/config.md`, web `DESIGN.md`. The "no setup" bullet of `AGENTS.md` lists no file: nothing to add there.
-- Sync (`s9.py`): the origin's commit "chantier: chantier.yaml, docs-portal, mobile-app, shop-api: 5 files" holds the saved list (`slots: 7` for Laptop).
+C9: PASS. `s5.py` in French at `6dc4df23`: every word of the section translated, bar "1 changement: Environnements".
+Keys in both languages, no new token, `tests/test_board_design.py` unchanged, documents updated: carried from 26ef49a1: the interdiff touches no i18n, CSS, `docs/` or that test. Its one `DESIGN.md` sentence ("What is done to the rows while a save is under way stays on screen...") is what `s10.py` and `s11.py` show.
 
 ## C10. CI and gates
 
-C10: PASS. `gh pr checks 745 --repo gsemet/chantier` (run 51860008571), exit 0:
+C10: PASS, judged at `6dc4df23`. `gh pr checks 745 --repo gsemet/chantier` (run 51871113968), exit 0:
 
-    just check (ubuntu-latest)          pass 17m1s
-    just check (windows-latest, 1/2)    pass 21m37s   (its one re-run)
-    just check (windows-latest, 2/2)    pass 22m25s
-    just eval-dry-run (ubuntu-latest)   pass 2m34s
-    just eval-dry-run (windows-latest)  pass 10m8s
-    just scenario (ubuntu-latest)       pass 10m22s
+    just check (ubuntu-latest)          pass 15m59s
+    just check (windows-latest, 1/2)    pass 23m59s
+    just check (windows-latest, 2/2)    pass 21m38s
+    just eval-dry-run (ubuntu-latest)   pass 4m35s
+    just eval-dry-run (windows-latest)  pass 11m53s
+    just scenario (ubuntu-latest)       pass 9m32s
 
-The local Windows `scenario` has no pass at this head (last log `gates/20261225-234843.log`, first line "gate CR-685 ... head 26ef49a1bc7cff5cf3630a58a2a2fe1c08930d6a", "stopped ... no pass"). It is not owed now: `handoff CR-685` notes the Foreman's decision that only the CR on top of the stack owes it. `just mod` is not owed (no change to `hooks/` or `types/`).
+The local Windows `scenario` is not owed: `handoff CR-685` notes the Foreman's decision that only the CR on top of the stack owes it (last gate log `gates/20261225-234843.log`, at 26ef49a1, "no pass"). `just mod` is not owed (no `hooks/` or `types/` change).
+No test suite, fast gate or lint was run by this pass.

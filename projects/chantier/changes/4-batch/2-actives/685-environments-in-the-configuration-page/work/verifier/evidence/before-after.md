@@ -1,7 +1,9 @@
 # CR-685: before and after
 
 Before: `72474399ac441a3310a5037b345778944fc04070` (detached base worktree, removed afterwards).
-After: `26ef49a1bc7cff5cf3630a58a2a2fe1c08930d6a` (the PR's head).
+After: `6dc4df23e3a73bcf089f91338d3664aed6b424ec` (the PR's head). The files were taken at `26ef49a1bc7cff5cf3630a58a2a2fe1c08930d6a`
+and retaken at `6dc4df23`: `config-settings-pc`, `config-settings-phone` and `config-phone` give the same bytes;
+`config-pc` differs by 47 pixels, not visible (opened side by side).
 Data: the demo project `shop-api` (made-up names only).
 
 ## Reproduce the pairs
@@ -48,3 +50,13 @@ The mock's README says only the section's place is drawn there, and the specific
 ## Looks
 
 Each image above was opened once: none shows the user name or a home folder (the sidebar shows the demo project `shop-api` only).
+
+## For the PR's Deliverables
+
+Carry these four, each pair captioned `7247439` then `6dc4df2`:
+
+- `before/config-settings-pc.png` and `after/config-settings-pc.png`
+- `before/config-settings-phone.png` and `after/config-settings-phone.png`
+
+The `config-pc` and `config-phone` pairs stay here: the top of the page does not change.
+The after-only images below were taken at `26ef49a1` and are not for the PR (no view or style changed since).
