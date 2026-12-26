@@ -39,6 +39,8 @@ flowchart TD
 - `mystRenderer.ts`, `highlight.ts`: one whole render of a document is one render of the highlight cache, including a document rendered in a single pass.
 - The bounds keep their values and now count only the entries the last render did not use. Cache keys, staleness checks and the HTML are unchanged.
 
+On the code before this change, the new tests of the second render and of the one-word edit all fail: 270 chunks rendered and sanitized again where 0 were expected (1 for the edit), 420 grammar runs again where 0 were expected, and a very large fence tokenized twice.
+
 ## Impacts
 
 No visual change: the page is the same HTML, produced faster.
