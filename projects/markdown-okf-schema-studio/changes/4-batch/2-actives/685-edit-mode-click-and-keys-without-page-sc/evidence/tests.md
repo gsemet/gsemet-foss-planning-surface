@@ -56,4 +56,5 @@ the selection.
 ## C7: existing page tests
 
 `node scripts/node-test.mjs unit "out/test/page/**/*.test.js"`: 3420 tests, 3420 passed, 0 failed,
-0 skipped, with the change. No existing test file under `test/page/` is changed.
+0 skipped, with the change (run again on the final `src/`, the new tests included). No existing test
+file under `test/page/` is changed.

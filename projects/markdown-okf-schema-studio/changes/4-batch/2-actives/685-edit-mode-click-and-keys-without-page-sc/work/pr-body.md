@@ -4,14 +4,14 @@ In edit mode on a large document, an arrow key with no editor open, or a click o
 
 ## Deliverables
 
-Median times in a real VS Code window on a 2 MB mixed document, on a machine that was not idle (see Known gaps):
+Median times in a real VS Code window on a 2 MB mixed document, on a loaded machine, more loaded for "after" than for "before" (see Known gaps):
 
 | Action | Before | After | Samples (before / after) |
 | --- | --- | --- | --- |
-| Click on another block, a changed editor open, to that block's editor (save and render included) | 11.3 s | 1.2 s | 6 / 6 |
-| Arrow key in edit mode, no editor open, to the new selection | 60 s | 96 ms | 8 / 8 |
+| Click on another block, a changed editor open, to that block's editor (save and render included) | 11.3 s | 2.1 s | 6 / 9 |
+| Arrow key in edit mode, no editor open, to the new selection | 60 s | 132 ms | 8 / 12 |
 
-Before is commit `0a076aa7`; after is that commit with this change. Document: the `2m` document of `just perf-campaign`, 2,026,526 bytes, 15,415 lines. Machine: AMD Ryzen 7 7800X3D, 31 GB, Windows 11, VS Code 1.151.1.
+Before is commit `0a076aa7`, timed in short launches; after is that commit with this change's `src/` (stable patch id `82133a01`), timed in the full performance campaign. Document: the `2m` document of `just perf-campaign`, 2,026,526 bytes, 15,415 lines. Machine: AMD Ryzen 7 7800X3D, 31 GB, Windows 11, VS Code 1.151.1.
 
 ```mermaid
 flowchart LR
@@ -27,6 +27,7 @@ flowchart LR
 - `editMode.ts`: the block to open after a save is searched in that read.
 - `structuralNavigationView.ts`, `blockSelectionView.ts`: a key looks for tables only on its path, and the selection reads the blocks once instead of twice.
 - `blockMoves.ts`: a moved block inside an admonition is found again in that read.
+- The performance campaign times the two actions after the steps it already had, as figures of its detailed tables, not KPIs.
 
 ## Impacts
 
@@ -38,12 +39,11 @@ Grade: **2**. Shared code of edit mode (block click, structural keys, block move
 
 ## Autonomous decisions
 
-- The two real-window measures were made once and did not join the performance campaign; the measuring code is not committed.
+- The two real-window measures joined the performance campaign: with them, `just perf-campaign` and `just perf-kpi` took 33 min 25 s together (limit 45), every launch finished and every KPI had a sample.
 
 ## Known gaps
 
-- The measures were not made on an idle machine: a video export and other test runs used it, with more load for the "after" launches than for the "before" ones.
-- Whether the two measures could join the performance campaign within its time budget was not tested.
+- The measures were not made on an idle machine: rendering and test runs of other work used it, with more load for the "after" launches than for the "before" ones. The two sides were also produced differently (short launches, full campaign).
 - The link with the edit freezes of the 2026-12-11 performance report is not confirmed: that report times other actions.
 - The repeated page scans of `blankRunHosts.ts`, which can also run after a click that saves, are not changed.
 - A refused move still reads the page once per ancestor of the block (`finishMoveRefusal`).
