@@ -24,14 +24,14 @@ This pull request is stacked on #103.
 
 ## Checklist
 
-- [ ] I have run `just preflight` and all checks pass
+- [x] I have run `just preflight` and all checks pass (at `bac9373`, Windows, Python 3.12)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
 
 ## Verification
 
-- Review: **UNVERIFIED:** not yet recorded.
+- Review approved at `bac9373` (carried from `daf5f8f`).
 
 ## Internal references
 
