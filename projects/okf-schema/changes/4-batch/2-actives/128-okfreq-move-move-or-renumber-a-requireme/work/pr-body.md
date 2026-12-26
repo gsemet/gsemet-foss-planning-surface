@@ -36,18 +36,19 @@ Nothing was written. Pass --yes to apply.
 
 ## Checklist
 
-- [ ] I have run `just preflight` and all checks pass
+- [x] I have run `just preflight` and all checks pass
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
 
 ## Review
 
-- [ ] Independent review of the diff
+- [x] Independent review of the diff: committed as c0b1cf7
 
 ## Deliverables
 
 - The command, its tests, the new requirement `SwRS-OKFSCHEMA-OKFREQ-022` (proposed), and the showcase outcome `move_requirement`.
+- `just preflight` with Python 3.12 passes at c0b1cf7, on Windows.
 
 ## Human decisions
 
