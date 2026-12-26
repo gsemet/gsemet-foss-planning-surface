@@ -16,7 +16,7 @@ from pathlib import Path
 WORK = Path(__file__).resolve().parent.parent
 SRC = WORK / "scratch" / "verifier-src"
 S = WORK / "scratch" / "verifier-probe"
-WT = r"C:\Users\gaeta\Projets\okf-schema.worktrees\batch-03-CR-123"
+WT = "<worktree>"  # set to the CR worktree to run again
 HEAD = "c3f2234d94c20c545a8cb41a676c1ed05e808a7a"
 PYS = ["3.12", "3.13"]
 HIDDEN = "SwRS-default-099"
