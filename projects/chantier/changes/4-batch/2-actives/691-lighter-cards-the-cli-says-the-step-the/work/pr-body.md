@@ -10,6 +10,14 @@ An agent finds its next step on its screen when it needs it, so its instruction 
 - A test freezes the command shapes: a removed, renamed, reordered or newly required command, argument, choice or option fails it; new ones pass.
 - The Driver cards are shorter where the CLI now prints the step. The pruning Driver's card grows by one short line: it had no context rule.
 
+| Driver brief (bytes) | Before | After |
+| --- | ---: | ---: |
+| cr-driver | 8297 | 8055 |
+| pruning-driver | 11191 | 11229 |
+| release-driver | 7980 | 7860 |
+| stack-driver | 7982 | 7849 |
+| qa-driver | 3445 | 3355 |
+
 ## Blast radius
 
 Several features share the CLI output changed here (context line, `next` steps, `stack`, `release`); a `git revert` restores the previous behaviour, after checking the cards and the scenario together.
