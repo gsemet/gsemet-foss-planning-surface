@@ -1,0 +1,8 @@
+docs(okfreq): name the links a move does not recompute
+
+A reference definition written in an unusual place gets the new ID after
+okfreq move but keeps its old path. The reference page and the okfreq skill
+now say which ones to check by hand.
+
+Assisted-by: Claude:Sonnet-5.6
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>

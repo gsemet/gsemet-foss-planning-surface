@@ -67,3 +67,4 @@ Nothing was written. Pass --yes to apply.
 - A Markdown reference-link definition in an unusual place (destination on the next line, inside a quote or a list item, right after a multi-line HTML comment or indented code) gets the new ID but its relative path is not recomputed; the reference page says so.
 - A configured source or test folder given as an absolute path outside the project is not scanned: its markers keep the old ID, and `move` does not say so.
 - With a case-insensitive `markers.id_pattern`, an ID written in another case is neither rewritten nor listed.
+- With an empty `scopes:` key in `config.yml`, `okfreq move` stops with a Python error instead of `unknown scope`.
