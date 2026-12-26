@@ -1,0 +1,7 @@
+perf: keep the preview quick with many labels or unclosed tags
+
+A document with thousands of (label)= lines, or with one very long line of
+tags that are never closed, no longer holds the preview for seconds in two of
+its steps. The rendered pages are unchanged.
+
+Assisted-by: Claude:Sonnet-5.6
