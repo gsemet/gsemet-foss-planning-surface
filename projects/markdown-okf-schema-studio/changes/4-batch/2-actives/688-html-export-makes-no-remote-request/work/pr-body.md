@@ -44,6 +44,13 @@ One existing assertion changes: an SVG animation whose target value is
 `https://example.com/` was expected to be kept in an export, and is now expected to lose that
 address. An animation value that is a remote address is dropped, whatever it animates.
 
+## Autonomous decisions
+
+- Inside a CSS function that loads something (`url()`, `src()`, `image-set()`, `image()`,
+  `cross-fade()`), a function the export does not know drops the attribute. A list of the functions
+  that can hand over an address would miss the next one (`if()` was such a case). No value a chart
+  writes is concerned.
+
 ## Impacts
 
 No visual change is intended: the policy and the guard leave local references, embedded images and
