@@ -10,13 +10,13 @@ It compares, for each requirement, the implementing, testing and accepting files
 
 | Exit code | Meaning |
 |---|---|
-| 0 | Nothing is lost |
+| 0 | Nothing is lost or gained |
 | 1 | Differences, one line each |
 | 2 | Unusable input, one `Error:` line |
 
 - The mapping is a flat JSON or YAML file, `old ID: new ID`. Several old IDs may map to one new ID; `null` is a requirement purged with no replacement.
 - `okfreq trace --json` gains one key, `marker_counts`, written last, with an entry for every requirement. The other keys do not change.
-- A trace made by an older version has no counts and is refused: check out the earlier commit and trace it again.
+- A trace made by an older version has no counts and is refused: check out the earlier commit and trace it again with this version.
 - Docs, the `okfreq` skills, a new requirement and the showcase cover the command.
 
 The scaffold guidance and default configuration, `README.md` and the two `okf-rec` pages do not change: this is a check run when needed, not an authoring rule, and what those pages say about `trace` stays true.
@@ -64,7 +64,7 @@ Grade: 1
 - Markers that name an unknown ID are not compared, and a folder missing from both scans is not seen.
 - A merge that renumbers scenarios shows differences.
 - No Linux, macOS or PowerShell 7 shell was run: reading the UTF-8 file they save is tested from written bytes.
-- The version history in the docstring of `marker_scan` has two 0.22.0 entries, one from this change and one from the change below it.
+- The version history in the docstring of `marker_scan` has two 0.22.0 entries, one from this change and one from the junction refusal lower in the stack.
 
 ## Internal references
 

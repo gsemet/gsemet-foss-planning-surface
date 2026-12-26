@@ -25,6 +25,7 @@ Text transcripts only, no screenshot (command-line change). Paths are replaced b
 | `hostile-input.log` | malformed and hostile mappings and traces |
 | `host-git-bash.log`, `host-powershell-5.log` | traces saved by a real shell, then compared; output redirected |
 | `host-bytes.log` | the encodings of shells not available here, written byte for byte |
+| `host-cmd.log` | traces saved by `cmd.exe`, then compared (added by the description pass) |
 | `v6-this-repository.log` | this repository's own 42 requirements |
 
 ## Reproduce
@@ -37,6 +38,7 @@ Run from the work folder, with `PY` = `<worktree>/.venv/Scripts/python.exe`, `OK
 - Git Bash: `bash verifier/mx_h1.sh OKFREQ MX PY`
 - PowerShell 5.1: `powershell.exe -NoProfile -File verifier/mx_ps.ps1 OKFREQ MX`
 - bytes: `PY verifier/mx_bytes.py OKFREQ`
+- cmd.exe (after the host states): `cmd.exe /d /c verifier\mx_cmd.cmd OKFREQ MX`
 
 ## Not shown
 
