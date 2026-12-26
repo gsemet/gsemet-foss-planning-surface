@@ -31,6 +31,8 @@ The runtime, the agent skills, the scaffold guidance, the requirements and the e
 - `validate` still does not report the cases the page lists (root `index.md` frontmatter, `index.md` without a section of entries, `log.md` entries without date headings, concept frontmatter ended early by a `----` line); this change only documents them.
 - "Known gaps" in `docs/spec/okf-kb.md` still names two gaps of OKF-Schema that `docs/spec/okf-schema.md` no longer lists.
 - `docs/source/index.md` still says that OKF-Schema bundles are OKF-compliant.
+- The `W4` row of the findings table in `docs/spec/okf-schema.md` says any folder below the root; a folder with only assets or subfolders gets no `W4` (rule 6 of the same file is exact).
+- "Known gaps" of `docs/spec/okf-schema.md` does not name the cases the page lists.
 
 ## Internal references
 

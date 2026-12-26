@@ -63,15 +63,15 @@ Grade: 3. It changes how releases are published. A plain revert restores the sin
 
 ## Test plan
 
-- [x] Dry run on GitHub at 789b81a ([run](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/51950645619), tag `v1.18.0`): `package` green, `publish` and `comment-issues` skipped, artifact and checksums produced
+- [x] Dry run on GitHub at 789b81a, before the branch was rebased; `release.yml` and the publish tools are the same at a5698cc ([run](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/51950645619), tag `v1.18.0`): `package` green, `publish` and `comment-issues` skipped, artifact and checksums produced
 - [x] File check of `release.yml` replayed on that artifact: passes on the downloaded files and fails once one byte of the VSIX is changed (run in Git Bash, with `sha256sum --text` for the Linux line format)
 - [x] The dry run published nothing: body, assets and update times of release v1.18.0 are identical before and after; the artifact's files, the notes aside, have the names of the files of that release
-- [x] New or changed tests: `test/build/test_release_split.py`; the release tests of this pull request, run on a copy of the base tree, report 34 failures (at 789b81a)
-- [x] Requirements: one software requirement (SwRS) added, two updated, markers in tests, `just requirements-update`; `just requirements-lint` passes in CI at 789b81a
+- [x] New or changed tests: `test/build/test_release_split.py`; the release tests of this pull request, run on a copy of the base tree, report 34 failures (at a5698cc)
+- [x] Requirements: one software requirement (SwRS) added, two updated, markers in tests, `just requirements-update`; `just requirements-lint` passes in CI at a5698cc
 - [x] Changelog: no user-facing change
-- [x] Local gates at 789b81a: `just release-tests` passes 1016 tests
-- [x] Publish tools from their own lock: `npm ci --ignore-scripts` from an empty folder, also with `--os=linux --cpu=x64`, and `actionlint` reports nothing on `release.yml`, on the base branch or on this one (at 789b81a)
-- [x] Review: approved at 789b81a
-- [x] CI green at 789b81a: every required job passes; the jobs that need a real VS Code window do not run on a pull request
+- [x] Local gates at a5698cc: `just release-tests` passes 1016 tests
+- [x] Publish tools from their own lock: `npm ci --ignore-scripts` from an empty folder, also with `--os=linux --cpu=x64`, and `actionlint` reports nothing on `release.yml`, on the base branch or on this one (at a5698cc)
+- [x] Review: approved at a5698cc
+- [x] CI green at a5698cc: every required job passes; the jobs that need a real VS Code window do not run on a pull request
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
