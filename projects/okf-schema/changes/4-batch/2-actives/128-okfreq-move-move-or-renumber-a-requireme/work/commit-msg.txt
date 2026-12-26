@@ -1,0 +1,13 @@
+feat(okfreq): move a requirement to another scope without losing it
+
+okfreq move gives one requirement, or many from a file, a new ID in another
+scope while it stays the same requirement: same UUID, text and approval.
+Relations, citations and code and test markers follow it, the old ID is
+never reused, and a mapping file records old and new IDs. It previews by
+default, puts every file back on a failure, and checks that no trace
+evidence was lost.
+
+okfreq retire no longer folds long values of config.yml when it adds an ID.
+
+Assisted-by: Claude:Sonnet-5.6
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>

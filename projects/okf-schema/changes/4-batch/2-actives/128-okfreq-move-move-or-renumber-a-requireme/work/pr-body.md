@@ -64,3 +64,4 @@ Nothing was written. Pass --yes to apply.
 ## Known gaps
 
 - **UNVERIFIED:** on Linux, a source file keeps its executable bit and line endings; the CI jobs run only for pull requests against `main`.
+- A Markdown reference-link definition in an unusual place (destination on the next line, inside a quote or a list item, right after an HTML comment or indented code) gets the new ID but its relative path is not recomputed, and the reference page does not say so.
