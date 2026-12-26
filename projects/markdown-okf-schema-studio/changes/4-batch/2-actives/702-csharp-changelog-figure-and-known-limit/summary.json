@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "State the true time of slow C# lines, and the limit that remains",
+  "summary": "Specified. Text only: the changelog, the requirements log, GFM-007 and a code comment say that a 3,000-character C# line with a very long non-Latin name can still take 4.1 to 7.2 s, as before. The approved diff e07a25de applies on main.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "91100ee129628b1707c3a86aaa7a8d6d20d4a2dbcaaf295d566307437ea51b6a",
+    "intake/request.md": "98c419de08422c6bfd2699b524be440eaad0acf0def599bb87edab86dba312dd"
+  },
+  "summarized": "2026-12-26T07:48:43Z"
+}

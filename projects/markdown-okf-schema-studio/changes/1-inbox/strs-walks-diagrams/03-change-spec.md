@@ -21,7 +21,7 @@ This change comes after `strs-walks-trust` (CR-697), which builds the walk bench
 
 ## Decisions
 
-The first ten are the owner's, from the grill of the parent item and of `strs-walks-trust`. The last two answer the questions of this specification's first version; the Griller settled them on 2026-12-25 and told the owner.
+The first ten are the owner's, from the grill of the parent item and of `strs-walks-trust`. The next two answer the questions of this specification's first version; the Griller settled them on 2026-12-25 and told the owner. The last three are rules of the whole series, of 2026-12-26: the first is the owner's, the other two the Griller's.
 
 | Decision | What it means here |
 | --- | --- |
@@ -37,8 +37,11 @@ The first ten are the owner's, from the grill of the parent item and of `strs-wa
 | Any other exception to the strict marker rule goes to the owner | None is needed. The coder stops if one seems to be. |
 | The `acceptance (diagrams)` job takes PlantUML from the Ubuntu package `plantuml`, as `visual` does (walks-diagrams-Q1) | Section 5. No download and no exception in the constitution. The coder checks the path of the JAR on a runner. |
 | Removing an engine's file to reach "the engine is missing" is within the strict marker rule (walks-diagrams-Q2) | DIAG-006 S3 and DIAG-008 S3. It sets the state the path names, on a throwaway copy. Every step after it goes through the product. |
+| A walk may run over a simulated VS Code window, `test/walks/vscodeWindow.ts`, built by `strs-walks-workspace` (walks-workspace-Q2) | Allowed, not needed: the 18 walks run on the bench of CR-697, and this change does not wait for `strs-walks-workspace`. The acceptances run in real VS Code. |
+| The walks of the series run by their own script, `test:walks`, in the job `visual-3`, not in `test:breakout` of `visual`. No job is added. Past three quarters of the job's limit, the walks are spread over the visual jobs | Section 5. |
+| An act the writer makes outside the page, and a state set before the walk, are simulated inputs, within the strict marker rule. The acceptance makes them for real | On the bench: a changed file, a changed user setting, a missing engine (section 1). In VS Code: the file is changed on the disk, the setting in the user settings, and the engine's file is deleted from the installed copy. |
 
-## State at `c1884361`
+## State at `98d52a9f`
 
 - 8 live StRS, 18 paths, no `@tests_req` and no `@accepts_req` on any of them.
 - 48 SwRS, 208 scenarios, 31 of them with no test marker.
@@ -108,7 +111,7 @@ No other existing test can be completed into a walk. The page tests of a click, 
 **The real JAR (DIAG-003 S1).** Both walks run a real PlantUML JAR with a real Java. They take the JAR from the variable `STUDIO_PLANTUML_JAR`, else from the Ubuntu package (`/usr/share/plantuml/plantuml.jar`; the coder checks this path on a runner).
 
 - With no JAR or no Java, the walk is skipped with a message on a developer's machine. It fails in CI.
-- The job `visual` already installs the package (`just dev-ci visual`). The diagrams shard of `acceptance` installs it too, see section 5.
+- The job `visual-3`, where the bench walk runs, already installs the package, as the other three visual jobs do (`just dev-ci visual`). The diagrams shard of `acceptance` installs it too, see section 5.
 - The settings are put back at the end of the acceptance walk.
 
 ### 4. The 31 scenarios with no test marker

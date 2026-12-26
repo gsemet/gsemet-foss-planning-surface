@@ -22,20 +22,24 @@ This change comes after `strs-walks-trust` (CR-697), which builds the walk bench
 
 ## Decisions
 
-All are the owner's, from the grill of the parent item and of `strs-walks-trust`.
+They come from the grill of the parent item, of `strs-walks-trust` and of this change. All are the owner's, except the two marked "Griller".
 
 | Decision | What it means here |
 | --- | --- |
 | Every declared path, both columns | The 21 paths each get a "Tested by" and an "Accepted by". |
 | A use case that cannot be tested takes a waiver | None is planned. The owner agrees to each one, one by one; being slow or expensive is no reason. |
 | One change per product scope (strs-acceptance-Q1) | Only the `workspace` scope is walked here. |
-| "Tested by" comes from the real host logic in memory (Q2) | 20 walks run on the walk bench, with the addition of section 1 (question 2). The last one is question 1. |
+| "Tested by" comes from the real host logic in memory (Q2) | 20 walks run on the walk bench, with the addition of section 1. The last one, WORK-007 S1, is the exception below. |
+| A walk may run over a simulated VS Code window (walks-workspace-Q2) | This change builds it for the whole series, as `test/walks/vscodeWindow.ts` (section 1). Only VS Code is simulated, around the Studio's real host code. The acceptance walks the path in real VS Code. |
+| WORK-007 S1 is "Tested by" a test that reads the manifest of the packaged VSIX (walks-workspace-Q1) | An exception to the strict marker rule, limited to this path (section 3). The acceptance walks the real settings editor. |
+| The walks run by their own script, `test:walks`, in the job `visual-3` (walks-workspace-Q3, Griller) | Section 6. Not in `test:breakout` of `visual`. No job is added. Past three quarters of the job's limit, the walks are spread over the visual jobs. |
+| Acts outside the page and states set before the walk are simulated inputs (series rule, Griller) | An act the writer makes outside the page, such as typing or an undo in the text editor, and a state set before the walk are within the strict marker rule. The acceptance makes them for real. |
 | Existing partial tests first, SwRS markers kept (Q3) | 8 of the 19 missing acceptances complete an existing test. New tests fill the gaps. |
 | CI unchanged (Q4) | Acceptance and integration run on pushes to `main` and on demand. |
 | Strict marker rule unchanged (2026-11-26) | A walk makes every step through the product: no page message posted by the test, no test hook, no faked answer. |
 | One test may carry both markers when the product is the built package (walks-trust-Q2) | Not used: the product of these use cases is the editor. |
 | The waiver shows at the final coverage-mode switch (walks-trust-Q1) | Nothing about the waiver is built here. |
-| Any other exception to the strict marker rule goes to the owner | See question 1. |
+| Any other exception to the strict marker rule goes to the owner | WORK-007 S1 is the only one here, and the owner agreed to it. |
 
 ## State at `c1884361`
 
@@ -76,11 +80,11 @@ All are the owner's, from the grill of the parent item and of `strs-walks-trust`
 
 All 20 bench walks of this change use this window, because opening a file or running a command is the first step of nearly every path.
 
-**Wiring.** `test/walks/*.test.ts` already runs in `test:breakout`. `scripts/visual-scope-paths.txt` gains `src/extension.ts`, `src/host-vscode/` and `test/host/`, which the walks now load, and its comment that excludes them is corrected. `test/build/visualScope.test.ts` checks the list.
+**Wiring.** The walks run by `test:walks` (section 6). `scripts/visual-scope-paths.txt` gains `src/extension.ts`, `src/host-vscode/` and `test/host/`, which the walks now load, and its comment that excludes them is corrected. `test/build/visualScope.test.ts` checks the list.
 
 ### 2. The 21 walks
 
-- **"Tested by"**: `test/walks/workspace.test.ts`, split before it passes 1,500 lines.
+- **"Tested by"**: `test/walks/workspace.test.ts`, split before it passes 1,500 lines, for every path except WORK-007 S1 (section 3).
 - **"Accepted by"**: the file named in the last column. "New" is `test/integration/acceptance/lifecycle-sync.acceptance.ts`.
 - A walk covers the steps of its path, with every state a step names. It does not cover the `Option` lines: the SwRS tests do.
 - A result is read in the page or in the window, as the user sees it. A walk may also read the host's state, as the trust acceptance does, but never changes it through a hook.
@@ -99,7 +103,7 @@ All 20 bench walks of this change use this window, because opening a file or run
 | WORK-005 S2, the reading line survives an update | Scroll the preview to a line. Add lines above it in the text: the same source line stays at the same place of the page. | New |
 | WORK-006 S1, a reload brings the preview back | Scroll the preview and open a folded section. Reload the window: the preview is back on the same file, at the same place, with the section open. | `reload-suite.ts` |
 | WORK-006 S2, a view choice is remembered | Change the zoom. Close the preview and open it again: the page opens with that zoom. | `reload-suite.ts` |
-| WORK-007 S1, find a Studio setting | Open the settings editor on the Studio settings. The groups are Preview, Editing, Frontmatter, Comments and PlantUML, in that order. Each of the 21 settings shows its description and its default. | New ("Tested by": question 1) |
+| WORK-007 S1, find a Studio setting | Open the settings editor on the Studio settings. The groups are Preview, Editing, Frontmatter, Comments and PlantUML, in that order. Each of the 21 settings shows its description and its default. | New ("Tested by": section 3) |
 | WORK-008 S1, close a preview | A preview has an entry in Problems. Close it while it renders: no Studio preview is left, the entry goes away, and a later change of the file brings nothing back. On the bench, every file watcher of that preview is also disposed. | New |
 | WORK-008 S2, remove the folder of a preview | Remove the folder from the workspace: the same tab shows the file with restricted reads. Add the folder back: full reads again, in the same tab. | New |
 | WORK-009 S1, open Studio at a line | With the cursor on line 42, run Open in Studio at This Line: a Studio tab opens with the line marked, and the text tab stays. Also click a link to a heading in a Studio tab: its target opens at the heading. | `openAtLineStudio.test.ts` |
@@ -113,9 +117,25 @@ Notes for the coder:
 
 - **The pending notice (WORK-004 S1)** needs no hook. The notice shows when a render has been pending for 1.5 s, and the wait before a render starts again at each key. That wait grows to twice the last render time, up to 1 s, so a document that renders slowly makes it steady.
 - **Removing a folder (WORK-008 S2)**: the fixtures sit in the second folder of the trusted window. Removing that one does not restart the extension host; removing the first one can. The bench has two folders too.
-- **The settings editor (WORK-007 S1)** draws only the rows on screen: the walk scrolls through the groups. It compares what it reads with the `package.json` of the head under test.
+- **The settings editor (WORK-007 S1)** draws only the rows on screen: the acceptance scrolls through the groups. It compares what it reads with the `package.json` of the head under test.
 
-### 3. The existing tests that are completed
+### 3. The "Tested by" of WORK-007 S1: the manifest of the packaged VSIX
+
+The whole path happens in the settings editor of VS Code, from what the extension's manifest declares. No Studio code runs, so the bench has nothing to walk (walks-workspace-Q1).
+
+One test in `test/security/`, marked `@tests_req StRS-MDOKFSTUDIO-WORK-007#S1`, beside the test CR-697 writes for TRUST-005 S2. It reads the same VSIX in the same way: the one written at the head under test by CR-697's package test (TRUST-006 S1), never the checkout's `package.json`. No second package is built.
+
+It reads `contributes.configuration` in the order the settings editor uses: the groups by their `order`, then the settings of a group by theirs. It checks that:
+
+- the groups are Preview, Editing, Frontmatter, Comments and PlantUML, in that order;
+- the 21 settings are there, each in the group its key names, and no two have the same `order`;
+- each setting declares a default, of the type it declares, and a description that is not empty.
+
+The list of the 21 settings is shared with `test/security/package-contract.test.ts`, not copied. The tests of that file stay, with their markers and assertions: they read the source manifest and check more details.
+
+The test runs with the rest of `just security`, so in `static` and `static-windows`, on every pull request.
+
+### 4. The existing tests that are completed
 
 Each keeps its SwRS markers, its assertions and its captures.
 
@@ -132,7 +152,7 @@ The reload campaign has a deadline of 3 minutes. The coder measures the new time
 
 `sourceStudioPair.test.ts`, `lifecycle.test.ts`, `dirtySnapshots.test.ts`, `serializer.test.ts`, `sidePreviewJump.test.ts` and `workspaceDisposal.test.ts` cannot become walks in place. They post page messages, use render hooks, or read only the host and not the page. They stay, with their markers. The same holds for `test/host/`, where a script plays the page.
 
-### 4. The 63 scenarios with no test marker
+### 5. The 63 scenarios with no test marker
 
 For 61 of them, a test that seems to check the scenario exists without its marker. The coder reads that test against the scenario, completes it if a row is missing, and adds the marker.
 
@@ -171,18 +191,37 @@ The rules are those of CR-505:
 
 **Marker repairs.** The scopes were renumbered on 2026-12-16. The coder reads each `@tests_req` of the 62 workspace SwRS against its test, and moves a marker that names the wrong scenario. The pull request lists the corrections, or says there were none.
 
-### 5. CI wiring
+### 6. CI wiring
+
+**The walks: `test:walks` in `visual-3`.** The specification of CR-697 puts the walks in `test:breakout`, in the job `visual`. The rule of the series, set after it, gives them a script of their own. When this change starts:
+
+- if a change already merged has made the script, this change uses it and adds nothing here;
+- if not, this change makes it and moves every walk file there, those of the other scopes included.
+
+What the script needs:
+
+- `package.json`: `test:walks` runs `node scripts/node-test.mjs walks "out/test/walks/*.test.js"`. The pattern leaves `test:breakout`. The report goes to `out/reports/walks/`, which the job already uploads with `out/reports/`. Run alone, the script needs `npm run compile` and `npm run bundle` first.
+- `justfile`, `ci-visual`: part 3 runs `STUDIO_REQUIRE_CHROMIUM=1` with `npm run test:walks` after its `test:visual`, which has compiled the tests and built the page. A red step does not stop the next one, as today. With no part, the walks run once. The comment of the recipe says so. `ci.yml` does not change for this: `visual-3` already calls `just ci-visual 3`.
+- `test/build/test_workflows.py`: the calls of part 3 (`PART_3_CALLS`), and the walks absent from `test:breakout`.
+- `test/build/visualScope.test.ts`: it reads the files of `test:walks` too, so that their imports stay covered by the scope list.
+
+**Time.** On `main` (run 51828128037), before any walk, `visual-3` took 275 s and `visual` 440 s, each with a limit of 12 minutes. The mark for `visual-3` is three quarters of its limit, 540 s. When the walks take it past that mark, the change that does so spreads the walk files over the visual jobs, each file in one job only. The limit is not raised.
+
+**The acceptance shard.**
 
 - `.github/workflows/ci.yml`: the matrix of `acceptance` gains `lifecycle-sync`, in the order of `e2eGroups.ts`. `test/build/test_workflows.py` checks it.
 - The job allows 5 minutes and its test step 3, set from the trust shard alone (another change of the series may have changed them by then). They are set again from the first heavy run, by the existing rule: about twice the slowest shard's healthy time, never above 30 and 20 minutes, and never raised to make a red run pass. For that first run the branch uses 30 and 20.
-- The bench walks run where CR-697 runs its own, in the job `visual` (question 3). No job and no trigger is added.
-- **One effect to know**: with the new entries of `visual-scope-paths.txt`, a pull request that changes only `src/host-vscode/`, `src/extension.ts` or `test/host/` now runs the visual and equality jobs. It skips them today.
 
-### 6. Requirements and documentation
+No job and no trigger is added.
 
-- `requirements/guidelines/project.guidelines.md`, "Benches": the VS Code window in memory and its rules, and `lifecycle-sync` among the groups with an acceptance file. If question 1 is accepted, the exception for WORK-007 S1, limited to that path.
-- `docs/how-we-test.md`: the line "Groups with acceptance files" and the window in memory. `test/site/howWeTest.test.ts` checks the line.
+**One effect to know**: with the new entries of `visual-scope-paths.txt`, a pull request that changes only `src/host-vscode/`, `src/extension.ts` or `test/host/` now runs the visual and equality jobs. It skips them today.
+
+### 7. Requirements and documentation
+
+- `requirements/guidelines/project.guidelines.md`, "Benches": the VS Code window in memory and its rules, what counts as a simulated input, `lifecycle-sync` among the groups with an acceptance file, and the exception for WORK-007 S1, limited to that path.
+- `docs/how-we-test.md`: the line "Groups with acceptance files", the window in memory, and WORK-007 S1 among the StRS paths the security tests carry. `test/site/howWeTest.test.ts` checks the line.
 - `.agents/glossary/common.md`: the window in memory, under "Walk bench".
+- Where this change makes `test:walks`: `SwRS-MDOKFSTUDIO-DELIV-035` S5 (the row on the visual stage), `docs/how-we-test.md` and `CONTRIBUTING.md` say that part 3 runs the walks.
 - `AGENTS.md`, only if its list of jobs stops being true.
 - SwRS notes that stop being true are corrected, for example a note that says "checked by reading" where a test now exists.
 - `just requirements-update`, its generated files, and a dated entry in `requirements/tiers/log.md`.
@@ -191,16 +230,16 @@ The text of the ten StRS does not change.
 
 ## Where each part runs
 
-| Host | Walks (bench) | New acceptance file | Completed real-window tests |
-| --- | --- | --- | --- |
-| Windows, developer | run with Chromium | `npm run test:acceptance -- --group lifecycle-sync` | `npm run test:integration` |
-| Linux, pull request | `visual` | on demand (`-f heavy=true`) | on demand (`-f heavy=true`) |
-| Windows, pull request | not run | not run | not run |
-| Linux, push to `main` | `visual` | `acceptance (lifecycle-sync)` | `integration` |
+| Host | Walks (bench) | WORK-007 S1, packaged manifest | New acceptance file | Completed real-window tests |
+| --- | --- | --- | --- | --- |
+| Windows, developer | `npm run test:walks`, with Chromium | `just security` | `npm run test:acceptance -- --group lifecycle-sync` | `npm run test:integration` |
+| Linux, pull request | `visual-3`, in the visual scope | `static` | on demand (`-f heavy=true`) | on demand (`-f heavy=true`) |
+| Windows, pull request | not run | `static-windows` | not run | not run |
+| Linux, push to `main` | `visual-3` | `static` | `acceptance (lifecycle-sync)` | `integration` |
 
 **What a runner lacks** compared with a developer's machine: an installed VS Code (it is downloaded) and a real display (Xvfb stands in).
 
-**What only CI can prove**: the search view, the settings editor and the reloads under Xvfb, and the time added to `visual`, `integration` and `acceptance`.
+**What only CI can prove**: the search view, the settings editor and the reloads under Xvfb, and the time added to `visual-3`, `integration` and `acceptance`.
 
 ## Out of scope
 
@@ -217,17 +256,19 @@ Every check reads the files of the head under test.
 
 - **C1**: a count over the declared paths of the live workspace StRS gives 21 paths, 21 with a `@tests_req` outside `test/integration/` and 21 with an `@accepts_req`. Over all scopes, paths without "Tested by" are 21 fewer than on the base of the pull request, and paths without "Accepted by" 19 fewer.
 - **C2**: the built site shows, on each of the ten use case pages, at least one file under "Tested by" and one under "Accepted by" for every path.
-- **C3**: `STUDIO_REQUIRE_CHROMIUM=1` with `npm run test:breakout` runs every walk of `test/walks/workspace.test.ts`, none skipped, on Windows locally and in the CI job.
+- **C3**: `STUDIO_REQUIRE_CHROMIUM=1` with `npm run test:walks` runs the 20 workspace walks, none skipped, on Windows locally and in the job `visual-3`.
 - **C4**: each bench walk fails when its path is broken. For each one the pull request names the temporary break in `src/` and the assertion that failed; the breaks are not committed. At least one break is in each of `activation.ts`, `groupLock.ts`, `editorJumps.ts`, `studioAsText.ts` and `sourceStudioPair.ts` of `src/host-vscode/`.
 - **C5**: the pull request has a table of the behaviours of the window in memory, each with the real-window test that shows VS Code doing the same.
 - **C6**: no walk, in either column, posts a page message, sets a render hook or calls the activation, the manager or a session. The pull request gives the search that shows it.
 - **C7**: a heavy run on the branch is green for `acceptance (lifecycle-sync)` and the three parts of `integration`. The logs name the 19 new acceptances. The pull request gives the run's link, the measured times and the limits set from them.
 - **C8**: a screenshot of the settings editor from that run shows the Studio groups. It shows no user name and no home folder.
-- **C9**: the completed tests of section 3 still make all their earlier assertions, and the captures `r04` and `r16` to `r18` are still produced.
+- **C9**: the completed tests of section 4 still make all their earlier assertions, and the captures `r04` and `r16` to `r18` are still produced.
 - **C10**: every scenario of the 62 workspace SwRS has a test marker. The pull request has a table of the 63: the test marked, completed or written, or the removal with its reason. It also lists the markers corrected.
 - **C11**: `just check` passes, `check-markers`, `requirements-lint` and the unchanged tests of `test/host/` included, with no growth of a baseline.
-- **C12**: the pull request CI is green at the final head. The pull request gives the time of the job that runs the walks before and after, and the time of each walk.
+- **C12**: the pull request CI is green at the final head. The pull request gives the times of `visual-3`, `static` and `static-windows` before and after, and the time of each walk. `visual-3` stays under 540 s, or the walks are spread and each visual job stays under it.
 - **C13**: the difference with the base holds no file under `src/`, and no StRS carries `acceptance_exemption: true`.
+- **C14**: the "Tested by" test of WORK-007 S1 passes in `static` and `static-windows`. It reads the VSIX written at the head under test and prints its path, the groups in order and the number of settings. It fails on a manifest whose groups are in another order, and on one with a setting that has no default or no description. Those broken manifests are prepared copies, as the shipped package does not hold such a case.
+- **C15**: every file of `test/walks/` runs in one visual job and one only, none by `test:breakout`. The logs of the CI jobs show it, and `test/build/test_workflows.py` checks the wiring.
 
 ## The coder stops and reports when
 
@@ -236,17 +277,9 @@ Every check reads the files of the head under test.
 - a walk would need a message posted by the test, a test hook or a faked answer to pass;
 - the window in memory would have to do something that no real-window test shows VS Code doing;
 - a bench walk passes and the acceptance of the same path fails, or the reverse: the window in memory is then wrong;
-- the job that runs the walks goes past three quarters of its limit (9 minutes for `visual`).
+- the walks, once spread over the four visual jobs, still take one of them past three quarters of its limit (540 s);
+- the package test of CR-697 does not leave a VSIX that the test of WORK-007 S1 can read.
 
 ## Questions for the Chief of Staff
 
-1. **What gives WORK-007 S1 its "Tested by"?** The whole path happens in the settings editor of VS Code, from what `package.json` declares. No Studio code runs, so the bench has nothing to walk. This needs the owner's word, as an exception to the strict marker rule.
-   - **Recommended:** an exception limited to this path, like TRUST-005 S2. A test in `test/security/` reads the manifest of the packaged VSIX in the order the settings editor uses, and checks the groups, the descriptions and the defaults. It completes the present test of `package-contract.test.ts`. The acceptance walks the real settings editor.
-   - Otherwise: a waiver. It would cover the whole StRS, although its acceptance can be written.
-   - Until this is answered, 20 of the 21 "Tested by" can be written.
-2. **Does an in-memory VS Code window count as "the real host logic in memory"?** The owner's answer (Q2) rules out a mock host. Here all the Studio's host code is real, and only VS Code itself is simulated. 9 paths cannot be walked on the bench without it: WORK-001 S1 and S2, WORK-006 S1, WORK-009 S1 to S4, WORK-010 S1 and S2.
-   - **Recommended:** yes, with the rules of section 1 and checks C5 and C6. This specification is written that way.
-   - If not, those 9 paths need another rule for "Tested by", and section 1 changes.
-3. **Where do the walks of the whole series run?** `visual` took 440 s of its 12 minutes on `main` (run 51828128037), before any walk. Its three-quarter mark is 540 s, and this change alone adds 20 walks, after those of trust and diagrams.
-   - **Recommended:** decide once for the series, and run the walks in the shortest of the four visual jobs, `visual-3` (275 s in the same run). No job is added.
-   - This does not block the start: the coder stops at the mark.
+None. The three questions of the first version were answered on 2026-12-26 (walks-workspace-Q1 to Q3, see "Decisions").
