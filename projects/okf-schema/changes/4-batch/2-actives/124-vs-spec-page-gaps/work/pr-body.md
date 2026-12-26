@@ -3,7 +3,7 @@
 Corrects the page that compares `okf-schema` with OKF 0.3 (`docs/source/reference/okf-schema-vs-spec.md`). Documentation and tests only; the tool behaves as before.
 
 - The three quotations are now the text of OKF 0.3, each with its section number.
-- Section numbers and statements about OKF are corrected. The page no longer says that every bundle passing validation is valid OKF, and it names the known exception: an unreadable frontmatter in the root `index.md`.
+- Section numbers and statements about OKF are corrected. The page no longer says that every bundle passing validation is valid OKF, and it lists the cases known to pass `validate --strict` while breaking OKF 0.3, without claiming that the list is complete.
 - A new section, "Rules stricter than OKF 0.3", lists the stricter codes and the two stricter rules that have no code, and sorts the other codes in force.
 - The sections are reordered, lose their numbers, and "See also" comes last.
 - `docs/spec/okf-schema.md` gets the same stricter list. The "Known gaps" sentences of the three specifications no longer name an old version.
@@ -28,7 +28,7 @@ The runtime, the agent skills, the scaffold guidance, the requirements and the e
 
 ## Known gaps
 
-- An unreadable frontmatter in the root `index.md` is still not reported by `validate`; this change only documents it.
+- `validate` still does not report the cases the page lists (root `index.md` frontmatter, `index.md` without a section of entries, `log.md` entries without date headings, concept frontmatter ended early by a `----` line); this change only documents them.
 - "Known gaps" in `docs/spec/okf-kb.md` still names two gaps of OKF-Schema that `docs/spec/okf-schema.md` no longer lists.
 - `docs/source/index.md` still says that OKF-Schema bundles are OKF-compliant.
 
