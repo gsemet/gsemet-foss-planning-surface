@@ -1,0 +1,8 @@
+base f9f3f08b56655dcfc823715423e16ae850d16665: vsce ls with .env files at the root and in shipped folders
+.env
+.env.local
+images/.env
+images/.env.local
+images/example.env
+skills/.env
+docs/user/.env.local

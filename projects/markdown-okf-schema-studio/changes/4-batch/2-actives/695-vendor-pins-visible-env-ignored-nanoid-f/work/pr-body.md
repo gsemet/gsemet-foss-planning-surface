@@ -33,7 +33,7 @@ see no difference.
 
 ## Impacts
 
-No visual change: the Excalidraw visual scenarios run locally (cream and dark) pass with no
+No visual change: the Excalidraw visual scenarios pass in CI (cream and dark) with no
 reference picture changed. For maintainers: a pin change can be read in a
 diff, and `just package` now leaves a `.env` file out silently where it used to fail.
 
@@ -67,8 +67,9 @@ Grade: 1
 - [x] Changelog: no user-facing change
 - [x] Local gates at `66a4949`: `just check` passed; `just requirements-ids-check` passed
 - [x] Evidence: before at `f9f3f08`, after at `66a4949`
+- [x] Verified at `66a4949`
 - [x] Review: approved at `66a4949`
-- [ ] CI green
+- [x] CI green at `66a4949` (the real VS Code jobs do not run on a pull request)
 
 ## Internal references
 

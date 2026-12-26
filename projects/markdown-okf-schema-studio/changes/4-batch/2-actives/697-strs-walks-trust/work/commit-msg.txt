@@ -1,0 +1,7 @@
+test: walk every trust use case path in simulation and on the product
+
+Readers of the requirements site can see, for each path of the trust use
+cases, a test that walks it on the simulated host and one that walks it on
+the product. Contributors get a walk bench to reuse for the other areas.
+
+Assisted-by: Claude:Sonnet-5.6
