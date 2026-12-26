@@ -1,0 +1,66 @@
+## Summary
+
+One job of the release workflow built the extension and published it, so any build dependency could ask for the token that publishes to the VS Code Marketplace and to Open VSX. The build now runs in a job with no publishing rights, and a second job publishes the files the first one made, after checking them.
+
+## Deliverables
+
+```mermaid
+flowchart LR
+  subgraph package["package: contents read only"]
+    build["npm ci, tag checks, build"] --> files["release files + sha256 list"]
+  end
+  subgraph publish["publish: environment release, OIDC"]
+    check["check every sha256"] --> mkt["VS Code Marketplace"] --> gh["GitHub release"] --> ovsx["Open VSX"]
+  end
+  files -- artifact --> check
+  files -- "checksums (job output)" --> check
+  publish --> comments["comment-issues"]
+```
+
+| | Before | After |
+| --- | --- | --- |
+| Job that runs the build | holds the OIDC token and writes releases | `contents: read`, no environment |
+| Job that holds the token | installs the whole project lock | installs only the publish tools, from their own lock, with install scripts off |
+| Dry run | none | `gh workflow run release.yml -f dry_run=true` builds and publishes nothing |
+
+The published files, their destinations and the order of publication are unchanged.
+
+## Changes
+
+- `.github/workflows/release.yml`: `package` gathers the VSIX, the embed package, the release notes and their images, and hands over their sha256 list as a job output. `publish` fails on a changed, missing or extra file and on an empty list, then publishes. `comment-issues` follows `publish`. New input `dry_run`, off by default, skips `publish`.
+- `.github/release-tools/`: a private `package.json` and lock holding `@vscode/vsce` and `ovsx` at exact versions, covered by Dependabot and `just update`. `ovsx` leaves the root lock.
+- `CONTRIBUTING.md` and the release guideline: the two jobs, what to do when a job fails, and the manual publication commands, which now run from `.github/release-tools/`.
+- CI guideline, rule 1 ("no inline scripts beyond these calls"): a named exception for the checksums and the file check of `release.yml`. The publishing job runs no project script, so the check cannot move to the `justfile` or to `scripts/`, and both halves of the hand-over are read and tested together.
+
+## Impacts
+
+No visible change: users get the same release files.
+
+Maintainer steps in the GitHub settings, not done by this pull request:
+
+1. Before the first dry run, restrict the environment `release` to the branch `main` and the tags `v*`.
+2. At any time, delete the secrets `VSCE_PAT` and `COPILOT_GITHUB_TOKEN` from that environment.
+
+The release works before and after these steps.
+
+## Blast radius
+
+Grade: 3. It changes how releases are published. A plain revert restores the single job; a failure of the new hand-over shows only at the next release, before anything is published.
+
+## Known gaps
+
+- The checksums protect the hand-over between the jobs, not the content of the build: a compromised build dependency can still alter the VSIX it builds.
+- The job that holds the token still installs and runs the third-party packages of the publish tools.
+- The `tag` job of `ci.yml` and `copilot-plugin-candidate.yml` still run project code in a job that can write to the repository; they are not changed here.
+- Only the next release proves the first steps of `publish` on the runner (tool install, artifact download, checksums passed between jobs, file check), the OIDC exchange with both registries, the writing of the GitHub release and the comments on closed issues. A failure in those first steps publishes nothing.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: no user-facing change
+- [ ] Local gates:
+- [ ] Review
+- [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
