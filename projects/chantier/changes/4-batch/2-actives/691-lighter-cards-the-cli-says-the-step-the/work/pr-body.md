@@ -34,6 +34,7 @@ Grade: 2
 ## Known gaps
 
 - **UNVERIFIED:** The scenario units `parallel` and `stack` were edited but not run locally; the pipeline's scenario job runs them.
+- The `next:` line of `stack --draft` says which CRs to name with the words "read no `do not merge:`", which is loose: a CR just put in draft reads `do not merge: waits for its turn out of draft`. The meaning is: no hold reason.
 - The effect on Drivers' model calls is not proved here; a later cost eval judges it.
 
 <details>
@@ -58,10 +59,10 @@ Grade: 2
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`:
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `3c4b94e`: none since the commit: the PR's CI is the pre-push gate
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `3c4b94e`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
