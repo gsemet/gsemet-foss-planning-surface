@@ -15,3 +15,11 @@ Decided by the Chief of Staff from the request and Studio's audit (section G of 
 - This CR lands before `wording-checks` (whose rules mirror this text) and `conformance-view` (whose fields it will name); it does not describe features that do not exist yet.
 
 Destination: running batch batch-03.
+
+Specification's questions, settled by the Chief of Staff as recommended, shown to the user with the approval:
+Q1 the two corrections are confirmed, and the imperative or noun titles in the commands people copy (README, how-to, tutorial, `operations.md`, `okfreq new` help) are changed in this CR too.
+Q2 yes: one sentence, such requirements go in an `apart: true` scope, never in a product scope.
+Q3 the standard and its version are named in the scope's `description`, and the test that runs the examples is linked from the project guideline (`conformance-view` later gives the standard its own field).
+Q4 confirmed: the reason is in the parent StRS, the choice of a behaviour in `tiers/log.md`; no rationale section in the SwRS.
+No question is left: update the specification to say so.
+Spec critic: none (guidance text).

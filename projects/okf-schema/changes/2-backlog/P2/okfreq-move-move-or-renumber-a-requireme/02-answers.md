@@ -22,3 +22,6 @@ Decided by the Chief of Staff:
 
 Destination: running batch batch-03.
 The mapping file and the check it runs are specified in `trace-compare`: `../okfreq-before-after-trace-check-under-a-/03-change-spec.md`; follow it.
+
+Specification's questions, settled by the Chief of Staff as recommended, shown to the user with the approval: Q1 A (bulk file: old ID -> target scope, okfreq gives the numbers); Q2 A (a new file per run, `<bundle>/mappings/move-<date>-<n>.yml`, `--mapping FILE` for another place; `bulk-purge` follows the same rule); Q3 A; Q4 A. The other choices of the writer are accepted.
+Spec critic: yes (the command rewrites the user's sources and requirements).

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Requirements guideline: form of a requirement, scopes and standards",
+  "summary": "The shared requirements guideline gains the form of a title, statement, user need and rationale per tier, what a scope is, and how to treat a standard the product relies on. Guidance for new and edited requirements only. Specification written; four questions are open.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "8abf09aa17093651031828182ae591a59736ebbcded70cf0a66e17d45c8e647e",
+    "03-change-spec.md": "b96c5d4fb570864eef923e80f4a7709cfb4865c2c97c0f037d67e9077812ac8c",
+    "intake/request.md": "ec08ba05aa52bf1c76dff8b197b5a519891e7273d8146c78d9f5e629a4ec0c6f"
+  },
+  "summarized": "2026-12-26T17:14:35Z"
+}

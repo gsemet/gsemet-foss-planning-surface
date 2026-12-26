@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "okfreq move: move a requirement to another scope",
+  "summary": "New command okfreq move, single or bulk: new ID in the target scope, same UUID and approval; relations, body citations and markers follow, the old ID is retired, a mapping is written and the trace checked. Preview by default. Specified; 4 questions open.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "55e21a15be3aaa6009b5f7a8c4d6ea7c79460fc64f6d39b2ae5084f97a9888d1",
+    "03-change-spec.md": "a9b49973331b7ca673f6d2a220c8ab89393914c3e3c72f6dd0a226c9886b9068",
+    "intake/request.md": "d82c0de43c58fce6c21ee110942216db5555089afd57d8c833fbf557b1e3572a"
+  },
+  "summarized": "2026-12-26T17:15:43Z"
+}

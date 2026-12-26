@@ -59,6 +59,12 @@ Rules for every quotation of the page, kept or added:
 - In the summary table, "Must match a schema file in `_schema/`" for `type` is corrected. A type
   with no schema is accepted with the warning W6, and W6 is given only when the bundle has
   schemas.
+- The link to the OKF specification (line 4) goes to `SPEC.md` at the commit
+  `527e81aff55992be21507e97004286789126f88c`, as in `docs/spec/` and `docs/source/specifications/`,
+  and no longer to the `main` branch, which can move away from the quotations.
+- "Scan" (line 278) says that every `.md` file except `index.md` and `log.md` is read. It is corrected:
+  `lint` takes the links of the concepts only. `index.md`, `log.md`, a `.md` file that is not a concept
+  (W19), and any file or folder whose name starts with `.` are left out.
 
 Every other section number of the page is checked against the shipped text. The numbers in
 "Differences kept on purpose" for `superseded_by` (§5.4, to add) and for a link that leaves the
@@ -134,10 +140,15 @@ commands.
 - `docs/spec/okf-schema.md`, "Where okf-schema is stricter than OKF 0.3" (line 840): the list omits
   W2, W5, W6, W8, W13, the refusal with exit code 2 and `--strict`. It is completed to the same
   13 codes and two rules as the page, with the same reasons in one line each. The findings table,
-  the examples, their markers and the tool version do not change.
+  the examples, their markers and the tool version of the header do not change.
+- `docs/spec/okf-schema.md`, "Known gaps" (line 880): the entries are said to be those "at version
+  0.19.0", but the header says 0.21.0. The sentence refers to the tool version of the header, with no
+  number of its own, so that it cannot fall behind again. The three gaps stay: the tests of the file
+  check at each run that they are still real.
 - `docs/spec/okf-kb.md`, `docs/spec/okf-rec.md` and the four pages of
   `docs/source/specifications/`: read on the baseline, they hold no quotation of OKF and no wrong
-  section number. They do not change, unless the coder finds one of these mistakes there.
+  section number. They do not change, unless the coder finds one of these mistakes there. The version
+  named by "Known gaps" in the first two is the open question at the end.
 
 ### 6. A guard against the next drift
 
@@ -163,14 +174,22 @@ page and these tests.
 - "SHOULD NOT reject" becomes the MUST NOT of §4.1 and §11.2; cross-linking is §6.1.
 - E5, E6 and E7 are retired: nothing to add. E3 on a `log.md` is no longer stricter than OKF.
 - The same mistakes are fixed in `docs/source/specifications/` and `docs/spec/` where they exist.
-- Documentation only. Nothing migrates Studio. The release is out of scope.
+- Documentation only: no change of behaviour. Nothing migrates Studio. The release is out of scope.
+- The unreadable root `index.md` is filed as its own inbox item, `validate-unreadable-root-index`; this
+  change only documents it.
+- The three tests of part 6 are added.
+- The page's link to the OKF text goes to the fixed commit.
+- Both outdated facts are fixed in this change: the files that `lint` reads (part 2) and the version
+  named by "Known gaps" of `docs/spec/okf-schema.md` (part 5).
 
 ## Out of scope
 
 - Any change under `src/`, `skills/`, `examples/` or `requirements/`, any new or changed finding, and
   any change of severity.
-- The two behaviours met while checking (the unreadable root `index.md`, `validate` calling a bundle
-  with W5 "conformant"): the page tells the truth about them, the tool does not change.
+- The unreadable root `index.md` that `validate` does not report: this change only documents it. The
+  correction of the tool is its own inbox item, `validate-unreadable-root-index`.
+- `validate` calling a bundle with W5 "conformant": the page tells the truth about it, the tool does
+  not change.
 - The Studio migration, the release, its notes and the version number.
 - `validation-codes.md`: its section numbers were checked and are right.
 
@@ -182,7 +201,13 @@ them quotes OKF 0.3 or lists the stricter rules. The pull request says so.
 
 ## Evidence
 
-Every check reads the files at the head under test.
+Every check reads the files at the head under test. The only prepared texts are the disposable bundles
+of C4, C5 and C12 and the broken copies of C7, which the shipped files cannot hold.
+
+The commands need the project's environment (`just dev`). On the machine where this was written, the
+default Python 3.15 cannot build `librt` 0.12.0, a dependency of `mypy`, so `uv run` stops before any
+check. Python 3.12, which CI uses, is installed there and runs the tool. The full environment on 3.12
+(`uv sync --python 3.12 --all-groups --all-extras`) was not tried.
 
 - **C1**: each block quotation of `okf-schema-vs-spec.md` is found in
   `skills/okf-schema/references/okf-v0.3.md`, in the section named beside it (white space
@@ -212,20 +237,21 @@ Every check reads the files at the head under test.
 - **C9**: `git diff --stat origin/main...HEAD -- src skills examples requirements` is empty.
 - **C10**: `just preflight` passes, and its generated diffs were reviewed.
 
+- **C11**: the page's link to the OKF specification is the one of the commit
+  `527e81aff55992be21507e97004286789126f88c`, the same as in `docs/spec/okf-schema.md`, and the page
+  holds no link to `SPEC.md` on `main`.
+- **C12**: the two outdated facts are corrected. The "Scan" step of the page is true of the tool: on a
+  disposable bundle, a `.md` file with no `type` that links to a concept adds no `backlinks` entry to
+  that concept when `okf-schema lint` runs. "Known gaps" of `docs/spec/okf-schema.md` no longer names
+  0.19.0, and the tests of the known gaps are green.
+
 ## Questions for the Chief of Staff
 
-1. **Unreadable root `index.md`.** `validate` reports "Bundle is conformant" for a root `index.md`
-   whose frontmatter is not readable YAML, or is not a mapping, although §11.1 makes that bundle not
-   conformant. The page will state it as a known exception. Should a separate CR make the tool report
-   it? Recommendation: yes, file it.
-2. **The three tests of part 6.** The answers say "documentation only". The specification reads this as
-   "no change of behaviour" and adds the tests because the project's rules ask for them. Is that right?
-   If not, part 6 and C7 go, and C1 to C3 are proved by the Verifier's own script. Recommendation: keep
-   them.
-3. **Link to the OKF text.** The page links to `SPEC.md` on the upstream `main` branch, which can move
-   away from the quotations. The other specification pages link to the commit
-   `527e81aff55992be21507e97004286789126f88c`. Pin this page's link too? Recommendation: yes.
-4. **Two outdated facts that are not mistakes about OKF.** The page says `lint` reads every `.md` file
-   except `index.md` and `log.md` (line 278), but a file that is not a concept is left out as well; and
-   `docs/spec/okf-schema.md` says its known gaps are those "at version 0.19.0" (its header says 0.21.0).
-   Fix both in this change? Recommendation: yes. Without a yes, they stay as they are.
+The first four questions are settled in `02-answers.md` and written in the parts above. Checking the
+fourth one again on the baseline showed one more:
+
+1. **The same "0.19.0" in the two sibling specifications.** The settled answer covers "Known gaps" of
+   `docs/spec/okf-schema.md` only. `docs/spec/okf-kb.md` (line 812) and `docs/spec/okf-rec.md` (line
+   559, "None known at version 0.19.0") have the same outdated version, under a header that says 0.21.0.
+   Correct these two lines in this change too? Recommendation: yes, one line in each file. Without a
+   yes, they stay as they are.

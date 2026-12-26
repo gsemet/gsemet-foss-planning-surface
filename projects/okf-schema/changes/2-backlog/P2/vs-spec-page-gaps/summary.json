@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "docs: correct the OKF-Schema vs spec page against OKF 0.3",
-  "summary": "Specification written, 4 questions open. The page will quote OKF 0.3 word for word, cite the right sections, list all 13 stricter codes plus two rules without a code, and put its sections in order. Same list fixed in docs/spec/okf-schema.md. No behaviour change.",
+  "summary": "Specification written, 1 small question open. The page quotes OKF 0.3 word for word, cites the right sections, lists the 13 stricter codes and two rules without a code, in a readable order. docs/spec/okf-schema.md gets the same list. Three tests guard it. No behaviour change.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "ff1ae52f9c7bbdee0460a85a6fc101613baef49c5d6e96d100687f625960cc20",
-    "03-change-spec.md": "05564c9ff083c5046f68e27038d17cc070824e4099a95258a0f773df914c6707",
+    "02-answers.md": "86a990c0162b881c7d0ce47edfeb39619580897fce2b5445f3a9201f1592d555",
+    "03-change-spec.md": "c5ca3840aef0f7caa90c09621761a377f81a4accbf3da817ad86a8510aee372b",
     "intake/request.md": "bc291dfb3668c46165625b74a36d0f5511ae552fe8590739fc6165c6ef27af38"
   },
-  "summarized": "2026-12-26T17:12:02Z"
+  "summarized": "2026-12-26T17:16:18Z"
 }

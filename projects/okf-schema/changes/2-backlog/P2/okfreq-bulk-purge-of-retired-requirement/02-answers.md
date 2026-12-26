@@ -16,3 +16,4 @@ Decided by the Chief of Staff:
 - Depends on `trace-compare`, and lands after `move`.
 
 Destination: running batch batch-03.
+Follow the specifications of `trace-compare` (`../okfreq-before-after-trace-check-under-a-/03-change-spec.md`) for the mapping file and of `move` (`../okfreq-move-move-or-renumber-a-requireme/03-change-spec.md`) for where it is written (`<bundle>/mappings/purge-<date>-<n>.yml`), the preview and `--yes`.

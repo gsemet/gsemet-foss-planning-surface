@@ -24,21 +24,26 @@ This is the last change of the series. The 13 `strs-walks-<scope>` changes and `
 | --- | --- |
 | Every declared path of every live StRS, both columns (the owner, 2026-11-27) | The check reads each path, not each use case. |
 | The coverage-mode switch and its gate come last (the owner, 2026-11-26) | This change, after the 14 others. The specification of CR-505 is the design. Its gate (item B9) refuses a path not accepted, a scenario not tested and a StRS with no `scenarios:`. |
-| Strict mode plus a check of our own on "Tested by" (strs-acceptance-Q5) | The same gate also refuses a path with no "Tested by". |
+| Strict mode plus a check of our own on "Tested by" (strs-acceptance-Q5) | The same gate also refuses a path with no "Tested by". One check refuses the four gaps of section 3, because the strict mode alone only warns (told to the owner on 2026-12-26). |
 | A waived StRS passes both, and shows "waived" with its reason under both columns (2026-11-27; walks-trust-Q1: in this last change) | Section 2. This replaces "in the first change" (strs-acceptance-Q6). |
+| The waiver under "Tested by" is drawn in this project's site code, not in okf-schema (strs-acceptance-Q11) | Section 2, in `test/site/requirementsSite/frame.ts`. |
+| A gap that comes from outside the series is filled by this change, by the rules of the series; it stops if a new use case walk is needed (strs-acceptance-Q10) | Section 7. |
 | Each waiver goes back to the owner, one by one; slow or expensive is no reason (Q6) | No waiver is set here. The check prints how many there are, so that a new one is seen in review. |
 | CI unchanged (Q4) | The check is a line of `just requirements-lint`, which already runs in the job `static`. |
 | Strict marker rule unchanged (2026-11-26), with the exceptions the owner agreed to | The check accepts the exceptions as they are marked (section 3). It knows no bench, no folder and no list of exceptions: `just check-markers` holds where a marker may sit. |
 | All changes of the series are in batch-16 (Q9). Spec critic: no | |
 
-## State at `98d52a9f`
+## State at `8ff00b5e`
 
-- 108 live StRS with 184 paths: 177 have no "Tested by", 150 no "Accepted by", 143 neither. No StRS has a waiver.
-- 632 live SwRS with 3,267 scenarios: 663 have no test, 3 of them on SwRS exempt from markers. Each one is in the scope of one of the 14 other changes.
+`strs-walks-trust` is merged in this commit. The 13 other changes of `depends.json` are not.
+
+- 108 live StRS with 184 paths: 168 have no "Tested by", 146 no "Accepted by", 139 neither. No StRS has a waiver, and each one declares its paths.
+- 635 live SwRS with 3,289 scenarios: 663 have no test, 3 of them on SwRS exempt from markers. Each one is in the scope of one of the 13 changes still to come: there is no gap from outside the series yet.
 - The switch was tried on a copy of this commit, with okf-schema 0.21.0, the version of `uv.lock`:
-  - `okfreq validate` and `okfreq lint --check` still pass, with 82 warnings `W004` (a StRS with no acceptance at all). **The strict mode alone refuses no empty column**: this is why the check covers both.
+  - `okfreq validate` and `okfreq lint --check` still pass, with 79 warnings `W004` (a StRS with no acceptance at all). **The strict mode alone refuses no empty column**: this is why the check covers both.
   - `okfreq update-coverage` adds two generated fields, `tested_in_files` and `accepted_in_files`, to each of the 108 StRS. No SwRS changes.
-  - 10 of the 108 StRS count as covered.
+  - 13 of the 108 StRS count as covered.
+  - A `.venv` with an older okfreq gives other results: 0.19.0 reports errors `E10` on this bundle and rewrites SwRS files. Run `just dev` in the worktree first.
 - okfreq draws the page of a use case. In strict mode it shows a waiver under "Accepted by" only. Under "Tested by" it still shows the files, or 0.
 
 ## What changes
@@ -57,7 +62,7 @@ What the mode then counts:
 
 ### 2. The waiver under both columns
 
-okfreq writes the body of each page, and `test/site/requirementsSite/` puts it in the frame of the site. The frame already corrects one thing in a body: `homeBody` of `frame.ts` replaces the title of the home, and stops the build when it does not find it. The waiver is done in the same way.
+okfreq writes the body of each page, and `test/site/requirementsSite/` puts it in the frame of the site. The frame already corrects one thing in a body: `homeBody` of `frame.ts` replaces the title of the home, and stops the build when it does not find it. The waiver is done in the same way, here and not in okf-schema (strs-acceptance-Q11): there, a waiver is about the acceptance only, for every project that uses it.
 
 - A new function in `frame.ts`, used by `pageDocument` on the pages of level `use-case`. For each path that okfreq shows as waived, the content under "Tested by" becomes what okfreq writes under "Accepted by": the word "waived" in the heading, the badge and the reason.
 - It applies whether or not a marker names the path, as "Accepted by" does today.
@@ -68,7 +73,7 @@ The figures of the home stay those of okfreq: they count real markers, so a waiv
 
 ### 3. The check: `scripts/check_scenario_coverage.py`
 
-**What it reads.** The bundle (`requirements/config.yml` and the frontmatter of each requirement) and the output of `okfreq trace requirements --json`, whose `scenario_markers` gives each marker with its requirement, its scenario and its file. It does not use `okfreq generate-report`: on the run of `98d52a9f`, that took 38 s in the job `static`, against 4 s for the trace.
+**What it reads.** The bundle (`requirements/config.yml` and the frontmatter of each requirement) and the output of `okfreq trace requirements --json`, whose `scenario_markers` gives each marker with its requirement (`id`), its scenario (`fragment`) and its file. It reads YAML with `ruamel.yaml`, as `check_main_paths.py` and `check_requirement_wording.py` do. It does not use `okfreq generate-report`: on the run of `98d52a9f`, that took 38 s in the job `static`, against 4 s for the trace.
 
 **What it refuses.** For each live requirement, one line per requirement and per rule, with the file first:
 
@@ -124,6 +129,7 @@ No StRS changes, except its generated fields.
   - the line that names the mode, and what "covered" now means: the acceptance decides it, and "Tested by" is held by the check;
   - `just requirements-update` also writes the generated fields of the StRS;
   - the new script in the commands of `just requirements-lint`;
+  - the introduction, which says that the page ends with what is not enforced yet;
   - the section "What is not enforced yet" goes away, as `test/site/howWeTest.test.ts` asks in strict mode. What stays true in it (the wording warnings that do not block; paths accepted by suites of `integration`) moves to the section it belongs to, if it is not there already.
 - `requirements/guidelines/project.guidelines.md`:
   - "Benches": the mode, and what the check refuses;
