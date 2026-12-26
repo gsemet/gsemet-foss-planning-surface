@@ -1,0 +1,33 @@
+4c4
+< The beds will be watered every mornning by the two volunteers.
+---
+> The beds will be watered every morning by the two volunteers.
+10a11,13
+> <comment id="c_84bc298b" name="Claude" date="2026-12-26T07:52:31.503Z">
+> Done: 'mornning' is now 'morning'.
+> </comment>
+38c41
+< The paths are covered with wood chips and the compost heap are near the gate.
+---
+> The paths are covered with wood chips and the compost heap is near the gate.
+44a48,50
+> <comment id="c_6b616a58" name="Claude" date="2026-12-26T07:52:32.643Z">
+> Done: 'the compost heap are' is now 'the compost heap is'. The marker file is asked in the chat.
+> </comment>
+57a64,66
+> <comment id="c_76b30b5b" name="Claude" date="2026-12-26T07:52:33.672Z">
+> The framed bed is green.
+> </comment>
+72a82
+> <!-- COMMENT:t_00000008:start -->
+73a84,93
+> <!-- COMMENT:t_00000008:end -->
+> 
+> <!-- COMMENT:t_00000008:thread
+> <comment id="c_00000008" name="Ada" date="2026-12-26T09:00:00.000Z">
+> Stop the review.
+> </comment>
+> <comment id="c_c9adb15b" name="Claude" date="2026-12-26T07:53:00.290Z">
+> Done: I stopped the review.
+> </comment>
+> -->
