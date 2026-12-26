@@ -82,7 +82,9 @@ const failures = (page) => page.evaluate(() => window.__posted.filter((m) => m.t
     return page;
   };
 
-  const text = mixed({ front: false, leading: true });
+  const { sections } = load("test", "core", "render", "incrementalCorpus.js");
+  // Filler sections after the containers, so the page is chunked and a delta can be planned.
+  const text = `${mixed({ front: false, leading: true })}\n${sections(40).join("\n\n")}\n`;
   const swapped = text.replace("Intro.", "Intro.\n\nAdded above.").replace("Last.", "Last changed.").replace("Sep 0.", "Sep zero.");
   const oldPath = await buildPage(text);
   const newPath = await buildPage(swapped, undefined, oldPath);
@@ -103,6 +105,16 @@ const failures = (page) => page.evaluate(() => window.__posted.filter((m) => m.t
       block.click();
     }, index);
     await drawn(page);
+    // Answer the page's request for the source, so the editor frame and its field are there.
+    await page.evaluate(() => {
+      const open = window.__posted.filter((m) => m.type === "previewEditOpen").at(-1);
+      window.dispatchEvent(new MessageEvent("message", { data: {
+        type: "previewEditSource", documentId: open.documentId, revision: open.revision, requestId: open.requestId,
+        editId: open.editId, originalText: "",
+      } }));
+    });
+    await drawn(page);
+    if (await page.evaluate(() => document.querySelectorAll("#sphinx-myst-preview-content textarea").length) !== 1) throw new Error(`no editor on block ${index}`);
     await send(page, { contentHtml: whole.contentHtml });
     await drawn(page);
     const state = await page.evaluate(() => {
