@@ -38,7 +38,7 @@ The published files, their destinations and the order of publication are unchang
 
 No visible change: users get the same release files.
 
-Maintainer steps in the GitHub settings, not done by this pull request:
+Maintainer steps in the GitHub settings. Neither is done by this pull request, and neither was done when it was read on 2026-12-26:
 
 1. Before the first dry run, restrict the environment `release` to the branch `main` and the tags `v*`.
 2. At any time, delete the secrets `VSCE_PAT` and `COPILOT_GITHUB_TOKEN` from that environment.
@@ -59,6 +59,7 @@ Grade: 3. It changes how releases are published. A plain revert restores the sin
 - The checksums protect the hand-over between the jobs, not the content of the build: a compromised build dependency can still alter the VSIX it builds.
 - The job that holds the token still installs and runs the third-party packages of the publish tools: `npm ci` adds 164 of them on a Linux x64 install (their lock lists 195 entries, all platforms included).
 - The `tag` job of `ci.yml` and `copilot-plugin-candidate.yml` still run project code in a job that can write to the repository; they are not changed here.
+- **UNVERIFIED:** the build job on a GitHub runner (the dry run), its artifact and checksums; the file check replayed on that artifact; that the dry run publishes nothing; that the artifact's files are those release 1.18.0 attached. The dry run waits for the first maintainer step above.
 - Only the next release proves the first steps of `publish` on the runner (tool install, artifact download, checksums passed between jobs, file check), the OIDC exchange with both registries, the writing of the GitHub release and the comments on closed issues. A failure in those first steps publishes nothing.
 
 ## Test plan
