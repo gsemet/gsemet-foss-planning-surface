@@ -45,7 +45,7 @@ Grade: 2
 - `commands/context_size.py` and `core/driver_steps.py`: the step per unit (CR, stack, QA order).
 - `commands/next_lines.py`, `declare/delivery.py`, `declare/release.py`: the new `next:` lines.
 - Cards under `skills/chantier/references/`, `CONSTITUTION.md` ("`next`"), `docs/agents-and-models.md`, the scenario checks.
-- New `tests/test_cli_shape.py`; context, next-advice, release and stack tests extended.
+- New `tests/test_cli_shape.py` (with `main`'s new `migrate` command in its table); context, next-advice, release and stack tests extended.
 
 ## Human decisions
 
