@@ -1,0 +1,11 @@
+Built preview page in a real Chromium, edit mode on. Before 83f57f8fe298db765050e7d49d326e81dbb22570, after ae49ff1ce9419deb9342c338cce8dfaf773abbeb.
+Each step dumps the whole content tree (insert bars and buttons left out) and, for patches, the line each blank-line block stands for.
+
+verifier/probe-detached.js (open blank-line editor, source answered, then a whole content patch), both builds:
+  blocks 153, editors detached and put back 52 (at least one in every container kind of the document),
+  12 whole patches in a row after it, steps 165, steps that differ base against head: 0, page errors 101.
+  The 101 other blocks: the page throws "removeChild ... moved in a 'blur' event handler" and keeps its old
+  content. Same count and same text on base and head: not made by this change.
+
+verifier/probe-patches.js (14 delta patches in a row on a chunked document with containers), both builds:
+  delta 14, whole 0, blocks 265 to 267, steps that differ base against head: 0, patch failures 0, page errors 0.

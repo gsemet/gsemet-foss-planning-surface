@@ -4,7 +4,7 @@ In edit mode, each extra blank line shows as a "Blank line" block. When many of 
 
 ## Deliverables
 
-A *page scan* is one pass over every block of the page that maps to a source line. Counts for one kind of container, 5 and 50 groups of blank lines (counts, not times; no time was measured):
+A *page scan* is one pass over every block of the page that maps to a source line. Counts for one kind of container, 5 and 50 groups of blank lines (counts, not times; no time was measured; counted before at 83f57f8 and after at ae49ff1):
 
 | Where the blank lines are | One placement, before | One placement, after | Whole content render, before | Whole content render, after |
 | --- | --- | --- | --- | --- |
@@ -23,7 +23,7 @@ A *page scan* is one pass over every block of the page that maps to a source lin
 
 ## Impacts
 
-No visual change: every "Blank line" block is in the same container, at the same place and in the same order; only the number of page reads changes.
+No visual change: every "Blank line" block is in the same container, at the same place and in the same order; only the number of page reads changes. Compared before (83f57f8) and after (ae49ff1) in a real Chromium, the blank-line blocks are on the same lines and in the same places.
 
 Known gaps:
 
@@ -38,11 +38,11 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check`
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code): red at 83f57f8, green at ae49ff1
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at ae49ff1
+- [x] Review: approved, committed as ae49ff1
+- [x] CI green at ae49ff1
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
