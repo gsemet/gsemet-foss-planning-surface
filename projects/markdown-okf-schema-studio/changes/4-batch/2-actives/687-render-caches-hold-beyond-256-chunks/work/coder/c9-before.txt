@@ -1,0 +1,16 @@
+one-word edit in the middle, 200 sections (200 chunks, 22400 lines, 949912 characters): render 27.5 ms, sanitize 14.7 ms (7 edits)
+  all render samples: 51.5 24.5 35.2 24.3 27.5 24.9 28.3
+  all sanitize samples: 15.6 14.7 16.1 27.7 14 11.8 10.5
+  caches after the first render and pass of the document:
+    400/4000000: 200 entries, 60560 characters
+    256/8000000: 200 entries, 1699275 characters
+    256/12000000: 200 entries, 3911225 characters
+one-word edit in the middle, 400 sections (400 chunks, 44800 lines, 1907312 characters): render 2049.7 ms, sanitize 440.9 ms (7 edits)
+  all render samples: 1769.4 2568 1744.8 1818 2163.2 2049.7 2312.2
+  all sanitize samples: 414.9 510.6 406.6 418.3 440.9 543.2 449.7
+  caches after the first render and pass of the document:
+    400/4000000: 400 entries, 121560 characters
+    256/8000000: 256 entries, 2196488 characters
+    256/12000000: 256 entries, 5049293 characters
+second render of 1600 code blocks: 135.8 ms (5 renders), 1600 grammar runs each
+  all samples: 186.2 112.8 131.4 135.8 149
