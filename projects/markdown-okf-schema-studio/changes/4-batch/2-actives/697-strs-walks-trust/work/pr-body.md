@@ -71,9 +71,9 @@ Grade: 2. No product code changes, but CI scripts and the shared real-window run
 - [x] New or changed tests (they fail on the previous code): each walk on the bench failed under a temporary break of the product code, since reverted
 - [x] Requirements: no behaviour change; one delivery requirement, the markers and the requirements guidelines are updated
 - [x] Changelog: no user-facing change
-- [x] Local gates: `just check` passed at faf5868
-- [x] Review: committed as faf5868
-- [x] CI green at faf5868
+- [x] Local gates, before the restack: `just check` passed at faf5868
+- [x] Review: committed as faf5868; the restack onto CR-695 adds and removes the same lines
+- [x] CI green at 6077b07
 
 ## Autonomous decisions
 
