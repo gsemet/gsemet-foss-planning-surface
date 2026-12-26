@@ -22,7 +22,14 @@ see no difference.
 - `package.json`: one `overrides` entry, `nanoid` `^3.3.18`, scoped to `@excalidraw/excalidraw`.
   The lock file moves two `nanoid` entries: 3.3.3 to 3.3.20, and 4.0.2 to 3.3.20 for a copy that
   does not ship (the build replaces its parent package with an empty module).
-- Tests, requirements and `CONTRIBUTING.md` ("Vendored code", "Dependency overrides").
+- `CONTRIBUTING.md`: "Vendored code" and "Dependency overrides".
+- Requirements:
+
+  | Requirement | Source | Test |
+  |---|---|---|
+  | `SwRS-MDOKFSTUDIO-DELIV-051` (new, vendored pins) | `src/core/security/vendorAttributes.markers.ts` | `test/build/repositoryFiles.test.ts` |
+  | `SwRS-MDOKFSTUDIO-DELIV-050` (new, ignored `.env`) | `src/core/security/environmentIgnore.markers.ts` | `test/build/repositoryFiles.test.ts` |
+  | `SwRS-MDOKFSTUDIO-DELIV-031` (S3 and S4 extended, S5 new) | `src/page/modules/plantumlBundle.markers.ts` | `test/security/package-contract.test.ts`, `test/security/builtPackage.test.ts` |
 
 ## Impacts
 
