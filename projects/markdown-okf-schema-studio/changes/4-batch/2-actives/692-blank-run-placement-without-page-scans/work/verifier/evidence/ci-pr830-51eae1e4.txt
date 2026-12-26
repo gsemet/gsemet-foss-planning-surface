@@ -1,0 +1,44 @@
+gh pr view 830 --repo gsemet/markdown-okf-schema-studio --json headRefOid,baseRefName,isDraft
+{"baseRefName":"chantier/batch-16/cr-691-copilot-canvas-its-own-texts-limit-what-","headRefOid":"51eae1e4a0979c42aeb2c3d19252c52a494723a0","isDraft":true}
+
+gh pr checks 830 --repo gsemet/markdown-okf-schema-studio
+checks	pass	3s
+embed	pass	2m4s
+equality (1)	pass	6m7s
+equality (2)	pass	6m30s
+equality (3)	pass	6m9s
+equality (4)	pass	6m55s
+report	pass	51s
+security	pass	3m32s
+static	pass	3m5s
+static-unit	pass	9m23s
+static-windows	pass	4m49s
+acceptance	skipping	0
+visual-3	pass	4m24s
+visual-4	pass	5m25s
+visual-scope	pass	12s
+viewer-graph	pass	5m50s
+visual	pass	6m7s
+visual-2	pass	5m39s
+static-windows-unit	pass	8m57s
+gallery	skipping	0
+integration	skipping	0
+pages	skipping	0
+perf	skipping	0
+release	skipping	0
+release-check	skipping	0
+stress	skipping	0
+tag-release	skipping	0
+toc-loop	skipping	0
+
+static (job 160589807106) and static-unit (job 160589807131), lines of the logs
+static	2026-12-26T11:22:29.5359976Z HEAD is now at 97efbfb6 Merge 51eae1e4a0979c42aeb2c3d19252c52a494723a0 into 83f57f8fe298db765050e7d49d326e81dbb22570
+static	2026-12-26T11:24:21.5313478Z check:   compile                passed   13.3 s
+static	2026-12-26T11:24:21.5318668Z check:   requirements-lint      passed   93.8 s
+static	2026-12-26T11:24:21.5371690Z check:   contracts              passed   0.8 s
+static	2026-12-26T11:24:21.5376417Z check:   security               passed   56.5 s
+static	2026-12-26T11:24:21.5383064Z check: passed
+static-unit	2026-12-26T11:27:01.4435000Z HEAD is now at 97efbfb6 Merge 51eae1e4a0979c42aeb2c3d19252c52a494723a0 into 83f57f8fe298db765050e7d49d326e81dbb22570
+static-unit	2026-12-26T11:31:33.8869831Z check:   compile                passed   3.1 s
+static-unit	2026-12-26T11:31:33.8875100Z check:   unit                   passed   253.2 s
+static-unit	2026-12-26T11:31:33.8880379Z check: passed

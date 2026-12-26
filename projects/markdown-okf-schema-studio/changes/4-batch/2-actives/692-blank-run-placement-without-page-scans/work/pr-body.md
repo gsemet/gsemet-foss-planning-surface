@@ -41,8 +41,8 @@ Grade: 1
 - [x] New or changed tests (they fail on the previous code): red at 83f57f8, green at ae49ff1
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed at ae49ff1
-- [x] Review: approved, committed as ae49ff1
-- [x] CI green at ae49ff1
+- [x] Local gates, before the restack: `just check` passed at ae49ff1
+- [x] Review: approved, committed as ae49ff1; the restack approved and verified at 51eae1e
+- [x] CI green at 51eae1e
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
