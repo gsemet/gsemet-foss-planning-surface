@@ -1,96 +1,81 @@
-# CR-697 verification: NOT VERIFIED
+# CR-697 verification: VERIFIED
 
 Head: faf5868e3da9e5797f2c2cc1c8c64514db5ab5c2
 
-The tests and their behaviour meet the specification. Three claims fail only on what the specification says the pull request must give. The fix is a PR-body edit; no code change and no new commit is needed.
+Second pass at the same head, delta only: the PR body as posted on PR 835. C4, C6 and C14, which failed for what the body lacked, now pass. The two earlier wording lines are applied. Every figure and checked box in the posted body has a proof. Three wording lines are left (a proof with no SHA); they do not change the verdict.
 
-- Failed: C4 (the PR body names no break and no failed assertion per walk)
-- Failed: C6 (the PR body gives no heavy run link, measured time or limits; the run itself is proven)
-- Failed: C14 (the PR body gives no job times before and after, and no walk times; CI is green)
+open: none
 
-## Method
+## Method, second pass
 
-- Head: `git -C <worktree> rev-parse HEAD` = faf5868e3da9e5797f2c2cc1c8c64514db5ab5c2; `status --short` empty at start and at the end. PR 835 head is the same SHA, base `chantier/batch-16/cr-693-...` (f9f3f08b).
-- Forge: `gh pr checks 835`: every job that ran passes (static 4m34, static-windows 6m3, visual-3 4m51, viewer-graph, security and the others); the real VS Code jobs are skipped on a pull request.
-- Fast gate: not run by me. Note "before first push at faf5868: just check: pass"; log `gates/check-pushed-r2.log`, first line faf5868e..., last lines "check: passed / EXIT 0". No long gate is configured (`handoff CR-697`).
-- Run by me under the way-out "the CR changes what a check covers or adds it": `test:walks` (new) and `installAndPackage.test.js` (new in `test:security`).
-- Carried from 73c9c54: C6 and C7 (heavy run). `git diff 73c9c54 faf5868e` changes 8 files; the only one the acceptance job runs differently is one added marker comment in the installed-window test (`ci.yml`: a comment; `unpack_vsix.py`: a docstring).
+- Head: `git -C <worktree> rev-parse HEAD` = faf5868e3da9e5797f2c2cc1c8c64514db5ab5c2, `status --short` empty. `gh pr view 835 --json headRefOid,updatedAt`: same SHA, body updated 2026-12-26T16:35:39Z. No commit since the first pass.
+- Posted body against `work/pr-body.md`: `diff -w` shows one trailing blank line only.
+- `gh pr checks 835`: every job that ran passes; the real VS Code jobs are skipped on a pull request.
+- No test, gate or lint was run in this pass. Specification read with "Correction for the whole series" of `02-answers.md`: the walks run by `test:walks` in job `visual-3`.
+- Figures: `verifier/evidence/pr-body-figures.txt` (`gh run view` of runs 51949917311, 51970492335 and 51963048467, job steps, test times).
 
 ## Claims
 
-C1: VERIFIED at faf5868.
+C1: VERIFIED, carried from faf5868: same head and base.
 `python -I verifier/count_paths.py <worktree> f9f3f08b faf5868e` (`verifier/evidence/count-paths.txt`):
 base: 184 paths, without Tested by 177, without Accepted by 150; trust 9 paths, 0 with tests_req outside test/integration/, 5 with accepts_req.
 head: 184 paths, without Tested by 168, without Accepted by 146; trust 9 paths, 9 and 9.
 
-C2: VERIFIED at faf5868.
-`just requirements-chunks` (exit 0), then `npm run site` ("Built static site at ...out\site"). `verifier/site_paths.py` on `out/site/requirements/trust`: "9 paths, 0 empty lists" over the seven pages, same lists as on the chunks (`verifier/evidence/built-site-paths.txt`). Screenshot of one page: `verifier/evidence/site-trust-005-paths.png`. (`npm run site:gallery` stops locally with "the final review report is missing"; it needs end-to-end outputs and is not part of this claim.)
+C2: VERIFIED, carried from faf5868: same head.
+`just requirements-chunks` (exit 0), then `npm run site`. `verifier/site_paths.py` on `out/site/requirements/trust`: "9 paths, 0 empty lists" over the seven pages (`verifier/evidence/built-site-paths.txt`, screenshot `site-trust-005-paths.png`).
 
-C3: VERIFIED at faf5868.
-Local Windows, `STUDIO_REQUIRE_CHROMIUM=1 npm run test:walks`: tests 9, pass 9, fail 0, skipped 0 (`verifier/evidence/walks-local.txt`). CI job visual-3, run 51970492335: the same 9 pass, 0 skipped (`verifier/evidence/walks-ci.txt`).
+C3: VERIFIED, carried from faf5868: same head.
+`STUDIO_REQUIRE_CHROMIUM=1 npm run test:walks` on Windows: tests 9, pass 9, fail 0, skipped 0 (`verifier/evidence/walks-local.txt`). CI job visual-3, run 51970492335: the same (`walks-ci.txt`).
 
-C4: NOT VERIFIED at faf5868: walks proven, the PR body part is missing.
-Walks: one temporary break of `src/` of my own per walk, each restored, rebuilt, worktree clean (`verifier/evidence/breaks.txt`, `verifier/breaks.sh`):
-| Path | Break | Failing assertion |
-| --- | --- | --- |
-| Restricted edit (001) | the save is refused with restricted reads (`blockEdits.ts`) | "Timed out ... waiting for the save to write the edited text" |
-| Local image (002) | the document folder is no resource root (`rendering.ts`) | "no allowed folder holds C:\studio-walk\workspace" |
-| Hostile document (003) | an unresolved remote resource is kept (`html-sanitizer.ts`) | loads ['IMG','IMG'], expected [] |
-| Copy button (004, first) | nothing is written to the clipboard (`hostRequests.ts`) | "Timed out ... waiting for the host to write the code and the page to say Copied" |
-| Content patch (004, second) | the page keeps the old request id (`contentPatch.ts`) | "the page does not carry the identity of the new render" |
-| Visible texts (005) | the label says "Refresh Sphinx preview" (`previewToolbar.ts`) | ['Refresh Sphinx preview'], expected [] |
-| No connection (007) | the host fetches 127.0.0.1 (`rendering.ts`) | "the host process opened a connection" |
-Each run: 1 walk fails (002 also fails the two bench checks), the others pass.
-The specification's example "a sanitizer that keeps scripts" does not fail the hostile walk: with only the script branch of the sanitizer skipped, 9 of 9 pass. The renderer removes a document script before the sanitizer, so the page holds none (`probe-hostile.test.cjs`: scripts [], with the tag filter also off). The path is not broken by that break; the PR should not name it.
-PR body: neither `pr-body.md` nor the posted body "names the temporary break in `src/` and the assertion that failed" per walk; it says only "each walk on the bench failed under a temporary break of the product code".
+C4: VERIFIED at faf5868.
+Walks: carried, one temporary break of `src/` per walk, each restored (`verifier/evidence/breaks.txt`, `verifier/breaks.sh`).
+PR body: the Evidence table names, for each of the seven bench walks, the break and what failed. Each row matches my run: save refused under restricted reads / "waiting for the save to write the edited text"; document folder not allowed / "no allowed folder holds"; unresolved remote resource kept / two images loaded; nothing written to the clipboard / timeout on "Copied"; old render identity kept / "the page does not carry the identity of the new render"; toolbar label naming Sphinx / the label reported; host request to 127.0.0.1 / "the host process opened a connection". The body does not name the sanitizer-keeps-scripts example, which does not fail its walk.
 
-C5: VERIFIED at faf5868.
-The bench checks "the bench serves a file only from a folder the session allows" (200 inside, 403 outside) and "the bench gives an untrusted workspace restricted reads" pass locally and in visual-3; both fail under my resource-root break (C4, 002).
+C5: VERIFIED, carried from faf5868: same head.
+The bench checks "serves a file only from a folder the session allows" and "gives an untrusted workspace restricted reads" pass locally and in visual-3; both fail under my resource-root break (C4).
 
-C6: NOT VERIFIED; the run is proven, carried from 73c9c54: only a marker comment differs in what the job runs. The PR body part is missing.
-Run 51963048467 (workflow_dispatch, head 73c9c54, success), job `acceptance (trust-security)`, 95 s, test step 62 s (`verifier/evidence/acceptance-heavy.txt`): "Extension 'markdown-okf-schema-studio.vsix' was successfully installed.", steps installed-offline, installed-visible-texts, installed-icon done, "ACCEPTANCE passed: trust-security.vsix.acceptance (vsix) in 29 s", "ci-acceptance: passed". The log names the walks by step name. It does not print the folder path: that the window ran the installed folder rests on `installedStudio()`, which fails the passing walks otherwise ("the window runs another folder than the installed VSIX").
-PR body: no run link, no measured time, no limits (kept at 5 min job, 3 min step).
+C6: VERIFIED at faf5868 (PR body); the run is carried from 73c9c54: of what the job runs, only a marker comment differs.
+Run 51963048467 (workflow_dispatch, success), job `acceptance (trust-security)`: the log installs the VSIX and passes installed-offline, installed-visible-texts and installed-icon (`verifier/evidence/acceptance-heavy.txt`).
+PR body: gives the run's link, job 95 s, test step 62 s, window 29 s, limits kept at 5 and 3 minutes. Checked: job 95 s and step `just ci-acceptance` 62 s (`gh api .../runs/51963048467/jobs`), "in 29 s" in the log, `timeout-minutes: 5` and `3` in `ci.yml` at the head. All integration, acceptance, perf and stress jobs of that run are success.
 
 C7: VERIFIED, carried from 73c9c54: only a marker comment differs in the walk that shows the Extensions view.
-The heavy run published the screenshot (artifact `e2e-acceptance-trust-security-attempt-1`): `verifier/evidence/extensions-view-ci-73c9c54.png`. Look: Extensions view "@installed", one entry "Markdown OKF-Sc..." with its M icon, publisher masked; no user name, no home folder. The local `evidence/extensions-view-windows.png` passes the same look.
+`verifier/evidence/extensions-view-ci-73c9c54.png`: one installed entry with its icon, publisher masked, no user name, no home folder.
 
-C8: VERIFIED at faf5868 (bench) and carried from 73c9c54 (installed window).
-Bench walk "showing code, maths and diagrams opens no connection" passes: no host connection, then a deliberate `http.get` and `page.goto` on 127.0.0.1 that both recorders must report (`trust.test.ts` 158-175); it fails under a planted fetch (C4, 007). Installed window: "connections while the document was shown: []", 44 page requests; the walk passes only if the recorder reports its deliberate connections, one from a worker (`trust-security.vsix.acceptance.ts` 218-223).
+C8: VERIFIED, carried from faf5868 (bench) and 73c9c54 (installed window).
+Bench walk "showing code, maths and diagrams opens no connection" passes and fails under a planted fetch; its recorder must report a deliberate connection (`trust.test.ts` 158-175). Installed window: "connections while the document was shown: []", and the walk requires the deliberate ones to be recorded.
 
-C9: VERIFIED at faf5868.
-CI run 51970492335, `check/security.log` of `static` and of `static-windows`: the install test passes, "Node.js 24.24.0: npm ci succeeded on the files git tracks", "VSIX read: ...markdown-okf-schema-studio.vsix (14548902 bytes)"; 190 pass, 0 fail in each. Local Windows run of `installAndPackage.test.js`: 2 pass, Node.js 24.22.2; `git status --short --ignored` identical before and after (`verifier/evidence/install-package.txt`).
+C9: VERIFIED, carried from faf5868: same head.
+Run 51970492335, `static` and `static-windows`: "Node.js 24.24.0: npm ci succeeded on the files git tracks", "VSIX read: ... (14548902 bytes)". Local run of `installAndPackage.test.js`: 2 pass, `git status` unchanged (`verifier/evidence/install-package.txt`).
 
-C12: VERIFIED at faf5868.
-`count_paths.py`: 25 live trust SwRS, 112 scenarios, 112 with a test marker, no marker naming a missing scenario. The diff corrects one marker, `test/page/chartCsp.test.ts` TRUST-006 S3 to S2 (S2 is the directive table with script-src; S3 keeps its test in `test/security/html-policy.test.ts`). The PR body names that correction.
+C12: VERIFIED, carried from faf5868: same head.
+`count_paths.py`: 25 live trust SwRS, 112 scenarios, 112 with a test marker. One marker corrected (`chartCsp.test.ts`, TRUST-006 S3 to S2); the posted body names it.
 
-C13: VERIFIED at faf5868.
-"before first push at faf5868: just check: pass"; `gates/check-pushed-r2.log`: check-markers passed, requirements-lint passed, "check: passed". CI static at head: "743 requirements, 0 errors", "12 files on the marker baseline", "check-limits: passed (... 0 on the size baseline)". No baseline file is among the 30 files of the diff.
+C13: VERIFIED, carried from faf5868: same head.
+"before first push at faf5868: just check: pass"; `gates/check-pushed-r2.log` ends "check: passed"; no baseline file in the diff.
 
-C14: NOT VERIFIED at faf5868: CI green, the PR body part is missing.
-CI is green at the head (Method). Job durations (`gh run view`), base run 51949917311 (f9f3f08b) to head run 51970492335:
-| Job | Before | After | Limit |
-| --- | --- | --- | --- |
-| visual | 413 s | 353 s | |
-| visual-3 (runs the walks) | 274 s | 291 s | 720 s |
-| static | 161 s | 274 s | 480 s |
-| static-windows | 338 s | 363 s | 660 s |
-Walk times in visual-3 at head: 001 1.9 s, 002 0.2 s, 003 0.2 s, 004 first 1.7 s, 004 second 0.3 s, 005 0.2 s, 007 0.8 s, bench checks 0.2 s and 0.4 s. Install and package test: 107 s on static, 203 s on static-windows. Installed window in the heavy run: 29 s.
-PR body: gives none of these.
+C14: VERIFIED at faf5868.
+CI green at the head (Method). PR body table, checked against `gh run view` (base run 51949917311 at f9f3f08b, head run 51970492335): visual 413 to 353 s, visual-3 274 to 291 s, static 161 to 274 s, static-windows 338 to 363 s; limits 12, 12, 8 and 11 minutes as in `ci.yml`.
+Walk times in the body match `walks-ci.txt`: 1.9, 0.2, 0.2, 1.7, 0.3, 0.2, 0.8 s, bench checks 0.2 and 0.4 s. Install and package test: 106.7 s in `static` (`tests-security.xml` of artifact `reports-static-attempt-1`), 203.1 s in `static-windows` (`check/security.log`). Installed window: 29 s (C6).
 
-C15: VERIFIED at faf5868.
-`git diff --name-only f9f3f08b faf5868e -- src test/site/requirementsSite`: 0 files (judged against the PR base: this is a stacked PR, and a diff with `origin/main` today also holds the lower PR's `src/`). `grep "^acceptance_exemption: true" requirements/tiers`: no line.
+C15: VERIFIED, carried from faf5868: same head and base.
+`git diff --name-only f9f3f08b faf5868e -- src test/site/requirementsSite`: 0 files; no `acceptance_exemption: true` in `requirements/tiers`.
 
-C16: VERIFIED at faf5868.
-The test reads the VSIX the test above it wrote at this head and prints 'product name "Markdown OKF-Schema Studio", icon images/logo.png, 256 by 256 pixels' (static, static-windows, local). It passes only if a prepared copy without the icon and one with a 128 by 128 icon are both refused (`installAndPackage.test.ts`, `assert.throws` twice).
+C16: VERIFIED, carried from faf5868: same head.
+The test prints 'product name "Markdown OKF-Schema Studio", icon images/logo.png, 256 by 256 pixels' and passes only if a copy without the icon and one with a 128 by 128 icon are refused.
 
-## PR body (read for the items the specification asks of it; `pr-body.md` is not yet posted)
+## PR body as posted
 
-- Missing: C4, C6 and C14 above. The tables here give the figures. A PR body takes no scenario ids: name the paths by title.
-- The posted body (updated 15:47:36Z) is older than `pr-body.md`: its Known gaps line ("the Linux run in CI and the job time limits are still to be confirmed") is out of date.
+- Renders: headings, tables and code blocks are well formed; the Mermaid diagram renders (`verifier/render_mermaid.js`, image `verifier/evidence/pr-body-diagram.png`). No image in the body.
+- Diff: the Changes section matches the 30 files (`test:walks` in `ci-visual` part 3, the scope paths, the installed window, the install and package test, the marker, the documents). `src/` untouched.
+- Boxes. Tests fail on the previous code: the seven breaks (C4). Requirements: DELIV-035, markers and `project.guidelines.md` in the diff. Changelog: no `src/` change. Local gates: Driver's note and log at faf5868. Review: note "r2 inspector approved at 73c9c547", then the move's head faf5868; the `+`/`-` lines of `scratch/inspector-diff-2.patch` (blank ones aside) equal those of `git diff f9f3f08b faf5868e`. CI green: `gh pr checks 835`.
+- Autonomous decisions: both are in the Coder's record and in `test/walks/bench.ts` (save key read from `package.json`; Windows paths handled on the test side).
+- Gaps: no claim is failed or unverified. The heavy run at the commit before the head is stated, and `git diff 73c9c547 faf5868e` supports the sentence about it. No `issue:` line.
+- Earlier wording lines, both applied: "of what the real VS Code jobs run, ..." and "two to three minutes more on a developer machine" (my local run of the install test at this head: 166 s).
 
-Wording: Known gaps: "the final commit changes only a requirement marker comment in the installed-window test" -> "of what the real VS Code jobs run, the final commit changes only a requirement marker comment in the installed-window test" (the commit changes 8 files)
-Wording: Impacts: "which takes under two minutes more on a developer machine" -> "which takes two to three minutes more on a developer machine" (my local run of the install test alone: 166 s; the Coder's recorded run: 1 min 52 s with the built-package test)
+Wording: Evidence: "| CI job | Before | After | Limit |" -> "| CI job | Before (f9f3f08) | After (faf5868) | Limit |"
+Wording: Evidence: "The real VS Code jobs passed in [a full run]" -> "The real VS Code jobs passed in [a full run at 73c9c54]"
+Wording: Evidence: "product code, since reverted:" -> "product code, since reverted (checked at faf5868):"
 
 ## Images
 
-Looked at once each: `extensions-view-ci-73c9c54.png`, `site-trust-005-paths.png`, `evidence/extensions-view-windows.png`. None shows a user name or a home folder. The PR body carries no image (its diagram is Mermaid text).
+Looked at in this pass: `verifier/evidence/pr-body-diagram.png` (new): no user name, no home folder. The others are unchanged since the first pass and passed then.

@@ -1,0 +1,1583 @@
++                STUDIO_REQUIRE_CHROMIUM=1 {{ npm }} run test:walks || failed=1
++            const file = path.join(directory, name);
++            else if (matches(path.relative(search.base, file).split(path.sep).join("/"))) found.push(file);
++            fi
++            if (kind === "directory") await walk(file);
++            if [ "$number" = 3 ]; then
++          STUDIO_HEARTBEAT_FILE: heartbeatFile, STUDIO_USER_DATA_DIR: userDataDirectory, ...window.env, ...prepared,
++          for (const [name, kind] of await files.readDirectory(directory)) {
++          }
++        && (JSON.parse(fs.readFileSync(manifest, "utf8")) as { name?: unknown }).name === "markdown-okf-schema-studio";
++        .some((name) => element.getAttribute(name)?.includes(host) === true)
++        // Kept across the pages of this tab, as a webview keeps its state across a new `html`.
++        ? { folder: to(ofFolder), test: to(ofTest), worker: to(ofWorker) } : undefined));
++        ? { source: image.src, size: [image.naturalWidth, image.naturalHeight] } : null) ?? undefined);
++        `${CONTENT} .katex`,
++        `${CONTENT} .myst-mermaid-diagram img.myst-mermaid-image`,
++        `${CONTENT} .myst-plantuml-diagram img.myst-plantuml-image`,
++        `${CONTENT} pre`,
++        await walk(search.base).catch(() => undefined);
++        const counts = await Promise.all(selectors.map((selector) => frame.locator(selector).count()));
++        const found: string[] = [];
++        const matches = globMatcher(search.pattern);
++        const walk = async (directory: string): Promise<void> => {
++        dispose: () => undefined,
++        getState: () => JSON.parse(sessionStorage.getItem("walk-state") ?? "null") ?? undefined,
++        if (!/detach|context was destroyed|cannot find context/iu.test(String(error))) throw error;
++        if (counts.every((count) => count > 0)) return frame;
++        onDidChange: new EventSource<string>().event,
++        onDidCreate: new EventSource<string>().event,
++        onDidDelete: new EventSource<string>().event,
++        postMessage: (message: unknown) => { bench.__walkPost(message); },
++        record.clipboard.push(text);
++        record.openedLinks.push(documentId);
++        record.openedLinks.push(url);
++        return Promise.resolve("other" as const);
++        return Promise.resolve();
++        return Promise.resolve(true);
++        return found.slice(0, search.maxResults);
++        setState: (state: unknown) => { sessionStorage.setItem("walk-state", JSON.stringify(state)); return state; },
++        || (element.tagName === "A" && /^\s*javascript:/iu.test(element.getAttribute("href") ?? "")))
++        || (element.tagName === "LINK" && element.getAttribute("href")?.includes(host) === true)
++        };
++      "../outside/secret.svg": fixtures(GROUP, "diagram.svg")["diagram.svg"],
++      "diagram.svg": fixtures(GROUP, "diagram.svg")["diagram.svg"],
++      "note.md": "![Inside](diagram.svg)\n",
++      "require('node:http').get(require('node:worker_threads').workerData, (response) => response.resume())",
++      && pressed.shift === chord.shift && pressed.alt === chord.alt) manager.runSaveCommand();
++      ({ target, thread, ofFolder }) => ({ target, thread, ofStudio: ofFolder })))}`);
++      .catch(() => { response.writeHead(404).end(); });
++      .filter((element) => Array.from(element.attributes).some((entry) => entry.name.startsWith("on")))
++      .filter((element) => ["src", "data", "srcset", "poster", "action"]
++      .filter((script) => script.type !== "application/json" && !script.src.includes("/out/bundle/"))
++      .filter({ has: page.locator(".name", { hasText: displayName }) });
++      .map((element) => element.tagName),
++      .map((element) => element.tagName),
++      .map((element) => element.tagName),
++      .map((script) => script.src || (script.textContent ?? "").slice(0, 100)),
++      // As VS Code: the same string loads nothing.
++      ]);
++      `the entry shows another picture than the installed icon: ${picture.source}`);
++      acquireVsCodeApi: () => ({
++      assert.doesNotMatch(text, /sphinx/iu, `a visible text names the build tool: ${text}`);
++      async () => (to(ofFolder) && to(ofTest) && to(ofWorker)
++      async () => tabs().find((tab) => tab.viewType?.endsWith(PREVIEW_PANEL) && tab.label.includes(name))?.label);
++      await documents.applyEdits(document, [{ start: end, end, text }]);
++      await entry.locator("img.icon").evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0
++      await files.writeFile(file, new TextEncoder().encode(document.getText()));
++      await new Promise<void>((resolve) => setTimeout(resolve, 2_000)); // late connections and requests
++      await studioFrame(page, [
++      bench.__walkKey({ key: event.key.toLowerCase(), ctrl: event.ctrlKey, meta: event.metaKey, shift: event.shiftKey, alt: event.altKey });
++      canonicalPath: (file) => path.resolve(file),
++      channel.close();
++      confirm: () => Promise.resolve(false),
++      const data = JSON.parse(JSON.stringify(message)) as object;
++      const end = document.getText().length;
++      const file = document.path as string;
++      const file = fileURLToPath(id);
++      const file = options.eval ? "(evaluated code)" : String(script);
++      const manifest = path.join(folder, "package.json");
++      const next = ++generation;
++      const open = store.get(id);
++      const saved = await store.save(document);
++      const text = new TextDecoder().decode(await files.readFile(file));
++      const value = element.getAttribute(name)?.trim();
++      contexts.clear();
++      create: () => ({ set: () => undefined, has: () => false, delete: () => undefined, dispose: () => undefined }),
++      developmentPath: path.join(context.extensionRoot, EMPTY_DEVELOPMENT_EXTENSION),
++      disposed.fire();
++      else values.set(key, value);
++      env: fileEnvironment(context, file),
++      environment: {},
++      error: (message, error) => void record.errors.push(`${message} ${error instanceof Error ? error.message : ""}`.trim()),
++      executable,
++      exports.Worker = Original;
++      findFiles: async (search) => {
++      folderOf,
++      folders: () => [folder],
++      from = request.frame().url();
++      headText: () => Promise.resolve(undefined),
++      hook.disable();
++      html = value;
++      http.get(`http://127.0.0.1:${ofTest}/`, (response) => response.resume().on("end", resolve)).on("error", reject);
++      if (!closed) record.errors.push(`bench: ${error instanceof Error ? error.message : String(error)}`);
++      if (!event.ctrlKey && !event.metaKey) return;
++      if (closed || value === html) return;
++      if (inFolderContext(deepStack)) contexts.add(asyncId);
++      if (open) return open;
++      if (saved) manager.events.onDocumentSaved(document);
++      if (value === undefined) values.delete(key);
++      if (value) texts.push(value);
++      if (worker) worker.recording = true;
++      info: () => undefined,
++      main.stop();
++      mask: [entry.locator(".publisher")],
++      onDidGrantTrust: never.event,
++      openExternal: (url) => {
++      pages.set(next, value);
++      path: path.join(ACCEPTANCE_REPORT_ROOT, "trust-security", "extensions-view.png"),
++      pickFile: () => Promise.resolve(undefined),
++      pickSaveFile: () => Promise.resolve(undefined),
++      platform: process.platform,
++      prepare: (directories) => ({ STUDIO_ACCEPTANCE_EXTENSION: installVsix(executable, vsix, directories) }),
++      readClipboard: () => Promise.resolve(record.clipboard.at(-1) ?? ""),
++      readText(repositoryRoot, "node_modules", "@plantuml", "core", "LICENSE"),
++      record.writes.push({ file: relativeOf(file), text: document.getText() });
++      response.on("end", resolve);
++      response.resume();
++      response.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end(pages.get(Number(page[1])));
++      response.writeHead(403).end();
++      response.writeHead(404).end();
++      return Promise.resolve();
++      return fs.existsSync(manifest)
++      return html;
++      return queue(() => page.evaluate((sent) => window.postMessage(sent, "*"), data)).then(() => true, () => false);
++      return saved;
++      return store.get(id) ?? store.add(id, text, file);
++      return;
++      return;
++      return;
++      return;
++      return; // a service worker's request has no frame
++      run: () => Promise.reject(new Error("The walk bench starts no process.")),
++      server.close();
++      server.closeAllConnections();
++      setPreviewEditing: () => undefined,
++      showDocument: (documentId) => {
++      showError: notice("error"),
++      showInformation: notice("information"),
++      showProblems: () => Promise.resolve(),
++      showWarning: notice("warning"),
++      socket.connect = connect;
++      sourceExists: inMemory,
++      super(script, { ...options, execArgv: [...options.execArgv ?? [], "--require", __filename] });
++      trusted,
++      try {
++      udp.send = send;
++      userName: () => Promise.resolve(undefined),
++      userName: () => undefined,
++      void queue(() => page.goto(`${origin}/page/${next}`));
++      warn: () => undefined,
++      watch: () => ({
++      watchHead: () => undefined,
++      workers.push({ thread: this.threadId, script: file, ofFolder: !options.eval && names(file), recording: false });
++      writeClipboard: (text) => {
++      { eval: true, workerData: `http://127.0.0.1:${ofWorker}/` });
++      { filename: path.join(studio.extensionPath, "probe.js") }).runInThisContext() as (url: string) => Promise<string>;
++      }
++      } catch (error) {
++      }),
++      }),
++      },
++      },
++      },
++      },
++    "            write.writestr(info, read.read(info))",
++    "        if info.filename != member:",
++    "        write.write(replacement, member)",
++    "    for info in read.infolist():",
++    "    if replacement:",
++    "import sys, zipfile",
++    "source, target, member, replacement = sys.argv[1:]",
++    "test:walks": "node scripts/node-test.mjs walks \"out/test/walks/*.test.js\"",
++    "the VSIX does not carry the licence of the installed PlantUML engine");
++    "the installed PlantUML engine is not the pinned one");
++    "the page was loaded again instead of patched");
++    "the window runs another folder than the installed VSIX");
++    "with zipfile.ZipFile(source) as read, zipfile.ZipFile(target, 'w') as write:",
++    # -I: the way the install and package test starts it, with nothing of the current folder on the path.
++    # About twice the slowest shard's measured healthy duration (run 51963048467, trust-security:
++    # job 95 s, test step 62 s); never above 30 for the job and 20 for the test step.
++    (image.complete ? image.naturalWidth : 0));
++    (part 3, against the Studio's own host logic over files in memory), only when it changes a path of
++    ...store,
++    ...walkTests().map((file) => ({ name: `${file} (test:walks)`, options: nodeOptions(file) })),
++    .filter((entry) => entry !== "" && !path.resolve(entry).startsWith(path.join(repositoryRoot, "node_modules")));
++    .filter((folder) => {
++    .filter((name) => fs.statSync(path.join(root, folder, name)).isFile())
++    .map((entry) => path.join(directories.extensionsDirectory, entry))
++    .map((name) => `${folder}/${name.replace(/\\/gu, "/")}`)
++    .sort();
++    .split("\0").filter((file) => file !== "" && fs.existsSync(path.join(repositoryRoot, file)));
++    // As VS Code.
++    // Every frame but the workbench's own: the webviews.
++    // Every script of the page is one of the Studio's, loaded from its bundle, or plain data.
++    // First: the Studio must not be active when the recording starts.
++    // The recorder is shown to work: a later connection of code of the installed folder, one of this
++    // The view alone (no title bar, so no folder of the machine), without the publisher's name.
++    // test, which is not the Studio's, and one of a worker thread.
++    ?? (process.platform === "win32" ? path.join(path.dirname(process.execPath), "node_modules", "npm", "bin", "npm-cli.js") : undefined);
++    Author --> Preview
++    Object.assign(window, {
++    Object.entries(process.env).filter(([name]) => !/^(?:npm_(?!config_cache$)|init_cwd$|node_test_context$)/iu.test(name)));
++    Playwright/Chromium visual tests against a mock host, and the use case walks of `test/walks/`
++    `${CONTENT} .katex`,
++    `${CONTENT} .myst-mermaid-diagram img.myst-mermaid-image`,
++    `${CONTENT} .myst-plantuml-diagram img.myst-plantuml-image`,
++    `${CONTENT} pre`,
++    `--user-data-dir=${directories.userDataDirectory}`];
++    `no allowed folder holds ${folder}: ${walk.allowedFolders().join(", ")}`);
++    `the recorder of the host missed a connection: ${recorder.connections.map((entry) => entry.target).join(", ")}`);
++    `this run uses Node.js ${process.versions.node}, not the pinned major 24`);
++    active: elements.filter((element) => element.matches("iframe, object, embed, frame, form, style, script"))
++    active: true,
++    addressOf: (file) => addressOfPath(pathOf(file)),
++    allowedFolders: () => roots,
++    alt: parts.includes("alt"),
++    assert scripts["test:walks"] == 'node scripts/node-test.mjs walks "out/test/walks/*.test.js"'
++    assert.deepEqual(opened.filter((connection) => connection.ofFolder), [], "the Studio opened a connection");
++    assert.deepEqual(picture.size, [256, 256], "the icon is not 256 by 256 pixels");
++    assert.deepEqual(requests.filter((url) => !isLocalRequest(url)), [], "the page requested a remote address");
++    assert.deepEqual(workers.filter((worker) => !worker.recording), [], "a worker of the Studio was not recorded");
++    assert.equal(await entry.locator(".name").innerText(), displayName, "the entry has another name");
++    assert.equal(entry.version, locked[name]?.version, `${name} is installed in another version than the locked one`);
++    assert.equal(found.folder?.ofFolder, true, "a connection of the Studio's folder was not told to be its own");
++    assert.equal(found.test?.ofFolder, false, "a connection of this test was told to be the Studio's");
++    assert.equal(found.worker?.thread, thread, "the connection of the worker thread was not recorded in it");
++    assert.equal(lockedPackages(repositoryRoot, "node_modules", ".package-lock.json")[`node_modules/${name}`]?.version, pins[name], `the installed ${name} is not the pinned one`);
++    assert.equal(new URL(entry.resolved).origin, "https://registry.npmjs.org", `${name} comes from ${entry.resolved}`);
++    assert.ok(decodeURIComponent(new URL(picture.source).pathname).toLowerCase().endsWith(installedIcon),
++    assert.ok(drawioLicence.endsWith(readText(repositoryRoot, "vendor", "drawio", "LICENSE")), "the draw.io licence file ends with the LICENSE of the vendored files");
++    assert.ok(page, "the VS Code workbench is attached");
++    assert.ok(pageTexts.length > 0, "the Studio shows no text of its own in the page");
++    assert.ok(pageTexts.some((text) => /preview/iu.test(text)), `no text speaks of the preview: ${pageTexts.join(" | ")}`);
++    assert.ok(policy.includes(directive), `the policy lacks ${directive}: ${policy}`);
++    assert.ok(requests.some((url) => url.toLowerCase().includes(folder)), "no request of the Studio's page was seen");
++    assert.ok(workers.length > 0, "the Studio started no worker thread");
++    assets,
++    await browser.close();
++    await check(label);
++    await closePages(browser);
++    await entry.waitFor({ timeout: TIMEOUT_MS });
++    await new Promise((resolve) => setTimeout(resolve, 50));
++    await new Promise<void>((resolve) => server.close(() => resolve()));
++    await new Promise<void>((resolve) => setTimeout(resolve, 100));
++    await new Promise<void>((resolve, reject) => {
++    await once(worker, "exit");
++    await page.locator(".part.sidebar").screenshot({
++    await probe(`http://127.0.0.1:${ofFolder}/`);
++    await step("installed-icon", () => showsItsOwnIcon(page));
++    await step("installed-offline", () => opensNoConnection(page));
++    await step("installed-visible-texts", () => showsTextsThatSpeakOfThePreview(page));
++    await tail;
++    await vscode.commands.executeCommand("workbench.action.closeAllEditors");
++    await vscode.commands.executeCommand("workbench.action.closeSidebar");
++    await walk.page.locator(rendered).first().waitFor({ timeout: TIMEOUT_MS });
++    await withPreview("offline.md", async () => {
++    bundleRoot: BUNDLE,
++    bundleUri: (...segments) => addressOfPath(path.join(BUNDLE, ...segments)),
++    capabilities: { undo: true, save: true, processes: true, watch: true, editorPairing: true, trust: true },
++    changes.dispose();
++    channel.postMessage({ thread: threads.threadId, target, stack } satisfies Report);
++    close: async () => assertNoHostError(await shutDown()),
++    closed = true;
++    column: 1,
++    connections,
++    connections,
++    connections.push(connection);
++    connections.push({ target, stack, thread: 0, ofFolder: inFolderContext(() => stack) });
++    connections.push({ target, stack: stack ?? "", thread, ofFolder: worker?.ofFolder ?? false });
++    console.log(`connections while the document was shown: ${JSON.stringify(opened.map(
++    console.log(`install-package: ${phase}: ${((Date.now() - started) / 1000).toFixed(1)} s`);
++    console.log(`requests of the page: ${requests.length}`);
++    const [ofFolder, ofTest, ofWorker] = [await listening(servers), await listening(servers), await listening(servers)];
++    const bench = window as unknown as { __walkPost(message: unknown): void; __walkKey(key: unknown): void };
++    const body = liesIn([BUNDLE], file) ? await fs.promises.readFile(file) : Buffer.from(await files.readFile(file));
++    const connection = { target, stack: deepStack() };
++    const done = tail.then(step);
++    const entry = page.locator(".extensions-viewlet .extension-list-item")
++    const executable = await context.executable();
++    const file = fileOfUrlPath(url.pathname);
++    const found = await read();
++    const found = await waitFor(() => `the three deliberate connections: ${JSON.stringify(recorder.connections)}`,
++    const frame = await studioFrame(page, [`${CONTENT} > *`]);
++    const installedIcon = `/${path.basename(extension.extensionPath)}/${icon}`.toLowerCase();
++    const label = await waitFor(() => `a preview tab of ${name}. Tabs: ${JSON.stringify(tabs())}`,
++    const opened = [...recorder.connections];
++    const page = /^\/page\/(\d+)$/u.exec(url.pathname);
++    const page = browser.contexts()[0]?.pages().find((candidate) => candidate.url().includes("workbench"));
++    const pageTexts = await frame.evaluate(readStudioTexts);
++    const parent = node.parentElement;
++    const picture = await waitFor(() => "the icon of the entry to be decoded", async () =>
++    const prepared = window.prepare?.(directories);
++    const probe = new vm.Script("(url) => fetch(url).then((response) => response.text())",
++    const text = node.textContent?.trim();
++    const thread = worker.threadId;
++    const to = (port: number) => recorder.connections.find((entry) => entry.target.endsWith(`:${port}`));
++    const vsix = context.vsix();
++    const worker = new threads.Worker(
++    const worker = workers.find((candidate) => candidate.thread === thread);
++    const workers = recorder.workers.filter((worker) => worker.ofFolder);
++    const { host, port, path } = first as { host?: string; port?: number; path?: string };
++    const { thread, target, stack } = (event as { data: Report }).data;
++    constructor(script: string | URL, options: threads.WorkerOptions = {}) {
++    context,
++    contexts.has(asyncHooks.executionAsyncId()) || names(stack());
++    contributes: { keybindings: Array<{ command: string; key: string; mac?: string; when?: string }> };
++    cspSource: origin,
++    cspSource: origin,
++    ctrl: parts.includes("ctrl"),
++    dependencies?: Record<string, string>;
++    devDependencies?: Record<string, string>;
++    diagnostics: {
++    dispose: () => {
++    documentText: () => document.getText(),
++    documents,
++    editor beside the preview. It posts no page message, calls no controller and fakes no answer of the
++    editors: { active: () => undefined, visible: () => [] },
++    entry.command === SAVE_COMMAND && entry.when?.includes(`activeWebviewPanelId == '${PREVIEW_VIEW}'`) === true);
++    files,
++    files.memory.fileExists(file.replace(/^[A-Za-z]:/u, "").split(path.sep).join("/"));
++    files: {
++    for (const file of python) files.push({ name: file, text: readText(repositoryRoot, ...file.split("/")) });
++    for (const frame of webviewFrames(page.frames())) {
++    for (const name of ["title", "aria-label", "data-tooltip", "placeholder"]) {
++    for (const server of servers) {
++    for (const text of [label, ...visibleTexts(manifest), ...pageTexts]) {
++    foreignScripts: Array.from(document.scripts)
++    fs.copyFileSync(path.join(repositoryRoot, file), path.join(folder, file));
++    fs.mkdirSync(path.dirname(path.join(folder, file)), { recursive: true });
++    fs.rmSync(file, { force: true });
++    get html() {
++    get: <T>(key: string) => values.get(key) as T | undefined,
++    handlers: Array.from(document.querySelectorAll("*"))
++    host.
++    host: record,
++    hostileRan: String((window as unknown as { hostileRan?: unknown }).hostileRan),
++    http.get({ host: "127.0.0.1", port, path: "/host" }, (response) => {
++    idOf,
++    if (!from.startsWith("vscode-file:")) requests.push(request.url());
++    if (!liesIn(roots, file)) {
++    if (!text || !parent || !outside(parent) || parent.closest("script, style, template")) continue;
++    if (!url.pathname.startsWith("/fs/")) {
++    if (Date.now() > end) throw new Error(`Timed out after ${TIMEOUT_MS} ms waiting for ${what}.`);
++    if (Date.now() >= deadline) throw new Error(`Timed out waiting for ${description()}.`);
++    if (closed) return [];
++    if (entry.resolved === undefined) continue;
++    if (found !== undefined) return found;
++    if (page) {
++    if (parent.checkVisibility({ visibilityProperty: true })) texts.push(text);
++    if (pressed.key === chord.key && pressed.ctrl === chord.ctrl && pressed.meta === chord.meta
++    if (session) manager.disposeSession(session, true);
++    if (target === undefined) {
++    init(asyncId) {
++    key: parts.at(-1) ?? "",
++    keys: () => [...values.keys()],
++    let from: string;
++    linkedTargets: ports.linkedTargets,
++    loads: Array.from(document.querySelectorAll("*"))
++    logger: {
++    meta: parts.includes("cmd"),
++    navigation: {
++    note(`udp ${args.filter((value) => typeof value === "number" || typeof value === "string").join(" ")}`);
++    note(targetOf(args));
++    onConnection?.(connection);
++    onDidChangeLayout: never.event,
++    onDidChangeViewState: never.event,
++    onDidDispose: disposed.event,
++    onDidReceiveMessage: received.event,
++    open: "note.md",
++    open: async (id) => {
++    origin,
++    page,
++    page.context().off("request", note);
++    pageHtml: () => html,
++    participant.dispose();
++    pathOf,
++    pathOf: (id) => (id.startsWith("file:") ? fileURLToPath(id) : id),
++    paths: {
++    postMessage: (message) => {
++    preview.stage !== undefined && preview.page.readyRequestId === preview.stage.requestId);
++    processes: {
++    record.notices.push(`${level}: ${message}`);
++    recorder.stop();
++    renderQueues: { create: (options) => new BuildQueue({ canonicalize: (file) => path.resolve(file), ...options }) },
++    requests,
++    resourceUri: addressOfPath,
++    response.writeHead(200, { "content-type": contentType(file) }).end(body);
++    restrictedReads: () => preview.restrictedReads,
++    return Promise.resolve(undefined);
++    return action();
++    return connect.apply(this, args);
++    return done;
++    return path ?? `${host ?? "localhost"}:${port}`;
++    return record.errors;
++    return send.apply(this, args);
++    return undefined;
++    reveal: () => undefined,
++    save command. The walk in a Restricted Mode window proves the binding itself.
++    save: async (document: HostDocument) => {
++    server.closeAllConnections();
++    set html(value: string) {
++    setResourceRoots: (next) => { roots = [...next]; },
++    settings: { section: () => ({ get: (_key, defaultValue) => defaultValue }), onDidChange: never.event as never },
++    shift: parts.includes("shift"),
++    stop: () => {
++    stop: () => {
++    tail = done.catch((error: unknown) => {
++    textOf: async (file) => new TextDecoder().decode(await files.readFile(pathOf(file))),
++    that the page never posts: the bench reads the binding of `package.json`, hears the key and runs the
++    theme: { kind: 1 },
++    throw new Error("out/bundle/ is not built: run `npm run compile` and `npm run bundle`.");
++    throw new Error(`VS Code installed ${installed.length} folders of the Studio: ${installed.join(", ")}`);
++    title: "",
++    try {
++    typeInEditor: async (text) => {
++    ui: {
++    update: (key, value) => {
++    vcs: {
++    visible: true,
++    void serve(new URL(request.url ?? "/", "http://127.0.0.1"), response)
++    walk.host.clipboard.length > 0 && await button.getAttribute("aria-label") === "Copied");
++    walk.page.evaluate(() => document.documentElement.getAttribute("data-sphinx-preview-request-id"));
++    watcher: {
++    window.addEventListener("keydown", (event) => {
++    workers,
++    workspace: {
++    write: async (document) => {
++    { cwd: repositoryRoot, stdio: "pipe" });
++    { hostileRan: "undefined", foreignScripts: [], active: [], handlers: [], loads: [] });
++    || (protocol === "https:" && hostname.endsWith(".vscode-resource.vscode-cdn.net"));
++    }
++    }
++    }
++    }
++    }
++    }
++    }
++    }
++    }
++    }
++    } catch {
++    }).on("error", reject);
++    });
++    });
++    });
++    });
++    });
++    });
++    },
++    },
++    },
++    },
++    },
++    },
++    },
++    },
++    },
++    },
++    },
++    },
++    },
++    },
++    },
++    },
++    },
++    },
++    },
++    },
++    },
++    },
++    }, true);
++   * Fills the window's folders before it starts (installs a VSIX into the extensions folder);
++   * what it returns is added to the window's environment.
++   */
++  "Benches" in `requirements/guidelines/project.guidelines.md` for their rule.
++  "description": "The development extension of the installed-VSIX acceptance window: extension tests need one. It declares nothing.",
++  "drawio/LICENSE",
++  "drawioPreview.js",
++  "engines": { "vscode": "*" }
++  "excalidraw/LICENSE",
++  "excalidrawPreview.js",
++  "extension.js",
++  "katex/katex.min.css",
++  "lazy/highlight.js",
++  "lazy/katex.js",
++  "mermaidPreview.js",
++  "name": "studio-acceptance-host",
++  "package.json": "npm runs the scripts that start the stage, test:breakout names its files and the walk bench reads the save key binding",
++  "plantuml/LICENSE",
++  "plantumlPreview.js",
++  "preview.css",
++  "preview.js",
++  "publisher": "studio-test",
++  "renderWorker.js",
++  "test/integration/fixtures/acceptance/trust-security/offline.md": "test/walks/bench.ts reads the fixtures of a walk",
++  "vegaPreview.js",
++  "version": "0.0.0",
++  - A walk acts only as the user does: it opens a document, clicks, presses a key or types in the text
++  - The bench stands for VS Code's webview and workbench only. The save key is a VS Code key binding
++  /**
++  /** 0 for the main thread. */
++  /** Closes the preview before the test ends; fails when the host logged an error. */
++  /** Every address the browser context asked for, in order. */
++  /** Every error the host logged: the walk fails on one still here as it closes. */
++  /** Every file the host wrote: the path relative to the workspace folder, and the text. */
++  /** Every link or document the host was asked to open. */
++  /** Every notification shown, as `level: message`. */
++  /** Every text put on the clipboard. */
++  /** The Playwright page that shows the preview. */
++  /** The absolute path of a file named relative to the workspace folder. */
++  /** The address the page gets for a file named relative to the workspace folder. */
++  /** The document opened: one of `files`. */
++  /** The files, by path relative to the workspace folder (`/` separators); `../` names a file outside it. */
++  /** The folders the session allows the page to load from, now. */
++  /** The origin of the bench: the only one the walk's page has business with. */
++  /** The page as the host last assigned it. */
++  /** The text of a file in memory. */
++  /** The text of the opened document, saved or not. */
++  /** The user types `text` at the end of the document in the text editor beside the preview. */
++  /** True when the preview reads with restricted reads. */
++  /** Whether the connection is one of the folder's code. */
++  /** Whether the thread has said it records its connections. */
++  /** Workspace trust; trusted by default. */
++  // A new page would lose this mark; a patch keeps it.
++  // The CLI is a .cmd file on Windows, which only a shell runs.
++  // The Node.js of this run is the one npm and the package step run on.
++  // The folder's own name, which a stack holds whatever the form of its paths.
++  // The recorders are proved by a deliberate connection of the host process and of the page.
++  // The server: the assigned pages, and the files of the allowed folders.
++  // The store of the documents, with the URIs of real files (memory paths are the platform's).
++  // The webview's `acquireVsCodeApi`, and the key events the workbench hears.
++  // What the panel does to the page happens one step at a time, in the order asked.
++  // `net.createConnection` hands its arguments over as one array.
++  Error.stackTraceLimit = 100;
++  Error.stackTraceLimit = limit;
++  StRS-MDOKFSTUDIO-TRUST-005.
++  StRS-MDOKFSTUDIO-TRUST-006 path `S1`; its next test reads that VSIX and tests path `S2` of
++  The use case walks on the simulated VS Code host are in `test/walks/` (`npm run test:walks`): see
++  ]) {
++  ].join("\n");
++  `/fs/${path.resolve(file).split(path.sep).filter((segment) => segment !== "").map(encodeURIComponent).join("/")}`;
++  `@tests_req` sits on a test of `test/security` that reads the built VSIX.
++  `npm run test:walks` runs them, in the visual job `visual-3`.
++  `test/integration/fixtures/acceptance/<group>/`, where the walks in real VS Code open them too.
++  addressOf(file: string): string;
++  allowedFolders(): readonly string[];
++  assert.deepEqual([width, height], [256, 256], `${ICON} is ${width} by ${height} pixels, not 256 by 256`);
++  assert.deepEqual(await walk.page.evaluate(foreignContent, REMOTE_HOST),
++  assert.deepEqual(errors, [], "the host of the walk logged errors");
++  assert.deepEqual(icon.subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), `${ICON} is not a PNG`);
++  assert.deepEqual(maps, [], "the VSIX holds source maps");
++  assert.deepEqual(outsideRequests(walk), [], "the page asked for something outside the bench");
++  assert.deepEqual(outsideRequests(walk), [], "the page opened a connection");
++  assert.deepEqual(outsideRequests(walk), [`http://127.0.0.1:${port}/page`]);
++  assert.deepEqual(packaged, built, "the VSIX holds all of out/bundle but its source maps, and nothing else of out/");
++  assert.deepEqual(recorder.connections.map((entry) => entry.target), [], "the host process opened a connection");
++  assert.deepEqual(texts.filter((text) => /sphinx/iu.test(text)), []);
++  assert.deepEqual(walk.host.clipboard, ["const answer = 42;\nconsole.log(answer);\n"]);
++  assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval|(?:^|\s)\*(?:\s|;|$)/u);
++  assert.equal((await fetch(walk.addressOf("../outside/secret.svg"))).status, 403);
++  assert.equal((await fetch(walk.addressOf("diagram.svg"))).status, 200);
++  assert.equal(address.split(/[?#]/u)[0], walk.addressOf("diagram.svg"), "the page holds an address of the file");
++  assert.equal(await toggle.getAttribute("aria-disabled"), null, "the edit button is enabled");
++  assert.equal(await walk.page.evaluate(() => (window as unknown as { walkMark?: string }).walkMark), "before the edit",
++  assert.equal(comparablePath(fs.realpathSync(extension.extensionPath)), comparablePath(fs.realpathSync(installed)),
++  assert.equal(lockedPackages(root, "node_modules", ".package-lock.json")["node_modules/@plantuml/core"]?.version, pin,
++  assert.equal(manifest.displayName, PRODUCT_NAME, "the package does not declare the product name");
++  assert.equal(manifest.icon, ICON, "the package does not declare the product icon");
++  assert.equal(process.versions.node.split(".")[0], "24",
++  assert.equal(readText(installed, "LICENSE.txt"), readText(copy, "LICENSE"), "the VSIX does not carry the licence of the Studio");
++  assert.equal(readText(installed, "out", "bundle", "plantuml", "LICENSE"), readText(copy, "node_modules", "@plantuml", "core", "LICENSE"),
++  assert.equal(readText(root, ".nvmrc").trim(), "24", ".nvmrc pins another Node.js version");
++  assert.equal(run.error, undefined, `npm did not start: ${String(run.error)}`);
++  assert.equal(run.status, 0, `npm ${args.join(" ")} failed (exit ${run.status}):\n${`${run.stdout}${run.stderr}`.slice(-8000)}`);
++  assert.equal(studio.isActive, false, "the Studio is active before the recording starts");
++  assert.equal(trusted.restrictedReads(), false);
++  assert.equal(untrusted.restrictedReads(), true);
++  assert.equal(walk.restrictedReads(), true, "an untrusted workspace opens with restricted reads");
++  assert.match(pin, /^\d+\.\d+\.\d+$/u, `@plantuml/core is not pinned to one exact version: "${pin}"`);
++  assert.notEqual(await identity(), before, "the page does not carry the identity of the new render");
++  assert.ok(!trusted.allowedFolders().includes(folder), "a trusted preview allows the workspace folder, not the document's");
++  assert.ok((await walk.textOf("edit-restricted.md")).includes(edited), "the file holds the new text");
++  assert.ok(Object.keys(installed).length > 0, "npm records no installed package");
++  assert.ok(files.length > 0, "test/walks/ holds its walks");
++  assert.ok(fs.existsSync(file), `the package holds no ${ICON}`);
++  assert.ok(fs.existsSync(vsix), `npm run package wrote no ${VSIX}`);
++  assert.ok(installed, "STUDIO_ACCEPTANCE_EXTENSION is not set: the launcher installed no VSIX");
++  assert.ok(process.env.STUDIO_CDP_PORT, "a real-window suite must expose a loopback CDP port (STUDIO_CDP_PORT)");
++  assert.ok(recorder.connections.some((entry) => entry.target === `127.0.0.1:${port}`),
++  assert.ok(texts.length > 0, "Studio shows no text of its own");
++  assert.ok(texts.some((text) => /preview/iu.test(text)), `no text speaks of the preview: ${texts.join(" | ")}`);
++  assert.ok(untrusted.allowedFolders().includes(folder), "restricted reads allow the folder of the document");
++  assert.ok(vsix, "the install and package test above wrote no VSIX");
++  assert.ok(walk.allowedFolders().some((root) => !path.relative(root, folder).startsWith("..")),
++  assert.ok(walk.documentText().includes(edited), "the document holds the new text");
++  assert.throws(() => readAsExtensionsView(brokenCopy(vsix)), /the package holds no images\/logo\.png/u);
++  assert.throws(() => readAsExtensionsView(brokenCopy(vsix, smaller)), /is 128 by 128 pixels, not 256 by 256/u);
++  assertExactEngine(copy);
++  assertExactEngine(repositoryRoot);
++  assertNoHostError(errors);
++  assertPinnedInstall(copy);
++  assertPinnedInstall(repositoryRoot);
++  await button.click();
++  await hintOver(walk.page);
++  await hintOver(walk.page);
++  await manager.requestDocument(preview, document);
++  await new Promise<void>((resolve) => foreign.listen(0, "127.0.0.1", resolve));
++  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
++  await new Promise<void>((resolve, reject) => {
++  await once(server, "listening");
++  await page.addInitScript(() => {
++  await page.exposeFunction("__walkKey", (pressed: ReturnType<typeof saveChord>) => {
++  await page.exposeFunction("__walkPost", (message: unknown) => received.fire(message));
++  await page.locator("#sphinx-myst-preview-content").waitFor({ timeout: TIMEOUT_MS });
++  await trusted.close();
++  await until("the host to write the code and the page to say Copied", async () =>
++  await until("the image to be decoded in the page", async () => await widthOfImage(walk, alt) > 0);
++  await until("the page to show the document and be ready", () =>
++  await until("the save to write the edited text", () => walk.host.writes.some((write) => write.text.includes(edited)));
++  await vscode.commands.executeCommand("workbench.extensions.search", "@installed");
++  await walk.page.evaluate(() => Object.assign(window, { walkMark: "before the edit" }));
++  await walk.page.goto(`http://127.0.0.1:${port}/page`);
++  await walk.page.keyboard.press(`${MOD}+s`);
++  await walk.page.keyboard.press(process.platform === "darwin" ? "Meta+ArrowDown" : "Control+End");
++  await walk.page.keyboard.type(" Typed in Restricted Mode.");
++  await walk.page.locator("[data-sphinx-preview-block-editor] textarea").waitFor({ timeout: TIMEOUT_MS });
++  await walk.page.locator(`${CONTENT} p`, { hasText: "First line of the restricted note." }).click();
++  await walk.page.locator(`${CONTENT} p`, { hasText: "The paragraph added by the edit." }).waitFor({ timeout: TIMEOUT_MS });
++  await walk.page.locator(`${CONTENT} p`, { hasText: "The reader still sees this sentence." }).waitFor();
++  await walk.page.locator(`${CONTENT} pre`).first().hover();
++  await walk.typeInEditor("\n\nThe paragraph added by the edit.");
++  await withPreview("installed.md", async (label) => {
++  channel.onmessage = (event: unknown) => {
++  channel.postMessage({ thread: threads.threadId } satisfies Report);
++  channel.unref();
++  channel.unref();
++  close(): Promise<void>;
++  console.log(`install-package: work folder ${work}, npm cache ${npm(copy, "config", "get", "cache").trim()}`);
++  const Original = exports.Worker;
++  const [command, commandArgs] = cli === undefined ? ["npm", args] : [process.execPath, [cli, ...args]];
++  const [first, second] = (Array.isArray(args[0]) ? args[0] : args) as unknown[];
++  const [width, height] = [icon.readUInt32BE(16), icon.readUInt32BE(20)];
++  const address = await walk.page.locator(`${CONTENT} img[alt="${alt}"]`).getAttribute("src") ?? "";
++  const addressOfPath = (file: string): string => `${origin}${urlPathOf(file)}`;
++  const alt = "A diagram kept next to the document";
++  const args = ["--install-extension", vsix, `--extensions-dir=${directories.extensionsDirectory}`,
++  const assets: AssetResolver = {
++  const before = await identity();
++  const binding = manifest.contributes.keybindings.find((entry) =>
++  const browser = await fileBrowser(t);
++  const browser: Browser = await chromium.connectOverCDP(`http://127.0.0.1:${process.env.STUDIO_CDP_PORT}`);
++  const built = filesUnder(copy, "out/bundle").filter((file) => !file.endsWith(".map"));
++  const button = walk.page.locator("[data-sphinx-preview-code-copy]");
++  const changes = store.onDidChange((event) => manager.events.onDocumentChanged(event));
++  const channel = new threads.BroadcastChannel(CHANNEL);
++  const channel = new threads.BroadcastChannel(CHANNEL);
++  const chord = saveChord();
++  const cli = process.env.npm_execpath
++  const cli = resolveCliPathFromVSCodeExecutablePath(executable);
++  const connect = socket.connect;
++  const connections: Connection[] = [];
++  const connections: HostConnection[] = [];
++  const content = document.getElementById("sphinx-myst-preview-content");
++  const context = await browser.newContext({ viewport: { width: 1000, height: 700 } });
++  const contexts = new Set<number>();
++  const copy = path.join(work, "copy");
++  const deadline = Date.now() + TIMEOUT_MS;
++  const disposed = new EventSource<void>();
++  const document = await documents.open(idOf(opened));
++  const documents: DocumentStore = {
++  const edited = "First line of the restricted note. Typed in Restricted Mode.";
++  const elements = Array.from(content?.querySelectorAll("*") ?? []);
++  const end = Date.now() + TIMEOUT_MS;
++  const environment: NodeJS.ProcessEnv = Object.fromEntries(
++  const errors: string[] = [];
++  const exports = require("node:worker_threads") as { Worker: typeof threads.Worker };
++  const file = path.join(installed, ICON);
++  const file = path.join(workspace.uri.fsPath, name);
++  const files = Object.assign(createPlatformMemoryFileSystem(), { caseInsensitivePaths: process.platform === "win32" });
++  const files = fs.readdirSync(path.join(root, "test/walks")).filter((name) => name.endsWith(".test.ts"));
++  const folder = fs.mkdtempSync(path.join(work, "broken-"));
++  const folder = fs.mkdtempSync(path.join(work, "installed-"));
++  const folder = path.basename(studio.extensionPath).toLowerCase();
++  const folder = path.dirname(trusted.pathOf("docs/note.md"));
++  const folder = path.dirname(walk.pathOf("diagram.svg"));
++  const folder = path.join(repository, "test", "integration", "fixtures", "acceptance", group);
++  const folder = { id: idOf(WORKSPACE), path: WORKSPACE, name: "workspace" };
++  const folderOf = (file: string) => (file === WORKSPACE || liesIn([WORKSPACE], file) ? folder : undefined);
++  const foreign = http.createServer((_request, response) => { response.end("foreign"); });
++  const hook = asyncHooks.createHook({
++  const host: HostServices = {
++  const icon = fs.readFileSync(file);
++  const icon = path.join(folder, "icon.png");
++  const idOf = (file: string): string => pathToFileURL(file).href;
++  const identity = (): Promise<string | null> =>
++  const inFolderContext = (stack: () => string): boolean =>
++  const inMemory = (file: string): boolean =>
++  const inherited = (environment[pathName] ?? "").split(path.delimiter)
++  const installed = fs.readdirSync(directories.extensionsDirectory)
++  const installed = lockedPackages(root, "node_modules", ".package-lock.json");
++  const installed = process.env.STUDIO_ACCEPTANCE_EXTENSION;
++  const installed = timed("unpacking the VSIX", () => unpack(vsix));
++  const installed = unpack(vsix);
++  const limit = Error.stackTraceLimit;
++  const locked = lockedPackages(root, "package-lock.json");
++  const main = recordConnections(({ target, stack }) => {
++  const manager = new PreviewManager(host, { lockNewPanelGroup: () => Promise.resolve(false), release: () => undefined });
++  const manifest = JSON.parse(fs.readFileSync(path.join(repository, "package.json"), "utf8")) as {
++  const manifest = JSON.parse(readText(installed, "package.json")) as { displayName?: string; icon?: string };
++  const manifest = JSON.parse(readText(repositoryRoot, "package.json")) as {
++  const manifest = JSON.parse(readText(root, "package.json")) as {
++  const manifest = installedStudio().packageJSON as ManifestTexts;
++  const maps = fs.readdirSync(installed, { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".map"));
++  const name = path.basename(folder).toLowerCase();
++  const names = (text: string): boolean => text.toLowerCase().includes(name);
++  const never = new EventSource<void>();
++  const note = (request: Request): void => {
++  const note = (target: string): void => {
++  const notice = (level: string) => (message: string): Promise<undefined> => {
++  const opened = pathOf(setup.open);
++  const options = { stdio: "inherit", timeout: 120_000 } as const;
++  const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
++  const outside = (element: Element): boolean => element.closest("#sphinx-myst-preview-content") === null;
++  const packaged = filesUnder(installed, "out");
++  const page = await context.newPage();
++  const pages = new Map<number, string>();
++  const panel: PreviewPanel = {
++  const participant = store.onWillSave((document) => manager.events.onDocumentWillSave(document));
++  const parts = ((process.platform === "darwin" ? binding.mac : undefined) ?? binding.key).toLowerCase().split("+");
++  const pathName = Object.keys(environment).find((name) => name.toUpperCase() === "PATH") ?? "PATH";
++  const pathOf = (file: string): string => path.resolve(WORKSPACE, file);
++  const pin = { ...manifest.dependencies, ...manifest.devDependencies }["@plantuml/core"] ?? "";
++  const policy = await walk.page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content") ?? "";
++  const port = (foreign.address() as AddressInfo).port;
++  const ports = createMemoryHostPorts(files.memory);
++  const preview = manager.createSession(panel, document, folderOf(opened));
++  const queue = <T>(step: () => Promise<T>): Promise<T> => {
++  const received = new EventSource<unknown>();
++  const record: HostRecord = { writes: [], clipboard: [], notices: [], openedLinks: [], errors: [] };
++  const recorder = recordConnections();
++  const recorder = recordHostConnections(studio.extensionPath);
++  const relative = path.relative(folder, file);
++  const relativeOf = (file: string): string => path.relative(WORKSPACE, file).split(path.sep).join("/");
++  const requests: string[] = [];
++  const requests: string[] = [];
++  const run = spawnSync(command, commandArgs, { cwd: folder, env: maintainerEnvironment(), encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
++  const script = [
++  const segments = urlPath.slice("/fs/".length).split("/").map(decodeURIComponent);
++  const send = udp.send;
++  const serve = async (url: URL, response: http.ServerResponse): Promise<void> => {
++  const server = http.createServer((_request, response) => { response.end("probe"); });
++  const server = http.createServer((request, response) => {
++  const servers: http.Server[] = [];
++  const setup = { files: { "docs/note.md": "A note.\n" }, open: "docs/note.md" };
++  const shown = readAsExtensionsView(vsix);
++  const shutDown = async (): Promise<readonly string[]> => {
++  const smaller = Buffer.from(fs.readFileSync(path.join(repositoryRoot, ICON)));
++  const socket = net.Socket.prototype as unknown as { connect: (...args: unknown[]) => unknown };
++  const stack = new Error().stack ?? "";
++  const started = Date.now();
++  const store = createMemoryDocumentStore({
++  const studio = installedStudio();
++  const target = path.join(folder, "broken.vsix");
++  const texts = await walk.page.evaluate(readStudioTexts);
++  const texts: string[] = [];
++  const toggle = walk.page.locator("[data-sphinx-preview-edit-toggle]");
++  const tracked = execFileSync("git", ["ls-files", "-z"], { cwd: repositoryRoot, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })
++  const trusted = await openWalk(t, setup);
++  const trusted = setup.trusted ?? true;
++  const udp = dgram.Socket.prototype as unknown as { send: (...args: unknown[]) => unknown };
++  const untrusted = await openWalk(t, { ...setup, trusted: false });
++  const values = new Map<string, unknown>();
++  const vsix = path.join(copy, VSIX);
++  const vsix = writtenVsix;
++  const walk = await openWalk(t, {
++  const walk = await openWalk(t, { files: fixtures(GROUP, "copy-code.md"), open: "copy-code.md" });
++  const walk = await openWalk(t, { files: fixtures(GROUP, "edit-restricted.md"), open: "edit-restricted.md", trusted: false });
++  const walk = await openWalk(t, { files: fixtures(GROUP, "host-patch.md"), open: "host-patch.md" });
++  const walk = await openWalk(t, { files: fixtures(GROUP, "hostile.md"), open: "hostile.md" });
++  const walk = await openWalk(t, { files: fixtures(GROUP, "installed.md"), open: "installed.md" });
++  const walk = await openWalk(t, { files: fixtures(GROUP, "local-image.md", "diagram.svg"), open: "local-image.md" });
++  const walk = await openWalk(t, { files: fixtures(GROUP, "offline.md"), open: "offline.md" });
++  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
++  const workers: HostWorker[] = [];
++  const workspace = fs.mkdtempSync(path.join(shortTemporaryRoot(), `studio-${instanceTag(context.instanceId)}-v-`));
++  const { icon, displayName } = extension.packageJSON as ManifestTexts;
++  const { protocol, hostname } = new URL(url);
++  context.on("request", (request) => requests.push(request.url()));
++  documentText(): string;
++  else execFileSync(cli, args, options);
++  environment.UV_PROJECT_ENVIRONMENT = path.resolve(repositoryRoot, process.env.UV_PROJECT_ENVIRONMENT ?? ".venv");
++  environment[pathName] = [path.dirname(process.execPath), ...inherited].join(path.delimiter);
++  execFileSync("uv", ["run", "--no-sync", "python", "-I", "-c", script, vsix, target, `extension/${ICON}`, replacement === undefined ? "" : icon],
++  execFileSync("uv", ["run", "--no-sync", "python", "-I", "scripts/unpack_vsix.py", vsix, folder], { cwd: repositoryRoot, stdio: "pipe" });
++  exports.Worker = class extends Original {
++  files.addDirectory(WORKSPACE);
++  files: Readonly<Record<string, string>>;
++  for (;;) {
++  for (const [name, entry] of Object.entries(installed)) {
++  for (const [name, entry] of [...Object.entries(locked), ...Object.entries(installed)]) {
++  for (const [name, text] of Object.entries(setup.files)) files.addFile(pathOf(name), text);
++  for (const directive of ["default-src 'none'", "connect-src 'none'", "frame-src 'none'", "object-src 'none'"]) {
++  for (const element of Array.from(document.querySelectorAll("*")).filter(outside)) {
++  for (const file of LOADED_BUNDLES) assert.ok(packaged.includes(`out/bundle/${file}`), `the VSIX holds no out/bundle/${file}`);
++  for (const file of tracked) {
++  for (const folder of ["src/core/", "src/page/", "src/node-services/", "test/visual/", "test/page/", "test/shared/", "test/walks/"]) {
++  for (const rendered of [
++  for (const shutDown of running.splice(0)) errors.push(...await shutDown());
++  for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
++  fs.copyFileSync(path.join(FIXTURES, name), file);
++  host: a Chromium page driven by the real preview session, render, sanitizer, page builder, content
++  hostileRan: string; foreignScripts: string[]; active: string[]; handlers: string[]; loads: string[];
++  if (!binding) throw new Error(`package.json binds no key to ${SAVE_COMMAND} on the preview panel.`);
++  if (!browser) return undefined;
++  if (!fs.existsSync(path.join(BUNDLE, "preview.js"))) {
++  if (!trusted) return;
++  if (!untrusted) return;
++  if (!walk) return;
++  if (!walk) return;
++  if (!walk) return;
++  if (!walk) return;
++  if (!walk) return;
++  if (!walk) return;
++  if (!walk) return;
++  if (!walk) return;
++  if ((await toggle.getAttribute("data-edit-mode")) !== "on") await toggle.click();
++  if (installed.length !== 1) {
++  if (process.platform === "win32") execSync([cli, ...args].map((part) => `"${part}"`).join(" "), options);
++  if (replacement !== undefined) fs.writeFileSync(icon, replacement);
++  if (typeof first === "number") return `${typeof second === "string" ? second : "localhost"}:${first}`;
++  if (typeof first === "object" && first !== null) {
++  in `test/security`. Path `S2` of TRUST-005 is the one exception to the rule of the walks: its
++  its acceptance walks the real view. The exception holds for that path only.
++  let closed = false;
++  let generation = 0;
++  let html = "";
++  let roots: readonly string[] = [];
++  let session: PreviewSession | undefined;
++  let tail: Promise<unknown> = Promise.resolve();
++  manager.choices.load(preferences());
++  manager.choices.refreshThreadAuthor(folder.id);
++  marks it `@tests_req` sits in `test/security` and reads the built VSIX as the Extensions view does;
++  of the files git tracks and packages the VSIX from them, which tests and accepts
++  once, in `test/security`, with `@tests_req` and `@accepts_req`.
++  open: string;
++  page.context().on("request", note);
++  pageHtml(): string;
++  pathOf(file: string): string;
++  readonly clipboard: string[];
++  readonly connections: Connection[];
++  readonly connections: HostConnection[];
++  readonly context: BrowserContext;
++  readonly errors: string[];
++  readonly host: HostRecord;
++  readonly notices: string[];
++  readonly ofFolder: boolean;
++  readonly ofFolder: boolean;
++  readonly openedLinks: string[];
++  readonly origin: string;
++  readonly page: Page;
++  readonly prepare?: (directories: RunDirectories) => Readonly<Record<string, string>>;
++  readonly requests: string[];
++  readonly resolved?: string;
++  readonly script: string;
++  readonly stack: string;
++  readonly target: string;
++  readonly thread: number;
++  readonly thread: number;
++  readonly version?: string;
++  readonly workers: HostWorker[];
++  readonly writes: Array<{ file: string; text: string }>;
++  recordConnections(({ target, stack }) => {
++  recording: boolean;
++  restrictedReads(): boolean;
++  return (JSON.parse(readText(root, ...segments)) as { packages: Record<string, LockEntry> }).packages;
++  return (server.address() as AddressInfo).port;
++  return Object.fromEntries(names.map((name) => [name, fs.readFileSync(path.join(folder, name), "utf8")]));
++  return String(first);
++  return environment;
++  return files.map((name) => `test/walks/${name}`);
++  return folder;
++  return fs.readFileSync(path.join(root, ...segments), "utf8");
++  return fs.readdirSync(path.join(root, folder), { recursive: true, encoding: "utf8" })
++  return installed[0];
++  return path.resolve(process.platform === "win32" ? segments.join(path.sep) : `/${segments.join("/")}`);
++  return protocol === "vscode-webview:" || protocol === "data:" || protocol === "blob:"
++  return relative !== "" && relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
++  return run.stdout;
++  return stack;
++  return target;
++  return texts;
++  return waitFor(() => `a preview that shows ${selectors.join(", ")}`, async () => {
++  return {
++  return {
++  return {
++  return {
++  return {
++  return {
++  return { name: manifest.displayName, icon: manifest.icon, width, height };
++  running.push(shutDown);
++  scope are in `test/walks/<scope>.test.ts`; their documents are in
++  security policy and built page, over memory ports with the capabilities of VS Code. The walks of a
++  server.listen(0, "127.0.0.1");
++  session = preview;
++  smaller.writeUInt32BE(128, 16);
++  smaller.writeUInt32BE(128, 20);
++  socket.connect = function (this: unknown, ...args: unknown[]) {
++  stop(): void;
++  stop(): void;
++  t.after(() => recorder.stop());
++  t.after(() => { foreign.closeAllConnections(); foreign.close(); });
++  t.diagnostic(`Node.js ${process.versions.node}: npm ci succeeded on the files git tracks`);
++  t.diagnostic(`VSIX read: ${vsix} (${fs.statSync(vsix).size} bytes)`);
++  t.diagnostic(`product name "${shown.name}", icon ${shown.icon}, ${shown.width} by ${shown.height} pixels`);
++  t.push(server);
++  textOf(file: string): Promise<string>;
++  timed("copying the tracked files", () => copyTrackedFiles(copy));
++  timed("npm ci", () => npm(copy, "ci", "--prefer-offline", "--no-audit", "--no-fund"));
++  timed("npm run package", () => npm(copy, "run", "package"));
++  trusted?: boolean;
++  trustedWorkspaceDefinition, type RunDirectories } from "../shared/runIsolation";
++  try {
++  try {
++  try {
++  try {
++  typeInEditor(text: string): Promise<void>;
++  udp.send = function (this: unknown, ...args: unknown[]) {
++  walk.page.locator(`${CONTENT} img[alt="${alt}"]`).evaluate((image: HTMLImageElement) =>
++  walk.requests.filter((address) => !address.startsWith(`${walk.origin}/`) && !/^(?:data|blob):/u.test(address));
++  while (!await check()) {
++  writtenVsix = vsix;
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  } finally {
++  } finally {
++  } finally {
++  } finally {
++  } finally {
++  }).enable();
++  });
++  });
++  });
++  });
++  });
++  });
++  });
++  });
++  });
++  });
++  }, async () => removeFolders([workspace]), "remove the VSIX window's workspace");
++  };
++  };
++  };
++  };
++  };
++  };
++  };
++  };
++  };
++  };
++  };
++  };
++  };
++  };
++  };
++  };
++  };
++  };
++  };
++  };
++  };
++  };
++ *
++ *
++ *
++ *
++ *   `postMessage` reaches the page as a window `message` event;
++ *   runs the save command, which the page never posts.
++ *   served only when it lies in a folder the session allowed (`setResourceRoots`);
++ * (`out/test/visual/renderFixtures.js`), `capture.py`, the page tests of `test:breakout` and the use
++ * - `acquireVsCodeApi` hands the page's messages to the panel's `onDidReceiveMessage`, and
++ * - the page comes from `http://127.0.0.1` with the policy the page builder wrote, and a file is
++ * - the workbench's part of the save key binding, read from `package.json`: it hears the key and
++ * A walk acts only as the user does: it opens a document, clicks, presses a key or types in the text
++ * A walk fails when its host logged an error: the check is made as the walk closes, at the end of the
++ * A window with the built VSIX installed, whose path `STUDIO_ACCEPTANCE_EXTENSION` names. It opens
++ * Acceptance of the trust-security use cases of the installed package: the built VSIX, installed
++ * Evaluated in the page (it closes over nothing): the visible text, and every `title`, `aria-label`,
++ * In the main thread a connection is the folder's when the stack that opens it holds a file of the
++ * Installs the VSIX with VS Code's own `--install-extension` into the window's extensions folder,
++ * Mode window (runTests would trust the workspace) and a window with an installed VSIX. It gets
++ * Opens a fixture document in an editor and its preview with the command, as a user does. `check`
++ * Opens a preview of `setup.open` and resolves once its page shows the document and is ready, or
++ * Path "no data leaves the machine": from before the Studio is active until a document with code,
++ * Path "see the extension's own icon": the Extensions view, on the installed extensions, lists the
++ * Path "work without Sphinx knowledge": the tab of the preview the installed Studio opens, the
++ * Records every connection this Node thread opens: TCP and TLS (`http`, `https`, `fetch` and
++ * Records the connections of the extension host and of the worker threads it starts, and tells by
++ * Starts recording; `stop` puts the functions back. `onConnection` is called while the connection
++ * Studio under its product name with the icon of the installed package, 256 by 256 pixels.
++ * Studio's own texts in the preview page speak of the preview, never of the build tool.
++ * The environment of a maintainer's shell: what the npm that runs this test added to it is taken out,
++ * The install and package path on the product itself: the files git tracks, as they are in the
++ * The same file is preloaded (`--require`) in every worker thread started while recording: there it
++ * The texts Studio itself shows in a preview page: everything outside the document's content. The
++ * The walk bench: a test page in Chromium driven by the real preview session, render, sanitizer,
++ * VS Code's local resource addresses.
++ * Walks of the trust use cases on the walk bench (`bench.ts`): one test per use-case path, each from
++ * `WebSocket` go through `net.Socket.prototype.connect`) and UDP datagrams. For the walks of "no
++ * `data-tooltip` and `placeholder`, of the elements outside the document's content.
++ * `vscode` API, the workbench through its debugging port and the installed files are used: nothing
++ * as a user installs it, and returns the folder VS Code made for it.
++ * but for the path of its cache. A runner sets that path through another of these variables, so
++ * capabilities of VS Code. The bench stands for VS Code's webview and workbench only:
++ * case walks of `test:walks` (every `test/walks/*.test.ts`); this test bundles each entry with esbuild (every package left external) and reads the repository files
++ * checkout, are copied to a temporary folder, installed there with `npm ci` on the pinned Node.js and
++ * checkout: the Python checks of the package step use its environment, which they do not change.
++ * data leaves the machine" (the bench walk and the walk in VS Code). Pipes of child processes are
++ * editor. It posts no page message, calls no controller and fakes no answer of the host.
++ * fails instead). The walk is closed when the test ends, and fails then on an error of its host.
++ * folder, or runs in an asynchronous context such a file started (`fetch` connects later, from a
++ * gets the label of the preview tab; VS Code prefixes the view type of a panel.
++ * here loads the repository's extension bundle.
++ * is being opened.
++ * is written (installAndPackage.test.ts does both).
++ * its origin whether a connection is one of an extension folder: the walk of "no data leaves the
++ * its starting state to its final result, as the user goes through it.
++ * machine" in VS Code, where VS Code and other extensions share the process.
++ * maths and diagrams is shown, the Studio opens no connection, and its page requests nothing but
++ * not connections.
++ * packaged with `npm run package`; the VSIX it writes is then read. Nothing is written to the
++ * page builder, content security policy and built page (`out/bundle/`), over memory ports with the
++ * records the thread's connections and reports them on a broadcast channel.
++ * stack of Node only). A worker thread is the folder's when its script is in the folder.
++ * test at the latest. A walk that expects an error takes it out of `host.errors`.
++ * texts of its manifest (name, description, Restricted Mode note, commands, settings) and the
++ * undefined after the test was skipped for the lack of Chromium (STUDIO_REQUIRE_CHROMIUM=1: it
++ * walk of "work without Sphinx knowledge" reads them on the bench and in the installed window.
++ * with VS Code's own `--install-extension` into the window's extensions folder. Only the public
++ * without it `npm ci` would start from an empty cache there.
++ */
++ */
++ */
++ */
++ */
++ */
++ */
++ */
++ */
++ */
++ */
++ */
++ */
++"""Unpack the `extension/` folder of a built VSIX, for the checks that read what ships: the
++"""scripts/unpack_vsix.py: the extension of a built VSIX, unpacked for the checks that read what ships."""
++# .agents/, sphinx/, test/build/, test/integration/ (but the fixtures the use case walks read, below),
++# A document with every kind of rendering
++# The use case walks (`test:walks`, part 3) and the documents they open, shared with the acceptance walks.
++# but no visual scenario loads it).
++# equality tests are not part of this stage: `ci-equality` runs them. Part 3 then runs the use case
++# src/host-vscode/ and src/extension.ts (the extension bundle that imports them is built by the stage,
++# walks (`test:walks`, test/walks/, Chromium required as above), report under out/reports/walks/. With no PART
++### Use case walks of the trust area and the installed VSIX window: SwRS-MDOKFSTUDIO-DELIV-035 S1 and S5 extended
++$$
++$$
++(`test/integration/fixtures/empty-development-extension/`), so the Studio that runs is the installed
++- **Bench**: where a test runs: the **Simulated VS Code host** (every pull request; its use case walks run on the **Walk bench**) or a real VS Code window (heavy jobs).
++- **Simulated VS Code host**: the test level that runs the preview page or a site page in Playwright Chromium against a mock host, or the walks of the **Walk bench** against the Studio's own host logic, with no VS Code window, on every pull request (jobs `visual`, `visual-2`, `visual-3`, `visual-4`, `equality`, `viewer-graph`); a **Bench** of the project's convention.
++- **Walk bench**: the test page of `test/walks/bench.ts`, a Chromium page driven by the real preview session, render, sanitizer, page builder, policy and built page over files in memory, on which a use case path is walked as the user walks it (`test/walks/<scope>.test.ts`).
++- Method: test/build/test_check_runner.py runs the recipes of the static scopes with stubbed steps; test/build/test_equality_job.py, test/build/equalityJobs.test.ts and test/page/editEqualitySharding.test.ts cover the equality jobs and their shards; test/build/test_workflows.py, test_ci_parts.py, test_visual_parts.py, test_visual_scope.py, test_perf_workflows.py and test_ci_concurrency.py read the workflows and the part and shard selection scripts; test/build/visualScope.test.ts keeps scripts/equality-scope-paths.txt equal to the shipped documents of the corpus and itself; test/build/runnerArgs.test.ts, mergeIntegrationParts.test.ts and selectAcceptanceAttempts.test.ts cover the runners; test/integration/acceptance/trust-security.vsix.acceptance.ts, in a heavy run, checks that the installed VSIX window runs the installed Studio.
++- One test may carry both markers when the product is the built VSIX: path S1 of TRUST-006 is walked
++- SwRS-MDOKFSTUDIO-DELIV-035 (proposed): S1, a row on the installed VSIX window, which the acceptance test of that window now marks; S5, part 3 of the visual stage runs the use case walks; statement unchanged.
++- The nine main paths of TRUST-001 to TRUST-007 now have a test and an acceptance marker; test/page/chartCsp.test.ts names SwRS-MDOKFSTUDIO-TRUST-006#S2 instead of S3.
++- The one exception to the rule of the walks is path S2 of StRS-MDOKFSTUDIO-TRUST-005: the test that
++- The walk bench (`test/walks/bench.ts`) is where a StRS path is **tested** on the simulated VS Code
++- Use case paths: `test/security/installAndPackage.test.ts` installs the locked dependencies on a copy
++- Verification: test/walks/trust.test.ts, test/security/installAndPackage.test.ts, test/integration/acceptance/trust-security.vsix.acceptance.ts, test/build/test_workflows.py and test/build/visualScope.test.ts.
++- Where the product is the built VSIX, one test may carry both markers: path `S1` of TRUST-006, walked
++- test/integration/acceptance/trust-security.vsix.acceptance.ts
++/**
++/**
++/**
++/**
++/**
++/**
++/**
++/**
++/**
++/**
++/**
++/**
++/**
++/** A copy of `vsix` without its icon, or with the file `replacement` in its place. */
++/** An opened document with its page shown and ready. */
++/** Runs a phase of the walk and prints its time as it ends, so the log of a slow run says where it went. */
++/** Runs npm in `folder` as the maintainer does and returns its output; fails with the end of it. */
++/** Starts recording in this thread and in the worker threads it starts; `stop` puts all back. */
++/** Suites run by other scripts: window tests (test:integration), the security suite (test:security), the embedded Studio's sample application (test:embed) and the use case walks (test:walks). */
++/** The VSIX the first test wrote, read by the second one. */
++/** The `test:walks` files: every test of test/walks/, so a new walk file needs no edit here. */
++/** The addresses the walk's browser asked for that are not the bench's (`data:` and `blob:` leave no machine). */
++/** The built-in PlantUML engine: one exact version, and that version installed under `root`. */
++/** The decoded width of the image with the alternative text `alt`; 0 until it is decoded. */
++/** The extension development host that extension tests need; it declares nothing. */
++/** The extension folder of a VSIX: its `extension/` members, as an installation lays them out. */
++/** The extension of this window: the installed VSIX, never the repository. */
++/** The files below `folder` of `root`, as the forward-slash paths the packaging tool prints. */
++/** The files of `out/bundle` that the extension and the preview page load by name. */
++/** The host every network address of `hostile.md` names; it never resolves. */
++/** The installation under `root`: pinned Node.js, the lock file's versions, the official registry. */
++/** The path of the URL of a file: one segment per folder, so a relative address in the page resolves. */
++/** The reader's choices, kept for the walk. */
++/** The save key binding of the preview, as `package.json` declares it for this platform. */
++/** The shut-down of every walk the running test opened; each answers the errors its host logged. */
++/** The stack of the caller, deep enough to reach the code that asked for a connection. */
++/** The target a call of `Socket.prototype.connect` names. */
++/** The walk fixtures of a scope, by name, from the folder the walk in VS Code opens them from. */
++/** The webview frame that shows every one of `selectors`. */
++/** The workspace folder of a walk: it exists in memory only. */
++/** True when `file` lies below one of `folders`. */
++/** Waits until `check` is true. */
++/** What a walk starts from. */
++/** What a webview of VS Code reads from the disk: never a remote server. */
++/** What reached the edge of the host during a walk. */
++/** What the Extensions view shows of an installed package: its name and its icon. */
++/** What the live page holds of what a hostile document would make it run or load. */
++/** What the package tests of this folder check about an installation and its package, at a given root. */
++/** Where a connection went, as `host:port` or a socket path, with the stack that opened it. */
++// @accepts_req StRS-MDOKFSTUDIO-TRUST-005#S1
++// @accepts_req StRS-MDOKFSTUDIO-TRUST-005#S2
++// @accepts_req StRS-MDOKFSTUDIO-TRUST-006#S1
++// @accepts_req StRS-MDOKFSTUDIO-TRUST-007#S1
++// @tests_req StRS-MDOKFSTUDIO-TRUST-001#S1
++// @tests_req StRS-MDOKFSTUDIO-TRUST-002#S1
++// @tests_req StRS-MDOKFSTUDIO-TRUST-003#S1
++// @tests_req StRS-MDOKFSTUDIO-TRUST-004#S1
++// @tests_req StRS-MDOKFSTUDIO-TRUST-004#S2
++// @tests_req StRS-MDOKFSTUDIO-TRUST-005#S1
++// @tests_req StRS-MDOKFSTUDIO-TRUST-005#S2
++// @tests_req StRS-MDOKFSTUDIO-TRUST-006#S1
++// @tests_req StRS-MDOKFSTUDIO-TRUST-007#S1
++// @tests_req SwRS-MDOKFSTUDIO-DELIV-035#S1
++// @tests_req SwRS-MDOKFSTUDIO-TRUST-006#S2
++// A CI runner names a temporary folder of its own (RUNNER_TEMP) on the drive of the checkout, which
++// A hook of the file, not `t.after`: when an `after` hook of a test fails, node:test skips the ones
++// An exception to the rule that a walk goes through the product, limited to this path: the packaged
++// VSIX is read as the Extensions view reads it. The walk in the view itself is the acceptance test.
++// What the bench itself promises, on which the walks above rest.
++// registered after it, which would leave a walk's own servers open; when this one fails, they all run.
++// the system temporary folder of a Windows runner is not on; an install writes many small files there.
++@enduml
++@startuml
++Author -> Studio : opens the document
++In the installed VSIX window, the runner installs the VSIX with `--install-extension` into a fresh
++PART_2_CALLS, PART_3_CALLS, PART_4_CALLS = ([f"npm run test:visual -- --part {n} chromium="] + ["npm run test:walks chromium=1"] * (n == 3) for n in (2, 3, 4))
++Reason: CR-697. The main paths of the trust StRS had no test that walks them as a user does, and no test ran the Studio installed from its VSIX.
++Restricted Mode windows, and those of TRUST-005 and TRUST-007 in the installed VSIX window: the texts
++The formula $a^2 + b^2 = c^2$ is inline.
++The walks of the use case paths are in `test/walks`, one file per scope (`test/walks/trust.test.ts`).
++Their bench, `test/walks/bench.ts`, shows in Chromium a page driven by the real preview session,
++VS Code, one window per file: trusted, Restricted Mode, or one with the built VSIX installed (into a
++VS Code. A walk acts only as the user does: it opens a document, clicks, presses a key or types. The
++VS Code. `npm run test:walks` runs them after the bundle build, in `just ci-visual 3`, where Chromium
++\int_0^1 x \, dx = \tfrac{1}{2}
++];
++```
++```
++```
++```javascript
++```mermaid
++```plantuml
++after(() => timed("removing the work folder", () => fs.rmSync(work, { recursive: true, force: true, maxRetries: 5 })));
++afterEach(async () => {
++and the entry of the Extensions view under the product name and icon, and no connection of the Studio
++async function listening(t: http.Server[]): Promise<number> {
++async function opensNoConnection(page: Page): Promise<void> {
++async function showsItsOwnIcon(page: Page): Promise<void> {
++async function showsTextsThatSpeakOfThePreview(page: Page): Promise<void> {
++async function studioFrame(page: Page, selectors: readonly string[]): Promise<Frame> {
++async function waitFor<T>(description: () => string, read: () => Promise<T | undefined>): Promise<T> {
++async function withPreview(name: string, check: (label: string) => Promise<void>): Promise<void> {
++built VSIX installed. An acceptance test walks one path of a use case in such a window and carries the
++const BUNDLE = path.join(repository, "out", "bundle");
++const CHANNEL = "studio-test-connections";
++const CONTENT = "#sphinx-myst-preview-content";
++const CONTENT = "#sphinx-myst-preview-content";
++const EMPTY_DEVELOPMENT_EXTENSION = "test/integration/fixtures/empty-development-extension";
++const GROUP = "trust-security";
++const ICON = "images/logo.png";
++const MOD = process.platform === "darwin" ? "Meta" : "Control";
++const OTHER_RUNNERS = ["integration/", "security/", "embed/", "walks/"];
++const PREVIEW_VIEW = "markdown-okf-schema-studio.preview";
++const PRODUCT_NAME = "Markdown OKF-Schema Studio";
++const REMOTE_HOST = "example.invalid";
++const SAVE_COMMAND = "markdown-okf-schema-studio.saveDocument";
++const TIMEOUT_MS = 60_000;
++const VSIX = "out/reports/package/markdown-okf-schema-studio.vsix";
++const WORKSPACE = path.resolve("/studio-walk/workspace");
++const answer = 42;
++const assertNoHostError = (errors: readonly string[]): void =>
++const fileOfUrlPath = (urlPath: string): string => {
++const liesIn = (folders: readonly string[], file: string): boolean => folders.some((folder) => {
++const outsideRequests = (walk: Walk): string[] =>
++const repository = path.resolve(__dirname, "../../..");
++const repositoryRoot = path.resolve(__dirname, "../../..");
++const running: Array<() => Promise<readonly string[]>> = [];
++const urlPathOf = (file: string): string =>
++const widthOfImage = (walk: Walk, alt: string): Promise<number> =>
++const work = fs.mkdtempSync(path.join(process.env.RUNNER_TEMP || os.tmpdir(), "studio-install-package-"));
++cost of one comment and of the selected text of a scroll assert wherever Chromium runs; in part 3 then
++documents of the walks are in `test/integration/fixtures/acceptance/`, shared with the walks in real
++export async function openWalk(t: TestContext, setup: WalkSetup): Promise<Walk | undefined> {
++export async function until(what: string, check: () => boolean | Promise<boolean>): Promise<void> {
++export const LOADED_BUNDLES = [
++export function assertExactEngine(root: string): void {
++export function assertPinnedInstall(root: string): void {
++export function deepStack(): string {
++export function filesUnder(root: string, folder: string): string[] {
++export function fixtures(group: string, ...names: string[]): Record<string, string> {
++export function lockedPackages(root: string, ...segments: string[]): Record<string, LockEntry> {
++export function readStudioTexts(): string[] {
++export function readText(root: string, ...segments: string[]): string {
++export function recordConnections(onConnection?: (connection: Connection) => void): ConnectionRecorder {
++export function recordHostConnections(folder: string): HostConnectionRecorder {
++export interface Connection {
++export interface ConnectionRecorder {
++export interface HostConnection extends Connection {
++export interface HostConnectionRecorder {
++export interface HostRecord {
++export interface HostWorker {
++export interface Walk {
++export interface WalkSetup {
++export { TIMEOUT_MS };
++extensions folder, then starts VS Code with an empty development extension
++flowchart LR
++fresh extensions folder, beside an empty development extension). `npm run test:acceptance` runs them all (`-- --group <id>` for one e2e group of
++function brokenCopy(vsix: string, replacement?: Buffer): string {
++function copyTrackedFiles(folder: string): void {
++function foreignContent(host: string): {
++function installVsix(executable: string, vsix: string, directories: RunDirectories): string {
++function isLocalRequest(url: string): boolean {
++function maintainerEnvironment(): NodeJS.ProcessEnv {
++function npm(folder: string, ...args: string[]): string {
++function preferences(): KeyValueStore {
++function readAsExtensionsView(vsix: string): { name: string; icon: string; width: number; height: number } {
++function saveChord(): { key: string; ctrl: boolean; meta: boolean; shift: boolean; alt: boolean } {
++function targetOf(args: readonly unknown[]): string {
++function timed<T>(phase: string, action: () => T): T {
++function unpack(vsix: string): string {
++function walkTests(): string[] {
++if (!threads.isMainThread) {
++import * as assert from "node:assert/strict";
++import * as assert from "node:assert/strict";
++import * as assert from "node:assert/strict";
++import * as assert from "node:assert/strict";
++import * as asyncHooks from "node:async_hooks";
++import * as dgram from "node:dgram";
++import * as fs from "node:fs";
++import * as fs from "node:fs";
++import * as fs from "node:fs";
++import * as http from "node:http";
++import * as http from "node:http";
++import * as http from "node:http";
++import * as net from "node:net";
++import * as os from "node:os";
++import * as path from "node:path";
++import * as path from "node:path";
++import * as path from "node:path";
++import * as path from "node:path";
++import * as path from "node:path";
++import * as vm from "node:vm";
++import threads = require("node:worker_threads");
++import threads = require("node:worker_threads");
++import type { AddressInfo } from "node:net";
++import type { AddressInfo } from "node:net";
++import type { AddressInfo } from "node:net";
++import type { AssetResolver } from "../../src/host-api/assetResolver";
++import type { BrowserContext, Page } from "playwright-core";
++import type { DocumentStore, HostDocument } from "../../src/host-api/documentStore";
++import type { HostServices } from "../../src/host-api/index";
++import type { KeyValueStore } from "../../src/host-api/keyValueStore";
++import type { PreviewPanel } from "../../src/host-api/previewPanel";
++import type { PreviewSession } from "../../src/session/previewSession";
++import { ACCEPTANCE_REPORT_ROOT } from "../../reportPaths";
++import { BuildQueue } from "../../src/core/render/buildQueue";
++import { EventSource } from "../../src/host-api/events";
++import { PreviewManager } from "../../src/session/previewManager";
++import { after, test } from "node:test";
++import { afterEach, type TestContext } from "node:test";
++import { assertExactEngine, assertPinnedInstall, filesUnder, LOADED_BUNDLES, lockedPackages, readText } from "./packageChecks";
++import { assertExactEngine, assertPinnedInstall, filesUnder, LOADED_BUNDLES, readText } from "./packageChecks";
++import { chromium, type Browser, type Frame, type Page, type Request } from "playwright-core";
++import { closePages, fileBrowser, TIMEOUT_MS } from "../page/chromiumPage";
++import { contentType } from "../host-web/hostServer";
++import { createMemoryDocumentStore } from "../../src/host-memory/memoryDocumentStore";
++import { createMemoryHostPorts } from "../../src/host-memory/memoryHostPorts";
++import { createPlatformMemoryFileSystem } from "../shared/memoryHostPaths";
++import { createRunDirectories, freePort, type RunDirectories } from "../shared/runIsolation";
++import { deepStack, recordConnections, type Connection } from "./connectionRecorder";
++import { execFileSync, execSync } from "node:child_process";
++import { execFileSync, spawnSync } from "node:child_process";
++import { fileURLToPath, pathToFileURL } from "node:url";
++import { fixtures, openWalk, TIMEOUT_MS, until, type Walk } from "./bench";
++import { globMatcher } from "../../src/core/render/documentGlob";
++import { hintOver } from "../page/chromiumPage";
++import { once } from "node:events";
++import { readStudioTexts } from "../../shared/studioTexts";
++import { readStudioTexts } from "../shared/studioTexts";
++import { recordConnections } from "../shared/connectionRecorder";
++import { recordHostConnections } from "../../shared/hostConnectionRecorder";
++import { resolveCliPathFromVSCodeExecutablePath, runTests } from "@vscode/test-electron";
++import { test } from "node:test";
++import { webviewFrames } from "../../shared/webviewFrames";
++interface LockEntry {
++is required; a report goes to `out/reports/walks/`.
++let writtenVsix: string | undefined;
++one. `trust-security` accepts the paths of StRS-MDOKFSTUDIO-TRUST-001 to 004 in its trusted and
++real VS Code launch per file. Each file declares its window: trusted, in Restricted Mode, or with the
++render, sanitizer, page builder, policy and built page, over files in memory, with the capabilities of
++security scan (gitleaks_scan.py) and the install and package test.
++test("a document with scripts and unsafe HTML is shown without running or loading anything of it", async (t) => {
++test("a maintainer installs from the pinned dependencies and packages the bundles the preview loads", (t) => {
++test("an edit of the document reaches the page as a content patch", async (t) => {
++test("an image beside the document is shown from an allowed folder", async (t) => {
++test("in an untrusted workspace, the preview opens with restricted reads and the edited text reaches the file", async (t) => {
++test("showing code, maths and diagrams opens no connection", async (t) => {
++test("the Copy button of a code block makes the host write the clipboard", async (t) => {
++test("the bench gives an untrusted workspace restricted reads", async (t) => {
++test("the bench serves a file only from a folder the session allows", async (t) => {
++test("the packaged extension declares its product name and its own 256 pixel icon", (t) => {
++test("the texts Studio shows in the preview speak of the preview and never of Sphinx", async (t) => {
++test/integration/fixtures/acceptance/
++test/walks/
++the use case walks of `test/walks/`, with Chromium required too, report under `out/reports/walks/`),
++type Report = { readonly thread: number } & Partial<Connection>;
++while a document is shown.
++{
++| Security | `just security`, `just audit`, `just ci-security` | `static`, `static-windows`, `security`; every pull request | SwRS scenario; may accept a TRUST-006 path; tests TRUST-006 and TRUST-005 paths | `@tests_req <SwRS-ID>#S<n>`, `@tests_req <StRS-ID>#S<n>`; `@accepts_req <StRS-ID>#S<n>` allowed for TRUST-006 |
++| `@tests_req <StRS-ID>#S<n>` | on the simulated VS Code host (for the walk bench, see below) | outside `test/integration/` | on every pull request |
++| an acceptance file declares the installed VSIX window | the runner installs the VSIX with `--install-extension` into a fresh extensions folder and starts VS Code with the empty development extension of `test/integration/fixtures/empty-development-extension/`, so the Studio that runs is the installed one |
++| the visual stage of a CI run | four jobs, `visual` (part 1, `just ci-visual 1`, with the page tests that need Chromium), `visual-2`, `visual-3` and `visual-4` (`just ci-visual 2` to `just ci-visual 4`), side by side, each uploading its own artifact; each part is a run of consecutive e2e groups, in the order of `test/shared/e2eGroups.ts`; part 3 then runs the use case walks of `test/walks/` (`npm run test:walks`, Chromium required); no visual part runs the edit equality tests |
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++} {
++});
++});
++});
++});
++});
++});
++});
++});
++});
++});
++});
++});
++});
++};
+-          STUDIO_HEARTBEAT_FILE: heartbeatFile, STUDIO_USER_DATA_DIR: userDataDirectory, ...window.env,
+-      developmentPath: unpacked,
+-      env: { ...fileEnvironment(context, file), STUDIO_ACCEPTANCE_EXTENSION: unpacked },
+-      executable: await context.executable(),
+-      readText("node_modules", "@plantuml", "core", "LICENSE"),
+-      throw new Error(`No preview tab of ${name} opened. Tabs: ${JSON.stringify(tabs())}`);
+-      { cwd: context.extensionRoot, stdio: "inherit" });
+-    "the installed PlantUML engine is not the pinned one");
+-    "the window runs another folder than the unpacked VSIX");
+-    # -I: the way the acceptance runner starts it, with nothing of the current folder on the path.
+-    # About twice the slowest shard's measured healthy duration (run 45766254331, trust-security:
+-    # job 115 s, test step 77 s); never above 30 for the job and 20 for the test step.
+-    .filter((name) => fs.statSync(path.join(root, folder, name)).isFile())
+-    .map((name) => `${folder}/${name.replace(/\\/gu, "/")}`)
+-    .sort();
+-    Playwright/Chromium visual tests against a mock host only when it changes a path of
+-    `this run uses Node.js ${process.versions.node}, not the pinned major 24`);
+-    assert.equal(entry.version, locked[name]?.version, `${name} is installed in another version than the locked one`);
+-    assert.equal(lockedPackages("node_modules", ".package-lock.json")[`node_modules/${name}`]?.version, pins[name], `the installed ${name} is not the pinned one`);
+-    assert.equal(new URL(entry.resolved).origin, "https://registry.npmjs.org", `${name} comes from ${entry.resolved}`);
+-    assert.ok(drawioLicence.endsWith(readText("vendor", "drawio", "LICENSE")), "the draw.io licence file ends with the LICENSE of the vendored files");
+-    await new Promise<void>((resolve) => setTimeout(resolve, 100));
+-    await vscode.commands.executeCommand("workbench.action.closeAllEditors");
+-    const found = tabs().find((tab) => tab.viewType?.endsWith(PREVIEW_PANEL) && tab.label.includes(name));
+-    const label = await waitForPreviewTab("installed.md");
+-    const texts = visibleTexts(manifest);
+-    const unpacked = path.join(root, "extension");
+-    const workspace = path.join(root, "workspace");
+-    dependencies?: Record<string, string>;
+-    devDependencies?: Record<string, string>;
+-    execFileSync("uv", ["run", "--no-sync", "python", "-I", "scripts/unpack_vsix.py", context.vsix(), unpacked],
+-    for (const file of python) files.push({ name: file, text: readText(...file.split("/")) });
+-    for (const text of [label, ...texts]) assert.doesNotMatch(text, /sphinx/iu, `a visible text names the build tool: ${text}`);
+-    fs.mkdirSync(workspace);
+-    fs.rmSync(file, { force: true });
+-    if (Date.now() >= deadline) {
+-    if (entry.resolved === undefined) continue;
+-    if (found) return found.label;
+-    }
+-  "drawio/LICENSE",
+-  "drawioPreview.js",
+-  "excalidraw/LICENSE",
+-  "excalidrawPreview.js",
+-  "extension.js",
+-  "katex/katex.min.css",
+-  "lazy/highlight.js",
+-  "lazy/katex.js",
+-  "mermaidPreview.js",
+-  "package.json": "npm runs the scripts that start the stage, and test:breakout names its files",
+-  "plantuml/LICENSE",
+-  "plantumlPreview.js",
+-  "preview.css",
+-  "preview.js",
+-  "renderWorker.js",
+-  "vegaPreview.js",
+-  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [256, 256], "the icon is not 256 by 256 pixels");
+-  assert.equal(comparablePath(fs.realpathSync(extension.extensionPath)), comparablePath(fs.realpathSync(unpacked)),
+-  assert.equal(lockedPackages("node_modules", ".package-lock.json")["node_modules/@plantuml/core"]?.version, pin,
+-  assert.equal(process.versions.node.split(".")[0], "24",
+-  assert.equal(readText(".nvmrc").trim(), "24", ".nvmrc pins another Node.js version");
+-  assert.match(pin, /^\d+\.\d+\.\d+$/u, `@plantuml/core is not pinned to one exact version: "${pin}"`);
+-  assert.ok(Object.keys(installed).length > 0, "npm records no installed package");
+-  assert.ok(unpacked, "STUDIO_ACCEPTANCE_EXTENSION is not set: the launcher gave no unpacked VSIX");
+-  assertExactEngine();
+-  assertPinnedInstall();
+-  await step("installed-icon", showsItsOwnIcon);
+-  await step("installed-visible-texts", showsTextsThatSpeakOfThePreview);
+-  const deadline = Date.now() + 60_000;
+-  const file = path.join(workspace.uri.fsPath, "installed.md");
+-  const installed = lockedPackages("node_modules", ".package-lock.json");
+-  const locked = lockedPackages("package-lock.json");
+-  const manifest = JSON.parse(readText("package.json")) as {
+-  const manifest = JSON.parse(readText("package.json")) as {
+-  const manifest = installedStudio().packageJSON as ManifestTexts;
+-  const pin = { ...manifest.dependencies, ...manifest.devDependencies }["@plantuml/core"] ?? "";
+-  const root = fs.mkdtempSync(path.join(shortTemporaryRoot(), `studio-${instanceTag(context.instanceId)}-v-`));
+-  const unpacked = process.env.STUDIO_ACCEPTANCE_EXTENSION;
+-  const { icon } = extension.packageJSON as ManifestTexts;
+-  for (;;) {
+-  for (const [name, entry] of Object.entries(installed)) {
+-  for (const [name, entry] of [...Object.entries(locked), ...Object.entries(installed)]) {
+-  for (const folder of ["src/core/", "src/page/", "src/node-services/", "test/visual/", "test/page/", "test/shared/"]) {
+-  fs.copyFileSync(path.join(FIXTURES, "installed.md"), file);
+-  readonly resolved?: string;
+-  readonly version?: string;
+-  return (JSON.parse(readText(...segments)) as { packages: Record<string, LockEntry> }).packages;
+-  return fs.readFileSync(path.join(repositoryRoot, ...segments), "utf8");
+-  return fs.readdirSync(path.join(root, folder), { recursive: true, encoding: "utf8" })
+-  trustedWorkspaceDefinition } from "../shared/runIsolation";
+-  }
+-  }
+-  }
+-  }
+-  } finally {
+-  }, async () => removeFolders([root]), "remove the VSIX folder");
+-  };
+- * (`out/test/visual/renderFixtures.js`), `capture.py`, and the page tests of `test:breakout`; this
+- * A window whose extension under test is the built VSIX, unpacked into a temporary folder. It opens
+- * Checks of the installed package: the extension under test is the built VSIX, unpacked. Only the
+- * Mode window (runTests would trust the workspace) and a window that runs an unpacked VSIX. It gets
+- * PNG. No use-case path is accepted by this: the Extensions view is never opened.
+- * The installed extension declares its own icon, and the file it names in the package is a 256 pixel
+- * The tab of the preview the installed Studio opens and the texts of its manifest (name,
+- * bundle. These checks walk no use-case path in full, so they carry no acceptance marker.
+- * description, Restricted Mode note, commands, settings) speak of the preview, never of the build
+- * is written.
+- * public `vscode` API and the unpacked files are used: nothing here loads the repository's extension
+- * test bundles each entry with esbuild (every package left external) and reads the repository files
+- * texts of the preview page itself are not observed.
+- * tool. No use-case path is accepted by this: the manifest's texts and the tab label are read, the
+-"""Unpack the `extension/` folder of a built VSIX, for the acceptance window that runs it.
+-"""scripts/unpack_vsix.py: the extension of a built VSIX, unpacked for the acceptance window that runs it."""
+-# .agents/, sphinx/, test/build/, test/integration/, src/host-vscode/ and src/extension.ts (the
+-# equality tests are not part of this stage: `ci-equality` runs them. With no PART
+-# extension bundle that imports them is built by the stage, but no visual scenario loads it).
+-- **Bench**: where a test runs: the **Simulated VS Code host** (every pull request) or a real VS Code window (heavy jobs).
+-- **Simulated VS Code host**: the test level that runs the preview page or a site page in Playwright Chromium against a mock host, with no VS Code window, on every pull request (jobs `visual`, `visual-2`, `visual-3`, `visual-4`, `equality`, `viewer-graph`); a **Bench** of the project's convention.
+-- Method: test/build/test_check_runner.py runs the recipes of the static scopes with stubbed steps; test/build/test_equality_job.py, test/build/equalityJobs.test.ts and test/page/editEqualitySharding.test.ts cover the equality jobs and their shards; test/build/test_workflows.py, test_ci_parts.py, test_visual_parts.py, test_visual_scope.py, test_perf_workflows.py and test_ci_concurrency.py read the workflows and the part and shard selection scripts; test/build/visualScope.test.ts keeps scripts/equality-scope-paths.txt equal to the shipped documents of the corpus and itself; test/build/runnerArgs.test.ts, mergeIntegrationParts.test.ts and selectAcceptanceAttempts.test.ts cover the runners.
+-/** Suites run by other scripts: window tests (test:integration), the security suite (test:security) and the embedded Studio's sample application (test:embed). */
+-/** The built-in PlantUML engine: one exact version, and that version installed. */
+-/** The extension of this window: the unpacked VSIX, never the repository. */
+-/** The files below `folder` of `root`, as the forward-slash paths the packaging tool prints. */
+-/** The files of `out/bundle` that the extension and the preview page load by name. */
+-/** The installation of this checkout: pinned Node.js, the lock file's versions, the official registry. */
+-/** The preview tab of `name`, once VS Code reports it. VS Code prefixes the view type of a panel. */
+-// @tests_req SwRS-MDOKFSTUDIO-TRUST-006#S3
+-Not every check of these files is an acceptance test. The checks of the built VSIX file of
+-PART_2_CALLS, PART_3_CALLS, PART_4_CALLS = ([f"npm run test:visual -- --part {n} chromium="] for n in (2, 3, 4))
+-VS Code, one window per file: trusted, Restricted Mode, or one whose extension under test is the
+-];
+-`trust-security` read the texts of the manifest with the label of the preview tab, and the icon of
+-async function showsItsOwnIcon(): Promise<void> {
+-async function showsTextsThatSpeakOfThePreview(): Promise<void> {
+-async function waitForPreviewTab(name: string): Promise<string> {
+-built VSIX. `npm run test:acceptance` runs them all (`-- --group <id>` for one e2e group of
+-const LOADED_BUNDLES = [
+-const OTHER_RUNNERS = ["integration/", "security/", "embed/"];
+-cost of one comment and of the selected text of a scroll assert wherever Chromium runs),
+-function assertExactEngine(): void {
+-function assertPinnedInstall(): void {
+-function filesUnder(root: string, folder: string): string[] {
+-function lockedPackages(...segments: string[]): Record<string, LockEntry> {
+-function readText(...segments: string[]): string {
+-import { createRunDirectories, freePort } from "../shared/runIsolation";
+-import { execFileSync } from "node:child_process";
+-import { runTests } from "@vscode/test-electron";
+-interface LockEntry {
+-real VS Code launch per file. Each file declares its window: trusted, in Restricted Mode, or running
+-the built VSIX. An acceptance test walks one path of a use case in such a window and carries the
+-the installed package. They walk no path in full, so they carry no marker and accept no path.
+-| Security | `just security`, `just audit`, `just ci-security` | `static`, `static-windows`, `security`; every pull request | SwRS scenario; may accept a TRUST-006 path | `@tests_req <SwRS-ID>#S<n>`; `@accepts_req <StRS-ID>#S<n>` allowed for TRUST-006 |
+-| `@tests_req <StRS-ID>#S<n>` | on the simulated VS Code host | outside `test/integration/` | on every pull request |
+-| the visual stage of a CI run | four jobs, `visual` (part 1, `just ci-visual 1`, with the page tests that need Chromium), `visual-2`, `visual-3` and `visual-4` (`just ci-visual 2` to `just ci-visual 4`), side by side, each uploading its own artifact; each part is a run of consecutive e2e groups, in the order of `test/shared/e2eGroups.ts`; no visual part runs the edit equality tests |
+-}
+-}
+-}
+-}
+-}
+-}
+-}

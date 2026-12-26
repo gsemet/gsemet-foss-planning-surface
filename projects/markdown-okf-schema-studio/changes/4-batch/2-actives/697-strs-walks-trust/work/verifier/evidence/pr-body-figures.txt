@@ -1,0 +1,86 @@
+== run 51949917311
+head f9f3f08b56655dcfc823715423e16ae850d16665 success pull_request
+static | success | 161s
+embed | success | 112s
+security | success | 187s
+visual-scope | success | 9s
+viewer-graph | success | 381s
+static-windows-unit | success | 512s
+static-unit | success | 295s
+static-windows | success | 338s
+visual-2 | success | 336s
+visual | success | 413s
+visual-3 | success | 274s
+equality (2) | success | 345s
+visual-4 | success | 352s
+equality (1) | success | 277s
+equality (3) | success | 367s
+equality (4) | success | 311s
+report | success | 65s
+checks | success | 4s
+== run 51970492335
+head faf5868e3da9e5797f2c2cc1c8c64514db5ab5c2 success pull_request
+static | success | 274s
+static-windows | success | 363s
+embed | success | 127s
+security | success | 222s
+static-windows-unit | success | 425s
+visual-scope | success | 11s
+static-unit | success | 383s
+viewer-graph | success | 303s
+visual | success | 353s
+visual-2 | success | 311s
+visual-3 | success | 291s
+equality (3) | success | 372s
+equality (2) | success | 343s
+visual-4 | success | 324s
+equality (4) | success | 400s
+equality (1) | success | 307s
+report | success | 41s
+checks | success | 4s
+== run 51963048467
+head 73c9c54744fb091b33d551295909b9c09926ab50 success workflow_dispatch
+security | success | 152s
+static-windows | success | 648s
+static-unit | success | 408s
+embed | success | 151s
+visual-scope | success | 12s
+static-windows-unit | success | 531s
+static | success | 212s
+stress (1) | success | 532s
+viewer-graph | success | 363s
+integration (1) | success | 541s
+integration (2) | success | 531s
+integration (3) | success | 232s
+perf | success | 312s
+acceptance (trust-security) | success | 95s
+stress (2) | success | 510s
+visual-3 | success | 291s
+visual-2 | success | 346s
+visual | success | 369s
+equality (3) | success | 435s
+visual-4 | success | 361s
+equality (4) | success | 460s
+equality (1) | success | 402s
+equality (2) | success | 345s
+report | success | 51s
+checks | success | 4s
+== acceptance (trust-security) steps, run 51963048467
+Set up job | 2s
+Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 | 9s
+Fetch Git LFS objects | 0s
+Verify Git LFS objects | 0s
+Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce | 3s
+Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 | 2s
+Run extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 | 1s
+Run just dev-ci | 10s
+Run xvfb-run --auto-servernum -s "-screen 0 2600x1440x24" just ci-acceptance "trust-security" | 62s
+Collect hang diagnostics | 0s
+Publish reports | 1s
+Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 | 1s
+Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce | 0s
+Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 | 0s
+Complete job | 0s
+== install and package test, run 51970492335
+	<testcase name="a maintainer installs from the pinned dependencies and packages the bundles the preview loads" time="106.708274" classname="test"
+✔ a maintainer installs from the pinned dependencies and packages the bundles the preview loads (203125.6022ms)

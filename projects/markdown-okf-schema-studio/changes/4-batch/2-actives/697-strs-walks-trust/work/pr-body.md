@@ -39,7 +39,7 @@ No visual change: tests, test infrastructure, requirements and documentation onl
 
 ## Evidence
 
-Each walk on the bench failed under its own temporary break of the product code, since reverted:
+Each walk on the bench failed under its own temporary break of the product code, since reverted (checked at faf5868):
 
 | Walked path | Break | What failed |
 | --- | --- | --- |
@@ -51,9 +51,9 @@ Each walk on the bench failed under its own temporary break of the product code,
 | The Studio's own texts | a toolbar label names Sphinx | the label is reported |
 | No network call | the host requests a local address | the host process opened a connection |
 
-The real VS Code jobs passed in [a full run](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/51963048467). The trust acceptance job took 95 s (test step 62 s, installed-extension window 29 s); its limits stay at 5 minutes for the job and 3 for the test step.
+The real VS Code jobs passed in [a full run at 73c9c54](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/51963048467). The trust acceptance job took 95 s (test step 62 s, installed-extension window 29 s); its limits stay at 5 minutes for the job and 3 for the test step.
 
-| CI job | Before | After | Limit |
+| CI job | Before (f9f3f08) | After (faf5868) | Limit |
 | --- | --- | --- | --- |
 | `visual` | 413 s | 353 s | 12 min |
 | third visual job, which runs the walks | 274 s | 291 s | 12 min |

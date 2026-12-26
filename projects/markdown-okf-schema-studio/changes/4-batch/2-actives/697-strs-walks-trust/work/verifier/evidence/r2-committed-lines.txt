@@ -1,0 +1,89 @@
++
++
++
++
++    # -I: the way the install and package test starts it, with nothing of the current folder on the path.
++    # About twice the slowest shard's measured healthy duration (run 51963048467, trust-security:
++    # job 95 s, test step 62 s); never above 30 for the job and 20 for the test step.
++    Object.entries(process.env).filter(([name]) => !/^(?:npm_(?!config_cache$)|init_cwd$|node_test_context$)/iu.test(name)));
++    close: async () => assertNoHostError(await shutDown()),
++    console.log(`install-package: ${phase}: ${((Date.now() - started) / 1000).toFixed(1)} s`);
++    if (closed) return [];
++    return action();
++    return record.errors;
++  /** Closes the preview before the test ends; fails when the host logged an error. */
++  /** Every error the host logged: the walk fails on one still here as it closes. */
++  assert.deepEqual(errors, [], "the host of the walk logged errors");
++  assertNoHostError(errors);
++  console.log(`install-package: work folder ${work}, npm cache ${npm(copy, "config", "get", "cache").trim()}`);
++  const errors: string[] = [];
++  const installed = timed("unpacking the VSIX", () => unpack(vsix));
++  const shutDown = async (): Promise<readonly string[]> => {
++  const started = Date.now();
++  for (const shutDown of running.splice(0)) errors.push(...await shutDown());
++  return run.stdout;
++  running.push(shutDown);
++  timed("copying the tracked files", () => copyTrackedFiles(copy));
++  timed("npm ci", () => npm(copy, "ci", "--prefer-offline", "--no-audit", "--no-fund"));
++  timed("npm run package", () => npm(copy, "run", "package"));
++  try {
++  }
++  } finally {
++ *
++ * A walk fails when its host logged an error: the check is made as the walk closes, at the end of the
++ * The environment of a maintainer's shell: what the npm that runs this test added to it is taken out,
++ * but for the path of its cache. A runner sets that path through another of these variables, so
++ * fails instead). The walk is closed when the test ends, and fails then on an error of its host.
++ * test at the latest. A walk that expects an error takes it out of `host.errors`.
++ * without it `npm ci` would start from an empty cache there.
++ */
++"""Unpack the `extension/` folder of a built VSIX, for the checks that read what ships: the
++"""scripts/unpack_vsix.py: the extension of a built VSIX, unpacked for the checks that read what ships."""
++- Method: test/build/test_check_runner.py runs the recipes of the static scopes with stubbed steps; test/build/test_equality_job.py, test/build/equalityJobs.test.ts and test/page/editEqualitySharding.test.ts cover the equality jobs and their shards; test/build/test_workflows.py, test_ci_parts.py, test_visual_parts.py, test_visual_scope.py, test_perf_workflows.py and test_ci_concurrency.py read the workflows and the part and shard selection scripts; test/build/visualScope.test.ts keeps scripts/equality-scope-paths.txt equal to the shipped documents of the corpus and itself; test/build/runnerArgs.test.ts, mergeIntegrationParts.test.ts and selectAcceptanceAttempts.test.ts cover the runners; test/integration/acceptance/trust-security.vsix.acceptance.ts, in a heavy run, checks that the installed VSIX window runs the installed Studio.
++- SwRS-MDOKFSTUDIO-DELIV-035 (proposed): S1, a row on the installed VSIX window, which the acceptance test of that window now marks; S5, part 3 of the visual stage runs the use case walks; statement unchanged.
++- test/integration/acceptance/trust-security.vsix.acceptance.ts
++/**
++/** Runs a phase of the walk and prints its time as it ends, so the log of a slow run says where it went. */
++/** Runs npm in `folder` as the maintainer does and returns its output; fails with the end of it. */
++/** The shut-down of every walk the running test opened; each answers the errors its host logged. */
++// @tests_req SwRS-MDOKFSTUDIO-DELIV-035#S1
++// A CI runner names a temporary folder of its own (RUNNER_TEMP) on the drive of the checkout, which
++// A hook of the file, not `t.after`: when an `after` hook of a test fails, node:test skips the ones
++// registered after it, which would leave a walk's own servers open; when this one fails, they all run.
++// the system temporary folder of a Windows runner is not on; an install writes many small files there.
++after(() => timed("removing the work folder", () => fs.rmSync(work, { recursive: true, force: true, maxRetries: 5 })));
++afterEach(async () => {
++const assertNoHostError = (errors: readonly string[]): void =>
++const running: Array<() => Promise<readonly string[]>> = [];
++const work = fs.mkdtempSync(path.join(process.env.RUNNER_TEMP || os.tmpdir(), "studio-install-package-"));
++function npm(folder: string, ...args: string[]): string {
++function timed<T>(phase: string, action: () => T): T {
++import * as assert from "node:assert/strict";
++import { afterEach, type TestContext } from "node:test";
++security scan (gitleaks_scan.py) and the install and package test.
++}
++});
+-    # -I: the way the acceptance runner starts it, with nothing of the current folder on the path.
+-    # About twice the slowest shard's measured healthy duration (run 45766254331, trust-security:
+-    # job 115 s, test step 77 s); never above 30 for the job and 20 for the test step.
+-    Object.entries(process.env).filter(([name]) => !/^(?:npm_|init_cwd$|node_test_context$)/iu.test(name)));
+-    close,
+-    if (closed) return;
+-  /** Every error the host logged. */
+-  const close = async (): Promise<void> => {
+-  const installed = unpack(vsix);
+-  copyTrackedFiles(copy);
+-  npm(copy, "ci", "--prefer-offline", "--no-audit", "--no-fund");
+-  npm(copy, "run", "package");
+-  t.after(close);
+- * fails instead). The walk is closed when the test ends.
+-"""Unpack the `extension/` folder of a built VSIX, for the acceptance window that runs it.
+-"""scripts/unpack_vsix.py: the extension of a built VSIX, unpacked for the acceptance window that runs it."""
+-- Method: test/build/test_check_runner.py runs the recipes of the static scopes with stubbed steps; test/build/test_equality_job.py, test/build/equalityJobs.test.ts and test/page/editEqualitySharding.test.ts cover the equality jobs and their shards; test/build/test_workflows.py, test_ci_parts.py, test_visual_parts.py, test_visual_scope.py, test_perf_workflows.py and test_ci_concurrency.py read the workflows and the part and shard selection scripts; test/build/visualScope.test.ts keeps scripts/equality-scope-paths.txt equal to the shipped documents of the corpus and itself; test/build/runnerArgs.test.ts, mergeIntegrationParts.test.ts and selectAcceptanceAttempts.test.ts cover the runners.
+-- SwRS-MDOKFSTUDIO-DELIV-035 (proposed): S1, a row on the installed VSIX window; S5, part 3 of the visual stage runs the use case walks; statement unchanged.
+-/** Runs npm in `folder` as the maintainer does; fails with the end of its output. */
+-/** The environment of a maintainer's shell: what the npm that runs this test added to it is taken out. */
+-after(() => fs.rmSync(work, { recursive: true, force: true, maxRetries: 5 }));
+-const work = fs.mkdtempSync(path.join(os.tmpdir(), "studio-install-package-"));
+-function npm(folder: string, ...args: string[]): void {
+-import type { TestContext } from "node:test";
