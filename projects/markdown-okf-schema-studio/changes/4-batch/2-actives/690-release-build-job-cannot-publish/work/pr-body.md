@@ -38,10 +38,10 @@ The published files, their destinations and the order of publication are unchang
 
 No visible change: users get the same release files.
 
-Maintainer steps in the GitHub settings. Neither is done by this pull request, and neither was done when it was read on 2026-12-26:
+Maintainer steps in the GitHub settings, not made by this pull request (read on 2026-12-26):
 
-1. Before the first dry run, restrict the environment `release` to the branch `main` and the tags `v*`.
-2. At any time, delete the secrets `VSCE_PAT` and `COPILOT_GITHUB_TOKEN` from that environment.
+1. **Done:** the environment `release` is restricted to the branch `main` and the tags `v*`. This was needed before the first dry run.
+2. **Not done:** at any time, delete the secrets `VSCE_PAT` and `COPILOT_GITHUB_TOKEN` from that environment.
 
 The release works before and after these steps.
 
@@ -59,17 +59,19 @@ Grade: 3. It changes how releases are published. A plain revert restores the sin
 - The checksums protect the hand-over between the jobs, not the content of the build: a compromised build dependency can still alter the VSIX it builds.
 - The job that holds the token still installs and runs the third-party packages of the publish tools: `npm ci` adds 164 of them on a Linux x64 install (their lock lists 195 entries, all platforms included).
 - The `tag` job of `ci.yml` and `copilot-plugin-candidate.yml` still run project code in a job that can write to the repository; they are not changed here.
-- **UNVERIFIED:** the build job on a GitHub runner (the dry run), its artifact and checksums; the file check replayed on that artifact; that the dry run publishes nothing; that the artifact's files are those release 1.18.0 attached. The dry run waits for the first maintainer step above.
 - Only the next release proves the first steps of `publish` on the runner (tool install, artifact download, checksums passed between jobs, file check), the OIDC exchange with both registries, the writing of the GitHub release and the comments on closed issues. A failure in those first steps publishes nothing.
 
 ## Test plan
 
-- [x] New or changed tests: `test/build/test_release_split.py`; the release tests of this pull request, run on a copy of the base tree, report 34 failures (at 6af9f9f), and `just release-tests` passes 1016 tests at 6af9f9f
-- [x] Requirements: one software requirement (SwRS) added, two updated, markers in tests, `just requirements-update`; `just requirements-lint` passes at 6af9f9f
+- [x] Dry run on GitHub at 789b81a ([run](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/51950645619), tag `v1.18.0`): `package` green, `publish` and `comment-issues` skipped, artifact and checksums produced
+- [x] File check of `release.yml` replayed on that artifact: passes on the downloaded files and fails once one byte of the VSIX is changed (run in Git Bash, with `sha256sum --text` for the Linux line format)
+- [x] The dry run published nothing: body, assets and update times of release v1.18.0 are identical before and after; the artifact's files, the notes aside, have the names of the files of that release
+- [x] New or changed tests: `test/build/test_release_split.py`; the release tests of this pull request, run on a copy of the base tree, report 34 failures (at 789b81a), and `just release-tests` passes 1016 tests at 789b81a
+- [x] Requirements: one software requirement (SwRS) added, two updated, markers in tests, `just requirements-update`; `just requirements-lint` passes in CI at 789b81a
 - [x] Changelog: no user-facing change
-- [x] Local gates at 6af9f9f: `just check`, where every step passed but one timing test of the review skill (untouched here) under load; `just release-tests` run again passes 1016 tests
-- [x] Publish tools from their own lock: `npm ci --ignore-scripts` from an empty folder, also with `--os=linux --cpu=x64`, and `actionlint` on `release.yml` reports nothing on either side (at 6af9f9f)
-- [x] Review: approved at 6af9f9f
-- [x] CI green at 6af9f9f: every required job passes; the jobs that need a real VS Code window do not run on a pull request
+- [x] Local gates at 789b81a: `just release-tests` passes 1016 tests
+- [x] Publish tools from their own lock: `npm ci --ignore-scripts` from an empty folder, also with `--os=linux --cpu=x64`, and `actionlint` on `release.yml` reports nothing on either side (at 789b81a)
+- [x] Review: approved at 789b81a
+- [x] CI green at 789b81a: every required job passes; the jobs that need a real VS Code window do not run on a pull request
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
