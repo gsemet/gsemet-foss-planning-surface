@@ -48,7 +48,7 @@ Grade: **1**. Text of two shipped skills and their tests; a plain `git revert` r
 - [x] New or changed tests (the tests of the rule fail on the previous code; the two link-check tests pass on it too)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates at `6585849`: `just check` passed (every step). A first run failed on one social card screenshot test (a browser capture error); that test passes alone and in the second full run. After the rebase to `a37865b`, only `just requirements-update` ran locally (no change).
-- [x] Review: approved at `a37865b`
-- [x] Verified at `a37865b`
-- [x] CI green at `a37865b`
+- [x] Local gates, before the restack at `6585849`: `just check` passed (every step). A first run failed on one social card screenshot test (a browser capture error); that test passes alone and in the second full run. After the rebase to `a37865b`, only `just requirements-update` ran locally (no change).
+- [x] Review: approved at `a37865b`; the restack approved at `23e0aba`
+- [x] Verified at `23e0aba`
+- [x] CI green at `23e0aba`
