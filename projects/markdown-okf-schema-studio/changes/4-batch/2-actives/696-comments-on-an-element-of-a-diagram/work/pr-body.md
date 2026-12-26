@@ -38,20 +38,34 @@ For an arrow, the search by text applies only when its text carries a label.
 
 A flowchart element named by a thread is highlighted in the preview, in reading and in edit mode. A deleted element leaves the thread on the diagram with "Target not found". Older versions of the Studio list such a thread as orphaned and never rewrite it.
 
+Compared with the design mock: a box or a subgraph gets a border only, without a tinted fill; the colour is the translucent one of search matches, not an opaque orange; an arrow gets a wide stroke along its line and a filled label.
+
 ## Blast radius
 
 The thread file format gains a target kind and shared comment code changes; a `git revert` restores the previous behaviour, and documents already written with a diagram target then list those threads as orphaned.
 
 Grade: 2
 
+## Human decisions
+
+- Only Mermaid flowcharts take element targets; other diagrams keep the comment on the whole diagram.
+- Boxes, arrows and subgraphs; one element per thread.
+- The search order is id, then exact text, then stored position; an arrow with a renamed end is found by its link text only when it carries a label.
+- CFM 0.2 is written in this change and states the search as a rule for every tool.
+- Picking an element in the preview is a separate, later change.
+
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check`
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at c4d3476
+- [x] Review: approved; the last pass, on a move of tests to another file, was recorded as committed as c4d3476
 - [ ] CI green
+
+## Known gaps
+
+- Not run in a real VS Code window: the highlight is tested in Chromium on the preview page.
 
 ## Internal references
 
