@@ -64,11 +64,11 @@ A new command, `migrate`, and new lines in `init`'s output. It is refused throug
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `ed1b0cd`: `just scenario` on Windows passed
-- [x] Evidence: before at `1299304`, after at `ed1b0cd`: on the base, `init` with no remote prints no creation command and there is no `migrate`
-- [x] Review: approved at `ed1b0cd`
-- [x] Verified at `ed1b0cd`
-- [x] CI green at `ed1b0cd`
+- [x] Local gates at `0198b3a`: `just scenario` on Windows passed
+- [x] Evidence: before at `1299304`, after at the first head of the change, carried to `0198b3a` by the restack: on the base, `init` with no remote prints no creation command and there is no `migrate`
+- [x] Review: approved at `0198b3a` (restack with one conflict in test size figures)
+- [x] Verified at `0198b3a`
+- [x] CI green at `0198b3a`
 
 </details>
 
