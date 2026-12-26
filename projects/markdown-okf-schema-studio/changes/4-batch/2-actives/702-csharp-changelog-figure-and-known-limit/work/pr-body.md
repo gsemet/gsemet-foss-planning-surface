@@ -22,9 +22,11 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests: none, no behaviour changes
-- [ ] Requirements: known issue of `SwRS-MDOKFSTUDIO-GFM-007` updated, `just requirements-update`
-- [ ] Changelog: the existing line under `## Unreleased` is corrected
-- [ ] Local gates: `just check`
-- [ ] Review
+- [x] New or changed tests: none, no behaviour changes
+- [x] Requirements: known issue of `SwRS-MDOKFSTUDIO-GFM-007` updated, `just requirements-update` leaves nothing more to commit (at c0fa161)
+- [x] Changelog: the existing line under `## Unreleased` is corrected
+- [x] Local gates: `just check` passes at c0fa161
+- [x] Review: approved, committed as c0fa161
 - [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

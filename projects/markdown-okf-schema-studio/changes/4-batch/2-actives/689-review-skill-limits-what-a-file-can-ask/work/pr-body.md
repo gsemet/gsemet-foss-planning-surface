@@ -23,17 +23,17 @@ The picture a comment thread is about is opened with no question only when it is
 - The Copilot canvas guide of both skills states the same rule; the writing skill's copy writes it out in short, since it cannot link to the other skill.
 - `SECURITY.md`: a report is welcome when the skill's instructions let file content make the agent do more than the rule allows.
 - Requirements: `SwRS-MDOKFSTUDIO-REVIEW-086` (new), `SwRS-MDOKFSTUDIO-DELIV-002` and `StRS-MDOKFSTUDIO-REVIEW-008` (updated); implemented in `skills/review/SKILL.md`, tested in `test/build/test_review_skill.py` and `test/core/render/writingSkill.test.ts`.
-- Tests for the rule. The "no link leaves the skill folder" check now resolves each link instead of refusing any `..`, so that the canvas guide can link back to `SKILL.md`; a link that leaves the folder still fails.
+- New tests read the shipped files and check the rule. The "no link leaves the skill folder" check now resolves each link instead of refusing any `..`, so that the canvas guide can link back to `SKILL.md`; a link that leaves the folder still fails.
 
 ## Impacts
 
-No visual change: only skill instructions, documentation, requirements and tests change. A writer whose comment asks for more than an edit or a reply now gets a question in the chat.
+No visual change: only skill instructions, documentation, requirements and tests change. A writer whose comment asks for anything other than an edit, a reply or the end of the review now gets a question in the chat.
 
 ## Blast radius
 
 Grade: **1**. Text of two shipped skills and their tests; a plain `git revert` restores the previous instructions.
 
-## Autonomous decisions
+## A guideline conflict, settled by the maintainer
 
 - The writing skill's copy of the canvas guide is edited although `writing-skill-maintenance.guideline.md` says a change that touches no rendered syntax leaves that skill alone. The maintainer chose to keep the edit: that sentence is about keeping the skill in step with the renderer, while this edit keeps two shipped copies of the same guidance from saying two things. The guideline does not change.
 
@@ -45,7 +45,7 @@ Grade: **1**. Text of two shipped skills and their tests; a plain `git revert` r
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (the tests of the rule fail on the previous code; the two link-check tests pass on it too)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates at `6585849`: `just check` passed (every step). A first run failed on one social card screenshot test (a browser capture error); that test passes alone and in the second full run. After the rebase to `a37865b`, only `just requirements-update` ran locally (no change).
