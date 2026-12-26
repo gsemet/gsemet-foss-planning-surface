@@ -78,7 +78,7 @@ The fixture holds:
 
 The walk opens the document and checks that:
 
-1. each quote is a panel with the title of its type (Note, Important, Warning) and its line of text as body, and the marker is not repeated in the body;
+1. each quote is a panel with the title of its type (Note, Important, Warning) and its line of text as body. The three panels have three different accent colours, and the marker is not repeated in the body;
 2. the first span has exactly the colour and the background written, in computed style;
 3. the second span has its safe colour and its text, no background image, and a normal position in the text;
 4. the page requested nothing from `example.invalid`. The recorder is shown to work on a request made on purpose.
@@ -261,5 +261,5 @@ Every check reads the files of the head under test.
 
 1. **Does the owner agree to the steps of section 5 being added to `StRS-MDOKFSTUDIO-MDEXT-001`, which is approved?** The answers ask for this text. They take the case from `strs-walks-myst`, where the Griller could say yes alone because that StRS is only `proposed`. This one was approved by the owner on 2026-12-16, and a change to its paths needs their agreement.
    - **Recommended:** yes. The steps repeat what its two SwRS already say. The statement, the user need and the rationale do not change, and the approval takes the date of the change.
-   - Otherwise: the section stays empty, C13 and C14 leave, and the two walks of MDEXT-001 S1 wait, as the path has no agreed step to follow.
+   - Otherwise: the section stays empty and the two walks of MDEXT-001 S1 wait, as the path has no agreed step to follow. The goal is then met for MDEXT-002 only.
    - Everything else in this specification can start without the answer.
