@@ -1,0 +1,103 @@
+
+######## base configuration files
+--- out/test/build/repositoryFiles.test.js  exit=1
+✖ only the two minified vendored files are without a diff, and every vendored file keeps its bytes (59.8565ms)
+✖ a changed pin file shows its old and new lines, and a changed minified viewer shows as binary (95.099ms)
+✖ git ignores a local environment file in every folder, and not a file named example.env (99.1775ms)
+ℹ tests 3
+ℹ pass 0
+ℹ fail 3
+✖ failing tests:
+✖ only the two minified vendored files are without a diff, and every vendored file keeps its bytes (59.8565ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+✖ a changed pin file shows its old and new lines, and a changed minified viewer shows as binary (95.099ms)
+  AssertionError [ERR_ASSERTION]: vendor/drawio/SOURCE.json: the diff has no old line: diff --git a/vendor/drawio/SOURCE.json b/vendor/drawio/SOURCE.json
+✖ git ignores a local environment file in every folder, and not a file named example.env (99.1775ms)
+  AssertionError [ERR_ASSERTION]: .env is not ignored
+--- out/test/security/builtPackage.test.js [name: no \.env file]  exit=1
+✖ the packaging tool lists no .env file, at the root or in a folder that ships (32.99ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+✖ failing tests:
+✖ the packaging tool lists no .env file, at the root or in a folder that ships (32.99ms)
+  AssertionError [ERR_ASSERTION]: the package holds environment files
+--- out/test/security/package-contract.test.js [name: vscodeignore|VSIX]  exit=1
+✖ CR 135: the VSIX leaves out source maps, internal docs, agent files, the Python project file and development files (1.2688ms)
+✖ the .vscodeignore contract fails when out is excluded or source maps are kept (0.7709ms)
+ℹ tests 2
+ℹ pass 0
+ℹ fail 2
+✖ failing tests:
+✖ CR 135: the VSIX leaves out source maps, internal docs, agent files, the Python project file and development files (1.2688ms)
+  AssertionError [ERR_ASSERTION]: .vscodeignore must exclude **/.env
+✖ the .vscodeignore contract fails when out is excluded or source maps are kept (0.7709ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /out\/bundle must ship/u. Input:
+  'AssertionError [ERR_ASSERTION]: .vscodeignore must exclude **/.env'
+    actual: AssertionError [ERR_ASSERTION]: .vscodeignore must exclude **/.env
+
+######## head configuration files (control)
+--- out/test/build/repositoryFiles.test.js  exit=0
+✔ only the two minified vendored files are without a diff, and every vendored file keeps its bytes (48.9914ms)
+✔ a changed pin file shows its old and new lines, and a changed minified viewer shows as binary (129.9673ms)
+✔ git ignores a local environment file in every folder, and not a file named example.env (198.8599ms)
+ℹ tests 3
+ℹ pass 3
+ℹ fail 0
+--- out/test/security/builtPackage.test.js [name: no \.env file]  exit=0
+✔ the packaging tool lists no .env file, at the root or in a folder that ships (30.7693ms)
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+--- out/test/security/package-contract.test.js [name: vscodeignore|VSIX]  exit=0
+✔ CR 135: the VSIX leaves out source maps, internal docs, agent files, the Python project file and development files (0.9633ms)
+✔ the .vscodeignore contract fails when out is excluded or source maps are kept (1.1238ms)
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+
+######## head, .vscodeignore without **/.env
+--- out/test/security/builtPackage.test.js [name: no \.env file]  exit=1
+✖ the packaging tool lists no .env file, at the root or in a folder that ships (31.5722ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+✖ failing tests:
+✖ the packaging tool lists no .env file, at the root or in a folder that ships (31.5722ms)
+  AssertionError [ERR_ASSERTION]: the package holds environment files
+--- out/test/security/package-contract.test.js [name: vscodeignore|VSIX]  exit=1
+✖ CR 135: the VSIX leaves out source maps, internal docs, agent files, the Python project file and development files (1.1652ms)
+✖ the .vscodeignore contract fails when out is excluded or source maps are kept (0.582ms)
+ℹ tests 2
+ℹ pass 0
+ℹ fail 2
+✖ failing tests:
+✖ CR 135: the VSIX leaves out source maps, internal docs, agent files, the Python project file and development files (1.1652ms)
+  AssertionError [ERR_ASSERTION]: .vscodeignore must exclude **/.env
+✖ the .vscodeignore contract fails when out is excluded or source maps are kept (0.582ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /out\/bundle must ship/u. Input:
+  'AssertionError [ERR_ASSERTION]: .vscodeignore must exclude **/.env'
+    actual: AssertionError [ERR_ASSERTION]: .vscodeignore must exclude **/.env
+
+######## head, .vscodeignore without **/.env.*
+--- out/test/security/builtPackage.test.js [name: no \.env file]  exit=1
+✖ the packaging tool lists no .env file, at the root or in a folder that ships (35.5204ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+✖ failing tests:
+✖ the packaging tool lists no .env file, at the root or in a folder that ships (35.5204ms)
+  AssertionError [ERR_ASSERTION]: the package holds environment files
+--- out/test/security/package-contract.test.js [name: vscodeignore|VSIX]  exit=1
+✖ CR 135: the VSIX leaves out source maps, internal docs, agent files, the Python project file and development files (1.2452ms)
+✖ the .vscodeignore contract fails when out is excluded or source maps are kept (0.6075ms)
+ℹ tests 2
+ℹ pass 0
+ℹ fail 2
+✖ failing tests:
+✖ CR 135: the VSIX leaves out source maps, internal docs, agent files, the Python project file and development files (1.2452ms)
+  AssertionError [ERR_ASSERTION]: .vscodeignore must exclude **/.env.*
+✖ the .vscodeignore contract fails when out is excluded or source maps are kept (0.6075ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /out\/bundle must ship/u. Input:
+  'AssertionError [ERR_ASSERTION]: .vscodeignore must exclude **/.env.*'
+    actual: AssertionError [ERR_ASSERTION]: .vscodeignore must exclude **/.env.*
