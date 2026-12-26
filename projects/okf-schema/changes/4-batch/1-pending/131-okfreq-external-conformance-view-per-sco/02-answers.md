@@ -22,3 +22,5 @@ The section on standards is specified in `guideline-form`: `../requirements-guid
 Specification's questions, settled by the Chief of Staff as recommended, shown to the user with the approval: Q1 A `known_deviation`, one text; Q2 A `version` optional; Q3 A okf-schema uses it on its own requirements (scope `core` follows OKF 0.3), so this CR lands after CR-124. The other choices are accepted.
 `guideline-form` is CR-126, `gardening-audit` CR-127: cite them by number. No question is left: update the specification to say so.
 Spec critic: none (optional fields, nothing changes without them).
+
+Specification approved by the user (2026-12-26): "Les quatre". The user merges the PRs.

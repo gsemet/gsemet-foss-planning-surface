@@ -22,3 +22,5 @@ Follow the wording rules of `guideline-form`: `../requirements-guideline-form-of
 
 Specification's questions, settled by the Chief of Staff as recommended, shown to the user with the approval: Q1 60 words and 70 characters; Q2 the StRS title; Q3 no exemption per requirement in this CR. The other choices are accepted. Lands after CR-126 (`guideline-form`) and CR-127 (`gardening-audit`).
 Spec critic: none (off for existing projects, warnings only in new ones).
+
+Specification approved by the user (2026-12-26): "Les quatre". The user merges the PRs.
