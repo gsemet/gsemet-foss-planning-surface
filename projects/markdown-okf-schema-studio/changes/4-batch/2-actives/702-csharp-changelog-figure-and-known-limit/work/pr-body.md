@@ -31,6 +31,6 @@ Grade: 1
 - [x] Changelog: the existing line under `## Unreleased` is corrected
 - [x] Local gates: `just check` passes at c0fa161
 - [x] Review: approved, committed as c0fa161
-- [ ] CI green
+- [x] CI green: at c0fa161
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

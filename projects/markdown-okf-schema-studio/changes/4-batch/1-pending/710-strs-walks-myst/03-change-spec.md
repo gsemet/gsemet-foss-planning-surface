@@ -6,7 +6,7 @@ On the published requirements site, every path of the ten MyST use cases shows a
 
 The three "Tested by" already there do not run the Studio's host. They are replaced by walks that do.
 
-The change also gives a test to each of the 32 MyST scenarios (SwRS) that no test marks today, and corrects markers that name the wrong scenario.
+The change also gives a test to each of the 32 MyST scenarios (SwRS) that no test marks today, corrects markers that name the wrong scenario, and writes the missing steps of one path, MYST-001 S1.
 
 The product does not change: nothing under `src/` is edited.
 
@@ -24,7 +24,7 @@ This change comes after `strs-walks-trust` (CR-697), which builds the walk bench
 
 ## Decisions
 
-They come from the grill of the parent item, of `strs-walks-trust` and of the series. All are the owner's, except those marked "Griller".
+They come from the grill of the parent item, of `strs-walks-trust`, of the series and of this change. All are the owner's, except those marked "Griller".
 
 | Decision | What it means here |
 | --- | --- |
@@ -41,6 +41,7 @@ They come from the grill of the parent item, of `strs-walks-trust` and of the se
 | A walk may run over a simulated VS Code window, `test/walks/vscodeWindow.ts` (walks-workspace-Q2) | Useful for one path, MYST-004 S1, but not required (section 1). This change does not wait for `strs-walks-workspace`. |
 | The walks run by `test:walks`, in the job `visual-3` (Griller) | No job is added. Past three quarters of its limit, the walks are spread over the visual jobs. |
 | Acts outside the page and states set before the walk are simulated inputs (Griller) | On the bench, the change of `conf.py` (MYST-004 S1). In real VS Code, that file is changed on the disk, and the undo of MYST-005 S2 is a real key in the text editor. |
+| The steps of MYST-001 S1 are written in this change (walks-myst-Q1, Griller) | Section 7 gives the text. It repeats what `SwRS-MDOKFSTUDIO-MYST-001` and `-002` say, and the StRS is `proposed`, not approved. |
 | Running batch: batch-16. Spec critic: no | |
 
 ## State at `98d52a9f`
@@ -48,7 +49,7 @@ They come from the grill of the parent item, of `strs-walks-trust` and of the se
 - 10 live StRS, 16 paths, all `proposed`.
 - 30 SwRS, all `proposed`, with 160 scenarios. 32 scenarios, on 16 SwRS, have no test marker.
 - The e2e group `myst` exists in `test/shared/e2eGroups.ts`, with no acceptance file.
-- MYST-001 declares the path S1, "Read a captioned listing", but its "Main paths" section is empty. The path has no step to walk (question 1).
+- MYST-001 declares the path S1, "Read a captioned listing", but its "Main paths" section is empty. The path has no step to walk until section 7 writes them.
 
 The tests that already name a path were read against it:
 
@@ -193,7 +194,20 @@ The scopes were renumbered on 2026-12-16. The coder reads each `@tests_req` of t
 
 ### 7. Requirements and documentation
 
-- `StRS-MDOKFSTUDIO-MYST-001`: the steps of its path S1 are written, if question 1 is accepted. The text of the other nine StRS does not change.
+- `StRS-MDOKFSTUDIO-MYST-001`: its empty "Main paths" section gets the text below, before the generated Links block (walks-myst-Q1). Nothing else of this StRS changes by hand: its `scenarios:` already declares S1 with this title. The text of the other nine StRS does not change.
+
+  ```markdown
+  #### Path S1: Read a captioned listing
+
+  1. A document holds a MyST code directive with a file name, a caption, a start line and emphasized lines
+     - SwRS-MDOKFSTUDIO-MYST-001: the page shows the file name above the code and the caption as a title bar joined to the block
+     - Option SwRS-MDOKFSTUDIO-MYST-001 (refusal): without a file name option, no file name line is shown
+  2. The listing shows its file name and its caption
+     - SwRS-MDOKFSTUDIO-MYST-002: the page numbers the lines from the start value and emphasizes the listed lines
+     - Option SwRS-MDOKFSTUDIO-MYST-002 (refusal): an invalid option value falls back
+  3. The code is shown literally, numbered and emphasized
+  ```
+
 - `requirements/guidelines/project.guidelines.md`, "Benches", and `docs/how-we-test.md`, "Groups with acceptance files": add `myst`. `test/site/howWeTest.test.ts` checks the second.
 - SwRS notes that stop being true, or are not true today, are corrected. Known ones: MYST-001 and MYST-002 (tests that do not exist), MYST-016 ("untested" rows), MYST-018 (the clamped line, and "no unit test").
 - `just requirements-update`, its generated files, and a dated entry in `requirements/tiers/log.md`.
@@ -238,7 +252,7 @@ Every check reads the files of the head under test.
 - **C12**: `just check` passes, `check-markers` and `requirements-lint` included, with no growth of a baseline.
 - **C13**: the pull request CI is green at the final head. The pull request gives the time of `visual-3` before and after, and the time of each walk. `visual-3` stays under 540 s, or the walks are spread and each visual job stays under it.
 - **C14**: the difference with the base holds no file under `src/`, no text change in a StRS other than MYST-001, and no StRS with `acceptance_exemption: true`.
-- **C15**: if question 1 is accepted, the "Main paths" of MYST-001 has one `#### Path S1` with the declared title, its use case page shows the steps, and `just requirements-lint` counts its citations.
+- **C15**: the "Main paths" of MYST-001 holds the text of section 7, with one `#### Path S1` under the declared title. Its use case page shows the three steps. `just requirements-lint` passes, and its `main paths:` line counts the 4 citations this text adds.
 
 ## The coder stops and reports when
 
@@ -252,20 +266,4 @@ Every check reads the files of the head under test.
 
 ## Questions for the Chief of Staff
 
-1. **MYST-001 S1 has a title and no steps. Are these steps written here?** The path was named when the scopes were restructured, and its text was never written. The project rules ask for the steps of every path, and a walk needs them. The StRS is `proposed`, not approved.
-   - **Recommended:** yes, with this text, which only says what `SwRS-MDOKFSTUDIO-MYST-001` and `-002` say already:
-
-     ```markdown
-     #### Path S1: Read a captioned listing
-
-     1. A document holds a MyST code directive with a file name, a caption, a start line and emphasized lines
-        - SwRS-MDOKFSTUDIO-MYST-001: the page shows the file name above the code and the caption as a title bar joined to the block
-        - Option SwRS-MDOKFSTUDIO-MYST-001 (refusal): without a file name option, no file name line is shown
-     2. The listing shows its file name and its caption
-        - SwRS-MDOKFSTUDIO-MYST-002: the page numbers the lines from the start value and emphasizes the listed lines
-        - Option SwRS-MDOKFSTUDIO-MYST-002 (refusal): an invalid option value falls back
-     3. The code is shown literally, numbered and emphasized
-     ```
-
-   - Otherwise: the text is written elsewhere first, and this path waits for it.
-   - Until this is answered, the other 15 paths can be written.
+None. The one question of the first version is answered (walks-myst-Q1, see "Decisions").

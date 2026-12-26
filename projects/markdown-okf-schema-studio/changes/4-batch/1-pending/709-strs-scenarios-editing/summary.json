@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Editing scenarios: a test for each unmarked one, markers checked",
+  "summary": "For batch-16, after strs-walks-editing: the 207 editing scenarios with no test marker each get one, from an existing test first, a new one for the gaps. The existing editing markers are read and the wrong ones moved. No product change, no StRS change. Specified.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "2bf3071b263bbeaa614f43418480729fc4dd4f0af4de10814e03c2488bcce28f",
+    "02-answers.md": "9bd9b937c369adf6f794ed17b9c4b7ac05de75067ffdf2b37ba39ab6764d74c1",
+    "03-change-spec.md": "8c715cae2d76a9e9f91de8f46a6bfcb61ae9ed3976fddf38a4c105290dd74e58",
+    "intake/request.md": "72838c5f3d7ddd7c1bdca58a49940e48ffde3f94585634dab7669a8d5f5eb6fb"
+  },
+  "summarized": "2026-12-26T08:38:21Z"
+}
