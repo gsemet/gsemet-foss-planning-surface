@@ -32,7 +32,7 @@ This pull request is stacked on #103.
 ## Verification
 
 - Review approved at `bac9373` (carried from `daf5f8f`), and the documentation correction on top of it, committed as `f062ed3`.
-- Behaviour verified at `bac9373` by the real commands on disposable projects, and by following the installed gardening skill on a project with planted defects (the same agent planted and audited them, so it was not a blind audit).
+- Behaviour verified at `f062ed3` (the documentation correction judged there, the rest carried from `bac9373`) by the real commands on disposable projects, and by following the installed gardening skill on a project with planted defects (the same agent planted and audited them, so it was not a blind audit).
 - No CI: no check listed at `f062ed3`.
 
 ## Known gaps
@@ -41,6 +41,10 @@ This pull request is stacked on #103.
 - A scope folder given as an absolute path outside the project that does not exist still gives the `missing directory` warning with its full path, which the wording of the configuration reference does not cover.
 - The JSON report still copies the configured scope folders, absolute ones included, as before this change.
 - With a `(?i)` `markers.id_pattern` and StRS main paths, `okfreq generate-report --html-single` still fails; it already failed on such a pattern before.
+
+## Human decisions
+
+- A missing marker is a warning for every project, which does not change the exit code, and a setting in `config.yml` turns it into an error. This repository turns it on.
 
 ## Internal references
 
