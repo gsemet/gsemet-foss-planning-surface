@@ -36,12 +36,12 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code): at bc83dfd, both new tests of `test/node-services/copilotCanvas.test.ts` fail on the base's sources and pass at this head; the existing assertions are unchanged
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`: `SwRS-MDOKFSTUDIO-DELIV-045` has a new scenario S4, named by both tests; requirements lint passes at bc83dfd
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passes at bc83dfd
+- [x] Review: at bc83dfd
+- [x] CI green: every job that ran at bc83dfd passes, the visual and `equality` jobs included; the real VS Code jobs do not run on a pull request
 
 ## Known gaps
 
