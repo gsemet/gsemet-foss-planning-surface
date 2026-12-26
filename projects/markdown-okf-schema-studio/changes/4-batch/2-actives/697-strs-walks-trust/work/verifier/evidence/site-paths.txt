@@ -1,0 +1,10 @@
+StRS-MDOKFSTUDIO-TRUST-001 path 1: Tested by: ['test/walks/trust.test.ts']; Accepted by: ['test/integration/acceptance/trust-security.restricted.acceptance.ts']
+StRS-MDOKFSTUDIO-TRUST-002 path 1: Tested by: ['test/walks/trust.test.ts']; Accepted by: ['test/integration/acceptance/trust-security.acceptance.ts']
+StRS-MDOKFSTUDIO-TRUST-003 path 1: Tested by: ['test/walks/trust.test.ts']; Accepted by: ['test/integration/acceptance/trust-security.acceptance.ts']
+StRS-MDOKFSTUDIO-TRUST-004 path 1: Tested by: ['test/walks/trust.test.ts']; Accepted by: ['test/integration/acceptance/trust-security.acceptance.ts']
+StRS-MDOKFSTUDIO-TRUST-004 path 2: Tested by: ['test/walks/trust.test.ts']; Accepted by: ['test/integration/acceptance/trust-security.acceptance.ts']
+StRS-MDOKFSTUDIO-TRUST-005 path 1: Tested by: ['test/walks/trust.test.ts']; Accepted by: ['test/integration/acceptance/trust-security.vsix.acceptance.ts']
+StRS-MDOKFSTUDIO-TRUST-005 path 2: Tested by: ['test/security/installAndPackage.test.ts']; Accepted by: ['test/integration/acceptance/trust-security.vsix.acceptance.ts']
+StRS-MDOKFSTUDIO-TRUST-006 path 1: Tested by: ['test/security/installAndPackage.test.ts']; Accepted by: ['test/security/installAndPackage.test.ts']
+StRS-MDOKFSTUDIO-TRUST-007 path 1: Tested by: ['test/walks/trust.test.ts']; Accepted by: ['test/integration/acceptance/trust-security.vsix.acceptance.ts']
+9 paths, 0 empty lists
