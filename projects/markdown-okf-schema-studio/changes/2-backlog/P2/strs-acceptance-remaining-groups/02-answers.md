@@ -62,3 +62,8 @@ Spec critic: no (tests and a requirements check).
 
 - 2026-12-25, the owner, walks-trust-Q1: the waiver under both columns shows with the coverage-mode switch, so **in this last change** (replaces strs-acceptance-Q6's "in the first change"); okf-schema draws the pages and ignores waivers in the present mode.
 - 2026-12-25, the owner, walks-trust-Q2 and Q3: one test may carry both markers when the product is the built VSIX; TRUST-005 S2 takes its "Tested by" from a test reading the packaged VSIX, an exception limited to that path.
+
+Rules of the whole series (2026-12-26):
+- The owner, walks-workspace-Q2: a walk may run over a **simulated VS Code window** (an in-memory `vscode` module around the real host code of the Studio), which `strs-walks-workspace` builds as `test/walks/vscodeWindow.ts`. Only VS Code is simulated; the acceptance walks the path in real VS Code.
+- Settled by the Griller: the walks of the series run by a script of their own, `test:walks`, in the visual job `visual-3` (the shortest, 275 s), not in `test:breakout` of `visual`. No job is added. Past three quarters of its limit, the walks are spread over the visual jobs.
+- Settled by the Griller: an act the writer makes outside the page (a file chosen in the system dialog, an undo in the text editor) and a state set before the walk (a missing engine file on a throwaway copy) are simulated inputs, within the strict marker rule; the acceptance makes them for real.

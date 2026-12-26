@@ -22,3 +22,8 @@ From the grill of `strs-walks-trust` (the owner, 2026-12-25), whose specificatio
 
 1. walks-diagrams-Q1: the `acceptance (diagrams)` job takes PlantUML from the **Ubuntu `plantuml` package**, as the `visual` job does; no download, no constitution exception. The coder checks the JAR's path on a runner.
 2. walks-diagrams-Q2: **removing an engine's file to reach "the engine is missing" is within the strict marker rule**: it sets the state the path names, on a throwaway copy; every step after it goes through the product.
+
+Rules of the whole series (2026-12-26):
+- The owner, walks-workspace-Q2: a walk may run over a **simulated VS Code window** (an in-memory `vscode` module around the real host code of the Studio), which `strs-walks-workspace` builds as `test/walks/vscodeWindow.ts`. Only VS Code is simulated; the acceptance walks the path in real VS Code.
+- Settled by the Griller: the walks of the series run by a script of their own, `test:walks`, in the visual job `visual-3` (the shortest, 275 s), not in `test:breakout` of `visual`. No job is added. Past three quarters of its limit, the walks are spread over the visual jobs.
+- Settled by the Griller: an act the writer makes outside the page (a file chosen in the system dialog, an undo in the text editor) and a state set before the walk (a missing engine file on a throwaway copy) are simulated inputs, within the strict marker rule; the acceptance makes them for real.
