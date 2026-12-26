@@ -58,7 +58,7 @@ Each is an option that the other walks do not see. If another change of the seri
 
 | Addition | Why |
 | --- | --- |
-| **Schemas read as in VS Code.** The workspace is a real temporary folder, and the bench gives the session the product's own `nodeSchemaFiles` (`src/node-services/schemaFiles.ts`). | Every walk with a schema |
+| **Schemas read as in VS Code.** The workspace is a real temporary folder, removed after the walk. The bench reads it with the product's own `createNodeFileSystem()`, `nodeHostPaths` and `nodeSchemaFiles` (`src/node-services/`). | Every walk with a schema |
 | **Files that change.** A file written through the bench tells the session's watchers, as a disk does. | FM-002 S1 |
 | **Documents opened.** What the host was asked to show, with the selected line, at the `Navigation` port. | FM-004 S1 |
 

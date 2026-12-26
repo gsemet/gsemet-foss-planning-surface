@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "title": "Use case walks: the frontmatter area, Tested by and Accepted by",
-  "summary": "Grilled, for batch-16; specification to write. Every path of the frontmatter area gets a Tested by and an Accepted by: 11 paths, 11 without a walk, 10 without an acceptance. Waits for strs-walks-trust.",
+  "summary": "Specified, for batch-16, after CR-697. The 11 frontmatter paths get a Tested by and an Accepted by (11 and 10 to add), and 63 unmarked scenarios get a test. One open question: correct two requirement rows that wrongly say no field can be edited in Restricted Mode.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "3b556e635b68aabe7046c0e3466bedf8a71d851c91dd3cad75490312731aa065",
-    "02-answers.md": "803f2cc059ed59a5dae86f7dccbf01f361964cbe9662f00c5e77e5954a8a84cf",
+    "02-answers.md": "07d2f89840a0468a384f0f0d070c493543a4462607a1e4774dd051ea1a5c7e07",
+    "03-change-spec.md": "b6d976f6c9e5a68b6ae8d6bd1eedf9a52ef80508b34e1a31ac1fe8f6b40c60c7",
     "intake/request.md": "19e9caa8069a143a4da1c26c061d3edbed1c1dc1f6b6eadd92bda46f9356b680"
   },
-  "summarized": "2026-12-26T07:46:38Z"
+  "summarized": "2026-12-26T08:39:53Z"
 }

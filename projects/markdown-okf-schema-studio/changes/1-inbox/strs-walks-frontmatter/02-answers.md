@@ -22,3 +22,7 @@ Rules of the whole series (2026-12-26):
 - The owner, walks-workspace-Q2: a walk may run over a **simulated VS Code window** (an in-memory `vscode` module around the real host code of the Studio), which `strs-walks-workspace` builds as `test/walks/vscodeWindow.ts`. Only VS Code is simulated; the acceptance walks the path in real VS Code.
 - Settled by the Griller: the walks of the series run by a script of their own, `test:walks`, in the visual job `visual-3` (the shortest, 275 s), not in `test:breakout` of `visual`. No job is added. Past three quarters of its limit, the walks are spread over the visual jobs.
 - Settled by the Griller: an act the writer makes outside the page (a file chosen in the system dialog, an undo in the text editor) and a state set before the walk (a missing engine file on a throwaway copy) are simulated inputs, within the strict marker rule; the acceptance makes them for real.
+
+## Questions of the specification
+
+1. walks-frontmatter-Q1 (Griller, 2026-12-26): **yes**, "no field is editable" leaves the Restricted Mode rows of `SwRS-MDOKFSTUDIO-FM-003` S2 and `SwRS-MDOKFSTUDIO-FM-006` S6 in this change; the rest of each row stays. `StRS-MDOKFSTUDIO-FM-007` already says that trust does not refuse a metadata edit, the product does so, and both SwRS are `proposed`.
