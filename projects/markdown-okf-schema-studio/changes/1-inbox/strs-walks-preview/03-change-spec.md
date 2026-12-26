@@ -6,11 +6,14 @@ On the published requirements site, every path of the 18 preview use cases shows
 
 The change also gives a test to each of the 92 preview scenarios (SwRS) that no test marks today.
 
-It also corrects the text of one use case: PREVIEW-003 promises a list of diagnostics that the product does not show after a failed render (section 6).
+It also corrects two requirements that promise a list of diagnostics after a failed render, which the product does not show: the use case PREVIEW-003 and the SwRS PREVIEW-008 (section 6).
 
 The product does not change: nothing under `src/` is edited.
 
-This change comes after `strs-walks-trust` (CR-697), which builds the walk bench `test/walks/` and the script `test:walks`.
+This change comes after two others, both in its base when it starts:
+
+- `strs-walks-trust` (CR-697) builds the walk bench `test/walks/` and the script `test:walks`;
+- `strs-walks-workspace` (CR-703) builds the simulated VS Code window, `test/walks/vscodeWindow.ts`.
 
 ## Words
 
@@ -19,8 +22,7 @@ This change comes after `strs-walks-trust` (CR-697), which builds the walk bench
 - **Tested by**: a walk marked `@tests_req <StRS-ID>#S<n>`, outside `test/integration/`.
 - **Accepted by**: a walk marked `@accepts_req <StRS-ID>#S<n>`, in real VS Code.
 - **Walk bench**: `test/walks/bench.ts` of CR-697. The Studio's real host logic, over files in memory, drives the built page in Chromium.
-- **Port**: an interface of `src/host-api/` through which the Studio's host logic reaches VS Code.
-- **Simulated window**: `test/walks/vscodeWindow.ts`, built by `strs-walks-workspace` (CR-703). It runs the Studio's real host code, `src/host-vscode/` included, over an in-memory `vscode` module.
+- **Simulated window**: `test/walks/vscodeWindow.ts` of CR-703. It runs the Studio's real host code, `src/host-vscode/` included, over an in-memory `vscode` module, and shows the page in Chromium.
 
 ## Decisions
 
@@ -31,7 +33,7 @@ They come from the grill of the parent item, of `strs-walks-trust`, of the serie
 | Every declared path, both columns | The 28 paths each get a "Tested by" and an "Accepted by". |
 | A use case that cannot be tested takes a waiver | None is planned. The owner agrees to each one, one by one; being slow or expensive is no reason. |
 | One change per product scope (strs-acceptance-Q1) | Only the `preview` scope is walked here. |
-| "Tested by" comes from the real host logic in memory (Q2) | 27 walks run on the walk bench. The other path, PREVIEW-014 S2, stays in the page and keeps its present walk. |
+| "Tested by" comes from the real host logic in memory (Q2) | 22 walks run on the walk bench and 5 over the simulated window. The other path, PREVIEW-014 S2, stays in the page and keeps its present walk. |
 | Existing partial tests first, SwRS markers kept (Q3) | Section 3 names the tests that are completed, and why others cannot be. New tests fill the gaps. |
 | CI unchanged (Q4) | Acceptance and integration run on pushes to `main` and on demand. |
 | Strict marker rule unchanged (2026-11-26) | A walk makes every step through the product: no page message posted by the test, no test hook, no faked answer of the host. |
@@ -39,9 +41,12 @@ They come from the grill of the parent item, of `strs-walks-trust`, of the serie
 | The waiver shows at the final coverage-mode switch (walks-trust-Q1) | Nothing about the waiver is built here. |
 | Any other exception to the strict marker rule goes to the owner | None is needed. The coder stops if one seems to be. |
 | Correct the text of PREVIEW-003 S1 here, path steps and diagram (walks-preview-Q1, 2026-12-26) | The last good page stays, marked stale, with the reason. Section 6 gives the text. |
-| A walk may run over the simulated window (walks-workspace-Q2, 2026-12-26) | Used by the five walks that need a text editor, if CR-703 is merged when this change starts (section 1). Only VS Code is simulated. The acceptance walks the path in real VS Code. |
+| The title of `SwRS-MDOKFSTUDIO-PREVIEW-008`, and its text where it makes the same promise, are corrected here (walks-preview-Q4, Griller) | Section 6 gives the text. |
+| A walk may run over the simulated window (walks-workspace-Q2, 2026-12-26) | Only VS Code is simulated. The acceptance walks the path in real VS Code. |
+| This change waits for CR-703 (walks-preview-Q2, Griller) | The five walks that need a text editor use its window (section 1). No second text editor in memory is built. |
 | The walks run by their own script, `test:walks`, in the job `visual-3` (Griller) | Section 5. Not in `test:breakout` of `visual`. No job is added. Past three quarters of the job's limit, the walks are spread over the visual jobs. |
-| An act made outside the page, and a state set before the walk, are simulated inputs, within the strict marker rule (Griller) | On the bench: the typing, the undo, the cursor and the scroll in the text editor, a setting changed, the place chosen in the save dialog, the reduced-motion preference. The acceptance makes them for real. |
+| An act made outside the page, and a state set before the walk, are simulated inputs, within the strict marker rule (Griller) | In the "Tested by" walks: the typing, the undo, the cursor and the scroll in the text editor, a setting changed, the place chosen in the save dialog, the reduced-motion preference. The acceptance makes them for real, except the preference (next row). |
+| In the acceptance of PREVIEW-007 S2, Playwright's emulation sets the reduced-motion preference (walks-preview-Q3, Griller) | It is a state set before the walk. The page of the real VS Code window reacts to it itself. |
 
 ## State at `98d52a9f`
 
@@ -57,21 +62,26 @@ Other changes of the batch may touch this area. The coder counts again on the ba
 
 ## What changes
 
-### 1. What the walk bench gains
+### 1. Where the 27 new walks run
 
-These are additions to `test/walks/bench.ts`, each one an option that the other walks do not see. Another scope's change may have added one by then: it is reused, not doubled.
+**Over the simulated window of CR-703: five walks**, PREVIEW-001 S1, 015 S1, 016 S1, 017 S1 and 017 S2. They need a text editor beside the preview. The window opens files, types, scrolls, moves the cursor and changes a setting already.
+
+This change adds to the window only what these five walks lack. One lack is known: **an undo in the text editor** (PREVIEW-001 S1), announced with VS Code's own reason for an undo. `editRange` of `test/host/fakeVscode.ts` can send it already.
+
+The rules of the window stay those of CR-703:
+
+- A walk acts only on the window and on the page. It never calls the activation, the manager or a session.
+- Each behaviour added names, in a comment, the real-window test that shows VS Code doing the same. For the undo, that is `test/integration/updateGlow.test.ts`.
+- The window holds no logic of its own about following, pairing or scrolling: that is the Studio's code.
+
+**On the walk bench: the other 22.** `test/walks/bench.ts` gains the options below, which the other walks do not see. Another scope's change may have added one by then: it is reused, not doubled.
 
 | Addition | Why |
 | --- | --- |
-| **A text editor beside the preview**, in memory, behind the `TextEditors` and `Navigation` ports. It has a document, a first visible line, a height and a cursor. A walk scrolls it, moves its cursor, types in it and undoes; the undo is announced with the reason `undo`, as the document port defines it. When the Studio asks to show a document, the editor opens it with the line selected and becomes the active one. | PREVIEW-001 S1, 015 S1, 016 S1, 017 S1 and S2 |
-| **Settings that change.** The walk sets a setting as the reader does, and the session hears of it. | PREVIEW-005 S2, 013 S2, 017 S2 |
+| **Settings that change.** The walk sets a setting as the reader does, and the session hears of it. | PREVIEW-005 S2, 013 S2 |
 | **A preview closed and opened again**, with the same workspace storage. | PREVIEW-005 S1, 008 S1, 009 S1, 010 S1 |
 | **The save dialog.** The walk chooses the place when the Studio asks for one. This is the reader's answer, not the host's. | PREVIEW-018 S1 |
 | **The page's size and the system's reduced-motion preference**, set through Playwright. | PREVIEW-004, 006, 007 S2 |
-
-**Rule for the text editor.** The bench tells the session of a change of the editor by the events that `src/host-vscode/activation.ts` connects: active editor, visible editors, visible lines, document. It holds no logic of its own about following, pairing or scrolling: that stays in `src/session/`. A walk acts on the editor and on the page only.
-
-**If CR-703 is merged when this change starts**, the five walks of the first row use its simulated window, and the text editor above is not built. The window already opens files, types, scrolls, moves the cursor and changes a setting. What a walk still lacks, such as the undo, is added to it under its own rules: each behaviour names the real-window test that shows VS Code doing the same. Question 1 asks whether to wait for CR-703.
 
 ### 2. The 28 paths
 
@@ -117,7 +127,7 @@ Notes for the coder:
 - **A render that really fails (PREVIEW-003 S1).** Existing tests use a hook for it, which a walk may not. A paragraph of deeply nested emphasis does it: 10,000 lines of `*a`, then a line with ` b` and 10,000 `*`. The renderer throws "Maximum call stack size exceeded", in the host and in the product's render worker, and the next normal text renders again. This was tried on this repository with a build of 2026-12-17, on Windows: 1,000 levels render, 2,000 fail. The coder checks it on the head and on Linux. If the product handles it by then, the coder looks for another text that fails, and stops if there is none.
 - **The glow (PREVIEW-001 S1) and the unrolling toolbar (PREVIEW-010 S1)** last less than a second. The walk starts watching the page before the action that causes them.
 - **A cursor move alone outlines nothing (PREVIEW-017 S2)**: the host sends the cursor line after a render or a scroll. This is why the walk types.
-- **Reduced motion in the real window (PREVIEW-007 S2)**: Playwright's `emulateMedia` on the workbench page. The walk first checks that the preview's own frame reports the preference. If it does not, the coder stops and reports.
+- **Reduced motion in the real window (PREVIEW-007 S2)**: Playwright's `emulateMedia` on the workbench page, before the walk (walks-preview-Q3). The walk first checks that the preview's own frame reports the preference. If it does not, the coder stops and reports.
 - **The save dialog in the real window (PREVIEW-018 S1)**: the walk sets VS Code's own setting `files.simpleDialog.enable`, and puts it back after. The dialog is then inside the window, and the walk types the path in it. The clip `docs/demo-video/clips/export-html/` already works that way.
 - **No link to another file in the exported page (PREVIEW-018 S1)**: such a link opens a modal warning, and VS Code refuses modal messages in a test window ("refused to show dialog in tests"). The warning is an `Option` of the path, which its SwRS tests cover.
 - **The starting state** may be set with `prepareWorkbench()` of `support.ts`, as the trust acceptance does. A choice that the path makes is made by a click.
@@ -192,8 +202,8 @@ The rules are those of CR-505:
 - `.github/workflows/ci.yml`: the matrix of `acceptance` gains `rendering-core`, `layout-width`, `theme-zoom` and `toolbar-navigation`, in the order of `e2eGroups.ts`. `test/build/test_workflows.py` checks it. If another change of the series has already added a group and its file, the walks join that file.
 - The job allows 5 minutes and its test step 3, set from the trust shard alone (another change may have changed them by then). For the first heavy run the branch uses 30 and 20. They are then set from that run by the existing rule: about twice the slowest shard's healthy time, never above 30 and 20, and never raised to make a red run pass.
 - `toolbar-navigation` has 11 walks. It is split into a second file when its healthy time passes 7.5 minutes, half its launch deadline.
-- The bench walks run by `test:walks`, in the job `visual-3` (`just ci-visual 3`). CR-697 creates the script, so this change adds only its test files, and none goes in `test:breakout`.
-- `visual-3` allows 12 minutes. On `main`, before any walk, it took 282 s (run 51917245573). The mark is three quarters of the limit, 540 s. If these walks take the job past it, this change spreads the walk files over the four visual jobs, each file in one job only. The limit is not raised.
+- The 27 walks run by `test:walks`, in the job `visual-3` (`just ci-visual 3`). CR-697 creates the script, so this change adds only its test files, and none goes in `test:breakout`.
+- `visual-3` allows 12 minutes. On `main`, before any walk, it took 282 s (run 51917245573); the walks of the changes merged before this one come on top. The mark is three quarters of the limit, 540 s. If these walks take the job past it, this change spreads the walk files over the four visual jobs, each file in one job only. If an earlier change has spread them already, this one follows its split. The limit is not raised.
 - No new job in the workflow, and no new trigger. The matrix makes four more shards on each push to `main`.
 
 ### 6. Requirements and documentation
@@ -207,19 +217,27 @@ The rules are those of CR-505:
 | Diagram, `StalePage` | Last good page stays, diagnostics listed | Last good page stays, marked stale, with the reason |
 | The sentence under the diagram | the last good page with its diagnostics when a later render fails | the last good page, marked stale, with the reason, when a later render fails |
 
-The id and title of S1, its `Option` lines, path S2, the normative text and the lifecycle `proposed` do not change. The StRS is not approved, so the correction needs no new approval. The text of the other 17 StRS does not change.
+The id and title of S1, its `Option` lines, path S2, the normative text and the lifecycle `proposed` do not change. The StRS is not approved, so the correction needs no new approval. The written text of the other 17 StRS does not change.
+
+**The text of `SwRS-MDOKFSTUDIO-PREVIEW-008`** (walks-preview-Q4). Its title and its statement make the same promise:
+
+| Place | Today | Corrected |
+| --- | --- | --- |
+| Title, in the frontmatter and in the first heading | A failed render keeps the previous page and lists its diagnostics | A failed render keeps the previous page and shows the reason |
+| Statement, in `description` and in "Normative behavior" | When a render fails or yields diagnostics, Markdown OKF Studio SHALL list each diagnostic in the status region with its file, line, message and severity and, on a failure, keep the failure message and mark the previous page as stale, or show an error page when no previous page exists. | When a render yields diagnostics or fails, Markdown OKF Studio SHALL list each diagnostic in the status region with its file, line, message and severity or, on a failure, keep the failure message and mark the previous page as stale, or show an error page when no previous page exists. |
+
+The new title has 60 characters: the project allows 70 at most. The listed diagnostics of a render that succeeds stay in the statement and in S1. The four scenarios and the verification notes are right and do not change. The id and the lifecycle `proposed` stay. `just requirements-update` carries the new text to the generated parts: the link in PREVIEW-003 and the index of the scope. `requirements/id-mapping-2026-12.md` keeps the old title, as a record of the renumbering.
 
 **The rest:**
 
-- `requirements/guidelines/project.guidelines.md`, "Benches": the four groups among those with an acceptance file; the text editor in memory and its rule, if it is built; and the rule on simulated inputs (see "Decisions"), unless another change of the series has written it by then.
+- `requirements/guidelines/project.guidelines.md`, "Benches": the four groups among those with an acceptance file. CR-703 writes there the simulated window and the rule on simulated inputs; this change adds the case of walks-preview-Q3, limited to PREVIEW-007 S2.
 - `docs/how-we-test.md`: the line "Groups with acceptance files". `test/site/howWeTest.test.ts` checks it.
-- `.agents/glossary/common.md`: the text editor in memory, under "Walk bench", if it is built.
 - SwRS notes that stop being true are corrected. One is known: the notes of PREVIEW-026, 027 and 028 name `test/integration/realInput/markers.ts`, which no longer exists.
-- `just requirements-update`, its generated files, and a dated entry in `requirements/tiers/log.md`, which names the correction of PREVIEW-003 and its reason.
+- `just requirements-update`, its generated files, and a dated entry in `requirements/tiers/log.md`, which names the corrections of `StRS-MDOKFSTUDIO-PREVIEW-003` and `SwRS-MDOKFSTUDIO-PREVIEW-008` and their reason.
 
 ## Where each part runs
 
-| Host | Walks (bench) | New acceptance files | Completed real-window tests |
+| Host | Walks (bench and simulated window) | New acceptance files | Completed real-window tests |
 | --- | --- | --- | --- |
 | Windows, developer | `npm run test:walks`, with Chromium | `npm run test:acceptance -- --group <group>` | `npm run test:integration` |
 | Linux, pull request | `visual-3`, in the visual scope | on demand (`-f heavy=true`) | on demand (`-f heavy=true`) |
@@ -238,6 +256,7 @@ The id and title of S1, its `Option` lines, path S2, the normative text and the 
 - The switch of the coverage mode, the check that refuses a path with no "Tested by", and the waiver display: they are the last change of the series.
 - A waiver on any StRS.
 - A new CI job or trigger.
+- A second text editor in memory, beside the simulated window of CR-703.
 
 ## Evidence
 
@@ -246,39 +265,31 @@ Every check reads the files of the head under test.
 - **C1**: a count over the declared paths of the live preview StRS gives 28 paths, 28 with a `@tests_req` outside `test/integration/` and 28 with an `@accepts_req`. Over all scopes, paths without "Tested by" are 26 fewer than on the base of the pull request, and paths without "Accepted by" 27 fewer.
 - **C2**: the built site shows, on each of the 18 use case pages, at least one file under "Tested by" and one under "Accepted by" for every path.
 - **C3**: `STUDIO_REQUIRE_CHROMIUM=1` with `npm run test:walks` runs the 27 preview walks, none skipped, on Windows locally and in the job `visual-3` (or in the visual jobs that share the walks). No walk file is in `test:breakout`.
-- **C4**: each bench walk fails when its path is broken. For each one the pull request names the temporary break in `src/` and the assertion that failed; the breaks are not committed.
-- **C5**: no walk, in either column, posts a page message, sets a render hook or calls a session, and no acceptance stubs a dialog. The pull request gives the search that shows it, and lists the simulated inputs of the bench walks.
+- **C4**: each of the 27 walks fails when its path is broken. For each one the pull request names the temporary break in `src/` and the assertion that failed; the breaks are not committed.
+- **C5**: no walk, in either column, posts a page message, sets a render hook or calls the activation, the manager or a session, and no acceptance stubs a dialog. The pull request gives the search that shows it, and lists the simulated inputs of the 27 walks, and the one of the acceptances (PREVIEW-007 S2).
 - **C6**: a heavy run on the branch is green for the four new shards of `acceptance` and the three parts of `integration`. The logs name the 27 new acceptances. The pull request gives the run's link, the measured times and the limits set from them.
 - **C7**: both PREVIEW-003 S1 walks show that the render failed for real: the reason in the status region is the renderer's own error, and a normal text renders again after it.
-- **C8**: both PREVIEW-007 S2 walks record no transition and no animation. The recorder is shown to work: with the preference off, the same press records the colour transition.
+- **C8**: both PREVIEW-007 S2 walks record no transition and no animation. The recorder is shown to work: with the preference off, the same press records the colour transition. In the acceptance, the preview's own frame reports the preference before the press.
 - **C9**: the file written by the PREVIEW-018 S1 acceptance is attached to the run. It has no script, no address outside itself, and shows no user name and no home folder.
 - **C10**: the completed tests of section 3 still make all their earlier assertions, and the captures `theme-zoom/r01` to `r08`, `toolbar-navigation/r02` and `r03` and those of the scroll suite are still produced.
 - **C11**: every scenario of the 77 preview SwRS has a test marker. The pull request has a table of the 92: the test marked, completed or written, or the removal with its reason. It also lists the markers corrected.
 - **C12**: `just check` passes, `check-markers` and `requirements-lint` included, with no growth of a baseline.
 - **C13**: the pull request CI is green at the final head. The pull request gives the time of `visual-3` before and after, and the time of each walk. Every visual job that runs walks stays under 540 s.
 - **C14**: the difference with the base holds no file under `src/`, and no StRS carries `acceptance_exemption: true`.
-- **C15**: in the difference with the base, the only StRS whose written text changes is `StRS-MDOKFSTUDIO-PREVIEW-003`, at the four places of section 6. Neither its path S1 nor its diagram speaks of listed diagnostics any more, and its page on the built site shows the new text.
+- **C15**: in the difference with the base, the only StRS whose written text changes is `StRS-MDOKFSTUDIO-PREVIEW-003`, at the four places of section 6. Neither its path S1 nor its diagram speaks of listed diagnostics any more, and its page on the built site shows the new text. Generated links do not count.
+- **C16**: `SwRS-MDOKFSTUDIO-PREVIEW-008` has the title and the statement of section 6, in the frontmatter and in the body, and its four scenarios are unchanged. The old title is left only in `requirements/id-mapping-2026-12.md` and in dated log entries. The wording check of `just requirements-lint` gives no warning for this SwRS.
+- **C17**: the walks of PREVIEW-001 S1, 015 S1, 016 S1, 017 S1 and 017 S2 run over `test/walks/vscodeWindow.ts`, and `test/walks/bench.ts` has no text editor. The pull request lists what was added to the window, each with the real-window test that shows VS Code doing the same. The walks of CR-703 and the tests of `test/host/` still pass, with no assertion changed.
 
 ## The coder stops and reports when
 
 - a path cannot be walked because the product does not do what the path says;
 - a path seems impossible to test: a waiver is the owner's decision, never the coder's;
 - a walk would need a message posted by the test, a test hook or a faked answer to pass;
-- the text editor in memory would need a rule of its own about following, pairing or scrolling;
-- a bench walk passes and the acceptance of the same path fails, or the reverse;
-- the base has no `test/walks/bench.ts` or no `test:walks` when the change starts;
+- the simulated window would have to do something that no real-window test shows VS Code doing, or would need a rule of its own about following, pairing or scrolling;
+- a "Tested by" walk passes and the acceptance of the same path fails, or the reverse;
+- the base has no `test/walks/bench.ts`, no `test/walks/vscodeWindow.ts` or no `test:walks` when the change starts;
 - the walks, once spread over the four visual jobs, still take one of them past three quarters of its limit (540 s).
 
 ## Questions for the Chief of Staff
 
-The question of the first version, on PREVIEW-003 S1, is answered (walks-preview-Q1, see "Decisions"). Three remain. None stops the change: without an answer, it is written as this specification says.
-
-1. **Does this change wait for `strs-walks-workspace` (CR-703)?** It waits for `strs-walks-trust` only today. Five walks need a text editor beside the preview, and CR-703 builds one in its simulated window.
-   - **Recommended:** yes, add it to `depends.json`. Otherwise this change may build a second text editor in memory, which the series does not need.
-   - Without an answer: the coder uses the window if CR-703 is merged at the start, and builds the text editor of section 1 if not.
-2. **Is Playwright's reduced-motion preference real enough for the acceptance of PREVIEW-007 S2?** The series rule says that the acceptance makes for real a state set before the walk. A CI runner gives the test no simple way to change the system's own preference.
-   - **Recommended:** yes. The window and the page are real; only the answer to `prefers-reduced-motion` is set.
-   - Otherwise: another way to set it is to be found, or the exception goes to the owner.
-3. **Is the title of `SwRS-MDOKFSTUDIO-PREVIEW-008` corrected too?** It says "A failed render keeps the previous page and lists its diagnostics", the same promise as the text corrected in PREVIEW-003. Its scenarios are right: S3 speaks of the stale mark and the message only. The owner's answer names PREVIEW-003 only.
-   - **Recommended:** yes, in the same change: "A failed render keeps the previous page and gives the reason; diagnostics are listed".
-   - Without an answer: the title stays.
+None. The four questions of the earlier versions were answered on 2026-12-26 (walks-preview-Q1 to Q4, see "Decisions").

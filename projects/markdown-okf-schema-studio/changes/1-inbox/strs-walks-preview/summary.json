@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Use case walks: the preview area, Tested by and Accepted by",
-  "summary": "Specified, for batch-16. The 28 paths of the 18 preview use cases get a Tested by and an Accepted by, 92 untested scenarios get a test, and the text of PREVIEW-003 S1 is corrected. No product change. Three open questions, none blocking. Waits for strs-walks-trust.",
+  "summary": "Specified, for batch-16. The 28 paths of the 18 preview use cases get a Tested by and an Accepted by, 92 untested scenarios get a test, and the text of two requirements on failed renders is corrected. No product change, no open question. Waits for strs-walks-trust and strs-walks-workspace.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "6ca114436178c30b0d790d64014db7557cc8bf91c4892cef5285a85fa99827a2",
     "02-answers.md": "ec23abbc36d3e3c3d9a05916bbf2d93b69df73f612ab573891cfdc0af9c98e13",
-    "03-change-spec.md": "e423a873248f4a7fc41a20675fb5606b2172154eb6a58c50616511701630902d",
+    "03-change-spec.md": "9ab1e2652d88c4e1252e8ab2d6fcca382c08f8ab8ab40fb75fb61af5fdf4e849",
     "intake/request.md": "02af960fcacdc49db9fae32f5c2cc97e50eda66629b92378c3ab40d378fecfe8"
   },
-  "summarized": "2026-12-26T08:33:24Z"
+  "summarized": "2026-12-26T08:36:01Z"
 }

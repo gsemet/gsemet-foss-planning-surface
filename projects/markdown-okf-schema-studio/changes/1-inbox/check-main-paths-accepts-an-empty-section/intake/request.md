@@ -1,0 +1,3 @@
+# check_main_paths.py accepts a use case path with no steps
+
+scripts/check_main_paths.py passes when a StRS declares a path in `scenarios:` and its "Main paths" section is empty. Found while specifying strs-walks-myst (2026-12-26): StRS-MDOKFSTUDIO-MYST-001 and StRS-MDOKFSTUDIO-MDEXT-001 are in that state on main, and nothing reported it. The two texts are written by strs-walks-myst and strs-walks-markdown-extensions; this item is the check.

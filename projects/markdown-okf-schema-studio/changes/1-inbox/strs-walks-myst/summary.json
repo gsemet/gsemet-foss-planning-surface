@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "title": "Use case walks: the myst area, Tested by and Accepted by",
-  "summary": "Grilled, for batch-16; specification to write. Every path of the myst area gets a Tested by and an Accepted by: 16 paths, 13 without a walk, 15 without an acceptance. Waits for strs-walks-trust.",
+  "summary": "Specified, for batch-16, 1 open question (the missing steps of MYST-001 S1). The 16 myst paths get a Tested by and an Accepted by (13 and 15 to add, 3 weak Tested by replaced), and 32 unmarked scenarios get a test. Waits for strs-walks-trust only.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "f059f003d283c51af63dd485760604b62c010ed83347fc43346070776e9335a0",
-    "02-answers.md": "3bf300ef88c2860540117269d5f37fffede7594b62cc3701399d4b2bb85f976c",
+    "02-answers.md": "37227bb87cf9ab7573101b06c601a9b014e3597a649d801792cb632ac8e0b617",
+    "03-change-spec.md": "d5fec2fca6842bf4ea12022ebc3d4eedc366e25f50abfff29338984bea83edbf",
     "intake/request.md": "298af460bd00bef95e573f3143e2162c953e5093b67d933d450259027f577dce"
   },
-  "summarized": "2026-12-26T07:46:34Z"
+  "summarized": "2026-12-26T08:35:54Z"
 }

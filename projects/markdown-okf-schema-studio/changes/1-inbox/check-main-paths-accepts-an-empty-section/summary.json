@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "check_main_paths.py accepts a use case path with no steps",
+  "summary": "Not grilled. The requirements check passes a declared path whose Main paths section is empty; two StRS were in that state. The check should refuse it.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "74f31ddf3acffd05ce37373aeb647f0353c0a01c485a8360b0b48813c330f250"
+  },
+  "summarized": "2026-12-26T08:35:54Z"
+}
