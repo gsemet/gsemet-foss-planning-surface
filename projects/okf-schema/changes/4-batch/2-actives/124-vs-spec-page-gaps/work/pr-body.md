@@ -7,7 +7,7 @@ Corrects the page that compares `okf-schema` with OKF 0.3 (`docs/source/referenc
 - A new section, "Rules stricter than OKF 0.3", lists the stricter codes and the two stricter rules that have no code, and sorts the other codes in force.
 - The sections are reordered, lose their numbers, and "See also" comes last.
 - `docs/spec/okf-schema.md` gets the same stricter list. Its bundle rule 6 and the `W4` row of its findings table now say that the `index.md` rule is for folders below the root; rule 6 also names a folder that holds only a `log.md`. The "Known gaps" sentences of the three specifications no longer name an old version.
-- The page also corrects two statements about the tool: `lint` takes links from concepts only, and a `type` with no schema is accepted with `W6`. Its link to OKF now points to a fixed commit.
+- The page also corrects two statements about the tool: `lint` takes links from concepts only, and a `type` with no schema is accepted with `W6`, given only when the bundle has schemas. Its link to OKF now points to a fixed commit.
 - New tests keep the page's quotations, section numbers and code lists in step with the shipped files.
 
 The runtime, the agent skills, the scaffold guidance, the requirements and the examples do not change: no behaviour changes, and none of them quotes OKF 0.3 or lists the stricter rules.
