@@ -28,7 +28,8 @@ Grade: 2
 
 ## Known gaps
 
-- Not seen on T3 Code: a native retro critic on Fable 5.2.
+- The proof records cover the chantier project's own sessions only, and none of those shows a native retro critic on Fable 5.2 on T3 Code; eval workspaces were not used for them.
+- The Chantier Web help still says the spec-writer runs in the background.
 - Not seen: a native spec-writer on Claude Opus 5.6.
 - Not seen: an effort passed at a native start.
 - Not seen: several native spec-writer starts sent in one message.
