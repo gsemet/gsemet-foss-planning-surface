@@ -27,10 +27,10 @@ Grade: 1
 ## Test plan
 
 - [x] New or changed tests: none, no behaviour changes
-- [x] Requirements: known issue of `SwRS-MDOKFSTUDIO-GFM-007` updated, `just requirements-update` leaves nothing more to commit (at c0fa161)
+- [x] Requirements (before the restack): known issue of `SwRS-MDOKFSTUDIO-GFM-007` updated, `just requirements-update` leaves nothing more to commit (at c0fa161)
 - [x] Changelog: the existing line under `## Unreleased` is corrected
-- [x] Local gates: `just check` passes at c0fa161
-- [x] Review: approved, committed as c0fa161
-- [x] CI green: at c0fa161
+- [x] Local gates, before the restack: `just check` passes at c0fa161
+- [x] Review: approved, committed as c0fa161; the restack approved and verified at b9cc989
+- [x] CI green: at b9cc989
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
