@@ -1,0 +1,7 @@
+Node v24.22.2
+repository: other Markdown: 850 documents, 4 rendered in chunks, 1 with anchor icons, 0 that failed to render
+repository: docs/, test/, tests/: 291 documents, 4 rendered in chunks, 3 with anchor icons, 0 that failed to render
+generated: labels, small: 100 documents, 0 rendered in chunks, 100 with anchor icons, 0 that failed to render
+generated: labels, large: 20 documents, 16 rendered in chunks, 20 with anchor icons, 0 that failed to render
+generated: long tag lines: 60 documents, 33 rendered in chunks, 0 with anchor icons, 0 that failed to render
+compared: 1321 documents; different HTML or chunk count: 0
