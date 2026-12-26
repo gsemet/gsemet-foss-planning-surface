@@ -37,6 +37,7 @@ Grade: 1
 - Other very long lines can still be slow: the citation and role scans of the upstream `markdown-it-myst` on one long line are not changed.
 - The footnote tail is not changed.
 - Thousands of unclosed tags still overflow the stack.
+- A label written more than once in a document still repeats its id in the page, as before. It is now recorded as a known issue of the requirement.
 - Neighbouring scans of the same kind were found and not fixed:
 
   | Place | Input | Measured |

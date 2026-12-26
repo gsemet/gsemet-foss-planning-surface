@@ -59,8 +59,8 @@ Grade: **2**. Shared code of edit mode (block click, structural keys, block move
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates at `f640522`: `just check` passed (unit: 8423 passed, 0 failed, 74 skipped)
 - [x] Review: approved, committed as `f640522`
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `f640522`
+- [x] CI green at `f640522` (the real VS Code jobs do not run on pull requests)
 
 ## Internal references
 

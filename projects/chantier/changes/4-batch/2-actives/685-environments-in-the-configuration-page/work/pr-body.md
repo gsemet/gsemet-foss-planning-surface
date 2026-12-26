@@ -36,7 +36,7 @@ Grade: 2
 
 ## Known gaps
 
-- **UNVERIFIED:** the local Windows `scenario` run has not passed at 6dc4df2. Earlier runs at 26ef49a timed out on a loaded machine or were stopped.
+- The local Windows `scenario` run passed at `6f79c7e` (the head after the clean restack on #744), with some scenarios over their time budget. Earlier runs at 26ef49a timed out on a loaded machine or were stopped.
 - After a stale or refused Save with an edit made meanwhile, the new dry run clears the Save's messages (the refusal and, with two files, "The project's changes are saved."). Only the Save bar shows what is still unsaved.
 - Comments written inside an entry are lost when that entry changes or is removed.
 - A comment after an empty list (`environments: []  # none yet`) is dropped when the first machine is added.
@@ -69,7 +69,7 @@ A change counts from the next `take` and stops no Driver. A renamed machine must
 - [x] Evidence: before at `7247439`, after at `6dc4df2`
 - [x] Review: approved at `6dc4df2` (the reviewed changes, committed)
 - [x] Verified at `6dc4df2`
-- [x] CI green at `6dc4df2`
+- [x] CI green at `6f79c7e` (clean restack of `6dc4df2` on #744: the review and verification above carry over)
 
 </details>
 
