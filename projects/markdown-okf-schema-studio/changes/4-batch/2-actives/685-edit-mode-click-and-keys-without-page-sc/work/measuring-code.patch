@@ -1,0 +1,158 @@
+diff --git a/test/integration/perfCampaignReport.ts b/test/integration/perfCampaignReport.ts
+index 9d284c35..596fa383 100644
+--- a/test/integration/perfCampaignReport.ts
++++ b/test/integration/perfCampaignReport.ts
+@@ -31,6 +31,8 @@ export const METRICS: readonly Metric[] = [
+   { journey: "type", key: "blockOpen", label: "block open (click to editor)", limitMs: 100 },
+   { journey: "type", key: "keyToCharacter", label: "keystroke in preview editor", limitMs: 100 },
+   { journey: "type", key: "commitToRender", label: "block commit to re-rendered", limitMs: 500 },
++  { journey: "type", key: "clickToOtherEditor", label: "click on another block, a changed editor open, to its editor" },
++  { journey: "type", key: "arrowToSelection", label: "arrow key in edit mode to the new selection" },
+   { journey: "live", key: "keyToPreview", label: "keystroke in source editor to preview", limitMs: 100 },
+   { journey: "thread", key: "firstAction", label: "thread first action (move into the document) to the reply shown", limitMs: 500 },
+   { journey: "thread", key: "reply", label: "thread Reply to the reply shown", limitMs: 500 },
+diff --git a/test/integration/perfComplex.ts b/test/integration/perfComplex.ts
+index d201912c..e7b7bf0f 100644
+--- a/test/integration/perfComplex.ts
++++ b/test/integration/perfComplex.ts
+@@ -51,7 +51,7 @@ interface Run {
+   output: string;
+ }
+ 
+-const SAMPLES = { open: 3, scroll: 30, select: 8, comment: 5, type: 15, commit: 3, live: 8, thread: 3 };
++const SAMPLES = { open: 3, scroll: 30, select: 8, comment: 5, type: 15, commit: 3, live: 8, thread: 3, otherBlock: 3, arrow: 4 };
+ const SECOND_SEED = 593;
+ const LONG = 180_000;
+ const TOGGLE = "[data-sphinx-preview-edit-toggle]";
+@@ -442,6 +442,13 @@ async function setEditMode(context: Context, on: boolean): Promise<number> {
+   return (await awaitProbe(frame)).ms;
+ }
+ 
++/** Runs in the page: the first sentence of probe paragraph `index`, which its source starts with too. */
++function probeStarts(index: number): string {
++  const paragraphs = [...document.querySelectorAll("#sphinx-myst-preview-content p")]
++    .filter((item) => (item.textContent ?? "").startsWith("Probe ") && !item.closest("li, table"));
++  return (paragraphs[index % paragraphs.length]!.textContent ?? "").split(". ")[0] + ".";
++}
++
+ /** Clicks probe paragraph `index` in edit mode; the ms from the click to its textarea. */
+ async function openBlock(context: Context, index: number): Promise<{ ms: number; starts: string }> {
+   const { page } = context;
+@@ -449,17 +456,61 @@ async function openBlock(context: Context, index: number): Promise<{ ms: number;
+   await frame.evaluate(probeTarget, { index, words: false });
+   await pause(800);
+   const target = await frame.evaluate(probeTarget, { index, words: false });
+-  const starts = await frame.evaluate((at) => {
+-    const paragraphs = [...document.querySelectorAll("#sphinx-myst-preview-content p")]
+-      .filter((item) => (item.textContent ?? "").startsWith("Probe ") && !item.closest("li, table"));
+-    return (paragraphs[at % paragraphs.length]!.textContent ?? "").split(". ")[0] + ".";
+-  }, index);
++  const starts = await frame.evaluate(probeStarts, index);
+   await arm(frame, { start: "click", until: { kind: "selector", selector: EDITOR }, timeoutMs: LONG });
+   await click(page, frame, target.from.x + 40, target.from.y);
+   return { ms: (await awaitProbe(frame)).ms, starts };
+ }
+ 
+-async function type(context: Context, keys = SAMPLES.type, commits = SAMPLES.commit): Promise<void> {
++/**
++ * The two actions of the edit mode that look blocks up in the page: a click on another block with a
++ * changed editor open, to that block's editor (the save and its render included), and an arrow key
++ * with no editor open, to the new selection.
++ */
++async function otherBlockAndArrows(context: Context): Promise<{ clickToOtherEditor: unknown; arrowToSelection: unknown }> {
++  const { page } = context;
++  const clicks: number[] = [];
++  for (let round = 0; round < SAMPLES.otherBlock; round += 1) {
++    await quiet(context);
++    await setEditMode(context, true);
++    const from = 60 + round * 11;
++    await openBlock(context, from);
++    await page.keyboard.press("Control+End");
++    await page.keyboard.type(" zq");
++    await pause(500);
++    const frame = await frameOf(context);
++    await frame.evaluate(probeTarget, { index: from + 1, words: false });
++    await pause(800);
++    const target = await frame.evaluate(probeTarget, { index: from + 1, words: false });
++    const starts = await frame.evaluate(probeStarts, from + 1);
++    const done = await timed(context, { start: "click", until: { kind: "editorStarts", starts }, timeoutMs: LONG },
++      () => click(page, frame, target.from.x + 40, target.from.y));
++    clicks.push(done.ms);
++    context.log(`type ${round}: another block open in ${Math.round(done.ms)} ms${done.reloaded ? " (reloaded)" : ""}`);
++    await settled(context.document);
++    await page.keyboard.press("Escape");
++    await until("the editor to close", async () => (await (await frameOf(context)).locator(EDITOR).count()) === 0);
++  }
++  await quiet(context);
++  const frame = await frameOf(context);
++  const arrows: number[] = [];
++  // A first key gives the page a selection to move from.
++  await page.keyboard.press("ArrowDown");
++  await pause(1_000);
++  for (let index = 0; index < SAMPLES.arrow; index += 1) {
++    await arm(frame, { start: "keydown", until: { kind: "selectionMoved" }, timeoutMs: LONG });
++    await page.keyboard.press("ArrowDown");
++    arrows.push((await awaitProbe(frame)).ms);
++    context.log(`type: arrow key ${index}: ${Math.round(arrows[index]!)} ms`);
++    await pause(200);
++  }
++  context.log(`type: arrow keys median ${series(arrows).median} ms`);
++  await setEditMode(context, false);
++  await settled(context.document);
++  return { clickToOtherEditor: series(clicks), arrowToSelection: series(arrows) };
++}
++
++async function type(context: Context, keys = SAMPLES.type, commits = SAMPLES.commit, others = false): Promise<void> {
+   const { page } = context;
+   const counted = renders();
+   const startedAt = performance.now();
+@@ -537,6 +588,8 @@ async function type(context: Context, keys = SAMPLES.type, commits = SAMPLES.com
+     commitToRender: series(committed), longTasks, typingCpu, reloadedDuringCommit: reloaded,
+     renders: { before: counted, after: renders() }, patches: patchesSince(startedAt),
+   };
++  // After the figures above, so that they measure what they measured before these two were added.
++  if (others) context.report.type = { ...context.report.type as object, ...await otherBlockAndArrows(context) };
+ }
+ 
+ async function live(context: Context, count = SAMPLES.live): Promise<void> {
+@@ -845,7 +898,7 @@ export async function scenarioPerfComplex(browser: Browser, page: Page): Promise
+     } else {
+       const journeys: Record<Exclude<Journey, "open">, () => Promise<void>> = {
+         scroll: () => scroll(context), select: () => select(context), comment: () => comment(context),
+-        type: () => type(context), live: () => live(context), thread: () => thread(context),
++        type: () => type(context, SAMPLES.type, SAMPLES.commit, true), live: () => live(context), thread: () => thread(context),
+       };
+       if (run.journeys.includes("open")) await open(context);
+       else await openOnce(context);
+diff --git a/test/probe/perfComplexMeasure.ts b/test/probe/perfComplexMeasure.ts
+index 451de6f9..f4aef5ae 100644
+--- a/test/probe/perfComplexMeasure.ts
++++ b/test/probe/perfComplexMeasure.ts
+@@ -42,6 +42,8 @@ export type Until =
+   | { kind: "count"; selector: string; atLeast: number }
+   | { kind: "moreMarks"; box: string; before: number }
+   | { kind: "paragraph"; starts: string; contains: string; editorGone: boolean }
++  | { kind: "editorStarts"; starts: string }
++  | { kind: "selectionMoved" }
+   | { kind: "next" }
+   | { kind: "event"; type: string };
+ 
+@@ -64,6 +66,8 @@ function armInPage(request: ProbeRequest): void {
+   holder.__probe = new Promise((resolve) => {
+     const marks = (): number => document.querySelectorAll("mark[data-okf-comment-thread], [data-okf-comment-badge]").length;
+     const until = request.until;
++    const selected = (): Element | null => document.querySelector("[data-sphinx-preview-block-selected]");
++    const selectedAtArm = selected();
+     const holds = (): boolean => {
+       switch (until.kind) {
+         case "selector": return document.querySelector(until.selector) !== null;
+@@ -78,6 +82,9 @@ function armInPage(request: ProbeRequest): void {
+           }
+           return false;
+         }
++        case "editorStarts": return [...document.querySelectorAll<HTMLTextAreaElement>(
++          "[data-sphinx-preview-block-editor] textarea")].some((area) => area.value.startsWith(until.starts));
++        case "selectionMoved": return selected() !== null && selected() !== selectedAtArm;
+         default: return true;
+       }
+     };
