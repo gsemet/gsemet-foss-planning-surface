@@ -21,7 +21,7 @@ def git(*args):
 
 copy.mkdir(parents=True)
 subprocess.run(["git", "init", "-q", str(copy)], check=True)  # its own repository
-with tarfile.open(fileobj=io.BytesIO(git("archive", BASE, "skills/chantier", "pyproject.toml"))) as t:
+with tarfile.open(fileobj=io.BytesIO(git("archive", BASE, "skills", "pyproject.toml", "uv.lock", "agents", "com.github.copilot", "hooks", ".claude-plugin", "scripts"))) as t:
     t.extractall(copy, filter="data")
 for name in ("test_board_config_surface.py", "test_web_config.py", "web_config.mjs"):
     (copy / CLI / "tests" / name).write_bytes(git("show", f"{HEAD}:{CLI}/tests/{name}"))
