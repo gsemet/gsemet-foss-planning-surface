@@ -41,7 +41,7 @@ No visual change: build and CI tooling only. The VSIX, the embed package and the
 
 `just audit`, and so `just ci-static` and `just preflight`, now build the artifacts and take longer.
 
-With the `nanoid` override removed, the audit fails (excerpt):
+With the `nanoid` override removed (in a temporary copy), the audit fails (excerpt):
 
 ```text
 audit of what ships: failed
@@ -50,7 +50,23 @@ audit of what ships: failed
   high advisory GHSA-xwg4-73v4-xw9w (...) on nanoid@3.3.3, which ships in the VSIX, embed package, Copilot canvas plugin
 ```
 
-At the head, on Windows, starting without `out/bundle`: `VSIX 273 packages, embed package 281 packages, Copilot canvas plugin 283 packages`, the five recorded advisories printed, `audit of what ships: passed`.
+At `a5604ca`, on Windows, starting without `out/bundle`, `just audit` passes (excerpt, advisory titles and links cut):
+
+```text
+audit of what ships: VSIX 273 packages, embed package 281 packages, Copilot canvas plugin 283 packages
+  low advisory GHSA-238p-pmpm-9mq7 on katex@0.16.47, which does not ship, recorded
+  high advisory GHSA-r5fr-rjxr-66jc on lodash-es@4.17.21, which does not ship, recorded
+  moderate advisory GHSA-xxjr-mmjv-4gpg on lodash-es@4.17.21, which does not ship, recorded
+  moderate advisory GHSA-c859-jr93-m5j4 on minimatch@10.2.6, which does not ship, recorded
+  moderate advisory GHSA-g3hv-75wg-m249 on minimatch@10.2.6, which does not ship, recorded
+audit of what ships: passed
+```
+
+## Human decisions
+
+- One threshold everywhere: high and critical advisories fail, lower ones are printed.
+- A record is per package version: when a recorded package changes version and its advisory still applies, the audit fails until the record is updated.
+- Files left by an earlier build never change the result: the audit judges only what the build of the current sources produces.
 
 ## Known gaps
 
@@ -68,9 +84,9 @@ Grade: 2
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: no user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code): `test/build/auditShipped.test.ts`, `test/embed/shippedLists.test.ts`
+- [x] Requirements: `SwRS-MDOKFSTUDIO-DELIV-052` added (`scripts/audit-shipped.mjs`, `test/build/auditShipped.test.ts`), markers in code and tests, `just requirements-update`
+- [x] Changelog: no user-facing change
+- [x] Local gates: at `a5604ca`, `just audit` passed, `pytest test/build` 1026 passed, `just requirements-ids-check` passed, `just check` passed every step but `unit`, where one page test timed out on an older race unrelated to this change; `just unit` run again: 8623 passed, 0 failed
+- [x] Review: at a5604ca (carried from f1423db)
 - [ ] CI green
