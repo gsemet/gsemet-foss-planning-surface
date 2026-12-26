@@ -35,7 +35,7 @@ npm run test:walks   ->  out/test/walks/*.test.js
 
 ## Impacts
 
-No visual change: tests, test infrastructure, requirements and documentation only. `just security`, part of `just check`, now also installs dependencies in a temporary copy and packages the extension, which takes under two minutes more on a Windows machine.
+No visual change: tests, test infrastructure, requirements and documentation only. `just security`, part of `just check`, now also installs dependencies in a temporary copy and packages the extension, which takes under two minutes more on a developer machine.
 
 ## Blast radius
 
@@ -57,7 +57,7 @@ Grade: 2. No product code changes, but CI scripts and the shared real-window run
 
 ## Known gaps
 
-- The installed-extension window and the longer jobs have run on a Windows developer machine only; the Linux run in CI and the job time limits are still to be confirmed.
+- The last full run of the real VS Code jobs was at the commit before the final one; the final commit changes only a requirement marker comment in the installed-window test.
 - The bench copies the wiring of the extension's activation, so a fault in that wiring does not fail a bench walk.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
