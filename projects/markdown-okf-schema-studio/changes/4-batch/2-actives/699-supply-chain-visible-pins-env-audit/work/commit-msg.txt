@@ -1,8 +1,6 @@
-build: audit every npm package that ships
+build: record the duration of the audit job and fix its details
 
-Maintainers learn of a new high or critical advisory on any package bundled in
-the VSIX, the embed package or the Copilot canvas plugin, development
-dependencies included. An advisory on a package that does not ship can be
-recorded without hiding the next one.
+The CI guideline gives the measured duration of the job that now audits what
+ships.
 
 Assisted-by: Claude:Sonnet-5.6
