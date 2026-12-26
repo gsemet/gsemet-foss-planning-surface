@@ -1,0 +1,1 @@
+{"verdict":"APPROVE","head":"f9f3f08b56655dcfc823715423e16ae850d16665","blocking":[],"minor":["scripts/unpack_vsix.py:1 stale docstring (same test/build/test_unpack_vsix.py:1)","SwRS-MDOKFSTUDIO-DELIV-035.md:83 installed-VSIX row of S1 has no test","test/walks/bench.ts:318 record.errors never asserted empty"],"confidence":0.78}
