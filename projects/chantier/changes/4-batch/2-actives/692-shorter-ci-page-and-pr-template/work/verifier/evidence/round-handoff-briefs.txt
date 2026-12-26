@@ -1,0 +1,4 @@
+round: exit=0 read=command output -> ['template: <project>/.github/PULL_REQUEST_TEMPLATE.md'] 
+handoff: exit=0 read=command output -> ['template: <project>/.github/PULL_REQUEST_TEMPLATE.md'] 
+brief cr-driver: exit=0 read=brief file -> ['template: <project>/.github/PULL_REQUEST_TEMPLATE.md'] 
+brief coder: exit=0 read=brief file -> [] 

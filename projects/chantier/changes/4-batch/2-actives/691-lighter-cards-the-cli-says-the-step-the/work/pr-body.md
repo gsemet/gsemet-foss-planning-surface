@@ -35,7 +35,6 @@ Grade: 2
 ## Known gaps
 
 - **UNVERIFIED:** The scenario units `parallel` and `stack` were edited but not run locally; the pipeline's scenario job runs them.
-- The `next:` line of `stack --draft` says which CRs to name with the words "read no `do not merge:`", which is loose: a CR just put in draft reads `do not merge: waits for its turn out of draft`. The meaning is: no hold reason.
 - The effect on Drivers' model calls is not proved here; a later cost eval judges it.
 
 <details>

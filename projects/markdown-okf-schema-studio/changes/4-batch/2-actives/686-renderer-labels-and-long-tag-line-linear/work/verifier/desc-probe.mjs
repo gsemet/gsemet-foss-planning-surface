@@ -106,3 +106,19 @@ if (probe === "repeated") {
     }
   }
 }
+
+if (probe === "anchors-parsed") {
+  // normalizeAnchors on the parsed tree of 8,000 consecutive label lines, timed inside a whole render.
+  const transforms = load("head", "mystInlineTransforms");
+  const normalize = transforms.normalizeAnchors;
+  transforms.normalizeAnchors = (root) => {
+    const from = performance.now();
+    const labels = normalize(root);
+    console.log(`normalizeAnchors on the parsed tree: ${ms(from)} ms, ${labels.size} names returned`);
+    return labels;
+  };
+  const { renderMyst } = load("head", "mystRenderer");
+  for (let run = 1; run <= 3; run += 1) {
+    await renderMyst(`${Array.from({ length: 8000 }, (_, i) => `(r${run}l${i})=`).join("\n")}\n\nThe block.\n`);
+  }
+}

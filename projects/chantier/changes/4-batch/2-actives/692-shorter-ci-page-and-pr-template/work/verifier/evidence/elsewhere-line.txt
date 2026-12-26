@@ -1,0 +1,6 @@
+take --environment Mac: exit=0 read=command output -> ['elsewhere: its Driver runs on Mac (help remote-driver)', 'template: shipped (help pr-template pr-template-body)'] 
+handoff: exit=0 read=command output -> ['elsewhere: its Driver runs on Mac (help remote-driver)', 'template: shipped (help pr-template pr-template-body)'] 
+brief cr-driver: exit=0 read=command output -> [] 
+brief coder: exit=0 read=brief file -> [] 
+brief cr-driver sent to Mac: exit=0 lines=82 facts=True -> ['elsewhere: its Driver runs on Mac (help remote-driver)', 'template: shipped (help pr-template pr-template-body)']
+brief coder sent to Mac: exit=0 lines=76 facts=True -> []
