@@ -8,6 +8,16 @@ The machines that can run Drivers were described by editing the planning surface
 - It goes through the page's dry run and Save bar; a refusal shows the hand-written file's words on the row concerned.
 - The file's other keys and comments are kept, and untouched list entries stay byte for byte.
 
+PC, before `7247439` and after `6dc4df2`:
+
+![before PC](https://github.com/user-attachments/assets/93b3ff7c-3613-4a5d-bad2-bcde211e1248)
+![after PC](https://github.com/user-attachments/assets/df39067a-b7b7-4d3c-a397-180bd449be77)
+
+Phone, before `7247439` and after `6dc4df2`:
+
+![before phone](https://github.com/user-attachments/assets/df1bd5b9-0414-44b8-99f0-704a368cff08)
+![after phone](https://github.com/user-attachments/assets/60afa2c8-98e9-4a3f-b492-2b2e66b88b41)
+
 ## Blast radius
 
 The change adds a write path to the planning surface's `chantier.yaml`; a plain `git revert` restores the previous page and API.
@@ -53,12 +63,12 @@ A change counts from the next `take` and stops no Driver. A renamed machine must
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `6dc4df2`: None: the PR's CI is the pre-push gate
-- [ ] Evidence
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `6dc4df2`: None: the PR's CI is the pre-push gate
+- [x] Evidence: before at `7247439`, after at `6dc4df2`
 - [x] Review: approved at `6dc4df2` (the reviewed changes, committed)
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `6dc4df2`
+- [x] CI green at `6dc4df2`
 
 </details>
 
