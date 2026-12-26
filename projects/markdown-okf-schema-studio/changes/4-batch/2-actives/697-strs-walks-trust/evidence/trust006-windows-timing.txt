@@ -1,0 +1,35 @@
+TRUST-006 test time, gathered for static-windows of PR 835 (head 73c9c54)
+
+CI, from job logs and out/reports/check/security.log:
+  base  run 51943424373 static-windows: security step 110.4 s, release-tests 203.6 s, job 5m13
+  head  run 51963048467 static-windows: security step 528.8 s, release-tests 220.4 s, job 10m48; TRUST-006 test 483.7 s
+  head  run 51963048467 static (Linux): security step 80.3 s; TRUST-006 test 76.3 s
+  cold npm cache on a Windows runner, npm ci on D: 20 s (run 51959635388 static-windows), 30 s (static-windows-unit)
+
+Developer machine, warm npm cache (work/debugger/time-phases.mjs):
+  copy tracked files           3.0 s
+  npm ci (warm cache)          40.4 s
+  npm run compile              4.4 s
+  npm run bundle               5.8 s
+  vsce package                 7.8 s
+  package_secret_scan          17.5 s
+  package_content_check        0.1 s
+  unpack_vsix                  0.4 s
+  remove the temporary copy    6.5 s
+
+Developer machine, empty npm cache:
+  copy tracked files           5.1 s
+  npm ci (empty cache)         38.6 s
+  npm run compile              4.4 s
+  npm run bundle               5.5 s
+  vsce package                 9.7 s
+  package_secret_scan          16.9 s
+  package_content_check        0.1 s
+  unpack_vsix                  0.3 s
+  remove the temporary copy    6.7 s
+
+npm cache seen by the test's npm (work/debugger/probe-npm-cache.mjs):
+  runner environment : cache = %TEMP%\probe-npm-cache-TiB51W\runner-cache
+  after the filter   : cache = %LOCALAPPDATA%\npm-cache
+  npm run hands down : npm_config_cache = %TEMP%\probe-npm-cache-TiB51W\runner-cache
+  filter keeping it  : cache = %TEMP%\probe-npm-cache-TiB51W\runner-cache

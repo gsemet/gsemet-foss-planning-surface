@@ -1,0 +1,4 @@
+runner environment : cache = %TEMP%\probe-npm-cache-TiB51W\runner-cache
+after the filter   : cache = %LOCALAPPDATA%\npm-cache
+npm run hands down : npm_config_cache = %TEMP%\probe-npm-cache-TiB51W\runner-cache
+filter keeping it  : cache = %TEMP%\probe-npm-cache-TiB51W\runner-cache

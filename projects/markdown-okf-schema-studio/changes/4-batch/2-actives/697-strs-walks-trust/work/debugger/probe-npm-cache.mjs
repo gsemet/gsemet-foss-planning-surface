@@ -24,4 +24,13 @@ const filtered = Object.fromEntries(Object.entries(runner).filter(([name]) => !/
 
 console.log("runner environment : cache =", get(runner, "cache"));
 console.log("after the filter   : cache =", get(filtered, "cache"));
+// The test runs below `npm run test:security`: what that npm hands its scripts, then the filter that
+// keeps npm_config_cache.
+fs.writeFileSync(path.join(work, "package.json"), JSON.stringify({ scripts: { show: "node show.mjs" } }));
+fs.writeFileSync(path.join(work, "show.mjs"), "console.log(process.env.npm_config_cache)\n");
+const handed = spawnSync(process.execPath, [cli, "run", "--silent", "show"], { cwd: work, env: runner, encoding: "utf8" }).stdout.trim();
+console.log("npm run hands down : npm_config_cache =", handed);
+const kept = Object.fromEntries(Object.entries({ ...runner, npm_config_cache: handed })
+  .filter(([name]) => !/^(?:npm_(?!config_cache$)|init_cwd$|node_test_context$)/iu.test(name)));
+console.log("filter keeping it  : cache =", get(kept, "cache"));
 fs.rmSync(work, { recursive: true, force: true });
