@@ -1,6 +1,6 @@
 ## Summary
 
-The preview renders a large document in parts ("chunks") and keeps the result of each part, so that typing only redoes the part that changed. Past 256 chunks, those caches evicted each chunk just before it was read again, so every keystroke rendered, sanitized and highlighted the whole document (about 2 s at 400 chunks, 44,800 lines). The caches now keep everything of the document rendered last.
+The preview renders a large document in parts ("chunks") and keeps the result of each part, so that typing only redoes the part that changed. Past 256 chunks, those caches evicted each chunk just before it was read again, so every keystroke rendered and sanitized the whole document again (about 2 s at 400 chunks, 44,800 lines); past 400 code blocks, it also highlighted them all again. The caches now keep everything of the document rendered last.
 
 ## Deliverables
 
@@ -46,8 +46,8 @@ On the code before this change, the new tests of the second render and of the on
 No visual change: the page is the same HTML, produced faster.
 
 - Memory: each cache can now hold the whole document rendered last, about one document more than before.
-- With two previews open, both over the bound, the first keystroke after going from one to the other renders the evicted part again. The next ones are fast. The same holds for the side-by-side view of changed blocks, which renders the HEAD text with the same caches; the chunks both texts have stay.
-- In a document rendered in chunks, only the chunks rendered again read their highlighted code. Past 400 code blocks, the first edit in another chunk highlights that chunk's blocks again.
+- With two previews open, both over the bound, the first keystroke after going from one to the other renders the evicted part again. The next ones are fast. The same holds for the side-by-side view of changed blocks, which renders the last committed text (HEAD) with the same caches; the chunks both texts have stay.
+- In a document rendered in chunks, only the chunks rendered again read their highlighted code. Past 400 code blocks, the first edit in another chunk can highlight that chunk's blocks again.
 
 ## Blast radius
 
@@ -57,13 +57,13 @@ Grade: 2. The cache class and the three render paths are shared by the preview, 
 
 ## Autonomous decisions
 
-- When the highlighter is already loaded, a render counts for the highlight cache from its start, not from its first code block, so that another render ending first cannot evict blocks it is about to read. The highlighter still loads only for a document that has a code block.
+- When the highlighter is already loaded, a render counts for the highlight cache from its start, not from its first code block, so that another render ending first cannot evict blocks it is about to read. When the highlighter loads does not change: a document with no code, inline or in a block, does not load it.
 
 ## Known gaps
 
 - The preview's render worker stops after 5 idle minutes and loses its caches: the next render is a full one.
 - The whole document is still sent from the worker to the extension host at each keystroke.
-- A render that is stopped ends the worker, which empties its caches. A newer request stops a running render only when that render has run longer than the larger of 1 s and twice the last build, and the first build always finishes; the real case is the first render after the idle stop.
+- A render that is stopped ends the worker, which empties its caches. A newer request stops a running render only when that render has run longer than the larger of 1 s and twice the last build, and the first build always finishes; for example the first render after the idle stop.
 - A document larger than the caches is not part of the performance campaign or the performance indicators; a separate change adds it.
 - Typing latency and memory growth were not measured in a real VS Code window: the figures above are Node measurements of the render and sanitize steps.
 
