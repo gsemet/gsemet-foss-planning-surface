@@ -1,0 +1,8 @@
+build: patch the shipped nanoid, show vendor pins and ignore .env
+
+A change to the pinned versions and checksums of the vendored files can be read
+as old and new lines in git. A .env file is no longer committed by accident and
+stays out of the packaged extension. The nanoid that ships inside Excalidraw no
+longer has a known advisory.
+
+Assisted-by: Claude:Sonnet-5.6
