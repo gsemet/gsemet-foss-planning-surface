@@ -1,0 +1,24 @@
+
+before (base)
+| row | placement 5 | placement 50 | render 5 | render 50 |
+| top level | 1 | 1 | 5 | 5 |
+| quote | 6 | 51 | 20 | 155 |
+| admonition | 6 | 51 | 20 | 155 |
+| list item | 11 | 101 | 35 | 305 |
+| between two items | 11 | 101 | 35 | 305 |
+| card | 11 | 101 | 35 | 305 |
+| list inside an admonition | 16 | 151 | 50 | 455 |
+no run, edit mode on: scans of one refresh = 0
+5 runs, edit mode off: scans of one refresh = 0
+
+after (head)
+| row | placement 5 | placement 50 | render 5 | render 50 |
+| top level | 1 | 1 | 5 | 5 |
+| quote | 1 | 1 | 5 | 5 |
+| admonition | 1 | 1 | 5 | 5 |
+| list item | 1 | 1 | 5 | 5 |
+| between two items | 1 | 1 | 5 | 5 |
+| card | 1 | 1 | 5 | 5 |
+| list inside an admonition | 1 | 1 | 5 | 5 |
+no run, edit mode on: scans of one refresh = 0
+5 runs, edit mode off: scans of one refresh = 0
