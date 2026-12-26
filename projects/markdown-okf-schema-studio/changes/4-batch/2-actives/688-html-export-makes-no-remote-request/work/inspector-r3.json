@@ -1,0 +1,1 @@
+{"verdict":"APPROVE","head":"0a076aa77e3a522374d22c4dfd48b3b1a6be79e0","blocking":[],"minor":["src/core/export/remoteReferences.ts:203: contrived loss: a SMIL relative path such as `to=\"image(copy(2)).png\"` now reads as an unknown function inside `image()` and is dropped, though the specification keeps relative paths; not worth another round."],"confidence":0.92}

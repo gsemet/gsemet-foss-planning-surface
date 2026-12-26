@@ -1,0 +1,8 @@
+fix: keep an exported HTML file from contacting a remote server
+
+A chart could make a file made by Export to HTML call a remote server each time
+it was opened, which gave that server the reader's address and the time. An
+exported file now carries its own security policy and no remote reference other
+than the links the reader clicks. Files exported before must be exported again.
+
+Assisted-by: Claude:Sonnet-5.6
