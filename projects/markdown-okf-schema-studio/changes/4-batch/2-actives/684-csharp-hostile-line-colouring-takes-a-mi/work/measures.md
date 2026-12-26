@@ -105,7 +105,8 @@ timed test line takes more than 10 s, at least twice the limit.
 | `f(int[` + `, ` (64) | 14.2 s |
 | the 14 others | still running when stopped |
 
-C1_DURATIONS
+Rewritten, in the `unit` step of `just check` (698 s wall time, all steps in parallel): the timed tests
+took 3 to 777 ms, so the limit is at least 6 times above them.
 
 ## C5: replacements removed
 
