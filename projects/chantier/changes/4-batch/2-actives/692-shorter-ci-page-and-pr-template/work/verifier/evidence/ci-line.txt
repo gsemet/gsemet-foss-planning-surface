@@ -1,0 +1,20 @@
+warning: in the working copy of 'chantier.yaml', LF will be replaced by CRLF the next time Git touches it
+== ci.beside_gate: true
+-- take
+ci: beside the long gate (repository): push at the approved round, run the long gate while CI runs (`help ci-beside-gate`)
+template: shipped (help pr-template pr-template-body)
+-- handoff
+ci: beside the long gate (repository): push at the approved round, run the long gate while CI runs (`help ci-beside-gate`)
+template: shipped (help pr-template pr-template-body)
+-- playbook
+ci: beside the long gate (repository): push at the approved round, run the long gate while CI runs (`help ci-beside-gate`)
+warning: in the working copy of 'chantier.yaml', LF will be replaced by CRLF the next time Git touches it
+== ci.beside_gate: false
+-- take
+template: shipped (help pr-template pr-template-body)
+-- handoff
+template: shipped (help pr-template pr-template-body)
+-- playbook
+== key absent (project p)
+-- handoff CR-101: ci: lines = 0
+-- playbook: ci: lines = 0

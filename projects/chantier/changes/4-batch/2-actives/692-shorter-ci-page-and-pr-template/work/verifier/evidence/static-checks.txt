@@ -1,0 +1,74 @@
+== C2: files holding the pipeline-job rule
+['references/topics/ci.md']
+moved bullet differs only by the pointer: True
+ci-beside-gate.md equals base minus that bullet: True
+ci-beside-gate-t3code.md equals base minus that bullet: True
+ci-no-check.md unchanged: True
+== C6: the template
+markdown block identical: True bytes 2077
+The rules unchanged: True
+The template section word for word: True
+headings left in pr-template.md: ['## Scope and precedence', '## The rules']
+pr-audit.md unchanged: True
+== C7: the card's list
+base list 17 bytes 1053
+head list ['retake', 'restart', 'trouble-git', 'trouble-remote', 'pr-extras'] bytes 319
+-- session-shell: card=["un `gate <cr> --stop` on another CR's gate, or on yours while its result can still count (`help trouble-gate`)"]
+     cr-path=[]
+     cli=[]
+     roles keep cr-driver: True
+-- ci: card=['then `help ci` and `host end-turn-background`']
+     cr-path=[]
+     cli=[]
+     roles keep cr-driver: True
+-- conflicts: card=[]
+     cr-path=['Conflict resolver, `help conflicts`']
+     cli=[]
+     roles keep cr-driver: True
+-- handback-other: card=['Never say `context:` otherwise, but for a hand-back the host asks for (`help handback-other`)']
+     cr-path=[]
+     cli=[]
+     roles keep cr-driver: True
+-- trouble-worker: card=[]
+     cr-path=['Failures: `help trouble-worker`']
+     cli=[]
+     roles keep cr-driver: True
+-- remote-driver: card=[]
+     cr-path=[]
+     cli=['commands/facts.py:149', 'status/away.py:74']
+     roles keep cr-driver: True
+-- trouble-gate: card=["un `gate <cr> --stop` on another CR's gate, or on yours while its result can still count (`help trouble-gate`)"]
+     cr-path=[]
+     cli=[]
+     roles keep cr-driver: True
+-- lease: card=[]
+     cr-path=[]
+     cli=['commands/push.py:56', 'core/leases.py:253', 'core/leases.py:259', 'core/leases.py:287']
+     roles keep cr-driver: True
+-- refused-push: card=['publish except by `$CHANTIER push <cr> --lease <n>`, or retry a refusal by another means (`help refused-push`)']
+     cr-path=[]
+     cli=['commands/push.py:182']
+     roles keep cr-driver: True
+-- steering-messages: card=['- A `[foreman→driver <cr>]` message is always answered (`help steering-messages`)']
+     cr-path=[]
+     cli=[]
+     roles keep cr-driver: True
+-- pr-template: card=[]
+     cr-path=['names, by the rules of `help pr-template` (`template: shipped`: `help pr-template pr-template-body`, one call)']
+     cli=['commands/facts.py:159']
+     roles keep cr-driver: True
+-- pr-audit: card=[]
+     cr-path=['md` once against the audit list (`help pr-audit`']
+     cli=[]
+     roles keep cr-driver: True
+== C8: help pointers
+pointers read: 584
+not a topic: []
+topic files with no topic: []
+readings with no file: []
+ci {"readings": [{"claude": "topics/ci-wait.md", "copilot": "topics/ci-wait.md", "t3code": "topics/ci-wait-t3code.md"}, "topics/ci.md"], "roles": ["cr-driver", "pruning-driver", "stack-driver", "release-driver"], "trigger": "CI runs on the pushed head"}
+ci-beside-gate {"readings": [{"claude": "topics/ci-beside-gate.md", "copilot": "topics/ci-beside-gate.md", "t3code": "topics/ci-beside-gate-t3code.md"}], "roles": ["cr-driver", "pruning-driver", "release-driver"], "trigger": "the `ci: beside the long gate` line"}
+ci-no-check {"readings": ["topics/ci-no-check.md"], "roles": ["cr-driver", "pruning-driver", "stack-driver", "release-driver"], "trigger": "the forge lists no check"}
+pr-template {"readings": ["pr-template.md"], "roles": ["cr-driver", "pruning-driver", "chief-of-staff"], "trigger": "writing `pr-body.md`: the scope and the rules"}
+pr-template-body {"readings": ["topics/pr-template-body.md"], "roles": ["cr-driver", "pruning-driver", "chief-of-staff"], "trigger": "`take`'s `template: shipped` line"}
+own-pr-template {"readings": ["topics/own-pr-template.md"], "roles": ["chief-of-staff"], "trigger": "the user wants their own PR template"}

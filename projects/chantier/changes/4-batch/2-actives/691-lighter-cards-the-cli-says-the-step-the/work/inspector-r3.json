@@ -1,0 +1,1 @@
+{"verdict":"FIX-REQUIRED","head":"af47f2abb66148bad61a20171dc9956d12e9a521","blocking":["driver_steps.py:89: STACK_IN_DRAFT limits carried changes to a release's, but stack --out-of-draft also refuses a CR carrying any dropped or abandoned CR's changes (held_reason, marked)"],"minor":["test_stack_hold.py:279: use startswith to pin the next: line"],"confidence":0.88}
