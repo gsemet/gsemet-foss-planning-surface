@@ -32,10 +32,14 @@ Two functions of the renderer, used for every page; a plain `git revert` restore
 
 Grade: 1
 
+## Autonomous decisions
+
+- The new requirement scenario for the anchor icons was to say that no id is duplicated. It says that an icon does not repeat an id that a heading or figure already carries, and a known issue records repeated labels: the rendered HTML had to stay the same.
+
 ## Known gaps
 
 - Other very long lines can still be slow: the citation and role scans of the upstream `markdown-it-myst` on one long line are not changed.
-- The footnote tail is not changed.
+- The work on the footnotes at the end of a page is not changed.
 - Thousands of unclosed tags still overflow the stack.
 - A label written on two paragraphs, or on two headings, still repeats its id in the page, as before. It is now recorded as a known issue of the requirement.
 - Neighbouring scans of the same kind were found and not fixed:
@@ -44,7 +48,7 @@ Grade: 1
   | --- | --- | --- |
   | `FOOTNOTE_SYNTAX` in `incrementalRender.ts` | `[^` repeated | expression alone: 50 KB 2.4 s, 100 KB 10.1 s |
   | `DIRECTIVE_NAME_OR_LABEL` in the same file | `:name: a`, many spaces, `b` | expression alone: 50 KB 3.1 s, 100 KB 12.9 s |
-  | `BRACKET_TEXT` in the same file | `[` repeated | expression alone: 50 KB and 100 KB did not finish in several minutes |
+  | `BRACKET_TEXT` in the same file | `[` repeated | expression alone: 50 KB 4.1 s, 100 KB 20.5 s |
   | `normalizeAnchors` in `mystInlineTransforms.ts` | consecutive labels with no block between them | each label walks over the labels after it; 8,000 labels took 458 ms |
 
 - The gain per keystroke in a real VS Code window was not measured; only the two functions were timed.
