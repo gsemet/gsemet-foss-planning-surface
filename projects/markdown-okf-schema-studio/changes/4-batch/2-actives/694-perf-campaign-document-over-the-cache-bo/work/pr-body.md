@@ -20,6 +20,18 @@ The new figure is a detailed figure, not a performance indicator, and it never f
 - `src/core/render/incrementalRender.ts`: the cache bound is exported so that a test can compare the document with it. No behaviour change.
 - `CONTRIBUTING.md`, `docs/how-we-test.md`, `justfile` comment.
 
+Existing assertions changed, all in `test/build/perfCampaign.test.ts` and all because the default run has three more launches:
+
+- "with no argument ...": the title, the launch names (`chunks-1` to `chunks-3` added), and the journeys, now asserted as the default journeys for the three `2m` launches and `live` for the three `chunks` launches.
+- "the page-open journey still runs first ...": "open first" is asserted on the three `2m` launches only, since `chunks` has no `open` journey.
+- "long waits and slow launches ...": `chunks-1` now starts in the time left and is cut by the budget, so the launch names, the launches not run, the waits, the time left, the totals and the summary line changed.
+- "--budget-minutes sets ...": the 10 minute run also launches `chunks-1`.
+- "a launch that begins at 25 % of load ...": the three per-launch lists have six entries.
+
+## Known gaps
+
+- With `--profile` and no document or journey, the `chunks` launches run before the `2m` profile launch, so a short budget can drop that profile rather than `chunks`.
+
 ## Impacts
 
 No visual change and nothing changes for users of the extension. The default campaign takes longer.
