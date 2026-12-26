@@ -57,7 +57,7 @@ Grade: **2**. The export and the preview's sanitizer are shared code: a referenc
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates at `015252d`: `just check` passed
-- [x] Review: approved, committed as `015252d`
-- [x] Verified at `015252d`
-- [x] CI green at `015252d`
+- [x] Local gates at `015252d`, before the restack: `just check` passed
+- [x] Review: approved, committed as `015252d`, and the restack at `42c6a97`
+- [x] Verified at `42c6a97`
+- [x] CI green at `42c6a97`
