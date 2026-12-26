@@ -12,7 +12,7 @@ Apart from the fixes above, `okfreq trace`, `okfreq update-coverage` and the key
 
 **Upgrade note:** a project with requirements in force that lack a marker now sees warnings, and `okfreq validate --json` lists them in `warnings`.
 
-This pull request is stacked on the branch of #103, which has since merged.
+This pull request was rebased onto `main` after #103 merged.
 
 ## Type of Change
 
@@ -24,20 +24,20 @@ This pull request is stacked on the branch of #103, which has since merged.
 
 ## Checklist
 
-- [x] I have run `just preflight` and all checks pass (at `f062ed3`, Windows, Python 3.12)
+- [x] I have run `just preflight` and all checks pass (Windows, Python 3.12, before a clean rebase onto `main`; the head is now `661a085`)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
 
 ## Verification
 
-- Review approved at `bac9373` (carried from `daf5f8f`: changelog commit and clean rebase), and the documentation correction on top of it, committed as `f062ed3`.
-- Behaviour verified at `f062ed3` (the documentation correction judged there, the rest carried from `bac9373`) by the real commands on disposable projects, and by following the installed gardening skill on a project with planted defects (the same agent planted and audited them, so it was not a blind audit).
-- No CI: no check listed at `f062ed3`.
+- Review approved, the documentation correction included, and carried over a clean rebase onto `main` (head `661a085`, each commit's patch unchanged).
+- Behaviour verified before that rebase by the real commands on disposable projects, and by following the installed gardening skill on a project with planted defects (the same agent planted and audited them, so it was not a blind audit).
+- No CI: no check listed at `661a085`.
 
 ## Known gaps
 
-- No CI run at this head, because the workflow only runs for pull requests against `main`; the 16 POSIX acceptance tests, skipped by the Windows run, have not run.
+- No CI run at this head: the workflow runs for pull requests against `main`, and this one was retargeted to `main` after its last push. The 16 POSIX acceptance tests, skipped by the Windows run, have not run.
 - A scope folder given as an absolute path outside the project that does not exist still gives the `missing directory` warning with its full path, which the wording of the configuration reference does not cover.
 - The JSON report still copies the configured scope folders, absolute ones included, as before this change.
 - With a `(?i)` `markers.id_pattern` and StRS main paths, `okfreq generate-report --html-single` still fails; it already failed on such a pattern before.
@@ -49,4 +49,4 @@ This pull request is stacked on the branch of #103, which has since merged.
 
 ## Internal references
 
-CR-127, batch-03. Stacked on the CR-126 branch.
+CR-127, batch-03.
