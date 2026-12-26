@@ -43,7 +43,7 @@ def run(args, *, quiet=False, base=None, cwd=None):
     command = [str(OKFREQ)]
     if base is not None:
         env["PYTHONPATH"] = str(Path(base) / "src")
-        command = [str(PYTHON), "-c", "from okf_schema.okfreq.cli import main; main()"]
+        command = [str(PYTHON), "-c", "from okf_schema.okfreq.cli import okfreq; okfreq(prog_name='okfreq')"]
     done = subprocess.run(
         command + [str(a) for a in args],
         capture_output=True,

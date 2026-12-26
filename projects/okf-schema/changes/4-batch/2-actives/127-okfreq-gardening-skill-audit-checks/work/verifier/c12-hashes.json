@@ -1,0 +1,23 @@
+{
+ "AGENTS.md": "057832de155815e3835c1c6e878d7bf9a89241cd0e0e2cd116009ab8ad1232f5",
+ "CHANGELOG.md": "5f77892a8f1af16019933b27d5ee817415d5aa168102da34a51b4495f3660ee1",
+ "README.md": "8366a7f3e951cf8917816743866fcae5f9193c52c8afa27d47ee2d306fa32594",
+ "requirements/config.yml": "6113f62e78f510c4b012ef86b17b8ca023389d7369656aeae36ba4a333202721",
+ "src/notes.py": "8e1045dc5e4033a786eefaba2e4bb0b9f298cc08846735f380e16412c23e6b7e",
+ "tests/test_notes.py": "5d104bf04df4dddd5a022a3d90b164f1d9a303dd1eab4d9f82c1f20af860b8a9",
+ "requirements/guidelines/project.guidelines.md": "a61757e22b7e069a7f317ac799c1d844135a9859dc66cab685d751af1ad280cc",
+ "requirements/guidelines/requirements.guidelines.md": "7bf58c1c516a3ce8fe9b0075dd05d09a17f4d5b94e56c2851a07219e036550aa",
+ "requirements/tiers/index.md": "048aeb917d44cfa57dc2e8da5f9654d97def1a6a21fc65d55235a60d0690361f",
+ "requirements/tiers/log.md": "5b94a755dab5bb0f95252a3ed3255cc03a529c77c70b334e5736aad66460487c",
+ "requirements/tiers/strs/index.md": "5e058a37ac3ff703de9c687d25bd17e6427f58ced4c131106f45ad460f5073ec",
+ "requirements/tiers/strs/StRS-default-001.md": "1e9a7d05ee017855976f54925e94528293226dff1284fb357fdaea898834ef64",
+ "requirements/tiers/strs/StRS-default-002.md": "bcd675f9ecf2849eb7ddc2a3cbcd434787780ad43e8c70d2b40eb0ce4507c619",
+ "requirements/tiers/swrs/index.md": "7b4f93b989d8cd1f32f300462361ba587b9e25aa575978a92981c5dd60d213cb",
+ "requirements/tiers/swrs/SwRS-default-001.md": "aab7da79338d5cf16b0223cb4236e391d3e405bc65c4acc61eb058ea85fe8e5b",
+ "requirements/tiers/swrs/SwRS-default-002.md": "725e891e9bca8311041832ba07ba6461280dc9f69247a30894fa42602cc29e00",
+ "requirements/tiers/swrs/SwRS-default-003.md": "a996134f68e4b5f1b25a89e10fd7500e5989d86794de3d29cee51ed053f96645",
+ "requirements/tiers/swrs/SwRS-default-004.md": "6d21dd8c1b56b1c20795acf338fa2528a5393632ee57c251cfdd6c25270f8ab1",
+ "requirements/tiers/_schema/base.schema.yaml": "232cd909c85b21ecd00a87d87439c1226a57b55df60e9ae233e5430d66fa95ff",
+ "requirements/tiers/_schema/strs.schema.yaml": "b3447f7490d10c7601512c7ad8be8bfb1a8df60753d299270ddfef6158ce16f8",
+ "requirements/tiers/_schema/swrs.schema.yaml": "e36ac3e70174b33e20be600cf78fec63f23faec4ccb1734365e7b4ffd663a4c0"
+}
