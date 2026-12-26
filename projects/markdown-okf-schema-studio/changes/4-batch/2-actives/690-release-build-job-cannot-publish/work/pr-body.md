@@ -21,7 +21,7 @@ flowchart LR
 | --- | --- | --- |
 | Job that runs the build | holds the OIDC token and writes releases | `contents: read`, no environment |
 | Job that holds the token | installs the whole project lock | installs only the publish tools, from their own lock, with install scripts off |
-| Dry run | none | `gh workflow run release.yml -f dry_run=true` builds and publishes nothing |
+| Dry run | none | `gh workflow run release.yml --ref <branch> -f tag=<existing tag> -f dry_run=true` builds and publishes nothing |
 
 The published files, their destinations and the order of publication are unchanged.
 
@@ -30,6 +30,8 @@ The published files, their destinations and the order of publication are unchang
 - `.github/workflows/release.yml`: `package` gathers the VSIX, the embed package, the release notes and their images, and hands over their sha256 list as a job output. `publish` fails on a changed, missing or extra file and on an empty list, then publishes. `comment-issues` follows `publish`. New input `dry_run`, off by default, skips `publish`.
 - `.github/release-tools/`: a private `package.json` and lock holding `@vscode/vsce` and `ovsx` at exact versions, covered by Dependabot and `just update`. `ovsx` leaves the root lock.
 - `CONTRIBUTING.md` and the release guideline: the two jobs, what to do when a job fails, and the manual publication commands, which now run from `.github/release-tools/`.
+- Existing release tests named the job `package` for the publication steps or listed the jobs of the workflow. They now point to `publish` and keep their intent, because the publication moved there.
+- The `release-notes` artifact upload of `package` overwrites its earlier copy, so a failed build job can be run again.
 - CI guideline, rule 1 ("no inline scripts beyond these calls"): a named exception for the checksums and the file check of `release.yml`. The publishing job runs no project script, so the check cannot move to the `justfile` or to `scripts/`, and both halves of the hand-over are read and tested together.
 
 ## Impacts
@@ -47,10 +49,15 @@ The release works before and after these steps.
 
 Grade: 3. It changes how releases are published. A plain revert restores the single job; a failure of the new hand-over shows only at the next release, before anything is published.
 
+## Autonomous decisions
+
+- The `release-notes` upload gets `overwrite: true`: without it, running a failed `package` job again could collide with the artifact of the first attempt.
+- `ovsx` is locked at 1.5.0, the version the root lock held when this change was written.
+
 ## Known gaps
 
 - The checksums protect the hand-over between the jobs, not the content of the build: a compromised build dependency can still alter the VSIX it builds.
-- The job that holds the token still installs and runs the third-party packages of the publish tools.
+- The job that holds the token still installs and runs the third-party packages of the publish tools: `npm ci` adds 164 of them on a Linux x64 install (their lock lists 195 entries, all platforms included).
 - The `tag` job of `ci.yml` and `copilot-plugin-candidate.yml` still run project code in a job that can write to the repository; they are not changed here.
 - Only the next release proves the first steps of `publish` on the runner (tool install, artifact download, checksums passed between jobs, file check), the OIDC exchange with both registries, the writing of the GitHub release and the comments on closed issues. A failure in those first steps publishes nothing.
 

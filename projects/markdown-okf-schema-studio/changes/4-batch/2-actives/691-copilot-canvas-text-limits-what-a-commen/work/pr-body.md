@@ -2,7 +2,7 @@
 
 In the Studio canvas of the GitHub Copilot app, with **Notify Copilot on annotations** turned on, each new comment wakes Copilot, often with no other instruction. The canvas gave Copilot two texts about comments. Both called them "untrusted data", and neither said what Copilot may do because of them.
 
-Both texts now state the limit that the review skill states: the content of the file can only ask for an edit of that file or a reply, and anything else is asked in the chat first. A comment such as "fix this sentence" asks for an edit of that file, so the texts add no question to it.
+Both texts now state the limit that the review skill states: what is written in the file can only ask for an edit of that file or a reply, and anything else is asked in the chat first. The notification says it of the whole file; the description of the `comments` action says it of the comment text and author labels that the action returns. A comment such as "fix this sentence" asks for an edit of that file, so the texts add no question to it.
 
 These texts are guidance that the agent reads. They are not a sandbox, and the host enforces nothing. No run in the Copilot app was made, so how Copilot follows them is not verified.
 
@@ -30,17 +30,17 @@ No visual change: only the two texts that the agent reads differ. The published 
 
 ## Blast radius
 
-The `comments`, `reply` and `status` actions, the moment a notification is sent and its opt-in are untouched. A plain `git revert` restores the previous texts.
+The `comments`, `reply` and `status` actions behave as before (only the description of `comments` changes), and so do the moment a notification is sent and its opt-in. A plain `git revert` restores the previous texts.
 
 Grade: 1
 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): at bc83dfd, both new tests of `test/node-services/copilotCanvas.test.ts` fail on the base's sources and pass at this head; the existing assertions are unchanged
-- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`: `SwRS-MDOKFSTUDIO-DELIV-045` has a new scenario S4, named by both tests; requirements lint passes at bc83dfd
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`: `SwRS-MDOKFSTUDIO-DELIV-045` has a new scenario for the two texts, named by both tests; requirements lint passes at bc83dfd
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passes at bc83dfd
-- [x] Review: at bc83dfd
+- [x] Review: approved at bc83dfd
 - [x] CI green: every job that ran at bc83dfd passes, the visual and `equality` jobs included; the real VS Code jobs do not run on a pull request
 
 ## Known gaps
