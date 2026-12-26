@@ -1,0 +1,6 @@
+head 66a494917dc167c2d1480695fba8b64b95a9795c
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ audit --omit=dev --audit-level=high
+found 0 vulnerabilities
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ --prefix examples/embed-vite audit --omit=dev --audit-level=high
+found 0 vulnerabilities
+exit 0
