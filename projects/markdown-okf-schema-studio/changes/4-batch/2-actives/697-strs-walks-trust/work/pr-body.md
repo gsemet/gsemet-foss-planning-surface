@@ -46,7 +46,7 @@ Grade: 2. No product code changes, but CI scripts and the shared real-window run
 - [ ] New or changed tests (they fail on the previous code): each walk on the bench failed under a temporary break of the product code, since reverted
 - [ ] Requirements: no behaviour change; one delivery requirement, the markers and the requirements guidelines are updated
 - [ ] Changelog: no user-facing change
-- [ ] Local gates:
+- [ ] Local gates: `just check` passed
 - [ ] Review
 - [ ] CI green
 
@@ -59,3 +59,5 @@ Grade: 2. No product code changes, but CI scripts and the shared real-window run
 
 - The installed-extension window and the longer jobs have run on a Windows developer machine only; the Linux run in CI and the job time limits are still to be confirmed.
 - The bench copies the wiring of the extension's activation, so a fault in that wiring does not fail a bench walk.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
