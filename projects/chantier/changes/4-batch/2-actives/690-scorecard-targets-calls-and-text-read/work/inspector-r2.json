@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "72474399ac441a3310a5037b345778944fc04070", "blocking": [], "minor": ["pr-body: the existing dry-run case does not assert the new figures", "pr-body: Human decisions presents advisors recommendations as the owner choices"], "confidence": 0.92}

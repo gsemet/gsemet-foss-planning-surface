@@ -37,7 +37,7 @@ Grade: 1
 
 ## Human decisions
 
-- A target only, no failing test; CR Driver, stack driver and Foreman; the limit is run 13's measure, as "no higher than"; calls per Driver replaces the Driver-commands target.
+- The owner asked for these advisor recommendations to be applied, without restating this change one by one: a target only, no failing test; CR Driver, stack driver and Foreman; run 13's measure as "no higher than"; calls per Driver replaces the Driver-commands target.
 
 ## Impacts
 
@@ -45,7 +45,7 @@ A run compared `--against` a result saved before this change shows the new figur
 
 ## Test plan
 
-- [x] No new test: the existing `cost-scorecard` dry-run case covers the scorecard.
+- [x] No new test or dry-run case: the existing `cost-scorecard` case still passes, and asserts nothing about the new figure, column, targets or note; they are proved on runs 12 and 13.
 - [ ] Local gates at `<sha7>`
 - [ ] Evidence on runs 12 and 13 at `<sha7>`
 - [ ] Review: approved at `<sha7>`
