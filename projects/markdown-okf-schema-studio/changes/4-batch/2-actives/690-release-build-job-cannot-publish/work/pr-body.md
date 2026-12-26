@@ -27,12 +27,12 @@ The published files, their destinations and the order of publication are unchang
 
 ## Changes
 
-- `.github/workflows/release.yml`: `package` gathers the VSIX, the embed package, the release notes and their images, and hands over their sha256 list as a job output. `publish` fails on a changed, missing or extra file and on an empty list, then publishes. `comment-issues` follows `publish`. New input `dry_run`, off by default, skips `publish`.
+- `.github/workflows/release.yml`: `package` gathers the VSIX, the embeddable Studio package, the release notes and their images, and hands over their sha256 list as a job output. `publish` fails on a changed, missing or extra file and on an empty list, then publishes. `comment-issues` follows `publish`. New input `dry_run`, off by default, skips `publish`.
 - `.github/release-tools/`: a private `package.json` and lock holding `@vscode/vsce` and `ovsx` at exact versions, covered by Dependabot and `just update`. `ovsx` leaves the root lock.
 - `CONTRIBUTING.md` and the release guideline: the two jobs, what to do when a job fails, and the manual publication commands, which now run from `.github/release-tools/`.
 - Existing release tests named the job `package` for the publication steps or listed the jobs of the workflow. They now point to `publish` and keep their intent, because the publication moved there.
 - The `release-notes` artifact upload of `package` overwrites its earlier copy, so a failed build job can be run again.
-- CI guideline, rule 1 ("no inline scripts beyond these calls"): a named exception for the checksums and the file check of `release.yml`. The publishing job runs no project script, so the check cannot move to the `justfile` or to `scripts/`, and both halves of the hand-over are read and tested together.
+- CI guideline, rule 1 ("no inline scripts beyond these calls"): a named exception for the checksums and the file check of `release.yml`, which also covers the three inline steps the workflow already had. The publishing job runs no project script, so the check cannot move to the `justfile` or to `scripts/`, and both halves of the hand-over are read and tested together.
 
 ## Impacts
 
@@ -64,12 +64,12 @@ Grade: 3. It changes how releases are published. A plain revert restores the sin
 
 ## Test plan
 
-- [x] New or changed tests: `test/build/test_release_split.py`; on a copy of the base tree the release tests report 34 failures (at 6af9f9f), and `just release-tests` passes 1016 tests at 6af9f9f
-- [x] Requirements: one SwRS added, two updated, markers in tests, `just requirements-update`
+- [x] New or changed tests: `test/build/test_release_split.py`; the release tests of this pull request, run on a copy of the base tree, report 34 failures (at 6af9f9f), and `just release-tests` passes 1016 tests at 6af9f9f
+- [x] Requirements: one software requirement (SwRS) added, two updated, markers in tests, `just requirements-update`; `just requirements-lint` passes at 6af9f9f
 - [x] Changelog: no user-facing change
 - [x] Local gates at 6af9f9f: `just check`, where every step passed but one timing test of the review skill (untouched here) under load; `just release-tests` run again passes 1016 tests
-- [x] Publish tools from their own lock: `npm ci --ignore-scripts` from an empty folder, also with `--os=linux --cpu=x64`, and `actionlint` on `release.yml` reports nothing on either side (at 6af9f9f, carried from a37865b)
-- [x] Review: approved at 6af9f9f (carried from a37865b)
+- [x] Publish tools from their own lock: `npm ci --ignore-scripts` from an empty folder, also with `--os=linux --cpu=x64`, and `actionlint` on `release.yml` reports nothing on either side (at 6af9f9f)
+- [x] Review: approved at 6af9f9f
 - [x] CI green at 6af9f9f: every required job passes; the jobs that need a real VS Code window do not run on a pull request
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
