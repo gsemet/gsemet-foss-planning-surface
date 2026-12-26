@@ -1,0 +1,13 @@
+docs(okfreq): teach how to write a requirement, a scope and a standard
+
+The requirements guideline that okfreq init installs now says how to write a
+title, a statement and a user need in each tier, what a scope is, and what to
+specify when the product relies on a published standard. The title
+description of a new project's schema, the okfreq-setup skill and the
+documented commands agree with it.
+
+Run okfreq init --force to get it in an existing project: the schema, the
+configuration and the requirements are left as they are.
+
+Assisted-by: Claude:Sonnet-5.6
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>

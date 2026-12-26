@@ -22,10 +22,10 @@ The runtime, the agent skills, the scaffold guidance, the requirements and the e
 
 ## Checklist
 
-- [x] I have run `just preflight` and all checks pass (at 6740cb9)
+- [x] I have run `just preflight` and all checks pass (at d9831ec)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
-- [x] My changes generate no new warnings (at 6740cb9)
+- [x] My changes generate no new warnings (at d9831ec)
 
 ## Autonomous decisions
 

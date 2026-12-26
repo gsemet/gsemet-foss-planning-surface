@@ -33,7 +33,7 @@ proc, url = board(HEAD, work)
 try:
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        for size, width, height, dpr, phone in (("pc", 1400, 860, 1, False), ("phone", 375, 812, 1, True), ("dpr3", 1100, 800, 3, False)):
+        for size, width, height, dpr, phone in (("pc", 1400, 4000, 1, False), ("phone", 375, 5000, 1, True), ("dpr3", 1100, 4000, 3, False)):
             for project in ("mobile-app", "shop-api"):
                 ctx = context(browser, work, width, height, dpr, phone)
                 page = open_page(ctx, url, project)
@@ -42,7 +42,8 @@ try:
                     page.mouse.move(1, 1)
                     page.evaluate("document.activeElement?.blur()")
                     page.wait_for_timeout(400)
-                    page.locator(".ticket").screenshot(path=str(SCRATCH / name), animations="disabled", caret="hide")
+                    box = page.locator(".ticket").bounding_box()
+                    page.screenshot(path=str(SCRATCH / name), clip=box, animations="disabled", caret="hide")
                     return SCRATCH / name
 
                 a, b = snap("a.png"), snap("b.png")

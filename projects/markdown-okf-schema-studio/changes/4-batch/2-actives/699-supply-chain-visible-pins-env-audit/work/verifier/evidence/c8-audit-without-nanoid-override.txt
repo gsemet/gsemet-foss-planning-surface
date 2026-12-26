@@ -1,0 +1,38 @@
+head f8b0fb6b1f6a86d33b692f224bc0a67a28737d6a (copy in out/c8, nanoid override removed, lock updated, npm ci)
+start 2026-12-26 20:52:49
+0
++-- @excalidraw/excalidraw@0.18.1
+| +-- @excalidraw/mermaid-to-excalidraw@2.2.2
+| | `-- nanoid@4.0.2
+| `-- nanoid@3.3.3
+`-- myst-parser@1.8.1
+  +-- myst-common@1.13.0
+  | `-- nanoid@5.1.16
+  `-- myst-directives@1.8.1
+    `-- nanoid@5.1.16 deduped
+
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ audit --omit=dev --audit-level=high
+found 0 vulnerabilities
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ --prefix examples/embed-vite audit --omit=dev --audit-level=high
+found 0 vulnerabilities
+fnm exec -- node scripts/audit-shipped.mjs
+audit of what ships: building the VSIX (esbuild.mjs)
+audit of what ships: building the embed package (scripts/embed-package.mjs)
+audit of what ships: building the Copilot canvas plugin (scripts/copilot-canvas.mjs)
+audit of what ships: VSIX 273 packages, embed package 281 packages, Copilot canvas plugin 283 packages
+  low advisory GHSA-238p-pmpm-9mq7 (https://github.com/advisories/GHSA-238p-pmpm-9mq7, KaTeX: Existing prototype pollution can bypass trust restrictions) on katex@0.16.47, which does not ship, recorded: This version comes only through @excalidraw/mermaid-to-excalidraw, which scripts/excalidraw-bundle.mjs replaces with an empty module.
+  high advisory GHSA-r5fr-rjxr-66jc (https://github.com/advisories/GHSA-r5fr-rjxr-66jc, lodash vulnerable to Code Injection via `_.template` imports key names) on lodash-es@4.17.21, which does not ship, recorded: This version comes only through @excalidraw/mermaid-to-excalidraw, which scripts/excalidraw-bundle.mjs replaces with an empty module.
+  moderate advisory GHSA-xxjr-mmjv-4gpg (https://github.com/advisories/GHSA-xxjr-mmjv-4gpg, Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions) on lodash-es@4.17.21, which does not ship, recorded: This version comes only through @excalidraw/mermaid-to-excalidraw, which scripts/excalidraw-bundle.mjs replaces with an empty module.
+  moderate advisory GHSA-c859-jr93-m5j4 (https://github.com/advisories/GHSA-c859-jr93-m5j4, minimatch: minimatch.escape() output matches more or less than the literal input) on minimatch@10.2.6, which does not ship, recorded: Only the development tools @vscode/vsce and @stryker-mutator/core use it; no build puts it in what ships.
+  moderate advisory GHSA-g3hv-75wg-m249 (https://github.com/advisories/GHSA-g3hv-75wg-m249, minimatch has potential denial of service via globparts amplification) on minimatch@10.2.6, which does not ship, recorded: Only the development tools @vscode/vsce and @stryker-mutator/core use it; no build puts it in what ships.
+  high advisory GHSA-28wg-ghj8-5hjv (https://github.com/advisories/GHSA-28wg-ghj8-5hjv, nanoid: non-secure generators can loop indefinitely with negative size) on nanoid@4.0.2, which does not ship, not recorded
+  high advisory GHSA-2v37-7h3g-55p8 (https://github.com/advisories/GHSA-2v37-7h3g-55p8, nanoid: custom generators can loop indefinitely when size is zero) on nanoid@4.0.2, which does not ship, not recorded
+  moderate advisory GHSA-mwcw-c2x4-8c55 (https://github.com/advisories/GHSA-mwcw-c2x4-8c55, Predictable results in nanoid generation when given non-integer values) on nanoid@3.3.3, which ships in the VSIX, embed package, Copilot canvas plugin
+  moderate advisory GHSA-mwcw-c2x4-8c55 (https://github.com/advisories/GHSA-mwcw-c2x4-8c55, Predictable results in nanoid generation when given non-integer values) on nanoid@4.0.2, which does not ship, not recorded
+  high advisory GHSA-xwg4-73v4-xw9w (https://github.com/advisories/GHSA-xwg4-73v4-xw9w, nanoid: Integer Overflow or Wraparound) on nanoid@4.0.2, which does not ship, not recorded
+audit of what ships: failed
+  high advisory GHSA-28wg-ghj8-5hjv (https://github.com/advisories/GHSA-28wg-ghj8-5hjv, nanoid: non-secure generators can loop indefinitely with negative size) on nanoid@3.3.3, which ships in the VSIX, embed package, Copilot canvas plugin
+  high advisory GHSA-2v37-7h3g-55p8 (https://github.com/advisories/GHSA-2v37-7h3g-55p8, nanoid: custom generators can loop indefinitely when size is zero) on nanoid@3.3.3, which ships in the VSIX, embed package, Copilot canvas plugin
+  high advisory GHSA-xwg4-73v4-xw9w (https://github.com/advisories/GHSA-xwg4-73v4-xw9w, nanoid: Integer Overflow or Wraparound) on nanoid@3.3.3, which ships in the VSIX, embed package, Copilot canvas plugin
+error: recipe `audit` failed on line 264 with exit code 1
+exit 1
