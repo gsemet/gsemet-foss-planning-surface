@@ -30,9 +30,11 @@ Grade: 2
 - **UNVERIFIED:** the printed `glab repo create` command was not run (`glab` is not installed); its form comes from GitLab's documentation.
 - **UNVERIFIED:** the printed `gh repo create` command was not run against GitHub; only its flags were checked against `gh repo create --help`.
 - The move between two drives is simulated in tests, not run on a second drive.
-- **UNVERIFIED:** the whole flow on real repositories (bare remote, removal merged, fast-forward pull) was not run.
+- The whole flow (bare remote, removal merged, fast-forward pull) was run on temporary local repositories, not on a forge.
 - A write landing between a file's last comparison and its removal would not be seen.
 - If the process is killed while it deletes the old folder, a second run refuses without giving a way out; nothing is lost.
+- The refusal for a linked surface worktree prints angle brackets around the path to pass; remove them when copying it.
+- The local long gate ran on Windows; Linux is covered by CI, and macOS runs only after the merge.
 
 <details>
 <summary>Details</summary>
@@ -62,11 +64,11 @@ A new command, `migrate`, and new lines in `init`'s output. It is refused throug
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: None yet: the PR's CI is the pre-push gate
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [x] Local gates at `ed1b0cd`: `just scenario` on Windows passed
+- [x] Evidence: before at `1299304`, after at `ed1b0cd`: on the base, `init` with no remote prints no creation command and there is no `migrate`
 - [x] Review: approved at `ed1b0cd`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `ed1b0cd`
+- [x] CI green at `ed1b0cd`
 
 </details>
 

@@ -9,8 +9,8 @@ import time
 from fixtures import make
 from h import ROOT, clean, env, git, write
 
-BASE = __import__("pathlib").Path("C:/Users/gaeta/Projets/chantier.worktrees/batch-37-CR-692")
-HEAD = __import__("pathlib").Path("C:/Users/gaeta/Projets/chantier.worktrees/batch-37-CR-694")
+BASE = __import__("pathlib").Path.home() / "Projets/chantier.worktrees/batch-37-CR-692"
+HEAD = __import__("pathlib").Path.home() / "Projets/chantier.worktrees/batch-37-CR-694"
 SHA = {"base": BASE, "head": HEAD}
 s = ROOT / "s"
 

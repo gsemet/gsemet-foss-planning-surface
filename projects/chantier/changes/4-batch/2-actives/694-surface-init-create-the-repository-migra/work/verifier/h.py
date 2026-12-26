@@ -11,7 +11,7 @@ from pathlib import Path
 
 WORK = Path(__file__).resolve().parents[1]
 ROOT = WORK / "scratch" / "v"
-WORKTREE = Path("C:/Users/gaeta/Projets/chantier.worktrees/batch-37-CR-694")
+WORKTREE = Path.home() / "Projets/chantier.worktrees/batch-37-CR-694"
 EVIDENCE = WORK / "verifier" / "evidence"
 
 
