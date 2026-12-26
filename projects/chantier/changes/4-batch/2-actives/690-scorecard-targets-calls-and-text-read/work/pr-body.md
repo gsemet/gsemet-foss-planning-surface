@@ -50,7 +50,7 @@ A run compared `--against` a result saved before this change shows the new figur
 - [x] Evidence on runs 12 and 13 at `6d443cd`: before at `7247439`, after at `6d443cd`
 - [x] Review: approved at `6d443cd`
 - [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] CI green at `6d443cd`
 
 </details>
 
