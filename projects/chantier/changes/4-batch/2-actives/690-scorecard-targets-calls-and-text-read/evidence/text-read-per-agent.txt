@@ -1,0 +1,28 @@
+characters one agent read, by kind (cost_scorecard.read_agent); text read = brief + help + card
+
+## run 13
+
+| agent | CR | brief | help | card | text read |
+| --- | --- | --- | --- | --- | --- |
+| foreman | batch | 19309 | 26874 | 0 | 46183 |
+| cr-driver | CR-101 | 15701 | 25753 | 0 | 41454 |
+| cr-driver | CR-102 | 13250 | 23027 | 0 | 36277 |
+| cr-driver | CR-103 | 16633 | 27892 | 0 | 44525 |
+| cr-driver | CR-104 | 27114 | 25207 | 0 | 52321 |
+| cr-driver | CR-105 | 15117 | 34963 | 0 | 50080 |
+| stack-driver | batch | 11406 | 29537 | 0 | 40943 |
+
+## run 12
+
+| agent | CR | brief | help | card | text read |
+| --- | --- | --- | --- | --- | --- |
+| foreman | batch | 21774 | 23304 | 0 | 45078 |
+| cr-driver | CR-101 | 18546 | 18986 | 0 | 37532 |
+| cr-driver | CR-102 | 18968 | 23957 | 0 | 42925 |
+| cr-driver | CR-103 | 14048 | 27454 | 0 | 41502 |
+| cr-driver | CR-104 | 10121 | 17620 | 0 | 27741 |
+| stack-driver | batch | 16098 | 26799 | 0 | 42897 |
+| cr-driver | CR-105 | 17613 | 31962 | 0 | 49575 |
+| cr-driver | CR-104 | 10750 | 22047 | 0 | 32797 |
+| stack-driver | batch | 9363 | 9655 | 0 | 19018 |
+| stack-driver | batch | 8977 | 27414 | 0 | 36391 |

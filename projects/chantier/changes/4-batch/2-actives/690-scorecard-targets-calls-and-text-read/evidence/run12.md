@@ -89,15 +89,15 @@ This eval does not show what a real CR costs: run 13 cost $2.19 per CR, batch-37
 | characters read, help and cards | inspector | 3876 |
 | characters read, help and cards | verifier | 3533 |
 | characters read, help and cards | conflict-resolver | 0 |
-| characters read, briefs and help, highest agent | run | 49575 |
-| characters read, briefs and help, highest agent | foreman | 45078 |
-| characters read, briefs and help, highest agent | cr-driver | 49575 |
-| characters read, briefs and help, highest agent | stack-driver | 42897 |
-| characters read, briefs and help, highest agent | retro-critic | 33404 |
-| characters read, briefs and help, highest agent | coder | 5172 |
-| characters read, briefs and help, highest agent | inspector | 8837 |
-| characters read, briefs and help, highest agent | verifier | 14641 |
-| characters read, briefs and help, highest agent | conflict-resolver | 6620 |
+| characters read, briefs, help and cards, highest agent | run | 49575 |
+| characters read, briefs, help and cards, highest agent | foreman | 45078 |
+| characters read, briefs, help and cards, highest agent | cr-driver | 49575 |
+| characters read, briefs, help and cards, highest agent | stack-driver | 42897 |
+| characters read, briefs, help and cards, highest agent | retro-critic | 33404 |
+| characters read, briefs, help and cards, highest agent | coder | 5172 |
+| characters read, briefs, help and cards, highest agent | inspector | 8837 |
+| characters read, briefs, help and cards, highest agent | verifier | 14641 |
+| characters read, briefs, help and cards, highest agent | conflict-resolver | 6620 |
 | help requests (topics and --help) | run | 55 |
 | help requests (topics and --help) | foreman | 12 |
 | help requests (topics and --help) | cr-driver | 23 |
@@ -334,9 +334,9 @@ This eval does not show what a real CR costs: run 13 cost $2.19 per CR, batch-37
 - `unknown` first-call-tokens (help-cut): the baseline real-foreman run 8 is not given; target: no role's highest first-call tokens above run 8's for that role
 - `unknown` audit-judge (help-cut): the baseline real-foreman run 8 is not given; target: audit checks failed and judge fails no more than run 8's
 - `missed` driver-calls (bookkeeping): calls_highest 62; target: model calls per CR Driver <= 45 (the highest Driver)
-- `met` driver-text-read (targets): text_read_highest 49575; target: characters of briefs and help read per CR Driver <= 52,321 (the highest agent), run 13's measure
-- `missed` stack-driver-text-read (targets): text_read_highest 42897; target: characters of briefs and help read by the stack driver <= 40,943 (the highest agent), run 13's measure
-- `met` foreman-text-read (targets): text_read_highest 45078; target: characters of briefs and help read by the Foreman <= 46,183 (the highest agent), run 13's measure
+- `met` driver-text-read (targets): text_read_highest 49575; target: characters of briefs, help and cards read per CR Driver <= 52,321 (the highest agent), run 13's measure
+- `missed` stack-driver-text-read (targets): text_read_highest 42897; target: characters of briefs, help and cards read by the stack driver <= 40,943 (the highest agent), run 13's measure
+- `met` foreman-text-read (targets): text_read_highest 45078; target: characters of briefs, help and cards read by the Foreman <= 46,183 (the highest agent), run 13's measure
 - `met` worker-threads (native-workers): worker_threads 0; target: workers started as threads: 0
 - `met` driver-effort (effort): effort medium 6; target: every CR Driver's records carry effort `medium`
 - `missed` worker-effort (effort): coder medium 7, inspector high 2, medium 10, verifier high 5, medium 16, conflict-resolver high 1, medium 2; target: every worker's records carry its host's default effort (Claude `medium`, T3 Code `high`)
