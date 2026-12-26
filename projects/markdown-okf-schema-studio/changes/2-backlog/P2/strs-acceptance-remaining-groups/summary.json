@@ -1,14 +1,15 @@
 {
   "schema": 1,
-  "title": "Use case walks: every StRS path shows Tested by and Accepted by",
-  "summary": "Grilled for batch-16, last of the split after the 13 strs-walks-<scope>: strict coverage mode, waiver under both columns, and a check refusing a path with no Tested by. Specification to write.",
+  "title": "Use case walks: strict coverage mode and a check on both columns",
+  "summary": "Last change of the series, after the 14 others: strict coverage mode, a check in just requirements-lint that refuses a path with no Tested by or no Accepted by and a scenario with no test, and the waiver shown under both columns. Specified; two questions for the Chief of Staff.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "4abb0f06e0239de3cb686b8e008444ab47f001da78b4e8685a5eccb6b8f2f5f2",
     "02-answers.md": "5aaac478cb477064e4b95498562c5665336a13ba68e595c5fb990831b148ea66",
+    "03-change-spec.md": "7b5ff351bd1862b9f09e5a7de7df5721420497ba163236e7030a15f00651099e",
     "intake/request.md": "13d7d9fcc5ce15e78339e3f44d734e75787e4537668be2ddad970580f51fb243"
   },
-  "summarized": "2026-12-26T08:42:06Z"
+  "summarized": "2026-12-26T09:00:10Z"
 }
