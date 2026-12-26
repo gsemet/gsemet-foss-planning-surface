@@ -22,7 +22,7 @@ Nothing was written. Pass --yes to apply.
 
 - `okfreq move ID --scope SCOPE` moves one requirement; `okfreq move --from FILE` moves many from a mapping of ID to scope.
 - Nothing is written without `--yes`.
-- A failure or a Ctrl-C puts every file back; a file that cannot be put back is named with its copy.
+- A failure or a Ctrl-C puts every file back; a file that cannot be put back is named with its copy. This does not hold for read-only files on Windows (see Known gaps).
 - The reference page, the shipped requirements guideline and the `okfreq` skills name the command as the only way to change an ID.
 - `okfreq new` and `okfreq retire` now share their allocation, `retired_ids` and log code with `move`. One visible difference for `retire`: it adds the retired IDs to `config.yml` as text, so long values and lists are no longer folded again.
 
@@ -64,6 +64,7 @@ Nothing was written. Pass --yes to apply.
 
 ## Known gaps
 
+- **Bug, not fixed:** on Windows, a read-only file that `move` must write or remove makes it fail and leave copies of project files in the system temporary folder. When that file is the requirement being moved, the new file also stays beside the old one, and the message says to delete it (seen at c0b1cf7).
 - **UNVERIFIED:** on Linux, a source file keeps its executable bit and line endings; the CI jobs run only for pull requests against `main`.
 - A Markdown reference-link definition in an unusual place (destination on the next line, inside a quote or a list item, right after a multi-line HTML comment or indented code) gets the new ID but its relative path is not recomputed; the reference page says so.
 - A configured source or test folder given as an absolute path outside the project is not scanned: its markers keep the old ID, and `move` does not say so.
