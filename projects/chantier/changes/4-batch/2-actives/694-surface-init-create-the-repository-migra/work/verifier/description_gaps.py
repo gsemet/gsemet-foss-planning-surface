@@ -4,6 +4,7 @@ nothing lost. The kill is an audit hook that ends the process at the second requ
 
 import contextlib
 import io
+import json
 import os
 import shutil
 import stat
@@ -11,7 +12,9 @@ import subprocess
 import sys
 
 from fixtures import make, refused, surface
-from h import EVIDENCE, ROOT, WORKTREE, clean, env, git, sh, tree, write
+from h import EVIDENCE, ROOT, clean, env, sh, tree, write
+
+from chantier.core import clock
 
 
 def writable(function: object, path: str, _: object) -> None:
@@ -20,9 +23,14 @@ def writable(function: object, path: str, _: object) -> None:
 
 
 def main() -> None:
-    print("head", git("rev-parse", "HEAD", cwd=WORKTREE, quiet=True).strip() if False else "")
     s = ROOT / "s"
     surface("s")
+
+    state = s / ".git" / "chantier" / "board.json"
+    state.parent.mkdir(parents=True, exist_ok=True)
+    entry = {"pid": os.getpid(), "started": clock.now(), "state": "synced"}
+    state.write_text(json.dumps({"plansync": entry}), encoding="utf-8")
+    print("planning sync: a prepared entry of this live process")
 
     make("z", crs=("Alpha",))
     agents = ROOT / "z" / ".agents"

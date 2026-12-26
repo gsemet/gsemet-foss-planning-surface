@@ -1,0 +1,27 @@
+planning sync: a prepared entry of this live process
+### .agents itself is a link
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\z migrate
+error: migrate: <tmp>/z/.agents is a link, which migrate does not follow: nothing written; put the folder it points to in its place, then run migrate again
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\z migrate --yes
+error: migrate: <tmp>/z/.agents is a link, which migrate does not follow: nothing written; put the folder it points to in its place, then run migrate again
+-> exit 2
+
+clone and surface project unchanged: True 
+
+### killed while deleting the old folder
+-> exit 9
+requests before: 2, left in the source: 1
+every request is whole in the target: True
+### the second run
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\k migrate
+error: migrate: <tmp>/s/projects/k/changes already holds a plan (1-inbox/alpha and 1 more): nothing written; migrate merges nothing, and no command moves one plan into another
+-> exit 2
+
+$ [s] uv run --no-sync --project <worktree> chantier --project <tmp>\s\projects\k migrate --yes
+error: migrate: <tmp>/s/projects/k/changes already holds a plan (1-inbox/alpha and 1 more): nothing written; migrate merges nothing, and no command moves one plan into another
+-> exit 2
+
+clone and surface project unchanged: True 
+
