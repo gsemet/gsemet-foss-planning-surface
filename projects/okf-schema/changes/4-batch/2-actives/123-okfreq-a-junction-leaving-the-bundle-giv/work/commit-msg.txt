@@ -1,0 +1,13 @@
+fix(okfreq): refuse a junction that leaves the bundle, with exit 2
+
+A directory junction under tiers/ that leads outside the bundle now gives the
+same "Concept path is outside the bundle" refusal as okf-schema, with exit
+code 2, instead of a frontmatter error on a file the project does not own.
+Nothing behind the link is read and nothing is written.
+
+With a symbolic link, index, search, trace, graph, update-coverage, status,
+generate-report and the commands that change requirements now exit 2 where
+they used to work. Python functions that load the requirements raise
+BundleBoundaryError. Copy the content into tiers/, or remove the link.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>

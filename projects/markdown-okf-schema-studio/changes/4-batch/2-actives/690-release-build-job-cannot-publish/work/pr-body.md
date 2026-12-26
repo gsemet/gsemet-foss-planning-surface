@@ -70,7 +70,7 @@ Grade: 3. It changes how releases are published. A plain revert restores the sin
 - [x] Requirements: one software requirement (SwRS) added, two updated, markers in tests, `just requirements-update`; `just requirements-lint` passes in CI at a5698cc
 - [x] Changelog: no user-facing change
 - [x] Local gates at a5698cc: `just release-tests` passes 1016 tests
-- [x] Publish tools from their own lock: `npm ci --ignore-scripts` from an empty folder, also with `--os=linux --cpu=x64`, and `actionlint` reports nothing on `release.yml`, on the base branch or on this one (at a5698cc)
+- [x] Publish tools from their own lock: `npm ci --ignore-scripts` from an empty folder, also with `--os=linux --cpu=x64`, and `actionlint` reports nothing on `release.yml`, on the base branch or on this one (run at 789b81a; these files are the same at a5698cc)
 - [x] Review: approved at a5698cc
 - [x] CI green at a5698cc: every required job passes; the jobs that need a real VS Code window do not run on a pull request
 
