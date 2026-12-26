@@ -6,9 +6,11 @@ On the published requirements site, every path of the 18 preview use cases shows
 
 The change also gives a test to each of the 92 preview scenarios (SwRS) that no test marks today.
 
+It corrects one sentence of the contract: the use case PREVIEW-003 promises a list that the product does not show after a failed render (section 6).
+
 The product does not change: nothing under `src/` is edited.
 
-This change comes after `strs-walks-trust` (CR-697), which builds the walk bench `test/walks/`.
+This change comes after `strs-walks-trust` (CR-697), which builds the walk bench `test/walks/` and the script `test:walks`.
 
 ## Words
 
@@ -18,10 +20,11 @@ This change comes after `strs-walks-trust` (CR-697), which builds the walk bench
 - **Accepted by**: a walk marked `@accepts_req <StRS-ID>#S<n>`, in real VS Code.
 - **Walk bench**: `test/walks/bench.ts` of CR-697. The Studio's real host logic, over files in memory, drives the built page in Chromium.
 - **Port**: an interface of `src/host-api/` through which the Studio's host logic reaches VS Code.
+- **Simulated window**: `test/walks/vscodeWindow.ts`, built by `strs-walks-workspace` (CR-703). It runs the Studio's real host code, `src/host-vscode/` included, over an in-memory `vscode` module.
 
 ## Decisions
 
-All are the owner's, from the grill of the parent item and of `strs-walks-trust`.
+They come from the grill of the parent item, of `strs-walks-trust`, of the series and of this change. All are the owner's, except those marked "Griller".
 
 | Decision | What it means here |
 | --- | --- |
@@ -35,8 +38,12 @@ All are the owner's, from the grill of the parent item and of `strs-walks-trust`
 | One test may carry both markers when the product is the built package (walks-trust-Q2) | Not used: the product of these use cases is the editor. |
 | The waiver shows at the final coverage-mode switch (walks-trust-Q1) | Nothing about the waiver is built here. |
 | Any other exception to the strict marker rule goes to the owner | None is needed. The coder stops if one seems to be. |
+| Correct the text of PREVIEW-003 S1 here, path steps and diagram (walks-preview-Q1, 2026-12-26) | The last good page stays, marked stale, with the reason. Section 6 gives the text. |
+| A walk may run over the simulated window (walks-workspace-Q2, 2026-12-26) | Used by the five walks that need a text editor, if CR-703 is merged when this change starts (section 1). Only VS Code is simulated. The acceptance walks the path in real VS Code. |
+| The walks run by their own script, `test:walks`, in the job `visual-3` (Griller) | Section 5. Not in `test:breakout` of `visual`. No job is added. Past three quarters of the job's limit, the walks are spread over the visual jobs. |
+| An act made outside the page, and a state set before the walk, are simulated inputs, within the strict marker rule (Griller) | On the bench: the typing, the undo, the cursor and the scroll in the text editor, a setting changed, the place chosen in the save dialog, the reduced-motion preference. The acceptance makes them for real. |
 
-## State at `c1884361`
+## State at `98d52a9f`
 
 - 18 live StRS, 28 paths. PREVIEW-001, PREVIEW-004 and PREVIEW-005 are approved, the others proposed.
 - One path is accepted already and stays as it is: PREVIEW-012 S1 (`test/integration/findInPreview.test.ts`).
@@ -46,6 +53,8 @@ All are the owner's, from the grill of the parent item and of `strs-walks-trust`
 - 77 SwRS, all proposed, with 418 scenarios, 92 of them with no test marker.
 - The e2e groups `rendering-core`, `layout-width`, `theme-zoom` and `toolbar-navigation` exist in `test/shared/e2eGroups.ts`, with no acceptance file.
 
+Other changes of the batch may touch this area. The coder counts again on the base of the pull request: a path or an unmarked scenario they add is part of this change.
+
 ## What changes
 
 ### 1. What the walk bench gains
@@ -54,7 +63,7 @@ These are additions to `test/walks/bench.ts`, each one an option that the other 
 
 | Addition | Why |
 | --- | --- |
-| **A text editor beside the preview**, in memory, behind the `TextEditors` and `Navigation` ports. It has a document, a first visible line, a height and a cursor. A walk scrolls it, moves its cursor and types in it. When the Studio asks to show a document, the editor opens it with the line selected and becomes the active one. | PREVIEW-001 S1, 015 S1, 016 S1, 017 S1 and S2 |
+| **A text editor beside the preview**, in memory, behind the `TextEditors` and `Navigation` ports. It has a document, a first visible line, a height and a cursor. A walk scrolls it, moves its cursor, types in it and undoes; the undo is announced with the reason `undo`, as the document port defines it. When the Studio asks to show a document, the editor opens it with the line selected and becomes the active one. | PREVIEW-001 S1, 015 S1, 016 S1, 017 S1 and S2 |
 | **Settings that change.** The walk sets a setting as the reader does, and the session hears of it. | PREVIEW-005 S2, 013 S2, 017 S2 |
 | **A preview closed and opened again**, with the same workspace storage. | PREVIEW-005 S1, 008 S1, 009 S1, 010 S1 |
 | **The save dialog.** The walk chooses the place when the Studio asks for one. This is the reader's answer, not the host's. | PREVIEW-018 S1 |
@@ -62,7 +71,7 @@ These are additions to `test/walks/bench.ts`, each one an option that the other 
 
 **Rule for the text editor.** The bench tells the session of a change of the editor by the events that `src/host-vscode/activation.ts` connects: active editor, visible editors, visible lines, document. It holds no logic of its own about following, pairing or scrolling: that stays in `src/session/`. A walk acts on the editor and on the page only.
 
-If `strs-walks-workspace` is merged first with its VS Code window in memory, these five walks use that window, and the text editor above is not built.
+**If CR-703 is merged when this change starts**, the five walks of the first row use its simulated window, and the text editor above is not built. The window already opens files, types, scrolls, moves the cursor and changes a setting. What a walk still lacks, such as the undo, is added to it under its own rules: each behaviour names the real-window test that shows VS Code doing the same. Question 1 asks whether to wait for CR-703.
 
 ### 2. The 28 paths
 
@@ -74,10 +83,10 @@ If `strs-walks-workspace` is merged first with its VS Code window in memory, the
 
 | Path (`StRS-MDOKFSTUDIO-...`) | The walk | Accepted in |
 | --- | --- | --- |
-| PREVIEW-001 S1, edit and see the preview follow | Type in the text editor: the page shows the unsaved text, and the file on the disk is unchanged. Then undo (on the bench, an edit by another tool): the changed block glows, and the glow goes. | `rendering-core` |
+| PREVIEW-001 S1, edit and see the preview follow | Type in the text editor: the page shows the unsaved text, and the file on the disk is unchanged. Then undo in the text editor, with a real key in the acceptance: the changed block glows, and the glow goes. | `rendering-core` |
 | PREVIEW-001 S2, read text of any script | A document in Arabic and in English, with no direction given: its Arabic paragraph, heading, list item, quote and table cell are aligned to the right, the English ones to the left. | `rendering-core` |
 | PREVIEW-002 S1, show an included file | A document includes a Markdown file: its content stands in place of the directive, and each of its blocks maps to the line of the directive. | `projectFeatures.test.ts` |
-| PREVIEW-003 S1, a render fails after a good one | A good page lists a warning with its file and line. An edit makes the next render fail: the page stays, "Preview is stale" shows with the reason. See the note below and question 1. | `rendering-core` |
+| PREVIEW-003 S1, a render fails after a good one | A good page shows. An edit makes the next render fail: the page stays, and the status region shows "Preview is stale" with the reason. The walk follows the corrected text of section 6. See the note below. | `rendering-core` |
 | PREVIEW-003 S2, a construct needs a full build | A document holds an unknown directive: a placeholder shows its name and its body, and the status region lists the warning with its line. | `rendering-core` |
 | PREVIEW-004 S1, a wide table | A table wider than the pane, in Margin: it scrolls in its own box to its last column, and the page does not scroll sideways. | `layout-width` |
 | PREVIEW-004 S2, long words and URLs | A document of long words and long URLs: the page does not scroll sideways, in the three width modes, the four themes, and a wide and a narrow pane. | `layout-width` |

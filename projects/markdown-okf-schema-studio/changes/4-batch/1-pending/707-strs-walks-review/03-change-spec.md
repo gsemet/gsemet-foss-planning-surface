@@ -10,7 +10,7 @@ The change also gives a test to each of the 69 review scenarios (SwRS) that no t
 
 The product does not change: nothing under `src/` or `skills/` is edited.
 
-This change comes after `strs-walks-trust` (CR-697), which builds the walk bench, and after `strs-walks-workspace`, which builds the simulated VS Code window (question 1).
+This change comes after `strs-walks-trust` (CR-697), which builds the walk bench and the script `test:walks`, and after `strs-walks-workspace` (CR-703), which builds the simulated VS Code window.
 
 ## Words
 
@@ -19,25 +19,27 @@ This change comes after `strs-walks-trust` (CR-697), which builds the walk bench
 - **Tested by**: a walk marked `@tests_req <StRS-ID>#S<n>`, outside `test/integration/`.
 - **Accepted by**: a walk marked `@accepts_req <StRS-ID>#S<n>`, in real VS Code.
 - **Walk bench**: `test/walks/bench.ts` of CR-697. The Studio's real host logic, over files in memory, drives the built page in Chromium.
-- **Simulated VS Code window**: `test/walks/vscodeWindow.ts` of `strs-walks-workspace`. An in-memory `vscode` module around all the Studio's real host code, over a temporary folder on the disk.
+- **Simulated VS Code window**: `test/walks/vscodeWindow.ts` of CR-703. An in-memory `vscode` module around all the Studio's real host code, over a temporary folder on the disk.
 - **Comments file**: `<document>.comments.json`, the older place of review threads, next to the document.
 
 ## Decisions
 
-They come from the grill of the parent item, of `strs-walks-trust` and of the series. All are the owner's, except those marked "Griller".
+They come from the grill of the parent item, of `strs-walks-trust`, of the series and of this change. All are the owner's, except those marked "Griller".
 
 | Decision | What it means here |
 | --- | --- |
 | Every declared path, both columns | The 15 paths each get a "Tested by" and an "Accepted by". |
 | A use case that cannot be tested takes a waiver | None is planned. The owner agrees to each one, one by one; being slow or expensive is no reason. |
 | One change per product scope (strs-acceptance-Q1) | Only the `review` scope is walked here. |
-| A path that goes through the host is "Tested by" the bench running the real host logic in memory (Q2) | 14 paths. REVIEW-008 S1 goes through no host: its product is the review skill (section 3, question 2). |
+| A path that goes through the host is "Tested by" the bench running the real host logic in memory (Q2) | 14 paths. REVIEW-008 S1 goes through no host: its product is the review skill (section 3). |
 | Existing partial tests first, SwRS markers kept (Q3) | 6 of the 11 missing acceptances complete an existing test. New tests fill the gaps. |
 | CI unchanged (Q4) | Acceptance and integration run on pushes to `main` and on demand. |
 | Strict marker rule unchanged (2026-11-26) | A walk makes every step through the product: no page message posted by the test, no test hook, no faked answer of the host. |
 | One test may carry both markers when the product is the built package (walks-trust-Q2) | Not used. |
 | The waiver shows at the final coverage-mode switch (walks-trust-Q1) | Nothing about the waiver is built here. |
-| Any other exception to the strict marker rule goes to the owner | See question 2. |
+| In REVIEW-008 S1 only, the test plays the agent by running the commands of the shipped review skill (walks-review-Q2) | Section 3, in both columns. No other path uses it. |
+| Any other exception to the strict marker rule goes to the owner | None is planned. |
+| This change also waits for `strs-walks-workspace` (walks-review-Q1, Griller) | `depends.json` names it beside `strs-walks-trust`. |
 | A walk may run over a simulated VS Code window (walks-workspace-Q2) | 4 walks do: a rename, and the three comparisons with Git (section 1). |
 | The walks run by `test:walks`, in the job `visual-3` (Griller) | No job is added. Past three quarters of its limit, the walks are spread over the visual jobs. |
 | Acts outside the page and states set before the walk are simulated inputs (Griller) | On the bench: typing, saving and undoing in the text editor, renaming a file, and the last commit of a document. The acceptance makes the acts for real. |
@@ -69,13 +71,13 @@ Each is an option that the other walks do not see. If another change of the seri
 
 | Where | Addition | Why |
 | --- | --- | --- |
-| Walk bench | **Undo in the document.** The document keeps a history, and the change is announced with the reason `undo`. `strs-walks-editing` plans the same. | REVIEW-001 S2 |
+| Walk bench | **Undo in the document.** The document keeps a history, and the change is announced with the reason `undo`. `strs-walks-editing` (CR-705) plans the same. | REVIEW-001 S2 |
 | Simulated window | **Rename a file**, as in the Explorer. The file moves on the disk and `onDidRenameFiles` fires. The real-window test that shows VS Code doing the same is the rename of `commentAnchors.test.ts`. | REVIEW-003 S2 |
 | Simulated window | **The built-in Git extension** (`vscode.git`, API version 1), which `createFakeVscode` answers as missing today. The walk makes a real Git repository in its temporary folder and commits the document. The extension gives the commit and the text of `git show`, so no answer is invented. The real-window test is `scenarioIncomingChanges`. | REVIEW-006, REVIEW-007 |
 
 The rename and Git reach the Studio through `src/host-vscode/` (`activation.ts`, `headBaseline.ts`), above the ports of the bench. This is why these four walks use the window: the real code that reads Git then runs.
 
-The rules of CR-697 and of `strs-walks-workspace` hold: a walk acts only on the page, the document or the window. It never posts a message or calls a controller, the activation, the manager or a session.
+The rules of CR-697 and CR-703 hold: a walk acts only on the page, the document or the window. It never posts a message or calls a controller, the activation, the manager or a session.
 
 ### 2. The 15 paths
 
@@ -109,7 +111,7 @@ The rules of CR-697 and of `strs-walks-workspace` hold: a walk acts only on the 
 
 The path has four steps, and none of them needs the Studio: the skill, its watcher and its comment command do them all. The use case itself says that the extension only shows the replies.
 
-**The test plays the agent.** No agent program runs. The test reads the shipped `skills/review/SKILL.md`, takes the commands for the wait and the reply from it, fills in the file and the thread, and runs them. A command that the skill no longer gives fails the walk. The test adds only a shorter `--delay`, a `--timeout` and a `--state-dir` of its own.
+**The test plays the agent** (walks-review-Q2, for this path only). No agent program runs. The test reads the shipped `skills/review/SKILL.md`, takes the commands for the wait, the list and the reply from it, fills in the file and the thread, and runs them. A command that the skill no longer gives fails the walk. As the skill says, the first start of the watcher has `--fresh` and the later ones do not. The test adds only a shorter `--delay`, a `--timeout` and a `--state-dir` of its own.
 
 **"Tested by"**: the first test of `test/core/comments/reviewSkillReply.test.ts`, which holds the marker today, becomes the walk. It uses the one-shot wait:
 
@@ -193,12 +195,12 @@ The rules are those of CR-505:
 
 - `.github/workflows/ci.yml`: the matrix of `acceptance` gains `review-annotations`, in the order of `e2eGroups.ts`. `test/build/test_workflows.py` checks it.
 - The job allows 5 minutes and its test step 3, set from the trust shard alone (another change of the series may have changed them by then). For the first heavy run the branch uses 30 and 20. They are then set from that run by the existing rule: about twice the slowest shard's healthy time, never above 30 and 20, and never raised to make a red run pass.
-- The bench walks run by `test:walks`, in `visual-3`. `strs-walks-workspace` adds the script if it is not there yet, so this change adds only its test file. On `main`, before any walk, `visual-3` took 295 s of its 12 minutes (run 51848920697). Past 9 minutes, the walk files are spread over the visual jobs, each file in one job only.
+- The bench walks run by `test:walks`, in `visual-3`. CR-697 creates the script, so this change adds only its test files. On `main`, before any walk, `visual-3` took 295 s of its 12 minutes (run 51848920697). Past 9 minutes, the walk files are spread over the visual jobs, each file in one job only.
 - No job and no trigger is added.
 
 ### 7. Requirements and documentation
 
-- `requirements/guidelines/project.guidelines.md`, "Benches": `review-annotations` among the groups with an acceptance file; the Git extension and the rename of the simulated window; for REVIEW-008, that the test plays the agent with the commands of the shipped skill, and that its "Tested by" sits with the unit tests.
+- `requirements/guidelines/project.guidelines.md`, "Benches": `review-annotations` among the groups with an acceptance file; the Git extension and the rename of the simulated window; for REVIEW-008 S1 and no other path, that the test plays the agent with the commands of the shipped skill, and that its "Tested by" sits with the unit tests.
 - `docs/how-we-test.md`: the line "Groups with acceptance files", which `test/site/howWeTest.test.ts` checks, and the unit level, which now walks one StRS path.
 - SwRS notes that stop being true are corrected, such as "untested" where a test now exists.
 - `just requirements-update`, its generated files, and a dated entry in `requirements/tiers/log.md`.
@@ -233,7 +235,7 @@ Every check reads the files of the head under test.
 
 - **C1**: a count over the declared paths of the live review StRS gives 15 paths, 15 with a `@tests_req` outside `test/integration/` and 15 with an `@accepts_req`. Over all scopes, paths without "Tested by" are 14 fewer than on the base of the pull request, and paths without "Accepted by" 11 fewer.
 - **C2**: the built site shows, on each of the eight use case pages, at least one file under "Tested by" and one under "Accepted by" for every path.
-- **C3**: `STUDIO_REQUIRE_CHROMIUM=1` with `npm run test:walks` runs the 14 review walks, none skipped, on Windows locally and in the job `visual-3`.
+- **C3**: `STUDIO_REQUIRE_CHROMIUM=1` with `npm run test:walks` runs the 14 review walks, none skipped, on Windows locally and in the job `visual-3` (or in the visual jobs that share the walks).
 - **C4**: each of the 14 bench walks fails when its path is broken. For each one the pull request names the temporary break in `src/` and the assertion that failed; the breaks are not committed. At least one break is in `src/host-vscode/headBaseline.ts` and one in the rename handling of `src/host-vscode/activation.ts`.
 - **C5**: no walk, in either column, posts a page message, sets a hook or calls a controller, the activation, the manager or a session. The pull request gives the search that shows it.
 - **C6**: the text the simulated Git extension gives is the output of `git show` in the walk's own repository, and the pull request names, for the rename and for Git, the real-window test that shows VS Code doing the same.
@@ -254,16 +256,9 @@ Every check reads the files of the head under test.
 - a walk would need a message posted by the test, a test hook or a faked answer to pass;
 - a bench walk passes and the acceptance of the same path fails, or the reverse;
 - a command of the skill needs the network on a runner;
-- the base has no `test/walks/vscodeWindow.ts` when the change starts;
+- the base has no `test/walks/bench.ts`, no `test/walks/vscodeWindow.ts` or no `test:walks` when the change starts;
 - `visual-3` goes past three quarters of its limit and the walks cannot be spread.
 
 ## Questions for the Chief of Staff
 
-1. **Does this change also wait for `strs-walks-workspace`?** `depends.json` names `strs-walks-trust` only. Four walks (REVIEW-003 S2, REVIEW-006 S1, REVIEW-007 S1 and S2) use the simulated VS Code window that `strs-walks-workspace` builds.
-   - **Recommended:** yes, add `strs-walks-workspace` to `depends.json`. This specification is written that way.
-   - Otherwise, the walk bench gets the rename, Git and the follow of the active editor by itself. The Studio's own code that reads Git would then not run in these walks, unless the bench calls it directly.
-   - The other 11 paths do not depend on the answer.
-2. **In REVIEW-008 S1, may the test play the agent?** No agent program runs in CI. The test runs the commands that the shipped skill gives, as an agent would, and the skill's own scripts do the rest. CR-505 already treats what an agent does as a simulated input, for the writing skill. The owner's answer walks-delivery-Q3 covers the `delivery` use cases only, so this one is asked.
-   - **Recommended:** yes, limited to this path, with its "Tested by" in the unit tests and its acceptance in real VS Code (section 3).
-   - Otherwise, this use case needs a waiver, although both walks can be written.
-   - The other 14 paths do not depend on the answer.
+None. The two questions of the first version were answered on 2026-12-26 (walks-review-Q1 and Q2, see "Decisions").

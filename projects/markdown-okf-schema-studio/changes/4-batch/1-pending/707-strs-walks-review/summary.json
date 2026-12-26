@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Use case walks: the review area, Tested by and Accepted by",
+  "summary": "Specified, for batch-16, after CR-697 and CR-703. The 15 review paths get a Tested by and an Accepted by (14 and 11 to add, 3 present marks to complete), and 69 unmarked scenarios get a test. In REVIEW-008 S1 only, the test plays the agent. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "31dbf5357422d4b6f9e591959a8b27d5765bee478d855a9ba5ddd035fa37148e",
+    "02-answers.md": "3db0273117edd7c8d798e73b330fdb42065428afeee5e26a0ddf3e708634d39d",
+    "03-change-spec.md": "55a4f289d54406c7890a27e4c9ad83ee7b730131603fafa351db4b6cf0ee216d",
+    "intake/request.md": "78f5d31fc0f2aecf6b2873b997a1a28f2838fdcaf94400ff6d053b33abca37d2"
+  },
+  "summarized": "2026-12-26T08:31:34Z"
+}
