@@ -30,6 +30,7 @@ Grade: 2
 - `stack` with no CR only reads the state, so it prints no `next:` line.
 - The `next:` lines of `stack` give `ship` without a lease number, as the stack's own procedure does.
 - The unused "host that cannot compact" case is removed.
+- A Driver running on another machine sends its measured size, so it gets the step past the maximum even on a T3 Code or Copilot batch: the size is measured there.
 
 ## Known gaps
 
@@ -54,15 +55,15 @@ Grade: 2
 
 ## Impacts
 
-- On hosts where the context is not measured, the line is unchanged and the step never appears.
+- Where the context is not measured, the line is unchanged and the step does not appear.
 - Anyone reading `; maximum reached` as the end of the line must now expect the step after it.
 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `3c4b94e`: none since the commit: the PR's CI is the pre-push gate
+- [x] Local gates at `af47f2a`: none since the commit: the PR's CI is the pre-push gate
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [x] Review: approved at `3c4b94e`
+- [x] Review: approved at `af47f2a`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
