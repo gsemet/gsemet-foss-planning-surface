@@ -34,6 +34,7 @@ Grade: 2
 - Not seen: several native spec-writer starts sent in one message.
 - Untested: the `delegate_task` way of the three rows.
 - The cost gain per specification is not measured.
+- On T3 Code, the list of roles of the `model-at-start` row does not name the Griller, although a Griller now reads it for these starts.
 
 <details>
 <summary>Details</summary>
@@ -41,6 +42,7 @@ Grade: 2
 ## Changes
 
 - `skills/chantier/references/hosts/t3code.json`: the three rows take two ways, `Agent` (proved) and `delegate_task` (untested, limited cases).
+- `references/concepts.md`: a host row may name a default effort for a start when none is printed.
 - `references/topics/grill-specify.md`, `grill-critic-steps.md`, `host-sessions-t3code.md`, `spec-writer.md`, `spec-critic.md`: the start is the host row's; the running marker covers a foreground start.
 - `docs/proofs/t3code.md`, `docs/agents-and-models.md`, `docs/hosts.md`, `docs/use-cases.md`, `README.md`, `CONTRIBUTING.md`: the same, for readers.
 - `tests/test_host_rows.py`: the order and limits of the three rows' ways.
