@@ -37,6 +37,7 @@ Grade: 1
 ## Known gaps
 
 - A project whose PR rules are only a guideline reads `template: shipped`; its Driver may still read a template it will not use.
+- The local Windows `scenario` run was not made: in a stack only the CR on top owes it. `just scenario` passed on Ubuntu in CI.
 - The `elsewhere:` line depends only on the CR having an environment, so a `handoff` from the main machine still shows it after that Driver's lease has ended.
 
 <details>
@@ -62,12 +63,12 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
-- [ ] Evidence
-- [ ] Review
-- [ ] Verified
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `1299304`: None: the PR's CI is the pre-push gate
+- [x] Evidence: before at `f3b8c68`, after at `1299304`
+- [x] Review: approved at `1299304`
+- [x] Verified at `1299304`
+- [x] CI green at `1299304`
 
 </details>
 

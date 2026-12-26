@@ -1,0 +1,139 @@
+# Head 129930463329c37f593bb51de5f1b95b2da1904e, the worktree's chantier, scratch project <scratch> (own repository)
+
+$ chantier take CR-101 --epoch 0        (no template in the project)
+took CR-101 (1 of 4 slots held), lease 1 until 03:36:23 UTC
+CR-101 "Demo" (change) working in batch batch-01 (parallel)
+cli: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" <command> --batch batch-01
+brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+project instructions: none
+specification: <scratch>/.agents/changes/4-batch/2-actives/101-demo/03-change-spec.md
+folder: <scratch>/.agents/changes/4-batch/2-actives/101-demo (work/, evidence/)
+work: <scratch>/.agents/changes/4-batch/2-actives/101-demo/work
+scratch: <scratch>/.agents/changes/4-batch/2-actives/101-demo/work/scratch
+worktree: <scratch>.worktrees/batch-01-CR-101 branch chantier/batch-01/cr-101-demo base origin/main; not created yet: a Driver creates it first
+PR: none; head -
+rounds: 0 of 3
+notes: none
+gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  [ ] long gate passed (gate CR-101 <name> --lease <n> (none in chantier.yaml: ask the steering session); none in the project's rules: handback CR-101 ready --no-gate "<rule>")
+  [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
+timing: T3 Code subagent: cache TTL 5 min, CI re-runs 1
+timing: T3 Code session: steering wake 30 min, cache TTL 5 min
+template: shipped (help pr-template pr-template-body)
+workers: $CHANTIER brief <role> CR-101 --batch batch-01 --lease 1 --hold --provider <provider> --offered <provider>/<model> (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier; provider and offered: your brief's `workers:` line, else `$CHANTIER host models`)
+lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-101 renew --lease 1)
+brief: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" brief cr-driver CR-101 --lease 1 --batch batch-01
+next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
+
+$ chantier help pr-template pr-template-body
+topic pr-template: writing `pr-body.md`: the scope and the rules (cr-driver, pruning-driver, chief-of-staff)
+--- references/pr-template.md ---
+# PR template
+
+The scope and the rules of a CR's PR description, written by the CR Driver and audited against [pr-audit](pr-audit.md).
+
+## Scope and precedence
+
+- It is the description of a CR's PR (GitHub) or MR (GitLab), written in `<work folder>/pr-body.md` (`<work folder>`: the `work:` line of the CR's facts). A fix CR follows it too; a stack driver opens no PR; a release PR keeps its form.
+- `take`'s `template:` line names the file to use: the project's own, or `shipped` (`help pr-template-body`). A template or PR rule from `$CHANTIER rules` ranks above that file, `template: shipped` included. A project's own template is used as written and these rules fill only where it is silent; the Issues References lines go where it puts issue links, else in a `## Issues References` section after its first section.
+
+## The rules
+
+You know how to write a good PR: these are only what you cannot guess.
+
+- English, for a reader outside the team: no internal reference in the title or the body (CR, batch, round, `.agents/changes/` path, a chantier role as the doer of the work). Those go in "Internal references", last and outside the fold.
+- Keep the template's order. A section with nothing to say is left out: no "None", no empty section. Issues References comes from the specification's `issue:` line (`Closes #<n>` unless the project's rules say otherwise); you never comment on the ticket. Human decisions comes from `02-answers.md`.
+- Claim only what is proven: name the SHA (seven characters) each proof judged, mark an unproven claim `**UNVERIFIED:**` and a passed-by proof `STALE`; a proof carried over a clean rebase reads `at <head7> (carried from <sha7>)`. The Review box stays unchecked until a pass is recorded with `$CHANTIER note`.
+- Known gaps lists what the PR leaves on purpose, every `**UNVERIFIED:**` claim included.
+- Screenshots are attached with the forge's own CLI (a link into a commit of the branch is lost at a restack). They go in Deliverables, each pair captioned with its before and after SHAs (seven characters); a visible change that cannot be captured carries one line `No screenshot: <reason>` there.
+- `archive: in the PR at <path>`: that folder is part of the diff, named only in Internal references.
+- The body describes the PR as it is now. No count of commits, files or lines (it drifts with the base); any other figure comes from a command's output, never typed by hand.
+topic pr-template-body: `take`'s `template: shipped` line (cr-driver, pruning-driver, chief-of-staff)
+--- references/topics/pr-template-body.md ---
+## The template
+
+To copy into `pr-body.md`:
+
+```markdown
+## Summary
+
+<!-- Why: the problem solved, in a few sentences. -->
+
+## Issues References
+
+<!-- One line per source ticket, with its closing verb. -->
+
+## Deliverables
+
+<!-- What the reader gets, with a small visual or screenshots when they help, and the impactful choices. -->
+
+## Blast radius
+
+<!-- One grade, what could break and how to roll back. -->
+
+- **1**: local and isolated; a plain `git revert` restores the previous behaviour.
+- **2**: several features or shared code; revert is possible but needs checks or follow-ups.
+- **3**: wide impact (data, formats, CI, release, public API); rollback is complex or partial.
+
+Grade: <!-- 1 | 2 | 3 -->
+
+## Autonomous decisions
+
+<!-- Decisions taken without the user, with the reason -->
+
+## Known gaps
+
+<!-- What this PR leaves on purpose, with why -->
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+<!-- The key mechanisms and files. -->
+
+## Human decisions
+
+<!-- The user's decisions that shape the change -->
+
+## Impacts
+
+<!-- What users and developers will notice. -->
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code) <!-- or "No behaviour change" -->
+- [ ] Local gates at `<sha7>`: <!-- the commands run and their results; never deleted. Where the project's rules make the PR's CI the pre-push gate: only what did run locally at that SHA (a local long gate, a check still asked before the push), else "None: the PR's CI is the pre-push gate"; CI's results stay in the "CI green at" box -->
+- [ ] Evidence: before at `<sha7>`, after at `<sha7>` <!-- or why there is none -->
+- [ ] Review: approved at `<sha7>` <!-- the SHA of the pass recorded in the CR's notes; unchecked until it is -->
+- [ ] Verified at `<sha7>` <!-- a claim carried from an earlier SHA reads `at <head7> (carried from <sha7>)` -->
+- [ ] CI green at `<sha7>` <!-- or, checked, "No CI: no check listed at <sha7>" when the forge lists no check at the head after two looks; never deleted, never "CI green" then -->
+
+</details>
+
+## Internal references
+
+<!-- The CR's name and anything only maintainers need. -->
+```
+
+$ add .github/PULL_REQUEST_TEMPLATE.md; chantier handoff CR-101 --batch batch-01
+CR-101 "Demo" (change) working in batch batch-01 (parallel)
+cli: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" <command> --batch batch-01
+brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+project instructions: none
+specification: <scratch>/.agents/changes/4-batch/2-actives/101-demo/03-change-spec.md
+folder: <scratch>/.agents/changes/4-batch/2-actives/101-demo (work/, evidence/)
+work: <scratch>/.agents/changes/4-batch/2-actives/101-demo/work
+scratch: <scratch>/.agents/changes/4-batch/2-actives/101-demo/work/scratch
+worktree: <scratch>.worktrees/batch-01-CR-101 branch chantier/batch-01/cr-101-demo base origin/main; not created yet: a Driver creates it first
+PR: none; head -
+rounds: 0 of 3
+notes: none
+gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  [ ] long gate passed (gate CR-101 <name> --lease <n> (none in chantier.yaml: ask the steering session); none in the project's rules: handback CR-101 ready --no-gate "<rule>")
+  [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
+timing: T3 Code subagent: cache TTL 5 min, CI re-runs 1
+timing: T3 Code session: steering wake 30 min, cache TTL 5 min
+template: <scratch>/.github/PULL_REQUEST_TEMPLATE.md
+workers: $CHANTIER brief <role> CR-101 --batch batch-01 --lease 1 --hold --provider <provider> --offered <provider>/<model> (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier; provider and offered: your brief's `workers:` line, else `$CHANTIER host models`)
+lease 1 of CR-101: live until 03:36:23 UTC (renewed 03:26:23 UTC)
