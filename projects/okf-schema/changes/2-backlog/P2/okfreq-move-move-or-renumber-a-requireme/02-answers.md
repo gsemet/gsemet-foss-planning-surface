@@ -25,3 +25,8 @@ The mapping file and the check it runs are specified in `trace-compare`: `../okf
 
 Specification's questions, settled by the Chief of Staff as recommended, shown to the user with the approval: Q1 A (bulk file: old ID -> target scope, okfreq gives the numbers); Q2 A (a new file per run, `<bundle>/mappings/move-<date>-<n>.yml`, `--mapping FILE` for another place; `bulk-purge` follows the same rule); Q3 A; Q4 A. The other choices of the writer are accepted.
 Spec critic: yes (the command rewrites the user's sources and requirements).
+
+## Spec critic, 10 points (2026-12-26)
+
+Fixes to apply: 1 (fold the settled Q1 to Q4 into the body, no question left), 2 (C17), 3 (C18 limited to requirement IDs), 7 (`mappings/` in the layouts), 9 (the check fails when an old ID is still a requirement), 10 ("without git" defined).
+Settled by the Chief of Staff as recommended: 5 A (preview marks approved requirements edited because they cite a moved one, and the log names them); 6 A (unusable `--from` file: exit 2, messages of its own); 8 A (relative `superseded_by` rewritten in the `/` form).

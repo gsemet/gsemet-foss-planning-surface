@@ -17,3 +17,6 @@ Decided by the Chief of Staff:
 
 Destination: running batch batch-03.
 Follow the specifications of `trace-compare` (`../okfreq-before-after-trace-check-under-a-/03-change-spec.md`) for the mapping file and of `move` (`../okfreq-move-move-or-renumber-a-requireme/03-change-spec.md`) for where it is written (`<bundle>/mappings/purge-<date>-<n>.yml`), the preview and `--yes`.
+
+Specification's questions, settled by the Chief of Staff as recommended, shown to the user with the approval: Q1 A, a retired requirement that stays and cites one to delete blocks the purge; Q2 A, `superseded_by` only, the others in the preview and a comment. The writer's other choices are accepted.
+Spec critic: yes (the command deletes files).

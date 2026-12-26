@@ -26,3 +26,5 @@ Destination: running batch batch-03.
 
 Specification's questions, settled by the Chief of Staff as recommended, shown to the user with the approval: Q1 A, an old ID still in the bundle is accepted while it has no marker left; Q2 A, a mapping naming an ID absent from the before file is unusable input, exit 2. The technical choices (key `marker_counts`, counts per verb and fragment, `okfreq trace-compare BEFORE AFTER --mapping FILE`, a gain is a difference) are accepted.
 Spec critic: none (new read-only command).
+
+Specification approved by the user (2026-12-26): "Les trois". The user merges the PRs.

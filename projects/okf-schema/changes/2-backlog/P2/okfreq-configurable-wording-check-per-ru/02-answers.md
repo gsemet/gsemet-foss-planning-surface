@@ -18,3 +18,4 @@ Decided by the Chief of Staff:
 - Lands after `guideline-form`, whose text the rules mirror.
 
 Destination: running batch batch-03.
+Follow the wording rules of `guideline-form`: `../requirements-guideline-form-of-a-require/03-change-spec.md`. A finding whose text starts with `W` is a warning for okfreq: at level `error` the message carries no W code, as in `gardening-audit` (`../okfreq-gardening-skill-audit-checks/03-change-spec.md`).

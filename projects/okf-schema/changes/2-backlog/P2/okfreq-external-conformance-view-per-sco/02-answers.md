@@ -17,3 +17,4 @@ Decided by the Chief of Staff:
 - Lands after `guideline-form`, whose section on standards then names these fields.
 
 Destination: running batch batch-03.
+The section on standards is specified in `guideline-form`: `../requirements-guideline-form-of-a-require/03-change-spec.md`; this change then moves the standard from the scope description to `follows`.
