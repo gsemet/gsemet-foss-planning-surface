@@ -46,11 +46,11 @@ A run compared `--against` a result saved before this change shows the new figur
 ## Test plan
 
 - [x] No new test or dry-run case: the existing `cost-scorecard` case still passes, and asserts nothing about the new figure, column, targets or note; they are proved on runs 12 and 13.
-- [x] Local gates at `6d443cd`: none, the PR's CI is the pre-push gate
-- [x] Evidence on runs 12 and 13 at `6d443cd`: before at `7247439`, after at `6d443cd`
-- [x] Review: approved at `6d443cd`
-- [x] Verified at `6d443cd`
-- [x] CI green at `6d443cd`
+- [ ] Local gates at `f3b8c68`: the Windows `scenario` run
+- [x] Evidence on runs 12 and 13 at `f3b8c68` (carried from `6d443cd`): before on the base without this change
+- [x] Review: approved at `f3b8c68` (carried from `6d443cd`)
+- [x] Verified at `f3b8c68` (carried from `6d443cd`)
+- [ ] CI green at `f3b8c68`
 
 </details>
 
