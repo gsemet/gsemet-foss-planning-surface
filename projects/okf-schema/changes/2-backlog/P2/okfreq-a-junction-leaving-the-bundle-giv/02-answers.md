@@ -13,3 +13,6 @@ Decided (no user question needed, told to the user):
 - A link that stays inside the bundle keeps today's behaviour.
 
 Destination: running batch batch-03.
+
+Specification's questions, settled by the Chief of Staff as recommended, shown to the user with the approval: Q1 a link to a file is refused too; Q2 the refusal alone, `--json` still prints its object; Q3 dot names: limit documented; Q4 `BundleBoundaryError` raised by the Python API, noted as a change.
+Spec critic: none (one existing check reused, small and reversible).

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "fix(okfreq): refuse a junction that leaves the bundle, with exit 2",
+  "summary": "Specification written, 4 questions open. The 14 okfreq commands that load the requirements will refuse any directory link leaving tiers/ with okf-schema's existing check and exit 2, before reading behind it. Open: links to files, other errors shown beside the refusal, dot names, the API exception.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "88a4333dd8f608fcc053ad775f7f51c53e39ec85950424b7eafe3f203c7321fa",
+    "03-change-spec.md": "cc3f8ea30c7a97b83422e82cf537d50129eb040928a53e55764dcd99e55fbed4",
+    "intake/request.md": "f543045e5ec119303b31b7e4652a6a9b8ed6d749c21cbdc536f3849914be888f"
+  },
+  "summarized": "2026-12-26T17:10:41Z"
+}
