@@ -23,3 +23,7 @@ Rules of the whole series (2026-12-26):
 - Settled by the Griller: the walks of the series run by a script of their own, `test:walks`, in the visual job `visual-3` (the shortest, 275 s), not in `test:breakout` of `visual`. No job is added. Past three quarters of its limit, the walks are spread over the visual jobs.
 - Settled by the Griller: an act the writer makes outside the page (a file chosen in the system dialog, an undo in the text editor) and a state set before the walk (a missing engine file on a throwaway copy) are simulated inputs, within the strict marker rule; the acceptance makes them for real.
 - From `strs-walks-myst` (Griller, 2026-12-26): `StRS-MDOKFSTUDIO-MDEXT-001` has an empty "Main paths" section too. Its steps are written in this change, from what its SwRS already say, nothing new.
+
+## Questions of the specification
+
+1. walks-markdown-extensions-Q1 (the owner, 2026-12-26): **approved**: the steps of path S1 of `StRS-MDOKFSTUDIO-MDEXT-001` (an approved StRS), with the text the specification proposes in section 5, word for word. This replaces the Griller's line above, which took it as routine.

@@ -4,3 +4,4 @@ Short name: `receipt-short-image`
 - every-click (2026-12-26): **The choice is asked on every click.** The user chose "À chaque clic (Recommended)": a small menu with two entries, short or long; nothing remembered, no setting.
 
 Destination: the running batch (batch-37).
+Spec critic: no, one small menu in one view, cheap to correct.

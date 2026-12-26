@@ -25,3 +25,7 @@ Griller (2026-12-25), on the first specification: reviewed against the six point
 7. If the timed run shows that three launches of `chunks` do not fit in the 45 minutes but one does, `chunks` runs with one launch by default, and the two commands are timed again with that. The report and `CONTRIBUTING.md` say that its figure comes from one launch. The fallback is used only on that measure, never chosen first; the other documents keep their three launches. If one launch does not fit either, "If it does not fit" applies as written.
 
 Griller (2026-12-25), on the second specification: point 7 is in (decision 7, "If three launches do not fit", C10), nothing dropped, no question left. The writer's three readings of point 7 are right: a `chunks` launch that fails for a reason other than time does not lead to the fallback; an explicit `--launches` still sets the number for every document; the "1 launch(es)" text of `summary.md` is enough for the report. The specification is final.
+
+## When the timed runs happen (2026-12-26)
+
+Owner answer: tonight. The Driver runs them after 23:00 local time, with the screen unlocked and no other CR of this batch running tests.

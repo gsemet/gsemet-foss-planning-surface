@@ -69,3 +69,9 @@ Rules of the whole series (2026-12-26):
 - Settled by the Griller: an act the writer makes outside the page (a file chosen in the system dialog, an undo in the text editor) and a state set before the walk (a missing engine file on a throwaway copy) are simulated inputs, within the strict marker rule; the acceptance makes them for real.
 
 - 2026-12-26 (Griller), for the specification of this last change: the split is now 13 `strs-walks-<scope>` and `strs-scenarios-editing` (the owner, walks-editing-Q2); `depends.json` names the 14. Their specifications are in `1-inbox/` or `4-batch/`: read their "Out of scope" and the exceptions the owner agreed to (walks-trust-Q2 and Q3, walks-delivery-Q1 to Q3, walks-workspace-Q1 and Q2, walks-review-Q2), which the check on "Tested by" must accept as they are marked. No use case has a waiver planned.
+
+## Questions of the specification (Griller, 2026-12-26)
+
+- strs-acceptance-Q10: a gap that comes from outside the series (a path or a scenario another change of batch-16 adds with no test) is **filled by this change**, by the rules of the series; it stops if a new use case walk is needed.
+- strs-acceptance-Q11: the waiver under "Tested by" is drawn **in this project's site code** (`test/site/requirementsSite/frame.ts`), not in okf-schema.
+- The check refuses a path with no "Tested by" or no "Accepted by", a scenario with no test and a live use case with no declared path: the strict mode alone only warns. This is what strs-acceptance-Q5 asks ("strict mode plus a check of our own"). Told to the owner on 2026-12-26.
