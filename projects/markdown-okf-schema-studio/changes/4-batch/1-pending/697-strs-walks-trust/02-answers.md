@@ -20,3 +20,7 @@ Spec critic: no (tests and requirement markers).
 3. walks-trust-Q3: **TRUST-005 S2 gets its "Tested by" from a test that reads the packaged VSIX** (name and icon), an exception to the strict marker rule limited to this path; the real view is walked by the acceptance test.
 
 The specification already follows these three answers: its questions are closed.
+
+## Correction for the whole series (Griller, 2026-12-26; go of the Chief of Staff)
+
+The walks of the series run by a script of their own, **`test:walks`, in the visual job `visual-3`** (275 s today), not in `test:breakout` of `visual` (440 s of 12 minutes before any walk). No job is added. Past three quarters of its limit, the walks are spread over the visual jobs. CR-697 (`strs-walks-trust`) creates the script; the others add their walk files. It replaces every mention of `test:breakout` or `visual` for the walks in the specification.
