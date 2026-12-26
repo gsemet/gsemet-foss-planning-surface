@@ -1,0 +1,9 @@
+copy tracked files           5.1 s
+npm ci (empty cache)         38.6 s
+npm run compile              4.4 s
+npm run bundle               5.5 s
+vsce package                 9.7 s
+package_secret_scan          16.9 s
+package_content_check        0.1 s
+unpack_vsix                  0.3 s
+remove the temporary copy    6.7 s

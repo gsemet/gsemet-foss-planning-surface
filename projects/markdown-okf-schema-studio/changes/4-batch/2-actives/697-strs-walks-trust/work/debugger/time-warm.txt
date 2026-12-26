@@ -1,2 +1,9 @@
 copy tracked files           3.0 s
 npm ci (warm cache)          40.4 s
+npm run compile              4.4 s
+npm run bundle               5.8 s
+vsce package                 7.8 s
+package_secret_scan          17.5 s
+package_content_check        0.1 s
+unpack_vsix                  0.4 s
+remove the temporary copy    6.5 s
