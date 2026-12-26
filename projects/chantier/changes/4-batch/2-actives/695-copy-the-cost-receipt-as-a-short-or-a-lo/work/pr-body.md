@@ -22,6 +22,7 @@ Grade: 1. The change stays in the Costs page of the web client.
 ## Known gaps
 
 - The long image keeps the clear band it already has under its scalloped edge; only the short image is cropped, so that the long one stays the same as before.
+- The menu is placed inside the page when it opens or the page redraws; resizing the window while it is open does not move it.
 
 <details>
 <summary>Details</summary>
@@ -49,9 +50,9 @@ Copying the receipt takes one more click. Where the page cannot copy an image, t
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
+- [x] Local gates at `cecd606`: `just scenario`: pass. A first run failed checks in two units under load; both units passed alone, then the whole run passed.
 - [ ] Evidence: before and after
-- [ ] Review
+- [x] Review: approved, committed as `cecd606`
 - [ ] Verified
 - [ ] CI green
 

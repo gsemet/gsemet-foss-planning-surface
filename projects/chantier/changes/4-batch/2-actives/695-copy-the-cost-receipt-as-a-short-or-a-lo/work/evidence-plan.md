@@ -10,3 +10,4 @@ Real flow: Chantier Web on the demo (`docs/demo/README.md`) served at 127.0.0.1,
 - C6, C7: run `tests/test_cost_shares_web.py` and `tests/test_board_design.py`.
 - C8: screenshots by `.agents/guidelines/screenshots.guidelines.md`: the button's area before and after with the menu open, laptop and phone sizes; the short and long images side by side. Save under the CR's `evidence/`. `shop-api`'s ticket can print a transcript path holding the user name: scrub it in the page, through redraws, before any shot; no image may show a username or home folder.
 - C9: the long gate is the Driver's; do not run it.
+- Tests: show that the new or changed tests of `tests/test_cost_shares_web.py` fail with origin/main's web client.
