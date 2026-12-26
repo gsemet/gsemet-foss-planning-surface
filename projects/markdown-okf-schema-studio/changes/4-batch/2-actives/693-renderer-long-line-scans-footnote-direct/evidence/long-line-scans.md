@@ -13,8 +13,14 @@ All six fail on the base source and pass on the head.
 | characters tried per character, `:name:` and spaces | 103.50 to 203.50 | 3.00 to 3.00 |
 | characters tried per character, `[` line | 301.61 to 601.55 | 5.10 to 5.05 |
 | nodes read per label, before a paragraph | 322.58 to 622.54 | 18.13 to 18.07 |
-| nodes read per label, before a heading | 426.08 to 826.04 | 18.15 to 18.07 |
+| nodes read per label, before a heading | 1030.05 to 2030.02 | 28.10 to 28.05 |
 | nodes read per label, before a list | 321.58 to 621.54 | 15.12 to 15.06 |
+
+The heading of the test has as many text nodes as there are labels. With the heading text read once
+per label again (`text ??=` dropped, everything else as at the head), that test alone fails: 428.09 to
+828.04 (`work/coder/cost-tests-red-mutant-heading-text.log`). The `:name:` test also checks that the
+label is read: a `{ref}` to it cuts the document only then. With the directive name changed in the
+expression, that test fails (`work/coder/cost-tests-red-mutant-directive.log`).
 
 ## Same results as before (C6)
 
