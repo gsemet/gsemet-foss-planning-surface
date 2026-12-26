@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "okfreq purge: bulk purge of retired requirements",
-  "summary": "New command okfreq purge: deletes superseded and deprecated requirements, all or one scope, after a preview; refuses while one is cited; retires the IDs, logs the run, writes the old->new mapping, checks the trace. Specified; 2 questions open.",
+  "summary": "New command okfreq purge: deletes superseded and deprecated requirements, all or one scope, after a preview; refuses while one is cited; retires the IDs, logs the run, writes the old->new mapping, checks the trace; a second run finishes a killed one. Specified, no open question.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "c95437aa1641b5d0b8e7087946a222bf0cb1f1aa99642d097ff5c5a69777a0a3",
-    "03-change-spec.md": "2ddbc4ed7e9061dd45015492e28e03c274f2597b22c86fd7cd553e1186aef365",
+    "02-answers.md": "e401f3bae7160799297c01c9f91a23177f62b94c0b76bcf382080f86506b8711",
+    "03-change-spec.md": "c59ccabff4b6a6b5f6b3b9dd39153379972219bd0242f07695ebcc37dc843370",
     "intake/request.md": "99b7cf12879de283802fdf707fb86bcd3df2f1096dad6419e4d3341fc3fb2d4b"
   },
-  "summarized": "2026-12-26T17:20:42Z"
+  "summarized": "2026-12-26T17:57:11Z"
 }

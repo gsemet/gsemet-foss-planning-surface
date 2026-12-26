@@ -1,9 +1,11 @@
 # okfreq: the standard a scope follows, and its known deviations
 
 Project: okf-schema. Destination: running batch batch-03. The release is out of scope.
-Base: `origin/main` at `5bfe42a` (0.21.0) or later. This change lands after `guideline-form`
-(`../requirements-guideline-form-of-a-require/03-change-spec.md`), whose section "Standards the
-product relies on" it completes.
+Base: `origin/main` at `5bfe42a` (0.21.0) or later. This change lands after two others:
+
+- CR-126 (`guideline-form`), whose guideline section "Standards the product relies on" it completes;
+- CR-124 (`vs-spec`), which corrects the page that lists the differences of okf-schema from OKF 0.3.
+  Section 6 copies from that page.
 
 ## Goal
 
@@ -20,7 +22,8 @@ Follows GFM 0.29: 1 known deviation
   SwRS-MD-014  Nested lists   A list item indented by one space stays in the parent paragraph.
 ```
 
-A project that uses neither field sees no change.
+A project that uses neither field sees no change. okf-schema itself uses both: its published report shows
+that its scope `core` follows OKF 0.3, and where it differs on purpose.
 
 ## Decisions
 
@@ -38,20 +41,28 @@ From `02-answers.md`:
    in force is not listed.
 5. On an approved requirement, adding the field alone is allowed, as `scenarios:` is.
 6. The report's own words stay in English.
-7. Lands after `guideline-form`. Its section on standards then names these fields, and the standard
-   moves from the scope's `description` to `follows`.
+7. Lands after CR-126. Its section on standards then names these fields, and the standard moves from the
+   scope's `description` to `follows`.
 8. The Studio restructure is done: nothing here migrates Studio.
+9. **The field is `known_deviation`**, one text per requirement. The number of deviations is then the
+   number of lines, as in the user's mockup. Two deviations of one behaviour share the text.
+10. **`version` is optional** in `follows`: some standards, such as an RFC, have no version number.
+11. **okf-schema uses the feature on its own requirements** in this change: its scope `core` follows
+    OKF 0.3. This change therefore lands after CR-124.
 
-Technical consequences, chosen here:
+Technical consequences, chosen here and accepted, except the last one, which decision 11 adds:
 
-- **The field is `known_deviation`**, one text per requirement (question 1). The number of deviations
-  is then the number of lines, as in the user's mockup.
-- **The warning is `W008`.** `W006` belongs to `gardening-audit` and the next one to `wording-checks`.
+- **The warning is `W008`.** `W006` belongs to CR-127 (`gardening-audit`) and `W007` to
+  `wording-checks`. The code stays `W008` whatever the order in which they land.
 - **No longer in force** is what the HTML reports already call retired: `deprecated`, `superseded`,
   `archived` (`RETIRED_LIFECYCLES`, `html_model.py`). A draft is listed, as it is in these reports. The
   set moves to `core.py`, so that every output uses the same one.
 - `follows` does not make a scope "described": it changes neither the order of the scopes, nor the
   columns of the Markdown table, nor `W005`.
+- **The deviations of `core` are the differences named in the section "Differences kept on purpose with
+  OKF 0.3"** of `docs/source/reference/okf-schema-vs-spec.md`. This includes the two that CR-124 moves to
+  "Rules stricter than OKF 0.3" and still names there: the duplicate `sources` id and the link that
+  leaves the bundle. The other stricter rules stay on the page only.
 
 ## What changes
 
@@ -79,7 +90,7 @@ known_deviation: 'Example 312: a list item indented by one space stays in the pa
 |---|---|---|
 | `follows` | A mapping. | The scope follows no standard. |
 | `follows.name` | A non-empty plain text. Required in `follows`. | Error. |
-| `follows.version` | A non-empty plain text, between quotes when it looks like a number or a date (question 2). | The name is shown alone. |
+| `follows.version` | A non-empty plain text, between quotes when it looks like a number or a date. | The name is shown alone. |
 | `follows.url` | An `http://` or `https://` address. | The name is not a link. |
 | `known_deviation` | A non-empty text in inline Markdown, one or two sentences: the section or example concerned, and what the product does instead. A line break counts as a space. | `null` is an error; without the key, no deviation. |
 
@@ -165,7 +176,7 @@ links to `url` when there is one.
 
 In `src/okf_schema/data/requirements/guidelines/requirements.guidelines.md`, the only edited copy:
 
-- **"Standards the product relies on"**, as `guideline-form` leaves it. The standard and its version are
+- **"Standards the product relies on"**, as CR-126 leaves it. The standard and its version are
   named in `follows` of the scope, no longer in its `description`. A known deviation is written in
   `known_deviation` of the requirement that describes the behaviour. The field names the section or
   example and what the product does instead; it need not repeat the standard and its version. The body
@@ -178,8 +189,8 @@ In `src/okf_schema/data/requirements/guidelines/requirements.guidelines.md`, the
 The same sentence changes in `LIFECYCLE_DESCRIPTION` (`core.py`, written into the schema of a new
 project), in the base schemas of this repository and of the example, and in rule 3 of the approval rules
 of `docs/spec/okf-rec.md`. The installed copies of the guideline come from
-`just refresh-requirements-guideline` and `just refresh-okfreq-examples`. The test of `guideline-form`
-that quotes the rule on `description` follows the new text.
+`just refresh-requirements-guideline` and `just refresh-okfreq-examples`. The test that CR-126 adds to
+`tests/test_skill_resources.py`, which quotes the rule on `description`, follows the new text.
 
 ### 5. Documentation, skills, requirements, example
 
@@ -189,7 +200,7 @@ that quotes the rule on `description` follows the new text.
   `okfreq-report-formats.md`: the new keys of both contracts.
   `docs/source/how-to/okfreq-build-requirement-base.md`: when to name a standard.
   `docs/source/how-to/okfreq-embed-report.md`: `text_html` is safe HTML.
-  `docs/source/explanation/project-feature-coverage.md`: one row.
+  `docs/source/explanation/project-feature-coverage.md`: one row, which names the use on `core`.
 - **What the docs must say.** okfreq reports what the project wrote. "No known deviation" is not a proof
   of conformance.
 - **Public specification.** `docs/spec/okf-rec.md`: the field in its table (a test requires every field
@@ -207,8 +218,9 @@ that quotes the rule on `description` follows the new text.
 - **Requirements.** One new SwRS in scope `okfreq`, created by `okfreq new` with
   `--lifecycle proposed`, derived from `StRS-OKFSCHEMA-OKFREQ-001`. Its scenarios are: the standard and
   its deviations in the reports; no change without the fields; `W008`; the wrong values; a retired
-  requirement left out; the text converted safely. Generated fields, indexes and
-  `requirements/tiers/log.md` follow. No existing requirement changes meaning.
+  requirement left out; the text converted safely. It has its implementation and test markers in this
+  change, which `missing_markers: error` of CR-127 requires once that CR has landed. Generated fields,
+  indexes and `requirements/tiers/log.md` follow. No existing requirement changes meaning.
 - **Example.** In `examples/okfreq-examples`, the scope `Core` follows RFC 4180 (version
   `October 2005`, `https://www.rfc-editor.org/rfc/rfc4180`), and `SwRS-CORE-001` carries a real
   deviation: its records end with LF, while section 2 of the RFC asks for CRLF
@@ -218,6 +230,44 @@ that quotes the rule on `description` follows the new text.
   report. The count in `tests/test_examples.py` and the example's `README.md` follow.
 - `CHANGELOG.md` is not edited by hand.
 
+### 6. okf-schema's own requirements
+
+In `requirements/config.yml`, the scope `core` gains:
+
+```yaml
+    follows:
+      name: OKF
+      version: '0.3'
+      url: https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md
+```
+
+The address is the fixed commit that CR-124 uses on the page. The title and the `description` of the
+scope do not change, and `okfkb` and `okfreq` get no `follows`.
+
+Five requirements gain a `known_deviation`. The wording may be improved; the difference and the section
+number may not change, unless the page says otherwise once CR-124 has landed:
+
+| Requirement | `known_deviation` | Where the requirement describes it |
+|---|---|---|
+| `SwRS-OKFSCHEMA-CORE-001` | §5.1: two `sources` entries with the same `id` are an error (E8). OKF does not state this rule. | S8 |
+| `SwRS-OKFSCHEMA-CORE-004` | §5.4: `superseded_by` holds one path. The other replacements go in `replaced_by`, a list that is our extension, and no link is rewritten to them. | Normative behavior, S4 |
+| `SwRS-OKFSCHEMA-CORE-005` | §6.4: a path field that resolves to a concept is not an edge of the graph. `graph` and `backlinks` follow the Markdown links of the body only. | S1 |
+| `SwRS-OKFSCHEMA-CORE-006` | §10: of the rules on attested computations, only the paths of `computation`, `executor` and `attester` are checked. | S11 |
+| `SwRS-OKFSCHEMA-CORE-010` | §3.2: a link that leaves the bundle stops the commands that walk the bundle, with exit code 2. OKF only says not to follow it. | S4 |
+
+- The five are `proposed`. Only the field is added: no body, scenario, lifecycle or UUID changes.
+- One difference of the page is not written: how `okfkb` and `okfreq` treat a file that is not a concept.
+  It belongs to these two tools, whose scopes follow no standard, and would give `W008`. For
+  `okf-schema`, the warning W19 is what OKF §3.2 asks of a validator.
+- `docs/source/reference/okf-schema-vs-spec.md`: the section "Differences kept on purpose with OKF 0.3"
+  gains one sentence. It says that the requirements report shows the differences of `okf-schema` under
+  the scope `core`, and links to `requirements-report.md`. The rest of the page does not change.
+- `requirements/guidelines/project.guidelines.md` says that `core` follows OKF, and that a change of the
+  OKF version or of a difference kept on purpose updates the page, `follows` and the `known_deviation`
+  together.
+- `tests/test_project_contract.py` gains a test on the live bundle: the standard, its version and the five
+  IDs. `requirements/tiers/log.md` records the addition.
+
 ## Out of scope
 
 - Checking that the product conforms to a standard, running its examples, or a percentage of conformance.
@@ -226,6 +276,8 @@ that quotes the rule on `description` follows the new text.
 - A finding for a scope that follows a standard and has no deviation, or no requirement.
 - Reading deviations from the body of a requirement, or moving existing text automatically.
 - An option of `okfreq new` for the field.
+- A `follows` on the scopes `okfkb` and `okfreq` of this repository, and any change of how okf-schema
+  behaves towards OKF 0.3.
 - Anything in Studio's repository, and the release.
 
 ## Evidence
@@ -287,23 +339,19 @@ the one-page report, the Markdown summary and the JSON report.
 - **C16**: `okfreq update-coverage requirements --check` and `okfreq lint requirements --check` pass with
   the scenarios of the new SwRS linked to their tests. `just preflight` is green, and the diffs it
   generates are reviewed. Any step that cannot run on the machine is named with its reason.
+- **C17**: the reports generated from `requirements/` at the head show
+  `Follows OKF 0.3: 5 known deviations` for `core`, with the five requirements of section 6, and no
+  section for `okfkb` or `okfreq`. `okfreq validate requirements` gives no error and no warning.
+- **C18**: a reader compares the five texts, one by one, with the page `okf-schema-vs-spec.md` and with
+  `skills/okf-schema/references/okf-v0.3.md` at the head: each difference is named on the page, with the
+  same meaning, and the section cited says what the text attributes to it. Each difference named in
+  "Differences kept on purpose with OKF 0.3" is among the five, or is the one that section 6 leaves out
+  with its reason. The report gives the list.
+- **C19**: the diff of the five requirements against the base shows the added field and generated content
+  only. The new test of `tests/test_project_contract.py` passes on the live bundle, and fails on a
+  scratch copy with one `known_deviation` removed.
 
 ## Questions for the Chief of Staff
 
-1. **Name and shape of the deviation field.** The answers say where it is written, not what it looks
-   like. The specification uses A.
-   - A (recommended): `known_deviation`, one text. One line per requirement, as in the mockup. Two
-     deviations of one behaviour share the text.
-   - B: `known_deviations`, a list of `{section, text}`. More precise, but a requirement can then have
-     several lines, and the count is no longer the number of requirements.
-2. **Is `version` required in `follows`?** The specification uses A.
-   - A (recommended): optional. Some standards, such as an RFC, have no version number.
-   - B: required, as the short form `{name, version}` suggests.
-3. **Does okf-schema use the feature for its own requirements in this change?** The scope `core` follows
-   OKF 0.3, and `docs/source/reference/okf-schema-vs-spec.md` lists "Differences kept on purpose". The
-   answers do not say, so the specification uses B: only the example uses the fields.
-   - A (recommended): yes. `core` gets `follows`, and each difference of that list goes into the
-     requirement that describes it, when there is one. The project's maintenance guideline asks to use
-     applicable features here, and the published report would show it. The list must then match that page,
-     which CR-124 is correcting, so this change would land after CR-124.
-   - B: no, in a later change.
+None. The three questions of the first version are settled in `02-answers.md` and carried as decisions 9
+to 11.

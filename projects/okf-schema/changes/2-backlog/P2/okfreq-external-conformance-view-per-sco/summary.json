@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "okfreq: the standard a scope follows, and its known deviations",
-  "summary": "Specified, 3 open questions. A scope names its standard (follows), a requirement its known_deviation; the reports gather them under the standard's name. W008 when the scope follows none. Nothing changes without the fields. Lands after guideline-form.",
+  "summary": "Specified, no open question. A scope names its standard (follows), a requirement its known_deviation; the reports gather them. W008 when the scope follows none. Optional. okf-schema shows its 5 differences from OKF 0.3. Lands after CR-124 and CR-126.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "f926882921235d36b045af21f7e21635e9405bdb11f6379334cd252c4b33e273",
-    "03-change-spec.md": "6ce179281338fc367648340308d1f403b4e13da0660d2fd2a9c8c6e75341af9f",
+    "02-answers.md": "819512dbdf05c86091c5cf4297cfa718f36933426f5d6a8a3e1d770fab4289c8",
+    "03-change-spec.md": "c28885bb2f700227f75eb778fa9bf6b89016afd14901210ef59ee26e1dddc365",
     "intake/request.md": "d5703848530356dddd3dc0959ec798f33ae6ac12320a793fc031ffb841f78988"
   },
-  "summarized": "2026-12-26T17:40:47Z"
+  "summarized": "2026-12-26T17:56:18Z"
 }
