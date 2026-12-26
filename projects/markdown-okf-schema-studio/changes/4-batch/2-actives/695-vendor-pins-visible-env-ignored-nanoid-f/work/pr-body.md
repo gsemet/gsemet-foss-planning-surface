@@ -33,7 +33,8 @@ see no difference.
 
 ## Impacts
 
-No visual change: no reference picture changes. For maintainers: a pin change can be read in a
+No visual change: the Excalidraw visual scenarios run locally (cream and dark) pass with no
+reference picture changed. For maintainers: a pin change can be read in a
 diff, and `just package` now leaves a `.env` file out silently where it used to fail.
 
 ## Blast radius
@@ -61,11 +62,12 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated and added, markers in code and tests, `just requirements-update`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated and added, markers in code and tests, `just requirements-update`
 - [x] Changelog: no user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates at `66a4949`: `just check` passed; `just requirements-ids-check` passed
+- [x] Evidence: before at `f9f3f08`, after at `66a4949`
+- [x] Review: approved at `66a4949`
 - [ ] CI green
 
 ## Internal references
