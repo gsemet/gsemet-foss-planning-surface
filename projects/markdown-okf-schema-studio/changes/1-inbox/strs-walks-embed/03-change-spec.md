@@ -36,7 +36,8 @@ They come from the grill of the parent item and of the series. All are the owner
 | Any other exception to the strict marker rule goes to the owner | None is needed. |
 | The waiver shows at the final coverage-mode switch (walks-trust-Q1) | Nothing about the waiver is built here. |
 | A walk may run over a simulated VS Code window (walks-workspace-Q2) | Not used: no VS Code in this use case. |
-| The walks of the series run by `test:walks`, in the job `visual-3`, not in `test:breakout` of `visual` (Griller) | This change adds no file to `test/walks/`. Where the existing test-page walks run is question 1. |
+| The walks of the series run by `test:walks`, in the job `visual-3`, not in `test:breakout` of `visual` (Griller) | The rule is for the walks of `test/walks/`. This change adds none. |
+| The four test-page walks stay in `test:breakout`, in the job `visual` (walks-embed-Q1, Griller, 2026-12-26) | They run there today, and need the web host bundle that `test:breakout` builds. `package.json` and the `justfile` do not change. |
 | Acts outside the page and states set before the walk are simulated inputs (Griller) | The application's own acts, section 1. |
 | Running batch: batch-16. Spec critic: no | |
 
@@ -63,7 +64,7 @@ This applies to the 8 walks.
 
   | Today | Becomes |
   | --- | --- |
-  | `fill` on the text box | Select its text and type over it with the keyboard. |
+  | `fill` on the text box of a block or of a comment | Select its text, if any, and type over it with the keyboard. The typed texts are short, so that a pause between two keys does not save half of one. |
   | `blur()` from a script (`leaveTextBox`) | Press Ctrl+Enter, the "done" key of the block editor. |
   | A text selection made by a script (`selectWord`) | Double-click the word. |
 
@@ -72,11 +73,11 @@ This applies to the 8 walks.
 
 **The state "typed and not yet written" (S3 and S4).** The Studio saves an open block 400 ms after the last key, or when the block loses the focus. The walk therefore:
 
-- calls `setMode("limited")` or `dispose()` on the instance, without moving the focus out of the frame, as the packed S2 walk already does for `setText`;
-- reads what the application had heard, in the same call, just before: the typed text is not there;
-- reads it again when the promise resolves: the typed text is the last one.
+- reads what the application has heard: the typed text is not there;
+- in the same script call, right after, calls `setMode("limited")` or `dispose()` on the instance, without moving the focus out of the frame, as the packed S2 walk already does for `setText`;
+- reads again when the promise resolves: there is exactly one more report, the typed text.
 
-If a slow machine let the autosave go first, the walk types another text and tries again, a few times at most, then fails with that reason. It never slows or replaces the page's clock.
+If a slow machine let the autosave go first, the application does not make its call, since a disposed Studio cannot be tried again. The walk types another text and tries again, a few times at most, then fails with that reason. It never slows or replaces the page's clock.
 
 ### 2. The walks
 
@@ -124,12 +125,12 @@ The text of the StRS does not change. `scripts/check-marker-companions.mjs` need
 
 ## CI
 
-No job, trigger, script or time limit changes, unless question 1 is answered otherwise.
+No job, trigger, script or time limit changes.
 
-| Walks | Job | Limit | Last green `main` run (51917245573) |
-| --- | --- | --- | --- |
-| Test page | `visual`, in `test:breakout` | 12 min | 6 min 5 s |
-| Packed | `embed` | 15 min | 2 min 42 s |
+| Walks | Job | Limit | Three quarters of it | Last green `main` run (51917245573) |
+| --- | --- | --- | --- | --- |
+| Test page | `visual`, in `test:breakout` | 12 min | 9 min | 6 min 5 s |
+| Packed | `embed` | 15 min | 11 min 15 s | 2 min 42 s |
 
 | Host | Test-page walks | Packed walks |
 | --- | --- | --- |
@@ -159,14 +160,14 @@ Every check reads the files of the head under test.
 - **C4**: each of the 8 walks fails when its path is broken. For each path the pull request names the temporary break in `src/` and the assertion that failed in each set; the breaks are not committed. Expected breaks: the undo key ignored (S1), a set text that never counts as touching the open edit (S2), a mode change that does not write the typed text first (S3), a dispose that does not write it first (S4).
 - **C5**: in S3 and S4, each walk asserts that the typed text was not reported when the application made its call. The pull request gives the result of 20 runs in a row of these 4 walks on one machine: all pass, with the number of retries.
 - **C6**: a search over the two test files and `sampleHarness.ts` finds no `fill`, scripted `blur()`, scripted selection, posted message or replaced clock in the 8 walks.
-- **C7**: with `STUDIO_REQUIRE_CHROMIUM=1`, the 4 test-page walks run in `visual` and the 4 packed walks in `embed`, none skipped. The pull request links the logs.
+- **C7**: with `STUDIO_REQUIRE_CHROMIUM=1`, the 4 test-page walks run in `visual` and the 4 packed walks in `embed`, none skipped. The pull request links the logs. `test:breakout` in `package.json` still lists `studioInChromium.test.js`.
 - **C8**: the packed walks load the package written at the head under test: `just ci-embed` packs it and builds the sample before the tests.
 - **C9**: the screenshots of scenarios 5 and 11 (`out/reports/embed/screenshots/`) show the limited mode with its comment, the read-only mode without the Edit button, the empty container and the new Studio. They show no user name and no home folder.
-- **C10**: every assertion of the 8 walks before the change is still made. The pull request lists what was added or replaced, and why.
+- **C10**: every assertion of the 8 walks before the change is still made, as it was or in a stricter form (the order "report, then end of the call" of scenarios 5 and 11 is now read around the call itself, not in the sample's log). The pull request lists what was added or replaced, and why.
 - **C11**: every scenario of the 26 embed SwRS has a test marker, and the pull request lists the markers corrected, the four of section 3 included.
 - **C12**: `just check` passes, `check-markers` and `requirements-lint` included, with no growth of a baseline.
 - **C13**: the pull request CI is green at the final head. The pull request gives the time of `visual` and `embed` before and after.
-- **C14**: the difference with the base holds no file under `src/` or `examples/`, no text change in the StRS, no change in `.github/workflows/`, and no StRS with `acceptance_exemption: true`.
+- **C14**: the difference with the base holds no file under `src/` or `examples/`, no text change in the StRS, no change in `.github/workflows/`, `package.json` or the `justfile`, and no StRS with `acceptance_exemption: true`.
 
 ## The coder stops and reports when
 
@@ -180,7 +181,4 @@ Every check reads the files of the head under test.
 
 ## Questions for the Chief of Staff
 
-1. **Do the four test-page walks stay in `test:breakout`, in the job `visual`?** The rule of the series puts its walks in `test:walks`, in `visual-3`, and not in `test:breakout`. These four are not new: they already run in `visual`, and no file is added to it.
-   - **Recommended:** yes, they stay. They need the web host bundle, which `test:breakout` builds and `test:walks` does not, and the change adds only a few steps to them.
-   - Otherwise: `studioInChromium.test.ts` moves to `test:walks`, which then builds the web host first. `package.json`, `test/build/test_workflows.py`, `test/build/visualScope.test.ts` and the comment of `ci-visual` in the `justfile` change with it. `visual-3` took 4 min 42 s of its 12 minutes on the same run, before any walk.
-   - Everything else in this specification can start without the answer.
+None. The question of the first version was answered on 2026-12-26 (walks-embed-Q1, see "Decisions").
