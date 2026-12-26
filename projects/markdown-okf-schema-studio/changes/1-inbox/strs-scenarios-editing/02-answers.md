@@ -7,3 +7,4 @@ Short name: `scenarios-editing`
 
 Destination: running batch batch-16.
 Spec critic: no (tests and requirement markers).
+- The check of the existing editing SwRS test markers (they name the right scenario) is in this change too: it left `strs-walks-editing` with the scenarios.

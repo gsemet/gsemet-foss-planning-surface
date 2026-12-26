@@ -26,3 +26,4 @@ Rules of the whole series (2026-12-26):
 ## Questions of the specification
 
 1. walks-review-Q1 (Griller, 2026-12-26): **yes**, it also waits for `strs-walks-workspace` (`depends.json` updated).
+2. walks-review-Q2 (the owner, 2026-12-26; asked as walks-review-Q1): **yes**, in REVIEW-008 S1 only, the test plays the agent by running the commands of the shipped review skill.
