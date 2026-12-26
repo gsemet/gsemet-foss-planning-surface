@@ -14,3 +14,5 @@ Decided by the Chief of Staff:
 - Marker-block patterns (many IDs in a header) are an audit instruction in the skill, not a check in okfreq.
 
 Destination: running batch batch-03.
+
+Specification approved by the user (2026-12-26): "Les deux". The user merges the PRs.

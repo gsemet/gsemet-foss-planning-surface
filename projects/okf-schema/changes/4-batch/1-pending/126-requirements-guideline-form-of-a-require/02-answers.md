@@ -23,3 +23,5 @@ Q3 the standard and its version are named in the scope's `description`, and the 
 Q4 confirmed: the reason is in the parent StRS, the choice of a behaviour in `tiers/log.md`; no rationale section in the SwRS.
 No question is left: update the specification to say so.
 Spec critic: none (guidance text).
+
+Specification approved by the user (2026-12-26): "Les deux". The user merges the PRs.

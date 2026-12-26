@@ -19,3 +19,6 @@ Decided by the Chief of Staff:
 
 Destination: running batch batch-03.
 Follow the wording rules of `guideline-form`: `../requirements-guideline-form-of-a-require/03-change-spec.md`. A finding whose text starts with `W` is a warning for okfreq: at level `error` the message carries no W code, as in `gardening-audit` (`../okfreq-gardening-skill-audit-checks/03-change-spec.md`).
+
+Specification's questions, settled by the Chief of Staff as recommended, shown to the user with the approval: Q1 60 words and 70 characters; Q2 the StRS title; Q3 no exemption per requirement in this CR. The other choices are accepted. Lands after CR-126 (`guideline-form`) and CR-127 (`gardening-audit`).
+Spec critic: none (off for existing projects, warnings only in new ones).

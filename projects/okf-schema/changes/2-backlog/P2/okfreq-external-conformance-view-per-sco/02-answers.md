@@ -18,3 +18,7 @@ Decided by the Chief of Staff:
 
 Destination: running batch batch-03.
 The section on standards is specified in `guideline-form`: `../requirements-guideline-form-of-a-require/03-change-spec.md`; this change then moves the standard from the scope description to `follows`.
+
+Specification's questions, settled by the Chief of Staff as recommended, shown to the user with the approval: Q1 A `known_deviation`, one text; Q2 A `version` optional; Q3 A okf-schema uses it on its own requirements (scope `core` follows OKF 0.3), so this CR lands after CR-124. The other choices are accepted.
+`guideline-form` is CR-126, `gardening-audit` CR-127: cite them by number. No question is left: update the specification to say so.
+Spec critic: none (optional fields, nothing changes without them).

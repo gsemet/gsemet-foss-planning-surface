@@ -20,3 +20,9 @@ Follow the specifications of `trace-compare` (`../okfreq-before-after-trace-chec
 
 Specification's questions, settled by the Chief of Staff as recommended, shown to the user with the approval: Q1 A, a retired requirement that stays and cites one to delete blocks the purge; Q2 A, `superseded_by` only, the others in the preview and a comment. The writer's other choices are accepted.
 Spec critic: yes (the command deletes files).
+
+## Spec critic, 7 points (2026-12-26)
+
+Fixes to apply: 1, 4, 6, 7, and 5 (cite `move` by section title, `mappings/` comes from `move`). `trace-compare` is CR-125, `move` is being completed at the same time: cite them by name and section title, not by folder path.
+Settled by the Chief of Staff as recommended, shown to the user with the approval: 2 A (a second run after a killed one finishes; a replacement already purged ends the chain with `null`); 3 A (a scope no longer in `config.yml` but carried by requirements can be named); 5 A (approved requirements whose generated fields are refreshed get no special mark).
+No question is left.

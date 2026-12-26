@@ -30,3 +30,5 @@ Spec critic: yes (the command rewrites the user's sources and requirements).
 
 Fixes to apply: 1 (fold the settled Q1 to Q4 into the body, no question left), 2 (C17), 3 (C18 limited to requirement IDs), 7 (`mappings/` in the layouts), 9 (the check fails when an old ID is still a requirement), 10 ("without git" defined).
 Settled by the Chief of Staff as recommended: 5 A (preview marks approved requirements edited because they cite a moved one, and the log names them); 6 A (unusable `--from` file: exit 2, messages of its own); 8 A (relative `superseded_by` rewritten in the `/` form).
+Point 4, the user (2026-12-26): "Deplacer et le signaler (Recommande)": A, the move is done and the approval kept; the preview and the log entry name the former and the new owner.
+No question is left. `trace-compare` is now CR-125 (`changes/4-batch/`): cite it by that number, not by a folder path.
