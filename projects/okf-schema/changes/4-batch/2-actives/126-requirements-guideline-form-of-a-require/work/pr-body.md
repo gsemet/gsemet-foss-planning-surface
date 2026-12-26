@@ -29,8 +29,15 @@ This pull request is stacked on #100.
 - [x] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
 
+## Verification
+
+- Review approved at `de93a04`.
+- Behaviour verified at `de93a04` by the real commands, including `okfreq init` in an empty folder and `okfreq init --force` over a project created with 0.21.0.
+- No CI: no check listed at `de93a04`.
+
 ## Known gaps
 
+- No CI run at this head, because the workflow only runs for pull requests against `main`.
 - Not exercised on Windows: the POSIX-only acceptance tests, the installed-wheel install test, and the byte-exact use-case diagram of the example.
 
 ## Internal references
