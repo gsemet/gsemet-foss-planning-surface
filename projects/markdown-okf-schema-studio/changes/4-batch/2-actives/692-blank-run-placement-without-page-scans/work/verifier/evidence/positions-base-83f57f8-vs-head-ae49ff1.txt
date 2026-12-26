@@ -1,0 +1,31 @@
+base steps 491, head steps 491
+steps that differ: 1
+#89 base=front=true leading=false: dropdown 2 of 3 toggled (112) head=front=true leading=false: dropdown 2 of 3 toggled (112)
+  first differing row 129 of 457/452: base ["  div.sphinx-preview-blank-lines","  p@58 \"Sep 3.\"","  div.sphinx-preview-insert-point","    button \"+\"","    button.sphinx-preview-move.sphinx-preview-move--up \"↑\"","    button.sphinx-preview-move.sphinx-preview-move--down \"↓\""]
+  head ["  div.sphinx-preview-blank-lines","  p@58 \"Sep 3.\"","  ul@60","    li@60","      p@60 \"Item 4 a.\"","      div.sphinx-preview-blank-lines"]
+blank blocks summed over all steps: base 30023, head 30023
+page errors: base 16, head 16, same texts true
+containers that held a block at head, over all steps:
+  14654  (content)
+  1503  ul > li
+  1142  aside.admonition.note
+  1092  blockquote > ul > li
+  1090  ol > li
+  1064  aside.admonition.note > ul > li
+  1009  details
+  988  ul > li > ul > li
+  682  details.admonition.dropdown
+  672  div.myst-grid > div.myst-grid-row.myst-grid-xs-2.myst-grid-sm-2.myst-grid-md-2.myst-grid-lg-2 > div.myst-grid-item.myst-grid-card
+  672  div.myst-grid > div.myst-grid-row.myst-grid-xs-2.myst-grid-sm-2.myst-grid-md-2.myst-grid-lg-2 > div.myst-grid-item
+  616  blockquote
+  608  div.myst-card.myst-grid-card > div.myst-grid-card-body
+  576  dl > dd
+  570  aside.admonition.note > blockquote
+  570  aside.admonition.note > div.myst-card.myst-grid-card > div.myst-grid-card-body
+  552  aside.admonition.note.simple
+  550  ul > li > aside.admonition.note
+  550  section.footnotes > ol > li
+  522  ul > li > blockquote
+front=false leading=true: line of each block: 115 blocks, 0 with no change
+front=true leading=false: line of each block: 112 blocks, 0 with no change
+front=true leading=true: line of each block: 114 blocks, 0 with no change
