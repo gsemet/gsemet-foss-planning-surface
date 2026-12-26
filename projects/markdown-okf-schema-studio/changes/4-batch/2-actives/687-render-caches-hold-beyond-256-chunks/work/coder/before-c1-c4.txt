@@ -1,0 +1,110 @@
+✖ CR-687 C1: the second render of a document of more than 256 chunks renders no chunk (7141.6968ms)
+✖ CR-687 C2: the second sanitize pass of more than 256 chunks sanitizes no chunk (269.3699ms)
+✖ CR-687 C3: the second render of more than 400 code blocks runs no grammar (568.4742ms)
+✖ CR-687 C3: a fence over the cost bound of the cache is tokenized once (217.706ms)
+✖ CR-687 C4: a one-word edit in a document of more than 256 chunks renders and sanitizes one chunk (271.4572ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9270.6143
+
+✖ failing tests:
+
+test at out\test\core\render\cacheBound.test.js:51:22
+✖ CR-687 C1: the second render of a document of more than 256 chunks renders no chunk (7141.6968ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  270 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-687\out\test\core\render\cacheBound.test.js:58:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 270,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\cacheBound.test.js:62:22
+✖ CR-687 C2: the second sanitize pass of more than 256 chunks sanitizes no chunk (269.3699ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  270 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-687\out\test\core\render\cacheBound.test.js:69:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 270,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\cacheBound.test.js:88:22
+✖ CR-687 C3: the second render of more than 400 code blocks runs no grammar (568.4742ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      420,
+  +   420
+  -   0
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-687\out\test\core\render\cacheBound.test.js:89:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 420, 420 ],
+    expected: [ 420, 0 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\cacheBound.test.js:92:22
+✖ CR-687 C3: a fence over the cost bound of the cache is tokenized once (217.706ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      1,
+  +   1
+  -   0
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-687\out\test\core\render\cacheBound.test.js:97:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, 1 ],
+    expected: [ 1, 0 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\cacheBound.test.js:100:22
+✖ CR-687 C4: a one-word edit in a document of more than 256 chunks renders and sanitizes one chunk (271.4572ms)
+  AssertionError [ERR_ASSERTION]: chunks rendered after the edit of chunk 0
+  
+  270 !== 1
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-687\out\test\core\render\cacheBound.test.js:110:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 270,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
