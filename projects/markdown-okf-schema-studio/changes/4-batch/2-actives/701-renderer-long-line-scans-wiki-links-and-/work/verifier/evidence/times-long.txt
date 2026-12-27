@@ -1,0 +1,4 @@
+after-only [^ 200000 cite 495.4 plain 252.3
+after-only [^ 400000 cite 987.3 plain 584.1
+after-only [ 200000 cite 504.2 plain 262.0
+after-only [ 400000 cite 1108.6 plain 573.8
