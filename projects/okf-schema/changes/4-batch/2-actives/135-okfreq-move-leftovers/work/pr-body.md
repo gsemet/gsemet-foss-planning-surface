@@ -12,6 +12,17 @@ Blast radius: low. Only `okfreq` is touched, and no exit code changes for a case
 
 **For the release notes:** an error under a folder whose name starts with `W`, or on drive `W:`, is no longer counted as a warning, so such a project now fails.
 
+### Requirements and pages
+
+- Requirements amended: `SwRS-OKFSCHEMA-OKFREQ-005` (S8), `006` (S3), `022` (S4, S5) and `025` (S4).
+- Pages: `okfreq-cli.md`, `okfreq-configuration.md`, the feature coverage map and the `okfreq` skill's `operations.md`.
+- Example, in a folder without a bundle:
+
+  ```text
+  $ okfreq validate PROJECT
+  Error: no config.yml in PROJECT, nor in its requirements, .agents/requirements or .github/requirements folder
+  ```
+
 ### Product surfaces left unchanged
 
 - Scaffold guidance (`src/okf_schema/data/`): no setting, default or authoring step changes.
