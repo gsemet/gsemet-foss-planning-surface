@@ -44,3 +44,5 @@ The documentation and its SVG diagrams are to be updated. One SVG must show how 
 - one Site Manager per project below, able to talk to the other Site Managers.
 
 The user (2026-12-27): today's Chiefs of Staff (the future Site Managers) can already talk to each other; it only has to be made official. So this is to formalise, not to build.
+
+The user (2026-12-27): in the next batch (batch-38), this CR goes last.
