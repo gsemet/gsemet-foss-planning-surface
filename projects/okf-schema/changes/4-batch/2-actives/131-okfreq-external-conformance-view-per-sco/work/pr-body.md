@@ -44,8 +44,10 @@ A project that uses neither field sees no change in its reports, apart from the 
 
 ## Checklist
 
-- [ ] I have run `just preflight` and all checks pass
+- [x] I have run `just preflight` and all checks pass (at f49f4bd)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
-- [ ] Review passed
+- [x] Review passed (at f49f4bd)
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
