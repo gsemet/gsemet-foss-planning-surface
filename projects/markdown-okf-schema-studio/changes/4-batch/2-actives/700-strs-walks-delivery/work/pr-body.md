@@ -133,6 +133,27 @@ The behaviour-level tests stay in `test/embed/copilotCanvas.test.ts`.
 
 </details>
 
+<details>
+<summary>CI time and artifact size, before and after</summary>
+
+Before: `main` at 9bdf633 ([run](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52079187726)). After: this pull request at 788afd9 ([run](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52094090274)). Times in seconds, one run each.
+
+| Job | Before | After |
+| --- | --- | --- |
+| `visual` | 387 | 376 |
+| `visual-3` | 291 | 280 |
+| `static` | 331 | 242 |
+| `static-windows` | 401 | 298 |
+| `viewer-graph` | 338 | 370 |
+| `embed` | 155 | 157 |
+| `embed` report artifact (bytes) | 11,853,707 | 11,867,548 |
+
+The new `acceptance (rendering-core)` shard took 105 s in the [full run on this branch](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52094088039) at 788afd9, which passed with the integration, acceptance, stress and performance jobs.
+
+The release walk prints, in both `static` jobs' reports, the refused tag for each of the four red heavy jobs, then the tag on the version commit.
+
+</details>
+
 ## Test plan
 
 - [x] New or changed tests: each walk fails when its path is broken (table above), and the new unit test of the reply failed before the fix
@@ -140,4 +161,4 @@ The behaviour-level tests stay in `test/embed/copilotCanvas.test.ts`.
 - [x] Changelog: one `fix:` line under `## Unreleased` for the canvas reply
 - [x] Local gates: `just check` passed on the content of 788afd9
 - [x] Review: passed at 788afd9
-- [ ] CI green
+- [x] CI green at 788afd9, full run included
