@@ -19,6 +19,7 @@ const breaks = [
   ["006 S1", H + "activation.js", "deserializePreviewPanel(panel, state),", "Promise.resolve(),"],
   ["006 S1", H + "activation.js", "preview.scroll.restoredLine = restoredState.sourceLine;", "", "(the CR's fix removed)"],
   ["006 S2", S + "workspaceChoices.js", /this\.storage\?\.update\(/g, "((..._a) => undefined)("],
+  ["006 S2", S + "workspaceChoices.js", "setViewPreference(key, value) {", "setViewPreference(key, value) { return;", "(host keeps nothing)"],
   ["008 S1", S + "previewManager.js", /this\.diagnostics\.clear\(/g, "((..._a) => undefined)("],
   ["008 S2", H + "activation.js", "manager.events.onFoldersChanged(event.added.map(info), event.removed.map(info));", ""],
   ["009 S1", H + "openInStudioAtLine.js", "editor.selection.active.line + 1", "editor.selection.active.line + 9"],
