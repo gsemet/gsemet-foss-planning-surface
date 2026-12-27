@@ -1,0 +1,6 @@
+fix(editor): keep an autosave when the editor is hidden meanwhile
+
+Typed text is still written when the text editor showing the document closes
+just before the save.
+
+Assisted-by: Claude:Sonnet-5.6

@@ -1,0 +1,6 @@
+test: wait for the page to settle before selecting and scrolling
+
+The editing walks and the palette stress run no longer fail on a page that is
+still moving, and the new acceptance jobs keep the usual time limits.
+
+Assisted-by: Claude:Sonnet-5.6
