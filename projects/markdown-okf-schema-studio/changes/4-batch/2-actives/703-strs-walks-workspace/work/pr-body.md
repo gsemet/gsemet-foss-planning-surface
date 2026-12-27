@@ -29,6 +29,11 @@ flowchart LR
 
 No visual change and no behaviour change. A pull request that changes only the extension host now also runs the visual and equality jobs.
 
+
+The settings editor, as the acceptance reads it in real VS Code (run at 75e4e6b):
+
+![The Studio settings groups in the VS Code settings editor](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/563bb5a8f584ff1917af4cde247fe534c6d04463/work-007-settings.png)
+
 ## Blast radius
 
 Grade: 2. Tests, CI wiring and requirement notes; a plain revert restores the previous pipeline.
@@ -38,23 +43,29 @@ Grade: 2. Tests, CI wiring and requirement notes; a plain revert restores the pr
 - Finding a Studio setting is "Tested by" a test that reads the packaged manifest, an exception limited to that path.
 - A walk may run over a simulated VS Code window; only VS Code is simulated.
 
+## Autonomous decisions
+
+- The window in memory no longer moves a text editor's lines when text is added above: real VS Code did not do it.
+- The command check of the stock preview moved later in its test, away from a delayed render.
+
 ## Known gaps
 
 - Bringing a preview back after a window reload has no "Accepted by" yet: in real VS Code with default settings, the preview comes back about five source lines early (the editor's sticky scroll pads its first visible line, which the page prefers to its own saved place). Fixing it needs a product change, not made here.
 - The `lifecycle-sync` acceptance shard runs on pushes to `main` or on demand, not on pull requests.
+- The `stock-coexistence` integration step is flaky at its split-editor assertion, also on the unchanged test (seen locally and on earlier branches): a heavy `integration (1)` run can go red on it.
 
 ## Test plan
 
 - [x] New or changed tests (each walk fails when its path is broken, table below)
 - [x] Requirements: markers added and corrected, `just requirements-update`
 - [x] Changelog: no user-facing change
-- [x] Local gates: `just check` passed at a8bb574
-- [x] Review at a8bb574 (carried from 788afd9)
-- [ ] CI green
+- [x] Local gates: `just check` passed at 548c614 (the later rebase took only a dependency bump of `main`)
+- [x] Review at 75e4e6b (carried from 548c614)
+- [x] CI green at 75e4e6b, and [a heavy run](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52134617689) of the real VS Code jobs
 
 ## Evidence tables
 
-Judged at a8bb574. Declared paths of the workspace use cases: 21, all with a "Tested by", 20 with an "Accepted by".
+Judged at 75e4e6b. Declared paths of the workspace use cases: 21, all with a "Tested by", 20 with an "Accepted by".
 
 <details>
 <summary>Each walk fails when its path is broken (temporary breaks, not committed)</summary>
@@ -112,7 +123,7 @@ Judged at a8bb574. Declared paths of the workspace use cases: 21, all with a "Te
 | remove a workspace folder | workspaceDisposal.test.ts |
 | Reload Window: tabs and locks return, serializer and editor provider called | reload-suite.ts, serializer.test.ts, reloadPair.ts |
 
-Not workbench behaviours, so no test is named: 30 lines per text editor (a chosen size); file search, folder read, file delete, problems list and opening a link are stand-ins of the API.
+Not workbench behaviours, so no test is named: the height of a text editor (a chosen size); file search, folder read, file delete, problems list and opening a link are stand-ins of the API.
 
 </details>
 
@@ -193,5 +204,41 @@ Not workbench behaviours, so no test is named: 30 lines per text editor (a chose
 | 058#S2 | written host/lifeReq.scenarios.requirements.test.ts |
 
 Misplaced markers corrected: 009#S1 to S2 (host lifeReq), 011#S3 to S5 (settings test; S3 stays on the folder test), 014#S5 moved, 014#S1 to S2 (serializer), 021#S4 to S1 (pageTimers).
+
+</details>
+
+<details>
+<summary>Times</summary>
+
+| CI job | on `main` before | at 75e4e6b |
+| --- | --- | --- |
+| `visual-3` (mark 540 s) | 272 to 280 s | 307 s |
+| `static` | 242 s | 240 s |
+| `static-windows` | 298 s | 332 s |
+
+Real VS Code, heavy run: `acceptance (lifecycle-sync)` 80 s, `acceptance (trust-security)` 119 s, `acceptance (rendering-core)` 113 s; the shards keep limits of 5 minutes for the job and 3 for the test step (about twice the slowest). `integration` 581, 536 and 263 s.
+
+| Walk | Time on `visual-3` |
+| --- | --- |
+| WORK-001 S1 | 2.2 s |
+| WORK-001 S2 | 1.9 s |
+| WORK-002 S1 | 1.3 s |
+| WORK-002 S2 | 1.6 s |
+| WORK-003 S1 | 1.6 s |
+| WORK-003 S2 | 3.4 s |
+| WORK-004 S1 | 4.1 s |
+| WORK-004 S2 | 0.9 s |
+| WORK-005 S1 | 0.8 s |
+| WORK-005 S2 | 1.0 s |
+| WORK-006 S1 | 1.7 s |
+| WORK-006 S2 | 1.0 s |
+| WORK-008 S1 | 4.3 s |
+| WORK-008 S2 | 0.9 s |
+| WORK-009 S1 | 1.3 s |
+| WORK-009 S2 | 2.6 s |
+| WORK-009 S3 | 1.5 s |
+| WORK-009 S4 | 1.0 s |
+| WORK-010 S1 | 2.5 s |
+| WORK-010 S2 | 4.8 s |
 
 </details>
