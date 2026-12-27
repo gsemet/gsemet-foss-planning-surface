@@ -9,7 +9,7 @@ okfreq purge [--scope SCOPE] [--mapping FILE] [--path PATH] [--yes]
 - Without `--yes`, it lists what it would delete and writes nothing.
 - It refuses the whole run while a requirement that stays, or a marker in source or tests, still cites a file to delete.
 - Purged IDs go to `retired_ids`, so their numbers are never reused. A mapping file records which requirement replaced each one, and `tiers/log.md` gets one entry.
-- A failure or Ctrl-C restores every file. A process killed from outside restores nothing: running the command again finishes the purge, and the first mapping file holds the full replacements.
+- A failure or Ctrl-C restores every file; one that cannot be put back is named with its copy. A process killed from outside restores nothing: running the command again finishes the purge, and the first mapping file holds the full replacements.
 - The shared guideline, which forbade deleting a published requirement, now allows this one path, on the user's request.
 
 ```mermaid
@@ -40,7 +40,7 @@ The writing and restore code of `okfreq move` is now shared by both commands; `m
 ## Deliverables
 
 - The command (`okfreq/purge.py`), its tests (`tests/test_okfreq_purge.py`) and requirement `SwRS-OKFSCHEMA-OKFREQ-025`.
-- CLI reference, OKF-Rec specification, skills, shared guideline and the `purge_retired` example.
+- README, CLI reference and other documentation pages, OKF-Rec specification, skills, shared guideline and the `purge_retired` example.
 - `just preflight` at 30db8d2: passed.
 - Run of the real command at 30db8d2 on disposable projects, with default and custom lifecycle field and marker keywords: retired requirements are purged, each marker verb refuses the run, a project's own `archived` value is kept. On Windows, a requirement file held open makes the purge fail with the project unchanged.
 - CI at 30db8d2: the Linux (Python 3.12 and 3.13), Windows and macOS jobs passed, the Linux case of a folder that refuses the deletion included.
@@ -52,6 +52,7 @@ Medium: a new command that deletes files, and a refactor of the write path of `o
 ## Human decisions
 
 - The bulk purge is available in every project, with no setting. It lists first, deletes only with `--yes`, and refuses when a requirement in force or a marker still cites a file to delete.
+- The shared guideline allows this path and no other.
 
 ## Autonomous decisions
 
@@ -64,7 +65,7 @@ Medium: a new command that deletes files, and a refactor of the write path of `o
 ## Known gaps
 
 - In a list written with leading commas, removing a middle item can leave a line with only a comma. The file stays valid.
-- On a large bundle a purge is slow (about a minute for 1336 requirements with 672 retired, on a Windows workstation).
+- On a large bundle a purge is slow (1336 requirements with 672 retired, on a Windows workstation, at 30db8d2: about 15 s to preview and 25 s with `--yes`).
 
 ## Internal references
 
