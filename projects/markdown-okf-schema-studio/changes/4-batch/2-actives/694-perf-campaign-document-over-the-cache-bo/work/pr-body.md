@@ -13,10 +13,30 @@ The preview keeps rendered chunks in a cache so that a keystroke only renders wh
 
 The new figure is a detailed figure, not a performance indicator, and it never fails the campaign.
 
+Keystroke in the source editor up to the change shown in the preview, measured in a real VS Code window on a Windows 11 machine (AMD Ryzen 7 7800X3D):
+
+| Document | Product code | median (ms) | p95 (ms) | samples | launches |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `chunks` | before the cache fix (87315de) | 839.3 | 861.1 | 8 | 1 |
+| `chunks` | with the fix (defc8a0) | 131.2 | 159 | 24 | 3 |
+| `2m` | with the fix (defc8a0) | 264.2 | 440.8 | 24 | 3 |
+
+So the campaign sees the slowdown. The older code was checked out apart, with the new campaign files on top, for this measure only.
+
+Time of the two commands, with no argument, on defc8a0 (compilation and waits included), within the 45 minute limit:
+
+| Command | Start | End |
+| --- | --- | --- |
+| `just perf-campaign` | 05:35:33 | 06:02:07 |
+| `just perf-kpi` | 06:02:07 | 06:06:27 |
+| Total | | 30 min 54 s |
+
+All six launches of the campaign finished, none was cut or left out, and every performance indicator has samples.
+
 ## Changes
 
 - `test/probe/perfComplexDocument.ts`: the `chunks` document (about 2 MB, 400 chunks, no diagram, include, image or comment thread).
-- `test/integration/perfCampaign.ts`: the default run ends with the `chunks` launches. The budget is unchanged.
+- `test/integration/perfCampaign.ts`: the default run ends with the `chunks` launches. The time budget is unchanged.
 - `src/core/render/incrementalRender.ts`: the cache bound is exported so that a test can compare the document with it. No behaviour change.
 - `CONTRIBUTING.md`, `docs/how-we-test.md`, `justfile` comment.
 
@@ -28,10 +48,6 @@ Existing assertions changed, all in `test/build/perfCampaign.test.ts` and all be
 - "--budget-minutes sets ...": the 10 minute run also launches `chunks-1`.
 - "a launch that begins at 25 % of load ...": the three per-launch lists have six entries.
 
-## Known gaps
-
-- With `--profile` and no document or journey, the `chunks` launches run before the `2m` profile launch, so a short budget can drop that profile rather than `chunks`.
-
 ## Impacts
 
 No visual change and nothing changes for users of the extension. The default campaign takes longer.
@@ -42,11 +58,27 @@ Test tooling only; a plain `git revert` restores the previous run.
 
 Grade: 1
 
+## Known gaps
+
+- The machine was not idle for the timed runs: CPU load samples taken once a minute ranged from 13 % to 90 %, the campaign's own work included. Three of the six launches (one of `2m`, two of `chunks`) and the launch on the older code are marked noisy, as are the indicators of `2m`. Read the absolute figures as upper values; the gap between the older code and the fix on `chunks` is about six times.
+- The figure on the older code comes from one launch.
+- With `--profile` and no document or journey, the `chunks` launches run before the `2m` profile launch, so a short budget can drop that profile rather than `chunks`.
+
+## Human decisions
+
+- The timed runs were made at night, with the screen unlocked and no other change of the same series running tests.
+
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (they fail on the previous code): against the previous campaign runner, 6 of the campaign tests fail; all pass with the change
 - [x] Requirements: No behaviour change
-- [ ] Changelog: one "Test-only:" line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] Changelog: one "Test-only:" line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at defc8a0
+- [x] Review: approved at defc8a0
 - [ ] CI green
+
+## Internal references
+
+CR-694; follows CR-687 (cache bound).
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
