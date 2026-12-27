@@ -4,6 +4,7 @@
 const { test } = require("node:test");
 const W = "C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-16-CR-705";
 const { openWalk } = require(`${W}/out/test/walks/bench.js`);
+const { clickEdit } = require(`${W}/out/test/walks/editingSteps.js`);
 
 const EDITOR = "[data-sphinx-preview-block-editor] textarea";
 const source = ["# Smoke document", "", "First paragraph line one", "continues on line two.", "", "Second paragraph.", "",
@@ -17,7 +18,7 @@ for (const [width, height] of sizes) for (const delay of delays) {
     if (!walk) return;
     const page = walk.page;
     await page.setViewportSize({ width, height });
-    await page.getByRole("button", { name: /^Edit/ }).first().click();
+    await clickEdit(walk);
     await page.locator("p", { hasText: "Second paragraph." }).click();
     await page.locator(EDITOR).waitFor();
     await page.locator("[role='toolbar'][aria-label='Edition palette'] select").selectOption("myst");
