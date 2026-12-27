@@ -1,0 +1,64 @@
+CR-701, cost tests (test/core/render/wikiCitationCost.test.ts) run against the code before this change
+(commit 788afd91 of src/ and scripts/, Node v24.22.2, Windows). Counts are at 200 and 400 characters.
+
+✖ CR 701: finding the wiki links of `[` repeated reads as much per character for 400 of them as for 200 (1.9452ms)
+ℹ characters read per character: 100.48 at the size, 200.49 at twice the size
+✖ CR 701: the address check of the citations rule reads as much per character of `[^` repeated for 400 of them as for 200 (28.0171ms)
+ℹ characters read per character: 1396.98 at the size, 2789.93 at twice the size
+✖ CR 701: the address check of the citations rule reads as much per character of `[` repeated for 400 of them as for 200 (10.2001ms)
+ℹ characters read per character: 1393.43 at the size, 2786.37 at twice the size
+✖ CR 701: a citation key followed by a line break is read as often for 400 characters as for 200 (30.6576ms)
+ℹ characters tried per character: 310.52 at the size, 610.51 at twice the size
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+
+✖ failing tests:
+
+test at out\test\core\render\wikiCitationCost.test.js:80:22
+✖ CR 701: finding the wiki links of `[` repeated reads as much per character for 400 of them as for 200 (1.9452ms)
+  AssertionError [ERR_ASSERTION]: characters read per character grows with the size: 100.48 then 200.49
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\wikiCitationCost.test.js:121:26
+✖ CR 701: the address check of the citations rule reads as much per character of `[^` repeated for 400 of them as for 200 (28.0171ms)
+  AssertionError [ERR_ASSERTION]: characters read per character grows with the size: 1396.98 then 2789.93
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\wikiCitationCost.test.js:121:26
+✖ CR 701: the address check of the citations rule reads as much per character of `[` repeated for 400 of them as for 200 (10.2001ms)
+  AssertionError [ERR_ASSERTION]: characters read per character grows with the size: 1393.43 then 2786.37
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\wikiCitationCost.test.js:144:22
+✖ CR 701: a citation key followed by a line break is read as often for 400 characters as for 200 (30.6576ms)
+  AssertionError [ERR_ASSERTION]: characters tried per character grows with the size: 310.52 then 610.51
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
