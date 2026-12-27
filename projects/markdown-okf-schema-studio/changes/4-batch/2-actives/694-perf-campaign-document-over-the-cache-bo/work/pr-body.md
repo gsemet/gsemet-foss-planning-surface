@@ -66,7 +66,7 @@ Grade: 1
 
 ## Human decisions
 
-- The timed runs were made at night, with the screen unlocked and no other change of the same series running tests.
+- The timed runs were made at night, with the screen unlocked and no other change prepared alongside this one running tests.
 
 ## Test plan
 
