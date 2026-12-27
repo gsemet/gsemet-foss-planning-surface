@@ -1,0 +1,83 @@
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:05:34.9863491Z dev-ci: Ubuntu package plantuml 1:1.2020.2+ds-6build1
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:05:34.9972806Z /usr/share/plantuml/plantuml.jar
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:06:10.9958219Z STEP start: diag-003-s1-plantuml-jar
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:06:11.9903653Z STEP failed: diag-003-s1-plantuml-jar (994 ms): /usr/lib/jvm/temurin-25-jdk-amd64/bin/java does not run /usr/share/plantuml/plantuml.jar: 
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:06:11.9908044Z PATH FAILED: diag-003-s1-plantuml-jar AssertionError [ERR_ASSERTION]: /usr/lib/jvm/temurin-25-jdk-amd64/bin/java does not run /usr/share/plantuml/plantuml.jar: 
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:06:11.9922061Z STEP start: diag-004-s1-plantuml-include
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:06:14.0890155Z STEP done: diag-004-s1-plantuml-include (2095 ms)
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:06:14.0892427Z STEP start: diag-004-s2-plantuml-files
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:06:16.0722345Z STEP done: diag-004-s2-plantuml-files (1983 ms)
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:06:16.0748194Z STEP start: diag-005-s2-svg
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:06:37.9091111Z PATH FAILED: diag-005-s2-svg Error: Error: Timed out waiting for the pictures in the colours of the dark theme. Last seen: ["rgb(102, 136, 204)","rgb(102, 136, 204)"]
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:06:37.9092831Z STEP failed: diag-005-s2-svg (21833 ms): Error: Timed out waiting for the pictures in the colours of the dark theme. Last seen: ["rgb(102, 136, 204)","rgb(102, 136, 204)"]
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:06:55.8526302Z +   'diag-003-s1-plantuml-jar: AssertionError [ERR_ASSERTION]: /usr/lib/jvm/temurin-25-jdk-amd64/bin/java does not run /usr/share/plantuml/plantuml.jar: ',
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:06:55.8536798Z +   'diag-003-s1-plantuml-jar: AssertionError [ERR_ASSERTION]: /usr/lib/jvm/temurin-25-jdk-amd64/bin/java does not run /usr/share/plantuml/plantuml.jar: ',
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:06:55.9939282Z ACCEPTANCE FAILED: diagrams.acceptance
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:07:17.3003605Z Packaged: out/reports/package/markdown-okf-schema-studio.vsix (328 files, 249.55 MB)
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6145093Z package secret scan: no finding in 328 files (223 rules)
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6676810Z package content check: unexpected entry extension/.cache/apt-archives/ca-certificates-java_20260311ubuntu0.26.04.2_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6677733Z package content check: unexpected entry extension/.cache/apt-archives/dbus-bin_1.16.2-2ubuntu4.1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6678655Z package content check: unexpected entry extension/.cache/apt-archives/dbus-broker_37-5_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6679445Z package content check: unexpected entry extension/.cache/apt-archives/dbus-daemon_1.16.2-2ubuntu4.1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6680239Z package content check: unexpected entry extension/.cache/apt-archives/dbus_1.16.2-2ubuntu4.1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6681082Z package content check: unexpected entry extension/.cache/apt-archives/default-jre-headless_2%3a1.25-77_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6681931Z package content check: unexpected entry extension/.cache/apt-archives/fonts-freefont-ttf_20211204+svn4273-4build1_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6682761Z package content check: unexpected entry extension/.cache/apt-archives/fonts-ipafont-gothic_00303-23ubuntu1_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6683568Z package content check: unexpected entry extension/.cache/apt-archives/fonts-tlwg-loma-otf_1%3a0.7.3-1build1_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6684954Z package content check: unexpected entry extension/.cache/apt-archives/fonts-unifont_1%3a16.0.04-1build1_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6685726Z package content check: unexpected entry extension/.cache/apt-archives/fonts-wqy-zenhei_0.9.45-8build1_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6686486Z package content check: unexpected entry extension/.cache/apt-archives/graphviz_14.1.2-1ubuntu1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6687214Z package content check: unexpected entry extension/.cache/apt-archives/java-wrappers_0.5build1_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6687967Z package content check: unexpected entry extension/.cache/apt-archives/libapache-pom-java_33-2build1_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6688744Z package content check: unexpected entry extension/.cache/apt-archives/libasound2t64_1.2.15.3-1ubuntu1.3_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6689576Z package content check: unexpected entry extension/.cache/apt-archives/libavalon-framework-java_4.2.0+ds-1build1_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6690392Z package content check: unexpected entry extension/.cache/apt-archives/libbatik-java_1.18+dfsg-2build1_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6691121Z package content check: unexpected entry extension/.cache/apt-archives/libbcpkix-java_1.80-3_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6691822Z package content check: unexpected entry extension/.cache/apt-archives/libbcprov-java_1.80-3_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6692521Z package content check: unexpected entry extension/.cache/apt-archives/libbcutil-java_1.80-3_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6693246Z package content check: unexpected entry extension/.cache/apt-archives/libcdt6_14.1.2-1ubuntu1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6694166Z package content check: unexpected entry extension/.cache/apt-archives/libcgraph8_14.1.2-1ubuntu1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6694946Z package content check: unexpected entry extension/.cache/apt-archives/libcommons-io-java_2.19.0-1_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6695791Z package content check: unexpected entry extension/.cache/apt-archives/libcommons-logging-java_1.3.0-1ubuntu1_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6696607Z package content check: unexpected entry extension/.cache/apt-archives/libcommons-parent-java_56-1build1_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6697392Z package content check: unexpected entry extension/.cache/apt-archives/libcups2t64_2.4.16-1ubuntu1.6_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6698158Z package content check: unexpected entry extension/.cache/apt-archives/libdbus-1-3_1.16.2-2ubuntu4.1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6698991Z package content check: unexpected entry extension/.cache/apt-archives/libdrm-amdgpu1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6699853Z package content check: unexpected entry extension/.cache/apt-archives/libdrm-intel1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6700673Z package content check: unexpected entry extension/.cache/apt-archives/libdrm2_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6701446Z package content check: unexpected entry extension/.cache/apt-archives/libfontbox2-java_2.0.29-1_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6702182Z package content check: unexpected entry extension/.cache/apt-archives/libfop-java_1%3a2.10+dfsg-2_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6702939Z package content check: unexpected entry extension/.cache/apt-archives/libgbm1_26.2.4-1ubuntu1~26.04.1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6703755Z package content check: unexpected entry extension/.cache/apt-archives/libgl1-mesa-dri_26.2.4-1ubuntu1~26.04.1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6704769Z package content check: unexpected entry extension/.cache/apt-archives/libglx-mesa0_26.2.4-1ubuntu1~26.04.1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6705586Z package content check: unexpected entry extension/.cache/apt-archives/libgvc7_14.1.2-1ubuntu1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6706362Z package content check: unexpected entry extension/.cache/apt-archives/libgvplugin-gd8_14.1.2-1ubuntu1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6707179Z package content check: unexpected entry extension/.cache/apt-archives/libgvplugin-pango8_14.1.2-1ubuntu1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6708162Z package content check: unexpected entry extension/.cache/apt-archives/libgvpr2_14.1.2-1ubuntu1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6708939Z package content check: unexpected entry extension/.cache/apt-archives/libjakarta-servlet-api-java_6.1.0-2_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6709727Z package content check: unexpected entry extension/.cache/apt-archives/libjaxp1.3-java_1.3.05-6_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6710457Z package content check: unexpected entry extension/.cache/apt-archives/libjlatexmath-java_1.0.7-4_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6711244Z package content check: unexpected entry extension/.cache/apt-archives/libnss3-tools_2%3a3.120-1ubuntu2.2_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6712039Z package content check: unexpected entry extension/.cache/apt-archives/libnss3_2%3a3.120-1ubuntu2.2_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6712817Z package content check: unexpected entry extension/.cache/apt-archives/libpango-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6713651Z package content check: unexpected entry extension/.cache/apt-archives/libpangocairo-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6714742Z package content check: unexpected entry extension/.cache/apt-archives/libpangoft2-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6715549Z package content check: unexpected entry extension/.cache/apt-archives/libpathplan4_14.1.2-1ubuntu1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6716344Z package content check: unexpected entry extension/.cache/apt-archives/libpcsclite1_2.4.1-1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6717084Z package content check: unexpected entry extension/.cache/apt-archives/libqdox-java_1.12.1-4build1_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6717840Z package content check: unexpected entry extension/.cache/apt-archives/librhino-java_1.7.15-1build1_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6718591Z package content check: unexpected entry extension/.cache/apt-archives/libxdot4_14.1.2-1ubuntu1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6719393Z package content check: unexpected entry extension/.cache/apt-archives/libxml-commons-external-java_1.4.01-6build1_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6720241Z package content check: unexpected entry extension/.cache/apt-archives/libxmlgraphics-commons-java_2.11-1_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6721079Z package content check: unexpected entry extension/.cache/apt-archives/mesa-libgallium_26.2.4-1ubuntu1~26.04.1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6721958Z package content check: unexpected entry extension/.cache/apt-archives/openjdk-25-jre-headless_25.0.4.1+1-1~26.04.4_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6722865Z package content check: unexpected entry extension/.cache/apt-archives/openjdk-25-jre-headless_25.0.5.0.3+1-1~26.04.1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6723749Z package content check: unexpected entry extension/.cache/apt-archives/openjdk-25-jre-headless_25.0.5.1+2-1~26.04.1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6724784Z package content check: unexpected entry extension/.cache/apt-archives/plantuml_1%3a1.2020.2+ds-6build1_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6725929Z package content check: unexpected entry extension/.cache/apt-archives/xfonts-cyrillic_1%3a1.0.5+nmu1build1_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6727178Z package content check: unexpected entry extension/.cache/apt-archives/xfonts-encodings_1%3a1.0.5-0ubuntu3_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6728347Z package content check: unexpected entry extension/.cache/apt-archives/xfonts-scalable_1%3a1.0.3-1.3build1_all.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6729439Z package content check: unexpected entry extension/.cache/apt-archives/xfonts-utils_1%3a7.7+7build1_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6730577Z package content check: unexpected entry extension/.cache/apt-archives/xvfb_2%3a21.1.22-1ubuntu1.3_amd64v3.deb
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6731655Z package content check: 64 of 328 entries on no pattern of package-content-allowlist.txt
+acceptance (diagrams)	UNKNOWN STEP	2026-12-27T17:08:46.6780067Z ACCEPTANCE FAILED: diagrams.vsix.acceptance

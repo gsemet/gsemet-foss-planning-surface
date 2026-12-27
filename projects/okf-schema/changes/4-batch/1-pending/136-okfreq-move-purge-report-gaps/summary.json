@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "okfreq: move and purge say what they did not see or rewrite",
+  "summary": "Specified, no open question. move and purge report folders not scanned, IDs in another case, W008 to come and link definitions to check; tidy lists after a purge; purge speed profiled.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "567947c3e148356d1a9019a807fcd1d9ffd963f057d4895bea2b80793a7bede4",
+    "03-change-spec.md": "e2fd6ba9132092ac3ec1ffa2923a105fdf6c2377986761fd27300e50273f1b78",
+    "intake/request.md": "52191f7ae05878f7ad5b943636fcea8c694f47c3795f544bd8bb0f3707fa0076"
+  },
+  "summarized": "2026-12-27T18:45:53Z"
+}

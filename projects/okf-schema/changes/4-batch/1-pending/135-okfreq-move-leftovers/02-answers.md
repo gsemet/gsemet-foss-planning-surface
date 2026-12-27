@@ -26,3 +26,13 @@ Questions of the specification, settled by the Chief of Staff on 2026-12-27:
 - Q3: yes, a wrong value that is only a conflict stays a reported conflict, exit code 0.
 
 Spec critic: yes, once: the CR touches commands that rewrite or delete files in several places, and what the user sees.
+
+Spec critic (2026-12-27), 6 points, settled by the Chief of Staff:
+1. Split in two CRs. This one keeps the wrong results and the tracebacks: warnings by code, missing config.yml, empty scopes, folder of copies, config-merge. `okfreq-move-purge-report-gaps` takes the rest: folders not scanned, IDs in another case, W008 in the preview, reference definitions, leading commas, speed of a purge, the Windows limit in the reference page.
+2. Yes: an error under a folder such as `Web/` is an error on every system. Told to the user on 2026-12-27. The pull request names the case for the release notes.
+3. The message for a missing config.yml names the folder given and the places searched.
+4. and 5. Only `wording`, `missing_markers` and unknown keys can be copied wrong; the text and C14 say so.
+6. One id_pattern in the other CR, `(?i)(swrs|strs)-[a-z0-9-]+-\d+`, which matches every ID of the test project.
+
+Destination: running batch batch-04.
+Specification final, 2026-12-27: no open question. The go is the user's "fais les tout de suite".

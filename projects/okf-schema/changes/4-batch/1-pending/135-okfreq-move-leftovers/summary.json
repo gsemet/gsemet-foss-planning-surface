@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "okfreq: no traceback, and no error counted as a warning",
+  "summary": "Specified, no open question. Warnings recognised by their code, one clear line for a missing config.yml or an empty scopes, a folder of copies that cannot be removed never hides the result, config-merge refuses a wrong setting before it writes.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "60a13c6b4a9cafe9b6d267abebf4348a8678291e6e0f60045d5d81e5d3e0af2c",
+    "03-change-spec.md": "591b6d4355707cde9861187378dc7b8c0cf2616c76e477a199d26599e158b6a2",
+    "intake/request.md": "2e9fb2d5e05f63603330242230ddbbe5cb844d4ae73b3e3c3ad3eb9fb3f69d18"
+  },
+  "summarized": "2026-12-27T18:45:52Z"
+}
