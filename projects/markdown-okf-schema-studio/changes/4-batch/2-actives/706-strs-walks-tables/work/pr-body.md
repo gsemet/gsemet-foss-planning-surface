@@ -21,9 +21,9 @@ flowchart LR
 
 - Walks: `test/walks/tables.test.ts` (12 paths) and `test/walks/tableCellLayout.test.ts` (a long cell wraps, and the arrow keys move between its lines); the walk bench now counts document changes.
 - Acceptance: one new test, `test/integration/acceptance/table-editing.acceptance.ts` (a pipe table to a list-table and back), and steps added to existing real-window tests so that they walk their whole path.
-- CI: `table-editing` joins the acceptance matrix.
+- CI: `table-editing` joins the acceptance matrix, and the acceptance job limits are set from a measured run (5 minutes for the job, 3 for the test step).
 - Requirements: missing scenario tests added, markers that named the wrong scenario corrected, verification notes and testing documentation updated. One case of one scenario is removed from its text: a host file dialog opened from the table cell bar, because no action there opens one.
-- Three tests are renamed to say what they now check.
+- Four tests are renamed to say what they now check.
 
 ## Impacts
 
@@ -35,20 +35,38 @@ Grade: 1. Tests, documentation and one more CI acceptance shard; a plain revert 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): each walk was shown to fail when its path is broken (table below), at the base of this branch
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] New tests (no product code changes, so each walk was instead shown to fail when its path is broken, table below)
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: no user-facing change
-- [ ] Local gates: `just check` passed on the committed tree; `npm run test:walks` 24 of 24 and the new and changed real-window tests passed on Windows
-- [ ] Review
-- [ ] CI green
+- [x] Local gates: `just check` passed on the tree committed as 451b896; `npm run test:walks` 24 of 24 and the new acceptance passed on Windows at 451b896
+- [x] Review: passed at 66d92d1 plus the last change, committed as 451b896
+- [x] CI green at 451b896, pull request checks and [the full run with the real VS Code jobs](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52155229422)
+
+Measured at 451b896:
+
+| Job | Job time | Test step |
+| --- | --- | --- |
+| acceptance (table-editing) | 77 s | 31 s |
+| acceptance (trust-security) | 134 s | 89 s |
+| acceptance (rendering-core) | 120 s | 76 s |
+| integration, three parts | 540 s, 566 s, 249 s | 506 s, 527 s, 216 s |
+| stress, two parts | 476 s, 538 s | 433 s, 494 s |
+
+`visual-3`, which runs the walks, took 262 to 310 s on recent runs of `main`, and 288 s and 262 s with the table walks.
+
+## Human decisions
+
+- Every declared path gets both a walk and a real-window acceptance; no use case is waived.
+
+## Autonomous decisions
+
+- The quoted-table real-window test also types in the GitHub alert cell, which it did not do, so that it walks the whole path.
 
 ## Known gaps
 
-- **UNVERIFIED:** the new acceptance under Linux, and the time the added steps cost, until a heavy CI run; the acceptance job time limits are still at their maximums until then.
 - One requirement row says an emptied cell of a compact table is written with single spaces; the product keeps the cell's width. Neither is changed here, and that row's test covers its other rows only.
-- The check that the cell formatting group stays while the editor moves cannot fail as written, because it reads the first table bar ever created.
-- The markers for "resizing with no editor open touches no text box" sit on tests that do not check that case.
-- The full real-window suite and the stress jobs were not run locally; the changed real-window tests and the new acceptance were, on Windows.
+- One requirement says the row gets taller when a long cell is opened; that is false when the edited column also grows wider from under 300 px. Neither is changed here.
+- One test marked for the Done and Cancel buttons checks their texts, not the accessible names the requirement states.
 
 <details>
 <summary>Each walk fails when its path is broken (temporary breaks, not committed)</summary>
@@ -175,6 +193,42 @@ Grade: 1. Tests, documentation and one more CI acceptance shard; a plain revert 
 | integration/realInput/tableRowTokens.ts, tableShortDelimiter.ts | 001 S9 removed |
 | visual/capture_cell_editor_checks.py | check_cell_end_key loses 023 S6 |
 | visual/tableTabHintScenarios.ts | v30 and v31 lose 024 S1 |
+
+</details>
+
+<details>
+<summary>What was added to each completed real-window test (earlier assertions and captures kept)</summary>
+
+| Test | Added |
+| --- | --- |
+| `scenarioTableCellEnter` | a second round: the editor's name and raw text, the save seen before Enter, then Done, then leaving the cell |
+| `scenarioTableInContainer` | typing and Enter in a GitHub alert cell |
+| `scenarioRowMoves` | one handle per body row and none for the header, header rows compared, document changes counted, one undo |
+| `scenarioTableTab` | Shift+Tab and ArrowRight |
+| `scenarioTableStructure` | the table bar's name, place and position text; deleting a row that holds text |
+| `scenarioConversionRoundTrip` | text typed just before the press on List table, document changes counted |
+| `scenarioTableCellBold` | a second round with a click on the Bold button |
+
+</details>
+
+<details>
+<summary>Later changes to tests and markers</summary>
+
+The two cell layout walks no longer depend on the fonts of the machine. The requirement case "resizing with no editor open touches no text box" now has a test. The test of the kept cell formatting group now reads the table bar on the page. The test "closing the cell editor with Escape or Done leaves no cell with the room property" gains ", and a resize touches nothing".
+
+| Test | Marker change (table cell editor requirement, scenario) |
+| --- | --- |
+| window resize under the open editor | S5 removed |
+| closing with Escape or Done | S1 removed, S5 now asserted |
+| 200 px column, Tab to the next cell, 280 px visual scenario | S1 and S6 (S5 for the visual one) moved to S8 |
+| field re-fitted on resize | S6 moved to the Done and Cancel test |
+
+</details>
+
+<details>
+<summary>No walk takes a shortcut</summary>
+
+A search of the walk and acceptance files for page messages, test hooks, controller or session calls found none among their steps.
 
 </details>
 
