@@ -1,0 +1,10 @@
+feat(okfreq): report the standard a scope follows and its deviations
+
+A scope can name the standard it follows, and a requirement can write its
+known deviation from it. The reports gather the deviations of each scope
+under the name of the standard, so a reader sees where the product differs.
+Both fields are optional: without them, reports read as before. okfreq
+reports what the project wrote and does not check conformance.
+
+Assisted-by: Claude:Sonnet-5.6
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>

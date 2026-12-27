@@ -15,7 +15,7 @@ Both fields are optional. okfreq reports what the project wrote: it does not che
 - Requirements: `known_deviation`, a one or two sentence text in inline Markdown. A new warning `W008` reports it in a scope that follows no standard.
 - Reports: HTML site, chunks and manifest, one-page report, Markdown summary and JSON report (new optional keys; format numbers unchanged).
 - Shared guideline: names the two fields, and allows adding only `known_deviation` to an approved requirement.
-- Docs, packaged skills, requirements and the okfreq example follow. okf-schema's own scope `core` now follows OKF 0.3, with five known deviations.
+- Docs, packaged skills, requirements and the okfreq example follow; the published specification page gains a short section on a standard and its deviations. okf-schema's own scope `core` now follows OKF 0.3, with five known deviations.
 
 ### Impacts
 
