@@ -188,6 +188,7 @@ def write_req(
         f"uuid: 00000000-0000-4000-8000-{hashlib.sha1(identifier.encode()).hexdigest()[:12]}\n"
         f"title: Requirement {number} of {scope}\n"
         + ("" if "description:" in fields else "description: When asked, the tool SHALL act.\n")
+        + ("annotation_exemption: false\n" if tier == "SwRS" else "")
         + f"project: DEMO\nscope: {scope}\nreq_lifecycle: {state}\nstatus: stable\n"
         f"origin: native\ntier: {tier}\n{derives_line}{need}{fields}---\n\n"
         f"## Requirement {number}\n\n### Normative behavior\n\nWhen asked, the tool SHALL act.\n{body}",
