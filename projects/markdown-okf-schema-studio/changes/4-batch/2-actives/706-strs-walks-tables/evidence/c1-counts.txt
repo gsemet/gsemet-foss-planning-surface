@@ -1,0 +1,14 @@
+base: table paths 12, tested 0, accepted 4; all scopes: paths 184, without Tested by 158, without Accepted by 143
+head: table paths 12, tested 12, accepted 12; all scopes: paths 184, without Tested by 146, without Accepted by 135
+  StRS-MDOKFSTUDIO-TABLE-001#S1 accepts:test/integration/realInput/blockKeys.ts tests:test/walks/tables.test.ts
+  StRS-MDOKFSTUDIO-TABLE-001#S2 accepts:test/integration/realInput/tableInContainer.ts tests:test/walks/tables.test.ts
+  StRS-MDOKFSTUDIO-TABLE-002#S1 accepts:test/integration/tableMoves.ts tests:test/walks/tables.test.ts
+  StRS-MDOKFSTUDIO-TABLE-002#S2 accepts:test/integration/tableMoves.ts tests:test/walks/tables.test.ts
+  StRS-MDOKFSTUDIO-TABLE-003#S1 accepts:test/integration/realInput/editorWidgets.ts tests:test/walks/tables.test.ts
+  StRS-MDOKFSTUDIO-TABLE-004#S1 accepts:test/integration/tableStructureReal.ts tests:test/walks/tables.test.ts
+  StRS-MDOKFSTUDIO-TABLE-004#S2 accepts:test/integration/tableStructureReal.ts tests:test/walks/tables.test.ts
+  StRS-MDOKFSTUDIO-TABLE-005#S1 accepts:test/integration/acceptance/table-editing.acceptance.ts tests:test/walks/tables.test.ts
+  StRS-MDOKFSTUDIO-TABLE-005#S2 accepts:test/integration/tableMoves.ts tests:test/walks/tables.test.ts
+  StRS-MDOKFSTUDIO-TABLE-006#S1 accepts:test/integration/realInput/blockKeys.ts tests:test/walks/tables.test.ts
+  StRS-MDOKFSTUDIO-TABLE-007#S1 accepts:test/integration/realInput/blockKeys.ts tests:test/walks/tables.test.ts
+  StRS-MDOKFSTUDIO-TABLE-008#S1 accepts:test/integration/realInput/tableInsertSlash.ts tests:test/walks/tables.test.ts
