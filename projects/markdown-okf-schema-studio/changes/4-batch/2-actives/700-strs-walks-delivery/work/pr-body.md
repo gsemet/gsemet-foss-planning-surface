@@ -2,6 +2,8 @@
 
 The published requirements site showed no test under "Tested by" for any path of the seven delivery use cases, and several "Accepted by" tests skipped steps of their path. This adds walks that go through every step of those paths, so the site tells the truth about what is proven.
 
+One of those walks found a bug, fixed here: in the Copilot canvas, Copilot could still add a reply to a comment thread you had resolved. Such a reply is now refused with a message and the file is left as it was.
+
 ## Deliverables
 
 | Use case path | Walk | Where it runs |
@@ -10,9 +12,7 @@ The published requirements site showed no test under "Tested by" for any path of
 | Ship a version | scratch repository with a bare remote | `static`, `static-windows` |
 | Find a use case and read it | on the built site | `viewer-graph` |
 | Read an example and take the page's Markdown | social card step added | `viewer-graph` |
-| Copilot canvas, six paths (five marked) | the built plugin, loaded from a copy | `embed` |
-
-One path is not marked yet: see Known gaps.
+| Copilot canvas, six paths | the built plugin, loaded from a copy | `embed` |
 
 ```mermaid
 flowchart LR
@@ -29,6 +29,7 @@ What the walks put in place of GitHub, an agent host or Copilot App:
 
 ## Changes
 
+- Fix: the canvas `reply` action refuses a resolved thread (`src/node-services/copilotCanvas/document.ts`), with a unit test and a changelog line. A repeat of a reply saved before the thread was resolved still returns it and writes nothing.
 - New walks: `test/walks/delivery.test.ts`, `test/integration/acceptance/rendering-core.acceptance.ts`, `test/build/test_release_walk.py`, `test/embed/copilotCanvasWalks.test.ts`, and steps added to the two site browser tests.
 - Shared helpers: the writing skill examples under `test/shared/`, a Copilot SDK stand-in under `test/embed/`; the walk bench takes binary files and records diagnostics.
 - CI: `rendering-core` joins the acceptance matrix, `test:embed` builds the installable plugin, and the `embed` report artifact leaves that folder out.
@@ -36,16 +37,20 @@ What the walks put in place of GitHub, an agent host or Copilot App:
 
 ## Impacts
 
-No visual change: only tests, CI and documentation change.
+No visual change. Copilot's reply to a resolved thread is now refused in the canvas; everything else is tests, CI and documentation.
 
 ## Blast radius
 
-Grade: 2. CI gains one acceptance shard and longer jobs; a plain revert restores the previous pipeline.
+Grade: 2. One refusal added to the canvas, one CI acceptance shard and longer jobs; a plain revert restores the previous behaviour and pipeline.
+
+## Human decisions
+
+- The bug in the canvas reply is fixed in this pull request, although it was planned to change tests only.
 
 ## Known gaps
 
-- **UNVERIFIED:** The path "no notification by default, no loop" of the Copilot canvas is not marked as tested or accepted: the product accepts a reply to a thread the writer closed, which the path says it refuses. Its walk runs every other step and skips that one.
 - The new `rendering-core` acceptance shard runs on pushes to `main` or on demand, not on pull requests.
+- A program that resolves a thread in the milliseconds between Copilot's read and write of the file could still get the reply merged into it. Saves made through the canvas are serialized. Not tested.
 
 <details>
 <summary>Every step of every path, and the assertion that proves it</summary>
@@ -76,7 +81,7 @@ Grade: 2. CI gains one acceptance shard and longer jobs; a plain revert restores
 | Canvas, notify | turn notifications on and comment | one message, identifiers only |
 | Canvas, notify | the agent reads and replies | the reply shows in the same open thread, signed Copilot; a repeat adds nothing |
 | Canvas, silence | notifications off, reload | nothing is sent while off; one message when on; reload, save and reply send no other |
-| Canvas, silence | refused replies | an unknown thread is refused; the closed thread step is skipped (see Known gaps) |
+| Canvas, silence | refused replies | an unknown thread is refused; after the writer resolves a thread, a reply to it is refused, the file is unchanged and nothing is sent |
 
 </details>
 
@@ -95,6 +100,7 @@ Grade: 2. CI gains one acceptance shard and longer jobs; a plain revert restores
 | Canvas, competing save | the competing save overwritten | "Automatic saving is paused" never appears |
 | Canvas, notify | the reply author renamed | no reply signed Copilot |
 | Canvas, silence | the notification switch ignored | two messages instead of one |
+| Canvas, silence | the refusal of a resolved thread removed | the expected refusal is missing |
 
 </details>
 
