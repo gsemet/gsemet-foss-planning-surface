@@ -15,7 +15,8 @@
 | `scenario_kind` | a scenario heading without a known kind |
 | `use_case_diagram` | a use case diagram in a SwRS |
 
-- An existing project sees no difference until it lists a rule; `okfreq init --force` does not add them.
+- An existing project gets no wording finding until it lists a rule; `okfreq init --force` does not add them.
+- One difference without any rule: a heading `### Scenario S1 (nominal): X` is now read as scenario S1, titled X, in the `scenarios:` block that `W003` suggests.
 - A project newly created by `okfreq init` gets the rules as warnings. `subject` and `actors` wait for their list of names.
 - Where `scenario_kind` is on, `okfreq new` writes the kinds in the scenario headings.
 - Draft, proposed and approved requirements are checked; deprecated and superseded ones are not.
