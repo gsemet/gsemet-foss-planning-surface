@@ -1,0 +1,1 @@
+{"verdict":"APPROVE","head":"5fc0414a90ec0bc1eac897236e3347a5baca65d6","blocking":[],"minor":["the fix was uncommitted at review","no assertion weakened; 5/5 POSIX tests pass with skips lifted on Windows; no W007 in their bundles","a temp clone %TEMP%/tmp.8QfZEDpJEy is left behind: its removal was refused (outside the agent's write folders)"],"confidence":0.93}
