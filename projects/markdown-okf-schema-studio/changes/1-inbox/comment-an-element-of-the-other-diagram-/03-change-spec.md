@@ -60,10 +60,10 @@ characters:
   `||--o{`), cardinalities included. `from` and `to` are the ends in the order the source writes them;
 - a group: its title when it is written apart from its id, else what follows its keyword.
 
-For `Alice->>Bob: Hello` on line 4 of the source:
+For `Alice->>Bob: Hello`, indented by two spaces, on line 4 of the source:
 
 ```text
-<target kind="diagram" diagram="1" element="arrow" from="Alice" to="Bob" start="4:15" end="4:21">
+<target kind="diagram" diagram="1" element="arrow" from="Alice" to="Bob" start="4:14" end="4:20">
 : Hello
 </target>
 ```
@@ -102,8 +102,9 @@ picture of `{figure}` or `{image}`.
 - **Rank** (question 2). A diagram file now counts among the diagrams between the markers, whatever its kind and
   also when it cannot be read, so that a rank keeps its meaning. An empty directive still does not count. Every
   place that counts must agree: `writtenDiagram` and `walk` (`inFileSource.ts`), `diagramsBeforeMarker`
-  (`shownCode.ts`), `diagramsIn` and `diagramsBetween` (`diagramElements.ts`). A refused file is drawn as
-  `.myst-diagram-file-error`, which an empty directive also is: the page must be able to tell them apart.
+  (`shownCode.ts`), `diagramsIn` and `diagramsBetween` (`diagramElements.ts`). A refused file and an empty
+  directive are both drawn as `.myst-diagram-file-error` (`diagramFigures.ts`): the page must be able to tell
+  them apart.
 - **Reading the file.** The host reads it under the rules of the render (`diagramFiles.ts`: allowed folders, size,
   include budget) and nowhere else. A file the render refuses gives no element: the thread stays on the diagram
   with "Target not found".
@@ -123,9 +124,9 @@ picture of `{figure}` or `{image}`.
   code**, the names and the markup are read on the version CR-717 locks, for each type. The probe of 12.4.1
   (participants with `data-id`; class, state and ER nodes with ids, their edges with `data-id`) is a hint only.
   An element that cannot be tied to one source element is not picked.
-- **Participants are drawn twice**, above and below the lifelines (`mirrorActors`, on by default). Today a name
-  carried by two drawn elements ties to none, so no participant could be picked. Both drawings are the same
-  element: either one can be clicked, and the highlight is on both (question 6).
+- **Participants are drawn twice** in 12.4.1, above and below the lifelines (`mirrorActors`; to check on 13).
+  Today a name carried by two drawn elements ties to none, so no participant could be picked. Both drawings are
+  the same element: either one can be clicked, and the highlight is on both (question 6).
 - **`diagramHit.ts`**: `sourceOf` looks for the source panel among the siblings of the diagram. For a file, the
   panel follows the link around the diagram. `elementQuote` writes flowchart words (`subgraph`): the comment box
   must quote each type as its source writes it, for example `Alice->>Bob: Hello` or `namespace Shapes`.
@@ -161,8 +162,9 @@ Read `requirements/guidelines/requirements.guidelines.md` and `project.guideline
   other authored text of it changes, unless question 7 says so.
 - **SwRS to update**: REVIEW-087 (S4, rank; S5, line 1 in a file), -088 (types, label, S6, S7), -089 and -090
   (types, files, participants drawn twice), -091 (S1, and S4, which refuses other types and files), -092, and
-  DIAG-036 (S1, the click on a diagram file). Where they say "flowchart", also REVIEW-010, -012, -014, -015,
-  -027, -062, -064, -076, -084 and -085. A new SwRS is made with `okfreq new` only where none of these fits.
+  DIAG-036 (its normative sentence and S1: a click on a diagram file opens the file, in every case today). Where
+  they say "flowchart", also REVIEW-010, -012, -014, -015, -027, -062, -064, -076, -084 and -085. A new SwRS is
+  made with `okfreq new` only where none of these fits.
 - `just requirements-update`, and a dated entry in `requirements/tiers/log.md`.
 
 ## Documentation
@@ -195,8 +197,9 @@ Checks on shipped files read them at the head under test, never a copy. "Chromiu
 the headless browser of `test/page/`, with the Mermaid version that CR-717 locks.
 
 - **C1**: Chromium, for each of the four types, on samples of every written form and on the visual fixtures: the
-  boxes, arrows and groups listed from the source are those Mermaid draws, one for one. The test fails when a
-  sample lists no element. The flowchart samples still pass, unchanged.
+  boxes, arrows and groups listed from the source are those Mermaid draws, one for one, apart from the parts that
+  "Never an element" names. The test fails when a sample lists no element. The flowchart samples still pass,
+  unchanged.
 - **C2**: `test/core/comments/`: for each type, the element, id, ends, text and positions of each form of the
   table; front matter, comments and statements that make no element; a source of another type or an unreadable
   one gives no element; notes, blocks and what question 5 excludes are not listed.
@@ -254,8 +257,9 @@ the headless browser of `test/page/`, with the Mermaid version that CR-717 locks
    rule of "Stored text": the label with its colon for an arrow (`: Hello`), else the link; the label text for a
    box, else its id. The kind of arrow (`->>` or `-->>`) is then not stored for a labelled message.
 4. **A reworded message among several between the same two participants.** The shipped rule says "Target not
-   found". It was rare on flowcharts and will be common on sequences. Recommendation: keep it, since taking the
-   nearest message could highlight the wrong one. The reviewer uses **Set target**.
+   found". Two participants often exchange several messages, so this will happen more than on flowcharts.
+   Recommendation: keep it, since taking the nearest message could highlight the wrong one. The reviewer uses
+   **Set target**.
 5. **Drawn parts without a name of their own**: `[*]`, the regions of a concurrent state, a `box` without colour or
    title. Recommendation: not pickable; transitions from and to `[*]` are.
 6. **A participant drawn above and below.** Recommendation: both can be clicked and both are highlighted.

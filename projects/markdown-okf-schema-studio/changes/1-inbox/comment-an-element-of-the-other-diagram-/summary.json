@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "title": "Comment an element of Mermaid sequence, class, state and ER diagrams",
-  "summary": "Grilled. Box, arrow or group of Mermaid sequence, class, state, ER diagrams, .mmd files included. After CR-717, before the PlantUML half. For 1.19.0, batch-16. Specification being written.",
+  "summary": "Specified, 7 questions open. Pick and comment one box, arrow or group of a Mermaid sequence, class, state or ER diagram, .mmd files included (flowcharts too); the source is never altered. After CR-717, before the PlantUML half. For 1.19.0, batch-16.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "8668ca8c81eb166ea534a0ee6ddce98ccdd9e2f9e1b47c4ed3b4b54e46e08cfb",
     "02-answers.md": "96322e996dbb0e59ced67d7adb318e4be7913f3a756debce662efb3a6831364a",
+    "03-change-spec.md": "0b862b9a6e924c35f18dae61bbb1eb5f732928570a33eca3551c5758cfeb537a",
     "intake/request.md": "8f8f1dbd2a331f6138955041a934e5ac3d223918068f620946dc167995885339"
   },
-  "summarized": "2026-12-27T22:08:10Z"
+  "summarized": "2026-12-27T22:14:37Z"
 }
