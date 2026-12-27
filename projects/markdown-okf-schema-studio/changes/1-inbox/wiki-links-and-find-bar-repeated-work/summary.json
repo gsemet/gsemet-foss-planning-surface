@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Wiki links and find bar: no repeated whole search per focus or key",
+  "summary": "Each visible bare-name wiki link searches the whole workspace again at every focus of the preview, and the find bar rebuilds its whole text index at every character. Measure both, then keep the results between events. Not grilled.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "1ff30cd7dba0e0712ccce8125ffe9c0b665b9a8fdc34e2b3c7ed2153d527372f"
+  },
+  "summarized": "2026-12-27T08:22:01Z"
+}

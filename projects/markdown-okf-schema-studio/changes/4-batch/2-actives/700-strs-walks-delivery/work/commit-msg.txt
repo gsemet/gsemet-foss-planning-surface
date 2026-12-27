@@ -1,0 +1,9 @@
+test: walk every delivery use case from start to end
+
+The published requirements site can now show, for the delivery use cases, a
+test that goes through every step of a path. A release, the published site,
+the writing skill and the Copilot canvas are each proven through the product
+itself. The one path left unmarked is the canvas path that expects a reply to
+a closed thread to be refused.
+
+Assisted-by: Claude:Sonnet-5.6

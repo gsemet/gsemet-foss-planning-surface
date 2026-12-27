@@ -71,8 +71,10 @@ Grade: 2. CI gains one acceptance shard and longer jobs; a plain revert restores
 | Canvas, refusals | the runtime fails to start | startup error shown; the status action says it failed |
 | Canvas, edit | the writer edits | the file is written and a recovery copy kept |
 | Canvas, edit | another program saves | the page shows the new text and diagram |
-| Canvas, competing save | both versions | saving pauses, the other version stays, the draft can be downloaded; reload shows the disk |
-| Canvas, notify | comment and reply | one message with identifiers only; the agent reads and replies; the reply shows in the same open thread; a repeat adds nothing |
+| Canvas, competing save | a competing save lands | saving pauses, the other version stays on disk, the draft can be downloaded |
+| Canvas, competing save | reload | the version on disk is shown |
+| Canvas, notify | turn notifications on and comment | one message, identifiers only |
+| Canvas, notify | the agent reads and replies | the reply shows in the same open thread, signed Copilot; a repeat adds nothing |
 | Canvas, silence | notifications off, reload | nothing is sent while off; one message when on; reload, save and reply send no other |
 | Canvas, silence | refused replies | an unknown thread is refused; the closed thread step is skipped (see Known gaps) |
 

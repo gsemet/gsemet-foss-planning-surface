@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Six smaller renderer and host costs from the review",
+  "summary": "prepareDollarAmounts scans, Auto width serialising tables per pass, Git user.name per render, worker cache lost after 5 idle minutes, footnotes forcing the full render, stack overflow on thousands of unclosed tags. Each may become its own CR. Not grilled.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "7977a91055207827d95840a0f9cd1ba9ccbb35bc860d655ca0eab615b6c2d0fd"
+  },
+  "summarized": "2026-12-27T08:22:22Z"
+}

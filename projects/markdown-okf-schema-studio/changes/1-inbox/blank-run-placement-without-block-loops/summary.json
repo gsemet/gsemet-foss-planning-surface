@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Edit mode: blank-line placement without a loop per run",
+  "summary": "After CR-692, placing blank-line blocks still searches every top-level block once per run (locateRun and its neighbours). First a measure; if visible, sort once and bisect by line, else the item closes with the measure. Not grilled.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "b357c28f18e777d5a982ea2be623cb8f6ed7416f74c77f63ef4fdc25dd21b12c"
+  },
+  "summarized": "2026-12-27T08:21:49Z"
+}

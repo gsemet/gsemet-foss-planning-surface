@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Tool chain: pinned update tool, catalogs on a release, PlantUML scan",
+  "summary": "Three low-severity points: just update runs an unpinned npm-check-updates, the Claude Code and Codex catalogs serve main and not a release, and the PlantUML JAR pre-scan misses !includeurl and img src forms. Not grilled.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "6f96c3260bd657c5793ffa77b15fd588ed92cd6fc07781dea9ca2219bc0e14c3"
+  },
+  "summarized": "2026-12-27T08:22:38Z"
+}
