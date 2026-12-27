@@ -1,0 +1,9 @@
+fix(okfreq): leave nothing behind when a read-only file stops a move
+
+A read-only file that stops okfreq move on Windows no longer leaves copies
+of project files in the temporary folder, and a read-only requirement that
+cannot be moved leaves the project unchanged. Read-only files keep their
+content and attribute.
+
+Assisted-by: Claude:Sonnet-5.6
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
