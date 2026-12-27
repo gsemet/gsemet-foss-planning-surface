@@ -25,3 +25,9 @@ Destination: running batch batch-16.
 - Q5 embedded Studio: NOT accepted as proposed. The owner wants it added in this change: the web
   application that embeds Studio can pass the list too ("Non, l'ajouter"; the option read: the host
   application could also pass the list, the spec grows).
+
+2026-12-27, owner, the two questions of the second spec run:
+
+- Embedded Studio: the list is changeable after creation ("Modifiable ensuite": the option in
+  `createStudio`, plus a method that changes the list without creating the Studio again).
+- Copilot canvas: stays without a list in this change ("Oui").
