@@ -126,6 +126,7 @@ subprocess.run(["git", "archive", "-o", str(SCRATCH / "head.tar"), HEAD], cwd=TR
 shutil.unpack_archive(SCRATCH / "head.tar", repo, filter="data")
 (SCRATCH / "head.tar").unlink()
 cmd(repo, "git", "init", "-q", show=False)
+cmd(repo, "git", "config", "core.longpaths", "true", show=False)
 cmd(repo, "git", "-c", "core.longpaths=true", "-c", "core.autocrlf=false", "add", "-A", show=False)
 code, out = cmd(repo, "git", "ls-files", show=False)
 check("C16 scratch copy is indexed", code == 0 and "examples/okfreq-examples/dist/requirements-report.json" in out, out[:500])
