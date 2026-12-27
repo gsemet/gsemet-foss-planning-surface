@@ -1,0 +1,1 @@
+{"verdict":"APPROVE","head":"defc8a0122648b276c5ff67d6e55ed030b3d11f6","blocking":[],"minor":["test/integration/perfCampaign.ts:324: carried from fe4af87: with --profile and no --document or --journey, the chunks launches run before the 2m profile launch, so a short budget can drop that profile rather than chunks."],"confidence":0.9}
