@@ -8,7 +8,7 @@ Some `okfreq` commands ended with a Python traceback or counted an error as a wa
 - **Folder of copies** that cannot be removed after `move` or `purge`: the result and exit code are kept, and one warning names the folder.
 - **`config-merge` and `import`** check the merged configuration with every check of `load_config` and write nothing when one fails.
 
-Blast radius: low. Only `okfreq` is touched, and no exit code changes for a case that worked before.
+Blast radius: low. Only `okfreq` is touched, and no exit code changes for a case that worked before; the one change below is the fault being fixed.
 
 **For the release notes:** an error under a folder whose name starts with `W`, or on drive `W:`, is no longer counted as a warning, so such a project now fails.
 
