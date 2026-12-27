@@ -4,8 +4,8 @@ On a phone or a narrow window, scrolling down a batch's Graph or DAG on the Batc
 
 ## Deliverables
 
-- In a batch's paged Graph and DAG, the whole button line stays stuck under the page's bar while the page scrolls, and centring counts the space it covers.
-- On the Batches page at 760px of page or less, − and + show and zoom the columns. With no chosen width, one column still fills the box. A width already chosen in that browser now applies there too.
+- In a batch's Graph and DAG, where the page itself scrolls (a narrow page or a narrow touch screen), the whole button line stays stuck under the page's bar while the page scrolls, and centring counts the space it covers.
+- On the Batches page at 760px of page or less, − and + show and zoom the columns, as do Ctrl and the wheel and a two-finger pinch. With no chosen width, one column still fills the box. A width already chosen in that browser now applies there too.
 
 **A project's Graph scrolled down, phone**
 
@@ -43,7 +43,7 @@ On a phone or a narrow window, scrolling down a batch's Graph or DAG on the Batc
 
 ## Blast radius
 
-The web client only: stylesheet, graph scripts, design and user docs, tests. A plain `git revert` restores the previous behaviour.
+The web client only: stylesheet, scripts, design and user docs, tests. A plain `git revert` restores the previous behaviour.
 
 Grade: 1
 
@@ -56,7 +56,7 @@ Grade: 1
 
 - No automated test reads the stylesheet's `--gfill: 1`, which gives the narrow Batches page its filling default: the width test sets it itself.
 - One assertion of an existing board web test now sits inside the new test next to it. It still runs.
-- On a box under 540px, pressing − then + back to the filling step keeps a width of 540 (`z=540`), so a later wide window of that browser shows 540 and not 400, as a project's page does. `DESIGN.md` describes this slightly inexactly.
+- On a box of 540px or less, pressing − then + back to the filling step keeps a width of 540 (`z=540`), so a later wide window of that browser shows 540 and not 400, as a project's page does. `DESIGN.md` describes this slightly inexactly.
 
 <details>
 <summary>Details</summary>
@@ -78,7 +78,7 @@ Grade: 1
 
 ## Impacts
 
-The users of the web client see the buttons at all times in the paged Graph and DAG, and get zoom on the Batches page on a phone. No new word in the interface.
+The users of the web client see the buttons at all times in the Graph and DAG while the page scrolls, and get zoom on the Batches page on a phone. No new word in the interface.
 
 ## Test plan
 
