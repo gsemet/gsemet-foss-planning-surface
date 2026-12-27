@@ -1,0 +1,814 @@
+--- base/changelog.html
++++ head/changelog.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+@@ -292,0 +293,3 @@
++<section id="unreleased">
++<h2>Unreleased<a class="headerlink" href="#unreleased" title="Link to this heading">¶</a></h2>
++</section>
+@@ -760,0 +764 @@
++<li><a class="reference internal" href="#unreleased">Unreleased</a></li>
+--- base/explanation/design-principles.html
++++ head/explanation/design-principles.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/explanation/index.html
++++ head/explanation/index.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/explanation/okfkb-choices.html
++++ head/explanation/okfkb-choices.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/explanation/okfreq-acceptance-paths.html
++++ head/explanation/okfreq-acceptance-paths.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+@@ -364,2 +364,2 @@
+-<section id="choosing-by-execution-cost">
+-<span id="okfreq-execution-cost"></span><h2>Choosing by execution cost<a class="headerlink" href="#choosing-by-execution-cost" title="Link to this heading">¶</a></h2>
++<section id="okfreq-execution-cost">
++<span id="choosing-by-execution-cost"></span><h2>Choosing by execution cost<a class="headerlink" href="#okfreq-execution-cost" title="Link to this heading">¶</a></h2>
+@@ -392,2 +392,2 @@
+-<section id="when-an-owner-may-waive-acceptance">
+-<span id="okfreq-acceptance-waiver"></span><h2>When an owner may waive acceptance<a class="headerlink" href="#when-an-owner-may-waive-acceptance" title="Link to this heading">¶</a></h2>
++<section id="okfreq-acceptance-waiver">
++<span id="when-an-owner-may-waive-acceptance"></span><h2>When an owner may waive acceptance<a class="headerlink" href="#okfreq-acceptance-waiver" title="Link to this heading">¶</a></h2>
+@@ -526,2 +526,2 @@
+-<li><a class="reference internal" href="#choosing-by-execution-cost">Choosing by execution cost</a></li>
+-<li><a class="reference internal" href="#when-an-owner-may-waive-acceptance">When an owner may waive acceptance</a></li>
++<li><a class="reference internal" href="#okfreq-execution-cost">Choosing by execution cost</a></li>
++<li><a class="reference internal" href="#okfreq-acceptance-waiver">When an owner may waive acceptance</a></li>
+--- base/explanation/okfreq-choices.html
++++ head/explanation/okfreq-choices.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/explanation/okfreq-coverage-boundaries.html
++++ head/explanation/okfreq-coverage-boundaries.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/explanation/project-feature-coverage.html
++++ head/explanation/project-feature-coverage.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/genindex.html
++++ head/genindex.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 --><title>Index - okf-schema 0.22.0 documentation</title>
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 --><title>Index - okf-schema 0.22.0 documentation</title>
+--- base/how-to/bootstrap-knowledge-base.html
++++ head/how-to/bootstrap-knowledge-base.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/how-to/index.html
++++ head/how-to/index.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/how-to/lint-before-commit.html
++++ head/how-to/lint-before-commit.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/how-to/maintain-okfkb-with-skills.html
++++ head/how-to/maintain-okfkb-with-skills.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/how-to/migrate-existing-docs.html
++++ head/how-to/migrate-existing-docs.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/how-to/okfreq-build-requirement-base.html
++++ head/how-to/okfreq-build-requirement-base.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/how-to/okfreq-embed-report.html
++++ head/how-to/okfreq-embed-report.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+@@ -291,2 +291,2 @@
+-          <section id="embed-the-okfreq-report-in-another-site">
+-<span id="okfreq-embed-report"></span><h1>Embed the okfreq report in another site<a class="headerlink" href="#embed-the-okfreq-report-in-another-site" title="Link to this heading">¶</a></h1>
++          <section id="okfreq-embed-report">
++<span id="embed-the-okfreq-report-in-another-site"></span><h1>Embed the okfreq report in another site<a class="headerlink" href="#okfreq-embed-report" title="Link to this heading">¶</a></h1>
+--- base/how-to/setup-okfkb.html
++++ head/how-to/setup-okfkb.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/how-to/validate-in-ci.html
++++ head/how-to/validate-in-ci.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/how-to/validate-standalone-files.html
++++ head/how-to/validate-standalone-files.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/how-to/write-custom-schema.html
++++ head/how-to/write-custom-schema.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/index.html
++++ head/index.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/installation.html
++++ head/installation.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/reference/api.html
++++ head/reference/api.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/reference/cli.html
++++ head/reference/cli.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+@@ -671,2 +671,2 @@
+-<section id="concept-path">
+-<span id="cli-show-concept-path"></span><h3><code class="docutils literal notranslate"><span class="pre">CONCEPT_PATH</span></code><a class="headerlink" href="#concept-path" title="Link to this heading">¶</a></h3>
++<section id="cli-show-concept-path">
++<span id="concept-path"></span><h3><code class="docutils literal notranslate"><span class="pre">CONCEPT_PATH</span></code><a class="headerlink" href="#cli-show-concept-path" title="Link to this heading">¶</a></h3>
+@@ -746,5 +746,5 @@
+-<hr class="docutils" />
+-</section>
+-</section>
+-<section id="okf-schema-trust">
+-<span id="cli-trust"></span><h2><code class="docutils literal notranslate"><span class="pre">okf-schema</span> <span class="pre">trust</span></code><a class="headerlink" href="#okf-schema-trust" title="Link to this heading">¶</a></h2>
++</section>
++</section>
++<hr class="docutils" />
++<section id="cli-trust">
++<span id="okf-schema-trust"></span><h2><code class="docutils literal notranslate"><span class="pre">okf-schema</span> <span class="pre">trust</span></code><a class="headerlink" href="#cli-trust" title="Link to this heading">¶</a></h2>
+@@ -1087 +1087 @@
+-<li><a class="reference internal" href="#concept-path"><code class="docutils literal notranslate"><span class="pre">CONCEPT_PATH</span></code></a></li>
++<li><a class="reference internal" href="#cli-show-concept-path"><code class="docutils literal notranslate"><span class="pre">CONCEPT_PATH</span></code></a></li>
+@@ -1092 +1092 @@
+-<li><a class="reference internal" href="#okf-schema-trust"><code class="docutils literal notranslate"><span class="pre">okf-schema</span> <span class="pre">trust</span></code></a><ul>
++<li><a class="reference internal" href="#cli-trust"><code class="docutils literal notranslate"><span class="pre">okf-schema</span> <span class="pre">trust</span></code></a><ul>
+--- base/reference/index.html
++++ head/reference/index.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+@@ -321 +321 @@
+-<li class="toctree-l2"><a class="reference internal" href="cli.html#okf-schema-trust"><code class="docutils literal notranslate"><span class="pre">okf-schema</span> <span class="pre">trust</span></code></a></li>
++<li class="toctree-l2"><a class="reference internal" href="cli.html#cli-trust"><code class="docutils literal notranslate"><span class="pre">okf-schema</span> <span class="pre">trust</span></code></a></li>
+@@ -348 +348 @@
+-<li class="toctree-l2"><a class="reference internal" href="okf-schema-vs-spec.html#additional-properties-are-schema-controlled">Additional properties are schema-controlled</a></li>
++<li class="toctree-l2"><a class="reference internal" href="okf-schema-vs-spec.html#vs-spec-additional-properties">Additional properties are schema-controlled</a></li>
+@@ -352 +352 @@
+-<li class="toctree-l2"><a class="reference internal" href="okf-schema-vs-spec.html#rules-stricter-than-okf-0-3">Rules stricter than OKF 0.3</a></li>
++<li class="toctree-l2"><a class="reference internal" href="okf-schema-vs-spec.html#vs-spec-stricter">Rules stricter than OKF 0.3</a></li>
+@@ -374 +374 @@
+-<li class="toctree-l2"><a class="reference internal" href="okfreq-cli.html#compare-traces-after-renumbering-or-merging">Compare traces after renumbering or merging</a></li>
++<li class="toctree-l2"><a class="reference internal" href="okfreq-cli.html#okfreq-trace-compare">Compare traces after renumbering or merging</a></li>
+@@ -378,2 +378,2 @@
+-<li class="toctree-l2"><a class="reference internal" href="okfreq-cli.html#move-a-requirement">Move a requirement</a></li>
+-<li class="toctree-l2"><a class="reference internal" href="okfreq-cli.html#purge-retired-requirements">Purge retired requirements</a></li>
++<li class="toctree-l2"><a class="reference internal" href="okfreq-cli.html#okfreq-move">Move a requirement</a></li>
++<li class="toctree-l2"><a class="reference internal" href="okfreq-cli.html#okfreq-purge">Purge retired requirements</a></li>
+@@ -385,3 +385,3 @@
+-<li class="toctree-l2"><a class="reference internal" href="okfreq-frontmatter.html#known-deviations">Known deviations</a></li>
+-<li class="toctree-l2"><a class="reference internal" href="okfreq-frontmatter.html#lifecycle-states">Lifecycle states</a></li>
+-<li class="toctree-l2"><a class="reference internal" href="okfreq-frontmatter.html#native-okf-projection">Native OKF projection</a></li>
++<li class="toctree-l2"><a class="reference internal" href="okfreq-frontmatter.html#okfreq-known-deviations">Known deviations</a></li>
++<li class="toctree-l2"><a class="reference internal" href="okfreq-frontmatter.html#okfreq-lifecycle-states">Lifecycle states</a></li>
++<li class="toctree-l2"><a class="reference internal" href="okfreq-frontmatter.html#okfreq-okf-projection">Native OKF projection</a></li>
+@@ -389 +389 @@
+-<li class="toctree-l2"><a class="reference internal" href="okfreq-frontmatter.html#declared-scenarios">Declared scenarios</a></li>
++<li class="toctree-l2"><a class="reference internal" href="okfreq-frontmatter.html#okfreq-declared-scenarios">Declared scenarios</a></li>
+@@ -398,6 +398,6 @@
+-<li class="toctree-l2"><a class="reference internal" href="okfreq-configuration.html#missing-markers">Missing markers</a></li>
+-<li class="toctree-l2"><a class="reference internal" href="okfreq-configuration.html#wording-checks">Wording checks</a></li>
+-<li class="toctree-l2"><a class="reference internal" href="okfreq-configuration.html#choose-the-example-of-the-html-report">Choose the example of the HTML report</a></li>
+-<li class="toctree-l2"><a class="reference internal" href="okfreq-configuration.html#describe-the-scopes">Describe the scopes</a></li>
+-<li class="toctree-l2"><a class="reference internal" href="okfreq-configuration.html#name-the-standard-a-scope-follows">Name the standard a scope follows</a></li>
+-<li class="toctree-l2"><a class="reference internal" href="okfreq-configuration.html#ownership-and-approval">Ownership and approval</a></li>
++<li class="toctree-l2"><a class="reference internal" href="okfreq-configuration.html#okfreq-missing-markers">Missing markers</a></li>
++<li class="toctree-l2"><a class="reference internal" href="okfreq-configuration.html#okfreq-wording">Wording checks</a></li>
++<li class="toctree-l2"><a class="reference internal" href="okfreq-configuration.html#okfreq-report-example">Choose the example of the HTML report</a></li>
++<li class="toctree-l2"><a class="reference internal" href="okfreq-configuration.html#okfreq-scope-descriptions">Describe the scopes</a></li>
++<li class="toctree-l2"><a class="reference internal" href="okfreq-configuration.html#okfreq-scope-standard">Name the standard a scope follows</a></li>
++<li class="toctree-l2"><a class="reference internal" href="okfreq-configuration.html#okfreq-ownership-and-approval">Ownership and approval</a></li>
+@@ -426,2 +426,2 @@
+-<li class="toctree-l2"><a class="reference internal" href="okfreq-report-formats.html#links-without-index-html">Links without <code class="docutils literal notranslate"><span class="pre">index.html</span></code></a></li>
+-<li class="toctree-l2"><a class="reference internal" href="okfreq-report-formats.html#hooks-history-and-search">Hooks: History and Search</a></li>
++<li class="toctree-l2"><a class="reference internal" href="okfreq-report-formats.html#okfreq-formats-folder-links">Links without <code class="docutils literal notranslate"><span class="pre">index.html</span></code></a></li>
++<li class="toctree-l2"><a class="reference internal" href="okfreq-report-formats.html#okfreq-formats-hooks">Hooks: History and Search</a></li>
+@@ -429,3 +429,3 @@
+-<li class="toctree-l2"><a class="reference internal" href="okfreq-report-formats.html#colour-settings">Colour settings</a></li>
+-<li class="toctree-l2"><a class="reference internal" href="okfreq-report-formats.html#customise-the-report">Customise the report</a></li>
+-<li class="toctree-l2"><a class="reference internal" href="okfreq-report-formats.html#diagrams">Diagrams</a></li>
++<li class="toctree-l2"><a class="reference internal" href="okfreq-report-formats.html#okfreq-formats-settings">Colour settings</a></li>
++<li class="toctree-l2"><a class="reference internal" href="okfreq-report-formats.html#okfreq-formats-customise">Customise the report</a></li>
++<li class="toctree-l2"><a class="reference internal" href="okfreq-report-formats.html#okfreq-formats-diagrams">Diagrams</a></li>
+--- base/reference/kb-commands.html
++++ head/reference/kb-commands.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/reference/models.html
++++ head/reference/models.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/reference/okf-schema-vs-spec.html
++++ head/reference/okf-schema-vs-spec.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+@@ -372,2 +372,2 @@
+-<section id="additional-properties-are-schema-controlled">
+-<span id="vs-spec-additional-properties"></span><h2>Additional properties are schema-controlled<a class="headerlink" href="#additional-properties-are-schema-controlled" title="Link to this heading">¶</a></h2>
++<section id="vs-spec-additional-properties">
++<span id="additional-properties-are-schema-controlled"></span><h2>Additional properties are schema-controlled<a class="headerlink" href="#vs-spec-additional-properties" title="Link to this heading">¶</a></h2>
+@@ -625,2 +625,2 @@
+-<section id="rules-stricter-than-okf-0-3">
+-<span id="vs-spec-stricter"></span><h2>Rules stricter than OKF 0.3<a class="headerlink" href="#rules-stricter-than-okf-0-3" title="Link to this heading">¶</a></h2>
++<section id="vs-spec-stricter">
++<span id="rules-stricter-than-okf-0-3"></span><h2>Rules stricter than OKF 0.3<a class="headerlink" href="#vs-spec-stricter" title="Link to this heading">¶</a></h2>
+@@ -927 +927 @@
+-<li><a class="reference internal" href="#additional-properties-are-schema-controlled">Additional properties are schema-controlled</a><ul>
++<li><a class="reference internal" href="#vs-spec-additional-properties">Additional properties are schema-controlled</a><ul>
+@@ -954 +954 @@
+-<li><a class="reference internal" href="#rules-stricter-than-okf-0-3">Rules stricter than OKF 0.3</a><ul>
++<li><a class="reference internal" href="#vs-spec-stricter">Rules stricter than OKF 0.3</a><ul>
+--- base/reference/okfreq-acceptance-paths.html
++++ head/reference/okfreq-acceptance-paths.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/reference/okfreq-cli.html
++++ head/reference/okfreq-cli.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+@@ -397,2 +397,2 @@
+-<section id="a-link-that-leaves-tiers">
+-<span id="okfreq-tiers-link"></span><h3>A link that leaves <code class="docutils literal notranslate"><span class="pre">tiers/</span></code><a class="headerlink" href="#a-link-that-leaves-tiers" title="Link to this heading">¶</a></h3>
++<section id="okfreq-tiers-link">
++<span id="a-link-that-leaves-tiers"></span><h3>A link that leaves <code class="docutils literal notranslate"><span class="pre">tiers/</span></code><a class="headerlink" href="#okfreq-tiers-link" title="Link to this heading">¶</a></h3>
+@@ -476,2 +476,2 @@
+-<section id="compare-traces-after-renumbering-or-merging">
+-<span id="okfreq-trace-compare"></span><h2>Compare traces after renumbering or merging<a class="headerlink" href="#compare-traces-after-renumbering-or-merging" title="Link to this heading">¶</a></h2>
++<section id="okfreq-trace-compare">
++<span id="compare-traces-after-renumbering-or-merging"></span><h2>Compare traces after renumbering or merging<a class="headerlink" href="#okfreq-trace-compare" title="Link to this heading">¶</a></h2>
+@@ -827,2 +827,2 @@
+-<section id="move-a-requirement">
+-<span id="okfreq-move"></span><h2>Move a requirement<a class="headerlink" href="#move-a-requirement" title="Link to this heading">¶</a></h2>
++<section id="okfreq-move">
++<span id="move-a-requirement"></span><h2>Move a requirement<a class="headerlink" href="#okfreq-move" title="Link to this heading">¶</a></h2>
+@@ -1102,2 +1102,2 @@
+-<section id="purge-retired-requirements">
+-<span id="okfreq-purge"></span><h2>Purge retired requirements<a class="headerlink" href="#purge-retired-requirements" title="Link to this heading">¶</a></h2>
++<section id="okfreq-purge">
++<span id="purge-retired-requirements"></span><h2>Purge retired requirements<a class="headerlink" href="#okfreq-purge" title="Link to this heading">¶</a></h2>
+@@ -1381 +1381 @@
+-<li><a class="reference internal" href="#a-link-that-leaves-tiers">A link that leaves <code class="docutils literal notranslate"><span class="pre">tiers/</span></code></a></li>
++<li><a class="reference internal" href="#okfreq-tiers-link">A link that leaves <code class="docutils literal notranslate"><span class="pre">tiers/</span></code></a></li>
+@@ -1386 +1386 @@
+-<li><a class="reference internal" href="#compare-traces-after-renumbering-or-merging">Compare traces after renumbering or merging</a><ul>
++<li><a class="reference internal" href="#okfreq-trace-compare">Compare traces after renumbering or merging</a><ul>
+@@ -1400 +1400 @@
+-<li><a class="reference internal" href="#move-a-requirement">Move a requirement</a><ul>
++<li><a class="reference internal" href="#okfreq-move">Move a requirement</a><ul>
+@@ -1411 +1411 @@
+-<li><a class="reference internal" href="#purge-retired-requirements">Purge retired requirements</a><ul>
++<li><a class="reference internal" href="#okfreq-purge">Purge retired requirements</a><ul>
+--- base/reference/okfreq-configuration.html
++++ head/reference/okfreq-configuration.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+@@ -424,2 +424,2 @@
+-<section id="strs-test-coverage-modes">
+-<span id="okfreq-strs-test-coverage-modes"></span><h3>StRS test-coverage modes<a class="headerlink" href="#strs-test-coverage-modes" title="Link to this heading">¶</a></h3>
++<section id="okfreq-strs-test-coverage-modes">
++<span id="strs-test-coverage-modes"></span><h3>StRS test-coverage modes<a class="headerlink" href="#okfreq-strs-test-coverage-modes" title="Link to this heading">¶</a></h3>
+@@ -471,2 +471,2 @@
+-<section id="missing-markers">
+-<span id="okfreq-missing-markers"></span><h2>Missing markers<a class="headerlink" href="#missing-markers" title="Link to this heading">¶</a></h2>
++<section id="okfreq-missing-markers">
++<span id="missing-markers"></span><h2>Missing markers<a class="headerlink" href="#okfreq-missing-markers" title="Link to this heading">¶</a></h2>
+@@ -525,2 +525,2 @@
+-<section id="wording-checks">
+-<span id="okfreq-wording"></span><h2>Wording checks<a class="headerlink" href="#wording-checks" title="Link to this heading">¶</a></h2>
++<section id="okfreq-wording">
++<span id="wording-checks"></span><h2>Wording checks<a class="headerlink" href="#okfreq-wording" title="Link to this heading">¶</a></h2>
+@@ -686,2 +686,2 @@
+-<section id="choose-the-example-of-the-html-report">
+-<span id="okfreq-report-example"></span><h2>Choose the example of the HTML report<a class="headerlink" href="#choose-the-example-of-the-html-report" title="Link to this heading">¶</a></h2>
++<section id="okfreq-report-example">
++<span id="choose-the-example-of-the-html-report"></span><h2>Choose the example of the HTML report<a class="headerlink" href="#okfreq-report-example" title="Link to this heading">¶</a></h2>
+@@ -748,2 +748,2 @@
+-<section id="describe-the-scopes">
+-<span id="okfreq-scope-descriptions"></span><h2>Describe the scopes<a class="headerlink" href="#describe-the-scopes" title="Link to this heading">¶</a></h2>
++<section id="okfreq-scope-descriptions">
++<span id="describe-the-scopes"></span><h2>Describe the scopes<a class="headerlink" href="#okfreq-scope-descriptions" title="Link to this heading">¶</a></h2>
+@@ -854,2 +854,2 @@
+-<section id="name-the-standard-a-scope-follows">
+-<span id="okfreq-scope-standard"></span><h2>Name the standard a scope follows<a class="headerlink" href="#name-the-standard-a-scope-follows" title="Link to this heading">¶</a></h2>
++<section id="okfreq-scope-standard">
++<span id="name-the-standard-a-scope-follows"></span><h2>Name the standard a scope follows<a class="headerlink" href="#okfreq-scope-standard" title="Link to this heading">¶</a></h2>
+@@ -923,2 +923,2 @@
+-<section id="ownership-and-approval">
+-<span id="okfreq-ownership-and-approval"></span><h2>Ownership and approval<a class="headerlink" href="#ownership-and-approval" title="Link to this heading">¶</a></h2>
++<section id="okfreq-ownership-and-approval">
++<span id="ownership-and-approval"></span><h2>Ownership and approval<a class="headerlink" href="#okfreq-ownership-and-approval" title="Link to this heading">¶</a></h2>
+@@ -1055 +1055 @@
+-<li><a class="reference internal" href="#strs-test-coverage-modes">StRS test-coverage modes</a></li>
++<li><a class="reference internal" href="#okfreq-strs-test-coverage-modes">StRS test-coverage modes</a></li>
+@@ -1058,4 +1058,4 @@
+-<li><a class="reference internal" href="#missing-markers">Missing markers</a></li>
+-<li><a class="reference internal" href="#wording-checks">Wording checks</a></li>
+-<li><a class="reference internal" href="#choose-the-example-of-the-html-report">Choose the example of the HTML report</a></li>
+-<li><a class="reference internal" href="#describe-the-scopes">Describe the scopes</a><ul>
++<li><a class="reference internal" href="#okfreq-missing-markers">Missing markers</a></li>
++<li><a class="reference internal" href="#okfreq-wording">Wording checks</a></li>
++<li><a class="reference internal" href="#okfreq-report-example">Choose the example of the HTML report</a></li>
++<li><a class="reference internal" href="#okfreq-scope-descriptions">Describe the scopes</a><ul>
+@@ -1068 +1068 @@
+-<li><a class="reference internal" href="#name-the-standard-a-scope-follows">Name the standard a scope follows</a><ul>
++<li><a class="reference internal" href="#okfreq-scope-standard">Name the standard a scope follows</a><ul>
+@@ -1072 +1072 @@
+-<li><a class="reference internal" href="#ownership-and-approval">Ownership and approval</a></li>
++<li><a class="reference internal" href="#okfreq-ownership-and-approval">Ownership and approval</a></li>
+--- base/reference/okfreq-frontmatter.html
++++ head/reference/okfreq-frontmatter.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+@@ -458,2 +458,2 @@
+-<section id="known-deviations">
+-<span id="okfreq-known-deviations"></span><h2>Known deviations<a class="headerlink" href="#known-deviations" title="Link to this heading">¶</a></h2>
++<section id="okfreq-known-deviations">
++<span id="known-deviations"></span><h2>Known deviations<a class="headerlink" href="#okfreq-known-deviations" title="Link to this heading">¶</a></h2>
+@@ -489,2 +489,2 @@
+-<section id="lifecycle-states">
+-<span id="okfreq-lifecycle-states"></span><h2>Lifecycle states<a class="headerlink" href="#lifecycle-states" title="Link to this heading">¶</a></h2>
++<section id="okfreq-lifecycle-states">
++<span id="lifecycle-states"></span><h2>Lifecycle states<a class="headerlink" href="#okfreq-lifecycle-states" title="Link to this heading">¶</a></h2>
+@@ -562,2 +562,2 @@
+-<section id="native-okf-projection">
+-<span id="okfreq-okf-projection"></span><h2>Native OKF projection<a class="headerlink" href="#native-okf-projection" title="Link to this heading">¶</a></h2>
++<section id="okfreq-okf-projection">
++<span id="native-okf-projection"></span><h2>Native OKF projection<a class="headerlink" href="#okfreq-okf-projection" title="Link to this heading">¶</a></h2>
+@@ -719,2 +719,2 @@
+-<section id="scenario-kind">
+-<span id="okfreq-scenario-kind"></span><h3>Scenario kind<a class="headerlink" href="#scenario-kind" title="Link to this heading">¶</a></h3>
++<section id="okfreq-scenario-kind">
++<span id="scenario-kind"></span><h3>Scenario kind<a class="headerlink" href="#okfreq-scenario-kind" title="Link to this heading">¶</a></h3>
+@@ -776,2 +776,2 @@
+-<section id="declared-scenarios">
+-<span id="okfreq-declared-scenarios"></span><h2>Declared scenarios<a class="headerlink" href="#declared-scenarios" title="Link to this heading">¶</a></h2>
++<section id="okfreq-declared-scenarios">
++<span id="declared-scenarios"></span><h2>Declared scenarios<a class="headerlink" href="#okfreq-declared-scenarios" title="Link to this heading">¶</a></h2>
+@@ -818,2 +818,2 @@
+-<section id="acceptance-exemptions">
+-<span id="okfreq-acceptance-exemptions"></span><h3>Acceptance exemptions<a class="headerlink" href="#acceptance-exemptions" title="Link to this heading">¶</a></h3>
++<section id="okfreq-acceptance-exemptions">
++<span id="acceptance-exemptions"></span><h3>Acceptance exemptions<a class="headerlink" href="#okfreq-acceptance-exemptions" title="Link to this heading">¶</a></h3>
+@@ -1220,3 +1220,3 @@
+-<li><a class="reference internal" href="#known-deviations">Known deviations</a></li>
+-<li><a class="reference internal" href="#lifecycle-states">Lifecycle states</a></li>
+-<li><a class="reference internal" href="#native-okf-projection">Native OKF projection</a></li>
++<li><a class="reference internal" href="#okfreq-known-deviations">Known deviations</a></li>
++<li><a class="reference internal" href="#okfreq-lifecycle-states">Lifecycle states</a></li>
++<li><a class="reference internal" href="#okfreq-okf-projection">Native OKF projection</a></li>
+@@ -1224 +1224 @@
+-<li><a class="reference internal" href="#scenario-kind">Scenario kind</a></li>
++<li><a class="reference internal" href="#okfreq-scenario-kind">Scenario kind</a></li>
+@@ -1228,2 +1228,2 @@
+-<li><a class="reference internal" href="#declared-scenarios">Declared scenarios</a><ul>
+-<li><a class="reference internal" href="#acceptance-exemptions">Acceptance exemptions</a></li>
++<li><a class="reference internal" href="#okfreq-declared-scenarios">Declared scenarios</a><ul>
++<li><a class="reference internal" href="#okfreq-acceptance-exemptions">Acceptance exemptions</a></li>
+--- base/reference/okfreq-report-formats.html
++++ head/reference/okfreq-report-formats.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+@@ -291,2 +291,2 @@
+-          <section id="report-formats-embed-the-report-in-another-site">
+-<span id="okfreq-report-formats"></span><h1>Report formats: embed the report in another site<a class="headerlink" href="#report-formats-embed-the-report-in-another-site" title="Link to this heading">¶</a></h1>
++          <section id="okfreq-report-formats">
++<span id="report-formats-embed-the-report-in-another-site"></span><h1>Report formats: embed the report in another site<a class="headerlink" href="#okfreq-report-formats" title="Link to this heading">¶</a></h1>
+@@ -639,2 +639,2 @@
+-<section id="links-without-index-html">
+-<span id="okfreq-formats-folder-links"></span><h2>Links without <code class="docutils literal notranslate"><span class="pre">index.html</span></code><a class="headerlink" href="#links-without-index-html" title="Link to this heading">¶</a></h2>
++<section id="okfreq-formats-folder-links">
++<span id="links-without-index-html"></span><h2>Links without <code class="docutils literal notranslate"><span class="pre">index.html</span></code><a class="headerlink" href="#okfreq-formats-folder-links" title="Link to this heading">¶</a></h2>
+@@ -682,2 +682,2 @@
+-<section id="hooks-history-and-search">
+-<span id="okfreq-formats-hooks"></span><h2>Hooks: History and Search<a class="headerlink" href="#hooks-history-and-search" title="Link to this heading">¶</a></h2>
++<section id="okfreq-formats-hooks">
++<span id="hooks-history-and-search"></span><h2>Hooks: History and Search<a class="headerlink" href="#okfreq-formats-hooks" title="Link to this heading">¶</a></h2>
+@@ -1161,2 +1161,2 @@
+-<section id="colour-settings">
+-<span id="okfreq-formats-settings"></span><h2>Colour settings<a class="headerlink" href="#colour-settings" title="Link to this heading">¶</a></h2>
++<section id="okfreq-formats-settings">
++<span id="colour-settings"></span><h2>Colour settings<a class="headerlink" href="#okfreq-formats-settings" title="Link to this heading">¶</a></h2>
+@@ -1383,2 +1383,2 @@
+-<section id="customise-the-report">
+-<span id="okfreq-formats-customise"></span><h2>Customise the report<a class="headerlink" href="#customise-the-report" title="Link to this heading">¶</a></h2>
++<section id="okfreq-formats-customise">
++<span id="customise-the-report"></span><h2>Customise the report<a class="headerlink" href="#okfreq-formats-customise" title="Link to this heading">¶</a></h2>
+@@ -1430,2 +1430,2 @@
+-<section id="what-must-stay-for-the-script">
+-<span id="okfreq-formats-script"></span><h3>What must stay for the script<a class="headerlink" href="#what-must-stay-for-the-script" title="Link to this heading">¶</a></h3>
++<section id="okfreq-formats-script">
++<span id="what-must-stay-for-the-script"></span><h3>What must stay for the script<a class="headerlink" href="#okfreq-formats-script" title="Link to this heading">¶</a></h3>
+@@ -1474,2 +1474,2 @@
+-<section id="diagrams">
+-<span id="okfreq-formats-diagrams"></span><h2>Diagrams<a class="headerlink" href="#diagrams" title="Link to this heading">¶</a></h2>
++<section id="okfreq-formats-diagrams">
++<span id="diagrams"></span><h2>Diagrams<a class="headerlink" href="#okfreq-formats-diagrams" title="Link to this heading">¶</a></h2>
+@@ -1673,2 +1673,2 @@
+-<li><a class="reference internal" href="#links-without-index-html">Links without <code class="docutils literal notranslate"><span class="pre">index.html</span></code></a></li>
+-<li><a class="reference internal" href="#hooks-history-and-search">Hooks: History and Search</a></li>
++<li><a class="reference internal" href="#okfreq-formats-folder-links">Links without <code class="docutils literal notranslate"><span class="pre">index.html</span></code></a></li>
++<li><a class="reference internal" href="#okfreq-formats-hooks">Hooks: History and Search</a></li>
+@@ -1685 +1685 @@
+-<li><a class="reference internal" href="#colour-settings">Colour settings</a><ul>
++<li><a class="reference internal" href="#okfreq-formats-settings">Colour settings</a><ul>
+@@ -1689 +1689 @@
+-<li><a class="reference internal" href="#customise-the-report">Customise the report</a><ul>
++<li><a class="reference internal" href="#okfreq-formats-customise">Customise the report</a><ul>
+@@ -1691 +1691 @@
+-<li><a class="reference internal" href="#what-must-stay-for-the-script">What must stay for the script</a></li>
++<li><a class="reference internal" href="#okfreq-formats-script">What must stay for the script</a></li>
+@@ -1694 +1694 @@
+-<li><a class="reference internal" href="#diagrams">Diagrams</a></li>
++<li><a class="reference internal" href="#okfreq-formats-diagrams">Diagrams</a></li>
+--- base/reference/requirements-report.html
++++ head/reference/requirements-report.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+@@ -291,2 +291,2 @@
+-          <section id="this-project-s-requirements-report">
+-<span id="okfreq-requirements-report"></span><h1>This project’s requirements report<a class="headerlink" href="#this-project-s-requirements-report" title="Link to this heading">¶</a></h1>
++          <section id="okfreq-requirements-report">
++<span id="this-project-s-requirements-report"></span><h1>This project’s requirements report<a class="headerlink" href="#okfreq-requirements-report" title="Link to this heading">¶</a></h1>
+--- base/reference/validation-codes.html
++++ head/reference/validation-codes.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/core/StRS-OKFSCHEMA-CORE-001/index.html
++++ head/requirements-report/core/StRS-OKFSCHEMA-CORE-001/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/core/StRS-OKFSCHEMA-CORE-002/index.html
++++ head/requirements-report/core/StRS-OKFSCHEMA-CORE-002/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/core/StRS-OKFSCHEMA-CORE-003/index.html
++++ head/requirements-report/core/StRS-OKFSCHEMA-CORE-003/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/core/SwRS-OKFSCHEMA-CORE-001/index.html
++++ head/requirements-report/core/SwRS-OKFSCHEMA-CORE-001/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/core/SwRS-OKFSCHEMA-CORE-002/index.html
++++ head/requirements-report/core/SwRS-OKFSCHEMA-CORE-002/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/core/SwRS-OKFSCHEMA-CORE-003/index.html
++++ head/requirements-report/core/SwRS-OKFSCHEMA-CORE-003/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/core/SwRS-OKFSCHEMA-CORE-004/index.html
++++ head/requirements-report/core/SwRS-OKFSCHEMA-CORE-004/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/core/SwRS-OKFSCHEMA-CORE-005/index.html
++++ head/requirements-report/core/SwRS-OKFSCHEMA-CORE-005/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/core/SwRS-OKFSCHEMA-CORE-006/index.html
++++ head/requirements-report/core/SwRS-OKFSCHEMA-CORE-006/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/core/SwRS-OKFSCHEMA-CORE-007/index.html
++++ head/requirements-report/core/SwRS-OKFSCHEMA-CORE-007/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/core/SwRS-OKFSCHEMA-CORE-008/index.html
++++ head/requirements-report/core/SwRS-OKFSCHEMA-CORE-008/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/core/SwRS-OKFSCHEMA-CORE-009/index.html
++++ head/requirements-report/core/SwRS-OKFSCHEMA-CORE-009/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/core/SwRS-OKFSCHEMA-CORE-010/index.html
++++ head/requirements-report/core/SwRS-OKFSCHEMA-CORE-010/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/core/index.html
++++ head/requirements-report/core/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/index.html
++++ head/requirements-report/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+@@ -338 +338 @@
+-<p class="hint">Counts come from the <code>okfreq generate-report</code> data and cover active requirements only (46 proposed); retired ones are counted below. Report generated 2026-12-27T19:50:21.533649+00:00. A use case reads as covered when the coverage mode of the project says so (see the reference); its retired behaviours do not count.</p>
++<p class="hint">Counts come from the <code>okfreq generate-report</code> data and cover active requirements only (46 proposed); retired ones are counted below. Report generated 2026-12-27T19:51:03.458784+00:00. A use case reads as covered when the coverage mode of the project says so (see the reference); its retired behaviours do not count.</p>
+--- base/requirements-report/okfkb/StRS-OKFSCHEMA-OKFKB-001/index.html
++++ head/requirements-report/okfkb/StRS-OKFSCHEMA-OKFKB-001/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfkb/SwRS-OKFSCHEMA-OKFKB-001/index.html
++++ head/requirements-report/okfkb/SwRS-OKFSCHEMA-OKFKB-001/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfkb/SwRS-OKFSCHEMA-OKFKB-002/index.html
++++ head/requirements-report/okfkb/SwRS-OKFSCHEMA-OKFKB-002/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfkb/SwRS-OKFSCHEMA-OKFKB-003/index.html
++++ head/requirements-report/okfkb/SwRS-OKFSCHEMA-OKFKB-003/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfkb/SwRS-OKFSCHEMA-OKFKB-004/index.html
++++ head/requirements-report/okfkb/SwRS-OKFSCHEMA-OKFKB-004/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfkb/SwRS-OKFSCHEMA-OKFKB-005/index.html
++++ head/requirements-report/okfkb/SwRS-OKFSCHEMA-OKFKB-005/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfkb/SwRS-OKFSCHEMA-OKFKB-006/index.html
++++ head/requirements-report/okfkb/SwRS-OKFSCHEMA-OKFKB-006/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfkb/index.html
++++ head/requirements-report/okfkb/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/StRS-OKFSCHEMA-OKFREQ-001/index.html
++++ head/requirements-report/okfreq/StRS-OKFSCHEMA-OKFREQ-001/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-001/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-001/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-002/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-002/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-003/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-003/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-004/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-004/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-005/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-005/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-006/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-006/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-007/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-007/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-008/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-008/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-009/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-009/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-010/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-010/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-011/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-011/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-012/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-012/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-013/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-013/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-014/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-014/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-015/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-015/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-016/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-016/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-017/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-017/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-018/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-018/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-019/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-019/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-020/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-020/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-021/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-021/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-022/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-022/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-023/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-023/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-024/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-024/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-025/index.html
++++ head/requirements-report/okfreq/SwRS-OKFSCHEMA-OKFREQ-025/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/requirements-report/okfreq/index.html
++++ head/requirements-report/okfreq/index.html
+@@ -7 +7 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/search.html
++++ head/search.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/specifications/index.html
++++ head/specifications/index.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/specifications/okf-kb.html
++++ head/specifications/okf-kb.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/specifications/okf-rec.html
++++ head/specifications/okf-rec.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/specifications/okf-schema.html
++++ head/specifications/okf-schema.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/tutorials/getting-started.html
++++ head/tutorials/getting-started.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/tutorials/index.html
++++ head/tutorials/index.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/tutorials/knowledge-graph.html
++++ head/tutorials/knowledge-graph.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/tutorials/okfkb-first-finding.html
++++ head/tutorials/okfkb-first-finding.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/tutorials/okfkb-hw-debugging-workflow.html
++++ head/tutorials/okfkb-hw-debugging-workflow.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+--- base/tutorials/okfkb-workflow.html
++++ head/tutorials/okfkb-workflow.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+@@ -368,2 +368,2 @@
+-<section id="prepare-the-project-and-the-worked-example">
+-<span id="okfkb-worked-example"></span><h2>Prepare the project and the worked example<a class="headerlink" href="#prepare-the-project-and-the-worked-example" title="Link to this heading">¶</a></h2>
++<section id="okfkb-worked-example">
++<span id="prepare-the-project-and-the-worked-example"></span><h2>Prepare the project and the worked example<a class="headerlink" href="#okfkb-worked-example" title="Link to this heading">¶</a></h2>
+@@ -404,2 +404,2 @@
+-<section id="capture-observations-before-explanations">
+-<span id="okfkb-capture"></span><h2>Capture observations before explanations<a class="headerlink" href="#capture-observations-before-explanations" title="Link to this heading">¶</a></h2>
++<section id="okfkb-capture">
++<span id="capture-observations-before-explanations"></span><h2>Capture observations before explanations<a class="headerlink" href="#okfkb-capture" title="Link to this heading">¶</a></h2>
+@@ -678,2 +678,2 @@
+-<section id="record-later-results-without-rewriting-history">
+-<span id="okfkb-later-results"></span><h2>Record later results without rewriting history<a class="headerlink" href="#record-later-results-without-rewriting-history" title="Link to this heading">¶</a></h2>
++<section id="okfkb-later-results">
++<span id="record-later-results-without-rewriting-history"></span><h2>Record later results without rewriting history<a class="headerlink" href="#okfkb-later-results" title="Link to this heading">¶</a></h2>
+@@ -814,2 +814,2 @@
+-<li><a class="reference internal" href="#prepare-the-project-and-the-worked-example">Prepare the project and the worked example</a></li>
+-<li><a class="reference internal" href="#capture-observations-before-explanations">Capture observations before explanations</a></li>
++<li><a class="reference internal" href="#okfkb-worked-example">Prepare the project and the worked example</a></li>
++<li><a class="reference internal" href="#okfkb-capture">Capture observations before explanations</a></li>
+@@ -820 +820 @@
+-<li><a class="reference internal" href="#record-later-results-without-rewriting-history">Record later results without rewriting history</a></li>
++<li><a class="reference internal" href="#okfkb-later-results">Record later results without rewriting history</a></li>
+--- base/tutorials/okfreq-traceability.html
++++ head/tutorials/okfreq-traceability.html
+@@ -8 +8 @@
+-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
++    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
