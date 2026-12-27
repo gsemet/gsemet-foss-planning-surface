@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Release 1.19.0: main plus the flowchart comments of PR #837",
+  "summary": "Specification written. Publish 1.19.0 with main plus PR #837; the steering session merges both pull requests and the owner reads the notes afterwards. One open question: who may start the promotion of the Copilot plugin.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "4bdd14729ff9a7b19aa4e5a407e30f57a8075bd3a0e4b28acdb0cfd62dfcec70",
+    "02-answers.md": "257356bc70b782c347ff1257b0a3eca3f5277a25065c436ff762678792f50cd1",
+    "03-change-spec.md": "cecdec1c5cec85fcc9a4f8541796323f9c3bd847843bf80c90908f9b49b47a28",
+    "intake/request.md": "ec907b29ba761fad831a2f041887ac484a066ecc9641eea8956e0d9d60770906"
+  },
+  "summarized": "2026-12-27T08:13:29Z"
+}

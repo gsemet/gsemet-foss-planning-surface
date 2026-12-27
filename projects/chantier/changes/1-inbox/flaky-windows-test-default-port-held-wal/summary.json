@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Make the held default port test reliable on Windows",
+  "summary": "Specified for batch-37. Test-only fix: the test frees a port the system can hand to another program before the board binds it. It will choose its ports outside the system's dynamic range; cases and assertions unchanged.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "b66b19bfa30972b061898c03903a983699d738978392d34bfcb4b61394944f73",
+    "03-change-spec.md": "7aeb8558329d743e29b7eb5cfcc85f8f4c1d69a62970219dd4e7176d3fc2faeb",
+    "intake/request.md": "438a8c5e0ea17df1c8d7e82d855e6138eb3f1653ca0094181402c1b4a2718910"
+  },
+  "summarized": "2026-12-27T08:14:29Z"
+}
