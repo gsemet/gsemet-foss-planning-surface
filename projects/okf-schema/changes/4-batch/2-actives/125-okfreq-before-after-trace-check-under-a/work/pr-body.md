@@ -41,7 +41,7 @@ The scaffold guidance and default configuration, `README.md` and the two `okf-re
 - [x] New tests in `tests/test_okfreq_trace_compare.py`; the command and `marker_counts` do not exist without this change
 - [x] Local gate at `10f3141`: `just preflight`: pass
 - [x] Review: approved at `10f3141`
-- [ ] Verified at `10f3141`: real `okfreq trace --json` outputs from before and after this change, each result line and error case, and the shells available on Windows
+- [x] Verified at `10f3141`: real `okfreq trace --json` outputs from before and after this change, each result line and error case, and the shells available on Windows
 - [x] CI at `10f3141`: `preflight` 3.12 and 3.13, `macos` and `cross-platform (windows-latest)` pass; the two publishing jobs are skipped
 
 ## Blast radius
