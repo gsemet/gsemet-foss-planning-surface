@@ -28,3 +28,7 @@ Rules of the whole series (2026-12-26):
 1. walks-workspace-Q1 (the owner, 2026-12-26): **WORK-007 S1 takes its "Tested by" from a test that reads the packaged VSIX's manifest**, an exception limited to this path; the acceptance walks the real settings editor.
 2. walks-workspace-Q2 (the owner, 2026-12-26): **Yes**, see the series rules above.
 3. walks-workspace-Q3 (Griller): `test:walks` in `visual-3`, see the series rules above.
+
+## Product bugs found by the walks, standing rule (the owner, 2026-12-27)
+
+"Toujours corriger". Window reload with sticky scroll on (WORK-006 S1) is fixed in CR-703. The same holds for the next CRs of the StRS walk series: a small fix with a test inside the CR, named in the PR body and release notes, reported to the owner, not asked.
