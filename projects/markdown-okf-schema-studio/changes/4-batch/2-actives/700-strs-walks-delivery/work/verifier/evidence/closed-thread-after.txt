@@ -1,0 +1,4 @@
+== after, head 788afd9
+thread resolved: true, comments: 1
+reply: REFUSED (409) The thread is resolved. Copilot replies only to an open thread.
+file: UNCHANGED (167 -> 167 characters), holds "Too late.": false
