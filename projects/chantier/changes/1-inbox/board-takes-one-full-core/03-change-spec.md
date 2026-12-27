@@ -1,0 +1,161 @@
+# Bring an idle Board near zero CPU and keep it listening
+
+## Goal
+
+The Chantier Board takes about one full core all day on the owner's Windows machine, even when
+nobody uses it. After this CR an idle Board takes nearly no CPU.
+
+On Windows, one failed connection can also leave the Board alive but deaf: every watcher then says
+it "does not answer", and only `taskkill` clears it. After this CR the Board keeps listening.
+
+## What was found
+
+Paths below are under `skills/chantier/scripts/cli/src/chantier/`. Measured on 2026-12-27, Windows
+11, chantier 0.20.0, read-only, on the owner's live Board (6 projects, 8 connections, batches
+running in two other projects).
+
+### The CPU: walking the planning files
+
+- The Board took 0.81 core over 90 s. Two threads held 98 % of it: one 58 s, the other 12.5 s.
+- The first is the file watch (`board/watch_files.py`), identified by its start time, its mostly
+  kernel time and by ruling out the others. A bare notification loop on the same folder took 2.9 s
+  of CPU in 200 s, start included, so waiting for notifications is not the cost.
+- After each settled change, `Context.settle` calls `fingerprint` (`board/fingerprint.py`), which
+  walks the whole project. For every entry, `_entry` calls `store.stat`, which runs one `lstat` per
+  component of the path, then a `stat` (`store/folder.py`, `_r` and `stat`).
+
+| Project | Entries under `4-batch` | One walk today |
+|---|---|---|
+| `markdown-okf-schema-studio` | 25,394 | 14.8 s (12.7 s of CPU) |
+| `chantier` | 4,667 | 2.8 s (2.2 s of CPU) |
+| `okf-schema` | 644 | 0.18 s |
+
+- About 22,000 of the 25,394 entries are in the CRs' `work/scratch/`: agents' throwaway files, never
+  published. Writing one opens a new walk, because `counts_for` counts everything under `4-batch`.
+  So does each write to the log of a running gate (`work/gates/*.log`).
+- With one file changed every 10 to 30 s in the large project, the walks nearly follow one another.
+  This is why a restart changes nothing. The load does fall when changes are rare: 0.35 core over a
+  later, quieter 200 s.
+- For comparison, a plain `os.scandir` pass that takes size and time from the directory entries read
+  the same 25,396 entries in 0.4 to 0.5 s, and 0.06 s without `work/scratch/`.
+
+The second thread is the push loop (`board/api/push.py`). When the fingerprint moves it rebuilds the
+project's state (`project_state`, `board/state.py`): 2.3 s for the large project, 1.2 s for
+`chantier`. A scratch file or a growing gate log triggers it too. With nothing moved, its reading of
+the `board` topic takes 0.01 to 0.05 s every 2 s; the other topics were not measured.
+
+The slow answers to the watcher and the red long gate of CR-696 fit this load, but the link is not
+proven.
+
+### The deaf Board: asyncio closes the listener
+
+On Windows, uvicorn runs asyncio's `ProactorEventLoop`. When one accept fails with an `OSError`, its
+accept loop reports "Accept failed on a socket", closes the listening socket and does not start
+again. `WinError 64` means that the client left before its connection was accepted.
+
+Reproduced on a loopback test server by making one accept fail with `WinError 64`: the next client
+was refused, the connection already open stayed open, and `server.is_serving()` still said true. That
+flag therefore cannot be used to detect the fault.
+
+## What changes
+
+### 1. A cheap look at the planning files
+
+In `board/fingerprint.py`, and in the store it reads through (`store/base.py`, `store/folder.py`):
+
+- A walk takes each entry's size and time from the folder listing instead of checking the whole path
+  again for every entry. The read still goes through the store, and a link that leaves the planning
+  folder is still neither listed nor entered.
+- `work/scratch/` of a CR is not walked, and a change in it opens no walk (`counts_for`).
+- The growth of a gate log under `work/gates/` opens no walk and rebuilds no state.
+- `counts_for` and `fingerprint` keep agreeing: what one leaves out, the other does too.
+
+Everything else that moves the fingerprint today still does, a `.lease-hold.*.run` file included.
+The settle times stay: a change shows about 1 s after the last write, and at most 5 s into writes
+that never pause. The 5 s check mode uses the same cheaper walk.
+
+### 2. No state rebuilt for nothing
+
+The push loop rebuilds a project's state only when something the Board shows may have moved. The
+first change gives most of this. The Coder measures again after it, and reduces what is left only as
+far as the idle target needs.
+
+### 3. The Board keeps listening after a failed accept
+
+In `board/app.py` (`make_server`) or beside it. The Coder chooses the means. The result:
+
+- After a failed accept, the Board accepts new connections at the same address and port, with no
+  action from the user.
+- The connections already open stay open, and their subscriptions go on.
+- One line on stderr says that an accept failed and that the Board still listens. Repeated failures
+  neither end the listening nor make the Board spin.
+- A normal stop is unchanged: it closes the listener, and nothing opens it again.
+- The exclusive bind on Windows (`board/binding.py`) is kept: no other program can share the port.
+
+### 4. Docs
+
+`docs/chantier-web.md`, "How it sees changes": say which files of a CR the Board does not follow.
+`CONSTITUTION.md`, "The Chantier Board", is changed only if a sentence there is no longer true.
+
+## Decisions kept
+
+- core-restatement (2026-12-27, accepted by the owner): find the cause of the CPU load and bring an
+  idle Board near zero; the Board keeps listening after a failed accept (the Windows `WinError 64`).
+
+## Out of scope
+
+- Deleting or archiving the content of `work/scratch/`.
+- The watchers' own CPU, the 5-minute live cost computation, the forge reader and the planning sync.
+- The 2 s push period, the settle times, the API and the look of the web client.
+- Restarting the Board by itself, or any new configuration key.
+
+## Evidence
+
+The measures use a planning surface made for the test, outside the repository and with no remote. A
+copy of the owner's surface would let its planning sync push. It holds one project with at least
+25,000 files under `4-batch`, most of them in `work/scratch/`, and one small project. The owner's
+Board is never stopped or replaced for a measure.
+
+- **C1**: the CPU of the Board's process before (`main`) and after (this branch), on Windows, on that
+  surface, over 90 s once started, with 4 connections open and a `--seat`, in three cases: no file
+  changes; one scratch file written every 5 s; one gate log growing every second. The report gives
+  the figures per thread. After: at most the target of question 1 in each case.
+- **C2**: the same surface with a real change every 10 s (a CR's `STATUS.json` rewritten): before and
+  after figures, reported.
+- **C3**: the time of one `fingerprint` of the large project, before and after, on Windows. After: at
+  most 0.5 s on the owner's machine.
+- **C4**: a test shows that a change under `work/scratch/` and a growing gate log open no walk and
+  leave the fingerprint as it was, and that a CR's document, `batch.json`, `events.jsonl` and a
+  `.lease-hold.*.run` file still move it. It counts calls and holds no time limit.
+- **C5**: a test shows that the walk makes no per-entry path check, by counting the store's calls,
+  and that a link leaving the planning folder is still left out.
+- **C6**: a test on the real server (`make_server`) makes one accept fail with `WinError 64`. A new
+  client is then served on the same port, a WebSocket opened before still gets its events, and the
+  stderr line is there. It fails on `main`. It runs on Windows and is skipped elsewhere.
+- **C7**: the same with several failures in a row, then a normal stop: the Board ends within its usual
+  bound and the port is free.
+- **C8**: `tests/test_file_watch.py`, `tests/test_board_stop.py`, `tests/test_server_api_ws.py` and
+  `tests/test_store_conformance.py` still pass, with their settle times unchanged.
+- **C9**: the long gate `scenario`, as the project's rules ask for a change to the CLI.
+
+| Host | CPU | Failed accept |
+|---|---|---|
+| Windows, file notifications | C1 to C5 | C6, C7 |
+| Linux, file notifications | C4, C5 in CI | not concerned: asyncio's loop there keeps its listener |
+| macOS, file notifications | C4, C5 in the macOS workflow, after the merge | as Linux |
+| Any system, 5 s check mode | C4 and the check mode test of `test_file_watch.py` | as its system |
+
+After the merge, on the owner's yes to a restart, the CPU of the real Board over 90 s is compared with
+the 0.81 core above. This is a follow-up, not a condition of the PR.
+
+## Questions for the Chief of Staff
+
+1. **What does "near zero" mean, and when is the Board idle?** Proposed: idle means that nothing the
+   Board shows changes, even while agents write scratch files or a gate runs; the target is at most
+   3 % of one core over 90 s. With real changes going on, the CPU is reported (C2), with no target.
+2. **Does the "N files" figure of a CR leave out its scratch files?** Today it counts them (over 7,000
+   for one CR). If it still does, the figure can be late until the next real change. Proposed: leave
+   them out; the panel's file list still shows them.
+3. **What if the Board cannot listen again** (another program took the port in between)? The answers
+   only say that it keeps listening. Proposed: it says so on stderr and stops cleanly, so that a
+   watcher can start a new one, instead of staying deaf.

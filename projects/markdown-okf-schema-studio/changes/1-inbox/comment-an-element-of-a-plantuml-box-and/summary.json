@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "title": "Comment an element of a PlantUML box-and-arrow diagram",
-  "summary": "Grilled. Box, arrow or group of PlantUML sequence, class, state, component, use case, deployment diagrams. Stacked on the Mermaid half. For 1.19.0, batch-16. Specification being written.",
+  "summary": "Comment one box, arrow or group of a PlantUML sequence, class, state, component, use case or deployment diagram, in the document or a .puml file, as on Mermaid. Stacked on the Mermaid half; batch-16, 1.19.0. Specification written, 5 questions open.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "848f4d65b0781ef8dca83d17ecab2021bde1e96a29acc70c4604eca8c37b7b6c",
-    "02-answers.md": "f35a7847fb6f3eea2c93b137baeeb9d0e4ad9fcfc8d5a39d083510811b834869",
+    "02-answers.md": "c192174585bc5b157705241586890fef07de16254c592d3b0e2858337c6eef89",
+    "03-change-spec.md": "8db8d96d4aa78b8b740d16c50a7dbf24640c1b87906e7145e8cf0f0fcf7d5b10",
     "intake/request.md": "e82542766234e13ca3bfe275c6da1d7050256013978c80a1fee6326de5e97924"
   },
-  "summarized": "2026-12-27T22:08:11Z"
+  "summarized": "2026-12-27T22:41:50Z"
 }
