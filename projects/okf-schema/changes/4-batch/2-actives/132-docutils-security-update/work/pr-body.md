@@ -16,7 +16,7 @@ Documentation, agent skills, scaffold defaults, requirements and examples are un
 
 ## Checklist
 
-- [ ] I have run `just preflight` and all checks pass
+- [x] I have run `just preflight` and all checks pass (at b4d4682, Python 3.12)
 - [ ] I have added tests that prove my fix is effective or my feature works
 - [ ] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
@@ -41,8 +41,8 @@ Low: only the tools that build the documentation move, and the package index set
 
 ## Test plan
 
-- [ ] `uv.lock` holds no docutils below 0.23.1
-- [ ] `just docs` passes with warnings as errors on Python 3.12 and 3.13
+- [x] `uv.lock` holds no docutils below 0.23.1 (at b4d4682)
+- [x] `just docs` passes with warnings as errors on Python 3.12 and 3.13 (at b4d4682)
 - [ ] Pages compared before and after on both Python versions
 - [ ] CI green on Ubuntu and Windows
 
@@ -52,7 +52,7 @@ Low: only the tools that build the documentation move, and the package index set
 
 ## Review
 
-- [ ] Code review passed
+- [x] Code review passed, committed as b4d4682
 
 ## Internal references
 
