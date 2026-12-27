@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Batch view buttons stay in sight, and the multi-project view zooms",
+  "summary": "Specified, for batch-37 (v0.20.0). The Batch page's −, + and full page buttons stay stuck under the page's top bar while a graph scrolls, on a phone and on a computer; the multi-project Batches page also shows − and + on a phone.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "9c597d3c57a2315c1e784ccbb3d30cad64c4a909c32a0bfbe8593b5836298297",
+    "03-change-spec.md": "f1c6f14bdd26d319cccfee40d7cbccff0ac3a76298431d7332dc3697f0f10619",
+    "intake/request.md": "01a2d34d6e023c9304fb8d59404ed1db4a80461f6f051b1bd755de7aeb9b16fe"
+  },
+  "summarized": "2026-12-27T08:54:04Z"
+}
