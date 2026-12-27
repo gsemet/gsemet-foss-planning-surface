@@ -147,9 +147,11 @@ def main() -> None:
             a = capture(browser, ports["base"], name, theme)
             b = capture(browser, ports["head"], name, theme)
             again = capture(browser, ports["base"], name, theme)
-            full, _ = difference(a["full"], b["full"])
+            full, box = difference(a["full"], b["full"])
             top, _ = difference(a["top"], b["top"])
             noise, _ = difference(a["full"], again["full"])
+            noise_top, _ = difference(a["top"], again["top"])
+            top_again, _ = difference(b["top"], again["top"])
             geometry = [(i, x, y) for i, (x, y) in enumerate(zip(a["geometry"], b["geometry"])) if x != y]
             slug = name.replace("/index.html", "-index").replace(".html", "").replace("/", "-")
             slug = slug.replace("requirements-report-okfreq-StRS-OKFSCHEMA-OKFREQ-001-index", "requirement-page")
@@ -159,9 +161,17 @@ def main() -> None:
                 (f"base 6d01bc2  py{python}  {name}  {theme}", f"head b4d4682  py{python}"),
                 EVIDENCE / f"py{python}-{slug}-{theme}.png",
             )
+            if box:
+                region = (max(box[0] - 500, 0), box[1] - 30, min(box[2] + 350, 1280), box[3] + 30)
+                crops = []
+                for shot in (a["full"], b["full"]):
+                    buffer = io.BytesIO()
+                    Image.open(io.BytesIO(shot)).crop(region).save(buffer, "PNG")
+                    crops.append(buffer.getvalue())
+                side_by_side(*crops, (f"base 6d01bc2 py{python}", "head b4d4682"), EVIDENCE / f"py{python}-{slug}-{theme}-diff.png")
             height = Image.open(io.BytesIO(b["full"])).size[1]
             print(
-                f"{name} [{theme}] height {height}\n   full page: {full}; top: {top}; base against itself: {noise}\n"
+                f"{name} [{theme}] height {height}\n   full page: {full}; top: {top}; base against itself: {noise}; top base against itself: {noise_top}; top head against 2nd base: {top_again}\n"
                 f"   elements {len(a['geometry'])}/{len(b['geometry'])}, moved or resized: {len(geometry)} {geometry[:6]}\n"
                 f"   images {a['images'][:2]} / {b['images'][:2]} alt same: {a['images'][2] == b['images'][2]}; "
                 f"mermaid svg {a['mermaid']}/{b['mermaid']}; background {a['background']} / {b['background']}\n"
