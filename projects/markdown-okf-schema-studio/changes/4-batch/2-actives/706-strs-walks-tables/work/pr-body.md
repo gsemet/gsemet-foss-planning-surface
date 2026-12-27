@@ -38,7 +38,7 @@ Grade: 1. Tests, documentation and one more CI acceptance shard; a plain revert 
 - [ ] New or changed tests (they fail on the previous code): each walk was shown to fail when its path is broken (table below), at the base of this branch
 - [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: no user-facing change
-- [ ] Local gates: <!--GATES-->
+- [ ] Local gates: `just check` passed at 66d92d1; `npm run test:walks` 24 of 24 and the new and changed real-window tests passed on Windows before the last rebase
 - [ ] Review
 - [ ] CI green
 
