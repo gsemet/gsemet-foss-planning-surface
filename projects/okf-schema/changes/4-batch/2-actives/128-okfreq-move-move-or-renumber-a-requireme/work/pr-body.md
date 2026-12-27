@@ -43,12 +43,13 @@ Nothing was written. Pass --yes to apply.
 
 ## Review
 
-- [ ] Independent review of the diff
+- [x] Independent review of the diff: committed as 6272b93, then the changelog commit 63b7f56
 
 ## Deliverables
 
 - The command, its tests, the new requirement `SwRS-OKFSCHEMA-OKFREQ-022` (proposed), and the showcase outcome `move_requirement`.
-- `just preflight` with Python 3.12 on Windows: not yet run at this head.
+- `just preflight` passes at 63b7f56 on Windows.
+- CI at 63b7f56: the Linux (Python 3.12 and 3.13), Windows and macOS jobs pass.
 
 ## Human decisions
 
@@ -64,7 +65,7 @@ Nothing was written. Pass --yes to apply.
 
 ## Known gaps
 
-- **UNVERIFIED:** on Linux, a source file keeps its executable bit and line endings, and the read-only file handling behaves as described; the CI jobs run only for pull requests against `main`.
+- The long gate ran on Windows only; Linux and macOS are covered by CI alone.
 - A Markdown reference-link definition in an unusual place (destination on the next line, inside a quote or a list item, right after a multi-line HTML comment or indented code) gets the new ID but its relative path is not recomputed; the reference page says so.
 - A configured source or test folder given as an absolute path outside the project is not scanned: its markers keep the old ID, and `move` does not say so.
 - With a case-insensitive `markers.id_pattern`, an ID written in another case is neither rewritten nor listed.

@@ -138,6 +138,6 @@ The behaviour-level tests stay in `test/embed/copilotCanvas.test.ts`.
 - [x] New or changed tests: each walk fails when its path is broken (table above), and the new unit test of the reply failed before the fix
 - [x] Requirements: markers in code and tests, SwRS verification notes updated, `just requirements-update`
 - [x] Changelog: one `fix:` line under `## Unreleased` for the canvas reply
-- [ ] Local gates
-- [ ] Review
+- [x] Local gates: `just check` passed on the content of 788afd9
+- [x] Review: passed at 788afd9
 - [ ] CI green
