@@ -1,5 +1,7 @@
 ## Description
 
+Depends on #107: merge it first. Until it merges, the diff of this pull request against `main` also shows its changes; this description covers only the changes added on top of it.
+
 After requirements were renumbered or merged, one command now shows that no trace evidence was lost. Keep the output of `okfreq trace --json` from before and from after, write which old ID became which new ID, and run:
 
 ```console
@@ -63,9 +65,9 @@ Grade: 1
 - Links are compared, not test results, nor the text, lifecycle or relations of requirements.
 - Markers that name an unknown ID are not compared, and a folder missing from both scans is not seen.
 - A merge that renumbers scenarios shows differences.
-- The long gate ran on Windows only; Linux and macOS are covered by CI alone.
+- The local `just preflight` ran on Windows only; Linux and macOS are covered by CI alone.
 - No Linux, macOS or PowerShell 7 shell was used to save a trace by hand: reading the UTF-8 file they save is tested from written bytes.
-- The version history in the docstring of `marker_scan` has several 0.22.0 entries, one from this change and the others from changes lower in the stack.
+- The version history in the docstring of `marker_scan` has several 0.22.0 entries, one from this change and the others from earlier changes.
 
 ## Internal references
 
