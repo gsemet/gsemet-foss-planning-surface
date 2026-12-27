@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "title": "Hide technical HTML comments by a list of prefixes in settings",
+  "summary": "Grilled, destination batch-16; specification not started. A setting lists prefixes (e.g. markspec:); matching HTML comments get no comment chip. Issue #828.",
+  "origin": {
+    "kind": "github",
+    "ref": "#828",
+    "url": "https://github.com/gsemet/markdown-okf-schema-studio/issues/828"
+  },
+  "sources": {
+    "01-intent.md": "65fa3f6ca44b9fa837dcb0d472efab1e209bcae2c7bb12b6ec4a3f39c20e49d9",
+    "02-answers.md": "3d1ff88aa47aa9bc090b8f1ead11bb1c7335ea041108348484e37020467ffda1",
+    "intake/request.md": "b5645424c36159474d909e3dec01e90c11dcd6b367a8e2c57372fae1a3f76ddb"
+  },
+  "summarized": "2026-12-27T15:13:04Z"
+}
