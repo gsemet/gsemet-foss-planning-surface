@@ -9,3 +9,6 @@ Known gaps of CR-128 (PR #108, 2026-12-27), to grill:
 - The reference page does not say that a read-only requirement cannot be moved on Windows.
 - A Markdown reference-link definition in an unusual place gets the new ID but its relative path is not recomputed (documented).
 Also, from CR-130: okfreq config-merge copies a wrong wording value, refused only by the next command (other settings do the same).
+Added from CR-129 (PR #114, 2026-12-27), known gaps of okfreq purge:
+- In a list written with leading commas, removing a middle item can leave a line with only a comma (the file stays valid).
+- A purge is slow on a large bundle (1336 requirements, 672 retired, Windows: about 15 s to preview, 25 s with --yes).
