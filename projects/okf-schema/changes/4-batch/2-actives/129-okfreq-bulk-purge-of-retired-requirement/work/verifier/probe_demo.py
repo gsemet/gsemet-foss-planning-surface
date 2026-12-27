@@ -122,7 +122,7 @@ check("C6/C7 mapping at the place of section 4, with the comment",
 
 def keeps(number):
     def strip(text):
-        text = re.sub(r"(?ms)^(derived_by|supersedes):.*?\n(?=\S)", "", text)
+        text = re.sub(r"(?m)^(derived_by|supersedes):.*\n(?:[ \t]*- .*\n)*", "", text)
         return re.sub(r"(?ms)\n*^#+ Links.*?(?=^#{1,2} |\Z)", "\n", text)
     now = req(project, req_(number)).read_text("utf-8")
     import difflib
@@ -220,6 +220,23 @@ run(p, "purge", "--path", "requirements", "--scope", "export", "--yes")
 result = run(p, *new_export)
 check("C4 the next export requirement is 003, not the purged 002",
       exists(p, "SwRS-DEMO-EXPORT-003") and not exists(p, "SwRS-DEMO-EXPORT-002"))
+
+say("\n== section 5 / C13: the log links to a purged file")
+p = copy(baseline, "demo/loglink")
+history = p / "requirements/tiers/log.md"
+history.write_text(history.read_text("utf-8") + "\n## 2026-01-01\n\n- Added [the old one](swrs/core/SwRS-DEMO-CORE-005.md).\n", encoding="utf-8")
+kept = history.read_bytes()
+result = run(p, "purge", "--path", "requirements", "--yes")
+check("section 5: the line about old links in the log is printed",
+      "tiers/log.md keeps 1 link to the old files; okfreq validate reports them as W2 warnings." in result.stdout)
+check("C5 the log with a link keeps its former lines", all(l in history.read_bytes().splitlines(True) for l in kept.splitlines(True)))
+run(p, "update-coverage", "requirements", show=False)
+run(p, "lint", "requirements", show=False)
+for args in (("validate", "requirements"), ("update-coverage", "requirements", "--check"), ("lint", "requirements", "--check")):
+    result = run(p, *args, show=args[0] == "validate")
+    check(f"C13 (log link) {' '.join(args)} exits 0", result.returncode == 0)
+    w2 = [l for l in (result.stdout + result.stderr).splitlines() if l.startswith("W2 ")]
+    check(f"C13 (log link) {args[0]}: every W2 is on tiers/log.md", all("log.md" in l.split(":", 2)[1] + l.split(":", 2)[0] or "log.md" in l for l in w2) and not any("index.md" in l for l in w2), str(w2))
 
 say("\n== C18: nothing to purge")
 p = new_project("demo/empty")
