@@ -38,7 +38,7 @@ code, out = run(TREE, "validate", "requirements")
 check("C13 bundle of the repository clean",
       code == 0 and re.search(r"\b0 errors, 0 warnings", out), out)
 config = (TREE / "requirements" / "config.yml").read_text(encoding="utf-8")
-block = re.search(r"(?ms)^wording:\n((?:[ ]+.*\n?)+)", config).group(0)
+block = re.search(r"(?m)^wording:\n((?:[ ]+.*\n?)+)", config).group(0)
 say(block.rstrip())
 check("C13 exactly the four rules, each warning",
       sorted(re.findall(r"(?m)^  (\w+): \{level: warning\}$", block))
@@ -126,13 +126,15 @@ subprocess.run(["git", "archive", "-o", str(SCRATCH / "head.tar"), HEAD], cwd=TR
 shutil.unpack_archive(SCRATCH / "head.tar", repo, filter="data")
 (SCRATCH / "head.tar").unlink()
 cmd(repo, "git", "init", "-q", show=False)
-cmd(repo, "git", "-c", "core.autocrlf=false", "add", "-A", show=False)
+cmd(repo, "git", "-c", "core.longpaths=true", "-c", "core.autocrlf=false", "add", "-A", show=False)
+code, out = cmd(repo, "git", "ls-files", show=False)
+check("C16 scratch copy is indexed", code == 0 and "examples/okfreq-examples/dist/requirements-report.json" in out, out[:500])
 uv_run = f"uv run --no-sync --frozen --project {TREE.as_posix()} --"
 for number in (1, 2):
     code, out = cmd(repo, "just", "--set", "uv_run", uv_run, "refresh-okfreq-examples", show=False)
     say(f"refresh-okfreq-examples run {number}: exit {code}")
     check(f"C16 run {number} exit 0", code == 0, out[-3000:])
-cmd(repo, "git", "status", "--short")
+cmd(repo, "git", "-c", "core.longpaths=true", "status", "--short")
 cmd(repo, "git", "diff", "--stat", "--ignore-space-at-eol")
 code, out = cmd(repo, "git", "diff", "--ignore-space-at-eol", "--name-only", show=False)
 changed = [line for line in out.splitlines() if not line.startswith("warning:")]
