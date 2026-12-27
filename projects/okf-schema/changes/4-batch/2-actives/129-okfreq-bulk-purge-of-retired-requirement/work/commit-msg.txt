@@ -1,0 +1,10 @@
+feat(okfreq): purge retired requirements without reusing their numbers
+
+A project can delete its superseded and deprecated requirements in one
+command, all of them or those of one scope. The command lists them first,
+and refuses while a requirement or a marker that stays still cites one.
+Purged numbers are never reused, and a mapping file says which requirement
+replaced each one.
+
+Assisted-by: Claude:Sonnet-5.6
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
