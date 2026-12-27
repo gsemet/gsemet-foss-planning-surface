@@ -80,6 +80,10 @@ test("create, set target, edit mode, sequence diagram", { timeout: 300000 }, asy
   text = moved;
   await frame.fill("[data-okf-comment-reply-input]", "");
   await quiet(frame);
+  say("after Escape in the popover:", JSON.stringify(await state(frame)), "focus", await frame.evaluate(() => document.activeElement?.tagName + " " + (document.activeElement?.getAttribute("data-okf-comment-reply-input") ?? "")));
+  await frame.click("h1");
+  await settle(frame);
+  say("after click on the title:", JSON.stringify(await state(frame)));
 
   // C20 other kinds, with another thread open.
   const hoverState = async (element) => { await hover(page, frame, element.middle); return count(frame, OUTLINE); };
