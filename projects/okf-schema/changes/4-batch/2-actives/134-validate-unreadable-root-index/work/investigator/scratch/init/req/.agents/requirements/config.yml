@@ -1,0 +1,33 @@
+version: 1
+tiers:
+  StRS: {folder: strs, prefix: StRS, derives_from: [], approval_lock: true}
+  SwRS: {folder: swrs, prefix: SwRS, derives_from: [StRS], approval_lock: false}
+id_policy: scope-prefix-sequence
+strs_test_coverage_mode: linked-swrs
+lifecycle:
+  field: req_lifecycle
+markers:
+  implements: '@implements_req'
+  tests: '@tests_req'
+  accepts: '@accepts_req'
+  id_pattern: '[A-Za-z][A-Za-z0-9_-]*'
+generated_fields: [derived_by, supersedes, implemented_in_files, tested_in_files,
+  accepted_in_files, default_owner_email, status, verified]
+retired_ids: []
+wording:
+  one_shall: {level: warning}
+  description_length: {level: warning, max_words: 60}
+  implementation_detail: {level: warning}
+  title_length: {level: warning, max_characters: 70}
+  title_imperative: {level: warning}
+  subject: {level: warning, names: []}
+  actors: {level: warning, names: []}
+  sections:
+    level: warning
+    tiers:
+      StRS: [Normative behavior, User Need]
+      SwRS: [Normative behavior, Scenario, Verification notes]
+  scenario_kind: {level: warning}
+  use_case_diagram: {level: warning}
+scopes:
+  default: {source_dirs: [src], test_dirs: [tests]}

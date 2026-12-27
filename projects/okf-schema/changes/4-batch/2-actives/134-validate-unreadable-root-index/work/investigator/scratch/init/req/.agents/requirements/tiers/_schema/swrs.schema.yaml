@@ -1,0 +1,50 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: swrs.schema.yaml
+title: okfreq swrs requirement profile
+description: SwRS defines observable software behavior and its traceability.
+allOf:
+- $ref: base.schema.yaml
+- type: object
+  properties:
+    type:
+      const: SwRS
+      description: Fixed document type for software requirements.
+    tier:
+      const: SwRS
+      description: Fixed tier for software requirements.
+    annotation_exemption:
+      type: boolean
+      description: True when this requirement is exempt from coverage
+        annotations.
+    implemented_in_files:
+      type: array
+      description: Generated source paths.
+      items:
+        type: string
+        x-okf-link:
+          resolution: project-relative
+          syntax: plain
+          basename_marker: '@implements_req'
+          id_marker: id
+          show_line_number: true
+    tested_in_files:
+      type: array
+      description: Generated test paths.
+      items:
+        type: string
+        x-okf-link:
+          resolution: project-relative
+          syntax: plain
+          basename_marker: '@tests_req'
+          id_marker: id
+          show_line_number: true
+    accepted_in_files:
+      type: array
+      maxItems: 0
+      description: Never present. @accepts_req names a StRS main path; mark a
+        SwRS test with @tests_req <SwRS-ID>#S<n>.
+  required:
+  - type
+  - tier
+  - annotation_exemption
+
