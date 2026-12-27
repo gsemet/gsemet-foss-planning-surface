@@ -21,3 +21,17 @@ Wanted for the next batch, at P1 (the user, 2026-12-27).
 Verbatim: "Chief of project ? Parce que c’est lié à un projet. Et on garderait un seul chief of staff pour tout les projets"
 
 So: **one Chief of Staff** for the whole surface (the new top level), and the per-project role of today is renamed **Chief of Project**; each still steers its Foreman. This replaces the "not named Chief of Staff" point above. The exact English name (Chief of Project, Project Lead...) is for the grill.
+
+## Decision on roles and names (the user, 2026-12-27)
+
+This replaces the per-project name above.
+
+- **Chief of Staff**: a new role, multi-project by nature. The user's deputy and entry point: it follows where every project stands and checks the strategic direction. It never grills.
+- **Site Manager**: today's `chief-of-staff` role renamed, one per project (backlog, grill, specification, batch launch). The user is not fully convinced by the name; it may still change at the grill.
+- **Foreman**: unchanged.
+
+Constraints (the user): no backward compatibility is needed, chantier is still a proof of concept, but the project's existing history must keep working. The user fears a transition with many problems, since the Chief of Staff role changes a lot.
+
+Still open for the grill: may the Chief of Staff launch a batch when asked, or only pass the request to the project's Site Manager; which board events reach it; what stays the user's (merges, grants).
+
+The user (2026-12-27): keep it at P1; the next batch is to be almost entirely this.
