@@ -20,7 +20,7 @@ SHAS = {
     "base": "6d01bc2b8d37083a4e4d39cdec66dce023d687cd",
     "head": "b4d4682c15c6b96b2e1276d31b1a1b7592b4367b",
 }
-SOURCE = "C:/Users/gaeta/Projets/okf-schema"
+SOURCE = str(Path.home() / "Projets/okf-schema")
 WORK = Path(__file__).resolve().parents[1]
 REPO = WORK / "scratch" / "r"
 

@@ -30,3 +30,7 @@ Rules of the whole series (2026-12-26):
 ## lineno-start with emphasize-lines (the owner, 2026-12-27)
 
 "Garder l'actuel". The Studio keeps matching the displayed line numbers; only SwRS MYST-002 S2 is corrected. No behaviour change.
+
+## Requirement rows that contradict the product, standing rule (the owner, 2026-12-27)
+
+"Toujours l'exigence": keep the behaviour and correct the row (MYST-003 S2 first); same for the next walk CRs, reported, not asked.

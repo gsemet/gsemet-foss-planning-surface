@@ -54,14 +54,18 @@ The edit path of every block editor autosave goes through the changed write. A `
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests: 33 walks and the added acceptances; each walk was seen failing with its path broken in `src/`; the CRLF undo scenario failed before the fix
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at 444a75b; the walks and the real VS Code tests touched passed on Windows before the rebase
+- [x] Review at 3c4322f, committed and rebased as 444a75b
 - [ ] CI green
 
 ## Known gaps
 
 - With no text editor showing the document (opened with "Open With" only), each autosave is still its own undo step.
-- On the walk bench, the merging of typed edits into one undo step is a model; the real VS Code tests are what prove it.
+- The walk bench only models VS Code's undo, and does not merge successive plain edits; the real VS Code tests are what prove undo.
+- The walks' check that the copied HTML holds no Studio button cannot fail: the selected text holds none.
+- The heavy CI run, which gives the times and limits of the new acceptance shards, has not run yet.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

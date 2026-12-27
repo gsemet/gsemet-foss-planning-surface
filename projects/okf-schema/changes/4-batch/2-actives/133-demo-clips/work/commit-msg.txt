@@ -1,0 +1,8 @@
+docs: show each tool at work in the README and the docs
+
+Readers can watch short clips of okf-schema, okfkb and okfreq, with real
+command output, before installing anything. Contributors rebuild them with
+`just demo-clips` when a command they show changes.
+
+Assisted-by: Claude:Sonnet-5.6
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
