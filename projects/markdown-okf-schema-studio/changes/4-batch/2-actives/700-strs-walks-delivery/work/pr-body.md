@@ -129,9 +129,9 @@ The behaviour-level tests stay in `test/embed/copilotCanvas.test.ts`.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in tests, `just requirements-update`
-- [ ] Changelog: No user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests: each walk fails when its path is broken (table above, run before the rebase)
+- [x] Requirements: SwRS verification notes and markers updated, `just requirements-update`
+- [x] Changelog: No user-facing change
+- [x] Local gates: `just check` passed at 56b1cd0
+- [x] Review: passed at 56b1cd0 (carried from 0c9cb4a, rebased without conflict)
 - [ ] CI green
