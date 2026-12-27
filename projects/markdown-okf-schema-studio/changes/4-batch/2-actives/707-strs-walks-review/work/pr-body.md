@@ -63,7 +63,7 @@ Grade: 2. Two small fixes in comment placement and highlighting, more tests and 
 - [ ] Review
 - [ ] CI green
 
-## Evidence lists
+## Internal references
 
 <details>
 <summary>Each walk fails when its path is broken (temporary breaks, not committed)</summary>
@@ -76,7 +76,7 @@ Grade: 2. Two small fixes in comment placement and highlighting, more tests and 
 | 002 S2 | `core/comments/inFileFormat.ts`: " resolved" not written | time out waiting for the block to say resolved |
 | 003 S1 | `session/features/comments.ts`: fix 1 neutralized | "each highlight on its passage" |
 | 003 S2 | `host-vscode/activation.ts`: rename handling, `local: false` | time out waiting for the comments file under the new name |
-| 004 S1 | `core/render/commentMarkers.ts`: chip label "note" | "one gray chip labelled comment" |
+| 004 S1 | `core/render/commentMarkers.ts`: chip label "note" | "one chip labelled comment" |
 | 004 S2 | `page/modules/inlineEditActions.ts`: TODO_OPEN changed | "each line in a TODO comment" |
 | 005 S1 | `core/comments/inlineThread.ts`: reply lines without indent | "the reply in the document" |
 | 005 S2 | `core/comments/inlineThread.ts`: blank() always false | "the lines of the thread and one blank line are gone" |
