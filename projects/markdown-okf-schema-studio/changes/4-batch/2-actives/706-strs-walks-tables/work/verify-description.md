@@ -1,28 +1,40 @@
-# CR-706 verification (description pass 2, short)
+# CR-706 verification (description pass 3, short)
 
-Result: VERIFIED
-Head: 451b8963f0f17778fc2f895f6353d834396d202a
-open: none
-Judged: D1, D2, D3 of pass 1, its three Wording lines and the lines changed since (`scratch/pr-body.checked-1.md` against `pr-body.md`).
-Wording: 1, at the end.
+Result: NOT VERIFIED
+Head: 4d441ba4a920a920e339268518a737bbd2968981
+Failed: D1 (the CI bullet claims the acceptance time limits, which this diff no longer changes).
+open: D1
+Judged: the lines changed since `scratch/pr-body.checked-2.md`, and what round 4 and the rebase make the text owe.
+Wording: 2, at the end.
 
-## Claims, at 451b896
+## Failed, at 4d441ba
 
-D1 VERIFIED, at 451b896. The body gives 14 walk times. Command: `gh api --allow-escape-sequences repos/gsemet/markdown-okf-schema-studio/actions/jobs/161275374722/logs` (visual-3 of run 52155229422; copy `scratch/verifier-desc2-visual3.log`). All 14 match the rounded test durations; "tests 24, pass 24, fail 0". The job ran 262 s.
+D1 FAILED, at 4d441ba. Posted: "CI: `table-editing` joins the acceptance matrix, and the acceptance job limits are set from a measured run (5 minutes for the job, 3 for the test step)."
+`git show 1b846272:.github/workflows/ci.yml` -> job `acceptance` already has `timeout-minutes: 5`, step `timeout-minutes: 3` (ce3cc480, on `main`). `git diff 1b846272..HEAD -- .github/workflows/ci.yml` -> only the comment above the limit and the matrix line change. The second half of the bullet is true of `main`, not of this change (the rebase made it stale).
+Replacement: "- CI: `table-editing` joins the acceptance matrix, and the comment on the acceptance time limits (unchanged: 5 minutes for the job, 3 for the test step) now records its measures."
 
-D2 VERIFIED, at 451b896. "HTML refusal test gains 022 S13; the already-in-the-target-form test gains 022 S17".
-Command: `git diff origin/main...HEAD -- test/page/modules/listTable.test.ts` -> S13 alone added on "an HTML table with spans, markup or no body cells in a row is refused"; S16 and S17 added on "a table already in the target form is refused, ...". S16 is in the body's table of the 70 scenarios.
+## Verified
 
-D3 VERIFIED, at 451b896. "took 263 to 310 s on recent runs of `main`": the six of `verify.md` C12 are 310, 270, 303, 263, 294, 295 s. `gh run list --workflow ci.yml --branch main`: newest run still 5f1d5c26, no newer one.
+D2 VERIFIED, at 4d441ba. Posted = `pr-body.md` (`gh pr view 846 --json body`, one trailing newline apart), head 4d441ba, draft. `body_html`: 10 h2, 6 folds, 7 tables, no image, no user mention; no user name, home folder or STALE mark; no `issue:` line in the CR.
 
-W1 VERIFIED, at 451b896. "## Internal references" is posted before the first fold.
+D3 VERIFIED, at 4d441ba. Three layout walks and two corrected rows, each with a test: `git diff 8791dabc..4d441ba4`; behaviour in `verify.md` R1, R2. Four renamed tests: `git diff -U0 1b846272..HEAD -- test` (click outside, T35 pipes, cell arrow, Escape or Done). Bench `documentChanges()` in `git diff -- test/walks/bench.ts`.
 
-W2 VERIFIED, at 451b896. The posted search, run over test/walks/tables.test.ts, test/walks/tableCellLayout.test.ts, test/integration/acceptance/table-editing.acceptance.ts, and over blockKeys.ts, editorWidgets.ts, tableInContainer.ts, tableInsertSlash.ts, tableMoves.ts, tableStructureReal.ts (the files with `@accepts_req StRS-MDOKFSTUDIO-TABLE`): no output in both runs.
+D4 VERIFIED, at 4d441ba. `just check`: `gates/just-check-r4.log` ends "check: passed" (tree committed as 4d441ba, `coder/r4.md`). Walks 45 of 45: `verify.md` C3. Review: `log CR-706`, "r4 approved at 8791dabc..., committed as 4d441ba...". CI: `gh pr checks 846` all pass; run 52175023034 (`gh run view`) conclusion success, attempt 2; the first attempt's red step: `verify.md` C7.
 
-W3 VERIFIED, at 451b896. "The two cell layout walks do not depend on the fonts of the machine."
+D5 VERIFIED, at 4d441ba. `gh run view 52175023034 --json jobs`: acceptance 54, 105, 108, 87 s; integration 588, 527, 272 s; stress 480, 589 s; visual-3 318 s; PR visual-3 347 s (`verify.md` C12).
+`main` runs before the workspace walks (52134027670 to 52114800444): visual-3 310, 270, 303, 263, 294, 295 s.
 
-Posted body, at 451b896: `gh pr view 846` -> the text of `pr-body.md`, head 451b896; worktree HEAD the same, `git status --porcelain` empty. `body_html`: 10 h2 (the last "Internal references"), 6 folds, 7 tables, no image, no user mention. `grep -c -i -E "gaeta|C:[\\/]+Users|/home/" pr-body.md` -> 0.
+D6 VERIFIED, at 4d441ba. 15 walk times against `gh api .../jobs/161350017299/logs` (`scratch/verifier-desc3-visual3.log`): all match, rounded; 45 pass, 0 fail.
+
+D7 VERIFIED, at 4d441ba. "Each walk ... shown to fail": the 12 in the table (`verify.md` C4), the long-cell wrap walk (`coder/r3.md`); for the other two layout walks no break was recorded, so: `python -I verifier/desc3-breaks.py`, one temporary break each in built files of `out/` (restored byte for byte, `git status --short` empty, no tracked file touched):
+narrow column not widened -> "the column grows to 300 px or the room: 135.375 then 135.375"; arrows leave the cell from any line -> "ArrowDown on a middle line stays in the cell" (`verifier/desc3-break-*.log`).
+The layout walks pass on Windows and Linux (other fonts): `verify.md` R2, C3.
+
+D8 VERIFIED, at 4d441ba. No shortcut: the posted search over tables.test.ts, tableCellLayout.test.ts, table-editing.acceptance.ts and the files with `@accepts_req StRS-MDOKFSTUDIO-TABLE` -> no match.
+
+D9 VERIFIED, at 4d441ba. Known gaps: the two dropped rows are corrected (R1, R2); no `UNVERIFIED` claim. Human decisions: the owner's standing rule of 2026-12-27, recorded in `710-strs-walks-myst/02-answers.md` ("Toujours l'exigence"), and `02-answers.md` of this CR for the compact cell.
 
 ## Wording
 
-Wording: Test plan and Internal references: "Time of each walk in that job, in ms, by use case path: TABLE-001 S1 3317, [...] the two cell layout walks 2095 and 1396." (under Test plan) -> the same paragraph moved under "## Internal references", before the folds, starting "Time of each walk in the `visual-3` job of the full run, in ms, by use case path:" (the project's PR rules allow no scenario ids outside that section; pass 1 asked for the line at that place).
+Wording: Human decisions: "When a requirement row contradicts the product and the behaviour is reasonable, the behaviour is kept and the row corrected." -> "When a requirement row contradicts the product, the behaviour is kept and the row corrected." (the recorded rule has no condition).
+Wording: Test plan: "so each walk was instead shown to fail when its path is broken, table below" -> "so each walk was instead shown to fail when its path is broken; the use-case walks are in the table below".

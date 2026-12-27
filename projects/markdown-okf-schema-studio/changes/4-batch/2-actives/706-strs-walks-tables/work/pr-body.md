@@ -21,7 +21,7 @@ flowchart LR
 
 - Walks: `test/walks/tables.test.ts` (12 paths) and `test/walks/tableCellLayout.test.ts` (a long cell wraps, a narrow column grows wider, and the arrow keys move between the lines); the walk bench now counts document changes.
 - Acceptance: one new test, `test/integration/acceptance/table-editing.acceptance.ts` (a pipe table to a list-table and back), and steps added to existing real-window tests so that they walk their whole path.
-- CI: `table-editing` joins the acceptance matrix, and the acceptance job limits are set from a measured run (5 minutes for the job, 3 for the test step).
+- CI: `table-editing` joins the acceptance matrix, and the comment on the acceptance time limits (unchanged: 5 minutes for the job, 3 for the test step) now records its measures.
 - Requirements: missing scenario tests added, markers that named the wrong scenario corrected, verification notes and testing documentation updated. One case of one scenario is removed from its text: a host file dialog opened from the table cell bar, because no action there opens one.
 - Two requirement rows are corrected to what the product does: an emptied cell of a compact table keeps its width, and a row can get shorter when its edited column grows wider. Each has a test.
 - Four tests are renamed to say what they now check.
@@ -36,7 +36,7 @@ Grade: 1. Tests, documentation and one more CI acceptance shard; a plain revert 
 
 ## Test plan
 
-- [x] New tests (no product code changes, so each walk was instead shown to fail when its path is broken, table below)
+- [x] New tests (no product code changes, so each walk was instead shown to fail when its path is broken; the use-case walks are in the table below)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: no user-facing change
 - [x] Local gates: `just check` passed on the tree committed as 4d441ba; `npm run test:walks` 45 of 45 on Windows at 4d441ba
