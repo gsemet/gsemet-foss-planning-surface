@@ -1,4 +1,5 @@
 C1. One SwRS with two SHALL in its description; only the level of one_shall changes.
+tiers/index.md is removed before each lint, to show what lint writes.
 
 ## wording.one_shall.level: off
 

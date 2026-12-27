@@ -1,30 +1,38 @@
 C10. config-merge and the wording key.
 
 without.yml:
-project: demo
+custom: true
 $ okfreq config-merge without.yml --path requirements
 Configuration merged; conflicts: 0
 [exit 0]
 
-config.yml changed: True
+wording in config.yml after the merge:
+  (no wording key)
 
-newrule.yml:
+rule.yml:
 wording:
-  extra_rule: {level: warning}
-$ okfreq config-merge newrule.yml --path requirements
+  title_length: {level: warning}
+$ okfreq config-merge rule.yml --path requirements
 Configuration merged; conflicts: 0
 [exit 0]
 
-config.yml changed: True
+wording in config.yml after the merge:
+wording:
+  title_length:
+    level: warning
 
 conflict.yml:
 wording:
-  one_shall: {level: error}
+  title_length: {level: error}
 $ okfreq config-merge conflict.yml --path requirements
-Error: unknown wording rule: extra_rule; expected one of: one_shall, description_length, implementation_detail, title_length, title_imperative, subject, actors, sections, scenario_kind, use_case_diagram
-[exit 1]
+Configuration merged; conflicts: 1
+  conflict: wording.title_length.level
+[exit 0]
 
-config.yml changed: False
+wording in config.yml after the merge:
+wording:
+  title_length:
+    level: warning
 
 off.yml:
 wording:
@@ -33,4 +41,13 @@ $ okfreq config-merge off.yml --path requirements
 Configuration merged; conflicts: 0
 [exit 0]
 
-config.yml changed: True
+wording in config.yml after the merge:
+wording:
+  title_length:
+    level: warning
+  one_shall:
+    level: off
+
+$ okfreq validate requirements
+2 requirements, 0 errors, 0 warnings
+[exit 0]
