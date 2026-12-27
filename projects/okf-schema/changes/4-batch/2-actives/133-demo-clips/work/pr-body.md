@@ -28,6 +28,8 @@ A reader of the README or the documentation can now see each tool at work before
 - [x] I have updated the documentation accordingly
 - [x] My changes generate no new warnings
 
+Verified on Windows at `1a84ec7`, and CI green at `1a84ec7` (Python 3.12 and 3.13, Windows, macOS).
+
 ## Related Issues
 
 Closes #77
@@ -48,7 +50,7 @@ Grade: **1** (local and isolated). The change adds documentation, a script, a te
 
 ## Known gaps
 
-- The images in the README answer only after the `latest` documentation is built from the merged change; PyPI shows them from the next published version.
+- **UNVERIFIED:** the three published image URLs and their display on GitHub. The images in the README answer only after the `latest` documentation is built from the merged change; PyPI shows them from the next published version.
 - The clips are built on Windows: two relative paths printed by the tools show `\` in the `okfkb` and `okfreq` clips. They are the tools' real output.
 - The clips need GNU `sed`: on macOS (BSD `sed`) the tests of the two clips that use it are skipped, and they were not run on a real macOS.
 - On macOS, `just demo-clips` stops at the `okf-schema` clip, so the `okfkb` clip is not built there either.
@@ -57,3 +59,5 @@ Grade: **1** (local and isolated). The change adds documentation, a script, a te
 ## Internal references
 
 CR-133, batch-04.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
