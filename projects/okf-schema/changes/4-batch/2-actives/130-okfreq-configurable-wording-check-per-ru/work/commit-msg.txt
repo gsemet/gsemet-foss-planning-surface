@@ -1,0 +1,10 @@
+feat(okfreq): check requirement wording, one level per rule
+
+A project can now have okfreq report requirements with several SHALL,
+overlong descriptions or titles, code in a title, missing sections and
+other wording points. Each rule is off, a warning (W007) or an error,
+chosen under wording in config.yml. Existing projects get no wording
+finding until they list a rule; new projects start with warnings.
+
+Assisted-by: Claude:Sonnet-5.6
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
