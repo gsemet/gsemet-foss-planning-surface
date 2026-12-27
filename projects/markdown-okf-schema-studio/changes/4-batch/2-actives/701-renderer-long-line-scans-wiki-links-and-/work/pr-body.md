@@ -55,7 +55,7 @@ Grade: 2. The citation rule runs on every document, so a fault in the patch woul
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`; the older line about long lines no longer says these still take seconds
 - [x] Local gates: `just check` passed at 5203c73
 - [x] Review: approved, committed as 5203c73
-- [ ] CI green
+- [x] CI green at 5203c73 (jobs that only run on `main` were skipped)
 
 ## Known gaps
 
