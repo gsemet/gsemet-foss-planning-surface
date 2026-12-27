@@ -1,0 +1,7 @@
+fix(render): redraw diagrams when the toolbar theme button is used
+
+With animations on, PlantUML, Excalidraw and draw.io diagrams now turn dark or
+light with the page. Mermaid edge labels and the series colours of charts no
+longer keep those of the theme before.
+
+Assisted-by: Claude:Sonnet-5.6

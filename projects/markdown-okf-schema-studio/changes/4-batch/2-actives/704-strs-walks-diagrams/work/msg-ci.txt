@@ -1,0 +1,6 @@
+ci: run the diagram acceptance walks in a shard with PlantUML
+
+Contributors can check the diagram paths in a real window, with a real
+PlantUML JAR.
+
+Assisted-by: Claude:Sonnet-5.6

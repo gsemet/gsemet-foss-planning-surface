@@ -1,0 +1,6 @@
+test: walk every diagram use case from start to end
+
+Every path of the diagram use cases now has a test that goes through it, and
+every diagram scenario of the requirements has a test.
+
+Assisted-by: Claude:Sonnet-5.6
