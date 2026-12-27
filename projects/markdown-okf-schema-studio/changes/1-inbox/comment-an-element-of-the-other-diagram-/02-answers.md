@@ -14,3 +14,10 @@ Short name: `diagram-elements`
 
 Destination: running batch batch-16.
 Spec critic: yes (what the user sees, a stored format, several areas).
+
+## Questions of the specification (2026-12-27)
+
+10. diagram-elements-Q10: **A click on an element of a `.mmd` diagram picks it** in reading mode; a click beside every element, or Ctrl/Cmd+click, still opens the file. (Specification question 1.)
+11. diagram-elements-Q11: **A reworded message among several between the same ends is "Target not found"**; the reviewer uses Set target. (Specification question 4.)
+12. diagram-elements-Q12: **Approved** by the owner (2026-12-27): in `StRS-MDOKFSTUDIO-REVIEW-002`, path S1 step 1, the option of REVIEW-091 becomes "the reader clicks a box, an arrow or a group of a Mermaid or PlantUML box-and-arrow diagram, and a Comment button appears beside it". (Specification question 7.)
+13. diagram-elements-Q13: **The recommendations of specification questions 2, 3, 5 and 6 are accepted**: a diagram file counts in the rank, even unreadable; stored text as in "Stored text"; `[*]`, concurrent regions and an untitled colourless `box` are not pickable; both drawings of a participant are clickable and highlighted.

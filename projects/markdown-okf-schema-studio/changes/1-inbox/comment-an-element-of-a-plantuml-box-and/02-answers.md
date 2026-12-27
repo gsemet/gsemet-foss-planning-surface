@@ -17,3 +17,10 @@ Mermaid then PlantUML). The answers below are the ones of that grill.
 
 Destination: running batch batch-16.
 Spec critic: yes (what the user sees, a stored format, several areas).
+
+## Answered after the split, in the Mermaid specification (2026-12-27), and valid here
+
+- diagram-elements-Q10: a click on an element of a diagram file picks it in reading mode; a click beside, or Ctrl/Cmd+click, still opens the file.
+- diagram-elements-Q11: a reworded message among several between the same ends is "Target not found".
+- diagram-elements-Q12: the option of REVIEW-091 approved by the owner names "a Mermaid or PlantUML box-and-arrow diagram".
+- diagram-elements-Q13: a diagram file counts in the rank; stored text is the arrow label, else the link, and the box label, else its id.

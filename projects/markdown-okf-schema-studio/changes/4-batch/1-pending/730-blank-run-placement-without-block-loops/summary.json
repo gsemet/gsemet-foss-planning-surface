@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Edit mode: place blank-line blocks without a block search per run",
+  "summary": "In edit mode, each run of blank lines searches every top-level block. Measured in Chromium, 2 MB with 500 runs: 7.5 s to turn edit mode on, 20 s for an edit next to a run. The change prepares the blocks once per placement and bisects by line; same blocks, same places.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "cc08e6557886b94a521cb7d7138bcb2f3fae400e3ea8c581435b209302c6a55e",
+    "02-answers.md": "6b6d0b141fad4b3f71bb4513e2fbdee803a1ddc3471ee0cc7f6ce5893e6699e7",
+    "03-change-spec.md": "c05ff9374fb0dadcabac0c1c87cc0b04aba9859dc2dd5d01e796b81dfc642e4d",
+    "intake/request.md": "b357c28f18e777d5a982ea2be623cb8f6ed7416f74c77f63ef4fdc25dd21b12c"
+  },
+  "summarized": "2026-12-27T22:24:45Z"
+}
