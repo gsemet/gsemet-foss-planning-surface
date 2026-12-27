@@ -1,0 +1,124 @@
+<h2 dir="auto">Summary</h2>
+<p dir="auto">One very long line of <code class="notranslate">[^</code> or of <code class="notranslate">[</code>, or a very long citation key followed by a line break, still held the preview for seconds in two places: the search for <code class="notranslate">[[wiki links]]</code> and the citation rule of the <code class="notranslate">markdown-it-myst</code> package. Both now read the text a number of times that grows in proportion to its length. Pages are unchanged.</p>
+<h2 dir="auto">Deliverables</h2>
+<p dir="auto">Times on one Windows 11 machine, Node 24.22.2, medians of three runs: whole render of a 260-line document that holds the line, before (the base of this change) and after.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Line</th>
+<th>50 KB</th>
+<th>100 KB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">[^</code> repeated</td>
+<td>1.4 s → 164 ms</td>
+<td>5.0 s → 227 ms</td>
+</tr>
+<tr>
+<td><code class="notranslate">[</code> repeated</td>
+<td>2.9 s → 168 ms</td>
+<td>10.8 s → 216 ms</td>
+</tr>
+<tr>
+<td><code class="notranslate">[@</code>, a long key, a line break, <code class="notranslate"> b]</code></td>
+<td>5.6 s → 121 ms</td>
+<td>24.5 s → 124 ms</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">The scans alone:</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Scan</th>
+<th>Line</th>
+<th>50 KB</th>
+<th>100 KB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wiki link search</td>
+<td><code class="notranslate">[</code></td>
+<td>1.4 s → 0.1 ms</td>
+<td>5.6 s → 0.1 ms</td>
+</tr>
+<tr>
+<td>Parse with the citation rule</td>
+<td><code class="notranslate">[^</code></td>
+<td>1.4 s → 89 ms</td>
+<td>5.0 s → 175 ms</td>
+</tr>
+<tr>
+<td>Parse with the citation rule</td>
+<td><code class="notranslate">[</code></td>
+<td>1.4 s → 99 ms</td>
+<td>4.9 s → 193 ms</td>
+</tr>
+<tr>
+<td>Parse with the citation rule</td>
+<td>key</td>
+<td>5.5 s → 5.2 ms</td>
+<td>22.2 s → 6.9 ms</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">The wiki link search and the two paths that load the patched package:</p>
+<section class="js-render-needs-enrichment render-needs-enrichment position-relative" data-identity="5c8ad331-598c-494a-bfd6-b501dde800d1" data-host="https://viewscreen.githubusercontent.com" data-src="https://viewscreen.githubusercontent.com/markdown/mermaid?docs_host=https%3A%2F%2Fdocs.github.com" data-type="mermaid" aria-label="mermaid rendered output container">
+  <div class="js-render-enrichment-target" data-json="{&quot;data&quot;:&quot;flowchart LR\n  R[\&quot;renderMyst\&quot;] --&gt; W[\&quot;expandWikiLinks&lt;br/&gt;tests ]] in code\&quot;]\n  R --&gt; P[\&quot;parser with the citations rule\&quot;]\n  S[\&quot;myst-patches.mjs&lt;br/&gt;new patch of citations.js\&quot;] --&gt; B[\&quot;esbuild plugin: the bundle\&quot;]\n  S --&gt; H[\&quot;Node load hook: the tests\&quot;]\n  B --&gt; P\n  H --&gt; P\n&quot;}" data-plain="flowchart LR
+  R[&quot;renderMyst&quot;] --&gt; W[&quot;expandWikiLinks&lt;br/&gt;tests ]] in code&quot;]
+  R --&gt; P[&quot;parser with the citations rule&quot;]
+  S[&quot;myst-patches.mjs&lt;br/&gt;new patch of citations.js&quot;] --&gt; B[&quot;esbuild plugin: the bundle&quot;]
+  S --&gt; H[&quot;Node load hook: the tests&quot;]
+  B --&gt; P
+  H --&gt; P
+" dir="auto">
+    <div class="render-plaintext-hidden" dir="auto">
+      <pre lang="mermaid" aria-label="Raw mermaid code" class="notranslate">flowchart LR
+  R["renderMyst"] --&gt; W["expandWikiLinks&lt;br/&gt;tests ]] in code"]
+  R --&gt; P["parser with the citations rule"]
+  S["myst-patches.mjs&lt;br/&gt;new patch of citations.js"] --&gt; B["esbuild plugin: the bundle"]
+  S --&gt; H["Node load hook: the tests"]
+  B --&gt; P
+  H --&gt; P
+</pre>
+    </div>
+  </div>
+  <span class="js-render-enrichment-loader d-flex flex-justify-center flex-items-center width-full" style="min-height:100px" role="presentation">
+    <span data-view-component="true">
+  <svg style="box-sizing: content-box; color: var(--color-icon-primary);" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" data-view-component="true" class="octospinner mx-auto tmp-mx-auto anim-rotate">
+    <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" vector-effect="non-scaling-stroke" fill="none"></circle>
+    <path d="M15 8a7.002 7.002 0 00-7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+</svg>    <span class="sr-only">Loading</span>
+</span>
+  </span>
+</section>
+
+<h2 dir="auto">Changes</h2>
+<ul dir="auto">
+<li><code class="notranslate">expandWikiLinks</code>: the closing <code class="notranslate">]]</code> is tested after each match instead of inside the expression, so each <code class="notranslate">[[</code> no longer reads the rest of the line again.</li>
+<li>A fifth source patch in <code class="notranslate">scripts/myst-patches.mjs</code>, on <code class="notranslate">dist/citations.js</code> of <code class="notranslate">markdown-it-myst</code> 1.1.0: the rule looks at the character first, reads each word once, and refuses a citation part that holds a line break before running the citation expression. It applies only to the reviewed version and content. No package or lock file changes, nothing is written to <code class="notranslate">node_modules</code>.</li>
+<li>Tests: one cost test per scan, which counts what is read and uses no clock; seeded comparisons of the results with the previous wiki link code and with the unpatched package; the patch tests.</li>
+<li>Requirements, changelog and "Dependency overrides" in <code class="notranslate">CONTRIBUTING.md</code>.</li>
+</ul>
+<h2 dir="auto">Impacts</h2>
+<p dir="auto">No visual change: the same documents give the same HTML. Every tracked Markdown file of the repository was rendered before and after and the results compared byte for byte.</p>
+<h2 dir="auto">Blast radius</h2>
+<p dir="auto">Grade: 2. The citation rule runs on every document, so a fault in the patch would show as missing or wrong citations. A plain <code class="notranslate">git revert</code> restores the previous behaviour.</p>
+<h2 dir="auto">Test plan</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> New or changed tests (they fail on the previous code): the four cost checks are red on the previous code (characters read per character double with the line) and green at <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/gsemet/markdown-okf-schema-studio/commit/5203c73ddf13935e00d7af05f61ccba05fac998b/hovercard" href="https://github.com/gsemet/markdown-okf-schema-studio/commit/5203c73ddf13935e00d7af05f61ccba05fac998b"><tt>5203c73</tt></a>; seeded comparisons on 40,000 wiki link texts (4,356 with a link) and 40,000 citation texts (16,047 with a citation)</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Requirements: two SwRS scenarios added, markers in code and tests, <code class="notranslate">just requirements-update</code></li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Changelog: one user-facing line under <code class="notranslate">## Unreleased</code> in <code class="notranslate">CHANGELOG.md</code>; the older line about long lines no longer says these still take seconds</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Local gates: <code class="notranslate">just check</code> passed at <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/gsemet/markdown-okf-schema-studio/commit/5203c73ddf13935e00d7af05f61ccba05fac998b/hovercard" href="https://github.com/gsemet/markdown-okf-schema-studio/commit/5203c73ddf13935e00d7af05f61ccba05fac998b"><tt>5203c73</tt></a></li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Review: approved, committed as <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/gsemet/markdown-okf-schema-studio/commit/5203c73ddf13935e00d7af05f61ccba05fac998b/hovercard" href="https://github.com/gsemet/markdown-okf-schema-studio/commit/5203c73ddf13935e00d7af05f61ccba05fac998b"><tt>5203c73</tt></a></li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> CI green at <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/gsemet/markdown-okf-schema-studio/commit/5203c73ddf13935e00d7af05f61ccba05fac998b/hovercard" href="https://github.com/gsemet/markdown-okf-schema-studio/commit/5203c73ddf13935e00d7af05f61ccba05fac998b"><tt>5203c73</tt></a> (jobs that only run on <code class="notranslate">main</code> were skipped)</li>
+</ul>
+<h2 dir="auto">Known gaps</h2>
+<ul dir="auto">
+<li>A long line of brackets still takes time that grows with its length, mostly in the Markdown parser: parsing 200 KB of <code class="notranslate">[^</code> or <code class="notranslate">[</code> takes about half a second (519 and 559 ms, best of three) and 400 KB about 1.1 s, with the citation rule.</li>
+<li>Two smaller scans of the dollar amount step are not changed: the search for the closing fence on a line of code spans in a text with a <code class="notranslate">$</code> (0.4 s at 50 KB, 1.1 s at 100 KB, measured before this change) and the search for <code class="notranslate">&gt;</code> on <code class="notranslate">&lt;a </code> repeated in a text with a <code class="notranslate">$</code> (18 ms at 50 KB, 0.2 s at 100 KB).</li>
+</ul>
+<p dir="auto">🤖 Generated with <a href="https://claude.com/claude-code" rel="nofollow">Claude Code</a></p>

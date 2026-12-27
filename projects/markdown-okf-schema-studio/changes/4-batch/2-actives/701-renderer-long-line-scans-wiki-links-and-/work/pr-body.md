@@ -1,6 +1,6 @@
 ## Summary
 
-One very long line of `[^` or of `[`, or a very long citation key followed by a line break, still held the preview for seconds in two places: the search for `[[wiki links]]` and the citation rule of the `markdown-it-myst` package. Both now read the text a number of times that grows in proportion to its length. Pages are unchanged.
+One very long line of `[^` or of `[`, or a very long citation key followed by a line break, still held the preview for seconds in two places: the search for `[[wiki links]]` and the citation rule of the `markdown-it-myst` package. Both now do an amount of reading that grows in proportion to the length of the text. Pages are unchanged.
 
 ## Deliverables
 
