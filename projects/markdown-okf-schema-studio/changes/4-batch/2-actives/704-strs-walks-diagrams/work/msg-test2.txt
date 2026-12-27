@@ -1,0 +1,6 @@
+test: make the diagram walks hold on a CI runner
+
+The diagram paths no longer depend on the colours of the editor theme, and a
+failure with your own PlantUML JAR says what the command answered.
+
+Assisted-by: Claude:Sonnet-5.6

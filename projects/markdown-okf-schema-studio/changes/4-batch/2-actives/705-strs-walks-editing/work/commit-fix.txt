@@ -1,0 +1,7 @@
+fix(editor): take back a whole block editing session with one Undo
+
+One Undo after typing in a block now restores the block as it was before the
+editing session, not only the part saved last. This needs a text editor that
+shows the document.
+
+Assisted-by: Claude:Sonnet-5.6

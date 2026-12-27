@@ -1,0 +1,6 @@
+ci: keep cached package archives out of the packaged extension
+
+The extension packaged on a CI runner holds only its own files, and the
+acceptance job has time limits taken from a measured run.
+
+Assisted-by: Claude:Sonnet-5.6

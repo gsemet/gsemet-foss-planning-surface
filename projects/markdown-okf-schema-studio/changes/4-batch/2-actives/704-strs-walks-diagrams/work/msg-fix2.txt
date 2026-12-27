@@ -1,0 +1,6 @@
+fix(render): keep diagrams in step when the theme is switched quickly
+
+A drawing made while the colours fade, or a second click during the fade, no
+longer leaves a diagram or a chart in the colours of the theme before.
+
+Assisted-by: Claude:Sonnet-5.6

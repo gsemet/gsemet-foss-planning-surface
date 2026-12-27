@@ -1,0 +1,7 @@
+test: walk every editing use case from start to end
+
+Each path of the editing use cases now shows a test and an acceptance on the
+requirements site. The use case on edit mode now says what the product does:
+a new preview opens in reading mode.
+
+Assisted-by: Claude:Sonnet-5.6

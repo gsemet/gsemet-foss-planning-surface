@@ -68,7 +68,7 @@ Grade: 2. One shared theme watcher for five diagram pages, one CI acceptance sha
 - [x] Requirements: markers in code and tests, `just requirements-update`
 - [x] Changelog: one `fix:` line under `## Unreleased`
 - [x] Local gates: `just check`, `test:walks` and the diagram acceptance walks passed, the own-JAR walk against a stand-in
-- [ ] Review
+- [x] Review: passed, committed as 746941dd
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

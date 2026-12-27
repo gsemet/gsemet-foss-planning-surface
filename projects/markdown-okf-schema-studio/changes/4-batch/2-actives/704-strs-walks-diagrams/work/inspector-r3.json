@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "9dbb2be30ce5ed2f122899c859604e25ca9f666f", "blocking": [], "minor": ["diagrams.acceptance.ts:353 and walks/diagrams.test.ts:242: a throwing failures() would replace the first error"], "confidence": 0.8}
