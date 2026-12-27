@@ -58,8 +58,6 @@ A new project now gets `W007` on texts that break a rule, which is the intent of
 
 ## Known gaps
 
-- **UNVERIFIED:** the Linux byte comparison of the example use case diagram; only its `aria-label` was edited, and it could not be run on Windows.
-- **UNVERIFIED:** the Linux CI jobs at the latest commit.
 - `okfreq config-merge` writes a wrong `wording` value taken from the source file, and the next command refuses it, as other settings already do.
 
 ## Internal references
