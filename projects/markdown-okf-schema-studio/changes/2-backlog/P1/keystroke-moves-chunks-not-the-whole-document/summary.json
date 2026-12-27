@@ -1,12 +1,14 @@
 {
   "schema": 1,
-  "title": "A keystroke moves changed chunks, not the whole document",
-  "summary": "Each render result carries the document HTML twice from the worker to the host, a resource scan reads it all, and the whole source text goes to the page. First a profile of one keystroke in a large document, then the protocol change it supports. Not grilled.",
+  "title": "A keystroke moves the changed chunks, not the whole document",
+  "summary": "Typing in a large document makes Studio scan and send the whole page for a one-word edit. Measure one keystroke, then scan only the changed chunks and send the page HTML once. Page, security checks and copy stay the same. Open: also send only changes before 1.19.0, or not.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "01-intent.md": "0f10cfb4f85e32e7522b63f5c98550e2b6fe24cc81fc9a6678b7ca254c30066b",
+    "03-change-spec.md": "5ca6dda072b0fd45995878b4136770f049847d7a6409b671f56b30063ad5454a",
     "intake/request.md": "93e8ba789025be2d7be8ec026a8f724feb0c028d10ac114b29ef80797ff3e5c2"
   },
-  "summarized": "2026-12-27T08:21:35Z"
+  "summarized": "2026-12-27T21:42:22Z"
 }

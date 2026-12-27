@@ -26,7 +26,7 @@ test("layout around the drag", async (t) => {
     };
     snap("start");
     new MutationObserver((records) => {
-      const what = records.map((r) => r.type === "attributes" ? `attr ${r.attributeName} ${r.target.nodeName}.${String(r.target.className).slice(0, 30)}`
+      const what = records.map((r) => r.type === "attributes" ? `attr ${r.attributeName}=${String(r.target.getAttribute(r.attributeName)).slice(0, 200)} on ${r.target.nodeName}.${String(r.target.className).slice(0, 30)}`
         : `+[${[...r.addedNodes].map((n) => `${n.nodeName}.${String(n.className ?? "").slice(0, 30)}`)}] -[${[...r.removedNodes].map((n) => `${n.nodeName}.${String(n.className ?? "").slice(0, 30)}`)}] in ${r.target.nodeName}.${String(r.target.className).slice(0, 30)}`);
       snap(`mutation ${[...new Set(what)].slice(0, 6).join("; ")}`);
     }).observe(document.documentElement, { subtree: true, childList: true, attributes: true });

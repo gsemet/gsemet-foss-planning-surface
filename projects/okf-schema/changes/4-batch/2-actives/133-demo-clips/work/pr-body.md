@@ -23,7 +23,7 @@ A reader of the README or the documentation can now see each tool at work before
 
 ## Checklist
 
-- [ ] I have run `just preflight` and all checks pass
+- [x] I have run `just preflight` and all checks pass (on Windows, at `1a84ec7`)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
 - [x] My changes generate no new warnings
@@ -36,10 +36,14 @@ Closes #77
 
 Grade: **1** (local and isolated). The change adds documentation, a script, a test, a development dependency and the upper bound of a documentation dependency; nothing under `src/` changes. A plain revert restores the previous state.
 
+## Human decisions
+
+- Animated GIFs, in English, terminal first, the `okfreq` clip ending on the HTML report, rebuilt by a command of the project.
+- The clips edit files with `sed -i`, which a newcomer reads more easily than `perl`.
+
 ## Autonomous decisions
 
 - The encoder is Pillow, so neither ffmpeg nor gifski is needed on the machine.
-- The `okf-schema` and `okfreq` clips edit files with `sed -i`, which a newcomer reads more easily than the `perl` lines first used.
 - The image URLs point to the published documentation, because `raw.githubusercontent.com` serves the Git LFS pointer as text.
 
 ## Known gaps
@@ -47,6 +51,7 @@ Grade: **1** (local and isolated). The change adds documentation, a script, a te
 - The images in the README answer only after the `latest` documentation is built from the merged change; PyPI shows them from the next published version.
 - The clips are built on Windows: two relative paths printed by the tools show `\` in the `okfkb` and `okfreq` clips. They are the tools' real output.
 - The clips need GNU `sed`: on macOS (BSD `sed`) the tests of the two clips that use it are skipped, and they were not run on a real macOS.
+- On macOS, `just demo-clips` stops at the `okf-schema` clip, so the `okfkb` clip is not built there either.
 - `just demo-clips` is not run by CI or by `just preflight`; whoever rebuilds the clips watches them before committing.
 
 ## Internal references

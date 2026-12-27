@@ -1,12 +1,14 @@
 {
   "schema": 1,
-  "title": "check_main_paths.py accepts a use case path with no steps",
-  "summary": "Not grilled. The requirements check passes a declared path whose Main paths section is empty; two StRS were in that state. The check should refuse it.",
+  "title": "The Main paths check refuses a use case path with no steps",
+  "summary": "Specified, for batch-16 before 1.19.0, one owner question. The requirements lint fails on a declared path with no steps and names it. Three paths are in that state: two are written by CR-710 and CR-714, WORK-009 S1 is written here if the owner agrees. Merges after CR-710 and CR-714.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "01-intent.md": "3ad9d1c7a5547f8d90ad82659394b24bfe36bdbe919a315ba103c9722db67656",
+    "03-change-spec.md": "bc378827d8182b8a363f04308f7409643a81f8d3c08e2198f8cb76614a8b002f",
     "intake/request.md": "74f31ddf3acffd05ce37373aeb647f0353c0a01c485a8360b0b48813c330f250"
   },
-  "summarized": "2026-12-26T08:35:54Z"
+  "summarized": "2026-12-27T21:42:31Z"
 }

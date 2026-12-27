@@ -1,12 +1,14 @@
 {
   "schema": 1,
-  "title": "Tool chain: pinned update tool, catalogs on a release, PlantUML scan",
-  "summary": "Three low-severity points: just update runs an unpinned npm-check-updates, the Claude Code and Codex catalogs serve main and not a release, and the PlantUML JAR pre-scan misses !includeurl and img src forms. Not grilled.",
+  "title": "Pin the update tool, serve released plugins, close PlantUML scan gaps",
+  "summary": "just update runs a locked npm-check-updates; the Claude Code and Codex catalogs serve the last release instead of main; the check before the PlantUML JAR sees includeurl, img src and other missed file-reading forms. Two owner questions open: which tag, and the sprite form.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "01-intent.md": "914da5ff1c0f134cc84aa84f6730f1b1b487ecbf51d1437b71cd4db6b8a827c7",
+    "03-change-spec.md": "c0e27e9462c205689a6b82030b65af3f57d82a2dba9f7af96793a4b0ebf11c1d",
     "intake/request.md": "6f96c3260bd657c5793ffa77b15fd588ed92cd6fc07781dea9ca2219bc0e14c3"
   },
-  "summarized": "2026-12-27T08:22:38Z"
+  "summarized": "2026-12-27T21:42:19Z"
 }
