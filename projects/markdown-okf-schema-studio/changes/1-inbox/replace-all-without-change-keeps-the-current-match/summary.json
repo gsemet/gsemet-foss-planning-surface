@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Go to the first match after a Replace all that changes nothing",
+  "summary": "A Replace all by the same text leaves the find bar on the current match, while the requirement says the first match becomes current. The bar will go to the first match without moving the page, if the owner confirms that direction.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "ae3a51a581efac1145b144a08ea5bfc57dd2c2880f5b9979001d0b24a31767f2",
+    "03-change-spec.md": "7f6dbcde1d65bb98684b9c65f0f30475b170cdf314d26404546a5c4d8b8edf41",
+    "intake/request.md": "74f4b13298013bb84cd83798c3a365d59ff501892be9094baa517b5d271ed06d"
+  },
+  "summarized": "2026-12-27T21:40:45Z"
+}

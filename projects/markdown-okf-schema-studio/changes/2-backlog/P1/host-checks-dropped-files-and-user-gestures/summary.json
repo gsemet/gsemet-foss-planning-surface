@@ -1,12 +1,14 @@
 {
   "schema": 1,
-  "title": "Host checks dropped file paths and user gestures itself",
-  "summary": "Defence in depth, for a page already compromised: previewDropFiles accepts an encoded .. and reads a Markdown file outside the workspace, and the page supplies its own user-gesture flag. No way to compromise the page was found. Not grilled.",
+  "title": "Keep files dropped on the preview inside the workspace",
+  "summary": "Defence in depth: resolve a dropped file's path and symbolic links before reading its title, so an encoded .. cannot reach a Markdown file outside the workspace. User-gesture checks proposed out of scope. Two owner questions open.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "01-intent.md": "9449361c551abbe3aff2c519c727e5356665c1dc4e8a7417494504fb20695207",
+    "03-change-spec.md": "ff4c0aa527ad0d8116758252fcfe83a62bd5371580cfa5082b30fd4321cea114",
     "intake/request.md": "279f37ee68d782423f981cfb51b994fb98b44fc73553f2d72597a230fcc9a06e"
   },
-  "summarized": "2026-12-27T08:22:09Z"
+  "summarized": "2026-12-27T21:40:26Z"
 }

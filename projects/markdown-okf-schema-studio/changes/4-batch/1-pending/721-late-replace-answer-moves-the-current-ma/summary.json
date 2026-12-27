@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Keep the match the reader moved to when Replace is answered late",
+  "summary": "In the find bar, if the new content is shown before the host answers a Replace and the reader presses Enter in between, the late answer moves the current match back by one. The match the reader moved to will stay current, and the page will not move.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "4f7f2edf4c481d8279317cb9164c29d880d8156239c36c542dc305bc72ba4c1f",
+    "03-change-spec.md": "4273f4913dcbe8db51e1e0252bf6c6d6fe1d1f219ffa0c206e1fa4135a11893e",
+    "intake/request.md": "81ccac201a60ff9925a53be833d671d2819f1ba9790eec76b573d8b0cfcbde21"
+  },
+  "summarized": "2026-12-27T21:40:44Z"
+}
