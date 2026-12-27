@@ -10,3 +10,7 @@ Short name: `diagram-elements`
 6. diagram-elements-Q6: **Notes are not targets.**
 7. diagram-elements-Q7: **An element not written in the diagram's own source** (from `!include` or a PlantUML macro) is not pickable: the comment goes on the whole diagram.
 8. diagram-elements-Q8: **Approved** by the owner (2026-12-27): in `StRS-MDOKFSTUDIO-REVIEW-002`, the sentence becomes "Selections in diagrams, math, the properties table and open editors offer no comment; picking a box, an arrow or a group of a Mermaid or PlantUML box-and-arrow diagram comments on that element, and a selection inside one code block comments on that exact passage, the source left unchanged in both cases."
+9. diagram-elements-Q9: **Grilled enough**, two stacked changes: Mermaid (after CR-717), then PlantUML.
+
+Destination: running batch batch-16.
+Spec critic: yes (what the user sees, a stored format, several areas).

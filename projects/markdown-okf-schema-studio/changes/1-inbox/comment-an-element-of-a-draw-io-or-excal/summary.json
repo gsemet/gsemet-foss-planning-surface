@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Comment an element of a draw.io or Excalidraw drawing",
+  "summary": "Not grilled. Follow-up: draw.io and Excalidraw keep the whole-diagram comment; their shapes have stable ids and geometry in the file.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "f1ae2f48ab8015017c1f83b09789e8a82600b3e403bb6619d6225bb4aff28378"
+  },
+  "summarized": "2026-12-27T22:08:12Z"
+}
