@@ -71,4 +71,5 @@ Nothing was written. Pass --yes to apply.
 - With a case-insensitive `markers.id_pattern`, an ID written in another case is neither rewritten nor listed.
 - The reference page's limits do not mention that a read-only requirement cannot be moved on Windows.
 - On Linux, if the temporary copy folder could not be opened while being removed, `move` would stop with a Python error (read in the code, not reproduced).
+- Moving a requirement that records a known deviation into a scope that follows no standard adds a `W008` warning; the preview does not announce it.
 - With an empty `scopes:` key in `config.yml`, `okfreq move` stops with a Python error instead of `unknown scope`.
