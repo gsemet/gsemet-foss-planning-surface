@@ -59,7 +59,7 @@ Grade: 2. The citation rule runs on every document, so a fault in the patch woul
 
 ## Known gaps
 
-- A long line of brackets still takes time that grows with its length, mostly in the Markdown parser: parsing 400 KB of `[^` or `[` takes about 1.1 s with the citation rule.
+- A long line of brackets still takes time that grows with its length, mostly in the Markdown parser: parsing 200 KB of `[^` or `[` takes about half a second (519 and 559 ms, best of three) and 400 KB about 1.1 s, with the citation rule.
 - Two smaller scans of the dollar amount step are not changed: the search for the closing fence on a line of code spans in a text with a `$` (0.4 s at 50 KB, 1.1 s at 100 KB, measured before this change) and the search for `>` on `<a ` repeated in a text with a `$` (18 ms at 50 KB, 0.2 s at 100 KB).
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
