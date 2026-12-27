@@ -14,7 +14,7 @@ from pathlib import Path
 WORK = Path(__file__).resolve().parent.parent
 SCRATCH = WORK / "scratch"
 EVIDENCE = WORK / "verifier" / "evidence"
-TREE = Path("C:/Users/gaeta/Projets/okf-schema.worktrees/batch-03-CR-129")
+TREE = Path.home() / "Projets/okf-schema.worktrees/batch-03-CR-129"
 OKFREQ = TREE / ".venv/Scripts/okfreq.exe"
 PYTHON = TREE / ".venv/Scripts/python.exe"
 HEAD = "30db8d203280d7549eb2cb6e03c971f3a1a11e8c"
