@@ -157,7 +157,7 @@ function record(browser: Browser, page: Page) {
      */
     async prove(): Promise<void> {
       const remote = "https://example.invalid/probe.png";
-      const unreadable = "https://file%2B.vscode-resource.vscode-cdn.net/nowhere/probe.png";
+      const unreadable = "https://file+.vscode-resource.vscode-cdn.net/nowhere/probe.png";
       await inFrame(page, (frame) => frame.evaluate((addresses) => {
         for (const address of addresses) document.body.append(Object.assign(new Image(), { src: address }));
         try {
@@ -169,7 +169,7 @@ function record(browser: Browser, page: Page) {
       await waitForState("the recorders to see what was made on purpose", () => ({ violations, outside: outside() }),
         (seen) => seen.violations.some((text) => text.includes(remote))
           && seen.violations.some((text) => /worker/iu.test(text))
-          && seen.outside.includes(unreadable));
+          && seen.outside.includes(remote) && seen.outside.includes(unreadable));
     },
     stop(): void {
       context.off("request", onRequest);
