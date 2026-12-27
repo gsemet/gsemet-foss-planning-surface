@@ -27,12 +27,51 @@ A project that uses neither field sees no change in its reports, apart from the 
 
 - `examples/okfreq-examples`: the scope `Core` follows RFC 4180, with one real deviation.
 
+**Area page of the example**
+
+Before (011a1c0):
+
+![Area page of the example, before](https://github.com/user-attachments/assets/89dae353-d9e6-4c03-b187-d183a5d86e65)
+
+After (f49f4bd):
+
+![Area page of the example, after](https://github.com/user-attachments/assets/27efd7f9-d9d0-408e-8dc0-c836cb558681)
+
+**Requirement page**
+
+Before (011a1c0):
+
+![Requirement page, before](https://github.com/user-attachments/assets/04c3f174-ab73-4083-bc59-a59dcca63749)
+
+After (f49f4bd):
+
+![Requirement page, after](https://github.com/user-attachments/assets/365c0cea-6b99-4786-91a5-3ae8d2b9122f)
+
+**One-page report**
+
+Before (011a1c0):
+
+![One-page report, before](https://github.com/user-attachments/assets/31b90365-1a48-4bea-ab32-5a8ce8ab5d7d)
+
+After (f49f4bd):
+
+![One-page report, after](https://github.com/user-attachments/assets/ee20e086-1979-486b-a7bf-415230234514)
+
+**okf-schema's own scope `core`, five deviations (f49f4bd)**
+
+![Area page of core with five deviations](https://github.com/user-attachments/assets/afdc25d4-e150-43d1-9f3e-883e9ac01869)
+
 ### Human decisions
 
 - A deviation is written in the requirement that describes the behaviour; `config.yml` names the standard of the scope.
 - The field is `known_deviation`, one text per requirement.
 - `version` is optional in `follows`.
 - okf-schema uses the feature on its own requirements in this change.
+
+### Known gaps
+
+- The Markdown summary keeps a deviation's Markdown as written, so raw HTML or a `javascript:` link in that field reaches the `.md` file. A host that renders the file as HTML must sanitize it.
+- The macOS check did not run at f49f4bd: no runner took the job, and it was cancelled.
 
 ## Type of Change
 
