@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Upgrade mermaid to 13 and @vscode/test-electron to 4",
+  "summary": "Specification written, five questions open for the Chief of Staff. Mermaid 13 renames the parts of the SVG that the theme and the flowchart comments read, so more than the two type errors must change. The cancelled test-electron job points to a slow runner; the real VS Code jobs are still to run.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "c4aa24f0091b4e4ffd230a60783a1cc3d0015c831bd93e82722242b56058de74",
+    "03-change-spec.md": "314c192f16fc697a63731bd1904c59a83d58c879d4c99375209f61fd36daf47c",
+    "intake/request.md": "f5f537ca0705a7426952bde8e975da09341b9a756f38faf83b4287906801ceb7"
+  },
+  "summarized": "2026-12-27T15:11:17Z"
+}
