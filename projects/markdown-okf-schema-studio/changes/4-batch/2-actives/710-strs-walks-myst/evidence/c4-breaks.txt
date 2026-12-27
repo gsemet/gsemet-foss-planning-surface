@@ -1,0 +1,69 @@
+# all 16 breaks but confLocator
+✖ a code directive with a file name, a caption, a start line and an emphasized line reads as written (2348.8491ms)
+✖ a directive only a full build resolves shows as a muted placeholder with a warning (1126.2026ms)
+✖ a fence the parser cannot build shows its source, and the rest of the document is drawn (1109.1427ms)
+✖ formulas are typeset with the fonts of the extension, and the page asks for nothing outside it (1197.7862ms)
+✖ syntax of an extension the conf.py does not enable is listed, and follows the conf.py (30268.8775ms)
+✖ a banner counts the MyST syntax warnings of the conf.py on one line (1163.1655ms)
+✖ a labelled paragraph shows an anchor icon, and a reference to it leads there (31242.4882ms)
+✖ in edit mode the anchor icon renames its label in the source (1249.3799ms)
+✖ a toctree lists its documents by title, heading or file name, and a click opens one (1160.6448ms)
+✖ an admonition and the one nested in it are each drawn as a panel of their kind (1175.9014ms)
+✖ a pasted context tag is drawn as a panel titled with the tag (1136.1527ms)
+✖ a grid lays its cards out in the columns the pane has room for (1137.3568ms)
+✖ a tab set shows the selected panel, and a click on a tab shows its panel (1132.4904ms)
+✖ a figure shows its image at its width and alignment, with its caption (1124.2593ms)
+✖ table directives and a raw HTML table are all drawn as tables of one style (31207.9444ms)
+✖ a definition list and the text roles are typeset (1256.812ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 0
+ℹ fail 16
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 110481.9991
+✖ failing tests:
+✖ a code directive with a file name, a caption, a start line and an emphasized line reads as written (2348.8491ms)
+✖ a directive only a full build resolves shows as a muted placeholder with a warning (1126.2026ms)
+✖ a fence the parser cannot build shows its source, and the rest of the document is drawn (1109.1427ms)
+✖ formulas are typeset with the fonts of the extension, and the page asks for nothing outside it (1197.7862ms)
+✖ syntax of an extension the conf.py does not enable is listed, and follows the conf.py (30268.8775ms)
+✖ a banner counts the MyST syntax warnings of the conf.py on one line (1163.1655ms)
+✖ a labelled paragraph shows an anchor icon, and a reference to it leads there (31242.4882ms)
+✖ in edit mode the anchor icon renames its label in the source (1249.3799ms)
+✖ a toctree lists its documents by title, heading or file name, and a click opens one (1160.6448ms)
+✖ an admonition and the one nested in it are each drawn as a panel of their kind (1175.9014ms)
+✖ a pasted context tag is drawn as a panel titled with the tag (1136.1527ms)
+✖ a grid lays its cards out in the columns the pane has room for (1137.3568ms)
+✖ a tab set shows the selected panel, and a click on a tab shows its panel (1132.4904ms)
+✖ a figure shows its image at its width and alignment, with its caption (1124.2593ms)
+✖ table directives and a raw HTML table are all drawn as tables of one style (31207.9444ms)
+✖ a definition list and the text roles are typeset (1256.812ms)
+# confLocator break alone
+✔ a code directive with a file name, a caption, a start line and an emphasized line reads as written (2850.0909ms)
+✔ a directive only a full build resolves shows as a muted placeholder with a warning (1137.2508ms)
+✔ a fence the parser cannot build shows its source, and the rest of the document is drawn (1124.8021ms)
+✔ formulas are typeset with the fonts of the extension, and the page asks for nothing outside it (1287.7778ms)
+✖ syntax of an extension the conf.py does not enable is listed, and follows the conf.py (30339.5458ms)
+✔ a banner counts the MyST syntax warnings of the conf.py on one line (1345.941ms)
+✔ a labelled paragraph shows an anchor icon, and a reference to it leads there (1344.7337ms)
+✔ in edit mode the anchor icon renames its label in the source (1385.6539ms)
+✔ a toctree lists its documents by title, heading or file name, and a click opens one (1185.4304ms)
+✔ an admonition and the one nested in it are each drawn as a panel of their kind (1180.7287ms)
+✔ a pasted context tag is drawn as a panel titled with the tag (1161.6472ms)
+✔ a grid lays its cards out in the columns the pane has room for (1254.6999ms)
+✔ a tab set shows the selected panel, and a click on a tab shows its panel (1270.8336ms)
+✔ a figure shows its image at its width and alignment, with its caption (1212.7749ms)
+✔ table directives and a raw HTML table are all drawn as tables of one style (1769.9254ms)
+✔ a definition list and the text roles are typeset (1663.9482ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57226.7591
+✖ failing tests:
+✖ syntax of an extension the conf.py does not enable is listed, and follows the conf.py (30339.5458ms)

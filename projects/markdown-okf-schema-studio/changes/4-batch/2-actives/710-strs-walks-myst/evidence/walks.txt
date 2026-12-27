@@ -1,0 +1,36 @@
+✔ an agent's document written from the installed writing skill is shown without a failure (12747.9908ms)
+ℹ 28 complete examples read from the installed writing skill
+ℹ 28 documents shown in 13 s (time limit of one wait: 30000 ms)
+✔ a code directive with a file name, a caption, a start line and an emphasized line reads as written (3760.5762ms)
+✔ a directive only a full build resolves shows as a muted placeholder with a warning (1233.9941ms)
+✔ a fence the parser cannot build shows its source, and the rest of the document is drawn (1209.1727ms)
+✔ formulas are typeset with the fonts of the extension, and the page asks for nothing outside it (1276.6761ms)
+✔ syntax of an extension the conf.py does not enable is listed, and follows the conf.py (597.5ms)
+✔ a banner counts the MyST syntax warnings of the conf.py on one line (1196.0397ms)
+✔ a labelled paragraph shows an anchor icon, and a reference to it leads there (1255.4601ms)
+✔ in edit mode the anchor icon renames its label in the source (1425.1704ms)
+✔ a toctree lists its documents by title, heading or file name, and a click opens one (1264.6697ms)
+✔ an admonition and the one nested in it are each drawn as a panel of their kind (1253.9212ms)
+✔ a pasted context tag is drawn as a panel titled with the tag (1271.9448ms)
+✔ a grid lays its cards out in the columns the pane has room for (1356.5405ms)
+✔ a tab set shows the selected panel, and a click on a tab shows its panel (1335.9514ms)
+✔ a figure shows its image at its width and alignment, with its caption (1135.152ms)
+✔ table directives and a raw HTML table are all drawn as tables of one style (1276.4643ms)
+✔ a definition list and the text roles are typeset (1296.5857ms)
+✔ in an untrusted workspace, the preview opens with restricted reads and the edited text reaches the file (3619.6556ms)
+✔ an image beside the document is shown from an allowed folder (338.7577ms)
+✔ a document with scripts and unsafe HTML is shown without running or loading anything of it (400.5821ms)
+✔ the Copy button of a code block makes the host write the clipboard (2103.4355ms)
+✔ an edit of the document reaches the page as a content patch (385.9769ms)
+✔ the texts Studio shows in the preview speak of the preview and never of Sphinx (265.8566ms)
+✔ showing code, maths and diagrams opens no connection (805.7317ms)
+✔ the bench serves a file only from a folder the session allows (303.864ms)
+✔ the bench gives an untrusted workspace restricted reads (560.4891ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27734.0121
