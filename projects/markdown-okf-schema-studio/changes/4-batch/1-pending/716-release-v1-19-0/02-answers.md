@@ -26,3 +26,7 @@ The seven P1 items filed on 2026-12-27 after that choice stay out of batch-16 an
 ## D2 is superseded (Chief of Staff, 2026-12-27)
 
 The owner: "Finir les PR d'abord". CR-717 and the okf-schema 0.22.0 CR are part of 1.19.0, as every CR of batch-16; no CR waits for the publication.
+
+## Seven P1 and four inbox items join (the owner, 2026-12-27, later)
+
+"Tout dans batch-16". This replaces "Apres la 1.19.0": the release waits for them too.
