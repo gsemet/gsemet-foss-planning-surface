@@ -26,3 +26,7 @@ Rules of the whole series (2026-12-26):
 ## Questions of the specification
 
 1. walks-myst-Q1 (Griller, 2026-12-26): **yes**, the steps of MYST-001 S1 are written in this change, with the text the specification proposes: it repeats what `SwRS-MDOKFSTUDIO-MYST-001` and `-002` say, and the StRS is `proposed`.
+
+## lineno-start with emphasize-lines (the owner, 2026-12-27)
+
+"Garder l'actuel". The Studio keeps matching the displayed line numbers; only SwRS MYST-002 S2 is corrected. No behaviour change.
