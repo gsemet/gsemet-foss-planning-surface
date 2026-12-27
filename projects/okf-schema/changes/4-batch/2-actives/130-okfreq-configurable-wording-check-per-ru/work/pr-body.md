@@ -36,7 +36,7 @@ This repository turns on, as warnings, the four rules its requirements already m
 
 ## Checklist
 
-- [ ] I have run `just preflight` and all checks pass
+- [x] I have run `just preflight` and all checks pass (at c5b8ee3, Windows, Python 3.12)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
