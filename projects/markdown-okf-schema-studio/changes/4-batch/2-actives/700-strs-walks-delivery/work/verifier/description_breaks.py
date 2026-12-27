@@ -44,6 +44,9 @@ CASES = [
     ("Canvas, silence: the notification switch ignored", walks,
      "a comment sends nothing until notifications",
      [(canvas + "build/host.cjs", "if (notify && this.notifyComments)", "if (notify)")]),
+    ("Canvas, silence, other reading: a reply's own no-notify flag ignored", walks,
+     "a comment sends nothing until notifications",
+     [(canvas + "build/host.cjs", "if (notify && this.notifyComments)", "if (this.notifyComments)")]),
 ]
 
 

@@ -20,3 +20,24 @@
      actual: false,
      expected: true,
    restored: yes
+3. CFM specification: the social card title tag renamed
+   unbroken: exit 0; tests=1 pass=1 fail=0 skipped=0
+   patch: socialCard.js: 1 x '"twitter:title"'
+   broken: exit 1; tests=1 pass=0 fail=1 skipped=0
+     ✖ a tool author reads an example beside its rendering and takes the page's Markdown (125844.0026ms)
+     locator.getAttribute: Timeout 30000ms exceeded.
+     Call log:
+     [2m  - waiting for locator('meta[property="twitter:title"], meta[name="twitter:title"]')[22m
+     name: 'TimeoutError',
+     log: [ `  - waiting for locator('meta[property="twitter:title"], meta[name="twitter:title"]')` ]
+   restored: yes
+7. Canvas, competing save: the competing save overwritten
+   unbroken: exit 0; tests=1 pass=1 fail=0 skipped=0
+   patch: host.cjs: 1 x 'replaced === expected ? text5 : base3 === void 0 ? void 0 : await applyAgain(base3, text5, disk)'
+   broken: exit 1; tests=1 pass=0 fail=1 skipped=0
+     ✖ another editor saves the line the writer is editing: both versions are kept and Reload shows the one on disk (32331.7981ms)
+     page.waitForFunction: Timeout 30000ms exceeded.
+     name: 'TimeoutError',
+     log: []
+     }
+   restored: yes
