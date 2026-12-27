@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "okfreq: fix the small gaps of move, purge and validate",
+  "summary": "Specification written, three questions open. No more tracebacks, errors on drive W: counted as errors, move and purge say what they did not see, config-merge refuses wrong values, tidier and faster purge.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "aca9806b1861c1e343e5874bc201ae03c1d41f2614dd52c0f47fc51c985b8a78",
+    "03-change-spec.md": "16dbab95a8eb4507ac1ab637b4dfcff61292a7dd812bd4bc47ba39d608aa5191",
+    "intake/request.md": "2e9fb2d5e05f63603330242230ddbbe5cb844d4ae73b3e3c3ad3eb9fb3f69d18"
+  },
+  "summarized": "2026-12-27T18:31:52Z"
+}

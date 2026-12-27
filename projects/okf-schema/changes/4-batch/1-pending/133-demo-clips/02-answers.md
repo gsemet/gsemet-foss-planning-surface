@@ -14,3 +14,5 @@ Settled by the Chief of Staff (technical):
 - README: at most the three clips near the top or in each tool's section, with a useful alt text and absolute https URLs, so that PyPI shows them too. Documentation: the page of each tool. The clips are not in the wheel.
 - The Chief of Staff shows the three clips to the user when the PR is ready.
 - No spec-critic.
+
+Specification final, 2026-12-27: no open question. The go is the user's "fais les tout de suite".

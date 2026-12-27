@@ -11,3 +11,10 @@ Settled by the Chief of Staff (technical):
 - The spec-writer lists the other rules of OKF 0.3 section 8, 9 and 11.1 that validate does not check. The ones of the same kind join as warnings if they need no choice from the user; the rest is named in the specification as out of scope.
 - A bundle made by okf-schema init, okfkb and okfreq init, and this repository's own bundles and examples, get none of the new warnings.
 - The documentation leftovers of intake/request.md are all in scope: docs/source/index.md, the "Known gaps" of okf-kb.md and okf-schema.md, the W4 row, the sentence on --strict. The vs-spec page stops listing the cases now reported.
+
+Questions of the specification, settled by the Chief of Staff on 2026-12-27:
+- Q1: its own change request, filed as non-utf8-file-traceback.
+- Q2: change it here, only when one of W25 to W28 is present: the line no longer says "conformant". Exit codes do not change.
+- `docs/source/how-to/bootstrap-knowledge-base.md`: the option that does not exist is removed here, it is one line.
+
+Spec critic: yes, once: new warnings reach every user of three tools, and fail their --strict runs.

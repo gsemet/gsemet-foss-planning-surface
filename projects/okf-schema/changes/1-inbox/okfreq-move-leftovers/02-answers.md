@@ -19,3 +19,10 @@ Settled by the Chief of Staff (technical, each to correct if the code says other
 - purge, leading commas: no line with only a comma is left.
 - purge, slow: profile it on a generated bundle of about 1300 requirements, half retired. Fix the main cost if the change stays contained, and give the times before and after. No promised figure.
 - No change of any exit code for a case that works today.
+
+Questions of the specification, settled by the Chief of Staff on 2026-12-27:
+- Q1: only patterns that open with a flag that includes `i`. The default pattern does not change.
+- Q2: purge does not block on a marker in another case, so no exit code changes; with such a pattern it lists it under `Cited elsewhere, not changed`.
+- Q3: yes, a wrong value that is only a conflict stays a reported conflict, exit code 0.
+
+Spec critic: yes, once: the CR touches commands that rewrite or delete files in several places, and what the user sees.

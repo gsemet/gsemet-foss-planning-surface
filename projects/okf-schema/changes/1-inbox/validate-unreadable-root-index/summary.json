@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "validate: warn about four breaks of OKF 0.3 that pass silently",
+  "summary": "Specified. Four new warnings, W25 to W28: unreadable root index.md frontmatter, a frontmatter line that is not exactly ---, an index with no section of links, a log with no date heading. They fail only with --strict. Documentation leftovers included. Two questions are open.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "9cd0937e5bf17d7a0a02be3fb4ef2c371dc7184de32de3b3777c7464bf532b17",
+    "03-change-spec.md": "119e7205070f009c66bf9193665b8e6e6cb5181ca675256f7bb4139b3a06638d",
+    "intake/request.md": "77efd5759712c108d034f45505661fd09eb51108768de08fbae3892c6c5ac720"
+  },
+  "summarized": "2026-12-27T18:33:13Z"
+}

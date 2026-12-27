@@ -8,3 +8,10 @@
 - Answer the reporter with the choice made.
 
 Destination: running batch batch-16.
+
+2026-12-27, asked by question, owner:
+
+- Publish the drafted issue comment as written: yes ("Publier").
+- Grilled enough, running batch: yes ("Oui, batch-16").
+
+Destination: running batch batch-16.
