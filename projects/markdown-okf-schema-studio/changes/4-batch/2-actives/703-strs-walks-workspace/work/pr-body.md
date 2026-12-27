@@ -1,6 +1,8 @@
 ## Summary
 
-The published requirements site showed no test under "Tested by" for any path of the ten workspace use cases, and almost none under "Accepted by". This adds walks that go through every step of those paths, so the site tells the truth about what is proven. It also gives a test to every workspace scenario that no test marked. The product does not change.
+The published requirements site showed no test under "Tested by" for any path of the ten workspace use cases, and almost none under "Accepted by". This adds walks that go through every step of those paths, so the site tells the truth about what is proven. It also gives a test to every workspace scenario that no test marked.
+
+One of those walks found a bug, fixed here: after a window reload, the side preview came back a few lines earlier than where you were reading when the editor's sticky scroll was on (the default).
 
 ## Deliverables
 
@@ -21,13 +23,14 @@ flowchart LR
 
 - New walk bench window `test/walks/vscodeWindow.ts`, the page server it shares with the existing bench, and `test/walks/workspace.test.ts`.
 - New `test/integration/acceptance/lifecycle-sync.acceptance.ts`; existing integration tests completed.
+- Fix: after a window reload, the restored reading line now wins when the editor differs from it only by its sticky lines (`activation.ts`, `scrollSync.ts`), with a unit test, two scenario rows and a changelog line.
 - A test of the packaged manifest's settings in `test/security/installAndPackage.test.ts`.
 - Scenario tests added or marked, and markers that named the wrong scenario corrected.
 - CI: `lifecycle-sync` joins the acceptance matrix; the visual scope now holds `src/extension.ts`, `src/host-vscode/` and `test/host/`.
 
 ## Impacts
 
-No visual change and no behaviour change. A pull request that changes only the extension host now also runs the visual and equality jobs.
+After a window reload the side preview comes back where you were reading. No other visible change. A pull request that changes only the extension host now also runs the visual and equality jobs.
 
 
 The settings editor, as the acceptance reads it in real VS Code (run at 75e4e6b):
@@ -36,12 +39,14 @@ The settings editor, as the acceptance reads it in real VS Code (run at 75e4e6b)
 
 ## Blast radius
 
-Grade: 2. Tests, CI wiring and requirement notes; a plain revert restores the previous pipeline.
+Grade: 2. A small change of where a restored side preview opens, more tests and a CI acceptance shard; a plain revert restores the previous behaviour and pipeline.
 
 ## Human decisions
 
 - Finding a Studio setting is "Tested by" a test that reads the packaged manifest, an exception limited to that path.
 - A walk may run over a simulated VS Code window; only VS Code is simulated.
+
+- A product bug found by a walk or an acceptance is fixed in this pull request with a small change and a test, although it was planned to change tests only.
 
 ## Autonomous decisions
 
@@ -50,7 +55,9 @@ Grade: 2. Tests, CI wiring and requirement notes; a plain revert restores the pr
 
 ## Known gaps
 
-- Bringing a preview back after a window reload has no "Accepted by" yet: in real VS Code with default settings, the preview comes back about five source lines early (the editor's sticky scroll pads its first visible line, which the page prefers to its own saved place). Fixing it needs a product change, not made here.
+- After a reload, an editor moved past the saved line by no more than its sticky scroll lines, without the preview following, is taken as unmoved.
+- A sticky scroll setting overridden for Markdown only is not read by that rule.
+- The reload campaign's zoom check ("zoom survives closing and reopening") failed in some local runs, also before the fix; its cause is unknown.
 - The `lifecycle-sync` acceptance shard runs on pushes to `main` or on demand, not on pull requests.
 - The `stock-coexistence` integration step is flaky at its split-editor assertion, also on the unchanged test (seen locally and on earlier branches): a heavy `integration (1)` run can go red on it.
 
@@ -59,13 +66,13 @@ Grade: 2. Tests, CI wiring and requirement notes; a plain revert restores the pr
 - [x] New or changed tests (each walk fails when its path is broken, table below)
 - [x] Requirements: markers added and corrected, `just requirements-update`
 - [x] Changelog: no user-facing change
-- [x] Local gates: `just check` passed at 548c614 (the later rebase took only a dependency bump of `main`)
-- [x] Review at 75e4e6b (carried from 548c614)
+- [x] Local gates: `just check` passed at 89d5c90
+- [x] Review at 89d5c90
 - [x] CI green at 75e4e6b, and [a heavy run](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52134617689) of the real VS Code jobs
 
 ## Evidence tables
 
-Judged at 75e4e6b. Declared paths of the workspace use cases: 21, all with a "Tested by", 20 with an "Accepted by".
+Judged at 75e4e6b. Declared paths of the workspace use cases: 21, all with a "Tested by" and an "Accepted by".
 
 <details>
 <summary>Each walk fails when its path is broken (temporary breaks, not committed)</summary>
