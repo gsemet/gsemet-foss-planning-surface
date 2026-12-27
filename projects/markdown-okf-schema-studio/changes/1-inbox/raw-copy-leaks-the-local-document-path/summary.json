@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Keep local paths out of what is copied, dragged or exported",
+  "summary": "Specification written, two questions open for the Chief of Staff. Copies, drags of text or images, and HTML exports with a PlantUML file carry a local path. The page keeps its attributes; they are removed on the way out. Wanted before 1.19.0.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "46503979a39e9d9d2ce8830777e8672ec606c7ac1c098e363c416c4c4d8108a5",
+    "03-change-spec.md": "27e71c8468ca98e39efa94bf7cd36f0f4881846000e3bf14075e594bf2f19072",
+    "intake/request.md": "1062d0a7ed539e0526f26bc0d30e9926731fcce9bab627addeed339bf1d07c97"
+  },
+  "summarized": "2026-12-27T20:11:04Z"
+}
