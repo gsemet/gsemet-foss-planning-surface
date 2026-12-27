@@ -9,7 +9,7 @@ while read -r id attempts branch; do
     gh api "repos/$repo/actions/runs/$id/attempts/$a/jobs?per_page=100" \
       -q '.jobs[] | select(.conclusion=="failure" and (.name|startswith("integration"))) | "\(.id) \(.name)"' |
     while read -r job name; do
-      step=$(gh api "repos/$repo/actions/jobs/$job/logs" | grep -m3 -E "STEP failed" | cut -c1-260)
+      step=$(gh api "repos/$repo/actions/jobs/$job/logs" --allow-escape-sequences | grep -m3 -E "STEP failed" | cut -c1-260)
       echo "run=$id attempt=$a branch=$branch job=$name :: ${step:-<no STEP failed line>}"
     done
   done
