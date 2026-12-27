@@ -1,0 +1,7 @@
+perf: keep a very long line of brackets from holding the preview
+
+A very long line of `[^` or of `[`, or a long citation key followed by a
+line break, no longer delays the preview by seconds while wiki links and
+citations are read. Pages are unchanged.
+
+Assisted-by: Claude:Sonnet-5.6
