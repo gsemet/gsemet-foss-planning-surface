@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Build the documentation with docutils 0.23.1 or later",
+  "summary": "Specification written, one question open: Sphinx 9.2.0, needed for docutils 0.23.1, requires Python 3.13, and the project supports 3.12. A plain lock update leaves docutils 0.22.4 for 3.12 and the two alerts open. Recommended: force docutils on 3.12 and prove the build there.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "df525ee5a85e9fa8d3afa795288df84fe00391be9111e4cd0bdd2df8f09488e0",
+    "03-change-spec.md": "05c6e38460e084ba128797c1575aa68a732fff4059e936196e87e564e7e91b26",
+    "intake/request.md": "8332452abed77aab0e7ca6f12bb03fc459dfe54c138851683f5613246df6a2b5"
+  },
+  "summarized": "2026-12-27T18:30:07Z"
+}

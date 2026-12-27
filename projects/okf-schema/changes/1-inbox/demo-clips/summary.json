@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "title": "Demo clips of okfreq, okf-schema and okfkb in the README and the docs",
+  "summary": "Specified, no open question. Three looping GIFs (okfreq 25 s, okf-schema 10 s, okfkb 15 s) show the real commands on a disposable example; just demo-clips rebuilds them. Shown in the README and each tool's tutorial. Closes issue 77.",
+  "origin": {
+    "kind": "github",
+    "ref": "#77",
+    "url": "https://github.com/gsemet/okf-schema/issues/77"
+  },
+  "sources": {
+    "02-answers.md": "199afe59b13e73eda1800b7c35407a0e06577ecaf48c03d641524994c9123928",
+    "03-change-spec.md": "f32a6bb1958edc5451206c647da7793b6157f85ec7da7ae427d9cc5e01a5a5a9",
+    "intake/request.md": "4d1c009b76619cd5bbe8ac8a672502defd6544f37a4259ab21858f812021a65b"
+  },
+  "summarized": "2026-12-27T18:30:47Z"
+}
