@@ -15,3 +15,9 @@ Settled by the Chief of Staff (technical, each to correct if the code says other
 - Lands after CR-134, which changes validator.py and the same documentation.
 
 Spec critic: no: errors that already stop the command become readable; no exit code changes.
+
+Questions of the specification, settled by the Chief of Staff on 2026-12-27:
+- Q1: one rule replaces "exit code 1" above: in okf-schema and okfkb, each command treats an unreadable file as it treats invalid YAML today, with the exit code of invalid YAML, and prints the `E1`. So `validate` exits 1, and `list`, `index`, `backlinks`, `search`, `read`, `query` still exit 0, now with the `E1` on standard error in place of silence. No command that exits 0 today starts to fail. The line "Spec critic: no" holds.
+- Q2: accepted, as for invalid YAML today.
+
+Specification final, 2026-12-27: no open question. The go is the user's "oui" and "fait la aussi".

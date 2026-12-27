@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "A file that is not UTF-8 or an impossible date gives an error",
+  "summary": "Specified, no open question. A .md file that is not UTF-8, or a date that does not exist, gives E1 with the file and the fix in place of a traceback. Each command keeps the exit code it has for invalid YAML, and no unreadable file is rewritten. Schemas and config.yml included.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "432799f38eeb55785d23e036bdda2b9404cddf33126e635260df432ad007bd8f",
+    "03-change-spec.md": "618051c9011ebdf1410a55d1249c27bb47d405e2454996b00d056f310da647cd",
+    "intake/request.md": "09d7b2b91dcacb4c28ded50dedb6b3cef3ab3b1916cad211c25859e516850442"
+  },
+  "summarized": "2026-12-27T21:53:44Z"
+}
