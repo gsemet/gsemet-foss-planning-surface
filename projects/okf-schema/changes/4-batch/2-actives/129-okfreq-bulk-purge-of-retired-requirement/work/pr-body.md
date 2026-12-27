@@ -32,22 +32,38 @@ The writing and restore code of `okfreq move` is now shared by both commands; `m
 
 ## Checklist
 
-- [ ] I have run `just preflight` and all checks pass
+- [x] I have run `just preflight` and all checks pass (on Windows, at 30db8d2)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
-- [ ] My changes generate no new warnings
+- [x] My changes generate no new warnings
 
 ## Deliverables
 
 - The command (`okfreq/purge.py`), its tests (`tests/test_okfreq_purge.py`) and requirement `SwRS-OKFSCHEMA-OKFREQ-025`.
 - CLI reference, OKF-Rec specification, skills, shared guideline and the `purge_retired` example.
+- `just preflight` at 30db8d2: passed.
+- Run of the real command at 30db8d2 on disposable projects, with default and custom lifecycle field and marker keywords: retired requirements are purged, each marker verb refuses the run, a project's own `archived` value is kept. On Windows, a requirement file held open makes the purge fail with the project unchanged.
 
 ## Blast radius
 
 Medium: a new command that deletes files, and a refactor of the write path of `okfreq move`.
 
+## Human decisions
+
+- The bulk purge is available in every project, with no setting. It lists first, deletes only with `--yes`, and refuses when a requirement in force or a marker still cites a file to delete.
+
+## Autonomous decisions
+
+- A retired requirement that stays and cites one to delete also blocks the purge.
+- The replacement recorded follows `superseded_by` only. Entries of `replaced_by` appear in the preview and in a comment of the mapping file.
+- A second run after a killed one finishes the purge; a replacement already deleted is recorded as `null`.
+- A scope that only requirements still carry can be named with `--scope`.
+- Approved requirements whose generated fields are refreshed get no special mark.
+
 ## Known gaps
 
+- **UNVERIFIED:** the Linux case where a folder refuses the deletion; it runs in CI only.
+- In a list written with leading commas, removing a middle item can leave a line with only a comma. The file stays valid.
 - On a large bundle a purge is slow (about a minute for 1336 requirements with 672 retired, on a Windows workstation).
 
 ## Internal references
