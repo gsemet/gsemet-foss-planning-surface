@@ -1,3 +1,17 @@
 # A surface-level Chief of Staff orchestrates per-project orchestrators
 
 The user's idea, parked in P3 on their word (2026-11-21): one Chief of Staff for the planning surface, which only orchestrates the projects' orchestrators (per-project Foremen), with one session per grill. A Fable study (in `intake/`) weighs gains (one place to talk, cross-project priorities, one phone session) against risks (context saturation, per-turn cost, a project blocking others, per-project rules, seats and watchers per project) and recommends measuring first. Not grilled.
+
+## The user's clarification (2026-12-27)
+
+Verbatim: "Ce n’est pas exactement ça. C’est un super chief of staff qui est notifié par la board des éléments important et pilote les autre chief of staff qui chacun pilote leur foreman. Ca fait bcp de chief of staff c’est pour ça que je voulais un autre nom"
+
+So the structure is three levels, not the two the study of 2026-11-21 read:
+
+1. A new role above the projects, **not** named Chief of Staff (working word: "général de surface"). The board notifies it of the important events; it steers the Chiefs of Staff.
+2. One Chief of Staff per project, kept as today, each steering its Foreman.
+3. The Foreman, its Drivers and workers, unchanged.
+
+Open for the grill: the role's name; which board events are important; what it may order to a Chief of Staff, and what stays the user's (merges, grants).
+
+Wanted for the next batch, at P1 (the user, 2026-12-27).
