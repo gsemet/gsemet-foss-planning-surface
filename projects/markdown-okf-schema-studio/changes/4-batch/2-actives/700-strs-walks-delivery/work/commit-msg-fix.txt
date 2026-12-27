@@ -1,0 +1,7 @@
+fix: refuse a Copilot reply to a comment thread you resolved
+
+In the Copilot canvas, Copilot could still add a reply to a thread after you
+resolved it. The reply is now refused with a message and the file is left as
+it was.
+
+Assisted-by: Claude:Sonnet-5.6

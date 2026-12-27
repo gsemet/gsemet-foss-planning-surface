@@ -50,11 +50,15 @@ def main() -> None:
             f" {took:.0f}s: {summary[-1] if summary else 'no summary'}",
             flush=True,
         )
+        plain = re.sub(r"\x1b\[[0-9;]*m", "", text)
         wrong = re.findall(
-            r"'board: port (\d+) is held by [^:]*: this one takes port (\d+)'", text
+            r"E\s+AssertionError: assert '[^']*port (\d+)' == '[^']*port (\d+)'", plain
         )
-        for line in [s for s in text.splitlines() if "this one takes port" in s and s[:1] == "E"]:
-            print(f"    {line.strip()}")
+        for got, wanted in wrong:
+            print(f"    got port {got}, expected {wanted} ({int(got) - int(wanted):+d})")
+        failed = re.findall(r"^FAILED \S+?\[(case\d)\]", plain, re.M)
+        if failed:
+            print(f"    failed: {', '.join(sorted(failed))}")
         if done.returncode and not wrong:
             print("    (no port line matched; see the log)")
 
