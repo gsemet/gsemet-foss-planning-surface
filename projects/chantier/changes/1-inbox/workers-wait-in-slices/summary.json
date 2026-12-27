@@ -1,13 +1,14 @@
 {
   "schema": 1,
   "title": "Workers wait for a long command in slices, so their cache stays warm",
-  "summary": "Filed 2026-12-24 from the study of calls. Withdrawn from batch-37 by the owner the same day: a technical limit of subagents; the cache lifetime of subagents goes to another CR of theirs. Not specified; stays in the inbox until the owner places it.",
+  "summary": "A worker that waits over 5 minutes on one command pays for its whole context again. It will start a command that may last over 4 minutes once, then wait in calls of 4 minutes at most, with the real exit code kept. Simulated gain: $0.73 per CR, to confirm by one real trial in a batch.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "70abd58a576af0eb63c784687ea8ee48a9e435afa7b6644271e5541f1a5e65f8",
+    "02-answers.md": "61b00a171188d05d39d242de9498ae7b1c7394bb5ce755325ee5c28dc157ef15",
+    "03-change-spec.md": "df9a1bef6ead95a6874c9c9380587b4a9d45de6efa1f329664fce0054531bb87",
     "intake/request.md": "bb92100afecbd0f537327e1fafb51d972370300bc5e8b89966450de254b8fdd3"
   },
-  "summarized": "2026-12-24T11:09:11Z"
+  "summarized": "2026-12-27T22:36:43Z"
 }
