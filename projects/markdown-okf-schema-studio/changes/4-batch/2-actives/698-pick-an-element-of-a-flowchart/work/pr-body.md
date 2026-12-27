@@ -67,7 +67,7 @@ Grade: 2. It adds page listeners that act before the comment highlights and new 
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at 5eaabdf
-- [x] Review: passed at 0c9cb4a, carried over a rebase
+- [x] Review: passed at 5eaabdf
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
