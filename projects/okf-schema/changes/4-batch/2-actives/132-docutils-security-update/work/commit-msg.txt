@@ -1,0 +1,9 @@
+chore(deps): build the documentation with docutils 0.23.1 or later
+
+The documentation tools no longer carry the two known docutils
+vulnerabilities (TeX injection through image addresses and script injection
+through image alternative text). Installed users were never exposed, since
+docutils is not a dependency of the installed package.
+
+Assisted-by: Claude:Sonnet-5.6
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
