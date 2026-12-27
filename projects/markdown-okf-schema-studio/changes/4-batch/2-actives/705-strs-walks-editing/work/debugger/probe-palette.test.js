@@ -33,6 +33,10 @@ for (const [width, height] of sizes) for (const delay of delays) {
     }, [EDITOR, label]);
     for (let line = 0; line < 45; line += 1) { await page.keyboard.press("Enter", { delay }); await page.keyboard.type("x", { delay }); }
     if (!process.env.NO_PAUSE) console.log(await state("typed"));
+    if (process.env.GAP) await new Promise((done) => setTimeout(done, Number(process.env.GAP)));
+    if (process.env.DRAWN) await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+    if (process.env.TRACE) await page.evaluate(() => { const log = (w) => console.log(`T ${performance.now().toFixed(0)} ${w} scrollY=${window.scrollY.toFixed(0)}`); window.addEventListener("scroll", () => log("scroll event")); for (const name of ["scrollTo", "scrollBy", "scroll"]) { const real = window[name].bind(window); window[name] = (...a) => { log(`window.${name}(${JSON.stringify(a)}) from ${new Error().stack.split("\n").slice(2, 7).map((l) => l.trim().replace(/\(http[^)]*\//, "(")).join(" < ")}`); real(...a); }; } window.addEventListener("keydown", (e) => log(`keydown ${e.key}`), true); window.addEventListener("keyup", (e) => log(`keyup ${e.key}`), true); });
+    if (process.env.TRACE) page.on("console", (m) => { if (m.text().startsWith("T ")) console.log(m.text()); });
     await page.keyboard.press("Control+Home");
     console.log(await state("home"));
     await new Promise((done) => setTimeout(done, 1000));
