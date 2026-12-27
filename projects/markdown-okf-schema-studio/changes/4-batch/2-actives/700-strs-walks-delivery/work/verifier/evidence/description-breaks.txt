@@ -29,3 +29,64 @@
      url: 'file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-16-CR-700/node_modules/markdown-it/lib/common/utils.js'
      }
    restored: yes
+4. Canvas, open a file: the server reads another file for the include
+   unbroken: exit 0; tests=1 pass=1 fail=0 skipped=0
+   patch: host.cjs: 1 x 'async read(relative6, limit = MAX_RESOURCE_BYTES) {'
+   broken: exit 1; tests=1 pass=0 fail=1 skipped=0
+     ✖ a writer asks the agent to open a document: the installed plugin shows it with its image, include, diagram and front matter, ready to edit (39087.6956ms)
+     frame.waitForSelector: Timeout 30000ms exceeded.
+     Call log:
+     [2m  - waiting for locator('p:has-text(\'An included paragraph.\')') to be visible[22m
+     name: 'TimeoutError',
+     log: [ "  - waiting for locator('p:has-text(\\'An included paragraph.\\')') to be visible" ]
+   restored: yes
+5. Canvas, refusals: the panel reuse check disabled
+   unbroken: exit 0; tests=1 pass=1 fail=0 skipped=0
+   patch: extension.mjs: 1 x 'if (existing && (await existing).key !== key)'
+   broken: exit 1; tests=1 pass=0 fail=1 skipped=0
+     ✖ the agent asks for a path it must not open, then for a canvas whose runtime does not load: each is refused or reported (2547.7759ms)
+     AssertionError [ERR_ASSERTION]: Missing expected rejection: a panel already in use takes no other document
+     generatedMessage: false,
+     code: 'ERR_ASSERTION',
+     actual: undefined,
+     operator: 'rejects',
+   restored: yes
+6. Canvas, edit: the recovery folder renamed
+   unbroken: exit 0; tests=1 pass=1 fail=0 skipped=0
+   patch: host.cjs: 2 x '".studio-recovery"'
+   broken: exit 1; tests=1 pass=0 fail=1 skipped=0
+     ✖ the writer edits a block, then other programs save the document and its diagram: the file, its recovery copy and the page follow (4401.6195ms)
+     Error: ENOENT: no such file or directory, scandir '<home>\AppData\Local\Temp\studio-canvas-walk-4W3vrb\workspace\.studio-recovery'
+     errno: -4058,
+     code: 'ENOENT',
+     syscall: 'scandir',
+     path: '<home>\\AppData\\Local\\Temp\\studio-canvas-walk-4W3vrb\\workspace\\.studio-recovery'
+   restored: yes
+7. Canvas, competing save: the competing save overwritten
+   unbroken: exit 0; tests=1 pass=1 fail=0 skipped=0
+   patch: host.cjs: 1 x 'if (versionOf(await files.read(files.document, MAX_DOCUMENT_BYTES)) !== expected) {'
+   patch: host.cjs: 1 x '!== expected) throw new CanvasConflictError('
+   broken: exit 0; tests=1 pass=1 fail=0 skipped=0
+   restored: yes
+8. Canvas, notify: the reply author renamed
+   unbroken: exit 0; tests=1 pass=1 fail=0 skipped=0
+   patch: host.cjs: 1 x 'author: "Copilot"'
+   broken: exit 1; tests=1 pass=0 fail=1 skipped=0
+     ✖ the writer saves a comment with notifications on: the agent is told once and its reply shows in the same thread (13505.439ms)
+     AssertionError [ERR_ASSERTION]: The saved document did not contain "name=\"Copilot\"".
+     generatedMessage: false,
+     code: 'ERR_ASSERTION',
+     actual: undefined,
+     expected: undefined,
+   restored: yes
+9. Canvas, silence: the notification switch ignored
+   unbroken: exit 0; tests=1 pass=1 fail=0 skipped=0
+   patch: host.cjs: 1 x 'if (notify && this.notifyComments)'
+   broken: exit 1; tests=1 pass=0 fail=1 skipped=0
+     ✖ a comment sends nothing until notifications are on, and only a new comment sends a message (3696.2172ms)
+     AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+     1 !== 0
+     generatedMessage: true,
+     code: 'ERR_ASSERTION',
+     actual: 1,
+   restored: yes

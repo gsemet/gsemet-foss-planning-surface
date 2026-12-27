@@ -37,8 +37,7 @@ CASES = [
      [(canvas + "build/host.cjs", '".studio-recovery"', '".studio-kept"')]),
     ("Canvas, competing save: the competing save overwritten", walks,
      "another editor saves the line",
-     [(canvas + "build/host.cjs", "if (versionOf(await files.read(files.document, MAX_DOCUMENT_BYTES)) !== expected) {", "if (false) {"),
-      (canvas + "build/host.cjs", "!== expected) throw new CanvasConflictError(", "!== expected && false) throw new CanvasConflictError(")]),
+     [(canvas + "build/host.cjs", "replaced === expected ? text5 : base3 === void 0 ? void 0 : await applyAgain(base3, text5, disk)", "text5")]),
     ("Canvas, notify: the reply author renamed", walks,
      "the writer saves a comment with notifications on",
      [(canvas + "build/host.cjs", 'author: "Copilot"', 'author: "Assistant"')]),
@@ -56,7 +55,7 @@ def clean(text):
 
 
 def run(test, name):
-    command = ["node", "--test", "--test-reporter=spec", f"--test-name-pattern={name}", test]
+    command = ["node", "--import", "./scripts/register-myst-patches.mjs", "--test", "--test-reporter=spec", f"--test-name-pattern={name}", test]
     try:
         done = subprocess.run(command, cwd=repo, env=env, capture_output=True, timeout=300)
     except subprocess.TimeoutExpired:
@@ -72,8 +71,12 @@ def summary(text):
     return counts, [l[:220] for l in lines[:6]]
 
 
-evidence.write_text("", encoding="utf-8")
+only = {int(n) for n in sys.argv[4:]}
+if not only:
+    evidence.write_text("", encoding="utf-8")
 for number, (label, test, name, patches) in enumerate(CASES, 1):
+    if only and number not in only:
+        continue
     saved = {}
     report = [f"{number}. {label}"]
     code, out = run(test, name)

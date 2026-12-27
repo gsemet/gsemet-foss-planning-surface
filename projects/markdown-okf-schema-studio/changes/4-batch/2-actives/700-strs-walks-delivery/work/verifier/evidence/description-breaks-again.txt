@@ -1,0 +1,22 @@
+1. unit test of the reply, refusal line removed (as before the fix)
+   unbroken: exit 0; tests=1 pass=1 fail=0 skipped=0
+   patch: document.js: 1 x 'if (thread.resolved)'
+   broken: exit 1; tests=1 pass=0 fail=1 skipped=0
+     ✖ a resolved thread takes no new reply and the file is left as it was; a repeat of a saved reply still names it (833.5516ms)
+     AssertionError [ERR_ASSERTION]: Missing expected rejection.
+     generatedMessage: false,
+     code: 'ERR_ASSERTION',
+     actual: undefined,
+     expected: /thread is resolved/u,
+   restored: yes
+2. Published site: the path map's class renamed
+   unbroken: exit 0; tests=1 pass=1 fail=0 skipped=0
+   patch: index.html: 1 x '<svg class="metro"'
+   broken: exit 1; tests=1 pass=0 fail=1 skipped=0
+     ✖ a reviewer opens the site, finds a use case of the delivery area and reads it down to the tests of one behaviour (3795.6632ms)
+     AssertionError [ERR_ASSERTION]: the map of the use case is drawn
+     generatedMessage: false,
+     code: 'ERR_ASSERTION',
+     actual: false,
+     expected: true,
+   restored: yes
