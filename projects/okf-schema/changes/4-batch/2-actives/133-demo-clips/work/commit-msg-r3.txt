@@ -1,0 +1,7 @@
+docs: type sed in the demo clips so newcomers can follow them
+
+The lines that edit a file in the okf-schema and okfreq clips are now short
+enough to read at a glance. Rebuilding these two clips needs GNU sed.
+
+Assisted-by: Claude:Sonnet-5.6
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
