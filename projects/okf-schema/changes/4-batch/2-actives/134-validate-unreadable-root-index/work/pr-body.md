@@ -1,0 +1,38 @@
+## Description
+
+`okf-schema validate` now warns about four cases that OKF 0.3 refuses and that passed without a word, even with `--strict`. Each warning names the file and says what to change.
+
+| Code | Case |
+|------|------|
+| `W25` | The frontmatter of the root `index.md` cannot be read |
+| `W26` | A line that opens or closes the frontmatter is not exactly `---` |
+| `W27` | An `index.md` has no section of links |
+| `W28` | A `log.md` has entries and no date heading |
+
+- A project that is valid today starts to fail only with `--strict`. `okfkb validate` still exits 0 on these codes, and `okfreq` reports `W25`, `W26` and `W28` (not `W27`, because `okfreq lint` writes the indexes).
+- With one of these codes and no error, the last line of `okf-schema validate` no longer calls the bundle conformant.
+- A root `index.md` with a date that does not exist, such as `2026-13-45`, no longer ends `validate`, `lint`, `okfkb validate` or `okfkb update` with a traceback.
+- The documentation, skills and requirements describe the four codes. The conformance and warning statements that were wrong are corrected.
+
+## Type of Change
+
+- [x] Bug fix
+- [x] New feature
+- [ ] Breaking change
+- [x] Documentation update
+- [ ] Refactoring
+
+## Checklist
+
+- [ ] I have run `just preflight` and all checks pass
+- [x] I have added tests that prove my fix is effective or my feature works
+- [x] I have updated the documentation accordingly
+- [ ] My changes generate no new warnings
+
+## Known gaps
+
+- A link that sits in prose under a heading of an `index.md` counts as a section of links.
+- Entries above the first date heading of a `log.md` are not reported.
+- In a `log.md` that has a date heading, a date written another way is not checked.
+- A link inside a code block indented by four spaces counts as a link.
+- A concept with a date that does not exist still ends with a traceback.
