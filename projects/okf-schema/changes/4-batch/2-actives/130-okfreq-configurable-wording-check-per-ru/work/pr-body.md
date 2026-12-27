@@ -16,9 +16,9 @@
 | `use_case_diagram` | a use case diagram in a SwRS |
 
 - An existing project gets no wording finding until it lists a rule; `okfreq init --force` does not add them.
-- One difference without any rule: a heading `### Scenario S1 (nominal): X` is now read as scenario S1, titled X, in the `scenarios:` block that `W003` suggests.
+- One difference without any rule: a scenario heading with text in parentheses before the colon, such as `### Scenario S1 (nominal): X` or `### Scenario (empty file): Rows`, is now read without that text (S1 titled X; Rows) in the `scenarios:` block that `W003` suggests.
 - A project newly created by `okfreq init` gets the rules as warnings. `subject` and `actors` wait for their list of names.
-- Where `scenario_kind` is on, `okfreq new` writes the kinds in the scenario headings.
+- Where `scenario_kind` is on and its `kinds` include `nominal` and `boundary`, `okfreq new swrs` writes these two kinds in the scenario headings.
 - Draft, proposed and approved requirements are checked; deprecated and superseded ones are not.
 - `--prose`, `W001` and `W002` behave as before.
 
