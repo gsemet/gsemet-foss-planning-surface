@@ -10,7 +10,7 @@ The published requirements site showed no test under "Tested by" for any path of
 | Ship a version | scratch repository with a bare remote | `static`, `static-windows` |
 | Find a use case and read it | on the built site | `viewer-graph` |
 | Read an example and take the page's Markdown | social card step added | `viewer-graph` |
-| Copilot canvas, five paths | the built plugin, loaded from a copy | `embed` |
+| Copilot canvas, six paths (five marked) | the built plugin, loaded from a copy | `embed` |
 
 One path is not marked yet: see Known gaps.
 
@@ -46,6 +46,84 @@ Grade: 2. CI gains one acceptance shard and longer jobs; a plain revert restores
 
 - **UNVERIFIED:** The path "no notification by default, no loop" of the Copilot canvas is not marked as tested or accepted: the product accepts a reply to a thread the writer closed, which the path says it refuses. Its walk runs every other step and skips that one.
 - The new `rendering-core` acceptance shard runs on pushes to `main` or on demand, not on pull requests.
+
+<details>
+<summary>Every step of every path, and the assertion that proves it</summary>
+
+| Path | Step | Assertion |
+| --- | --- | --- |
+| Writing skill | install the plugin | the marketplace lists it; its `skills/` is copied to a temporary folder |
+| Writing skill | read the skill | complete examples are read from the installed copy only, more than none |
+| Writing skill | write Markdown the Studio renders | each example (28 today) is shown with no failure, something on the page and no problem listed |
+| Release | set a version | the manifests carry it; missing or mismatched notes are refused |
+| Release | green heavy run | each red job runs the refusal step only and leaves no tag; all green tags the version commit on the remote |
+| Release | release notes | the tag is verified and the notes are prepared with picture links and assets; a tag without notes fails |
+| Published site | open it | the header link leads to the chain drawing and four figures |
+| Published site | pick an area | the listed use cases equal the requirement files; search finds the use case |
+| Published site | read a use case | its map is drawn and its states equal the numbered steps |
+| Published site | read a behaviour | rule, scenarios and test files are shown; retired ones are hidden, then shown |
+| CFM specification | open it | four addresses; the Markdown twin is equal byte for byte; the earlier version is kept |
+| CFM specification | read an example | the example beside its rendering, its own link, pictures loaded |
+| CFM specification | share the page | copy raw text, download the Markdown, social card title and picture |
+| Canvas, open a file | the plugin ships the canvas | the installed folder loads its own `host.cjs`; the VSIX list holds none of its files |
+| Canvas, open a file | the agent opens a file | image, include, diagram, properties with a schema error, theme; a block edit reaches the file |
+| Canvas, refusals | unsafe path or panel in use | five refusals, nothing written |
+| Canvas, refusals | the runtime fails to start | startup error shown; the status action says it failed |
+| Canvas, edit | the writer edits | the file is written and a recovery copy kept |
+| Canvas, edit | another program saves | the page shows the new text and diagram |
+| Canvas, competing save | both versions | saving pauses, the other version stays, the draft can be downloaded; reload shows the disk |
+| Canvas, notify | comment and reply | one message with identifiers only; the agent reads and replies; the reply shows in the same open thread; a repeat adds nothing |
+| Canvas, silence | notifications off, reload | nothing is sent while off; one message when on; reload, save and reply send no other |
+| Canvas, silence | refused replies | an unknown thread is refused; the closed thread step is skipped (see Known gaps) |
+
+</details>
+
+<details>
+<summary>Each walk fails when its path is broken (temporary breaks, not committed)</summary>
+
+| Walk | Break | What failed |
+| --- | --- | --- |
+| Writing skill | a broken Mermaid example added to the installed copy | the page shows a failure |
+| Release | the tag condition ignores the performance job | a red performance run took the tag step |
+| Published site | the path map's class renamed | "the map of the use case is drawn" |
+| CFM specification | the social card title tag renamed | waiting for that tag times out |
+| Canvas, open a file | the server reads another file for the include | the included paragraph never appears |
+| Canvas, refusals | the panel reuse check disabled | the expected refusal is missing |
+| Canvas, edit | the recovery folder renamed | the folder is not found |
+| Canvas, competing save | the competing save overwritten | "Automatic saving is paused" never appears |
+| Canvas, notify | the reply author renamed | no reply signed Copilot |
+| Canvas, silence | the notification switch ignored | two messages instead of one |
+
+</details>
+
+<details>
+<summary>Test markers corrected</summary>
+
+Six markers named a scenario their test does not prove:
+
+| Test | Correction |
+| --- | --- |
+| `checkUseCaseDiagrams.test.ts`, "a state named state is reported" | moved to the scenario it proves |
+| same file, "every failure is reported" | removed: no passing bundle in the test |
+| same file, "boundary: no section, no fence" | removed: no broken fence in the test |
+| same file, "the reported line skips the comment and directive lines" | removed: no case without a diagram |
+| `siteTheme.test.ts`, "the main page stylesheet uses the site tokens" | moved to the scenario it proves |
+| `requirementsSite/chunks.test.ts`, "the stylesheet the pages load has the cream tokens" | moved to the scenario it proves |
+
+</details>
+
+<details>
+<summary>Where the former canvas assertions are now</summary>
+
+| Former test | Assertions now in |
+| --- | --- |
+| Edits a workspace file, Copilot replies | open-a-file walk (frame, notifications, image, theme, block edit, screenshot), edit walk (stale poll), notify walk (comment, message, reply, no loop) |
+| Refreshes external changes, keeps conflicting ones | edit walk (external saves) and competing-save walk (pause, draft, reload) |
+| Missing preview runtime | refusals walk (startup failure) |
+
+The behaviour-level tests stay in `test/embed/copilotCanvas.test.ts`.
+
+</details>
 
 ## Test plan
 
