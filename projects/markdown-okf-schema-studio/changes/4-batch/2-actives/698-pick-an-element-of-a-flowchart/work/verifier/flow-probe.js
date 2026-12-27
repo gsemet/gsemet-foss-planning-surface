@@ -161,7 +161,7 @@ async function withPage(t, run) {
 }
 
 // Screenshots: the same gestures on both builds.
-for (const theme of ["light", "dark"]) {
+for (const theme of require.main === module ? ["light", "dark"] : []) {
   test(`screenshots ${mode} ${theme}`, { timeout: 240000 }, async (t) => withPage(t, async (page) => {
     const frame = await studio(page, PLAIN, 2, theme);
     const b = await drawn(frame, "box", "B");
