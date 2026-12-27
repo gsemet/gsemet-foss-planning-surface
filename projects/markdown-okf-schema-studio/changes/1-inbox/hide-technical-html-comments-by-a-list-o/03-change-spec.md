@@ -10,24 +10,31 @@ Tools such as MarkSpec write HTML comments as technical markers (`<!-- markspec:
 chips, but also hides the real feedback.
 
 After this change, the user lists prefixes in a setting. With `markspec:` in the list, the three
-markers above show no chip and leave no empty row, and every other comment shows as before.
+markers above show no chip and leave no empty row, and every other comment shows as before. A web
+application that embeds the Studio has no settings: it passes the same list to `createStudio`.
 
 Destination: the running batch, batch-16.
 
 ## Decisions
 
-From the owner, 2026-12-27 (`02-answers.md`):
+From `02-answers.md`, 2026-12-27:
 
-| # | Decision |
-| --- | --- |
-| D1 | A setting, not a fixed addition of `markspec:end-list` to the code. |
-| D2 | The user gives prefixes: `markspec:` hides `markspec:begin`, `markspec:end`, and so on. |
-| D3 | The change is a change request of batch-16; the grill is closed. |
-| D4 | The reporter of issue #828 is answered with the choice made. The drafted comment (`work/issue-comment.md`) is approved for publication as written. |
+| # | Decision | By |
+| --- | --- | --- |
+| D1 | A setting, not a fixed addition of `markspec:end-list` to the code. | Owner |
+| D2 | The user gives prefixes: `markspec:` hides `markspec:begin`, `markspec:end`, and so on. | Owner |
+| D3 | The change is a change request of batch-16; the grill is closed. | Owner |
+| D4 | The reporter of issue #828 is answered with the choice made. The drafted comment (`work/issue-comment.md`) is approved for publication as written. | Owner |
+| D5 | The setting is named `markdownOkfSchemaStudio.preview.hiddenComments`. | Owner |
+| D6 | Each entry is trimmed, and dropped if nothing is left. | Griller, told to the owner |
+| D7 | The setting is read from the user and workspace settings, not per folder. | Owner |
+| D8 | `StRS-MDOKFSTUDIO-REVIEW-004` stays unchanged. | Griller, told to the owner |
+| D9 | The web application that embeds the Studio can pass the list too, in this change. | Owner |
 
 ## Behaviour
 
-"Listed" means: the text of the comment, trimmed, starts with an entry of the list.
+"Listed" means: the text of the comment, trimmed, starts with an entry of the list, trimmed. The
+table holds for the VS Code setting and for the list an embedding application passes.
 
 | Case | Result |
 | --- | --- |
@@ -37,7 +44,8 @@ From the owner, 2026-12-27 (`02-answers.md`):
 | `<!-- MarkSpec:begin -->` with the entry `markspec:` | Chip: the comparison is case-sensitive |
 | Entry `markspec:*` | `*` is a plain character: it does not match `markspec:begin` |
 | Entry `markspec:end-list` | Hides that marker only; `markspec:begin` and `markspec:end` keep their chip |
-| Empty entry | Ignored: it does not hide every comment |
+| Entry `" markspec: "`, with spaces around it | Same as `markspec:`. A trailing space does not count either: `"note "` also hides `<!-- notebook -->` |
+| Empty entry, or an entry of spaces only | Ignored: it does not hide every comment |
 | Empty list (the default) | Same page as today |
 | Built-in tool comments (`markdownlint-`, `prettier-ignore`, `toc`, `/toc`, `cspell:`, `vale `) | Hidden as today, whatever the list holds: the list adds to them |
 | Comment starting with TODO, or the word TODO in the text, with the entry `TODO` | The green TODO chip stays |
@@ -48,17 +56,20 @@ From the owner, 2026-12-27 (`02-answers.md`):
 
 ## What changes
 
-Line numbers and names are those of `main` at `5f1d5c26`.
+File and function names are those of `main` at `1b846272`.
 
 ### The setting
 
-- `src/core/configuration/settingsRegistry.ts`: one more entry in `PREVIEW_SETTINGS`, a list of
-  strings, default `[]`. The intent gives `markdownOkfSchemaStudio.preview.hiddenComments` as a
-  working name (question 1); this specification uses it.
+- `src/core/configuration/settingsRegistry.ts`: one more entry in `PREVIEW_SETTINGS`,
+  `hiddenComments`, a list of strings, default `[]`. Its full name is
+  `markdownOkfSchemaStudio.preview.hiddenComments` (D5).
 - This is the first list setting: `SettingSchema.type` accepts only `boolean`, `number` and `string`.
   It gains the array type, with string items.
-- The value is normalized on read: a value that is not a list gives `[]`, and entries that are not
-  strings or are empty are dropped.
+- The value is normalized on read: a value that is not a list gives `[]`, entries that are not
+  strings are dropped, each entry is trimmed, and an entry with nothing left is dropped (D6). The
+  result is a new list.
+- The entry declares no `scope`, as `showComments`: VS Code then reads the user and workspace
+  settings, and no value per folder (D7).
 - The page does not need the value, so the entry has no `boot`.
 - Its `markdownDescription` (700 characters at most, checked by a test) says: prefixes, compared with
   the start of the comment, case-sensitive, no wildcard, an example with `markspec:`, and that TODO
@@ -110,18 +121,56 @@ render again: only a PlantUML change, or an outdated page, renders the document.
   condition copied as is would render nothing. The render must use the preview's own document in that
   case.
 
+### The embedded Studio
+
+The application passes the list when it creates the Studio (D9). The option's name and the moment it
+is read are question 1; this section follows its proposal.
+
+- `src/host-web/types.ts`: `StudioOptions` gains the optional `hiddenComments`, a list of strings. Its
+  doc comment, which is the contract of the API, says: prefixes, compared with the start of the
+  comment, case-sensitive, no wildcard; TODO chips and review threads are not affected; absent or
+  empty, every ordinary comment has its chip; read once, at creation.
+- `src/host-web/webStudio.ts`: `assertOptions` refuses a value that is given and is not a list of
+  strings, with a `TypeError` that names `hiddenComments`, as for the other options that are not valid
+  (`SwRS-MDOKFSTUDIO-EMBED-009`, S4). An empty string is a string: it is dropped, not refused (D6).
+  `createWebStudioParts` gives the list to `createWebHost`.
+- `src/host-web/webHost.ts`: `WebHostOptions` takes the list, and `settings.section` answers it for
+  the key `hiddenComments` of the preview section. Every other key keeps its default value. The session
+  then reads and normalizes the list as in VS Code, with no second path. The header comment of the
+  file ("no setting") follows.
+- The normalized list is a new plain array, so a later change of the application's own array has no
+  effect, and the list crosses to the render worker even when the application's array cannot be cloned
+  (a reactive proxy, for example).
+- Two Studios in one page each keep their own list. They share one render worker, so the list comes
+  with each render, never from a state of the worker.
+- `docs/embed/api.d.ts`: the committed copy of the public API, updated in the same pull request from
+  the file `just embed-api-check` builds.
+- `docs/embed/README.md`: the option in the "Use" example, and its rule in "Preferences and comments".
+- `examples/embed-vite/`: the sample application takes the list from its address, as `httpFiles` and
+  `expired`, and passes it to `createStudio`. A new fixture holds the three markers and one ordinary
+  comment, so the existing scenarios keep their documents. `OpenOptions` and `queryOf` in
+  `test/embed/sampleHarness.ts` follow, and so does the count of scenarios in `docs/embed/README.md`
+  when one is added.
+- The release that ships this change needs a section "Embedding API" in its notes, since
+  `docs/embed/api.d.ts` differs from the previous tag (`SwRS-MDOKFSTUDIO-DELIV-028`). The addition
+  breaks nothing. The section is written with the release, not in this pull request.
+
 ### Requirements and documentation
 
 - `SwRS-MDOKFSTUDIO-REVIEW-024`: the description and the normative text except listed comments, new
   scenarios cover the list and the settings change, S6 stays, and the verification notes name the new
-  tests. `@implements_req` and `@tests_req` markers follow. Then `just requirements-update` and a dated entry
-  in `requirements/tiers/log.md`.
+  tests. `@implements_req` and `@tests_req` markers follow.
+- `SwRS-MDOKFSTUDIO-EMBED-009`: a new scenario covers a Studio created with a list, and S4 names a
+  list that is not valid.
+- `StRS-MDOKFSTUDIO-REVIEW-004` stays unchanged (D8).
+- Then `just requirements-update` and a dated entry in `requirements/tiers/log.md`.
 - `docs/user/settings.md`: an entry for the setting, after `preview.showComments`, with the
   `markspec:` example. It says that a workspace value replaces the user's list, as VS Code does for
   any list.
 - `docs/user/review-comments.md`: the paragraph on `showComments` ("also hides the chips of ordinary
   HTML comments") points to the new setting for hiding only some of them.
-- `CHANGELOG.md`: one `feat` line under "Unreleased".
+- `CHANGELOG.md`: one `feat` line under "Unreleased", which names the setting and the option of the
+  embedded Studio.
 - The writing skill and the CFM specification do not change: no syntax is added, and neither
   describes tool comments.
 
@@ -139,19 +188,26 @@ owner posts on the issue, and any text other than the approved one needs its own
 - Hiding TODO chips or review threads by the list; any change of `preview.showComments` or of the
   Comments button.
 - Changing which comments are built-in tool comments.
+- A value of the setting per folder of a multi-root workspace (D7).
+- Any other setting for the embedded Studio, and a control in its page to edit the list.
+- The Copilot canvas (`src/host-web/canvasClient.ts`), which creates its Studio with no list
+  (question 2).
 - The PlantUML condition of `onSettingsChanged`, which has the same active-editor limit today.
 
 ## Evidence
 
-Values by host. The first four cells read the setting; the last has none.
+Values by host. VS Code reads the setting; the embedded Studio reads the option of `createStudio`.
 
-| Host | Setting | Expected | Point |
+| Host | List | Expected | Point |
 | --- | --- | --- | --- |
 | VS Code | Not set (shipped default) | Same page as today | C1 |
 | VS Code | `["markspec:"]` | The three markers show no chip | C2 |
 | VS Code | Wrong type (`"markspec:"`, `[1, ""]`) | Read as an empty list | C8 |
 | VS Code | Changed while a preview is open | The preview follows | C10 |
-| Embedded Studio (`src/host-web/webHost.ts`) | Every setting has its default value | Same page as today | C1 |
+| Embedded Studio | Option absent (shipped default) or `[]` | Same page as today | C19 |
+| Embedded Studio | `["markspec:"]` | The three markers show no chip | C19, C22 |
+| Embedded Studio | Not a list of strings (`"markspec:"`, `[1]`) | `createStudio` rejects with a `TypeError` | C20 |
+| Copilot canvas | None passed | Same page as today | C19 (option absent) |
 
 - **C1**: With an empty list, the rendered HTML of a document holding `markspec:` markers, ordinary
   comments, TODO comments, tool comments and a thread is the same as with no list given, and each
@@ -172,7 +228,8 @@ Values by host. The first four cells read the setting; the last has none.
 - **C7**: With `markspec:`, a marker in inline code and in a fenced code block is shown, and a marker
   in an included file is hidden.
 - **C8**: The configuration test covers the default `[]`, a value that is not a list, and entries that
-  are not strings or are empty. An empty entry hides no comment.
+  are not strings, are empty, hold only spaces, or have spaces around the prefix. An empty entry and an
+  entry of spaces hide no comment; `" markspec: "` hides what `markspec:` hides.
 - **C9**: Rendering the same text twice in one process, with a list and then without it, on a document
   large enough for the chunk cache, gives the chips of the second list. The placement `pageKey` and
   the shared render key differ for two different lists. Each test fails when the list is taken out of
@@ -190,26 +247,36 @@ Values by host. The first four cells read the setting; the last has none.
 - **C14**: The render worker applies the list: one test renders through the worker, not in process.
 - **C15**: `just check-settings` passes on the `package.json` of the head under test, and the contract
   tests of the settings (`test/security/package-contract.test.ts`,
-  `test/core/configuration/settingsRegistry.test.ts`) read that file.
-- **C16**: `just requirements-lint` and `just requirements-ids-check` pass, and the new scenarios of
-  `SwRS-MDOKFSTUDIO-REVIEW-024` have their tests.
+  `test/core/configuration/settingsRegistry.test.ts`) read that file. The entry has the name of D5 and
+  no `scope`.
+- **C16**: `just requirements-lint` and `just requirements-ids-check` pass, the new scenarios of
+  `SwRS-MDOKFSTUDIO-REVIEW-024` and `SwRS-MDOKFSTUDIO-EMBED-009` have their tests, and
+  `StRS-MDOKFSTUDIO-REVIEW-004` has no change in the pull request, generated blocks aside.
 - **C17**: The pull request shows the same document before and after, with `markspec:` markers and one
   ordinary comment. No image shows a username or a home folder.
 - **C18**: `just check` passes once on the rebased head, and the pull request CI is green at that commit.
+- **C19**: In the tests of the web host (`test/host-web/`), a Studio created with `["markspec:"]` shows
+  no chip for the three markers and keeps the chip of an ordinary comment. A Studio created with no
+  list, or with `[]`, shows the page of today. The list still holds after `setText` and `refresh()`,
+  and after the application changes its own array. Two Studios with different lists each follow their
+  own. The host answers the default value for every other setting.
+- **C20**: `createStudio` with `hiddenComments` set to a string, or to a list holding a number, rejects
+  with a `TypeError` that names the option, and reads nothing from the application. The cases join the
+  list of refused options in `test/host-web/entry.test.ts`. `["", " "]` is accepted and hides nothing.
+- **C21**: `just embed-api-check` passes with the option in `docs/embed/api.d.ts`, at the head under
+  test.
+- **C22**: `just ci-embed` passes: in Chromium, the sample application built against the packed package
+  shows the fixture without the chips of its markers when it passes `markspec:`, and with them when it
+  passes no list. This render goes through the package's own render worker.
 
 ## Questions for the Chief of Staff
 
-1. **Name.** Is `markdownOkfSchemaStudio.preview.hiddenComments` final? The intent calls it a working
-   name, and the approved issue comment names no setting. Proposal: keep it.
-2. **Spaces in an entry.** The comment text is trimmed, but the answers say nothing of the entry:
-   untrimmed, `" markspec:"` never matches and an entry of spaces only hides nothing. Proposal: trim
-   each entry and drop it if nothing is left.
-3. **Where it can be set.** Proposal: as the other preview settings with no declared scope, in the
-   user settings and in the workspace settings. The preview settings are read without a document
-   address, so a value per folder of a multi-root workspace would need more work.
-4. **Stakeholder requirement.** `StRS-MDOKFSTUDIO-REVIEW-004` is approved, and its normative text shows
-   every HTML comment as a chip, with "comments used by tools such as linters stay hidden" as a
-   constraint. Does that line cover the list, so that the file stays as it is? Proposal: yes. Adding
-   the setting to it would need the owner's approval again.
-5. **Embedded Studio.** It has no settings, so its pages keep the chips. Is that accepted for this
-   change? Proposal: yes.
+1. **Shape of the embedded option.** The owner asked that the application can pass the list; the
+   answers do not name the option or say when it is read. Proposal: `hiddenComments` in the options of
+   `createStudio`, as in the setting, read once at creation, as `userName`. To change the list, the
+   application disposes the Studio and creates it again. The alternative is a method such as
+   `setHiddenComments`, as `setTheme`: a second addition to the public API, with its own render,
+   requirement and tests.
+2. **Copilot canvas.** It is a page of this project built on the embedded Studio, with no setting of its
+   own. Does it stay without a list in this change? Proposal: yes. A list there would need a place to
+   write it, which no answer gives.
