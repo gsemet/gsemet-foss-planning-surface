@@ -1,0 +1,3693 @@
+{
+  "implemented": {
+    "SwRS-OKFSCHEMA-CORE-010": [
+      "src/okf_schema/_internal/utils.py",
+      "src/okf_schema/api.py"
+    ],
+    "SwRS-OKFSCHEMA-CORE-006": [
+      "src/okf_schema/_internal/utils.py",
+      "src/okf_schema/api.py",
+      "src/okf_schema/cli.py",
+      "src/okf_schema/validator.py"
+    ],
+    "SwRS-OKFSCHEMA-CORE-001": [
+      "src/okf_schema/_internal/utils.py",
+      "src/okf_schema/api.py",
+      "src/okf_schema/cli.py",
+      "src/okf_schema/schemas/__init__.py",
+      "src/okf_schema/validator.py"
+    ],
+    "SwRS-OKFSCHEMA-CORE-005": [
+      "src/okf_schema/_internal/utils.py",
+      "src/okf_schema/api.py",
+      "src/okf_schema/cli.py"
+    ],
+    "SwRS-OKFSCHEMA-CORE-003": [
+      "src/okf_schema/_internal/yaml.py",
+      "src/okf_schema/api.py",
+      "src/okf_schema/cli.py",
+      "src/okf_schema/formatter.py"
+    ],
+    "SwRS-OKFSCHEMA-CORE-004": [
+      "src/okf_schema/api.py",
+      "src/okf_schema/cli.py"
+    ],
+    "SwRS-OKFSCHEMA-CORE-002": [
+      "src/okf_schema/cli.py"
+    ],
+    "SwRS-OKFSCHEMA-CORE-007": [
+      "src/okf_schema/file_links.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFKB-006": [
+      "src/okf_schema/formatter.py",
+      "src/okf_schema/validator.py",
+      "src/okf_schema/okfkb/derivations.py"
+    ],
+    "SwRS-OKFSCHEMA-CORE-009": [
+      "src/okf_schema/projection.py",
+      "src/okf_schema/validator.py"
+    ],
+    "SwRS-OKFSCHEMA-CORE-008": [
+      "src/okf_schema/validator.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFKB-001": [
+      "src/okf_schema/okfkb/cli.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFKB-002": [
+      "src/okf_schema/okfkb/cli.py",
+      "src/okf_schema/okfkb/install.py",
+      "src/okf_schema/okfkb/patterns.py",
+      "src/okf_schema/okfkb/scaffold.py",
+      "src/okf_schema/skill_installer.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFKB-003": [
+      "src/okf_schema/okfkb/cli.py",
+      "src/okf_schema/okfkb/finding.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFKB-004": [
+      "src/okf_schema/okfkb/cli.py",
+      "src/okf_schema/okfkb/navigate.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFKB-005": [
+      "skills/okfkb-distill/SKILL.md"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-014": [
+      "src/okf_schema/okfreq/cli.py",
+      "src/okf_schema/okfreq/core.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-001": [
+      "src/okf_schema/okfreq/cli.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-021": [
+      "src/okf_schema/okfreq/cli.py",
+      "src/okf_schema/okfreq/trace_compare.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-006": [
+      "src/okf_schema/okfreq/cli.py",
+      "src/okf_schema/okfreq/core.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-016": [
+      "src/okf_schema/okfreq/cli.py",
+      "src/okf_schema/okfreq/html_manifest.py",
+      "src/okf_schema/okfreq/html_metro.py",
+      "src/okf_schema/okfreq/html_model.py",
+      "src/okf_schema/okfreq/html_pages.py",
+      "src/okf_schema/okfreq/html_report.py",
+      "src/okf_schema/okfreq/html_single.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-018": [
+      "src/okf_schema/okfreq/cli.py",
+      "src/okf_schema/okfreq/html_common.py",
+      "src/okf_schema/okfreq/html_manifest.py",
+      "src/okf_schema/okfreq/html_report.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-007": [
+      "src/okf_schema/okfreq/cli.py",
+      "src/okf_schema/okfreq/core.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-013": [
+      "src/okf_schema/okfreq/core.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-017": [
+      "src/okf_schema/okfreq/core.py",
+      "src/okf_schema/okfreq/html_common.py",
+      "src/okf_schema/okfreq/html_pages.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-023": [
+      "src/okf_schema/okfreq/core.py",
+      "src/okf_schema/okfreq/html_common.py",
+      "src/okf_schema/okfreq/html_manifest.py",
+      "src/okf_schema/okfreq/html_pages.py",
+      "src/okf_schema/okfreq/html_single.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-002": [
+      "src/okf_schema/okfreq/core.py",
+      "src/okf_schema/data/requirements/guidelines/requirements.guidelines.md"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-011": [
+      "src/okf_schema/okfreq/core.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-003": [
+      "src/okf_schema/okfreq/core.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-015": [
+      "src/okf_schema/okfreq/core.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-012": [
+      "src/okf_schema/okfreq/core.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-005": [
+      "src/okf_schema/okfreq/core.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-004": [
+      "src/okf_schema/okfreq/core.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-020": [
+      "src/okf_schema/okfreq/html_diagrams.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-019": [
+      "src/okf_schema/okfreq/html_pages.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-009": [
+      "src/okf_schema/okfreq/navigation.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-008": [
+      "skills/okfreq/SKILL.md",
+      "skills/okfreq-gardening/SKILL.md",
+      "examples/okfreq-examples/showcase.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-010": [
+      "skills/okfreq-setup/SKILL.md"
+    ]
+  },
+  "tested": {
+    "SwRS-OKFSCHEMA-CORE-001": [
+      "tests/test_api.py",
+      "tests/test_cli_core.py",
+      "tests/test_internal.py",
+      "tests/test_okf03_lint_output.py",
+      "tests/test_okf03_rules.py",
+      "tests/test_validator.py"
+    ],
+    "SwRS-OKFSCHEMA-CORE-005": [
+      "tests/test_api.py",
+      "tests/test_cli_remaining.py"
+    ],
+    "SwRS-OKFSCHEMA-CORE-006": [
+      "tests/test_api.py",
+      "tests/test_cli_remaining.py",
+      "tests/test_okf03_lint_output.py",
+      "tests/test_okf03_rules.py",
+      "tests/test_okf2_compliance.py"
+    ],
+    "SwRS-OKFSCHEMA-CORE-010": [
+      "tests/test_api.py",
+      "tests/test_cli_remaining.py",
+      "tests/test_edge_cases.py",
+      "tests/test_okf03_boundary.py"
+    ],
+    "SwRS-OKFSCHEMA-CORE-004": [
+      "tests/test_api.py",
+      "tests/test_cli_remaining.py",
+      "tests/test_okf03_rules.py",
+      "tests/test_kb_cli.py"
+    ],
+    "SwRS-OKFSCHEMA-CORE-003": [
+      "tests/test_api.py",
+      "tests/test_cli_core.py",
+      "tests/test_formatter.py",
+      "tests/test_okf03_lint_output.py"
+    ],
+    "SwRS-OKFSCHEMA-CORE-008": [
+      "tests/test_api.py",
+      "tests/test_cli_core.py",
+      "tests/test_validator.py",
+      "tests/test_okfreq.py"
+    ],
+    "SwRS-OKFSCHEMA-CORE-002": [
+      "tests/test_cli_core.py",
+      "tests/test_okf03_rules.py"
+    ],
+    "SwRS-OKFSCHEMA-CORE-007": [
+      "tests/test_file_links.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-005": [
+      "tests/test_file_links.py",
+      "tests/test_examples.py",
+      "tests/test_okfreq.py",
+      "tests/test_okfreq_cli.py",
+      "tests/test_project_contract.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFKB-002": [
+      "tests/test_integration.py",
+      "tests/test_kb_cli.py",
+      "tests/test_kb_install.py",
+      "tests/test_kb_scaffold.py",
+      "tests/test_skill_installer.py",
+      "tests/test_shipped_files.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-008": [
+      "tests/test_examples.py",
+      "tests/test_skill_resources.py",
+      "tests/test_tutorial_okfreq.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-011": [
+      "tests/test_examples.py",
+      "tests/test_okfreq.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-012": [
+      "tests/test_examples.py",
+      "tests/test_okfreq.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-014": [
+      "tests/test_examples.py",
+      "tests/test_okfreq.py",
+      "tests/test_okfreq_boundary.py",
+      "tests/test_okfreq_projection.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-021": [
+      "tests/test_examples.py",
+      "tests/test_okfreq_trace_compare.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-023": [
+      "tests/test_examples.py",
+      "tests/test_skill_resources.py",
+      "tests/test_okfreq_conformance.py",
+      "tests/test_project_contract.py"
+    ],
+    "SwRS-OKFSCHEMA-CORE-009": [
+      "tests/test_projection.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFKB-006": [
+      "tests/test_projection.py",
+      "tests/test_kb_derivations.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFKB-001": [
+      "tests/test_kb_cli.py",
+      "tests/test_kb_navigate.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFKB-003": [
+      "tests/test_kb_finding.py",
+      "tests/test_tutorial_okfkb.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFKB-004": [
+      "tests/test_kb_navigate.py",
+      "tests/test_shipped_files.py",
+      "tests/test_tutorial_okfkb.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-001": [
+      "tests/test_shipped_files.py",
+      "tests/test_okfreq.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-010": [
+      "tests/test_skill_resources.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-002": [
+      "tests/test_skill_resources.py",
+      "tests/test_okfreq.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-003": [
+      "tests/test_okfreq.py",
+      "tests/test_okfreq_trace_compare.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-004": [
+      "tests/test_okfreq.py",
+      "tests/test_okfreq_format_names.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-007": [
+      "tests/test_okfreq.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-006": [
+      "tests/test_okfreq.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-013": [
+      "tests/test_okfreq.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-017": [
+      "tests/test_okfreq.py",
+      "tests/test_acceptance_okfreq.py",
+      "tests/test_okfreq_cli.py",
+      "tests/test_okfreq_html_report.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-016": [
+      "tests/test_acceptance_okfreq.py",
+      "tests/test_okfreq_html_report.py",
+      "tests/test_okfreq_html_metro.py",
+      "tests/test_okfreq_html_cli.py",
+      "tests/test_okfreq_html_stylesheet.py",
+      "tests/test_okfreq_html_example.py",
+      "tests/test_okfreq_html_example_colours.py",
+      "tests/test_okfreq_manifest_contract.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-015": [
+      "tests/test_okfreq_acceptance_paths.py",
+      "tests/test_okfreq_acceptance_paths_cli.py",
+      "tests/test_okfreq_docs.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-009": [
+      "tests/test_requirement_indexes.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-018": [
+      "tests/test_okfreq_html_report.py",
+      "tests/test_okfreq_format_names.py",
+      "tests/test_okfreq_embeddable_example.py",
+      "tests/test_okfreq_manifest_contract.py",
+      "tests/test_okfreq_html_diagrams.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-019": [
+      "tests/test_okfreq_html_metro.py",
+      "tests/test_okfreq_html_stylesheet.py",
+      "tests/test_okfreq_page_to_copy.py"
+    ],
+    "SwRS-OKFSCHEMA-OKFREQ-020": [
+      "tests/test_okfreq_html_diagrams.py",
+      "tests/test_docs_okfreq_report.py"
+    ]
+  },
+  "validation_tests": {
+    "StRS-OKFSCHEMA-CORE-003": [
+      "tests/test_file_links.py"
+    ],
+    "StRS-OKFSCHEMA-CORE-002": [
+      "tests/test_integration.py"
+    ],
+    "StRS-OKFSCHEMA-CORE-001": [
+      "tests/test_integration.py"
+    ],
+    "StRS-OKFSCHEMA-OKFKB-001": [
+      "tests/test_integration.py"
+    ],
+    "StRS-OKFSCHEMA-OKFREQ-001": [
+      "tests/test_examples.py",
+      "tests/test_okfreq.py"
+    ]
+  },
+  "accepted": {
+    "StRS-OKFSCHEMA-CORE-001": [
+      "tests/test_acceptance_core.py"
+    ],
+    "StRS-OKFSCHEMA-CORE-002": [
+      "tests/test_acceptance_core.py"
+    ],
+    "StRS-OKFSCHEMA-CORE-003": [
+      "tests/test_acceptance_core.py"
+    ],
+    "StRS-OKFSCHEMA-OKFKB-001": [
+      "tests/test_acceptance_okfkb.py"
+    ],
+    "StRS-OKFSCHEMA-OKFREQ-001": [
+      "tests/test_acceptance_okfreq.py"
+    ]
+  },
+  "scenario_markers": [
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-001",
+      "fragment": "S1",
+      "file": "tests/test_api.py",
+      "line": 54
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-001",
+      "fragment": "S2",
+      "file": "tests/test_api.py",
+      "line": 62
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-005",
+      "fragment": "S1",
+      "file": "tests/test_api.py",
+      "line": 482
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-005",
+      "fragment": "S2",
+      "file": "tests/test_api.py",
+      "line": 501
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-006",
+      "fragment": "S1",
+      "file": "tests/test_api.py",
+      "line": 528
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-006",
+      "fragment": "S2",
+      "file": "tests/test_api.py",
+      "line": 545
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-005",
+      "fragment": "S5",
+      "file": "tests/test_api.py",
+      "line": 605
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-006",
+      "fragment": "S5",
+      "file": "tests/test_api.py",
+      "line": 695
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-005",
+      "fragment": "S3",
+      "file": "tests/test_api.py",
+      "line": 765
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-010",
+      "fragment": "S1",
+      "file": "tests/test_api.py",
+      "line": 819
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-010",
+      "fragment": "S3",
+      "file": "tests/test_api.py",
+      "line": 852
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-005",
+      "fragment": "S4",
+      "file": "tests/test_api.py",
+      "line": 853
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-010",
+      "fragment": "S2",
+      "file": "tests/test_api.py",
+      "line": 872
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-004",
+      "fragment": "S1",
+      "file": "tests/test_api.py",
+      "line": 976
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-004",
+      "fragment": "S6",
+      "file": "tests/test_api.py",
+      "line": 1106
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-004",
+      "fragment": "S3",
+      "file": "tests/test_api.py",
+      "line": 1384
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-004",
+      "fragment": "S7",
+      "file": "tests/test_api.py",
+      "line": 2385
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-003",
+      "fragment": "S1",
+      "file": "tests/test_api.py",
+      "line": 2876
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-003",
+      "fragment": "S2",
+      "file": "tests/test_api.py",
+      "line": 2892
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-004",
+      "fragment": "S4",
+      "file": "tests/test_api.py",
+      "line": 3011
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-004",
+      "fragment": "S2",
+      "file": "tests/test_api.py",
+      "line": 3041
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-008",
+      "fragment": "S1",
+      "file": "tests/test_api.py",
+      "line": 3341
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-008",
+      "fragment": "S2",
+      "file": "tests/test_api.py",
+      "line": 3342
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-002",
+      "fragment": "S1",
+      "file": "tests/test_cli_core.py",
+      "line": 190
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-002",
+      "fragment": "S2",
+      "file": "tests/test_cli_core.py",
+      "line": 226
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-002",
+      "fragment": "S4",
+      "file": "tests/test_cli_core.py",
+      "line": 257
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-002",
+      "fragment": "S5",
+      "file": "tests/test_cli_core.py",
+      "line": 525
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-001",
+      "fragment": "S1",
+      "file": "tests/test_cli_core.py",
+      "line": 679
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-001",
+      "fragment": "S2",
+      "file": "tests/test_cli_core.py",
+      "line": 688
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-001",
+      "fragment": "S3",
+      "file": "tests/test_cli_core.py",
+      "line": 698
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-008",
+      "fragment": "S1",
+      "file": "tests/test_cli_core.py",
+      "line": 776
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-008",
+      "fragment": "S2",
+      "file": "tests/test_cli_core.py",
+      "line": 787
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-001",
+      "fragment": "S4",
+      "file": "tests/test_cli_core.py",
+      "line": 815
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-003",
+      "fragment": "S1",
+      "file": "tests/test_cli_core.py",
+      "line": 846
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-003",
+      "fragment": "S2",
+      "file": "tests/test_cli_core.py",
+      "line": 881
+    },
+    {
+      "marker": "accepts",
+      "id": "StRS-OKFSCHEMA-CORE-001",
+      "fragment": "S1",
+      "file": "tests/test_acceptance_core.py",
+      "line": 81
+    },
+    {
+      "marker": "accepts",
+      "id": "StRS-OKFSCHEMA-CORE-001",
+      "fragment": "S2",
+      "file": "tests/test_acceptance_core.py",
+      "line": 100
+    },
+    {
+      "marker": "accepts",
+      "id": "StRS-OKFSCHEMA-CORE-002",
+      "fragment": "S1",
+      "file": "tests/test_acceptance_core.py",
+      "line": 123
+    },
+    {
+      "marker": "accepts",
+      "id": "StRS-OKFSCHEMA-CORE-002",
+      "fragment": "S2",
+      "file": "tests/test_acceptance_core.py",
+      "line": 166
+    },
+    {
+      "marker": "accepts",
+      "id": "StRS-OKFSCHEMA-CORE-002",
+      "fragment": "S3",
+      "file": "tests/test_acceptance_core.py",
+      "line": 271
+    },
+    {
+      "marker": "accepts",
+      "id": "StRS-OKFSCHEMA-CORE-003",
+      "fragment": "S1",
+      "file": "tests/test_acceptance_core.py",
+      "line": 354
+    },
+    {
+      "marker": "accepts",
+      "id": "StRS-OKFSCHEMA-CORE-003",
+      "fragment": "S2",
+      "file": "tests/test_acceptance_core.py",
+      "line": 410
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-005",
+      "fragment": "S1",
+      "file": "tests/test_cli_remaining.py",
+      "line": 99
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-005",
+      "fragment": "S2",
+      "file": "tests/test_cli_remaining.py",
+      "line": 126
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-005",
+      "fragment": "S3",
+      "file": "tests/test_cli_remaining.py",
+      "line": 168
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-010",
+      "fragment": "S1",
+      "file": "tests/test_cli_remaining.py",
+      "line": 191
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-005",
+      "fragment": "S4",
+      "file": "tests/test_cli_remaining.py",
+      "line": 203
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-005",
+      "fragment": "S5",
+      "file": "tests/test_cli_remaining.py",
+      "line": 224
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-006",
+      "fragment": "S6",
+      "file": "tests/test_cli_remaining.py",
+      "line": 316
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-006",
+      "fragment": "S7",
+      "file": "tests/test_cli_remaining.py",
+      "line": 432
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-006",
+      "fragment": "S8",
+      "file": "tests/test_cli_remaining.py",
+      "line": 464
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-004",
+      "fragment": "S7",
+      "file": "tests/test_cli_remaining.py",
+      "line": 526
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-004",
+      "fragment": "S6",
+      "file": "tests/test_cli_remaining.py",
+      "line": 546
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-006",
+      "fragment": "S5",
+      "file": "tests/test_cli_remaining.py",
+      "line": 760
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-010",
+      "fragment": "S3",
+      "file": "tests/test_edge_cases.py",
+      "line": 282
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-007",
+      "fragment": "S1",
+      "file": "tests/test_file_links.py",
+      "line": 137
+    },
+    {
+      "marker": "tests",
+      "id": "StRS-OKFSCHEMA-CORE-003",
+      "fragment": "S1",
+      "file": "tests/test_file_links.py",
+      "line": 290
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-007",
+      "fragment": "S2",
+      "file": "tests/test_file_links.py",
+      "line": 743
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-007",
+      "fragment": "S3",
+      "file": "tests/test_file_links.py",
+      "line": 922
+    },
+    {
+      "marker": "tests",
+      "id": "StRS-OKFSCHEMA-CORE-003",
+      "fragment": "S2",
+      "file": "tests/test_file_links.py",
+      "line": 942
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-005",
+      "fragment": "S4",
+      "file": "tests/test_file_links.py",
+      "line": 1105
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-005",
+      "fragment": "S5",
+      "file": "tests/test_file_links.py",
+      "line": 1106
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-007",
+      "fragment": "S4",
+      "file": "tests/test_file_links.py",
+      "line": 1211
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-007",
+      "fragment": "S5",
+      "file": "tests/test_file_links.py",
+      "line": 1276
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-003",
+      "fragment": "S4",
+      "file": "tests/test_formatter.py",
+      "line": 27
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-003",
+      "fragment": "S1",
+      "file": "tests/test_formatter.py",
+      "line": 41
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-003",
+      "fragment": "S2",
+      "file": "tests/test_formatter.py",
+      "line": 89
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-003",
+      "fragment": "S3",
+      "file": "tests/test_formatter.py",
+      "line": 591
+    },
+    {
+      "marker": "tests",
+      "id": "StRS-OKFSCHEMA-CORE-002",
+      "fragment": "S2",
+      "file": "tests/test_integration.py",
+      "line": 144
+    },
+    {
+      "marker": "tests",
+      "id": "StRS-OKFSCHEMA-CORE-001",
+      "fragment": "S1",
+      "file": "tests/test_integration.py",
+      "line": 290
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFKB-002",
+      "fragment": "S1",
+      "file": "tests/test_integration.py",
+      "line": 463
+    },
+    {
+      "marker": "tests",
+      "id": "StRS-OKFSCHEMA-OKFKB-001",
+      "fragment": "S2",
+      "file": "tests/test_integration.py",
+      "line": 494
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-001",
+      "fragment": "S4",
+      "file": "tests/test_internal.py",
+      "line": 381
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-010",
+      "fragment": "S4",
+      "file": "tests/test_okf03_boundary.py",
+      "line": 87
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-006",
+      "fragment": "S12",
+      "file": "tests/test_okf03_lint_output.py",
+      "line": 54
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-006",
+      "fragment": "S11",
+      "file": "tests/test_okf03_lint_output.py",
+      "line": 218
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-003",
+      "fragment": "S5",
+      "file": "tests/test_okf03_lint_output.py",
+      "line": 273
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-001",
+      "fragment": "S9",
+      "file": "tests/test_okf03_lint_output.py",
+      "line": 336
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-001",
+      "fragment": "S5",
+      "file": "tests/test_okf03_rules.py",
+      "line": 100
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-001",
+      "fragment": "S8",
+      "file": "tests/test_okf03_rules.py",
+      "line": 226
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-001",
+      "fragment": "S6",
+      "file": "tests/test_okf03_rules.py",
+      "line": 321
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-004",
+      "fragment": "S5",
+      "file": "tests/test_okf03_rules.py",
+      "line": 361
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-006",
+      "fragment": "S11",
+      "file": "tests/test_okf03_rules.py",
+      "line": 484
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-006",
+      "fragment": "S9",
+      "file": "tests/test_okf03_rules.py",
+      "line": 585
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-006",
+      "fragment": "S6",
+      "file": "tests/test_okf03_rules.py",
+      "line": 683
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-006",
+      "fragment": "S2",
+      "file": "tests/test_okf03_rules.py",
+      "line": 760
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-006",
+      "fragment": "S3",
+      "file": "tests/test_okf03_rules.py",
+      "line": 800
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-001",
+      "fragment": "S7",
+      "file": "tests/test_okf03_rules.py",
+      "line": 844
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-006",
+      "fragment": "S10",
+      "file": "tests/test_okf03_rules.py",
+      "line": 928
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-002",
+      "fragment": "S3",
+      "file": "tests/test_okf03_rules.py",
+      "line": 967
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-006",
+      "fragment": "S1",
+      "file": "tests/test_okf2_compliance.py",
+      "line": 36
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-006",
+      "fragment": "S5",
+      "file": "tests/test_okf2_compliance.py",
+      "line": 48
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-006",
+      "fragment": "S2",
+      "file": "tests/test_okf2_compliance.py",
+      "line": 145
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-006",
+      "fragment": "S3",
+      "file": "tests/test_okf2_compliance.py",
+      "line": 196
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-006",
+      "fragment": "S4",
+      "file": "tests/test_okf2_compliance.py",
+      "line": 223
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-008",
+      "fragment": "S3",
+      "file": "tests/test_validator.py",
+      "line": 68
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-008",
+      "fragment": "S1",
+      "file": "tests/test_validator.py",
+      "line": 109
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-008",
+      "fragment": "S2",
+      "file": "tests/test_validator.py",
+      "line": 132
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-001",
+      "fragment": "S2",
+      "file": "tests/test_validator.py",
+      "line": 407
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-001",
+      "fragment": "S4",
+      "file": "tests/test_validator.py",
+      "line": 775
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-001",
+      "fragment": "S1",
+      "file": "tests/test_validator.py",
+      "line": 893
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-001",
+      "fragment": "S3",
+      "file": "tests/test_validator.py",
+      "line": 1110
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-008",
+      "fragment": "S3",
+      "file": "tests/test_examples.py",
+      "line": 21
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-011",
+      "fragment": "S1",
+      "file": "tests/test_examples.py",
+      "line": 22
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-011",
+      "fragment": "S2",
+      "file": "tests/test_examples.py",
+      "line": 23
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-012",
+      "fragment": "S1",
+      "file": "tests/test_examples.py",
+      "line": 24
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-012",
+      "fragment": "S2",
+      "file": "tests/test_examples.py",
+      "line": 25
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-012",
+      "fragment": "S3",
+      "file": "tests/test_examples.py",
+      "line": 26
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-012",
+      "fragment": "S4",
+      "file": "tests/test_examples.py",
+      "line": 27
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-014",
+      "fragment": "S1",
+      "file": "tests/test_examples.py",
+      "line": 28
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-005",
+      "fragment": "S7",
+      "file": "tests/test_examples.py",
+      "line": 29
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-021",
+      "fragment": "S1",
+      "file": "tests/test_examples.py",
+      "line": 30
+    },
+    {
+      "marker": "tests",
+      "id": "StRS-OKFSCHEMA-OKFREQ-001",
+      "fragment": "S1",
+      "file": "tests/test_examples.py",
+      "line": 31
+    },
+    {
+      "marker": "tests",
+      "id": "StRS-OKFSCHEMA-OKFREQ-001",
+      "fragment": "S2",
+      "file": "tests/test_examples.py",
+      "line": 32
+    },
+    {
+      "marker": "tests",
+      "id": "StRS-OKFSCHEMA-OKFREQ-001",
+      "fragment": "S3",
+      "file": "tests/test_examples.py",
+      "line": 33
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-023",
+      "fragment": "S1",
+      "file": "tests/test_examples.py",
+      "line": 88
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-009",
+      "fragment": "S1",
+      "file": "tests/test_projection.py",
+      "line": 72
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-009",
+      "fragment": "S3",
+      "file": "tests/test_projection.py",
+      "line": 145
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-009",
+      "fragment": "S2",
+      "file": "tests/test_projection.py",
+      "line": 212
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFKB-006",
+      "fragment": "S2",
+      "file": "tests/test_projection.py",
+      "line": 337
+    },
+    {
+      "marker": "accepts",
+      "id": "StRS-OKFSCHEMA-OKFKB-001",
+      "fragment": "S1",
+      "file": "tests/test_acceptance_okfkb.py",
+      "line": 58
+    },
+    {
+      "marker": "accepts",
+      "id": "StRS-OKFSCHEMA-OKFKB-001",
+      "fragment": "S2",
+      "file": "tests/test_acceptance_okfkb.py",
+      "line": 98
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFKB-002",
+      "fragment": "S1",
+      "file": "tests/test_kb_cli.py",
+      "line": 79
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFKB-001",
+      "fragment": "S2",
+      "file": "tests/test_kb_cli.py",
+      "line": 110
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFKB-001",
+      "fragment": "S3",
+      "file": "tests/test_kb_cli.py",
+      "line": 264
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFKB-001",
+      "fragment": "S4",
+      "file": "tests/test_kb_cli.py",
+      "line": 265
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-004",
+      "fragment": "S7",
+      "file": "tests/test_kb_cli.py",
+      "line": 377
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-004",
+      "fragment": "S6",
+      "file": "tests/test_kb_cli.py",
+      "line": 401
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-004",
+      "fragment": "S4",
+      "file": "tests/test_kb_cli.py",
+      "line": 506
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-004",
+      "fragment": "S2",
+      "file": "tests/test_kb_cli.py",
+      "line": 530
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFKB-006",
+      "fragment": "S1",
+      "file": "tests/test_kb_derivations.py",
+      "line": 63
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFKB-006",
+      "fragment": "S3",
+      "file": "tests/test_kb_derivations.py",
+      "line": 97
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFKB-003",
+      "fragment": "S1",
+      "file": "tests/test_kb_finding.py",
+      "line": 48
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFKB-003",
+      "fragment": "S2",
+      "file": "tests/test_kb_finding.py",
+      "line": 178
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFKB-002",
+      "fragment": "S2",
+      "file": "tests/test_kb_install.py",
+      "line": 26
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFKB-004",
+      "fragment": "S1",
+      "file": "tests/test_kb_navigate.py",
+      "line": 144
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFKB-004",
+      "fragment": "S2",
+      "file": "tests/test_kb_navigate.py",
+      "line": 532
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFKB-001",
+      "fragment": "S1",
+      "file": "tests/test_kb_navigate.py",
+      "line": 542
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFKB-002",
+      "fragment": "S1",
+      "file": "tests/test_kb_scaffold.py",
+      "line": 50
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFKB-002",
+      "fragment": "S3",
+      "file": "tests/test_kb_scaffold.py",
+      "line": 143
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFKB-002",
+      "fragment": "S2",
+      "file": "tests/test_skill_installer.py",
+      "line": 124
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFKB-002",
+      "fragment": "S4",
+      "file": "tests/test_shipped_files.py",
+      "line": 47
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFKB-004",
+      "fragment": "S3",
+      "file": "tests/test_shipped_files.py",
+      "line": 110
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-001",
+      "fragment": "S3",
+      "file": "tests/test_shipped_files.py",
+      "line": 125
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-008",
+      "fragment": "S1",
+      "file": "tests/test_skill_resources.py",
+      "line": 283
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-008",
+      "fragment": "S2",
+      "file": "tests/test_skill_resources.py",
+      "line": 317
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-010",
+      "fragment": "S1",
+      "file": "tests/test_skill_resources.py",
+      "line": 337
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-010",
+      "fragment": "S2",
+      "file": "tests/test_skill_resources.py",
+      "line": 338
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-010",
+      "fragment": "S3",
+      "file": "tests/test_skill_resources.py",
+      "line": 339
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-002",
+      "fragment": "S5",
+      "file": "tests/test_skill_resources.py",
+      "line": 454
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-023",
+      "fragment": "S8",
+      "file": "tests/test_skill_resources.py",
+      "line": 455
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-008",
+      "fragment": "S5",
+      "file": "tests/test_skill_resources.py",
+      "line": 569
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFKB-003",
+      "fragment": "S1",
+      "file": "tests/test_tutorial_okfkb.py",
+      "line": 18
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFKB-004",
+      "fragment": "S1",
+      "file": "tests/test_tutorial_okfkb.py",
+      "line": 19
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-002",
+      "fragment": "S1",
+      "file": "tests/test_okfreq.py",
+      "line": 79
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-002",
+      "fragment": "S2",
+      "file": "tests/test_okfreq.py",
+      "line": 80
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-002",
+      "fragment": "S3",
+      "file": "tests/test_okfreq.py",
+      "line": 81
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-003",
+      "fragment": "S2",
+      "file": "tests/test_okfreq.py",
+      "line": 234
+    },
+    {
+      "marker": "tests",
+      "id": "StRS-OKFSCHEMA-OKFREQ-001",
+      "fragment": "S3",
+      "file": "tests/test_okfreq.py",
+      "line": 291
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-004",
+      "fragment": "S1",
+      "file": "tests/test_okfreq.py",
+      "line": 292
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-001",
+      "fragment": "S1",
+      "file": "tests/test_okfreq.py",
+      "line": 293
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-007",
+      "fragment": "S1",
+      "file": "tests/test_okfreq.py",
+      "line": 483
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-001",
+      "fragment": "S4",
+      "file": "tests/test_okfreq.py",
+      "line": 613
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-003",
+      "fragment": "S3",
+      "file": "tests/test_okfreq.py",
+      "line": 763
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-003",
+      "fragment": "S1",
+      "file": "tests/test_okfreq.py",
+      "line": 792
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-001",
+      "fragment": "S2",
+      "file": "tests/test_okfreq.py",
+      "line": 1009
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-007",
+      "fragment": "S2",
+      "file": "tests/test_okfreq.py",
+      "line": 1010
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-006",
+      "fragment": "S1",
+      "file": "tests/test_okfreq.py",
+      "line": 1117
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-006",
+      "fragment": "S2",
+      "file": "tests/test_okfreq.py",
+      "line": 1118
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-005",
+      "fragment": "S2",
+      "file": "tests/test_okfreq.py",
+      "line": 1162
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-008",
+      "fragment": "S1",
+      "file": "tests/test_okfreq.py",
+      "line": 1221
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-CORE-008",
+      "fragment": "S2",
+      "file": "tests/test_okfreq.py",
+      "line": 1222
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-002",
+      "fragment": "S4",
+      "file": "tests/test_okfreq.py",
+      "line": 1274
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-011",
+      "fragment": "S1",
+      "file": "tests/test_okfreq.py",
+      "line": 1288
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-011",
+      "fragment": "S2",
+      "file": "tests/test_okfreq.py",
+      "line": 1334
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-011",
+      "fragment": "S3",
+      "file": "tests/test_okfreq.py",
+      "line": 1391
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-012",
+      "fragment": "S1",
+      "file": "tests/test_okfreq.py",
+      "line": 1537
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-012",
+      "fragment": "S4",
+      "file": "tests/test_okfreq.py",
+      "line": 1602
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-012",
+      "fragment": "S3",
+      "file": "tests/test_okfreq.py",
+      "line": 1745
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-012",
+      "fragment": "S5",
+      "file": "tests/test_okfreq.py",
+      "line": 1809
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-012",
+      "fragment": "S2",
+      "file": "tests/test_okfreq.py",
+      "line": 1875
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-004",
+      "fragment": "S2",
+      "file": "tests/test_okfreq.py",
+      "line": 1914
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-012",
+      "fragment": "S6",
+      "file": "tests/test_okfreq.py",
+      "line": 1915
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-013",
+      "fragment": "S1",
+      "file": "tests/test_okfreq.py",
+      "line": 2025
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-013",
+      "fragment": "S4",
+      "file": "tests/test_okfreq.py",
+      "line": 2026
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-013",
+      "fragment": "S5",
+      "file": "tests/test_okfreq.py",
+      "line": 2078
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-013",
+      "fragment": "S6",
+      "file": "tests/test_okfreq.py",
+      "line": 2122
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-013",
+      "fragment": "S7",
+      "file": "tests/test_okfreq.py",
+      "line": 2175
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-013",
+      "fragment": "S2",
+      "file": "tests/test_okfreq.py",
+      "line": 2222
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-013",
+      "fragment": "S3",
+      "file": "tests/test_okfreq.py",
+      "line": 2323
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-001",
+      "fragment": "S3",
+      "file": "tests/test_okfreq.py",
+      "line": 2360
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-004",
+      "fragment": "S3",
+      "file": "tests/test_okfreq.py",
+      "line": 2376
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-005",
+      "fragment": "S1",
+      "file": "tests/test_okfreq.py",
+      "line": 2393
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-005",
+      "fragment": "S3",
+      "file": "tests/test_okfreq.py",
+      "line": 2408
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-014",
+      "fragment": "S5",
+      "file": "tests/test_okfreq.py",
+      "line": 2431
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-001",
+      "fragment": "S5",
+      "file": "tests/test_okfreq.py",
+      "line": 2442
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-017",
+      "fragment": "S1",
+      "file": "tests/test_okfreq.py",
+      "line": 2667
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-017",
+      "fragment": "S7",
+      "file": "tests/test_okfreq.py",
+      "line": 2705
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-004",
+      "fragment": "S4",
+      "file": "tests/test_okfreq.py",
+      "line": 2706
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-017",
+      "fragment": "S6",
+      "file": "tests/test_okfreq.py",
+      "line": 2739
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-017",
+      "fragment": "S3",
+      "file": "tests/test_okfreq.py",
+      "line": 2796
+    },
+    {
+      "marker": "accepts",
+      "id": "StRS-OKFSCHEMA-OKFREQ-001",
+      "fragment": "S1",
+      "file": "tests/test_acceptance_okfreq.py",
+      "line": 96
+    },
+    {
+      "marker": "accepts",
+      "id": "StRS-OKFSCHEMA-OKFREQ-001",
+      "fragment": "S2",
+      "file": "tests/test_acceptance_okfreq.py",
+      "line": 132
+    },
+    {
+      "marker": "accepts",
+      "id": "StRS-OKFSCHEMA-OKFREQ-001",
+      "fragment": "S3",
+      "file": "tests/test_acceptance_okfreq.py",
+      "line": 180
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-017",
+      "fragment": "S1",
+      "file": "tests/test_acceptance_okfreq.py",
+      "line": 248
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-017",
+      "fragment": "S2",
+      "file": "tests/test_acceptance_okfreq.py",
+      "line": 249
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S2",
+      "file": "tests/test_acceptance_okfreq.py",
+      "line": 335
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-015",
+      "fragment": "S5",
+      "file": "tests/test_okfreq_acceptance_paths.py",
+      "line": 353
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-015",
+      "fragment": "S2",
+      "file": "tests/test_okfreq_acceptance_paths.py",
+      "line": 364
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-015",
+      "fragment": "S3",
+      "file": "tests/test_okfreq_acceptance_paths.py",
+      "line": 435
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-015",
+      "fragment": "S6",
+      "file": "tests/test_okfreq_acceptance_paths.py",
+      "line": 518
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-015",
+      "fragment": "S1",
+      "file": "tests/test_okfreq_acceptance_paths.py",
+      "line": 568
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-015",
+      "fragment": "S4",
+      "file": "tests/test_okfreq_acceptance_paths.py",
+      "line": 725
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-015",
+      "fragment": "S3",
+      "file": "tests/test_okfreq_acceptance_paths_cli.py",
+      "line": 37
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-015",
+      "fragment": "S2",
+      "file": "tests/test_okfreq_acceptance_paths_cli.py",
+      "line": 54
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-015",
+      "fragment": "S5",
+      "file": "tests/test_okfreq_acceptance_paths_cli.py",
+      "line": 64
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-015",
+      "fragment": "S1",
+      "file": "tests/test_okfreq_acceptance_paths_cli.py",
+      "line": 72
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-015",
+      "fragment": "S4",
+      "file": "tests/test_okfreq_acceptance_paths_cli.py",
+      "line": 140
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-015",
+      "fragment": "S1",
+      "file": "tests/test_okfreq_docs.py",
+      "line": 83
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-014",
+      "fragment": "S4",
+      "file": "tests/test_okfreq_boundary.py",
+      "line": 193
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-014",
+      "fragment": "S5",
+      "file": "tests/test_okfreq_boundary.py",
+      "line": 515
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-017",
+      "fragment": "S5",
+      "file": "tests/test_okfreq_cli.py",
+      "line": 135
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-005",
+      "fragment": "S6",
+      "file": "tests/test_okfreq_cli.py",
+      "line": 136
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-017",
+      "fragment": "S3",
+      "file": "tests/test_okfreq_cli.py",
+      "line": 193
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-017",
+      "fragment": "S6",
+      "file": "tests/test_okfreq_cli.py",
+      "line": 228
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-017",
+      "fragment": "S1",
+      "file": "tests/test_okfreq_cli.py",
+      "line": 281
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-005",
+      "fragment": "S7",
+      "file": "tests/test_okfreq_cli.py",
+      "line": 372
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-009",
+      "fragment": "S1",
+      "file": "tests/test_requirement_indexes.py",
+      "line": 52
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-009",
+      "fragment": "S2",
+      "file": "tests/test_requirement_indexes.py",
+      "line": 53
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-009",
+      "fragment": "S3",
+      "file": "tests/test_requirement_indexes.py",
+      "line": 105
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-008",
+      "fragment": "S4",
+      "file": "tests/test_tutorial_okfreq.py",
+      "line": 27
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-014",
+      "fragment": "S1",
+      "file": "tests/test_okfreq_projection.py",
+      "line": 57
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-014",
+      "fragment": "S2",
+      "file": "tests/test_okfreq_projection.py",
+      "line": 122
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-014",
+      "fragment": "S3",
+      "file": "tests/test_okfreq_projection.py",
+      "line": 166
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S1",
+      "file": "tests/test_okfreq_html_report.py",
+      "line": 181
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S2",
+      "file": "tests/test_okfreq_html_report.py",
+      "line": 207
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S3",
+      "file": "tests/test_okfreq_html_report.py",
+      "line": 259
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S4",
+      "file": "tests/test_okfreq_html_report.py",
+      "line": 280
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S5",
+      "file": "tests/test_okfreq_html_report.py",
+      "line": 364
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S6",
+      "file": "tests/test_okfreq_html_report.py",
+      "line": 432
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S7",
+      "file": "tests/test_okfreq_html_report.py",
+      "line": 464
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S9",
+      "file": "tests/test_okfreq_html_report.py",
+      "line": 477
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S10",
+      "file": "tests/test_okfreq_html_report.py",
+      "line": 569
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-017",
+      "fragment": "S1",
+      "file": "tests/test_okfreq_html_report.py",
+      "line": 1247
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S11",
+      "file": "tests/test_okfreq_html_report.py",
+      "line": 1248
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-017",
+      "fragment": "S2",
+      "file": "tests/test_okfreq_html_report.py",
+      "line": 1283
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-017",
+      "fragment": "S3",
+      "file": "tests/test_okfreq_html_report.py",
+      "line": 1324
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-017",
+      "fragment": "S4",
+      "file": "tests/test_okfreq_html_report.py",
+      "line": 1342
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-018",
+      "fragment": "S2",
+      "file": "tests/test_okfreq_html_report.py",
+      "line": 1557
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-018",
+      "fragment": "S1",
+      "file": "tests/test_okfreq_html_report.py",
+      "line": 1571
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S12",
+      "file": "tests/test_okfreq_html_report.py",
+      "line": 1603
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-018",
+      "fragment": "S3",
+      "file": "tests/test_okfreq_html_report.py",
+      "line": 1666
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S13",
+      "file": "tests/test_okfreq_html_report.py",
+      "line": 1951
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S5",
+      "file": "tests/test_okfreq_html_metro.py",
+      "line": 90
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S14",
+      "file": "tests/test_okfreq_html_metro.py",
+      "line": 214
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-019",
+      "fragment": "S2",
+      "file": "tests/test_okfreq_html_metro.py",
+      "line": 263
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S1",
+      "file": "tests/test_okfreq_html_cli.py",
+      "line": 28
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S2",
+      "file": "tests/test_okfreq_html_cli.py",
+      "line": 39
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S8",
+      "file": "tests/test_okfreq_html_cli.py",
+      "line": 91
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S9",
+      "file": "tests/test_okfreq_html_cli.py",
+      "line": 113
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S3",
+      "file": "tests/test_okfreq_html_cli.py",
+      "line": 127
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-018",
+      "fragment": "S4",
+      "file": "tests/test_okfreq_format_names.py",
+      "line": 81
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-004",
+      "fragment": "S5",
+      "file": "tests/test_okfreq_format_names.py",
+      "line": 198
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-019",
+      "fragment": "S2",
+      "file": "tests/test_okfreq_html_stylesheet.py",
+      "line": 94
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-019",
+      "fragment": "S1",
+      "file": "tests/test_okfreq_html_stylesheet.py",
+      "line": 121
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-019",
+      "fragment": "S3",
+      "file": "tests/test_okfreq_html_stylesheet.py",
+      "line": 333
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-019",
+      "fragment": "S4",
+      "file": "tests/test_okfreq_html_stylesheet.py",
+      "line": 349
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S12",
+      "file": "tests/test_okfreq_html_stylesheet.py",
+      "line": 359
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S17",
+      "file": "tests/test_okfreq_html_stylesheet.py",
+      "line": 414
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-019",
+      "fragment": "S5",
+      "file": "tests/test_okfreq_html_stylesheet.py",
+      "line": 467
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S14",
+      "file": "tests/test_okfreq_html_stylesheet.py",
+      "line": 575
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-023",
+      "fragment": "S1",
+      "file": "tests/test_okfreq_conformance.py",
+      "line": 122
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-023",
+      "fragment": "S2",
+      "file": "tests/test_okfreq_conformance.py",
+      "line": 252
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-023",
+      "fragment": "S3",
+      "file": "tests/test_okfreq_conformance.py",
+      "line": 267
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-023",
+      "fragment": "S5",
+      "file": "tests/test_okfreq_conformance.py",
+      "line": 304
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-023",
+      "fragment": "S4",
+      "file": "tests/test_okfreq_conformance.py",
+      "line": 357
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-023",
+      "fragment": "S6",
+      "file": "tests/test_okfreq_conformance.py",
+      "line": 416
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-023",
+      "fragment": "S7",
+      "file": "tests/test_okfreq_conformance.py",
+      "line": 462
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-005",
+      "fragment": "S7",
+      "file": "tests/test_project_contract.py",
+      "line": 47
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-023",
+      "fragment": "S1",
+      "file": "tests/test_project_contract.py",
+      "line": 55
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-018",
+      "fragment": "S5",
+      "file": "tests/test_okfreq_embeddable_example.py",
+      "line": 37
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-018",
+      "fragment": "S1",
+      "file": "tests/test_okfreq_embeddable_example.py",
+      "line": 74
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S15",
+      "file": "tests/test_okfreq_html_example.py",
+      "line": 138
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S16",
+      "file": "tests/test_okfreq_html_example.py",
+      "line": 181
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S17",
+      "file": "tests/test_okfreq_html_example.py",
+      "line": 450
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S17",
+      "file": "tests/test_okfreq_html_example_colours.py",
+      "line": 164
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-018",
+      "fragment": "S2",
+      "file": "tests/test_okfreq_manifest_contract.py",
+      "line": 99
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-016",
+      "fragment": "S4",
+      "file": "tests/test_okfreq_manifest_contract.py",
+      "line": 263
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-018",
+      "fragment": "S6",
+      "file": "tests/test_okfreq_manifest_contract.py",
+      "line": 324
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-019",
+      "fragment": "S5",
+      "file": "tests/test_okfreq_page_to_copy.py",
+      "line": 46
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-020",
+      "fragment": "S2",
+      "file": "tests/test_okfreq_html_diagrams.py",
+      "line": 180
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-020",
+      "fragment": "S1",
+      "file": "tests/test_okfreq_html_diagrams.py",
+      "line": 200
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-020",
+      "fragment": "S3",
+      "file": "tests/test_okfreq_html_diagrams.py",
+      "line": 256
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-020",
+      "fragment": "S4",
+      "file": "tests/test_okfreq_html_diagrams.py",
+      "line": 310
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-020",
+      "fragment": "S5",
+      "file": "tests/test_okfreq_html_diagrams.py",
+      "line": 326
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-020",
+      "fragment": "S6",
+      "file": "tests/test_okfreq_html_diagrams.py",
+      "line": 364
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-020",
+      "fragment": "S7",
+      "file": "tests/test_okfreq_html_diagrams.py",
+      "line": 396
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-020",
+      "fragment": "S8",
+      "file": "tests/test_okfreq_html_diagrams.py",
+      "line": 410
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-018",
+      "fragment": "S1",
+      "file": "tests/test_okfreq_html_diagrams.py",
+      "line": 420
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-020",
+      "fragment": "S9",
+      "file": "tests/test_okfreq_html_diagrams.py",
+      "line": 432
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-020",
+      "fragment": "S1",
+      "file": "tests/test_docs_okfreq_report.py",
+      "line": 121
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-020",
+      "fragment": "S5",
+      "file": "tests/test_docs_okfreq_report.py",
+      "line": 259
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-003",
+      "fragment": "S4",
+      "file": "tests/test_okfreq_trace_compare.py",
+      "line": 131
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-021",
+      "fragment": "S1",
+      "file": "tests/test_okfreq_trace_compare.py",
+      "line": 172
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-021",
+      "fragment": "S2",
+      "file": "tests/test_okfreq_trace_compare.py",
+      "line": 256
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-021",
+      "fragment": "S3",
+      "file": "tests/test_okfreq_trace_compare.py",
+      "line": 425
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-OKFSCHEMA-OKFREQ-021",
+      "fragment": "S4",
+      "file": "tests/test_okfreq_trace_compare.py",
+      "line": 683
+    }
+  ],
+  "duplicates": [],
+  "non_leaf": [],
+  "missing_ids": [],
+  "warnings": [],
+  "marker_counts": {
+    "StRS-OKFSCHEMA-CORE-001": {
+      "implements": {
+        "files": {},
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_integration.py": 1
+        },
+        "fragments": {
+          "S1": 1
+        }
+      },
+      "accepts": {
+        "files": {
+          "tests/test_acceptance_core.py": 2
+        },
+        "fragments": {
+          "S1": 1,
+          "S2": 1
+        }
+      }
+    },
+    "StRS-OKFSCHEMA-CORE-002": {
+      "implements": {
+        "files": {},
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_integration.py": 1
+        },
+        "fragments": {
+          "S2": 1
+        }
+      },
+      "accepts": {
+        "files": {
+          "tests/test_acceptance_core.py": 5
+        },
+        "fragments": {
+          "S1": 1,
+          "S2": 3,
+          "S3": 1
+        }
+      }
+    },
+    "StRS-OKFSCHEMA-CORE-003": {
+      "implements": {
+        "files": {},
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_file_links.py": 3
+        },
+        "fragments": {
+          "S1": 1,
+          "S2": 2
+        }
+      },
+      "accepts": {
+        "files": {
+          "tests/test_acceptance_core.py": 2
+        },
+        "fragments": {
+          "S1": 1,
+          "S2": 1
+        }
+      }
+    },
+    "StRS-OKFSCHEMA-OKFKB-001": {
+      "implements": {
+        "files": {},
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_integration.py": 2
+        },
+        "fragments": {
+          "S2": 2
+        }
+      },
+      "accepts": {
+        "files": {
+          "tests/test_acceptance_okfkb.py": 2
+        },
+        "fragments": {
+          "S1": 1,
+          "S2": 1
+        }
+      }
+    },
+    "StRS-OKFSCHEMA-OKFREQ-001": {
+      "implements": {
+        "files": {},
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_examples.py": 3,
+          "tests/test_okfreq.py": 1
+        },
+        "fragments": {
+          "S1": 1,
+          "S2": 1,
+          "S3": 2
+        }
+      },
+      "accepts": {
+        "files": {
+          "tests/test_acceptance_okfreq.py": 3
+        },
+        "fragments": {
+          "S1": 1,
+          "S2": 1,
+          "S3": 1
+        }
+      }
+    },
+    "SwRS-OKFSCHEMA-CORE-001": {
+      "implements": {
+        "files": {
+          "src/okf_schema/_internal/utils.py": 1,
+          "src/okf_schema/api.py": 1,
+          "src/okf_schema/cli.py": 1,
+          "src/okf_schema/schemas/__init__.py": 1,
+          "src/okf_schema/validator.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_api.py": 2,
+          "tests/test_cli_core.py": 4,
+          "tests/test_internal.py": 2,
+          "tests/test_okf03_lint_output.py": 7,
+          "tests/test_okf03_rules.py": 17,
+          "tests/test_validator.py": 13
+        },
+        "fragments": {
+          "S1": 3,
+          "S2": 5,
+          "S3": 3,
+          "S4": 10,
+          "S9": 7,
+          "S5": 5,
+          "S8": 3,
+          "S6": 6,
+          "S7": 3
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-CORE-002": {
+      "implements": {
+        "files": {
+          "src/okf_schema/cli.py": 2
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_cli_core.py": 17,
+          "tests/test_okf03_rules.py": 1
+        },
+        "fragments": {
+          "S1": 3,
+          "S2": 2,
+          "S4": 3,
+          "S5": 9,
+          "S3": 1
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-CORE-003": {
+      "implements": {
+        "files": {
+          "src/okf_schema/_internal/yaml.py": 1,
+          "src/okf_schema/api.py": 1,
+          "src/okf_schema/cli.py": 1,
+          "src/okf_schema/formatter.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_api.py": 3,
+          "tests/test_cli_core.py": 3,
+          "tests/test_formatter.py": 13,
+          "tests/test_okf03_lint_output.py": 5
+        },
+        "fragments": {
+          "S1": 5,
+          "S2": 6,
+          "S4": 4,
+          "S3": 4,
+          "S5": 5
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-CORE-004": {
+      "implements": {
+        "files": {
+          "src/okf_schema/api.py": 1,
+          "src/okf_schema/cli.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_api.py": 70,
+          "tests/test_cli_remaining.py": 2,
+          "tests/test_okf03_rules.py": 1,
+          "tests/test_kb_cli.py": 4
+        },
+        "fragments": {
+          "S1": 4,
+          "S6": 33,
+          "S3": 14,
+          "S7": 13,
+          "S4": 7,
+          "S2": 5,
+          "S5": 1
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-CORE-005": {
+      "implements": {
+        "files": {
+          "src/okf_schema/_internal/utils.py": 1,
+          "src/okf_schema/api.py": 3,
+          "src/okf_schema/cli.py": 2
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_api.py": 23,
+          "tests/test_cli_remaining.py": 16
+        },
+        "fragments": {
+          "S1": 12,
+          "S2": 11,
+          "S5": 9,
+          "S3": 4,
+          "S4": 3
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-CORE-006": {
+      "implements": {
+        "files": {
+          "src/okf_schema/_internal/utils.py": 1,
+          "src/okf_schema/api.py": 1,
+          "src/okf_schema/cli.py": 1,
+          "src/okf_schema/validator.py": 3
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_api.py": 6,
+          "tests/test_cli_remaining.py": 10,
+          "tests/test_okf03_lint_output.py": 9,
+          "tests/test_okf03_rules.py": 13,
+          "tests/test_okf2_compliance.py": 20
+        },
+        "fragments": {
+          "S1": 7,
+          "S2": 7,
+          "S5": 9,
+          "S6": 8,
+          "S7": 1,
+          "S8": 1,
+          "S12": 8,
+          "S11": 9,
+          "S9": 1,
+          "S3": 3,
+          "S10": 1,
+          "S4": 3
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-CORE-007": {
+      "implements": {
+        "files": {
+          "src/okf_schema/file_links.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_file_links.py": 16
+        },
+        "fragments": {
+          "S1": 4,
+          "S2": 5,
+          "S3": 2,
+          "S4": 3,
+          "S5": 2
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-CORE-008": {
+      "implements": {
+        "files": {
+          "src/okf_schema/validator.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_api.py": 4,
+          "tests/test_cli_core.py": 3,
+          "tests/test_validator.py": 9,
+          "tests/test_okfreq.py": 2
+        },
+        "fragments": {
+          "S1": 6,
+          "S2": 6,
+          "S3": 6
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-CORE-009": {
+      "implements": {
+        "files": {
+          "src/okf_schema/projection.py": 2,
+          "src/okf_schema/validator.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_projection.py": 12
+        },
+        "fragments": {
+          "S1": 3,
+          "S3": 7,
+          "S2": 2
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-CORE-010": {
+      "implements": {
+        "files": {
+          "src/okf_schema/_internal/utils.py": 1,
+          "src/okf_schema/api.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_api.py": 10,
+          "tests/test_cli_remaining.py": 2,
+          "tests/test_edge_cases.py": 1,
+          "tests/test_okf03_boundary.py": 13
+        },
+        "fragments": {
+          "S1": 6,
+          "S3": 5,
+          "S2": 2,
+          "S4": 13
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFKB-001": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfkb/cli.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_kb_cli.py": 4,
+          "tests/test_kb_navigate.py": 1
+        },
+        "fragments": {
+          "S2": 2,
+          "S3": 1,
+          "S4": 1,
+          "S1": 1
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFKB-002": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfkb/cli.py": 1,
+          "src/okf_schema/okfkb/install.py": 1,
+          "src/okf_schema/okfkb/patterns.py": 1,
+          "src/okf_schema/okfkb/scaffold.py": 1,
+          "src/okf_schema/skill_installer.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_integration.py": 1,
+          "tests/test_kb_cli.py": 2,
+          "tests/test_kb_install.py": 1,
+          "tests/test_kb_scaffold.py": 4,
+          "tests/test_skill_installer.py": 1,
+          "tests/test_shipped_files.py": 4
+        },
+        "fragments": {
+          "S1": 6,
+          "S2": 2,
+          "S3": 1,
+          "S4": 4
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFKB-003": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfkb/cli.py": 1,
+          "src/okf_schema/okfkb/finding.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_kb_finding.py": 3,
+          "tests/test_tutorial_okfkb.py": 1
+        },
+        "fragments": {
+          "S1": 3,
+          "S2": 1
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFKB-004": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfkb/cli.py": 1,
+          "src/okf_schema/okfkb/navigate.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_kb_navigate.py": 3,
+          "tests/test_shipped_files.py": 1,
+          "tests/test_tutorial_okfkb.py": 1
+        },
+        "fragments": {
+          "S1": 3,
+          "S2": 1,
+          "S3": 1
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFKB-005": {
+      "implements": {
+        "files": {
+          "skills/okfkb-distill/SKILL.md": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {},
+        "fragments": {}
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFKB-006": {
+      "implements": {
+        "files": {
+          "src/okf_schema/formatter.py": 1,
+          "src/okf_schema/validator.py": 1,
+          "src/okf_schema/okfkb/derivations.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_projection.py": 1,
+          "tests/test_kb_derivations.py": 4
+        },
+        "fragments": {
+          "S2": 1,
+          "S1": 2,
+          "S3": 2
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFREQ-001": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfreq/cli.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_shipped_files.py": 1,
+          "tests/test_okfreq.py": 7
+        },
+        "fragments": {
+          "S3": 2,
+          "S1": 2,
+          "S4": 2,
+          "S2": 1,
+          "S5": 1
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFREQ-002": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfreq/core.py": 1,
+          "src/okf_schema/data/requirements/guidelines/requirements.guidelines.md": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_skill_resources.py": 1,
+          "tests/test_okfreq.py": 9
+        },
+        "fragments": {
+          "S5": 1,
+          "S1": 3,
+          "S2": 3,
+          "S3": 1,
+          "S4": 2
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFREQ-003": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfreq/core.py": 2
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_okfreq.py": 5,
+          "tests/test_okfreq_trace_compare.py": 2
+        },
+        "fragments": {
+          "S2": 3,
+          "S3": 1,
+          "S1": 1,
+          "S4": 2
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFREQ-004": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfreq/core.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_okfreq.py": 9,
+          "tests/test_okfreq_format_names.py": 2
+        },
+        "fragments": {
+          "S1": 3,
+          "S2": 2,
+          "S3": 1,
+          "S4": 3,
+          "S5": 2
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFREQ-005": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfreq/core.py": 2
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_file_links.py": 3,
+          "tests/test_examples.py": 1,
+          "tests/test_okfreq.py": 3,
+          "tests/test_okfreq_cli.py": 34,
+          "tests/test_project_contract.py": 1
+        },
+        "fragments": {
+          "S4": 2,
+          "S5": 1,
+          "S7": 26,
+          "S2": 1,
+          "S1": 1,
+          "S3": 1,
+          "S6": 10
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFREQ-006": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfreq/cli.py": 1,
+          "src/okf_schema/okfreq/core.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_okfreq.py": 3
+        },
+        "fragments": {
+          "S1": 2,
+          "S2": 1
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFREQ-007": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfreq/cli.py": 1,
+          "src/okf_schema/okfreq/core.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_okfreq.py": 6
+        },
+        "fragments": {
+          "S1": 2,
+          "S2": 4
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFREQ-008": {
+      "implements": {
+        "files": {
+          "skills/okfreq/SKILL.md": 1,
+          "skills/okfreq-gardening/SKILL.md": 1,
+          "examples/okfreq-examples/showcase.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_examples.py": 1,
+          "tests/test_skill_resources.py": 3,
+          "tests/test_tutorial_okfreq.py": 1
+        },
+        "fragments": {
+          "S3": 1,
+          "S1": 1,
+          "S2": 1,
+          "S5": 1,
+          "S4": 1
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFREQ-009": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfreq/navigation.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_requirement_indexes.py": 6
+        },
+        "fragments": {
+          "S1": 1,
+          "S2": 2,
+          "S3": 3
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFREQ-010": {
+      "implements": {
+        "files": {
+          "skills/okfreq-setup/SKILL.md": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_skill_resources.py": 3
+        },
+        "fragments": {
+          "S1": 1,
+          "S2": 1,
+          "S3": 1
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFREQ-011": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfreq/core.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_examples.py": 2,
+          "tests/test_okfreq.py": 7
+        },
+        "fragments": {
+          "S1": 4,
+          "S2": 4,
+          "S3": 1
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFREQ-012": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfreq/core.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_examples.py": 4,
+          "tests/test_okfreq.py": 22
+        },
+        "fragments": {
+          "S1": 4,
+          "S2": 2,
+          "S3": 3,
+          "S4": 6,
+          "S5": 8,
+          "S6": 3
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFREQ-013": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfreq/core.py": 6
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_okfreq.py": 16
+        },
+        "fragments": {
+          "S1": 2,
+          "S4": 2,
+          "S5": 5,
+          "S6": 3,
+          "S7": 1,
+          "S2": 2,
+          "S3": 1
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFREQ-014": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfreq/cli.py": 1,
+          "src/okf_schema/okfreq/core.py": 6
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_examples.py": 1,
+          "tests/test_okfreq.py": 1,
+          "tests/test_okfreq_boundary.py": 15,
+          "tests/test_okfreq_projection.py": 7
+        },
+        "fragments": {
+          "S1": 4,
+          "S5": 4,
+          "S4": 12,
+          "S2": 3,
+          "S3": 1
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFREQ-015": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfreq/core.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_okfreq_acceptance_paths.py": 9,
+          "tests/test_okfreq_acceptance_paths_cli.py": 5,
+          "tests/test_okfreq_docs.py": 1
+        },
+        "fragments": {
+          "S5": 3,
+          "S2": 2,
+          "S3": 4,
+          "S6": 1,
+          "S1": 3,
+          "S4": 2
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFREQ-016": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfreq/cli.py": 1,
+          "src/okf_schema/okfreq/html_manifest.py": 1,
+          "src/okf_schema/okfreq/html_metro.py": 2,
+          "src/okf_schema/okfreq/html_model.py": 3,
+          "src/okf_schema/okfreq/html_pages.py": 3,
+          "src/okf_schema/okfreq/html_report.py": 2,
+          "src/okf_schema/okfreq/html_single.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_acceptance_okfreq.py": 1,
+          "tests/test_okfreq_html_report.py": 52,
+          "tests/test_okfreq_html_metro.py": 13,
+          "tests/test_okfreq_html_cli.py": 13,
+          "tests/test_okfreq_html_stylesheet.py": 4,
+          "tests/test_okfreq_html_example.py": 23,
+          "tests/test_okfreq_html_example_colours.py": 4,
+          "tests/test_okfreq_manifest_contract.py": 3
+        },
+        "fragments": {
+          "S2": 16,
+          "S1": 8,
+          "S3": 3,
+          "S4": 7,
+          "S5": 14,
+          "S6": 2,
+          "S7": 1,
+          "S9": 8,
+          "S10": 3,
+          "S11": 5,
+          "S12": 2,
+          "S13": 8,
+          "S14": 5,
+          "S8": 2,
+          "S17": 15,
+          "S15": 5,
+          "S16": 9
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFREQ-017": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfreq/core.py": 4,
+          "src/okf_schema/okfreq/html_common.py": 1,
+          "src/okf_schema/okfreq/html_pages.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_okfreq.py": 7,
+          "tests/test_acceptance_okfreq.py": 2,
+          "tests/test_okfreq_cli.py": 13,
+          "tests/test_okfreq_html_report.py": 14
+        },
+        "fragments": {
+          "S1": 10,
+          "S7": 3,
+          "S6": 4,
+          "S3": 6,
+          "S2": 3,
+          "S5": 7,
+          "S4": 3
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFREQ-018": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfreq/cli.py": 1,
+          "src/okf_schema/okfreq/html_common.py": 2,
+          "src/okf_schema/okfreq/html_manifest.py": 1,
+          "src/okf_schema/okfreq/html_report.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_okfreq_html_report.py": 15,
+          "tests/test_okfreq_format_names.py": 11,
+          "tests/test_okfreq_embeddable_example.py": 5,
+          "tests/test_okfreq_manifest_contract.py": 10,
+          "tests/test_okfreq_html_diagrams.py": 1
+        },
+        "fragments": {
+          "S2": 13,
+          "S1": 9,
+          "S3": 1,
+          "S4": 11,
+          "S5": 3,
+          "S6": 5
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFREQ-019": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfreq/html_pages.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_okfreq_html_metro.py": 1,
+          "tests/test_okfreq_html_stylesheet.py": 19,
+          "tests/test_okfreq_page_to_copy.py": 2
+        },
+        "fragments": {
+          "S2": 9,
+          "S1": 4,
+          "S3": 1,
+          "S4": 2,
+          "S5": 6
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFREQ-020": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfreq/html_diagrams.py": 2
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_okfreq_html_diagrams.py": 19,
+          "tests/test_docs_okfreq_report.py": 2
+        },
+        "fragments": {
+          "S2": 5,
+          "S1": 3,
+          "S3": 3,
+          "S4": 1,
+          "S5": 3,
+          "S6": 2,
+          "S7": 1,
+          "S8": 1,
+          "S9": 2
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFREQ-021": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfreq/cli.py": 1,
+          "src/okf_schema/okfreq/trace_compare.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_examples.py": 1,
+          "tests/test_okfreq_trace_compare.py": 16
+        },
+        "fragments": {
+          "S1": 5,
+          "S2": 3,
+          "S3": 7,
+          "S4": 2
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    },
+    "SwRS-OKFSCHEMA-OKFREQ-023": {
+      "implements": {
+        "files": {
+          "src/okf_schema/okfreq/core.py": 5,
+          "src/okf_schema/okfreq/html_common.py": 2,
+          "src/okf_schema/okfreq/html_manifest.py": 1,
+          "src/okf_schema/okfreq/html_pages.py": 2,
+          "src/okf_schema/okfreq/html_single.py": 1
+        },
+        "fragments": {}
+      },
+      "tests": {
+        "files": {
+          "tests/test_examples.py": 1,
+          "tests/test_skill_resources.py": 2,
+          "tests/test_okfreq_conformance.py": 13,
+          "tests/test_project_contract.py": 1
+        },
+        "fragments": {
+          "S1": 7,
+          "S8": 2,
+          "S2": 1,
+          "S3": 2,
+          "S5": 1,
+          "S4": 2,
+          "S6": 1,
+          "S7": 1
+        }
+      },
+      "accepts": {
+        "files": {},
+        "fragments": {}
+      }
+    }
+  }
+}
