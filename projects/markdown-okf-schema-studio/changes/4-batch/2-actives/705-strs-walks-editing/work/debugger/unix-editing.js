@@ -52,3 +52,21 @@ if (process.env.LOG) {
     return browser;
   };
 }
+// RAF_DELAY=N makes every animation frame come N ms late (frames of a loaded CI runner).
+if (process.env.RAF_DELAY) {
+  const patched = chromium.launch;
+  chromium.launch = async (...args) => {
+    const browser = await patched(...args);
+    const newContext = browser.newContext.bind(browser);
+    browser.newContext = async (...options) => {
+      const context = await newContext(...options);
+      await context.addInitScript((delay) => {
+        const frame = window.requestAnimationFrame.bind(window);
+        window.requestAnimationFrame = (callback) => setTimeout(() => frame(callback), delay);
+        window.cancelAnimationFrame = (id) => clearTimeout(id);
+      }, Number(process.env.RAF_DELAY));
+      return context;
+    };
+    return browser;
+  };
+}
