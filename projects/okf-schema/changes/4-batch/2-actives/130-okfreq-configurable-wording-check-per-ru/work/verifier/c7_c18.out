@@ -1,0 +1,674 @@
+## C7 one_shall: {level: strict}
+$ okfreq validate requirements
+Error: unsupported wording.one_shall.level: strict; expected one of: off, warning, error
+[exit 1]
+PASS C7 one_shall: {level: strict}
+## C7 one_shall: {}
+$ okfreq validate requirements
+Error: missing wording.one_shall.level; expected one of: off, warning, error
+[exit 1]
+PASS C7 one_shall: {}
+## C7 one_shall:
+$ okfreq validate requirements
+Error: missing wording.one_shall.level; expected one of: off, warning, error
+[exit 1]
+PASS C7 one_shall:
+## C7 one_shal: {level: warning}
+$ okfreq validate requirements
+Error: unknown wording rule: one_shal; expected one of: one_shall, description_length, implementation_detail, title_length, title_imperative, subject, actors, sections, scenario_kind, use_case_diagram
+[exit 1]
+PASS C7 one_shal: {level: warning}
+## C7 one_shall: {level: warning, max: 3}
+$ okfreq validate requirements
+Error: unknown setting: wording.one_shall.max; expected one of: level
+[exit 1]
+PASS C7 one_shall: {level: warning, max: 3}
+## C7 description_length: {level: warning, max_words: 0}
+$ okfreq validate requirements
+Error: invalid wording.description_length.max_words: expected a whole number above 0
+[exit 1]
+PASS C7 description_length: {level: warning, max_words: 0}
+## C7 description_length: {level: warning, max_words: 2.5}
+$ okfreq validate requirements
+Error: invalid wording.description_length.max_words: expected a whole number above 0
+[exit 1]
+PASS C7 description_length: {level: warning, max_words: 2.5}
+## C7 title_length: {level: warning, max_characters: '70'}
+$ okfreq validate requirements
+Error: invalid wording.title_length.max_characters: expected a whole number above 0
+[exit 1]
+PASS C7 title_length: {level: warning, max_characters: '70'}
+## C7 title_length: {level: warning, max_characters: true}
+$ okfreq validate requirements
+Error: invalid wording.title_length.max_characters: expected a whole number above 0
+[exit 1]
+PASS C7 title_length: {level: warning, max_characters: true}
+## C7 title_length: {level: off, max_characters: -1}
+$ okfreq validate requirements
+Error: invalid wording.title_length.max_characters: expected a whole number above 0
+[exit 1]
+PASS C7 title_length: {level: off, max_characters: -1}
+## C7 subject: {level: warning, names: service}
+$ okfreq validate requirements
+Error: invalid wording.subject.names: expected a list of texts
+[exit 1]
+PASS C7 subject: {level: warning, names: service}
+## C7 subject: {level: warning, names: [1]}
+$ okfreq validate requirements
+Error: invalid wording.subject.names: expected a list of texts
+[exit 1]
+PASS C7 subject: {level: warning, names: [1]}
+## C7 sections: {level: warning, tiers: {SyRS: [A]}}
+$ okfreq validate requirements
+Error: invalid wording.sections.tiers: unknown tier SyRS
+[exit 1]
+PASS C7 sections: {level: warning, tiers: {SyRS: [A]}}
+## C7 every command reading the configuration
+$ okfreq validate requirements
+Error: unsupported wording.one_shall.level: strict; expected one of: off, warning, error
+[exit 1]
+PASS C7 no traceback: validate requirements
+$ okfreq validate requirements --json
+Error: unsupported wording.one_shall.level: strict; expected one of: off, warning, error
+[exit 1]
+PASS C7 no traceback: validate requirements
+$ okfreq lint requirements
+Error: unsupported wording.one_shall.level: strict; expected one of: off, warning, error
+[exit 1]
+PASS C7 no traceback: lint requirements
+$ okfreq lint requirements --check
+Error: unsupported wording.one_shall.level: strict; expected one of: off, warning, error
+[exit 1]
+PASS C7 no traceback: lint requirements
+$ okfreq status requirements
+Error: unsupported wording.one_shall.level: strict; expected one of: off, warning, error
+[exit 1]
+PASS C7 no traceback: status requirements
+$ okfreq new strs "A reader reads" --description "The service SHALL x." --project A --user-need n --path requirements
+Error: unsupported wording.one_shall.level: strict; expected one of: off, warning, error
+[exit 1]
+PASS C7 no traceback: new strs
+$ okfreq new swrs "The export writes" --description "The service SHALL x." --project A --derives-from StRS-A-001 --path requirements
+Error: unsupported wording.one_shall.level: strict; expected one of: off, warning, error
+[exit 1]
+PASS C7 no traceback: new swrs
+$ okfreq update-coverage requirements
+Error: unsupported wording.one_shall.level: strict; expected one of: off, warning, error
+[exit 1]
+PASS C7 no traceback: update-coverage requirements
+$ okfreq update-coverage requirements --check
+Error: unsupported wording.one_shall.level: strict; expected one of: off, warning, error
+[exit 1]
+PASS C7 no traceback: update-coverage requirements
+$ okfreq generate-report requirements --output-json r.json
+Error: unsupported wording.one_shall.level: strict; expected one of: off, warning, error
+[exit 1]
+PASS C7 no traceback: generate-report requirements
+$ okfreq scope requirements
+Error: unsupported wording.one_shall.level: strict; expected one of: off, warning, error
+[exit 1]
+PASS C7 no traceback: scope requirements
+$ okfreq trace requirements
+Error: unsupported wording.one_shall.level: strict; expected one of: off, warning, error
+[exit 1]
+PASS C7 no traceback: trace requirements
+$ okfreq graph requirements
+{
+  "StRS-A-001": [
+    "SwRS-A-001"
+  ],
+  "SwRS-A-001": []
+}
+[exit 0]
+PASS C7 no traceback: graph requirements
+$ okfreq index requirements
+StRS-A-001
+SwRS-A-001
+[exit 0]
+PASS C7 no traceback: index requirements
+$ okfreq search x requirements
+StRS-A-001
+SwRS-A-001
+[exit 0]
+PASS C7 no traceback: search x
+$ okfreq supersede SwRS-A-001 StRS-A-001 --yes --path requirements
+Error: unsupported wording.one_shall.level: strict; expected one of: off, warning, error
+[exit 1]
+PASS C7 no traceback: supersede SwRS-A-001
+$ okfreq archive SwRS-A-001 --yes --path requirements
+Error: unsupported wording.one_shall.level: strict; expected one of: off, warning, error
+[exit 1]
+PASS C7 no traceback: archive SwRS-A-001
+$ okfreq retire SwRS-A-001 --yes --path requirements
+Error: unsupported wording.one_shall.level: strict; expected one of: off, warning, error
+[exit 1]
+PASS C7 no traceback: retire SwRS-A-001
+$ okfreq in-file SwRS-A-001 --path requirements
+Usage: okfreq in-file [OPTIONS] FILE
+Try 'okfreq in-file --help' for help.
+
+Error: No such option '--path'.
+[exit 2]
+PASS C7 no traceback: in-file SwRS-A-001
+$ okfreq config-merge src.yml --path requirements
+Error: unsupported wording.one_shall.level: strict; expected one of: off, warning, error
+[exit 1]
+PASS C7 no traceback: config-merge src.yml
+PASS C7 nothing written while refused
+## C7 null wording
+$ okfreq validate requirements
+2 requirements, 0 errors, 0 warnings
+[exit 0]
+PASS C7 null wording accepted as absent
+--- 0 failure(s): []
+## C8 linked-swrs
+$ okfreq init requirements
+Created requirements bundle at <scratch>\c8\requirements
+Guideline installed: <scratch>\c8\requirements\guidelines\requirements.guidelines.md
+[exit 0]
+PASS C8 c8 init writes the spec block
+$ okfreq validate requirements
+0 requirements, 0 errors, 0 warnings
+[exit 0]
+PASS C8 c8 empty validate
+$ okfreq new strs "A reader exports the selected rows" --description "When a reader requests an export, the service SHALL write the selected rows as UTF-8 CSV." --project A --user-need "Readers need the rows in another tool." --path requirements
+Created <scratch>\c8\requirements\tiers\strs\StRS-default-001.md
+Complete the generated stakeholder need and constraint gaps before review.
+[exit 0]
+$ okfreq new swrs "The export writes the selected rows as CSV" --description "When a reader requests an export, the service SHALL write the selected rows as UTF-8 CSV." --project A --derives-from StRS-default-001 --path requirements
+Created <scratch>\c8\requirements\tiers\swrs\SwRS-default-001.md
+Complete the generated scenarios and verification gaps before review.
+[exit 0]
+$ okfreq validate requirements
+2 requirements, 0 errors, 0 warnings
+[exit 0]
+PASS C8 c8 new texts give no W007
+---
+type: SwRS
+id: SwRS-default-001
+uuid: e2736b8f-0fab-4841-8d31-49a3a1b45dd7
+title: The export writes the selected rows as CSV
+description: When a reader requests an export, the service SHALL write the
+  selected rows as UTF-8 CSV.
+project: A
+scope: default
+req_lifecycle: draft
+status: draft
+origin: native
+tier: SwRS
+derives_from:
+- StRS-default-001
+annotation_exemption: false
+exemption_reason:
+---
+
+## The export writes the selected rows as CSV
+
+### Normative behavior
+
+When a reader requests an export, the service SHALL write the selected rows as UTF-8 CSV.
+
+### Scenario (nominal): <nominal behavior>
+
+- GIVEN <precondition and relevant inputs>
+- WHEN <trigger or action>
+- THEN <single observable, verifiable outcome>
+
+### Scenario (boundary): <boundary or failure behavior>
+
+- GIVEN <boundary precondition or failure>
+- WHEN <trigger or action>
+- THEN <observable recovery, rejection, or boundary outcome>
+
+### Verification notes
+
+<!-- Name the verification method, evidence, and boundaries. Do not claim
+     coverage until implementation and test markers exist. -->
+
+- Method: <test, inspection, analysis, or demonstration>
+- Criteria: <objective pass condition>
+
+<!-- okf:links:start -->
+### Links
+
+<!-- Generated from the frontmatter relations; edit them instead. -->
+
+- Derives from:
+  - [StRS-default-001](../strs/StRS-default-001.md): A reader exports the selected rows
+<!-- okf:links:end -->
+
+## C8 linked-swrs-and-acceptance-paths
+$ okfreq init requirements
+Created requirements bundle at <scratch>\c8b\requirements
+Guideline installed: <scratch>\c8b\requirements\guidelines\requirements.guidelines.md
+[exit 0]
+PASS C8 c8b init writes the spec block
+$ okfreq validate requirements
+0 requirements, 0 errors, 0 warnings
+[exit 0]
+PASS C8 c8b empty validate
+$ okfreq new strs "A reader exports the selected rows" --description "When a reader requests an export, the service SHALL write the selected rows as UTF-8 CSV." --project A --user-need "Readers need the rows in another tool." --path requirements
+Created <scratch>\c8b\requirements\tiers\strs\StRS-default-001.md
+Complete the generated stakeholder need and constraint gaps before review.
+[exit 0]
+$ okfreq new swrs "The export writes the selected rows as CSV" --description "When a reader requests an export, the service SHALL write the selected rows as UTF-8 CSV." --project A --derives-from StRS-default-001 --path requirements
+Created <scratch>\c8b\requirements\tiers\swrs\SwRS-default-001.md
+Complete the generated scenarios and verification gaps before review.
+[exit 0]
+$ okfreq validate requirements
+2 requirements, 0 errors, 1 warnings
+W004 <scratch>\c8b\requirements\tiers\strs\StRS-default-001.md: StRS-default-001 has no acceptance test: no @accepts_req marker that counts names it. Mark the test closest to the final product that walks each main path with @accepts_req StRS-default-001#S<n> (@accepts_req StRS-default-001 while it declares no scenarios:). That test may be costly and run in the main-branch pipeline, beside cheaper @tests_req tests run on every pull or merge request. See https://okf-schema.readthedocs.io/en/stable/explanation/okfreq-acceptance-paths.html#okfreq-execution-cost
+[exit 0]
+PASS C8 c8b new texts give no W007
+---
+type: SwRS
+id: SwRS-default-001
+uuid: 3ac1d46b-e352-4366-8023-8824536fc146
+title: The export writes the selected rows as CSV
+description: When a reader requests an export, the service SHALL write the
+  selected rows as UTF-8 CSV.
+project: A
+scope: default
+req_lifecycle: draft
+status: draft
+origin: native
+tier: SwRS
+derives_from:
+- StRS-default-001
+annotation_exemption: false
+exemption_reason:
+scenarios:
+- id: S1
+  title: <nominal behavior>
+- id: S2
+  title: <boundary or failure behavior>
+---
+
+## The export writes the selected rows as CSV
+
+### Normative behavior
+
+When a reader requests an export, the service SHALL write the selected rows as UTF-8 CSV.
+
+### Scenario S1 (nominal): <nominal behavior>
+
+- GIVEN <precondition and relevant inputs>
+- WHEN <trigger or action>
+- THEN <single observable, verifiable outcome>
+
+### Scenario S2 (boundary): <boundary or failure behavior>
+
+- GIVEN <boundary precondition or failure>
+- WHEN <trigger or action>
+- THEN <observable recovery, rejection, or boundary outcome>
+
+### Verification notes
+
+<!-- Name the verification method, evidence, and boundaries. Do not claim
+     coverage until implementation and test markers exist. -->
+
+- Method: <test, inspection, analysis, or demonstration>
+- Criteria: <objective pass condition>
+
+<!-- okf:links:start -->
+### Links
+
+<!-- Generated from the frontmatter relations; edit them instead. -->
+
+- Derives from:
+  - [StRS-default-001](../strs/StRS-default-001.md): A reader exports the selected rows
+<!-- okf:links:end -->
+
+--- 0 failure(s): []
+## C11 acceptance-paths mode
+
+type: SwRS
+id: SwRS-default-001
+uuid: 3ac1d46b-e352-4366-8023-8824536fc146
+title: The export writes the selected rows as CSV
+description: When a reader requests an export, the service SHALL write the
+  selected rows as UTF-8 CSV.
+project: A
+scope: default
+req_lifecycle: draft
+status: draft
+origin: native
+tier: SwRS
+derives_from:
+- StRS-default-001
+annotation_exemption: false
+exemption_reason:
+scenarios:
+- id: S1
+  title: <nominal behavior>
+- id: S2
+  title: <boundary or failure behavior>
+
+PASS C11 headings carry kinds
+PASS C11 scenarios titles have no kind
+$ okfreq generate-report requirements --html-chunks chunks --output-json r.json --html-single one.html
+Generated: r.json, r.schema.json, one.html, chunks\manifest.json
+[exit 0]
+PASS C11 report generated
+{
+ "r.json": [
+  "L write the selected rows as UTF-8 CSV.\\n\\n### Scenario S1 (nominal): <nominal behavior>\\n\\n- GIVEN <precondition and relevant ",
+  "<single observable, verifiable outcome>\\n\\n### Scenario S2 (boundary): <boundary or failure behavior>\\n\\n- GIVEN <boundary preco",
+  "gger or action>\\n- THEN <observable recovery, rejection, or boundary outcome>\\n\\n### Verification notes\\n\\n<!-- Name the verific"
+ ],
+ "index.html": [
+  "ith its scenarios</text><text class=\"note\" x=\"416\" y=\"106\">(nominal, refusal, boundary),</text><text class=\"note\" x=\"416\" y=\"12"
+ ]
+}
+PASS C11 HTML shows the kinds
+## C11 kinds without nominal/boundary, and rule off: no kind written
+$ okfreq new strs "A reader exports the selected rows" --description "When a reader requests an export, the service SHALL write the selected rows as UTF-8 CSV." --project A --user-need "Readers need the rows in another tool." --path requirements
+Created <scratch>\c11k\requirements\tiers\strs\StRS-default-001.md
+Complete the generated stakeholder need and constraint gaps before review.
+[exit 0]
+$ okfreq new swrs "The export writes the selected rows as CSV" --description "When a reader requests an export, the service SHALL write the selected rows as UTF-8 CSV." --project A --derives-from StRS-default-001 --path requirements
+Created <scratch>\c11k\requirements\tiers\swrs\SwRS-default-001.md
+Complete the generated scenarios and verification gaps before review.
+[exit 0]
+kinds [nominal] only ['### Scenario: <nominal behavior>', '### Scenario: <boundary or failure behavior>']
+PASS C11 kinds [nominal] only
+$ okfreq new strs "A reader exports the selected rows" --description "When a reader requests an export, the service SHALL write the selected rows as UTF-8 CSV." --project A --user-need "Readers need the rows in another tool." --path requirements
+Created <scratch>\c11o\requirements\tiers\strs\StRS-default-001.md
+Complete the generated stakeholder need and constraint gaps before review.
+[exit 0]
+$ okfreq new swrs "The export writes the selected rows as CSV" --description "When a reader requests an export, the service SHALL write the selected rows as UTF-8 CSV." --project A --derives-from StRS-default-001 --path requirements
+Created <scratch>\c11o\requirements\tiers\swrs\SwRS-default-001.md
+Complete the generated scenarios and verification gaps before review.
+[exit 0]
+off ['### Scenario: <nominal behavior>', '### Scenario: <boundary or failure behavior>']
+PASS C11 off
+$ okfreq new strs "A reader exports the selected rows" --description "When a reader requests an export, the service SHALL write the selected rows as UTF-8 CSV." --project A --user-need "Readers need the rows in another tool." --path requirements
+Created <scratch>\c11e\requirements\tiers\strs\StRS-default-001.md
+Complete the generated stakeholder need and constraint gaps before review.
+[exit 0]
+$ okfreq new swrs "The export writes the selected rows as CSV" --description "When a reader requests an export, the service SHALL write the selected rows as UTF-8 CSV." --project A --derives-from StRS-default-001 --path requirements
+Created <scratch>\c11e\requirements\tiers\swrs\SwRS-default-001.md
+Complete the generated scenarios and verification gaps before review.
+[exit 0]
+error level ['### Scenario (nominal): <nominal behavior>', '### Scenario (boundary): <boundary or failure behavior>']
+PASS C11 error level
+--- 0 failure(s): []
+## C12 with rules, prose=False
+$ okfreq validate requirements
+2 requirements, 0 errors, 2 warnings
+W007 <scratch>\c12\requirements\tiers\swrs\SwRS-A-001.md: SwRS-A-001 breaks wording rule one_shall: the description holds 0 SHALL, expected 1
+W007 <scratch>\c12\requirements\tiers\swrs\SwRS-A-001.md: SwRS-A-001 breaks wording rule title_imperative: the title starts with the verb Export
+[exit 0]
+$ okfreq lint requirements
+W007 <scratch>\c12\requirements\tiers\swrs\SwRS-A-001.md: SwRS-A-001 breaks wording rule one_shall: the description holds 0 SHALL, expected 1
+W007 <scratch>\c12\requirements\tiers\swrs\SwRS-A-001.md: SwRS-A-001 breaks wording rule title_imperative: the title starts with the verb Export
+3 indexes updated
+1 requirement OKF projections updated
+[exit 0]
+## C12 with rules, prose=True
+$ okfreq validate requirements --prose
+2 requirements, 0 errors, 4 warnings
+W002 <scratch>\c12\requirements\tiers\swrs\SwRS-A-001.md: body has no filled EARS expression
+W001 <scratch>\c12\requirements\tiers\swrs\SwRS-A-001.md: description is unusually short
+W007 <scratch>\c12\requirements\tiers\swrs\SwRS-A-001.md: SwRS-A-001 breaks wording rule one_shall: the description holds 0 SHALL, expected 1
+W007 <scratch>\c12\requirements\tiers\swrs\SwRS-A-001.md: SwRS-A-001 breaks wording rule title_imperative: the title starts with the verb Export
+[exit 0]
+$ okfreq lint requirements --prose
+W002 <scratch>\c12\requirements\tiers\swrs\SwRS-A-001.md: body has no filled EARS expression
+W001 <scratch>\c12\requirements\tiers\swrs\SwRS-A-001.md: description is unusually short
+W007 <scratch>\c12\requirements\tiers\swrs\SwRS-A-001.md: SwRS-A-001 breaks wording rule one_shall: the description holds 0 SHALL, expected 1
+W007 <scratch>\c12\requirements\tiers\swrs\SwRS-A-001.md: SwRS-A-001 breaks wording rule title_imperative: the title starts with the verb Export
+0 indexes updated
+0 requirement OKF projections updated
+[exit 0]
+## C12 without rules, prose=False
+$ okfreq validate requirements
+2 requirements, 0 errors, 0 warnings
+[exit 0]
+$ okfreq lint requirements
+0 indexes updated
+0 requirement OKF projections updated
+[exit 0]
+## C12 without rules, prose=True
+$ okfreq validate requirements --prose
+2 requirements, 0 errors, 2 warnings
+W002 <scratch>\c12\requirements\tiers\swrs\SwRS-A-001.md: body has no filled EARS expression
+W001 <scratch>\c12\requirements\tiers\swrs\SwRS-A-001.md: description is unusually short
+[exit 0]
+$ okfreq lint requirements --prose
+W002 <scratch>\c12\requirements\tiers\swrs\SwRS-A-001.md: body has no filled EARS expression
+W001 <scratch>\c12\requirements\tiers\swrs\SwRS-A-001.md: description is unusually short
+0 indexes updated
+0 requirement OKF projections updated
+[exit 0]
+PASS C12 validate W001/W002 same with and without
+PASS C12 validate no W001/W002 without --prose
+PASS C12 validate W007 without --prose, same with it
+PASS C12 lint W001/W002 same with and without
+PASS C12 lint no W001/W002 without --prose
+PASS C12 lint W007 without --prose, same with it
+--- 0 failure(s): []
+## C18 off
+$ okfreq validate requirements
+2 requirements, 0 errors, 0 warnings
+[exit 0]
+$ okfreq generate-report requirements --output-json off.json --output-summary-md off.md
+Generated: off.json, off.schema.json, off.md
+[exit 0]
+$ okfreq status requirements
+{
+  "requirements": 2,
+  "lifecycle": {
+    "draft": 2
+  },
+  "errors": 0
+}
+[exit 0]
+## C18 warn
+$ okfreq validate requirements
+2 requirements, 0 errors, 2 warnings
+W007 <scratch>\c18\requirements\tiers\swrs\SwRS-A-001.md: SwRS-A-001 breaks wording rule one_shall: the description holds 0 SHALL, expected 1
+W007 <scratch>\c18\requirements\tiers\swrs\SwRS-A-001.md: SwRS-A-001 breaks wording rule title_imperative: the title starts with the verb Export
+[exit 0]
+$ okfreq generate-report requirements --output-json warn.json --output-summary-md warn.md
+Generated: warn.json, warn.schema.json, warn.md
+[exit 0]
+$ okfreq status requirements
+{
+  "requirements": 2,
+  "lifecycle": {
+    "draft": 2
+  },
+  "errors": 0
+}
+[exit 0]
+## C18 error
+$ okfreq validate requirements
+2 requirements, 1 errors, 1 warnings
+W007 <scratch>\c18\requirements\tiers\swrs\SwRS-A-001.md: SwRS-A-001 breaks wording rule title_imperative: the title starts with the verb Export
+Error: <scratch>\c18\requirements\tiers\swrs\SwRS-A-001.md: SwRS-A-001 breaks wording rule one_shall: the description holds 0 SHALL, expected 1 (wording.one_shall.level: error)
+[exit 1]
+$ okfreq generate-report requirements --output-json error.json --output-summary-md error.md
+Generated: error.json, error.schema.json, error.md
+[exit 0]
+$ okfreq status requirements
+{
+  "requirements": 2,
+  "lifecycle": {
+    "draft": 2
+  },
+  "errors": 1
+}
+[exit 0]
+top keys: ['coverage_definition', 'execution_evidence', 'format_version', 'generated_at', 'generated_by', 'legacy', 'marker_coverage', 'report_format', 'requirements', 'scan', 'scopes', 'stakeholder_test_coverage', 'totals']
+PASS C18 warnings: same keys and numbers
+PASS C18 status same with warnings
+PASS error level: same keys
+PASS error level: format_version unchanged
+errors off/warn/error: None None None
+status off/warn/error: {'requirements': 2, 'lifecycle': {'draft': 2}, 'errors': 0} {'requirements': 2, 'lifecycle': {'draft': 2}, 'errors': 0} {'requirements': 2, 'lifecycle': {'draft': 2}, 'errors': 1}
+PASS error level counted by status
+diff off->error: {'generated_at': ('2026-12-27T02:45:52.613058+00:00', '2026-12-27T02:45:55.766998+00:00'), 'legacy': ({'provenance': {'generator': 'okfreq', 'command': 'okfreq generate-report', 'config_version': 1, 'sources': ['config.yml', 'tiers/']}, 'schema_health': {'requirements': 2, 'errors': 0}, 'structural_traceability': {'graph_errors': 0}, 'marker_coverage': {'implemented': 0, 'tested': 0, 'missing_ids': [], 'duplicates': [], 'non_leaf': [], 'warnings': ['scope default: missing directory src', 'scope default: missing directory tests'], 'missing_implementation': ['SwRS-A-001'], 'missing_tests': ['SwRS-A-001'], 'validation_tests': {}, 'exemptions': []}, 'lifecycle': {'draft': 2}, 'errors': []}, {'provenance': {'generator': 'okfreq', 'command': 'okfreq generate-report', 'config_version': 1, 'sources': ['config.yml', 'tiers/']}, 'schema_health': {'requirements': 2, 'errors': 1}, 'structural_traceability': {'graph_errors': 0}, 'marker_coverage': {'implemented': 0, 'tested': 0, 'missing_ids': [], 'duplicates': [], 'non_leaf': [], 'warnings': ['scope default: missing directory src', 'scope default: missing directory tests'], 'missing_implementation': ['SwRS-A-001'], 'missing_tests': ['SwRS-A-001'], 'validation_tests': {}, 'exemptions': []}, 'lifecycle': {'draft': 2}, 'errors': ['<scratch>\\c18\\requirements\\tiers\\swrs\\SwRS-A-001.md: SwRS-A-001 breaks wording rule one_shall: the description holds 0 SHALL, expected 1 (wording.one_shall.level: error)']})}
+--- 0 failure(s): []
+## C10 merge without wording
+$ okfreq config-merge nowording.yml --path requirements
+Configuration merged; conflicts: 0
+[exit 0]
+PASS C10 no wording added
+## C10 merge a rule
+$ okfreq config-merge rule.yml --path requirements
+Configuration merged; conflicts: 0
+[exit 0]
+version: 1
+tiers:
+  StRS:
+    folder: strs
+    prefix: StRS
+    derives_from: []
+    approval_lock: true
+  SwRS:
+    folder: swrs
+    prefix: SwRS
+    derives_from:
+    - StRS
+    approval_lock: false
+id_policy: scope-prefix-sequence
+strs_test_coverage_mode: linked-swrs
+lifecycle:
+  field: req_lifecycle
+markers:
+  implements: '@implements_req'
+  tests: '@tests_req'
+  accepts: '@accepts_req'
+  id_pattern: '[A-Za-z][A-Za-z0-9_-]*'
+generated_fields:
+- derived_by
+- supersedes
+- implemented_in_files
+- tested_in_files
+- accepted_in_files
+- default_owner_email
+- status
+- verified
+retired_ids: []
+scopes:
+  default:
+    source_dirs:
+    - src
+    test_dirs:
+    - tests
+  extra:
+    source_dirs:
+    - src
+    test_dirs:
+    - tests
+wording:
+  one_shall:
+    level: warning
+
+PASS C10 rule added
+## C10 conflicting level
+$ okfreq config-merge conf.yml --path requirements
+Configuration merged; conflicts: 1
+  conflict: wording.one_shall.level
+[exit 0]
+FAIL C10 conflict reported :: Configuration merged; conflicts: 1
+  conflict: wording.one_shall.level
+
+## C10 unquoted off
+$ okfreq config-merge off.yml --path requirements
+Configuration merged; conflicts: 0
+[exit 0]
+version: 1
+tiers:
+  StRS:
+    folder: strs
+    prefix: StRS
+    derives_from: []
+    approval_lock: true
+  SwRS:
+    folder: swrs
+    prefix: SwRS
+    derives_from:
+    - StRS
+    approval_lock: false
+id_policy: scope-prefix-sequence
+strs_test_coverage_mode: linked-swrs
+lifecycle:
+  field: req_lifecycle
+markers:
+  implements: '@implements_req'
+  tests: '@tests_req'
+  accepts: '@accepts_req'
+  id_pattern: '[A-Za-z][A-Za-z0-9_-]*'
+generated_fields:
+- derived_by
+- supersedes
+- implemented_in_files
+- tested_in_files
+- accepted_in_files
+- default_owner_email
+- status
+- verified
+retired_ids: []
+scopes:
+  default:
+    source_dirs:
+    - src
+    test_dirs:
+    - tests
+  extra:
+    source_dirs:
+    - src
+    test_dirs:
+    - tests
+wording:
+  one_shall:
+    level: warning
+  title_length:
+    level: off
+
+$ okfreq validate requirements
+1 requirements, 0 errors, 0 warnings
+[exit 0]
+PASS C10 off stays off after merge
+## C10 off written by hand survives an unrelated merge
+$ okfreq config-merge more.yml --path requirements
+Configuration merged; conflicts: 0
+[exit 0]
+$ okfreq validate requirements
+1 requirements, 0 errors, 0 warnings
+[exit 0]
+PASS C10 still read as off
+--- 1 failure(s): ['C10 conflict reported']
+## C17 pasted block from the documentation page
+wording:
+  one_shall: {level: warning}
+  description_length: {level: warning, max_words: 60}
+  implementation_detail: {level: warning, units: [px, ms]}
+  title_length: {level: warning, max_characters: 70}
+  title_imperative: {level: warning}
+  subject: {level: warning, names: []}
+  actors: {level: warning, names: []}
+  sections:
+    level: warning
+    tiers:
+      StRS: [Normative behavior, User Need]
+      SwRS: [Normative behavior, Scenario, Verification notes]
+  scenario_kind: {level: warning, kinds: [nominal, boundary, refusal, failure]}
+  use_case_diagram: {level: warning}
+
+$ okfreq validate requirements
+2 requirements, 0 errors, 0 warnings
+[exit 0]
+PASS C17 pasted docs block accepted
+MISSING one_shall in docs/source/specifications/okf-rec.md
+MISSING description_length in docs/source/specifications/okf-rec.md
+MISSING implementation_detail in docs/source/specifications/okf-rec.md
+MISSING title_length in docs/source/specifications/okf-rec.md
+MISSING title_imperative in docs/source/specifications/okf-rec.md
+MISSING subject in docs/source/specifications/okf-rec.md
+MISSING actors in docs/source/specifications/okf-rec.md
+MISSING scenario_kind in docs/source/specifications/okf-rec.md
+MISSING use_case_diagram in docs/source/specifications/okf-rec.md
+--- 1 failure(s): ['C10 conflict reported']
