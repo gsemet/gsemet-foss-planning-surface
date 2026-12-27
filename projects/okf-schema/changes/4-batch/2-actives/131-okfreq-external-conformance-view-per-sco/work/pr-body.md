@@ -35,7 +35,7 @@ Before (011a1c0):
 
 ![Area page of the example, before](https://github.com/user-attachments/assets/89dae353-d9e6-4c03-b187-d183a5d86e65)
 
-After (f49f4bd):
+After, captured before the restack:
 
 ![Area page of the example, after](https://github.com/user-attachments/assets/27efd7f9-d9d0-408e-8dc0-c836cb558681)
 
@@ -45,7 +45,7 @@ Before (011a1c0):
 
 ![Requirement page, before](https://github.com/user-attachments/assets/04c3f174-ab73-4083-bc59-a59dcca63749)
 
-After (f49f4bd):
+After, captured before the restack:
 
 ![Requirement page, after](https://github.com/user-attachments/assets/365c0cea-6b99-4786-91a5-3ae8d2b9122f)
 
@@ -55,11 +55,11 @@ Before (011a1c0):
 
 ![One-page report, before](https://github.com/user-attachments/assets/31b90365-1a48-4bea-ab32-5a8ce8ab5d7d)
 
-After (f49f4bd):
+After, captured before the restack:
 
 ![One-page report, after](https://github.com/user-attachments/assets/ee20e086-1979-486b-a7bf-415230234514)
 
-**okf-schema's own scope `core`, five deviations (f49f4bd)**
+**okf-schema's own scope `core`, five deviations, captured before the restack**
 
 ![Area page of core with five deviations](https://github.com/user-attachments/assets/afdc25d4-e150-43d1-9f3e-883e9ac01869)
 
@@ -73,7 +73,6 @@ After (f49f4bd):
 ### Known gaps
 
 - The Markdown summary keeps a deviation's Markdown as written, so raw HTML or a `javascript:` link in that field reaches the `.md` file. A host that renders the file as HTML must sanitize it.
-- The macOS check did not run at f49f4bd: no runner took the job, and it was cancelled.
 
 ## Type of Change
 
@@ -85,10 +84,10 @@ After (f49f4bd):
 
 ## Checklist
 
-- [x] I have run `just preflight` and all checks pass (at f49f4bd)
+- [x] I have run `just preflight` and all checks pass (at dbe32e4)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
-- [x] Review passed (at f49f4bd)
+- [x] Review passed (at dbe32e4)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
