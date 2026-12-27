@@ -1,0 +1,21 @@
+1. unit test of the reply, refusal line removed (as before the fix)
+   unbroken: exit 1; tests=1 pass=0 fail=1 skipped=0
+   patch: document.js: 1 x 'if (thread.resolved)'
+   broken: exit 1; tests=1 pass=0 fail=1 skipped=0
+     ✖ a resolved thread takes no new reply and the file is left as it was; a repeat of a saved reply still names it (87.6184ms)
+     AssertionError [ERR_ASSERTION]: The input did not match the regular expression /thread is resolved/u. Input:
+     "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<home>\\Projets\\markdown-okf-schema-studio.worktrees\\batch-16-CR-700\\node_modules\\markdown-it\\lib\\common\\utils.js' imported from <home>\\Proje
+     generatedMessage: true,
+     code: 'ERR_ASSERTION',
+     actual: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<home>\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-700\node_modules\markdown-it\lib\common\utils.js' imported from <home>\Projets\mar
+   restored: yes
+2. Published site: the path map's class renamed
+   unbroken: exit 1; tests=1 pass=0 fail=1 skipped=0
+   patch: index.html: 1 x '<svg class="metro"'
+   broken: exit 1; tests=1 pass=0 fail=1 skipped=0
+     ✖ a reviewer opens the site, finds a use case of the delivery area and reads it down to the tests of one behaviour (45.8946ms)
+     Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<home>\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-700\node_modules\markdown-it\lib\common\utils.js' imported from <home>\Projets\markdown-ok
+     code: 'ERR_MODULE_NOT_FOUND',
+     url: 'file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-16-CR-700/node_modules/markdown-it/lib/common/utils.js'
+     }
+   restored: yes
