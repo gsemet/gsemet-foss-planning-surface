@@ -50,11 +50,11 @@ Grade: 2. The citation rule runs on every document, so a fault in the patch woul
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code): the four cost checks are red on the previous code (characters read per character double with the line) and green at 5203c73; seeded comparisons on 40,000 wiki link texts (4,356 with a link) and 40,000 citation texts (16,047 with a citation)
+- [x] Requirements: two SwRS scenarios added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`; the older line about long lines no longer says these still take seconds
+- [x] Local gates: `just check` passed at 5203c73
+- [x] Review: approved, committed as 5203c73
 - [ ] CI green
 
 ## Known gaps
