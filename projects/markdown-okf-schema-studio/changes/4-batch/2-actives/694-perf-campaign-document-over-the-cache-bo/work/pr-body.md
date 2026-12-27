@@ -75,7 +75,7 @@ Grade: 1
 - [x] Changelog: one "Test-only:" line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at defc8a0
 - [x] Review: approved at defc8a0
-- [ ] CI green
+- [x] CI green: every job a pull request runs passed at defc8a0
 
 ## Internal references
 
