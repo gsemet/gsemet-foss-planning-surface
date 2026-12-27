@@ -65,14 +65,14 @@ Grade: 2. A small change of where a restored side preview opens, more tests and 
 
 - [x] New or changed tests (each walk fails when its path is broken, table below)
 - [x] Requirements: markers added and corrected, `just requirements-update`
-- [x] Changelog: no user-facing change
+- [x] Changelog: one line under `## Unreleased` for the reload fix
 - [x] Local gates: `just check` passed at 89d5c90
 - [x] Review at 89d5c90
 - [x] CI green at 89d5c90, and [a heavy run](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52150144559) of the real VS Code jobs (green after re-running once a Windows unit job that hit its time limit)
 
 ## Evidence tables
 
-Judged at 75e4e6b. Declared paths of the workspace use cases: 21, all with a "Tested by" and an "Accepted by".
+Judged at 89d5c90. Declared paths of the workspace use cases: 21, all with a "Tested by" and an "Accepted by".
 
 <details>
 <summary>Each walk fails when its path is broken (temporary breaks, not committed)</summary>
@@ -89,7 +89,7 @@ Judged at 75e4e6b. Declared paths of the workspace use cases: 21, all with a "Te
 | 004#S2 | dependencyWatch.ts no `setMissingSource` | timeout: "Preview source missing" |
 | 005#S1 | `onVisibleRangesChanged` does nothing | timeout: preview follows |
 | 005#S2 | anchorPolicy.ts `shiftLineForEdits` returns the line unshifted; also page scrollCore.ts `programmaticScroll` does nothing | timeout: paragraph 40 |
-| 006#S1 | `deserializeWebviewPanel` does nothing | timeout: page of tab |
+| 006#S1 | the reload fix removed (`activation.ts` does not keep the saved line) | timeout: waiting for the same place |
 | 006#S2 | workspaceChoices.ts stores nothing | timeout: zoom |
 | 008#S1 | previewManager.ts no `diagnostics.clear` | timeout: Problems |
 | 008#S2 | `onFoldersChanged` does nothing | timeout: restricted reads |
@@ -122,6 +122,7 @@ Judged at 75e4e6b. Declared paths of the workspace use cases: 21, all with a "Te
 | editor association opens Studio | reverse-migration-suite.ts |
 | selection of an opening lands a tick later, kind Command | openAtLineProbe.test.ts |
 | a reveal moves the visible lines and reports them | sidePreviewJump.test.ts, scroll-sync-suite.ts |
+| a line revealed at the top keeps the sticky lines above it | the reload campaign (`reloadReading.ts`) |
 | typing in a text editor | acceptance/lifecycle-sync.acceptance.ts (003 S1) |
 | an edit above leaves the editor's visible line numbers | acceptance/lifecycle-sync.acceptance.ts (005 S2) |
 | file written on disk reaches watchers and a clean document | lifecycle.test.ts, incomingChanges.test.ts |
