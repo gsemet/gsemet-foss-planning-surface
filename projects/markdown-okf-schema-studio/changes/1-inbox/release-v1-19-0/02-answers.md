@@ -1,0 +1,13 @@
+# Answers (the owner, 2026-12-27, through the Chief of Staff)
+
+- Request, the owner's words: "Tu pourras finir cette nuit par une release" (finish with a release).
+- Version: 1.19.0.
+- Content: `main` plus PR #837 (CR-696). The other queued CRs of batch-16 resume after publication;
+  none of them is merged before it.
+- Merges: the owner allows the steering session to merge #837 and the version PR itself (rebase, CI
+  green, full verification), which publishes, without a review of the release notes first. The owner
+  reads the notes after publication.
+- Procedure: `.agents/guidelines/release-process.guidelines.md` and "How to Release" in
+  `CONTRIBUTING.md`. Nothing is written about a docs diagram: none.
+- Owed before the version commit: the CHANGELOG reference of CR-651, if it is still missing.
+- The announcement thread is posted by the owner only.
