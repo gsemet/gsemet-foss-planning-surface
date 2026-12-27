@@ -24,7 +24,7 @@
 
 The checks read the form of a text, not its meaning: a text without a finding can still be a bad requirement. The verbs are English, and `SHALL` is the only keyword read.
 
-This repository turns on, as warnings, the four rules its requirements already meet: `implementation_detail`, `title_length`, `sections`, `use_case_diagram`. The shipped guideline, the skills, the documentation, the public specification, the example and a new requirement (`SwRS-OKFSCHEMA-OKFREQ-021`, proposed) follow.
+This repository turns on, as warnings, the four rules its requirements already meet: `implementation_detail`, `title_length`, `sections`, `use_case_diagram`. The shipped guideline, the skills, the documentation, the public specification, the example and a new requirement (`SwRS-OKFSCHEMA-OKFREQ-024`, proposed) follow.
 
 ## Type of Change
 
