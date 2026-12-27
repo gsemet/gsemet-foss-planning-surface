@@ -1,0 +1,4 @@
+- release-version (2026-12-26): **v0.20.0.** The user chose "v0.20.0 (Recommended)".
+- release-when (2026-12-26): **Ready in the morning.** The user: "Lance les inbox cette nuit et termine par une release prête demain matin", then (2026-12-27) "Fait le maintenant à la fin de toute les CR en cours". Merges and publication stay the user's.
+- release-eval (2026-12-26): **The closing cost eval runs tonight.** The user chose "Oui, cette nuit (Recommended)": real-foreman, stack, the frozen 5 CRs, about $30.
+- release-rounds (2026-12-26): **Rounds.** The user chose "Accorder des tours (Recommended)": the Chief of Staff grants one round at a time, on the escalation model, at most 2 more per CR.

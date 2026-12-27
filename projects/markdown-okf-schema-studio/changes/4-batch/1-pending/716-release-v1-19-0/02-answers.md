@@ -11,3 +11,8 @@
   `CONTRIBUTING.md`. Nothing is written about a docs diagram: none.
 - Owed before the version commit: the CHANGELOG reference of CR-651, if it is still missing.
 - The announcement thread is posted by the owner only.
+
+## Q1, the Copilot plugin promotion (the owner, 2026-12-27)
+
+"Oui, lance-la": the steering session or the Release driver starts the manual `operation=promote`
+dispatch of the Copilot plugin once the head of the version PR is verified, then merges and publishes.
