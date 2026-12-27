@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import locale
 import os
 import shutil
 import stat
@@ -46,7 +47,7 @@ def check(cell: str, label: str, ok: bool) -> None:
 
 def cli(*args: str, env: dict[str, str] | None = None):
     return subprocess.run(
-        [OKFREQ, *args], capture_output=True, text=True, encoding="utf-8", errors="replace",
+        [OKFREQ, *args], capture_output=True, text=True, encoding=locale.getpreferredencoding(False), errors="replace",
         env=env,
     )
 
@@ -106,6 +107,8 @@ class Base:
         for schema in (bundle / "tiers" / "_schema").glob("*.yaml"):
             text = schema.read_text(encoding="utf-8").replace("req_lifecycle", field)
             text = text.replace("    - superseded\n", "    - superseded\n    - archived\n")
+            line = "      superseded: deprecated" + chr(10)
+            text = text.replace(line, line + "      archived: deprecated" + chr(10))
             schema.write_bytes(text.encode())
         for line in config.read_text(encoding="utf-8").splitlines():
             if any(k in line for k in ("field:", "implements:", "tests:", "accepts:")):
