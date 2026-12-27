@@ -1,0 +1,6 @@
+test: walk every MyST use case from start to end
+
+Every path of the MyST use cases shows a test under "Tested by" and one under
+"Accepted by" on the requirements site.
+
+Assisted-by: Claude:Sonnet-5.6

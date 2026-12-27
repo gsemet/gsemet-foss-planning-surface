@@ -1,0 +1,10 @@
+fix(render): keep text visible around context tags and alerts
+
+A GitHub alert or a list between context tags no longer hides itself or the
+text after it, in the document and in an included one.
+
+A card of a grid shows its header above its title, as MyST does, and a CSV
+table with no header option has no header row.
+
+Assisted-by: Claude:Sonnet-5.6
+Assisted-by: Claude:Opus-5.6
