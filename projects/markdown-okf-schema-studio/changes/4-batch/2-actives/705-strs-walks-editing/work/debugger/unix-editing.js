@@ -24,3 +24,31 @@ if (process.env.CPU_RATE) {
     return browser;
   };
 }
+// LOG=1 prints, for each mouse press, move and release, the pointer against the "first" cell's text line.
+if (process.env.LOG) {
+  const patched = chromium.launch;
+  chromium.launch = async (...args) => {
+    const browser = await patched(...args);
+    const newContext = browser.newContext.bind(browser);
+    browser.newContext = async (...options) => {
+      const context = await newContext(...options);
+      context.on("page", (page) => page.on("console", (m) => { if (m.text().startsWith("DBG")) console.log(m.text()); }));
+      await context.addInitScript(() => {
+        const say = (event) => {
+          const cell = [...document.querySelectorAll("#sphinx-myst-preview-content td")].find((td) => td.textContent.trim() === "first");
+          if (!cell) return;
+          const range = document.createRange();
+          range.selectNodeContents(cell);
+          const line = range.getClientRects()[0];
+          const s = getSelection();
+          console.log(`DBG ${performance.now().toFixed(0)} ${event.type} x=${event.clientX.toFixed(1)} y=${event.clientY.toFixed(1)} "first" line ${line.top.toFixed(1)}-${line.bottom.toFixed(1)}`
+            + ` hint=${document.documentElement.hasAttribute("data-sphinx-preview-toolbar-hint")}`
+            + ` focus=${JSON.stringify((s.focusNode?.textContent ?? "").slice(0, 10))}:${s.focusOffset} length=${String(s).length} active=${document.activeElement?.tagName}`);
+        };
+        for (const type of ["mousedown", "mousemove", "mouseup", "copy", "keydown"]) addEventListener(type, say);
+      });
+      return context;
+    };
+    return browser;
+  };
+}

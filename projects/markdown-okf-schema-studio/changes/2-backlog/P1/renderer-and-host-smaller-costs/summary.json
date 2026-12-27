@@ -1,12 +1,14 @@
 {
   "schema": 1,
-  "title": "Six smaller renderer and host costs from the review",
-  "summary": "prepareDollarAmounts scans, Auto width serialising tables per pass, Git user.name per render, worker cache lost after 5 idle minutes, footnotes forcing the full render, stack overflow on thousands of unclosed tags. Each may become its own CR. Not grilled.",
+  "title": "Remove six smaller costs of the renderer and the host",
+  "summary": "Long lines with a dollar sign, many tables in Auto width, the Git name, the idle worker and thousands of footnotes cost far less; thousands of nested tags give a page cut at a marker, not an error. Specified with measures, not grilled; one owner question open (global Git name).",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "01-intent.md": "9bc4cdb34df3b8a3230fbcc7e0a1fc1835da8ba829a6937c21a45b7b32f332b9",
+    "03-change-spec.md": "0467a3ab18b71f1a70eff77b28e21bad3dae820abaa5ed17b8e46077261723e9",
     "intake/request.md": "7977a91055207827d95840a0f9cd1ba9ccbb35bc860d655ca0eab615b6c2d0fd"
   },
-  "summarized": "2026-12-27T08:22:22Z"
+  "summarized": "2026-12-27T21:48:40Z"
 }
