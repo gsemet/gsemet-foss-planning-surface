@@ -40,6 +40,10 @@ GEOMETRY = """() => [...document.body.querySelectorAll('*')]
     return [e.tagName, Math.round(r.x), Math.round(r.y + scrollY), Math.round(r.width), Math.round(r.height)].join(' '); })"""
 
 
+# The default backlog of 5 refuses a browser's parallel requests on Windows now and then.
+ThreadingHTTPServer.request_queue_size = 128
+
+
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args) -> None:
         pass
@@ -56,7 +60,7 @@ def capture(browser, port: int, page_name: str, theme: str) -> dict:
     page = context.new_page()
     problems: list[str] = []
     page.on("pageerror", lambda e: problems.append(f"pageerror {e}"))
-    page.on("requestfailed", lambda r: problems.append(f"requestfailed {r.url}"))
+    page.on("requestfailed", lambda r: problems.append(f"requestfailed {r.url.split('/', 3)[3]} {r.failure}"))
     page.on("response", lambda r: r.status >= 400 and problems.append(f"{r.status} {r.url.split('/', 3)[3]}"))
     page.goto(f"http://localhost:{port}/{page_name}", wait_until="networkidle")
     if page.locator(".mermaid").count():
