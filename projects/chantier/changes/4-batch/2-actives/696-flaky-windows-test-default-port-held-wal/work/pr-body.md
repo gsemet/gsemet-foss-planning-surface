@@ -16,6 +16,7 @@ Grade: 1
 
 - **UNVERIFIED:** a program that asks for one fixed port of 20000-29999 exactly while the test runs, or a second worker drawing an overlapping run at the same moment, can still take the free port. This is rare and is not the race fixed here.
 - **UNVERIFIED:** a service already listening on all interfaces on the drawn free port is not detected by the helper and would still fail the test, rarely.
+- **UNVERIFIED:** the scripted scenario has not passed in a single run on Windows at `2e01340`. On a machine at full CPU load, a first run failed three watcher checks of one unit; a second run passed that unit, and two units that had passed in the first run timed out. The scenario runs none of the CLI's tests, and it passes in CI on Linux.
 
 <details>
 <summary>Details</summary>
@@ -35,11 +36,11 @@ The named test no longer depends on what else opens ports on the machine while i
 ## Test plan
 
 - [x] No behaviour change
-- [ ] Local gates at `2e01340`: the scripted scenario on Windows, running
-- [ ] Evidence
+- [ ] Local gates at `2e01340`: the scripted scenario on Windows did not pass in one run (see Known gaps)
+- [x] Evidence: before at `2bcd978`, after at `2e01340`. On Windows, with a process that keeps opening system-picked ports, `just test -k default_port_held` run 20 times failed 20 times before the change (ports 1 to 5 above the expected one) and passed 20 times after it. With a temporary walk step of two ports, the cases with one port held fail.
 - [x] Review: approved at `2e01340`
-- [ ] Verified at `2e01340`
-- [ ] CI green at `2e01340`
+- [x] Verified at `2e01340`
+- [x] CI green at `2e01340`
 
 </details>
 
