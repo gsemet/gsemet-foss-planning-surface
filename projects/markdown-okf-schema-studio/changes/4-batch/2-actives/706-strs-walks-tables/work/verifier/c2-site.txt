@@ -1,0 +1,13 @@
+StRS-MDOKFSTUDIO-TABLE-001#S1 {"Tested by":["test/walks/tables.test.ts"],"Accepted by":["test/integration/realInput/blockKeys.ts"]}
+StRS-MDOKFSTUDIO-TABLE-001#S2 {"Tested by":["test/walks/tables.test.ts"],"Accepted by":["test/integration/realInput/tableInContainer.ts"]}
+StRS-MDOKFSTUDIO-TABLE-002#S1 {"Tested by":["test/walks/tables.test.ts"],"Accepted by":["test/integration/tableMoves.ts"]}
+StRS-MDOKFSTUDIO-TABLE-002#S2 {"Tested by":["test/walks/tables.test.ts"],"Accepted by":["test/integration/tableMoves.ts"]}
+StRS-MDOKFSTUDIO-TABLE-003#S1 {"Tested by":["test/walks/tables.test.ts"],"Accepted by":["test/integration/realInput/editorWidgets.ts"]}
+StRS-MDOKFSTUDIO-TABLE-004#S1 {"Tested by":["test/walks/tables.test.ts"],"Accepted by":["test/integration/tableStructureReal.ts"]}
+StRS-MDOKFSTUDIO-TABLE-004#S2 {"Tested by":["test/walks/tables.test.ts"],"Accepted by":["test/integration/tableStructureReal.ts"]}
+StRS-MDOKFSTUDIO-TABLE-005#S1 {"Tested by":["test/walks/tables.test.ts"],"Accepted by":["test/integration/acceptance/table-editing.acceptance.ts"]}
+StRS-MDOKFSTUDIO-TABLE-005#S2 {"Tested by":["test/walks/tables.test.ts"],"Accepted by":["test/integration/tableMoves.ts"]}
+StRS-MDOKFSTUDIO-TABLE-006#S1 {"Tested by":["test/walks/tables.test.ts"],"Accepted by":["test/integration/realInput/blockKeys.ts"]}
+StRS-MDOKFSTUDIO-TABLE-007#S1 {"Tested by":["test/walks/tables.test.ts"],"Accepted by":["test/integration/realInput/blockKeys.ts"]}
+StRS-MDOKFSTUDIO-TABLE-008#S1 {"Tested by":["test/walks/tables.test.ts"],"Accepted by":["test/integration/realInput/tableInsertSlash.ts"]}
+paths 12, with a file in both columns 12
