@@ -15,7 +15,7 @@ from pathlib import Path
 WT = Path(sys.argv[1])
 CLONE = Path(sys.argv[2]).as_posix()
 WORK = Path(__file__).resolve().parents[1]
-S = WORK / "scratch" / "v"
+S = WORK / "scratch" / "v3"
 EV = WORK / "verifier" / "evidence"
 HEAD = [str(WT / ".venv/Scripts/okfreq.exe")]
 BASE = ["uvx", "--python", "3.12", "--from", f"git+file:///{CLONE}@5bfe42a", "okfreq"]

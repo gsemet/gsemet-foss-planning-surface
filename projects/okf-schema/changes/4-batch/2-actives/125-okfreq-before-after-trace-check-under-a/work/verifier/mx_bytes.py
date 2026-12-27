@@ -7,7 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-M = Path(__file__).resolve().parents[1] / "scratch" / "v" / "mx"
+M = Path(__file__).resolve().parents[1] / "scratch" / "v3" / "mx"
 CELLS = {
     "h2": (b"", "utf-8", "\n"),
     "h3": (b"", "utf-8", "\n"),

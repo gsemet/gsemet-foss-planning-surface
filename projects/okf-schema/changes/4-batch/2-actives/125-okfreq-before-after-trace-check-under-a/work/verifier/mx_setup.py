@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 OKFREQ = sys.argv[1]
-M = Path(__file__).resolve().parents[1] / "scratch" / "v" / "mx"
+M = Path(__file__).resolve().parents[1] / "scratch" / "v3" / "mx"
 
 
 def run(cwd: Path, *args: str) -> None:
