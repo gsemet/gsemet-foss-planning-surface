@@ -43,6 +43,7 @@ The writing and restore code of `okfreq move` is now shared by both commands; `m
 - CLI reference, OKF-Rec specification, skills, shared guideline and the `purge_retired` example.
 - `just preflight` at 30db8d2: passed.
 - Run of the real command at 30db8d2 on disposable projects, with default and custom lifecycle field and marker keywords: retired requirements are purged, each marker verb refuses the run, a project's own `archived` value is kept. On Windows, a requirement file held open makes the purge fail with the project unchanged.
+- CI at 30db8d2: the Linux (Python 3.12 and 3.13), Windows and macOS jobs passed, the Linux case of a folder that refuses the deletion included.
 
 ## Blast radius
 
@@ -62,7 +63,6 @@ Medium: a new command that deletes files, and a refactor of the write path of `o
 
 ## Known gaps
 
-- **UNVERIFIED:** the Linux case where a folder refuses the deletion; it runs in CI only.
 - In a list written with leading commas, removing a middle item can leave a line with only a comma. The file stays valid.
 - On a large bundle a purge is slow (about a minute for 1336 requirements with 672 retired, on a Windows workstation).
 

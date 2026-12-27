@@ -29,3 +29,7 @@ Rules of the whole series (2026-12-26):
 - Settled by the Griller: an act the writer makes outside the page (a file chosen in the system dialog, an undo in the text editor) and a state set before the walk (a missing engine file on a throwaway copy) are simulated inputs, within the strict marker rule; the acceptance makes them for real.
 
 3. walks-diagrams-Q3 (Griller): CR-697 creates `test:walks`; its specification and CR-700's are being corrected. The specification already covers this case: no new run.
+
+## Theme button on PlantUML, Excalidraw and draw.io diagrams (the owner, 2026-12-27)
+
+"Corriger dans CR-704". Fix it in CR-704 with a test; this amends the no-src rule for this fix only. The PR body and the release notes name it.
