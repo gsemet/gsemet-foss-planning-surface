@@ -176,12 +176,12 @@ Grade: 2
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
+- [x] New or changed tests (the tests of each fix fail on the previous code), at c85abb2
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`, at c85abb2
+- [x] Changelog: user-facing lines under `## Unreleased` in `CHANGELOG.md`, at c85abb2
+- [x] Local gates at c85abb2: `just check` passed; `npm run test:walks` 46 passed, 0 failed
 - [ ] Review
-- [ ] CI green
+- [ ] CI green, with the run of the real VS Code jobs on the branch
 
 ## Internal references
 

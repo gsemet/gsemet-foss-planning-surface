@@ -1,0 +1,6 @@
+fix(render): draw with your own PlantUML JAR without a usable display
+
+On a Linux machine whose display Java cannot open, each diagram showed an
+error instead of its picture. Java is now started without a display.
+
+Assisted-by: Claude:Sonnet-5.6

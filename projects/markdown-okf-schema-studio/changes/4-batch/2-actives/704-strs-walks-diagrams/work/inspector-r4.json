@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "746941ddc0b75c70f1cfd8a14fcaabdfb61dac6b", "blocking": [], "minor": ["plantUmlRenderer.ts:470: the plantuml command path has no headless option (pre-existing)", "a throwing failures() would replace the first error"], "confidence": 0.85}
