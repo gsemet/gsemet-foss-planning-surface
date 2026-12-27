@@ -1,12 +1,14 @@
 {
   "schema": 1,
   "title": "Comment threads: whole-document parses leave the host thread",
-  "summary": "Listing threads and creating a comment parse and render the whole document on the extension host thread. First a profile of both in a large document, then the change it supports (the render worker, or only the touched chunks). Not grilled.",
+  "summary": "In a large document with comment threads, listing them or placing a comment blocks VS Code for seconds. The specification moves this work to the render worker, as the measures support; same threads, edits and messages. One owner question is open: is a free editor enough, without a shorter Save?",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "01-intent.md": "284f7681e83278115d615462b63684542447de17c73b69bb14c7e15fca17e8fb",
+    "03-change-spec.md": "49f2220071f13eb7a0e2af6e46eebd78c70218a56aee24e24980d682a0564a01",
     "intake/request.md": "607aaa4da8e5b271610d0797484af29035298c866fc15ef0cd98c5a20c265306"
   },
-  "summarized": "2026-12-27T08:21:27Z"
+  "summarized": "2026-12-27T21:44:43Z"
 }
