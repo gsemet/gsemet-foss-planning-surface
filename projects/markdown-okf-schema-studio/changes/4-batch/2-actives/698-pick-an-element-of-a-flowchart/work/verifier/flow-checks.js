@@ -88,7 +88,10 @@ test("create, set target, edit mode, sequence diagram", { timeout: 300000 }, asy
   // C20 other kinds, with another thread open.
   const hoverState = async (element) => { await hover(page, frame, element.middle); return count(frame, OUTLINE); };
   const kinds = [["box C", await drawn(frame, "box", "C"), "On the box"], ["subgraph", await drawn(frame, "subgraph", await cluster(frame)), "On the subgraph"], ["arrow A-B", await drawn(frame, "arrow", "L_A_B_0"), "On the plain arrow"]];
-  for (const [label, element, words] of kinds) {
+  for (const [label, element, words] of [...kinds, kinds[0]]) {
+    const covered = await frame.evaluate((q) => !!document.elementFromPoint(q.x, q.y)?.closest("[data-okf-comment-popover]"), element.middle);
+    if (covered) { await frame.click("h1"); await settle(frame); }
+    say(`C20 ${label}: popover of another thread covered it: ${covered}; popover open before the click: ${await count(frame, POPOVER)}`);
     const outlines = await hoverState(element);
     await click(page, frame, element.middle);
     await frame.waitForSelector(POPOVER, { timeout: 30000 });

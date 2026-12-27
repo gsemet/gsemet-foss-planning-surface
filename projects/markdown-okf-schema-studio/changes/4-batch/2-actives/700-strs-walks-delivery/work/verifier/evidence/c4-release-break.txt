@@ -8,7 +8,7 @@ index db93b3fe..e18cdb76 100644
 @@ -1239 +1239 @@ jobs:
 -        if: needs.checks.result == 'success' && (needs.release-check.outputs.bump != 'true' || (needs.integration.result == 'success' && needs.acceptance.result == 'success' && needs.stress.result == 'success' && needs.perf.result == 'success'))
 +        if: needs.checks.result == 'success' && (needs.release-check.outputs.bump != 'true' || (needs.integration.result == 'success' && needs.acceptance.result == 'success' && needs.stress.result == 'success'))
-E           AssertionError: [('Tag a committed version bump', CompletedProcess(args=['C:\\Program Files\\Git\\usr\\bin\\bash.exe', '-e', '-c', 'C:...pData\\Local\\Temp\\pytest-of-gaeta\\pytest-43722\\release-walk0\\remote.git
+E           AssertionError: [('Tag a committed version bump', CompletedProcess(args=['C:\\Program Files\\Git\\usr\\bin\\bash.exe', '-e', '-c', 'C:...pData\\Local\\Temp\\pytest-of-<user>\\pytest-43722\\release-walk0\\remote.git
 E           assert ['Tag a commi...version bump'] == ['Refuse to t...en heavy run']
 E             At index 0 diff: 'Tag a committed version bump' != 'Refuse to tag a version change without a green heavy run'
 integration red: the tag is refused
