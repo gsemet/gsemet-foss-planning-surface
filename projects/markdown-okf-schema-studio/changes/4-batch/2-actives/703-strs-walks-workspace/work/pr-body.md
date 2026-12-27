@@ -27,6 +27,7 @@ flowchart LR
 - A test of the packaged manifest's settings in `test/security/installAndPackage.test.ts`.
 - Scenario tests added or marked, and markers that named the wrong scenario corrected.
 - CI: `lifecycle-sync` joins the acceptance matrix; the visual scope now holds `src/extension.ts`, `src/host-vscode/` and `test/host/`.
+- Documentation: the window in memory and its rules (requirements guidelines, `docs/how-we-test.md`, glossary) and the restored reading line (`docs/scroll-anchoring.md`).
 
 ## Impacts
 
@@ -50,12 +51,12 @@ Grade: 2. A small change of where a restored side preview opens, more tests and 
 
 ## Autonomous decisions
 
-- The window in memory no longer moves a text editor's lines when text is added above: real VS Code did not do it.
+- The window in memory keeps a text editor's visible line numbers when text is added above, as real VS Code does.
 - The command check of the stock preview moved later in its test, away from a delayed render.
 
 ## Known gaps
 
-- After a reload, an editor moved past the saved line by no more than its sticky scroll lines, without the preview following, is taken as unmoved.
+- After a reload, an editor whose first visible line is above the saved line by no more than its sticky scroll lines is taken as unmoved, even if it was moved there without the preview following.
 - A sticky scroll setting overridden for Markdown only is not read by that rule.
 - The reload campaign's zoom check ("zoom survives closing and reopening") failed in some local runs, also before the fix; its cause is unknown.
 - The `lifecycle-sync` acceptance shard runs on pushes to `main` or on demand, not on pull requests.
@@ -218,7 +219,7 @@ Misplaced markers corrected: 009#S1 to S2 (host lifeReq), 011#S3 to S5 (settings
 <details>
 <summary>Times</summary>
 
-| CI job | on `main` before | at 89d5c90 |
+| CI job | before (runs 52094090274 and 52094088039, same tree as `main` at b2d72fc) | at 89d5c90 (pull request run) |
 | --- | --- | --- |
 | `visual-3` (mark 540 s) | 272 to 280 s | 325 s |
 | `static` | 242 s | 192 s |
@@ -226,7 +227,7 @@ Misplaced markers corrected: 009#S1 to S2 (host lifeReq), 011#S3 to S5 (settings
 
 Real VS Code, heavy run: `acceptance (lifecycle-sync)` 86 s, `acceptance (trust-security)` 106 s, `acceptance (rendering-core)` 115 s; the shards keep limits of 5 minutes for the job and 3 for the test step (about twice the slowest). `integration` 587, 520 and 263 s.
 
-Walk times below are from the run at 75e4e6b.
+Walk times below are carried from the run at 75e4e6b, not re-read at 89d5c90.
 
 | Walk | Time on `visual-3` |
 | --- | --- |
