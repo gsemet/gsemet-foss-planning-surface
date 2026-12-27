@@ -15,3 +15,9 @@ So the structure is three levels, not the two the study of 2026-11-21 read:
 Open for the grill: the role's name; which board events are important; what it may order to a Chief of Staff, and what stays the user's (merges, grants).
 
 Wanted for the next batch, at P1 (the user, 2026-12-27).
+
+## Names (the user, 2026-12-27)
+
+Verbatim: "Chief of project ? Parce que c’est lié à un projet. Et on garderait un seul chief of staff pour tout les projets"
+
+So: **one Chief of Staff** for the whole surface (the new top level), and the per-project role of today is renamed **Chief of Project**; each still steers its Foreman. This replaces the "not named Chief of Staff" point above. The exact English name (Chief of Project, Project Lead...) is for the grill.
