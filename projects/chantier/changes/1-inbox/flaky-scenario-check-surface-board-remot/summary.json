@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Remote status scenario check: flake already fixed on main by CR-682",
+  "summary": "The two moving figures are already masked in the check since f9cd5534 (CR-682, batch-37). The race, forced on main at 2bcd9780, passes 12 of 12. Nothing is left to change; the Chief of Staff decides whether to close the item.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "b66b19bfa30972b061898c03903a983699d738978392d34bfcb4b61394944f73",
+    "03-change-spec.md": "1a0d121c67e001dc6307e21717091023ab75ca52190e1e87d0b7ba569f80ff3b",
+    "intake/request.md": "ba7116a26f4a1d96f845586b2bd91c83b891bcbf7cafcd54ce8ce320d22921f0"
+  },
+  "summarized": "2026-12-27T08:10:58Z"
+}

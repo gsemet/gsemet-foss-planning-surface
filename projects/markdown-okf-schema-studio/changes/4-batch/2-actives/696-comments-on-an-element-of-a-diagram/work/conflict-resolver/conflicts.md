@@ -1,12 +1,18 @@
-# CR-696 rebase of the one commit, 9160101c onto origin/main 89eb0426
-Result: rebased without a conflict (ed8ef7f3); amended to 0c9cb4a6, message kept, 1 commit on the base, not pushed.
-Gate: none run, by the order of the launching agent (quiet machine for a timed run); `just check` not run.
+# CR-696 rebase of the one commit, 0c9cb4a6 onto origin/main 9bdf633c
+Result: one conflict (CHANGELOG.md), resolved; 1fc3eccd, message kept, 1 commit on the base, clean tree, not pushed.
+Gate: none run, by the order of the launching agent; `just check` not run (the stack driver runs it after).
 Only check: `uv run --no-sync --group requirements python scripts/requirements_log.py --check requirements/tiers/log.md`: passed.
 open: none
 
-## requirements/tiers/log.md (no conflict marker; union merge)
-- The merge dropped the blank line between the CR-699 entry and the CR-696 heading (check failed at line 11). Restored that one line.
-- No `###` heading is duplicated; the lines the commit adds to the log are the same as in 9160101c.
+## CHANGELOG.md, top of "Unreleased"
+- Ours (origin/main): the CR-694 campaign-400 entry. Theirs (the commit): the CR-696 entry.
+- Kept both, unchanged, CR-696 above CR-694 (latest merge on top). No BOM before or after.
 
-## Note
-- The amend was ordered by the launching agent; the role card says not to commit.
+## requirements/tiers/log.md (union merge, no marker)
+- Check passed; no blank line to restore.
+
+## Range check
+- `git range-diff` of 0c9cb4a6 against 1fc3eccd: the whole output (12 lines) differs in the CHANGELOG.md context only.
+
+## Earlier rebase (9160101c onto 89eb0426)
+- No conflict marker; the union merge had dropped one blank line in log.md, restored by an amend ordered by the launching agent.
