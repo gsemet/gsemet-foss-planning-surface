@@ -1,81 +1,61 @@
-# CR-130 verification: VERIFIED (C1-C19, and the posted description)
+# CR-130 verification: NOT VERIFIED (C19; C1-C18 verified)
 
-Head: c4f26d460801fffe7947118e0439be62caef26c7
-open: none
-Wording: 2 (end of file)
+Head: f43781df7d439d09a7711730cc3307172621a829
+Failed: "C19": CI `preflight` is red at this head (3.12, 3.13, macOS): an acceptance test now gets a `W007` it does not expect. See "C19".
+open: C19
 
 ## Method
 
-`okfreq` below is `<worktree>/.venv/Scripts/okfreq.exe` (Python 3.12.10, package installed from `<worktree>/src`), run in throwaway projects under `<scratch>` (`work/scratch/s`, removed at the end). Full output is in `verifier/evidence/<name>.log`; probe scripts are in `verifier/`. 0.21.0 is a build of 5bfe42a. Head: `git rev-parse HEAD` and `gh pr view 112 --json headRefOid` both give the SHA above; `git status --short` is empty. CI: `gh pr checks 112` gives "no checks reported". Gate: `work/gates/20261227-032731.log`, first line "gate CR-130 ... head c4f26d460801fffe7947118e0439be62caef26c7", `$ just preflight`, last line "result: pass at c4f26d4..."; `handoff CR-130` shows "[x] long gate passed". No test, lint or type check was rerun.
+Restack pass (old head c4f26d4 on c7eb2fc, now f43781d on dbe32e4). `okfreq` is `<worktree>/.venv/Scripts/okfreq.exe` (Python 3.12.10, package from `<worktree>/src`). The earlier probe scripts and `verifier/restack.py` were run at f43781d; output is in `verifier/evidence/f43781d/`. `git rev-parse HEAD` and `gh pr view 112 --json headRefOid` give the SHA above; `git status --short` is empty. Gate: `work/gates/20261227-042547.log`, first line "gate CR-130 ... head f43781df7d439d09a7711730cc3307172621a829", last line "result: pass at f43781d..."; `handoff CR-130` shows "[x] long gate passed". No test suite, lint or type check was run here.
 
 ## Claims
 
-C1 VERIFIED at c4f26d4. `validate`, `lint`, `lint --check` with no key, rule not listed, `off`, `warning`, `error` (C1.log, 25 PASS, 0 FAIL).
-    no key / not listed / off -> "2 requirements, 0 errors, 0 warnings", exit 0
-    warning -> "W007 ...SwRS-A-001.md: SwRS-A-001 breaks wording rule one_shall: the description holds 2 SHALL, expected 1", exit 0, in --json warnings
-    error -> "Error: ...SwRS-A-001 breaks wording rule one_shall: ... expected 1 (wording.one_shall.level: error)", exit 1, in --json errors; tree hashes unchanged with a stale index (writes nothing)
-    status: errors 1 at error, 0 at warning; with a link leaving the tiers and `error`, all three commands exit 2
+C1 VERIFIED at f43781d. `evidence/f43781d/C1.log`, 25 PASS, 0 FAIL: no key, not listed, `off` -> no finding, exit 0; `warning` -> `W007 ... breaks wording rule one_shall: the description holds 2 SHALL, expected 1`, exit 0, in `--json` warnings; `error` -> same text with "(wording.one_shall.level: error)", exit 1, nothing written; with a link leaving `tiers/`, exit 2.
 
-C2 VERIFIED at c4f26d4. Each of the ten rules, respected and broken, at `warning` and `error` (C2-C5.log, 100 PASS, 0 FAIL for C2-C5). Respected: nothing. Broken, for example:
-    title_length: 84 characters, at most 70
-    subject: "tool" is not one of: service, reporting capability
-    sections: missing "Verification notes"; "Scenario" must come after "Normative behavior"
-    scenario_kind: no kind in "### Scenario S2: Empty file"; unknown kind "happy" in "### Scenario S3 (happy): Done"
-    use_case_diagram: a use case diagram belongs in the StRS
+C2 VERIFIED at f43781d. C2-C5.log, 100 PASS, 0 FAIL (C2 to C5): each of the ten rules, respected and broken, at `warning` and `error`, exact messages.
 
-C3 VERIFIED at c4f26d4 (C2-C5.log). 60 words and 70 characters give nothing; "61 words, at most 60" and "71 characters, at most 70" are reported; own limits of 5 replace them ("6 words, at most 5"); a folded YAML description of 60 / 61 words is counted the same.
+C3 VERIFIED at f43781d. C2-C5.log: 60 words and 70 characters pass, 61 and 71 are reported; own limits replace the defaults; a folded description counts the same.
 
-C4 VERIFIED at c4f26d4 (C2-C5.log). `SHALL NOT` counts one, lowercase `shall` none; "the service", "Service", "`service`", "A service" are one subject; "Export" is reported, "The export writes" and "Exports" are not; `verbs` replaces the list; "20 ms", "20ms", "4 px" are reported, "WCAG 2.2" and "3 mss" are not; fenced headings are not sections; no scenario heading, no finding.
+C4 VERIFIED at f43781d. C2-C5.log: `SHALL NOT` counts one; subject forms; "Export" against "The export writes"; `20 ms`, `20ms` against "WCAG 2.2"; fenced headings are not sections.
 
-C5 VERIFIED at c4f26d4 (C2-C5.log). `subject` and `actors` with `names: []` or no names report nothing at `warning` and `error`; with a list they report.
+C5 VERIFIED at f43781d. C2-C5.log: `subject` and `actors` with an empty list report nothing; with a list they report.
 
-C6 VERIFIED at c4f26d4 (C6.log). The same text as `draft`, `proposed`, `approved`, `deprecated`, `superseded`: A-001 to A-003 reported, the two retired ones not.
+C6 VERIFIED at f43781d. C6.log: `draft`, `proposed`, `approved` reported; `deprecated`, `superseded` not.
 
-C7 VERIFIED at c4f26d4 (C7.log, 35 PASS, 0 FAIL). Each wrong setting gives its message and exit 1, without a traceback; 20 commands give no traceback and write nothing; a null `wording` gives "0 errors, 0 warnings".
-    Error: unsupported wording.one_shall.level: strict; expected one of: off, warning, error
-    Error: missing wording.one_shall.level; expected one of: off, warning, error
-    Error: unknown wording rule: one_shal; expected one of: one_shall, ..., use_case_diagram
-    Error: unknown setting: wording.one_shall.max; expected one of: level
-    Error: invalid wording.description_length.max_words: expected a whole number above 0
-    Error: invalid wording.subject.names: expected a list of texts
-    Error: invalid wording.sections.tiers: unknown tier SyRS
+C7 VERIFIED at f43781d. C7.log, 35 PASS, 0 FAIL: each wrong setting gives its message, exit 1, no traceback; a null `wording` is accepted.
 
-C8 VERIFIED at c4f26d4 (C8.log, 6 PASS, both coverage modes). `okfreq init requirements` writes the specification's `wording` block; `okfreq validate requirements` -> "0 requirements, 0 errors, 0 warnings"; `okfreq new strs` and `new swrs` with the guideline's example texts give no W007.
+C8 VERIFIED at f43781d. C8.log, 6 PASS, both coverage modes: `init` writes the block, `validate` -> "0 errors, 0 warnings", the guideline's example texts give no `W007`.
 
-C9 VERIFIED at c4f26d4 (C9.log, 13 PASS, both modes). Project created by 0.21.0 with texts that break rules: `init --force` leaves `config.yml` byte for byte; `validate` and `validate --prose` output is the same as with 0.21.0; no W006, no W007; `new` writes the same text, UUID apart; `init --force` without `config.yml` writes `wording`.
+C9 VERIFIED at f43781d. C9.log, 0 FAIL, against a build of the new base dbe32e4 (the log's "0.21.0" labels are this base): `init --force` leaves `config.yml` byte for byte, `validate` and `validate --prose` print the same, `new` writes the same text, UUID apart. The comparison with 5bfe42a is carried from c4f26d4: the added base changes are other CRs'.
 
-C10 VERIFIED at c4f26d4 (C10.log, C10b.log). A merge without `wording` adds none; a rule is added; another level is reported: "Configuration merged; conflicts: 1 / conflict: wording.one_shall.level" (same for import), level kept, exit 0; unquoted `off` stays off. The one FAIL line of C10.log is my probe expecting a non-zero exit; C10b.log re-proves it.
+C10 VERIFIED at f43781d. C10.log (4 PASS; its one FAIL is the probe expecting a non-zero exit) and C10b.log: a conflicting level is reported and the level kept, exit 0, by `config-merge` and `import`.
 
-C11 VERIFIED at c4f26d4 (C11.log). `new swrs` with the rule on writes "### Scenario S1 (nominal): <nominal behavior>" and "S2 (boundary)"; `scenarios:` titles carry no kind; `kinds: [nominal]` or `off` writes none. HTML report page `chunks/default/SwRS-default-001/index.html`: `S1 ... class="k nom">nominal`, `S2 ... class="k bnd">boundary` (the last block of C11.log; it supersedes the weaker "HTML shows the kinds" line above it).
+C11 VERIFIED at f43781d. C11.log, 7 PASS: `(nominal)` and `(boundary)` written, titles in `scenarios:` without the kind, the HTML report shows the kinds.
 
-C12 VERIFIED at c4f26d4 (C12.log, 6 PASS). `validate` and `lint --prose`: W001 and W002 identical with and without rules; none without `--prose`; W007 printed without `--prose`.
+C12 VERIFIED at f43781d. C12.log, 6 PASS: `W001` and `W002` the same with and without rules; `W007` without `--prose`.
 
-C13 VERIFIED at c4f26d4 (C13.log). `requirements/config.yml` adds exactly implementation_detail, title_length, sections, use_case_diagram, each `warning`.
-    $ okfreq validate requirements   (in <worktree>)
-    42 requirements, 0 errors, 0 warnings   exit 0
-    copy with the SwRS-021 title lengthened:
-    W007 ...SwRS-OKFSCHEMA-OKFREQ-021 breaks wording rule title_length: 83 characters, at most 70
-  The other findings of that copy (missing markers, broken links) come from the folders not copied.
+C13 VERIFIED at f43781d. C13.log: `okfreq validate requirements` -> "44 requirements, 0 errors, 0 warnings", so the two requirements the new base brought meet the four rules; `config.yml` lists exactly those four as `warning`; a copy with the SwRS-024 title lengthened gives "W007 ... title_length: 83 characters, at most 70".
 
-C14 VERIFIED at c4f26d4 (C14.log). `git diff --name-status c7eb2fc c4f26d4 -- requirements/tiers`: A SwRS-OKFSCHEMA-OKFREQ-021.md (lifecycle `proposed`), M log.md, M StRS-OKFSCHEMA-OKFREQ-001.md (its `derived_by` entry and generated Links line only), M swrs/okfreq/index.md (generated entry).
+C14 VERIFIED at f43781d. C14.log: `git diff --name-status dbe32e4 f43781d -- requirements/tiers` gives A SwRS-OKFSCHEMA-OKFREQ-024.md, M log.md, M the StRS (generated entry and Links line), M swrs/okfreq/index.md. 024 is the old 021 with the same uuid; the only other difference is `tests/test_project_contract.py` in `tested_in_files`. No wording marker names 021; no conflict marker.
 
-C15 VERIFIED at c4f26d4 (C15.log). The shipped guideline names `wording` and nominal, boundary, refusal, failure; `grep -ci studio` -> 0. `okfreq install-skills ./sk` installs three skills; W007 and its repair are in them; grep for links to `docs/` or `src/` finds nothing (exit 1). Gate log: test_skill_resources 23 PASSED, 0 FAILED.
+C15 VERIFIED at f43781d. C15.log: the shipped guideline names `wording` and the four kinds, nothing of Studio; the installed skills explain `W007`, no link to `docs/` or `src/`. Gate log: tests/test_skill_resources.py 28 PASSED, 0 FAILED.
 
-C16 VERIFIED at c4f26d4 on Windows (C16.log). `just refresh-okfreq-examples` on a copy, twice, exit 0; outcome "wording_rules": "W007 for two SHALL; an error with wording.one_shall.level: error; clean once reworded"; after run 2 no unstaged change; the result equals the checked-in example (line endings apart, SVG included); `okfreq validate examples/okfreq-examples/requirements` -> "4 requirements, 0 errors, 0 warnings". The Linux byte comparison of the SVG was not run (named in the PR).
+C16 VERIFIED at f43781d. C16.log: `just refresh-okfreq-examples` twice on a copy, exit 0; all 26 tracked example files equal f43781d, line endings apart, SVG included; the example bundle -> "4 requirements, 0 errors, 0 warnings"; the showcase gives 18 outcomes with `wording_rules`, `trace_compare`, `known_deviations`. Linux: CI 3.12 "PASSED ...test_the_example_svg_is_what_the_command_draws" (CI.log), which closes the earlier Linux SVG gap.
 
-C17 VERIFIED at c4f26d4. `docs/source/reference/okfreq-configuration.md` and `docs/spec/okf-rec.md` hold the key, the ten rules and W007; the block pasted from the docs page -> "0 errors, 0 warnings" (C17.log); `docs/source/specifications/okf-rec.md` names `wording` and W007 and links the reference. Spec examples give the codes named: gate log, tests/test_public_specs.py 216 PASSED, 0 FAILED, 0 SKIPPED.
+C17 VERIFIED at f43781d. C17.log: the block pasted from the docs page -> "0 errors, 0 warnings"; the reference page and `docs/spec/okf-rec.md` name the key, ten rules and `W007`; the specifications page names `wording`, `W007` and links the reference; `okfreq-cli.md` has one `validate` row and one `lint` row with `W007` and `W008`. Gate log: tests/test_public_specs.py 216 PASSED, 0 FAILED.
 
-C18 VERIFIED at c4f26d4 (C18.log, 5 PASS). JSON report with rules off and with W007 warnings: same keys and numbers, date apart; `status` the same. At `error`: same keys, same format_version, errors counted.
+C18 VERIFIED at f43781d. C18.log, 5 PASS: same JSON keys and numbers with warnings; `error` counted, `format_version` unchanged.
 
-C19 VERIFIED at c4f26d4 (C19.log, from the gate log).
-    line 12-14: okfreq lint requirements --check --check-links --project-root . -> 0 indexes would change, 0 requirement OKF projections would change
-    line 15-16: okfreq update-coverage requirements --check -> 0 files would change
-    line 5370: 2612 passed, 16 skipped; line 5621: result: pass at c4f26d4...
-  SwRS-021 has `@implements_req` in wording.py and `@tests_req` markers for S1 to S7. Not run, with reason: the 16 skips are acceptance tests that need POSIX console scripts (this machine is Windows); the Linux CI jobs do not run on a pull request whose base is not `main`.
+C19 NOT VERIFIED at f43781d. The first half holds: gate log "0 indexes would change", "0 requirement OKF projections would change", "0 files would change", "2723 passed, 16 skipped", "result: pass" (Windows). "`just preflight` is green" does not hold on Linux or macOS.
+
+    $ gh pr checks 112          (run 52052211548, head f43781d)
+    preflight (3.12) fail; preflight (3.13) fail; macos fail; cross-platform (windows-latest) pass
+    FAILED tests/test_acceptance_okfreq.py::test_validate_and_report_expose_gaps_and_drift_before_delivery
+    AssertionError: assert '4 requirements, 0 errors, 1 warnings' in '4 requirements, 0 errors, 2 warnings ...
+    1 failed, 2663 passed, 75 skipped          (3.12 and macOS; 3.13 failed the same test, then was canceled)
+
+The second warning is `W007 ... SwRS-default-001 breaks wording rule title_imperative: the title starts with the verb export`. It is this CR's: the base's CI passed at dbe32e4 (run 52046362200), and the same steps replayed with the CLI give 1 warning at dbe32e4 and 2 at f43781d (`CI-replay.log`; excerpt of the jobs in `CI.log`). The test creates a SwRS titled "export rows" in a new project, which now has the rules; the branch does not touch that file. Section 7 of the specification asks that such tests get texts that follow the rules, or name `W007`. The test is skipped on Windows, so neither the gate nor the c4f26d4 pass could see it: that pass verified C19 wrongly, with these tests among the skips it named.
 
 ## Posted description (PR 112)
 
-VERIFIED at c4f26d4. `gh pr view 112 --json body` differs from `work/pr-body.md` by one final blank line; it renders (headings, table, lists, no image owed, no Review box, no ticket). Title and bullets match the diff; facts are proved above: levels and `lint` (C1), table (C2), existing and new projects (C5, C8, C9), kinds (C11), retired requirements (C6), `--prose` (C9, C12), own bundle (C13), preflight on Python 3.12.10 (gate log line 34), extra refusals, case-sensitive kind and unwritten tiers (C10b.log), `config-merge` gap (C10b.log), W003 heading reading against 0.21.0 (PR-description.log), SVG edit limited to `aria-label` (`git diff` of the SVG), #107 is CR-127's open PR. Human decisions match `02-answers.md` and the approved specification. Both UNVERIFIED gaps are stated.
-
-Wording: Description: "One difference without any rule: a heading `### Scenario S1 (nominal): X` is now read as scenario S1, titled X, in the `scenarios:` block that `W003` suggests." -> "One difference without any rule: a scenario heading with text in parentheses before the colon, such as `### Scenario S1 (nominal): X` or `### Scenario (empty file): Rows`, is now read without that text (S1 titled X; Rows) in the `scenarios:` block that `W003` suggests."
-Wording: Description: "Where `scenario_kind` is on, `okfreq new` writes the kinds in the scenario headings." -> "Where `scenario_kind` is on and its `kinds` include `nominal` and `boundary`, `okfreq new swrs` writes these two kinds in the scenario headings."
+Not judged in this pass. It is now out of date, for the next description pass: `SwRS-OKFSCHEMA-OKFREQ-021` (now 024); preflight "at c4f26d4"; both `UNVERIFIED` gaps (the Linux SVG test passed; the Linux jobs now run, and are red); "Stacked on the branch of CR-127 (#107)" (the base is CR-131's branch, #110).
