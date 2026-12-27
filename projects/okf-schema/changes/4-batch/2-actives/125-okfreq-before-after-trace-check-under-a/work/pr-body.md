@@ -31,18 +31,18 @@ The scaffold guidance and default configuration, `README.md` and the two `okf-re
 
 ## Checklist
 
-- [x] I have run `just preflight` and all checks pass (at 74cae2f)
+- [x] I have run `just preflight` and all checks pass (at 10f3141)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
-- [x] My changes generate no new warnings (at 74cae2f)
+- [x] My changes generate no new warnings (at 10f3141)
 
 ## Test plan
 
 - [x] New tests in `tests/test_okfreq_trace_compare.py`; the command and `marker_counts` do not exist without this change
-- [x] Local gate at `74cae2f`: `just preflight`: pass
-- [x] Review: approved at `74cae2f`
-- [x] Verified at `74cae2f`: real `okfreq trace --json` outputs from before and after this change, each result line and error case, and the shells available on Windows
-- [x] No CI: no check listed at `74cae2f`
+- [x] Local gate at `10f3141`: `just preflight`: pass
+- [x] Review: approved at `10f3141`
+- [ ] Verified at `10f3141`: real `okfreq trace --json` outputs from before and after this change, each result line and error case, and the shells available on Windows
+- [x] CI at `10f3141`: `preflight` 3.12 and 3.13, `macos` and `cross-platform (windows-latest)` pass; the two publishing jobs are skipped
 
 ## Blast radius
 
@@ -63,8 +63,9 @@ Grade: 1
 - Links are compared, not test results, nor the text, lifecycle or relations of requirements.
 - Markers that name an unknown ID are not compared, and a folder missing from both scans is not seen.
 - A merge that renumbers scenarios shows differences.
-- No Linux, macOS or PowerShell 7 shell was run: reading the UTF-8 file they save is tested from written bytes.
-- The version history in the docstring of `marker_scan` has two 0.22.0 entries, one from this change and one from the junction refusal lower in the stack.
+- The long gate ran on Windows only; Linux and macOS are covered by CI alone.
+- No Linux, macOS or PowerShell 7 shell was used to save a trace by hand: reading the UTF-8 file they save is tested from written bytes.
+- The version history in the docstring of `marker_scan` has several 0.22.0 entries, one from this change and the others from changes lower in the stack.
 
 ## Internal references
 
