@@ -18,6 +18,10 @@ Grade: 1
 - On a box wider than 540px, the filling step of a narrow Batches page is kept as "no chosen width", so the same browser still opens a wider page at its usual first width. On a box of 540px or less it is kept under that step's own name, as on a project's page.
 - The page bar's real height is measured in script and given to the stylesheet, because it is not one constant.
 
+## Known gaps
+
+- No automated test reads the stylesheet's `--gfill: 1`, which gives the narrow Batches page its filling default: the width test sets it itself.
+
 <details>
 <summary>Details</summary>
 
@@ -34,7 +38,7 @@ Grade: 1
 - −, + and full page stay stuck at the top of a project's Batch view while the page scrolls, on a phone and on a computer.
 - The multi-project view shows − and + too, zooming as the project view does.
 - It holds for every tab that has these buttons: Kanban, Graph, DAG, Timeline, Gantt.
-- The change joins the v0.20.0 batch.
+- The change ships in v0.20.0.
 
 ## Impacts
 
@@ -43,9 +47,9 @@ The users of the web client see the buttons at all times in the paged Graph and 
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: 
+- [x] Local gates at `484a54b`: `just scenario` on Windows, pass; the PR's CI is the pre-push gate
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `484a54b` (carried from `0d890b2`)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
