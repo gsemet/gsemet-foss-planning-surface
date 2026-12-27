@@ -46,3 +46,4 @@ run=47306965721 attempt=1 branch=chantier/batch-11/cr-545-comments-on-images-and
 run=47280337900 attempt=1 branch=main job=integration (1) :: 2026-12-04T06:26:38.2898456Z STEP failed: checkbox-toggle (10459 ms): Error: Timed out waiting for the rendered Studio webview. Frames of the last Studio frame lookup: "vscode-file://vscode-app/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-st
 run=46803743397 attempt=1 branch=chantier/batch-11/cr-530-the-heavy-ci-finishes-faster-integration job=integration (2) :: <no STEP failed line>
 run=45853781390 attempt=1 branch=main job=integration :: 2026-11-26T16:11:49.7737895Z STEP failed: real-input (380458 ms): the user's lock survived: Quick Open from the locked group opened elsewhere
+run=45774743144 attempt=1 branch=chantier/batch-09/cr-505-strs-acceptance-tests-acceptance-job-and job=integration :: <no STEP failed line>

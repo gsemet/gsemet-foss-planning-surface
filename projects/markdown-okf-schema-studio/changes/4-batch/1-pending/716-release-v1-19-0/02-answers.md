@@ -22,3 +22,7 @@ dispatch of the Copilot plugin once the head of the version PR is verified, then
 "Finir les PR d'abord". This replaces the earlier content choice: the release comes after all the remaining CRs, and no CR waits for the publication.
 
 The seven P1 items filed on 2026-12-27 after that choice stay out of batch-16 and of 1.19.0: "Apres la 1.19.0".
+
+## D2 is superseded (Chief of Staff, 2026-12-27)
+
+The owner: "Finir les PR d'abord". CR-717 and the okf-schema 0.22.0 CR are part of 1.19.0, as every CR of batch-16; no CR waits for the publication.

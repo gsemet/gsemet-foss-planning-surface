@@ -1,0 +1,78 @@
+== run 52125631064 attempt 1 job 161180400388
+Version: 20261207.648
+Image: ubuntu-26.04
+Version: 20261214.36.1
+✔ Downloaded VS Code (286f582d285a0bc8cb4c5cf3217fc5811544b39a) into /home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/.vscode-test/vscode-linux-x64-1.151.1
+STEP failed: stock-coexistence (2157 ms): Open With of the delayed document left a ready preview active: {"documentUri":"file:///home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/test/integration/fixtures/preview-other.md","phase":"ready","status":"success","requestId":1,"customE
+	at run (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/integration/stockCoexistence.test.js:204:16)
+	at run (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/integration/stockCoexistence.test.js:204:16)
+== run 52125631064 attempt 2 job 161191088032
+Version: 20261207.648
+Image: ubuntu-26.04
+Version: 20261214.36.1
+✔ Downloaded VS Code (286f582d285a0bc8cb4c5cf3217fc5811544b39a) into /home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/.vscode-test/vscode-linux-x64-1.151.1
+STEP failed: stock-coexistence (1458 ms): splitting the MyST editor closed its original liveview tab
+	at run (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/integration/stockCoexistence.test.js:189:16)
+	at run (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/integration/stockCoexistence.test.js:189:16)
+== run 52126139332 attempt 1 job 161182602382
+Version: 20261207.648
+Image: ubuntu-26.04
+Version: 20261214.36.1
+✔ Downloaded VS Code (286f582d285a0bc8cb4c5cf3217fc5811544b39a) into /home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/.vscode-test/vscode-linux-x64-1.151.1
+STEP done: stock-coexistence (3459 ms)
+== run 52129319714 attempt 1 job 161192304745
+Version: 20261207.648
+Image: ubuntu-26.04
+Version: 20261214.36.1
+✔ Downloaded VS Code (286f582d285a0bc8cb4c5cf3217fc5811544b39a) into /home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/.vscode-test/vscode-linux-x64-1.151.1
+STEP done: stock-coexistence (3111 ms)
+== run 52118579560 attempt 1 job 161165104191
+Version: 20261207.648
+Image: ubuntu-26.04
+Version: 20261214.36.1
+✔ Downloaded VS Code (286f582d285a0bc8cb4c5cf3217fc5811544b39a) into /home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/.vscode-test/vscode-linux-x64-1.151.1
+STEP done: stock-coexistence (3277 ms)
+== run 52095894346 attempt 1 job 161085274090
+Version: 20261207.648
+Image: ubuntu-26.04
+Version: 20261214.36.1
+✔ Downloaded VS Code (286f582d285a0bc8cb4c5cf3217fc5811544b39a) into /home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/.vscode-test/vscode-linux-x64-1.151.1
+STEP done: stock-coexistence (3034 ms)
+== run 52094088039 attempt 1 job 161079464698
+Version: 20261207.648
+Image: ubuntu-26.04
+Version: 20261214.36.1
+✔ Downloaded VS Code (286f582d285a0bc8cb4c5cf3217fc5811544b39a) into /home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/.vscode-test/vscode-linux-x64-1.151.1
+STEP done: stock-coexistence (3632 ms)
+== run 49003770071 attempt 1 job 150726400965
+Version: 20261111.635
+Image: ubuntu-26.04
+Version: 20261129.15.1
+✔ Downloaded VS Code (286f582d285a0bc8cb4c5cf3217fc5811544b39a) into /home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/.vscode-test/vscode-linux-x64-1.150.0
+STEP failed: stock-coexistence (1631 ms): Open With of the delayed document left a ready preview active: {"documentUri":"file:///home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/test/integration/fixtures/preview-other.md","phase":"ready","status":"pending","requestId":1,"customE
+	at run (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/integration/stockCoexistence.test.js:198:16)
+	at run (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/integration/stockCoexistence.test.js:198:16)
+== run 48379955854 attempt 1 job 148574942540
+Version: 20261111.635
+Image: ubuntu-26.04
+Version: 20261129.15.1
+✔ Downloaded VS Code (286f582d285a0bc8cb4c5cf3217fc5811544b39a) into /home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/.vscode-test/vscode-linux-x64-1.150.0
+STEP failed: stock-coexistence (1930 ms): Open With of the delayed document left a ready preview active: {"documentUri":"file:///home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/test/integration/fixtures/preview-other.md","phase":"ready","status":"pending","requestId":1,"customE
+	at run (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/integration/stockCoexistence.test.js:198:16)
+	at run (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/integration/stockCoexistence.test.js:198:16)
+== run 48424221920 attempt 1 job 148733376559
+Version: 20261111.635
+Image: ubuntu-26.04
+Version: 20261129.15.1
+✔ Downloaded VS Code (286f582d285a0bc8cb4c5cf3217fc5811544b39a) into /home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/.vscode-test/vscode-linux-x64-1.150.0
+STEP failed: stock-coexistence (915 ms): splitting the MyST editor closed its original liveview tab
+	at run (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/integration/stockCoexistence.test.js:183:16)
+	at run (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/integration/stockCoexistence.test.js:183:16)
+== run 47695277946 attempt 1 job 146226730190
+Version: 20261111.635
+Image: ubuntu-26.04
+Version: 20261129.15.1
+✔ Downloaded VS Code (286f582d285a0bc8cb4c5cf3217fc5811544b39a) into /home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/.vscode-test/vscode-linux-x64-1.149.0
+STEP failed: stock-coexistence (1666 ms): Expected values to be strictly equal:
+	at run (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/integration/stockCoexistence.test.js:185:16)
+	at run (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/integration/stockCoexistence.test.js:185:16)

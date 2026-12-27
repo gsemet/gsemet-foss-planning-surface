@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Update to okf-schema 0.22.0",
+  "summary": "Studio checks its requirements and builds its requirements site with okf-schema 0.22.0 before release 1.19.0. Four existing tests now name the two requirements the new version reports as untested. Users of the extension see no change.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "699eb79273df61a02295cc59305dbb79d2dab27380f94dd84d10a3875c0b6808",
+    "03-change-spec.md": "d3a2e5429ab9fb7acc5877cb1a580ef2dc507c6103825772a819907aaa63ed5f",
+    "intake/request.md": "4595125f40c0731868bd809fd74438df8479ae0752e3d691f6f1b343b9fab31f"
+  },
+  "summarized": "2026-12-27T15:37:14Z"
+}
