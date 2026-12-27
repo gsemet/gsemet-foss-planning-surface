@@ -27,6 +27,8 @@ open: none
   cross-platform (windows-latest) and macos SUCCESS; publish and tag SKIPPED.
 - `git status --porcelain` shows ` M CHANGELOG.md`: line endings only (CRLF, written while the gate ran
   `cz changelog`); `git hash-object --path` of the file and `HEAD:CHANGELOG.md` are both 58389fb.
+  Nothing is staged. `verdict CR-131 VERIFIED` was refused for it (exit 2): "error: CR-131: the
+  worktree has uncommitted work: a verdict binds to a head, commit first". The file was left as it is.
 
 ## Claims
 
