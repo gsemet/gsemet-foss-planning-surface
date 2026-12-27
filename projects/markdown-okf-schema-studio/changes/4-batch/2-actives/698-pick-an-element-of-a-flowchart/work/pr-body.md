@@ -2,7 +2,7 @@
 
 A review thread can already name a box, an arrow or a subgraph of a Mermaid flowchart, and the preview highlights it, but the preview could not create such a thread: a reviewer could only comment on the whole diagram. In reading mode, a reviewer can now point at an element, click it and press **Comment**, and can move an open thread to another element with **Set target**. The diagram source is never altered.
 
-Stacked on #837, which reads and shows these comments.
+It completes #837, which reads and shows these comments.
 
 ## Deliverables
 
@@ -14,7 +14,7 @@ sequenceDiagram
     participant P as Preview page
     participant H as Host
     R->>P: click a box, an arrow or a subgraph
-    P-->>R: outline and Comment button
+    P-->>R: dotted outline and Comment button
     R->>P: type and Save
     P->>H: previewCommentCreate (diagram target)
     H->>H: check the element in the source
@@ -64,10 +64,10 @@ Grade: 2. It adds page listeners that act before the comment highlights and new 
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at 5eaabdf
+- [x] Review: passed at 0c9cb4a, carried over a rebase
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

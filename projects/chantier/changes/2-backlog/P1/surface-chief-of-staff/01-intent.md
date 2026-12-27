@@ -35,3 +35,10 @@ Constraints (the user): no backward compatibility is needed, chantier is still a
 Still open for the grill: may the Chief of Staff launch a batch when asked, or only pass the request to the project's Site Manager; which board events reach it; what stays the user's (merges, grants).
 
 The user (2026-12-27): keep it at P1; the next batch is to be almost entirely this.
+
+## Documentation and diagrams (the user, 2026-12-27)
+
+The documentation and its SVG diagrams are to be updated. One SVG must show how multi-project follow-up works:
+
+- the Chief of Staff at the top, with the overall view, associated for example with the board's multi-project page;
+- one Site Manager per project below, able to talk to the other Site Managers.
