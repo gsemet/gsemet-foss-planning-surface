@@ -16,6 +16,9 @@ LIVE = list(range(RETIRED + 1, SWRS + 1))
 
 
 def build(name: str, retired: int) -> Path:
+    p = SCRATCH / "c21-scale" / name
+    if (p / "docs/note.md").exists():
+        return p
     p = new_project(f"c21-scale/{name}")
     write_req(p, "StRS-DEMO-CORE-001", tier="StRS")
     for n in range(1, SWRS + 1):
@@ -70,15 +73,16 @@ for name, retired in (("many", RETIRED), ("one", 1)):
             check(f"C21 {name} preview exit 0, unchanged", result.returncode == 0 and before == after,
                   result.stderr[-2000:])
             changed_names = {l.strip() for l in lines if l.startswith("  requirements/") and ": " not in l}
-        counts = json.loads(out.read_text("utf-8"))
+        counts = {k.lower(): v for k, v in json.loads(out.read_text("utf-8")).items()}
+        known = {f.lower() for f in before}
         table: dict[str, Counter[int]] = {}
         for file in before:
             if before[file] == "dir" or file.startswith(".git"):
                 continue
-            table.setdefault(category(file, purged, changed_names), Counter())[counts.get(file, 0)] += 1
+            table.setdefault(category(file, purged, changed_names), Counter())[counts.get(file.lower(), 0)] += 1
         for file in counts:
-            if file not in before:
-                table.setdefault("new: " + category(file, purged, changed_names), Counter())[counts[file]] += 1
+            if file not in known:
+                table.setdefault("new or temporary", Counter())[counts[file]] += 1
         results[name, mode] = {k: dict(sorted(v.items())) for k, v in sorted(table.items())}
         say(f"opens per file (category: {{times opened: number of files}}): {results[name, mode]}")
 
