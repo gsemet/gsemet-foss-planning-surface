@@ -14,6 +14,13 @@
 - A root `index.md` with a date that does not exist, such as `2026-13-45`, no longer ends `validate`, `lint`, `okfkb validate` or `okfkb update` with a traceback.
 - The documentation, skills and requirements describe the four codes. The conformance and warning statements that were wrong are corrected.
 
+Where the change shows:
+
+- Requirements: `SwRS-OKFSCHEMA-CORE-001`, `SwRS-OKFSCHEMA-OKFKB-004` and `SwRS-OKFSCHEMA-OKFREQ-014`.
+- Skills and scaffold: `skills/okf-schema/SKILL.md`, `skills/okfkb/SKILL.md`, `skills/okfreq/references/operations.md` and the knowledge base guideline that `okfkb init` installs.
+- Example command: `okf-schema validate --strict <bundle>`.
+- `examples/` is unchanged: its bundles get none of the four codes.
+
 ## Type of Change
 
 - [x] Bug fix
