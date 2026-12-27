@@ -27,3 +27,7 @@ From the grill of `strs-walks-trust` (the owner, 2026-12-25), whose specificatio
 ## Correction for the whole series (Griller, 2026-12-26; go of the Chief of Staff)
 
 The walks of the series run by a script of their own, **`test:walks`, in the visual job `visual-3`** (275 s today), not in `test:breakout` of `visual` (440 s of 12 minutes before any walk). No job is added. Past three quarters of its limit, the walks are spread over the visual jobs. CR-697 (`strs-walks-trust`) creates the script; the others add their walk files. It replaces every mention of `test:breakout` or `visual` for the walks in the specification.
+
+## Q1, canvas reply() on a resolved thread (the owner, 2026-12-27)
+
+"Corriger dans CR-700". Fix it in CR-700 with a unit test; this amends C15 for this fix only. The PR body and the release notes name it.

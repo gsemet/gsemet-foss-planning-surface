@@ -36,7 +36,7 @@ This repository turns on, as warnings, the four rules its requirements already m
 
 ## Checklist
 
-- [x] I have run `just preflight` and all checks pass (at c4f26d4, Windows, Python 3.12)
+- [ ] I have run `just preflight` and all checks pass
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
@@ -59,9 +59,9 @@ A new project now gets `W007` on texts that break a rule, which is the intent of
 ## Known gaps
 
 - **UNVERIFIED:** the Linux byte comparison of the example use case diagram; only its `aria-label` was edited, and it could not be run on Windows.
-- **UNVERIFIED:** the Linux CI jobs, which do not run while this pull request targets another branch than `main`.
+- **UNVERIFIED:** the Linux CI jobs at the latest commit.
 - `okfreq config-merge` writes a wrong `wording` value taken from the source file, and the next command refuses it, as other settings already do.
 
 ## Internal references
 
-CR-130 of batch-03. Stacked on the branch of CR-127 (#107).
+CR-130 of batch-03.

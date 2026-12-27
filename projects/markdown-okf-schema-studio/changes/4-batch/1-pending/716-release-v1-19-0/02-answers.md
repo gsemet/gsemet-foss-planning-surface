@@ -16,3 +16,7 @@
 
 "Oui, lance-la": the steering session or the Release driver starts the manual `operation=promote`
 dispatch of the Copilot plugin once the head of the version PR is verified, then merges and publishes.
+
+## Order of the release (the owner, 2026-12-27, later)
+
+"Finir les PR d'abord". This replaces the earlier content choice: the release comes after all the remaining CRs, and no CR waits for the publication.
