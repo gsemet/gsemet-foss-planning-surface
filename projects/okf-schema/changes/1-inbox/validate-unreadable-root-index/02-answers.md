@@ -1,0 +1,13 @@
+# Answers: validate reports the files that OKF 0.3 refuses
+
+The user, 2026-12-27. Question: four cases that OKF refuses pass without a word: (1) frontmatter of the root index.md that cannot be read, (2) concept frontmatter closed by ---- instead of ---, (3) an index.md with no section of links, (4) a log.md with no date headings. Answer: "Avertir partout" (warn everywhere: no project valid today starts to fail, except with --strict).
+Destination: running batch batch-04.
+The user grants the merge of the verified PRs of this batch, with Linux and Windows green, and of its version PR (2026-12-27, "Vous, release comprise").
+
+Settled by the Chief of Staff (technical):
+- New warning codes, following the last one in use, one per case or grouped where the fix to make is the same. Each message names the file and says what to change.
+- They come from the shared base checks, so okf-schema, okfkb and okfreq all report them, in validate and lint. Codes that make `kb validate` or `lint --check` fail today do not change: the new ones fail only with --strict.
+- lint reports them and does not rewrite the text.
+- The spec-writer lists the other rules of OKF 0.3 section 8, 9 and 11.1 that validate does not check. The ones of the same kind join as warnings if they need no choice from the user; the rest is named in the specification as out of scope.
+- A bundle made by okf-schema init, okfkb and okfreq init, and this repository's own bundles and examples, get none of the new warnings.
+- The documentation leftovers of intake/request.md are all in scope: docs/source/index.md, the "Known gaps" of okf-kb.md and okf-schema.md, the W4 row, the sentence on --strict. The vs-spec page stops listing the cases now reported.
