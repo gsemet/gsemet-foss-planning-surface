@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "title": "Hide technical HTML comments by a list of prefixes in settings",
-  "summary": "Grilled, destination batch-16; specification not started. A setting lists prefixes (e.g. markspec:); matching HTML comments get no comment chip. Issue #828.",
+  "summary": "Specified, destination batch-16; 5 questions open for the Chief of Staff. A setting lists prefixes (e.g. markspec:); HTML comments that start with one get no chip, and open previews follow a change of the list. TODO chips and review threads stay. Issue #828.",
   "origin": {
     "kind": "github",
     "ref": "#828",
@@ -9,8 +9,9 @@
   },
   "sources": {
     "01-intent.md": "65fa3f6ca44b9fa837dcb0d472efab1e209bcae2c7bb12b6ec4a3f39c20e49d9",
-    "02-answers.md": "3d1ff88aa47aa9bc090b8f1ead11bb1c7335ea041108348484e37020467ffda1",
+    "02-answers.md": "d0b0e3b255a2cbe3c5acfbce8a34026364d64ae4d5ebd8f37882d4ca4ab1f4ae",
+    "03-change-spec.md": "d5e90551bc39b0551421591219a951b10794a8f3df716d34087453ba4ce8e239",
     "intake/request.md": "b5645424c36159474d909e3dec01e90c11dcd6b367a8e2c57372fae1a3f76ddb"
   },
-  "summarized": "2026-12-27T15:13:04Z"
+  "summarized": "2026-12-27T18:41:16Z"
 }

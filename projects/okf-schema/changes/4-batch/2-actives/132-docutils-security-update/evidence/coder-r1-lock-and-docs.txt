@@ -1,0 +1,21 @@
+CR-132 round 1, base 6d01bc2 plus the uncommitted change, Windows, uv 0.13.6
+
+uv.lock, name and version pairs, base -> worktree (no other pair differs)
+  docutils         0.22.4 -> 0.23.2
+  markdown-it-py   4.2.0  -> 4.4.0
+  mdit-py-plugins  0.6.1  -> 0.8.0
+  myst-parser      5.1.0  -> 5.2.1
+  sphinx           9.1.0  -> 9.1.1 (Python < 3.13), 9.2.0 (Python >= 3.13)
+
+C1  the only docutils entry is 0.23.2
+C2  uv lock --check: success; no warning about uv.toml from lock or sync
+C3  pyproject.toml [project] table equal to base; okf-schema runtime dependencies in uv.lock
+    equal to base: click, jsonschema, pygments, pyjson5, ruamel-yaml
+
+C4  just docs (sphinx-build -W), docs/_build removed before each build
+  Python    Sphinx  docutils  myst-parser  exit
+  3.13.18   9.2.0   0.23.2    5.2.1        0
+  3.12.10   9.1.1   0.23.2    5.2.1        0
+  Versions imported in each environment; requirements-report site present in the output.
+
+C5 (visual comparison) and C6 to C8 are not covered by this file.

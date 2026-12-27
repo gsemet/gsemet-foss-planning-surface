@@ -18,3 +18,12 @@ Questions of the specification, settled by the Chief of Staff on 2026-12-27:
 - `docs/source/how-to/bootstrap-knowledge-base.md`: the option that does not exist is removed here, it is one line.
 
 Spec critic: yes, once: new warnings reach every user of three tools, and fail their --strict runs.
+
+Spec critic (2026-12-27), 5 points, all applied by the Chief of Staff:
+1. `validate-md` keeps its last line, `Validation passed: <n> warning(s).`: it never said "conformant".
+2. `okfreq` leaves W27 out as it does W4, because `okfreq lint` writes the indexes itself; it reports W25, W26 and W28.
+3. Split: here only the root index.md stops the traceback of a date that does not exist. Concepts and the other commands join non-utf8-file-traceback.
+4. Four more human pages are listed.
+5. The summary no longer says that questions are open.
+
+Specification final, 2026-12-27: no open question. The go is the user's "fais les tout de suite".

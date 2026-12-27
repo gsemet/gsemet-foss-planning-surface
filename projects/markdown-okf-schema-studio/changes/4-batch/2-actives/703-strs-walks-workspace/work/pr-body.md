@@ -33,7 +33,7 @@ flowchart LR
 After a window reload the side preview comes back where you were reading. No other visible change. A pull request that changes only the extension host now also runs the visual and equality jobs.
 
 
-The settings editor, as the acceptance reads it in real VS Code (run at 75e4e6b):
+The settings editor, as the acceptance reads it in real VS Code (run at 75e4e6b; the settings are unchanged since):
 
 ![The Studio settings groups in the VS Code settings editor](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/563bb5a8f584ff1917af4cde247fe534c6d04463/work-007-settings.png)
 
@@ -68,7 +68,7 @@ Grade: 2. A small change of where a restored side preview opens, more tests and 
 - [x] Changelog: no user-facing change
 - [x] Local gates: `just check` passed at 89d5c90
 - [x] Review at 89d5c90
-- [x] CI green at 75e4e6b, and [a heavy run](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52134617689) of the real VS Code jobs
+- [x] CI green at 89d5c90, and [a heavy run](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52150144559) of the real VS Code jobs (green after re-running once a Windows unit job that hit its time limit)
 
 ## Evidence tables
 
@@ -217,13 +217,15 @@ Misplaced markers corrected: 009#S1 to S2 (host lifeReq), 011#S3 to S5 (settings
 <details>
 <summary>Times</summary>
 
-| CI job | on `main` before | at 75e4e6b |
+| CI job | on `main` before | at 89d5c90 |
 | --- | --- | --- |
-| `visual-3` (mark 540 s) | 272 to 280 s | 307 s |
-| `static` | 242 s | 240 s |
-| `static-windows` | 298 s | 332 s |
+| `visual-3` (mark 540 s) | 272 to 280 s | 325 s |
+| `static` | 242 s | 192 s |
+| `static-windows` | 298 s | 259 s |
 
-Real VS Code, heavy run: `acceptance (lifecycle-sync)` 80 s, `acceptance (trust-security)` 119 s, `acceptance (rendering-core)` 113 s; the shards keep limits of 5 minutes for the job and 3 for the test step (about twice the slowest). `integration` 581, 536 and 263 s.
+Real VS Code, heavy run: `acceptance (lifecycle-sync)` 86 s, `acceptance (trust-security)` 106 s, `acceptance (rendering-core)` 115 s; the shards keep limits of 5 minutes for the job and 3 for the test step (about twice the slowest). `integration` 587, 520 and 263 s.
+
+Walk times below are from the run at 75e4e6b.
 
 | Walk | Time on `visual-3` |
 | --- | --- |

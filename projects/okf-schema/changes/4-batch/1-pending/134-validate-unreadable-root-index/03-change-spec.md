@@ -24,7 +24,8 @@ The change ships as one pull request.
 1. Warn everywhere. All new codes are warnings (`W`), never errors.
 2. New codes follow the last one in use. Each message names the file and the change to make.
 3. The checks are in the shared base checks, so `okf-schema`, `okfkb` and `okfreq` report them, in
-   `validate` and in `lint`.
+   `validate` and in `lint`. One exception: `okfreq` leaves W27 out, as it does W4, because
+   `okfreq lint` writes the indexes itself.
 4. The new codes fail only `validate --strict` (and `validate-md --strict`). The codes that make
    `okfkb validate` or `lint --check` fail today do not change.
 5. `lint` reports the new codes and does not rewrite the text for them.
@@ -68,10 +69,9 @@ included, are ignored. Fix: <fix>.`
   no version. W25 and W24 therefore never come together.
 - The finding is added where W24 is (`_report_unknown_version`, called by `validate_bundle` and
   `validate_markdown_files`), so `validate-md --bundle-root` gives it too, once.
-- The nonexistent date raises `ValueError`, which `load_frontmatter`, `parse_yaml`
-  (`_internal/yaml.py`) and `_load_round_trip` (`formatter.py`) do not catch. They treat it like
-  invalid YAML. As a result, a concept with such a date gives `E1` in place of a traceback; both
-  exit 1.
+- The nonexistent date raises `ValueError`, which nothing catches. Here it is caught for the root
+  `index.md` only. A concept with such a date keeps its traceback: the change request
+  `non-utf8-file-traceback` holds that part.
 
 ### W26: a frontmatter line that is not exactly `---`
 
@@ -103,8 +103,8 @@ A section of links is a heading with at least one link somewhere below it.
   This is what keeps the root index of `okf-schema init` (no body), `okfkb init` (`# knowledge`) and
   `okfreq init` (`# Requirements`) free of the warning.
 - Message: `File '<path>' has no section of links: OKF 0.3 groups the entries of an index under a
-  heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index',
-  'okfkb update' or 'okfreq lint' writes the list; when the file holds text with no heading, add the
+  heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index'
+  or 'okfkb update' writes the list; when the file holds text with no heading, add the
   heading by hand above the list.`
 - The last part is needed: on an index that holds only prose, `okf-schema index` adds its zone at the
   end and no heading, so the command alone does not end the warning. `index` itself does not change.
@@ -130,7 +130,7 @@ A section of links is a heading with at least one link somewhere below it.
 | `okf-schema lint`, `lint --diff`, `lint --check` | printed; they add no failure. `--check` still fails on a pending change, `W5` and `W18` only |
 | `okfkb validate`, `okf-schema kb validate` | printed, exit 0, like `W19` |
 | `okfkb update` | printed with the other remaining findings, exit code unchanged |
-| `okfreq validate`, `okfreq lint`, `okfreq lint --check` | printed as warnings, for the `tiers/` folder; exit code unchanged |
+| `okfreq validate`, `okfreq lint`, `okfreq lint --check` | W25, W26 and W28 printed as warnings, for the `tiers/` folder; exit code unchanged |
 
 - `src/okf_schema/okfkb/cli.py`: `okfkb validate` fails today on every warning except `W19`
   (`NOT_A_CONCEPT_CODE`). The exemption becomes the set `W19`, `W25`, `W26`, `W27`, `W28`. Any other
@@ -138,11 +138,12 @@ A section of links is a heading with at least one link somewhere below it.
 - Its success line does not change when there is no finding, or when `W19` is the only code. With a
   new code it reads `Validation passed (0 errors, 0 failing warnings, <n> warning(s) that do not
   fail).`, because the bundle does break OKF 0.3.
-- The last line of `okf-schema validate` and `validate-md`, with no error and without `--strict`, says today
+- The last line of `okf-schema validate`, with no error and without `--strict`, says today
   `Bundle is conformant (<n> warning(s)).`. When one of the new codes is present it reads
   `No errors, but the bundle does not follow OKF 0.3 (<n> warning(s)).` Otherwise the line does not
-  change, and `--strict` keeps its own line.
-- `src/okf_schema/okfreq/core.py`: `_OKF_IGNORED_CODES` does not change, so `okfreq` reports all four.
+  change, and `--strict` keeps its own line. `validate-md` keeps `Validation passed: <n> warning(s).`
+- `src/okf_schema/okfreq/core.py`: W27 joins `_OKF_IGNORED_CODES`, for the reason W4 is there. `okfreq`
+  reports the three others.
 
 ## What changes: documentation, skills and requirements
 
@@ -182,19 +183,23 @@ A section of links is a heading with at least one link somewhere below it.
 - `docs/source/reference/validation-codes.md`: one section per code (when, example, fix, which commands
   fail), the heading "W0–W28", the `W19` section (W26 can come with it; `okfkb validate` has more
   exemptions), and "Validation Scope" for both commands.
+- `docs/source/reference/okfreq-cli.md`: the base findings on `tiers/` (its exceptions gain W27).
+  `docs/source/how-to/validate-standalone-files.md`: W25 and W26 in the code table and in the paragraph on
+  `--bundle-root`. `docs/source/specifications/okf-schema.md`: its copy of the sentence of leftover 5.
+  `docs/source/reference/api.md`: the codes named on the report of the Python API.
 - `docs/spec/okf-schema.md`: four rows in "Findings", the rules in "Bundle and documents", and one
   `invalid` example per code. `docs/spec/okf-kb.md`: each statement that `W19` is the only exemption.
 - `docs/source/reference/kb-commands.md`, `docs/source/how-to/setup-okfkb.md` and `README.md`: the
   exemptions of `okfkb validate`. `docs/source/reference/cli.md`: what `lint --check` fails on stays.
 - Skills: `skills/okf-schema/SKILL.md` (code table and its heading), `skills/okfkb/SKILL.md` (exemptions),
-  `skills/okfreq/references/operations.md` (the four codes on `tiers/`, and `okfreq lint` for W27).
+  `skills/okfreq/references/operations.md` (W25, W26 and W28 on `tiers/`; W27 left out like W4).
 - Scaffold: `src/okf_schema/data/kb/guidelines/knowledge-base.guidelines.md` where it speaks of `W19`.
   The scaffolds themselves do not change.
 - Docstrings: the code list of `validator.py`, `validate_index`, `validate_log`, `validate_concept`,
   `validate_bundle`, `validate_markdown_files`, and the `lint` and `okfkb validate` help.
 - Requirements: a new scenario in `SwRS-OKFSCHEMA-CORE-001` for the four codes, and its S6 amended for
   W26; a new scenario in `SwRS-OKFSCHEMA-OKFKB-004` for the exemptions; `SwRS-OKFSCHEMA-OKFREQ-014` S2
-  names the new codes. Tests carry the markers with the fragment, `okfreq update-coverage` refreshes
+  names W25, W26 and W28, and W27 as left out. Tests carry the markers with the fragment, `okfreq update-coverage` refreshes
   the generated fields, and `requirements/tiers/log.md` gets an entry.
 - `docs/source/explanation/project-feature-coverage.md`: the row of the OKF 0.3 findings.
 - Walkthroughs that end in `validate --strict` already run `index` or `okfkb update` before it, so
@@ -248,7 +253,8 @@ shipped bundle may hold them; C9 and C10 are their pair on the shipped files.
   with the path, the cause and the fix, exits 0, and exits 1 with `--strict`. There is no traceback. An
   empty block, a block of comments and an index that starts with a `---` rule give none.
 - **C2**: W25 comes once from `validate-md --bundle-root`, and never with W24.
-- **C3**: a concept with the date `2026-13-45` gives `E1` and no traceback.
+- **C3**: a root `index.md` with the date `2026-13-45` gives W25 and no traceback in `okf-schema validate`,
+  `lint`, `index` and `list`, `okfkb validate` and `okfkb update`.
 - **C4**: W26 for a closing `----`, a closing `---` with a trailing space, an opening `--- ` and a root
   `index.md` closed by `----`, with the right line number. It comes with W19 when `type` is below the
   `----`, and `validate-md` gives it too. A CRLF file with exact `---` lines gives none.
@@ -264,6 +270,9 @@ shipped bundle may hold them; C9 and C10 are their pair on the shipped files.
   and with `W19` alone.
 - **C7b**: with one of the new codes and no error, the last line of `okf-schema validate` is the new one and does
   not hold the word `conformant`; with other warnings only, it is that of the base.
+- **C7c**: after `okfreq init` and a first `okfreq new strs`, `okfreq validate`, `lint` and `lint --check` print no
+  W27, while `okf-schema validate` on `tiers/` does until the index is written. W25, W26 and W28 are
+  printed by the three.
 - **C8**: `lint` prints the four codes with the text of `validate`, and leaves the bytes of the root
   `index.md` with unreadable frontmatter, of the prose, and of the `----` line as they were.
 - **C9**: fresh bundles made by `okf-schema init`, `okfkb init` and `okfreq init` give none of the four
