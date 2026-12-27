@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 WORK = HERE.parent
 SCRATCH = WORK / "scratch" / "s"
 EVIDENCE = HERE / "evidence"
-TREE = Path("C:/Users/gaeta/Projets/okf-schema.worktrees/batch-03-CR-130")
+TREE = Path.home() / Path("Projets/okf-schema.worktrees/batch-03-CR-130")
 OKFREQ = TREE / ".venv" / "Scripts" / "okfreq.exe"
 
 _log = []
