@@ -437,7 +437,7 @@ async function drawsExcalidrawFiles(page: Page): Promise<void> {
     const first = await drawn(page, EXCALIDRAW, 2);
     for (const picture of first) assert.match(picture.text, /Kept in a file/u);
     await waitForState("each drawing inside a link to the file",
-      () => count(page, `a.myst-diagram-file[title="scene.excalidraw"] > ${EXCALIDRAW}`), (linked) => linked === 2);
+      () => count(page, `a.myst-diagram-file[data-sphinx-preview-navigation="scene.excalidraw"] > ${EXCALIDRAW}`), (linked) => linked === 2);
     await changeTheme(page);
     await drawnAgain(page, EXCALIDRAW, first);
   });
