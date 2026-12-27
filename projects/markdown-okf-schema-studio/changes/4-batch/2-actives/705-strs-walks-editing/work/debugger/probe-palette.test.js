@@ -32,7 +32,7 @@ for (const [width, height] of sizes) for (const delay of delays) {
         + ` padding=${document.documentElement.style.scrollPaddingTop || "none"} caret=${box.selectionStart}`;
     }, [EDITOR, label]);
     for (let line = 0; line < 45; line += 1) { await page.keyboard.press("Enter", { delay }); await page.keyboard.type("x", { delay }); }
-    console.log(await state("typed"));
+    if (!process.env.NO_PAUSE) console.log(await state("typed"));
     await page.keyboard.press("Control+Home");
     console.log(await state("home"));
     await new Promise((done) => setTimeout(done, 1000));
