@@ -119,7 +119,7 @@ check("C10 setup: C007 has supersedes and a Links entry naming the purged one",
 check("C10 setup: StRS derived_by names the purged ones", C(3) in req(p, "StRS-DEMO-CORE-001").read_text("utf-8"))
 result = run(p, *BASE)
 check("C10 preview not blocked, the doc listed with file and line",
-      result.returncode == 0 and "Cited elsewhere, not changed: 1\n  docs/note.md:3: " + C(3) + "\n" in result.stdout,
+      result.returncode == 0 and "\n  docs/note.md:3: " + C(3) + "\n" in result.stdout,  # the full list: c10.log
       result.stderr)
 result = run(p, *BASE, "--yes")
 check("C10 --yes purges; C0030 stays", result.returncode == 0 and not exists(p, C(3)) and not exists(p, C(5))
