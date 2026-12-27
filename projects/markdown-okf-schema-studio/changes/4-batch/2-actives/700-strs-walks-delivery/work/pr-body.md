@@ -29,11 +29,11 @@ What the walks put in place of GitHub, an agent host or Copilot App:
 
 ## Changes
 
-- Fix: the canvas `reply` action refuses a resolved thread (`src/node-services/copilotCanvas/document.ts`), with a unit test and a changelog line. A repeat of a reply saved before the thread was resolved still returns it and writes nothing.
+- Fix: the canvas `reply` action refuses a resolved thread (`src/node-services/copilotCanvas/document.ts`), with a unit test and a changelog line.
 - New walks: `test/walks/delivery.test.ts`, `test/integration/acceptance/rendering-core.acceptance.ts`, `test/build/test_release_walk.py`, `test/embed/copilotCanvasWalks.test.ts`, and steps added to the two site browser tests.
-- Shared helpers: the writing skill examples under `test/shared/`, a Copilot SDK stand-in under `test/embed/`; the walk bench takes binary files and records diagnostics.
+- Shared helpers: the writing skill examples under `test/shared/`, a Copilot SDK stand-in under `test/embed/`; the shared walk harness (a page in Chromium over files in memory) takes binary files and records diagnostics.
 - CI: `rendering-core` joins the acceptance matrix, `test:embed` builds the installable plugin, and the `embed` report artifact leaves that folder out.
-- Requirements: missing SwRS scenario tests added, six markers that named the wrong scenario corrected, verification notes and testing documentation updated.
+- Requirements: missing tests of requirement scenarios added, six markers that named the wrong scenario corrected, verification notes and testing documentation updated.
 
 ## Impacts
 
@@ -41,11 +41,18 @@ No visual change. Copilot's reply to a resolved thread is now refused in the can
 
 ## Blast radius
 
-Grade: 2. One refusal added to the canvas, one CI acceptance shard and longer jobs; a plain revert restores the previous behaviour and pipeline.
+Grade: 2. One refusal added to the canvas, one CI acceptance shard and more tests in existing jobs; a plain revert restores the previous behaviour and pipeline.
 
 ## Human decisions
 
 - The bug in the canvas reply is fixed in this pull request, although it was planned to change tests only.
+- One test counts as both "Tested by" and "Accepted by" for the release, the published site, the specification page and the canvas, because it runs on the product itself.
+- The release test supplies the results of the GitHub jobs; the shipped workflow conditions and scripts decide whether to tag.
+- Copying the plugin's files stands for the install, and a stand-in replaces Copilot's SDK, for the writing skill and canvas paths only.
+
+## Autonomous decisions
+
+- Asking again for a reply already saved on a thread you have since resolved returns that reply and writes nothing, rather than refusing.
 
 ## Known gaps
 
@@ -67,7 +74,7 @@ Grade: 2. One refusal added to the canvas, one CI acceptance shard and longer jo
 | Published site | pick an area | the listed use cases equal the requirement files; search finds the use case |
 | Published site | read a use case | its map is drawn and its states equal the numbered steps |
 | Published site | read a behaviour | rule, scenarios and test files are shown; retired ones are hidden, then shown |
-| CFM specification | open it | four addresses; the Markdown twin is equal byte for byte; the earlier version is kept |
+| Collaborative Flavored Markdown (CFM) specification | open it | four addresses; the Markdown twin is equal byte for byte; the earlier version is kept |
 | CFM specification | read an example | the example beside its rendering, its own link, pictures loaded |
 | CFM specification | share the page | copy raw text, download the Markdown, social card title and picture |
 | Canvas, open a file | the plugin ships the canvas | the installed folder loads its own `host.cjs`; the VSIX list holds none of its files |
@@ -99,7 +106,7 @@ Grade: 2. One refusal added to the canvas, one CI acceptance shard and longer jo
 | Canvas, edit | the recovery folder renamed | the folder is not found |
 | Canvas, competing save | the competing save overwritten | "Automatic saving is paused" never appears |
 | Canvas, notify | the reply author renamed | no reply signed Copilot |
-| Canvas, silence | the notification switch ignored | two messages instead of one |
+| Canvas, silence | the notification switch ignored | a message is sent while notifications are off |
 | Canvas, silence | the refusal of a resolved thread removed | the expected refusal is missing |
 
 </details>
@@ -157,7 +164,7 @@ The release walk prints, in both `static` jobs' reports, the refused tag for eac
 ## Test plan
 
 - [x] New or changed tests: each walk fails when its path is broken (table above), and the new unit test of the reply failed before the fix
-- [x] Requirements: markers in code and tests, SwRS verification notes updated, `just requirements-update`
+- [x] Requirements: markers in code and tests, verification notes of the requirements updated, `just requirements-update`
 - [x] Changelog: one `fix:` line under `## Unreleased` for the canvas reply
 - [x] Local gates: `just check` passed on the content of 788afd9
 - [x] Review: passed at 788afd9
