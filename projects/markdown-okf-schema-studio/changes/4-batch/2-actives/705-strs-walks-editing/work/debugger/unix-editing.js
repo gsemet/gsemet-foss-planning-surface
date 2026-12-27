@@ -2,7 +2,7 @@
 // UNIX_EDITING=0 keeps the launch as it is (control).
 "use strict";
 const path = require("node:path");
-const W = "C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-16-CR-705";
+const W = process.cwd(); // the CR worktree
 const { chromium } = require(path.join(W, "node_modules/playwright-core"));
 const launch = chromium.launch.bind(chromium);
 chromium.launch = (options = {}) => launch({ ...options,

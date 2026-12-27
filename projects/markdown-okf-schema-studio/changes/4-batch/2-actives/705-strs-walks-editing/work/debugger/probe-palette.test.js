@@ -2,7 +2,7 @@
 // size the CI screenshot shows (665 x 798), MyST palette. Where is the text box after Ctrl+Home?
 // Run from the worktree: node --import ./scripts/register-myst-patches.mjs <this file>
 const { test } = require("node:test");
-const W = "C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-16-CR-705";
+const W = process.cwd(); // the CR worktree
 const { openWalk } = require(`${W}/out/test/walks/bench.js`);
 const { clickEdit } = require(`${W}/out/test/walks/editingSteps.js`);
 

@@ -1,6 +1,6 @@
 // Debugger probe (CR-705): a drag that ends in a cell's top padding, above the text line, under each
 // Blink editing behaviour (--blink-settings=editingBehaviorType=N). Run: node <this file>
-const W = "C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-16-CR-705";
+const W = process.cwd(); // the CR worktree
 const { chromium } = require(`${W}/node_modules/playwright-core`);
 
 (async () => {
