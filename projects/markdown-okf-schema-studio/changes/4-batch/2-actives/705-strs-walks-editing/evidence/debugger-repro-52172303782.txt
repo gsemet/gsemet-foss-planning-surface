@@ -1,0 +1,15 @@
+CR-705, head e35a284d, heavy run 52172303782: what the debugger reproduced locally (Windows host, headless Chromium).
+
+Drag that ends 8 px above the text line of a table cell (probe-behavior.js):
+  Blink editing behaviour default or 1 (Windows):  focus "first":5
+  Blink editing behaviour 2 (Linux):               focus "first":0
+
+Walk "a copied selection ..." (EDIT-010), Linux editing behaviour emulated, animation frames 30 ms late:
+  failed 2 of 7 runs, actual 'Paragraph before the table.\n\n| Name | Value |\n| ---- | ----- |\n| one' (the CI string)
+  same delay, Windows editing behaviour: failed 0 of 7
+  copy of the walk that awaits drawn + hintOver before measuring: failed 0 of 8 (30 ms), 0 of 8 (100 ms)
+
+"tall editor" step of scenarioPalette, replayed on the walk bench (probe-palette.test.js), Ctrl+Home right after the typing:
+  scroll taken back (scrollY 394, textarea top -112.4): 3 of 4 (no delay), 2 of 4 (30 ms), 3 of 4 (100 ms)
+  caller of the scroll back: window.scrollTo({top:394}) from applyAnchor, in stabilizeLayout's animation frame
+  two animation frames waited before Ctrl+Home: kept 8 of 8
