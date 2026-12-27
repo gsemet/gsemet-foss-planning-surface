@@ -22,7 +22,7 @@ Nothing was written. Pass --yes to apply.
 
 - `okfreq move ID --scope SCOPE` moves one requirement; `okfreq move --from FILE` moves many from a mapping of ID to scope.
 - Nothing is written without `--yes`.
-- A failure or a Ctrl-C puts every file back; a file that cannot be put back is named with its copy. Read-only files are left with their former content and attribute, and no temporary copy stays behind. On Windows a read-only requirement cannot be moved: the move fails and changes nothing.
+- A failure or a Ctrl-C puts every file back; a file that cannot be put back is named with its copy. Read-only files are left with their former content and attribute, and no temporary copy stays behind. On Windows a move that has to write or remove a read-only file fails and changes nothing, so a read-only requirement cannot be moved there.
 - The reference page, the shipped requirements guideline and the `okfreq` skills name the command as the only way to change an ID.
 - `okfreq new` and `okfreq retire` now share their allocation, `retired_ids` and log code with `move`. One visible difference for `retire`: it adds the retired IDs to `config.yml` as text, so long values and lists are no longer folded again.
 
@@ -65,7 +65,7 @@ Nothing was written. Pass --yes to apply.
 
 ## Known gaps
 
-- The long gate ran on Windows only; Linux and macOS are covered by CI alone.
+- `just preflight` ran locally on Windows only; Linux and macOS are covered by CI alone.
 - A Markdown reference-link definition in an unusual place (destination on the next line, inside a quote or a list item, right after a multi-line HTML comment or indented code) gets the new ID but its relative path is not recomputed; the reference page says so.
 - A configured source or test folder given as an absolute path outside the project is not scanned: its markers keep the old ID, and `move` does not say so.
 - With a case-insensitive `markers.id_pattern`, an ID written in another case is neither rewritten nor listed.
