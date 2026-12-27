@@ -34,12 +34,12 @@ The named test no longer depends on what else opens ports on the machine while i
 
 ## Test plan
 
-- [ ] No behaviour change
-- [ ] Local gates
+- [x] No behaviour change
+- [ ] Local gates at `2e01340`: the scripted scenario on Windows, running
 - [ ] Evidence
-- [ ] Review
-- [ ] Verified
-- [ ] CI green
+- [x] Review: approved at `2e01340`
+- [ ] Verified at `2e01340`
+- [ ] CI green at `2e01340`
 
 </details>
 
