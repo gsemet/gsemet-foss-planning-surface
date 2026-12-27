@@ -1,0 +1,3 @@
+# Comment an element of a PlantUML box-and-arrow diagram
+
+Split from comment-an-element-of-the-other-diagram- (grill of 2026-12-27, diagram-elements-Q9): the PlantUML half. Comment a box, an arrow or a group of a PlantUML sequence, class, state, component, use case or deployment diagram, in a fence, a directive or a .puml file, the source left unchanged. Stacked after the Mermaid half; ships in 1.19.0 (batch-16).

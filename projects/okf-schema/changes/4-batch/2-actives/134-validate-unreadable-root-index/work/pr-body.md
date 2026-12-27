@@ -18,7 +18,7 @@ Where the change shows:
 
 - Requirements: `SwRS-OKFSCHEMA-CORE-001`, `SwRS-OKFSCHEMA-OKFKB-004` and `SwRS-OKFSCHEMA-OKFREQ-014`.
 - Skills and scaffold: `skills/okf-schema/SKILL.md`, `skills/okfkb/SKILL.md`, `skills/okfreq/references/operations.md` and the knowledge base guideline that `okfkb init` installs.
-- Example command: `okf-schema validate --strict <bundle>`.
+- Example command: `okf-schema validate --strict --path <bundle>`.
 - `examples/` is unchanged: its bundles get none of the four codes.
 
 ## Type of Change

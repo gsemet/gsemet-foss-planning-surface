@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "72b6d188bad906adbef760de7435b00a0281b44f", "blocking": [], "minor": ["work/pr-body.md:21: example command lacks --path; no validation results stated."], "confidence": 0.9}

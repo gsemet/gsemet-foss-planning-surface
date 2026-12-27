@@ -1,0 +1,11 @@
+feat(validate): warn about four breaks of OKF 0.3 that passed silently
+
+validate now names a root index.md whose frontmatter cannot be read (W25),
+a frontmatter line that is not exactly --- (W26), an index.md with no
+section of links (W27) and a log.md with no date heading (W28), and says
+what to change. These warnings fail only validate --strict and
+validate-md --strict. A date that does not exist in the root index.md no
+longer ends validate, lint or okfkb with a traceback.
+
+Assisted-by: Claude:Sonnet-5.6
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
