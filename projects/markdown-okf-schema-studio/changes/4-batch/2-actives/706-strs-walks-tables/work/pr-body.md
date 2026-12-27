@@ -19,10 +19,11 @@ flowchart LR
 
 ## Changes
 
-- Walks: `test/walks/tables.test.ts` (12 paths) and `test/walks/tableCellLayout.test.ts` (a long cell wraps, and the arrow keys move between its lines); the walk bench now counts document changes.
+- Walks: `test/walks/tables.test.ts` (12 paths) and `test/walks/tableCellLayout.test.ts` (a long cell wraps, a narrow column grows wider, and the arrow keys move between the lines); the walk bench now counts document changes.
 - Acceptance: one new test, `test/integration/acceptance/table-editing.acceptance.ts` (a pipe table to a list-table and back), and steps added to existing real-window tests so that they walk their whole path.
 - CI: `table-editing` joins the acceptance matrix, and the acceptance job limits are set from a measured run (5 minutes for the job, 3 for the test step).
 - Requirements: missing scenario tests added, markers that named the wrong scenario corrected, verification notes and testing documentation updated. One case of one scenario is removed from its text: a host file dialog opened from the table cell bar, because no action there opens one.
+- Two requirement rows are corrected to what the product does: an emptied cell of a compact table keeps its width, and a row can get shorter when its edited column grows wider. Each has a test.
 - Four tests are renamed to say what they now check.
 
 ## Impacts
@@ -38,25 +39,27 @@ Grade: 1. Tests, documentation and one more CI acceptance shard; a plain revert 
 - [x] New tests (no product code changes, so each walk was instead shown to fail when its path is broken, table below)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: no user-facing change
-- [x] Local gates: `just check` passed on the tree committed as 451b896; `npm run test:walks` 24 of 24 and the new acceptance passed on Windows at 451b896
-- [x] Review: passed at 66d92d1 plus the last change, committed as 451b896
-- [x] CI green at 451b896, pull request checks and [the full run with the real VS Code jobs](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52155229422)
+- [x] Local gates: `just check` passed on the tree committed as 4d441ba; `npm run test:walks` 45 of 45 on Windows at 4d441ba
+- [x] Review: passed on the tree committed as 4d441ba
+- [x] CI green at 4d441ba, pull request checks and [the full run with the real VS Code jobs](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52175023034) (one `integration` part was run a second time, after a `stock-coexistence` step that this change does not touch failed once)
 
-Measured at 451b896:
+Measured at 4d441ba:
 
-| Job | Job time | Test step |
-| --- | --- | --- |
-| acceptance (table-editing) | 77 s | 31 s |
-| acceptance (trust-security) | 134 s | 89 s |
-| acceptance (rendering-core) | 120 s | 76 s |
-| integration, three parts | 540 s, 566 s, 249 s | 506 s, 527 s, 216 s |
-| stress, two parts | 476 s, 538 s | 433 s, 494 s |
+| Job | Job time |
+| --- | --- |
+| acceptance (table-editing) | 54 s |
+| acceptance (trust-security) | 105 s |
+| acceptance (rendering-core) | 108 s |
+| acceptance (lifecycle-sync) | 87 s |
+| integration, three parts | 588 s, 527 s, 272 s |
+| stress, two parts | 480 s, 589 s |
 
-`visual-3`, which runs the walks, took 263 to 310 s on recent runs of `main`, and 288 s and 262 s with the table walks.
+`visual-3`, which runs the walks, took 263 to 310 s on recent runs of `main` before the workspace walks joined it, and 347 s and 318 s with the table walks.
 
 ## Human decisions
 
 - Every declared path gets both a walk and a real-window acceptance; no use case is waived.
+- When a requirement row contradicts the product and the behaviour is reasonable, the behaviour is kept and the row corrected.
 
 ## Autonomous decisions
 
@@ -64,13 +67,11 @@ Measured at 451b896:
 
 ## Known gaps
 
-- One requirement row says an emptied cell of a compact table is written with single spaces; the product keeps the cell's width. Neither is changed here, and that row's test covers its other rows only.
-- One requirement says the row gets taller when a long cell is opened; that is false when the edited column also grows wider from under 300 px. Neither is changed here.
 - One test marked for the Done and Cancel buttons checks their texts, not the accessible names the requirement states.
 
 ## Internal references
 
-Time of each walk in the `visual-3` job of the full run, in ms, by use case path: TABLE-001 S1 3317, S2 1640; TABLE-002 S1 1397, S2 1383; TABLE-003 S1 1335; TABLE-004 S1 1249, S2 1250; TABLE-005 S1 2425, S2 1926; TABLE-006 S1 1274; TABLE-007 S1 1254; TABLE-008 S1 2583; the two cell layout walks 2095 and 1396.
+Time of each walk in the `visual-3` job of the full run, in ms, by use case path: TABLE-001 S1 3411, S2 1734; TABLE-002 S1 1531, S2 1466; TABLE-003 S1 1412; TABLE-004 S1 1374, S2 1319; TABLE-005 S1 2592, S2 1975; TABLE-006 S1 1409; TABLE-007 S1 1271; TABLE-008 S1 2696; the three cell layout walks 2287, 1508 and 1359.
 
 <details>
 <summary>Each walk fails when its path is broken (temporary breaks, not committed)</summary>
@@ -218,7 +219,7 @@ Time of each walk in the `visual-3` job of the full run, in ms, by use case path
 <details>
 <summary>Later changes to tests and markers</summary>
 
-The two cell layout walks do not depend on the fonts of the machine. The requirement case "resizing with no editor open touches no text box" now has a test. The test of the kept cell formatting group now reads the table bar on the page. The test "closing the cell editor with Escape or Done leaves no cell with the room property" gains ", and a resize touches nothing".
+The cell layout walks do not depend on the fonts of the machine. The requirement case "resizing with no editor open touches no text box" now has a test. The test of the kept cell formatting group now reads the table bar on the page. The test "closing the cell editor with Escape or Done leaves no cell with the room property" gains ", and a resize touches nothing".
 
 | Test | Marker change (table cell editor requirement, scenario) |
 | --- | --- |
