@@ -54,8 +54,6 @@ Measured at 451b896:
 
 `visual-3`, which runs the walks, took 263 to 310 s on recent runs of `main`, and 288 s and 262 s with the table walks.
 
-Time of each walk in that job, in ms, by use case path: TABLE-001 S1 3317, S2 1640; TABLE-002 S1 1397, S2 1383; TABLE-003 S1 1335; TABLE-004 S1 1249, S2 1250; TABLE-005 S1 2425, S2 1926; TABLE-006 S1 1274; TABLE-007 S1 1254; TABLE-008 S1 2583; the two cell layout walks 2095 and 1396.
-
 ## Human decisions
 
 - Every declared path gets both a walk and a real-window acceptance; no use case is waived.
@@ -71,6 +69,8 @@ Time of each walk in that job, in ms, by use case path: TABLE-001 S1 3317, S2 16
 - One test marked for the Done and Cancel buttons checks their texts, not the accessible names the requirement states.
 
 ## Internal references
+
+Time of each walk in the `visual-3` job of the full run, in ms, by use case path: TABLE-001 S1 3317, S2 1640; TABLE-002 S1 1397, S2 1383; TABLE-003 S1 1335; TABLE-004 S1 1249, S2 1250; TABLE-005 S1 2425, S2 1926; TABLE-006 S1 1274; TABLE-007 S1 1254; TABLE-008 S1 2583; the two cell layout walks 2095 and 1396.
 
 <details>
 <summary>Each walk fails when its path is broken (temporary breaks, not committed)</summary>

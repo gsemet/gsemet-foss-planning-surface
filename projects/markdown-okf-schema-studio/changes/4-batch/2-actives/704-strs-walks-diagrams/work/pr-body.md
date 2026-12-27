@@ -37,7 +37,8 @@ watchPreviewTheme(MutationObserver, document, () => {
 
 - Fix: `watchPreviewTheme` in `src/page/modules/motion.ts`, used by the Mermaid, PlantUML, Excalidraw, draw.io and chart pages; a drawing pass during the fade no longer hides the change. With unit tests.
 - New walks: `test/walks/diagrams.test.ts`, `test/integration/acceptance/diagrams.acceptance.ts` and `diagrams.vsix.acceptance.ts`; the live chart scenario completed into an acceptance walk. The walk bench gains changed files and settings, real programs and a missing engine.
-- CI: `diagrams` joins the acceptance matrix; `just dev-ci plantuml` installs PlantUML for that shard only.
+- CI: `diagrams` joins the acceptance matrix; `just dev-ci plantuml` installs PlantUML for that shard only; the acceptance job's limits are set from a measured run.
+- Packaging: `.vscodeignore` keeps the package archives that CI caches in the checkout out of the VSIX.
 - Requirements: the diagram scenarios with no test now have one, markers that named the wrong scenario corrected.
 
 ## Impacts
@@ -57,18 +58,17 @@ Grade: 2. One shared theme watcher for five diagram pages, one CI acceptance sha
 
 ## Known gaps
 
-- **UNVERIFIED:** the walks with your own PlantUML JAR have not run with a real JAR; they run in CI, where the Ubuntu package provides it.
+- **UNVERIFIED:** the walks with your own PlantUML JAR have not run with a real JAR; only CI has one, the Ubuntu package.
 - **UNVERIFIED:** the full run in CI (acceptance, integration) and the published site have not been checked yet.
 - The new `diagrams` acceptance shard runs on pushes to `main` or on demand, not on pull requests.
-- The time limits of the acceptance job are provisional until the first full run.
 
 ## Test plan
 
 - [x] New or changed tests: the new unit tests fail without the fix; each walk fails when its path is broken
 - [x] Requirements: markers in code and tests, `just requirements-update`
 - [x] Changelog: one `fix:` line under `## Unreleased`
-- [x] Local gates: `just check` passed at 9dbb2be; `test:walks` and the diagram acceptance walks passed before the rebase, the own-JAR walk skipped
-- [x] Review: passed, at 9dbb2be (carried from 1913bf5)
+- [x] Local gates: `just check`, `test:walks` and the diagram acceptance walks passed, the own-JAR walk against a stand-in
+- [ ] Review
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

@@ -1,38 +1,28 @@
-# CR-706 verification (description pass)
+# CR-706 verification (description pass 2, short)
 
-Result: NOT VERIFIED
+Result: VERIFIED
 Head: 451b8963f0f17778fc2f895f6353d834396d202a
-Failed: D1 (walk times missing), D2 (one marker correction is wrong), D3 (a time range is wrong).
-Wording: 3, at the end.
-The code claims C1 to C13 of `verify.md` are not judged again here.
+open: none
+Judged: D1, D2, D3 of pass 1, its three Wording lines and the lines changed since (`scratch/pr-body.checked-1.md` against `pr-body.md`).
+Wording: 1, at the end.
 
-## Failed
+## Claims, at 451b896
 
-D1. NOT VERIFIED, at 451b896: the time of each walk is not in the body. The specification (C12) asks: "The pull request gives the time of `visual-3` before and after, and the time of each walk."
-Command: `gh pr view 846 --json body --jq .body | grep -c -E "3317|2583|2425|time of each walk|per walk"` -> 0.
-Fix, after the `visual-3` sentence (times of `verify.md` C12, run 52155229422): "Walk times in that job, ms: TABLE-001 S1 3317, S2 1640; 002 S1 1397, S2 1383; 003 S1 1335; 004 S1 1249, S2 1250; 005 S1 2425, S2 1926; 006 S1 1274; 007 S1 1254; 008 S1 2583; the two layout walks 2095 and 1396."
+D1 VERIFIED, at 451b896. The body gives 14 walk times. Command: `gh api --allow-escape-sequences repos/gsemet/markdown-okf-schema-studio/actions/jobs/161275374722/logs` (visual-3 of run 52155229422; copy `scratch/verifier-desc2-visual3.log`). All 14 match the rounded test durations; "tests 24, pass 24, fail 0". The job ran 262 s.
 
-D2. NOT VERIFIED, at 451b896: "Test markers corrected" says "HTML refusal test gains 022 S13 and S17". The diff gives that test S13 only.
-Command: `grep -n -A3 -E "TABLE-022#S(13|16|17)$" test/page/modules/listTable.test.ts` -> lines 124-126: S16 and S17 on "a table already in the target form is refused, text that is no table is not recognised"; lines 174-175: S13 alone on "an HTML table with spans, markup or no body cells in a row is refused".
-Fix: "HTML refusal test gains 022 S13; the already-in-the-target-form test gains 022 S17".
+D2 VERIFIED, at 451b896. "HTML refusal test gains 022 S13; the already-in-the-target-form test gains 022 S17".
+Command: `git diff origin/main...HEAD -- test/page/modules/listTable.test.ts` -> S13 alone added on "an HTML table with spans, markup or no body cells in a row is refused"; S16 and S17 added on "a table already in the target form is refused, ...". S16 is in the body's table of the 70 scenarios.
 
-D3. NOT VERIFIED, at 451b896: "took 262 to 310 s on recent runs of `main`". 262 s is the branch's heavy run, not a run of `main`.
-Command: `gh run view <id> --json jobs` for `visual-3` on the runs of `main`: the last six are 310, 270, 303, 263, 294, 295 s (the six of `verify.md` C12); none of the last 21 green runs is 262 s.
-Fix: "took 263 to 310 s on recent runs of `main`".
+D3 VERIFIED, at 451b896. "took 263 to 310 s on recent runs of `main`": the six of `verify.md` C12 are 310, 270, 303, 263, 294, 295 s. `gh run list --workflow ci.yml --branch main`: newest run still 5f1d5c26, no newer one.
 
-## Passed, at 451b896
+W1 VERIFIED, at 451b896. "## Internal references" is posted before the first fold.
 
-- Posted body: `gh pr view 846` equals `pr-body.md` but for a final newline. Head of the PR and of the worktree: 451b896; `git status --porcelain` empty.
-- Rendering (`body_html` of the forge): 7 tables, 6 folds, 6 checkboxes, 9 headings, the Mermaid block recognised; no image, no user mention; no user name or home folder in the text.
-- 70 scenarios: `python -I verifier/bodycheck.py` (output `verifier/bodycheck.txt`): 70 rows; every named test exists and carries its marker; "written", "marked", "completed", "renamed" match base 5f1d5c26 against head. The one line it prints (013#S1) is a test declared inside a loop: the diff adds its marker at markdownTablePreservation.test.ts line 144, so "marked" holds.
-- Markers corrected and later moves: read against the same output and the diff; all match but D2.
-- Completed real-window tests (7 rows), the four renames, the host dialog case removed from TABLE-006 S6, the CI matrix and limits, "nothing under `src/`": match the diff.
-- Break table: the 12 rows are those of `evidence/c4-breaks.md` of the CR folder; `verify.md` C4 ran four breaks of its own.
-- Deliverables counts (`verify.md` C1, C9), measured times and run link (C7), `visual-3` 288 and 262 s (C12), checked boxes (C3, C7, C11; review: `chantier log CR-706`, r3 approved at 66d92d1c, committed as 451b8963; CI: `gh pr checks 846`, heavy run 52155229422 success at 451b896).
-- Known gaps: the third one checked in runtimeTableCellEditor.test.ts line 905 (button texts) against TABLE-003 line 92 (accessible names); the two others are in `verify.md`.
+W2 VERIFIED, at 451b896. The posted search, run over test/walks/tables.test.ts, test/walks/tableCellLayout.test.ts, test/integration/acceptance/table-editing.acceptance.ts, and over blockKeys.ts, editorWidgets.ts, tableInContainer.ts, tableInsertSlash.ts, tableMoves.ts, tableStructureReal.ts (the files with `@accepts_req StRS-MDOKFSTUDIO-TABLE`): no output in both runs.
+
+W3 VERIFIED, at 451b896. "The two cell layout walks do not depend on the fonts of the machine."
+
+Posted body, at 451b896: `gh pr view 846` -> the text of `pr-body.md`, head 451b896; worktree HEAD the same, `git status --porcelain` empty. `body_html`: 10 h2 (the last "Internal references"), 6 folds, 7 tables, no image, no user mention. `grep -c -i -E "gaeta|C:[\\/]+Users|/home/" pr-body.md` -> 0.
 
 ## Wording
 
-Wording: Known gaps / folds: "" -> "## Internal references" (heading before the first fold: the project's PR rules put scenario ids in that last section)
-Wording: No walk takes a shortcut: "A search of the walk and acceptance files for page messages, test hooks, controller or session calls found none among their steps." -> "`grep -rnE \"postMessage|dispatchMessage|__test|testHook|acquireVsCodeApi|\.controller|Controller\b|session\.|Session\b|executeCommand|__okf|window\.__\"` over the walk and acceptance files found no match." (the specification, C5, asks for the search)
-Wording: Later changes to tests and markers: "The two cell layout walks no longer depend on the fonts of the machine." -> "The two cell layout walks do not depend on the fonts of the machine." (the body describes the PR as it is, not its history)
+Wording: Test plan and Internal references: "Time of each walk in that job, in ms, by use case path: TABLE-001 S1 3317, [...] the two cell layout walks 2095 and 1396." (under Test plan) -> the same paragraph moved under "## Internal references", before the folds, starting "Time of each walk in the `visual-3` job of the full run, in ms, by use case path:" (the project's PR rules allow no scenario ids outside that section; pass 1 asked for the line at that place).
