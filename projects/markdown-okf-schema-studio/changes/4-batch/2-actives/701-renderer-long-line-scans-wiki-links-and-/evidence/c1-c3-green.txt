@@ -1,0 +1,18 @@
+CR-701, cost tests (test/core/render/wikiCitationCost.test.ts) run with this change
+(Node v24.22.2, Windows). Counts are at 200 and 400 characters. The same tests are red before: c1-c3-red.txt.
+
+✔ CR 701: finding the wiki links of `[` repeated reads as much per character for 400 of them as for 200 (1.9182ms)
+ℹ characters read per character: 1.00 at the size, 1.00 at twice the size
+✔ CR 701: the address check of the citations rule reads as much per character of `[^` repeated for 400 of them as for 200 (32.1571ms)
+ℹ characters read per character: 8.00 at the size, 8.00 at twice the size
+✔ CR 701: the address check of the citations rule reads as much per character of `[` repeated for 400 of them as for 200 (6.1535ms)
+ℹ characters read per character: 8.00 at the size, 8.00 at twice the size
+✔ CR 701: a citation key followed by a line break is read as often for 400 characters as for 200 (4.8571ms)
+ℹ characters tried per character: 3.02 at the size, 3.01 at twice the size
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
