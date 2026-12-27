@@ -20,6 +20,8 @@ Where the change shows:
 - Skills and scaffold: `skills/okf-schema/SKILL.md`, `skills/okfkb/SKILL.md`, `skills/okfreq/references/operations.md` and the knowledge base guideline that `okfkb init` installs.
 - Example command: `okf-schema validate --strict --path <bundle>`.
 - `examples/` is unchanged: its bundles get none of the four codes.
+- Validation: `just preflight` passes at 7240fa0.
+- Blast radius: moderate. Every `validate` and `lint` run can print the new warnings; exit codes change only with `--strict`.
 
 ## Type of Change
 
@@ -31,10 +33,10 @@ Where the change shows:
 
 ## Checklist
 
-- [ ] I have run `just preflight` and all checks pass
+- [x] I have run `just preflight` and all checks pass
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
-- [ ] My changes generate no new warnings
+- [x] My changes generate no new warnings
 
 ## Known gaps
 
@@ -43,3 +45,15 @@ Where the change shows:
 - In a `log.md` that has a date heading, a date written another way is not checked.
 - A link inside a code block indented by four spaces counts as a link.
 - A concept with a date that does not exist still ends with a traceback.
+
+## Human decisions
+
+- The four cases are warnings everywhere: no project that is valid today starts to fail, except with `--strict`.
+
+## Autonomous decisions
+
+- With one of the new codes, `validate` no longer says "conformant"; exit codes do not change.
+- `okfreq` leaves out `W27`, as it does `W4`, because `okfreq lint` writes the indexes.
+- A block that is never closed gives `W25` only when a `key:` line follows the first `---`. A byte order mark gives `W25` only when a frontmatter block follows it.
+- An image does not count as a link for `W27`.
+- `CHANGELOG.md` also gets the missing `v0.22.0` heading, as its generator writes it.
