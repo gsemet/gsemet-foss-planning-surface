@@ -1,0 +1,25 @@
+C12. --prose and W001/W002 are unaffected; W007 needs no --prose.
+
+## without wording
+
+$ okfreq validate requirements
+2 requirements, 0 errors, 0 warnings
+[exit 0]
+
+$ okfreq validate requirements --prose
+2 requirements, 0 errors, 0 warnings
+[exit 0]
+
+## one_shall: warning
+
+$ okfreq validate requirements
+2 requirements, 0 errors, 1 warnings
+W007 <s>\c12\requirements\tiers\swrs\SwRS-default-001.md: SwRS-default-001 breaks wording rule one_shall: the description holds 2 SHALL, expected 1
+[exit 0]
+
+$ okfreq validate requirements --prose
+2 requirements, 0 errors, 1 warnings
+W007 <s>\c12\requirements\tiers\swrs\SwRS-default-001.md: SwRS-default-001 breaks wording rule one_shall: the description holds 2 SHALL, expected 1
+[exit 0]
+
+W001/W002 lines identical with and without the block: True (0)

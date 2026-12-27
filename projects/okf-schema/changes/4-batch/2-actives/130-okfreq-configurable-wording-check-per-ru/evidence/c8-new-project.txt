@@ -1,0 +1,66 @@
+C8. A new project has the ten rules as warnings and starts clean.
+
+$ okfreq init requirements
+Created requirements bundle at <s>\c8\requirements
+Guideline installed: <s>\c8\requirements\guidelines\requirements.guidelines.md
+[exit 0]
+
+Block written to config.yml:
+wording:
+  one_shall: {level: warning}
+  description_length: {level: warning, max_words: 60}
+  implementation_detail: {level: warning}
+  title_length: {level: warning, max_characters: 70}
+  title_imperative: {level: warning}
+  subject: {level: warning, names: []}
+  actors: {level: warning, names: []}
+  sections:
+    level: warning
+    tiers:
+      StRS: [Normative behavior, User Need]
+      SwRS: [Normative behavior, Scenario, Verification notes]
+  scenario_kind: {level: warning}
+  use_case_diagram: {level: warning}
+
+$ okfreq validate requirements
+0 requirements, 0 errors, 0 warnings
+[exit 0]
+
+## mode linked-swrs: `okfreq new` with the guideline's example title and statement
+
+$ okfreq new strs A reader exports the selected rows --description A reader SHALL be able to export the selected rows. --project demo --lifecycle proposed --path requirements --user-need Readers reuse rows elsewhere.
+Created <s>\c8b\requirements\tiers\strs\StRS-default-001.md
+Complete the generated stakeholder need and constraint gaps before review.
+[exit 0]
+
+$ okfreq new swrs The export writes the selected rows as CSV --description When a reader requests an export, the service SHALL write the selected rows as UTF-8 CSV. --project demo --lifecycle proposed --path requirements --derives-from StRS-default-001
+Created <s>\c8b\requirements\tiers\swrs\SwRS-default-001.md
+Complete the generated scenarios and verification gaps before review.
+[exit 0]
+
+$ okfreq validate requirements
+2 requirements, 0 errors, 1 warnings
+W006 <s>\c8b\requirements\tiers\swrs\SwRS-default-001.md: SwRS-default-001 has no implementation marker (@implements_req) in the source_dirs and no test marker (@tests_req) in the test_dirs of config.yml. Put the marker beside the code or the test that already does this; never add one only to silence this finding. If no marker can apply, ask the owner for an annotation_exemption with its exemption_reason.
+[exit 0]
+
+W007 lines: 0
+
+## mode linked-swrs-and-acceptance-paths: `okfreq new` with the guideline's example title and statement
+
+$ okfreq new strs A reader exports the selected rows --description A reader SHALL be able to export the selected rows. --project demo --lifecycle proposed --path requirements --user-need Readers reuse rows elsewhere.
+Created <s>\c8c\requirements\tiers\strs\StRS-default-001.md
+Complete the generated stakeholder need and constraint gaps before review.
+[exit 0]
+
+$ okfreq new swrs The export writes the selected rows as CSV --description When a reader requests an export, the service SHALL write the selected rows as UTF-8 CSV. --project demo --lifecycle proposed --path requirements --derives-from StRS-default-001
+Created <s>\c8c\requirements\tiers\swrs\SwRS-default-001.md
+Complete the generated scenarios and verification gaps before review.
+[exit 0]
+
+$ okfreq validate requirements
+2 requirements, 0 errors, 2 warnings
+W004 <s>\c8c\requirements\tiers\strs\StRS-default-001.md: StRS-default-001 has no acceptance test: no @accepts_req marker that counts names it. Mark the test closest to the final product that walks each main path with @accepts_req StRS-default-001#S<n> (@accepts_req StRS-default-001 while it declares no scenarios:). That test may be costly and run in the main-branch pipeline, beside cheaper @tests_req tests run on every pull or merge request. See https://okf-schema.readthedocs.io/en/stable/explanation/okfreq-acceptance-paths.html#okfreq-execution-cost
+W006 <s>\c8c\requirements\tiers\swrs\SwRS-default-001.md: SwRS-default-001 has no implementation marker (@implements_req) in the source_dirs and no test marker (@tests_req) in the test_dirs of config.yml. Put the marker beside the code or the test that already does this; never add one only to silence this finding. If no marker can apply, ask the owner for an annotation_exemption with its exemption_reason.
+[exit 0]
+
+W007 lines: 0

@@ -1,0 +1,76 @@
+C13. This repository: clean with its four rules; a title over 70 characters gives W007.
+
+$ okfreq validate requirements --check-links --project-root .
+42 requirements, 0 errors, 0 warnings
+[exit 0]
+
+Throwaway copy of the repository; title of SwRS-OKFSCHEMA-OKFREQ-021 set to: okfreq checks requirement wording, one level per rule and then keeps going well past the limit of seventy
+
+$ okfreq validate requirements --check-links --project-root .
+42 requirements, 0 errors, 1 warnings
+W007 <s>\c13\requirements\tiers\swrs\okfreq\SwRS-OKFSCHEMA-OKFREQ-021.md: SwRS-OKFSCHEMA-OKFREQ-021 breaks wording rule title_length: 105 characters, at most 70
+[exit 0]
+
+requirements/config.yml:
+wording:
+  implementation_detail: {level: warning}
+  title_length: {level: warning}
+  sections: {level: warning}
+  use_case_diagram: {level: warning}
+scopes:
+  core:
+    title: Validation and formatting
+    description: 'Validating OKF bundles against their schemas, formatting them without losing comments, and the `okf-schema` command line and Python API.'
+    id_token: CORE
+    folder: core
+    source_dirs: [src/okf_schema/__init__.py, src/okf_schema/_internal,
+        src/okf_schema/api.py, src/okf_schema/cli.py,
+        src/okf_schema/file_links.py, src/okf_schema/formatter.py,
+        src/okf_schema/projection.py,
+        src/okf_schema/schemas, src/okf_schema/validator.py]
+    test_dirs: [tests/test_api.py, tests/test_cli_core.py,
+        tests/test_acceptance_core.py,
+        tests/test_cli_remaining.py, tests/test_edge_cases.py,
+        tests/test_file_links.py, tests/test_formatter.py,
+        tests/test_integration.py, tests/test_internal.py,
+        tests/test_okf03_boundary.py, tests/test_okf03_lint_output.py,
+        tests/test_okf03_rules.py,
+        tests/test_okf2_compliance.py, tests/test_package.py,
+        tests/test_validator.py, tests/test_examples.py,
+        tests/test_projection.py]
+  okfkb:
+    title: Knowledge base
+    description: 'The `okfkb` knowledge base: findings, hypotheses, experiments and the other layers of agent-driven findings, and the skills that install and use them.'
+    id_token: OKFKB
+    folder: okfkb
+    source_dirs: [src/okf_schema/okfkb, src/okf_schema/skill_installer.py,
+        skills/okfkb-distill]
+    test_dirs: [tests/test_acceptance_okfkb.py, tests/test_kb_cli.py, tests/test_kb_derivations.py,
+        tests/test_kb_finding.py, tests/test_kb_install.py,
+        tests/test_kb_navigate.py, tests/test_kb_patterns.py,
+        tests/test_kb_scaffold.py, tests/test_skill_installer.py,
+        tests/test_shipped_files.py, tests/test_skill_resources.py,
+        tests/test_tutorial_okfkb.py]
+  okfreq:
+    title: Requirements
+    description: 'The `okfreq` tool: requirement documents, lifecycle, validation, traceability to source and tests, and the reports built from them.'
+    id_token: OKFREQ
+    folder: okfreq
+    source_dirs: [src/okf_schema/okfreq, src/okf_schema/data/requirements,
+        skills/okfreq, skills/okfreq-gardening, skills/okfreq-setup,
+        examples/okfreq-examples/showcase.py]
+    test_dirs: [tests/test_okfreq.py, tests/test_file_links.py,
+        tests/test_acceptance_okfreq.py, tests/test_okfreq_acceptance_paths.py,
+        tests/test_okfreq_acceptance_paths_cli.py, tests/test_okfreq_docs.py,
+        tests/test_examples.py, tests/test_skill_resources.py,
+        tests/test_okfreq_boundary.py, tests/test_okfreq_cli.py,
+        tests/test_requirement_indexes.py,
+        tests/test_tutorial_okfreq.py, tests/test_okfreq_projection.py,
+        tests/test_okfreq_html_report.py, tests/test_okfreq_html_metro.py,
+        tests/test_okfreq_html_cli.py, tests/test_shipped_files.py,
+        tests/test_okfreq_format_names.py, tests/test_okfreq_html_stylesheet.py,
+        tests/test_okfreq_embeddable_example.py, tests/test_okfreq_html_example.py,
+        tests/test_okfreq_html_example_colours.py,
+        tests/test_okfreq_manifest_contract.py, tests/test_okfreq_page_to_copy.py,
+        tests/test_okfreq_html_diagrams.py, tests/test_docs_okfreq_report.py,
+        tests/test_okfreq_wording.py]

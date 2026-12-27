@@ -1,0 +1,94 @@
+C1. One SwRS with two SHALL in its description; only the level of one_shall changes.
+
+## wording.one_shall.level: off
+
+$ okfreq validate requirements
+2 requirements, 0 errors, 0 warnings
+[exit 0]
+
+$ okfreq validate requirements --json
+{
+  "errors": [],
+  "warnings": [],
+  "infos": [],
+  "requirements": 2
+}
+[exit 0]
+
+$ okfreq lint requirements --check
+1 indexes would change
+0 requirement OKF projections would change
+[exit 1]
+
+$ okfreq lint requirements
+1 indexes updated
+0 requirement OKF projections updated
+[exit 0]
+
+Files changed by lint: ['tiers/index.md']
+
+## wording.one_shall.level: warning
+
+$ okfreq validate requirements
+2 requirements, 0 errors, 1 warnings
+W007 <s>\c1\requirements\tiers\swrs\SwRS-default-001.md: SwRS-default-001 breaks wording rule one_shall: the description holds 2 SHALL, expected 1
+[exit 0]
+
+$ okfreq validate requirements --json
+{
+  "errors": [],
+  "warnings": [
+    "W007 <s>\\c1\\requirements\\tiers\\swrs\\SwRS-default-001.md: SwRS-default-001 breaks wording rule one_shall: the description holds 2 SHALL, expected 1"
+  ],
+  "infos": [],
+  "requirements": 2
+}
+[exit 0]
+
+$ okfreq lint requirements --check
+W007 <s>\c1\requirements\tiers\swrs\SwRS-default-001.md: SwRS-default-001 breaks wording rule one_shall: the description holds 2 SHALL, expected 1
+1 indexes would change
+0 requirement OKF projections would change
+[exit 1]
+
+$ okfreq lint requirements
+W007 <s>\c1\requirements\tiers\swrs\SwRS-default-001.md: SwRS-default-001 breaks wording rule one_shall: the description holds 2 SHALL, expected 1
+1 indexes updated
+0 requirement OKF projections updated
+[exit 0]
+
+Files changed by lint: ['tiers/index.md']
+
+## wording.one_shall.level: error
+
+$ okfreq validate requirements
+2 requirements, 1 errors, 0 warnings
+Error: <s>\c1\requirements\tiers\swrs\SwRS-default-001.md: SwRS-default-001 breaks wording rule one_shall: the description holds 2 SHALL, expected 1 (wording.one_shall.level: error)
+[exit 1]
+
+$ okfreq validate requirements --json
+{
+  "errors": [
+    "<s>\\c1\\requirements\\tiers\\swrs\\SwRS-default-001.md: SwRS-default-001 breaks wording rule one_shall: the description holds 2 SHALL, expected 1 (wording.one_shall.level: error)"
+  ],
+  "warnings": [],
+  "infos": [],
+  "requirements": 2
+}
+[exit 1]
+
+$ okfreq lint requirements --check
+Error: <s>\c1\requirements\tiers\swrs\SwRS-default-001.md: SwRS-default-001 breaks wording rule one_shall: the description holds 2 SHALL, expected 1 (wording.one_shall.level: error)
+[exit 1]
+
+$ okfreq lint requirements
+Error: <s>\c1\requirements\tiers\swrs\SwRS-default-001.md: SwRS-default-001 breaks wording rule one_shall: the description holds 2 SHALL, expected 1 (wording.one_shall.level: error)
+[exit 1]
+
+Files changed by lint: none
+
+## level error, and a junction under tiers/ that leaves the bundle
+
+$ okfreq validate requirements
+Error: <s>\c1\requirements\tiers: Concept path is outside the bundle: out (bundle: <s>\c1\requirements\tiers). Copy the content into the bundle, or remove the link.
+[exit 2]

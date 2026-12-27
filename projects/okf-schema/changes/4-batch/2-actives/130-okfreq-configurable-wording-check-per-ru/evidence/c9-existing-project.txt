@@ -1,0 +1,29 @@
+C9. A project made by 5bfe42a (0.21.0) whose texts break the rules, then this version.
+
+$ okfreq init requirements    # 5bfe42a
+Created requirements bundle at <s>\c9\requirements
+Guideline installed: <s>\c9\requirements\guidelines\requirements.guidelines.md
+[exit 0]
+
+StRS and SwRS title and description:
+  Export the selected rows of every table of the report into one CSV file for readers
+  The service SHALL call `writeRows()` within 200 ms and SHALL also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also also close the file.
+
+$ okfreq validate requirements    # 5bfe42a
+2 requirements, 0 errors, 0 warnings
+[exit 0]
+
+$ okfreq init requirements --force
+Created requirements bundle at <s>\c9\requirements
+Guideline replaced: <s>\c9\requirements\guidelines\requirements.guidelines.md
+[exit 0]
+
+config.yml sha256: before 6113f62e78f510c4, after init --force 6113f62e78f510c4
+
+$ okfreq validate requirements
+2 requirements, 0 errors, 0 warnings
+[exit 0]
+
+validate output identical to 5bfe42a: True
+
+`okfreq new swrs` writes the same text, the UUID apart: True

@@ -1,0 +1,62 @@
+C7. Each wrong setting is refused with exit code 1 and no traceback.
+
+config.yml:
+wording:
+  one_shal: {level: warning}
+$ okfreq validate requirements
+Error: unknown wording rule: one_shal; expected one of: one_shall, description_length, implementation_detail, title_length, title_imperative, subject, actors, sections, scenario_kind, use_case_diagram
+[exit 1]
+
+config.yml:
+wording:
+  one_shall: {level: loud}
+$ okfreq validate requirements
+Error: unsupported wording.one_shall.level: loud; expected one of: off, warning, error
+[exit 1]
+
+config.yml:
+wording:
+  one_shall: {}
+$ okfreq validate requirements
+Error: missing wording.one_shall.level; expected one of: off, warning, error
+[exit 1]
+
+config.yml:
+wording:
+  title_length: {level: warning, max_chars: 10}
+$ okfreq validate requirements
+Error: unknown setting: wording.title_length.max_chars; expected one of: level, max_characters
+[exit 1]
+
+config.yml:
+wording:
+  title_length: {level: warning, max_characters: 0}
+$ okfreq validate requirements
+Error: invalid wording.title_length.max_characters: expected a whole number above 0
+[exit 1]
+
+config.yml:
+wording:
+  title_imperative: {level: warning, verbs: Add}
+$ okfreq validate requirements
+Error: invalid wording.title_imperative.verbs: expected a list of texts
+[exit 1]
+
+config.yml:
+wording:
+  sections: {level: warning, tiers: {SyRS: [Scope]}}
+$ okfreq validate requirements
+Error: invalid wording.sections.tiers: unknown tier SyRS
+[exit 1]
+
+config.yml:
+wording: [one_shall]
+$ okfreq validate requirements
+Error: invalid wording: expected a mapping of rules
+[exit 1]
+
+config.yml:
+wording:
+$ okfreq validate requirements
+2 requirements, 0 errors, 0 warnings
+[exit 0]

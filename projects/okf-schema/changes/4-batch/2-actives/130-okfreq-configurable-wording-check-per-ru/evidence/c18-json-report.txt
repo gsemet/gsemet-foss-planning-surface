@@ -1,0 +1,22 @@
+C18. The JSON report with the rules off and as warnings.
+
+$ okfreq validate requirements
+2 requirements, 0 errors, 0 warnings
+[exit 0]
+
+$ okfreq generate-report requirements --output-json off.json
+Generated: off.json, off.schema.json
+[exit 0]
+
+$ okfreq validate requirements
+2 requirements, 0 errors, 1 warnings
+W007 <s>\c18\requirements\tiers\swrs\SwRS-default-001.md: SwRS-default-001 breaks wording rule one_shall: the description holds 2 SHALL, expected 1
+[exit 0]
+
+$ okfreq generate-report requirements --output-json warnings.json
+Generated: warnings.json, warnings.schema.json
+[exit 0]
+
+Keys: ['coverage_definition', 'execution_evidence', 'format_version', 'generated_by', 'legacy', 'marker_coverage', 'report_format', 'requirements', 'scan', 'scopes', 'stakeholder_test_coverage', 'totals']
+Reports equal, generated_at apart: True
+Differing keys: none

@@ -1,0 +1,12 @@
+C11. Acceptance-paths mode: the scaffold writes kinds and the HTML report reads them.
+
+Scaffold of the SwRS (frontmatter `scenarios:` and headings):
+scenarios:
+- id: S1
+  title: <nominal behavior>
+- id: S2
+  title: <boundary or failure behavior>
+### Scenario S1 (nominal): <nominal behavior>
+### Scenario S2 (boundary): <boundary or failure behavior>
+
+Kind labels in the HTML site: <span class="k bnd">boundary</span>, <span class="k nom">nominal</span>
