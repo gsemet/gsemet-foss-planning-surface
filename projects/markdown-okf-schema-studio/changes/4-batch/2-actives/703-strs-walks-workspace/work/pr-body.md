@@ -40,13 +40,158 @@ Grade: 2. Tests, CI wiring and requirement notes; a plain revert restores the pr
 
 ## Known gaps
 
-- Bringing a preview back after a window reload has no "Accepted by" yet.
+- Bringing a preview back after a window reload has no "Accepted by" yet: in real VS Code with default settings, the preview comes back about five source lines early (the editor's sticky scroll pads its first visible line, which the page prefers to its own saved place). Fixing it needs a product change, not made here.
+- The `lifecycle-sync` acceptance shard runs on pushes to `main` or on demand, not on pull requests.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: no user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (each walk fails when its path is broken, table below)
+- [x] Requirements: markers added and corrected, `just requirements-update`
+- [x] Changelog: no user-facing change
+- [x] Local gates: `just check` passed at a8bb574
+- [x] Review at a8bb574 (carried from 788afd9)
 - [ ] CI green
+
+## Evidence tables
+
+Judged at a8bb574. Declared paths of the workspace use cases: 21, all with a "Tested by", 20 with an "Accepted by".
+
+<details>
+<summary>Each walk fails when its path is broken (temporary breaks, not committed)</summary>
+
+| Path | Break | Failure |
+|---|---|---|
+| 001#S1 | groupLock.ts `lockEditorGroup` does nothing | group column 2 !== 1 |
+| 001#S2 | activation.ts `createSession` false to true | label 'Studio · first.md' != 'first.md' |
+| 002#S1 | `onActiveEditorChanged` does nothing | timeout: page to show Second |
+| 002#S2 | refresh command does nothing | timeout: new render after Refresh |
+| 003#S1 | `documents.onDidChange` does nothing | timeout: "Typed now. Text." |
+| 003#S2 | `settings.onDidChange` does nothing | timeout: line numbers |
+| 004#S1 | pageLoadState.ts `PENDING_OVERLAY_DELAY_MS` 600000 | timeout: overlay |
+| 004#S2 | dependencyWatch.ts no `setMissingSource` | timeout: "Preview source missing" |
+| 005#S1 | `onVisibleRangesChanged` does nothing | timeout: preview follows |
+| 005#S2 | anchorPolicy.ts `shiftLineForEdits` returns the line unshifted; also page scrollCore.ts `programmaticScroll` does nothing | timeout: paragraph 40 |
+| 006#S1 | `deserializeWebviewPanel` does nothing | timeout: page of tab |
+| 006#S2 | workspaceChoices.ts stores nothing | timeout: zoom |
+| 008#S1 | previewManager.ts no `diagnostics.clear` | timeout: Problems |
+| 008#S2 | `onFoldersChanged` does nothing | timeout: restricted reads |
+| 009#S1 | openInStudioAtLine.ts line+9 | timeout: marked line |
+| 009#S2 | studioAsText.ts position 0 | timeout: text line |
+| 009#S3 | editorJumps.ts no `emitter.fire` | timeout: "Found words." |
+| 009#S4 | activation.ts migration not run | timeout: associations |
+| 010#S1 | sourceStudioPair.ts `makePair` swapped | layout text:b and studio:a |
+| 010#S2 | sourceStudioPair.ts `anchorModeChanged` ignores linked | ['text:b.md','studio:b.md'] != ['text:b.md','studio:a.md'] |
+
+</details>
+
+<details>
+<summary>Behaviours of the in-memory window and the real-window test showing each</summary>
+
+| Behaviour | Real-window test that shows it |
+|---|---|
+| one object per group and tab, view column renumbered in place | sourceStudioPair.test.ts |
+| focus first/second/third group | openAtLineProbe.test.ts, sourceStudioPair.test.ts |
+| lock of the active group | realInput/previewWindow.ts `scenarioPreviewGroupLock` |
+| a press in a webview focuses its group | same |
+| a file opens in the unlocked group used last when the active one is locked | same |
+| webview tab view type prefix (read by groupLock to unlock the preview's group) | same |
+| unlock of a group; an empty group closes once unlocked | workspaceDisposal.test.ts |
+| an empty group closes unless locked or the only one | workspaceDisposal.test.ts, sourceStudioPair.test.ts |
+| hidden webview takes no message, catches up when shown | realInput/previewWindow.ts RI-T31b |
+| hidden webview page is dropped, built again from html and saved state | realInput/pendingLink.ts |
+| preview tab replaces the group's preview tab | sourceStudioPair.test.ts |
+| split editor right; close a tab; close a group | sourceStudioPair.test.ts |
+| editor association opens Studio | reverse-migration-suite.ts |
+| selection of an opening lands a tick later, kind Command | openAtLineProbe.test.ts |
+| a reveal moves the visible lines and reports them | sidePreviewJump.test.ts, scroll-sync-suite.ts |
+| typing in a text editor | acceptance/lifecycle-sync.acceptance.ts (003 S1) |
+| an edit above leaves the editor's visible line numbers | acceptance/lifecycle-sync.acceptance.ts (005 S2) |
+| file written on disk reaches watchers and a clean document | lifecycle.test.ts, incomingChanges.test.ts |
+| deleted file keeps its tabs | acceptance/lifecycle-sync.acceptance.ts (004 S2) |
+| settings change event | sourceStudioPair.test.ts |
+| remove a workspace folder | workspaceDisposal.test.ts |
+| Reload Window: tabs and locks return, serializer and editor provider called | reload-suite.ts, serializer.test.ts, reloadPair.ts |
+
+Not workbench behaviours, so no test is named: 30 lines per text editor (a chosen size); file search, folder read, file delete, problems list and opening a link are stand-ins of the API.
+
+</details>
+
+<details>
+<summary>No walk posts a page message, sets a hook or calls the activation, the manager or a session</summary>
+
+`grep -nE "fromPage|postMessage|fireEvent|hook|recordForTests|activation|manager\b|\.manager|session" test/walks/workspace.test.ts` finds only the header comment and `sessionStorage`; the same search over `lifecycle-sync.acceptance.ts` finds nothing.
+
+</details>
+
+<details>
+<summary>The scenarios that had no test</summary>
+
+| Scenario | What, where |
+|---|---|
+| 001#S3 | marked security/lifeReq.requirements.test.ts; marked security/package-contract.test.ts |
+| 002#S2 | marked host-memory/memoryHost.test.ts |
+| 003#S1 | marked security/package-contract.test.ts |
+| 003#S5 | written host/lifeReq.scenarios.requirements.test.ts |
+| 003#S6 | written host/lifeReq.scenarios.requirements.test.ts |
+| 003#S12 | completed host/lifeReq.requirements.test.ts |
+| 003#S13 | written host/lifeReq.scenarios.requirements.test.ts |
+| 003#S14 | written host/lifeReq.scenarios.requirements.test.ts |
+| 003#S16 | completed host/lifeReq.requirements.test.ts |
+| 005#S1 | marked security/package-contract.test.ts |
+| 005#S2 | completed host/lifeReq.requirements.test.ts |
+| 005#S3 | marked integration/stockCoexistence.test.ts |
+| 005#S6 | marked host/lifeReq.requirements.test.ts |
+| 006#S4 | written host/lifeReq.scenarios.requirements.test.ts |
+| 007#S2 | marked integration/lifecycle.test.ts |
+| 007#S6 | written host/lifeReq.scenarios.requirements.test.ts |
+| 007#S9 | marked host/lifeReq.requirements.test.ts |
+| 008#S4 | marked host/lifeReq.requirements.test.ts |
+| 008#S6 | written page/runtimeScroll.test.ts |
+| 009#S2 | marked host/lifeReq.requirements.test.ts |
+| 011#S5 | marked host/lifeReq.requirements.test.ts |
+| 012#S2 | written host/lifeReq.scenarios.requirements.test.ts |
+| 012#S6 | completed page/lifeReq.requirements.test.ts |
+| 012#S8 | completed page/lifeReq.requirements.test.ts |
+| 013#S1 | written core/preview/previewStatus.test.ts |
+| 013#S2 | written page/lifeReq.requirements.test.ts |
+| 013#S3 | written core/preview/previewStatus.test.ts |
+| 013#S4 | written core/preview/previewStatus.test.ts |
+| 014#S2 | marked integration/serializer.test.ts |
+| 014#S3 | marked host/lifeReq.requirements.test.ts |
+| 015#S1 | completed host/lifeReq.scenarios.requirements.test.ts |
+| 016#S3 | marked core/preview/contentPatch.test.ts |
+| 016#S4 | marked core/preview/contentPatch.test.ts; written host/lifeReq.scenarios.requirements.test.ts |
+| 017#S1 | written host/lifeReq.scenarios.requirements.test.ts |
+| 017#S6 | marked page/modules/motion.test.ts; completed page/modules/motion.test.ts |
+| 018#S6 | completed page/runtimeScroll.test.ts |
+| 019#S4 | written page/runtimeScroll.test.ts |
+| 019#S5 | completed host/diffPreview.requirements.test.ts |
+| 019#S7 | marked session/lifeReq.requirements.test.ts |
+| 020#S2 | marked core/scroll/anchorPolicy.test.ts |
+| 020#S5 | completed core/scroll/anchorPolicy.test.ts; written host/lifeReq.scenarios.requirements.test.ts |
+| 020#S6 | marked page/runtimeScroll.test.ts |
+| 021#S1 | marked page/pageTimers.test.ts |
+| 021#S2 | marked page/pageTimers.test.ts |
+| 022#S3 | completed host/lifeReq.requirements.test.ts |
+| 022#S6 | completed core/state/previewState.test.ts |
+| 023#S4 | completed host/lifeReq.requirements.test.ts |
+| 023#S6 | completed host/lifeReq.requirements.test.ts |
+| 024#S1 | completed integration/stockCoexistence.test.ts |
+| 024#S4 | marked integration/stockCoexistence.test.ts |
+| 025#S3 | marked host-vscode/groupFocus.test.ts |
+| 025#S5 | marked integration/realInput/previewWindow.ts |
+| 026#S3 | written security/package-contract.test.ts |
+| 026#S4 | marked core/configuration/settingsRegistry.test.ts |
+| 027#S7 | marked core/protocol/pageStateMessages.test.ts; marked core/protocol/pageToHost.test.ts |
+| 028#S1 | marked page/modules/commentsToggle.test.ts; marked page/modules/tocColumn.test.ts; marked page/runtimePageControls.test.ts |
+| 035#S1 | marked visual/lineMarkerScenarios.ts |
+| 038#S2 | marked core/navigation/jumpSignal.test.ts; written host/lifeReq.scenarios.requirements.test.ts; marked session/toolbarReq.requirements.test.ts |
+| 040#S2 | marked session/toolbarReq.requirements.test.ts |
+| 041#S1 | completed host/editorJumps.test.ts |
+| 044#S2 | marked page/runtimeLineMarkerPlacement.test.ts |
+| 056#S2 | completed security/trustReq.requirements.test.ts |
+| 058#S2 | written host/lifeReq.scenarios.requirements.test.ts |
+
+Misplaced markers corrected: 009#S1 to S2 (host lifeReq), 011#S3 to S5 (settings test; S3 stays on the folder test), 014#S5 moved, 014#S1 to S2 (serializer), 021#S4 to S1 (pageTimers).
+
+</details>
