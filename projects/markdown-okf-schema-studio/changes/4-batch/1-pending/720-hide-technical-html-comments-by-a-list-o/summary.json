@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "title": "Hide technical HTML comments by a list of prefixes in settings",
+  "summary": "Specified, destination batch-16. Setting preview.hiddenComments lists comment prefixes to hide; embedded Studio takes the list at creation and can change it. Issue #828 answered.",
+  "origin": {
+    "kind": "github",
+    "ref": "#828",
+    "url": "https://github.com/gsemet/markdown-okf-schema-studio/issues/828"
+  },
+  "sources": {
+    "01-intent.md": "65fa3f6ca44b9fa837dcb0d472efab1e209bcae2c7bb12b6ec4a3f39c20e49d9",
+    "02-answers.md": "f885c411e5294e5edb3c95a0353e914552f60828b0a9aef67c7ef2381d803974",
+    "03-change-spec.md": "a0850f7ae56aeb57988fa3ddf9a685ba215881f8621e41af0dea5cc7a0fafc49",
+    "intake/request.md": "b5645424c36159474d909e3dec01e90c11dcd6b367a8e2c57372fae1a3f76ddb"
+  },
+  "summarized": "2026-12-27T20:38:23Z"
+}

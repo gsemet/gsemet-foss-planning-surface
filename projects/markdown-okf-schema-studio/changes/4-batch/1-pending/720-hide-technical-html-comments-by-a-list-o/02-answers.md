@@ -31,3 +31,6 @@ Destination: running batch batch-16.
 - Embedded Studio: the list is changeable after creation ("Modifiable ensuite": the option in
   `createStudio`, plus a method that changes the list without creating the Studio again).
 - Copilot canvas: stays without a list in this change ("Oui").
+
+2026-12-27, Griller: the third run's one question (an invalid value given to `setHiddenComments`) takes
+the specification's proposal, ignore it and keep the previous list, as `setTheme` does. Told to the owner.
