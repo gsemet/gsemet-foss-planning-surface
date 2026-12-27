@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "2bcd9780b09757d42143e721a444c1751525ccaf", "blocking": [], "minor": ["skills/chantier/scripts/cli/tests/test_board_web_commands.py:93: the spare's 127.0.0.1 bind succeeds under a 0.0.0.0 listener (probed here) that the board's connect probe counts as held, so a fixed service on a drawn spare would still fail the test, rarely."], "confidence": 0.9}

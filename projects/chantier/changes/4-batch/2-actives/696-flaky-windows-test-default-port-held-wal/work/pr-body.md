@@ -15,6 +15,7 @@ Grade: 1
 ## Known gaps
 
 - **UNVERIFIED:** a program that asks for one fixed port of 20000-29999 exactly while the test runs, or a second worker drawing an overlapping run at the same moment, can still take the free port. This is rare and is not the race fixed here.
+- **UNVERIFIED:** a service already listening on all interfaces on the drawn free port is not detected by the helper and would still fail the test, rarely.
 
 <details>
 <summary>Details</summary>
