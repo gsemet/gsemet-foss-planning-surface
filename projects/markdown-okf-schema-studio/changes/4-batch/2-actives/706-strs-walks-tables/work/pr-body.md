@@ -52,7 +52,9 @@ Measured at 451b896:
 | integration, three parts | 540 s, 566 s, 249 s | 506 s, 527 s, 216 s |
 | stress, two parts | 476 s, 538 s | 433 s, 494 s |
 
-`visual-3`, which runs the walks, took 262 to 310 s on recent runs of `main`, and 288 s and 262 s with the table walks.
+`visual-3`, which runs the walks, took 263 to 310 s on recent runs of `main`, and 288 s and 262 s with the table walks.
+
+Time of each walk in that job, in ms, by use case path: TABLE-001 S1 3317, S2 1640; TABLE-002 S1 1397, S2 1383; TABLE-003 S1 1335; TABLE-004 S1 1249, S2 1250; TABLE-005 S1 2425, S2 1926; TABLE-006 S1 1274; TABLE-007 S1 1254; TABLE-008 S1 2583; the two cell layout walks 2095 and 1396.
 
 ## Human decisions
 
@@ -67,6 +69,8 @@ Measured at 451b896:
 - One requirement row says an emptied cell of a compact table is written with single spaces; the product keeps the cell's width. Neither is changed here, and that row's test covers its other rows only.
 - One requirement says the row gets taller when a long cell is opened; that is false when the edited column also grows wider from under 300 px. Neither is changed here.
 - One test marked for the Done and Cancel buttons checks their texts, not the accessible names the requirement states.
+
+## Internal references
 
 <details>
 <summary>Each walk fails when its path is broken (temporary breaks, not committed)</summary>
@@ -173,7 +177,7 @@ Measured at 451b896:
 
 | Test file | Correction |
 | --- | --- |
-| page/modules/listTable.test.ts | canonical round trip 022 S23 to S24, S23 added to the lossless test; odd-backslash test loses 014 S9 (keeps 029 S2); list-table-lossy test loses 022 S13; HTML refusal test gains 022 S13 and S17 |
+| page/modules/listTable.test.ts | canonical round trip 022 S23 to S24, S23 added to the lossless test; odd-backslash test loses 014 S9 (keeps 029 S2); list-table-lossy test loses 022 S13; HTML refusal test gains 022 S13; the already-in-the-target-form test gains 022 S17 |
 | page/modules/editActions.test.ts | T25 htmlTable tests lose 018 S6, 022 S17, 022 S18; round trip loses 022 S4 (moved to the availability test); columnAlign rewrite 016 S3 to S1; "table 1x1" loses 015 S4 and S7 |
 | page/modules/markdownTable.test.ts | toHtmlTable loses 018 S6; short-delimiter tests lose 001 S1 and S4; row with a tail 001 S1 and S5 to S8, and gains 014 S9 |
 | page/modules/editPalette.test.ts | columnAlign 016 S3 to S1; duplicate 022 S1 and S19 removed |
@@ -214,7 +218,7 @@ Measured at 451b896:
 <details>
 <summary>Later changes to tests and markers</summary>
 
-The two cell layout walks no longer depend on the fonts of the machine. The requirement case "resizing with no editor open touches no text box" now has a test. The test of the kept cell formatting group now reads the table bar on the page. The test "closing the cell editor with Escape or Done leaves no cell with the room property" gains ", and a resize touches nothing".
+The two cell layout walks do not depend on the fonts of the machine. The requirement case "resizing with no editor open touches no text box" now has a test. The test of the kept cell formatting group now reads the table bar on the page. The test "closing the cell editor with Escape or Done leaves no cell with the room property" gains ", and a resize touches nothing".
 
 | Test | Marker change (table cell editor requirement, scenario) |
 | --- | --- |
@@ -228,7 +232,7 @@ The two cell layout walks no longer depend on the fonts of the machine. The requ
 <details>
 <summary>No walk takes a shortcut</summary>
 
-A search of the walk and acceptance files for page messages, test hooks, controller or session calls found none among their steps.
+`grep -rnE "postMessage|dispatchMessage|__test|testHook|acquireVsCodeApi|\.controller|Controller\b|session\.|Session\b|executeCommand|__okf|window\.__"` over the walk and acceptance files found no match.
 
 </details>
 

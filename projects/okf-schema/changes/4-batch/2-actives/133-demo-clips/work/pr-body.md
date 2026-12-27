@@ -1,0 +1,51 @@
+## Description
+
+A reader of the README or the documentation can now see each tool at work before installing it. Three animated GIFs show commands typed in a terminal with their real output:
+
+| Clip | Story |
+|---|---|
+| `okf-schema` (about 10 s) | validate finds an error, lint fixes what it can, the value is corrected, validate passes |
+| `okfkb` (about 15 s) | create a knowledge base, add a finding, search it |
+| `okfreq` (about 25 s) | write a requirement, link it to code and test with markers, trace, open the HTML report |
+
+- `just demo-clips` rebuilds them from one short script per clip in `scripts/demo_clips/`. The only change made to an output is that the temporary folder's path is removed.
+- The README shows one clip in each tool's section; the tutorial of each tool shows the same clip with the same alt text. The GIFs are stored through Git LFS.
+- Pillow joins the `dev` dependency group only. `tests/test_demo_clips.py` runs the commands of the three scripts, so a command change that breaks a clip is seen.
+
+## Type of Change
+
+- [ ] Bug fix
+- [ ] New feature
+- [ ] Breaking change
+- [x] Documentation update
+- [ ] Refactoring
+
+## Checklist
+
+- [ ] I have run `just preflight` and all checks pass
+- [x] I have added tests that prove my fix is effective or my feature works
+- [x] I have updated the documentation accordingly
+- [x] My changes generate no new warnings
+
+## Related Issues
+
+Closes #77
+
+## Blast radius
+
+Grade: **1** (local and isolated). The change adds documentation, a script, a test and a development dependency; nothing under `src/` changes. A plain revert restores the previous state.
+
+## Autonomous decisions
+
+- The encoder is Pillow, so neither ffmpeg nor gifski is needed on the machine.
+- The image URLs point to the published documentation, because `raw.githubusercontent.com` serves the Git LFS pointer as text.
+
+## Known gaps
+
+- The images in the README answer only after the `latest` documentation is built from the merged change; PyPI shows them from the next published version.
+- The clips are built on Windows: two relative paths printed by the tools show `\` in the `okfkb` and `okfreq` clips. They are the tools' real output.
+- `just demo-clips` is not run by CI or by `just preflight`; whoever rebuilds the clips watches them before committing.
+
+## Internal references
+
+CR-133, batch-04.
