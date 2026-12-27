@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Dashboard chart of the orchestration share per batch",
+  "summary": "Specified, two questions open. A new tile on the Dashboard's Spending tab draws the recorded orchestration share (Foreman + CR Drivers), one point per closed batch, Chief of Staff not counted. Open: what the headline says, and a chart that starts at batch-35.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "218f75e311a3855d34ed61cd8de6c8697292a63ab62a5b07a1f9360deece08b0",
+    "02-answers.md": "7eb9eac72ea7ea64b400609bf2ab2695c16effa98ca15800a8bd35b45e200cad",
+    "03-change-spec.md": "dbeb6c7ab2b846b1197c90c375b78ec75f5a1f1e09e6bc4d89e2f708c0b3bcfd"
+  },
+  "summarized": "2026-12-27T22:31:52Z"
+}
