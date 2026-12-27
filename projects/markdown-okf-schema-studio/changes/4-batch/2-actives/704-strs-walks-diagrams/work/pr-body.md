@@ -64,9 +64,11 @@ Grade: 2. One shared theme watcher for five diagram pages, one CI acceptance sha
 
 ## Test plan
 
-- [ ] New or changed tests: the new unit tests fail without the fix; each walk fails when its path is broken
-- [ ] Requirements: markers in code and tests, `just requirements-update`
-- [ ] Changelog: one `fix:` line under `## Unreleased`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests: the new unit tests fail without the fix; each walk fails when its path is broken
+- [x] Requirements: markers in code and tests, `just requirements-update`
+- [x] Changelog: one `fix:` line under `## Unreleased`
+- [x] Local gates: `just check` passed at 9dbb2be; `test:walks` and the diagram acceptance walks passed before the rebase, the own-JAR walk skipped
+- [x] Review: passed, at 9dbb2be (carried from 1913bf5)
 - [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
