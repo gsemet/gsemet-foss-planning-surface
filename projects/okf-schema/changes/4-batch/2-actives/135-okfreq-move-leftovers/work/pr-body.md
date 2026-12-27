@@ -1,0 +1,46 @@
+## Description
+
+Some `okfreq` commands ended with a Python traceback or counted an error as a warning.
+
+- **Warnings are told by their code** (`W` and digits, then a space), not by a first letter `W`. One function serves `validate`, `lint`, `status` and the report.
+- **No `config.yml`:** each command that needs it prints one line naming the folder given and the places searched, and exits 1. `load_config` raises `RequirementError` instead of `FileNotFoundError`. `index`, `search` and `graph` are unchanged.
+- **Empty `scopes:`:** `move` answers `unknown scope: NAME; config.yml has: none`; `scope` and the JSON report give `{}`.
+- **Folder of copies** that cannot be removed after `move` or `purge`: the result and exit code are kept, and one warning names the folder.
+- **`config-merge` and `import`** check the merged configuration with every check of `load_config` and write nothing when one fails.
+
+Blast radius: low. Only `okfreq` is touched, and no exit code changes for a case that worked before.
+
+**For the release notes:** an error under a folder whose name starts with `W`, or on drive `W:`, is no longer counted as a warning, so such a project now fails.
+
+### Product surfaces left unchanged
+
+- Scaffold guidance (`src/okf_schema/data/`): no setting, default or authoring step changes.
+- Examples: the changes are refusals and a warning that needs a failing removal; the showcase's `config-merge` still succeeds.
+- `justfile`, packaging and CI: no new file, dependency or command.
+
+### Existing tests
+
+No expected text of an existing test changed. One purge test now patches the removal in `move`, which both commands share.
+
+## Type of Change
+
+- [x] Bug fix
+- [ ] New feature
+- [ ] Breaking change
+- [x] Documentation update
+- [ ] Refactoring
+
+## Checklist
+
+- [ ] I have run `just preflight` and all checks pass
+- [x] I have added tests that prove my fix is effective or my feature works
+- [x] I have updated the documentation accordingly
+- [ ] My changes generate no new warnings
+
+## Known gaps
+
+- **UNVERIFIED:** the Linux-only test of the folder of copies was not run yet; the CI `preflight` job runs it.
+
+## Internal references
+
+CR-135, batch-04.
