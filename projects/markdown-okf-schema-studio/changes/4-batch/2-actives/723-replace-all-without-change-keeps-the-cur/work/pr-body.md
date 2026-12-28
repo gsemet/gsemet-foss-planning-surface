@@ -1,0 +1,41 @@
+## Summary
+
+In the find bar, a Replace all that leaves the text as it was (by the same text, or by `$&` with the regular expression option) kept the current match, while every other Replace all goes to the first one. The first match is now current in this case too.
+
+## Deliverables
+
+Three matches, the second one current, Replace all by the same text:
+
+| | Count | Page |
+| --- | --- | --- |
+| Before | "2 of 3" | does not move |
+| After | "1 of 3", the first match painted as current | does not move, no folded section opens |
+
+A reader who moves (Enter, Shift+Enter, F3, the arrows) before the answer arrives keeps the match they moved to.
+
+## Changes
+
+- `src/page/modules/findBar.ts`: when the host answers that nothing changed, Replace all now sets the first match as current and updates only the highlight and the count, without scrolling or unfolding.
+
+## Impacts
+
+After such a Replace all, Enter goes to the second match, which can be far from where the reader was. The page itself does not move, so no screenshot shows more than the count and the highlight above.
+
+## Blast radius
+
+One branch of the find bar, reached only when a replacement changes nothing; a plain `git revert` restores the previous behaviour.
+
+Grade: 1
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Requirements: SwRS updated, markers in tests, `just requirements-update`
+- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates:
+- [ ] Review
+- [ ] CI green
+
+## Internal references
+
+- CR-723 replace-all-without-change-keeps-the-cur (batch-16)
