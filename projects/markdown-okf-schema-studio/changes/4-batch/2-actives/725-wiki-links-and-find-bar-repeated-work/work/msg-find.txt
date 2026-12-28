@@ -1,0 +1,7 @@
+perf: type in the find bar without reading the whole page again
+
+In a large document, each character typed after the first shows its matches
+sooner: only the parts of the page that changed are read again. Coming back
+to the preview is also faster, as the changelog figures show.
+
+Assisted-by: Claude:Sonnet-5.6

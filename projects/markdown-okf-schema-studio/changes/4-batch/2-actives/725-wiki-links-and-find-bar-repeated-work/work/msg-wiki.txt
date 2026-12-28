@@ -1,0 +1,7 @@
+perf: check wiki links without searching again at each return
+
+Coming back to the preview in a large workspace no longer searches the whole
+workspace once for each wiki link in view. The tooltip and warning icon can
+be one return late; a click still searches.
+
+Assisted-by: Claude:Sonnet-5.6
