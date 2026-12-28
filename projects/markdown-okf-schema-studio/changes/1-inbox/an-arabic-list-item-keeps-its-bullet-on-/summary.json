@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "A right-to-left list item has its bullet on the right",
+  "summary": "Specified. In a mixed list, an Arabic item gets its bullet, number or checkbox on the right, beside its text, in the preview and the exported HTML; English items keep their place. Bug reproduced, cause found. Three questions wait for the Chief of Staff (mixed nesting, radio lists and [TOC]).",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "d8012431c1c4183cb85230efa09cbbbc44df4e021c93e5b92c6c59cae46335fe",
+    "02-answers.md": "f20848d34e74e76de177295042acec9d1f19acf9a3ae36d2a1a758fac096b571",
+    "03-change-spec.md": "0444e043bec3df0e16fcdacbe3dc2d626b209d4de1553024a5b25311da6bc9d6",
+    "intake/request.md": "3a482462e119cd7c94012fb6695ec3f9e834cb84a743712f9551f4d3d44cce81"
+  },
+  "summarized": "2026-12-28T15:56:49Z"
+}
