@@ -36,7 +36,7 @@ try:
         errors: list[str] = []
         page.on("pageerror", lambda x: errors.append(str(x)))
         page.goto(address)
-        page.wait_for_function("document.body.innerText.includes('Barcode scan')", timeout=60000)
+        page.get_by_text("Barcode scan").first.wait_for(timeout=60000)
         page.wait_for_timeout(2500)
         final = page.url
         print(f"  first answer: {answers[0][0]} {w.redact(answers[0][1])}")

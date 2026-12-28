@@ -8,7 +8,7 @@
 - `okfkb` output that is redirected or captured on Windows is now UTF-8, so titles with arrows or CJK text no longer crash `--check` or `--diff`. Accented text in that output changes from cp1252 to UTF-8 too.
 - A real `okfkb update` and `okf-schema index` write the same files as before (compared with `main` at 43f2217).
 
-Requirements: SwRS-OKFSCHEMA-OKFKB-004 (new scenario) and SwRS-OKFSCHEMA-OKFREQ-014. Docs: kb-commands, api and okfreq-cli references; skills `okfkb` and `okfreq`. Unaffected: `README.md` (router line still true), `src/okf_schema/data/` (no option detail there), `examples/` (no preview workflow), packaging and CI.
+Requirements: SwRS-OKFSCHEMA-OKFKB-004 (new scenarios S6 and S7) and SwRS-OKFSCHEMA-OKFREQ-014. Docs: kb-commands, api and okfreq-cli references; skills `okfkb` and `okfreq`. Unaffected: `README.md` (router line still true), `src/okf_schema/data/` (no option detail there), `examples/` (no preview workflow), packaging and CI.
 
 ## Type of Change
 
