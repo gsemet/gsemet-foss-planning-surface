@@ -1,0 +1,7 @@
+fix: go to the first match after a Replace all that changes nothing
+
+After a Replace all by the same text, or by $& with a regular expression,
+the first match is current, as after any other Replace all. The page does
+not move.
+
+Assisted-by: Claude:Sonnet-5.6
