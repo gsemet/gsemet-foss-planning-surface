@@ -11,12 +11,6 @@ Three matches, the second one current, Replace all by the same text:
 | Before | "2 of 3" | does not move |
 | After | "1 of 3", the first match painted as current | does not move, no folded section opens |
 
-Replace all by the same text, from "2 of 3", before (68d0e10) and after (4a0406b), in the embedded Studio in a headless Chromium:
-
-![Before 68d0e10: the count stays 2 of 3](./verifier/evidence/before-short-2-after-replace-all.png)
-
-![After 4a0406b: 1 of 3, the first match highlighted](./verifier/evidence/after-short-2-after-replace-all.png)
-
 A reader who moves (Enter, Shift+Enter, F3, the arrows) before the answer arrives keeps the match they moved to.
 
 ## Changes
@@ -26,6 +20,12 @@ A reader who moves (Enter, Shift+Enter, F3, the arrows) before the answer arrive
 ## Impacts
 
 After such a Replace all, Enter goes to the second match, which can be far from where the reader was. The page itself does not move.
+
+Replace all by the same text, from "2 of 3", before (68d0e10) and after (4a0406b), in the embedded Studio (the Studio packed for web applications) in a headless Chromium:
+
+![Before 68d0e10: the count stays 2 of 3](https://github.com/user-attachments/assets/eb0bfe54-4cd8-45ee-b94e-43aea6b408de)
+
+![After 4a0406b: 1 of 3, the first match highlighted](https://github.com/user-attachments/assets/52847909-5525-4199-a6cf-f68a237ac53d)
 
 ## Blast radius
 
@@ -47,3 +47,4 @@ Grade: 1
 - CR-723 replace-all-without-change-keeps-the-cur (batch-16)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
