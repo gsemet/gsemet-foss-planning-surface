@@ -60,7 +60,7 @@ Grade: 2. Two small fixes in comment placement and highlighting, more tests and 
 - [x] Requirements: scenarios 019 S9 added and 046 S1 reworded, markers added and corrected, `just requirements-update`
 - [x] Changelog: one line under `## Unreleased` for each fix
 - [x] Local gates: `just check` passed at 182c7be
-- [x] Review at 89d5c90 (carried over a clean rebase to 182c7be)
+- [x] Review at 182c7be (carried from 89d5c90)
 - [ ] CI green
 
 ## Internal references

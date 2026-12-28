@@ -1,0 +1,369 @@
+# C7b: the last line of 'okf-schema validate'
+
+## W25-only
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: it is a list, not a mapping. Its keys, 'okf_version' included, are ignored. Fix: write 'key: value' lines, such as 'okf_version: "0.3"'.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   W25-only: new last line 'No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).'
+[base] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb --strict
+
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: it is a list, not a mapping. Its keys, 'okf_version' included, are ignored. Fix: write 'key: value' lines, such as 'okf_version: "0.3"'.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+  ok   W25-only --strict: failure line 'Validation failed: 0 error(s), 1 warning(s) (strict mode).'
+
+## W26-only
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\b.md
+  WARNING [W26] File 'kb\b.md' line 6 is '----' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   W26-only: new last line 'No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).'
+[base] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb --strict
+
+kb\b.md
+  WARNING [W26] File 'kb\b.md' line 6 is '----' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+  ok   W26-only --strict: failure line 'Validation failed: 0 error(s), 1 warning(s) (strict mode).'
+
+## W27-only
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\index.md
+  WARNING [W27] File 'kb\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   W27-only: new last line 'No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).'
+[base] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb --strict
+
+kb\index.md
+  WARNING [W27] File 'kb\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+  ok   W27-only --strict: failure line 'Validation failed: 0 error(s), 1 warning(s) (strict mode).'
+
+## W28-only
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\log.md
+  WARNING [W28] log.md 'kb\log.md' has entries and no date heading. OKF 0.3 groups them by date, newest first. Fix: put each entry under a heading '## YYYY-MM-DD'.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   W28-only: new last line 'No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).'
+[base] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb --strict
+
+kb\log.md
+  WARNING [W28] log.md 'kb\log.md' has entries and no date heading. OKF 0.3 groups them by date, newest first. Fix: put each entry under a heading '## YYYY-MM-DD'.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+  ok   W28-only --strict: failure line 'Validation failed: 0 error(s), 1 warning(s) (strict mode).'
+
+## W28-and-W1
+[base] $ okf-schema validate --path kb
+
+kb\a.md
+  WARNING [W1] Missing recommended field 'description' in 'kb\a.md'. Fix: add 'description: <text>' to the frontmatter.
+
+Bundle is conformant (1 warning(s)).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\a.md
+  WARNING [W1] Missing recommended field 'description' in 'kb\a.md'. Fix: add 'description: <text>' to the frontmatter.
+
+kb\log.md
+  WARNING [W28] log.md 'kb\log.md' has entries and no date heading. OKF 0.3 groups them by date, newest first. Fix: put each entry under a heading '## YYYY-MM-DD'.
+
+No errors, but the bundle does not follow OKF 0.3 (2 warning(s)).
+exit 0
+
+  ok   W28-and-W1: new last line 'No errors, but the bundle does not follow OKF 0.3 (2 warning(s)).'
+[base] $ okf-schema validate --path kb --strict
+
+kb\a.md
+  WARNING [W1] Missing recommended field 'description' in 'kb\a.md'. Fix: add 'description: <text>' to the frontmatter.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+[head] $ okf-schema validate --path kb --strict
+
+kb\a.md
+  WARNING [W1] Missing recommended field 'description' in 'kb\a.md'. Fix: add 'description: <text>' to the frontmatter.
+
+kb\log.md
+  WARNING [W28] log.md 'kb\log.md' has entries and no date heading. OKF 0.3 groups them by date, newest first. Fix: put each entry under a heading '## YYYY-MM-DD'.
+
+Validation failed: 0 error(s), 2 warning(s) (strict mode).
+exit 1
+
+  ok   W28-and-W1 --strict: failure line 'Validation failed: 0 error(s), 2 warning(s) (strict mode).'
+
+## clean
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   clean : same as base: 'Bundle is conformant (0 errors, 0 warnings).'
+[base] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   clean --strict: same as base: 'Bundle is conformant (0 errors, 0 warnings).'
+
+## W19-only
+[base] $ okf-schema validate --path kb
+
+kb\note.md
+  WARNING [W19] File 'kb\note.md' is not a concept: it has no YAML frontmatter. It is left out of the bundle's relations (list, search, graph, backlinks, indexes). Fix: add frontmatter with a 'type' field to make it a concept.
+
+Bundle is conformant (1 warning(s)).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\note.md
+  WARNING [W19] File 'kb\note.md' is not a concept: it has no YAML frontmatter. It is left out of the bundle's relations (list, search, graph, backlinks, indexes). Fix: add frontmatter with a 'type' field to make it a concept.
+
+Bundle is conformant (1 warning(s)).
+exit 0
+
+  ok   W19-only : same as base: 'Bundle is conformant (1 warning(s)).'
+[base] $ okf-schema validate --path kb --strict
+
+kb\note.md
+  WARNING [W19] File 'kb\note.md' is not a concept: it has no YAML frontmatter. It is left out of the bundle's relations (list, search, graph, backlinks, indexes). Fix: add frontmatter with a 'type' field to make it a concept.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+[head] $ okf-schema validate --path kb --strict
+
+kb\note.md
+  WARNING [W19] File 'kb\note.md' is not a concept: it has no YAML frontmatter. It is left out of the bundle's relations (list, search, graph, backlinks, indexes). Fix: add frontmatter with a 'type' field to make it a concept.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+  ok   W19-only --strict: same as base: 'Validation failed: 0 error(s), 1 warning(s) (strict mode).'
+
+## W1-only
+[base] $ okf-schema validate --path kb
+
+kb\a.md
+  WARNING [W1] Missing recommended field 'description' in 'kb\a.md'. Fix: add 'description: <text>' to the frontmatter.
+
+Bundle is conformant (1 warning(s)).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\a.md
+  WARNING [W1] Missing recommended field 'description' in 'kb\a.md'. Fix: add 'description: <text>' to the frontmatter.
+
+Bundle is conformant (1 warning(s)).
+exit 0
+
+  ok   W1-only : same as base: 'Bundle is conformant (1 warning(s)).'
+[base] $ okf-schema validate --path kb --strict
+
+kb\a.md
+  WARNING [W1] Missing recommended field 'description' in 'kb\a.md'. Fix: add 'description: <text>' to the frontmatter.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+[head] $ okf-schema validate --path kb --strict
+
+kb\a.md
+  WARNING [W1] Missing recommended field 'description' in 'kb\a.md'. Fix: add 'description: <text>' to the frontmatter.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+  ok   W1-only --strict: same as base: 'Validation failed: 0 error(s), 1 warning(s) (strict mode).'
+
+## W5-only
+[base] $ okf-schema validate --path kb
+
+kb\log.md
+  WARNING [W5] log.md 'kb\log.md' date heading 'July 6' is not exactly ISO 8601 'YYYY-MM-DD'. Fix: keep the date alone and put a topic in a '### Topic' sub-heading.
+
+Bundle is conformant (1 warning(s)).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\log.md
+  WARNING [W5] log.md 'kb\log.md' date heading 'July 6' is not exactly ISO 8601 'YYYY-MM-DD'. Fix: keep the date alone and put a topic in a '### Topic' sub-heading.
+
+Bundle is conformant (1 warning(s)).
+exit 0
+
+  ok   W5-only : same as base: 'Bundle is conformant (1 warning(s)).'
+[base] $ okf-schema validate --path kb --strict
+
+kb\log.md
+  WARNING [W5] log.md 'kb\log.md' date heading 'July 6' is not exactly ISO 8601 'YYYY-MM-DD'. Fix: keep the date alone and put a topic in a '### Topic' sub-heading.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+[head] $ okf-schema validate --path kb --strict
+
+kb\log.md
+  WARNING [W5] log.md 'kb\log.md' date heading 'July 6' is not exactly ISO 8601 'YYYY-MM-DD'. Fix: keep the date alone and put a topic in a '### Topic' sub-heading.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+  ok   W5-only --strict: same as base: 'Validation failed: 0 error(s), 1 warning(s) (strict mode).'
+
+## W24-only
+[base] $ okf-schema validate --path kb
+
+kb\index.md
+  WARNING [W24] File 'kb\index.md' declares okf_version '9.9', which is not a version this tool knows (known versions: "0.1", "0.2", "0.3"). The OKF 0.3 rules were applied. Fix: write 'okf_version: "0.3"' in the frontmatter of the root index.md, or the older version the bundle was written for.
+
+Bundle is conformant (1 warning(s)).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\index.md
+  WARNING [W24] File 'kb\index.md' declares okf_version '9.9', which is not a version this tool knows (known versions: "0.1", "0.2", "0.3"). The OKF 0.3 rules were applied. Fix: write 'okf_version: "0.3"' in the frontmatter of the root index.md, or the older version the bundle was written for.
+
+Bundle is conformant (1 warning(s)).
+exit 0
+
+  ok   W24-only : same as base: 'Bundle is conformant (1 warning(s)).'
+[base] $ okf-schema validate --path kb --strict
+
+kb\index.md
+  WARNING [W24] File 'kb\index.md' declares okf_version '9.9', which is not a version this tool knows (known versions: "0.1", "0.2", "0.3"). The OKF 0.3 rules were applied. Fix: write 'okf_version: "0.3"' in the frontmatter of the root index.md, or the older version the bundle was written for.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+[head] $ okf-schema validate --path kb --strict
+
+kb\index.md
+  WARNING [W24] File 'kb\index.md' declares okf_version '9.9', which is not a version this tool knows (known versions: "0.1", "0.2", "0.3"). The OKF 0.3 rules were applied. Fix: write 'okf_version: "0.3"' in the frontmatter of the root index.md, or the older version the bundle was written for.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+  ok   W24-only --strict: same as base: 'Validation failed: 0 error(s), 1 warning(s) (strict mode).'
+
+## E3-and-W28
+[base] $ okf-schema validate --path kb
+
+kb\log.md
+  ERROR   [E3] Reserved file 'kb\log.md' has unexpected frontmatter
+
+Validation failed: 1 error(s), 0 warning(s).
+exit 1
+
+[head] $ okf-schema validate --path kb
+
+kb\log.md
+  ERROR   [E3] Reserved file 'kb\log.md' has unexpected frontmatter
+  WARNING [W28] log.md 'kb\log.md' has entries and no date heading. OKF 0.3 groups them by date, newest first. Fix: put each entry under a heading '## YYYY-MM-DD'.
+
+Validation failed: 1 error(s), 1 warning(s).
+exit 1
+
+  ok   E3-and-W28 : failure line 'Validation failed: 1 error(s), 1 warning(s).'
+[base] $ okf-schema validate --path kb --strict
+
+kb\log.md
+  ERROR   [E3] Reserved file 'kb\log.md' has unexpected frontmatter
+
+Validation failed: 1 error(s), 0 warning(s).
+exit 1
+
+[head] $ okf-schema validate --path kb --strict
+
+kb\log.md
+  ERROR   [E3] Reserved file 'kb\log.md' has unexpected frontmatter
+  WARNING [W28] log.md 'kb\log.md' has entries and no date heading. OKF 0.3 groups them by date, newest first. Fix: put each entry under a heading '## YYYY-MM-DD'.
+
+Validation failed: 1 error(s), 1 warning(s).
+exit 1
+
+  ok   E3-and-W28 --strict: failure line 'Validation failed: 1 error(s), 1 warning(s).'
+
+## validate-md keeps 'Validation passed: <n> warning(s).'
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --input kb/b.md
+
+kb\b.md
+  WARNING [W26] File 'kb\b.md' line 6 is '----' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+Validation passed: 1 warning(s).
+exit 0
+
+  ok   Validation passed: 1 warning(s).
+checks failed: 0

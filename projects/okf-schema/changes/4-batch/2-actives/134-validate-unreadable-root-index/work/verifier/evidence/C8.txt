@@ -1,0 +1,74 @@
+# C8: lint prints the four codes with validate's text and leaves the reported bytes
+[head] $ okf-schema validate --path kb
+
+kb\b.md
+  WARNING [W26] File 'kb\b.md' line 6 is '----' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: invalid YAML at line 3: expected ',' or ']', but got '<stream end>'. Its keys, 'okf_version' included, are ignored. Fix: correct the YAML at that line.
+  WARNING [W27] File 'kb\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+kb\log.md
+  WARNING [W28] log.md 'kb\log.md' has entries and no date heading. OKF 0.3 groups them by date, newest first. Fix: put each entry under a heading '## YYYY-MM-DD'.
+
+kb\sub\index.md
+  WARNING [W27] File 'kb\sub\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (5 warning(s)).
+exit 0
+
+[head] $ okf-schema lint --path kb
+Linted: kb\a.md
+Linted: kb\b.md
+Linted: kb\sub\c.md
+Linted 3 file(s).
+
+kb\b.md
+  WARNING [W26] File 'kb\b.md' line 8 is '----' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: invalid YAML at line 3: expected ',' or ']', but got '<stream end>'. Its keys, 'okf_version' included, are ignored. Fix: correct the YAML at that line.
+  WARNING [W27] File 'kb\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+kb\log.md
+  WARNING [W28] log.md 'kb\log.md' has entries and no date heading. OKF 0.3 groups them by date, newest first. Fix: put each entry under a heading '## YYYY-MM-DD'.
+
+kb\sub\index.md
+  WARNING [W27] File 'kb\sub\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+exit 0
+
+  ok   lint prints the four (['W25', 'W26', 'W27', 'W28'])
+  ok   lint's texts are those of validate (W26 line number aside)
+index.md: sha256 before 8a49dace56c7d2c5 after 8a49dace56c7d2c5
+  ok   index.md: bytes unchanged by lint
+sub/index.md: sha256 before 6e41df53030d2dd5 after 6e41df53030d2dd5
+  ok   sub/index.md: bytes unchanged by lint
+log.md: sha256 before 0f3398a3b7af0ba2 after 0f3398a3b7af0ba2
+  ok   log.md: bytes unchanged by lint
+b.md before:
+---
+type: Concept
+title: B
+description: A concept.
+generated: {by: "human:v", at: "2026-12-01T00:00:00Z"}
+----
+
+# B
+
+Text.
+b.md after:
+---
+type: Concept
+title: B
+description: A concept.
+generated: {by: "human:v", at: "2026-12-01T00:00:00Z"}
+links: []
+backlinks: []
+----
+
+# B
+
+Text.
+
+  ok   b.md: ---- line and what follows unchanged
+checks failed: 0
