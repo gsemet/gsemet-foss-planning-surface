@@ -2,16 +2,885 @@
   "schema": 1,
   "batch": "batch-04",
   "number": 4,
-  "state": "running",
+  "state": "closed",
   "opened": "2026-12-27T18:26:30Z",
-  "closed": null,
+  "closed": "2026-12-28T12:44:10Z",
   "mode": "stack",
   "steering": "foreman",
   "host": "t3code",
   "budget_usd": null,
-  "cost_usd": null,
+  "cost_usd": 76.3967,
   "cost_unpriced": {},
-  "crs": [],
-  "cost_receipt": null,
-  "report": null
+  "crs": [
+    {
+      "cr": "CR-132",
+      "title": "chore(deps): build the documentation with docutils 0.23.1 or later",
+      "result": "merged",
+      "archive": "5-archives/261227-2013-132-docutils-security-update",
+      "pr": "https://github.com/gsemet/okf-schema/pull/116",
+      "rounds": 1,
+      "cost_usd": 3.379,
+      "cost_unpriced": {},
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-27T20:13:29Z",
+      "shipped": "2026-12-27T19:18:15Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-27T18:34:56Z",
+            "to": "2026-12-27T20:12:40Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-27T20:12:40Z",
+            "to": "2026-12-27T20:13:29Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-27T18:37:17Z",
+            "inspector_at": "2026-12-27T18:42:30Z"
+          }
+        ],
+        "verifier_at": "2026-12-27T19:48:00Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-27T20:12:20Z",
+        "runs": [
+          {
+            "start": "2026-12-27T18:34:56Z",
+            "end": "2026-12-27T20:12:40Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-27T18:37:17Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-27T18:42:30Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-27T18:47:44Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-27T18:48:03Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-27T19:17:58Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-27T19:18:15Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-27T19:48:00Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-27T20:12:33Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-133",
+      "title": "Demo clips of okfreq, okf-schema and okfkb in the README and the docs",
+      "result": "merged",
+      "archive": "5-archives/261227-2223-133-demo-clips",
+      "pr": "https://github.com/gsemet/okf-schema/pull/117",
+      "rounds": 3,
+      "cost_usd": 10.6058,
+      "cost_unpriced": {},
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-27T22:23:59Z",
+      "shipped": "2026-12-27T21:43:04Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-27T18:35:07Z",
+            "to": "2026-12-27T22:23:01Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-27T22:23:01Z",
+            "to": "2026-12-27T22:23:59Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-27T18:37:31Z",
+            "inspector_at": "2026-12-27T19:44:05Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-27T19:47:14Z",
+            "inspector_at": "2026-12-27T20:04:17Z"
+          },
+          {
+            "n": 3,
+            "coder_at": "2026-12-27T21:03:38Z",
+            "inspector_at": "2026-12-27T21:15:49Z"
+          }
+        ],
+        "verifier_at": "2026-12-27T21:43:08Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-27T22:22:37Z",
+        "runs": [
+          {
+            "start": "2026-12-27T18:35:07Z",
+            "end": "2026-12-27T22:23:01Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-27T18:37:31Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-27T19:44:05Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-27T19:47:14Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-27T20:04:17Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-27T20:09:52Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-27T20:10:38Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-27T20:15:35Z"
+              },
+              {
+                "kind": "conflict-resolver",
+                "round": null,
+                "start": "2026-12-27T20:15:47Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-27T20:27:43Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-27T20:36:33Z"
+              },
+              {
+                "kind": "coder",
+                "round": 3,
+                "start": "2026-12-27T21:03:38Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-27T21:15:49Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-27T21:18:14Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-27T21:42:06Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-27T21:43:04Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-27T21:43:08Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-27T22:22:49Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-134",
+      "title": "validate: warn about four breaks of OKF 0.3 that pass silently",
+      "result": "merged",
+      "archive": "5-archives/261228-0050-134-validate-unreadable-root-index",
+      "pr": "https://github.com/gsemet/okf-schema/pull/119",
+      "rounds": 2,
+      "cost_usd": 12.1134,
+      "cost_unpriced": {},
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-28T00:50:06Z",
+      "shipped": "2026-12-27T23:25:14Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-27T20:12:58Z",
+            "to": "2026-12-28T00:49:15Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-28T00:49:15Z",
+            "to": "2026-12-28T00:50:06Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-27T20:55:10Z",
+            "inspector_at": "2026-12-27T21:51:24Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-27T21:56:54Z",
+            "inspector_at": "2026-12-27T21:59:39Z"
+          }
+        ],
+        "verifier_at": "2026-12-28T00:08:32Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-28T00:48:50Z",
+        "runs": [
+          {
+            "start": "2026-12-27T20:12:58Z",
+            "end": "2026-12-28T00:49:15Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "investigator",
+                "round": null,
+                "start": "2026-12-27T20:13:42Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-27T20:15:19Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-27T20:55:10Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-27T21:51:24Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-27T21:56:54Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-27T21:59:39Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-27T22:07:43Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-27T22:07:53Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-27T22:29:15Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-27T23:22:36Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-27T23:25:14Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-27T23:26:38Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-27T23:36:32Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-27T23:37:05Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-27T23:37:57Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-27T23:38:14Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-27T23:38:21Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-28T00:08:32Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-28T00:49:09Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-135",
+      "title": "okfreq: no traceback, and no error counted as a warning",
+      "result": "merged",
+      "archive": "5-archives/261228-0255-135-okfreq-move-leftovers",
+      "pr": "https://github.com/gsemet/okf-schema/pull/120",
+      "rounds": 2,
+      "cost_usd": 8.4393,
+      "cost_unpriced": {},
+      "order": 4,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-28T02:55:06Z",
+      "shipped": "2026-12-28T01:04:31Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-27T22:23:23Z",
+            "to": "2026-12-28T02:54:10Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-28T02:54:10Z",
+            "to": "2026-12-28T02:55:06Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-27T22:23:59Z",
+            "inspector_at": "2026-12-27T23:32:49Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-27T23:40:24Z",
+            "inspector_at": "2026-12-27T23:44:33Z"
+          }
+        ],
+        "verifier_at": "2026-12-28T02:34:01Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-28T02:53:52Z",
+        "runs": [
+          {
+            "start": "2026-12-27T22:23:23Z",
+            "end": "2026-12-28T02:54:10Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-27T22:23:59Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-27T23:32:49Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-27T23:40:24Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-27T23:44:33Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-27T23:51:56Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-27T23:52:31Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-28T00:39:51Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-28T01:01:59Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-28T01:04:31Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-28T01:06:15Z"
+              },
+              {
+                "kind": "conflict-resolver",
+                "round": null,
+                "start": "2026-12-28T01:08:01Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-28T01:22:44Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-28T01:23:50Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-28T01:24:36Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-28T01:58:43Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-28T02:33:38Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-28T02:34:01Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-28T02:54:05Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-136",
+      "title": "okfreq: move and purge say what they did not see or rewrite",
+      "result": "merged",
+      "archive": "5-archives/261228-1136-136-okfreq-move-purge-report-gaps",
+      "pr": "https://github.com/gsemet/okf-schema/pull/122",
+      "rounds": 3,
+      "cost_usd": 20.5933,
+      "cost_unpriced": {},
+      "order": 5,
+      "after": [
+        "CR-135"
+      ],
+      "kind": "change",
+      "ended": "2026-12-28T11:36:21Z",
+      "shipped": "2026-12-28T09:28:48Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-28T02:54:28Z",
+            "to": "2026-12-28T11:34:09Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-28T11:34:09Z",
+            "to": "2026-12-28T11:36:21Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-28T03:14:46Z",
+            "inspector_at": "2026-12-28T04:20:34Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-28T04:31:02Z",
+            "inspector_at": "2026-12-28T05:46:21Z"
+          },
+          {
+            "n": 3,
+            "coder_at": "2026-12-28T05:57:30Z",
+            "inspector_at": "2026-12-28T08:06:33Z"
+          }
+        ],
+        "verifier_at": "2026-12-28T10:00:30Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-28T11:32:25Z",
+        "runs": [
+          {
+            "start": "2026-12-28T02:54:28Z",
+            "end": "2026-12-28T11:34:09Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "investigator",
+                "round": null,
+                "start": "2026-12-28T02:55:06Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-28T02:55:27Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-28T03:14:46Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-28T04:20:34Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-28T04:31:02Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-28T05:46:21Z"
+              },
+              {
+                "kind": "coder",
+                "round": 3,
+                "start": "2026-12-28T05:57:30Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-28T08:06:33Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-28T08:16:16Z"
+              },
+              {
+                "kind": "conflict-resolver",
+                "round": null,
+                "start": "2026-12-28T08:16:23Z"
+              },
+              {
+                "kind": "coder",
+                "round": null,
+                "start": "2026-12-28T08:36:46Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-28T08:37:57Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-28T08:45:39Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-28T09:26:58Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-28T09:28:48Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-28T09:30:46Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-28T09:31:13Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-28T10:00:30Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-28T11:33:27Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-137",
+      "title": "Unreadable files and impossible dates give an error, not a traceback",
+      "result": "merged",
+      "archive": "5-archives/261228-0800-137-non-utf8-file-traceback",
+      "pr": "https://github.com/gsemet/okf-schema/pull/121",
+      "rounds": 2,
+      "cost_usd": 12.8103,
+      "cost_unpriced": {},
+      "order": 6,
+      "after": [
+        "CR-134",
+        "CR-135"
+      ],
+      "kind": "change",
+      "ended": "2026-12-28T08:00:50Z",
+      "shipped": "2026-12-28T06:09:18Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-28T02:54:31Z",
+            "to": "2026-12-28T07:59:09Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-28T07:59:09Z",
+            "to": "2026-12-28T08:00:50Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-28T02:55:08Z",
+            "inspector_at": "2026-12-28T04:02:48Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-28T04:16:51Z",
+            "inspector_at": "2026-12-28T04:37:47Z"
+          }
+        ],
+        "verifier_at": "2026-12-28T06:33:11Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-28T07:57:15Z",
+        "runs": [
+          {
+            "start": "2026-12-28T02:54:31Z",
+            "end": "2026-12-28T07:59:09Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-28T02:55:08Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-28T04:02:48Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-28T04:16:51Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-28T04:37:47Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-28T04:53:16Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-28T04:55:21Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-28T05:42:14Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-28T06:08:41Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-28T06:09:18Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-28T06:09:28Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-28T06:33:11Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-28T07:58:52Z"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "cost_receipt": {
+    "steering": {
+      "label": "Foreman",
+      "usd": 6.61,
+      "calls": 285,
+      "unpriced": {},
+      "wakes": 115,
+      "context_avg": 177679
+    },
+    "drivers": [
+      {
+        "type": "T3 Code task",
+        "usd": 69.784,
+        "calls": 1881,
+        "unpriced": {}
+      }
+    ],
+    "split": [
+      {
+        "part": "steering",
+        "usd": 6.61,
+        "calls": 285,
+        "unpriced": {}
+      },
+      {
+        "part": "drivers",
+        "usd": 11.54,
+        "calls": 398,
+        "unpriced": {}
+      },
+      {
+        "part": "workers",
+        "usd": 58.25,
+        "calls": 1483,
+        "unpriced": {}
+      }
+    ],
+    "models": [
+      {
+        "model": "claude-sonnet-5-6",
+        "calls": 2166,
+        "usd": 76.4,
+        "unpriced": 0
+      }
+    ],
+    "outside": {
+      "grill": {
+        "usd": 3.6984,
+        "calls": 38,
+        "unpriced": {}
+      },
+      "steering": {
+        "usd": 15.1094,
+        "calls": 176,
+        "unpriced": {}
+      }
+    },
+    "shares": {
+      "orchestration": {
+        "pct": 9,
+        "floor": false,
+        "cause": null
+      },
+      "chief": {
+        "pct": 25,
+        "floor": false,
+        "cause": null
+      }
+    }
+  },
+  "report": "batch-04.md"
 }

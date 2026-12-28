@@ -1,17 +1,17 @@
-# CR-706 verification (delta pass after the restacks)
+# CR-706 verification (short pass on C12 after the re-run of the failed jobs)
 
-Result: NOT VERIFIED
+Result: VERIFIED
 Head: 1cf6fe2334d95d6a0b7a6905b8151483529b4174
-open: C12 (claim "C12" below): PR CI is red at this head; `static` was canceled at its 8 minute limit while still in `git fetch`, and `checks` fails with it.
-To act on: `gh run rerun 52282864658 --failed` (the Driver's), then a short pass judges C12 alone. No code change is asked.
-Every other claim holds. The PR's description is not judged.
+open: none
+C12 now holds: run 52282864658, attempt 2, succeeded at this head. Every other claim keeps its result.
+The PR's description is not judged.
 
 ## Notes on the run
 
-- Judged head 1cf6fe2334d95d6a0b7a6905b8151483529b4174, base aae4aef319be7570c68c69ba0e35bbc8cf3bf98c (the remote head of the CR-705 branch). Previous pass: 4d441ba4a920a920e339268518a737bbd2968981, base 1b846272 (kept in `verifier/verify-4d441ba.md`). PR 846 head and `git ls-remote` both give 1cf6fe2; `git status --short` empty.
-- `git range-diff` of the two judged states: commits 1 and 2 changed to resolve conflicts (`ci.yml`, `how-we-test.md`, `project.guidelines.md`, `log.md`, `test/walks/bench.ts`), commit 3 identical. `git range-diff` of 0d373fc against this head: all three commits `=`.
+- This pass judged C12 only, at the same head 1cf6fe2334d95d6a0b7a6905b8151483529b4174 as the pass before (kept in `verifier/verify-1cf6fe2-c12-red.md`). Worktree HEAD and remote branch head are 1cf6fe2, `git status --short` empty, base branch head still aae4aef319be7570c68c69ba0e35bbc8cf3bf98c.
+- Earlier passes: 1cf6fe2 and 4d441ba (`verifier/verify-4d441ba.md`). `git range-diff` of the judged states at 1cf6fe2: commits 1 and 2 changed to resolve conflicts (`ci.yml`, `how-we-test.md`, `project.guidelines.md`, `log.md`, `test/walks/bench.ts`), commit 3 identical; against 0d373fc all three `=`.
 - `git diff 4d441ba 1cf6fe2` over `tables.test.ts`, `tableCellLayout.test.ts`, `table-editing.acceptance.ts`, `tableCellEditor.ts`, `tableRowMove.ts`, `tableConversion.ts`, `tableEditActions.ts`, `markdownTable.ts`: empty. No conflict marker in the tree (`git grep`, exit 1).
-- Not run by me: any test, lint, gate, build or local walk. Proof is CI's logs and reads of the tree. No image captured or opened. No background task left (one `gh run watch` that passed the 600 s limit was stopped with TaskStop).
+- Not run by me: any test, lint, gate, build or local walk. Proof is CI's logs and reads of the tree. No image captured or opened. No background task started in this pass.
 - Paths are relative to this work folder, unless they start with `test/`, `src/`, `requirements/`, `docs/` or `.github/`.
 
 ## Claims
@@ -40,12 +40,11 @@ C9 VERIFIED, at 1cf6fe2. counts.py: 30 table SwRS, 214 scenarios, 0 without `@te
 
 C10 VERIFIED, at 1cf6fe2. counts.py: 161 test paths named by the table SwRS, 0 missing (base 158, 7 missing).
 
-C11 VERIFIED, carried from 4d441ba: the CR's patch is the same as at 0d373fc (range-diff all `=`), where CI `static` passed with `requirements-lint` (run 52275567223, `scratch/verifier-0d37-pr-static.log`: "check: requirements-lint passed", "check: passed", "ci-static: passed").
-At 1cf6fe2, CI `static-windows`: "check-markers passed", "check-requirement-ids: passed (0 ids added, 22 refs compared)", "check: passed" (`scratch/verifier-1cf6-pr-static-windows.log`). `requirements-lint` itself has not run at 1cf6fe2 (it is only in the canceled `static`). The CR's diff holds no baseline file.
+C11 VERIFIED, at 1cf6fe2: the re-run `static` (job 161730913662) ran what was missing: "check: requirements-lint passed (113.5 s)", "check-requirement-ids: passed (0 ids added, 23 refs compared)", "check: passed", "ci-static: passed" (`scratch/verifier-1cf6-pr-static-rerun.log`). The CR's diff holds no baseline file (carried from 4d441ba: same patch).
 
-C12 NOT VERIFIED, at 1cf6fe2: "the pull request CI is green at the final head" is false now.
-`gh pr checks 846`: `static` fail (job 161687150364) and `checks` fail (job 161715150835); every other job that runs passes. `gh run view 52282864658`: attempt 1, completed, cancelled.
-Cause: annotation "The job has exceeded the maximum execution time of 8m0s"; the log ends in "Fetching the repository" (`git ... fetch`, 8 minutes), "The operation was canceled", before any check step (`scratch/verifier-1cf6-pr-static.log`). The runner's fetch, not the CR: its diff adds no binary or LFS file, and the same patch passed `static` at 0d373fc.
+C12 VERIFIED, at 1cf6fe2: the pull request CI is green.
+`gh pr checks 846`: every job that runs passes, `static` (3 min 30 s, limit 8 min) and `checks` included; the others are skipped. `gh run view 52282864658`: headSha 1cf6fe2334d95d6a0b7a6905b8151483529b4174, attempt 2, completed, success. `gh pr view 846`: same head, `mergeStateStatus` CLEAN.
+The red of attempt 1 was `static` cancelled at its time limit during `git fetch`, before any check step (`scratch/verifier-1cf6-pr-static.log`); the re-run of the same merge commit b207f217 passed.
 The time limits hold: `visual-3` 382 s (before, on main, 263 to 310 s), under 540 s; visual 450 s, visual-2 303 s, visual-4 375 s. Table walks, ms, file order: 3666 1828 1360 1383 1361 1481 1511 2620 2105 1459 1313 2728.
 
 C13 VERIFIED, at 1cf6fe2. `git diff --name-only aae4aef3..HEAD -- src requirements/tiers/strs`: no file. counts.py: no StRS with `acceptance_exemption: true`.
