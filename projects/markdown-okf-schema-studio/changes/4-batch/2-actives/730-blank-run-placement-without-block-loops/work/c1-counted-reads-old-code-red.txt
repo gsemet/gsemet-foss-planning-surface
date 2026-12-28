@@ -14,7 +14,7 @@
 test at out\test\page\runtimeBlankLinesContainers.test.js:608:22
 ✖ the attribute reads of the top-level blocks do not grow with the runs times the blocks (2539.7095ms)
   AssertionError [ERR_ASSERTION]: 4 times the blocks and runs make at most 5 times the reads, attribute reads of the top-level blocks: 16852 with 40 blocks and runs, 254632 with 160
-      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-730\out\test\page\runtimeBlankLinesContainers.test.js:614:12)
+      at TestContext.<anonymous> (<worktree>\out\test\page\runtimeBlankLinesContainers.test.js:614:12)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.start (node:internal/test_runner/test:1262:17)

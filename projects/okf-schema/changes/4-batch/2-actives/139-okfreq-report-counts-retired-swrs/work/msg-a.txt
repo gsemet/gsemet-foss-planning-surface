@@ -1,0 +1,7 @@
+fix(okfkb): report a name that is not valid Unicode without crashing
+
+Redirected or piped output of okfkb and okf-schema prints such a file name
+with escapes instead of ending in a UnicodeEncodeError traceback.
+
+Assisted-by: Claude:Sonnet-5.6
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>

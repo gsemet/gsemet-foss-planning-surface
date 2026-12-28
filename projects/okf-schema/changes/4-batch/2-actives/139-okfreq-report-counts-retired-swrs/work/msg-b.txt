@@ -1,0 +1,9 @@
+fix(okfreq): stop reading covered use cases as missing
+
+Retired requirements no longer count against a use case or in the coverage
+figures of the JSON and Markdown reports. In the two linked-swrs modes, the
+test of a SwRS exempt from markers now counts for its use case, so the HTML,
+JSON and Markdown reports give the same use case states.
+
+Assisted-by: Claude:Sonnet-5.6
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
