@@ -1,0 +1,1 @@
+BREAKS=[("vega figure class", "src/core/render/diagramFigures.ts", '"myst-diagram-figure",\n    `myst-${diagramCssName(kind)}-figure`', '"myst-diagram-figure",\n    `myst-${diagramCssName(kind)}-fig`', ["core/render/constructsOfEveryMode.test.ts"])]
