@@ -140,9 +140,11 @@ async function run() {
   await edit("Paragraph 21 holds a needle.", "Paragraph 21 holds a haystack.");
   await sleep(800);
   await frame.locator("#sphinx-myst-preview-content h1").click();
-  await page.keyboard.press("Control+f");
-  await sleep(500);
-  await measure("closed, edited, opened again, new query", () => input.fill("haystack"));
+  await measure("closed, edited, then opened again (with the search it runs) and a new query", async () => {
+    await page.keyboard.press("Control+f");
+    await sleep(500);
+    await input.fill("haystack");
+  });
   await browser.close();
 }
 
