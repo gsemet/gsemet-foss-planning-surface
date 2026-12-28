@@ -31,6 +31,10 @@ Blast radius: low. Only `okfreq` is touched, and no exit code changes for a case
 - Examples: the changes are refusals and a warning that needs a failing removal; the showcase's `config-merge` still succeeds.
 - `justfile`, packaging and CI: no new file, dependency or command.
 
+### Verification
+
+At 083969f, the `okfreq` command line was run on disposable projects and compared with `origin/main` (6b640df): each behaviour above holds. `just preflight` passed on Windows, and CI `preflight` (3.12, 3.13) and `cross-platform (windows-latest)` passed.
+
 ### Existing tests
 
 No expected text of an existing test changed. One purge test now patches the removal in `move`, which both commands share.
@@ -54,6 +58,7 @@ No expected text of an existing test changed. One purge test now patches the rem
 
 - The long gate ran on Windows only. Linux, with the folder-permission tests of the folder of copies, is covered by the CI `preflight` jobs at 083969f.
 - macOS is not covered at 083969f: GitHub never gave the non-blocking job a runner.
+- The feature coverage map's row "Requirements moved to another scope" lost an "and" before "each failure point"; the sentence is left as is.
 
 ## Internal references
 

@@ -5,7 +5,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-WT = Path("C:/Users/gaeta/Projets/okf-schema.worktrees/batch-04-CR-135")
+WT = Path.home() / "Projets" / "okf-schema.worktrees" / "batch-04-CR-135"
 WORK = Path(__file__).resolve().parents[1]
 SCRATCH = WORK / "scratch" / "v"
 BASE_SRC = SCRATCH / "base" / "src"
