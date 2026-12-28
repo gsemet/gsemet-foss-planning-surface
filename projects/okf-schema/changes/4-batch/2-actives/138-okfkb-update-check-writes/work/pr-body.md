@@ -5,6 +5,7 @@
 - `--check` prints one line per index that would change, and exits 1 when an index, a link to a superseded concept or a lint fix would change.
 - `--diff` also shows the diff of each index that would change and of each link that would be rewritten; it still exits 0.
 - `okfreq`: when `tiers/_schema/base.schema.yaml` exists but cannot be read, the `missing requirement schema` line now names the cause (`W17`).
+- `okfkb` output that is redirected or captured on Windows is now UTF-8, so titles with arrows or CJK text no longer crash `--check` or `--diff`. This applies to accented text too.
 - A real `okfkb update` and `okf-schema index` are meant to behave as before.
 
 ## Type of Change
@@ -17,7 +18,7 @@
 
 ## Checklist
 
-- [x] I have run `just preflight` and all checks pass (at 927125b)
+- [x] I have run `just preflight` and all checks pass (at 58d483c)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
