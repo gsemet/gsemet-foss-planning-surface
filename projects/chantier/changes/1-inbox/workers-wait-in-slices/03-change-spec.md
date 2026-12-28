@@ -10,7 +10,8 @@ still warm. Nothing changes for a shorter command, and the gates still give the 
 command and its real exit code.
 
 The study simulated a gain of $0.73 per CR (Coder 0.49, Verifier 0.20, Inspector 0.04) for about
-7 more small calls per CR. It is a simulation: one real trial in a batch has to confirm it.
+7 more small calls per CR. It is a simulation: batch-38, where this CR goes first, is its real trial.
+At that batch's close the owner decides from the costs whether to keep the rule.
 
 ## Why
 
@@ -26,8 +27,8 @@ The study simulated a gain of $0.73 per CR (Coder 0.49, Verifier 0.20, Inspector
   task: run what you wait for in the foreground."
 
 **The owner's technical limit, and why this does not meet it.** The owner withdrew this CR from
-batch-37 because a subagent's background command does not wake it. That stays true, and nothing here
-relies on a wake: the worker stays in its turn and looks for the end itself, in foreground calls.
+batch-37 because a subagent's background command does not wake it. Nothing here relies on a wake: the
+worker stays in its turn and looks for the end itself, in foreground calls.
 
 ## What changes
 
@@ -50,8 +51,8 @@ Coder's:
    time limit is set above the wait, since the shell tool's default is 2 minutes.
 5. **No end line means still running**: wait again, never start the command again. If the shell has
    ended with no end line, there is no result: say so, never report a pass.
-6. **Never end the turn while it runs**: the host kills a subagent's background shell when the
-   subagent gives its final reply, and no message would wake it.
+6. **Never end the turn while it runs**: the host can stop a subagent's background shell at the
+   subagent's final reply, and no message can be counted on to wake it.
 
 The page gives the start and the wait in a form that can be copied, for Git Bash and for Windows
 PowerShell 5.1. The two forms below were tried on 2026-12-27 on Windows, on a quick command that
@@ -78,6 +79,10 @@ page's "long gate log" (`_documents` in `status/views.py`) both take the last `*
 `work/gates/` by name. A worker's file named `*.log` there could be shown as the long gate's log. With
 another ending, such as `.txt`, no CLI code changes; the folder is already ignored by git.
 
+**Words the existing tests refuse on this page** (`tests/test_help_pages.py`,
+`tests/test_help_topics.py`): "in its own background shell", "the end of the command wakes you",
+"pending", "user's", `--body-file` and `CHANTIER_ROOT`. The new text avoids them; the tests stay.
+
 ### 2. The cards' `Shell:` line and the topic's trigger
 
 The page alone is not enough: the Coder, with two thirds of the gain, read `help worker-shell` 44
@@ -103,7 +108,9 @@ failing line, read from the file.
 
 ### 5. Size ceilings
 
-On 2026-12-27 `references/` holds 753,449 bytes for `REFERENCES_TOTAL` 754,000, and the topics 396,642
+The tests named in this specification are in `skills/chantier/scripts/cli/tests/`.
+
+On 2026-12-28 `references/` holds 753,449 bytes for `REFERENCES_TOTAL` 754,000, and the topics 396,642
 for `TOPICS_TOTAL` 396,700 (`tests/test_help_topics.py`, line ends counted as LF). The change will
 not fit without a cut. The Coder first removes text that says the same thing twice; what is still
 over raises the ceiling in the same PR, with its comment line, as for `BRIEF_BYTES`
@@ -113,11 +120,16 @@ over raises the ceiling in the same PR, with its comment line, as for `BRIEF_BYT
 
 - A command that lasts 4 minutes or less runs in the foreground, in one call.
 - Which gates each role runs, and who runs them.
+- `review-step.md`: a project's added review step still writes no file, does not `sleep` and runs no
+  background shell.
 - The CLI, `hooks/`, the agent files of both hosts and the models. The cards are shared by the
   hosts, so the rule reads the same on Claude Code, T3 Code and Copilot.
 
 ## Decisions
 
+- **slices-choices** (2026-12-28, accepted by the owner, "Oui"): this CR goes first in batch-38, so
+  the batch is its trial; at the close the owner decides from the costs whether to keep the rule; a
+  project's added review step stays outside the rule.
 - **slices-back** (the owner, 2026-12-27, "Oui, prends-la"; restatement accepted): workers wait in
   slices of 4 minutes at most, only for a command that lasts longer, with one real trial measured in
   cost. Destination: batch-38. It replaces **slices-withdrawn** (2026-12-24, withdrawn from batch-37
@@ -139,9 +151,9 @@ specification's way to meet those decisions, not answers of the owner's.
 - The cache lifetime of subagents: the owner handles it in another CR.
 - A new CLI command that waits, or a wrapper that slices a command.
 - The waits of a Driver or a steering session (`ci-wait*`, `session-shell`).
+- A project's added review step.
 - The eval kit. Its closing eval has no such wait and cannot show the gain; its "waits" figure may
   rise, as it counts `sleep`.
-- `review-step.md` (a project's added review step), unless question 2 says otherwise.
 
 ## Evidence
 
@@ -152,7 +164,8 @@ A check on a shipped page, card or `topics.json` reads that file at the head und
   shipped page for the 4-minute limit and the "never start it again" rule; the existing tests on the
   page pass.
 - **C2**: a test reads the 11 shipped cards and `topics.json`: each trigger names a command that may
-  last more than 4 minutes, and the `Shell:` line is the same in the 11 cards.
+  last more than 4 minutes, and the `Shell:` line is the same in the 11 cards. `review-step.md` is not
+  in the diff.
 - **C3**: the shipped `inspector.md` holds the exception to "Write nothing", for that file only.
 - **C4**: in Git Bash on Windows, the page's form as printed runs a command of more than 5 minutes that
   passes and one that fails with a code other than 1. For each: one start, every wait at 4 minutes at
@@ -177,19 +190,24 @@ By host, what is proved and what is not:
   "not tried" unless it was run.
 - **H4**: Linux and macOS: never tried with a real wait. The PR says so unless it was run.
 
-## After the merge: the real trial
+## After the merge: the trial, batch-38
 
-Workers read the cards from the main checkout, so the rule acts only once merged. This is not a
-condition of the merge.
+Workers read the cards from the main checkout, so the rule acts only on workers started once this CR
+is merged there. The trial is not a condition of the merge, and the CR's Driver does not run it.
 
-- **T1**: `$CHANTIER cost --batch <n> --by role --explain` on the trial's batch, against batch-37 as
-  read on 2026-12-27. Calls after the cache expired: Coder 175 of 3,743, Verifier 50 of 3,088,
-  Inspector 26 of 1,203. The shares must go down, and the cost per CR of these roles is read with
-  them. These figures count every expired cache, so they are higher than the study's 54, 21 and 5,
-  which count only the waits it studied.
+- **T1**: `$CHANTIER cost --batch 38 --by role --explain`, run **before** `$CHANTIER close`: `cost`
+  reads only the batch that is open, and answers `unknown batch` for a closed one. The figures to
+  compare with are batch-37's, read on 2026-12-27 before its close; they can no longer be read again
+  with `cost`. Calls after the cache expired: Coder 175 of 3,743 (4.7%), Verifier 50 of 3,088 (1.6%),
+  Inspector 26 of 1,203 (2.2%). They count every expired cache, so they are higher than the study's
+  54, 21 and 5, which count only the waits it studied. The cost per CR of these roles is read with
+  them. The report names the CRs whose workers started before this CR's merge: they do not follow the
+  rule.
 - **T2**: the trial's worker transcripts are read for the request's three risks: a command started
   twice, a worker that polls too often (waits well under 4 minutes on a command still running), and an
   exit code lost or wrong.
+- **T3**: at the close, the owner gets T1 and T2 and decides whether to keep the rule. No threshold is
+  set. Removing it is a new CR.
 
 ## Sources
 
@@ -202,10 +220,6 @@ condition of the merge.
 
 ## Questions for the Chief of Staff
 
-1. **Which batch is the trial, and what ends it?** The rule acts only after its merge: if this CR lands
-   late in batch-38, few of that batch's CRs will use it. Recommended: land it early in batch-38 and
-   read T1 and T2 at that batch's close, else on the next batch. The answers give no threshold for
-   keeping or removing the rule: who decides, and on what figure?
-2. **Does a project's added review step stay outside the rule?** `review-step.md` forbids it to write a
-   file, to `sleep` and to run a background shell, and the study measured no such wait. Recommended:
-   leave it out.
+1. **Do batch-38's other CRs wait for this one's merge?** The answers say it goes first, not that the
+   others wait. Recommended: they do not wait; it takes the first slot, and T1 names the CRs whose
+   workers started before its merge.
