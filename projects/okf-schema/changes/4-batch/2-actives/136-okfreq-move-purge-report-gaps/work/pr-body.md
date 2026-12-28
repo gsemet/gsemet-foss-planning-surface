@@ -11,6 +11,8 @@
 
 No exit code changes for a case that works today. No runtime dependency is added.
 
+Blast radius: medium. Only `okfreq` is touched, but `move` now rewrites more text than before (link definitions, markers in another case), in files that `move --yes` writes.
+
 Speed of `purge`, on a generated bundle of 1,336 requirements, 672 retired (Windows, Python 3.12, three alternated runs, median). The machine was fully loaded by other work, so compare the two columns, not the absolute seconds:
 
 | seconds | before | after |
@@ -30,14 +32,24 @@ The new code was faster in all six pairs; the ratio varies too much under that l
 
 ## Checklist
 
-- [ ] I have run `just preflight` and all checks pass
+- [x] I have run `just preflight` and all checks pass (at 0223a19, on Windows)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
 
-## Surfaces
+## Requirements and pages
 
-- Updated: runtime, reference documentation, the `okfreq` skill reference, `SwRS-OKFSCHEMA-OKFREQ-022` and `-025` with the tiers log, the feature coverage map, tests.
+- Requirements amended: `SwRS-OKFSCHEMA-OKFREQ-022` and `-025`, with the tiers log.
+- Pages: `okfreq-cli.md`, `okfreq-configuration.md`, the feature coverage map (where a lost "and" is also put back) and the `okfreq` skill's `operations.md`.
+- `okfreq-cli.md` now says that a read-only requirement cannot be moved on Windows.
+- `CHANGELOG.md` lists the change.
+
+## Existing tests
+
+No expected text of an existing test changed; the test files only gain tests.
+
+## Surfaces left unchanged
+
 - Shared requirements guideline: no step or rule of the move and purge workflow changes.
 - Scaffold in `src/okf_schema/data/`: the defaults of a new project do not change.
 - `examples/okfreq-examples/`: it has no folder outside the project, unusual definition or case-insensitive pattern, so its output is the same.
@@ -50,5 +62,10 @@ The new code was faster in all six pairs; the ratio varies too much under that l
 
 ## Known gaps
 
+- The long gate ran on Windows only; Linux runs in CI only.
 - A reference definition whose path is written with a backslash escape or an HTML entity is neither rewritten nor listed; inline links behave the same, as before this change.
 - The check of the definition reader against a CommonMark parser uses random bodies from a small vocabulary: evidence, not a proof.
+
+## Review
+
+- [x] Reviewed with no blocking finding at 0223a19.
