@@ -1,0 +1,6 @@
+ci: stop a hung acceptance run sooner
+
+The limits of the acceptance job now follow the times measured with every
+group in it.
+
+Assisted-by: Claude:Sonnet-5.6

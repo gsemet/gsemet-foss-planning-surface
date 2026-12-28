@@ -1,0 +1,6 @@
+test: match two preview requirements to what the preview shows
+
+A bibliography directive shows the usual placeholder and warning, and the
+sticky heading band gives way to the contents rail in a narrow pane.
+
+Assisted-by: Claude:Sonnet-5.6

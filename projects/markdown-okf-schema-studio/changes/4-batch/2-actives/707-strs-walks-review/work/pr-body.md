@@ -65,10 +65,10 @@ Grade: 2. Two small fixes in comment placement and highlighting, more tests and 
 - [x] New or changed tests (each walk fails when its path is broken, list below)
 - [x] Requirements: scenarios 019 S9 added and 046 S1 reworded, markers added and corrected, `just requirements-update`
 - [x] Changelog: one line under `## Unreleased` for each fix
-- [x] Local gates: `just check` passed at 182c7be; the last commit only sets CI time limits
-- [x] Review at 182c7be (carried from 89d5c90 over a clean rebase), and of the CI limits at a450680
-- [x] CI green at a450680
-- [x] [Heavy run](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52194850498) of the real VS Code jobs green at 182c7be
+- [x] Local gates: `just check` passed at 182c7be; for the later commits, `just requirements-lint` and the touched unit tests passed at 3c92ed2
+- [x] Review at 3c92ed2
+- [x] CI green at 3c92ed2
+- [x] [Heavy run](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52194850498) of the real VS Code jobs green at 182c7be (later commits change tests, requirement texts and CI time limits)
 
 ## Internal references
 
