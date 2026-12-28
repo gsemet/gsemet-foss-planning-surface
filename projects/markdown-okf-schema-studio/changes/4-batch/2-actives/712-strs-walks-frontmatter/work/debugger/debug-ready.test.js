@@ -9,7 +9,7 @@ test("why not ready", async (t) => {
   const newContext = browser.newContext.bind(browser);
   browser.newContext = async (...args) => {
     const context = await newContext(...args);
-    context.on("response", async (r) => { const b = await r.text().catch(() => ""); console.log("response", r.url(), b.length, b.replace(/<style[^]*?<\/style>/g, "").replace(/<script[^]*?<\/script>/g, "[script]").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0,300)); });
+    context.on("response", async (r) => { const b = await r.text().catch(() => ""); console.log("response", r.url(), b.length, b.replace(/<style[^]*?<\/style>/g, "").replace(/<script[^]*?<\/script>/g, "[script]").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0,900)); });
     context.on("page", (page) => {
       page.on("console", (m) => console.log("console", m.text().slice(0, 300)));
       page.on("pageerror", (e) => console.log("pageerror", e.message));
