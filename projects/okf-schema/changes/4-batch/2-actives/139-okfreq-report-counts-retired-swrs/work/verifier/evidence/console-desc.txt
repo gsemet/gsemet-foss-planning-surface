@@ -1,0 +1,6 @@
+# head 90df3d5
+okfkb validate .: stdout console=True exit=1 traceback=True last=UnicodeEncodeError: 'utf-16-le' codec can't encode character '\udc80' in position 179: surrogates not allowed
+okfkb update . --check: stdout console=True exit=1 traceback=True last=UnicodeEncodeError: 'utf-16-le' codec can't encode character '\udc80' in position 179: surrogates not allowed
+# v0.23.0
+okfkb validate .: stdout console=True exit=1 traceback=True last=UnicodeEncodeError: 'utf-16-le' codec can't encode character '\udc80' in position 179: surrogates not allowed
+okfkb update . --check: stdout console=True exit=1 traceback=True last=UnicodeEncodeError: 'utf-16-le' codec can't encode character '\udc80' in position 179: surrogates not allowed

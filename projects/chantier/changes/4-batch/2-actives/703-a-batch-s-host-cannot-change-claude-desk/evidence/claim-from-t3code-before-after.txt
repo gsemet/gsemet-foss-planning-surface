@@ -1,0 +1,28 @@
+A claude batch claimed from a T3 Code session, made-up ids, run in-process on a scratch project.
+
+== Before (origin/main, 27bee4cc)
+
+host in batch.json before: claude
+$ chantier foreman set claude-made-up --epoch 1   (exit 0)
+foreman thread-made-up epoch 1
+recorded this session's own thread id ($T3CODE_THREAD_ID), not claude-made-up
+next: read whole the brief your prompt names, if not done yet; with no such prompt (you steer in direct mode), run $CHANTIER brief foreman --batch batch-01 --epoch 1 and read its file whole
+$ chantier foreman transcript claude-made-up --epoch 1   (exit 0)
+transcript claude-made-up
+host in batch.json after: claude
+foreman_claims: [{"transcript": "claude-made-up", "since": "2026-12-28T23:31:42Z"}]
+
+== After (this change)
+
+host in batch.json before: claude
+$ chantier foreman set claude-made-up --epoch 1   (exit 0)
+foreman thread-made-up epoch 1
+recorded this session's own thread id ($T3CODE_THREAD_ID), not claude-made-up
+host: batch-01 moved from claude to t3code
+warning: no user file sets a model for any role on t3code: the shipped lists apply ($CHANTIER models shows them)
+next: read whole the brief your prompt names, if not done yet; with no such prompt (you steer in direct mode), run $CHANTIER brief foreman --batch batch-01 --epoch 1 and read its file whole; if the brief's `=== host rows:` line does not name t3code, run $CHANTIER brief foreman --batch batch-01 --epoch 1 again and read its file whole
+$ chantier foreman transcript claude-made-up --epoch 1   (exit 0)
+transcript thread-made-up
+recorded this session's own thread id ($T3CODE_THREAD_ID), not claude-made-up
+host in batch.json after: t3code
+foreman_claims: [{"transcript": "thread-made-up", "since": "2026-12-28T23:31:31Z", "host": "t3code"}]
