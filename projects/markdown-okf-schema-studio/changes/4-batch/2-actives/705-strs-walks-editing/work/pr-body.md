@@ -159,6 +159,10 @@ At 8b1b9ce. The [PR run](https://github.com/gsemet/markdown-okf-schema-studio/ac
 
 </details>
 
+## Autonomous decisions
+
+- The walk bench keeps each plain edit as its own undo step. The plan was to merge successive ones, but VS Code does not, and a bench that did would have hidden the bug fixed here.
+
 ## Blast radius
 
 Grade: 2
@@ -170,7 +174,7 @@ The edit path of every block editor autosave goes through the changed write. A `
 - [x] New or changed tests: 33 walks and the added acceptances; each walk was seen failing with its path broken in `src/`; the CRLF undo scenario failed before the fix
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed at e35a284; at 8b1b9ce its steps passed, run in parts
+- [x] Local gates: `just check` passed at dea2ff0; at 8b1b9ce its steps passed, run in parts
 - [x] Review at e35a284 plus the last changes, committed as 8b1b9ce
 - [x] CI green at 8b1b9ce
 

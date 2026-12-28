@@ -1,0 +1,6 @@
+docs: state how emphasized lines and unknown directives behave
+
+With :lineno-start:, :emphasize-lines: lists the numbers shown on the page.
+An unknown directive shows that it is not available outside a full build.
+
+Assisted-by: Claude:Sonnet-5.6
