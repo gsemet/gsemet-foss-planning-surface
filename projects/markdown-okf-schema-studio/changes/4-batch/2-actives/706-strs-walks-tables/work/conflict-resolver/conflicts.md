@@ -1,34 +1,32 @@
-# CR-706 rebase on origin/main 1b846272
-- Result: done, head 8791dabc6108c476cb4158772267f786ee2343dd (c8534e31, 8791dabc); no merge commit, tree clean, not pushed.
-- Fast gate: `just check` (output to work/scratch/resolver-just-check.log): passed, total wall time 1742.7 s.
-- Also passed: scripts/requirements_log.py (unchanged), `just requirements-ids-check` (0 ids added), `just dev`, `npm run compile` + `npm run bundle`.
-- Also passed: `npm run test:walks` 44/44 (Chromium required), test/build/test_workflows.py 128/128, howWeTest 13/13.
-- Not run: CI; no run has had the four acceptance shards together.
+# CR-706 stacked on CR-705 (`git rebase --onto f4e8ea80 1b846272`)
+- Result: done, head adc47a6e8eb0a5b0ab9cdafba5e4a1f1b1e0ebde (a7cc9ca3, 2186874f, adc47a6e); messages kept, no merge commit, tree clean, not pushed.
+- Fast gate: not run, on the launching agent's instruction (no `just check`, no tests). AGENTS.md still asks `just check` on this head before the push.
+- Passed: `npx tsc --noEmit -p .`; `uv run --no-sync --group requirements python scripts/requirements_log.py --check requirements/tiers/log.md`; `git grep` finds no conflict marker.
+- Checked: same file list and same added log lines as before the rebase (1b846272..4d441ba4).
+- Not run: tests, walks, `just requirements-ids-check`, CI. The table walks have not run over CR-704's and CR-705's `src/` changes.
 open: none
 
-## Commit 1 (was 66d92d1c, now c8534e31)
+## Commit 1 (was c8534e31, now a7cc9ca3)
+### .github/workflows/ci.yml, job `acceptance`
+`matrix.group`: all nine groups, table-editing added in e2eGroups.ts order (before lifecycle-sync).
+Limits: CR-705's side kept (`diagrams` own limit, 5 min otherwise); its comment gains run 52155229422 and table-editing.
 
-### .github/workflows/ci.yml, job `acceptance`: limits and comment
-Base 5/3 min; main kept 5/3 with a newer measure (ce3cc480); this commit raised to 30/20 while table-editing had no measure, and the next commit set 5/3 back.
-Choice: 5/3 in this commit already, since table-editing is now measured; one comment citing runs 52125631064 and 52155229422.
-The step limit (20) and its comment had merged in without a conflict marker: set back to 3 and "Below the job's 5 minutes".
-
-### .github/workflows/ci.yml, `matrix.group`
-Choice: both entries, in e2eGroups.ts order: rendering-core, table-editing, lifecycle-sync, trust-security.
-
-### docs/how-we-test.md, "Groups with acceptance files"
-Choice: both entries, same order. Both prose sentences had merged cleanly.
+### docs/how-we-test.md, acceptance groups
+Both sides' paragraphs kept; the list of groups holds all nine, same order.
 
 ### requirements/guidelines/project.guidelines.md, acceptance groups
-Choice: both entries, same order.
+Same union, same order.
 
-## Commit 2 (was 451b8963, now 8791dabc)
+### test/walks/bench.ts
+CR-705's structure (`openPreview`, `reopen`, undo, settings) kept. `documentChanges()` added to it: the store listener counts
+the opened document's edits and still marks an undo as `reason: "undo"`. An undo counts as a change too.
 
+### requirements/tiers/log.md (no marker: union merge)
+The CR-706 heading was joined to CR-705's entry: one blank line added, the check then passes.
+
+## Commit 2 (was 8791dabc, now 2186874f)
 ### .github/workflows/ci.yml, comment of the `acceptance` limits
-Choice: one comment with the slowest shard (trust-security 134 s job / 89 s step) and both new shards
-(lifecycle-sync 96/56, run 52125631064; table-editing 77/31, run 52155229422, read with `gh run view`).
-This replaces the commit's 64/32 and 133/88 of run 52146913913, an earlier head. Limits stay 5/3.
+This commit's measures (lifecycle-sync 96/56 s, table-editing 77/31 s) merged with CR-705's `diagrams` text and limit expression.
 
-## Auto-merged, checked
-- test/walks/bench.ts: `documentChanges()` counter kept, page server imported from test/walks/pageServer.ts; tables walks pass.
-- requirements/tiers/log.md: CR-706 entry on top of 2026-12-27, main's entries intact.
+## Commit 3 (was 4d441ba4, now adc47a6e)
+No conflict.

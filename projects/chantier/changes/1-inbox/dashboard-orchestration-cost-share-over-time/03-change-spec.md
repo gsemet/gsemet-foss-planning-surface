@@ -66,7 +66,8 @@ Rules:
   `pct` weighted by their `cost_usd`, to the whole percent, half up. This follows the Dashboard's
   rule that ratios are pooled (`DESIGN.md`, "Dashboard"). The records hold no orchestration dollars,
   so it rests on whole percentages.
-- The `chief` share is not read into this answer.
+- The `chief` share is not read into this answer. `shares_of` stays as it is: it gives nothing for a
+  record whose `chief` share is missing or malformed, so such a record has no value here either.
 
 The op's name, arguments and other keys do not change. Nothing new is written in a batch record.
 
@@ -77,7 +78,7 @@ Read `src/chantier/clients/web/DESIGN.md` first.
 - `views/dashboard-spend.js`: a new tile, between "Spend per batch" and the ranking, built with
   `tile` and `lineChart`: one series in `var(--accent)`, as "Cost per merged CR".
   - Its headline is `pct`; its sub-line reads "Foreman + CR Drivers" (the existing word
-    `costs.share_tip_foreman`), then the coverage ("2 of 10 batches").
+    `costs.share_tip_foreman`), then the coverage ("3 of 10 batches").
   - A percentage is written with the existing words `costs.share_value` ("30 %") and, for a floor,
     `costs.share_atleast` ("at least 30 %"), in the headline and in a point's reading.
 - `ui/chart.js`: a point's reading can say that its value is a floor, by an optional part of the
@@ -128,7 +129,8 @@ the batch, as `cost` does. The chart shows that figure as recorded.
 - **C3**: On "All projects" (`tests/test_board_dashboard_all.py`), a batch number shared by two
   projects gives the mean weighted by cost, and is a floor when one of the two is. A number held by
   one project gives that project's value.
-- **C4**: Changing only the `chief` share of a record changes nothing in `spending.orchestration`.
+- **C4**: Changing only the `chief` share of a record, to another well-formed value, changes nothing
+  in `spending.orchestration`.
 - **C5**: The shipped `dashboard-spend.js`, run under Node on the pattern of
   `tests/test_cost_shares_web.py` and its `web_cost_shares_render.mjs`, reading the files at the head
   under test, draws in both languages: the title, the headline, "at least" on a floor only, a cut
@@ -136,8 +138,10 @@ the batch, as `cost` does. The chart shows that figure as recorded.
   value.
 - **C6**: The other charts' readings are unchanged: the same render of "Cost per merged CR" and
   "Spend per batch" gives the same text at the base and at the head.
-- **C7**: On the owner's real records, read only, the tile's points for batch-35 and batch-36 equal
-  the recorded shares (30 % and 33 %, both floors), and the batches before them have no point.
+- **C7**: On the owner's real records, read only, the tile's points equal the recorded shares:
+  batch-35 "at least 30 %", batch-36 "at least 33 %", batch-37 "28 %" (not a floor). The batches
+  before them have no point. Over these three the headline is "at least 30 %"; a batch closed later
+  adds its own point and may change the headline.
 - **C8**: Screenshots by `.agents/guidelines/screenshots.guidelines.md`, before and after, of the
   views `dashboard-spending` and `dashboard-all-spending`, laptop and phone. The demo holds no share,
   so closed records with shares go in a temporary copy of the demo, never in `docs/demo/`. The tile

@@ -74,8 +74,8 @@ Grade: 1. Tests and requirement files.
 - [ ] Walks in CI (36 pass locally, none skipped; the new walks take 1.9 s and 0.45 s)
 - [x] Requirements: markers added and moved, `just requirements-update`, dated log entry. Every scenario of the area has a test marker.
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just check` at 6e39056 passed. `just integration` on Windows was stopped by its launch time limit after the checkbox and radio choice tests had passed.
-- [x] Review: approved, committed as 6e39056
+- [x] Local gates: at 4d591a0, every `just check` step passed except `unit`, where one browser test timed out under load; `just unit` then passed (9001 pass, 0 fail). `just ci-viewer-graph` passed. `just integration` on Windows, on 6e39056 content, was stopped by its launch time limit after the checkbox and radio choice tests had passed.
+- [x] Review: approved, committed as 4d591a0
 - [ ] CI green
 
 ## Known gaps
