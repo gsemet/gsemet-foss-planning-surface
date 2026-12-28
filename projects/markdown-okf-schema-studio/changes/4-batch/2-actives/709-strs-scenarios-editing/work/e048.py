@@ -1,0 +1,23 @@
+D = "requirements/tiers/swrs/editing/SwRS-MDOKFSTUDIO-EDIT-%s.md"
+EDITS = [
+    (D % "072", "the mode follow-up of the cell group and the MyST additions are deduced from the code (cellPalette.setMode and the scopes of the registry), not asserted by a test;",
+     "the mode of the cell group and its MyST additions are asserted by test/page/runtimePaletteActions.test.ts (the cell formatting group holds the buttons of the mode and no mode select);"),
+    (D % "076", "- Method: the composition boundary is deduced from the code, not tested",
+     "- Method: the composition boundary is tested in test/page/runtimeEditPalette.test.ts (a key of a composition on the select is left to the browser)"),
+    (D % "080", "the no-edit case of a matched shortcut is deduced from the code (paletteShortcut in src/page/features/textControls.ts), not tested;",
+     "the no-edit case of a matched shortcut is tested in test/page/runtimePaletteActions.test.ts (a matched palette shortcut is consumed, whether the action wraps the selection or refuses it);"),
+    (D % "083", "- Method: the invalid-name case of the refusal scenario is deduced from the code (the language pattern in insertCodeFence), not tested",
+     "- Method: the invalid-name case of the refusal scenario is tested in test/page/modules/editActions.test.ts (codeFence without a language writes a bare fence)"),
+    (D % "100", "- Method: the arrow navigation through the entries is deduced from the code (buildChoices) and not tested",
+     "- Method: test/page/modules/editPalette.test.ts (T30: the keys of the picker's filter and of its entries; the arrow navigation through the entries)"),
+    (D % "101", "; the 200 character limit and the selection with a backtick are untested)",
+     "; the 200 character limit and the selection with a backtick are rows of the same test)"),
+    (D % "102", "- Criteria: The dialog options and the answers of the host are deduced from the code (handlePickDocument); no integration test opens this dialog, so the dialog scenario and the refused answers are untested beyond docReference.",
+     "- Criteria: The dialog options are deduced from the code (handlePickDocument): no test opens the real dialog or reads its options. The refused and failed answers are tested in test/session/paletteReq.requirements.test.ts."),
+    (D % "105", "Only the width message is asserted by a panel test; the two status messages (YAML option block, No figure at the caret) are deduced from the code (openFigurePanel in src/page/features/editorChrome.ts) and not tested;",
+     "A panel test asserts each problem message, and test/page/paletteReq.requirements.test.ts the two status messages (YAML option block, No figure at the caret);"),
+    (D % "108", "the out-of-date answer is deduced from the code (handleListCitations), not tested; the restricted-reads answer is tested",
+     "the out-of-date and restricted-reads answers are tested"),
+    (D % "109", "- Criteria: The out-of-date and failed-dialog answers are deduced from the code (handlePickImage), not tested; the standalone-document rows are tested in test/session/paletteReq.requirements.test.ts.",
+     "- Criteria: The failed-dialog answer is deduced from the code (handlePickImage), not tested; the out-of-date answer and the standalone-document rows are tested in test/session/paletteReq.requirements.test.ts."),
+]
