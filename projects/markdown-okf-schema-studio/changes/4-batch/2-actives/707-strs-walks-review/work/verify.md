@@ -37,7 +37,7 @@ C8 holds. SHA a450680, carried from a450680: both REVIEW-003 walks and `commentA
 
 C9 holds. SHA 182c7be for the heavy run 52194850498 (success; `acceptance (review-annotations)`, the three `integration` parts, the two `stress`), carried from a450680: the move changes what the CR did not write. `ci.yml` had a conflict, judged at 94a6341:
   - `git diff 1cf6fe2 94a6341 -- .github/workflows/ci.yml`: only the matrix gains `review-annotations` and the comment gains the rendering-core measure. Its place is that of `e2eGroups.ts` (after `table-editing`). Limits: job 5, test step 3 (the 12 and 7 are the base's, `diagrams` only).
-  - `static` at 94a6341 passes (304 pytest tests, the workflow tests' job step).
+  - `static` 161687844010 at 94a6341: "check: release-tests passed (111.3 s)", the recipe that runs `test/build/test_workflows.py` (`justfile`, `release-tests`), the check of the matrix.
   - Windows, at 94a6341: `env STUDIO_VIEWPORT_GUARD=strict fnm exec -- npm run test:acceptance -- --group review-annotations`: exit 0, five "STEP done" (001 S1, 005 S1, S2, S3, 008 S1), "ACCEPTANCE passed ... (trusted) in 59 s" (`acceptance-94a6341.log`).
   - Not run at 94a6341: `integration` and `stress` (not run on a pull request).
 

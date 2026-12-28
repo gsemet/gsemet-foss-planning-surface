@@ -1,0 +1,15 @@
+001-S1 ticked box writes [ ] back: unbroken: exit 0; tests 1 pass 1 fail 0 skipped 0
+001-S1 ticked box writes [ ] back: broken (1 match, first one replaced): exit 1; tests 1 pass 0 fail 1 skipped 0
+      AssertionError [ERR_ASSERTION]: the source to hold [x] for the task, and nothing else to change
+      +   '- [ ] Write the change specification\n' +
+      -   '- [x] Write the change specification\n' +
+      '- [x] Review the plan\n' +
+004-S2 no flush on document switch: unbroken: exit 0; tests 1 pass 1 fail 0 skipped 0
+004-S2 no flush on document switch: broken (2 match, first one replaced): exit 1; tests 1 pass 0 fail 1 skipped 0
+      ✖ text typed just before a link, Back or another document is saved before the preview leaves (34120.7213ms)
+      ✖ text typed just before a link, Back or another document is saved before the preview leaves (34120.7213ms)
+      AssertionError [ERR_ASSERTION]: the typed text to be saved in the document left for another one
+      actual: '---\ntype: req\ntitle: Flush title\ncount: 3\nmeta:\n  a: 1\n---\n\n# First\n\nGo to [the second note](second.md).\n\nTyped target paragraph. Added.\n\n| Name | Value |\n|------|-------|\n| alpha | one |\n',
+009-S1 each autosave its own undo step: unbroken: exit 0; tests 1 pass 1 fail 0 skipped 0
+009-S1 each autosave its own undo step: broken (1 match, first one replaced): exit 1; tests 1 pass 0 fail 1 skipped 0
+      AssertionError [ERR_ASSERTION]: one undo to restore every byte
