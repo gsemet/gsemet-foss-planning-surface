@@ -45,7 +45,7 @@ Grade: 2. The link fix stops a click on a preview link at the document, so link 
 - The two product bugs are fixed here with a small change and a test each, under the owner's standing rule for these walks.
 - Eight Chromium page tests in four new files run in `test:breakout`; the walks themselves run by `test:walks`.
 - The real-window walk of the reduced-motion path sets the preference by emulation.
-- The related requirement on failed renders gets the same correction, title included.
+- The preview requirement on failed renders is corrected like the use case text, title included.
 
 ## Human decisions
 
