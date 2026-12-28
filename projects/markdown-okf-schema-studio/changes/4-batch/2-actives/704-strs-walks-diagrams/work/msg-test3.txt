@@ -1,0 +1,6 @@
+test: keep the walks out of the other browser test run
+
+The workflow tests now fail when a walk file is listed anywhere in that run,
+not only at its end.
+
+Assisted-by: Claude:Sonnet-5.6
