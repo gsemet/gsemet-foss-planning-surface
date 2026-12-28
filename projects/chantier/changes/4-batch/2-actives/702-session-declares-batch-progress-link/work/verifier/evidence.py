@@ -79,9 +79,6 @@ class World:
         home = self.data / "h"
         (home / "c").mkdir(parents=True)
         self.port = free_port()
-        (home / "c" / "chantier.yaml").write_text(
-            f"board:\n  host: 127.0.0.1\n  port: {self.port}\n", encoding="utf-8"
-        )
         env = {k: v for k, v in os.environ.items() if not k.upper().startswith(STRIPPED)}
         env.update(
             HOME=str(home),
@@ -117,6 +114,10 @@ class World:
             summary.pop("origin", None)
             (copy / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
             self.ready.append(copy)
+        # a board started with no option takes this port; its host is then the default, `network`
+        (self.surface / "chantier.yaml").write_text(
+            f"board:\n  port: {self.port}\n", encoding="utf-8"
+        )
         self._repository(self.surface, self.data / "o.git")
         (self.project / ".repo").mkdir()
         self._repository(self.project / ".repo", self.data / "r.git")
@@ -162,6 +163,7 @@ class World:
         for value, name in self.keys.items():
             line = line.replace(value, name)
         line = re.sub(r"\?k=(?!<)[^&#\s\"']+", "?k=<key>", line)
+        line = re.sub(r"\b(?!127\.0\.0\.1|0\.0\.0\.0)(\d{1,3}\.){3}\d{1,3}\b", "192.0.2.10", line)
         for folder, shown in (
             (self.data, "C:/demo"), (HEAD_ROOT, "<plugin>"), (BASE_ROOT, "<plugin>"),
             (DATA, "C:/demo-data"), (Path.home(), "C:/Users/demo"),
@@ -253,7 +255,7 @@ class World:
         if there is None:
             return
         key = self.state().get("key", "")
-        base = f"http://127.0.0.1:{there[1]}"
+        base = f"http://{there[0]}:{there[1]}"
         try:
             status, _, text = self.get(
                 f"{base}/api/v1/call/board.stop",
@@ -333,8 +335,9 @@ def one_link(label: str, r: Result, project="mobile-app", key=None, port=None) -
     state = w.state()
     read = key or state.get("read_key")
     here = port or (w.address() or (None, None))[1]
-    if parts.netloc != f"127.0.0.1:{here}":
-        problems.append(f"address {parts.netloc} is not 127.0.0.1:{here}")
+    listens = (w.address() or (None, None))[0]
+    if parts.netloc != f"{listens}:{here}":
+        problems.append(f"address {w.redact(parts.netloc)} is not the board's {listens}:{here}")
     if query.get("k") != [read]:
         problems.append("k is not the read key")
     if state.get("key") and state["key"] in address:
@@ -449,10 +452,17 @@ def empty() -> None:
     quiet("next", "next")
     prints("seat take, batch paused", "seat", "take", THREAD)
     quiet("seat get", "seat", "get")
-    quiet("foreman set", "foreman", "set", "mcp:foreman-thread")
+    f = quiet("foreman set, batch paused", "foreman", "set", "mcp:foreman-thread",
+              "--batch", "batch-03", "--epoch", "1")
+    check("foreman set ran", f.code == 0, str(f.code))
     prints("foreman transcript, batch paused", "foreman", "transcript", "mcp:foreman-thread",
-           "--epoch", "1")
-    prints("foreman transcript back to the chief (direct), paused", "foreman", "set", THREAD) if False else None
+           "--batch", "batch-03", "--epoch", "1")
+    f = quiet("foreman set for the chief", "foreman", "set", THREAD, "--batch", "batch-03",
+              "--epoch", "1")
+    n = next((m[1] for x in f.out if (m := re.search(r"Foreman n\W+(\d+)", x))), "2")
+    d, _ = prints("foreman transcript of the chief (direct steering), paused", "foreman",
+                  "transcript", THREAD, "--batch", "batch-03", "--epoch", n)
+    check("the direct-steering branch ran", any(x.startswith("steering direct") for x in d.out))
     quiet("seat leave", "seat", "leave", THREAD)
     prints("board already running", "board")
     prints("board joined by --seat", "board", "--seat", THREAD)
