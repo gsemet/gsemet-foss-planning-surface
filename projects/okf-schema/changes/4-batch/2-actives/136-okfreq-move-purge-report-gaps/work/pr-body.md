@@ -1,0 +1,52 @@
+## Description
+
+`okfreq move` and `okfreq purge` now say what they did not see or could not rewrite.
+
+- **Folders outside the project.** When a `source_dirs` or `test_dirs` folder is an absolute path outside the project, both commands print the scan warning, in the preview and with `--yes`. No path is printed or written.
+- **IDs in another case** (only with a case-insensitive `markers.id_pattern`). `move` rewrites the markers and lists the other mentions; `purge` lists both and does not block.
+- **`W008`.** The preview of a move announces each `W008` that the move would add.
+- **Link definitions in unusual places.** Their paths are computed again; those that cannot be rewritten safely are listed under `Link definitions to check by hand`.
+- **Leading commas.** A purge leaves no line with only a comma.
+- **Speed.** One file-link index is built per plan instead of one per requirement.
+
+No exit code changes for a case that works today. No runtime dependency is added.
+
+Speed, on a generated bundle of 1,336 requirements, 672 retired (Windows, Python 3.12, three alternated runs, median):
+
+| seconds | before | after |
+|---|---|---|
+| preview | 18.7 | 12.8 |
+| `--yes` | 25.7 | 21.4 |
+
+The third run was noisy (preview after: 19.4 s). Under the profiler, the main cost before was listing the Markdown files of `tiers/` again for each moved requirement; what remains is mostly YAML parsing. Reports, written files and refusals are identical before and after on that bundle.
+
+## Type of Change
+
+- [x] Bug fix
+- [x] New feature
+- [ ] Breaking change
+- [x] Documentation update
+- [ ] Refactoring
+
+## Checklist
+
+- [ ] I have run `just preflight` and all checks pass
+- [x] I have added tests that prove my fix is effective or my feature works
+- [x] I have updated the documentation accordingly
+- [ ] My changes generate no new warnings
+
+## Surfaces
+
+- Updated: runtime, reference documentation, the `okfreq` skill reference, `SwRS-OKFSCHEMA-OKFREQ-022` and `-025` with the tiers log, the feature coverage map, tests.
+- Shared requirements guideline: no step or rule of the move and purge workflow changes.
+- Scaffold in `src/okf_schema/data/`: the defaults of a new project do not change.
+- `examples/okfreq-examples/`: it has no folder outside the project, unusual definition or case-insensitive pattern, so its output is the same.
+
+## Decisions
+
+- A purged item alone on its line with a leading comma leaves with its whole line, its own comment included.
+- `Link definitions to check by hand` holds only definitions that CommonMark reads and that are not rewritten. Lines it reads as text, code or HTML are not listed, so that text stays text.
+
+## Known gaps
+
+- A differential check against a CommonMark parser over random bodies found that 1 to 4 pathological definitions per 40,000 bodies are neither rewritten nor listed.

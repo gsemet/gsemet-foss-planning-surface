@@ -6,11 +6,11 @@ import * as fs from "node:fs";
 const log = process.argv[2];
 const walk = (id) => ({ file: "out/test/walks/preview.test.js", pattern: `^walk PREVIEW-${id}:` });
 const breaks = [
-  { id: "003 S1", src: "src/session/features/rendering.ts", from: "if (preview.stage?.activeDocumentIdentity === preview.documentUri) { this.setStatus(", to: "if (preview.stage?.activeDocumentIdentity === \"\") { this.setStatus(", ...walk("003 S1") },
+  { id: "003 S1", src: "src/session/features/rendering.ts", from: "if (preview.stage?.activeDocumentIdentity === preview.documentUri) {", to: "if (preview.stage?.activeDocumentIdentity === \"\") {", ...walk("003 S1") },
   { id: "005 S2", src: "src/core/preview/previewStyles.ts", from: "const width = normalizePreviewContentWidth(maxContentWidth);", to: "const width = maxContentWidth === 0 ? 0 : 960;", ...walk("005 S2") },
   { id: "007 S2", src: "src/core/preview/previewStyles.ts", from: "transition-duration: 0s !important;", to: "transition-duration: 1s !important;", ...walk("007 S2") },
   { id: "011 S1", src: "src/page/modules/headingFold.ts", from: "const apply = (change?: ContentChange): void => {", to: "const apply = (change?: ContentChange): void => { if (change) { keys.clear(); change = undefined as ContentChange | undefined; }", ...walk("011 S1") },
-  { id: "015 S1", src: "src/session/features/history.ts", from: "history.depart(this.currentPlace(preview)); history.push(target);", to: "history.push(target);", ...walk("015 S1") },
+  { id: "015 S1", src: "src/session/features/history.ts", from: "history.depart(this.currentPlace(preview));\n    history.push(target);", to: "history.push(target);", ...walk("015 S1") },
   { id: "017 S2", src: "src/page/features/scrollCore.ts", from: "nearest?.setAttribute?.(\"data-sphinx-preview-current\", \"true\");", to: "", ...walk("017 S2") },
   { id: "018 S1", src: "src/core/export/exportContent.ts", from: "if (hasAttr(element, \"data-okf-folded\")) removeAttr(element, \"hidden\");", to: "void element;", ...walk("018 S1") },
   { id: "fix: export dialog closed preview", src: "src/session/features/hostRequests.ts", from: "if (preview.disposed) return;\n    fireAndForget", to: "fireAndForget", file: "out/test/session/htmlExport.test.js" },
@@ -28,7 +28,8 @@ const build = () => {
 const out = [];
 const say = (text) => { out.push(text); console.log(text); fs.writeFileSync(log, out.join("\n") + "\n"); };
 
-for (const item of breaks) {
+const only = process.argv.slice(3);
+for (const item of breaks.filter((entry) => only.length === 0 || only.includes(entry.id))) {
   const original = fs.readFileSync(item.src, "utf8");
   const eol = original.includes("\r\n") ? "\r\n" : "\n";
   const from = item.from.replaceAll("\n", eol);
