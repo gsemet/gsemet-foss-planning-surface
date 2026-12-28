@@ -1,0 +1,5 @@
+Wait calls of the r2 probes, tool call to result, from the transcript (UTC); next = the request after.
+Bash       12:23:01 to 12:26:37  216 s  cache_read 45143  cache_creation 395
+Bash       12:26:40 to 12:28:33  113 s  cache_read 45538  cache_creation 780  (command ended 12:28:27)
+PowerShell 12:28:36 to 12:32:09  213 s  cache_read 46318  cache_creation 505
+PowerShell 12:32:11 to 12:33:02   51 s  cache_read 46823  cache_creation 772  (command ended 12:32:59)

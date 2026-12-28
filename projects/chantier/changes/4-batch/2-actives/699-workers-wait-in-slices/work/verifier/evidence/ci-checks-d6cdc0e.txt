@@ -1,0 +1,8 @@
+just check (ubuntu-latest)	pass	26m26s	https://github.com/gsemet/chantier/actions/runs/52293686998/job/161723174998	
+just check (windows-latest, 1/2)	pass	26m45s	https://github.com/gsemet/chantier/actions/runs/52293686998/job/161723175008	
+just check (windows-latest, 2/2)	pass	19m5s	https://github.com/gsemet/chantier/actions/runs/52293686998/job/161723175050	
+just eval-dry-run (ubuntu-latest)	pass	2m44s	https://github.com/gsemet/chantier/actions/runs/52293686998/job/161723174737	
+just eval-dry-run (windows-latest)	pass	11m29s	https://github.com/gsemet/chantier/actions/runs/52293686998/job/161723174835	
+just scenario (ubuntu-latest)	pass	14m7s	https://github.com/gsemet/chantier/actions/runs/52293686998/job/161723174408	
+
+wait-end exit=0
