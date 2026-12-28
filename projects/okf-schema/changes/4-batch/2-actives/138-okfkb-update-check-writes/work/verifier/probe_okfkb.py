@@ -25,9 +25,11 @@ BASE_SRC = SCRATCH / "base/src"
 SCRIPTS = HEAD / ".venv/Scripts"
 
 
-def env(rev: str) -> dict[str, str]:
+def env(rev: str, utf8: bool = True) -> dict[str, str]:
     e = {k: v for k, v in os.environ.items() if k not in ("PYTHONUTF8", "PYTHONIOENCODING", "PYTHONPATH")}
     e["PYTHONDONTWRITEBYTECODE"] = "1"
+    if utf8:  # the Windows encoding case has its own probe, probe_encoding.py
+        e["PYTHONIOENCODING"] = "utf-8"
     if rev == "base":
         e["PYTHONPATH"] = str(BASE_SRC)
     return e

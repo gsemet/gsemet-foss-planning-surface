@@ -1,0 +1,2358 @@
+{
+ "init_only": {
+  "writes": {
+   "okfkb update --check": [],
+   "okfkb update --check --no-links": [],
+   "okfkb update --diff": [],
+   "okfkb update --diff --no-links": [],
+   "okfkb update --check --diff": [],
+   "okfkb update --check --diff --no-links": [],
+   "okf-schema kb update --check": [],
+   "okf-schema kb update --check --no-links": [],
+   "okf-schema kb update --diff": [],
+   "okf-schema kb update --diff --no-links": [],
+   "okf-schema kb update --check --diff": [],
+   "okf-schema kb update --check --diff --no-links": []
+  },
+  "exit": {
+   "okfkb update --check": 1,
+   "okfkb update --check --no-links": 1,
+   "okfkb update --diff": 0,
+   "okfkb update --diff --no-links": 0,
+   "okfkb update --check --diff": 0,
+   "okfkb update --check --diff --no-links": 0,
+   "okf-schema kb update --check": 1,
+   "okf-schema kb update --check --no-links": 1,
+   "okf-schema kb update --diff": 0,
+   "okf-schema kb update --diff --no-links": 0,
+   "okf-schema kb update --check --diff": 0,
+   "okf-schema kb update --check --diff --no-links": 0
+  },
+  "check_stdout": "Index: 1 updated, 0 created, 0 unchanged, 0 skipped\nWould index: <kb>\\index.md\n",
+  "check_stderr": "",
+  "kb_update_same_as_okfkb": true,
+  "real_exit": 0,
+  "index_line": {
+   "check": "Index: 1 updated, 0 created, 0 unchanged, 0 skipped",
+   "diff": "Index: 1 updated, 0 created, 0 unchanged, 0 skipped",
+   "real": "Index: 1 updated, 0 created, 0 unchanged, 0 skipped"
+  },
+  "index_line_equal": true,
+  "warnings_equal": true,
+  "would_index": [
+   "index.md"
+  ],
+  "real_changed_index": [
+   "index.md"
+  ],
+  "would_index_equal": true,
+  "would_lint": [],
+  "real_linted": [],
+  "superseded_equal": true,
+  "diff_lacks_index_patch": [],
+  "diff_lacks_rewrite_header": [],
+  "diff_exit": 0,
+  "check_after_real": [
+   0,
+   "Index: 0 updated, 0 created, 1 unchanged, 0 skipped\nAll files are properly linted.\n"
+  ],
+  "real_exits_base_head": {
+   "update": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "update-nolinks": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "kbupdate": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "index": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "base_head_differences": [],
+  "base--check": {
+   "exit": 0,
+   "writes": [
+    "~index.md"
+   ]
+  },
+  "base--diff": {
+   "exit": 0,
+   "writes": [
+    "~index.md"
+   ]
+  },
+  "api": {
+   "exit": 0,
+   "writes": [],
+   "err": ""
+  }
+ },
+ "fresh": {
+  "writes": {
+   "okfkb update --check": [],
+   "okfkb update --check --no-links": [],
+   "okfkb update --diff": [],
+   "okfkb update --diff --no-links": [],
+   "okfkb update --check --diff": [],
+   "okfkb update --check --diff --no-links": [],
+   "okf-schema kb update --check": [],
+   "okf-schema kb update --check --no-links": [],
+   "okf-schema kb update --diff": [],
+   "okf-schema kb update --diff --no-links": [],
+   "okf-schema kb update --check --diff": [],
+   "okf-schema kb update --check --diff --no-links": []
+  },
+  "exit": {
+   "okfkb update --check": 1,
+   "okfkb update --check --no-links": 1,
+   "okfkb update --diff": 0,
+   "okfkb update --diff --no-links": 0,
+   "okfkb update --check --diff": 0,
+   "okfkb update --check --diff --no-links": 0,
+   "okf-schema kb update --check": 1,
+   "okf-schema kb update --check --no-links": 1,
+   "okf-schema kb update --diff": 0,
+   "okf-schema kb update --diff --no-links": 0,
+   "okf-schema kb update --check --diff": 0,
+   "okf-schema kb update --check --diff --no-links": 0
+  },
+  "check_stdout": "Index: 1 updated, 1 created, 0 unchanged, 0 skipped\nWould index: <kb>\\index.md\nWould index: <kb>\\findings\\index.md\n\n<kb>\\findings\n\n<kb>\\index.md\n",
+  "check_stderr": "  WARNING [W4] No 'index.md' in directory 'findings'. Fix: run 'okf-schema index --path <bundle>' to create it, or add the file by hand.\n  WARNING [W27] File '<kb>\\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.\n",
+  "kb_update_same_as_okfkb": false,
+  "real_exit": 0,
+  "index_line": {
+   "check": "Index: 1 updated, 1 created, 0 unchanged, 0 skipped",
+   "diff": "Index: 1 updated, 1 created, 0 unchanged, 0 skipped",
+   "real": "Index: 1 updated, 1 created, 0 unchanged, 0 skipped"
+  },
+  "index_line_equal": true,
+  "warnings_equal": true,
+  "would_index": [
+   "findings/index.md",
+   "index.md"
+  ],
+  "real_changed_index": [
+   "findings/index.md",
+   "index.md"
+  ],
+  "would_index_equal": true,
+  "would_lint": [],
+  "real_linted": [],
+  "superseded_equal": true,
+  "diff_lacks_index_patch": [
+   "findings/index.md",
+   "index.md"
+  ],
+  "diff_lacks_rewrite_header": [],
+  "diff_exit": 0,
+  "check_after_real": [
+   0,
+   "Index: 0 updated, 0 created, 2 unchanged, 0 skipped\nAll files are properly linted.\n"
+  ],
+  "real_exits_base_head": {
+   "update": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "update-nolinks": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "kbupdate": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "index": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "base_head_differences": [],
+  "base--check": {
+   "exit": 0,
+   "writes": [
+    "+findings/index.md",
+    "~index.md"
+   ]
+  },
+  "base--diff": {
+   "exit": 0,
+   "writes": [
+    "+findings/index.md",
+    "~index.md"
+   ]
+  },
+  "api": {
+   "exit": 0,
+   "writes": [],
+   "err": ""
+  }
+ },
+ "clean": {
+  "writes": {
+   "okfkb update --check": [],
+   "okfkb update --check --no-links": [],
+   "okfkb update --diff": [],
+   "okfkb update --diff --no-links": [],
+   "okfkb update --check --diff": [],
+   "okfkb update --check --diff --no-links": [],
+   "okf-schema kb update --check": [],
+   "okf-schema kb update --check --no-links": [],
+   "okf-schema kb update --diff": [],
+   "okf-schema kb update --diff --no-links": [],
+   "okf-schema kb update --check --diff": [],
+   "okf-schema kb update --check --diff --no-links": []
+  },
+  "exit": {
+   "okfkb update --check": 0,
+   "okfkb update --check --no-links": 0,
+   "okfkb update --diff": 0,
+   "okfkb update --diff --no-links": 0,
+   "okfkb update --check --diff": 0,
+   "okfkb update --check --diff --no-links": 0,
+   "okf-schema kb update --check": 0,
+   "okf-schema kb update --check --no-links": 0,
+   "okf-schema kb update --diff": 0,
+   "okf-schema kb update --diff --no-links": 0,
+   "okf-schema kb update --check --diff": 0,
+   "okf-schema kb update --check --diff --no-links": 0
+  },
+  "check_stdout": "Index: 0 updated, 0 created, 3 unchanged, 0 skipped\nAll files are properly linted.\n\n<kb>\\concepts\\alpha.md\n",
+  "check_stderr": "  WARNING [W3] No provenance timestamp in '<kb>\\concepts\\alpha.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\n",
+  "kb_update_same_as_okfkb": true,
+  "real_exit": 0,
+  "index_line": {
+   "check": "Index: 0 updated, 0 created, 3 unchanged, 0 skipped",
+   "diff": "Index: 0 updated, 0 created, 3 unchanged, 0 skipped",
+   "real": "Index: 0 updated, 0 created, 3 unchanged, 0 skipped"
+  },
+  "index_line_equal": true,
+  "warnings_equal": true,
+  "would_index": [],
+  "real_changed_index": [],
+  "would_index_equal": true,
+  "would_lint": [],
+  "real_linted": [],
+  "superseded_equal": true,
+  "diff_lacks_index_patch": [],
+  "diff_lacks_rewrite_header": [],
+  "diff_exit": 0,
+  "check_after_real": [
+   0,
+   "Index: 0 updated, 0 created, 3 unchanged, 0 skipped\nAll files are properly linted.\n\n<kb>\\concepts\\alpha.md\n"
+  ],
+  "real_exits_base_head": {
+   "update": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "update-nolinks": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "kbupdate": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "index": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "base_head_differences": [],
+  "base--check": {
+   "exit": 0,
+   "writes": []
+  },
+  "base--diff": {
+   "exit": 0,
+   "writes": []
+  },
+  "api": {
+   "exit": 0,
+   "writes": [],
+   "err": ""
+  }
+ },
+ "missing": {
+  "writes": {
+   "okfkb update --check": [],
+   "okfkb update --check --no-links": [],
+   "okfkb update --diff": [],
+   "okfkb update --diff --no-links": [],
+   "okfkb update --check --diff": [],
+   "okfkb update --check --diff --no-links": [],
+   "okf-schema kb update --check": [],
+   "okf-schema kb update --check --no-links": [],
+   "okf-schema kb update --diff": [],
+   "okf-schema kb update --diff --no-links": [],
+   "okf-schema kb update --check --diff": [],
+   "okf-schema kb update --check --diff --no-links": []
+  },
+  "exit": {
+   "okfkb update --check": 1,
+   "okfkb update --check --no-links": 1,
+   "okfkb update --diff": 0,
+   "okfkb update --diff --no-links": 0,
+   "okfkb update --check --diff": 0,
+   "okfkb update --check --diff --no-links": 0,
+   "okf-schema kb update --check": 1,
+   "okf-schema kb update --check --no-links": 1,
+   "okf-schema kb update --diff": 0,
+   "okf-schema kb update --diff --no-links": 0,
+   "okf-schema kb update --check --diff": 0,
+   "okf-schema kb update --check --diff --no-links": 0
+  },
+  "check_stdout": "Index: 0 updated, 1 created, 2 unchanged, 0 skipped\nWould index: <kb>\\findings\\index.md\n\n<kb>\\concepts\\alpha.md\n\n<kb>\\findings\n",
+  "check_stderr": "  WARNING [W3] No provenance timestamp in '<kb>\\concepts\\alpha.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\n  WARNING [W4] No 'index.md' in directory 'findings'. Fix: run 'okf-schema index --path <bundle>' to create it, or add the file by hand.\n",
+  "kb_update_same_as_okfkb": false,
+  "real_exit": 0,
+  "index_line": {
+   "check": "Index: 0 updated, 1 created, 2 unchanged, 0 skipped",
+   "diff": "Index: 0 updated, 1 created, 2 unchanged, 0 skipped",
+   "real": "Index: 0 updated, 1 created, 2 unchanged, 0 skipped"
+  },
+  "index_line_equal": true,
+  "warnings_equal": true,
+  "would_index": [
+   "findings/index.md"
+  ],
+  "real_changed_index": [
+   "findings/index.md"
+  ],
+  "would_index_equal": true,
+  "would_lint": [],
+  "real_linted": [],
+  "superseded_equal": true,
+  "diff_lacks_index_patch": [
+   "findings/index.md"
+  ],
+  "diff_lacks_rewrite_header": [],
+  "diff_exit": 0,
+  "check_after_real": [
+   0,
+   "Index: 0 updated, 0 created, 3 unchanged, 0 skipped\nAll files are properly linted.\n\n<kb>\\concepts\\alpha.md\n"
+  ],
+  "real_exits_base_head": {
+   "update": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "update-nolinks": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "kbupdate": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "index": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "base_head_differences": [],
+  "base--check": {
+   "exit": 0,
+   "writes": [
+    "+findings/index.md"
+   ]
+  },
+  "base--diff": {
+   "exit": 0,
+   "writes": [
+    "+findings/index.md"
+   ]
+  },
+  "api": {
+   "exit": 0,
+   "writes": [],
+   "err": ""
+  }
+ },
+ "stale": {
+  "writes": {
+   "okfkb update --check": [],
+   "okfkb update --check --no-links": [],
+   "okfkb update --diff": [],
+   "okfkb update --diff --no-links": [],
+   "okfkb update --check --diff": [],
+   "okfkb update --check --diff --no-links": [],
+   "okf-schema kb update --check": [],
+   "okf-schema kb update --check --no-links": [],
+   "okf-schema kb update --diff": [],
+   "okf-schema kb update --diff --no-links": [],
+   "okf-schema kb update --check --diff": [],
+   "okf-schema kb update --check --diff --no-links": []
+  },
+  "exit": {
+   "okfkb update --check": 1,
+   "okfkb update --check --no-links": 1,
+   "okfkb update --diff": 0,
+   "okfkb update --diff --no-links": 0,
+   "okfkb update --check --diff": 0,
+   "okfkb update --check --diff --no-links": 0,
+   "okf-schema kb update --check": 1,
+   "okf-schema kb update --check --no-links": 1,
+   "okf-schema kb update --diff": 0,
+   "okf-schema kb update --diff --no-links": 0,
+   "okf-schema kb update --check --diff": 0,
+   "okf-schema kb update --check --diff --no-links": 0
+  },
+  "check_stdout": "Index: 1 updated, 0 created, 2 unchanged, 0 skipped\nWould index: <kb>\\concepts\\index.md\nWould lint: <kb>\\concepts\\beta.md\n\n<kb>\\concepts\\alpha.md\n\n<kb>\\concepts\\beta.md\n",
+  "check_stderr": "  WARNING [W3] No provenance timestamp in '<kb>\\concepts\\alpha.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\n  WARNING [W3] No provenance timestamp in '<kb>\\concepts\\beta.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\n  WARNING [W14] Computed derives_to in '<kb>\\concepts\\beta.md' is stale or missing; expected []. Run 'okfkb update <bundle>'.\n",
+  "kb_update_same_as_okfkb": false,
+  "real_exit": 0,
+  "index_line": {
+   "check": "Index: 1 updated, 0 created, 2 unchanged, 0 skipped",
+   "diff": "Index: 1 updated, 0 created, 2 unchanged, 0 skipped",
+   "real": "Index: 1 updated, 0 created, 2 unchanged, 0 skipped"
+  },
+  "index_line_equal": true,
+  "warnings_equal": true,
+  "would_index": [
+   "concepts/index.md"
+  ],
+  "real_changed_index": [
+   "concepts/index.md"
+  ],
+  "would_index_equal": true,
+  "would_lint": [
+   "<kb>\\concepts\\beta.md"
+  ],
+  "real_linted": [
+   "<kb>\\concepts\\beta.md"
+  ],
+  "superseded_equal": true,
+  "diff_lacks_index_patch": [
+   "concepts/index.md"
+  ],
+  "diff_lacks_rewrite_header": [],
+  "diff_exit": 0,
+  "check_after_real": [
+   0,
+   "Index: 0 updated, 0 created, 3 unchanged, 0 skipped\nAll files are properly linted.\n\n<kb>\\concepts\\alpha.md\n\n<kb>\\concepts\\beta.md\n"
+  ],
+  "real_exits_base_head": {
+   "update": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "update-nolinks": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "kbupdate": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "index": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "base_head_differences": [],
+  "base--check": {
+   "exit": 1,
+   "writes": [
+    "~concepts/index.md"
+   ]
+  },
+  "base--diff": {
+   "exit": 0,
+   "writes": [
+    "~concepts/index.md"
+   ]
+  },
+  "api": {
+   "exit": 0,
+   "writes": [],
+   "err": ""
+  }
+ },
+ "index_only": {
+  "writes": {
+   "okfkb update --check": [],
+   "okfkb update --check --no-links": [],
+   "okfkb update --diff": [],
+   "okfkb update --diff --no-links": [],
+   "okfkb update --check --diff": [],
+   "okfkb update --check --diff --no-links": [],
+   "okf-schema kb update --check": [],
+   "okf-schema kb update --check --no-links": [],
+   "okf-schema kb update --diff": [],
+   "okf-schema kb update --diff --no-links": [],
+   "okf-schema kb update --check --diff": [],
+   "okf-schema kb update --check --diff --no-links": []
+  },
+  "exit": {
+   "okfkb update --check": 1,
+   "okfkb update --check --no-links": 1,
+   "okfkb update --diff": 0,
+   "okfkb update --diff --no-links": 0,
+   "okfkb update --check --diff": 0,
+   "okfkb update --check --diff --no-links": 0,
+   "okf-schema kb update --check": 1,
+   "okf-schema kb update --check --no-links": 1,
+   "okf-schema kb update --diff": 0,
+   "okf-schema kb update --diff --no-links": 0,
+   "okf-schema kb update --check --diff": 0,
+   "okf-schema kb update --check --diff --no-links": 0
+  },
+  "check_stdout": "Index: 1 updated, 0 created, 2 unchanged, 0 skipped\nWould index: <kb>\\concepts\\index.md\n\n<kb>\\concepts\\alpha.md\n",
+  "check_stderr": "  WARNING [W3] No provenance timestamp in '<kb>\\concepts\\alpha.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\n",
+  "kb_update_same_as_okfkb": false,
+  "real_exit": 0,
+  "index_line": {
+   "check": "Index: 1 updated, 0 created, 2 unchanged, 0 skipped",
+   "diff": "Index: 1 updated, 0 created, 2 unchanged, 0 skipped",
+   "real": "Index: 1 updated, 0 created, 2 unchanged, 0 skipped"
+  },
+  "index_line_equal": true,
+  "warnings_equal": true,
+  "would_index": [
+   "concepts/index.md"
+  ],
+  "real_changed_index": [
+   "concepts/index.md"
+  ],
+  "would_index_equal": true,
+  "would_lint": [],
+  "real_linted": [],
+  "superseded_equal": true,
+  "diff_lacks_index_patch": [
+   "concepts/index.md"
+  ],
+  "diff_lacks_rewrite_header": [],
+  "diff_exit": 0,
+  "check_after_real": [
+   0,
+   "Index: 0 updated, 0 created, 3 unchanged, 0 skipped\nAll files are properly linted.\n\n<kb>\\concepts\\alpha.md\n"
+  ],
+  "real_exits_base_head": {
+   "update": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "update-nolinks": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "kbupdate": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "index": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "base_head_differences": [],
+  "base--check": {
+   "exit": 0,
+   "writes": [
+    "~concepts/index.md"
+   ]
+  },
+  "base--diff": {
+   "exit": 0,
+   "writes": [
+    "~concepts/index.md"
+   ]
+  },
+  "api": {
+   "exit": 0,
+   "writes": [],
+   "err": ""
+  }
+ },
+ "damaged": {
+  "writes": {
+   "okfkb update --check": [],
+   "okfkb update --check --no-links": [],
+   "okfkb update --diff": [],
+   "okfkb update --diff --no-links": [],
+   "okfkb update --check --diff": [],
+   "okfkb update --check --diff --no-links": [],
+   "okf-schema kb update --check": [],
+   "okf-schema kb update --check --no-links": [],
+   "okf-schema kb update --diff": [],
+   "okf-schema kb update --diff --no-links": [],
+   "okf-schema kb update --check --diff": [],
+   "okf-schema kb update --check --diff --no-links": []
+  },
+  "exit": {
+   "okfkb update --check": 0,
+   "okfkb update --check --no-links": 0,
+   "okfkb update --diff": 0,
+   "okfkb update --diff --no-links": 0,
+   "okfkb update --check --diff": 0,
+   "okfkb update --check --diff --no-links": 0,
+   "okf-schema kb update --check": 0,
+   "okf-schema kb update --check --no-links": 0,
+   "okf-schema kb update --diff": 0,
+   "okf-schema kb update --diff --no-links": 0,
+   "okf-schema kb update --check --diff": 0,
+   "okf-schema kb update --check --diff --no-links": 0
+  },
+  "check_stdout": "Index: 0 updated, 0 created, 2 unchanged, 1 skipped\nAll files are properly linted.\n\n<kb>\\concepts\\alpha.md\n",
+  "check_stderr": "Warning: concepts/index.md: skipped: '<!-- okf:index:start -->' has no end comment; add '<!-- okf:index:end -->' or remove the start\n  WARNING [W3] No provenance timestamp in '<kb>\\concepts\\alpha.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\n",
+  "kb_update_same_as_okfkb": true,
+  "real_exit": 0,
+  "index_line": {
+   "check": "Index: 0 updated, 0 created, 2 unchanged, 1 skipped",
+   "diff": "Index: 0 updated, 0 created, 2 unchanged, 1 skipped",
+   "real": "Index: 0 updated, 0 created, 2 unchanged, 1 skipped"
+  },
+  "index_line_equal": true,
+  "warnings_equal": true,
+  "would_index": [],
+  "real_changed_index": [],
+  "would_index_equal": true,
+  "would_lint": [],
+  "real_linted": [],
+  "superseded_equal": true,
+  "diff_lacks_index_patch": [],
+  "diff_lacks_rewrite_header": [],
+  "diff_exit": 0,
+  "check_after_real": [
+   0,
+   "Index: 0 updated, 0 created, 2 unchanged, 1 skipped\nAll files are properly linted.\n\n<kb>\\concepts\\alpha.md\n"
+  ],
+  "real_exits_base_head": {
+   "update": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "update-nolinks": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "kbupdate": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "index": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "base_head_differences": [],
+  "base--check": {
+   "exit": 0,
+   "writes": []
+  },
+  "base--diff": {
+   "exit": 0,
+   "writes": []
+  },
+  "api": {
+   "exit": 0,
+   "writes": [],
+   "err": ""
+  }
+ },
+ "nested": {
+  "writes": {
+   "okfkb update --check": [],
+   "okfkb update --check --no-links": [],
+   "okfkb update --diff": [],
+   "okfkb update --diff --no-links": [],
+   "okfkb update --check --diff": [],
+   "okfkb update --check --diff --no-links": [],
+   "okf-schema kb update --check": [],
+   "okf-schema kb update --check --no-links": [],
+   "okf-schema kb update --diff": [],
+   "okf-schema kb update --diff --no-links": [],
+   "okf-schema kb update --check --diff": [],
+   "okf-schema kb update --check --diff --no-links": []
+  },
+  "exit": {
+   "okfkb update --check": 1,
+   "okfkb update --check --no-links": 1,
+   "okfkb update --diff": 0,
+   "okfkb update --diff --no-links": 0,
+   "okfkb update --check --diff": 0,
+   "okfkb update --check --diff --no-links": 0,
+   "okf-schema kb update --check": 1,
+   "okf-schema kb update --check --no-links": 1,
+   "okf-schema kb update --diff": 0,
+   "okf-schema kb update --diff --no-links": 0,
+   "okf-schema kb update --check --diff": 0,
+   "okf-schema kb update --check --diff --no-links": 0
+  },
+  "check_stdout": "Index: 1 updated, 1 created, 2 unchanged, 0 skipped\nWould index: <kb>\\concepts\\index.md\nWould index: <kb>\\concepts\\sub\\deep\\index.md\nWould lint: <kb>\\concepts\\sub\\deep\\leaf.md\n\n<kb>\\concepts\\alpha.md\n\n<kb>\\concepts\\sub\\deep\n\n<kb>\\concepts\\sub\\deep\\leaf.md\n",
+  "check_stderr": "  WARNING [W3] No provenance timestamp in '<kb>\\concepts\\alpha.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\n  WARNING [W4] No 'index.md' in directory 'concepts\\sub\\deep'. Fix: run 'okf-schema index --path <bundle>' to create it, or add the file by hand.\n  WARNING [W3] No provenance timestamp in '<kb>\\concepts\\sub\\deep\\leaf.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\n  WARNING [W14] Computed derives_to in '<kb>\\concepts\\sub\\deep\\leaf.md' is stale or missing; expected []. Run 'okfkb update <bundle>'.\n",
+  "kb_update_same_as_okfkb": false,
+  "real_exit": 0,
+  "index_line": {
+   "check": "Index: 1 updated, 1 created, 2 unchanged, 0 skipped",
+   "diff": "Index: 1 updated, 1 created, 2 unchanged, 0 skipped",
+   "real": "Index: 1 updated, 1 created, 2 unchanged, 0 skipped"
+  },
+  "index_line_equal": true,
+  "warnings_equal": true,
+  "would_index": [
+   "concepts/index.md",
+   "concepts/sub/deep/index.md"
+  ],
+  "real_changed_index": [
+   "concepts/index.md",
+   "concepts/sub/deep/index.md"
+  ],
+  "would_index_equal": true,
+  "would_lint": [
+   "<kb>\\concepts\\sub\\deep\\leaf.md"
+  ],
+  "real_linted": [
+   "<kb>\\concepts\\sub\\deep\\leaf.md"
+  ],
+  "superseded_equal": true,
+  "diff_lacks_index_patch": [
+   "concepts/index.md",
+   "concepts/sub/deep/index.md"
+  ],
+  "diff_lacks_rewrite_header": [],
+  "diff_exit": 0,
+  "check_after_real": [
+   0,
+   "Index: 0 updated, 0 created, 4 unchanged, 0 skipped\nAll files are properly linted.\n\n<kb>\\concepts\\alpha.md\n\n<kb>\\concepts\\sub\\deep\\leaf.md\n"
+  ],
+  "real_exits_base_head": {
+   "update": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "update-nolinks": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "kbupdate": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "index": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "base_head_differences": [],
+  "base--check": {
+   "exit": 1,
+   "writes": [
+    "+concepts/sub/deep/index.md",
+    "~concepts/index.md"
+   ]
+  },
+  "base--diff": {
+   "exit": 0,
+   "writes": [
+    "+concepts/sub/deep/index.md",
+    "~concepts/index.md"
+   ]
+  },
+  "api": {
+   "exit": 0,
+   "writes": [],
+   "err": ""
+  }
+ },
+ "nested_intro": {
+  "writes": {
+   "okfkb update --check": [],
+   "okfkb update --check --no-links": [],
+   "okfkb update --diff": [],
+   "okfkb update --diff --no-links": [],
+   "okfkb update --check --diff": [],
+   "okfkb update --check --diff --no-links": [],
+   "okf-schema kb update --check": [],
+   "okf-schema kb update --check --no-links": [],
+   "okf-schema kb update --diff": [],
+   "okf-schema kb update --diff --no-links": [],
+   "okf-schema kb update --check --diff": [],
+   "okf-schema kb update --check --diff --no-links": []
+  },
+  "exit": {
+   "okfkb update --check": 1,
+   "okfkb update --check --no-links": 1,
+   "okfkb update --diff": 0,
+   "okfkb update --diff --no-links": 0,
+   "okfkb update --check --diff": 0,
+   "okfkb update --check --diff --no-links": 0,
+   "okf-schema kb update --check": 1,
+   "okf-schema kb update --check --no-links": 1,
+   "okf-schema kb update --diff": 0,
+   "okf-schema kb update --diff --no-links": 0,
+   "okf-schema kb update --check --diff": 0,
+   "okf-schema kb update --check --diff --no-links": 0
+  },
+  "check_stdout": "Index: 2 updated, 0 created, 2 unchanged, 0 skipped\nWould index: <kb>\\concepts\\index.md\nWould index: <kb>\\concepts\\sub\\index.md\nWould lint: <kb>\\concepts\\sub\\x.md\nWould lint: <kb>\\concepts\\sub\\y.md\n\n<kb>\\concepts\\alpha.md\n\n<kb>\\concepts\\sub\\x.md\n\n<kb>\\concepts\\sub\\y.md\n",
+  "check_stderr": "  WARNING [W3] No provenance timestamp in '<kb>\\concepts\\alpha.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\n  WARNING [W3] No provenance timestamp in '<kb>\\concepts\\sub\\x.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\n  WARNING [W14] Computed derives_to in '<kb>\\concepts\\sub\\x.md' is stale or missing; expected []. Run 'okfkb update <bundle>'.\n  WARNING [W6] No schema found for type 'Other' in '<kb>\\concepts\\sub\\y.md'. Fix: add 'Other.schema.yaml' to the bundle's '_schema/' directory, or change 'type' in 'y.md' to a type that has a schema.\n  WARNING [W3] No provenance timestamp in '<kb>\\concepts\\sub\\y.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\n  WARNING [W14] Computed derives_to in '<kb>\\concepts\\sub\\y.md' is stale or missing; expected []. Run 'okfkb update <bundle>'.\n",
+  "kb_update_same_as_okfkb": false,
+  "real_exit": 0,
+  "index_line": {
+   "check": "Index: 2 updated, 0 created, 2 unchanged, 0 skipped",
+   "diff": "Index: 2 updated, 0 created, 2 unchanged, 0 skipped",
+   "real": "Index: 2 updated, 0 created, 2 unchanged, 0 skipped"
+  },
+  "index_line_equal": true,
+  "warnings_equal": true,
+  "would_index": [
+   "concepts/index.md",
+   "concepts/sub/index.md"
+  ],
+  "real_changed_index": [
+   "concepts/index.md",
+   "concepts/sub/index.md"
+  ],
+  "would_index_equal": true,
+  "would_lint": [
+   "<kb>\\concepts\\sub\\x.md",
+   "<kb>\\concepts\\sub\\y.md"
+  ],
+  "real_linted": [
+   "<kb>\\concepts\\sub\\x.md",
+   "<kb>\\concepts\\sub\\y.md"
+  ],
+  "superseded_equal": true,
+  "diff_lacks_index_patch": [
+   "concepts/index.md",
+   "concepts/sub/index.md"
+  ],
+  "diff_lacks_rewrite_header": [],
+  "diff_exit": 0,
+  "check_after_real": [
+   0,
+   "Index: 0 updated, 0 created, 4 unchanged, 0 skipped\nAll files are properly linted.\n\n<kb>\\concepts\\alpha.md\n\n<kb>\\concepts\\sub\\x.md\n\n<kb>\\concepts\\sub\\y.md\n"
+  ],
+  "real_exits_base_head": {
+   "update": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "update-nolinks": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "kbupdate": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "index": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "base_head_differences": [],
+  "base--check": {
+   "exit": 1,
+   "writes": [
+    "~concepts/index.md",
+    "~concepts/sub/index.md"
+   ]
+  },
+  "base--diff": {
+   "exit": 0,
+   "writes": [
+    "~concepts/index.md",
+    "~concepts/sub/index.md"
+   ]
+  },
+  "api": {
+   "exit": 0,
+   "writes": [],
+   "err": ""
+  }
+ },
+ "superseded": {
+  "writes": {
+   "okfkb update --check": [],
+   "okfkb update --check --no-links": [],
+   "okfkb update --diff": [],
+   "okfkb update --diff --no-links": [],
+   "okfkb update --check --diff": [],
+   "okfkb update --check --diff --no-links": [],
+   "okf-schema kb update --check": [],
+   "okf-schema kb update --check --no-links": [],
+   "okf-schema kb update --diff": [],
+   "okf-schema kb update --diff --no-links": [],
+   "okf-schema kb update --check --diff": [],
+   "okf-schema kb update --check --diff --no-links": []
+  },
+  "exit": {
+   "okfkb update --check": 1,
+   "okfkb update --check --no-links": 1,
+   "okfkb update --diff": 1,
+   "okfkb update --diff --no-links": 1,
+   "okfkb update --check --diff": 1,
+   "okfkb update --check --diff --no-links": 1,
+   "okf-schema kb update --check": 1,
+   "okf-schema kb update --check --no-links": 1,
+   "okf-schema kb update --diff": 0,
+   "okf-schema kb update --diff --no-links": 0,
+   "okf-schema kb update --check --diff": 0,
+   "okf-schema kb update --check --diff --no-links": 0
+  },
+  "traceback": {
+   "okfkb update --check": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 35: character maps to <undefined>",
+   "okfkb update --check --no-links": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 35: character maps to <undefined>",
+   "okfkb update --diff": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 35: character maps to <undefined>",
+   "okfkb update --diff --no-links": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 35: character maps to <undefined>",
+   "okfkb update --check --diff": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 35: character maps to <undefined>",
+   "okfkb update --check --diff --no-links": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 35: character maps to <undefined>"
+  },
+  "check_stdout": "Superseded links rewritten: 1\n",
+  "check_stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\.venv\\Scripts\\okfkb.exe\\__main__.py\", line 10, in <module>\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\.venv\\Lib\\site-packages\\click\\core.py\", line 1569, in __call__\n    return self.main(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\.venv\\Lib\\site-packages\\click\\core.py\", line 1490, in main\n    rv = self.invoke(ctx)\n         ^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\.venv\\Lib\\site-packages\\click\\core.py\", line 1970, in invoke\n    return _process_result(sub_ctx.command.invoke(sub_ctx))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\.venv\\Lib\\site-packages\\click\\core.py\", line 1353, in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\.venv\\Lib\\site-packages\\click\\core.py\", line 907, in invoke\n    return callback(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\src\\okf_schema\\okfkb\\cli.py\", line 250, in update\n    click.echo(f\"  {rw.source}: {rw.old_target} \\u2192 {rw.new_target}\")\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\.venv\\Lib\\site-packages\\click\\utils.py\", line 345, in echo\n    file.write(out)  # type: ignore\n    ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\gaeta\\scoop\\persist\\uv\\python\\versions\\cpython-3.12-windows-x86_64-none\\Lib\\encodings\\cp1252.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 35: character maps to <undefined>\n",
+  "kb_update_same_as_okfkb": false,
+  "real_exit": 1,
+  "index_line": {
+   "check": "(none)",
+   "diff": "(none)",
+   "real": "(none)"
+  },
+  "index_line_equal": true,
+  "warnings_equal": true,
+  "would_index": [],
+  "real_changed_index": [
+   "concepts/index.md"
+  ],
+  "would_index_equal": false,
+  "would_lint": [],
+  "real_linted": [],
+  "superseded_equal": true,
+  "diff_lacks_index_patch": [
+   "concepts/index.md"
+  ],
+  "diff_lacks_rewrite_header": [],
+  "diff_exit": 1,
+  "check_after_real": [
+   0,
+   "Index: 0 updated, 0 created, 3 unchanged, 0 skipped\nAll files are properly linted.\n\n<kb>\\concepts\\alpha.md\n\n<kb>\\concepts\\new.md\n\n<kb>\\concepts\\old.md\n\n<kb>\\concepts\\src.md\n"
+  ],
+  "real_exits_base_head": {
+   "update": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "update-nolinks": [
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   "kbupdate": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "index": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "base_head_differences": [
+   "update: output or exit differs: [(1, 'Superseded links rewritten: 1\\n', 'Traceback (most recent call last):\\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\\n  File \"<frozen runpy>\", line 88, in _run_code\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Scripts\\\\okfkb.exe\\\\__main__.py\", line 10, in <module>\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1569, in __call__\\n    return self.main(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1490, in main\\n    rv = self.invoke(ctx)\\n         ^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1970, in invoke\\n    return _process_result(sub_ctx.command.invoke(sub_ctx))\\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1353, in invoke\\n    return ctx.invoke(self.callback, **ctx.params)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 907, in invoke\\n    return callback(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\base\\\\src\\\\okf_schema\\\\okfkb\\\\cli.py\", line 241, in update\\n    click.echo(f\"  {rw.source}: {rw.old_target} \\\\u2192 {rw.new_target}\")\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\utils.py\", line 345, in echo\\n    file.write(out)  # type: ignore\\n    ^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\scoop\\\\persist\\\\uv\\\\python\\\\versions\\\\cpython-3.12-windows-x86_64-none\\\\Lib\\\\encodings\\\\cp1252.py\", line 19, in encode\\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nUnicodeEncodeError: \\'charmap\\' codec can\\'t encode character \\'\\\\u2192\\' in position 35: character maps to <undefined>\\n'), (0, 'Index: 0 updated, 0 created, 3 unchanged, 0 skipped\\nAll files are already linted.\\n\\nC:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\superseded\\\\w\\\\kb\\\\concepts\\\\alpha.md\\n\\nC:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\superseded\\\\w\\\\kb\\\\concepts\\\\new.md\\n\\nC:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\superseded\\\\w\\\\kb\\\\concepts\\\\old.md\\n\\nC:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\superseded\\\\w\\\\kb\\\\concepts\\\\src.md\\n', \"  WARNING [W3] No provenance timestamp in 'C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\superseded\\\\w\\\\kb\\\\concepts\\\\alpha.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\\n  WARNING [W3] No provenance timestamp in 'C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\superseded\\\\w\\\\kb\\\\concepts\\\\new.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\\n  WARNING [W3] No provenance timestamp in 'C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\superseded\\\\w\\\\kb\\\\concepts\\\\old.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\\n  ERROR   [E4] Schema validation failed for 'C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\superseded\\\\w\\\\kb\\\\concepts\\\\src.md': [description] 'description' is a required property. Found: no 'description' key. Rule (schema 'Concept'): required is ['type', 'title', 'description']. Fix: add 'description: <value>' to the frontmatter.\\n  WARNING [W1] Missing recommended field 'description' in 'C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\superseded\\\\w\\\\kb\\\\concepts\\\\src.md'. Fix: add 'description: <text>' to the frontmatter.\\n  WARNING [W3] No provenance timestamp in 'C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\superseded\\\\w\\\\kb\\\\concepts\\\\src.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\\n\")] // [(1, 'Superseded links rewritten: 1\\n', 'Traceback (most recent call last):\\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\\n  File \"<frozen runpy>\", line 88, in _run_code\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Scripts\\\\okfkb.exe\\\\__main__.py\", line 10, in <module>\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1569, in __call__\\n    return self.main(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1490, in main\\n    rv = self.invoke(ctx)\\n         ^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1970, in invoke\\n    return _process_result(sub_ctx.command.invoke(sub_ctx))\\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1353, in invoke\\n    return ctx.invoke(self.callback, **ctx.params)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 907, in invoke\\n    return callback(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\src\\\\okf_schema\\\\okfkb\\\\cli.py\", line 250, in update\\n    click.echo(f\"  {rw.source}: {rw.old_target} \\\\u2192 {rw.new_target}\")\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\utils.py\", line 345, in echo\\n    file.write(out)  # type: ignore\\n    ^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\scoop\\\\persist\\\\uv\\\\python\\\\versions\\\\cpython-3.12-windows-x86_64-none\\\\Lib\\\\encodings\\\\cp1252.py\", line 19, in encode\\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nUnicodeEncodeError: \\'charmap\\' codec can\\'t encode character \\'\\\\u2192\\' in position 35: character maps to <undefined>\\n'), (0, 'Index: 0 updated, 0 created, 3 unchanged, 0 skipped\\nAll files are already linted.\\n\\nC:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\superseded\\\\w\\\\kb\\\\concepts\\\\alpha.md\\n\\nC:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\superseded\\\\w\\\\kb\\\\concepts\\\\new.md\\n\\nC:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\superseded\\\\w\\\\kb\\\\concepts\\\\old.md\\n\\nC:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\superseded\\\\w\\\\kb\\\\concepts\\\\src.md\\n', \"  WARNING [W3] No provenance timestamp in 'C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\superseded\\\\w\\\\kb\\\\concepts\\\\alpha.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\\n  WARNING [W3] No provenance timestamp in 'C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\superseded\\\\w\\\\kb\\\\concepts\\\\new.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\\n  WARNING [W3] No provenance timestamp in 'C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\superseded\\\\w\\\\kb\\\\concepts\\\\old.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\\n  ERROR   [E4] Schema validation failed for 'C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\superseded\\\\w\\\\kb\\\\concepts\\\\src.md': [description] 'description' is a required property. Found: no 'description' key. Rule (schema 'Concept'): required is ['type', 'title', 'description']. Fix: add 'description: <value>' to the frontmatter.\\n  WARNING [W1] Missing recommended field 'description' in 'C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\superseded\\\\w\\\\kb\\\\concepts\\\\src.md'. Fix: add 'description: <text>' to the frontmatter.\\n  WARNING [W3] No provenance timestamp in 'C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\superseded\\\\w\\\\kb\\\\concepts\\\\src.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\\n\")]",
+   "update-nolinks: output or exit differs: [(1, 'Superseded links rewritten: 1\\n', 'Traceback (most recent call last):\\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\\n  File \"<frozen runpy>\", line 88, in _run_code\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Scripts\\\\okfkb.exe\\\\__main__.py\", line 10, in <module>\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1569, in __call__\\n    return self.main(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1490, in main\\n    rv = self.invoke(ctx)\\n         ^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1970, in invoke\\n    return _process_result(sub_ctx.command.invoke(sub_ctx))\\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1353, in invoke\\n    return ctx.invoke(self.callback, **ctx.params)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 907, in invoke\\n    return callback(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\base\\\\src\\\\okf_schema\\\\okfkb\\\\cli.py\", line 241, in update\\n    click.echo(f\"  {rw.source}: {rw.old_target} \\\\u2192 {rw.new_target}\")\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\utils.py\", line 345, in echo\\n    file.write(out)  # type: ignore\\n    ^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\scoop\\\\persist\\\\uv\\\\python\\\\versions\\\\cpython-3.12-windows-x86_64-none\\\\Lib\\\\encodings\\\\cp1252.py\", line 19, in encode\\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nUnicodeEncodeError: \\'charmap\\' codec can\\'t encode character \\'\\\\u2192\\' in position 35: character maps to <undefined>\\n')] // [(1, 'Superseded links rewritten: 1\\n', 'Traceback (most recent call last):\\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\\n  File \"<frozen runpy>\", line 88, in _run_code\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Scripts\\\\okfkb.exe\\\\__main__.py\", line 10, in <module>\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1569, in __call__\\n    return self.main(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1490, in main\\n    rv = self.invoke(ctx)\\n         ^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1970, in invoke\\n    return _process_result(sub_ctx.command.invoke(sub_ctx))\\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1353, in invoke\\n    return ctx.invoke(self.callback, **ctx.params)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 907, in invoke\\n    return callback(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\src\\\\okf_schema\\\\okfkb\\\\cli.py\", line 250, in update\\n    click.echo(f\"  {rw.source}: {rw.old_target} \\\\u2192 {rw.new_target}\")\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\utils.py\", line 345, in echo\\n    file.write(out)  # type: ignore\\n    ^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\scoop\\\\persist\\\\uv\\\\python\\\\versions\\\\cpython-3.12-windows-x86_64-none\\\\Lib\\\\encodings\\\\cp1252.py\", line 19, in encode\\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nUnicodeEncodeError: \\'charmap\\' codec can\\'t encode character \\'\\\\u2192\\' in position 35: character maps to <undefined>\\n')]"
+  ],
+  "base--check": {
+   "exit": 1,
+   "writes": [
+    "~concepts/index.md"
+   ]
+  },
+  "base--diff": {
+   "exit": 1,
+   "writes": [
+    "~concepts/index.md",
+    "~concepts/src.md"
+   ]
+  },
+  "api": {
+   "exit": 0,
+   "writes": [],
+   "err": ""
+  }
+ },
+ "link_only": {
+  "writes": {
+   "okfkb update --check": [],
+   "okfkb update --check --no-links": [],
+   "okfkb update --diff": [],
+   "okfkb update --diff --no-links": [],
+   "okfkb update --check --diff": [],
+   "okfkb update --check --diff --no-links": [],
+   "okf-schema kb update --check": [],
+   "okf-schema kb update --check --no-links": [],
+   "okf-schema kb update --diff": [],
+   "okf-schema kb update --diff --no-links": [],
+   "okf-schema kb update --check --diff": [],
+   "okf-schema kb update --check --diff --no-links": []
+  },
+  "exit": {
+   "okfkb update --check": 1,
+   "okfkb update --check --no-links": 1,
+   "okfkb update --diff": 1,
+   "okfkb update --diff --no-links": 1,
+   "okfkb update --check --diff": 1,
+   "okfkb update --check --diff --no-links": 1,
+   "okf-schema kb update --check": 1,
+   "okf-schema kb update --check --no-links": 1,
+   "okf-schema kb update --diff": 0,
+   "okf-schema kb update --diff --no-links": 0,
+   "okf-schema kb update --check --diff": 0,
+   "okf-schema kb update --check --diff --no-links": 0
+  },
+  "traceback": {
+   "okfkb update --check": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 35: character maps to <undefined>",
+   "okfkb update --check --no-links": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 35: character maps to <undefined>",
+   "okfkb update --diff": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 35: character maps to <undefined>",
+   "okfkb update --diff --no-links": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 35: character maps to <undefined>",
+   "okfkb update --check --diff": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 35: character maps to <undefined>",
+   "okfkb update --check --diff --no-links": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 35: character maps to <undefined>"
+  },
+  "check_stdout": "Superseded links rewritten: 1\n",
+  "check_stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\.venv\\Scripts\\okfkb.exe\\__main__.py\", line 10, in <module>\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\.venv\\Lib\\site-packages\\click\\core.py\", line 1569, in __call__\n    return self.main(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\.venv\\Lib\\site-packages\\click\\core.py\", line 1490, in main\n    rv = self.invoke(ctx)\n         ^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\.venv\\Lib\\site-packages\\click\\core.py\", line 1970, in invoke\n    return _process_result(sub_ctx.command.invoke(sub_ctx))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\.venv\\Lib\\site-packages\\click\\core.py\", line 1353, in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\.venv\\Lib\\site-packages\\click\\core.py\", line 907, in invoke\n    return callback(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\src\\okf_schema\\okfkb\\cli.py\", line 250, in update\n    click.echo(f\"  {rw.source}: {rw.old_target} \\u2192 {rw.new_target}\")\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\.venv\\Lib\\site-packages\\click\\utils.py\", line 345, in echo\n    file.write(out)  # type: ignore\n    ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\gaeta\\scoop\\persist\\uv\\python\\versions\\cpython-3.12-windows-x86_64-none\\Lib\\encodings\\cp1252.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 35: character maps to <undefined>\n",
+  "kb_update_same_as_okfkb": false,
+  "real_exit": 1,
+  "index_line": {
+   "check": "(none)",
+   "diff": "(none)",
+   "real": "(none)"
+  },
+  "index_line_equal": true,
+  "warnings_equal": true,
+  "would_index": [],
+  "real_changed_index": [],
+  "would_index_equal": true,
+  "would_lint": [],
+  "real_linted": [],
+  "superseded_equal": true,
+  "diff_lacks_index_patch": [],
+  "diff_lacks_rewrite_header": [],
+  "diff_exit": 1,
+  "check_after_real": [
+   0,
+   "Index: 0 updated, 0 created, 3 unchanged, 0 skipped\nAll files are properly linted.\n\n<kb>\\concepts\\alpha.md\n\n<kb>\\concepts\\new.md\n\n<kb>\\concepts\\old.md\n\n<kb>\\concepts\\src.md\n"
+  ],
+  "real_exits_base_head": {
+   "update": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "update-nolinks": [
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   "kbupdate": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "index": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "base_head_differences": [
+   "update: output or exit differs: [(1, 'Superseded links rewritten: 1\\n', 'Traceback (most recent call last):\\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\\n  File \"<frozen runpy>\", line 88, in _run_code\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Scripts\\\\okfkb.exe\\\\__main__.py\", line 10, in <module>\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1569, in __call__\\n    return self.main(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1490, in main\\n    rv = self.invoke(ctx)\\n         ^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1970, in invoke\\n    return _process_result(sub_ctx.command.invoke(sub_ctx))\\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1353, in invoke\\n    return ctx.invoke(self.callback, **ctx.params)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 907, in invoke\\n    return callback(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\base\\\\src\\\\okf_schema\\\\okfkb\\\\cli.py\", line 241, in update\\n    click.echo(f\"  {rw.source}: {rw.old_target} \\\\u2192 {rw.new_target}\")\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\utils.py\", line 345, in echo\\n    file.write(out)  # type: ignore\\n    ^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\scoop\\\\persist\\\\uv\\\\python\\\\versions\\\\cpython-3.12-windows-x86_64-none\\\\Lib\\\\encodings\\\\cp1252.py\", line 19, in encode\\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nUnicodeEncodeError: \\'charmap\\' codec can\\'t encode character \\'\\\\u2192\\' in position 35: character maps to <undefined>\\n'), (0, 'Index: 0 updated, 0 created, 3 unchanged, 0 skipped\\nAll files are already linted.\\n\\nC:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\link_only\\\\w\\\\kb\\\\concepts\\\\alpha.md\\n\\nC:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\link_only\\\\w\\\\kb\\\\concepts\\\\new.md\\n\\nC:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\link_only\\\\w\\\\kb\\\\concepts\\\\old.md\\n\\nC:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\link_only\\\\w\\\\kb\\\\concepts\\\\src.md\\n', \"  WARNING [W3] No provenance timestamp in 'C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\link_only\\\\w\\\\kb\\\\concepts\\\\alpha.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\\n  WARNING [W3] No provenance timestamp in 'C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\link_only\\\\w\\\\kb\\\\concepts\\\\new.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\\n  WARNING [W3] No provenance timestamp in 'C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\link_only\\\\w\\\\kb\\\\concepts\\\\old.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\\n  WARNING [W3] No provenance timestamp in 'C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\link_only\\\\w\\\\kb\\\\concepts\\\\src.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\\n\")] // [(1, 'Superseded links rewritten: 1\\n', 'Traceback (most recent call last):\\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\\n  File \"<frozen runpy>\", line 88, in _run_code\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Scripts\\\\okfkb.exe\\\\__main__.py\", line 10, in <module>\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1569, in __call__\\n    return self.main(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1490, in main\\n    rv = self.invoke(ctx)\\n         ^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1970, in invoke\\n    return _process_result(sub_ctx.command.invoke(sub_ctx))\\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1353, in invoke\\n    return ctx.invoke(self.callback, **ctx.params)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 907, in invoke\\n    return callback(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\src\\\\okf_schema\\\\okfkb\\\\cli.py\", line 250, in update\\n    click.echo(f\"  {rw.source}: {rw.old_target} \\\\u2192 {rw.new_target}\")\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\utils.py\", line 345, in echo\\n    file.write(out)  # type: ignore\\n    ^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\scoop\\\\persist\\\\uv\\\\python\\\\versions\\\\cpython-3.12-windows-x86_64-none\\\\Lib\\\\encodings\\\\cp1252.py\", line 19, in encode\\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nUnicodeEncodeError: \\'charmap\\' codec can\\'t encode character \\'\\\\u2192\\' in position 35: character maps to <undefined>\\n'), (0, 'Index: 0 updated, 0 created, 3 unchanged, 0 skipped\\nAll files are already linted.\\n\\nC:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\link_only\\\\w\\\\kb\\\\concepts\\\\alpha.md\\n\\nC:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\link_only\\\\w\\\\kb\\\\concepts\\\\new.md\\n\\nC:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\link_only\\\\w\\\\kb\\\\concepts\\\\old.md\\n\\nC:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\link_only\\\\w\\\\kb\\\\concepts\\\\src.md\\n', \"  WARNING [W3] No provenance timestamp in 'C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\link_only\\\\w\\\\kb\\\\concepts\\\\alpha.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\\n  WARNING [W3] No provenance timestamp in 'C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\link_only\\\\w\\\\kb\\\\concepts\\\\new.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\\n  WARNING [W3] No provenance timestamp in 'C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\link_only\\\\w\\\\kb\\\\concepts\\\\old.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\\n  WARNING [W3] No provenance timestamp in 'C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\d\\\\link_only\\\\w\\\\kb\\\\concepts\\\\src.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\\n\")]",
+   "update-nolinks: output or exit differs: [(1, 'Superseded links rewritten: 1\\n', 'Traceback (most recent call last):\\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\\n  File \"<frozen runpy>\", line 88, in _run_code\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Scripts\\\\okfkb.exe\\\\__main__.py\", line 10, in <module>\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1569, in __call__\\n    return self.main(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1490, in main\\n    rv = self.invoke(ctx)\\n         ^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1970, in invoke\\n    return _process_result(sub_ctx.command.invoke(sub_ctx))\\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1353, in invoke\\n    return ctx.invoke(self.callback, **ctx.params)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 907, in invoke\\n    return callback(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\base\\\\src\\\\okf_schema\\\\okfkb\\\\cli.py\", line 241, in update\\n    click.echo(f\"  {rw.source}: {rw.old_target} \\\\u2192 {rw.new_target}\")\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\utils.py\", line 345, in echo\\n    file.write(out)  # type: ignore\\n    ^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\scoop\\\\persist\\\\uv\\\\python\\\\versions\\\\cpython-3.12-windows-x86_64-none\\\\Lib\\\\encodings\\\\cp1252.py\", line 19, in encode\\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nUnicodeEncodeError: \\'charmap\\' codec can\\'t encode character \\'\\\\u2192\\' in position 35: character maps to <undefined>\\n')] // [(1, 'Superseded links rewritten: 1\\n', 'Traceback (most recent call last):\\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\\n  File \"<frozen runpy>\", line 88, in _run_code\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Scripts\\\\okfkb.exe\\\\__main__.py\", line 10, in <module>\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1569, in __call__\\n    return self.main(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1490, in main\\n    rv = self.invoke(ctx)\\n         ^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1970, in invoke\\n    return _process_result(sub_ctx.command.invoke(sub_ctx))\\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1353, in invoke\\n    return ctx.invoke(self.callback, **ctx.params)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 907, in invoke\\n    return callback(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\src\\\\okf_schema\\\\okfkb\\\\cli.py\", line 250, in update\\n    click.echo(f\"  {rw.source}: {rw.old_target} \\\\u2192 {rw.new_target}\")\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\utils.py\", line 345, in echo\\n    file.write(out)  # type: ignore\\n    ^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\scoop\\\\persist\\\\uv\\\\python\\\\versions\\\\cpython-3.12-windows-x86_64-none\\\\Lib\\\\encodings\\\\cp1252.py\", line 19, in encode\\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nUnicodeEncodeError: \\'charmap\\' codec can\\'t encode character \\'\\\\u2192\\' in position 35: character maps to <undefined>\\n')]"
+  ],
+  "base--check": {
+   "exit": 1,
+   "writes": []
+  },
+  "base--diff": {
+   "exit": 1,
+   "writes": [
+    "~concepts/src.md"
+   ]
+  },
+  "api": {
+   "exit": 0,
+   "writes": [],
+   "err": ""
+  }
+ },
+ "chain": {
+  "writes": {
+   "okfkb update --check": [],
+   "okfkb update --check --no-links": [],
+   "okfkb update --diff": [],
+   "okfkb update --diff --no-links": [],
+   "okfkb update --check --diff": [],
+   "okfkb update --check --diff --no-links": [],
+   "okf-schema kb update --check": [],
+   "okf-schema kb update --check --no-links": [],
+   "okf-schema kb update --diff": [],
+   "okf-schema kb update --diff --no-links": [],
+   "okf-schema kb update --check --diff": [],
+   "okf-schema kb update --check --diff --no-links": []
+  },
+  "exit": {
+   "okfkb update --check": 1,
+   "okfkb update --check --no-links": 1,
+   "okfkb update --diff": 1,
+   "okfkb update --diff --no-links": 1,
+   "okfkb update --check --diff": 1,
+   "okfkb update --check --diff --no-links": 1,
+   "okf-schema kb update --check": 1,
+   "okf-schema kb update --check --no-links": 1,
+   "okf-schema kb update --diff": 0,
+   "okf-schema kb update --diff --no-links": 0,
+   "okf-schema kb update --check --diff": 0,
+   "okf-schema kb update --check --diff --no-links": 0
+  },
+  "traceback": {
+   "okfkb update --check": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 33: character maps to <undefined>",
+   "okfkb update --check --no-links": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 33: character maps to <undefined>",
+   "okfkb update --diff": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 33: character maps to <undefined>",
+   "okfkb update --diff --no-links": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 33: character maps to <undefined>",
+   "okfkb update --check --diff": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 33: character maps to <undefined>",
+   "okfkb update --check --diff --no-links": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 33: character maps to <undefined>"
+  },
+  "check_stdout": "Superseded links rewritten: 1\n",
+  "check_stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\.venv\\Scripts\\okfkb.exe\\__main__.py\", line 10, in <module>\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\.venv\\Lib\\site-packages\\click\\core.py\", line 1569, in __call__\n    return self.main(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\.venv\\Lib\\site-packages\\click\\core.py\", line 1490, in main\n    rv = self.invoke(ctx)\n         ^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\.venv\\Lib\\site-packages\\click\\core.py\", line 1970, in invoke\n    return _process_result(sub_ctx.command.invoke(sub_ctx))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\.venv\\Lib\\site-packages\\click\\core.py\", line 1353, in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\.venv\\Lib\\site-packages\\click\\core.py\", line 907, in invoke\n    return callback(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\src\\okf_schema\\okfkb\\cli.py\", line 250, in update\n    click.echo(f\"  {rw.source}: {rw.old_target} \\u2192 {rw.new_target}\")\n  File \"C:\\Users\\gaeta\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\.venv\\Lib\\site-packages\\click\\utils.py\", line 345, in echo\n    file.write(out)  # type: ignore\n    ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\gaeta\\scoop\\persist\\uv\\python\\versions\\cpython-3.12-windows-x86_64-none\\Lib\\encodings\\cp1252.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 33: character maps to <undefined>\n",
+  "kb_update_same_as_okfkb": false,
+  "real_exit": 1,
+  "index_line": {
+   "check": "(none)",
+   "diff": "(none)",
+   "real": "(none)"
+  },
+  "index_line_equal": true,
+  "warnings_equal": true,
+  "would_index": [],
+  "real_changed_index": [
+   "concepts/index.md"
+  ],
+  "would_index_equal": false,
+  "would_lint": [],
+  "real_linted": [],
+  "superseded_equal": true,
+  "diff_lacks_index_patch": [
+   "concepts/index.md"
+  ],
+  "diff_lacks_rewrite_header": [],
+  "diff_exit": 1,
+  "check_after_real": [
+   1,
+   "Superseded links rewritten: 1\n"
+  ],
+  "real_exits_base_head": {
+   "update": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "update-nolinks": [
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   "kbupdate": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "index": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "base_head_differences": [
+   "update: output or exit differs: [(1, 'Superseded links rewritten: 1\\n', 'Traceback (most recent call last):\\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\\n  File \"<frozen runpy>\", line 88, in _run_code\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Scripts\\\\okfkb.exe\\\\__main__.py\", line 10, in <module>\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1569, in __call__\\n    return self.main(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1490, in main\\n    rv = self.invoke(ctx)\\n         ^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1970, in invoke\\n    return _process_result(sub_ctx.command.invoke(sub_ctx))\\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1353, in invoke\\n    return ctx.invoke(self.callback, **ctx.params)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 907, in invoke\\n    return callback(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\base\\\\src\\\\okf_schema\\\\okfkb\\\\cli.py\", line 241, in update\\n    click.echo(f\"  {rw.source}: {rw.old_target} \\\\u2192 {rw.new_target}\")\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\utils.py\", line 345, in echo\\n    file.write(out)  # type: ignore\\n    ^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\scoop\\\\persist\\\\uv\\\\python\\\\versions\\\\cpython-3.12-windows-x86_64-none\\\\Lib\\\\encodings\\\\cp1252.py\", line 19, in encode\\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nUnicodeEncodeError: \\'charmap\\' codec can\\'t encode character \\'\\\\u2192\\' in position 33: character maps to <undefined>\\n'), (1, 'Superseded links rewritten: 1\\n', 'Traceback (most recent call last):\\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\\n  File \"<frozen runpy>\", line 88, in _run_code\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Scripts\\\\okfkb.exe\\\\__main__.py\", line 10, in <module>\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1569, in __call__\\n    return self.main(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1490, in main\\n    rv = self.invoke(ctx)\\n         ^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1970, in invoke\\n    return _process_result(sub_ctx.command.invoke(sub_ctx))\\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1353, in invoke\\n    return ctx.invoke(self.callback, **ctx.params)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 907, in invoke\\n    return callback(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\base\\\\src\\\\okf_schema\\\\okfkb\\\\cli.py\", line 241, in update\\n    click.echo(f\"  {rw.source}: {rw.old_target} \\\\u2192 {rw.new_target}\")\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\utils.py\", line 345, in echo\\n    file.write(out)  # type: ignore\\n    ^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\scoop\\\\persist\\\\uv\\\\python\\\\versions\\\\cpython-3.12-windows-x86_64-none\\\\Lib\\\\encodings\\\\cp1252.py\", line 19, in encode\\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nUnicodeEncodeError: \\'charmap\\' codec can\\'t encode character \\'\\\\u2192\\' in position 33: character maps to <undefined>\\n')] // [(1, 'Superseded links rewritten: 1\\n', 'Traceback (most recent call last):\\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\\n  File \"<frozen runpy>\", line 88, in _run_code\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Scripts\\\\okfkb.exe\\\\__main__.py\", line 10, in <module>\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1569, in __call__\\n    return self.main(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1490, in main\\n    rv = self.invoke(ctx)\\n         ^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1970, in invoke\\n    return _process_result(sub_ctx.command.invoke(sub_ctx))\\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1353, in invoke\\n    return ctx.invoke(self.callback, **ctx.params)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 907, in invoke\\n    return callback(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\src\\\\okf_schema\\\\okfkb\\\\cli.py\", line 250, in update\\n    click.echo(f\"  {rw.source}: {rw.old_target} \\\\u2192 {rw.new_target}\")\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\utils.py\", line 345, in echo\\n    file.write(out)  # type: ignore\\n    ^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\scoop\\\\persist\\\\uv\\\\python\\\\versions\\\\cpython-3.12-windows-x86_64-none\\\\Lib\\\\encodings\\\\cp1252.py\", line 19, in encode\\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nUnicodeEncodeError: \\'charmap\\' codec can\\'t encode character \\'\\\\u2192\\' in position 33: character maps to <undefined>\\n'), (1, 'Superseded links rewritten: 1\\n', 'Traceback (most recent call last):\\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\\n  File \"<frozen runpy>\", line 88, in _run_code\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Scripts\\\\okfkb.exe\\\\__main__.py\", line 10, in <module>\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1569, in __call__\\n    return self.main(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1490, in main\\n    rv = self.invoke(ctx)\\n         ^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1970, in invoke\\n    return _process_result(sub_ctx.command.invoke(sub_ctx))\\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1353, in invoke\\n    return ctx.invoke(self.callback, **ctx.params)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 907, in invoke\\n    return callback(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\src\\\\okf_schema\\\\okfkb\\\\cli.py\", line 250, in update\\n    click.echo(f\"  {rw.source}: {rw.old_target} \\\\u2192 {rw.new_target}\")\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\utils.py\", line 345, in echo\\n    file.write(out)  # type: ignore\\n    ^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\scoop\\\\persist\\\\uv\\\\python\\\\versions\\\\cpython-3.12-windows-x86_64-none\\\\Lib\\\\encodings\\\\cp1252.py\", line 19, in encode\\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nUnicodeEncodeError: \\'charmap\\' codec can\\'t encode character \\'\\\\u2192\\' in position 33: character maps to <undefined>\\n')]",
+   "update-nolinks: output or exit differs: [(1, 'Superseded links rewritten: 1\\n', 'Traceback (most recent call last):\\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\\n  File \"<frozen runpy>\", line 88, in _run_code\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Scripts\\\\okfkb.exe\\\\__main__.py\", line 10, in <module>\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1569, in __call__\\n    return self.main(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1490, in main\\n    rv = self.invoke(ctx)\\n         ^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1970, in invoke\\n    return _process_result(sub_ctx.command.invoke(sub_ctx))\\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1353, in invoke\\n    return ctx.invoke(self.callback, **ctx.params)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 907, in invoke\\n    return callback(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\gsemet-foss-planning-surface\\\\projects\\\\okf-schema\\\\changes\\\\4-batch\\\\2-actives\\\\138-okfkb-update-check-writes\\\\work\\\\scratch\\\\verifier\\\\base\\\\src\\\\okf_schema\\\\okfkb\\\\cli.py\", line 241, in update\\n    click.echo(f\"  {rw.source}: {rw.old_target} \\\\u2192 {rw.new_target}\")\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\utils.py\", line 345, in echo\\n    file.write(out)  # type: ignore\\n    ^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\scoop\\\\persist\\\\uv\\\\python\\\\versions\\\\cpython-3.12-windows-x86_64-none\\\\Lib\\\\encodings\\\\cp1252.py\", line 19, in encode\\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nUnicodeEncodeError: \\'charmap\\' codec can\\'t encode character \\'\\\\u2192\\' in position 33: character maps to <undefined>\\n')] // [(1, 'Superseded links rewritten: 1\\n', 'Traceback (most recent call last):\\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\\n  File \"<frozen runpy>\", line 88, in _run_code\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Scripts\\\\okfkb.exe\\\\__main__.py\", line 10, in <module>\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1569, in __call__\\n    return self.main(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1490, in main\\n    rv = self.invoke(ctx)\\n         ^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1970, in invoke\\n    return _process_result(sub_ctx.command.invoke(sub_ctx))\\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 1353, in invoke\\n    return ctx.invoke(self.callback, **ctx.params)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\core.py\", line 907, in invoke\\n    return callback(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\src\\\\okf_schema\\\\okfkb\\\\cli.py\", line 250, in update\\n    click.echo(f\"  {rw.source}: {rw.old_target} \\\\u2192 {rw.new_target}\")\\n  File \"C:\\\\Users\\\\gaeta\\\\Projets\\\\okf-schema.worktrees\\\\batch-05-CR-138\\\\.venv\\\\Lib\\\\site-packages\\\\click\\\\utils.py\", line 345, in echo\\n    file.write(out)  # type: ignore\\n    ^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\gaeta\\\\scoop\\\\persist\\\\uv\\\\python\\\\versions\\\\cpython-3.12-windows-x86_64-none\\\\Lib\\\\encodings\\\\cp1252.py\", line 19, in encode\\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nUnicodeEncodeError: \\'charmap\\' codec can\\'t encode character \\'\\\\u2192\\' in position 33: character maps to <undefined>\\n')]"
+  ],
+  "base--check": {
+   "exit": 1,
+   "writes": [
+    "~concepts/index.md"
+   ]
+  },
+  "base--diff": {
+   "exit": 1,
+   "writes": [
+    "~concepts/index.md",
+    "~concepts/src.md"
+   ]
+  },
+  "api": {
+   "exit": 0,
+   "writes": [],
+   "err": ""
+  }
+ },
+ "nonutf8_root": {
+  "writes": {
+   "okfkb update --check": [],
+   "okfkb update --check --no-links": [],
+   "okfkb update --diff": [],
+   "okfkb update --diff --no-links": [],
+   "okfkb update --check --diff": [],
+   "okfkb update --check --diff --no-links": [],
+   "okf-schema kb update --check": [],
+   "okf-schema kb update --check --no-links": [],
+   "okf-schema kb update --diff": [],
+   "okf-schema kb update --diff --no-links": [],
+   "okf-schema kb update --check --diff": [],
+   "okf-schema kb update --check --diff --no-links": []
+  },
+  "exit": {
+   "okfkb update --check": 1,
+   "okfkb update --check --no-links": 1,
+   "okfkb update --diff": 0,
+   "okfkb update --diff --no-links": 0,
+   "okfkb update --check --diff": 0,
+   "okfkb update --check --diff --no-links": 0,
+   "okf-schema kb update --check": 1,
+   "okf-schema kb update --check --no-links": 1,
+   "okf-schema kb update --diff": 0,
+   "okf-schema kb update --diff --no-links": 0,
+   "okf-schema kb update --check --diff": 0,
+   "okf-schema kb update --check --diff --no-links": 0
+  },
+  "check_stdout": "Index: 1 updated, 0 created, 1 unchanged, 1 skipped\nWould index: <kb>\\concepts\\index.md\nWould lint: <kb>\\concepts\\beta.md\n\n<kb>\\concepts\\alpha.md\n\n<kb>\\concepts\\beta.md\n\n<kb>\\index.md\n",
+  "check_stderr": "  WARNING [W3] No provenance timestamp in '<kb>\\concepts\\alpha.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\n  WARNING [W3] No provenance timestamp in '<kb>\\concepts\\beta.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\n  WARNING [W14] Computed derives_to in '<kb>\\concepts\\beta.md' is stale or missing; expected []. Run 'okfkb update <bundle>'.\n  ERROR   [E1] File '<kb>\\index.md' is not valid UTF-8 (line 1, byte 0xe9), so nothing in it was read. Fix: save the file as UTF-8.\n",
+  "kb_update_same_as_okfkb": false,
+  "real_exit": 0,
+  "index_line": {
+   "check": "Index: 1 updated, 0 created, 1 unchanged, 1 skipped",
+   "diff": "Index: 1 updated, 0 created, 1 unchanged, 1 skipped",
+   "real": "Index: 1 updated, 0 created, 1 unchanged, 1 skipped"
+  },
+  "index_line_equal": true,
+  "warnings_equal": true,
+  "would_index": [
+   "concepts/index.md"
+  ],
+  "real_changed_index": [
+   "concepts/index.md"
+  ],
+  "would_index_equal": true,
+  "would_lint": [
+   "<kb>\\concepts\\beta.md"
+  ],
+  "real_linted": [
+   "<kb>\\concepts\\beta.md"
+  ],
+  "superseded_equal": true,
+  "diff_lacks_index_patch": [
+   "concepts/index.md"
+  ],
+  "diff_lacks_rewrite_header": [],
+  "diff_exit": 0,
+  "check_after_real": [
+   0,
+   "Index: 0 updated, 0 created, 2 unchanged, 1 skipped\nAll files are properly linted.\n\n<kb>\\concepts\\alpha.md\n\n<kb>\\concepts\\beta.md\n\n<kb>\\index.md\n"
+  ],
+  "real_exits_base_head": {
+   "update": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "update-nolinks": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "kbupdate": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "index": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "base_head_differences": [],
+  "base--check": {
+   "exit": 1,
+   "writes": [
+    "~concepts/index.md"
+   ]
+  },
+  "base--diff": {
+   "exit": 0,
+   "writes": [
+    "~concepts/index.md"
+   ]
+  },
+  "api": {
+   "exit": 0,
+   "writes": [],
+   "err": ""
+  }
+ },
+ "nonutf8_sub": {
+  "writes": {
+   "okfkb update --check": [],
+   "okfkb update --check --no-links": [],
+   "okfkb update --diff": [],
+   "okfkb update --diff --no-links": [],
+   "okfkb update --check --diff": [],
+   "okfkb update --check --diff --no-links": [],
+   "okf-schema kb update --check": [],
+   "okf-schema kb update --check --no-links": [],
+   "okf-schema kb update --diff": [],
+   "okf-schema kb update --diff --no-links": [],
+   "okf-schema kb update --check --diff": [],
+   "okf-schema kb update --check --diff --no-links": []
+  },
+  "exit": {
+   "okfkb update --check": 1,
+   "okfkb update --check --no-links": 0,
+   "okfkb update --diff": 0,
+   "okfkb update --diff --no-links": 0,
+   "okfkb update --check --diff": 0,
+   "okfkb update --check --diff --no-links": 0,
+   "okf-schema kb update --check": 1,
+   "okf-schema kb update --check --no-links": 0,
+   "okf-schema kb update --diff": 0,
+   "okf-schema kb update --diff --no-links": 0,
+   "okf-schema kb update --check --diff": 0,
+   "okf-schema kb update --check --diff --no-links": 0
+  },
+  "check_stdout": "Index: 0 updated, 0 created, 2 unchanged, 1 skipped\nWould lint: <kb>\\concepts\\beta.md\n\n<kb>\\concepts\\alpha.md\n\n<kb>\\concepts\\beta.md\n\n<kb>\\concepts\\index.md\n",
+  "check_stderr": "  WARNING [W3] No provenance timestamp in '<kb>\\concepts\\alpha.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\n  WARNING [W3] No provenance timestamp in '<kb>\\concepts\\beta.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\n  WARNING [W14] Computed derives_to in '<kb>\\concepts\\beta.md' is stale or missing; expected []. Run 'okfkb update <bundle>'.\n  ERROR   [E1] File '<kb>\\concepts\\index.md' is not valid UTF-8 (line 1, byte 0xe9), so nothing in it was read. Fix: save the file as UTF-8.\n",
+  "kb_update_same_as_okfkb": false,
+  "real_exit": 0,
+  "index_line": {
+   "check": "Index: 0 updated, 0 created, 2 unchanged, 1 skipped",
+   "diff": "Index: 0 updated, 0 created, 2 unchanged, 1 skipped",
+   "real": "Index: 0 updated, 0 created, 2 unchanged, 1 skipped"
+  },
+  "index_line_equal": true,
+  "warnings_equal": true,
+  "would_index": [],
+  "real_changed_index": [],
+  "would_index_equal": true,
+  "would_lint": [
+   "<kb>\\concepts\\beta.md"
+  ],
+  "real_linted": [
+   "<kb>\\concepts\\beta.md"
+  ],
+  "superseded_equal": true,
+  "diff_lacks_index_patch": [],
+  "diff_lacks_rewrite_header": [],
+  "diff_exit": 0,
+  "check_after_real": [
+   0,
+   "Index: 0 updated, 0 created, 2 unchanged, 1 skipped\nAll files are properly linted.\n\n<kb>\\concepts\\alpha.md\n\n<kb>\\concepts\\beta.md\n\n<kb>\\concepts\\index.md\n"
+  ],
+  "real_exits_base_head": {
+   "update": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "update-nolinks": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "kbupdate": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "index": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "base_head_differences": [],
+  "base--check": {
+   "exit": 1,
+   "writes": []
+  },
+  "base--diff": {
+   "exit": 0,
+   "writes": []
+  },
+  "api": {
+   "exit": 0,
+   "writes": [],
+   "err": ""
+  }
+ },
+ "crlf": {
+  "writes": {
+   "okfkb update --check": [],
+   "okfkb update --check --no-links": [],
+   "okfkb update --diff": [],
+   "okfkb update --diff --no-links": [],
+   "okfkb update --check --diff": [],
+   "okfkb update --check --diff --no-links": [],
+   "okf-schema kb update --check": [],
+   "okf-schema kb update --check --no-links": [],
+   "okf-schema kb update --diff": [],
+   "okf-schema kb update --diff --no-links": [],
+   "okf-schema kb update --check --diff": [],
+   "okf-schema kb update --check --diff --no-links": []
+  },
+  "exit": {
+   "okfkb update --check": 1,
+   "okfkb update --check --no-links": 1,
+   "okfkb update --diff": 0,
+   "okfkb update --diff --no-links": 0,
+   "okfkb update --check --diff": 0,
+   "okfkb update --check --diff --no-links": 0,
+   "okf-schema kb update --check": 1,
+   "okf-schema kb update --check --no-links": 1,
+   "okf-schema kb update --diff": 0,
+   "okf-schema kb update --diff --no-links": 0,
+   "okf-schema kb update --check --diff": 0,
+   "okf-schema kb update --check --diff --no-links": 0
+  },
+  "check_stdout": "Index: 1 updated, 0 created, 2 unchanged, 0 skipped\nWould index: <kb>\\concepts\\index.md\nWould lint: <kb>\\concepts\\beta.md\n\n<kb>\\concepts\\alpha.md\n\n<kb>\\concepts\\beta.md\n",
+  "check_stderr": "  WARNING [W3] No provenance timestamp in '<kb>\\concepts\\alpha.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\n  WARNING [W3] No provenance timestamp in '<kb>\\concepts\\beta.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\n  WARNING [W14] Computed derives_to in '<kb>\\concepts\\beta.md' is stale or missing; expected []. Run 'okfkb update <bundle>'.\n",
+  "kb_update_same_as_okfkb": false,
+  "real_exit": 0,
+  "index_line": {
+   "check": "Index: 1 updated, 0 created, 2 unchanged, 0 skipped",
+   "diff": "Index: 1 updated, 0 created, 2 unchanged, 0 skipped",
+   "real": "Index: 1 updated, 0 created, 2 unchanged, 0 skipped"
+  },
+  "index_line_equal": true,
+  "warnings_equal": true,
+  "would_index": [
+   "concepts/index.md"
+  ],
+  "real_changed_index": [
+   "concepts/index.md"
+  ],
+  "would_index_equal": true,
+  "would_lint": [
+   "<kb>\\concepts\\beta.md"
+  ],
+  "real_linted": [
+   "<kb>\\concepts\\beta.md"
+  ],
+  "superseded_equal": true,
+  "diff_lacks_index_patch": [
+   "concepts/index.md"
+  ],
+  "diff_lacks_rewrite_header": [],
+  "diff_exit": 0,
+  "check_after_real": [
+   0,
+   "Index: 0 updated, 0 created, 3 unchanged, 0 skipped\nAll files are properly linted.\n\n<kb>\\concepts\\alpha.md\n\n<kb>\\concepts\\beta.md\n"
+  ],
+  "real_exits_base_head": {
+   "update": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "update-nolinks": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "kbupdate": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "index": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "base_head_differences": [],
+  "base--check": {
+   "exit": 1,
+   "writes": [
+    "~concepts/index.md"
+   ]
+  },
+  "base--diff": {
+   "exit": 0,
+   "writes": [
+    "~concepts/index.md"
+   ]
+  },
+  "api": {
+   "exit": 0,
+   "writes": [],
+   "err": ""
+  }
+ },
+ "unicode": {
+  "writes": {
+   "okfkb update --check": [],
+   "okfkb update --check --no-links": [],
+   "okfkb update --diff": [],
+   "okfkb update --diff --no-links": [],
+   "okfkb update --check --diff": [],
+   "okfkb update --check --diff --no-links": [],
+   "okf-schema kb update --check": [],
+   "okf-schema kb update --check --no-links": [],
+   "okf-schema kb update --diff": [],
+   "okf-schema kb update --diff --no-links": [],
+   "okf-schema kb update --check --diff": [],
+   "okf-schema kb update --check --diff --no-links": []
+  },
+  "exit": {
+   "okfkb update --check": 1,
+   "okfkb update --check --no-links": 1,
+   "okfkb update --diff": 1,
+   "okfkb update --diff --no-links": 1,
+   "okfkb update --check --diff": 1,
+   "okfkb update --check --diff --no-links": 1,
+   "okf-schema kb update --check": 1,
+   "okf-schema kb update --check --no-links": 1,
+   "okf-schema kb update --diff": 0,
+   "okf-schema kb update --diff --no-links": 0,
+   "okf-schema kb update --check --diff": 0,
+   "okf-schema kb update --check --diff --no-links": 0
+  },
+  "traceback": {
+   "okfkb update --diff": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 532: character maps to <undefined>",
+   "okfkb update --diff --no-links": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 532: character maps to <undefined>",
+   "okfkb update --check --diff": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 532: character maps to <undefined>",
+   "okfkb update --check --diff --no-links": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 532: character maps to <undefined>"
+  },
+  "check_stdout": "Index: 1 updated, 0 created, 2 unchanged, 0 skipped\nWould index: <kb>\\concepts\\index.md\nWould lint: <kb>\\concepts\\u.md\n\n<kb>\\concepts\\alpha.md\n\n<kb>\\concepts\\u.md\n",
+  "check_stderr": "  WARNING [W3] No provenance timestamp in '<kb>\\concepts\\alpha.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\n  WARNING [W3] No provenance timestamp in '<kb>\\concepts\\u.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\n  WARNING [W14] Computed derives_to in '<kb>\\concepts\\u.md' is stale or missing; expected []. Run 'okfkb update <bundle>'.\n",
+  "kb_update_same_as_okfkb": false,
+  "real_exit": 0,
+  "index_line": {
+   "check": "Index: 1 updated, 0 created, 2 unchanged, 0 skipped",
+   "diff": "Index: 1 updated, 0 created, 2 unchanged, 0 skipped",
+   "real": "Index: 1 updated, 0 created, 2 unchanged, 0 skipped"
+  },
+  "index_line_equal": true,
+  "warnings_equal": true,
+  "would_index": [
+   "concepts/index.md"
+  ],
+  "real_changed_index": [
+   "concepts/index.md"
+  ],
+  "would_index_equal": true,
+  "would_lint": [
+   "<kb>\\concepts\\u.md"
+  ],
+  "real_linted": [
+   "<kb>\\concepts\\u.md"
+  ],
+  "superseded_equal": true,
+  "diff_lacks_index_patch": [
+   "concepts/index.md"
+  ],
+  "diff_lacks_rewrite_header": [],
+  "diff_exit": 1,
+  "check_after_real": [
+   0,
+   "Index: 0 updated, 0 created, 3 unchanged, 0 skipped\nAll files are properly linted.\n\n<kb>\\concepts\\alpha.md\n\n<kb>\\concepts\\u.md\n"
+  ],
+  "real_exits_base_head": {
+   "update": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "update-nolinks": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "kbupdate": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "index": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "base_head_differences": [],
+  "base--check": {
+   "exit": 1,
+   "writes": [
+    "~concepts/index.md"
+   ]
+  },
+  "base--diff": {
+   "exit": 1,
+   "writes": [
+    "~concepts/index.md"
+   ]
+  },
+  "api": {
+   "exit": 0,
+   "writes": [],
+   "err": ""
+  }
+ },
+ "author_links": {
+  "writes": {
+   "okfkb update --check": [],
+   "okfkb update --check --no-links": [],
+   "okfkb update --diff": [],
+   "okfkb update --diff --no-links": [],
+   "okfkb update --check --diff": [],
+   "okfkb update --check --diff --no-links": [],
+   "okf-schema kb update --check": [],
+   "okf-schema kb update --check --no-links": [],
+   "okf-schema kb update --diff": [],
+   "okf-schema kb update --diff --no-links": [],
+   "okf-schema kb update --check --diff": [],
+   "okf-schema kb update --check --diff --no-links": []
+  },
+  "exit": {
+   "okfkb update --check": 1,
+   "okfkb update --check --no-links": 1,
+   "okfkb update --diff": 0,
+   "okfkb update --diff --no-links": 0,
+   "okfkb update --check --diff": 0,
+   "okfkb update --check --diff --no-links": 0,
+   "okf-schema kb update --check": 1,
+   "okf-schema kb update --check --no-links": 1,
+   "okf-schema kb update --diff": 0,
+   "okf-schema kb update --diff --no-links": 0,
+   "okf-schema kb update --check --diff": 0,
+   "okf-schema kb update --check --diff --no-links": 0
+  },
+  "check_stdout": "Index: 2 updated, 1 created, 2 unchanged, 0 skipped\nWould index: <kb>\\index.md\nWould index: <kb>\\newdir\\index.md\nWould index: <kb>\\newdir\\z\\index.md\nWould lint: <kb>\\newdir\\leaf.md\nWould lint: <kb>\\newdir\\z\\z.md\n\n<kb>\\concepts\\alpha.md\n\n<kb>\\index.md\n\n<kb>\\newdir\\index.md\n\n<kb>\\newdir\\leaf.md\n\n<kb>\\newdir\\z\n\n<kb>\\newdir\\z\\z.md\n",
+  "check_stderr": "Warning: index.md: entry 'Sub' links 'newdir/z/index.md', which reaches no concept; kept as written\nWarning: index.md: entry 'Nope' links 'nope/', which reaches no concept; kept as written\nWarning: newdir/index.md: entry 'Gone' links '../gone.md', which reaches no concept; kept as written\nWarning: newdir/index.md: entry 'Later' links './z/index.md', which reaches no concept; kept as written\n  WARNING [W3] No provenance timestamp in '<kb>\\concepts\\alpha.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\n  WARNING [W2] Broken cross-link 'newdir/z/index.md' in '<kb>\\index.md': no such file in the bundle. Fix: point the link at an existing file of the bundle, or remove the link.\n  WARNING [W2] Broken cross-link 'nope/' in '<kb>\\index.md': no such file in the bundle. Fix: point the link at an existing file of the bundle, or remove the link.\n  WARNING [W2] Broken cross-link '../gone.md' in '<kb>\\newdir\\index.md': no such file in the bundle. Fix: point the link at an existing file of the bundle, or remove the link.\n  WARNING [W2] Broken cross-link './z/index.md' in '<kb>\\newdir\\index.md': no such file in the bundle. Fix: point the link at an existing file of the bundle, or remove the link.\n  WARNING [W3] No provenance timestamp in '<kb>\\newdir\\leaf.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\n  WARNING [W14] Computed derives_to in '<kb>\\newdir\\leaf.md' is stale or missing; expected []. Run 'okfkb update <bundle>'.\n  WARNING [W4] No 'index.md' in directory 'newdir\\z'. Fix: run 'okf-schema index --path <bundle>' to create it, or add the file by hand.\n  WARNING [W3] No provenance timestamp in '<kb>\\newdir\\z\\z.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.\n  WARNING [W14] Computed derives_to in '<kb>\\newdir\\z\\z.md' is stale or missing; expected []. Run 'okfkb update <bundle>'.\n",
+  "kb_update_same_as_okfkb": false,
+  "real_exit": 0,
+  "index_line": {
+   "check": "Index: 2 updated, 1 created, 2 unchanged, 0 skipped",
+   "diff": "Index: 2 updated, 1 created, 2 unchanged, 0 skipped",
+   "real": "Index: 2 updated, 1 created, 2 unchanged, 0 skipped"
+  },
+  "index_line_equal": true,
+  "warnings_equal": true,
+  "would_index": [
+   "index.md",
+   "newdir/index.md",
+   "newdir/z/index.md"
+  ],
+  "real_changed_index": [
+   "index.md",
+   "newdir/index.md",
+   "newdir/z/index.md"
+  ],
+  "would_index_equal": true,
+  "would_lint": [
+   "<kb>\\newdir\\leaf.md",
+   "<kb>\\newdir\\z\\z.md"
+  ],
+  "real_linted": [
+   "<kb>\\newdir\\leaf.md",
+   "<kb>\\newdir\\z\\z.md"
+  ],
+  "superseded_equal": true,
+  "diff_lacks_index_patch": [
+   "index.md",
+   "newdir/index.md",
+   "newdir/z/index.md"
+  ],
+  "diff_lacks_rewrite_header": [],
+  "diff_exit": 0,
+  "check_after_real": [
+   0,
+   "Index: 0 updated, 0 created, 5 unchanged, 0 skipped\nAll files are properly linted.\n\n<kb>\\concepts\\alpha.md\n\n<kb>\\index.md\n\n<kb>\\newdir\\index.md\n\n<kb>\\newdir\\leaf.md\n\n<kb>\\newdir\\z\\z.md\n"
+  ],
+  "real_exits_base_head": {
+   "update": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "update-nolinks": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "kbupdate": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "index": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "base_head_differences": [],
+  "base--check": {
+   "exit": 1,
+   "writes": [
+    "+newdir/z/index.md",
+    "~index.md",
+    "~newdir/index.md"
+   ]
+  },
+  "base--diff": {
+   "exit": 0,
+   "writes": [
+    "+newdir/z/index.md",
+    "~index.md",
+    "~newdir/index.md"
+   ]
+  },
+  "api": {
+   "exit": 0,
+   "writes": [],
+   "err": ""
+  }
+ },
+ "ex_ai": {
+  "writes": {
+   "okfkb update --check": [],
+   "okfkb update --check --no-links": [],
+   "okfkb update --diff": [],
+   "okfkb update --diff --no-links": [],
+   "okfkb update --check --diff": [],
+   "okfkb update --check --diff --no-links": [],
+   "okf-schema kb update --check": [],
+   "okf-schema kb update --check --no-links": [],
+   "okf-schema kb update --diff": [],
+   "okf-schema kb update --diff --no-links": [],
+   "okf-schema kb update --check --diff": [],
+   "okf-schema kb update --check --diff --no-links": []
+  },
+  "exit": {
+   "okfkb update --check": 0,
+   "okfkb update --check --no-links": 0,
+   "okfkb update --diff": 0,
+   "okfkb update --diff --no-links": 0,
+   "okfkb update --check --diff": 0,
+   "okfkb update --check --diff --no-links": 0,
+   "okf-schema kb update --check": 0,
+   "okf-schema kb update --check --no-links": 0,
+   "okf-schema kb update --diff": 0,
+   "okf-schema kb update --diff --no-links": 0,
+   "okf-schema kb update --check --diff": 0,
+   "okf-schema kb update --check --diff --no-links": 0
+  },
+  "check_stdout": "Index: 0 updated, 0 created, 5 unchanged, 0 skipped\nAll files are properly linted.\n",
+  "check_stderr": "",
+  "kb_update_same_as_okfkb": true,
+  "real_exit": 0,
+  "index_line": {
+   "check": "Index: 0 updated, 0 created, 5 unchanged, 0 skipped",
+   "diff": "Index: 0 updated, 0 created, 5 unchanged, 0 skipped",
+   "real": "Index: 0 updated, 0 created, 5 unchanged, 0 skipped"
+  },
+  "index_line_equal": true,
+  "warnings_equal": true,
+  "would_index": [],
+  "real_changed_index": [],
+  "would_index_equal": true,
+  "would_lint": [],
+  "real_linted": [],
+  "superseded_equal": true,
+  "diff_lacks_index_patch": [],
+  "diff_lacks_rewrite_header": [],
+  "diff_exit": 0,
+  "check_after_real": [
+   0,
+   "Index: 0 updated, 0 created, 5 unchanged, 0 skipped\nAll files are properly linted.\n"
+  ],
+  "real_exits_base_head": {
+   "update": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "update-nolinks": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "kbupdate": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "index": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "base_head_differences": [],
+  "base--check": {
+   "exit": 0,
+   "writes": []
+  },
+  "base--diff": {
+   "exit": 0,
+   "writes": []
+  },
+  "api": {
+   "exit": 0,
+   "writes": [],
+   "err": ""
+  }
+ },
+ "ex_okfkb": {
+  "writes": {
+   "okfkb update --check": [],
+   "okfkb update --check --no-links": [],
+   "okfkb update --diff": [],
+   "okfkb update --diff --no-links": [],
+   "okfkb update --check --diff": [],
+   "okfkb update --check --diff --no-links": [],
+   "okf-schema kb update --check": [],
+   "okf-schema kb update --check --no-links": [],
+   "okf-schema kb update --diff": [],
+   "okf-schema kb update --diff --no-links": [],
+   "okf-schema kb update --check --diff": [],
+   "okf-schema kb update --check --diff --no-links": []
+  },
+  "exit": {
+   "okfkb update --check": 0,
+   "okfkb update --check --no-links": 0,
+   "okfkb update --diff": 0,
+   "okfkb update --diff --no-links": 0,
+   "okfkb update --check --diff": 0,
+   "okfkb update --check --diff --no-links": 0,
+   "okf-schema kb update --check": 0,
+   "okf-schema kb update --check --no-links": 0,
+   "okf-schema kb update --diff": 0,
+   "okf-schema kb update --diff --no-links": 0,
+   "okf-schema kb update --check --diff": 0,
+   "okf-schema kb update --check --diff --no-links": 0
+  },
+  "check_stdout": "Index: 0 updated, 0 created, 4 unchanged, 0 skipped\nAll files are properly linted.\n",
+  "check_stderr": "",
+  "kb_update_same_as_okfkb": true,
+  "real_exit": 0,
+  "index_line": {
+   "check": "Index: 0 updated, 0 created, 4 unchanged, 0 skipped",
+   "diff": "Index: 0 updated, 0 created, 4 unchanged, 0 skipped",
+   "real": "Index: 0 updated, 0 created, 4 unchanged, 0 skipped"
+  },
+  "index_line_equal": true,
+  "warnings_equal": true,
+  "would_index": [],
+  "real_changed_index": [],
+  "would_index_equal": true,
+  "would_lint": [],
+  "real_linted": [],
+  "superseded_equal": true,
+  "diff_lacks_index_patch": [],
+  "diff_lacks_rewrite_header": [],
+  "diff_exit": 0,
+  "check_after_real": [
+   0,
+   "Index: 0 updated, 0 created, 4 unchanged, 0 skipped\nAll files are properly linted.\n"
+  ],
+  "real_exits_base_head": {
+   "update": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "update-nolinks": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "kbupdate": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "index": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "base_head_differences": [],
+  "base--check": {
+   "exit": 0,
+   "writes": []
+  },
+  "base--diff": {
+   "exit": 0,
+   "writes": []
+  },
+  "api": {
+   "exit": 0,
+   "writes": [],
+   "err": ""
+  }
+ },
+ "ex_specific": {
+  "writes": {
+   "okfkb update --check": [],
+   "okfkb update --check --no-links": [],
+   "okfkb update --diff": [],
+   "okfkb update --diff --no-links": [],
+   "okfkb update --check --diff": [],
+   "okfkb update --check --diff --no-links": [],
+   "okf-schema kb update --check": [],
+   "okf-schema kb update --check --no-links": [],
+   "okf-schema kb update --diff": [],
+   "okf-schema kb update --diff --no-links": [],
+   "okf-schema kb update --check --diff": [],
+   "okf-schema kb update --check --diff --no-links": []
+  },
+  "exit": {
+   "okfkb update --check": 1,
+   "okfkb update --check --no-links": 1,
+   "okfkb update --diff": 0,
+   "okfkb update --diff --no-links": 0,
+   "okfkb update --check --diff": 0,
+   "okfkb update --check --diff --no-links": 0,
+   "okf-schema kb update --check": 1,
+   "okf-schema kb update --check --no-links": 1,
+   "okf-schema kb update --diff": 0,
+   "okf-schema kb update --diff --no-links": 0,
+   "okf-schema kb update --check --diff": 0,
+   "okf-schema kb update --check --diff --no-links": 0
+  },
+  "check_stdout": "Index: 0 updated, 1 created, 0 unchanged, 0 skipped\nWould index: <kb>\\index.md\n\n<kb>\\README.md\n",
+  "check_stderr": "  WARNING [W19] File '<kb>\\README.md' is not a concept: it has no YAML frontmatter. It is left out of the bundle's relations (list, search, graph, backlinks, indexes). Fix: add frontmatter with a 'type' field to make it a concept.\n",
+  "kb_update_same_as_okfkb": true,
+  "real_exit": 0,
+  "index_line": {
+   "check": "Index: 0 updated, 1 created, 0 unchanged, 0 skipped",
+   "diff": "Index: 0 updated, 1 created, 0 unchanged, 0 skipped",
+   "real": "Index: 0 updated, 1 created, 0 unchanged, 0 skipped"
+  },
+  "index_line_equal": true,
+  "warnings_equal": true,
+  "would_index": [
+   "index.md"
+  ],
+  "real_changed_index": [
+   "index.md"
+  ],
+  "would_index_equal": true,
+  "would_lint": [],
+  "real_linted": [],
+  "superseded_equal": true,
+  "diff_lacks_index_patch": [],
+  "diff_lacks_rewrite_header": [],
+  "diff_exit": 0,
+  "check_after_real": [
+   0,
+   "Index: 0 updated, 0 created, 1 unchanged, 0 skipped\nAll files are properly linted.\n\n<kb>\\README.md\n"
+  ],
+  "real_exits_base_head": {
+   "update": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "update-nolinks": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "kbupdate": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "index": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "base_head_differences": [],
+  "base--check": {
+   "exit": 0,
+   "writes": [
+    "+index.md"
+   ]
+  },
+  "base--diff": {
+   "exit": 0,
+   "writes": [
+    "+index.md"
+   ]
+  },
+  "api": {
+   "exit": 0,
+   "writes": [],
+   "err": ""
+  }
+ }
+}
