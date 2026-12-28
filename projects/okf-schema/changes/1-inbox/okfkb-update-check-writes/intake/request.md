@@ -1,0 +1,3 @@
+# okfkb update --check and --diff write index.md files
+
+Found while verifying CR-137 (PR #121, 2026-12-28), present before it: okfkb update --check and --diff, which should only report, still write the index.md files. To check first: which files, and what okf-schema lint --check does. Also small: an unreadable tiers/_schema/base.schema.yaml gives 'missing requirement schema' without the W17 cause, as a syntax error in that file does.
