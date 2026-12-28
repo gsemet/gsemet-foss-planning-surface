@@ -68,12 +68,12 @@ Workers on Claude Code and T3 Code issue a few more small calls on a long comman
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [ ] Local gates at `142ffb2`: `just check-changed origin/main`: pass; long gate on Windows running
+- [ ] Evidence: the long-run proofs, not run yet
+- [x] Review: approved at `142ffb2`
+- [ ] Verified at `142ffb2`
+- [ ] CI green at `142ffb2`
 
 </details>
 
