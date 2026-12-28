@@ -1,58 +1,59 @@
 # Description check, CR-137, PR 121
 
-Result: NOT VERIFIED
+Result: VERIFIED
 Head: 2b14e9edf0cc5e1bb4b04f8e9ddb1e55261c15b2
-Failed: D1 `okf-schema`/`okfkb` bullet: "both faults give E1" is false for an impossible date in index.md or log.md
-Failed: D2 `okfreq` bullet: "exit 1, with nothing changed" is false for move and purge with a log.md that is not UTF-8
-Failed: D3 a delivered fix is unmentioned: Base.schema.yaml with a syntax error no longer gives a traceback
+open: none
 
-## Failed items
+## How it was checked
 
-Posted body read with `gh pr view 121` (head `2b14e9e`), judged SHA `2b14e9edf0cc5e1bb4b04f8e9ddb1e55261c15b2`.
+Judged SHA of every item: `2b14e9edf0cc5e1bb4b04f8e9ddb1e55261c15b2`. Only D1, D2, D3 and the text changed since `scratch/pr-body.checked-1.md`. "base" is the sources of `a1b286d`.
 
-D1. Posted: "both faults give `E1` on the file". `verify.md` C3 shows otherwise at this head, and the specification (decision 5, "The messages") asks for it:
+- `gh pr view 121 --json headRefOid,body`, diffed with `work/pr-body.md`: same head, same text; the only difference is the attribution line at the end.
+- `python verifier/probes/desc.py <worktree> scratch/desc-base.tar scratch/desc` (head and base imports checked by the script).
+- `python verifier/probes/desc2.py <worktree> scratch/desc/base/src scratch/desc2`, exit 0.
 
-```
-                  validate      lint          okfkb validate  okfkb update
-root-index-date   x0 W25        x0 W25        x1 W25          x0 W25
-sub-index-date    x1 E3         x0 E3 (b:TB)  x1 E3           x0 E3 (b:TB)
-log-date          x1 E3         x0 E3 (b:TB)  x1 E3           x0 E3 (b:TB)
-```
+## Items
 
-D2. Posted: "`okfreq`: the same faults give one `Error:` line with the file and the cause, exit 1, with nothing changed". `verify.md` C8 already says `move --yes` and `purge --yes` run with such a log. Run again, `verifier/probes/desc.py`:
+D1: VERIFIED. `okf-schema`/`okfkb` bullet. `desc2.py`, root `index.md`, `sub/index.md`, `log.md`; not UTF-8 or `when: 2026-13-45`; every file kept its bytes.
 
 ```
-log latin1: move --yes       head x0 tb=False written=5
-log latin1: move --yes       base x0 tb=False written=5
+                    okf-schema validate   okf-schema lint    okfkb validate    okfkb update
+3 files, latin-1    x1 E1  b: TB          x0 E1  b: TB       x1 E1  b: TB      x0 E1  b: TB
+index.md, date      x0 W25 b: x0 W25      x0 W25 b: x0 W25   x1 W25 b: x1 W25  x0 W25 b: x0 W25
+sub/index.md, date  x1 E3  b: x1 E3       x0 E3  b: TB       x1 E3  b: x1 E3   x0 E3  b: TB
+log.md, date        x1 E3  b: x1 E3       x0 E3  b: TB       x1 E3  b: x1 E3   x0 E3  b: TB
 ```
 
-D3. The description speaks of syntax errors only as the existing behaviour to match. At the base, a plain syntax error in `_schema/Base.schema.yaml` (no unreadable file) stopped two commands; the head fixes it (`okfkb/derivations.py`, `supports_derivation_graph`; specification, schema table, row 2). `verifier/probes/desc.py`, base `a1b286d` sources:
+The concept sentence of the bullet: carried from 2b14e9e: `verify.md` C1 to C4, same head, sentence only narrowed to concepts.
+
+D2: VERIFIED. `okfreq` bullet. `desc2.py`, head.
 
 ```
-okfkb validate               head x1 tb=False written=0
-      WARNING [W17] schema file 'Base.schema.yaml' cannot be parsed: ...
-okfkb validate               base x1 tb=True written=0
-okfkb update                 head x0 tb=False written=1
-      WARNING [W17] schema file 'Base.schema.yaml' cannot be parsed: ...
-okfkb update                 base x1 tb=True written=1
+requirement, latin-1 and date: validate, lint, status, generate-report   x1 tb=False lines=1 Error=1 written=0
+tiers/log.md, tiers/index.md, tiers/swrs/index.md, latin-1, same four    x1 tb=False lines=1 Error=1 written=0 names-file=True
+log latin1 move    x0 tb=False written=5 log-changed=True old-lines-kept=True bad-byte-kept=True
+log latin1 purge   x0 tb=False written=4 log-changed=True old-lines-kept=True bad-byte-kept=True
+in-file latin1     x1 tb=False lines=1 Error=1 written=0
+init --force latin1 x1 tb=False lines=1 Error=1 written=0 names-file=True
 ```
 
-## Passed
+`move` and `purge` append their entry and keep the old bytes. "`retire` now reads `log.md` before it deletes anything": carried from 2b14e9e: `verify.md` C8.
 
-- Rendering: sections, lists and check boxes are whole; no image, no fold.
-- Title and Type of Change agree with the diff.
-- Checklist: gate `20261228-064212.log` passes at this head; `tests/test_unreadable_files.py` is in the diff; `sphinx-build -W` is in `verify.md`, "Also asked".
-- Known gaps: both are in `verify.md`, "Also asked". No `UNVERIFIED` claim, no uncaptured pair, no `STALE` mark.
-- Review: the chantier log holds the approval at dbd3f99 and of the move to 2b14e9e; `git diff --stat dbd3f99 2b14e9e` is `CHANGELOG.md | 1 +`.
-- CI: `gh pr checks 121`: preflight 3.12 and 3.13, windows-latest and macos pass; two publish jobs skipped.
-- No `issue:` line in the CR folder's own files.
+D3: VERIFIED. The `Base.schema.yaml` bullet is there. `desc.py`, a syntax error in `_schema/Base.schema.yaml`:
 
-## Wording
+```
+okfkb validate   head x1 tb=False written=0   WARNING [W17] schema file 'Base.schema.yaml' cannot be parsed: ...
+okfkb validate   base x1 tb=True  written=0
+okfkb update     head x0 tb=False written=1   WARNING [W17] schema file 'Base.schema.yaml' cannot be parsed: ...
+okfkb update     base x1 tb=True  written=1
+```
 
-Wording: Description: "**`okf-schema` and `okfkb`:** both faults give `E1` on the file" -> "**`okf-schema` and `okfkb`:** on a concept, both faults give `E1` on the file" and, at the end of the bullet, "An `index.md` or `log.md` that is not UTF-8 gives `E1` where the command reads it. An impossible date there keeps `W25` (root `index.md`) or `E3` (the others), and `lint` and `okfkb update` now report `E3` instead of a traceback."
+"`update` leaves `derives_to` as written": carried from 2b14e9e: `verify.md` C10, syntax fault included.
 
-Wording: Description: "**`okfreq`:** the same faults give one `Error:` line with the file and the cause, exit 1, with nothing changed." -> "**`okfreq`:** a requirement with either fault gives one `Error:` line with the file and the cause, exit 1, with nothing changed. So do `validate`, `lint`, `status` and `generate-report` on an `index.md` or `log.md` under `tiers/` that is not UTF-8, and `in-file` and `init --force` on their file. `move` and `purge` still run with such a `log.md` and keep its bytes."
+## Changed text outside D1 to D3
 
-Wording: Description: "" -> "- **`Base.schema.yaml`:** a syntax error in a knowledge base's `_schema/Base.schema.yaml` no longer stops `okfkb validate` and `update` with a traceback; they give `W17`, and `update` leaves `derives_to` as written."
+- Blast radius, "The reading of bundle, schema and configuration files changed in all three CLIs": carried from 2b14e9e: `verify.md` C4, C7, C10 show the three CLIs.
 
-Wording: Blast radius: "One reading rule is now used by every command that reads bundle, schema or configuration files." -> "The reading of bundle, schema and configuration files changed in all three CLIs." (`show` prints the stored bytes and does not use the rule.)
+## Carried
+
+Rendering, title, Type of Change, Checklist, Known gaps, Review, CI and the missing `issue:` line: carried from 2b14e9e: that text and the head are unchanged since the first check.
