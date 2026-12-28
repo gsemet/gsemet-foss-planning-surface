@@ -74,10 +74,10 @@ is open shows at the next opening.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: 
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] New or changed tests (the failed-accept test fails on the previous code)
+- [ ] Local gates at `2abebe7`: the long gate `scenario` passes. `just check-changed` on the same code before the commit: 5406 passed, 39 skipped, and 2 timing tests failed on a fully loaded machine (WebSocket waiting limit, griller stop); both also failed in reruns on the base branch.
+- [ ] Evidence: before at `3988a0c`, after measured on the change before its last fix of the failed-accept path
+- [x] Review: approved at `2abebe7`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
@@ -86,3 +86,5 @@ is open shows at the next opening.
 ## Internal references
 
 CR-700.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
