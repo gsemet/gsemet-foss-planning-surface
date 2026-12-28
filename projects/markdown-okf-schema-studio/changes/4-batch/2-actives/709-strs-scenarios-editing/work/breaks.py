@@ -37,7 +37,7 @@ for name, source, old, new, tests in spec["BREAKS"]:
             errors = [line for line in output.splitlines() if "error" in line][:3]
             print(f"== {name}: compile failed: {errors}")
         files = " ".join("out/test/" + test.removesuffix(".ts") + ".js" for test in tests)
-        code, output = run(f"fnm exec -- node --test {files}")
+        code, output = run(f"fnm exec -- node --import ./scripts/register-myst-patches.mjs --test --test-timeout=60000 {files}")
         print(f"== {name}: {'STILL PASSES' if code == 0 else 'fails'}")
         tail = output.split("failing tests:", 1)
         if code != 0 and len(tail) == 2:
