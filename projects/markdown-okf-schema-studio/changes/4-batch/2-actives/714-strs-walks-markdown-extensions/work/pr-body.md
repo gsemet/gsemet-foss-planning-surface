@@ -41,7 +41,7 @@ The owner agreed to this text, word for word, on 2026-12-26.
 - The walk bench gives a reading of the changes the host made to the document.
 - Scenarios without a test are marked, completed or written, and markers that named the wrong scenario are moved or removed.
 - A test shows that a bold marker works in any letter case.
-- The verification notes of four requirements name the right tests.
+- The verification notes of five requirements name the right tests.
 
 ## Impacts
 
@@ -70,17 +70,18 @@ Grade: 1. Tests and requirement files.
   | No own undo step asked (`session/features/sourceEdits.ts`) | Radio choice | the change was not asked as its own undo step |
 
 - [x] No walk posts a page message, uses a test hook, or calls a controller or a session: at 3902dd0 (carried from 6e39056), `grep -nE "postMessage|__[A-Za-z]|testHook|test-hook|dispatch(Event)?\(|\.handle\(|controller|session|executeCommand|sendRequest|fake"` over the new walk, reading and acceptance files finds only Node's `__dirname`.
-- [ ] Real VS Code: the `gfm` acceptance group passed locally on Windows; the CI run is pending.
-- [ ] Walks in CI (36 pass locally, none skipped; the new walks take 1.9 s and 0.45 s)
+- [x] Real VS Code, at fbb2a7e ([heavy run](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52267279861), green): `acceptance (gfm)` passed (62 s job, its limit is 5 minutes; the new step takes 2.1 s) and so did the three `integration` jobs, the radio choice step included. The run's `gfm` artifact holds a screenshot of the three panels and the two coloured spans.
+- [x] Walks in CI, at fbb2a7e: 36 pass, none skipped; the new walks take 1.1 s and 0.5 s. `visual-3` took 293 s on `main` and 329 s here, under the 540 s threshold.
+- [x] Requirements site built at fbb2a7e: both use case pages list a file under "Tested by" and under "Accepted by".
 - [x] Requirements: markers added and moved, `just requirements-update`, dated log entry. Every scenario of the area has a test marker.
 - [x] Changelog: No user-facing change
 - [x] Local gates: at fbb2a7e (carried from 4d591a0), every `just check` step passed except `unit`, where one browser test timed out under load; `just unit` then passed (9001 pass, 0 fail). `just ci-viewer-graph` passed. `just integration` on Windows, on 3902dd0 content, was stopped by its launch time limit after the checkbox and radio choice tests had passed.
 - [x] Review: approved, committed as fbb2a7e (carried from 4d591a0)
-- [ ] CI green
+- [x] CI green at fbb2a7e
 
 ## Known gaps
 
-- **UNVERIFIED:** the whole `integration` suite has not run here; it runs in CI on demand.
+- In real VS Code, the check that the page requests nothing from another site is proved with a request made from the VS Code window, not from inside the preview.
 
 ## Internal references
 
