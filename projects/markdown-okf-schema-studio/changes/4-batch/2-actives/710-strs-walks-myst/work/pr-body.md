@@ -42,7 +42,7 @@ The steps of the path "Read a captioned listing" (StRS MYST-001 S1) are written:
 | 001 S2 | written | mystScenarios |
 | 001 S4 | written | mystScenarios |
 | 002 S3 | written | mystScenarios |
-| 003 S2 | not marked | see Known gaps |
+| 003 S2 | reworded to the product, completed | mystScenarios |
 | 003 S7 | marked, written | mystFeatures, mystScenarios |
 | 004 S1 | written | mystScenarios |
 | 005 S5 | marked, completed | mystFeatures, mystScenarios |
@@ -163,11 +163,12 @@ Grade: 2
 
 - Rendering bugs found while writing the tests are fixed here, with a test each, instead of being left for later.
 - A GitHub alert now ends at a closing context tag written right under it, which differs from CommonMark; SwRS GFM-015 states it in a new sentence and scenario S8.
+- Two requirement rows that contradicted the product are corrected, the behaviour unchanged: emphasized lines are given by the displayed numbers (SwRS MYST-002 S2), and an unregistered directive name shows the "not available outside a full build" block (SwRS MYST-003 S2).
 - The acceptance job keeps the time limits already measured on the base branch.
 
 ## Known gaps
 
-- Two requirement rows still contradict the product and are to be corrected before merge: SwRS MYST-002 S2 (`:emphasize-lines:` with `:lineno-start:`), and SwRS MYST-003 S2, which also has no test marker yet: it says an unregistered directive name gives a panel titled "Admonition", while the product shows the "not available outside a full build" block, as another requirement asks.
+- A `{code-cell}` block shows a stray `+++` line above its code, as on the base branch.
 - The new acceptance scenario SwRS GFM-015 S8 is proposed, not yet reviewed.
 - Some text that the base branch showed inside a block it drew wrongly can now be hidden: unquoted lines right under a footnote definition that nothing references; what follows a directive whose first body line is an unclosed `---`; lines right under a lone upper-case tag such as `<Foo>`; comments, targets and block break metadata after a closing context tag.
 - As on the base branch: upper-case or dotted tags with no blank line around their content are dropped whole; an alert inside `<div>` or `<details>` with no blank line shows as literal `:::{note}`; context tags inside a directive container make no panel; a card holding an alert between context tags can turn the rest of the page into a code block; cards and grids in an included document show as unresolved directives.
@@ -181,7 +182,7 @@ Grade: 2
 - [x] Changelog: user-facing lines under `## Unreleased` in `CHANGELOG.md`, at c85abb2
 - [x] Local gates at c85abb2: `just check` passed; `npm run test:walks` 46 passed, 0 failed
 - [ ] Review
-- [x] CI green at c85abb2, and the [run of the real VS Code jobs on the branch](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52189800891) green at its second attempt (one stress shard timed out once). `acceptance (myst)` took 44 s; its job limits stay at 5 and 3 minutes. `visual-3`: 303 s before, 315 s here
+- [x] CI green at c85abb2, and the [run of the real VS Code jobs on the branch](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52189800891) green at its second attempt (one stress shard timed out once; what was added since is requirement text and one unit test). `acceptance (myst)` took 44 s; its job limits stay at 5 and 3 minutes. `visual-3`: 303 s before, 315 s here
 - [x] A search of the bench walks for posted messages, hooks and controller or session calls finds nothing, at c85abb2
 
 ## Internal references
