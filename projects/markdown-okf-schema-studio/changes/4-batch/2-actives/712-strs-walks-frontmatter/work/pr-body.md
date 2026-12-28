@@ -38,17 +38,17 @@ Every one of the 245 scenarios of the frontmatter requirements now has a test ma
 
 Editing the frontmatter of a document no longer reloads the preview at the next change of its text. A frontmatter link reached with the keyboard keeps the focus and its tooltip when the preview updates, and shows its tooltip when it was out of view. A tooltip closed with Escape stays closed, unless the mouse pointer rests on the link, which shows it again as any hover does.
 
-Before is the product code of the base branch (`7f437c1`), after is `071b7e3`. Both are the built page in Chromium on the test bench, not a VS Code window.
+Before is the product code of the base branch, after is this branch. The screenshots were taken before the last rebase, which changed no patch. Both are the built page in Chromium on the test bench, not a VS Code window.
 
 The keyboard is on the `b.md` link, then another value changes in the text of the document:
 
-| Before (`7f437c1`): focus and tooltip are gone | After (`071b7e3`): both stay |
+| Before: focus and tooltip are gone | After: both stay |
 | --- | --- |
 | ![The properties table after the update, with no focus ring and no tooltip](https://github.com/user-attachments/assets/28145c90-0327-4b82-9ba4-ef39ab8d2979) | ![The properties table after the update, the b.md link still focused with its tooltip](https://github.com/user-attachments/assets/59e8cad2-692d-4229-b926-7149c0d0f8eb) |
 
 A link out of view receives the keyboard focus and the page scrolls to it:
 
-| Before (`7f437c1`): the tooltip closed | After (`071b7e3`): the tooltip is open |
+| Before: the tooltip closed | After: the tooltip is open |
 | --- | --- |
 | ![The focused b.md link after the scroll, with no tooltip](https://github.com/user-attachments/assets/f98a0f6d-1588-4278-9cc9-81c2ba0fed0e) | ![The focused b.md link after the scroll, with its tooltip](https://github.com/user-attachments/assets/a22522ca-6a1d-46dc-965c-6df275d01d3c) |
 
@@ -58,16 +58,16 @@ Grade: 1. The product changes are confined to the properties table of the page: 
 
 ## Test plan
 
-- [x] New or changed tests (with the product code of the base branch, the tests of the fixes fail; checked at `071b7e3f`)
+- [x] New or changed tests (with the product code of the base branch, the tests of the fixes fail; checked before the last rebase, which changed no patch)
 - [x] Requirements: SwRS updated, markers in tests, `just requirements-update`
 - [x] Changelog: user-facing lines under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed at `071b7e3f`
-- [x] Review: approved at `071b7e3f`
-- [x] CI green at `071b7e3f`. The real VS Code jobs (integration, acceptance, stress) passed at `e1277d26`, before the branch was rebased; the product code of this change is the same.
+- [x] Local gates: `just check` passed before the last rebase
+- [x] Review: approved before the last rebase
+- [x] CI green at `6fbeae83`. The real VS Code jobs (integration, acceptance, stress) passed before the branch was rebased; the product code of this change is the same.
 
 ## Evidence
 
-**Each walk fails when its path is broken** (temporary breaks in `src/`, one at a time, never committed, at `071b7e3`):
+**Each walk fails when its path is broken** (temporary breaks in `src/`, one at a time, never committed, before the last rebase):
 
 | Walk | Break | What failed |
 | --- | --- | --- |
@@ -87,7 +87,7 @@ The adding-a-field walk does not notice when the schema-order placement alone is
 
 **No walk drives the product from inside**: a search for `postMessage|handlePageMessage|ForTest|controller|manager\.|previewSession|PreviewManager|dispatchEvent|executeCommand|\.evaluate\(` over the new walk and acceptance files finds only `.evaluate(` calls, which read the page or note its state.
 
-**Real VS Code** ([CI run with the real VS Code jobs](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52306897971), at `e1277d26`, before the branch was rebased): `acceptance (frontmatter-schema)` 70 s, the three `integration` parts 552, 566 and 248 s, the two `stress` parts 478 and 532 s, all green, with the 4 new acceptances and the 6 completed tests. The time limits are those of the base branch.
+**Real VS Code** ([CI run with the real VS Code jobs](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52306897971), before the branch was rebased): `acceptance (frontmatter-schema)` 70 s, the three `integration` parts 552, 566 and 248 s, the two `stress` parts 478 and 532 s, all green, with the 4 new acceptances and the 6 completed tests. The time limits are those of the base branch.
 
 **Times**: each walk takes 1.1 to 2.7 s in CI. `visual-3`, the CI job that runs the bench walks, took 282 s on `main` before any walk, and 352 s here with the bench walks of this pull request and of those it is stacked on; its threshold is 540 s.
 
