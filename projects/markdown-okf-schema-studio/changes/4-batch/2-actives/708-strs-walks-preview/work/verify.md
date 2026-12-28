@@ -1,97 +1,81 @@
-# CR-708 verification
+# CR-708 verification (delta pass after restacks)
 
 Result: VERIFIED
-Head: 5d1c302a773151fa5e1eb1217511cc417ce9c7ec
+Head: 031d094587d1aa6fce9e2494eccacc6636b63bc0
 open: none
+Not run at this head: real VS Code (heavy CI); C6, C9 and C10 are carried from 5d1c302.
 
-Base 1b846272 (origin/main, merge base). PR 850, same head (`git ls-remote`, `git rev-parse HEAD`), tree clean.
-C1 to C17 are below. Amendments of the prompt applied to C3, C4, C6, C14, C15 and C16.
+Base 94a63415. Last judged 5d1c302 on base 1b846272. PR 850 head is the same (`git ls-remote`, `git rev-parse HEAD`), tree clean.
+
+## What the move changed
+
+- `git range-diff 1b846272..5d1c302a 94a63415..031d0945`: the two fix commits are `=`; the walk commit and the CI limit commit were re-applied over conflicts.
+- Patch ids of the CR's diff, old and new, are equal for `src`, `test/integration`, `test/session`, `test/core`, `test/host`, `test/shared`, `requirements/tiers/strs` and `requirements/tiers/swrs`. In `test/page` and `test/visual` the added and removed lines are equal (context moved).
+- Changed: `test/walks/bench.ts` (merged with the base's bench), 8 walks of `preview.test.ts` adapted to it (003 S1, 005 S1, 005 S2, 008, 009, 010, 012, 013 S2), `ci.yml`, CHANGELOG and docs lists.
 
 ## Claims
 
-Every claim is judged at 5d1c302. `W` is the worktree, `CR` the CR folder. My logs and scripts are in `CR/work/verifier/`, CI logs and artifacts in `CR/work/scratch/`.
-Run here under the card's exception (the CR adds these checks): `test:walks`, and single tests under temporary breaks. No suite, gate or lint.
-PR-text items of C4, C5, C6, C11, C13 and C17 are not judged (a full pass never judges the description).
+`CR` is the CR folder. Logs and scripts in `CR/work/verifier/`, CI logs and artifacts in `CR/work/scratch/`.
+Run here under the card's exception (the CR adds these checks): the preview walk file, and single walks under temporary breaks. No suite, gate or lint.
+PR-text items of C4, C5, C6, C11, C13 and C17 are not judged.
 
-C1 VERIFIED (5d1c302). `node CR/work/verifier/count.mjs 1b846272 5d1c302a` (count.log):
-- base: `preview StRS 18, paths 28, tested 2, accepted 1`; `all scopes: paths 184, without Tested by 137, without Accepted by 124`
-- head: `paths 28, tested 28, accepted 28`; `without Tested by 111, without Accepted by 97` (26 and 27 fewer)
+C1 VERIFIED (031d0945). `node CR/work/verifier/count.mjs 94a63415 031d0945`:
+- base: `preview StRS 18, paths 28, tested 2, accepted 1`; `without Tested by 52, without Accepted by 53`
+- head: `tested 28, accepted 28`; `without Tested by 26, without Accepted by 26` (26 and 27 fewer)
 
-C2 VERIFIED (5d1c302). `just requirements-chunks` in W (exit 0, chunks.log), then `python -I CR/work/verifier/site.py W/out/requirements-chunks/preview`:
-- `pages 18, paths 28, with a file under Tested by 28, with a file under Accepted by 28`
-- "Tested by" is `test/walks/preview.test.ts` on 27 paths and `test/visual/scenarioDefinitions2.ts` on 014 S2.
+C2 VERIFIED, carried from 5d1c302: the preview StRS files are identical (patch id) and count.mjs maps each of the 28 paths to the same "Tested by" and "Accepted by" files. The site was not rebuilt.
 
-C3 VERIFIED (5d1c302).
-- Windows: `env STUDIO_REQUIRE_CHROMIUM=1 npm run test:walks` after compile and both bundles (walks.log): `tests 57, pass 57, fail 0, skipped 0`; 27 `walk PREVIEW-` passed.
-- Linux: `gh run view --job 161482004291 --log` (visual-3, PR run 52219489670): `tests 57, pass 57, fail 0, skipped 0`, 27 preview walks. Heavy visual-3 (job 161489376676): 27 too.
-- `git grep walks 5d1c302a -- package.json`: only the `test:walks` line; no walk file in `test:breakout`.
+C3 VERIFIED (031d0945).
+- Windows: compile, both bundles, then `STUDIO_REQUIRE_CHROMIUM=1 node scripts/node-test.mjs walks out/test/walks/preview.test.js` (walks-031d094.log): `tests 27, pass 27, fail 0, skipped 0`.
+- Linux: `gh api .../actions/jobs/161692880380/logs` (visual-3, run 52283460884, head 031d0945): 27 `walk PREVIEW-` passed; all walks `tests 141, pass 141, fail 0, skipped 0`.
+- `git grep walks -- package.json`: only the `test:walks` line.
 
-C4 VERIFIED (5d1c302), by the sample the prompt asks for. `node CR/work/verifier/breaks.mjs <log>` from W: one break, rebuild, one test, restore (breaks.log, breaks2.log). All nine failed:
-- 003 S1 `Timed out ... waiting for Preview is stale`
-- 005 S2 `... waiting for a column of 600 px`
-- 007 S2 `the new colour is there at once`: `rgb(30, 30, 30)` for `rgb(255, 255, 255)`
-- 011 S1 `... after the edit: the section to be hidden`
-- 015 S1 `... waiting for Back to be enabled`
-- 017 S2 `... River note 2: to be outlined`
-- 018 S1 `the folded section is open`
-- fix `hostRequests.ts` removed: `htmlExport.test.js`, "a preview closed while the save dialog is open...": `Error: Webview is disposed`
-- fix `linkNavigation.ts` removed: `linkNavigation.test.js`, "a click on a link goes no further...": actual `['cancelled']`, expected `['stopped','cancelled']`
-- After: `restored and rebuilt`, `git status after: ""`. The other 20 walks' breaks are the coder's table (`CR/evidence/c4-walk-breaks.md`), not re-proved.
+C4 VERIFIED (031d0945), by sample.
+- The 8 walks whose code changed, each broken again (`breaks3.mjs`, breaks3.log, breaks4.log); all 8 failed:
+  003 S1 `waiting for Preview is stale`; 005 S1 `waiting for the reopened preview in Auto`; 005 S2 `waiting for a column of 600 px`;
+  008 S1 `'cream' !== 'white'`; 009 S1 `'100' !== '110'`; 010 S1 `waiting for the rows to unroll once and roll up`;
+  012 S1 only the first `apple` replaced; 013 S2 `waiting for a band of one line`.
+- After: `restored and rebuilt`, `git status after: ""`. The background run of breaks3 was stopped at its 30 min limit during 013 S2 and left that one break in `pageSettings.ts`; I restored the file and ran 013 S2 again (breaks4.log).
+- Carried from 5d1c302: the other 19 walks (code unchanged) and the two product-fix tests (sources and tests identical; they pass in `static-unit` at 031d0945).
 
-C5 VERIFIED (5d1c302).
-- `git grep -E 'postMessage|receiveMessage|Hook|activate\(|\.manager|\.sessions?|show(Save|Open)Dialog|show(Warning|Information)Message|executeCommand'` over `preview.test.ts`, `previewWalk.ts` and the four acceptance files: three hits, all real VS Code commands (`focusActiveEditorGroup`, `files.revert` twice).
-- Same patterns over the added lines of the three completed tests: no hit.
-- `git grep -E 'dispatchEvent|new ...Event\(|stub|scrollIntoView|\.scrollTo\(|\.focus\(\)|\.click\(\)'`: only Playwright locator clicks.
-- Acceptance simulated input: `emulateMedia` in `theme-zoom.acceptance.ts` (007 S2) only. Walk inputs are listed in `CR/evidence/c5-simulated-inputs.md`, matching the walks read in `preview.test.ts`.
+C5 VERIFIED (031d0945). The same `git grep` patterns over `preview.test.ts`, `previewWalk.ts` and the four acceptance files: three hits, all real VS Code commands (`focusActiveEditorGroup`, `files.revert` twice). Simulated-event patterns over `preview.test.ts`: only Playwright locator `.click()`. The walk changes add no new input.
 
-C6 VERIFIED (5d1c302). `gh run view 52219585823 --attempt 2`: `success`, head 5d1c302a, 31 jobs success, 0 other.
-- Attempt 1 failed in `acceptance (lifecycle-sync)` (not a new shard), and so `report` and `checks`.
-- Logs: 24 `STEP done: preview-...` (001 to 006, 007 S2, 008 to 011, 013 to 016, 017 S2, 018) and 4 `ci-acceptance: passed`.
-- The other three under their suite names: `STEP done: project-features` (002 S1), `passed: real-input/toolbar` (007 S1), `PASS scroll E2E: anchor-choice` (017 S1); 3 `ci-integration: passed`. 27 in all.
-- Job times: rendering-core 133 s, layout-width 74 s, theme-zoom 72 s, toolbar-navigation 107 s, trust-security 145 s; limits 5 min job, 4 min test step (`ci.yml`).
+C6 VERIFIED, carried from 5d1c302: heavy run 52219585823 attempt 2 (`success`, 27 new acceptances named in the logs, job times 72 to 145 s). The CR's `test/integration` diff is identical.
+- At 031d0945: the limits are the same (5 min job, 4 min test step; diagrams 12 and 7) and the matrix lists the 13 groups that have an acceptance file (`git ls-files`, `ci.yml` line 765).
+- The base brought other groups' acceptances and one optional parameter in `acceptance/support.ts`; no heavy run has been made at this head.
 
-C7 VERIFIED (5d1c302). Read both 003 S1 walks: each makes the real failing text, asserts the reason is `Maximum call stack size exceeded`, then that a normal text renders. The walk passed (walks.log, CI Linux); the acceptance logs `STEP done: preview-003-s1-stale (8127 ms)`.
+C7 VERIFIED (031d0945 walk, acceptance carried from 5d1c302: identical). Walk 003 S1 passed on Windows and Linux, and fails when broken (C4).
 
-C8 VERIFIED (5d1c302). Read both 007 S2 walks: with `no-preference` the recorder must record the transition; with `reduce` it must record `[]`; the acceptance reads `matchMedia("(prefers-reduced-motion: reduce)")` in the preview frame before the press. Both passed (walks.log; `STEP done: preview-007-s2-reduced-motion (5994 ms)`); the 007 S2 break of C4 fails.
+C8 VERIFIED (031d0945 walk, acceptance carried from 5d1c302: identical). Walk 007 S2 code unchanged, passed on Windows and Linux.
 
-C9 VERIFIED (5d1c302). Artifact `e2e-acceptance-toolbar-navigation-attempt-1` of run 52219585823 holds `acceptance/preview-018-export.html` (250169 bytes). Searched, data URIs decoded: 0 `<script`; the only address is the XML namespace `http://www.w3.org/2000/svg`; the only `src` is a `data:` image; no comment marker or control; no user name, home folder or runner path.
+C9 VERIFIED, carried from 5d1c302: export code and acceptance identical; the attached `preview-018-export.html` of run 52219585823 was searched then.
 
-C10 VERIFIED (5d1c302).
-- `git diff 1b846272 5d1c302a` of `projectFeatures.test.ts`, `previewWindow.ts`, `scroll-sync-suite.ts`: the earlier assertions are all there, some moved into the marked functions.
-- Integration artifacts: `theme-zoom/r01` to `r08` and `toolbar-navigation/r02`, `r03` produced. `theme-zoom/r03` has no PNG: `capture: false` in `captureRegistry.ts` at base and head (assertion-only, its `.json` and `.md` are there).
-- Logs `PASS` for the scroll suite scenarios; `lifecycle-sync/r10` to `r15` present.
+C10 VERIFIED, carried from 5d1c302: `test/integration` diff identical, earlier assertions and captures as judged.
 
-C11 VERIFIED (5d1c302). count.log: base `77 SwRS, 421 scenarios, with no test marker 92`; head `with no test marker 0`. Spot-checked against their tests: 007 S4, 029 S1 and S2, 072 S1 and S2 (values match the tables), 045 S6.
+C11 VERIFIED (031d0945). count.mjs: base `77 SwRS, 421 scenarios, with no test marker 92`; head `with no test marker 0`. Marker spot checks carried from 5d1c302 (SwRS diff identical).
 
-C12 VERIFIED (5d1c302). Forge checks of PR 850 (`gh pr checks`): `static`, `static-unit`, `static-windows`, `static-windows-unit`, `security` pass.
-- `static` job 161481795255: `check: check-markers passed`, `check: requirements-lint passed`, `check: passed`.
-- Driver's note: `before first push at 9ddaf84: just check: pass`.
-- `git diff --stat ... '*baseline*'`: only `marker-baseline.json`, one entry 5 to 4.
-- No long gate: `handoff CR-708` lists none in chantier.yaml or the project's rules (head 5d1c302).
+C12 VERIFIED (031d0945).
+- `static` job 161689092250 (static-031d094.log): `check: check-markers passed`, `check: requirements-lint passed`, `check: passed`. `static`, `static-unit`, `static-windows`, `static-windows-unit`, `security` pass.
+- `git diff --stat 94a63415 031d0945 -- '*baseline*'`: only `marker-baseline.json`, one line.
+- No long gate: `handoff CR-708` lists none in chantier.yaml or the project's rules.
 
-C13 VERIFIED (5d1c302). PR run 52219489670: every job that ran is `pass`. visual-3, the only job running walks (`justfile` line 653): 317 s on the PR run, 328 s on the heavy run, under 540 s (282 s before). Longest preview walk 5.5 s (004 S2).
+C13 VERIFIED (031d0945). Run 52283460884: `completed success`, every job that ran `pass`. visual-3, the only job running walks: 11:43:30 to 11:49:58, 388 s, under 540 s. Longest preview walk 5.3 s (004 S2).
 
-C14 VERIFIED (5d1c302). `git diff --name-only 1b846272 5d1c302a -- src`: `mystNormalize.ts`, `linkNavigation.ts`, `hostRequests.ts`, the three the amendment allows. count.log: `StRS with acceptance_exemption: true: 0`.
+C14 VERIFIED (031d0945). `git diff --name-only 94a63415 031d0945 -- src`: `mystNormalize.ts`, `linkNavigation.ts`, `hostRequests.ts`, the three the amendment allows. `StRS with acceptance_exemption: true: 0`.
 
-C15 VERIFIED (5d1c302). `git diff --numstat ... requirements/tiers/strs`: only `StRS-MDOKFSTUDIO-PREVIEW-003.md` (5 and 5): the four places of section 6 and one generated link.
-- site.py: the built page shows the new step 1 line, step 2 and diagram text; every old phrase counts 0.
-- The sentence under the diagram is not rendered on that page (`What the writer sees`: 0); it is corrected in the source, line 71.
+C15 VERIFIED (031d0945). `git diff --numstat ... requirements/tiers/strs`: only `StRS-MDOKFSTUDIO-PREVIEW-003.md` (5 and 5); count.mjs: only that StRS differs in written text. Built page carried from 5d1c302 (file identical).
 
-C16 VERIFIED (5d1c302). `git diff` of `SwRS-MDOKFSTUDIO-PREVIEW-008.md`: title (frontmatter, heading), description and statement as section 6; no scenario line changed.
-- `git grep 'lists its diagnostics' 5d1c302a`: only `requirements/id-mapping-2026-12.md:27`.
-- CI `check/requirements-lint.log` (heavy run artifact `reports-static-attempt-1`): wording `751 requirements checked, 2 warnings`, EDIT-139 and EDIT-140; none for PREVIEW-008.
-- `log.md` has the dated 2026-12-28 entry naming both corrections and their reason.
+C16 VERIFIED (031d0945). SwRS diff identical. `git grep 'lists its diagnostics' -- requirements`: only `id-mapping-2026-12.md:27`. `reports-static-attempt-1` of run 52283460884, `check/requirements-lint.log`: `751 requirements checked, 2 warnings`; no line names PREVIEW-008.
 
-C17 VERIFIED (5d1c302).
-- `preview.test.ts`: `openWindow` for 001 S1, 015 S1, 016 S1, 017 S1, 017 S2.
-- `git grep -i 'cursor|selection|visibleTextEditors|revealRange' -- test/walks/bench.ts`: no hit; its `typeInEditor` (at base) and new `deleteTyped` are document edits.
-- Window diff: `undo(file)` and `enableApplyEdit()`, each naming its real-window test.
-- `git diff --numstat -- test/host test/walks`: `openPreviews.test.ts` 105 added, 0 removed; no earlier walk file changed. CR-703 walks passed (C3); `static-unit` and `static-windows-unit` pass.
+C17 VERIFIED (031d0945).
+- `preview.test.ts` uses `openWindow` for the five paths; `git grep -i 'cursor|selection|visibleTextEditors|revealRange' -- test/walks/bench.ts`: no hit. `deleteTyped` is gone: 003 S1 uses the base's `replaceInEditor`, a document edit.
+- Window diff: still `undo(file)` and `enableApplyEdit()`, each naming its real-window test.
+- `git diff --numstat 94a63415 031d0945 -- test/host test/walks`: `openPreviews.test.ts` 105 added; `bench.ts` 32 and 17 (walk infrastructure, no assertion); no earlier walk file changed. All 141 walks and both unit jobs pass.
 
 ## Look
 
-PR 850 carries no image (body searched for image syntax and links: none). I captured none. CI captures stay in `scratch/`; none copied.
+PR 850 body holds no image (searched). I captured none.
 
 ## Background tasks
 
-None started.
+The break run (stopped by its time limit), its re-run and two waits have ended. A process search for them finds nothing.
