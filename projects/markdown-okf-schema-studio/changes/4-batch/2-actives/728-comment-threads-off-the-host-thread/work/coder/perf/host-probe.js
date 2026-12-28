@@ -172,7 +172,7 @@ async function main() {
   for (const action of ["listing", "creation"]) {
     console.log(`median ${action}: wall ${median(rows.map((row) => row[action].wall))} ms, longest block ${median(rows.map((row) => row[action].longest))} ms, host CPU ${median(rows.map((row) => row[action].busy))} ms`);
   }
-  if (renderer) console.log(`renderer: ${JSON.stringify(renderer.stats)}`);
+  if (renderer) console.log(`renderer: ${JSON.stringify(renderer.stats())}`);
   console.log(`load after: ${await machineLoad()}`);
   renderer?.dispose();
 }
