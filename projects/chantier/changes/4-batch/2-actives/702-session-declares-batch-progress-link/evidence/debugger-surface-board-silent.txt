@@ -1,0 +1,16 @@
+surface-board, red run at 33096eb (412/413), the one red check
+FAIL the seatless watcher tells the take-over and links on:
+  ['board: watches the planning files',
+   "watch: the board at 127.0.0.1:59870 holds this surface and does not answer; ended (`help griller-offline`): ..."]
+
+work/debugger/repro_silent.py (FakeBoard, a link that is never answered), 2026-12-28
+
+base bfa4891 (main checkout):
+  [no seat] end at 20 s: watch: the board at 127.0.0.1:1 holds this surface and does not answer; ended (`help griller-offline`): ...
+  [seat taken before the 20 s are over] end at 20 s: watch: the Chantier Board of r did not answer and a seat of the surface names a session; ended: ...
+  added call: not in this tree
+
+CR head 4603d77:
+  [no seat] end at 20 s: watch: the board at 127.0.0.1:1 holds this surface and does not answer; ended (`help griller-offline`): ...
+  [seat taken before the 20 s are over] end at 20 s: watch: the Chantier Board of r did not answer and a seat of the surface names a session; ended: ...
+  added call off T3 Code: returns [], 0.26 ms
