@@ -1,7 +1,8 @@
 # C11: the 92 SwRS preview scenarios without a test marker
 
-Base: `HEAD` of the base branch. 91 have a test marker now; 045 S6 is an open question (see coder/r1.md).
-007 S4 had a marker at the base, a wrong one, so it is not in the 92: it is the other open question.
+Base: `HEAD` of the base branch. All 92 have a test marker now (045 S6 since round 3, after the owner's decision
+to correct its text). 007 S4 had a marker at the base, a wrong one, so it is not in the 92: it has a right one
+since round 3 too, and is the last line of the table.
 
 | Scenario | Title | Test |
 | --- | --- | --- |
@@ -62,7 +63,7 @@ Base: `HEAD` of the base branch. 91 have a test marker now; 045 S6 is an open qu
 | 044 S8 | Out of range and not a number | `test/core/configuration/previewConfiguration.test.ts` "normalizes sticky heading depth to one through six levels"<br>`test/page/pageSettings.test.ts` "the sticky heading depth is rounded and clamped to 1..6, else 3" |
 | 045 S2 | Pointer | `test/page/stickyBandInChromium.test.ts` "the band lets a click through, starts where the text starts and makes room for the open table of contents" |
 | 045 S3 | Text aligned with the column | `test/page/stickyBandInChromium.test.ts` "the band lets a click through, starts where the text starts and makes room for the open table of contents" |
-| 045 S6 | Table of contents reserve | none: open question (see below) |
+| 045 S6 | Table of contents reserve | `test/page/stickyBandInChromium.test.ts` "the band lets a click through, starts where the text starts and makes room for the open table of contents" |
 | 045 S8 | Flat, bold style with a rule | `test/page/stickyBandInChromium.test.ts` "the band is flat and bold, with the rule of the first heading below it" |
 | 045 S11 | Back to the top | `test/page/runtimeScroll.test.ts` "the sticky band is marked as having content scrolled under it only below the top" |
 | 046 S1 | Deep allowance | `test/page/modules/toolbarReq.requirements.test.ts` "at depth six a band of one line reserves the room of six lines" |
@@ -97,13 +98,14 @@ Base: `HEAD` of the base branch. 91 have a test marker now; 045 S6 is an open qu
 | 072 S2 | Toolbar bottom edge for the sticky palette | `test/page/modules/firstClearance.test.ts` "P4: the toolbar's bottom edge is published for the sticky palette only where it overlaps the column" |
 | 076 S3 | Tables that keep their own look | `test/visual/capture_table_row_colours.py` "check_table_row_colours" |
 | 077 S2 | Tokens of a supported language are coloured | `test/core/render/codeBlockComfort.requirements.test.ts` "the tokens of a rust block and of a python block carry the Dark+ colour classes the stylesheet defines" |
+| 007 S4 (not in the 92) | Bibliography directive | `test/core/render/renderReq.renderingCore.requirements.test.ts` "a {bibliography} directive shows the generic placeholder with its warning, a document without it none" |
 
 ## Corrected markers
 
 | Marker removed or moved | Test | Why it was wrong | Now |
 | --- | --- | --- | --- |
 | 003 S1, S4 | html-policy "strips figure images that escape even the workspace root" | it tests path refusal, not a scenario of 003 | none; S1 is on the previewStyles image test, S4 on visual v19-missing-image |
-| 007 S4 | mystFeatures "project-scoped roles and directives degrade to labelled placeholders" | no bibliography assertion | 007 S1 stays; S4 is a question |
+| 007 S4 | mystFeatures "project-scoped roles and directives degrade to labelled placeholders" | no bibliography assertion | 007 S1 stays; S4 is on the new test of renderReq.renderingCore (round 3) |
 | 012 S5 | mystPaletteRendering collapsible section; mystRawHtml picture sources | both are about allowed HTML, S2 | 012 S2 |
 | 014 S4 | frontmatterValue, five tests | S4 is not what they assert | 014 S3 |
 | 026 S2, S3 | diagReq.themeZoom "an unknown theme mode is ignored" | unknown modes belong to WORK-028 | WORK-028 S5 |
