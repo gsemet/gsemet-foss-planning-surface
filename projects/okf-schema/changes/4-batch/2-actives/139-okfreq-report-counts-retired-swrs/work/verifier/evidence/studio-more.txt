@@ -1,0 +1,9 @@
+records whose 'tests' block differs: 6
+   5 ('StRS', 'proposed', ('status',), (('status', 'missing', 'covered'),))
+   1 ('StRS', 'approved', ('status',), (('status', 'missing', 'covered'),))
+coverage_target differs: [('SwRS-MDOKFSTUDIO-GFM-004', 'superseded'), ('SwRS-MDOKFSTUDIO-GFM-012', 'superseded')]
+legacy marker_coverage {'missing_implementation': ("['SwRS-MDOKFSTUDIO-GFM-004', 'SwRS-MDOKFSTUDIO-GFM-012']", '[]'), 'missing_tests': ("['SwRS-MDOKFSTUDIO-GFM-004', 'SwRS-MDOKFSTUDIO-GFM-012']", '[]')}
+marker_coverage missing_implementation len 2 -> 0
+marker_coverage missing_tests len 2 -> 0
+base HTML use case rows: 108 covered 104 (json, html) disagreements: [('StRS-MDOKFSTUDIO-GFM-001', 'missing', 'covered'), ('StRS-MDOKFSTUDIO-PREVIEW-001', 'missing', 'covered')]
+head HTML use case rows: 108 covered 108 (json, html) disagreements: []

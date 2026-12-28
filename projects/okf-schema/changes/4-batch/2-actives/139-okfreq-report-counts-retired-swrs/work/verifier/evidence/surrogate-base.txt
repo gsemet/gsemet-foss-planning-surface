@@ -1,0 +1,48 @@
+TRACEBACK broken_yaml okfkb validate . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK broken_yaml okfkb update . --check -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK broken_yaml okfkb update . --diff -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 538: surrogates not allowed
+TRACEBACK broken_yaml okfkb update . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 122: surrogates not allowed
+TRACEBACK broken_yaml okfkb search A . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 38: surrogates not allowed
+TRACEBACK broken_yaml okf-schema validate --path . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK broken_yaml okf-schema lint --path . --check -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK broken_yaml okf-schema lint --path . --diff -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK broken_yaml okf-schema lint --path . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK broken_yaml okf-schema list --path . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 3: surrogates not allowed
+TRACEBACK broken_yaml okf-schema index --path . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 122: surrogates not allowed
+TRACEBACK broken_yaml okf-schema kb validate . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK not_utf8 okfkb validate . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK not_utf8 okfkb update . --check -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK not_utf8 okfkb update . --diff -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 538: surrogates not allowed
+TRACEBACK not_utf8 okfkb update . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 122: surrogates not allowed
+TRACEBACK not_utf8 okfkb search A . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 5: surrogates not allowed
+TRACEBACK not_utf8 okf-schema validate --path . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK not_utf8 okf-schema lint --path . --check -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK not_utf8 okf-schema lint --path . --diff -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK not_utf8 okf-schema lint --path . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK not_utf8 okf-schema list --path . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 3: surrogates not allowed
+TRACEBACK not_utf8 okf-schema index --path . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 122: surrogates not allowed
+TRACEBACK not_utf8 okf-schema stats --path . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 5: surrogates not allowed
+TRACEBACK not_utf8 okf-schema backlinks --path . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 5: surrogates not allowed
+TRACEBACK not_utf8 okf-schema kb validate . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK no_frontmatter okfkb validate . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK no_frontmatter okfkb update . --check -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK no_frontmatter okfkb update . --diff -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK no_frontmatter okfkb update . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK no_frontmatter okf-schema validate --path . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK no_frontmatter okf-schema lint --path . --check -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK no_frontmatter okf-schema lint --path . --diff -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK no_frontmatter okf-schema lint --path . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK no_frontmatter okf-schema kb validate . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK valid okfkb validate . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK valid okfkb update . --check -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 195: surrogates not allowed
+TRACEBACK valid okfkb update . --diff -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 541: surrogates not allowed
+TRACEBACK valid okfkb update . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 125: surrogates not allowed
+TRACEBACK valid okfkb search A . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 15: surrogates not allowed
+TRACEBACK valid okf-schema validate --path . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+TRACEBACK valid okf-schema lint --path . --check -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 195: surrogates not allowed
+TRACEBACK valid okf-schema lint --path . --diff -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 187: surrogates not allowed
+TRACEBACK valid okf-schema lint --path . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 191: surrogates not allowed
+TRACEBACK valid okf-schema list --path . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 3: surrogates not allowed
+TRACEBACK valid okf-schema index --path . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 125: surrogates not allowed
+TRACEBACK valid okf-schema kb validate . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 185: surrogates not allowed
+runs 80

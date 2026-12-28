@@ -1,0 +1,22 @@
+use cases 108
+base covered 102 missing 6
+head covered 108 missing 0
+JSON state changes: 6
+   StRS-MDOKFSTUDIO-DELIV-002 missing covered [('SwRS-MDOKFSTUDIO-DELIV-049', 'proposed', 'exempt', 'tests=1')]
+   StRS-MDOKFSTUDIO-GFM-001 missing covered [('SwRS-MDOKFSTUDIO-GFM-012', 'superseded', 'not-exempt', 'tests=0')]
+   StRS-MDOKFSTUDIO-PREVIEW-001 missing covered [('SwRS-MDOKFSTUDIO-GFM-004', 'superseded', 'not-exempt', 'tests=0')]
+   StRS-MDOKFSTUDIO-TRUST-005 missing covered [('SwRS-MDOKFSTUDIO-TRUST-014', 'proposed', 'exempt', 'tests=1')]
+   StRS-MDOKFSTUDIO-TRUST-006 missing covered [('SwRS-MDOKFSTUDIO-DELIV-030', 'proposed', 'exempt', 'tests=1')]
+   StRS-MDOKFSTUDIO-WORK-001 missing covered [('SwRS-MDOKFSTUDIO-WORK-056', 'proposed', 'exempt', 'tests=1')]
+Markdown rows base/head: 108 108
+Markdown state changes: [('StRS-MDOKFSTUDIO-DELIV-002', 'missing', 'covered'), ('StRS-MDOKFSTUDIO-GFM-001', 'missing', 'covered'), ('StRS-MDOKFSTUDIO-PREVIEW-001', 'missing', 'covered'), ('StRS-MDOKFSTUDIO-TRUST-005', 'missing', 'covered'), ('StRS-MDOKFSTUDIO-TRUST-006', 'missing', 'covered'), ('StRS-MDOKFSTUDIO-WORK-001', 'missing', 'covered')]
+JSON == Markdown at head: True rows missing from md: []
+base totals {'requirements': 754, 'coverage_target_requirements': 642, 'implemented': 640, 'tested': 640, 'fully_traceable': 640, 'source_coverage_percent': 99.69, 'test_coverage_percent': 99.69, 'combined_coverage_percent': 99.69}
+head totals {'requirements': 752, 'coverage_target_requirements': 640, 'implemented': 640, 'tested': 640, 'fully_traceable': 640, 'source_coverage_percent': 100.0, 'test_coverage_percent': 100.0, 'combined_coverage_percent': 100.0}
+base stakeholder_test_coverage {'mode': 'linked-swrs-and-validation-test', 'requirements': 108, 'covered': 102, 'coverage_percent': 94.44}
+head stakeholder_test_coverage {'mode': 'linked-swrs-and-validation-test', 'requirements': 108, 'covered': 108, 'coverage_percent': 100.0}
+retired: 2 [('SwRS', False), ('SwRS', False)]
+retired records kept: True record ids equal: True
+record keys that differ: ['coverage_target', 'stakeholder_test_coverage', 'tests']
+top keys that differ: ['coverage_definition', 'legacy', 'marker_coverage', 'scopes', 'stakeholder_test_coverage', 'totals']
+format_version 3 3

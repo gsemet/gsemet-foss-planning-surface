@@ -1,0 +1,5 @@
+requirements-report.json equal
+requirements-report.md equal
+requirements-report.schema.json equal
+manifest differs in []
+manifest figures {'coverage_targets': 2, 'implemented': 2, 'tested': 2, 'stakeholder_test_coverage': {'mode': 'linked-swrs-and-acceptance-paths', 'covered': 1, 'total': 1, 'percent': 100.0}}
