@@ -1,0 +1,105 @@
+== linked before: format_version 3, schema valid
+   JSON  {'A': 'missing', 'B': 'missing', 'C': 'covered', 'D': 'missing', 'E': 'missing', 'F': 'missing'}
+   MD    {'A': 'missing', 'B': 'missing', 'C': 'covered', 'D': 'missing', 'E': 'missing', 'F': 'missing'}
+   HTML  {'A': 'missing', 'B': 'missing', 'C': 'covered', 'D': 'missing', 'E': 'missing', 'F': 'missing'}
+   same in the three for use cases in force ['A', 'B', 'C', 'D', 'E', 'F'] -> True
+   totals [18, 9, 4, 4] combined 44.44
+   strs {'requirements': 6, 'covered': 1} 
+   manifest strs {'mode': 'linked-swrs', 'covered': 1, 'total': 6, 'percent': 16.67}
+   scopes {'default': 8, 'legacy': 1}
+   missing impl ['a2', 'a3', 'a4', 'b1', 'f1']
+   missing tests ['a2', 'a3', 'a4', 'b1', 'f1']
+   exemptions ['a5', 'd1', 'e1']
+   linked A {'a1': 'covered', 'a2': 'missing', 'a3': 'missing', 'a5': 'missing', 'a4': 'missing'}
+   linked B {'b1': 'missing', 'b2': 'covered', 'b3': 'covered'}
+   linked D {'d1': 'missing'}
+   linked E {'e1': 'missing'}
+   population: configured leaf requirements without annotation exemptions
+== linked after: format_version 3, schema valid
+   JSON  {'A': 'missing', 'B': 'missing', 'C': 'covered', 'D': 'missing', 'E': 'missing', 'F': 'missing'}
+   MD    {'A': 'missing', 'B': 'missing', 'C': 'covered', 'D': 'missing', 'E': 'missing', 'F': 'missing'}
+   HTML  {'A': 'covered', 'B': 'missing', 'C': None, 'D': 'missing', 'E': 'missing', 'F': 'missing'}
+   same in the three for use cases in force ['A', 'B', 'D', 'E', 'F'] -> False
+   totals [18, 9, 4, 4] combined 44.44
+   strs {'requirements': 6, 'covered': 1} 
+   manifest strs {'mode': 'linked-swrs', 'covered': 1, 'total': 5, 'percent': 20.0}
+   scopes {'default': 8, 'legacy': 1}
+   missing impl ['a2', 'a3', 'a4', 'b1', 'f1']
+   missing tests ['a2', 'a3', 'a4', 'b1', 'f1']
+   exemptions ['a5', 'd1', 'e1']
+   linked A {'a1': 'covered', 'a2': 'missing', 'a3': 'missing', 'a5': 'missing', 'a4': 'missing'}
+   linked B {'b1': 'missing', 'b2': 'covered', 'b3': 'covered'}
+   linked D {'d1': 'missing'}
+   linked E {'e1': 'missing'}
+   retired records {'C': ('deprecated', False, 1, 0), 'a2': ('superseded', True, 0, 1), 'a3': ('deprecated', True, 0, 1), 'a4': ('archived', True, 0, 1), 'a5': ('deprecated', False, 1, 1), 'b1': ('superseded', True, 0, 1), 'b2': ('deprecated', True, 1, 1), 'b3': ('archived', True, 1, 1)}
+   population: configured leaf requirements without annotation exemptions
+== validation before: format_version 3, schema valid
+   JSON  {'A': 'missing', 'B': 'missing', 'C': 'covered', 'D': 'missing', 'E': 'missing', 'F': 'missing'}
+   MD    {'A': 'missing', 'B': 'missing', 'C': 'covered', 'D': 'missing', 'E': 'missing', 'F': 'missing'}
+   HTML  {'A': 'missing', 'B': 'missing', 'C': 'covered', 'D': 'missing', 'E': 'missing', 'F': 'missing'}
+   same in the three for use cases in force ['A', 'B', 'C', 'D', 'E', 'F'] -> True
+   totals [18, 9, 4, 4] combined 44.44
+   strs {'requirements': 6, 'covered': 1} 
+   manifest strs {'mode': 'linked-swrs-and-validation-test', 'covered': 1, 'total': 6, 'percent': 16.67}
+   scopes {'default': 8, 'legacy': 1}
+   missing impl ['a2', 'a3', 'a4', 'b1', 'f1']
+   missing tests ['a2', 'a3', 'a4', 'b1', 'f1']
+   exemptions ['a5', 'd1', 'e1']
+   linked A {'a1': 'covered', 'a2': 'missing', 'a3': 'missing', 'a5': 'missing', 'a4': 'missing'}
+   linked B {'b1': 'missing', 'b2': 'covered', 'b3': 'covered'}
+   linked D {'d1': 'missing'}
+   linked E {'e1': 'missing'}
+   population: configured leaf requirements without annotation exemptions
+== validation after: format_version 3, schema valid
+   JSON  {'A': 'missing', 'B': 'missing', 'C': 'covered', 'D': 'missing', 'E': 'missing', 'F': 'missing'}
+   MD    {'A': 'missing', 'B': 'missing', 'C': 'covered', 'D': 'missing', 'E': 'missing', 'F': 'missing'}
+   HTML  {'A': 'covered', 'B': 'missing', 'C': None, 'D': 'missing', 'E': 'missing', 'F': 'missing'}
+   same in the three for use cases in force ['A', 'B', 'D', 'E', 'F'] -> False
+   totals [18, 9, 4, 4] combined 44.44
+   strs {'requirements': 6, 'covered': 1} 
+   manifest strs {'mode': 'linked-swrs-and-validation-test', 'covered': 1, 'total': 5, 'percent': 20.0}
+   scopes {'default': 8, 'legacy': 1}
+   missing impl ['a2', 'a3', 'a4', 'b1', 'f1']
+   missing tests ['a2', 'a3', 'a4', 'b1', 'f1']
+   exemptions ['a5', 'd1', 'e1']
+   linked A {'a1': 'covered', 'a2': 'missing', 'a3': 'missing', 'a5': 'missing', 'a4': 'missing'}
+   linked B {'b1': 'missing', 'b2': 'covered', 'b3': 'covered'}
+   linked D {'d1': 'missing'}
+   linked E {'e1': 'missing'}
+   retired records {'C': ('deprecated', False, 1, 0), 'a2': ('superseded', True, 0, 1), 'a3': ('deprecated', True, 0, 1), 'a4': ('archived', True, 0, 1), 'a5': ('deprecated', False, 1, 1), 'b1': ('superseded', True, 0, 1), 'b2': ('deprecated', True, 1, 1), 'b3': ('archived', True, 1, 1)}
+   population: configured leaf requirements without annotation exemptions
+== acceptance before: format_version 3, schema valid
+   JSON  {'A': 'missing', 'B': 'missing', 'C': 'covered', 'D': 'covered', 'E': 'covered', 'F': 'missing'}
+   MD    {'A': 'missing', 'B': 'missing', 'C': 'covered', 'D': 'covered', 'E': 'covered', 'F': 'missing'}
+   HTML  {'A': 'missing', 'B': 'missing', 'C': 'covered', 'D': 'covered', 'E': 'covered', 'F': 'missing'}
+   same in the three for use cases in force ['A', 'B', 'C', 'D', 'E', 'F'] -> True
+   totals [18, 9, 4, 4] combined 44.44
+   strs {'requirements': 6, 'covered': 3} {'total': 6, 'tested': 6, 'accepted': 6}
+   manifest strs {'mode': 'linked-swrs-and-acceptance-paths', 'covered': 3, 'total': 6, 'percent': 50.0}
+   scopes {'default': 8, 'legacy': 1}
+   missing impl ['a2', 'a3', 'a4', 'b1', 'f1']
+   missing tests ['a2', 'a3', 'a4', 'b1', 'f1']
+   exemptions ['a5', 'd1', 'e1']
+   linked A {'a1': 'covered', 'a2': 'missing', 'a3': 'missing', 'a5': 'exempt', 'a4': 'missing'}
+   linked B {'b1': 'missing', 'b2': 'covered', 'b3': 'covered'}
+   linked D {'d1': 'exempt'}
+   linked E {'e1': 'exempt'}
+   population: configured leaf requirements without annotation exemptions
+== acceptance after: format_version 3, schema valid
+   JSON  {'A': 'missing', 'B': 'missing', 'C': 'covered', 'D': 'covered', 'E': 'covered', 'F': 'missing'}
+   MD    {'A': 'missing', 'B': 'missing', 'C': 'covered', 'D': 'covered', 'E': 'covered', 'F': 'missing'}
+   HTML  {'A': 'covered', 'B': 'missing', 'C': None, 'D': 'covered', 'E': 'covered', 'F': 'missing'}
+   same in the three for use cases in force ['A', 'B', 'D', 'E', 'F'] -> False
+   totals [18, 9, 4, 4] combined 44.44
+   strs {'requirements': 6, 'covered': 3} {'total': 6, 'tested': 6, 'accepted': 6}
+   manifest strs {'mode': 'linked-swrs-and-acceptance-paths', 'covered': 3, 'total': 5, 'percent': 60.0}
+   scopes {'default': 8, 'legacy': 1}
+   missing impl ['a2', 'a3', 'a4', 'b1', 'f1']
+   missing tests ['a2', 'a3', 'a4', 'b1', 'f1']
+   exemptions ['a5', 'd1', 'e1']
+   linked A {'a1': 'covered', 'a2': 'missing', 'a3': 'missing', 'a5': 'exempt', 'a4': 'missing'}
+   linked B {'b1': 'missing', 'b2': 'covered', 'b3': 'covered'}
+   linked D {'d1': 'exempt'}
+   linked E {'e1': 'exempt'}
+   retired records {'C': ('deprecated', False, 1, 0), 'a2': ('superseded', True, 0, 1), 'a3': ('deprecated', True, 0, 1), 'a4': ('archived', True, 0, 1), 'a5': ('deprecated', False, 1, 1), 'b1': ('superseded', True, 0, 1), 'b2': ('deprecated', True, 1, 1), 'b3': ('archived', True, 1, 1)}
+   population: configured leaf requirements without annotation exemptions

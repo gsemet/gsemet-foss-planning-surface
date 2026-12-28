@@ -1,0 +1,6 @@
+RESULT linked before totals [18, 9, 4] 44.44 scopes {'default': 8, 'legacy': 1} missing ['a2', 'a3', 'a4', 'b1', 'f1'] A-linked ['a1', 'a2', 'a3', 'a4', 'a5']
+RESULT linked after totals [17, 8, 4] 50.0 scopes {'default': 7, 'legacy': 1} missing ['a3', 'a4', 'b1', 'f1'] A-linked ['a1', 'a3', 'a4', 'a5']
+RESULT validation before totals [18, 9, 4] 44.44 scopes {'default': 8, 'legacy': 1} missing ['a2', 'a3', 'a4', 'b1', 'f1'] A-linked ['a1', 'a2', 'a3', 'a4', 'a5']
+RESULT validation after totals [17, 8, 4] 50.0 scopes {'default': 7, 'legacy': 1} missing ['a3', 'a4', 'b1', 'f1'] A-linked ['a1', 'a3', 'a4', 'a5']
+RESULT acceptance before totals [18, 9, 4] 44.44 scopes {'default': 8, 'legacy': 1} missing ['a2', 'a3', 'a4', 'b1', 'f1'] A-linked ['a1', 'a2', 'a3', 'a4', 'a5']
+RESULT acceptance after totals [17, 8, 4] 50.0 scopes {'default': 7, 'legacy': 1} missing ['a3', 'a4', 'b1', 'f1'] A-linked ['a1', 'a3', 'a4', 'a5']

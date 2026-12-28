@@ -1,0 +1,246 @@
+## linked validate exit=1 tree=3098ae0d5804f179
+18 requirements, 4 errors, 1 warnings
+W006 <P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: SwRS-legacy-001 has no implementation marker (@implements_req) in the source_dirs and no test marker (@tests_req) in the test_dirs of config.yml. Put the marker beside the code or the test that already does this; never add one only to silence this finding. If no marker can apply, ask the owner for an annotation_exemption with its exemption_reason.
+Error: <P>\.agents\requirements\tiers\swrs\SwRS-default-007.md: 'archived' is not one of ['draft', 'proposed', 'approved', 'deprecated', 'superseded']
+Error: <P>\.agents\requirements\tiers\swrs\SwRS-default-007.md: invalid req_lifecycle
+Error: <P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: 'archived' is not one of ['draft', 'proposed', 'approved', 'deprecated', 'superseded']
+Error: <P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: invalid req_lifecycle
+## linked lint exit=1 tree=3098ae0d5804f179
+W006 <P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: SwRS-legacy-001 has no implementation marker (@implements_req) in the source_dirs and no test marker (@tests_req) in the test_dirs of config.yml. Put the marker beside the code or the test that already does this; never add one only to silence this finding. If no marker can apply, ask the owner for an annotation_exemption with its exemption_reason.
+Error: <P>\.agents\requirements\tiers\swrs\SwRS-default-007.md: 'archived' is not one of ['draft', 'proposed', 'approved', 'deprecated', 'superseded']
+<P>\.agents\requirements\tiers\swrs\SwRS-default-007.md: invalid req_lifecycle
+<P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: 'archived' is not one of ['draft', 'proposed', 'approved', 'deprecated', 'superseded']
+<P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: invalid req_lifecycle
+## linked lint --check exit=1 tree=3098ae0d5804f179
+W006 <P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: SwRS-legacy-001 has no implementation marker (@implements_req) in the source_dirs and no test marker (@tests_req) in the test_dirs of config.yml. Put the marker beside the code or the test that already does this; never add one only to silence this finding. If no marker can apply, ask the owner for an annotation_exemption with its exemption_reason.
+Error: <P>\.agents\requirements\tiers\swrs\SwRS-default-007.md: 'archived' is not one of ['draft', 'proposed', 'approved', 'deprecated', 'superseded']
+<P>\.agents\requirements\tiers\swrs\SwRS-default-007.md: invalid req_lifecycle
+<P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: 'archived' is not one of ['draft', 'proposed', 'approved', 'deprecated', 'superseded']
+<P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: invalid req_lifecycle
+## linked trace exit=0 tree=3098ae0d5804f179
+implemented: 6; tested: 6; accepted: 0; missing IDs: 0
+## linked status exit=0 tree=3098ae0d5804f179
+{
+  "requirements": 18,
+  "lifecycle": {
+    "draft": 10,
+    "deprecated": 4,
+    "superseded": 2,
+    "archived": 2
+  },
+  "errors": 4
+}
+## linked graph exit=0 tree=3098ae0d5804f179
+{
+  "StRS-default-001": [
+    "SwRS-default-001",
+    "SwRS-default-002",
+    "SwRS-default-003",
+    "SwRS-default-004",
+    "SwRS-legacy-001"
+  ],
+  "StRS-default-002": [
+    "SwRS-default-005",
+    "SwRS-default-006",
+    "SwRS-default-007"
+  ],
+  "StRS-default-003": [
+    "SwRS-default-008"
+  ],
+  "StRS-default-004": [
+    "SwRS-default-009"
+  ],
+  "StRS-default-005": [
+    "SwRS-default-010"
+  ],
+  "StRS-default-006": [
+    "SwRS-default-011"
+  ],
+  "SwRS-default-001": [],
+  "SwRS-default-002": [],
+  "SwRS-default-003": [],
+  "SwRS-default-004": [],
+  "SwRS-default-005": [],
+  "SwRS-default-006": [],
+  "SwRS-default-007": [],
+  "SwRS-default-008": [],
+  "SwRS-default-009": [],
+  "SwRS-default-010": [],
+  "SwRS-default-011": [],
+  "SwRS-legacy-001": []
+}
+## linked update-coverage --check exit=0 tree=3098ae0d5804f179
+0 files would change
+## linked update-coverage --diff exit=0 tree=3098ae0d5804f179
+0 files would change
+## linked update-coverage exit=0 tree=3098ae0d5804f179
+0 files updated
+## linked purge exit=1 tree=3098ae0d5804f179
+Error: cannot purge StRS-default-003 (no replacement): cited by SwRS-default-008 (derives_from)
+cannot purge StRS-default-003 (no replacement): markers in tests/test_m.py:9
+cannot purge SwRS-default-004 (no replacement): markers in src/m.py:2, tests/test_m.py:2
+cannot purge SwRS-default-006 (no replacement): markers in src/m.py:3, tests/test_m.py:3
+## validation validate exit=1 tree=9932fbf0c85aae65
+18 requirements, 4 errors, 1 warnings
+W006 <P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: SwRS-legacy-001 has no implementation marker (@implements_req) in the source_dirs and no test marker (@tests_req) in the test_dirs of config.yml. Put the marker beside the code or the test that already does this; never add one only to silence this finding. If no marker can apply, ask the owner for an annotation_exemption with its exemption_reason.
+Error: <P>\.agents\requirements\tiers\swrs\SwRS-default-007.md: 'archived' is not one of ['draft', 'proposed', 'approved', 'deprecated', 'superseded']
+Error: <P>\.agents\requirements\tiers\swrs\SwRS-default-007.md: invalid req_lifecycle
+Error: <P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: 'archived' is not one of ['draft', 'proposed', 'approved', 'deprecated', 'superseded']
+Error: <P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: invalid req_lifecycle
+## validation lint exit=1 tree=9932fbf0c85aae65
+W006 <P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: SwRS-legacy-001 has no implementation marker (@implements_req) in the source_dirs and no test marker (@tests_req) in the test_dirs of config.yml. Put the marker beside the code or the test that already does this; never add one only to silence this finding. If no marker can apply, ask the owner for an annotation_exemption with its exemption_reason.
+Error: <P>\.agents\requirements\tiers\swrs\SwRS-default-007.md: 'archived' is not one of ['draft', 'proposed', 'approved', 'deprecated', 'superseded']
+<P>\.agents\requirements\tiers\swrs\SwRS-default-007.md: invalid req_lifecycle
+<P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: 'archived' is not one of ['draft', 'proposed', 'approved', 'deprecated', 'superseded']
+<P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: invalid req_lifecycle
+## validation lint --check exit=1 tree=9932fbf0c85aae65
+W006 <P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: SwRS-legacy-001 has no implementation marker (@implements_req) in the source_dirs and no test marker (@tests_req) in the test_dirs of config.yml. Put the marker beside the code or the test that already does this; never add one only to silence this finding. If no marker can apply, ask the owner for an annotation_exemption with its exemption_reason.
+Error: <P>\.agents\requirements\tiers\swrs\SwRS-default-007.md: 'archived' is not one of ['draft', 'proposed', 'approved', 'deprecated', 'superseded']
+<P>\.agents\requirements\tiers\swrs\SwRS-default-007.md: invalid req_lifecycle
+<P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: 'archived' is not one of ['draft', 'proposed', 'approved', 'deprecated', 'superseded']
+<P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: invalid req_lifecycle
+## validation trace exit=0 tree=9932fbf0c85aae65
+implemented: 6; tested: 6; accepted: 0; missing IDs: 0
+## validation status exit=0 tree=9932fbf0c85aae65
+{
+  "requirements": 18,
+  "lifecycle": {
+    "draft": 10,
+    "deprecated": 4,
+    "superseded": 2,
+    "archived": 2
+  },
+  "errors": 4
+}
+## validation graph exit=0 tree=9932fbf0c85aae65
+{
+  "StRS-default-001": [
+    "SwRS-default-001",
+    "SwRS-default-002",
+    "SwRS-default-003",
+    "SwRS-default-004",
+    "SwRS-legacy-001"
+  ],
+  "StRS-default-002": [
+    "SwRS-default-005",
+    "SwRS-default-006",
+    "SwRS-default-007"
+  ],
+  "StRS-default-003": [
+    "SwRS-default-008"
+  ],
+  "StRS-default-004": [
+    "SwRS-default-009"
+  ],
+  "StRS-default-005": [
+    "SwRS-default-010"
+  ],
+  "StRS-default-006": [
+    "SwRS-default-011"
+  ],
+  "SwRS-default-001": [],
+  "SwRS-default-002": [],
+  "SwRS-default-003": [],
+  "SwRS-default-004": [],
+  "SwRS-default-005": [],
+  "SwRS-default-006": [],
+  "SwRS-default-007": [],
+  "SwRS-default-008": [],
+  "SwRS-default-009": [],
+  "SwRS-default-010": [],
+  "SwRS-default-011": [],
+  "SwRS-legacy-001": []
+}
+## validation update-coverage --check exit=0 tree=9932fbf0c85aae65
+0 files would change
+## validation update-coverage --diff exit=0 tree=9932fbf0c85aae65
+0 files would change
+## validation update-coverage exit=0 tree=9932fbf0c85aae65
+0 files updated
+## validation purge exit=1 tree=9932fbf0c85aae65
+Error: cannot purge StRS-default-003 (no replacement): cited by SwRS-default-008 (derives_from)
+cannot purge StRS-default-003 (no replacement): markers in tests/test_m.py:9
+cannot purge SwRS-default-004 (no replacement): markers in src/m.py:2, tests/test_m.py:2
+cannot purge SwRS-default-006 (no replacement): markers in src/m.py:3, tests/test_m.py:3
+## acceptance validate exit=1 tree=adb668d0e6d70abe
+18 requirements, 4 errors, 1 warnings
+W006 <P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: SwRS-legacy-001 has no implementation marker (@implements_req) in the source_dirs and no test marker (@tests_req) in the test_dirs of config.yml. Put the marker beside the code or the test that already does this; never add one only to silence this finding. If no marker can apply, ask the owner for an annotation_exemption with its exemption_reason.
+Error: <P>\.agents\requirements\tiers\swrs\SwRS-default-007.md: 'archived' is not one of ['draft', 'proposed', 'approved', 'deprecated', 'superseded']
+Error: <P>\.agents\requirements\tiers\swrs\SwRS-default-007.md: invalid req_lifecycle
+Error: <P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: 'archived' is not one of ['draft', 'proposed', 'approved', 'deprecated', 'superseded']
+Error: <P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: invalid req_lifecycle
+## acceptance lint exit=1 tree=adb668d0e6d70abe
+W006 <P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: SwRS-legacy-001 has no implementation marker (@implements_req) in the source_dirs and no test marker (@tests_req) in the test_dirs of config.yml. Put the marker beside the code or the test that already does this; never add one only to silence this finding. If no marker can apply, ask the owner for an annotation_exemption with its exemption_reason.
+Error: <P>\.agents\requirements\tiers\swrs\SwRS-default-007.md: 'archived' is not one of ['draft', 'proposed', 'approved', 'deprecated', 'superseded']
+<P>\.agents\requirements\tiers\swrs\SwRS-default-007.md: invalid req_lifecycle
+<P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: 'archived' is not one of ['draft', 'proposed', 'approved', 'deprecated', 'superseded']
+<P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: invalid req_lifecycle
+## acceptance lint --check exit=1 tree=adb668d0e6d70abe
+W006 <P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: SwRS-legacy-001 has no implementation marker (@implements_req) in the source_dirs and no test marker (@tests_req) in the test_dirs of config.yml. Put the marker beside the code or the test that already does this; never add one only to silence this finding. If no marker can apply, ask the owner for an annotation_exemption with its exemption_reason.
+Error: <P>\.agents\requirements\tiers\swrs\SwRS-default-007.md: 'archived' is not one of ['draft', 'proposed', 'approved', 'deprecated', 'superseded']
+<P>\.agents\requirements\tiers\swrs\SwRS-default-007.md: invalid req_lifecycle
+<P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: 'archived' is not one of ['draft', 'proposed', 'approved', 'deprecated', 'superseded']
+<P>\.agents\requirements\tiers\swrs\SwRS-legacy-001.md: invalid req_lifecycle
+## acceptance trace exit=0 tree=adb668d0e6d70abe
+implemented: 6; tested: 6; accepted: 6; missing IDs: 0
+## acceptance status exit=0 tree=adb668d0e6d70abe
+{
+  "requirements": 18,
+  "lifecycle": {
+    "draft": 10,
+    "deprecated": 4,
+    "superseded": 2,
+    "archived": 2
+  },
+  "errors": 4
+}
+## acceptance graph exit=0 tree=adb668d0e6d70abe
+{
+  "StRS-default-001": [
+    "SwRS-default-001",
+    "SwRS-default-002",
+    "SwRS-default-003",
+    "SwRS-default-004",
+    "SwRS-legacy-001"
+  ],
+  "StRS-default-002": [
+    "SwRS-default-005",
+    "SwRS-default-006",
+    "SwRS-default-007"
+  ],
+  "StRS-default-003": [
+    "SwRS-default-008"
+  ],
+  "StRS-default-004": [
+    "SwRS-default-009"
+  ],
+  "StRS-default-005": [
+    "SwRS-default-010"
+  ],
+  "StRS-default-006": [
+    "SwRS-default-011"
+  ],
+  "SwRS-default-001": [],
+  "SwRS-default-002": [],
+  "SwRS-default-003": [],
+  "SwRS-default-004": [],
+  "SwRS-default-005": [],
+  "SwRS-default-006": [],
+  "SwRS-default-007": [],
+  "SwRS-default-008": [],
+  "SwRS-default-009": [],
+  "SwRS-default-010": [],
+  "SwRS-default-011": [],
+  "SwRS-legacy-001": []
+}
+## acceptance update-coverage --check exit=0 tree=adb668d0e6d70abe
+0 files would change
+## acceptance update-coverage --diff exit=0 tree=adb668d0e6d70abe
+0 files would change
+## acceptance update-coverage exit=0 tree=adb668d0e6d70abe
+0 files updated
+## acceptance purge exit=1 tree=adb668d0e6d70abe
+Error: cannot purge StRS-default-003 (no replacement): cited by SwRS-default-008 (derives_from)
+cannot purge StRS-default-003 (no replacement): markers in tests/test_m.py:17, tests/test_m.py:18
+cannot purge SwRS-default-004 (no replacement): markers in src/m.py:2, tests/test_m.py:3, tests/test_m.py:4
+cannot purge SwRS-default-006 (no replacement): markers in src/m.py:3, tests/test_m.py:5, tests/test_m.py:6

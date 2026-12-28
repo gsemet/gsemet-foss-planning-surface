@@ -4,7 +4,7 @@ In a large workspace, coming back to the preview searched the whole workspace on
 
 ## Deliverables
 
-Medians on one machine, before (`68d0e10`) and after.
+Medians on one machine, before (`68d0e10`) and after, measured before the branch was rebased on newer changes of `main`.
 
 | Step | Before | After |
 | --- | --- | --- |
@@ -40,11 +40,11 @@ Grade: 2. Wiki link resolution and the find bar are used by every preview; a rev
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests: kept wiki searches and the find bar's block reads fail without the change. The test of Replace after added lines also passes without it: it guards against old source lines.
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates: `just check` at c104449 **failed** on this machine. Every other step passed. One release test of the review skill failed, and unit tests failed in diagram element picking and edit equality, in files this change does not touch. The diagram tests also fail when run alone here; their cause was not found.
+- [x] Review: approved at 6c183e2 (carried over a clean rebase to c104449)
 - [ ] CI green
 
 ## Autonomous decisions
@@ -60,6 +60,8 @@ Grade: 2. Wiki link resolution and the find bar are used by every preview; a rev
 
 - A folder moved outside VS Code, without its files being reported, leaves a kept result old until the next Markdown file is created or deleted. A click searches again.
 - Folders under `files.watcherExclude` or reached through a symbolic link were not checked: they may report no new file.
+- **UNVERIFIED:** the local unit failures are assumed to come from this machine, since `main` CI was green at b554c89; the CI of this pull request decides.
+- The find bar in a real VS Code window is tested only by the heavy CI jobs, which a pull request does not run.
 - The gain on another machine or workspace is not shown: the tests count searches and blocks read, not time.
 
 ## Internal references
