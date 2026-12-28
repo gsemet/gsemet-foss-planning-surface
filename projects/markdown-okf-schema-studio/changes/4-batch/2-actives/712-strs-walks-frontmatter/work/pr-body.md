@@ -87,7 +87,7 @@ The adding-a-field walk does not notice when the schema-order placement alone is
 
 **No walk drives the product from inside**: a search for `postMessage|handlePageMessage|ForTest|controller|manager\.|previewSession|PreviewManager|dispatchEvent|executeCommand|\.evaluate\(` over the new walk and acceptance files finds only `.evaluate(` calls, which read the page or note its state.
 
-**Real VS Code** ([CI run with the real VS Code jobs](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52306897971), at `e1277d26`): `acceptance (frontmatter-schema)` 70 s, the three `integration` parts 552, 566 and 248 s, the two `stress` parts 478 and 532 s, all green, with the 4 new acceptances and the 6 completed tests. The time limits are those of the base branch.
+**Real VS Code** ([CI run with the real VS Code jobs](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52306897971), at `e1277d26`, before the branch was rebased): `acceptance (frontmatter-schema)` 70 s, the three `integration` parts 552, 566 and 248 s, the two `stress` parts 478 and 532 s, all green, with the 4 new acceptances and the 6 completed tests. The time limits are those of the base branch.
 
 **Times**: each walk takes 1.1 to 2.7 s in CI. `visual-3`, the CI job that runs the bench walks, took 282 s on `main` before any walk, and 352 s here with the bench walks of this pull request and of those it is stacked on; its threshold is 540 s.
 
