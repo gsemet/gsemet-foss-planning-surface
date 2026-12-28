@@ -7,23 +7,30 @@ listening, so that only killing the process cleared it.
 
 ## Deliverables
 
-- An idle Board now takes under 2 % of one core on a test surface with a large project.
+- An idle Board now takes under 3 % of one core on a test surface with a large project.
 - After a failed accept the Board listens again on the same address and port, and the connections
   already open stay open.
 - A change request's "N files" figure no longer counts its `work/scratch/` files; the panel's file
   list still shows them.
 
+The "N files" figure in the panel head and on the card, before (`3988a0c`) and after (`2abebe7`), on
+demo data with three made-up scratch files on both sides:
+
+| Before (`3988a0c`) | After (`2abebe7`) |
+|---|---|
+| ![before 3988a0c](https://github.com/user-attachments/assets/f1a18282-7d34-40c3-8e23-204f9e703674) | ![after 2abebe7](https://github.com/user-attachments/assets/15379dd7-8300-4e83-9dd6-62fd123bbf32) |
+
 Measured on Windows 11, percent of one core over 90 s, a test surface with no remote, 8 connections
 and a `--seat`:
 
-| Case | Before | After |
+| Case | Before | After (at `2abebe7`) |
 |---|---|---|
-| No file changes | 9.34 | 1.91 |
-| One scratch file written every 5 s | 58.88 | 1.79 |
-| A gate log growing every second | 5.79 | 1.93 |
-| A status file rewritten every 10 s (no target) | 65.52 | 2.83 |
+| No file changes | 9.34 | 2.05 |
+| One scratch file written every 5 s | 58.88 | 2.31 |
+| A gate log growing every second | 5.79 | 2.58 |
+| A status file rewritten every 10 s (no target) | 65.52 | 4.24 |
 
-One fingerprint of the large project (median, warm cache): 22.248 s before, 0.022 s after.
+One fingerprint of the large project (median, warm cache): 22.248 s before, 0.020 s after.
 
 ## Blast radius
 
@@ -47,7 +54,6 @@ Grade: 2
 - The panel's file list shows scratch files as they were when it read the folder; its `work/` folder
   heading counts what it lists, so it can exceed the "N files" figure.
 - **UNVERIFIED:** the CPU of a real, long-running Board with real projects.
-- **UNVERIFIED:** a `WinError 64` caused by a real client; the tests inject it.
 
 <details>
 <summary>Details</summary>
@@ -75,11 +81,11 @@ is open shows at the next opening.
 ## Test plan
 
 - [x] New or changed tests (the failed-accept test fails on the previous code)
-- [ ] Local gates at `2abebe7`: the long gate `scenario` passes. `just check-changed` on the same code before the commit: 5406 passed, 39 skipped, and 2 timing tests failed on a fully loaded machine (WebSocket waiting limit, griller stop); both also failed in reruns on the base branch.
-- [ ] Evidence: before at `3988a0c`, after measured on the change before its last fix of the failed-accept path
+- [x] Local gates at `2abebe7`: the long gate `scenario` passes. `just check-changed` on the same code before the commit: 5406 passed, 39 skipped, and 2 timing tests failed on a fully loaded machine (WebSocket waiting limit, griller stop); both also failed in reruns on the base branch.
+- [x] Evidence: before at `3988a0c`, after measured again at `2abebe7`: 2.05, 2.31, 2.58 and 4.24 % for the four cases, one fingerprint 0.020 s. A `WinError 64` caused by real clients that reset their connection was reproduced: the previous code stops listening, this one keeps serving (checked at `2abebe7`).
 - [x] Review: approved at `2abebe7`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `2abebe7`
+- [x] CI green at `2abebe7`
 
 </details>
 
