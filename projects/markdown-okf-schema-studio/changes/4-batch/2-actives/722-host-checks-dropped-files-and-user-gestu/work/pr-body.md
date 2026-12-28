@@ -45,11 +45,11 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code). The real-window test of the drop runs in the on-demand CI jobs.
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: user-facing lines under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at d8d5c685
+- [x] Review: approved, committed as d8d5c685
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
