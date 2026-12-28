@@ -1,0 +1,162 @@
+# C9: fresh bundles give none of the four codes
+[head] $ okf-schema init s
+Created OKF bundle 's'.
+exit 0
+
+  ok   okf-schema init s: exit 0
+[head] $ okf-schema init sk --pattern kb
+Scaffolded KB bundle at 'sk':
+  created  concepts/
+  created  experiments/
+  created  findings/
+  created  playbooks/
+  created  hypotheses/
+  created  outcomes/
+  created  principles/
+  created  reference/
+  created  structures/
+  created  _schema/Base.schema.yaml
+  created  _schema/Concept.schema.yaml
+  created  _schema/Experiment.schema.yaml
+  created  _schema/Finding.schema.yaml
+  created  _schema/Hypothesis.schema.yaml
+  created  _schema/Outcome.schema.yaml
+  created  _schema/Playbook.schema.yaml
+  created  _schema/Principle.schema.yaml
+  created  _schema/Reference.schema.yaml
+  created  _schema/Structure.schema.yaml
+  created  index.md
+  created  log.md
+Created OKF bundle 'sk' using pattern 'kb'.
+exit 0
+
+  ok   okf-schema init sk --pattern kb: exit 0
+[head] $ okfkb init k
+Scaffolded KB bundle at 'k':
+  created  concepts/
+  created  experiments/
+  created  findings/
+  created  playbooks/
+  created  hypotheses/
+  created  outcomes/
+  created  principles/
+  created  reference/
+  created  structures/
+  created  _schema/Base.schema.yaml
+  created  _schema/Concept.schema.yaml
+  created  _schema/Experiment.schema.yaml
+  created  _schema/Finding.schema.yaml
+  created  _schema/Hypothesis.schema.yaml
+  created  _schema/Outcome.schema.yaml
+  created  _schema/Playbook.schema.yaml
+  created  _schema/Principle.schema.yaml
+  created  _schema/Reference.schema.yaml
+  created  _schema/Structure.schema.yaml
+  created  index.md
+  created  log.md
+Created knowledge base at k.
+exit 0
+
+  ok   okfkb init k: exit 0
+[head] $ okfreq init r
+Created requirements bundle at r\.agents\requirements
+Guideline installed: r\.agents\requirements\guidelines\requirements.guidelines.md
+exit 0
+
+  ok   okfreq init r: exit 0
+[head] $ okf-schema validate --path s/bundle --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   okf-schema validate --path s/bundle --strict: none of W25-W28, exit 0
+[head] $ okf-schema validate --path sk --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   okf-schema validate --path sk --strict: none of W25-W28, exit 0
+[head] $ okfkb validate sk
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   okfkb validate sk: none of W25-W28, exit 0
+[head] $ okfkb validate k
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   okfkb validate k: none of W25-W28, exit 0
+[head] $ okf-schema validate --path k --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   okf-schema validate --path k --strict: none of W25-W28, exit 0
+[head] $ okfreq validate r/.agents/requirements
+0 requirements, 0 errors, 0 warnings
+exit 0
+
+  ok   okfreq validate r/.agents/requirements: none of W25-W28, exit 0
+[head] $ okf-schema validate --path r/.agents/requirements/tiers
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   okf-schema validate --path r/.agents/requirements/tiers: none of W25-W28, exit 0
+
+# C10: shipped bundles at the head
+$ okf-schema validate --path requirements/tiers
+  exit 0, W25-W28: [], codes: ['W3', 'W6', 'W7']
+  Bundle is conformant (138 warning(s)).
+  ok   requirements/tiers: none of W25-W28
+$ okf-schema validate --path examples/ai-llm-knowledge-base
+  exit 0, W25-W28: [], codes: []
+  Bundle is conformant (0 errors, 0 warnings).
+  ok   examples/ai-llm-knowledge-base: none of W25-W28
+$ okf-schema validate --path examples/okfkb-hw-knowledge-base
+  exit 0, W25-W28: [], codes: []
+  Bundle is conformant (0 errors, 0 warnings).
+  ok   examples/okfkb-hw-knowledge-base: none of W25-W28
+$ okf-schema validate --path examples/okfreq-examples/requirements/tiers
+  exit 0, W25-W28: [], codes: ['W3', 'W6', 'W7']
+  Bundle is conformant (12 warning(s)).
+  ok   examples/okfreq-examples/requirements/tiers: none of W25-W28
+
+# every other directory of the repository that holds an index.md (decision 7)
+requirements: exit 1, W25-W28: []
+examples/ai-llm-knowledge-base: exit 0, W25-W28: []
+examples/okfkb-hw-knowledge-base: exit 0, W25-W28: []
+skills-evals/fixtures/bootstrap-output.backup: exit 0, W25-W28: []
+skills-evals/fixtures/bootstrap-output: exit 0, W25-W28: []
+skills-evals/fixtures/comment-preservation-trap: exit 0, W25-W28: []
+skills-evals/fixtures/conformant-bundle: exit 0, W25-W28: []
+skills-evals/fixtures/init-structure-trap: exit 0, W25-W28: ['W27']
+  WARNING [W27] File 'skills-evals\fixtures\init-structure-trap\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+skills-evals/fixtures/lint-comment-bundle: exit 0, W25-W28: []
+skills-evals/fixtures/migrate-output: exit 0, W25-W28: []
+skills-evals/fixtures/repair-knowledge-base: exit 0, W25-W28: []
+skills-evals/fixtures/reserved-files-trap: exit 1, W25-W28: []
+skills-evals/fixtures/schema-composition-trap: exit 1, W25-W28: []
+skills-evals/fixtures/schema-invalid-bundle: exit 0, W25-W28: []
+skills-evals/fixtures/schema-output: exit 0, W25-W28: []
+skills-evals/fixtures/schema-valid-bundle: exit 0, W25-W28: []
+.github/changes/archives/001-okf-schema-kb-subcommands: exit 0, W25-W28: []
+examples/okfreq-examples/requirements/tiers: exit 0, W25-W28: []
+skills-evals/fixtures/fix-non-conformant-bundle/subdir: exit 0, W25-W28: []
+skills-evals/fixtures/non-conformant/subdir: exit 0, W25-W28: []
+skills-evals/results/iteration-30.06.26-20.12/bootstrap-knowledge-base/with_skill/workspace: exit 0, W25-W28: []
+skills-evals/results/iteration-30.06.26-20.12/bootstrap-knowledge-base/without_skill/workspace: exit 0, W25-W28: []
+skills-evals/results/iteration-30.06.26-22.06/comment-preservation-trap/with_skill/workspace: exit 0, W25-W28: []
+skills-evals/results/iteration-30.06.26-22.06/comment-preservation-trap/without_skill/workspace: exit 0, W25-W28: []
+skills-evals/results/iteration-30.06.26-22.06/fix-non-conformant-bundle/with_skill/workspace: exit 0, W25-W28: []
+skills-evals/results/iteration-30.06.26-22.06/init-structure-trap/with_skill/workspace: exit 0, W25-W28: []
+skills-evals/results/iteration-30.06.26-22.06/init-structure-trap/without_skill/workspace: exit 0, W25-W28: ['W27']
+  WARNING [W27] File 'skills-evals\results\iteration-30.06.26-22.06\init-structure-trap\without_skill\workspace\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+skills-evals/results/iteration-30.06.26-22.06/repair-knowledge-base/with_skill/workspace: exit 0, W25-W28: []
+skills-evals/results/iteration-30.06.26-22.06/repair-knowledge-base/without_skill/workspace: exit 0, W25-W28: []
+skills-evals/results/iteration-30.06.26-22.06/reserved-files-trap/with_skill/workspace: exit 0, W25-W28: []
+skills-evals/results/iteration-30.06.26-22.06/reserved-files-trap/without_skill/workspace: exit 0, W25-W28: []
+skills-evals/results/iteration-30.06.26-22.06/schema-composition-trap/with_skill/workspace: exit 0, W25-W28: []
+skills-evals/results/iteration-30.06.26-22.06/schema-composition-trap/without_skill/workspace: exit 0, W25-W28: []
+skills-evals/results/iteration-30.06.26-22.06/workflow-ordering-trap/with_skill/workspace: exit 0, W25-W28: []
+skills-evals/results/iteration-30.06.26-20.12/init-structure-trap/without_skill/workspace/bundle: exit 0, W25-W28: []
+skills-evals/results/iteration-30.06.26-22.06/fix-non-conformant-bundle/without_skill/workspace/subdir: exit 0, W25-W28: []
+skills-evals/results/iteration-30.06.26-22.06/workflow-ordering-trap/without_skill/workspace/cells: exit 0, W25-W28: []
+skills-evals/results/iteration-30.06.26-22.06/workflow-ordering-trap/without_skill/workspace/thermal: exit 0, W25-W28: []
+checks failed: 0
