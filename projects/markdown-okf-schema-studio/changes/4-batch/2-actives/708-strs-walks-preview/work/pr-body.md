@@ -1,6 +1,6 @@
 ## Summary
 
-On the requirements site, most ways through the preview use cases showed no test that proves them. This change adds, for each of the 28 paths of the 18 preview use cases, a test that walks it from start to end in a simulated host and one in real VS Code, and gives a test to preview scenarios that no test marked. Walking the paths found two product bugs, fixed here.
+On the requirements site, most ways through the preview use cases showed no test that proves them. This change gives each of the 28 paths of the 18 preview use cases a test that walks it from start to end in a simulated host and one in real VS Code (27 new of each), and gives a test to preview scenarios that no test marked. Walking the paths found two product bugs, fixed here.
 
 ## Deliverables
 
@@ -26,13 +26,15 @@ flowchart LR
 
 - Walks: `test/walks/preview.test.ts`; the walk bench gains changing settings, closing and reopening a preview, and a save dialog answer; the simulated window gains an undo.
 - Acceptances: three new groups (`layout-width`, `theme-zoom`, `toolbar-navigation`), new paths in `rendering-core`, and existing real-window tests completed into walks.
-- Requirement markers on the preview scenarios, four new Chromium page tests in `test:breakout`, and text corrections of one use case and three scenario requirements.
-- CI: the three groups join the `acceptance` matrix. The job is limited to 5 minutes and its test step to 4, from a heavy run where the slowest group took 142 s and 98 s.
+- Requirement markers on the preview scenarios, eight Chromium page tests in four new files in `test:breakout`, and text corrections of one use case and three scenario requirements.
+- CI: the three groups join the `acceptance` matrix. The job is limited to 5 minutes and its test step to 4, from a heavy run at `9ddaf84` where the slowest job took 142 s and its test step 98 s.
+- Requirements: a new acceptance criterion on link clicks in the preview, and corrected verification notes of three theme requirements.
+- Documentation: `CONTRIBUTING.md`, `docs/how-we-test.md` and the CI and requirements guidelines follow the new groups and limits.
 - Product: `src/page/modules/linkNavigation.ts` and `src/session/features/hostRequests.ts`; a `{bibliography}` rule that could never run is removed from `src/core/render/mystNormalize.ts`.
 
 ## Impacts
 
-No visual change: the two fixes change where the page stays and which error shows, not what is drawn. In VS Code, an external link clicked in the preview is now opened by the extension only, no longer also handed to the webview's own opener.
+No visual change: the two fixes change where the page stays and which error shows, not what is drawn. In VS Code, an external link clicked in the preview is now opened by the extension only, no longer also handed to the webview's own opener, so in edit mode a plain click on it only edits its block.
 
 ## Blast radius
 
@@ -41,11 +43,14 @@ Grade: 2. The link fix stops a click on a preview link at the document, so link 
 ## Autonomous decisions
 
 - The two product bugs are fixed here with a small change and a test each, under the owner's standing rule for these walks.
-- Four new Chromium page tests run in `test:breakout`; the walks themselves run by `test:walks`.
+- Eight Chromium page tests in four new files run in `test:breakout`; the walks themselves run by `test:walks`.
+- The real-window walk of the reduced-motion path sets the preference by emulation.
+- The related requirement on failed renders gets the same correction, title included.
 
 ## Human decisions
 
-- Where a preview requirement contradicted the product and the product behaviour was reasonable, the behaviour is kept and the requirement corrected: the `{bibliography}` placeholder and the heading band width.
+- A failed render: the requirement text is corrected (page kept, marked stale, with the reason); the product does not gain a list of diagnostics.
+- Where a preview requirement contradicted the product, the behaviour is kept and the requirement corrected: the `{bibliography}` placeholder and the heading band width.
 - The owner allows small fixes of product bugs found by these walks.
 
 ## Known gaps
@@ -60,7 +65,7 @@ Grade: 2. The link fix stops a click on a preview link at the document, so link 
 - [x] Changelog: two user-facing lines under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at `9ddaf84`, and on the content of `5d1c302` before it was committed (second run; one comment-thread timing test failed once under full load and passes alone)
 - [x] Review: approved, committed as `5d1c302`
-- [x] CI green at `5d1c302`, and every claim above verified at `5d1c302`
+- [x] CI green at `5d1c302`
 
 ## Evidence
 
@@ -72,6 +77,8 @@ Heavy run with real VS Code at `5d1c302`: https://github.com/gsemet/markdown-okf
 The `visual-3` job, which runs the walks, took 282 s on `main` before any walk, and 317 s (pull request run) and 328 s (heavy run) at `5d1c302`.
 
 ### Each walk fails when its path is broken
+
+Run on Windows on an earlier state of the branch; seven of these breaks were run again at `5d1c302`.
 
 | Path | File broken | Temporary break | What failed |
 |---|---|---|---|
@@ -196,7 +203,7 @@ The window has no new rule of its own about following, pairing or scrolling.
 - `host.edits`: a count of the edits applied to the documents (read only), counted in the document
   store's `applyEdits`.
 
-### Time of each walk (Windows, local)
+### Time of each walk (Windows, local, on an earlier state of the branch)
 
 | Path | Seconds |
 |---|---|
@@ -232,9 +239,9 @@ The window has no new rule of its own about following, pairing or scrolling.
 
 | Scenario | Title | Test |
 | --- | --- | --- |
-| 002 S3 | Map a one-line block and a directive child | `test/core/render/mystFeatures.test.ts` "a one-line block carries no larger end line and a directive child the line of its directive" |
+| 002 S3 | Map a one-line block and a directive child | `test/core/render/renderReq.renderingCore.requirements.test.ts` "a one-line block carries no larger end line and a directive child the line of its directive" |
 | 002 S4 | Hide leading frontmatter from the body | `test/core/render/mystFeatures.test.ts` "block source ranges stay absolute when leading frontmatter is stripped" |
-| 002 S7 | Map image-only blocks | `test/core/render/mystFeatures.test.ts` "figures and plain images are mapped blocks with their closing source line"<br>`test/core/render/mystFeatures.test.ts` "image directives are mapped blocks spanning the directive's source lines"<br>`test/core/render/mystFeatures.test.ts` "a lone raw <img> block is a mapped block with a source line" |
+| 002 S7 | Map image-only blocks | `test/core/render/mystFeatures.test.ts` "figures and plain images are mapped blocks with their closing source line"<br>`test/core/render/mystFeatures.test.ts` "image directives are mapped blocks spanning the directive's source lines"<br>`test/core/render/mystFeatures.test.ts` "a lone raw &lt;img&gt; block is a mapped block with a source line" |
 | 003 S2 | A narrow image keeps its natural size | `test/core/preview/previewStyles.test.ts` "images never overflow the preview column and a narrow one is not stretched" |
 | 003 S3 | Place inline images on the text line | `test/visual/scenarioDefinitions3.ts` "rendering-core/v23-inline-image-in-text-light-900" |
 | 003 S5 | An existing file loads | `test/visual/scenarioDefinitions3.ts` "rendering-core/v23-inline-image-in-text-light-900" |
@@ -244,7 +251,7 @@ The window has no new rule of its own about following, pairing or scrolling.
 | 007 S6 | Inert styling | `test/core/preview/previewStyles.test.ts` "build-dependent placeholders are muted, an unknown directive boxed and a citation dotted" |
 | 010 S1 | Soft appearance after the first input | `test/page/modules/motion.test.ts` "CR 046: editors and menus appear softly only after a pointer or key press, never after a patch" |
 | 011 S1 | The parse time does not grow with the directives | `test/build/mystSourcePatches.test.ts` "the esbuild plugin patches the MyST packages in memory: one line split per parse, same tightness and citations" |
-| 012 S3 | The allow-list of tags | `test/core/render/mystRawHtml.test.ts` "inside an HTML block the tags of the allow-list are kept and a removed container goes with its content" |
+| 012 S3 | The allow-list of tags | `test/core/render/mystRawHtml.test.ts` "inside an HTML block the tags of the allow-list are kept, the nine others are text and a removed container goes with its content" |
 | 016 S3 | GitHub Flavored Markdown gallery | `test/visual/scenarioDefinitions2.ts` "gfm/v0${index + 2}-gfm-gallery-full-${theme}-${width}" |
 | 017 S1 | Default cap in a wide pane | `test/visual/scenarioDefinitions1.ts` "chapter-max-width-dark-full" |
 | 018 S1 | Paragraph first in read mode | `test/visual/scenarioAssertions.ts` "first-element-gap-${name}-read-900" |
@@ -262,7 +269,7 @@ The window has no new rule of its own about following, pairing or scrolling.
 | 026 S5 | Icon set is well formed | `test/core/preview/creamTheme.test.ts` "toolbar theme icons are well-formed sibling svgs, one per mode" |
 | 027 S4 | The host tells every open preview | `test/host/openPreviews.test.ts` "a theme change tells every open preview with the identity of its render, then draws each Markdown document again once" |
 | 027 S6 | A Markdown document is drawn again | `test/host/openPreviews.test.ts` "a theme change tells every open preview with the identity of its render, then draws each Markdown document again once" |
-| 027 S9 | The page reports the theme mode it was given | `test/page/runtimeScroll.test.ts` "assert.equal(harness.messages.at(-1)?.type, "previewThemeModeChanged");" |
+| 027 S9 | The page reports the theme mode it was given | `test/page/runtimeScroll.test.ts` "cycles preview theme modes and restores the saved selection" |
 | 028 S7 | The same colours on both hosts | `test/page/themeHostsInChromium.test.ts` "a forced mode paints the page and the toolbar the same on a dark host, a light host and a host with its own palette" |
 | 028 S8 | The three mode blocks of the stylesheet | `test/core/preview/creamTheme.test.ts` "explicit themes override the same host colors, including the floating toolbar"<br>`test/core/preview/themeTokens.test.ts` "the forced theme modes set the neutral tokens, not the VS Code variables" |
 | 029 S1 | Variables of the stylesheet | `test/core/preview/creamTheme.test.ts` "cream text and background pairs meet WCAG AA 4.5:1" |
@@ -324,14 +331,14 @@ The window has no new rule of its own about following, pairing or scrolling.
 | 072 S2 | Toolbar bottom edge for the sticky palette | `test/page/modules/firstClearance.test.ts` "P4: the toolbar's bottom edge is published for the sticky palette only where it overlaps the column" |
 | 076 S3 | Tables that keep their own look | `test/visual/capture_table_row_colours.py` "check_table_row_colours" |
 | 077 S2 | Tokens of a supported language are coloured | `test/core/render/codeBlockComfort.requirements.test.ts` "the tokens of a rust block and of a python block carry the Dark+ colour classes the stylesheet defines" |
-| 007 S4 (not in the 92) | Bibliography directive | `test/core/render/renderReq.renderingCore.requirements.test.ts` "a {bibliography} directive shows the generic placeholder with its warning, a document without it none" |
+| 007 S4 (its earlier test did not check it) | Bibliography directive | `test/core/render/renderReq.renderingCore.requirements.test.ts` "a {bibliography} directive shows the generic placeholder with its warning, a document without it none" |
 
 #### Corrected markers
 
 | Marker removed or moved | Test | Why it was wrong | Now |
 | --- | --- | --- | --- |
 | 003 S1, S4 | html-policy "strips figure images that escape even the workspace root" | it tests path refusal, not a scenario of 003 | none; S1 is on the previewStyles image test, S4 on visual v19-missing-image |
-| 007 S4 | mystFeatures "project-scoped roles and directives degrade to labelled placeholders" | no bibliography assertion | 007 S1 stays; S4 is on the new test of renderReq.renderingCore (round 3) |
+| 007 S4 | mystFeatures "project-scoped roles and directives degrade to labelled placeholders" | no bibliography assertion | 007 S1 stays; S4 is on the new test of renderReq.renderingCore |
 | 012 S5 | mystPaletteRendering collapsible section; mystRawHtml picture sources | both are about allowed HTML, S2 | 012 S2 |
 | 014 S4 | frontmatterValue, five tests | S4 is not what they assert | 014 S3 |
 | 026 S2, S3 | diagReq.themeZoom "an unknown theme mode is ignored" | unknown modes belong to WORK-028 | WORK-028 S5 |
