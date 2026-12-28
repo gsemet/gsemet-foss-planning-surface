@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "title": "Comment an element of a draw.io diagram",
-  "summary": "Grilled (Fable advisor). Box, arrow or group of a draw.io diagram, in the document or a .drawio file; compressed pages excluded. Stacked on Excalidraw. For 1.19.0, batch-16. Specification being written.",
+  "summary": "Specified, 4 questions open. Pick and comment a box, arrow or group of a draw.io diagram, in the document or a .drawio file, never changed. Compressed pages excluded. Area proof in Chromium first; may slip past 1.19.0 if it fails. Stacked on Excalidraw, batch-16.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "8eabf5cdd711d24894c4f50063b4d9b98631c9cce686981797e735fefd0e37b9",
     "02-answers.md": "21bc93273accfaa7311433c327518a124b7b9b4c1b840585d041f7c07512eb76",
+    "03-change-spec.md": "c1244174b06c2b41ca92d4d4da8fd06170c655dd451ccd2912ae8ccf0415cca0",
     "intake/request.md": "f13aac6ef934cb94997c35ed3aa3f7cfbf6d2490f127daa85903b44f99f5d67c"
   },
-  "summarized": "2026-12-28T16:21:36Z"
+  "summarized": "2026-12-28T16:31:46Z"
 }
