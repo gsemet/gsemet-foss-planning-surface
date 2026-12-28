@@ -1,0 +1,30 @@
+===== EDIT-055 UNMARKED: S2
+### Scenario S2 (boundary): The browser's copy stays where it must
+- GIVEN no source text, a collapsed selection, a text control, an active block selection in edit mode, a selection only in interface chrome, or an edge in an old-side card
+- WHEN the reader presses the copy chord
+- THEN the browser's native copy runs
+===== EDIT-056 UNMARKED: S2
+### Scenario S2 (boundary): An edge that cannot be aligned
+- GIVEN an edge that cannot be aligned with the source text
+- WHEN the copy is taken
+- THEN the edge snaps to its whole element (SwRS-MDOKFSTUDIO-EDIT-069)
+===== EDIT-057 UNMARKED: S2
+### Scenario S2 (boundary): A generated block that maps only its first line
+- GIVEN a generated block whose mapping holds only its first line
+- WHEN the copy is taken
+- THEN the closing fence of the source ends the construct
+===== EDIT-058 UNMARKED: S2
+### Scenario S2 (boundary): A range ending at the start of the next block
+- GIVEN a range that ends at the start of the next block
+- WHEN the copy is taken
+- THEN the next block is not part of the copy
+===== EDIT-059 UNMARKED: S2
+### Scenario S2 (boundary): The old side of a card stays native
+- GIVEN a selection in the old side of a side-by-side card
+- WHEN the copy is taken
+- THEN the copy stays native
+===== EDIT-060 UNMARKED: S2
+### Scenario S2 (refusal): A copy event without clipboard data
+- GIVEN the copy event carries no clipboard data
+- WHEN the copy is taken
+- THEN the page does nothing and the browser's copy runs

@@ -1,0 +1,29 @@
+===== EDIT-064 UNMARKED: S1
+### Scenario S1 (boundary): Setting off
+- GIVEN the setting is off and a fenced code block
+- WHEN the selection starts inside the code and ends after the block
+- THEN the copy is the source verbatim
+===== EDIT-065 UNMARKED: S1
+### Scenario S1 (boundary): Setting off
+- GIVEN the setting is off and a table
+- WHEN the selection runs from one cell to a cell of another row
+- THEN the copy is the source verbatim
+===== EDIT-067 UNMARKED: S2
+### Scenario S2 (boundary): Both edges in one heading
+- GIVEN the setting is on
+- WHEN the reader copies from `l` to `o` in `Hello`
+- THEN the clipboard holds `llo`
+===== EDIT-068 UNMARKED: S1 S2
+### Scenario S1 (boundary): Setting off
+- GIVEN the setting is off and a definition list
+- WHEN the selection starts inside a definition
+- THEN the copy is the source verbatim
+### Scenario S2 (boundary): Both edges inside one element
+- GIVEN the setting is on and both edges lie inside one definition, HTML block or footnote
+- WHEN the reader copies
+- THEN the clipboard holds the text between the edges
+===== EDIT-069 UNMARKED: S3
+### Scenario S3 (refusal): Start after the end
+- GIVEN the start edge lies after the end edge
+- WHEN the reader copies
+- THEN the copy stays native
