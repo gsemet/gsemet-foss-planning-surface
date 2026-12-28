@@ -37,4 +37,4 @@ Grade: 2
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates at `c2cb9bb`: `just check`: every step passed but `unit`, with one failure in `restrictedSettingsSession` (PlantUML settings, untouched here); that file alone passes
 - [x] Review: approved at `c2cb9bb`
-- [ ] CI green
+- [x] CI green at `c2cb9bb`

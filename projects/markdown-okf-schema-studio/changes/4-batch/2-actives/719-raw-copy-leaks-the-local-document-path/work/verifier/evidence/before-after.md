@@ -11,3 +11,5 @@ Before: base ef8600c (detached worktree). After: pushed head 35a8f6a. No visual 
 Reproduce: in a built checkout (`npm run compile`, `npm run bundle`, `npm run bundle:web-host`), run
 `node --import ./scripts/register-myst-patches.mjs <work folder>/verifier/probe.cjs`. The probe builds its page in a
 temporary folder of an invented name, removes it, and prints paths only as `<tokens>`.
+
+Repeat pass at c2cb9bb: `probe-delta.cjs` -> `probe-delta-c2cb9bb.log`, `probe-cut.cjs` -> `probe-cut-c2cb9bb.log`: no leak. The before side is carried from ef8600c.
