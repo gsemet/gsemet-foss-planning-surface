@@ -1,0 +1,66 @@
+D presses 7
+D end {
+ "focus": "BODY",
+ "tooltips": 0,
+ "log": [
+  "31 focusin BUTTON.",
+  "49 focusin BUTTON.",
+  "56 focusin BUTTON.",
+  "60 table removed",
+  "60 table added",
+  "66 focusin BUTTON.",
+  "71 focusin BUTTON.",
+  "77 focusin BUTTON.",
+  "81 focusin A.okf-frontmatter-link okf-link-pending",
+  "225 table added",
+  "225 table removed"
+ ]
+}
+✔ D: change the link value, revert, Tab to the link at once (12186.1718ms)
+E link top, window height [1162,400]
+E presses 7
+E end {
+ "focus": "A",
+ "tooltips": 0,
+ "log": [
+  "27 focusin BUTTON.",
+  "35 focusin BUTTON.",
+  "55 focusin BUTTON.",
+  "63 focusin BUTTON.",
+  "92 focusin BUTTON.",
+  "108 focusin BUTTON.",
+  "114 focusin A.okf-frontmatter-link okf-link-valid",
+  "116 tooltip added",
+  "126 tooltip removed",
+  "126 scroll 973"
+ ]
+}
+✔ E: Tab to a link below the fold (5109.3812ms)
+F end {
+ "focus": "BODY",
+ "tooltips": 0,
+ "log": [
+  "73 tooltip removed",
+  "73 table removed",
+  "73 table added"
+ ]
+}
+✔ F: a body edit while a link has the keyboard (4955.6806ms)
+A presses 8
+A focused  {"focus":"A.okf-frontmatter-link okf-link-valid #","tooltips":1,"scrollY":0,"seq":"1","request":"1"}
+A updated  {"focus":"BODY. Preview readyFrontma","tooltips":0,"scrollY":0,"seq":"2","request":"2"}
+✔ A: a properties table update while a link has the keyboard (4627.2087ms)
+B focused  {"focus":"A.okf-frontmatter-link okf-link-valid #","tooltips":1,"scrollY":0,"seq":"1","request":"1"}
+B updated  {"focus":"BODY. Preview readyFrontma","tooltips":0,"scrollY":0,"seq":"1","request":"2"}
+✔ B: a body edit while a link has the keyboard (3578.4847ms)
+C presses 8
+C focused  {"focus":"A.okf-frontmatter-link okf-link-valid #","tooltips":1,"scrollY":0,"seq":"1","request":"1"}
+✔ C: Tab to a link below the fold (5036.8243ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48949.1349

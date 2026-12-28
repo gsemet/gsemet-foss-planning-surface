@@ -5,7 +5,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 
 const worktree = process.env.STUDIO_WORKTREE
-  || "C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-16-CR-712";
+  || process.cwd();
 const { openWalk, until } = require(path.join(worktree, "out/test/walks/bench.js"));
 
 const link = (name) => [`  ${name}:`, "    type: string", "    x-okf-link: { resolution: document-relative, syntax: plain }"];
@@ -90,4 +90,17 @@ test("E: Tab to a link below the fold", async (t) => {
   console.log("E presses", await tabTo(page));
   await pause();
   console.log("E end", JSON.stringify(await end(page), null, 1));
+});
+
+test("F: a body edit while a link has the keyboard", async (t) => {
+  const walk = await openWalk(t, setup());
+  if (!walk) return;
+  const { page } = walk;
+  await page.locator(`${LINK}[data-okf-link-status="valid"]`).waitFor();
+  await tabTo(page);
+  await pause();
+  await watch(page);
+  await walk.replaceInEditor("First line", "First line changed");
+  await pause(3000);
+  console.log("F end", JSON.stringify(await end(page), null, 1));
 });

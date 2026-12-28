@@ -1,10 +1,10 @@
 // Debugger probe: the real session and built page in Chromium (test/walks/bench), driven from outside
-// the worktree. Usage: node --test probe.test.js  (STUDIO_WORKTREE names the built worktree).
+// the worktree. Run from the built worktree, with --import ./scripts/register-myst-patches.mjs.
 const path = require("node:path");
 const { test } = require("node:test");
 
 const worktree = process.env.STUDIO_WORKTREE
-  || "C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-16-CR-712";
+  || process.cwd();
 const { openWalk, until } = require(path.join(worktree, "out/test/walks/bench.js"));
 
 const link = (name) => [`  ${name}:`, "    type: string", "    x-okf-link: { resolution: document-relative, syntax: plain }"];
