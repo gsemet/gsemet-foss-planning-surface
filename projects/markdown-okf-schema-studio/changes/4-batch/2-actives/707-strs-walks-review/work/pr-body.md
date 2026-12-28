@@ -30,7 +30,7 @@ flowchart LR
 - Fix: edit-mode insert buttons are never highlighted by a thread around a block (`commentPlan.ts`), with a test.
 - Three requirements that contradicted the product now describe it, with no behaviour change:
   - a resolved orphaned comment says ", resolved" and has no style of its own;
-  - a comment of over 10 000 characters is dropped with no message and a blank one is answered, while an invalid position is dropped too;
+  - a comment of over 10 000 characters is dropped with no message, an empty one and one with an invalid position are dropped too, and a blank one is answered;
   - in edit mode the change marks, the removed-lines marker included, stay visible but cannot be clicked.
 - Scenario tests added or marked, and markers that named the wrong scenario corrected.
 - CI: `review-annotations` joins the acceptance matrix.
@@ -63,7 +63,7 @@ Grade: 2. Two small fixes in comment placement and highlighting, more tests and 
 ## Test plan
 
 - [x] New or changed tests (each walk fails when its path is broken, list below)
-- [x] Requirements: scenarios 019 S9 added and 046 S1 reworded, markers added and corrected, `just requirements-update`
+- [x] Requirements: scenario 019 S9 added; 009 S8, 013 S9, 041 S3 and 046 S1 reworded, markers added and corrected, `just requirements-update`
 - [x] Changelog: one line under `## Unreleased` for each fix
 - [x] Local gates: `just check` passed at 182c7be; for the later commits, `just requirements-lint` and the touched unit tests passed at 3c92ed2
 - [x] Review at 3c92ed2
@@ -166,7 +166,7 @@ The built-in Git extension of the walk window answers with the output of `git sh
 | 013#S5 | page/modules/commentCompose.test.ts: T43: typing in the box is not seen by other key handlers, and the box text is da |
 | 013#S6 | page/modules/commentCompose.test.ts: T43 r2: results of other kinds, or without a pending save, are ignored (+1 more) |
 | 013#S8 | page/modules/commentCompose.test.ts: T43 r2: no answer in time keeps the text, says so, and a late ok still closes th |
-| 013#S9 | session/documentComments.requirements.test.ts: a blank or too long comment or reply is answered as empty and nothing is written |
+| 013#S9 | session/documentComments.requirements.test.ts: a blank or too long comment or reply is answered as empty and nothing is written (+1 more) |
 | 013#S13 | page/modules/commentThreads.test.ts: T43: Cmd/Ctrl+Enter sends a reply and keys typed in the reply box stay there |
 | 013#S14 | page/modules/commentThreads.test.ts: T43: a reply over 10000 characters is cut by the box and refused by the page |
 | 013#S15 | page/modules/commentThreads.test.ts: T43 r2: no answer keeps the text, says so, and a late ok still empties the box |
@@ -228,7 +228,7 @@ Numbers are scenarios of the named requirement; "x to y" means the marker moved.
 - 019-023: anchoring 019#S5 removed from shift endLine; 020#S6/S8 on "cost stays bounded" to 021#S7; 021#S4 to 020#S13 ("resembles old lines"); 020#S13 removed from "lines inserted above"; 020#S5 removed from "short quote surroundings disagree"; 020#S12 added to "several copies"; 020#S4,S13 to S3; 021#S3 removed from the small-edit test; two new tests for 021#S3 and S8. reviewReqComments rename 023#S3,S4 to S1,S5; 023#S6 added.
 - 024-027: commentMarkers 024#S7 removed from the inline comment; 024 list markers moved (S4 to S5 before and after lists, S8 to S5 on one line, S3,S6 to S5 in list items). chipToggle 027#S3 to S1,S2. previewStylesGutter and commentStyles 026#S6 removed; gutter 027#S3 to S7. reviewReqIncoming 027#S1,S2 to S4. commentsToggle 027#S3 removed, S5 added. runtimeCommentsHidden 027#S9 removed. commentThreads 027#S9 to S8 (twice).
 - 028-032: editActions 028#S7 to S1..S5, "toggle own inverse" to S3, S7 registry test added. THREAD markers of commentMarkers, inlineThread, holes, cardsTabs and gutter repaired (029#S1 to S5); cardsTabs 029#S5 removed. page inlineThread 030 markers S4 to S1, S2 to S3, S3,S5 to S5,S6. pageToHost 031#S5 to S8, 032#S3,S4 to S4,S5. sourceEdits 032#S3 to S1.
-- 033-043: lineDiff 033/034 scenarios remapped to S5, S6, S7. headBaseline 033#S11 to S8, S4 to S11. reviewReqIncoming 033#S6 removed (still marked elsewhere), S2,S3,S4 added. incomingChanges 034 and runtimePageControls remapped (S2 to S6 there, 035#S2 to S1). incomingChanges 036#S2,S3 to S1,S2; "range on line 1" S3 to S2. changeBarTooltipStyles 041#S2,S3 and 042#S2 removed (keeps S1). incomingChanges removal test 041#S1 also S2,S3. reviewReqComments 039#S4 to S2. commentRestyle 043#S1 to S2.
+- 033-043: lineDiff 033/034 scenarios remapped to S5, S6, S7. headBaseline 033#S11 to S8, S4 to S11. reviewReqIncoming 033#S6 removed (still marked elsewhere), S2,S3,S4 added. incomingChanges 034 and runtimePageControls remapped (S2 to S6 there, 035#S2 to S1). incomingChanges 036#S2,S3 to S1,S2; "range on line 1" S3 to S2. changeBarTooltipStyles 041#S3 to the tooltip test; 041#S2 and 042#S2 removed (keeps S1). incomingChanges removal test 041#S1 also S2,S3. reviewReqComments 039#S4 to S2. commentRestyle 043#S1 to S2.
 - 045-079: commentInContainer 045#S1 to S8. imageTarget 045#S3 to 066#S1. imageComments 064#S3 to S6. retargetComments 064#S5 removed. imageRetarget 067#S2 to S1. wordDiff 077#S2 to S1 or removed, 077#S1 removed, shared-word ratio to 007#S1. lineHunks 077#S1 to 078#S1, 078#S2 to S1, 078#S1 to S2. sideBySideCards 077#S2, hostToPage.holes 078#S1, nodeServices 079#S1, documentComments 079#S1, reviewReq 079#S2 removed. commentEditing queue tests 079#S1 added, "invalid file never overwritten" 079#S2 added.
 
 </details>

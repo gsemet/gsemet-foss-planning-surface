@@ -5971,6 +5971,12 @@
       "test/core/configuration/settingsRegistry.test.ts",
       "test/integration/realInput/rawCopy.ts"
     ],
+    "SwRS-MDOKFSTUDIO-EDIT-059": [
+      "test/page/runtimeRawCopy.test.ts",
+      "test/core/mapping/rawCopy.test.ts",
+      "test/core/mapping/rawCopyTreeCost.test.ts",
+      "test/core/mapping/rawCopyTreeEquality.test.ts"
+    ],
     "SwRS-MDOKFSTUDIO-PREVIEW-045": [
       "test/page/runtimeScroll.test.ts",
       "test/visual/capture_final_checks.py",
@@ -6805,16 +6811,12 @@
       "test/core/frontmatter/patternGuard.test.ts",
       "test/core/frontmatter/schemaValidatorParity.test.ts"
     ],
-    "SwRS-MDOKFSTUDIO-EDIT-059": [
+    "SwRS-MDOKFSTUDIO-EDIT-069": [
       "test/core/mapping/rawCopy.test.ts",
-      "test/core/mapping/rawCopyTreeCost.test.ts",
-      "test/core/mapping/rawCopyTreeEquality.test.ts"
+      "test/core/mapping/rawCopyBalanceNesting.test.ts"
     ],
     "SwRS-MDOKFSTUDIO-EDIT-068": [
       "test/core/mapping/rawCopyBalanceBlocks.test.ts"
-    ],
-    "SwRS-MDOKFSTUDIO-EDIT-069": [
-      "test/core/mapping/rawCopyBalanceNesting.test.ts"
     ],
     "SwRS-MDOKFSTUDIO-MYST-016": [
       "test/core/myst/confLocator.holes.test.ts",
@@ -19071,6 +19073,27 @@
       "fragment": "S1",
       "file": "test/page/runtimeRawCopy.test.ts",
       "line": 136
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-MDOKFSTUDIO-EDIT-055",
+      "fragment": "S2",
+      "file": "test/page/runtimeRawCopy.test.ts",
+      "line": 241
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-MDOKFSTUDIO-EDIT-059",
+      "fragment": "S2",
+      "file": "test/page/runtimeRawCopy.test.ts",
+      "line": 242
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-MDOKFSTUDIO-EDIT-060",
+      "fragment": "S2",
+      "file": "test/page/runtimeRawCopy.test.ts",
+      "line": 257
     },
     {
       "marker": "tests",
@@ -32682,24 +32705,52 @@
     },
     {
       "marker": "tests",
+      "id": "SwRS-MDOKFSTUDIO-EDIT-069",
+      "fragment": "S3",
+      "file": "test/core/mapping/rawCopy.test.ts",
+      "line": 36
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-MDOKFSTUDIO-EDIT-056",
+      "fragment": "S2",
+      "file": "test/core/mapping/rawCopy.test.ts",
+      "line": 143
+    },
+    {
+      "marker": "tests",
       "id": "SwRS-MDOKFSTUDIO-EDIT-057",
       "fragment": "S1",
       "file": "test/core/mapping/rawCopy.test.ts",
-      "line": 157
+      "line": 159
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-MDOKFSTUDIO-EDIT-057",
+      "fragment": "S2",
+      "file": "test/core/mapping/rawCopy.test.ts",
+      "line": 176
     },
     {
       "marker": "tests",
       "id": "SwRS-MDOKFSTUDIO-EDIT-058",
       "fragment": "S1",
       "file": "test/core/mapping/rawCopy.test.ts",
-      "line": 246
+      "line": 260
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-MDOKFSTUDIO-EDIT-058",
+      "fragment": "S2",
+      "file": "test/core/mapping/rawCopy.test.ts",
+      "line": 297
     },
     {
       "marker": "tests",
       "id": "SwRS-MDOKFSTUDIO-EDIT-059",
       "fragment": "S1",
       "file": "test/core/mapping/rawCopy.test.ts",
-      "line": 297
+      "line": 312
     },
     {
       "marker": "tests",
@@ -32724,80 +32775,115 @@
     },
     {
       "marker": "tests",
+      "id": "SwRS-MDOKFSTUDIO-EDIT-064",
+      "fragment": "S1",
+      "file": "test/core/mapping/rawCopyBalanceBlocks.test.ts",
+      "line": 21
+    },
+    {
+      "marker": "tests",
       "id": "SwRS-MDOKFSTUDIO-EDIT-065",
       "fragment": "S2",
       "file": "test/core/mapping/rawCopyBalanceBlocks.test.ts",
-      "line": 51
+      "line": 52
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-MDOKFSTUDIO-EDIT-065",
+      "fragment": "S1",
+      "file": "test/core/mapping/rawCopyBalanceBlocks.test.ts",
+      "line": 53
     },
     {
       "marker": "tests",
       "id": "SwRS-MDOKFSTUDIO-EDIT-065",
       "fragment": "S3",
       "file": "test/core/mapping/rawCopyBalanceBlocks.test.ts",
-      "line": 82
+      "line": 84
     },
     {
       "marker": "tests",
       "id": "SwRS-MDOKFSTUDIO-EDIT-065",
       "fragment": "S4",
       "file": "test/core/mapping/rawCopyBalanceBlocks.test.ts",
-      "line": 83
+      "line": 85
     },
     {
       "marker": "tests",
       "id": "SwRS-MDOKFSTUDIO-EDIT-067",
       "fragment": "S3",
       "file": "test/core/mapping/rawCopyBalanceBlocks.test.ts",
-      "line": 102
+      "line": 104
     },
     {
       "marker": "tests",
       "id": "SwRS-MDOKFSTUDIO-EDIT-067",
       "fragment": "S4",
       "file": "test/core/mapping/rawCopyBalanceBlocks.test.ts",
-      "line": 103
+      "line": 105
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-MDOKFSTUDIO-EDIT-067",
+      "fragment": "S2",
+      "file": "test/core/mapping/rawCopyBalanceBlocks.test.ts",
+      "line": 106
     },
     {
       "marker": "tests",
       "id": "SwRS-MDOKFSTUDIO-EDIT-068",
       "fragment": "S3",
       "file": "test/core/mapping/rawCopyBalanceBlocks.test.ts",
-      "line": 119
+      "line": 122
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-MDOKFSTUDIO-EDIT-068",
+      "fragment": "S1",
+      "file": "test/core/mapping/rawCopyBalanceBlocks.test.ts",
+      "line": 123
+    },
+    {
+      "marker": "tests",
+      "id": "SwRS-MDOKFSTUDIO-EDIT-068",
+      "fragment": "S2",
+      "file": "test/core/mapping/rawCopyBalanceBlocks.test.ts",
+      "line": 124
     },
     {
       "marker": "tests",
       "id": "SwRS-MDOKFSTUDIO-EDIT-068",
       "fragment": "S4",
       "file": "test/core/mapping/rawCopyBalanceBlocks.test.ts",
-      "line": 133
+      "line": 138
     },
     {
       "marker": "tests",
       "id": "SwRS-MDOKFSTUDIO-EDIT-063",
       "fragment": "S3",
       "file": "test/core/mapping/rawCopyBalanceBlocks.test.ts",
-      "line": 172
+      "line": 179
     },
     {
       "marker": "tests",
       "id": "SwRS-MDOKFSTUDIO-EDIT-063",
       "fragment": "S4",
       "file": "test/core/mapping/rawCopyBalanceBlocks.test.ts",
-      "line": 173
+      "line": 180
     },
     {
       "marker": "tests",
       "id": "SwRS-MDOKFSTUDIO-EDIT-063",
       "fragment": "S1",
       "file": "test/core/mapping/rawCopyBalanceBlocks.test.ts",
-      "line": 196
+      "line": 203
     },
     {
       "marker": "tests",
       "id": "SwRS-MDOKFSTUDIO-EDIT-063",
       "fragment": "S2",
       "file": "test/core/mapping/rawCopyBalanceBlocks.test.ts",
-      "line": 209
+      "line": 216
     },
     {
       "marker": "tests",
