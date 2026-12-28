@@ -1,7 +1,8 @@
 # CR-712 evidence: walks, breaks, counts
 
-All runs on Windows 11, in the worktree, on the uncommitted tree (base 31a7bcad). Figures are from
-round 1 unless a line says round 2.
+All runs on Windows 11, in the worktree (base 31a7bcad). Figures are from round 1, on the
+uncommitted tree, unless a line says round 2 or round 3 (head 6d15ea31 plus the round's uncommitted
+changes).
 
 ## C1: paths
 
@@ -43,6 +44,11 @@ a schema, FM-025 S6, 1.6 s), 13 pass, 0 skipped, 47.9 s.
 `fm-001-s1-properties` 7.4 s, `fm-001-s2-changed-value` 4.1 s, `fm-002-s1-nearest-schema` 3.3 s,
 `fm-002-s2-no-type` 2.0 s.
 
+Round 3: `STUDIO_REQUIRE_CHROMIUM=1 npm run test:walks`: 61 tests, 61 pass, 0 skipped, 88.5 s.
+`test/walks/frontmatter.test.ts` has two more tests, both checks of FM-016 and not walks of a path:
+the focused link across a table update and a body edit (S7), and a link out of view focused with the
+keyboard (S7, S8).
+
 `visual-3` before: 282 s on main (limit 540 s). After: to read from the pull request CI.
 
 ## C6: render identity, both FM-001 S2 walks
@@ -72,6 +78,15 @@ byte for byte. After the last one `git diff --stat -- src` held only the product
 
 A first FM-004 S2 break on `analyzeLink` (the resolution of one clicked link) left the walk green, as
 that path is not the one that fills the table.
+
+Round 3, the regression tests of the three product and test fixes (each break restored):
+
+| Test | File | Break | Failed assertion |
+| --- | --- | --- | --- |
+| focused link across a table update | `src/page/features/linkTooltip.ts` | `keepFocus` restores nothing | `after a frontmatter edit, the link has the focus` |
+| link out of view | `src/page/features/linkTooltip.ts` | a focus scroll closes the tooltip, as before | `the tooltip is still there` (`0 !== 1`) |
+| FM-010 S4 (`page/runtimeScroll.test.ts`) | `src/page/features/pageInput.ts` | the badge selector also matches `.okf-info-row` | the page scrolled (`0 !== 900`) |
+| `okf-schema-table`, `okf-schema-dark` | `test/visual/scenarioAssertions.ts` | the grey test cannot pass (test-side break) | both scenarios fail on the header background |
 
 ## C5: no walk posts a message, sets a hook, or calls a controller or a session
 
@@ -123,6 +138,18 @@ Round 2: `scenarioSchemalessNumberCommits` now presses Enter in the YAML box bef
 input of FM-024 S4). `STUDIO_REAL_INPUT_SCENARIO=qa210-replays`, `--trusted-only`, in a real window:
 exit 0, `passed: real-input/qa210-replays`.
 
+Round 3, `stepImplementationLink` now waits for the resolved link of the current table before Tab. In
+a real window:
+
+- `preview-editing` of part 2, with the `real-input` step skipped by a temporary edit (restored):
+  passed in 85 s, `FM-004 S1 in VS Code: link states valid, pending, valid; opened
+  ...implementation.py at line 2`.
+- The whole part 2 did not pass locally: two runs stopped inside `real-input`, before
+  `preview-editing` (run 1, `paragraph-blur-commit`: timed out waiting for the page to set its edit
+  mode; run 2, `enter-continues-list`: the window was closed). The CI heavy run has to show the part.
+- `scenarioReadableLinkDiagnostics` alone (temporary entry in `realInput/run.ts`, restored):
+  `passed: real-input/r3-links`.
+
 ## Visual scenarios
 
 Of the 9 visual scenarios changed in round 1, 8 pass locally.
@@ -134,3 +161,7 @@ with the same message and the same figures, so the failure is not from this chan
 Round 2 added assertions and one scenario: v22 (properties hidden), v08 and v09
 (`schema-validation-error-dark` and `-light`) and the new
 `frontmatter-schema/v36-schema-compile-error-cream-900` pass locally.
+
+Round 3: the header cells must now be grey, not only translucent. `okf-schema-table` and
+`okf-schema-dark` pass locally. `--scenario edit-paragraph-forced-cream` fails only on the caret
+message above, which fails on the base too.

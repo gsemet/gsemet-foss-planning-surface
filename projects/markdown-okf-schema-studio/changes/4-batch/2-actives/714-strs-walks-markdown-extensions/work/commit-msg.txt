@@ -1,6 +1,3 @@
-test: keep the radio choice example of the requirements home
-
-The requirements home page shows its radio choice example with a test excerpt
-that has coloured code again.
+docs: keep the requirements log in form
 
 Assisted-by: Claude:Sonnet-5.6

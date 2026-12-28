@@ -44,6 +44,10 @@ The new code was faster in all six pairs; the ratio varies too much under that l
 - `okfreq-cli.md` now says that a read-only requirement cannot be moved on Windows.
 - `CHANGELOG.md` lists the change.
 
+## Verification
+
+At 0223a19, `okfreq move` and `okfreq purge` were run on disposable projects and compared with `origin/main` (727a8bf): each behaviour above holds. `just preflight` passed on Windows, and CI `preflight` (3.12, 3.13) and `cross-platform (windows-latest)` passed.
+
 ## Existing tests
 
 No expected text of an existing test changed; the test files only gain tests.
@@ -62,7 +66,8 @@ No expected text of an existing test changed; the test files only gain tests.
 
 ## Known gaps
 
-- The long gate ran on Windows only; Linux runs in CI only.
+- The long gate ran on Windows only; Linux is covered by the CI `preflight` jobs at 0223a19.
+- macOS is not covered at 0223a19: GitHub never gave the non-blocking job a runner.
 - A reference definition whose path is written with a backslash escape or an HTML entity is neither rewritten nor listed; inline links behave the same, as before this change.
 - The check of the definition reader against a CommonMark parser uses random bodies from a small vocabulary: evidence, not a proof.
 

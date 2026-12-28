@@ -19,7 +19,7 @@ Every SwRS scenario of the 37 frontmatter SwRS has a marker (count: 245 scenario
 | FM-008 S4 | marked | `host-memory/preloadedSchemas.test.ts`: the page is validated against a schema preloaded from late files, and a changed schema is seen by its new time (marked) |
 | FM-009 S5 | written | `core/frontmatter/propertiesTable.test.ts`: the row tooltip names the title, the description and the allowed values, then the enum message (written) |
 | FM-009 S7 | written | `core/frontmatter/okfFrontmatter.test.ts`: a key named like an object member is declared only when the schema declares it (written) |
-| FM-010 S4 | written | `page/runtimeScroll.test.ts`: the badge click with only an info row scrolls nothing and highlights nothing (written) |
+| FM-010 S4 | written | `page/runtimeScroll.test.ts`: the badge click with only an info row scrolls nothing and highlights nothing (written; round 3 sets up the info row) |
 | FM-011 S1 | completed | `page/runtimeFrontmatterFields.test.ts`: T30: previewPropertiesTable replaces the properties section in place (completed) |
 | FM-011 S2 | written | `session/linkEnrichment.test.ts`: a table that changes while the page is not ready loads the whole document instead of patching (written) |
 | FM-012 S5 | written | `core/frontmatter/fileLinks.holes.test.ts`: each resolution is accepted with the plain and with the wikilink syntax (written) |
@@ -30,7 +30,7 @@ Every SwRS scenario of the 37 frontmatter SwRS has a marker (count: 245 scenario
 | FM-013 S8 | written | `core/frontmatter/fileLinks.test.ts`: a configured root is the one used, and one that is not a folder is unavailable with no fall back (written) |
 | FM-015 S4 | marked | `core/frontmatter/propertiesTable.test.ts`: linkStatusLabel maps every diagnostic family to a plain label (marked) |
 | FM-016 S5 | written | `core/frontmatter/fileLinks.test.ts`: a line label needs the marker and the identity on one line, the identity being the field or the document name (written) |
-| FM-016 S7 | completed | `page/runtimeScroll.test.ts`: an invalid link span shows its full message in a tooltip on keyboard focus (marked)<br>`page/runtimeScroll.test.ts`: a pending link never opens a tooltip (marked)<br>`page/runtimeScroll.test.ts`: switching frontmatter tooltip links removes the old tooltip and absent ARIA metadata (completed)<br>`core/frontmatter/propertiesTable.test.ts`: invalid links show an icon and a plain label instead of the error code (marked) |
+| FM-016 S7 | completed | `page/runtimeScroll.test.ts`: an invalid link span shows its full message in a tooltip on keyboard focus (marked)<br>`page/runtimeScroll.test.ts`: a pending link never opens a tooltip (marked)<br>`page/runtimeScroll.test.ts`: switching frontmatter tooltip links removes the old tooltip and absent ARIA metadata (completed)<br>`core/frontmatter/propertiesTable.test.ts`: invalid links show an icon and a plain label instead of the error code (marked)<br>Round 3, for the two rows added to S7: `walks/frontmatter.test.ts`: the link that has the keyboard keeps it, with its tooltip, when the page updates the table (written)<br>`walks/frontmatter.test.ts`: a link out of view keeps its tooltip when its focus scrolls the page to it (written; also S8) |
 | FM-017 S2 | completed | `session/frontmatterOnce.test.ts`: a click on a filename-stem link resolves it again, and the next analysis resolves every link again (marked)<br>`session/links.test.ts`: a link whose marker no line of the target carries still opens the target, at the top (written) |
 | FM-019 S2 | completed | `page/runtimeFrontmatterFields.test.ts`: the frontmatter toggle collapses the table, survives a content patch and starts expanded on a fresh page (marked) |
 | FM-019 S4 | written | `page/runtimeFrontmatterFields.test.ts`: a press of the frontmatter toggle posts previewState with viewToggle and both states (marked)<br>`page/runtimeFrontmatterFields.test.ts`: Enter or Space on the table toggle stays the button's own activation and opens no editor (written) |
@@ -257,4 +257,7 @@ A '-' line names a marker that no longer stands at that test: it was moved to th
 +	tests_req SwRS-MDOKFSTUDIO-FM-006#S6	test/walks/frontmatter.test.ts	an untrusted workspace looks up no schema and keeps the fields editable
 +	tests_req SwRS-MDOKFSTUDIO-TRUST-001#S2	test/walks/frontmatter.test.ts	an untrusted workspace looks up no schema and keeps the fields editable
 +	tests_req SwRS-MDOKFSTUDIO-FM-025#S6	test/walks/frontmatter.test.ts	without a schema, an object is edited as YAML in a box of at most 20 rows
++	tests_req SwRS-MDOKFSTUDIO-FM-016#S7	test/walks/frontmatter.test.ts	the link that has the keyboard keeps it, with its tooltip, when the page updates the table
++	tests_req SwRS-MDOKFSTUDIO-FM-016#S7	test/walks/frontmatter.test.ts	a link out of view keeps its tooltip when its focus scrolls the page to it
++	tests_req SwRS-MDOKFSTUDIO-FM-016#S8	test/walks/frontmatter.test.ts	a link out of view keeps its tooltip when its focus scrolls the page to it
 ```
