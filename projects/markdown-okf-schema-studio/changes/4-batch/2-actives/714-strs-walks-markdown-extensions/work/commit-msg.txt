@@ -1,0 +1,7 @@
+test: walk every Markdown extension use case from start to end
+
+The requirements site now shows, for the bold alert markers, coloured spans
+and radio choices, a test under both "Tested by" and "Accepted by", and the
+steps of the alert and colour use case.
+
+Assisted-by: Claude:Sonnet-5.6
