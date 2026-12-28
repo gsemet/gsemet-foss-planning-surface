@@ -1,0 +1,6 @@
+[encoding as written: utf-8-sig]
+slow: start 12:00:51 for 320 s
+slow: a line on stderr
+slow: end 12:06:11 exiting 0
+
+wait-end exit=0

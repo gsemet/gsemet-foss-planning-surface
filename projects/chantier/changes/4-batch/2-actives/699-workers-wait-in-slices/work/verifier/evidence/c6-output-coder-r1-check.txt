@@ -1,0 +1,12 @@
+[encoding as written: utf-8-sig]
+check: start 12:02:16
+check: part 1/6 done 12:03:16
+check: part 2/6 done 12:04:17
+check: part 3/6 done 12:05:17
+check: part 4/6 done 12:06:17
+check: part 5/6 done 12:07:17
+check: part 6/6 done 12:08:17
+FAILED test_total: expected 3, got 4
+check: 1 failed
+
+wait-end exit=4

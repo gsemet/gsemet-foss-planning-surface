@@ -1,0 +1,12 @@
+[encoding as written: utf-8-sig]
+slow: start 12:00:58 for 435 s
+slow: end 12:08:13 exiting 7
+python : slow: a line on stderr
+Au caractère Ligne:1 : 822
++ ... | Out-Null; python -I <home>/Projets/gsemet-foss-planning-sur ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (slow: a line on stderr:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+wait-end exit=7
