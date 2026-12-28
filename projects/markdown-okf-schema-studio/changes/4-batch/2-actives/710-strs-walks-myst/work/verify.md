@@ -1,99 +1,59 @@
-# Verify CR-710: NOT VERIFIED
-Head: 31a7bcad9e40ba7fb5b510ca72411588bcc0c6d2
+# Verify CR-710: VERIFIED
+Head: 7ec2700aef9289bf2d5ebaac1e5d9f96803c292c
 
-Only the PR description fails. C1 to C15 and the owner's two answers hold.
-Failed (3):
-- "Description: Impacts": neither before/after images nor a "No visual change" line.
-- "Description: acceptances": "The acceptances only read the page" is false.
-- "Description: known gaps": one gap is not reproduced as worded, one of the coder's gaps is left out.
-
+Delta pass after the restacks (31a7bca on 1b84627, now 7ec2700 on 031d094). C1 to C15 and the owner's two answers hold.
+open: none
 UNVERIFIED: none.
+Not run here: a heavy CI run at this head (C9 says what is carried). The PR description was not given, so not judged.
 
-## Failed claims
+## Delta
 
-### Description: Impacts
-Judged at 31a7bca, body as posted (`gh pr view 848`, equal to `work/pr-body.md`).
-- Impacts holds three sentences of text: no image, no "No visual change" line. The change is visible (grid card order, panels, shown text).
-- `.agents/guidelines/pull-request.guidelines.md` lines 37-39: "Impacts holds the evidence of the change: the before/after the Verifier produced (screenshots ...), or one line "No visual change" with the reason ... the Verifier fails a body whose Impacts has neither."
-- The images exist: `work/verifier/evidence/` (`grid-card-{base,head}.png`, `alert-in-context-{base,head}.png`, `context-tight-in-list-{base,head}.png`), with `before-after.md`.
+`git range-diff 1b84627..31a7bca 031d094..7ec2700`: 3 commits to 3 commits. No `src/` hunk differs; the differences are conflict resolutions (ci.yml matrix, how-we-test, project.guidelines, log.md, package.json and test_workflows.py lists, mystFeatures marker, `test/walks/bench.ts`) and new context from the base. `work/conflict-resolver/conflicts.md` says no walk was run on the merged bench, so the walks and the MyST acceptance were run again here.
 
-### Description: acceptances
-Judged at 31a7bca. As posted: "The acceptances only read the page, plus one test accessor for the previewed document and the maximize-editor command."
-`grep -nE "\.click\(|showTextDocument|executeCommand|scrollIntoView" test/integration/acceptance/myst.acceptance.ts`:
-```
-254: ... getByRole("link", { name: "the install steps" }).scrollIntoViewIfNeeded()
-257: ... .click()      273: ... locator(`${CONTENT} .okf-anchor`).click()      306: ... locator(links).nth(1).click()
-288: vscode.window.showTextDocument(source, ...)
-404, 418: executeCommand("workbench.action.toggleMaximizeEditorGroup")
-```
-The acceptances click and open the source editor, so they do not only read. Replacement: "The acceptances act on the page and the editor as a writer does (clicks, keys, undo); their only test accessor reads which document is previewed."
-
-### Description: known gaps
-Judged at 31a7bca.
-1. As posted, under "As on the base branch": "a card holding an alert between context tags can turn the rest of the page into a code block".
-   - Not reproduced: `work/scratch/verifier-ci/fuzzcard.js`, 2160 documents (card shapes x context tags x alerts x nesting) through `renderPreviewDocument`: "rendered 2160, hits 0, later heading inside <pre>: 0". Walk-bench probes `probe4.js` to `probe6.js`: the heading after the card always renders.
-   - No coder report, inspector file, gate log or evidence file holds a document that does it.
-   - What does happen (`probe6.js`, case `tags-around-card`): `<task>`, `:::{card} Title`, `> [!NOTE]`, `> ZZINSIDE`, `:::`, blank line, `</task>` shows the card as unresolved, the alert as raw `{note}` source and a stray `:::` code block; the next heading is normal. The base hides the alert there, so this is not "as on the base branch" either.
-   - Replacement: "context tags around a card that holds an alert show the card as an unresolved directive, with the alert's source and a stray `:::` block". If the worded case exists, the PR needs a document that shows it.
-2. Left out: `work/coder/r3.md`, "Known gaps": "a block of more than 512 tag lines that is no exact pair is left whole". Replacement, appended to the context-tags gap: "a block of more than 512 context-tag lines that is not one exact pair is left as before".
-
-Other listed gaps spot-checked on the walk bench (`probe3.js` to `probe7.js`, head and base), the `<details>` literal `:::{note}` included (inside the collapsed element, `probe7.js`).
+Gate: the long gate is the PR CI at this head (project completion gate). `gh pr checks 848` (run 52283562230, waited to the end): static, static-unit, static-windows, static-windows-unit, security, embed, viewer-graph, visual, visual-2, visual-3, visual-4, equality 1 to 4, report: pass; the real VS Code jobs skipped as on any PR. PR head 7ec2700, base 031d094, mergeable (`gh pr view 848`).
 
 ## Claims
 
-Delta judged: `git diff c85abb2 31a7bca`, one commit: `requirements/tiers/log.md`, SwRS MYST-002 and MYST-003 rows, `test/core/render/mystScenarios.test.ts`. No `src/`, workflow, walk, acceptance or StRS change.
+C1 holds, 7ec2700. `python -I work/scratch/verifier-ci/c1git.py . 031d0945 7ec2700a` (markers read with git): 184 paths both sides; without Tested 26 to 13 (13 fewer), without Accepted 26 to 11 (15 fewer); myst 16 paths, tested 3 to 16 (16 in `test/walks/`), accepted 1 to 16; no marker lost.
 
-C1 holds, carried from c85abb2: the delta touches no StRS and no walk marker. Was: paths 184, without Tested 137 to 124, without Accepted 124 to 109; myst 3 to 16 tested, 1 to 16 accepted (`c1.py`).
+C2 holds, carried from c85abb2: the StRS and walk patches are unchanged and C1 finds both markers for the 16 paths at 7ec2700. Was: 16 path rows on the ten built use case pages, each with a "Tested by" and an "Accepted by" file.
 
-C2 holds, carried from c85abb2: same reason. Was: 16 path rows on the ten built use case pages, each with a "Tested by" and an "Accepted by" file (`c2.py`, built locally).
+C3 holds, 7ec2700. Windows: `STUDIO_REQUIRE_CHROMIUM=1`, `node scripts/node-test.mjs walks out/test/walks/myst.test.js` after compile and bundle: tests 16, pass 16, fail 0, skipped 0, 53 s (`work/scratch/verifier-ci/walks-7ec2700.log`). CI `visual-3`: tests 157, pass 157, fail 0, skipped 0; the 16 MyST walk names each found passed (`visual3-7ec2700.log`).
 
-C3 holds, carried from c85abb2: walks untouched. Was: Windows 16/16, 0 skipped; `visual-3` 46/46. Again 46/46, 0 skipped, in `visual-3` at 31a7bca.
+C4 holds, carried from c85abb2: `test/walks/myst.test.ts` and the `src/` patches are unchanged. Was: spot breaks of `tabs.ts`, `warningBanner.ts`, `labelRename.ts`, `confLocator.ts`, `diagnostics.ts`, each failing its walk.
 
-C4 holds, carried from c85abb2: no `src/` or walk change. Was: spot breaks of `tabs.ts`, `warningBanner.ts`, `labelRename.ts`, `confLocator.ts`, `diagnostics.ts`, each failing its walk. The PR's 16-row table matches the coder's `out/c4-batch1.log` (16 tests, 16 fail) and `out/c4-batch2.log` (15 pass, 1 fail).
+C5 holds, 7ec2700. `git grep -nE "postMessage|Hook|controller|session\.|executeCommand|vscode\.|send\(" -- test/walks/myst.test.ts`: no match (exit 1).
 
-C5 holds, carried from c85abb2: walks untouched. `grep -nE "postMessage|Hook|controller|session\.|executeCommand|vscode\.|send\(" test/walks/myst.test.ts`: no match (run again at 31a7bca).
+C6 holds, 7ec2700: the MYST-003 S1 walk ("formulas are typeset with the fonts of the extension, and the page asks for nothing outside it") passed on the bench, and `myst-003-s1-formulas` in real VS Code (runs of C3 and C9). Font names and the recorder proof carried from c85abb2: walk sources unchanged.
 
-C6 holds, carried from c85abb2: walks untouched (local requests only, KaTeX fonts asserted, recorder proved).
+C7 holds. Bench, 7ec2700: the MYST-004 S1 walk passed; `git status --porcelain` empty after the runs. Integration half carried from c85abb2: `mystDiagnostics.test.ts` and its fixtures have the same patch, and the base changed neither them nor `diagnostics.ts` or `confLocator.ts`.
 
-C7 holds, carried from c85abb2: walks and fixtures untouched.
+C8 holds, 7ec2700. The restack replaced the bench's `documentChanges` with the base's (applied edits of the shown document). The MYST-005 S2 walk, which asserts 1, passed here and in `visual-3`; `myst-005-s2-label-rename` (one undo) passed in real VS Code.
 
-C8 holds, carried from c85abb2: walks untouched.
+C9 holds. `acceptance (myst)`, 7ec2700, Windows: `node out/test/integration/run-tests.js --acceptance-only --group myst`: 14 "STEP done" lines, "ACCEPTANCE passed: myst.acceptance (trusted) in 108 s" (`acc-myst-7ec2700.log`). The base's `support.ts` change only adds an optional argument. The three parts of `integration` carried from c85abb2 (run 52189800891, success at attempt 2): the completed test's sources are unchanged; no heavy run exists at 7ec2700.
 
-C9 holds, carried from c85abb2: the delta is requirement text and one unit test, nothing that the real VS Code jobs run. Run 52189800891 at c85abb2, success at attempt 2; `acceptance (myst)` 44 s, the 14 new steps and `myst-diagnostics` done.
+C10 holds, 7ec2700. `git diff 031d0945 HEAD`: `mystDiagnostics.test.ts` and `mystBlocksWindow.ts` (the marker only) as before; `markers.py` shows the same marker moves in `scenarioDefinitions1.ts` and `2.ts`; `visual` to `visual-4` pass.
 
-C10 holds, carried from c85abb2: those three test sources are untouched.
+C11 holds, 7ec2700. `c11.py .`: SwRS files 30, scenarios 162, without @tests_req 0, no whole-requirement marker. `markers.py . 031d0945`: scenarios 162 to 162, removed none, added none. GFM-015 has one S8 (no id collision with the base).
 
-C11 holds, 31a7bca. `python -I work/scratch/verifier-ci/c11.py .`: "SwRS files 30 status {'stable': 30} scenarios 162 without @tests_req 0 []", "whole-requirement markers []". `markers.py` base against head: "removed [] added []". The PR's table has 32 rows and matches the diff, as does its table of corrected markers. MYST-003 S2 is marked on "an admonition of no named kind is titled Admonition, and an unregistered directive name makes no panel".
+C12 holds, 7ec2700. CI `static`: "check: check-markers passed (7.9 s)", "check: requirements-lint passed (151.0 s)", "ci-static: passed"; `static-unit`: "check: unit passed (323.0 s)"; `security` pass. `git diff --stat 031d0945 HEAD -- scripts .secrets.baseline`: empty.
 
-C12 holds, 31a7bca. Run here because the delta changes what these two checks cover: `fnm exec -- just check-markers`: "17 companion file(s), 639 in-force SwRS marked, 12 files on the marker baseline", passed. `fnm exec -- just requirements-lint`: every step passed (0 projections would change; 108 StRS, 749 citations; two title-length warnings on EDIT-139/140, not from this CR). `git diff 1b846272 HEAD --stat -- 'scripts/*baseline*' .secrets.baseline`: empty. `just check` as a whole: `work/gates/check-before-push.log` at c85abb2.
+C13 holds, 7ec2700. Every job that ran is green (above). `visual-3` 6m32s (392 s), under 540 s with the base's walk files; the slowest visual job is `visual`, 7m8s.
 
-C13 holds, 31a7bca. `gh pr checks 848` (run 52201643057): 18 pass, the rest skipped as on any PR; `static-unit` "check: unit passed (298.1 s)". `visual-3` 288 s here, 315 s at c85abb2, 303 s on the base; under 540 s. The PR gives the walk times.
+C14 holds as amended by the owner's standing rule (small product fixes with a test), 7ec2700. `git diff --stat 031d0945 HEAD -- src requirements/tiers/strs`: the eight product-fix files and MYST-001 StRS only; no `acceptance_exemption` line in the StRS diff.
 
-C14 holds as amended by the owner's standing rule (small product fixes with a test), carried from c85abb2: the delta touches no `src/` and no StRS.
+C15 holds, carried from c85abb2: the MYST-001 StRS patch is unchanged; `requirements-lint` passed in CI at 7ec2700. Was: 749 citations, all valid.
 
-C15 holds, carried from c85abb2: MYST-001 StRS untouched; `requirements-lint` at 31a7bca still counts 749 citations, all valid.
+Owner's answer, emphasize-lines: holds, carried from 31a7bca: MYST-002 row and renderer patch unchanged, `static-unit` passes at 7ec2700.
 
-Owner's answer, emphasize-lines: holds, 31a7bca. SwRS MYST-002 S2 now says `:emphasize-lines: 11`, "second line, shown as line 11". `probe3.js` with `{code}`, `{code-block}` and `{code-cell}`: lines 10, 11, 12, line 11 emphasized, the same on base and head. No behaviour change.
+Owner's answer, requirement rows: holds, carried from 31a7bca: MYST-003 row unchanged; the base's one normalizer change removes the bibliography rule, and the unknown-directive walk passed at 7ec2700.
 
-Owner's answer, requirement rows: holds, 31a7bca. SwRS MYST-003 S2 now states what the preview does: `probe3.js`, an `{admonition}` of no kind is titled Admonition and keeps its body; `{my-admonition}` gives one unresolved block with "Directive {my-admonition} is not available outside a full build.", no panel; same on base.
+Product fixes by the real flow, carried from c85abb2: the `src/` patches are unchanged.
 
-Product fixes by the real flow, carried from c85abb2: `src/` is unchanged (`work/verifier/evidence/before-after.md`).
+## Notes (no verdict effect)
+
+- Spec section 1 asks to reuse a bench act another change added. The base now has `changeFile`; the CR's `saveFile` stays beside it. It adds what `changeFile` lacks (the `conf.py` watch of `activation.ts`), so the need is not met by the base alone; folding that line into `changeFile` would remove the overlap.
+- The description was last judged VERIFIED at 31a7bca (`verify-description.md`); its CI, run and timing lines name earlier heads.
 
 ## The look
-No new image. The six images of `work/verifier/evidence/` were each opened at c85abb2: no username, home folder or path.
-
-## Description pass: the rest
-The body renders (9 sections, 5 tables, 3 folds, one diagram, no image). The title matches the diff. The posted body holds no local path. PR draft, mergeable, head 31a7bca.
-
-Wording: Deliverables: "(StRS MYST-001 S1) are written" -> "are written"
-Wording: Changes: "" -> "- Two requirement rows that contradicted the product are corrected, the behaviour unchanged: emphasized lines are given by the displayed numbers, and an unregistered directive name shows the \"not available outside a full build\" block."
-Wording: Autonomous decisions: "- Two requirement rows that contradicted the product are corrected, the behaviour unchanged: emphasized lines are given by the displayed numbers (SwRS MYST-002 S2), and an unregistered directive name shows the \"not available outside a full build\" block (SwRS MYST-003 S2)." -> ""
-Wording: Autonomous decisions: "SwRS GFM-015 states it in a new sentence and scenario S8" -> "the alert requirement states it in a new sentence and scenario"
-Wording: Known gaps: "The new acceptance scenario SwRS GFM-015 S8 is proposed, not yet reviewed." -> "The requirement scenario added for that alert rule is proposed, not yet reviewed."
-Wording: Test plan: "- [ ] Review" -> "- [x] Review: approved at c85abb2; the last requirement and test changes approved, committed as 31a7bca"
-Wording: Test plan: "CI green at c85abb2, and the [run of the real VS Code jobs on the branch]" -> "CI green at 31a7bca, and the [run of the real VS Code jobs on the branch at c85abb2]"
-Wording: Test plan: "`visual-3`: 303 s before, 315 s here" -> "`visual-3`: 303 s on the base, 315 s at c85abb2, 288 s at 31a7bca"
-Wording: Test plan: "Local gates at c85abb2:" -> "Local gates at c85abb2 (since then only requirement text and one unit test changed):"
-Wording: Test plan: "A search of the bench walks for posted messages, hooks and controller or session calls" -> "A search of the bench walks (`grep -nE \"postMessage|Hook|controller|session\\.|executeCommand|vscode\\.|send\\(\" test/walks/myst.test.ts`)"
-Wording: Changes (walk breaks fold): "match `unknown-directive.md: Directive {autoclass}`" -> "match `unknown-directive.md:3: Directive {autoclass}`"
-Wording: Changes (walk times fold): "Walk times (ms)" -> "Walk times (ms), local Windows run before the last review fixes"
+No new image. The six images of `work/verifier/evidence/` were each opened at c85abb2: no username, home folder or path (carried).
