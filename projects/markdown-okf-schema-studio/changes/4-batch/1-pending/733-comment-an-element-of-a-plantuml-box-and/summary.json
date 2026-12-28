@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Comment an element of a PlantUML box-and-arrow diagram",
+  "summary": "Click a box, an arrow or a group of a PlantUML diagram written in the document (six types) to comment it. The source is never changed. Stacked after the .mmd files change; .puml files come next. Specification written, no question open. Only the built-in engine is proven, not a JAR.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "848f4d65b0781ef8dca83d17ecab2021bde1e96a29acc70c4604eca8c37b7b6c",
+    "02-answers.md": "41d5df29d0d74e4e7be19e8620cff24ee5b74c5b6dc6e339bed6b54ad190c324",
+    "03-change-spec.md": "6c492fbb316fc8f2ac309598f1a37788310840c413715ca3ef940d546eb51f79",
+    "intake/request.md": "e82542766234e13ca3bfe275c6da1d7050256013978c80a1fee6326de5e97924"
+  },
+  "summarized": "2026-12-28T09:51:20Z"
+}

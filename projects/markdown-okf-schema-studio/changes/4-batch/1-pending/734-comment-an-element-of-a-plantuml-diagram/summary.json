@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "title": "Comment an element of a PlantUML diagram kept in a .puml file",
+  "summary": "Specified, no question open. A reviewer comments one box, arrow or group of a diagram drawn from a .puml file; the thread stays in the Markdown document, the file is never written. Last of the stack: Mermaid types, .mmd files, PlantUML in the document, then this. For 1.19.0, batch-16.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "24186014a26d77875cf86677aa5b2bacf03bc539e02e44afb1f4a7a3a0f45e84",
+    "02-answers.md": "3790252fb6a244e82adbe2ad29b5c9e00536675bfbadc5f0848af83ce9a2548b",
+    "03-change-spec.md": "80268816fe8708b8bd29c49c2361e6690991ba4196e9818e42c66a5c5d05997e",
+    "intake/request.md": "e88f0d6ad1ad4e8c2c41e8301ef9d20a7adbde0a389caee65a0246155c33c366",
+    "intake/spec-before-split.md": "d9f3f6b01fefa77ba4a94f10d656ab6e009917ab14f47b6ac385aacad9751fab"
+  },
+  "summarized": "2026-12-28T09:50:23Z"
+}

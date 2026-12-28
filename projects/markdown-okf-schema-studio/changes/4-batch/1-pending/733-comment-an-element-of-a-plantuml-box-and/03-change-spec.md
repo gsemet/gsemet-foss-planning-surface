@@ -6,25 +6,29 @@ Order, each change stacked on the one before:
 
 1. CR-717 (`upgrade-mermaid-13-and-test-electron-4`): Mermaid 13. Release 1.19.0 waits for it.
 2. `comment-an-element-of-the-other-diagram-` (`diagram-elements`), "the Mermaid types change" below: sequence, class,
-   state and ER diagrams written in the document. Its branch is the base of this change.
-3. This change: PlantUML diagrams written in the document.
+   state and ER diagrams written in the document.
+3. `comment-an-element-of-a-mermaid-diagram-` (`mmd-elements`), "the `.mmd` change" below: Mermaid diagrams kept in a
+   `.mmd` file. It also comes after CR-728 (`comment-threads-off-the-host-thread`). **Its branch is the base of this
+   change.**
+4. This change: PlantUML diagrams written in the document.
+5. `comment-an-element-of-a-plantuml-diagram` (`puml-elements`), "the `.puml` change" below: PlantUML diagrams kept in
+   a `.puml` file.
 
-Two other changes deal with diagrams kept in a file, and also ship in 1.19.0:
-`comment-an-element-of-a-mermaid-diagram-` ("the `.mmd` change"), after CR-728 (`comment-threads-off-the-host-thread`),
-and `comment-an-element-of-a-plantuml-diagram` ("the `.puml` change"), stacked on this change and on the `.mmd` one.
-This change needs neither the `.mmd` change nor CR-728. If one of them is on the base, its code is kept and names may
-have moved.
+The work may start on the branch of the Mermaid types change, as nothing here needs the `.mmd` change or CR-728. It is
+then rebased onto the branch of the `.mmd` change, and the evidence is taken on that rebased head. All these changes
+ship in 1.19.0.
 
 CR-724 (`tool-chain-minor-points`), also in batch-16, adds include forms to `src/core/render/plantUmlIncludes.ts`
 (`!includeurl`, and a directive with no space after it). This change does not wait for it: the include forms it knows
 are those of `plantUmlIncludes.ts` at the head under test.
 
-Code read at `origin/main` `f341e193`, before all of them. What the Mermaid types change delivers is taken from its
-specification, not from its code: **read that code first**, and use its names where this text differs.
+Code read at `origin/main` `f341e193`, before all of them. What the Mermaid types change, the `.mmd` change and CR-728
+deliver is taken from their specifications, not from their code: **read that code first**, and use its names and places
+where this text differs.
 
 Requirement ids are shortened: `REVIEW-NNN` is `SwRS-MDOKFSTUDIO-REVIEW-NNN`. Q1 to Q18 are the answers
 `diagram-elements-Q1` to `-Q18`; P1 to P8 are `plantuml-elements-Q1` to `-Q8`; F1 and F2 are `mmd-elements-Q1` and
-`-Q2`. All are in "Decisions".
+`-Q2`; advisor-A and advisor-B are the two points decided after them, on 2026-12-28. All are in "Decisions".
 
 ## Goal
 
@@ -53,7 +57,9 @@ never altered.
    PlantUML box-and-arrow diagram".
 9. Q14: the Mermaid types change writes these two texts with "a Mermaid box-and-arrow diagram" only. **This change
    puts in the approved wording** ("Requirements").
-10. Q9, Q17 and P6: stacked changes, in the order given above.
+10. Q9, Q17, P6 and advisor-B: stacked changes. The order is the Mermaid types, the `.mmd` files (after CR-728),
+    PlantUML in the document (this change), then the `.puml` files. This change may start on the branch of the Mermaid
+    types change, and is rebased onto the branch of the `.mmd` change.
 11. Q11: a reworded message among several between the same two ends is "Target not found". The reviewer uses
     **Set target**.
 12. Q13: the stored text of an arrow is its label, else its link; the one of a box is its label, else its id. Both
@@ -76,8 +82,9 @@ never altered.
     documentation.
 17. P4, first exception to P1: with a JAR of the user's own and an `!include`, a box from the included file may be
     pickable. This is accepted: the comment lands on the box of that name.
-18. P7, second exception to P1: a box the diagram declares is pickable even when an include also writes it, unless
-    the included file holds it on the same line number.
+18. P7 and advisor-A, second exception to P1: a box the diagram declares, or first names, before the include is
+    pickable even when the include also writes it, unless the included file holds it on the same line number. The
+    order counts: `class Foo` written after an include that already made `Foo` is not pickable.
 19. P8: a class-diagram `diamond`, the outer frame of `namespace N.sub`, and a relation cut by an association class,
     with the association, are not pickable. "Never an element", CFM and the user documentation list them.
 20. Q18, answered for Mermaid and valid here: the interface circle of a class diagram (`bar ()-- foo`) is not
@@ -85,8 +92,9 @@ never altered.
 21. F2: a plain click on an element that has a thread opens the thread, also when no new comment can be offered. A
     diagram written in the document already does this; a PlantUML one does it too.
 
-About diagrams in a file only, so for the `.puml` change: Q10 (which click opens the file), the part of Q13 on the
-rank of a diagram file, F1 (CR-728 before the `.mmd` change) and the Ctrl or Cmd click of F2.
+About diagrams in a file only: Q10 (which click opens the file), the part of Q13 on the rank of a diagram file, F1
+(CR-728 before the `.mmd` change) and the Ctrl or Cmd click of F2. The `.mmd` change, on the base, applies them, and
+the `.puml` change brings the clicks to `.puml` files. This change keeps what the base does.
 
 From the intent:
 
@@ -176,14 +184,14 @@ variable, a `!define` or a call (`class $name`). The rest of the same diagram st
 | The diagram | `Foo` |
 | --- | --- |
 | has the include first, then writes `Foo --> Bar` | not pickable (P1); `Bar` and the arrow are |
-| has the include first, then writes `class Foo` | not pickable (P1): the include made it |
+| has the include first, then writes `class Foo` | not pickable (P1, advisor-A): the include made it |
 | has a macro, its own or the included file's, make `Foo`, then names it | not pickable (P1 and Q7) |
 | writes `class Foo`, or only names it (`Foo --> Bar`), then has the include, whose `Foo` is on another line number | pickable (P7) |
 | the same, and the included file holds `Foo` on the same line number | not pickable (P7): nothing in the drawing says which of the two texts made it |
 
-The box belongs to the text that makes it first, which is what the drawing tells (see question 1). The line numbers
-are those of each text as the engine receives it. With a JAR, `Foo` may be pickable in every row (P4): see "A JAR of
-the user's own".
+The box belongs to the text that makes it first, which is what the drawing tells (advisor-A). The line numbers are
+those of each text as the engine receives it. With a JAR, `Foo` may be pickable in every row (P4): see "A JAR of the
+user's own".
 
 ## What the engine draws
 
@@ -255,10 +263,12 @@ These facts guide the work; the tests of "Evidence" prove them on the version lo
   reason to give up: its own content is left out, as said under "Not written in the source".
 - Reading costs a time that grows with the length of the source, not faster, also on hostile sources. The limit of 500
   arrows (`MAX_LINKS` in `flowchartSource.ts`) is the one of every type.
-- The checks `kind === "mermaid"` in `inFileSource.ts` (`findElements`) and `diagramPassage.ts` (`placedDiagrams`)
-  accept `plantuml` too. Create, **Set target** and the check of a document changed while the box is open (REVIEW-084)
-  then work with the shipped outcomes and texts.
-- The rank of a diagram is counted as on the base branch.
+- The checks that the kind is `mermaid` in `inFileSource.ts` (`findElements`) and `diagramPassage.ts`
+  (`placedDiagrams`) accept `plantuml` too, for a diagram written in the document. Create, **Set target** and the check
+  of a document changed while the box is open (REVIEW-084) then work with the shipped outcomes and texts.
+- With the `.mmd` change on the base, the listing and the planning also see diagrams kept in a file. A `.puml` file
+  still gives no element: the kind `plantuml` alone is not enough to accept a diagram.
+- The rank of a diagram is counted as on the base branch, where a diagram file counts.
 
 ### Page (`src/page/modules/`)
 
@@ -290,8 +300,10 @@ These facts guide the work; the tests of "Evidence" prove them on the version lo
   - **Of `namespace N.sub`**, the frame `N.sub`; never `N`. Neither the relation cut by an association class nor the
     association is picked (P8).
 - **Participants drawn twice**: as for Mermaid, either drawing can be clicked and both are highlighted.
-- **`diagramHit.ts`** accepts a drawn PlantUML diagram (`data-diagram-kind="plantuml"`). The comment box quotes the
-  element as its source writes it, for example `Alice -> Bob : Hello` or `package "Some Group"`.
+- **`diagramHit.ts`** accepts a drawn PlantUML diagram (`data-diagram-kind="plantuml"`) that is not drawn from a file
+  (`data-diagram-file`). The check is needed because the `.mmd` change makes `diagramElements.ts` look at diagram files
+  too. The comment box quotes the element as its source writes it, for example `Alice -> Bob : Hello` or
+  `package "Some Group"`.
 - Picking, highlights and badges work on a PlantUML diagram of the document. A picture that shows an error of the
   engine offers nothing. A diagram drawn from a `.puml` file still offers nothing, and a click on it does what it does
   today.
@@ -361,8 +373,8 @@ Read `requirements/guidelines/requirements.guidelines.md` and `project.guideline
     texts, the ends that are not elements, what an include or a macro brings, and what is not an element, the three
     cases of P8 named. The sentences that keep targets to Mermaid ("This version defines targets on...", step 4 of
     "Finding the element") name PlantUML too;
-  - the list of what version 0.2 does not define ("a target on an element of any other diagram"), as the Mermaid types
-    change leaves it;
+  - the list of what version 0.2 does not define ("a target on an element of any other diagram"), as the base branch
+    leaves it;
   - one new example on a PlantUML diagram, with its result in `test/core/render/cfm-spec-examples/0.2.json`.
 
   What it says of diagram files and of the rank stays as on the base branch. The version stays "0.2, draft";
@@ -384,8 +396,8 @@ Read `requirements/guidelines/requirements.guidelines.md` and `project.guideline
 
 ## Out of scope
 
-- Diagrams kept in a `.puml` file: their elements, their rank, the click on them and threads when the file changes
-  (the `.puml` change); those of a `.mmd` file (the `.mmd` change).
+- Diagrams kept in a `.puml` file: their elements, the click on them and threads when the file changes (the `.puml`
+  change). Diagrams kept in a `.mmd` file and the rank of a diagram file (the `.mmd` change, already on the base).
 - Other PlantUML types and object diagrams; notes and `alt` / `loop` / `opt` blocks; one member of a class.
 - Elements of an included file or of a macro (P4 is a tolerance, not a feature); commenting inside the included file.
 - Sending the included texts to the page when a JAR draws; detecting how a JAR counts the lines.
@@ -431,7 +443,7 @@ files; they left with them, and these ids are not used again.
 - **C9**: `test/session/`: create and **Set target** for each type: only the markers and the thread block are written,
   no byte of the diagram changes, and one undo removes it.
 - **C11**: rank, with the same result on the page and in the host: Mermaid and PlantUML diagrams of the document,
-  mixed between two markers.
+  mixed between two markers, without and with a diagram file among them.
 - **C13**: who draws, and what is checked:
 
   | Drawn by | Check |
@@ -454,15 +466,16 @@ files; they left with them, and these ids are not used again.
   has no change.
 - **C18**: `just requirements-lint` passes; the two texts of `StRS-MDOKFSTUDIO-REVIEW-002` are word for word the ones
   above, and no other authored text of it changed; each changed SwRS has its source and test markers.
-- **C19**: the tests of the Mermaid types change and of CR-696 and CR-698 pass. Only an assertion that PlantUML offers
-  nothing may change, and the PR says why.
+- **C19**: on the head rebased onto the `.mmd` change, the tests of the Mermaid types change, of the `.mmd` change and
+  of CR-696, CR-698 and CR-728 pass. Only an assertion that a PlantUML diagram of the document offers nothing may
+  change, and the PR says why.
 - **C20**: `just check` before the push, then green CI at the same commit, or `just preflight`.
 - **C21**: Chromium, P1, the included file and the diagram as in "A wrong match is easy": `Foo` offers nothing, `Bar`
-  and the arrow are picked. The same result when the diagram also writes `class Foo` after the include, and when a
-  macro of the included file makes `Foo` on the line number of its first mention. With the include after `class Foo`,
-  then after `Foo --> Bar`, `Foo` is picked when the included file holds it on another line number (C28 has the same
-  number). An included message with the line, the ends and another label than one of the diagram leaves that one
-  pickable.
+  and the arrow are picked. The same result when the diagram also writes `class Foo` after the include (advisor-A),
+  and when a macro of the included file makes `Foo` on the line number of its first mention. With the include after
+  `class Foo`, then after `Foo --> Bar`, `Foo` is picked when the included file holds it on another line number (C28
+  has the same number). An included message with the line, the ends and another label than one of the diagram leaves
+  that one pickable.
 - **C22**: Chromium, P2, sequence: `[-> A : in`, `A ->] : out`, `?-> A` and `A -> A : self` in one diagram each pick
   their own message, and the stored ends are those of "Ends of an arrow"; a `return`, with and without a text, offers
   nothing.
@@ -493,9 +506,5 @@ files; they left with them, and these ids are not used again.
 
 ## Questions for the Chief of Staff
 
-1. **P7, "a box the diagram declares": does the order of the include count?** This text says yes: the box belongs to the
-   text that makes it first. So `class Foo` written before the include is pickable (P7), and `class Foo` written after
-   an include that already made `Foo` is not (P1). The same holds for a box the diagram only names before the include
-   (`Foo --> Bar`, then `!include`): the diagram made it, so it is pickable. Recommended, as the drawing carries only
-   the line where the box was made first. If P7 also covers a `class Foo` written after the include, the second row of
-   the table in "A box that an include and the diagram both write", the rule "A box or a group" and C21 change.
+None open. Advisor-A answers the question on the order of an include, and advisor-B the one on the order of the
+changes.

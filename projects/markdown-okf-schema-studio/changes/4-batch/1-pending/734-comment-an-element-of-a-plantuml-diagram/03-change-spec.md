@@ -2,17 +2,21 @@
 
 Short name: `puml-elements`. Repository: `markdown-okf-schema-studio`. Destination: batch-16, release 1.19.0.
 
-This change comes after two others and joins them. Its code starts on a base that holds both:
+Order, each change stacked on the one before:
 
-- **"The PlantUML change"**: `comment-an-element-of-a-plantuml-box-and` (`plantuml-elements`). It reads the elements
-  of a PlantUML diagram written in the document and ties the drawing to them.
-- **"The `.mmd` change"**: `comment-an-element-of-a-mermaid-diagram-` (`mmd-elements`). It makes the elements of a
-  diagram kept in a file work, for Mermaid files only.
+1. `comment-an-element-of-the-other-diagram-` (`diagram-elements`), "the Mermaid types change", itself after CR-717
+   (Mermaid 13).
+2. `comment-an-element-of-a-mermaid-diagram-` (`mmd-elements`), **"the `.mmd` change"**. It makes the elements of a
+   diagram kept in a file work, for Mermaid files only. It also comes after CR-728
+   (`comment-threads-off-the-host-thread`), which moves the listing and planning of comments to the render worker.
+3. `comment-an-element-of-a-plantuml-box-and` (`plantuml-elements`), **"the PlantUML change"**. It reads the elements
+   of a PlantUML diagram written in the document and ties the drawing to them. Its work may start on the branch of the
+   Mermaid types change; it is then rebased onto the branch of the `.mmd` change.
+4. This change. **Its base is the branch of the PlantUML change, once that branch is rebased onto the one of the `.mmd`
+   change**: the base then holds both.
 
-Before them come CR-717 (Mermaid 13) and `comment-an-element-of-the-other-diagram-` (`diagram-elements`), and, before
-the `.mmd` change, CR-728 (`comment-threads-off-the-host-thread`), which moves the listing and planning of comments to
-the render worker. CR-724 (`tool-chain-minor-points`) edits `src/core/render/plantUmlIncludes.ts`: the include forms
-that count here are those of that file at the head under test.
+CR-724 (`tool-chain-minor-points`) edits `src/core/render/plantUmlIncludes.ts`: the include forms that count here are
+those of that file at the head under test.
 
 Code read at `origin/main` `f341e193`, before all of them. What they deliver is taken from their grills and
 specifications, not from their code: **read that code first**, and use its names where this text differs.
@@ -33,6 +37,7 @@ it, presses **Comment** and saves, exactly as on the two others. The thread is s
 ## Decisions
 
 Q numbers are the answers `diagram-elements-Q…`, P numbers `plantuml-elements-Q…`, M numbers `mmd-elements-Q…`.
+Advisor-A and advisor-B are the two decisions of 2026-12-28 made by the advisor the owner named for this subject.
 
 **What this change delivers**
 
@@ -42,7 +47,8 @@ Q numbers are the answers `diagram-elements-Q…`, P numbers `plantuml-elements-
 3. Q3: six types: sequence, class, state, component, use case, deployment. Every other type keeps the comment on the
    whole diagram.
 4. Q4, Q16: both engines ship in 1.19.0, which waits for Mermaid 13, then for these changes.
-5. Q9, Q17: stacked changes. M1: CR-728 goes before the `.mmd` change, so before this one.
+5. Q9, Q17, advisor-B: stacked changes, in the order given above: Mermaid types, `.mmd` files, PlantUML in the
+   document, `.puml` files. M1: CR-728 goes before the `.mmd` change, so before this one.
 
 **The file**
 
@@ -73,8 +79,9 @@ Q numbers are the answers `diagram-elements-Q…`, P numbers `plantuml-elements-
     diagram. **Here the diagram's own source is the `.puml` file the document names.** A file that it includes is not.
 17. P1: a box that an include defines and that the diagram also names is not pickable. The other boxes and the arrow
     are. There are two exceptions, P7 and P4.
-18. P7: a box that the diagram **declares** is pickable even when an include also writes it, unless the included file
-    holds it on the same line number.
+18. P7, advisor-A: a box that the diagram **declares, or first names, before the include** is pickable even when the
+    include also writes it, unless the included file holds it on the same line number. **Order counts**: `class Foo`
+    written after an include that already made `Foo` is not pickable (P1).
 19. P4: with a JAR of the user's own and an `!include`, a box from the included file may be pickable. The comment
     lands on the box of that name.
 
@@ -274,8 +281,11 @@ bundle and the real built-in engine in the headless browser of `test/page/`.
   name next to the document holds something else and must not be used.
   - The file holds `!include inc.puml` on line 2 and `Foo --> Bar` on line 3, and `class Foo` is on line 3 of
     `inc.puml`: `Foo` offers nothing, `Bar` and the arrow are picked (P1).
-  - The file declares `class Foo` after the include, on another line number than in `inc.puml`: `Foo` is picked. On the
-    same line number, it offers nothing (P7).
+  - The file declares `class Foo` before the include, on another line number than in `inc.puml`: `Foo` is picked. On
+    the same line number, it offers nothing (P7). The two results are the same when the file only names `Foo` before
+    the include (`Foo --> Bar`).
+  - The file declares `class Foo` after the include: `Foo` offers nothing, whatever its line number in `inc.puml`
+    (P1, advisor-A).
   - What a macro brings offers nothing, for a macro of the file and for one of the included file.
 - **C8**: Chromium, two `.puml` files with the same text in two folders, each with its own `inc.puml`, on one page: in
   one the included file makes `Foo`, in the other it does not. `Foo` is picked in the second only.
@@ -323,7 +333,4 @@ bundle and the real built-in engine in the headless browser of `test/page/`.
 
 ## Questions for the Chief of Staff
 
-1. **Which branch is the base of this one?** The answers put this change on top of two branches that both start from
-   the Mermaid types change (P6, Q17), and a branch has one base. Recommended: when the time comes, the branch of the
-   PlantUML change is rebased on the branch of the `.mmd` change, and this one is stacked on it; if one of the two is
-   already on `main`, the other, rebased on `main`, is the base. Nothing in this specification depends on the choice.
+None open. The question of the first version, which branch is the base, is answered by advisor-B.
