@@ -33,3 +33,24 @@ Grill in French, recorded in English.
 11. desk-Q11 (embed gaps in v1): **image paste** and **HTML export**. No Git change bars, no
     PlantUML with Java.
 12. desk-Q12 (machines): the owner can try the app on Windows, a Mac and a Linux.
+
+## Owner's addition (2026-12-28/29, unprompted, translated)
+
+13. Performance is a challenge to meet: "the current sport is reimplementing in Rust or Blood
+    (https://github.com/anomalyco/blood). So the app must be small, use little RAM (under 100 MB),
+    cold start under 1 s", with "instant editing: a virtualized live-preview editor draws only visible
+    lines; a 20,000-line note stays responsive" (wording of the Bloodnote README). Not yet settled:
+    how these weigh against reusing the Studio (desk-Q13 restatement is no longer final).
+
+## Facts read (2026-12-29)
+
+- Studio renders the whole document in the DOM; no virtualization found in `src/page`. On a 2 MB
+  document in VS Code: first readable content about 1 s, all diagrams 8.6 s, block open 213 ms
+  (`docs/performance/2026-12-19-performance-analysis.md`).
+- Blood: pre-alpha language; desktop UI draws on the GPU, no webview found; macOS Apple Silicon
+  only, Windows experimental.
+- WebView2 alone is reported near 80 MB (one project's trials, not a clean measure).
+14. Owner (2026-12-29), translated: "I have no opinion on Tauri, you are free to do the
+    optimizations you want; you may even rewrite the whole renderer in Rust if you wish." This lifts
+    desk-Q7 ("Tauri in any case"): the technology is the team's choice. The performance targets of
+    point 13 stand.
