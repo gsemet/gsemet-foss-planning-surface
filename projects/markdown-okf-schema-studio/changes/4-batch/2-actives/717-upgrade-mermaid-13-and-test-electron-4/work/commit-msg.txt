@@ -1,0 +1,11 @@
+feat(render): draw diagrams with Mermaid 13
+
+Diagrams keep your theme, compact size and ELK layout, and you can still
+comment flowchart boxes, arrows and subgraphs, stored comments included.
+Labels are now drawn as SVG text, so HTML beyond simple formatting and
+links, and fa: icon names, show as written. A source over 50,000 characters
+shows the diagram error box with Mermaid's message.
+
+Test runs in a real VS Code window use @vscode/test-electron 4.
+
+Assisted-by: Claude:Sonnet-5.6

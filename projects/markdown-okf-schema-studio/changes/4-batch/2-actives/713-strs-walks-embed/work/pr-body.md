@@ -40,7 +40,9 @@ Each of the four paths is now walked twice by real clicks and key presses, on a 
 
 ## Impacts
 
-In a web application that embeds the Studio, undo, redo, select all and delete line now work in text boxes. VS Code behaves as before. No visual change.
+In a web application that embeds the Studio, the Copilot canvas included, undo, redo, select all and delete line now work in text boxes. VS Code behaves as before.
+
+No screenshot: the change is in what keys do; nothing is drawn differently. In Chromium, the five keys changed nothing in a block or a cell text box before the change, and act after it.
 
 ## Blast radius
 
@@ -51,9 +53,9 @@ Grade: **1**. The code change is one branch taken only by an embedded page; a pl
 - [x] New or changed tests (the new unit test of the embedded page fails on the previous code; each walk fails when its path is broken on purpose)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check` at a784667 passed every step but the unit tests (9000 pass, 1 fail, a picture-frame geometry test that this change does not touch and that passes when run alone, on a heavily loaded machine)
+- [ ] Local gates: `just check` at a784667 passed every step but the unit tests (9000 pass, 1 fail, a picture-frame geometry test that this change does not touch and that passes when run alone, on a heavily loaded machine; the unit tests pass in CI at the same commit)
 - [x] Review at a784667
-- [ ] CI green
+- [x] CI green at a784667 ([run](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52253607648)); the jobs that start a real VS Code did not run for this pull request
 
 <details>
 <summary>Evidence of the walks</summary>
@@ -68,6 +70,52 @@ Each walk was run against a temporary, uncommitted break of the product:
 | Dispose | the typed text is not written first | the last report expected before dispose resolves |
 
 20 runs in a row of the eight walks on one Windows machine: every run passed, with no retry of the "typed and not yet written" step.
+
+</details>
+
+<details>
+<summary>Each step of each path, and what proves it in both walks</summary>
+
+Every line below is asserted on the test page and on the packed package.
+
+| Path | Step | Assertion |
+| --- | --- | --- |
+| Edit and undo | the application creates the Studio | the text is shown and nothing is reported |
+| | the reader edits a block, then edits again | the whole text is reported each time |
+| | the reader leaves the block, presses Ctrl+Z, then Ctrl+Y | the undone text, then the redone one, is reported |
+| Text set during an edit | the application sets a text that changes the open block | the typing stays and a notice offers Reload |
+| | the reader clicks Reload | the new text is shown, the editor is closed, nothing is reported |
+| | the reader presses Ctrl+Z | nothing changes and the new text is still shown |
+| Mode change | a typed text is not yet written and the application sets limited mode | the text is reported before the call resolves; the editor and the Edit button go |
+| | the reader ticks a task and comments a word | each is reported, and the comment names the user |
+| | the application sets read-only | no Edit button; the E key, a click on a paragraph and on a checkbox change nothing; Comment is unavailable |
+| Dispose, then a new Studio | a typed text is not yet written and the application disposes the Studio | the text is in the last report, before the call resolves |
+| | after dispose | no frame and no render worker are left, and `setText` on the old instance brings nothing back |
+| | the application creates a new Studio | it shows the saved text, and an edit is reported |
+
+</details>
+
+<details>
+<summary>Assertions added or replaced, and test markers corrected</summary>
+
+- Every earlier assertion is still made, as it was or in a stricter form.
+- Scripted `fill`, `blur()` and selections became typing, Ctrl+Enter and double clicks.
+- Added: the typed text is not yet written when the application calls; the lists of reports are exact; Reload reports nothing; in limited mode a comment is added; in read-only mode the Edit button is absent and a click on the checkbox changes nothing; after dispose no worker is left and the new Studio shows the saved text.
+- The mode-change and dispose walks no longer use the sample's Dispose button or its log for the order of reports: the order is read around the call.
+- Markers moved: new image address (notices and pickers, scenario 7); validator compiles nothing (engines, scenario 3); a settings test on an unknown theme also marks scenario 4; a rendering test marks the edit path instead of the dispose path, with a new assertion.
+- Markers removed: one reply test no longer marks the edit-save scenario, and one image test no longer marks the dispose path. Other tests keep both.
+
+</details>
+
+<details>
+<summary>CI jobs that run the walks</summary>
+
+| Job | Before this change | With it | Limit |
+| --- | --- | --- | --- |
+| [`visual`](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52253607648/job/161590740620) (test page) | 8 min 22 s | 8 min 31 s | 12 min |
+| [`embed`](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52253607648/job/161590400336) (packed package) | 2 min 50 s | 2 min 45 s | 15 min |
+
+None of the walks was skipped.
 
 </details>
 
