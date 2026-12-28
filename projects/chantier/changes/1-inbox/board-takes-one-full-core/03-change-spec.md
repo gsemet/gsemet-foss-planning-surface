@@ -69,6 +69,8 @@ In `board/fingerprint.py`, and in the store it reads through (`store/base.py`, `
 - `work/scratch/` of a CR is not walked, and a change in it opens no walk (`counts_for`).
 - The growth of a gate log under `work/gates/` opens no walk and rebuilds no state.
 - `counts_for` and `fingerprint` keep agreeing: what one leaves out, the other does too.
+- A CR's "N files" figure leaves out its scratch files (`count_files`, `board/backlog.py`). The
+  panel's file list still shows them.
 
 Everything else that moves the fingerprint today still does, a `.lease-hold.*.run` file included.
 The settle times stay: a change shows about 1 s after the last write, and at most 5 s into writes
@@ -80,6 +82,9 @@ The push loop rebuilds a project's state only when something the Board shows may
 first change gives most of this. The Coder measures again after it, and reduces what is left only as
 far as the idle target needs.
 
+**Idle** means that nothing the Board shows changes, even while agents write scratch files or a gate
+runs. **The idle target** is at most 3 % of one core over 90 s.
+
 ### 3. The Board keeps listening after a failed accept
 
 In `board/app.py` (`make_server`) or beside it. The Coder chooses the means. The result:
@@ -89,6 +94,8 @@ In `board/app.py` (`make_server`) or beside it. The Coder chooses the means. The
 - The connections already open stay open, and their subscriptions go on.
 - One line on stderr says that an accept failed and that the Board still listens. Repeated failures
   neither end the listening nor make the Board spin.
+- If the Board cannot listen again because another program took the port, it says so on stderr and
+  stops cleanly.
 - A normal stop is unchanged: it closes the listener, and nothing opens it again.
 - The exclusive bind on Windows (`board/binding.py`) is kept: no other program can share the port.
 
@@ -101,6 +108,10 @@ In `board/app.py` (`make_server`) or beside it. The Coder chooses the means. The
 
 - core-restatement (2026-12-27, accepted by the owner): find the cause of the CPU load and bring an
   idle Board near zero; the Board keeps listening after a failed accept (the Windows `WinError 64`).
+- core-choices (2026-12-28, accepted by the owner): idle means nothing the Board shows changes,
+  scratch writes and a running gate included, at most 3 % of one core over 90 s; a CR's "N files"
+  figure leaves out scratch files, which the file list still shows; if the Board cannot listen again
+  (port taken), it says so on stderr and stops cleanly.
 
 ## Out of scope
 
@@ -119,9 +130,9 @@ Board is never stopped or replaced for a measure.
 - **C1**: the CPU of the Board's process before (`main`) and after (this branch), on Windows, on that
   surface, over 90 s once started, with 4 connections open and a `--seat`, in three cases: no file
   changes; one scratch file written every 5 s; one gate log growing every second. The report gives
-  the figures per thread. After: at most the target of question 1 in each case.
+  the figures per thread. After: at most 3 % of one core in each case.
 - **C2**: the same surface with a real change every 10 s (a CR's `STATUS.json` rewritten): before and
-  after figures, reported.
+  after figures, reported, with no target.
 - **C3**: the time of one `fingerprint` of the large project, before and after, on Windows. After: at
   most 0.5 s on the owner's machine.
 - **C4**: a test shows that a change under `work/scratch/` and a growing gate log open no walk and
@@ -137,12 +148,16 @@ Board is never stopped or replaced for a measure.
 - **C8**: `tests/test_file_watch.py`, `tests/test_board_stop.py`, `tests/test_server_api_ws.py` and
   `tests/test_store_conformance.py` still pass, with their settle times unchanged.
 - **C9**: the long gate `scenario`, as the project's rules ask for a change to the CLI.
+- **C10**: a test shows that a CR's "N files" figure leaves out its `work/scratch/` files, and that
+  the panel's file list still shows them.
+- **C11**: a test makes an accept fail while the port cannot be taken again: the Board says so on
+  stderr and stops cleanly, within its usual bound. It runs on Windows and is skipped elsewhere.
 
-| Host | CPU | Failed accept |
+| Host | CPU and file count | Failed accept |
 |---|---|---|
-| Windows, file notifications | C1 to C5 | C6, C7 |
-| Linux, file notifications | C4, C5 in CI | not concerned: asyncio's loop there keeps its listener |
-| macOS, file notifications | C4, C5 in the macOS workflow, after the merge | as Linux |
+| Windows, file notifications | C1 to C5, C10 | C6, C7, C11 |
+| Linux, file notifications | C4, C5, C10 in CI | not concerned: asyncio's loop there keeps its listener |
+| macOS, file notifications | C4, C5, C10 in the macOS workflow, after the merge | as Linux |
 | Any system, 5 s check mode | C4 and the check mode test of `test_file_watch.py` | as its system |
 
 After the merge, on the owner's yes to a restart, the CPU of the real Board over 90 s is compared with
@@ -150,12 +165,4 @@ the 0.81 core above. This is a follow-up, not a condition of the PR.
 
 ## Questions for the Chief of Staff
 
-1. **What does "near zero" mean, and when is the Board idle?** Proposed: idle means that nothing the
-   Board shows changes, even while agents write scratch files or a gate runs; the target is at most
-   3 % of one core over 90 s. With real changes going on, the CPU is reported (C2), with no target.
-2. **Does the "N files" figure of a CR leave out its scratch files?** Today it counts them (over 7,000
-   for one CR). If it still does, the figure can be late until the next real change. Proposed: leave
-   them out; the panel's file list still shows them.
-3. **What if the Board cannot listen again** (another program took the port in between)? The answers
-   only say that it keeps listening. Proposed: it says so on stderr and stops cleanly, so that a
-   watcher can start a new one, instead of staying deaf.
+None open: the three questions were answered by core-choices (2026-12-28).

@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Bring an idle Board near zero CPU and keep it listening",
-  "summary": "Specified from the grill, for batch-38. Cause found: each small write, scratch files included, makes the Board walk a whole project (up to 15 s). A failed accept on Windows also closes its listener for good. Three questions wait for the Chief of Staff.",
+  "summary": "Specified from the grill, for batch-38, no question open. Cause found: each small write, scratch files included, makes the Board walk a whole project (up to 15 s). A failed accept on Windows also closes its listener for good. Idle target: at most 3 % of one core.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "e26cc6608f121c6dae5ab379bf0d9637f40a103c89449489f9554ad27d367648",
-    "02-answers.md": "04f2a83c252610e21618ecadb5fd5868a2ed7ade03ddc1805059159acf0086c8",
-    "03-change-spec.md": "bada6efa55e76d699b97c9b6108a38274e0a96c4026dd8cbedb6fecd9d422310"
+    "02-answers.md": "5958b490a7e0b97d21656257238a3847ee9f4b81b8af528efe31eea7b94c5345",
+    "03-change-spec.md": "ad063d1ac53f48b82651a00620707b0a3d69c089fc51c9394a0afa3e56dca20c"
   },
-  "summarized": "2026-12-27T22:43:39Z"
+  "summarized": "2026-12-28T09:17:48Z"
 }

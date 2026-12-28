@@ -19,6 +19,13 @@ From `02-answers.md`, `share-restatement`, accepted by the owner:
 - The CLI computes it. The web client ties nothing to role names.
 - The Chief of Staff is not counted.
 
+From `02-answers.md`, `share-choices`, accepted by the owner:
+
+- The headline is the share over the whole chosen range, weighted by cost.
+- The short start is accepted: the chart starts at batch-35, the first batch closed with a recorded
+  share. Older records do not hold what tells the CR Drivers from the other agents, so they have no
+  point.
+
 ## What the code gives today
 
 Paths are relative to `skills/chantier/scripts/cli/`, unless they start at the repository's root.
@@ -103,7 +110,7 @@ owner. No new token, component or style sheet rule.
 - The Chief of Staff's share as a second line.
 - A point per CR or per day, and a point for the running batch.
 - How the share is computed, `cost`, the receipt, the Costs page, Home and the trend lines.
-- Filling in the batches closed before the share was recorded (question 2).
+- Filling in the batches closed before the share was recorded (`share-choices`).
 - The demo's records (`docs/demo/`). They hold no share and do not change.
 
 In a batch steered directly there is no Foreman: the recorded share counts the steering done inside
@@ -140,11 +147,4 @@ the batch, as `cost` does. The chart shows that figure as recorded.
 
 ## Questions for the Chief of Staff
 
-1. What does the tile's big number say? The answers do not settle it. This specification takes the
-   share over all the batches of the chosen range, weighted by their cost, as the other ratio tile
-   does ("Cost per merged CR"). The other choice is the last closed batch's share, which Home and the
-   Costs page already show.
-2. The chart starts at batch-35, the first batch closed with a recorded share: two points today,
-   three once batch-37 closes, and the two present ones read "at least". Older records do not hold
-   what tells the CR Drivers from the other agents, so they have no point. Does the owner accept this
-   short start?
+None open: the owner answered both (`share-choices`, in "Decisions").
