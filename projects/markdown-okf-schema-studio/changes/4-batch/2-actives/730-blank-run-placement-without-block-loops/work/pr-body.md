@@ -44,7 +44,7 @@ Grade: 1. Only where the "Blank line" blocks are searched for in the preview pag
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed on the same source tree as 5719cf5
 - [x] Review: approved; at 5719cf5 (carried over a clean rebase)
-- [ ] CI green
+- [x] CI green at 5719cf5 (the real VS Code jobs do not run on a pull request)
 
 ## Internal references
 
