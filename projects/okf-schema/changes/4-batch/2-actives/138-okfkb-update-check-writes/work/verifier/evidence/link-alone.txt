@@ -1,0 +1,31 @@
+$ okfkb update <kb> --check
+Superseded links rewritten: 1
+  concepts/src.md: concepts/old.md → concepts/new.md
+Index: 0 updated, 0 created, 3 unchanged, 0 skipped
+[exit 1; files changed: []]
+$ okfkb update <kb> --diff
+Superseded links rewritten: 1
+  concepts/src.md: concepts/old.md → concepts/new.md
+Index: 0 updated, 0 created, 3 unchanged, 0 skipped
+--- <kb>\concepts\src.md
++++ <kb>\concepts\src.md
+@@ -10,4 +10,4 @@
+ 
+ # Source
+ 
+-See [old](old.md).
++See [old](new.md).
+[exit 0; files changed: []]
+$ okfkb update <kb>
+Superseded links rewritten: 1
+  concepts/src.md: concepts/old.md → concepts/new.md
+Index: 0 updated, 0 created, 3 unchanged, 0 skipped
+Linted: <kb>\concepts\new.md
+Linted: <kb>\concepts\old.md
+Linted: <kb>\concepts\src.md
+Linted 3 file(s).
+[exit 0; files changed: ['~concepts/new.md', '~concepts/old.md', '~concepts/src.md']]
+$ okfkb update <kb> --check
+Index: 0 updated, 0 created, 3 unchanged, 0 skipped
+All files are properly linted.
+[exit 0; files changed: []]
