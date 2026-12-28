@@ -5,8 +5,12 @@ Usage: python -I breaks.py <worktree> <spec.py>
 <spec.py> defines BREAKS, a list of (name, source file, old text, new text, [test files under test/]).
 old and new may be lists, applied together. Each break is applied to the source, compiled, tested and reverted; the failing assertions are printed.
 """
+import atexit
+import base64
+import json
 import pathlib
 import re
+import signal
 import subprocess
 import sys
 
@@ -14,6 +18,27 @@ worktree = pathlib.Path(sys.argv[1])
 spec: dict = {}
 exec(pathlib.Path(sys.argv[2]).read_text(encoding="utf-8"), spec)
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
+# The original of a broken file is kept on disk: a killed run (server restart) is repaired by the next one.
+JOURNAL = pathlib.Path(__file__).with_name("breaks.pending.json")
+
+
+def restore() -> None:
+    if not JOURNAL.exists():
+        return
+    entry = json.loads(JOURNAL.read_text(encoding="utf-8"))
+    pathlib.Path(entry["path"]).write_bytes(base64.b64decode(entry["original"]))
+    JOURNAL.unlink()
+
+
+def stop(signum, frame) -> None:
+    raise SystemExit(128 + signum)
+
+
+restore()
+atexit.register(restore)
+for signame in ("SIGINT", "SIGTERM", "SIGBREAK", "SIGHUP"):
+    if hasattr(signal, signame):
+        signal.signal(getattr(signal, signame), stop)
 
 
 def run(command: str) -> tuple[int, str]:
@@ -39,6 +64,7 @@ for name, source, old, new, tests in spec["BREAKS"]:
         print(f"== {name}: SKIPPED, the text occurs {bad} times in {source}")
         continue
     try:
+        JOURNAL.write_text(json.dumps({"path": str(path), "original": base64.b64encode(original).decode("ascii")}), encoding="utf-8")
         path.write_bytes(broken.encode("utf-8"))
         code, output = run("fnm exec -- npm run compile")
         if code != 0:
@@ -59,6 +85,6 @@ for name, source, old, new, tests in spec["BREAKS"]:
                     detail = " | ".join(picked)[:200]
                 print(f"   {title[:110]} :: {detail}")
     finally:
-        path.write_bytes(original)
+        restore()
 
 run("fnm exec -- npm run compile")
