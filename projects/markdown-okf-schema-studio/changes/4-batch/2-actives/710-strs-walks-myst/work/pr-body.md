@@ -179,7 +179,8 @@ Grade: 2
 - A `{code-cell}` block shows a stray `+++` line above its code, as on the base branch.
 - The requirement scenario added for that alert rule is proposed, not yet reviewed.
 - Some text that the base branch showed inside a block it drew wrongly can now be hidden: unquoted lines right under a footnote definition that nothing references; what follows a directive whose first body line is an unclosed `---`; lines right under a lone upper-case tag such as `<Foo>`; comments, targets and block break metadata after a closing context tag.
-- As on the base branch: upper-case or dotted tags with no blank line around their content are dropped whole; an alert inside `<div>` or `<details>` with no blank line shows as literal `:::{note}`; context tags inside a directive container make no panel; a block of more than 512 context-tag lines that is not one exact pair is left as before; context tags around a card that holds an alert show the card as an unresolved directive, with the alert's source and a stray `:::` block; cards and grids in an included document show as unresolved directives.
+- As on the base branch: upper-case or dotted tags with no blank line around their content are dropped whole; an alert inside `<div>` or `<details>` with no blank line shows as literal `:::{note}`; context tags inside a directive container make no panel; a block of more than 512 context-tag lines that is not one exact pair is left as before; cards and grids in an included document show as unresolved directives.
+- Context tags around a card that holds an alert show the card as an unresolved directive, with the alert's source and a stray `:::` block; the base branch showed neither the card nor the alert there.
 - Context tags directly after paragraph text: the closing tag now shows as literal text.
 - With `:lineno-start:`, `:emphasize-lines:` counts the displayed numbers, where Sphinx counts from the start of the block. Unchanged here.
 
