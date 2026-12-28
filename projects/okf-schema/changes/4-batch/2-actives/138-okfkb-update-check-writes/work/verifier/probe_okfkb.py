@@ -12,6 +12,7 @@ import os
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HEAD = Path("C:/Users/gaeta/Projets/okf-schema.worktrees/batch-05-CR-138")
@@ -219,135 +220,138 @@ def make(where: Path, name: str) -> Path:
     return kb
 
 
+def one(name: str) -> tuple[str, dict]:
+    r: dict = {}
+    kb = make(SCRATCH / "c" / name, name)
+    template = SCRATCH / "d" / name / "t" / "kb"
+    shutil.copytree(kb, template)
+
+    def clean(text: str, root: Path = kb) -> str:
+        return text.replace(str(root.resolve()), "<kb>").replace(root.as_posix(), "<kb>")
+
+    # 1. dry runs write nothing
+    dry = {}
+    for tool, pre in (("okfkb", ()), ("okf-schema", ("kb",))):
+        for opts in (("--check",), ("--diff",), ("--check", "--diff")):
+            for extra in ((), ("--no-links",)):
+                before = snap(kb)
+                code, out, err = run("head", tool, *pre, "update", str(kb), *opts, *extra)
+                changed = delta(before, snap(kb))
+                key = " ".join((tool, *pre, "update", *opts, *extra))
+                dry[key] = (code, out, err)
+                r.setdefault("writes", {})[key] = changed
+                r.setdefault("exit", {})[key] = code
+                if "Traceback" in err:
+                    r.setdefault("traceback", {})[key] = err.strip().splitlines()[-1]
+    code, out, err = dry["okfkb update --check"]
+    dcode, dout, derr = dry["okfkb update --diff"]
+    r["check_stdout"] = clean(out)
+    r["check_stderr"] = clean(err)
+    r["kb_update_same_as_okfkb"] = all(
+        dry[f"okfkb update {o}"] == dry[f"okf-schema kb update {o}"] for o in ("--check", "--diff")
+    )
+
+    # 2. against the real run that follows
+    before = snap(kb, times=False)
+    rcode, rout, rerr = run("head", "okfkb", "update", str(kb))
+    after = snap(kb, times=False)
+    root = kb.resolve()
+    would = sorted(Path(x[len("Would index: "):]).relative_to(root).as_posix() for x in lines(out, "Would index: "))
+    real_idx = sorted(
+        d[1:] for d in delta(before, after) if d[0] in "+~" and d.endswith("index.md")
+    )
+    r["real_exit"] = rcode
+    r["index_line"] = {"check": index_line(out), "diff": index_line(dout), "real": index_line(rout)}
+    r["index_line_equal"] = index_line(out) == index_line(rout) == index_line(dout)
+    r["warnings_equal"] = warnings(err) == warnings(rerr) == warnings(derr)
+    r["would_index"] = would
+    r["real_changed_index"] = real_idx
+    r["would_index_equal"] = would == real_idx
+    r["would_lint"] = sorted(clean(x[len("Would lint: "):]) for x in lines(out, "Would lint: "))
+    r["real_linted"] = sorted(clean(x[len("Linted: "):]) for x in lines(rout, "Linted: "))
+    r["superseded_equal"] = lines(out, "  ") == lines(rout, "  ") if "Superseded" in rout else True
+    # --diff holds, for each index the run changed, the diff of old to new text
+    missing = []
+    norm_diff = dout.replace("\r\n", "\n")
+    for rel in real_idx:
+        old = before[rel][0].decode("utf-8") if rel in before else ""
+        new = after[rel][0].decode("utf-8")
+        body = "".join(
+            difflib.unified_diff(old.splitlines(True), new.splitlines(True), "x", "x")
+        ).replace("\r\n", "\n")
+        body = body.split("\n", 2)[2] if body else ""
+        if body.rstrip("\n") not in norm_diff:
+            missing.append(rel)
+    r["diff_lacks_index_patch"] = missing
+    r["diff_lacks_rewrite_header"] = [
+        line for line in lines(rout, "  ")
+        if "\u2192" in line and f"+++ {root / line.strip().split(':')[0]}" not in dout
+    ]
+    r["diff_exit"] = dcode
+    again = run("head", "okfkb", "update", str(kb), "--check")
+    r["check_after_real"] = (again[0], clean(again[1]))
+
+    # 4. a real update and okf-schema index: base against head
+    diffs = []
+    for label, cmds in (
+        ("update", [("okfkb", "update"), ("okfkb", "update")]),
+        ("update-nolinks", [("okfkb", "update", "--no-links")]),
+        ("kbupdate", [("okf-schema", "kb", "update")]),
+        ("index", [("okf-schema", "index"), ("okf-schema", "index")]),
+    ):
+        results = {}
+        for rev in ("base", "head"):
+            work = SCRATCH / "d" / name / "w" / "kb"
+            shutil.rmtree(work, ignore_errors=True)
+            shutil.copytree(template, work)
+            outs = []
+            for tool, *args in cmds:
+                code_, out_, err_ = run(rev, tool, *args, str(work))
+                outs.append((code_, out_, err_))
+            results[rev] = (outs, snap(work, times=False))
+        if results["base"][0] != results["head"][0]:
+            diffs.append(f"{label}: output or exit differs: {results['base'][0]} // {results['head'][0]}")
+        if results["base"][1] != results["head"][1]:
+            diffs.append(f"{label}: files differ: {delta(results['base'][1], results['head'][1])}")
+        r.setdefault("real_exits_base_head", {})[label] = [
+            [x[0] for x in results[rev][0]] for rev in ("base", "head")
+        ]
+    r["base_head_differences"] = diffs
+
+    # the baseline: what --check and --diff write at the base
+    for opt in ("--check", "--diff"):
+        work = SCRATCH / "d" / name / "w" / "kb"
+        shutil.rmtree(work, ignore_errors=True)
+        shutil.copytree(template, work)
+        b = snap(work, times=False)
+        code_, out_, err_ = run("base", "okfkb", "update", str(work), opt)
+        r[f"base{opt}"] = {"exit": code_, "writes": delta(b, snap(work, times=False))}
+
+    # 5. the Python API
+    work = SCRATCH / "d" / name / "w" / "kb"
+    shutil.rmtree(work, ignore_errors=True)
+    shutil.copytree(template, work)
+    api = (
+        "import sys, json\n"
+        "from okf_schema.api import update_bundle, index_bundle\n"
+        "p = sys.argv[1]\n"
+        "for f in (dict(check=True), dict(diff=True), dict(check=True, diff=True)):\n"
+        "    update_bundle(p, **f); update_bundle(p, links=True, **f); index_bundle(p, **f)\n"
+    )
+    b = snap(work)
+    p = subprocess.run(
+        [str(SCRIPTS / "python.exe"), "-c", api, str(work)], env=env("head"), capture_output=True, cwd=str(SCRATCH)
+    )
+    r["api"] = {"exit": p.returncode, "writes": delta(b, snap(work)), "err": p.stderr.decode("utf-8", "replace")[-400:]}
+    return name, r
+
+
 def main() -> None:
     for sub in ("c", "d"):
         if (SCRATCH / sub).exists():
             shutil.rmtree(SCRATCH / sub)
-    report: dict[str, dict] = {}
-    for name in CASES:
-        r: dict = {}
-        report[name] = r
-        kb = make(SCRATCH / "c" / name, name)
-        template = SCRATCH / "d" / name / "t" / "kb"
-        shutil.copytree(kb, template)
-
-        def clean(text: str, root: Path = kb) -> str:
-            return text.replace(str(root.resolve()), "<kb>").replace(root.as_posix(), "<kb>")
-
-        # 1. dry runs write nothing
-        dry = {}
-        for tool, pre in (("okfkb", ()), ("okf-schema", ("kb",))):
-            for opts in (("--check",), ("--diff",), ("--check", "--diff")):
-                for extra in ((), ("--no-links",)):
-                    before = snap(kb)
-                    code, out, err = run("head", tool, *pre, "update", str(kb), *opts, *extra)
-                    changed = delta(before, snap(kb))
-                    key = " ".join((tool, *pre, "update", *opts, *extra))
-                    dry[key] = (code, out, err)
-                    r.setdefault("writes", {})[key] = changed
-                    r.setdefault("exit", {})[key] = code
-                    if "Traceback" in err:
-                        r.setdefault("traceback", {})[key] = err.strip().splitlines()[-1]
-        code, out, err = dry["okfkb update --check"]
-        dcode, dout, derr = dry["okfkb update --diff"]
-        r["check_stdout"] = clean(out)
-        r["check_stderr"] = clean(err)
-        r["kb_update_same_as_okfkb"] = all(
-            dry[f"okfkb update {o}"] == dry[f"okf-schema kb update {o}"] for o in ("--check", "--diff")
-        )
-
-        # 2. against the real run that follows
-        before = snap(kb, times=False)
-        rcode, rout, rerr = run("head", "okfkb", "update", str(kb))
-        after = snap(kb, times=False)
-        root = kb.resolve()
-        would = sorted(Path(x[len("Would index: "):]).relative_to(root).as_posix() for x in lines(out, "Would index: "))
-        real_idx = sorted(
-            d[1:] for d in delta(before, after) if d[0] in "+~" and d.endswith("index.md")
-        )
-        r["real_exit"] = rcode
-        r["index_line"] = {"check": index_line(out), "diff": index_line(dout), "real": index_line(rout)}
-        r["index_line_equal"] = index_line(out) == index_line(rout) == index_line(dout)
-        r["warnings_equal"] = warnings(err) == warnings(rerr) == warnings(derr)
-        r["would_index"] = would
-        r["real_changed_index"] = real_idx
-        r["would_index_equal"] = would == real_idx
-        r["would_lint"] = sorted(clean(x[len("Would lint: "):]) for x in lines(out, "Would lint: "))
-        r["real_linted"] = sorted(clean(x[len("Linted: "):]) for x in lines(rout, "Linted: "))
-        r["superseded_equal"] = lines(out, "  ") == lines(rout, "  ") if "Superseded" in rout else True
-        # --diff holds, for each index the run changed, the diff of old to new text
-        missing = []
-        norm_diff = dout.replace("\r\n", "\n")
-        for rel in real_idx:
-            old = before[rel][0].decode("utf-8") if rel in before else ""
-            new = after[rel][0].decode("utf-8")
-            body = "".join(
-                difflib.unified_diff(old.splitlines(True), new.splitlines(True), "x", "x")
-            ).replace("\r\n", "\n")
-            body = body.split("\n", 2)[2] if body else ""
-            if body.rstrip("\n") not in norm_diff:
-                missing.append(rel)
-        r["diff_lacks_index_patch"] = missing
-        r["diff_lacks_rewrite_header"] = [
-            line for line in lines(rout, "  ")
-            if "\u2192" in line and f"+++ {root / line.strip().split(':')[0]}" not in dout
-        ]
-        r["diff_exit"] = dcode
-        again = run("head", "okfkb", "update", str(kb), "--check")
-        r["check_after_real"] = (again[0], clean(again[1]))
-
-        # 4. a real update and okf-schema index: base against head
-        diffs = []
-        for label, cmds in (
-            ("update", [("okfkb", "update"), ("okfkb", "update")]),
-            ("update-nolinks", [("okfkb", "update", "--no-links")]),
-            ("kbupdate", [("okf-schema", "kb", "update")]),
-            ("index", [("okf-schema", "index"), ("okf-schema", "index")]),
-        ):
-            results = {}
-            for rev in ("base", "head"):
-                work = SCRATCH / "d" / name / "w" / "kb"
-                shutil.rmtree(work, ignore_errors=True)
-                shutil.copytree(template, work)
-                outs = []
-                for tool, *args in cmds:
-                    code_, out_, err_ = run(rev, tool, *args, str(work))
-                    outs.append((code_, out_, err_))
-                results[rev] = (outs, snap(work, times=False))
-            if results["base"][0] != results["head"][0]:
-                diffs.append(f"{label}: output or exit differs: {results['base'][0]} // {results['head'][0]}")
-            if results["base"][1] != results["head"][1]:
-                diffs.append(f"{label}: files differ: {delta(results['base'][1], results['head'][1])}")
-            r.setdefault("real_exits_base_head", {})[label] = [
-                [x[0] for x in results[rev][0]] for rev in ("base", "head")
-            ]
-        r["base_head_differences"] = diffs
-
-        # the baseline: what --check and --diff write at the base
-        for opt in ("--check", "--diff"):
-            work = SCRATCH / "d" / name / "w" / "kb"
-            shutil.rmtree(work, ignore_errors=True)
-            shutil.copytree(template, work)
-            b = snap(work, times=False)
-            code_, out_, err_ = run("base", "okfkb", "update", str(work), opt)
-            r[f"base{opt}"] = {"exit": code_, "writes": delta(b, snap(work, times=False))}
-
-        # 5. the Python API
-        work = SCRATCH / "d" / name / "w" / "kb"
-        shutil.rmtree(work, ignore_errors=True)
-        shutil.copytree(template, work)
-        api = (
-            "import sys, json\n"
-            "from okf_schema.api import update_bundle, index_bundle\n"
-            "p = sys.argv[1]\n"
-            "for f in (dict(check=True), dict(diff=True), dict(check=True, diff=True)):\n"
-            "    update_bundle(p, **f); update_bundle(p, links=True, **f); index_bundle(p, **f)\n"
-        )
-        b = snap(work)
-        p = subprocess.run(
-            [str(SCRIPTS / "python.exe"), "-c", api, str(work)], env=env("head"), capture_output=True, cwd=str(SCRATCH)
-        )
-        r["api"] = {"exit": p.returncode, "writes": delta(b, snap(work)), "err": p.stderr.decode("utf-8", "replace")[-400:]}
+    with ThreadPoolExecutor(8) as pool:
+        report = dict(pool.map(one, list(CASES)))
 
     root = str(SCRATCH.resolve())
     text = json.dumps(report, indent=1, ensure_ascii=False)
