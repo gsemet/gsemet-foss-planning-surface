@@ -9,7 +9,7 @@ No file under `src/` changes.
 | Path | Tested by (the Studio's host over files in memory, in Chromium) | Accepted by (real VS Code) |
 | --- | --- | --- |
 | Bold alert markers and coloured spans | `test/walks/markdown-extensions.test.ts` | `gfm.acceptance.ts` |
-| Choose a radio option | `test/walks/markdown-extensions.test.ts` | `radioChoice.test.ts` (unchanged) |
+| Choose a radio option | `test/walks/markdown-extensions.test.ts` | `radioChoice.test.ts` (two requirement markers added, assertions unchanged) |
 
 Both columns of the first path read the result through the same assertions (`test/shared/markdownExtensionsReading.ts`): text, computed colours, position and the second span's remaining style.
 
@@ -59,7 +59,7 @@ Grade: 1. Tests and requirement files.
 
 ## Test plan
 
-- [ ] New or changed tests: each walk fails with its path broken in `src/` (breaks not committed).
+- [x] New or changed tests: each walk failed with its path broken in `src/`, on the content committed as 6e39056 (breaks not committed).
 
   | Break | Walk | Assertion that failed |
   | --- | --- | --- |
@@ -69,11 +69,45 @@ Grade: 1. Tests and requirement files.
   | The first option posted on a click (`page/features/checkboxes.ts`) | Radio choice | the document never holds the new choice |
   | No own undo step asked (`session/features/sourceEdits.ts`) | Radio choice | the change was not asked as its own undo step |
 
-- [ ] No walk posts a page message, uses a test hook, or calls a controller or a session.
-- [ ] Real VS Code
-- [ ] Walks in CI
-- [ ] Requirements: markers added and moved, `just requirements-update`, dated log entry. Every scenario of the area has a test marker.
-- [ ] Changelog: No user-facing change
-- [ ] Local gates
-- [ ] Review
+- [x] No walk posts a page message, uses a test hook, or calls a controller or a session: at 6e39056, `grep -nE "postMessage|__[A-Za-z]|testHook|test-hook|dispatch(Event)?\(|\.handle\(|controller|session|executeCommand|sendRequest|fake"` over the new walk, reading and acceptance files finds only Node's `__dirname`.
+- [ ] Real VS Code: the `gfm` acceptance group passed locally on Windows; the CI run is pending.
+- [ ] Walks in CI (36 pass locally, none skipped; the new walks take 1.9 s and 0.45 s)
+- [x] Requirements: markers added and moved, `just requirements-update`, dated log entry. Every scenario of the area has a test marker.
+- [x] Changelog: No user-facing change
+- [x] Local gates: `just check` at 6e39056 passed. `just integration` on Windows was stopped by its launch time limit after the checkbox and radio choice tests had passed.
+- [x] Review: approved, committed as 6e39056
 - [ ] CI green
+
+## Known gaps
+
+- **UNVERIFIED:** the whole `integration` suite has not run here; it runs in CI on demand.
+
+## Internal references
+
+<details>
+<summary>Scenarios that had no test, and the markers corrected</summary>
+
+| Scenario (MDEXT-) | Test | Verdict |
+| --- | --- | --- |
+| 002 S2 | `checkboxMarkers.test.ts`, `checkboxRendering.test.ts` (CRLF documents) | completed (CRLF task list rows), marked |
+| 002 S3 | `checkboxMarkers.test.ts`, `checkboxRendering.test.ts` (literal markers) | completed (directive argument), marked |
+| 002 S4 | `checkboxRendering.test.ts` | written (rendered link and checkbox) |
+| 002 S5 | `checkboxRendering.test.ts` (sanitizer) | marked |
+| 004 S3 | `html-policy.test.ts` | marked |
+
+Also written: the letter case of the bold marker (001 S1, `alertTitle.test.ts`). No scenario was removed.
+
+Markers corrected, by test file (old to new):
+
+- `checkboxMarkers.test.ts`: 002 S1 to S3; S1 goes to the first test of `checkboxRendering.test.ts`.
+- `documents.test.ts`: 003 S1 removed (S1 goes to `checkboxToggle.test.ts`), 006 S3 to S1.
+- `mystFeatures.test.ts` and `mystPaletteRendering.test.ts`: 004 S4/S5 to S1, S2 and S3 as each test checks them.
+- `html-policy.test.ts`: 004 S2 and S3 added; 005 S1 removed from the navigation test.
+- `core/security/spanColors.test.ts`: 004 S4 to S1 and S2. `page/modules/spanColors.test.ts`: 004 S2 to S4.
+- `radioGroups.test.ts`: 005 S1 and S3 to S2 where the test checks which items form a group.
+- `radioSelect.test.ts`: 006 S2 and S1 moved to S2; 005 S2 added.
+- `runtimeRadioGroups.test.ts`: 005 S1 removed, 006 S1 and S2 moved to the tests that check them.
+- `session/radioChoice.test.ts`: 006 S3 to S1, and S1/S3 to S2.
+- `integration/radioChoice.test.ts`: 006 S1 and S2 added.
+
+</details>
