@@ -1,0 +1,8 @@
+feat(render): hide technical HTML comments listed by prefix
+
+Tool markers such as <!-- markspec:begin --> no longer show as gray comment
+chips once their prefix is listed in preview.hiddenComments, while real
+feedback stays visible. Web applications that embed the Studio pass the same
+list at creation and can change it later.
+
+Assisted-by: Claude:Sonnet-5.6
