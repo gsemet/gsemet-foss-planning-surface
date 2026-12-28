@@ -225,6 +225,5 @@ kb\sub\log.md
 No errors, but the bundle does not follow OKF 0.3 (2 warning(s)).
 exit 0
 
-  FAIL nested log: W28 (['W4', 'W28'])
-checks failed: 1
-- nested log: W28 (['W4', 'W28'])
+  ok   nested log with no index: W4 as before, and W28 (['W4', 'W28'])
+checks failed: 0
