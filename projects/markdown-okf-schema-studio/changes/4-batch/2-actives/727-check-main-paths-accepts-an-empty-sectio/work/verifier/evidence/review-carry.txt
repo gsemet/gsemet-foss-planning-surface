@@ -1,0 +1,8 @@
+same 3 docs/how-we-test.md
+same 2 justfile
+same 6 requirements/guidelines/project.guidelines.md
+same 7 requirements/tiers/strs/workspace/StRS-MDOKFSTUDIO-WORK-009.md
+same 47 scripts/check_main_paths.py
+same 94 test/build/test_check_main_paths.py
+DIFFERS requirements/tiers/log.md
+0

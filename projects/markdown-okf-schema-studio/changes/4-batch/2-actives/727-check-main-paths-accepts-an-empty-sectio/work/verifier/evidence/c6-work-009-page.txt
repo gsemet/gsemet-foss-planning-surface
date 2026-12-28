@@ -1,0 +1,46 @@
+Use case StRS-MDOKFSTUDIO-WORK-009
+<h1> A reader sees a jump marked and opens Studio at a line or the raw text
+  A reader needs a jump from a search, a problem or a link to show its line in the side preview, and needs to open Studio at a line or the raw text at will, so that the editor association set for Markdown keeps working.
+<h2> Use case diagram
+<h2> How it is split
+This use case (StRS) is reached by 4 paths , one per coloured line. A path goes from one situation (circle) to the next; a step that has a pill is a behaviour (SwRS) with its own tests; a plain line has none yet.
+Play path 1 Play path 2 Play path 3 Play path 4 path S1: Open Studio at a line path S2: Keep the raw text one command away path S3: Jump while the side preview is open path S4: Get the association back from the old setting other outcome one dot = one scenario checked: nominal boundary refusal
+<h3> Path S1: Open Studio at a line
+  <li > A Markdown file shows in a text editor, with the caret on a line SwRS-MDOKFSTUDIO-WORK-049 a Studio tab of the file already open in another group is revealed and given the line, and no second tab opens SwRS-MDOKFSTUDIO-WORK-049 · 3 tests the reader runs Open in Studio at This Line and a Studio tab opens in the same group, with the line revealed and marked; the text tab stays
+  <li > The Studio tab shows the line SwRS-MDOKFSTUDIO-WORK-047 · 4 tests the reader follows a link to another Markdown file and the Studio tab that shows it is given the line or the anchor of the target
+  <li goal> The Studio tab of the other file shows the target
+<h3> Path S2: Keep the raw text one command away
+  <li > A Markdown file shows in a Studio tab SwRS-MDOKFSTUDIO-WORK-032 when the active tab is not a Studio tab, a message says so and nothing opens SwRS-MDOKFSTUDIO-WORK-032 · 3 tests the reader runs Open as Text and the text editor of the same file opens in the same group, at the line shown, and stays
+  <li goal> The reader reads and edits the raw text
+<h3> Path S3: Jump while the side preview is open
+  <li > A search result, a problem or a link takes a text editor to a line while the side preview follows the editor SwRS-MDOKFSTUDIO-WORK-041 a cursor move of the keyboard or the mouse marks nothing SwRS-MDOKFSTUDIO-WORK-037 · 4 tests the host tells the jump from a cursor move
+  <li > The side preview places the line SwRS-MDOKFSTUDIO-WORK-035 in edit mode the marker covers no handle or action SwRS-MDOKFSTUDIO-WORK-036 · 2 tests the line reaches the page once it is ready, and only once
+  <li goal> The reader reads and edits on SwRS-MDOKFSTUDIO-WORK-034 the marker stays through layout changes and goes on a pointer press or a new line SwRS-MDOKFSTUDIO-WORK-042 a link or Back or Next followed in the side preview marks its target line the same way SwRS-MDOKFSTUDIO-WORK-040 · 4 tests the marker stays through scrolls and goes on an edit of the document or a switch of file
+<h3> Path S4: Get the association back from the old setting
+  <li > The reader's user or workspace settings hold the retired setting Open Markdown files in Studio, on SwRS-MDOKFSTUDIO-WORK-046 a write that fails keeps the retired setting and tries again at the next start SwRS-MDOKFSTUDIO-WORK-046 · 4 tests the extension writes the `*.md` association in that scope, then removes the retired settings, and shows nothing
+  <li goal> The reader's Markdown files open in Studio through the association of VS Code
+This map has 7 different ways through it in 8 steps or fewer. Instead of testing each one end to end, the 11 behaviours on the map are tested one by one, with 22 scenarios.
+<h2> Paths 4
+A path is tested by a test that walks it and accepted by a test closest to the real product. Each marker names the path by its S<n> id.
+S1 Open Studio at a line
+<h3> Tested by 1
+  <li > test/walks/ workspace.test.ts
+<h3> Accepted by 1
+  <li > test/integration/ openAtLineStudio.test.ts
+S2 Keep the raw text one command away
+<h3> Tested by 1
+  <li > test/walks/ workspace.test.ts
+<h3> Accepted by 1
+  <li > test/integration/ openAtLine.test.ts
+S3 Jump while the side preview is open
+<h3> Tested by 1
+  <li > test/walks/ workspace.test.ts
+<h3> Accepted by 1
+  <li > test/integration/acceptance/ lifecycle-sync.acceptance.ts
+S4 Get the association back from the old setting
+<h3> Tested by 1
+  <li > test/walks/ workspace.test.ts
+<h3> Accepted by 1
+  <li > test/integration/ reverse-migration-suite.ts
+<h2> Behaviours of this use case
+SwRS-MDOKFSTUDIO-WORK-031 A feature introduction shows once and can be shown again not on the map 3 tests SwRS-MDOKFSTUDIO-WORK-032 Open as Text replaces a Studio tab by the text editor of the file 3 tests SwRS-MDOKFSTUDIO-WORK-033 The page marks a requested line with an arrow and a band not on the map 9 tests SwRS-MDOKFSTUDIO-WORK-034 The line marker stays through scrolls and layout changes 3 tests SwRS-MDOKFSTUDIO-WORK-035 The line marker in edit mode covers no handle or action 2 tests SwRS-MDOKFSTUDIO-WORK-036 A requested line reaches the page once and beats the restored place 2 tests SwRS-MDOKFSTUDIO-WORK-037 The host tells a jump from a cursor move 4 tests SwRS-MDOKFSTUDIO-WORK-038 The side preview that follows the editor marks the line of a jump not on the map 5 tests SwRS-MDOKFSTUDIO-WORK-039 The scroll of the side preview on a jump follows the anchor setting not on the map 4 tests SwRS-MDOKFSTUDIO-WORK-040 The line marker goes on an edit of the document or a switch of file 4 tests SwRS-MDOKFSTUDIO-WORK-041 A cursor move never marks the side preview 2 tests SwRS-MDOKFSTUDIO-WORK-042 A link, Back or Next followed in the side preview marks its line 2 tests SwRS-MDOKFSTUDIO-WORK-043 The line marker marks the table row of the line not on the map 3 tests SwRS-MDOKFSTUDIO-WORK-044 The line marker shows the hidden tabs that hold the line not on the map 2 tests SwRS-MDOKFSTUDIO-WORK-045 The line marker marks the front matter property row of the line not on the map 2 tests SwRS-MDOKFSTUDIO-WORK-046 A retired Studio setting is turned into the editor association 4 tests SwRS-MDOKFSTUDIO-WORK-047 A link, Back or Next from a Studio tab opens the target at its line 4 tests SwRS-MDOKFSTUDIO-WORK-048 A link followed from a Studio tab records its navigation history not on the map 2 tests SwRS-MDOKFSTUDIO-WORK-049 Open in Studio at This Line opens a Studio tab at the caret's line 3 tests

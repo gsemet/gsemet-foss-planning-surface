@@ -20,7 +20,7 @@ One use case (`StRS-MDOKFSTUDIO-WORK-009`, path S1, "Open Studio at a line") had
 3. The Studio tab of the other file shows the target
 ```
 
-Run on the bundle as it was before the missing steps of the other use cases were written, the check reports exactly the three paths that had none.
+Run on the requirements as of commit 1b846272, before the missing steps of the other use cases were written, the check reports exactly the three paths that had none.
 
 ## Changes
 
@@ -39,12 +39,12 @@ Grade: **1**. A development check and requirement text only; a plain `git revert
 
 ## Test plan
 
-- [x] New or changed tests (the new failure cases fail on the previous code): 26 passed in `test/build/test_check_main_paths.py`, the earlier tests unedited
+- [x] New or changed tests (the new failure cases fail on the previous code): 26 passed at 3c37a9b in `test/build/test_check_main_paths.py`, the earlier tests unedited
 - [x] Requirements: use case text updated, log entry dated, `just requirements-update`; no behaviour change
 - [x] Changelog: no user-facing change
 - [x] Local gates: `just check` passed at 3c37a9b
 - [x] Review: approved at 3c37a9b (the change is unchanged by the rebases since the review)
-- [ ] CI green
+- [x] CI green at 3c37a9b (the real VS Code jobs do not run on a pull request)
 
 ## Autonomous decisions
 
