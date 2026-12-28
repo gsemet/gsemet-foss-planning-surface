@@ -1,0 +1,14 @@
+row3 | typing | at the move {"count":"2 of 3","note":""} | after the answer {"count":"2 of 3","note":"Replaced 3 matches","query":"zebr"}
+✔ typing before the answer (2979.5725ms)
+row3 | option | at the move {"count":"2 of 3","note":""} | after the answer {"count":"2 of 3","note":"Replaced 3 matches","query":"zebra"}
+✔ option before the answer (3034.5182ms)
+row3 | reopen | at the move {"count":"2 of 3","note":"Replacing..."} | after the answer {"count":"2 of 3","note":"Replaced 3 matches","query":"zebra"}
+✔ reopen before the answer (4384.4215ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10430.8741

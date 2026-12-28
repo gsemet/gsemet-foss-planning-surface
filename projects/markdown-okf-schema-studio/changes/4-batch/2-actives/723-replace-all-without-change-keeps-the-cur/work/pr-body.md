@@ -11,6 +11,12 @@ Three matches, the second one current, Replace all by the same text:
 | Before | "2 of 3" | does not move |
 | After | "1 of 3", the first match painted as current | does not move, no folded section opens |
 
+Replace all by the same text, from "2 of 3", before (68d0e10) and after (4a0406b), in the embedded Studio in a headless Chromium:
+
+![Before 68d0e10: the count stays 2 of 3](./verifier/evidence/before-short-2-after-replace-all.png)
+
+![After 4a0406b: 1 of 3, the first match highlighted](./verifier/evidence/after-short-2-after-replace-all.png)
+
 A reader who moves (Enter, Shift+Enter, F3, the arrows) before the answer arrives keeps the match they moved to.
 
 ## Changes
@@ -19,7 +25,7 @@ A reader who moves (Enter, Shift+Enter, F3, the arrows) before the answer arrive
 
 ## Impacts
 
-After such a Replace all, Enter goes to the second match, which can be far from where the reader was. The page itself does not move, so no screenshot shows more than the count and the highlight above.
+After such a Replace all, Enter goes to the second match, which can be far from where the reader was. The page itself does not move.
 
 ## Blast radius
 
@@ -34,7 +40,7 @@ Grade: 1
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at 4a0406b
 - [x] Review: approved at 2567b41 (working tree), committed and carried over a clean rebase to 4a0406b
-- [ ] CI green
+- [x] CI green at 4a0406b
 
 ## Internal references
 

@@ -64,8 +64,8 @@ test at out\verify-base\out\test\page\ownScroll.test.js:909:22
   
   0 !== 435
   
-      at assertNotMoved (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-723\out\verify-base\out\test\page\ownScroll.test.js:755:12)
-      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-723\out\verify-base\out\test\page\ownScroll.test.js:918:5)
+      at assertNotMoved (<repo>\out\verify-base\out\test\page\ownScroll.test.js:755:12)
+      at TestContext.<anonymous> (<repo>\out\verify-base\out\test\page\ownScroll.test.js:918:5)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
@@ -88,7 +88,7 @@ test at out\verify-base\out\test\page\ownScroll.test.js:921:22
   + null
   - 'until-found'
   
-      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-723\out\verify-base\out\test\page\ownScroll.test.js:947:12)
+      at TestContext.<anonymous> (<repo>\out\verify-base\out\test\page\ownScroll.test.js:947:12)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
