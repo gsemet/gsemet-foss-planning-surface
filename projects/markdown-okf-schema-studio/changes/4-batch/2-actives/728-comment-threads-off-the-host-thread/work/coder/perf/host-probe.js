@@ -85,6 +85,7 @@ async function measured(name, profiler, act, done) {
   const start = performance.now();
   last = start;
   const acting = act();
+  Promise.resolve(acting).then(() => console.log(`  ${name} request resolved after ${ms(performance.now() - start)} ms`), (error) => console.log(error));
   while (!done()) {
     if (performance.now() - start > 450000) throw new Error(`${name}: no answer; posted ${JSON.stringify(debug.posted?.map((m) => m.type))}`);
     await pause(2);
@@ -137,6 +138,8 @@ async function main() {
     const text = `${converted.text}\nRun ${run}.\n`;
     const host = fixture({ text });
     debug.posted = host.posted;
+    for (const level of ["error", "warn"]) host.manager.host.logger[level] = (...args) => console.log(level, ...args);
+    host.manager.host.ui.showWarning = async (text) => { console.log("warning:", text); return undefined; };
     if (renderer) host.manager.host.previewRenderer = renderer;
     const files = host.manager.host.files;
     for (const method of ["stat", "readFile"]) {
