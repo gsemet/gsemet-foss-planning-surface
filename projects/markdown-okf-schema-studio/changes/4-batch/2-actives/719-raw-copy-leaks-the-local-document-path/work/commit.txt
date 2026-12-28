@@ -1,0 +1,8 @@
+fix: keep local paths out of what is copied, dragged or exported
+
+What you copy or drag from the preview no longer tells where the document
+is on your disk, nor your account name, and an exported page no longer
+carries the path of a PlantUML file. A copied local image pastes as its
+alternative text. Export again a page exported before.
+
+Assisted-by: Claude:Sonnet-5.6
