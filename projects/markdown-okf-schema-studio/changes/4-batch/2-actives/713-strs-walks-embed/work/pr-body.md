@@ -33,7 +33,7 @@ Each of the four paths is now walked twice by real clicks and key presses, on a 
 ## Changes
 
 - `src/page/features/textControls.ts`: an embedded page runs the editing command of the default key itself.
-- `test/page/runtimeBlockEditor.test.ts`: a unit test of that behaviour.
+- `test/page/hostHandBack.test.ts`: unit tests of that behaviour, and of VS Code keeping the command to itself.
 - `test/host-web/studioInChromium.test.ts`, `test/embed/editing.test.ts`, `test/embed/sampleHarness.ts`: the walks completed; scripted `fill`, `blur()` and selections replaced by real keys and double clicks; the test-page walks are marked as testing the four paths.
 - Test markers that named another scenario are moved or removed (notices and pickers, engines, message classes, settings, and two markers of the embed use case itself).
 - Requirements (two editing requirements and the guidelines) and the testing documentation say the same.
@@ -48,7 +48,7 @@ Grade: **1**. The code change is one branch taken only by an embedded page; a pl
 
 ## Test plan
 
-- [x] New or changed tests (the new unit test fails on the previous code; each walk fails when its path is broken on purpose)
+- [x] New or changed tests (the new unit test of the embedded page fails on the previous code; each walk fails when its path is broken on purpose)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [ ] Local gates:
