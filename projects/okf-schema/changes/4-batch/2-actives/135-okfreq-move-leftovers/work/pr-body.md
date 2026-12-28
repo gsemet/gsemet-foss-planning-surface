@@ -23,6 +23,8 @@ Blast radius: low. Only `okfreq` is touched, and no exit code changes for a case
   Error: no config.yml in PROJECT, nor in its requirements, .agents/requirements or .github/requirements folder
   ```
 
+- `CHANGELOG.md` lists the fix.
+
 ### Product surfaces left unchanged
 
 - Scaffold guidance (`src/okf_schema/data/`): no setting, default or authoring step changes.
@@ -43,7 +45,7 @@ No expected text of an existing test changed. One purge test now patches the rem
 
 ## Checklist
 
-- [ ] I have run `just preflight` and all checks pass
+- [x] I have run `just preflight` and all checks pass (at 41eab82, on Windows)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
