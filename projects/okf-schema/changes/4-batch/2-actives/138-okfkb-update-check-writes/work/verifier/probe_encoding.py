@@ -34,7 +34,17 @@ def settled(title: str):
     return build
 
 
+def cjk_folder(kb):
+    """Nothing to lint, one index to create, in a folder whose name is outside cp1252."""
+    updated_template(kb)
+    put(kb, "concepts/\u30ad\u30e3/leaf.md", concept("Leaf"))
+    code, out, err = run("base", "okfkb", "update", str(kb))
+    assert code == 0, err
+    (kb / "concepts/\u30ad\u30e3/index.md").unlink()
+
+
 CASES = {
+    "cjk_folder": cjk_folder,
     "arrow_title": settled("Cache \u2192 store"),
     "cjk_title": settled("\u30ad\u30e3\u30c3\u30b7\u30e5"),
     "superseded_link": c_superseded,
