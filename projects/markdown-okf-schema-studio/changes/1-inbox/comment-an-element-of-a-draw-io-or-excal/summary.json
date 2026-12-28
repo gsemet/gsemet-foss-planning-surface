@@ -1,12 +1,14 @@
 {
   "schema": 1,
-  "title": "Comment an element of a draw.io or Excalidraw drawing",
-  "summary": "Not grilled. Follow-up: draw.io and Excalidraw keep the whole-diagram comment; their shapes have stable ids and geometry in the file.",
+  "title": "Comment an element of an Excalidraw drawing",
+  "summary": "Grilled (Fable advisor). Box, arrow or frame of an Excalidraw drawing, in the document or a .excalidraw file. After CR-734, before draw.io. For 1.19.0, batch-16. Specification being written.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "01-intent.md": "f3918bdcafbf59c394ad4e56dcbf9f30953b829b305e2ac74ce0c782c56a1dcd",
+    "02-answers.md": "11fa53ed1842a8033cb81405609322a61f38b929877b78f473974243ca8398c3",
     "intake/request.md": "f1ae2f48ab8015017c1f83b09789e8a82600b3e403bb6619d6225bb4aff28378"
   },
-  "summarized": "2026-12-27T22:08:12Z"
+  "summarized": "2026-12-28T16:21:30Z"
 }
