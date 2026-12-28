@@ -1,0 +1,7 @@
+fix(editor): apply the editing keys in an embedded Studio
+
+In a web application that embeds the Studio, undo, redo, select all and
+delete line now work in a block or table-cell text box. They did nothing
+there before. VS Code behaves as before.
+
+Assisted-by: Claude:Sonnet-5.6

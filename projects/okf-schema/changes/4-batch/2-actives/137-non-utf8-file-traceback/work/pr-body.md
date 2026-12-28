@@ -22,7 +22,7 @@ A `.md` file that is not valid UTF-8, or a frontmatter value that the YAML parse
 - [x] I have run `just preflight` and all checks pass (at 2b14e9e)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
-- [ ] My changes generate no new warnings
+- [x] My changes generate no new warnings (`sphinx-build -W` of `docs/source` clean at 2b14e9e)
 
 ## Blast radius
 
@@ -36,3 +36,5 @@ A `.md` file that is not valid UTF-8, or a frontmatter value that the YAML parse
 ## Review
 
 - [x] Code review of the diff: committed as dbd3f99; the head adds only the generated `CHANGELOG.md` line
+- [x] Behaviour proved by running the three CLIs on broken files, compared with the base a1b286d, at 2b14e9e
+- [x] CI at 2b14e9e: Linux, Windows and macOS pass

@@ -1,0 +1,7 @@
+test: walk the embed use case from start to end
+
+The requirements site now shows which test proves each way through the use
+case of a web application that embeds the Studio, and every step of each
+way is checked by real clicks and key presses.
+
+Assisted-by: Claude:Sonnet-5.6
