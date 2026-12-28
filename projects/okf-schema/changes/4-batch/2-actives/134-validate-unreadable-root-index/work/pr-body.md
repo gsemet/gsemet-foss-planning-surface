@@ -20,7 +20,7 @@ Where the change shows:
 - Skills and scaffold: `skills/okf-schema/SKILL.md`, `skills/okfkb/SKILL.md`, `skills/okfreq/references/operations.md` and the knowledge base guideline that `okfkb init` installs.
 - Example command: `okf-schema validate --strict --path <bundle>`.
 - `examples/` is unchanged: its bundles get none of the four codes.
-- Validation: `just preflight` passes at 7240fa0.
+- Validation: `just preflight` passes at 57f7d86, and CI is green on Linux and Windows at that commit. The macOS job got no runner.
 - Blast radius: moderate. Every `validate` and `lint` run can print the new warnings; exit codes change only with `--strict`.
 
 ## Type of Change
