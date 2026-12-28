@@ -1,19 +1,2 @@
-SwRS 140 scenarios 736 unmarked 43 on 17 SwRS
-{'nominal': 18, 'boundary': 13, 'refusal': 12}
-111 S1 S2
-112 S2 S4
-113 S1 S2 S3 S4 S7
-114 S2 S3
-115 S2 S3 S4
-116 S3 S8 S6
-117 S2 S4
-118 S2 S3 S6 S7 S8
-119 S1 S2 S4
-120 S1 S2 S4
-121 S3 S4 S5
-122 S4
-123 S2 S4
-125 S2
-129 S2 S3 S8 S9
-131 S4
-132 S2
+SwRS 140 scenarios 736 unmarked 0 on 0 SwRS
+{}
