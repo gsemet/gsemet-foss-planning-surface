@@ -26,7 +26,7 @@ print("leaked names:", sorted({m for m in re.findall(re.escape(os.environ["USERN
 diagram = re.search(r"```mermaid\n(.*?)```", body, re.S).group(1)
 mermaid = next(cr.glob("node_modules/mermaid/dist/mermaid.min.js"))
 js = """
-const { chromium } = require(process.argv[1] + '/node_modules/playwright');
+const { chromium } = require(process.argv[1] + '/node_modules/playwright-core');
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage();
