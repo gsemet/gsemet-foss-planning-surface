@@ -1,1 +1,1 @@
-BREAKS = [('plain-enter-finishes', 'src/page/features/blockSourceEditor.ts', 'event.key === "Enter" && (event.metaKey || event.ctrlKey)', 'event.key === "Enter"', ['page/blockReq.requirements.test.ts'])]
+BREAKS = [("plain-enter-finishes", "src/page/features/blockSourceEditor.ts", "        if (edit.singleLine) {\n          event.preventDefault", "        if (edit) {\n          event.preventDefault", ["page/blockReq.requirements.test.ts"])]
