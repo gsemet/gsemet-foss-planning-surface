@@ -1,0 +1,27 @@
+# C13: base and head output compared with the lines of W25-W28 removed
+23 bundles
+tests/fixtures/bundle/valid/subdir: exits base [0, 0, 0, 1] head [0, 0, 0, 1]; new codes []
+tests/fixtures/bundle/invalid/e1-no-frontmatter: exits base [0, 1, 0, 0] head [0, 1, 0, 0]; new codes []
+tests/fixtures/bundle/invalid/e1-unparseable-yaml: exits base [1, 1, 1, 0] head [1, 1, 1, 0]; new codes []
+tests/fixtures/bundle/invalid/e2-empty-type: exits base [0, 1, 0, 0] head [0, 1, 0, 0]; new codes []
+tests/fixtures/bundle/invalid/e2-missing-type: exits base [0, 1, 0, 0] head [0, 1, 0, 0]; new codes []
+tests/fixtures/bundle/invalid/e3-index-frontmatter: exits base [1, 1, 1, 1] head [1, 1, 1, 1]; new codes []
+tests/fixtures/bundle/invalid/e3-log-frontmatter: exits base [1, 1, 1, 1] head [1, 1, 1, 1]; new codes []
+tests/fixtures/bundle/invalid/e4-schema-fail: exits base [0, 1, 1, 1] head [0, 1, 1, 1]; new codes []
+tests/fixtures/bundle/invalid/e5-unflatten-list: exits base [0, 1, 1, 1] head [0, 1, 1, 1]; new codes []
+tests/fixtures/bundle/invalid/e6-log-outside-root: exits base [0, 1, 1, 0] head [0, 1, 1, 0]; new codes []
+tests/fixtures/bundle/invalid/e7-loose-root-file: exits base [0, 0, 0, 1] head [0, 0, 0, 1]; new codes []
+tests/fixtures/bundle/invalid/w1-missing-description: exits base [0, 1, 1, 1] head [0, 1, 1, 1]; new codes []
+tests/fixtures/bundle/invalid/w1-missing-title: exits base [0, 1, 1, 1] head [0, 1, 1, 1]; new codes []
+tests/fixtures/bundle/invalid/w2-broken-link: exits base [0, 1, 1, 1] head [0, 1, 1, 1]; new codes []
+tests/fixtures/bundle/invalid/w3-missing-timestamp: exits base [0, 1, 1, 1] head [0, 1, 1, 1]; new codes []
+tests/fixtures/bundle/invalid/w4-missing-index: exits base [0, 1, 1, 1] head [0, 1, 1, 1]; new codes []
+tests/fixtures/bundle/invalid/w5-bad-date: exits base [0, 1, 1, 1] head [0, 1, 1, 1]; new codes []
+tests/fixtures/bundle/invalid/w6-missing-schema: exits base [0, 1, 1, 1] head [0, 1, 1, 1]; new codes []
+tests/fixtures/bundle/invalid/w7-block-list: exits base [0, 1, 1, 1] head [0, 1, 1, 1]; new codes []
+requirements/tiers: exits base [0, 1, 1, 1] head [0, 1, 1, 1]; new codes []
+examples/ai-llm-knowledge-base: exits base [0, 0, 0, 0] head [0, 0, 0, 0]; new codes []
+examples/okfkb-hw-knowledge-base: exits base [0, 0, 0, 0] head [0, 0, 0, 0]; new codes []
+examples/okfreq-examples/requirements/tiers: exits base [0, 1, 1, 1] head [0, 1, 1, 1]; new codes []
+  ok   no difference beside W25-W28 on 23 bundles x 4 commands
+checks failed: 0
