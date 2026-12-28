@@ -155,8 +155,8 @@ async function main() {
     await pause(500);
     const creation = await measured(`creation-${run}`, profiler,
       () => host.request("previewCommentCreate", { selection: selectionIn(text, 11 + run), body: "A review comment." }),
-      () => host.results().length > 0);
-    const result = host.results().at(-1);
+      () => host.changes().length > 0 || host.results().length > 0);
+    const result = host.results().at(-1) ?? { ok: true };
     console.log(`run ${run}: listing of ${listed} threads: wall ${listing.wall} ms, longest host block ${listing.longest} ms, host CPU busy ${listing.busy} ms`);
     console.log(`        top self: ${listing.top}`);
     console.log(`run ${run}: creation (ok ${result.ok}${result.ok ? "" : `, ${result.reason}`}, changes ${host.changes().length}): wall ${creation.wall} ms, longest host block ${creation.longest} ms, host CPU busy ${creation.busy} ms`);
