@@ -40,11 +40,12 @@ sequenceDiagram
 - Walks in `test/walks/editing.test.ts` and `editing-palette.test.ts`; they run with `npm run test:walks` in the `visual-3` job.
 - Acceptances: existing real VS Code tests completed, plus `block-editing` and `palette-slash` acceptance files and their CI shards.
 - The fix: `ApplyEditOptions.undoGroup`, written through the text editor that shows the document.
-- When the text editor's edit fails, the save falls back to a workspace edit, so typed text is not lost.
+- When the text editor does not apply a write of a session and the document is unchanged, the save goes through a workspace edit, so typed text is not lost.
+- Unit tests of the fix (`test/host-vscode/documents.test.ts`, `test/session/blockReq.requirements.test.ts`); `docs/how-we-test.md` and the requirements guidelines describe the two walk files, the two acceptance groups and the inputs a walk simulates.
 
 ## Impacts
 
-No visual change: no rendering or interface is touched. In VS Code, one Undo now reverts everything typed during one block editor session.
+No visual change: no rendering or interface is touched. In VS Code, when a text editor shows the document, one Undo now reverts everything typed during one block editor session.
 
 ## Evidence
 
@@ -52,14 +53,14 @@ At 8b1b9ce. The [PR run](https://github.com/gsemet/markdown-okf-schema-studio/ac
 
 | Job | Time | Limit |
 | --- | --- | --- |
-| `visual-3` (runs the walks; 294 s on main before) | 336 s on the PR run, 287 s on the heavy run | 12 min |
+| `visual-3` (runs the walks; 294 s on main at 056bb57, run 52118579560) | 336 s on the PR run, 287 s on the heavy run | 12 min |
 | `acceptance (block-editing)` | 71 s | 5 min |
 | `acceptance (palette-slash)` | 91 s | 5 min |
 | `stress (1)`, `stress (2)` | 495 s, 516 s | unchanged |
 
-<details><summary>Each walk fails when its path is broken (breaks made locally, never committed)</summary>
+<details><summary>Each walk fails when its path is broken (breaks made locally at earlier states of this branch, 9 of them again at 8b1b9ce, never committed)</summary>
 
-| Walk | Temporary break (file) | Failing assertion |
+| Use case and path (ids of `requirements/`) | Temporary break (file) | Failing assertion |
 | --- | --- | --- |
 | EDIT-001 S1 | a ticked box writes `[ ]` back (checkboxMarkers.ts) | the source to hold [x] for the task, and nothing else to change |
 | EDIT-002 S1 | leaving edit mode keeps the block selection (editMode.ts) | waiting for no `[data-sphinx-preview-block-selected]` left |
@@ -140,7 +141,7 @@ At 8b1b9ce. The [PR run](https://github.com/gsemet/markdown-okf-schema-studio/ac
 
 </details>
 
-<details><summary>What was added to the existing tests (no earlier assertion or capture removed)</summary>
+<details><summary>What was added to the existing tests (no capture removed; a closing Escape and the `undo` command are replaced, as listed)</summary>
 
 - `checkboxToggle.test.ts`: one render per click.
 - `scenarioEditModeNoReflow`: button state; edit mode off over a changed editor, then over a selection and a hovered block; reload in edit mode before the reopen (the reopen assertion moved inside it, unchanged).
