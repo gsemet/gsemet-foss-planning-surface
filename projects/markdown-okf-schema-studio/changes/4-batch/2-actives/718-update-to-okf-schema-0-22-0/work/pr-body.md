@@ -34,6 +34,6 @@ Grade: 1
 - [x] Changelog: no user-facing change
 - [x] Local gates: at 4063424, `just check` passed; `just requirements-chunks` (diagrams drawn) and `just ci-viewer-graph` (60/60) passed on the same change before the commit
 - [x] Review: independent review of the diff, approved, committed as 4063424
-- [ ] CI green
+- [x] CI green: at 4063424, every job that ran passed, `viewer-graph`, the visual jobs and the equality tests included (the real VS Code jobs are skipped on a pull request)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
