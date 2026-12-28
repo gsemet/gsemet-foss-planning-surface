@@ -11,7 +11,7 @@ On its own line in your thread, write the address below alone and bare: copy it,
 progress link: http://<address>:<port>/?k=<read key>&p=<project id>#t3progress
 ```
 
-No screenshot: the change is two plain text lines in a command's output, shown above; no page of the Board changes. At `7cad382`, the printed address opened in Chromium ends on the project's page with a read-only key, and the Board refuses writes made with it.
+No screenshot: the change is two plain text lines in a command's output, shown above; no page of the Board changes. The printed address opened in Chromium ends on the project's page with a read-only key, and the Board refuses writes made with it.
 
 They come from `open`, `seat take`, `foreman transcript`, `board`, `web` and a `watch` that starts the Board as it starts (one that starts a Board later in its run prints none). The instruction lives only in the CLI's output, so no brief grows and no other host reads it.
 
@@ -37,7 +37,7 @@ Grade: 2
 - Resuming a paused batch prints no new line.
 - A session working through a profile (a Board on another machine) gets no line.
 - Reading the line and showing the progress is the T3 Code interface's side, not in this change.
-- **UNVERIFIED:** no separate real T3 Code thread was seen writing the address in its own message and opening it from there. The CLI's side was shown at `7cad382` with a real T3 Code session's variables, with a Board already running and with one started by the watcher.
+- **UNVERIFIED:** no separate real T3 Code thread was seen writing the address in its own message and opening it from there. The CLI's side was shown with a real T3 Code session's variables, with a Board already running and with one started by the watcher.
 - The read-only page shows no visible read-only mark, although the Board's docs describe one; this was already so before this change. The Board still refuses writes.
 
 <details>
@@ -57,11 +57,11 @@ On T3 Code, the output of the commands above is two lines longer. The address ho
 ## Test plan
 
 - [x] New or changed tests (they expect the two lines, which the previous code never prints)
-- [x] Local gates at `7cad382`: `just scenario` pass; the PR's CI is the pre-push gate
-- [x] Evidence: before at `e716089`, after at `7cad382`
-- [x] Review: approved at `7cad382` (carried from `d9fe5f6`)
-- [x] Verified at `7cad382`, except the item marked UNVERIFIED in Known gaps
-- [x] CI green at `7cad382`
+- [x] Local gates at `4603d77`: `just scenario` pass; the PR's CI is the pre-push gate
+- [x] Evidence: before at `e716089`, after at `4603d77` (carried from `7cad382`)
+- [x] Review: approved at `4603d77` (carried from `d9fe5f6`)
+- [x] Verified at `4603d77` (carried from `7cad382`), except the item marked UNVERIFIED in Known gaps
+- [x] CI green at `4603d77`
 
 </details>
 

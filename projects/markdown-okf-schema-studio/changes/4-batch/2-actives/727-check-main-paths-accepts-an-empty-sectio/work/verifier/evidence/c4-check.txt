@@ -1,0 +1,16 @@
+# head 3c37a9b check on requirements/ of 1b846272
+main paths: 3 problem(s)
+requirements/tiers/strs/markdown-extensions/StRS-MDOKFSTUDIO-MDEXT-001.md:65: path S1 has no steps in Main paths
+requirements/tiers/strs/myst/StRS-MDOKFSTUDIO-MYST-001.md:57: path S1 has no steps in Main paths
+requirements/tiers/strs/workspace/StRS-MDOKFSTUDIO-WORK-009.md:86: path S1 has no steps in Main paths
+exit=1
+# base-branch check on the same bundle
+main paths: 108 StRS checked, 745 SwRS citations, all valid
+exit=0
+# count on 1b846272
+108 StRS declare 184 paths
+# count on head
+108 StRS declare 184 paths
+# head check on head bundle
+main paths: 108 StRS checked, 757 SwRS citations, all valid
+exit=0

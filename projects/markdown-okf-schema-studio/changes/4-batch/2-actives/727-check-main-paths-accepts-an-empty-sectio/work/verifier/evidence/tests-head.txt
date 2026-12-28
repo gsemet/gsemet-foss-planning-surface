@@ -1,0 +1,11 @@
+# head tests, head script (head 3c37a9b)
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: <worktree>
+configfile: pyproject.toml
+plugins: xdist-3.9.0
+collected 26 items
+
+test\build\test_check_main_paths.py ..........................           [100%]
+
+============================= 26 passed in 3.67s ==============================

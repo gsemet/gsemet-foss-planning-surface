@@ -36,7 +36,8 @@ const { chromium } = req("playwright-core");
 
 const { perfComplexDocument } = out("test/probe/perfComplexDocument.js");
 const { arm, awaitProbe, readPageState } = out("test/probe/perfComplexMeasure.js");
-const { buildPage, openPage } = out("test/page/chromiumPage.js");
+// The page side is not changed by CR-728: its harness always comes from the worktree (it builds from the repository root).
+const { buildPage, openPage } = require(path.join(W, "out", "test/page/chromiumPage.js"));
 const { fixture, root: hostRoot, settle } = out("test/session/threadChangeFixture.js");
 const format = out("src/core/comments/inFileFormat.js");
 const source = out("src/core/comments/inFileSource.js");

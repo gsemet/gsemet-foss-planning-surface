@@ -1,0 +1,45 @@
+R2: 400 threads written in the Markdown, 400 read back
+document: 2054412 chars, 19012 lines; load 100 %
+page built in 16855 ms
+trial patches: none (the bundle of HEAD, not minified); first probe 11
+page: 56569 elements, 0 marks
+compiled: base-c8; render worker set on the host: false
+threads posted to the page: 400
+page with threads: 400 marks
+
+=== comment 0 (first of the session)
+compose box: 39 ms (Script 13, RecalcStyle 1, Layout 2, Task 72)
+  [page, compose box] busy 120 ms, gc 0 ms
+    inclusive by name: selectionOf=4 selectionBetween=4 edge=4 open=8
+    top self:
+          80 ms  (program) native
+          18 ms  (anonymous) native
+           9 ms  elementsFromPoint native
+           2 ms  querySelector native
+           2 ms  querySelectorAll native
+           2 ms  children preview.js:18313
+           2 ms  getBoundingClientRect native
+           1 ms  openNew preview.js:20260
+           1 ms  visit preview.js:18198
+           1 ms  frameOf preview.js:18145
+           1 ms  allow preview.js:24821
+           1 ms  focus native
+    top inclusive:
+         120 ms  (root) native
+          80 ms  (program) native
+          27 ms  (anonymous) native
+          25 ms  evaluate native
+          17 ms  querySelectorAll native
+          17 ms  query native
+          17 ms  _cached native
+          17 ms  _queryCSS native
+          17 ms  _querySimple native
+          17 ms  _callQuery native
+          17 ms  _queryEngine native
+          17 ms  queryAll native
+          17 ms  _queryEngineAll native
+           9 ms  elementsFromPoint native
+    callers:
+           2 ms  querySelectorAll < query native < (anonymous) native < _cached native < _queryCSS native
+           2 ms  getBoundingClientRect < live preview.js:19969 < placeBox preview.js:20003 < paint preview.js:20152 < showBox preview.js:20275
+page, Save click to post: 2 ms

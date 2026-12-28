@@ -1,0 +1,9 @@
+# base-branch test file, unedited, against the head script
+.............                                                            [100%]
+13 passed in 12.95s
+# removed or edited lines in the test file, base..head
+--- a/test/build/test_check_main_paths.py
+-def bundle(tmp: Path, strs_body: str, crlf: bool = False, depends: list[str] | None = None) -> Path:
+-        "tiers/strs/a/StRS-T-A-001.md": req("StRS", "StRS-T-A-001", body=strs_body, depends=depends),
+-    tmp: Path, body: str, crlf: bool = False, depends: list[str] | None = None
+-    return cmp.check(bundle(tmp, body, crlf, depends))
