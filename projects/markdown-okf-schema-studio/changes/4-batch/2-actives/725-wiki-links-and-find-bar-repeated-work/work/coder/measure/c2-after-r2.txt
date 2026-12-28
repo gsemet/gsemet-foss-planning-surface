@@ -9,3 +9,6 @@ runs 9 {"first":{"median":189.1,"min":182.5,"max":222.5,"samples":9},"next":{"me
 ℹ skipped 0
 ℹ todo 0
 ℹ duration_ms 22483.512
+page {"elements":55698,"characters":2032661,"children":4771}
+count 1 of 3579
+runs 9 {"first":{"median":183,"min":168.4,"max":220.7,"samples":9},"next":{"median":59.5,"min":22.5,"max":152.2,"samples":36},"enter":{"median":18.8,"min":4.5,"max":42.7,"samples":9},"edit":{"median":88.9,"min":54.2,"max":142.6,"samples":9}}

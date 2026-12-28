@@ -26,8 +26,8 @@ flowchart LR
 
 ## Changes
 
-- Wiki links: the result of a finished search is kept for the tooltip and warning icon check, up to a bounded number of names. A click always searches again. A result is kept only for a `.md` name, in a trusted workspace, when every searched folder is watched.
-- Find bar: the page is read at the first search, then only the blocks a change touched are read again. Closing the bar drops everything. Next and Previous reuse the current matches.
+- Wiki links: the result of a finished search is kept for the tooltip and warning icon check, up to a bounded number of names. A click always searches again, and a check that started before it does not replace its result. A result is kept only for a `.md` name, in a trusted workspace, when every searched folder is watched.
+- Find bar: the page is read at the first search, then only the blocks a change touched are read again. Closing the bar drops everything. Next and Previous reuse the current matches, and search again only when text of the page was split or moved since, for example by a comment highlight drawn with the bar open.
 - Requirements updated for both behaviours.
 
 ## Impacts
