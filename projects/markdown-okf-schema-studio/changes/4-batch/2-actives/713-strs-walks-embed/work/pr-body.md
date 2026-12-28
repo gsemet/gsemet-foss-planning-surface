@@ -51,8 +51,8 @@ Grade: **1**. The code change is one branch taken only by an embedded page; a pl
 - [x] New or changed tests (the new unit test of the embedded page fails on the previous code; each walk fails when its path is broken on purpose)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [ ] Local gates: `just check` at a784667 passed every step but the unit tests (9000 pass, 1 fail, a picture-frame geometry test that this change does not touch and that passes when run alone, on a heavily loaded machine)
+- [x] Review at a784667
 - [ ] CI green
 
 <details>

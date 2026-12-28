@@ -11,14 +11,14 @@
 
 No exit code changes for a case that works today. No runtime dependency is added.
 
-Speed, on a generated bundle of 1,336 requirements, 672 retired (Windows, Python 3.12, three alternated runs, median):
+Speed of `purge`, on a generated bundle of 1,336 requirements, 672 retired (Windows, Python 3.12, three alternated runs, median). The machine was fully loaded by other work, so compare the two columns, not the absolute seconds:
 
 | seconds | before | after |
 |---|---|---|
-| preview | 18.7 | 12.8 |
-| `--yes` | 25.7 | 21.4 |
+| preview | 95.1 | 45.0 |
+| `--yes` | 102.3 | 57.4 |
 
-The third run was noisy (preview after: 19.4 s). Under the profiler, the main cost before was listing the Markdown files of `tiers/` again for each moved requirement; what remains is mostly YAML parsing. Reports, written files and refusals are identical before and after on that bundle.
+The new code was faster in all six pairs; the ratio varies too much under that load to quote one. Under the profiler, the main cost before was listing the Markdown files of `tiers/` again for each moved requirement; what remains is mostly YAML parsing. Reports, written files and the refusal are identical before and after on that bundle.
 
 ## Type of Change
 
@@ -46,6 +46,7 @@ The third run was noisy (preview after: 19.4 s). Under the profiler, the main co
 
 - A purged item alone on its line with a leading comma leaves with its whole line, its own comment included.
 - `Link definitions to check by hand` holds only definitions that CommonMark reads and that are not rewritten. Lines it reads as text, code or HTML are not listed, so that text stays text.
+- A path that holds a Markdown link of its own has the inner link rewritten, and the definition is listed.
 
 ## Known gaps
 
