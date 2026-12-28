@@ -1,0 +1,28 @@
+001-S1 ticked box writes [ ] back: exit 1; tests 1 pass 0 fail 1 skipped 0
+      Error: Timed out after 30000 ms waiting for the page to show the document and be ready.
+002-S2 reload forgets edit mode: exit 1; tests 1 pass 0 fail 1 skipped 0
+      Error: Timed out after 30000 ms waiting for the page to show the document and be ready.
+002-S2 new preview in last chosen mode: exit 1; tests 1 pass 0 fail 1 skipped 0
+      Error: Timed out after 30000 ms waiting for the page to show the document and be ready.
+004-S2 no save on blur nor flush: exit 1; tests 1 pass 0 fail 1 skipped 0
+      ✖ text typed just before a link, Back or another document is saved before the preview leaves (30243.1864ms)
+      ✖ text typed just before a link, Back or another document is saved before the preview leaves (30243.1864ms)
+      Error: Timed out after 30000 ms waiting for the page to show the document and be ready.
+004-S2 no flush on document switch: exit 1; tests 1 pass 0 fail 1 skipped 0
+      ✖ text typed just before a link, Back or another document is saved before the preview leaves (30262.7483ms)
+      ✖ text typed just before a link, Back or another document is saved before the preview leaves (30262.7483ms)
+      Error: Timed out after 30000 ms waiting for the page to show the document and be ready.
+009-S1 each autosave its own undo step: exit 1; tests 1 pass 0 fail 1 skipped 0
+      Error: Timed out after 30000 ms waiting for the page to show the document and be ready.
+013-S1 other path form in image reference: exit 1; tests 1 pass 0 fail 1 skipped 0
+      ✖ Image asks a file dialog, and the picked file is referred to from the document's folder (30290.7948ms)
+      ✖ Image asks a file dialog, and the picked file is referred to from the document's folder (30290.7948ms)
+      Error: Timed out after 30000 ms waiting for the page to show the document and be ready.
+015-S1 Enter does not run the lit command: exit 1; tests 1 pass 0 fail 1 skipped 0
+      ✖ a slash lists the commands, a query narrows them, Enter runs one, one undo takes it back (30223.9529ms)
+      ✖ a slash lists the commands, a query narrows them, Enter runs one, one undo takes it back (30223.9529ms)
+      Error: Timed out after 30000 ms waiting for the page to show the document and be ready.
+010-S1 copy is the browser's plain text: exit 1; tests 1 pass 0 fail 1 skipped 0
+      ✖ a copied selection is the Markdown under it as text, and the rendered selection as HTML (30319.5951ms)
+      ✖ a copied selection is the Markdown under it as text, and the rendered selection as HTML (30319.5951ms)
+      Error: Timed out after 30000 ms waiting for the page to show the document and be ready.

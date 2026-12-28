@@ -1,0 +1,317 @@
+== root index block: '[]'
+[base] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb --strict
+
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: it is a list, not a mapping. Its keys, 'okf_version' included, are ignored. Fix: write 'key: value' lines, such as 'okf_version: "0.3"'.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+== root index block: '0'
+[base] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb --strict
+
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: it is a single value, not a mapping. Its keys, 'okf_version' included, are ignored. Fix: write 'key: value' lines, such as 'okf_version: "0.3"'.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+== root index block: 'false'
+[base] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb --strict
+
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: it is a single value, not a mapping. Its keys, 'okf_version' included, are ignored. Fix: write 'key: value' lines, such as 'okf_version: "0.3"'.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+== root index block: '""'
+[base] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb --strict
+
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: it is a text, not a mapping. Its keys, 'okf_version' included, are ignored. Fix: write 'key: value' lines, such as 'okf_version: "0.3"'.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+== root index block: '{}'
+[base] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+== root index block: '~'
+[base] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+== root index block: 'null'
+[base] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+== root index block: 'a: !!int abc'
+[base] $ okf-schema validate --path kb --strict
+Traceback (most recent call last): [frames cut]
+                  ^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'abc'
+exit 1
+
+[head] $ okf-schema validate --path kb --strict
+
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a value cannot be read: invalid literal for int() with base 10: 'abc'. Its keys, 'okf_version' included, are ignored. Fix: correct the value.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+== root index block: 'a: !!timestamp abc'
+[base] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb --strict
+
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: invalid YAML at line 2: failed to construct timestamp from "abc". Its keys, 'okf_version' included, are ignored. Fix: correct the YAML at that line.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+== root index block: '? [a, b]\n: 1'
+[base] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+== root index block: '? {a: 1}\n: 2'
+[base] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+== root index block: 'a: *nowhere'
+[base] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb --strict
+
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: invalid YAML at line 2: found undefined alias 'nowhere'. Its keys, 'okf_version' included, are ignored. Fix: correct the YAML at that line.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+== root index block: 'a:\n\tb: 1'
+[base] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb --strict
+
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: invalid YAML at line 3: found character '\t' that cannot start any token. Its keys, 'okf_version' included, are ignored. Fix: correct the YAML at that line.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+== root index block: 'a: 2026-01-01T00:00:00+99:00'
+[base] $ okf-schema validate --path kb --strict
+Traceback (most recent call last): [frames cut]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: offset must be a timedelta strictly between -timedelta(hours=24) and timedelta(hours=24), not datetime.timedelta(days=4, seconds=10800).
+exit 1
+
+[head] $ okf-schema validate --path kb --strict
+
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a value cannot be read: offset must be a timedelta strictly between -timedelta(hours=24) and timedelta(hours=24), not datetime.timedelta(days=4, seconds=10800).. Its keys, 'okf_version' included, are ignored. Fix: correct the value.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+== root index block: "a: !!python/name:os.system ''"
+[base] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+== the examples of validation-codes.md
+[head] $ okf-schema validate --path kb --strict
+
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: invalid YAML at line 2: found unexpected end of stream. Its keys, 'okf_version' included, are ignored. Fix: correct the YAML at that line.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+  ok   W25 example gives exactly W25, strict exit 1 (got ['W25'], 1)
+[head] $ okf-schema validate --path kb --strict
+
+kb\a.md
+  WARNING [W26] File 'kb\a.md' line 6 is '----' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+  ok   W26 example gives exactly W26, strict exit 1 (got ['W26'], 1)
+[head] $ okf-schema validate --path kb --strict
+
+kb\index.md
+  WARNING [W27] File 'kb\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+  ok   W27 example gives exactly W27, strict exit 1 (got ['W27'], 1)
+[head] $ okf-schema validate --path kb --strict
+
+kb\log.md
+  WARNING [W28] log.md 'kb\log.md' has entries and no date heading. OKF 0.3 groups them by date, newest first. Fix: put each entry under a heading '## YYYY-MM-DD'.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+  ok   W28 example gives exactly W28, strict exit 1 (got ['W28'], 1)
+[head] $ okfkb validate --help
+Usage: okfkb validate [OPTIONS] [PATH]
+
+  Validate a knowledge base with strict mode (warnings as errors).
+
+  .. versionchanged:: 0.13.0     Optional annotated file checks reuse the
+  generic validation API.
+
+  This is equivalent to running ``okf-schema validate --strict``, except that
+  ``W19`` (a ``.md`` file that is not a concept) and ``W25`` to ``W28`` (a
+  bundle that does not follow OKF 0.3) are printed but do not fail: only the
+  other warnings count. A link leaving the bundle is refused with exit 2.
+
+  .. versionchanged:: 0.20.0     ``W19`` does not fail the command; a path
+  leaving the bundle exits 2.
+
+  .. versionchanged:: 0.23.0     ``W25`` to ``W28`` do not fail the command;
+  with one of them, the success     line says how many warnings do not fail.
+
+  Args:     path:         Root directory of the knowledge-base bundle to
+  validate.     check_links:         Whether to check schema-annotated file
+  targets.     project_root:         Explicit root for project-relative
+  targets.
+
+  Examples:     okfkb validate knowledge --check-links --project-root .
+
+Options:
+  --check-links        Check schema-annotated file targets.
+  --project-root PATH  Root for project-relative targets.
+  -h, --help           Show this message and exit.
+exit 0
+
+[head] $ okf-schema lint --help
+Usage: okf-schema lint [OPTIONS]
+
+  Lint frontmatter: convert block-style lists to inline.
+
+  Normalizes YAML frontmatter by converting block-style (multi-line) lists to
+  inline notation, moving a legacy ``timestamp`` to ``generated.at`` and
+  removing trailing spaces.  This keeps frontmatter compact, which is
+  important for coding agents that load only the first *n* lines of a file.
+  ``sources``, ``verified`` and ``parameters`` stay in block form.
+
+  Only the lines of the keys it changes are written again: quotes, spacing,
+  comments, key order and every nested list keep their exact bytes. An inline
+  list is never touched, and nested lists are never flattened.
+
+  With ``--links/--no-links`` (default: ``--links``), also updates ``links``
+  (outgoing) and ``backlinks`` (incoming) frontmatter fields based on internal
+  markdown links found in each concept's body; the generated Links section is
+  not scanned.
+
+  With ``--link-projection/--no-link-projection`` (default: on), maintains the
+  generated Links section of each field whose ``x-okf-link`` carries a ``link-
+  projection`` label, and ``status`` from an ``x-okf-status-projection``.
+
+  Every ``log.md`` heading must be exactly ``## YYYY-MM-DD``, newest first,
+  one per date: ``W5`` and ``W18`` are printed, and ``--check`` fails on them.
+
+  ``W25`` to ``W28`` (a bundle that does not follow OKF 0.3) are printed like
+  the other findings: ``lint`` rewrites nothing for them and ``--check`` does
+  not fail on them.
+
+  After its changes, ``lint`` prints every error and every warning it did not
+  fix: the same findings as ``okf-schema validate`` run without options on the
+  bundle it leaves. ``--check`` and ``--diff`` write nothing, so they print
+  what ``validate`` reports on the files as they are. Exit codes do not
+  change: ``--check`` fails on a pending change and on ``W5`` or ``W18``, and
+  a link leaving the bundle exits 2.
+
+  .. versionchanged:: 0.17.0     Add ``--link-projection`` and the ``log.md``
+  heading check.
+
+  .. versionchanged:: 0.20.0     Print every remaining finding, not only
+  ``W5`` and ``W18``; nested lists are     no longer flattened, and unchanged
+  lines keep their bytes.
+
+  .. versionchanged:: 0.23.0     Print ``W25`` to ``W28``; a root ``index.md``
+  with a date that does not     exist is left as written instead of stopping
+  the command.
+
+  Args:     ctx:         Active Click command context.     bundle_path:
+  Root directory of the bundle to lint.     check:         Whether to report
+  changes without writing them.     diff:         Whether to print a unified
+  diff without writing changes.     links:         Whether to synchronize link
+  metadata from Markdown bodies.     link_projection:         Whether to
+  maintain the projections declared by the schemas.
+
+  Examples:     okf-schema lint --path bundle     okf-schema lint --path
+  bundle --check --no-links
+
+Options:
+  --path DIRECTORY                Root directory of the OKF bundle.
+                                  [required]
+  --check                         Check if files would change; do not modify.
+  --diff                          Show unified diff without modifying files.
+  --links / --no-links            Update links and backlinks frontmatter
+                                  fields from markdown body.
+  --link-projection / --no-link-projection
+                                  Generate the Links sections and status
+                                  declared by schema projection annotations.
+  -h, --help                      Show this message and exit.
+exit 0
+
+checks failed: 0

@@ -1,0 +1,139 @@
+== docs/source/reference/okf-schema-vs-spec.md, the cases listed at the head
+* An `index.md` puts a link in the prose below a heading, and lists no entry: the link
+  counts as a section of links (§8).
+* A `log.md` holds entries above its first date heading (§9).
+* A `log.md` that has a date heading also writes a date another way, such as `# July 6`
+  or `### July 6`, or in an underlined or indented heading (§9). The form and the order
+  of those headings are not checked.
+
+== case link-in-prose
+index.md: '---\nokf_version: "0.3"\n---\n\n# About\n\nThe size is explained in [one note](a.md).\n'
+[head] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   link-in-prose: exit 0 and no finding
+== case entries-above-first-date
+log.md: '# Log\n\n- Changed a thing.\n\n## 2026-07-01\n\n- Created.\n'
+[head] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   entries-above-first-date: exit 0 and no finding
+== case level-1-other-form
+log.md: '# Log\n\n## 2026-07-01\n\n- Created the bundle.\n\n# July 6\n\n- x\n'
+[head] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   level-1-other-form: exit 0 and no finding
+== case level-3-other-form
+log.md: '# Log\n\n## 2026-07-01\n\n- Created the bundle.\n\n### July 6\n\n- x\n'
+[head] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   level-3-other-form: exit 0 and no finding
+== case underlined-dashes
+log.md: '# Log\n\n## 2026-07-01\n\n- Created the bundle.\n\nJuly 6\n---\n\n- x\n'
+[head] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   underlined-dashes: exit 0 and no finding
+== case underlined-equals
+log.md: '# Log\n\n## 2026-07-01\n\n- Created the bundle.\n\nJuly 6\n===\n\n- x\n'
+[head] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   underlined-equals: exit 0 and no finding
+== case indented
+log.md: '# Log\n\n## 2026-07-01\n\n- Created the bundle.\n\n  ## July 6\n\n- x\n'
+[head] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   indented: exit 0 and no finding
+== case order-of-other-headings
+log.md: '# Log\n\n### 2026-07-01\n\n- x\n\n### 2026-07-06\n\n- y\n'
+[head] $ okf-schema validate --path kb --strict
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   order-of-other-headings: exit 0 and no finding
+  ok   the page lists none of the four former cases
+== leftover 4: which folder without index.md gets W4
+[head] $ okf-schema validate --path kb
+
+kb\sub
+  WARNING [W4] No 'index.md' in directory 'sub'. Fix: run 'okf-schema index --path <bundle>' to create it, or add the file by hand.
+
+Bundle is conformant (1 warning(s)).
+exit 0
+
+  ok   sub-concept: W4 given
+[head] $ okf-schema validate --path kb
+
+kb\sub
+  WARNING [W4] No 'index.md' in directory 'sub'. Fix: run 'okf-schema index --path <bundle>' to create it, or add the file by hand.
+
+Bundle is conformant (1 warning(s)).
+exit 0
+
+  ok   sub-log: W4 given
+[head] $ okf-schema validate --path kb
+
+kb\sub\notes.md
+  WARNING [W19] File 'kb\sub\notes.md' is not a concept: it has no YAML frontmatter. It is left out of the bundle's relations (list, search, graph, backlinks, indexes). Fix: add frontmatter with a 'type' field to make it a concept.
+
+Bundle is conformant (1 warning(s)).
+exit 0
+
+  ok   sub-annex: W4 not given
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   root: W4 not given
+== leftover 6: the command of bootstrap-knowledge-base.md
+[head] $ okfkb init knowledge
+Scaffolded KB bundle at 'knowledge':
+  created  concepts/
+  created  experiments/
+  created  findings/
+  created  playbooks/
+  created  hypotheses/
+  created  outcomes/
+  created  principles/
+  created  reference/
+  created  structures/
+  created  _schema/Base.schema.yaml
+  created  _schema/Concept.schema.yaml
+  created  _schema/Experiment.schema.yaml
+  created  _schema/Finding.schema.yaml
+  created  _schema/Hypothesis.schema.yaml
+  created  _schema/Outcome.schema.yaml
+  created  _schema/Playbook.schema.yaml
+  created  _schema/Principle.schema.yaml
+  created  _schema/Reference.schema.yaml
+  created  _schema/Structure.schema.yaml
+  created  index.md
+  created  log.md
+Created knowledge base at knowledge.
+exit 0
+
+[head] $ okfkb validate knowledge/
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   okfkb validate knowledge/ runs, exit 0
+[head] $ okfkb validate --strict knowledge/
+Usage: okfkb validate [OPTIONS] [PATH]
+Try 'okfkb validate --help' for help.
+
+Error: No such option '--strict'.
+exit 2
+
+  ok   okfkb validate has no --strict option
+checks failed: 0
