@@ -1,0 +1,40 @@
+001-S1 ticked box writes [ ] back: exit 1; tests 1 pass 0 fail 1 skipped 0
+      AssertionError [ERR_ASSERTION]: the source to hold [x] for the task, and nothing else to change
+      +   '- [ ] Write the change specification\n' +
+      -   '- [x] Write the change specification\n' +
+      '- [x] Review the plan\n' +
+      actual: '# Release checklist\n\n- [ ] Write the change specification\n- [x] Review the plan\n\n| Step | Done |\n|------|------|\n| Unit tests | [ ] |\n| E2E screenshots | [x] |\n\nInline markers such as `[ ]` in code stay literal.
+      expected: '# Release checklist\n\n- [x] Write the change specification\n- [x] Review the plan\n\n| Step | Done |\n|------|------|\n| Unit tests | [ ] |\n| E2E screenshots | [x] |\n\nInline markers such as `[ ]` in code stay litera
+002-S2 reload forgets edit mode: exit 1; tests 1 pass 0 fail 1 skipped 0
+      page.waitForFunction: Timeout 30000ms exceeded.
+      name: 'TimeoutError',
+002-S2 new preview in last chosen mode: exit 0; tests 1 pass 1 fail 0 skipped 0
+004-S2 no save on blur nor flush: exit 1; tests 1 pass 0 fail 1 skipped 0
+      ✖ text typed just before a link, Back or another document is saved before the preview leaves (32037.4594ms)
+      ✖ text typed just before a link, Back or another document is saved before the preview leaves (32037.4594ms)
+      AssertionError [ERR_ASSERTION]: the typed text to be saved in the document left by the link
+      actual: '---\ntype: req\ntitle: Flush title\ncount: 3\nmeta:\n  a: 1\n---\n\n# First\n\nGo to [the second note](second.md).\n\nTyped target paragraph.\n\n| Name | Value |\n|------|-------|\n| alpha | one |\n',
+      expected: '---\ntype: req\ntitle: Flush title\ncount: 3\nmeta:\n  a: 1\n---\n\n# First\n\nGo to [the second note](second.md).\n\nTyped target paragraph. Added.\n\n| Name | Value |\n|------|-------|\n| alpha | one |\n',
+004-S2 no flush on document switch: exit 1; tests 1 pass 0 fail 1 skipped 0
+      ✖ text typed just before a link, Back or another document is saved before the preview leaves (32578.2121ms)
+      ✖ text typed just before a link, Back or another document is saved before the preview leaves (32578.2121ms)
+      AssertionError [ERR_ASSERTION]: the typed text to be saved in the document left for another one
+      actual: '---\ntype: req\ntitle: Flush title\ncount: 3\nmeta:\n  a: 1\n---\n\n# First\n\nGo to [the second note](second.md).\n\nTyped target paragraph. Added.\n\n| Name | Value |\n|------|-------|\n| alpha | one |\n',
+      expected: '---\ntype: req\ntitle: Flush title\ncount: 3\nmeta:\n  a: 1\n---\n\n# First\n\nGo to [the second note](second.md).\n\nTyped target paragraph. Added. Again.\n\n| Name | Value |\n|------|-------|\n| alpha | one |\n',
+009-S1 each autosave its own undo step: exit 1; tests 1 pass 0 fail 1 skipped 0
+      AssertionError [ERR_ASSERTION]: one undo to restore every byte
+013-S1 other path form in image reference: exit 1; tests 1 pass 0 fail 1 skipped 0
+      ✖ Image asks a file dialog, and the picked file is referred to from the document's folder (32082.0577ms)
+      ✖ Image asks a file dialog, and the picked file is referred to from the document's folder (32082.0577ms)
+      AssertionError [ERR_ASSERTION]: the image reference in the text
+015-S1 Enter does not run the lit command: exit 1; tests 1 pass 0 fail 1 skipped 0
+      ✖ a slash lists the commands, a query narrows them, Enter runs one, one undo takes it back (32059.8055ms)
+      ✖ a slash lists the commands, a query narrows them, Enter runs one, one undo takes it back (32059.8055ms)
+      AssertionError [ERR_ASSERTION]: the heading to be written
+010-S1 copy is the browser's plain text: exit 1; tests 1 pass 0 fail 1 skipped 0
+      ✖ a copied selection is the Markdown under it as text, and the rendered selection as HTML (32313.8188ms)
+      ✖ a copied selection is the Markdown under it as text, and the rendered selection as HTML (32313.8188ms)
+      AssertionError [ERR_ASSERTION]: the raw copy
+      + 'Paragraph before the table.\n\n\nName\nValue\n\n\n\n\none\nfirst'
+      - 'Paragraph before the table.\n' +
+      actual: 'Paragraph before the table.\n\n\nName\nValue\n\n\n\n\none\nfirst',
