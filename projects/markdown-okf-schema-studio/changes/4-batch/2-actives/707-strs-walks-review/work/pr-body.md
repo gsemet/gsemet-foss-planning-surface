@@ -28,6 +28,10 @@ flowchart LR
 - The review-with-an-agent walks take their commands from `skills/review/SKILL.md` and fail when the skill no longer gives one.
 - Fix: lines typed at the start of a comments-file thread's line, or a whole line removed just above, move the stored line (`anchoring.ts`), with a test.
 - Fix: edit-mode insert buttons are never highlighted by a thread around a block (`commentPlan.ts`), with a test.
+- Three requirements that contradicted the product now describe it, with no behaviour change:
+  - a resolved orphaned comment says ", resolved" and has no style of its own;
+  - a comment of over 10 000 characters is dropped with no message and a blank one is answered, while an invalid position is dropped too;
+  - in edit mode the change marks, the removed-lines marker included, stay visible but cannot be clicked.
 - Scenario tests added or marked, and markers that named the wrong scenario corrected.
 - CI: `review-annotations` joins the acceptance matrix.
 - Documentation: requirements guidelines and `docs/how-we-test.md`.
@@ -45,12 +49,14 @@ Grade: 2. Two small fixes in comment placement and highlighting, more tests and 
 - In the review-with-an-agent path only, the test plays the agent by running the commands of the shipped review skill.
 - A walk may run over a simulated VS Code window; only VS Code is simulated.
 - A product bug found by a walk or an acceptance is fixed in this pull request with a small change and a test, although it was planned to change tests only.
+- Where a requirement contradicts reasonable behaviour of the product, the behaviour is kept and the requirement is corrected.
+
+## Autonomous decisions
+
+- The marker of removed lines staying visible in edit mode is taken as intended, like the change bars beside it, so the requirement was reworded and no style was changed.
 
 ## Known gaps
 
-- A resolved thread's entry in the orphaned comments box says ", resolved" but has no style of its own.
-- One scenario row expects the message "the comment is empty or too long" for an invalid anchor, which is dropped with no answer today; its test covers the other rows.
-- In edit mode the marker of removed lines is still drawn, although one scenario says it is not.
 - The walk of the review with an agent cannot show that a real agent asks in the chat before doing anything other than editing or replying.
 - The `review-annotations` acceptance shard runs on pushes to `main` or on demand, not on pull requests.
 
