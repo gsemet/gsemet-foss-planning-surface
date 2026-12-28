@@ -30,7 +30,7 @@ and a `--seat`:
 | A gate log growing every second | 5.79 | 2.58 |
 | A status file rewritten every 10 s (no target) | 65.52 | 4.24 |
 
-One fingerprint of the large project (median, warm cache): 22.248 s before, 0.020 s after.
+One walk of the large project's planning files, to see whether anything changed (median, warm cache): 22.248 s before, 0.020 s after.
 
 ## Blast radius
 
@@ -76,13 +76,13 @@ Grade: 2
 ## Impacts
 
 The "N files" figure of a change request can be lower than before. A scratch file added while a panel
-is open shows at the next opening.
+is open shows at the next opening, or when the "N files" figure next moves.
 
 ## Test plan
 
 - [x] New or changed tests (the failed-accept test fails on the previous code)
 - [x] Local gates at `2abebe7`: the long gate `scenario` passes. `just check-changed` on the same code before the commit: 5406 passed, 39 skipped, and 2 timing tests failed on a fully loaded machine (WebSocket waiting limit, griller stop); both also failed in reruns on the base branch.
-- [x] Evidence: before at `3988a0c`, after measured again at `2abebe7`: 2.05, 2.31, 2.58 and 4.24 % for the four cases, one fingerprint 0.020 s. A `WinError 64` caused by real clients that reset their connection was reproduced: the previous code stops listening, this one keeps serving (checked at `2abebe7`).
+- [x] Evidence: before at `3988a0c`, after measured again at `2abebe7`: 2.05, 2.31, 2.58 and 4.24 % for the four cases, one walk of the planning files 0.020 s. A `WinError 64` caused by real clients that reset their connection was reproduced: the previous code stops listening, this one keeps serving (checked at `2abebe7`).
 - [x] Review: approved at `2abebe7`
 - [x] Verified at `2abebe7`
 - [x] CI green at `2abebe7`
