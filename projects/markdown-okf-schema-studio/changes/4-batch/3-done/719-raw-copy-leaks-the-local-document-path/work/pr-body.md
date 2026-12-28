@@ -32,7 +32,7 @@ Grade: 2
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code; checked at `35a8f6a`, fix and tests unchanged at `c2cb9bb`)
+- [x] New or changed tests (they fail on the previous code; checked at `c2cb9bb` (carried from 35a8f6a))
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates at `c2cb9bb`: `just check`: every step passed but `unit`, with one failure in `restrictedSettingsSession` (PlantUML settings, untouched here); that file alone passes

@@ -68,11 +68,11 @@ Workers on Claude Code and T3 Code issue a few more small calls on a long comman
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `142ffb2`: `just check-changed origin/main`: pass; long gate on Windows running
-- [x] Evidence: the failing behaviour at `142ffb2` (a red test, a wait over 4 minutes), passing at `d6cdc0e`; long runs in Git Bash and Windows PowerShell 5.1 with the true exit code at `d6cdc0e`; a worker on Claude Code and a command that never ends at `d6cdc0e` (carried from 142ffb2)
-- [x] Review: approved at `d6cdc0e`
-- [x] Verified at `d6cdc0e`
-- [x] CI green at `d6cdc0e`
+- [ ] Local gates at `7d614f2`: long gate on Windows running
+- [x] Evidence: before, a red test and a wait over 4 minutes; after, long runs in Git Bash and Windows PowerShell 5.1 with the true exit code, a worker on Claude Code and a command that never ends, at `7d614f2` (carried over a clean rebase)
+- [x] Review: approved at `7d614f2` (carried over a clean rebase)
+- [x] Verified at `7d614f2` (carried over a clean rebase)
+- [ ] CI green at `7d614f2`
 
 </details>
 
