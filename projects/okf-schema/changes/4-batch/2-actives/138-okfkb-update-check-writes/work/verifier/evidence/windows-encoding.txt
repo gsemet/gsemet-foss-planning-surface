@@ -1,0 +1,39 @@
+## arrow_title
+  base okfkb update --check [default encoding]: exit=0 Would-index=0 diff-hunks=0 writes=1 
+  base okfkb update --check [PYTHONIOENCODING=utf-8]: exit=0 Would-index=0 diff-hunks=0 writes=1 
+  head okfkb update --check [default encoding]: exit=1 Would-index=1 diff-hunks=0 writes=0 
+  head okfkb update --check [PYTHONIOENCODING=utf-8]: exit=1 Would-index=1 diff-hunks=0 writes=0 
+  base okfkb update --diff [default encoding]: exit=0 Would-index=0 diff-hunks=0 writes=1 
+  base okfkb update --diff [PYTHONIOENCODING=utf-8]: exit=0 Would-index=0 diff-hunks=0 writes=1 
+  head okfkb update --diff [default encoding]: exit=1 Would-index=0 diff-hunks=0 writes=0 UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 1284: character maps to <undefined>
+  head okfkb update --diff [PYTHONIOENCODING=utf-8]: exit=0 Would-index=0 diff-hunks=1 writes=0 
+  base okf-schema kb update --check [default encoding]: exit=0 Would-index=0 diff-hunks=0 writes=1 
+  head okf-schema kb update --check [default encoding]: exit=1 Would-index=1 diff-hunks=0 writes=0 
+  base okf-schema kb update --diff [default encoding]: exit=0 Would-index=0 diff-hunks=0 writes=1 
+  head okf-schema kb update --diff [default encoding]: exit=0 Would-index=0 diff-hunks=1 writes=0 
+## cjk_title
+  base okfkb update --check [default encoding]: exit=0 Would-index=0 diff-hunks=0 writes=1 
+  base okfkb update --check [PYTHONIOENCODING=utf-8]: exit=0 Would-index=0 diff-hunks=0 writes=1 
+  head okfkb update --check [default encoding]: exit=1 Would-index=1 diff-hunks=0 writes=0 
+  head okfkb update --check [PYTHONIOENCODING=utf-8]: exit=1 Would-index=1 diff-hunks=0 writes=0 
+  base okfkb update --diff [default encoding]: exit=0 Would-index=0 diff-hunks=0 writes=1 
+  base okfkb update --diff [PYTHONIOENCODING=utf-8]: exit=0 Would-index=0 diff-hunks=0 writes=1 
+  head okfkb update --diff [default encoding]: exit=1 Would-index=0 diff-hunks=0 writes=0 UnicodeEncodeError: 'charmap' codec can't encode characters in position 1274-1278: character maps to <undefined>
+  head okfkb update --diff [PYTHONIOENCODING=utf-8]: exit=0 Would-index=0 diff-hunks=1 writes=0 
+  base okf-schema kb update --check [default encoding]: exit=0 Would-index=0 diff-hunks=0 writes=1 
+  head okf-schema kb update --check [default encoding]: exit=1 Would-index=1 diff-hunks=0 writes=0 
+  base okf-schema kb update --diff [default encoding]: exit=0 Would-index=0 diff-hunks=0 writes=1 
+  head okf-schema kb update --diff [default encoding]: exit=0 Would-index=0 diff-hunks=1 writes=0 
+## superseded_link
+  base okfkb update --check [default encoding]: exit=1 Would-index=0 diff-hunks=0 writes=1 UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 35: character maps to <undefined>
+  base okfkb update --check [PYTHONIOENCODING=utf-8]: exit=1 Would-index=0 diff-hunks=0 writes=1 
+  head okfkb update --check [default encoding]: exit=1 Would-index=0 diff-hunks=0 writes=0 UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 35: character maps to <undefined>
+  head okfkb update --check [PYTHONIOENCODING=utf-8]: exit=1 Would-index=1 diff-hunks=0 writes=0 
+  base okfkb update --diff [default encoding]: exit=1 Would-index=0 diff-hunks=0 writes=2 UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 35: character maps to <undefined>
+  base okfkb update --diff [PYTHONIOENCODING=utf-8]: exit=0 Would-index=0 diff-hunks=3 writes=2 
+  head okfkb update --diff [default encoding]: exit=1 Would-index=0 diff-hunks=0 writes=0 UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 35: character maps to <undefined>
+  head okfkb update --diff [PYTHONIOENCODING=utf-8]: exit=0 Would-index=0 diff-hunks=5 writes=0 
+  base okf-schema kb update --check [default encoding]: exit=1 Would-index=0 diff-hunks=0 writes=1 
+  head okf-schema kb update --check [default encoding]: exit=1 Would-index=1 diff-hunks=0 writes=0 
+  base okf-schema kb update --diff [default encoding]: exit=0 Would-index=0 diff-hunks=3 writes=2 
+  head okf-schema kb update --diff [default encoding]: exit=0 Would-index=0 diff-hunks=5 writes=0 
