@@ -158,3 +158,10 @@ compose box: 25 ms (Script 7, RecalcStyle 1, Layout 0, Task 45)
     callers:
            2 ms  querySelectorAll < query native < (anonymous) native < _cached native < _queryCSS native
 page, Save click to post: 1 ms
+Debugger listening on ws://127.0.0.1:9229/a68777f2-a42a-4e8c-a4ce-f668a5ccc5d0
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+Debugger ending on ws://127.0.0.1:9229/a68777f2-a42a-4e8c-a4ce-f668a5ccc5d0
+For help, see: https://nodejs.org/learn/getting-started/debugging
+
+wait-end exit=127
