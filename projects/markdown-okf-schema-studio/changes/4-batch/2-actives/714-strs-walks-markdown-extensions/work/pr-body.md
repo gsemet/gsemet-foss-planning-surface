@@ -105,7 +105,8 @@ Markers corrected, by test file (old to new):
 - `html-policy.test.ts`: 004 S2 and S3 added; 005 S1 removed from the navigation test.
 - `core/security/spanColors.test.ts`: 004 S4 to S1 and S2. `page/modules/spanColors.test.ts`: 004 S2 to S4.
 - `radioGroups.test.ts`: 005 S1 and S3 to S2 where the test checks which items form a group.
-- `radioSelect.test.ts`: 006 S2 and S1 moved to S2; 005 S2 added.
+- `radioSelect.test.ts`: 006 S2 and S1 moved to S2.
+- `radioGroups.test.ts` also: 005 S2 marked on the marker detection test, moved here from `radioSelect.test.ts`.
 - `runtimeRadioGroups.test.ts`: 005 S1 removed, 006 S1 and S2 moved to the tests that check them.
 - `session/radioChoice.test.ts`: 006 S3 to S1, and S1/S3 to S2.
 - `integration/radioChoice.test.ts`: 006 S1 and S2 added.

@@ -1,7 +1,6 @@
-test: walk every Markdown extension use case from start to end
+test: keep the radio choice example of the requirements home
 
-The requirements site now shows, for the bold alert markers, coloured spans
-and radio choices, a test under both "Tested by" and "Accepted by", and the
-steps of the alert and colour use case.
+The requirements home page shows its radio choice example with a test excerpt
+that has coloured code again.
 
 Assisted-by: Claude:Sonnet-5.6
