@@ -41,7 +41,7 @@ The owner agreed to this text, word for word, on 2026-12-26.
 - The walk bench gives a reading of the changes the host made to the document.
 - Scenarios without a test are marked, completed or written, and markers that named the wrong scenario are moved or removed.
 - A test shows that a bold marker works in any letter case.
-- The verification notes of two requirements name the right tests.
+- The verification notes of four requirements name the right tests.
 
 ## Impacts
 
