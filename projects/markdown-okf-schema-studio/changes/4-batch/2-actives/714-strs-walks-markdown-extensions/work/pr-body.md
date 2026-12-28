@@ -38,14 +38,14 @@ The owner agreed to this text, word for word, on 2026-12-26.
 ## Changes
 
 - Two walks, one acceptance step in real VS Code for the alerts and spans, and two fixtures.
-- The walk bench gives a reading of the changes the host made to the document.
+- The test setup the walks run on (the Studio's host over files in memory) now lets a test read the changes the host made to the document.
 - Scenarios without a test are marked, completed or written, and markers that named the wrong scenario are moved or removed.
 - A test shows that a bold marker works in any letter case.
 - The verification notes of five requirements name the right tests.
 
 ## Impacts
 
-No visual change: tests, requirement files and one test-bench reading only.
+No visual change: only tests, requirement files and one addition to the test setup.
 
 ## Blast radius
 
@@ -59,7 +59,7 @@ Grade: 1. Tests and requirement files.
 
 ## Test plan
 
-- [x] New or changed tests: each walk failed with its path broken in `src/`, on the content committed as 3902dd0 (carried from 6e39056) (breaks not committed).
+- [x] New or changed tests: each walk failed with its path broken in `src/`, on the content committed as 3902dd0 (carried from 6e39056: same files) (breaks not committed).
 
   | Break | Walk | Assertion that failed |
   | --- | --- | --- |
@@ -69,14 +69,14 @@ Grade: 1. Tests and requirement files.
   | The first option posted on a click (`page/features/checkboxes.ts`) | Radio choice | the document never holds the new choice |
   | No own undo step asked (`session/features/sourceEdits.ts`) | Radio choice | the change was not asked as its own undo step |
 
-- [x] No walk posts a page message, uses a test hook, or calls a controller or a session: at 3902dd0 (carried from 6e39056), `grep -nE "postMessage|__[A-Za-z]|testHook|test-hook|dispatch(Event)?\(|\.handle\(|controller|session|executeCommand|sendRequest|fake"` over the new walk, reading and acceptance files finds only Node's `__dirname`.
-- [x] Real VS Code, at fbb2a7e ([heavy run](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52267279861), green): `acceptance (gfm)` passed (62 s job, its limit is 5 minutes; the new step takes 2.1 s) and so did the three `integration` jobs, the radio choice step included. The run's `gfm` artifact holds a screenshot of the three panels and the two coloured spans.
-- [x] Walks in CI, at fbb2a7e: 36 pass, none skipped; the new walks take 1.1 s and 0.5 s. `visual-3` took 293 s on `main` and 329 s here, under the 540 s threshold.
+- [x] No walk posts a page message, uses a test hook, or calls a controller or a session: at 3902dd0 (carried from 6e39056: same files), `grep -nE "postMessage|__[A-Za-z]|testHook|test-hook|dispatch(Event)?\(|\.handle\(|controller|session|executeCommand|sendRequest|fake"` over the new walk, reading and acceptance files finds only Node's `__dirname`.
+- [x] Real VS Code, at fbb2a7e ([run with the real VS Code jobs](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52267279861), green): `acceptance (gfm)` passed (62 s job, its limit is 5 minutes; the new step takes 2.1 s) and so did the three `integration` jobs, the radio choice step included. The run's `gfm` artifact holds a screenshot of the three panels and the two coloured spans.
+- [x] Walks in CI, at fbb2a7e: 36 pass, none skipped; the new walks take 1.1 s and 0.5 s. `visual-3`, the CI job that runs the walks, took 293 s on `main` (f341e19) and 329 s here, under the 540 s threshold.
 - [x] Requirements site built at fbb2a7e: both use case pages list a file under "Tested by" and under "Accepted by".
-- [x] Requirements: markers added and moved, `just requirements-update`, dated log entry. Every scenario of the area has a test marker.
+- [x] Requirements, at fbb2a7e: markers added and moved, `just requirements-update`, dated log entry. Every scenario of the area has a test marker.
 - [x] Changelog: No user-facing change
-- [x] Local gates: at fbb2a7e (carried from 4d591a0), every `just check` step passed except `unit`, where one browser test timed out under load; `just unit` then passed (9001 pass, 0 fail). `just ci-viewer-graph` passed. `just integration` on Windows, on 3902dd0 content, was stopped by its launch time limit after the checkbox and radio choice tests had passed.
-- [x] Review: approved, committed as fbb2a7e (carried from 4d591a0)
+- [x] Local gates: at fbb2a7e (carried from 4d591a0: same files), every `just check` step passed except `unit`, where one browser test timed out under load; `just unit` then passed (9001 pass, 0 fail). `just ci-viewer-graph` passed. `just integration` on Windows, on 3902dd0 content, was stopped by its launch time limit after the checkbox and radio choice tests had passed.
+- [x] Review: approved, committed as fbb2a7e (carried from 4d591a0: same files)
 - [x] CI green at fbb2a7e
 
 ## Known gaps
@@ -103,10 +103,10 @@ Markers corrected, by test file (old to new):
 - `checkboxMarkers.test.ts`: 002 S1 to S3; S1 goes to the first test of `checkboxRendering.test.ts`.
 - `documents.test.ts`: 003 S1 removed (S1 goes to `checkboxToggle.test.ts`), 006 S3 to S1.
 - `mystFeatures.test.ts` and `mystPaletteRendering.test.ts`: 004 S4/S5 to S1, S2 and S3 as each test checks them.
-- `html-policy.test.ts`: 004 S2 and S3 added; 005 S1 removed from the navigation test.
+- `html-policy.test.ts`: 004 S2 and S3 added; 005 S1 removed from the test of a mapped block that keeps its `tabindex`.
 - `core/security/spanColors.test.ts`: 004 S4 to S1 and S2. `page/modules/spanColors.test.ts`: 004 S2 to S4.
 - `radioGroups.test.ts`: 005 S1 and S3 to S2 where the test checks which items form a group.
-- `radioSelect.test.ts`: 006 S2 and S1 moved to S2.
+- `radioSelect.test.ts`: the test that moves the `x` now marks 006 S1 only, and the test with two selected options 006 S2 only.
 - `radioGroups.test.ts` also: 005 S2 marked on the marker detection test, moved here from `radioSelect.test.ts`.
 - `runtimeRadioGroups.test.ts`: 005 S1 removed, 006 S1 and S2 moved to the tests that check them.
 - `session/radioChoice.test.ts`: 006 S3 to S1, and S1/S3 to S2.
