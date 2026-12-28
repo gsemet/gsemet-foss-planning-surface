@@ -3,7 +3,7 @@
 Usage: python -I breaks.py <worktree> <spec.py>
 
 <spec.py> defines BREAKS, a list of (name, source file, old text, new text, [test files under test/]).
-Each break is applied to the source, compiled, tested and reverted; the failing assertions are printed.
+old and new may be lists, applied together. Each break is applied to the source, compiled, tested and reverted; the failing assertions are printed.
 """
 import pathlib
 import re
@@ -25,13 +25,21 @@ for name, source, old, new, tests in spec["BREAKS"]:
     path = worktree / source
     original = path.read_bytes()
     text = original.decode("utf-8")
-    old_text = old.replace("\n", "\r\n") if "\r\n" in text else old
-    new_text = new.replace("\n", "\r\n") if "\r\n" in text else new
-    if text.count(old_text) != 1:
-        print(f"== {name}: SKIPPED, the text occurs {text.count(old_text)} times in {source}")
+    pairs = list(zip(old, new)) if isinstance(old, list) else [(old, new)]
+    broken = text
+    bad = None
+    for before, after in pairs:
+        before = before.replace("\n", "\r\n") if "\r\n" in text else before
+        after = after.replace("\n", "\r\n") if "\r\n" in text else after
+        if broken.count(before) != 1:
+            bad = broken.count(before)
+            break
+        broken = broken.replace(before, after)
+    if bad is not None:
+        print(f"== {name}: SKIPPED, the text occurs {bad} times in {source}")
         continue
     try:
-        path.write_bytes(text.replace(old_text, new_text).encode("utf-8"))
+        path.write_bytes(broken.encode("utf-8"))
         code, output = run("fnm exec -- npm run compile")
         if code != 0:
             errors = [line for line in output.splitlines() if "error" in line][:3]
