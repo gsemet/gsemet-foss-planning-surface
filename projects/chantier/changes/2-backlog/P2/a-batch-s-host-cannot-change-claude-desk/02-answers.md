@@ -12,3 +12,8 @@ Scope (Fable advisor, accepted by the Chief of Staff):
 Out: Drivers still running on the old host (the new Foreman restarts them), Copilot as a target, a Chief of Staff changing host in direct mode, the write guard for `delegate_task` children, the Driver model read-back.
 
 Spec critic: yes, the CLI's behaviour across several areas, cost included.
+
+Spec-writer's open questions (settled by the Chief of Staff as not impactful):
+1. `brief foreman` and `host start-foreman` use the calling session's host when it differs from the batch's (without it the Foreman cannot be started the new host's way).
+2. "No model list" means the user's files set no model for the new host.
+3. The gap in the Chief of Staff's own cost after a move is accepted and written in Known limits.

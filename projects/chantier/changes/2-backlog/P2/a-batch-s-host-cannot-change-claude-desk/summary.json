@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "title": "Resume a batch on another host",
+  "summary": "Specified. A Foreman's claim from another host (Claude Desktop, T3 Code) moves the batch there: its host rows and timing follow, its watcher starts, and each stint is priced by its own host, so the batch can still close. Three questions wait for the Chief of Staff.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "55d6d5bf7712a4a9bfd09be6763e7aabbc1d9a9c5d2dde4877c0e6f3e6c3291b",
+    "02-answers.md": "ab0455bce6f3eb9d0a52af09d3f8176736a27cf7b358e2b1b623e027d9ff2536",
+    "03-change-spec.md": "523ab6f59d457676cb73c633b6d1375573eede3cf44ecb8ce99505babbde6bc2",
+    "intake/request.md": "02327dfc99bc33de9bf494ee120547d210b7e08a6ed5995de74a893be544ebb9",
+    "intake/trial-result.md": "fbb62e4f32427ddded404647aead1dd7a56f29a001d5d1b29bc61e684b86d4bd"
+  },
+  "summarized": "2026-12-28T15:55:10Z"
+}

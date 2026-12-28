@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "A code-cell shows no stray +++ line",
+  "summary": "Specified for batch-16. Reproduced: the preview takes the wrapper of a code cell for a +++ line and writes it as text above the code. Fix in one file, with tests, a requirement row and a changelog line. One question open: a +++ line the author writes in a container stays text (recommended).",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "7db102981ae214ef7e4772700df6e1df9cda381010ec70a00002d2b681a32e54",
+    "02-answers.md": "13695ebad6ec0d89015fc8f06921a84736efdaa238e384737044861d0c210473",
+    "03-change-spec.md": "c3b385e5f1e73e288fe3a2f11039523070516a530bf353df3e6cefc95686b9e0",
+    "intake/request.md": "401ae967dfe62af12c73082c2294c05790f2e8c09f6dfaa85f50f2f31c745965"
+  },
+  "summarized": "2026-12-28T15:53:19Z"
+}
