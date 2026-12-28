@@ -11,6 +11,8 @@ On its own line in your thread, write the address below alone and bare: copy it,
 progress link: http://<address>:<port>/?k=<read key>&p=<project id>#t3progress
 ```
 
+No screenshot: the change is two plain text lines in a command's output, shown above.
+
 They come from `open`, `seat take`, `foreman transcript`, `board`, `web` and a `watch` that starts the Board. The instruction lives only in the CLI's output, so no brief grows and no other host reads it.
 
 ## Blast radius
@@ -53,9 +55,9 @@ On T3 Code, the output of the commands above is two lines longer. The address ho
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
+- [x] Local gates at `7cad382`: None: the PR's CI is the pre-push gate
 - [ ] Evidence: before and after
-- [ ] Review
+- [x] Review: approved at `7cad382` (carried from `d9fe5f6`)
 - [ ] Verified
 - [ ] CI green
 

@@ -29,13 +29,15 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code, except the one that guards the reader's own move)
+- [x] Requirements: SwRS updated, markers in tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at 4a0406b
+- [x] Review: approved at 2567b41 (working tree), committed and carried over a clean rebase to 4a0406b
 - [ ] CI green
 
 ## Internal references
 
 - CR-723 replace-all-without-change-keeps-the-cur (batch-16)
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
