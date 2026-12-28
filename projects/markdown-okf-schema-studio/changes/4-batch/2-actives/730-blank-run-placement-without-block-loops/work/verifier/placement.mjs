@@ -14,6 +14,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(path.join(process.cwd(), "package.json"));
 const { buildPage, launch, openPage, recordOfPage } = require(path.join(process.cwd(), "out/test/page/chromiumPage.js"));
 const { planContentPatchDelta } = require(path.join(process.cwd(), "out/src/core/preview/contentPatchDelta.js"));
+const { planContentPatch } = require(path.join(process.cwd(), "out/src/core/preview/contentPatch.js"));
 
 function seeded(seed) {
   let state = seed;
@@ -93,12 +94,12 @@ const read = () => {
 
 const settle = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
 const click = (selector) => { document.querySelector(selector).click(); };
-const patch = (delta) => {
+const patch = ({ delta, contentHtml }) => {
   const ready = window.__posted.filter((message) => message.type === "previewReady").at(-1);
   window.dispatchEvent(new MessageEvent("message", { data: {
     type: "previewContentPatch", documentId: ready.documentId, revision: ready.revision, requestId: ready.requestId,
     next: { revision: ready.revision + 1, requestId: ready.requestId + 1 }, status: "success", label: "ok",
-    diagnostics: [], contentHtml: "", delta,
+    diagnostics: [], contentHtml: contentHtml ?? "", delta,
   } }));
 };
 
@@ -110,6 +111,7 @@ try {
     const oldPath = await buildPage(documentOf(seed, false), PROPERTIES, undefined, {}, 1);
     const newPath = await buildPage(documentOf(seed, true), PROPERTIES, oldPath, {}, 1);
     const delta = planContentPatchDelta(recordOfPage(oldPath), recordOfPage(newPath));
+    const full = delta ? undefined : planContentPatch(fs.readFileSync(oldPath, "utf8"), fs.readFileSync(newPath, "utf8"));
     const page = await openPage(browser, oldPath);
     page.on("pageerror", (error) => errors.push(`${seed}: ${error.message}`));
     const states = {};
@@ -120,8 +122,9 @@ try {
     };
     await page.evaluate(click, "[data-sphinx-preview-edit-toggle]");
     await take("edit on");
-    if (delta) {
-      await page.evaluate(patch, delta);
+    if (delta || full) {
+      await page.evaluate(patch, delta ? { delta } : { contentHtml: full.contentHtml });
+      await page.waitForFunction(() => document.getElementById("sphinx-myst-preview-content").textContent.includes(" added"));
       await take("after patch");
     }
     // Every third heading folded, then edit mode off and on again.
@@ -135,7 +138,7 @@ try {
     await page.evaluate(settle);
     await page.evaluate(click, "[data-sphinx-preview-edit-toggle]");
     await take("folded, edit on again");
-    out.push({ seed, delta: Boolean(delta), states });
+    out.push({ seed, delta: Boolean(delta || full), states });
     await page.close();
   }
 } finally {
