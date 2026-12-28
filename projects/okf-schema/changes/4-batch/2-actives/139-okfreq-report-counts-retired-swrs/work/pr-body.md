@@ -8,6 +8,8 @@ In the `okfreq` JSON and Markdown reports, a use case (StRS) could read "missing
 - `CHANGELOG.md` is regenerated from the commit subjects by `just preflight`; its unreleased lines now read as the commits name them.
 - `okfkb` and `okf-schema` no longer end with a `UnicodeEncodeError` traceback when redirected or piped output prints a file name that is not valid Unicode.
 
+On a copy of a real project's requirements, six use cases go from "missing" to "covered" and no other use case changes state (at 90df3d5).
+
 ## Type of Change
 
 - [x] Bug fix
@@ -22,13 +24,14 @@ In the `okfreq` JSON and Markdown reports, a use case (StRS) could read "missing
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
 - [x] My changes generate no new warnings
-- [x] Review (committed as 14822b7; 90df3d5 only regenerates `CHANGELOG.md`)
+- [x] Review (at 90df3d5)
 
 ## Known gaps
 
 - `marker_coverage.implemented`, `.tested` and `.validation_tests` in the JSON report still count the markers of retired requirements.
 - On an interactive Windows console, a file name that is not valid Unicode still ends in a traceback. This was already so in 0.23.0.
 - `okfkb update` and `okf-schema index` still fail when writing `index.md` for a concept with such a name. This was already so in 0.23.0.
-- **UNVERIFIED:** behaviour on macOS and on an interactive console.
+- **UNVERIFIED:** how such a file name prints on macOS and on an interactive console.
+- The regenerated `CHANGELOG.md` no longer lists that `okfreq` now names why the base requirement schema cannot be read.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
