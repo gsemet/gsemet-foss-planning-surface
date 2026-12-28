@@ -1,18 +1,18 @@
-# CR-720 rebase of f572294 onto origin/main db8e5200
-result: rebased, one commit 954f4eea7027571b8d604009e22f203cbb8f1dbc, worktree clean, not pushed
-gate: `just check` at 954f4eea: passed (all 18 steps; unit and security 0 failures)
-also passed: compile, check-settings, requirements-lint, requirements-ids-check, embed-api-check, check-no-merge-commits, ci-embed (31 passed, 1 skipped)
+# CR-720 stack restack of 954f4eea onto 6fbeae83 (CR-712 branch)
+result: rebased, one commit 2d9cffefff60173f5f6f557dc5a49da822c7a9cc, worktree clean, not pushed
+gate: `just check` NOT run (prompt: low memory, no full suite); it is still due at this head before the push
+narrow checks passed: compile; the 9 changed unit and security test files (90 tests, 0 failures); check-types, check-settings,
+  check-limits, check-markers, check-exports, check-boundaries, embed-api-check, requirements-lint, requirements-ids-check, check-no-merge-commits
+not run: test/embed/rendering.test.ts (ci-embed, needs packaging and Chromium)
 open: none
 
 ## CHANGELOG.md, "Unreleased" (the only conflict)
-- Sides: main added the CR-710, CR-707, CR-705 and CR-704 lines; the CR added its CR-720 line.
-- Choice: all lines kept, unchanged. CR-720 first, then main's lines in their order.
-- "Ours first" in the order: read as the CR's line (git calls main's side "ours" in a rebase). It also matches the file's newest-first order.
+- Sides: the base added the CR-721 and CR-719 lines; the CR added its CR-720 line.
+- Choice: all lines kept, unchanged. CR-720 first (newest-first), then the base's lines in their order.
 
-## requirements/tiers/log.md (merged by `merge=union`, no conflict)
-- The blank line before the CR-720 `###` heading was lost; added back by hand.
-- `just requirements-update` changed nothing else.
+## Requested fix, not a conflict
+- test/security/package-contract.test.ts line 219: `const hiddenComments =properties[` is now `const hiddenComments = properties[`, inside the CR's commit.
 
 ## Other checks
-- Apart from CHANGELOG.md and the log, the commit's added and removed lines are the same as f5722941's.
-- `just dev` run first: uv.lock moved okf-schema to 0.22.0.
+- Apart from CHANGELOG.md, the commit's added and removed lines are those of 954f4eea, except the space above.
+- requirements/tiers/log.md merged without conflict; its CR-720 entry keeps its blank lines.
