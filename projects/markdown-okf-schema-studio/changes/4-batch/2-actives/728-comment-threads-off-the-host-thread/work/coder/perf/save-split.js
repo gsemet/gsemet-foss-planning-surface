@@ -339,6 +339,14 @@ async function main() {
       let { profile } = await cdp.send("Profiler.stop");
       log(`compose box: ${ms(box)} ms (${spent(before, after)})`);
       report("page, compose box", profile, PAGE_WATCH, detail);
+      // CR-728: the page tells the host a box opened; without it the host takes the passage for an older one.
+      const opened = await page.evaluate(() => window.__posted.filter((m) => m.type === "previewCommentBoxOpen").at(-1));
+      if (opened) {
+        await host.manager.handlePageMessage(host.preview, {
+          ...opened, documentId: host.preview.stage.activeDocumentIdentity, requestId: 1, revision: host.preview.stage.activeDocumentRevision,
+        });
+      }
+      log(`box open told to the host: ${Boolean(opened)}`);
 
       await page.locator(INPUT).fill(`Lorem ipsum review comment ${save}.`);
       await pause(300);
@@ -421,7 +429,7 @@ async function main() {
       log(`replica total of this Save (click+host+apply, no IPC, no real write): ${ms(clickStart + posted + applied.frame)} ms`);
     }
     node.disconnect();
-    if (renderer) { log(`renderer: ${JSON.stringify(renderer.stats)}`); renderer.dispose(); }
+    if (renderer) { log(`renderer: ${JSON.stringify(renderer.stats())}`); renderer.dispose(); }
     log(`\nload after ${await machineLoad()} %`);
   } finally {
     await browser.close();
