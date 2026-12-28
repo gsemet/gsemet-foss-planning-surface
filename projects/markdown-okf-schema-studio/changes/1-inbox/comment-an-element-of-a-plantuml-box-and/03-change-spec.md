@@ -178,8 +178,8 @@ variable, a `!define` or a call (`class $name`). The rest of the same diagram st
 | has the include first, then writes `Foo --> Bar` | not pickable (P1); `Bar` and the arrow are |
 | has the include first, then writes `class Foo` | not pickable (P1): the include made it |
 | has a macro, its own or the included file's, make `Foo`, then names it | not pickable (P1 and Q7) |
-| writes `class Foo` first, then the include, whose `Foo` is on another line number | pickable (P7) |
-| writes `class Foo` first, then the include, which holds `Foo` on the same line number | not pickable (P7): nothing in the drawing says which of the two texts made it |
+| writes `class Foo`, or only names it (`Foo --> Bar`), then has the include, whose `Foo` is on another line number | pickable (P7) |
+| the same, and the included file holds `Foo` on the same line number | not pickable (P7): nothing in the drawing says which of the two texts made it |
 
 The box belongs to the text that makes it first, which is what the drawing tells (see question 1). The line numbers
 are those of each text as the engine receives it. With a JAR, `Foo` may be pickable in every row (P4): see "A JAR of
@@ -248,7 +248,7 @@ These facts guide the work; the tests of "Evidence" prove them on the version lo
   make a source unreadable.
 - **The include forms** are the ones `src/core/render/plantUmlIncludes.ts` knows at the head under test
   (`JAR_INCLUDE_LINE` at `f341e193`: `!include`, `!include_many`, `!include_once`, `!includesub`, `!import`), with
-  those CR-724 adds. There is one list of them, used by both, not a second one written here. That file also knows
+  those CR-724 adds. There is one pattern for them, used by both, not a second one written here. That file also knows
   comments and `!define`: what fits is used from it.
 - Only the first page of the first `@startuml` block is read.
 - A source the reader cannot read in full gives no element at all, never a guess. A preprocessor line is not a
@@ -460,8 +460,9 @@ files; they left with them, and these ids are not used again.
 - **C21**: Chromium, P1, the included file and the diagram as in "A wrong match is easy": `Foo` offers nothing, `Bar`
   and the arrow are picked. The same result when the diagram also writes `class Foo` after the include, and when a
   macro of the included file makes `Foo` on the line number of its first mention. With the include after `class Foo`,
-  `Foo` is picked when the included file holds it on another line number (C28 has the same number). An included message
-  with the line, the ends and another label than one of the diagram leaves that one pickable.
+  then after `Foo --> Bar`, `Foo` is picked when the included file holds it on another line number (C28 has the same
+  number). An included message with the line, the ends and another label than one of the diagram leaves that one
+  pickable.
 - **C22**: Chromium, P2, sequence: `[-> A : in`, `A ->] : out`, `?-> A` and `A -> A : self` in one diagram each pick
   their own message, and the stored ends are those of "Ends of an arrow"; a `return`, with and without a text, offers
   nothing.
@@ -483,9 +484,9 @@ files; they left with them, and these ids are not used again.
 - **C28**: Chromium, P7: `class Foo` in the diagram, then an include that also holds `class Foo` on the same line number:
   `Foo` offers nothing and the other boxes are picked. With one more line before `class Foo` in the included file, `Foo`
   is picked and its comment is stored at its place in the diagram.
-- **C29**: `test/core/comments/`: for each include form of `plantUmlIncludes.ts` at the head under test, taken from that
-  file and not from a list in the test, the source stays readable, the include makes no element, and the elements
-  written around it are listed.
+- **C29**: `test/core/comments/`: for each include form that `plantUmlIncludes.ts` knows at the head under test (those of
+  CR-724 too, when it is on the base), the source stays readable, the include makes no element, and the elements
+  written around it are listed. The reader and `plantUmlIncludes.ts` use the same pattern, not two copies.
 - **C30**: read at the head under test: `docs/user/review-comments.md` and `docs/user/plantuml.md` say that only the
   built-in engine is checked, and the first says that with a JAR a click can land on a neighbouring element;
   `docs/user/review-comments.md` and `docs/cfm/0.2/index.md` name the three cases of P8.

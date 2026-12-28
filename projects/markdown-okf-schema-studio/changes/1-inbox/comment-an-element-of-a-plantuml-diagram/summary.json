@@ -1,15 +1,16 @@
 {
   "schema": 1,
   "title": "Comment an element of a PlantUML diagram kept in a .puml file",
-  "summary": "Grilled. Element comments on a PlantUML diagram in a .puml file, the file never written. Stacked on the PlantUML and .mmd changes. For 1.19.0, batch-16. Specification being written.",
+  "summary": "Specified. A reviewer comments one box, arrow or group of a diagram drawn from a .puml file; the thread stays in the Markdown document, the file is never written. Stacked on the PlantUML and .mmd changes. For 1.19.0, batch-16. One question: which branch is its base.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "24186014a26d77875cf86677aa5b2bacf03bc539e02e44afb1f4a7a3a0f45e84",
     "02-answers.md": "3428d121f2b1150d107f9e2e4a77d8122cc40676061eb1b7375558a3e404aabb",
+    "03-change-spec.md": "5735b2b608369d0e46099b60dadb7203c55e95c65a379596e1d2f1278dc91b87",
     "intake/request.md": "e88f0d6ad1ad4e8c2c41e8301ef9d20a7adbde0a389caee65a0246155c33c366",
     "intake/spec-before-split.md": "d9f3f6b01fefa77ba4a94f10d656ab6e009917ab14f47b6ac385aacad9751fab"
   },
-  "summarized": "2026-12-28T09:37:06Z"
+  "summarized": "2026-12-28T09:46:43Z"
 }

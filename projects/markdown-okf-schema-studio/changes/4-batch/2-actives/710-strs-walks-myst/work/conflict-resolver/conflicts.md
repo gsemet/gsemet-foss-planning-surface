@@ -1,29 +1,27 @@
-# CR-710 rebase on origin/main (1b846272)
-result: rebased, 2 commits (ec4f6295 fix, c85abb2a test), messages unchanged, tree clean, nothing pushed
-gate: `just check` at c85abb2a: passed, exit 0 (unit 9041 tests, 0 fail, 29 skipped, 16 todo)
-extra: `npm run bundle` then `npm run test:walks` (STUDIO_REQUIRE_CHROMIUM=1): 46 pass, 0 fail
-not run: the real VS Code acceptance shards; the `myst` shard has no CI duration under main's 5/3 minute limits
+# CR-710 stacked on CR-708 (8377d70b)
+result: rebased, 3 commits (02881504, 67803572, 005bc13e), messages unchanged, tree clean, nothing pushed
+gate: `npx tsc --noEmit` exit 0; `uv run --no-sync --group requirements python scripts/requirements_log.py --check requirements/tiers/log.md` passed (at each of the 3 commits)
+not run: `just check`, any test or walk, `just requirements-update` (brief: economical)
+markers and duplicates: no conflict marker; no duplicated log heading or changelog line
 open: none
 
-## 1. CHANGELOG.md, Unreleased (commit 1)
-Kept both: the five CR-710 lines above main's CR-703 line (newest first).
+## Commit 1 (fix)
+- CHANGELOG.md, Unreleased: both kept, the five CR-710 lines above those of CR-707, 705 and 704.
 
-## 2. .github/workflows/ci.yml, job `acceptance` limits (commit 2)
-Main's measured limits and comment win: job 5, test step 3. The branch's 30/20 and its comment are dropped.
-The step's comment and `timeout-minutes: 20` had applied without a conflict marker (main did not touch those lines);
-both are restored to main's text (5 minutes, 3).
-Reference: `myst.acceptance` alone took 43 to 50 s locally (coder r1 to r3); the slowest shard main measured has an 89 s test step.
+## Commit 2 (test)
+- .github/workflows/ci.yml, `acceptance` matrix: the stack's 13 groups plus `myst` between `gfm` and `diagrams` (e2eGroups.ts order). Time limits are the stack's (job 5, step 4); `myst` took 97 s and 55 s in run 52189800891.
+- docs/how-we-test.md: the stack's paragraphs, the `myst` one before `diagrams`, `myst` in the list.
+- requirements/guidelines/project.guidelines.md: `myst` added to the stack's list of shards.
+- package.json `test:breakout` and test/build/test_workflows.py: the stack's list plus `figureSizesInChromium`.
+- test/core/render/mystFeatures.test.ts: CR-710's removal of the MYST-009#S3 marker and CR-708's PREVIEW-002#S7 marker.
+- test/walks/bench.ts, interface and return: the stack's `openPreview`/`reopen`, plus `saveFile`. It stays beside `changeFile`: only `saveFile` tells the session of a `conf.py`.
+- test/walks/bench.ts, `documentChanges`: one definition, the stack's (applied edits of the shown document). CR-710 counted every change event of the opened file; myst.test.ts asserts 1 after a rename (not run).
+- test/walks/bench.ts, shutdown: `manager.diagnostics.stop()`, then the stack's wait for every page. `diagnostics.start()` (merged by git) now applies to every area's walk.
 
-## 3. .github/workflows/ci.yml, matrix
-`[rendering-core, myst, lifecycle-sync, trust-security]`, the order of test/shared/e2eGroups.ts.
+## requirements/tiers/log.md (merged by git, wrong spacing: fixed inside commits 2 and 3)
+- Commit 2: the blank line before the CR-710 heading under 2026-12-27 restored.
+- Commit 3: its entry had landed at the end of 2026-12-28 with no blank line; moved to the top of that date.
+- Method: `git rebase -i` with a sequence editor marking the two commits `edit`, then `git add` and `--continue`.
 
-## 4. docs/how-we-test.md, "Groups with acceptance files"
-Same four groups in the same order. Both sides' paragraphs about their shard were merged by git and are kept.
-
-## 5. requirements/guidelines/project.guidelines.md, shards with an acceptance file
-Same four groups in the same order.
-
-## Without conflict
-- test/walks/bench.ts: main's pageServer.ts extraction and the branch's `saveFile`, `documentChanges` and
-  diagnostics start/stop merged; main's bench offers no helper that doubles them.
-- requirements/tiers/log.md: one `## 2026-12-27` heading; `just requirements-update` changed no file.
+## Earlier rebase on origin/main (1b846272)
+ec4f6295 and c85abb2a; `just check` and `npm run test:walks` (46 pass) passed then, on the old base only.

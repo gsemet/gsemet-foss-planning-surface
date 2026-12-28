@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Workers wait for a long command in slices, so their cache stays warm",
+  "summary": "A worker that waits over 5 minutes on one command pays for its whole context again. The five roles that run tests will start such a command once, then wait in calls of 4 minutes at most; the long gate and Copilot stay as today. First in batch-38, its trial: the owner then decides from the costs.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "e90dd25dd0366d0240af38974ef1453cb2b5751fd31875ddca8871abd2b33e02",
+    "03-change-spec.md": "b881c13b119a438653a71e1e408f4397d3471c0305516d05b6b4207c372bff43",
+    "intake/request.md": "bb92100afecbd0f537327e1fafb51d972370300bc5e8b89966450de254b8fdd3"
+  },
+  "summarized": "2026-12-28T09:46:24Z"
+}
