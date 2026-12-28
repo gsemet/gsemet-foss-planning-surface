@@ -14,3 +14,8 @@ The mock (approved): three columns on a phone, head of three short lines, cards 
 
 Destination: running batch batch-38.
 Spec critic: no, a visual change approved on a mock and proved by screenshots.
+
+Spec-writer's open questions (settled by the Chief of Staff):
+1. The mock is in `mock.html`. The project's coloured mark stays, small, before the name on the name's line. One dot per project.
+2. Nearest whole number of columns, as specified: three on a 375px phone, four in a wider sidebar (the least zoom the user asked for).
+3. "No card hidden under the head" is as specified: when the page places itself, not while the user scrolls.

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Readable narrow Batches page, opened at the least zoom",
+  "summary": "Specified, for batch-38, no open question. At 760px or less the all-projects Batches page opens at the narrowest step (three columns on a 375px phone), shows whole columns only, with equal heads, aligned bands, centred cards, 3-line titles, one dot per project and a folded legend.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "499116d12f2218fd9fd53d33b6f2d056882f5c44bd5616bacb490076e2843d75",
+    "03-change-spec.md": "be8daab74f9f580428fd8ecc7255e1e720a9701970dda8fae4795373e67fd736",
+    "intake/request.md": "47a382036c4dba0b871fc153048877ddfea7e34536c135bce0d2b6014d3840e4"
+  },
+  "summarized": "2026-12-28T21:59:36Z"
+}
