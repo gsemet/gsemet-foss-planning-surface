@@ -9,7 +9,7 @@ mkdir -p "$backup" && cp -p "$built" "$backup/plantUml.js" || exit 2
 trap 'cp -p "$backup/plantUml.js" "$built"; cmp -s "$backup/plantUml.js" "$built" && echo "restored: identical"' EXIT
 walk() {
     echo "== $1"
-    ( cd "$repo" && STUDIO_REQUIRE_CHROMIUM=1 fnm exec -- node --test --test-reporter=spec \
+    ( cd "$repo" && STUDIO_REQUIRE_CHROMIUM=1 fnm exec -- node --import ./scripts/register-myst-patches.mjs --test --test-reporter=spec \
         --test-name-pattern="includes a file follows" out/test/walks/diagrams.test.js 2>&1 ) \
         | grep -E "✔|✖|ℹ (pass|fail|skipped)|Error|imed out|included" | head -n 14
 }
