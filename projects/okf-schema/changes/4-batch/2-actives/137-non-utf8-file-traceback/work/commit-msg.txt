@@ -1,0 +1,10 @@
+fix: report unreadable files as errors instead of a traceback
+
+A Markdown file that is not UTF-8, or a frontmatter date that does not
+exist, now gives one error that names the file and says how to correct it.
+The other files are still handled, and no command rewrites a file it
+could not read. Schema and configuration files with the same faults are
+reported in one line.
+
+Assisted-by: Claude:Sonnet-5.6
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
