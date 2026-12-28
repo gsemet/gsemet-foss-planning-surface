@@ -1,0 +1,29 @@
+records read: 38 closed: 36
+C7 covered 3 headline 30 floor True
+   batch-33 None False
+   batch-34 None False
+   batch-35 30 True
+   batch-36 33 True
+   batch-37 28 False
+C7 points with a value: ['batch-35', 'batch-36', 'batch-37']
+   recorded batch-37 28 floor False cost 481.5294
+   recorded batch-36 33 floor True cost 240.6962
+   recorded batch-35 30 floor True cost 289.375
+render 10-en: headline='at least 30 %' sub='Foreman + CR Drivers · 3 of 10 batches'
+   last readings: ['Batch 34, 2026-12-10: no figure', 'Batch 35, 2026-12-12: orchestration at least 30 %', 'Batch 36, 2026-12-18: orchestration at least 33 %', 'Batch 37, 2026-12-28: orchestration 28 %']
+C6 10-en: per-cr same=True spend same=True tiles base=2 head=3
+render 10-fr: headline='au moins 30 %' sub='Foreman + Drivers des CR · 3 batches sur 10'
+   last readings: ['Batch 34, 2026-12-10: pas de chiffre', 'Batch 35, 2026-12-12: orchestration au moins 30 %', 'Batch 36, 2026-12-18: orchestration au moins 33 %', 'Batch 37, 2026-12-28: orchestration 28 %']
+C6 10-fr: per-cr same=True spend same=True tiles base=2 head=3
+render 20-en: headline='at least 30 %' sub='Foreman + CR Drivers · 3 of 20 batches'
+   last readings: ['Batch 34, 2026-12-10: no figure', 'Batch 35, 2026-12-12: orchestration at least 30 %', 'Batch 36, 2026-12-18: orchestration at least 33 %', 'Batch 37, 2026-12-28: orchestration 28 %']
+C6 20-en: per-cr same=True spend same=True tiles base=2 head=3
+render 20-fr: headline='au moins 30 %' sub='Foreman + Drivers des CR · 3 batches sur 20'
+   last readings: ['Batch 34, 2026-12-10: pas de chiffre', 'Batch 35, 2026-12-12: orchestration au moins 30 %', 'Batch 36, 2026-12-18: orchestration au moins 33 %', 'Batch 37, 2026-12-28: orchestration 28 %']
+C6 20-fr: per-cr same=True spend same=True tiles base=2 head=3
+render all-en: headline='at least 30 %' sub='Foreman + CR Drivers · 3 of 36 batches'
+   last readings: ['Batch 34, 2026-12-10: no figure', 'Batch 35, 2026-12-12: orchestration at least 30 %', 'Batch 36, 2026-12-18: orchestration at least 33 %', 'Batch 37, 2026-12-28: orchestration 28 %']
+C6 all-en: per-cr same=True spend same=True tiles base=2 head=3
+render all-fr: headline='au moins 30 %' sub='Foreman + Drivers des CR · 3 batches sur 36'
+   last readings: ['Batch 34, 2026-12-10: pas de chiffre', 'Batch 35, 2026-12-12: orchestration au moins 30 %', 'Batch 36, 2026-12-18: orchestration au moins 33 %', 'Batch 37, 2026-12-28: orchestration 28 %']
+C6 all-fr: per-cr same=True spend same=True tiles base=2 head=3
