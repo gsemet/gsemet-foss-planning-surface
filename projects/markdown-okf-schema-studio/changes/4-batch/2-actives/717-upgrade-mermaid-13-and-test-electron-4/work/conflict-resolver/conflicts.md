@@ -1,36 +1,27 @@
-# CR-717 rebase onto CR-714 (7f437c17)
+# CR-717 stack restack onto CR-722 (8a05cbc7)
 
-- Rebase: complete; 8cd37ab9 and 431a21f9 on 7f437c17. Not pushed.
-- Uncommitted, to commit before the push: 4 files (see "Edits after the rebase").
-- Fast gate: `just check` (on the rebased head with those edits): exit 0, `check: passed`, 18 steps passed, no failing line.
-- Other checks, all exit 0: `just compile`, `requirements-update`, `requirements-lint` (2 title-length warnings, EDIT-139 and EDIT-140), `requirements-ids-check`.
-- Diagram, theme and preview tests: pass after the fixes below. Walks: 55 pass, 1 skipped (no PlantUML JAR).
-- Not run: the acceptance test edited below (it needs a real VS Code window; it compiles only).
+- Rebase: complete, 4 commits: 9f730c68, 1e4c8b63, b011a2c7, c49acdbe (head c49acdbecf3cb56ae1b023971c059d17c45522c8; old 5265e89c on 7f437c17). Clean tree, no merge commit, not pushed.
+- Fast gate: `just check` NOT run (order: low memory, no full suite). Still owed before the push.
+- Run instead, all exit 0: `just` compile, check-types, check-min-vscode, check-browser, check-boundaries, check-limits, check-exports, check-markers, check-settings, release-notes-check, embed-api-check, requirements-lint (0 errors; warnings only), requirements-ids-check.
+- Tests: `node scripts/node-test.mjs` on out/test/page/modules/mermaid*.test.js, diagReq.pageDiagrams and checkUseCaseDiagrams: 62 pass, 1 skipped, 0 fail; motion.test.js: 8 pass.
+- Not run: test/embed/rendering.test.ts (needs the packed package and Chromium; compiled only), Chromium page tests, walks, e2e, unit, contract and security suites.
 - open: none
 
 ## Conflicted hunks
 
-### CHANGELOG.md (both commits)
+### CHANGELOG.md (commits 1, 2 and 4)
 
-- Commit 1: kept both sides, newest first: the CR-717 entry, then the base's CR-710, CR-707, CR-705 and CR-704 entries.
-- Commit 2: its rewritten CR-717 entry (forced colours) replaces the commit 1 line; the base entries stay. One CR-717 line remains.
+- Commit 1: kept both sides, newest first: the CR-717 line, then the base's lines (CR-723, 720, 722 twice, 721, 719), above CR-710 and CR-704 already in the file.
+- Commits 2 and 4: each rewrites the CR-717 line; took the rewritten line in place of the earlier one, kept every base line. One CR-717 line, identical to the one at 5265e89c; no base line removed.
 
-### test/page/mermaidCompact.test.ts
+### test/embed/rendering.test.ts (commit 1)
 
-- Kept the base's two new tests (SwRS-MDOKFSTUDIO-DIAG-001#S6, SwRS-MDOKFSTUDIO-DIAG-002#S5).
-- Dropped the DIAG-002#S8 test "a label is measured with no paragraph margin", which CR-717 deletes: Mermaid 13 has no measure element. Other S8 tests remain in the file.
+- Both sides append a test: kept the base's "scenario 15" (CR-720) complete, then CR-717's "ELK layouts and the two Mermaid plugins" test (DIAG-001#S7). Each has its own closing and policy-violation assert.
 
-### test/page/modules/mermaidPreviewEntry.test.ts
+## Checked, no change
 
-- Imports: kept both, `THEME_SWITCHING` (base) and `MERMAID_PLUGIN_STAND_INS` (CR-717).
-
-## Auto-merged, checked
-
-- src/page/modules/mermaidPreview.ts: CR-704's `watchPreviewTheme` (motion.ts) with CR-717's Mermaid 13 drawing; no change needed.
-
-## Edits after the rebase (uncommitted)
-
-- requirements/tiers/log.md: one blank line added by `just requirements-update` (the merged log was out of form).
-- test/shared/mermaidEdgeLabelContrast.ts: a wrapped SVG label now joins its lines with a space (the base's DIAG-002#S5 map test read "+federation").
-- test/walks/diagrams.test.ts: the base expected Mermaid 12's error wording; now `/^Error at line 2, column \d+/u`.
-- test/integration/acceptance/diagrams.acceptance.ts: the same wording change.
+- Outside CHANGELOG.md, the added and removed lines of the four commits are the same as at 7f437c17..5265e89c (sorted comparison), on the same files.
+- requirements/tiers/log.md: union merge, no missing or double blank line at the head. 9f730c68 and 1e4c8b63 lack one before the CR-717 heading, as their originals did; b011a2c7 adds it.
+- package.json and package-lock.json: root entries agree; mermaid 13.0.0, @vscode/test-electron 4.0.0.
+- src/page/modules/mermaidPreview.ts: CR-704's `watchPreviewTheme` (motion.ts) still wired.
+- docs/how-we-test.md: not touched by CR-717.

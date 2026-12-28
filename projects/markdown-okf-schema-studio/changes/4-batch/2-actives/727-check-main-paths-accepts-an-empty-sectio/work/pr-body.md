@@ -25,7 +25,7 @@ Run on the bundle as it was before the missing steps of the other use cases were
 ## Changes
 
 - `scripts/check_main_paths.py`: one problem per declared path without a numbered state and a step; the top docstring states the rule.
-- `test/build/test_check_main_paths.py`: cases for a missing section, an empty one, a missing heading, a paragraph only, states without steps, `Option` bullets only, one good and one bad path, a good path with LF and CRLF line ends.
+- `test/build/test_check_main_paths.py`: cases for a missing section, an empty one, a missing heading, a paragraph only, states without steps, `Option` bullets only, an unindented bullet, one good and one bad path in either order, a good path with LF and CRLF line ends.
 - `StRS-MDOKFSTUDIO-WORK-009` S1: steps in place of the paragraph. Id, title and test markers are unchanged, and no behaviour is added.
 - Project guideline, `docs/how-we-test.md`, the `justfile` comment and the requirements log say what the lint now verifies.
 
@@ -42,8 +42,8 @@ Grade: **1**. A development check and requirement text only; a plain `git revert
 - [x] New or changed tests (the new failure cases fail on the previous code): 26 passed in `test/build/test_check_main_paths.py`, the earlier tests unedited
 - [x] Requirements: use case text updated, log entry dated, `just requirements-update`; no behaviour change
 - [x] Changelog: no user-facing change
-- [x] Local gates: `just check` passed at d42341f
-- [x] Review: approved at d42341f (carried over a clean rebase from 4a0406b)
+- [x] Local gates: `just check` passed at 3c37a9b
+- [x] Review: approved at 3c37a9b (the change is unchanged by the rebases since the review)
 - [ ] CI green
 
 ## Autonomous decisions

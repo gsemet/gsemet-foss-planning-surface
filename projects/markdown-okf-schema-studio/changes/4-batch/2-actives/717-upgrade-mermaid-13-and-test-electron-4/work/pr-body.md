@@ -1,6 +1,6 @@
 ## Summary
 
-*This description covers commit `5265e89`, which is not pushed yet.*
+*This description covers commit `c49acdb`: `5265e89` rebased onto the stack, with conflicts resolved.*
 
 Studio moves to Mermaid 13 and its real-window test runners to `@vscode/test-electron` 4. Mermaid 13 draws a different SVG (new element markup, labels as SVG text, colours as CSS variables, separate plugins for ELK, hand-drawn look and math), so the preview's drawing, theme and flowchart comments are adapted to keep working. This pull request replaces #812 and #810.
 
@@ -33,7 +33,7 @@ flowchart LR
 
 ## Impacts
 
-Before and after pictures, side by side (before on the left: Mermaid 12.4.1; after on the right: `5265e89`; high contrast is Chromium's emulation):
+Before and after pictures, side by side (before on the left: Mermaid 12.4.1; after on the right: `5265e89`, taken before the rebase onto the stack; high contrast is Chromium's emulation):
 
 <details><summary>Sequence</summary>
 
@@ -133,8 +133,8 @@ Grade: 2 — every diagram goes through the new Mermaid; reverting the pull requ
 ## Known gaps
 
 - A widened sequence note can stick out of the sides of its loop frame; its text stays readable.
-- **UNVERIFIED:** the whole local check and the security scan at `5265e89`.
-- **UNVERIFIED:** CI at `5265e89`, which is not pushed yet; the last green runs were at `c35968c`, before these changes.
+- **UNVERIFIED:** the whole local check and the security scan at `c49acdb`.
+- **UNVERIFIED:** the pictures and targeted runs were made at `5265e89`, before the rebase onto the stack.
 
 ## Human decisions
 
@@ -147,9 +147,9 @@ Grade: 2 — every diagram goes through the new Mermaid; reverting the pull requ
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates at `5265e89`: compile, requirements and limit checks and targeted diagram tests passed; the whole local check did not run again
-- [x] Review: approved, committed as `5265e89`
-- [x] Verified at `5265e89`
+- [ ] Local gates: compile, requirements and limit checks and targeted diagram tests passed at `5265e89`, before the rebase; the whole local check did not run again
+- [x] Review: approved at `5265e89`, before the rebase onto the stack
+- [x] Verified at `5265e89`, before the rebase onto the stack
 - [ ] CI green
 
 ## Internal references
