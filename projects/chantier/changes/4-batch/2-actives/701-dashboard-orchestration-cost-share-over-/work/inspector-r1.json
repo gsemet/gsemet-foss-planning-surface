@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "2abebe7c6ba9dcff038e16860d5b4925953ec8c0", "blocking": [], "minor": ["docs/chantier-web.md:137: says the Chief of Staff is not counted, but in a directly steered batch the recorded share counts its in-batch steering (commands/cost/shares.py:69-70), so the sentence is wrong for those points."], "confidence": 0.9}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "just check runs the unit tests on bundles built from the sources",
+  "summary": "Specification written, 3 questions open for the Chief of Staff. just unit builds the two bundles its tests load before it runs them, so a stale web host no longer gives a false failure or a false pass. About 4 s more in Linux CI; locally the web host tests then run too.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "ba3071e236a61b9273871ebc12c4d046cdbecdeb76012cb93fb2dc4284185f30",
+    "02-answers.md": "3bc9eb50cfc737d7d46a62b4417beefbc8907d20913aa753f3e9250de8fba5b7",
+    "03-change-spec.md": "4498abe71e703e2984fe12a34205f695ef9e16e857e60c646c9570c9a81679f1",
+    "intake/request.md": "54bbe67f16e0f801a8ac2fe96f081b18ac2fb09e5b83c6a11083eeb599e6391c"
+  },
+  "summarized": "2026-12-28T16:00:04Z"
+}

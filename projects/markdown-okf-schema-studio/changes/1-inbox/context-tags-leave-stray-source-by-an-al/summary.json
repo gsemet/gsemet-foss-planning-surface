@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Context tags leave no stray source around a card or after text",
+  "summary": "Context tags around a card show the card and its alert in the panel, and the text after them is no longer swallowed. A closing context tag after paragraph text is no longer shown as literal text.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "b801d6badda53a0c143aa1c73ac583ea9dd294157ccdd1dfe2615ee29971e7da",
+    "02-answers.md": "17b1176db22cbe80a75e91813a3b52b8155359606ff3e31d06d12272e3d40e04",
+    "03-change-spec.md": "ca96276ed9e246b278480e03cd06092447617b3a73a1da85f5c0205edc833676",
+    "intake/request.md": "56a762fbadccab8601f05a39a51ae420a62a0147079d8096f145180c6323ccc0"
+  },
+  "summarized": "2026-12-28T15:58:54Z"
+}
