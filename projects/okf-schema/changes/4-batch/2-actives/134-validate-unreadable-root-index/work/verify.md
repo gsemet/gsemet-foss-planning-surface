@@ -46,4 +46,4 @@ C14 VERIFIED at 57f7d86. Long gate log `work/gates/20261228-003813.log`, first l
 
 - A root index block that is only `~` or `null` gives no W25 (base and head alike). YAML reads it as the empty block that the specification exempts.
 - `skills-evals/results/iteration-30.06.26-22.06/init-structure-trap/without_skill/workspace`, a recorded eval output, gets W27; it is not in C10's list.
-- The CR worktree shows `CHANGELOG.md` modified after the gate; `git diff` on it is empty (line endings).
+- The first `verdict` call was refused (exit 2): `error: CR-134: the worktree has uncommitted work: a verdict binds to a head, commit first`. The entry was ` M CHANGELOG.md`, line endings only (same blob as `HEAD`). The coordinator cleaned the worktree, and the verdict was then recorded at this head.
