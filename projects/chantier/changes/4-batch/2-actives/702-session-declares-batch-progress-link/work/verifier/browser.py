@@ -36,7 +36,7 @@ try:
         errors: list[str] = []
         page.on("pageerror", lambda x: errors.append(str(x)))
         page.goto(address)
-        page.get_by_text("Barcode scan").first.wait_for(timeout=60000)
+        page.get_by_text("mobile-app", exact=False).first.wait_for(state="attached", timeout=60000)
         page.wait_for_timeout(2500)
         final = page.url
         print(f"  first answer: {answers[0][0]} {w.redact(answers[0][1])}")
@@ -78,8 +78,26 @@ try:
                     .replace(/\\s+/g, ' '), b.disabled]).slice(0, 40)"""
         )
         print(f"  visible buttons (name, disabled): {controls}")
-        e.check("C7 the page holds no home folder or login name",
-                str(Path.home().name).lower() not in text.lower())
+        named = [x for x in text.splitlines() if str(Path.home().name).lower() in x.lower()]
+        print(f"  lines holding the login name: {len(named)}: {[x.lower().replace(Path.home().name.lower(), '<login>') for x in named][:5]}")
+        # the Project card shows this machine's paths (the board as before the CR): the demo
+        # copy's folder is shown as a made-up one before the screenshot
+        left = page.evaluate(
+            """([folder, login]) => {
+                const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+                for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+                    let t = n.textContent.replaceAll('\\\\', '/');
+                    const at = t.toLowerCase().indexOf(folder.toLowerCase());
+                    if (at >= 0) n.textContent = 'C:/demo' + t.slice(at + folder.length);
+                }
+                document.querySelectorAll('[title]').forEach(x => x.removeAttribute('title'));
+                const all = document.body.innerText + [...document.querySelectorAll('[title]')]
+                    .map(x => x.title).join(' ');
+                return all.toLowerCase().includes(login.toLowerCase());
+            }""",
+            [w.data.as_posix(), Path.home().name],
+        )
+        e.check("C7 the screenshot's page holds no home folder or login name", not left)
         e.check("C7 no page error", not errors, "; ".join(errors)[:200])
         page.screenshot(path=str(SHOT))
         browser.close()

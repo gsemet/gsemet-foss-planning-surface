@@ -10,6 +10,7 @@ Settled by the Chief of Staff (technical, each to correct if the code says other
 - An exempt SwRS with no test stays "missing" in the two old modes, as documented. Changing that would be a new rule, not asked.
 - Report format 3 stays.
 - Lands after CR-138, which changes `okfreq/core.py`, `okfreq-cli.md` and `CHANGELOG.md`.
+- The narrow crash that CR-138's last round added (file name that is not valid Unicode) is fixed here: one line, before the release.
 
 Spec critic: no: the expected result is what the HTML pages already show.
 

@@ -52,6 +52,14 @@ that retired requirements are left out.
 `okfreq validate`, `lint`, `trace`, `graph`, `status`, `purge`, `move` and `update-coverage` do not change:
 check that none reads the changed values.
 
+## A leftover of CR-138, one line
+
+`use_utf8_output` (`src/okf_schema/_internal/utils.py`) sets the error handler of standard error to `strict`; it was
+`backslashreplace`. `okfkb validate` on a broken file whose name is not valid Unicode then ends with a
+`UnicodeEncodeError` traceback, where 0.23.0 printed the name. Standard error gets `errors="backslashreplace"`, and
+no command of `okfkb` or `okf-schema` that prints such a name on it has a traceback. If standard output has
+the same fault for the same names, treat it the same way. One test with a name that holds a lone surrogate.
+
 ## Documentation, skills and requirements
 
 - `docs/source/reference/okfreq-cli.md`: the sentence on the difference between the HTML and the other reports

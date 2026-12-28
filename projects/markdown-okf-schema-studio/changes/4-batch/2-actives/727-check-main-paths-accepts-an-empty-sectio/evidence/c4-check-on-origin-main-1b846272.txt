@@ -1,0 +1,7 @@
+check: scripts/check_main_paths.py of CR-727 (head 4a0406b66b98317f2b1cbb25eaa05bb3b0a031da plus its uncommitted change)
+bundle: requirements/ of origin/main 1b846272f3541fd998c7fa98ca5a767a62d4823f, exported to a fresh folder
+main paths: 3 problem(s) in 108 StRS with a section
+requirements/tiers/strs/markdown-extensions/StRS-MDOKFSTUDIO-MDEXT-001.md:65: path S1 has no steps in Main paths
+requirements/tiers/strs/myst/StRS-MDOKFSTUDIO-MYST-001.md:57: path S1 has no steps in Main paths
+requirements/tiers/strs/workspace/StRS-MDOKFSTUDIO-WORK-009.md:86: path S1 has no steps in Main paths
+exit: 1
