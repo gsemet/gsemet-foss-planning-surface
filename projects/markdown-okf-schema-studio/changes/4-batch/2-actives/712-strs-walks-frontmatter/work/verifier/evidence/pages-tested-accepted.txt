@@ -1,0 +1,12 @@
+FM-001 S1 Read and fold the properties: Tested by=1 [test/walks/frontmatter.test.ts]; Accepted by=1 [test/integration/acceptance/frontmatter-schema.acceptance.ts]
+FM-001 S2 Edit the frontmatter: Tested by=1 [test/walks/frontmatter.test.ts]; Accepted by=1 [test/integration/acceptance/frontmatter-schema.acceptance.ts]
+FM-002 S1 A schema is found and loaded: Tested by=1 [test/walks/frontmatter.test.ts]; Accepted by=1 [test/integration/acceptance/frontmatter-schema.acceptance.ts]
+FM-002 S2 No schema is looked up: Tested by=1 [test/walks/frontmatter.test.ts]; Accepted by=1 [test/integration/acceptance/frontmatter-schema.acceptance.ts]
+FM-003 S1 Fields and their problems: Tested by=1 [test/walks/frontmatter.test.ts]; Accepted by=1 [test/integration/previewEditingSchemaSteps.ts]
+FM-004 S1 Follow a link field: Tested by=1 [test/walks/frontmatter.test.ts]; Accepted by=1 [test/integration/previewEditing.test.ts]
+FM-004 S2 Link problems in the badge: Tested by=1 [test/walks/frontmatter.test.ts]; Accepted by=1 [test/integration/realInput/frontmatterFields.ts]
+FM-005 S1 Edit a field in place: Tested by=1 [test/walks/frontmatter.test.ts]; Accepted by=1 [test/integration/realInput/textEditing.ts]
+FM-006 S1 Rename a key: Tested by=1 [test/walks/frontmatter.test.ts]; Accepted by=1 [test/integration/realInput/textEditing.ts]
+FM-006 S2 Add a field: Tested by=1 [test/walks/frontmatter.test.ts]; Accepted by=1 [test/integration/realInput/frontmatterFields.ts]
+FM-007 S1 Save a value without side effects: Tested by=1 [test/walks/frontmatter.test.ts]; Accepted by=1 [test/integration/realInput/qa210Replays.ts]
+paths: 11

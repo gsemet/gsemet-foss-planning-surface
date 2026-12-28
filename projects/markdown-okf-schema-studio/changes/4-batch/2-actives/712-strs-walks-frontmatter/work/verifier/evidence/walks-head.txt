@@ -1,0 +1,22 @@
+# walks-head: node --test ... out/test/walks/frontmatter.test.js (lines naming a local path removed)
+✔ FM-001 S1, the properties are read above the body and folded (1982.6311ms)
+FM-001 S2 on the bench: render 1 before the edit and 1 when the new value appeared, then 2
+✔ FM-001 S2, a value changed in the text editor shows before the document is rendered again (3167.8272ms)
+✔ FM-002 S1, the nearest schema is loaded, and an edit of it shows at the next edit (2270.4355ms)
+✔ FM-002 S2, a document without a type gets two columns and no schema (1138.0592ms)
+✔ FM-003 S1, the fields follow the schema and the badge leads to the first problem (1185.2199ms)
+✔ FM-004 S1, a link field is resolved, reached with the keyboard and followed (1575.5847ms)
+✔ FM-004 S2, a link to a missing file is said in its row and counted by the badge (1160.3295ms)
+✔ FM-005 S1, a text field is edited in its cell and the table stays where it was (1778.7781ms)
+✔ FM-006 S1, a key is renamed and its comments are kept (1646.1582ms)
+✔ FM-006 S2, a field added from an open editor is inserted where its row shows (1433.5046ms)
+✔ FM-007 S1, a saved value changes nothing else in a CRLF document (1570.8153ms)
+✔ an untrusted workspace looks up no schema and keeps the fields editable (1612.9268ms)
+✔ without a schema, an object is edited as YAML in a box of at most 20 rows (1413.9371ms)
+✔ the link that has the keyboard keeps it, with its tooltip, when the page updates the table (1752.2783ms)
+✔ a tooltip closed with Escape stays closed when the page updates the table (1801.9397ms)
+✔ a link out of view keeps its tooltip when its focus scrolls the page to it (1646.1293ms)
+ℹ tests 16
+ℹ pass 16
+ℹ fail 0
+ℹ skipped 0

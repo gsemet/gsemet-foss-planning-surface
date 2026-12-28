@@ -1,0 +1,40 @@
+# walks-before: node --test ... out/test/walks/frontmatter.test.js (lines naming a local path removed)
+✔ FM-001 S1, the properties are read above the body and folded (2601.7697ms)
+FM-001 S2 on the bench: render 1 before the edit and 1 when the new value appeared, then 2
+✖ FM-001 S2, a value changed in the text editor shows before the document is rendered again (3951.6167ms)
+✔ FM-002 S1, the nearest schema is loaded, and an edit of it shows at the next edit (2421.6773ms)
+✔ FM-002 S2, a document without a type gets two columns and no schema (1239.2257ms)
+✔ FM-003 S1, the fields follow the schema and the badge leads to the first problem (1293.6192ms)
+✔ FM-004 S1, a link field is resolved, reached with the keyboard and followed (1705.704ms)
+✔ FM-004 S2, a link to a missing file is said in its row and counted by the badge (1158.7223ms)
+✔ FM-005 S1, a text field is edited in its cell and the table stays where it was (1564.1095ms)
+✔ FM-006 S1, a key is renamed and its comments are kept (1300.7737ms)
+✔ FM-006 S2, a field added from an open editor is inserted where its row shows (1349.9123ms)
+✔ FM-007 S1, a saved value changes nothing else in a CRLF document (1340.7045ms)
+✔ an untrusted workspace looks up no schema and keeps the fields editable (1250.2505ms)
+✔ without a schema, an object is edited as YAML in a box of at most 20 rows (1370.1124ms)
+✖ the link that has the keyboard keeps it, with its tooltip, when the page updates the table (1517.9849ms)
+✖ a tooltip closed with Escape stays closed when the page updates the table (1532.4272ms)
+✖ a link out of view keeps its tooltip when its focus scrolls the page to it (1215.787ms)
+✔ verifier probe: a body edit after a table patch keeps the loaded page (6018.1734ms)
+ℹ tests 17
+ℹ pass 13
+ℹ fail 4
+ℹ skipped 0
+✖ failing tests:
+✖ FM-001 S2, a value changed in the text editor shows before the document is rendered again (3951.6167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+    actual: undefined,
+    expected: 'set before the edit',
+✖ the link that has the keyboard keeps it, with its tooltip, when the page updates the table (1517.9849ms)
+  AssertionError [ERR_ASSERTION]: after a frontmatter edit, the link has the focus
+    actual: false,
+    expected: true,
+✖ a tooltip closed with Escape stays closed when the page updates the table (1532.4272ms)
+  AssertionError [ERR_ASSERTION]: after a frontmatter edit, the link has the focus
+    actual: false,
+    expected: true,
+✖ a link out of view keeps its tooltip when its focus scrolls the page to it (1215.787ms)
+  AssertionError [ERR_ASSERTION]: the tooltip is still there
+    actual: 0,
+    expected: 1,

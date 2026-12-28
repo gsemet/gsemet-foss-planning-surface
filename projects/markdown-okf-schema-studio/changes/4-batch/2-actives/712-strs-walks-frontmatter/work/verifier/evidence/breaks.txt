@@ -1,0 +1,50 @@
+# temporary breaks in src/, one at a time, never committed (script: breaks.py in work/scratch/verifier)
+== fm001s1 (src/page/features/pageInput.ts): compile=0 bundle=0 test exit=1
+✖ FM-001 S1, the properties are read above the body and folded (38106.2066ms)
+    log: [ "  - waiting for locator('table.okf-properties') to be hidden", '    62 × locator resolved to visible <table class="okf-properties">…</table>' ]
+== fm001s2-c6-no-analysis (src/session/features/frontmatter.ts): compile=0 bundle=0 test exit=1
+✖ FM-001 S2, a value changed in the text editor shows before the document is rendered again (6961.4205ms)
+AssertionError [ERR_ASSERTION]: the table changed before the document was rendered again
+== fm001s2-fix-swapped (src/page/features/frontmatterEditor.ts): compile=0 bundle=0 test exit=1
+✖ FM-001 S2, a value changed in the text editor shows before the document is rendered again (5526.5185ms)
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+== fm002s1 (src/core/frontmatter/schemaRegistry.ts): compile=0 bundle=0 test exit=1
+✖ FM-002 S1, the nearest schema is loaded, and an edit of it shows at the next edit (33627.3936ms)
+Error: Timed out after 30000 ms waiting for locator('tr[data-okf-field="title"]').locator('td.okf-doc') to read "What the task ships.".
+== fm002s2 (src/core/frontmatter/propertiesTable.ts): compile=0 bundle=0 test exit=1
+✖ FM-002 S2, a document without a type gets two columns and no schema (2720.3296ms)
+AssertionError [ERR_ASSERTION]: the keys in the order of the source
+== fm003s1 (src/page/features/pageInput.ts): compile=0 bundle=0 test exit=1
+✖ FM-003 S1, the fields follow the schema and the badge leads to the first problem (32441.9355ms)
+Error: Timed out after 30000 ms waiting for the value of the first problem row to have the focus, in view.
+== fm004s1 (src/session/features/links.ts): compile=0 bundle=0 test exit=1
+✖ FM-004 S1, a link field is resolved, reached with the keyboard and followed (3134.8332ms)
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+== fm004s2 (src/session/features/frontmatter.ts): compile=0 bundle=0 test exit=1
+✖ FM-004 S2, a link to a missing file is said in its row and counted by the badge (33471.7574ms)
+Error: Timed out after 30000 ms waiting for the row to say the file is missing.
+== fm005s1 (src/page/features/frontmatterValueEditor.ts): compile=0 bundle=0 test exit=1
+✖ FM-005 S1, a text field is edited in its cell and the table stays where it was (33081.9041ms)
+Error: Timed out after 30000 ms waiting for the render of the save.
+== fm006s1 (src/core/edits/frontmatterEdit.ts): compile=0 bundle=0 test exit=1
+✖ FM-006 S1, a key is renamed and its comments are kept (32385.0865ms)
+Error: Timed out after 30000 ms waiting for the table to show the new name.
+== fm006s2 (src/core/edits/frontmatterEdit.ts): compile=0 bundle=0 test exit=0
+== fm007s1 (src/core/edits/frontmatterEdit.ts): compile=0 bundle=0 test exit=1
+✖ FM-007 S1, a saved value changes nothing else in a CRLF document (2902.9727ms)
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+== untrusted (src/session/features/frontmatter.ts): compile=0 bundle=0 test exit=1
+✖ an untrusted workspace looks up no schema and keeps the fields editable (2292.5006ms)
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+== linkfix-keep (src/page/features/contentPatch.ts): compile=0 bundle=0 test exit=1
+✖ the link that has the keyboard keeps it, with its tooltip, when the page updates the table (2931.8377ms)
+✖ a tooltip closed with Escape stays closed when the page updates the table (2211.8214ms)
+AssertionError [ERR_ASSERTION]: after a frontmatter edit, the link has the focus
+src after the breaks: clean
+== fm006s2-wrong-place (src/core/edits/frontmatterEdit.ts): compile=0 bundle=0 test exit=1
+✖ FM-006 S2, a field added from an open editor is inserted where its row shows (12175.0279ms)
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+== fm006s2-editor-closed (src/page/features/frontmatterEditor.ts): compile=0 bundle=0 test exit=1
+✖ FM-006 S2, a field added from an open editor is inserted where its row shows (38122.0732ms)
+    log: [ `  - waiting for locator('tr[data-okf-field="depends_on"]').locator('[data-okf-frontmatter-editor]') to be visible` ]
+src after the breaks: clean
