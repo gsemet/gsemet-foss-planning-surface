@@ -13,7 +13,7 @@ BREAKS = [
      [("src/page/features/editMode.ts", "applyEditMode(nextEditMode);\n",
        'applyEditMode(nextEditMode);\n        localStorage.setItem("last-edit", String(nextEditMode));\n'),
       ("src/page/runtime.ts", "? saved?.editMode === true",
-       '? (saved ? saved.editMode === true : localStorage.getItem("last-edit") === "true")')]),
+       '? (saved?.documentId !== undefined ? saved.editMode === true : localStorage.getItem("last-edit") === "true")')]),
     ("004-S2 no save on blur nor flush", E, "text typed just before a link",
      [("src/page/features/blockSourceEditor.ts", 'traceBlur("commit");\n      blockEditor.saveBlockEdit();', 'traceBlur("commit");'),
       ("src/page/features/blockEditor.ts", "flushed = postBlockEditSave(true) === true;", "flushed = false;")]),

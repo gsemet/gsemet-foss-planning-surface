@@ -38,3 +38,5 @@
       + 'Paragraph before the table.\n\n\nName\nValue\n\n\n\n\none\nfirst'
       - 'Paragraph before the table.\n' +
       actual: 'Paragraph before the table.\n\n\nName\nValue\n\n\n\n\none\nfirst',
+002-S2 new preview in last chosen mode (rerun: my first break read the saved state the toolbar hint had already created, so it broke nothing): exit 1; tests 1 pass 0 fail 1
+      AssertionError: a new preview opens in reading mode: 'on' !== 'off'
