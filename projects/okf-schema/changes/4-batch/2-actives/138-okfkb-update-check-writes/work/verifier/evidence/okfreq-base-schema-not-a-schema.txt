@@ -1,0 +1,6 @@
+empty base exit=1 Error: missing requirement schema: <project>\requirements\tiers\_schema\base.schema.yaml
+empty head exit=1 Error: missing requirement schema: <project>\requirements\tiers\_schema\base.schema.yaml
+comment_only base exit=1 Error: missing requirement schema: <project>\requirements\tiers\_schema\base.schema.yaml
+comment_only head exit=1 Error: missing requirement schema: <project>\requirements\tiers\_schema\base.schema.yaml
+list base exit=1 Error: missing requirement schema: <project>\requirements\tiers\_schema\base.schema.yaml
+list head exit=1 Error: missing requirement schema: <project>\requirements\tiers\_schema\base.schema.yaml (W17 <project>\requirements\tiers\_schema\base.schema.yaml: schema file 'base.schema.yaml' cannot be parsed: top-level value must be a mapping, got CommentedSeq)
