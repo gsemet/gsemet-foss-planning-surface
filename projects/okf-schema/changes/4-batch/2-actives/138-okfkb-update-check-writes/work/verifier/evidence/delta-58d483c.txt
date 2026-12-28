@@ -1,0 +1,245 @@
+# base: ['<home>\\Projets\\gsemet-foss-planning-surface\\projects\\okf-schema\\changes\\4-batch\\2-actives\\138-okfkb-update-check-writes\\work\\scratch\\verifier\\base\\src\\okf_schema\\__init__.py', 'cp1252']
+# prev: ['<home>\\Projets\\gsemet-foss-planning-surface\\projects\\okf-schema\\changes\\4-batch\\2-actives\\138-okfkb-update-check-writes\\work\\scratch\\verifier\\prev\\src\\okf_schema\\__init__.py', 'cp1252']
+# head: ['<home>\\Projets\\okf-schema.worktrees\\batch-05-CR-138\\src\\okf_schema\\__init__.py', 'cp1252']
+# PYTHON* variables of a head run: []
+
+## dry runs, redirected
+arrow_title base okfkb update --check: exit=0 writes=1 out=ascii 
+arrow_title prev okfkb update --check: exit=1 writes=0 out=ascii 
+arrow_title head okfkb update --check: exit=1 writes=0 out=ascii  same-as-utf8-terminal=True arrow=False cjk=False would-index=1 hunks=0
+arrow_title base okfkb update --diff: exit=0 writes=1 out=ascii 
+arrow_title prev okfkb update --diff: exit=1 writes=0 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 1280: char
+arrow_title head okfkb update --diff: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=False would-index=0 hunks=1
+arrow_title base okfkb update --check --diff: exit=0 writes=1 out=ascii 
+arrow_title prev okfkb update --check --diff: exit=1 writes=0 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 1280: char
+arrow_title head okfkb update --check --diff: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=False would-index=0 hunks=1
+arrow_title base okfkb update --check --no-links: exit=0 writes=1 out=ascii 
+arrow_title prev okfkb update --check --no-links: exit=1 writes=0 out=ascii 
+arrow_title head okfkb update --check --no-links: exit=1 writes=0 out=ascii  same-as-utf8-terminal=True arrow=False cjk=False would-index=1 hunks=0
+arrow_title base okfkb update --diff --no-links: exit=0 writes=1 out=ascii 
+arrow_title prev okfkb update --diff --no-links: exit=1 writes=0 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 1280: char
+arrow_title head okfkb update --diff --no-links: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=False would-index=0 hunks=1
+arrow_title base okf-schema kb update --check: exit=0 writes=1 out=ascii 
+arrow_title prev okf-schema kb update --check: exit=1 writes=0 out=ascii 
+arrow_title head okf-schema kb update --check: exit=1 writes=0 out=ascii  same-as-utf8-terminal=True arrow=False cjk=False would-index=1 hunks=0
+arrow_title base okf-schema kb update --diff: exit=0 writes=1 out=ascii 
+arrow_title prev okf-schema kb update --diff: exit=0 writes=0 out=utf-8 
+arrow_title head okf-schema kb update --diff: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=False would-index=0 hunks=1
+arrow_title base okf-schema kb update --check --diff: exit=0 writes=1 out=ascii 
+arrow_title prev okf-schema kb update --check --diff: exit=0 writes=0 out=utf-8 
+arrow_title head okf-schema kb update --check --diff: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=False would-index=0 hunks=1
+arrow_title base okf-schema kb update --check --no-links: exit=0 writes=1 out=ascii 
+arrow_title prev okf-schema kb update --check --no-links: exit=1 writes=0 out=ascii 
+arrow_title head okf-schema kb update --check --no-links: exit=1 writes=0 out=ascii  same-as-utf8-terminal=True arrow=False cjk=False would-index=1 hunks=0
+arrow_title base okf-schema kb update --diff --no-links: exit=0 writes=1 out=ascii 
+arrow_title prev okf-schema kb update --diff --no-links: exit=0 writes=0 out=utf-8 
+arrow_title head okf-schema kb update --diff --no-links: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=False would-index=0 hunks=1
+cjk_title base okfkb update --check: exit=0 writes=1 out=ascii 
+cjk_title prev okfkb update --check: exit=1 writes=0 out=ascii 
+cjk_title head okfkb update --check: exit=1 writes=0 out=ascii  same-as-utf8-terminal=True arrow=False cjk=False would-index=1 hunks=0
+cjk_title base okfkb update --diff: exit=0 writes=1 out=ascii 
+cjk_title prev okfkb update --diff: exit=1 writes=0 out=ascii UnicodeEncodeError: 'charmap' codec can't encode characters in position 1270-1271: charact
+cjk_title head okfkb update --diff: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=False cjk=True would-index=0 hunks=1
+cjk_title base okfkb update --check --diff: exit=0 writes=1 out=ascii 
+cjk_title prev okfkb update --check --diff: exit=1 writes=0 out=ascii UnicodeEncodeError: 'charmap' codec can't encode characters in position 1270-1271: charact
+cjk_title head okfkb update --check --diff: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=False cjk=True would-index=0 hunks=1
+cjk_title base okfkb update --check --no-links: exit=0 writes=1 out=ascii 
+cjk_title prev okfkb update --check --no-links: exit=1 writes=0 out=ascii 
+cjk_title head okfkb update --check --no-links: exit=1 writes=0 out=ascii  same-as-utf8-terminal=True arrow=False cjk=False would-index=1 hunks=0
+cjk_title base okfkb update --diff --no-links: exit=0 writes=1 out=ascii 
+cjk_title prev okfkb update --diff --no-links: exit=1 writes=0 out=ascii UnicodeEncodeError: 'charmap' codec can't encode characters in position 1270-1271: charact
+cjk_title head okfkb update --diff --no-links: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=False cjk=True would-index=0 hunks=1
+cjk_title base okf-schema kb update --check: exit=0 writes=1 out=ascii 
+cjk_title prev okf-schema kb update --check: exit=1 writes=0 out=ascii 
+cjk_title head okf-schema kb update --check: exit=1 writes=0 out=ascii  same-as-utf8-terminal=True arrow=False cjk=False would-index=1 hunks=0
+cjk_title base okf-schema kb update --diff: exit=0 writes=1 out=ascii 
+cjk_title prev okf-schema kb update --diff: exit=0 writes=0 out=utf-8 
+cjk_title head okf-schema kb update --diff: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=False cjk=True would-index=0 hunks=1
+cjk_title base okf-schema kb update --check --diff: exit=0 writes=1 out=ascii 
+cjk_title prev okf-schema kb update --check --diff: exit=0 writes=0 out=utf-8 
+cjk_title head okf-schema kb update --check --diff: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=False cjk=True would-index=0 hunks=1
+cjk_title base okf-schema kb update --check --no-links: exit=0 writes=1 out=ascii 
+cjk_title prev okf-schema kb update --check --no-links: exit=1 writes=0 out=ascii 
+cjk_title head okf-schema kb update --check --no-links: exit=1 writes=0 out=ascii  same-as-utf8-terminal=True arrow=False cjk=False would-index=1 hunks=0
+cjk_title base okf-schema kb update --diff --no-links: exit=0 writes=1 out=ascii 
+cjk_title prev okf-schema kb update --diff --no-links: exit=0 writes=0 out=utf-8 
+cjk_title head okf-schema kb update --diff --no-links: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=False cjk=True would-index=0 hunks=1
+cjk_folder base okfkb update --check: exit=1 writes=2 out=ascii UnicodeEncodeError: 'charmap' codec can't encode characters in position 187-188: character
+cjk_folder prev okfkb update --check: exit=1 writes=0 out=ascii UnicodeEncodeError: 'charmap' codec can't encode characters in position 188-189: character
+cjk_folder head okfkb update --check: exit=1 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=False cjk=True would-index=2 hunks=0
+cjk_folder base okfkb update --diff: exit=1 writes=2 out=ascii UnicodeEncodeError: 'charmap' codec can't encode characters in position 179-180: character
+cjk_folder prev okfkb update --diff: exit=1 writes=0 out=ascii UnicodeEncodeError: 'charmap' codec can't encode characters in position 532-533: character
+cjk_folder head okfkb update --diff: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=False cjk=True would-index=0 hunks=3
+cjk_folder base okfkb update --check --diff: exit=1 writes=2 out=ascii UnicodeEncodeError: 'charmap' codec can't encode characters in position 179-180: character
+cjk_folder prev okfkb update --check --diff: exit=1 writes=0 out=ascii UnicodeEncodeError: 'charmap' codec can't encode characters in position 532-533: character
+cjk_folder head okfkb update --check --diff: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=False cjk=True would-index=0 hunks=3
+cjk_folder base okfkb update --check --no-links: exit=1 writes=2 out=ascii UnicodeEncodeError: 'charmap' codec can't encode characters in position 177-178: character
+cjk_folder prev okfkb update --check --no-links: exit=1 writes=0 out=ascii UnicodeEncodeError: 'charmap' codec can't encode characters in position 188-189: character
+cjk_folder head okfkb update --check --no-links: exit=1 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=False cjk=True would-index=2 hunks=0
+cjk_folder base okfkb update --diff --no-links: exit=1 writes=2 out=ascii UnicodeEncodeError: 'charmap' codec can't encode characters in position 177-178: character
+cjk_folder prev okfkb update --diff --no-links: exit=1 writes=0 out=ascii UnicodeEncodeError: 'charmap' codec can't encode characters in position 532-533: character
+cjk_folder head okfkb update --diff --no-links: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=False cjk=True would-index=0 hunks=2
+cjk_folder base okf-schema kb update --check: exit=1 writes=2 out=utf-8 
+cjk_folder prev okf-schema kb update --check: exit=1 writes=0 out=utf-8 
+cjk_folder head okf-schema kb update --check: exit=1 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=False cjk=True would-index=2 hunks=0
+cjk_folder base okf-schema kb update --diff: exit=0 writes=2 out=utf-8 
+cjk_folder prev okf-schema kb update --diff: exit=0 writes=0 out=utf-8 
+cjk_folder head okf-schema kb update --diff: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=False cjk=True would-index=0 hunks=3
+cjk_folder base okf-schema kb update --check --diff: exit=0 writes=2 out=utf-8 
+cjk_folder prev okf-schema kb update --check --diff: exit=0 writes=0 out=utf-8 
+cjk_folder head okf-schema kb update --check --diff: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=False cjk=True would-index=0 hunks=3
+cjk_folder base okf-schema kb update --check --no-links: exit=0 writes=2 out=utf-8 
+cjk_folder prev okf-schema kb update --check --no-links: exit=1 writes=0 out=utf-8 
+cjk_folder head okf-schema kb update --check --no-links: exit=1 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=False cjk=True would-index=2 hunks=0
+cjk_folder base okf-schema kb update --diff --no-links: exit=0 writes=2 out=utf-8 
+cjk_folder prev okf-schema kb update --diff --no-links: exit=0 writes=0 out=utf-8 
+cjk_folder head okf-schema kb update --diff --no-links: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=False cjk=True would-index=0 hunks=2
+superseded base okfkb update --check: exit=1 writes=1 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 35: charac
+superseded prev okfkb update --check: exit=1 writes=0 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 35: charac
+superseded head okfkb update --check: exit=1 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=False would-index=1 hunks=0
+superseded base okfkb update --diff: exit=1 writes=2 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 35: charac
+superseded prev okfkb update --diff: exit=1 writes=0 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 35: charac
+superseded head okfkb update --diff: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=False would-index=0 hunks=5
+superseded base okfkb update --check --diff: exit=1 writes=1 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 35: charac
+superseded prev okfkb update --check --diff: exit=1 writes=0 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 35: charac
+superseded head okfkb update --check --diff: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=False would-index=0 hunks=5
+superseded base okfkb update --check --no-links: exit=1 writes=1 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 35: charac
+superseded prev okfkb update --check --no-links: exit=1 writes=0 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 35: charac
+superseded head okfkb update --check --no-links: exit=1 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=False would-index=1 hunks=0
+superseded base okfkb update --diff --no-links: exit=1 writes=2 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 35: charac
+superseded prev okfkb update --diff --no-links: exit=1 writes=0 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 35: charac
+superseded head okfkb update --diff --no-links: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=False would-index=0 hunks=2
+superseded base okf-schema kb update --check: exit=1 writes=1 out=utf-8 
+superseded prev okf-schema kb update --check: exit=1 writes=0 out=utf-8 
+superseded head okf-schema kb update --check: exit=1 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=False would-index=1 hunks=0
+superseded base okf-schema kb update --diff: exit=0 writes=2 out=utf-8 
+superseded prev okf-schema kb update --diff: exit=0 writes=0 out=utf-8 
+superseded head okf-schema kb update --diff: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=False would-index=0 hunks=5
+superseded base okf-schema kb update --check --diff: exit=0 writes=1 out=utf-8 
+superseded prev okf-schema kb update --check --diff: exit=0 writes=0 out=utf-8 
+superseded head okf-schema kb update --check --diff: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=False would-index=0 hunks=5
+superseded base okf-schema kb update --check --no-links: exit=0 writes=1 out=utf-8 
+superseded prev okf-schema kb update --check --no-links: exit=1 writes=0 out=utf-8 
+superseded head okf-schema kb update --check --no-links: exit=1 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=False would-index=1 hunks=0
+superseded base okf-schema kb update --diff --no-links: exit=0 writes=2 out=utf-8 
+superseded prev okf-schema kb update --diff --no-links: exit=0 writes=0 out=utf-8 
+superseded head okf-schema kb update --diff --no-links: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=False would-index=0 hunks=2
+superseded_cjk base okfkb update --check: exit=1 writes=1 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u65e7' in position 28: charac
+superseded_cjk prev okfkb update --check: exit=1 writes=0 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u65e7' in position 28: charac
+superseded_cjk head okfkb update --check: exit=1 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=True would-index=1 hunks=0
+superseded_cjk base okfkb update --diff: exit=1 writes=2 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u65e7' in position 28: charac
+superseded_cjk prev okfkb update --diff: exit=1 writes=0 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u65e7' in position 28: charac
+superseded_cjk head okfkb update --diff: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=True would-index=0 hunks=5
+superseded_cjk base okfkb update --check --diff: exit=1 writes=1 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u65e7' in position 28: charac
+superseded_cjk prev okfkb update --check --diff: exit=1 writes=0 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u65e7' in position 28: charac
+superseded_cjk head okfkb update --check --diff: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=True would-index=0 hunks=5
+superseded_cjk base okfkb update --check --no-links: exit=1 writes=1 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u65e7' in position 28: charac
+superseded_cjk prev okfkb update --check --no-links: exit=1 writes=0 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u65e7' in position 28: charac
+superseded_cjk head okfkb update --check --no-links: exit=1 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=True would-index=1 hunks=0
+superseded_cjk base okfkb update --diff --no-links: exit=1 writes=2 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u65e7' in position 28: charac
+superseded_cjk prev okfkb update --diff --no-links: exit=1 writes=0 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u65e7' in position 28: charac
+superseded_cjk head okfkb update --diff --no-links: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=True would-index=0 hunks=2
+superseded_cjk base okf-schema kb update --check: exit=1 writes=1 out=utf-8 
+superseded_cjk prev okf-schema kb update --check: exit=1 writes=0 out=utf-8 
+superseded_cjk head okf-schema kb update --check: exit=1 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=True would-index=1 hunks=0
+superseded_cjk base okf-schema kb update --diff: exit=0 writes=2 out=utf-8 
+superseded_cjk prev okf-schema kb update --diff: exit=0 writes=0 out=utf-8 
+superseded_cjk head okf-schema kb update --diff: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=True would-index=0 hunks=5
+superseded_cjk base okf-schema kb update --check --diff: exit=0 writes=1 out=utf-8 
+superseded_cjk prev okf-schema kb update --check --diff: exit=0 writes=0 out=utf-8 
+superseded_cjk head okf-schema kb update --check --diff: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=True would-index=0 hunks=5
+superseded_cjk base okf-schema kb update --check --no-links: exit=0 writes=1 out=utf-8 
+superseded_cjk prev okf-schema kb update --check --no-links: exit=1 writes=0 out=utf-8 
+superseded_cjk head okf-schema kb update --check --no-links: exit=1 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=True would-index=1 hunks=0
+superseded_cjk base okf-schema kb update --diff --no-links: exit=0 writes=2 out=utf-8 
+superseded_cjk prev okf-schema kb update --diff --no-links: exit=0 writes=0 out=utf-8 
+superseded_cjk head okf-schema kb update --diff --no-links: exit=0 writes=0 out=utf-8  same-as-utf8-terminal=True arrow=True cjk=True would-index=0 hunks=2
+
+## real update, then --check, redirected
+arrow_title base: update exit=0 out=ascii  | --check after: exit=0 
+arrow_title prev: update exit=0 out=ascii  | --check after: exit=0 
+arrow_title head: update exit=0 out=ascii  | --check after: exit=0 
+arrow_title: head files equal to base=True
+cjk_title base: update exit=0 out=ascii  | --check after: exit=0 
+cjk_title prev: update exit=0 out=ascii  | --check after: exit=0 
+cjk_title head: update exit=0 out=ascii  | --check after: exit=0 
+cjk_title: head files equal to base=True
+cjk_folder base: update exit=1 out=ascii UnicodeEncodeError: 'charmap' codec can't encode characters in position 183-184: character | --check after: exit=1 UnicodeEncodeError: 'charmap' codec can't encode characters in position 177-178: character
+cjk_folder prev: update exit=1 out=ascii UnicodeEncodeError: 'charmap' codec can't encode characters in position 183-184: character | --check after: exit=1 UnicodeEncodeError: 'charmap' codec can't encode characters in position 177-178: character
+cjk_folder head: update exit=0 out=utf-8  | --check after: exit=0 
+cjk_folder: head files equal to base=True
+superseded base: update exit=1 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 35: charac | --check after: exit=0 
+superseded prev: update exit=1 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 35: charac | --check after: exit=0 
+superseded head: update exit=0 out=utf-8  | --check after: exit=0 
+superseded: head files equal to base=True
+superseded_cjk base: update exit=1 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u65e7' in position 28: charac | --check after: exit=1 UnicodeEncodeError: 'charmap' codec can't encode character '\u65b0' in position 181: chara
+superseded_cjk prev: update exit=1 out=ascii UnicodeEncodeError: 'charmap' codec can't encode character '\u65e7' in position 28: charac | --check after: exit=1 UnicodeEncodeError: 'charmap' codec can't encode character '\u65b0' in position 181: chara
+superseded_cjk head: update exit=0 out=utf-8  | --check after: exit=0 
+superseded_cjk: head files equal to base=True
+
+## okf-schema, bytes prev (927125b) against head
+okf-schema --help: identical=True exit=0 out=ascii err=ascii 
+okf-schema --version: identical=True exit=0 out=ascii err=ascii 
+okf-schema lint --help: identical=True exit=0 out=ascii err=ascii 
+okf-schema kb --help: identical=True exit=0 out=ascii err=ascii 
+okf-schema kb update --help: identical=True exit=0 out=utf-8 err=ascii 
+okf-schema validate --path {kb}: identical=True exit=1 out=utf-8 err=utf-8 
+okf-schema validate: identical=True exit=2 out=ascii err=ascii 
+okf-schema lint --check {kb}: identical=True exit=2 out=ascii err=ascii 
+okf-schema lint --diff {kb}: identical=True exit=2 out=ascii err=ascii 
+okf-schema index --path {kb}: identical=True exit=0 out=ascii err=ascii 
+okf-schema kb validate {kb}: identical=True exit=1 out=utf-8 err=utf-8 
+okf-schema kb get concepts/新.md {kb}: identical=True exit=0 out=utf-8 err=ascii 
+okf-schema kb search 缓存 {kb}: identical=True exit=0 out=utf-8 err=ascii 
+okf-schema kb update {kb} --diff: identical=True exit=0 out=utf-8 err=utf-8 
+okf-schema kb update {kb}: identical=True exit=0 out=utf-8 err=utf-8 
+okf-schema no-such-command-→: identical=True exit=2 out=ascii err=utf-8 
+
+## okfkb on text that cp1252 holds (e acute, em dash), redirected
+okfkb update {kb} --diff: exit base=0 head=0 out base=not-utf-8 head=utf-8 same-text=False
+okfkb get concepts/e.md {kb}: exit base=0 head=0 out base=not-utf-8 head=utf-8 same-text=True
+okfkb update {kb} --check: exit base=1 head=1 out base=ascii head=ascii same-text=False
+
+## lone surrogate in a file name or a YAML value
+surrogate_file base okfkb update --check: exit=1 UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 856: surroga
+surrogate_file prev okfkb update --check: exit=1 
+surrogate_file head okfkb update --check: exit=1 UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 184: surroga
+surrogate_file base okf-schema kb update --check: exit=1 UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 856: surroga
+surrogate_file prev okf-schema kb update --check: exit=1 UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 184: surroga
+surrogate_file head okf-schema kb update --check: exit=1 UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 184: surroga
+surrogate_file base okfkb validate : exit=1 
+surrogate_file prev okfkb validate : exit=1 
+surrogate_file head okfkb validate : exit=1 UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 184: surroga
+surrogate_file base okf-schema kb validate : exit=1 UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 184: surroga
+surrogate_file prev okf-schema kb validate : exit=1 UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 184: surroga
+surrogate_file head okf-schema kb validate : exit=1 UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 184: surroga
+surrogate_title base okfkb update --check: exit=1 UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 854: surroga
+surrogate_title prev okfkb update --check: exit=1 
+surrogate_title head okfkb update --check: exit=1 
+surrogate_title base okf-schema kb update --check: exit=1 UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 854: surroga
+surrogate_title prev okf-schema kb update --check: exit=1 
+surrogate_title head okf-schema kb update --check: exit=1 
+surrogate_title base okfkb validate : exit=1 
+surrogate_title prev okfkb validate : exit=1 
+surrogate_title head okfkb validate : exit=1 
+surrogate_title base okf-schema kb validate : exit=1 
+surrogate_title prev okf-schema kb validate : exit=1 
+surrogate_title head okf-schema kb validate : exit=1 
+
+## okfreq: base.schema.yaml that is there, or not
+absent base: exit=1 line=yes W17=False
+absent head: exit=1 line=yes W17=False
+empty base: exit=1 line=yes W17=False
+empty head: exit=1 line=yes W17=False
+comment_only base: exit=1 line=yes W17=False
+comment_only head: exit=1 line=yes W17=False
+blank base: exit=1 line=yes W17=False
+blank head: exit=1 line=yes W17=False
+marker_only base: exit=1 line=yes W17=False
+marker_only head: exit=1 line=yes W17=False
+list base: exit=1 line=yes W17=False
+list head: exit=1 line=yes W17=True
+scalar base: exit=1 line=yes W17=False
+scalar head: exit=1 line=yes W17=True
+empty_mapping base: exit=1 line=yes W17=False
+empty_mapping head: exit=1 line=yes W17=False

@@ -1,0 +1,11 @@
+prev stdout/stderr error handler after importing okfkb.cli: surrogateescape backslashreplace
+head stdout/stderr error handler after importing okfkb.cli: strict strict
+lone-surrogate file name, base okfkb update: exit=1 UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 856: surroga
+lone-surrogate file name, prev okfkb update: exit=1 UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 856: surroga
+lone-surrogate file name, head okfkb update: exit=1 UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 856: surroga
+lone-surrogate file name, base okfkb validate: exit=1 
+lone-surrogate file name, prev okfkb validate: exit=1 
+lone-surrogate file name, head okfkb validate: exit=1 UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 179: surroga
+okf-schema lint --check --path: identical=True exit=1  "  WARNING [W3] No provenance timestamp in '<home>\\Projets\\gsemet-foss-pl"
+okf-schema lint --diff --path: identical=True exit=0  "  WARNING [W3] No provenance timestamp in '<home>\\Projets\\gsemet-foss-pl"
+okf-schema validate --path: identical=True exit=0  "  WARNING [W3] No provenance timestamp in '<home>\\Projets\\gsemet-foss-pl"

@@ -1,7 +1,7 @@
 imported: <scratch>\base\src\okf_schema\__init__.py
 ============================= test session starts =============================
 platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.6.0
-rootdir: C:\Users\gaeta\Projets\okf-schema.worktrees\batch-05-CR-138
+rootdir: <home>\Projets\okf-schema.worktrees\batch-05-CR-138
 configfile: pyproject.toml
 plugins: cov-7.1.0, mock-3.15.1, xdist-3.8.0
 collected 25 items

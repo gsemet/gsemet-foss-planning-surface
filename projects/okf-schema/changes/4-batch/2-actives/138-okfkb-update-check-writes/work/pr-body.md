@@ -6,7 +6,7 @@
 - `--diff` also shows the diff of each index that would change and of each link that would be rewritten; it still exits 0.
 - `okfreq`: when `tiers/_schema/base.schema.yaml` exists but cannot be read, the `missing requirement schema` line now names the cause (`W17`).
 - `okfkb` output that is redirected or captured on Windows is now UTF-8, so titles with arrows or CJK text no longer crash `--check` or `--diff`. This applies to accented text too.
-- A real `okfkb update` and `okf-schema index` are meant to behave as before.
+- A real `okfkb update` and `okf-schema index` write the same files as before (compared with the base at 927125b).
 
 ## Type of Change
 
@@ -28,6 +28,7 @@
 - With a chain of superseded concepts, `--check` can still exit 1 after one real run. A run moves a link one step along the chain, so another run has something left to do; what a real run writes is not changed here.
 - Right after `okfkb init`, `--check` exits 1 until the first update, which adds the marked zone to the root `index.md`. It exited 0 before.
 - `Would lint:` is computed from the files as they are, so after rewriting a link the real run can lint more files than listed. The exit code is still 1.
+- `okfkb validate` on a broken file whose name is not valid Unicode now ends with a `UnicodeEncodeError` traceback instead of printing the name. The exit code is 1 in both cases.
 
 ## Internal references
 
