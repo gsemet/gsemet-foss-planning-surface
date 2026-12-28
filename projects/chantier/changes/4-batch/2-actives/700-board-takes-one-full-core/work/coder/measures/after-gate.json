@@ -1,0 +1,96 @@
+{
+ "window_s": 90.1,
+ "process_cpu_s": 1.734,
+ "percent_of_one_core": 1.93,
+ "threads_percent": {
+  "PushThread._run": 1.2,
+  "main (event loop)": 0.29,
+  "PlanSyncThread._run": 0.23,
+  "measure": 0.07,
+  "FileWatchThread._run": 0.05,
+  "Seats._loop": 0.03,
+  "ForgeThread._run": 0.03,
+  "native (not a Python thread)": 0.02,
+  "WorkerThread": 0.0
+ },
+ "case": "gate",
+ "build": "after",
+ "start_s": 2.3,
+ "connections": [
+  {
+   "client": "web page",
+   "topics": [
+    "board",
+    "project:big"
+   ],
+   "events": {
+    "board": 3
+   }
+  },
+  {
+   "client": "web page",
+   "topics": [
+    "board",
+    "project:big",
+    "costs:big",
+    "prs:big"
+   ],
+   "events": {
+    "board": 3
+   }
+  },
+  {
+   "client": "web page",
+   "topics": [
+    "board",
+    "history:*",
+    "events:big"
+   ],
+   "events": {
+    "board": 3
+   }
+  },
+  {
+   "client": "watcher",
+   "topics": [
+    "events:big"
+   ],
+   "events": {}
+  },
+  {
+   "client": "watcher",
+   "topics": [
+    "events:p1"
+   ],
+   "events": {}
+  },
+  {
+   "client": "watcher",
+   "topics": [
+    "events:p2"
+   ],
+   "events": {}
+  },
+  {
+   "client": "watcher",
+   "topics": [
+    "events:p3"
+   ],
+   "events": {}
+  },
+  {
+   "client": "watcher",
+   "topics": [
+    "events:p4"
+   ],
+   "events": {}
+  }
+ ],
+ "refused": [],
+ "board_log": [
+  "board on http://127.0.0.1:57129/?k=... over <test root>/surface",
+  "read-only: http://127.0.0.1:57129/?k=... (it shows the board and acts on nothing; it can be shared)",
+  "board: watches the planning files",
+  "planning sync: syncing"
+ ]
+}

@@ -35,14 +35,14 @@ Each of the four paths is now walked twice by real clicks and key presses, on a 
 - `src/page/features/textControls.ts`: an embedded page runs the editing command of the default key itself.
 - `test/page/hostHandBack.test.ts`: unit tests of that behaviour, and of VS Code keeping the command to itself.
 - `test/host-web/studioInChromium.test.ts`, `test/embed/editing.test.ts`, `test/embed/sampleHarness.ts`: the walks completed; scripted `fill`, `blur()` and selections replaced by real keys and double clicks; the test-page walks are marked as testing the four paths.
-- Test markers that named another scenario are moved or removed (notices and pickers, engines, message classes, settings, and two markers of the embed use case itself).
+- Test markers that named another scenario of a software requirement are moved or removed (image addresses, notices and pickers, the content policy, message classes), and one is added (a refused unknown theme).
 - Requirements (two editing requirements and the guidelines) and the testing documentation say the same.
 
 ## Impacts
 
 In a web application that embeds the Studio, the Copilot canvas included, undo, redo, select all and delete line now work in text boxes. VS Code behaves as before.
 
-No screenshot: the change is in what keys do; nothing is drawn differently. In Chromium, the five keys changed nothing in a block or a cell text box before the change, and act after it.
+No visual change: the change is in what keys do; nothing is drawn differently. In Chromium, the five keys changed nothing in a block or a cell text box before the change, and act after it.
 
 ## Blast radius
 
@@ -53,14 +53,14 @@ Grade: **1**. The code change is one branch taken only by an embedded page; a pl
 - [x] New or changed tests (the new unit test of the embedded page fails on the previous code; each walk fails when its path is broken on purpose)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check` at 82a163c (carried from a784667) passed every step but the unit tests (9000 pass, 1 fail, a picture-frame geometry test that this change does not touch and that passes when run alone, on a heavily loaded machine; the unit tests passed in CI before the last rebase, which changed no file)
+- [ ] Local gates: `just check` at 82a163c (carried from a784667) passed every step but the unit tests (9000 pass, 1 fail, a picture-frame geometry test that this change does not touch and that passes when run alone, on a heavily loaded machine; the unit tests pass in CI at 82a163c)
 - [x] Review at 82a163c (carried from a784667)
-- [ ] CI green
+- [x] CI green at 82a163c ([run](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52270761260)); the jobs that start a real VS Code did not run for this pull request
 
 <details>
 <summary>Evidence of the walks</summary>
 
-Each walk was run against a temporary, uncommitted break of the product:
+At a784667 (carried: same files as the head), each walk was run against a temporary, uncommitted break of the product:
 
 | Path | Break | Both walks fail at |
 | --- | --- | --- |
@@ -102,8 +102,8 @@ Every line below is asserted on the test page and on the packed package.
 - Scripted `fill`, `blur()` and selections became typing, Ctrl+Enter and double clicks.
 - Added: the typed text is not yet written when the application calls; the lists of reports are exact; Reload reports nothing; in limited mode a comment is added; in read-only mode the Edit button is absent and a click on the checkbox changes nothing; after dispose no worker is left and the new Studio shows the saved text.
 - The mode-change and dispose walks no longer use the sample's Dispose button or its log for the order of reports: the order is read around the call.
-- Markers moved: new image address (notices and pickers, scenario 7); validator compiles nothing (engines, scenario 3); a settings test on an unknown theme also marks scenario 4; a rendering test marks the edit path instead of the dispose path, with a new assertion.
-- Markers removed: one reply test no longer marks the edit-save scenario, and one image test no longer marks the dispose path. Other tests keep both.
+- Markers moved: the new image address test marks notices and pickers; the validator tests mark the scenario on schema validation under the content policy; a rendering test marks "the address of an image comes from the application" instead of "an address on a new origin widens the policy", with a new assertion. Marker added: a settings test marks the refusal of an unknown theme.
+- Markers removed: one reply test no longer marks the scenario on message classes, and one image test no longer marks "an address on a new origin widens the policy". Other tests keep both.
 
 </details>
 
@@ -115,7 +115,7 @@ Every line below is asserted on the test page and on the packed package.
 | [`visual`](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52253607648/job/161590740620) (test page) | 8 min 22 s | 8 min 31 s | 12 min |
 | [`embed`](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52253607648/job/161590400336) (packed package) | 2 min 50 s | 2 min 45 s | 15 min |
 
-None of the walks was skipped.
+None of the walks was skipped. Times and logs carried from a784667 (same files as the head).
 
 </details>
 
