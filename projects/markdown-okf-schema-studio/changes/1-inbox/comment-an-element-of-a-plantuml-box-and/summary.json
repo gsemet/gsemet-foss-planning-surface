@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Comment an element of a PlantUML box-and-arrow diagram",
-  "summary": "Comment one box, arrow or group of a PlantUML sequence, class, state, component, use case or deployment diagram, in the document or a .puml file, as on Mermaid. Stacked on the Mermaid half; batch-16, 1.19.0. Specification written, 5 questions open.",
+  "summary": "Click a box, an arrow or a group of a PlantUML diagram (six types, written in the document or in a .puml file) to comment it. Specification revised with all answers; stacked on the .mmd files change. Only the built-in engine is proven. One open question: includes with a JAR.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "848f4d65b0781ef8dca83d17ecab2021bde1e96a29acc70c4604eca8c37b7b6c",
-    "02-answers.md": "c192174585bc5b157705241586890fef07de16254c592d3b0e2858337c6eef89",
-    "03-change-spec.md": "8db8d96d4aa78b8b740d16c50a7dbf24640c1b87906e7145e8cf0f0fcf7d5b10",
+    "02-answers.md": "f3987e730a716e3fcb5d0aa341c5ac58e25b3e9ac0c650d1ead3e8a85e60d7f7",
+    "03-change-spec.md": "6d1e57d7af343fc90967d59752626209d5c07435eaf7f0712642a83fc6bf8bef",
     "intake/request.md": "e82542766234e13ca3bfe275c6da1d7050256013978c80a1fee6326de5e97924"
   },
-  "summarized": "2026-12-27T22:41:50Z"
+  "summarized": "2026-12-28T09:10:32Z"
 }

@@ -1,15 +1,16 @@
 {
   "schema": 1,
   "title": "Comment an element of a Mermaid diagram kept in a .mmd file",
-  "summary": "Grilled. Element comments on a Mermaid diagram in a .mmd file, the file never written. Stacked on the four new types, before PlantUML. For 1.19.0, batch-16. Specification being written.",
+  "summary": "A reviewer clicks a box, arrow or group of a diagram drawn from a .mmd file and comments it; the thread stays in the Markdown document and the file is never written. A click beside still opens the file. Specification written; two questions open: the order with CR-728, and one click case.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "e01604e78b8382539fc14ec036950f118d595cd05afd9c76084e586a7018975a",
     "02-answers.md": "2949ab347e3d0e1806fae90f18e8feb03a012461cab3ec5ae50ceb3794b28ca1",
+    "03-change-spec.md": "6fdc01a0885e5a69f5eb2ff58346b2bdbb711f57f2a39e5b321e89c74c88974d",
     "intake/request.md": "102cb6e561e24c4a6b304db21f9ff57df8db7212389fb11a4538d78e366db3c4",
     "intake/spec-before-split.md": "c79abbcc3d89aff0c02d53a5613f644384a6b384e79399e50c08408a42e7b275"
   },
-  "summarized": "2026-12-28T09:02:48Z"
+  "summarized": "2026-12-28T09:10:48Z"
 }
