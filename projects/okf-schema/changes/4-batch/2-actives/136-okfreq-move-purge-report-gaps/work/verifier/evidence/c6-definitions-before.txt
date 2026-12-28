@@ -1,0 +1,33 @@
+# c6-definitions, before: 727a8bf (base)
+
+$ okfreq move SwRS-DEMO-CORE-004 --scope export --yes
+SwRS-DEMO-CORE-004 -> SwRS-DEMO-EXPORT-001 (scope core -> export)
+  requirements/tiers/swrs/core/SwRS-DEMO-CORE-004.md
+  -> requirements/tiers/swrs/export/SwRS-DEMO-EXPORT-001.md
+Requirements that name it: 2
+  requirements/tiers/strs/core/StRS-DEMO-CORE-001.md
+  requirements/tiers/swrs/core/SwRS-DEMO-CORE-006.md
+Markers: 0 in 0 files
+Cited elsewhere, not changed: 0
+Moved 1 requirement. Trace check: OK: 3 requirements before, 3 after, 1 mapped; files, marker counts and scenario fragments are the same.
+Mapping: requirements/mappings/move-2026-12-28-1.yml
+Run okfreq update-coverage and okfreq lint to refresh generated fields and indexes.
+[exit 0]
+
+--- requirements/tiers/swrs/core/SwRS-DEMO-CORE-006.md after the run
+Links [a] [b] [c] [d] [t].
+
+[a]:
+SwRS-DEMO-EXPORT-001.md
+
+> [b]: SwRS-DEMO-EXPORT-001.md
+
+- [c]: SwRS-DEMO-EXPORT-001.md
+
+- item
+
+    [d]: SwRS-DEMO-EXPORT-001.md
+
+>	[t]: SwRS-DEMO-EXPORT-001.md
+
+

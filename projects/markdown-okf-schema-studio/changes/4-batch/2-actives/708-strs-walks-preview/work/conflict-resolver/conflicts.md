@@ -1,7 +1,17 @@
-# CR-708 rebase onto CR-707 (ffbc3e8d): done, 5d1c302a -> 8377d70b, 5 commits, messages and authors identical, not pushed
-gate: `npx tsc --noEmit`: exit 0; `uv run --no-sync --group requirements python scripts/requirements_log.py --check requirements/tiers/log.md`: passed at each of the 5 commits
-not run (ordered): `just check`, tests. The adapted preview walks have never run. No conflict markers; no duplicate log, CHANGELOG or test:breakout entry.
+# CR-708 rebase onto 94a63415 (main ef8600c1): done, 6930ae4d -> 031d0945, 5 commits, messages kept, not pushed
+gate: `npm run compile` (tsc -p ., src and test): passed; `uv run --no-sync --group requirements python scripts/requirements_log.py --check requirements/tiers/log.md`: passed (both at 031d0945 only)
+not run: `just check`, tests. No conflict markers, no merge commit, tree clean, contains origin/main.
 open: none
+
+## 67ff9070 (was b67b5548) test: walk every preview use case
+- `CHANGELOG.md`, Unreleased: both sides kept, CR-713 walks-embed entry (main) then the two CR-708 entries.
+
+## 9f8b7fe0 (was 55d5ff43) test: match two preview requirements
+- `CHANGELOG.md`: CR-713 entry kept; the CR-708 link entry takes this commit's longer wording (external link), which replaces the shorter line rather than duplicating it.
+
+The other three commits applied without conflict; `git range-diff` shows their patches unchanged, and the two above differ only in CHANGELOG.md context.
+
+# Earlier rebase (onto CR-707 ffbc3e8d, 5d1c302a -> 8377d70b), kept for reference
 
 ## 9a790ba9 (was 9ddaf848) test: walk every preview use case
 - `.github/workflows/ci.yml` matrix: union of both lists, in the order of `test/shared/e2eGroups.ts`.
@@ -15,6 +25,6 @@ open: none
 - `requirements/tiers/log.md` (auto-merged, not a conflict): restored the lost blank line before the CR-708 heading; the check failed without it.
 
 ## 8377d70b (was 5d1c302a) ci: stop a hung acceptance run sooner
-- `ci.yml`: job `diagrams && 12 || 5`, test step `diagrams && 7 || 4`; comment cites both runs. The 13 shards have not run together.
+- `ci.yml`: job `diagrams && 12 || 5`, test step `diagrams && 7 || 4`; comment cites both runs.
 - `.agents/guidelines/ci.guidelines.md`: states those limits.
 - `CONTRIBUTING.md`: 4 min and `diagrams` 7; CR-707's deadline sentence, with CR-708's 3-minute step budget case added.

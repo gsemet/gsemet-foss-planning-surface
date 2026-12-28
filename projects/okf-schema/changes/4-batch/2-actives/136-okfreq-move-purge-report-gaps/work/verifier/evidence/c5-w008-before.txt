@@ -1,0 +1,12 @@
+# c5-w008, before: 727a8bf (base)
+
+$ okfreq move SwRS-DEMO-CORE-004 --scope export
+SwRS-DEMO-CORE-004 -> SwRS-DEMO-EXPORT-001 (scope core -> export)
+  requirements/tiers/swrs/core/SwRS-DEMO-CORE-004.md
+  -> requirements/tiers/swrs/export/SwRS-DEMO-EXPORT-001.md
+Requirements that name it: 1
+  requirements/tiers/strs/core/StRS-DEMO-CORE-001.md
+Markers: 0 in 0 files
+Cited elsewhere, not changed: 0
+Nothing was written. Pass --yes to apply.
+[exit 0]

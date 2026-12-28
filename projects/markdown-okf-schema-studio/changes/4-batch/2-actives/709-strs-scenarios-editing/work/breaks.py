@@ -49,7 +49,7 @@ for name, source, old, new, tests in spec["BREAKS"]:
         print(f"== {name}: {'STILL PASSES' if code == 0 else 'fails'}")
         tail = output.split("failing tests:", 1)
         if code != 0 and len(tail) == 2:
-            for block in re.split(r"\n(?=test at )", tail[1].strip())[:6]:
+            for block in re.split(r"\n(?=test at )", tail[1].strip())[:12]:
                 lines = [line.strip() for line in block.splitlines()]
                 title = next((line for line in lines if line.startswith("\u2716")), "")
                 start = next((i for i, line in enumerate(lines) if "Error" in line), None)

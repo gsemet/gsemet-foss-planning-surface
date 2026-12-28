@@ -1,0 +1,24 @@
+# c2-move-other-case, after: 0223a19 (head)
+
+$ okfreq move SwRS-DEMO-CORE-004 --scope export --yes
+SwRS-DEMO-CORE-004 -> SwRS-DEMO-EXPORT-001 (scope core -> export)
+  requirements/tiers/swrs/core/SwRS-DEMO-CORE-004.md
+  -> requirements/tiers/swrs/export/SwRS-DEMO-EXPORT-001.md
+Requirements that name it: 1
+  requirements/tiers/strs/core/StRS-DEMO-CORE-001.md
+Markers: 1 in 1 file
+  tests/test_export.py: 1
+Cited elsewhere, not changed: 1
+  docs/export.md:1: swrs-demo-core-004
+Moved 1 requirement. Trace check: OK: 2 requirements before, 2 after, 1 mapped; files, marker counts and scenario fragments are the same.
+Mapping: requirements/mappings/move-2026-12-28-1.yml
+Run okfreq update-coverage and okfreq lint to refresh generated fields and indexes.
+[exit 0]
+
+--- tests/test_export.py after the run
+# @tests_req SwRS-DEMO-EXPORT-001#S1
+
+
+--- docs/export.md after the run
+See swrs-demo-core-004.
+

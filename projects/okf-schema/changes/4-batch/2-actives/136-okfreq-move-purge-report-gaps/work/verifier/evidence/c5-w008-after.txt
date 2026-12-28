@@ -1,0 +1,13 @@
+# c5-w008, after: 0223a19 (head)
+
+$ okfreq move SwRS-DEMO-CORE-004 --scope export
+SwRS-DEMO-CORE-004 -> SwRS-DEMO-EXPORT-001 (scope core -> export)
+  requirements/tiers/swrs/core/SwRS-DEMO-CORE-004.md
+  -> requirements/tiers/swrs/export/SwRS-DEMO-EXPORT-001.md
+Requirements that name it: 1
+  requirements/tiers/strs/core/StRS-DEMO-CORE-001.md
+Markers: 0 in 0 files
+W008 requirements/tiers/swrs/export/SwRS-DEMO-EXPORT-001.md: SwRS-DEMO-EXPORT-001 has a known_deviation, but its scope export follows no standard. Name the standard in scopes.export.follows of config.yml, or remove the field.
+Cited elsewhere, not changed: 0
+Nothing was written. Pass --yes to apply.
+[exit 0]

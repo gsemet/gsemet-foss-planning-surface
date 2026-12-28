@@ -1,0 +1,12 @@
+# c4-purge-other-case, after: 0223a19 (head)
+
+$ okfreq purge
+To purge: 1 requirement (0 superseded, 1 deprecated), all scopes
+  SwRS-DEMO-CORE-004 (deprecated, no replacement): requirements/tiers/swrs/core/SwRS-DEMO-CORE-004.md
+Requirements whose generated fields change: 1
+  requirements/tiers/strs/core/StRS-DEMO-CORE-001.md
+Cited elsewhere, not changed: 2
+  docs/export.md:1: swrs-demo-core-004
+  tests/t.py:1: SWRS-DEMO-CORE-004
+Nothing was written. Pass --yes to purge.
+[exit 0]

@@ -1,4 +1,13 @@
-# CR-710 stacked on CR-708 (8377d70b)
+# CR-710 on 031d0945: log spacing fixed
+result: head 7ec2700a, 3 commits (5c4cf308, ecc273a7, 7ec2700a), messages unchanged, tree clean, nothing pushed
+gate: `uv run --no-sync --group requirements python scripts/requirements_log.py --check <log.md of the commit>` passed at each of the 3 commits
+not run: any build or test (order), `npx tsc --noEmit` included
+change: one blank line before "Two scenario rows of the MyST area" in requirements/tiers/log.md, inside the last commit (was 33a1cac8); the two others untouched
+method: `git rebase -i HEAD~1` with that commit marked `edit`, `git add` of the log, `--continue`
+the rebase onto 031d0945 itself was done before this run: its hunks are not recorded here
+open: none
+
+## Earlier: CR-710 stacked on CR-708 (8377d70b)
 result: rebased, 3 commits (02881504, 67803572, 005bc13e), messages unchanged, tree clean, nothing pushed
 gate: `npx tsc --noEmit` exit 0; `uv run --no-sync --group requirements python scripts/requirements_log.py --check requirements/tiers/log.md` passed (at each of the 3 commits)
 not run: `just check`, any test or walk, `just requirements-update` (brief: economical)

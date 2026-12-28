@@ -1,0 +1,33 @@
+# c8-leading-commas, after: 0223a19 (head)
+
+$ okfreq purge --yes
+To purge: 1 requirement (0 superseded, 1 deprecated), all scopes
+  SwRS-DEMO-CORE-007 (deprecated, no replacement): requirements/tiers/swrs/core/SwRS-DEMO-CORE-007.md
+Requirements whose generated fields change: 2
+  requirements/tiers/swrs/core/SwRS-DEMO-CORE-004.md
+  requirements/tiers/swrs/core/SwRS-DEMO-CORE-006.md
+Cited elsewhere, not changed: 0
+Purged 1 requirement. Trace check: OK: 7 requirements before, 6 after, 1 mapped; files, marker counts and scenario fragments are the same.
+Mapping: requirements/mappings/purge-2026-12-28-1.yml
+Run okfreq update-coverage and okfreq lint to refresh generated fields and indexes.
+[exit 0]
+
+--- requirements/tiers/swrs/core/SwRS-DEMO-CORE-004.md after the run
+supersedes: [
+  SwRS-DEMO-CORE-001  # first
+  , SwRS-DEMO-CORE-002
+  ]
+derives_from:
+- StRS-DEMO-CORE-001
+annotation_exemption: true
+exemption_reason: Checked by review, no code carries it.
+
+--- requirements/tiers/swrs/core/SwRS-DEMO-CORE-006.md after the run
+supersedes: [
+  SwRS-DEMO-CORE-005
+  , SwRS-DEMO-CORE-002
+  ]
+derives_from:
+- StRS-DEMO-CORE-001
+annotation_exemption: true
+exemption_reason: Checked by review, no code carries it.
