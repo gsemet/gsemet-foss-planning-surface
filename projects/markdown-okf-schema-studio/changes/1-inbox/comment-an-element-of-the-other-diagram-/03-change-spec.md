@@ -6,8 +6,8 @@ stacked on this one, in this order: `comment-an-element-of-a-mermaid-diagram-` (
 `comment-an-element-of-a-plantuml-box-and` (PlantUML).
 Code read at `origin/main` `f341e193`, before CR-717. Drawings read with the command line of Mermaid 13.0.0.
 
-Requirement ids are shortened: `REVIEW-NNN` is `SwRS-MDOKFSTUDIO-REVIEW-NNN`. Q1 to Q17 are the answers
-`diagram-elements-Q1` to `-Q17`, listed in "Decisions".
+Requirement ids are shortened: `REVIEW-NNN` is `SwRS-MDOKFSTUDIO-REVIEW-NNN`. Q1 to Q18 are the answers
+`diagram-elements-Q1` to `-Q18`, listed in "Decisions".
 
 ## Goal
 
@@ -53,6 +53,7 @@ written in the document, in a fence or in a directive. The source of the diagram
 17. From the PlantUML grill (`plantuml-elements-Q2`): the `<<choice>>`, `<<fork>>` and `<<join>>` points of a state
     diagram are not pickable. The arrows to them are.
 18. Spec critic, finding 6: a diagram of any type with more than 500 arrows offers no element, as flowcharts today.
+19. Q18: the interface circle of a class diagram (`bar` in `bar ()-- foo`) is not pickable. Its link to `foo` is.
 
 From the intent: the targets, gestures and states are those of flowcharts (`box`, `arrow`, `subgraph` for any group,
 one element per thread, picking in reading mode only, **Set target**, "Target not found"). CFM 0.2 is not published
@@ -66,7 +67,7 @@ attribute. `flowchart`, `graph` and `flowchart-elk` keep their shipped rules.
 | Type (first statement) | `box` | `arrow` | `subgraph` |
 | --- | --- | --- | --- |
 | `sequenceDiagram` | a participant or an actor, declared or only named by a message | a message, to oneself or inside an `alt`, `loop` or `opt` block included | a `box` frame with a title or a colour; it has no id (Q15) |
-| `classDiagram`, `classDiagram-v2` | a class; a click on one of its members picks the class | a relation | a `namespace` |
+| `classDiagram`, `classDiagram-v2` | a class; a click on one of its members picks the class | a relation, the link of an interface circle included (Q18) | a `namespace` |
 | `stateDiagram`, `stateDiagram-v2` | a simple state | a transition | a composite state, which is not also a box |
 | `erDiagram` | an entity; a click on one of its attributes picks the entity | a relationship | a `subgraph` (Q15) |
 
@@ -95,8 +96,13 @@ carry several messages (Q11): the nearest message is never taken instead.
 
 **Never an element**: notes and the links that tie them; `alt` / `loop` / `opt` and the other blocks of a sequence;
 activation bars, lifelines and titles; in a state diagram, the start and end points `[*]`, the `<<choice>>`,
-`<<fork>>` and `<<join>>` points and the regions of a concurrent state; a `box` without colour or title. A transition
-from or to `[*]` or one of these points is an arrow, with `[*]` or the id of the point as its end.
+`<<fork>>` and `<<join>>` points and the regions of a concurrent state; a `box` without colour or title; the
+interface circle of a class diagram.
+
+The arrows of these points are elements. A transition from or to `[*]` or a choice, fork or join point has `[*]` or
+the id of the point as its end. The link of an interface circle has the name the source writes as its end:
+`bar ()-- foo` goes from `bar` to `foo`. That name alone does not make a class: `bar` is a box only when the source
+also declares or uses it as a class.
 
 ## What changes, by area
 
@@ -128,7 +134,7 @@ from or to `[*]` or one of these points is an arrow, with `[*]` or the id of the
   | Type | What Mermaid 13.0.0 draws |
   | --- | --- |
   | Sequence | `g.participant[data-id="A"]` holds the lifeline and both drawings, `g.actor-top` and `g.actor-bottom`, with the same `data-id`. A message is `g.message[data-id="m:A>B"]`, then `m:A>B#2`, with its line and its text inside. A frame is `g.box[data-id="box:N"]`, numbered in source order; an untitled, colourless one takes a number too. |
-  | Class | `g.node[data-id="Animal"]`; `Duck~T~` is named `Duck`. A relation is `g.edge.relation[data-id="id_Animal_Duck_1"]`, with one counter for all relations, from 1. A namespace is `g.cluster.namespace[data-id="Shapes"]`; `namespace A.B` draws `A` and `A.B`. A note is a `g.node.note`, tied by an edge `edgeNote0`. |
+  | Class | `g.node[data-id="Animal"]`; `Duck~T~` is named `Duck`. A relation is `g.edge.relation[data-id="id_Animal_Duck_1"]`, with one counter for all relations, from 1. A namespace is `g.cluster.namespace[data-id="Shapes"]`; `namespace A.B` draws `A` and `A.B`. A note is a `g.node.note`, tied by an edge `edgeNote0`. An interface circle is named `interface0`, not `bar`. |
   | State | A state is `g.node.statediagram-state`, and so are the choice, fork and join points. A composite state is `g.statediagram-cluster[data-id="Comp"]`, its regions `Comp:region1`, `Comp:region2`. A transition is `g.transition[data-id="edge0"]`, numbered in source order from 0, those of `[*]` included. A note is tied by a `g.transition.note-edge`. |
   | ER | `g.node[data-id="CUSTOMER"]`. A relationship is `g.edge.relationshipLine[data-id="id_CUSTOMER_ORDER_0"]`, with one counter from 0. A group is `g.cluster[data-id="G1"]`; a `subgraph` without a name is a syntax error. |
 
@@ -136,6 +142,9 @@ from or to `[*]` or one of these points is an arrow, with `[*]` or the id of the
   none (`byName`), so no participant could be picked. Both drawings are the same element (Q13): either one can be
   clicked, and the highlight is on both. The area is that of the two drawings, not of the group that also holds the
   lifeline.
+- **The link of an interface circle.** In the code of Mermaid 12.4.1, the relation too carries `interface0` in place
+  of `bar`, numbered in source order. The first step reads the name version 13 gives it, and the page ties the link
+  to its source from that name.
 - **The outer namespace** `A` that Mermaid draws for `namespace A.B` is not written alone in the source, so it is
   not an element.
 - **`diagramHit.ts`**: `elementQuote` writes flowchart words (`subgraph`). The comment box must quote each type as its
@@ -215,12 +224,14 @@ diagram files; they left with them, and these ids are not used again.
 
 - **C1**: Chromium, for each of the four types, on samples of every written form and on the visual fixtures: the
   boxes, arrows and groups listed from the source are those Mermaid draws, one for one, apart from the parts that
-  "Never an element" and "The outer namespace" name. The test fails when a sample lists no element. The flowchart
-  samples still pass, unchanged (`test/page/flowchartElementsInChromium.test.ts`).
+  "Never an element" and "The outer namespace" name. The class samples hold an interface circle on each side of its
+  link (`bar ()-- foo`, `foo --() bar`). The test fails when a sample lists no element. The flowchart samples still
+  pass, unchanged (`test/page/flowchartElementsInChromium.test.ts`).
 - **C2**: `test/core/comments/`: for each type, the element, id, ends, text and positions of each form of the table;
   front matter, comments and statements that make no element; a source of another type or an unreadable one gives no
   element; what "Never an element" names is not listed, and a transition from or to `[*]`, a choice, a fork or a
-  join is.
+  join is, as is the link of an interface circle. A name written only as an interface circle gives no box; the same
+  name also declared as a class gives one.
 - **C3**: `test/core/comments/`: finding again, for each type: a renamed label, a renamed id, a renamed end with and
   without a label, a deleted element, repeated messages with the same text, a reworded message alone between its ends
   (found), and a reworded message among several between the same ends (not found).
@@ -228,9 +239,10 @@ diagram files; they left with them, and these ids are not used again.
   shapes too (model: `test/core/comments/flowchartSourceCost.test.ts`).
 - **C5**: Chromium: for each type, a box, an arrow, an arrow label and a group are outlined within 1.5 CSS pixels of
   the drawn element, picked, commented by the button and by the shortcut, and highlighted once saved. A message
-  inside `alt` is picked; a click on the `alt` frame, on a note, on `[*]` or on a choice, fork or join point offers
-  nothing of its own. Either drawing of a participant picks it, and once saved both are highlighted and each opens
-  the thread. The box quotes the source of the element.
+  inside `alt` is picked, and so is the link of an interface circle; a click on the `alt` frame, on a note, on `[*]`,
+  on a choice, fork or join point or on an interface circle offers nothing of its own. Either drawing of a
+  participant picks it, and once saved both are highlighted and each opens the thread. The box quotes the source of
+  the element.
 - **C6**: `test/session/`: create and **Set target** for each type: only the markers and the thread block are written,
   no byte of the diagram changes, one undo removes it, and each refusal leaves the document byte for byte with its
   shipped text.
@@ -261,7 +273,4 @@ diagram files; they left with them, and these ids are not used again.
 
 ## Questions for the Chief of Staff
 
-1. **The interface circle of a class diagram.** `bar ()-- foo` draws `bar` as a small circle, which Mermaid 13 names
-   `interface0` and not `bar`. The answers do not say whether it is a box. Recommendation: not pickable, like the
-   other special points, and its link to `foo` stays an arrow. Until this is answered, the coder leaves it out of the
-   samples and reports it.
+None: the last one, on the interface circle of a class diagram, is answered by Q18.

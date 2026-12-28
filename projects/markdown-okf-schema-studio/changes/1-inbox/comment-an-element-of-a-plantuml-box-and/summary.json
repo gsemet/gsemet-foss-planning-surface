@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Comment an element of a PlantUML box-and-arrow diagram",
-  "summary": "Click a box, an arrow or a group of a PlantUML diagram (six types, written in the document or in a .puml file) to comment it. Specification revised with all answers; stacked on the .mmd files change. Only the built-in engine is proven. One open question: includes with a JAR.",
+  "summary": "Click a box, an arrow or a group of a PlantUML diagram (six types, written in the document or in a .puml file) to comment it. The source is never changed. Specification complete, no open question; stacked on the .mmd files change. Only the built-in engine is proven, not a JAR.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "848f4d65b0781ef8dca83d17ecab2021bde1e96a29acc70c4604eca8c37b7b6c",
-    "02-answers.md": "f3987e730a716e3fcb5d0aa341c5ac58e25b3e9ac0c650d1ead3e8a85e60d7f7",
-    "03-change-spec.md": "6d1e57d7af343fc90967d59752626209d5c07435eaf7f0712642a83fc6bf8bef",
+    "02-answers.md": "dc4a6590bcbb980fcdb0a3529ffb9014f415a3c9b31250fe44e87804bf17ff32",
+    "03-change-spec.md": "d9f3f6b01fefa77ba4a94f10d656ab6e009917ab14f47b6ac385aacad9751fab",
     "intake/request.md": "e82542766234e13ca3bfe275c6da1d7050256013978c80a1fee6326de5e97924"
   },
-  "summarized": "2026-12-28T09:10:32Z"
+  "summarized": "2026-12-28T09:15:53Z"
 }

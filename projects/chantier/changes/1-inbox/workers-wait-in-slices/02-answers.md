@@ -15,3 +15,4 @@ Destination: none; not for batch-37.
 - slices-back (2026-12-27): **Taken back into the next batch by the owner.** Asked whether to take it, having withdrawn it from batch-37: "Oui, prends-la". Restatement accepted ("oui"): workers wait in slices of 4 minutes at most, only for a command that lasts longer, with one real trial measured in cost.
 
 Destination: batch-38 (not open yet). This replaces "stays in the inbox" above.
+- slices-choices (2026-12-28): **Accepted by the owner** ("Oui"). This CR goes first in batch-38, so the batch is its trial; at the close the owner decides from the costs whether to keep the rule. A project's added review step stays outside the rule.

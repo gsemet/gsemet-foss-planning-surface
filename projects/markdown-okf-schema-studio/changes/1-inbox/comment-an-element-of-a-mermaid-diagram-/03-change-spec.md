@@ -6,14 +6,14 @@ Order:
 
 - **After** CR-717 (`upgrade-mermaid-13-and-test-electron-4`, Mermaid 13), then
   `comment-an-element-of-the-other-diagram-` (short name `diagram-elements`), whose branch is the base of this one.
+- **After CR-728** too (`comment-threads-off-the-host-thread`, queued in batch-16). It moves the listing of threads
+  and the planning of a comment to the render worker, and this change adds the file reads there. The code of this
+  change starts on a base that holds CR-728.
 - **Before** `comment-an-element-of-a-plantuml-box-and` (`plantuml-elements`), stacked on this one.
-- **CR-728** (`comment-threads-off-the-host-thread`, queued in batch-16) edits the same host code: it moves the
-  listing of threads and the planning of a comment to the render worker. No source gives the order between the two:
-  it is question 1. The rules of "Reading the file" hold in either order, on the host and in the worker.
 
-Code read at `main` `f341e193`, before CR-717 and `diagram-elements`: names and line counts may have moved on the
-base branch. Requirement ids are shortened: `REVIEW-NNN` is `SwRS-MDOKFSTUDIO-REVIEW-NNN`, `DIAG-NNN` is
-`SwRS-MDOKFSTUDIO-DIAG-NNN`.
+Code read at `main` `f341e193`, before CR-717, CR-728 and `diagram-elements`: names, places and line counts may have
+moved on the base branch. What CR-728 delivers is taken from its specification: read its code first. Requirement ids
+are shortened: `REVIEW-NNN` is `SwRS-MDOKFSTUDIO-REVIEW-NNN`, `DIAG-NNN` is `SwRS-MDOKFSTUDIO-DIAG-NNN`.
 
 ## Goal
 
@@ -27,8 +27,8 @@ document. The `.mmd` file is never written. A click beside the elements still op
 
 ## Decisions
 
-Q numbers are the answers `diagram-elements-Q…` of the grill this change was split from; "finding" is a finding of
-its spec critic of 2026-12-27.
+Q numbers are the answers `diagram-elements-Q…` of the grill this change was split from, M numbers the answers
+`mmd-elements-Q…` of this change; "finding" is a finding of the spec critic of 2026-12-27.
 
 1. **Q2**: diagrams kept in their own file are included. Here: `.mmd` files, for all five types: flowchart,
    sequence, class, state and ER.
@@ -39,18 +39,22 @@ its spec critic of 2026-12-27.
 5. **Q16**: 1.19.0 waits for Mermaid 13, then for these changes.
 6. **Finding 4**: the two walks of CR-704 that click the centre of `flow.mmd` change their click, and the walk of
    path S3 covers the new case (C6).
-7. **Finding 5**: CR-728 is named above, and the file rules hold for its worker too.
+7. **Finding 5**: CR-728 is named above, and the file rules hold for the listing and the planning in its worker.
 8. **Finding 6**: a diagram with more than 500 arrows offers no element, whatever its type. The limit is the same
    for a diagram in a file.
 9. **Finding 7**: the CFM 0.2 text and the writing skill are updated where they speak of these diagrams (see
    "Documentation").
+10. **M1**: CR-728 goes first, this change after it.
+11. **M2**: a plain click on a highlighted element opens its thread, also when no new comment can be offered. A Ctrl
+    or Cmd click opens the file.
 
 What an element is, its stored text, how it is found again and what is never an element are those of
 `diagram-elements`, unchanged. In short: a participant, a class, a state or an entity is a `box`; a message, a
 relation or a transition is an `arrow`; a group is a `subgraph`. Notes, `alt` / `loop` / `opt` blocks, `[*]`,
-`<<choice>>`, `<<fork>>` and `<<join>>`, concurrent regions and an untitled colourless `box` are not elements;
-arrows to `[*]`, `<<choice>>`, `<<fork>>` and `<<join>>` are. An element the base branch cannot tie to its source on
-Mermaid 13 is not pickable in a file either.
+`<<choice>>`, `<<fork>>` and `<<join>>`, concurrent regions, an untitled colourless `box` and the interface circle of
+a class diagram (`bar ()-- foo`) are not elements; arrows to `[*]`, `<<choice>>`, `<<fork>>`, `<<join>>` and an
+interface circle are. An element the base branch cannot tie to its source on Mermaid 13 is not pickable in a file
+either.
 
 ## What changes, by area
 
@@ -84,21 +88,28 @@ included content.
 
 ### Reading the file
 
-Today `postedDocumentThreads`, `standsOnElement` and `planDiagramRetarget`
-(`src/session/features/documentComments.ts`) are given the text of the document alone. They need the files too.
+Three pieces of work are given the text of the document alone and need the files too: listing the threads, checking
+that a new comment stands on its element, and planning **Set target**. On `main` they are `postedDocumentThreads`,
+`standsOnElement` and `planDiagramRetarget` (`src/session/features/documentComments.ts`). CR-728 runs this work as
+jobs of the render worker, and moves the planners those jobs need to `src/core/comments/`.
 
-- **Who reads.** The file is read under the rules of the render (`src/core/render/diagramFiles.ts`: allowed folders,
-  size, include budget) and in no other way. The page never sends the text of a file.
+- **Who reads.** The job that lists or plans reads the file, under the rules of the render
+  (`src/core/render/diagramFiles.ts`: allowed folders, size, include budget) and in no other way. The page never
+  sends the text of a file.
+- **Where it reads.** As a render does in the same place: the Node worker (`src/node-services/renderWorker.ts`) has
+  file access of its own; the web worker asks the host, through the file queries of
+  `src/core/render/renderWorkerProtocol.ts`; without a worker, the same work runs on the host.
 - **A file the render refuses** (missing, not allowed, too large, over the budget) gives no element. The thread
   stays on the diagram with "Target not found", and is not orphaned.
 - **What the kept reads depend on.** `readThreadSource` keeps its last four results by the text of the document
-  alone (`recentReads`). A result that depends on a file must also depend on the text of that file, or on its
-  refusal: an unchanged document must not bring back the elements of the old file.
+  alone (`recentReads`), and CR-728 fills those of the host from the worker's answers. A result that depends on a
+  file must also depend on the text of that file, or on its refusal, in the worker and on the host: an unchanged
+  document must not bring back the elements of the old file.
+- **Marker repair on file save** (`onDocumentWillSave` in `src/session/hostEvents.ts`) stays on the host and uses the
+  reads kept there. It needs no element, so it reads no diagram file. As CR-728 asks, it still makes no parse for a
+  text whose threads were just listed and that needs no repair.
 - **A changed file.** The preview already renders again when the file changes, appears or disappears. The threads
   must then be told to the page from the new text.
-- **CR-728.** The same rules hold for the listing and the planning it moves to the worker: the worker reads the file
-  under the rules of the render (in the web worker, through the host, as for a render), and the reads the host keeps
-  depend on the files as well as on the document.
 
 ### The file changes while the comment box is open
 
@@ -110,9 +121,9 @@ The outcomes are those of a diagram of the document (REVIEW-084):
 
 `followDiagramPassage` (`src/core/comments/diagramPassage.ts`) looks for the source in the lines of the old and the
 new document, so it cannot serve a file. A file needs its own way: the text the page was drawn from when the box
-opened, against the text at the save. The host keeps only the document text of a box today
-(`src/session/features/commentBoxes.ts`). Both can change at once: the block may move in the document while the
-element moves in the file.
+opened, against the text at the save. On `main` the host keeps only the document text of a box
+(`src/session/features/commentBoxes.ts`). The plan runs in the worker, so the file text kept for the box must reach
+it with the job. Both can change at once: the block may move in the document while the element moves in the file.
 
 ### Page (`src/page/modules/`)
 
@@ -138,12 +149,14 @@ cannot write, a comment box already open or a save in flight:
 | plain, comments offered | picks it; the file does not open | opens its thread; the file does not open | opens the file |
 | Ctrl or Cmd | opens the file | opens the file | opens the file |
 | plain, comments hidden or turned off | opens the file | opens the file (no highlight shows) | opens the file |
-| plain, no comment offered | opens the file | question 2 | opens the file |
+| plain, no comment offered | opens the file | on its highlight, opens its thread; the file does not open (M2) | opens the file |
 
+- Where no comment is offered, the highlight itself takes the plain click, as on a diagram of the document. A click
+  on a box without a thread, inside a highlighted group, is then on the highlight of the group and opens its thread.
 - A pick still reveals the source line of the block in the text editor, as on a diagram of the document.
 - Three things in `press` go against this table today. A pick on an element without a highlight does not stop the
   link, so the file would open too. A Ctrl or Cmd click is treated as a plain one. A highlight stands above the
-  link, so a Ctrl or Cmd click on it must be made to open the file.
+  link, so a Ctrl or Cmd click on it must be made to open the file, also where no comment is offered.
 - Edit mode does not change: a plain click opens the source editor of the block, a Ctrl or Cmd click on the drawing
   opens the file, and a saved highlight opens its thread.
 - A click on a diagram file of another kind, or on a Mermaid diagram of another type, does what it does today.
@@ -196,7 +209,7 @@ Read `requirements/guidelines/requirements.guidelines.md` and `project.guideline
 - The elements of the four new types and how they are read or found in a drawing (`diagram-elements`).
 - PlantUML, in the document or in a file (`plantuml-elements`); draw.io, Excalidraw, charts, other Mermaid types.
 - Writing in a `.mmd` file, or showing threads when that file is opened alone.
-- Moving the listing or the planning off the host thread (CR-728).
+- Moving the listing or the planning off the host thread (CR-728, done before this change).
 - Several elements in one thread, a second thread on one element, picking in edit mode or with the keyboard.
 - Changing how a diagram is drawn, or which files may be read; a new CFM version; a feature clip.
 
@@ -220,8 +233,10 @@ bundle in the headless browser of `test/page/`, with the Mermaid version that CR
   diagrams of the document; a file of another kind; a refused file, by each form; an empty directive; an included
   diagram. Each case is taken between the markers and before the start marker.
 - **C5**: Chromium, every cell of the table of "A click on a diagram drawn from a `.mmd` file", and the edit mode
-  lines under it: each click does the one thing stated, and the file opens or does not. The two click tests of
-  another kind, `excalidrawClick.test.ts` and `drawioClick.test.ts`, pass unchanged, and
+  lines under it: each click does the one thing stated, and the file opens or does not. The row "no comment offered"
+  is taken in its three states (a preview that cannot write, a comment box open, a save in flight), each with a plain
+  and a Ctrl or Cmd click on a highlight; the box inside a highlighted group is taken in one of them. The two click
+  tests of another kind, `excalidrawClick.test.ts` and `drawioClick.test.ts`, pass unchanged, and
   `test/page/diagramFileClick.test.ts` keeps its cases. The test of `test/page/diagramPickInChromium.test.ts` that
   expects nothing on a diagram file changes; the PR says why for it and for any other changed assertion.
 - **C6**: the two walks of `StRS-MDOKFSTUDIO-DIAG-007#S3` that CR-704 adds, in `test/walks/diagrams.test.ts` and
@@ -238,25 +253,18 @@ bundle in the headless browser of `test/page/`, with the Mermaid version that CR
   badge. `gh workflow run ci.yml --ref <branch> -f heavy=true` is green before the PR is ready.
 - **C9**: visual, light and dark: a highlighted and a picked element in a `.mmd` file. The pictures are in the PR,
   next to those of the same diagram written in the document, which they must match in look.
-- **C10**: threads on diagrams written in the document still find their element: the tests of CR-696, CR-698 and
-  `diagram-elements` pass. Only an assertion on the rank or on a refused diagram file may change, and the PR says
-  why.
+- **C10**: threads on diagrams written in the document still find their element: the tests of CR-696, CR-698, CR-728
+  and `diagram-elements` pass. Only an assertion on the rank or on a refused diagram file may change, and the PR
+  says why.
 - **C11**: `cfmSpecExamples.test.ts` and `writingSkill.test.ts` pass, and `docs/cfm/0.1/` has no change.
 - **C12**: `just requirements-lint` passes, no authored text of `StRS-MDOKFSTUDIO-REVIEW-002` changed against the
   base branch, and each changed SwRS has its source and test markers.
-- **C13**: if CR-728 is in the base, C1 to C3 also run with the worker, in Node and in the web renderer, and give the
-  same results as on the host. If it is not, the PR of the second of the two carries this check.
+- **C13**: C1 to C3 give the same results in the three places of "Where it reads": in the Node worker, in the web
+  worker with its file queries answered by the host, and on the host without a worker. With a worker running, the
+  host makes no whole-document parse to list or to plan a thread on a `.mmd` file, and none at a file save for a text
+  whose threads were just listed and that needs no repair.
 - **C14**: `just check` before the push, then green CI at the same commit, or `just preflight`.
 
 ## Questions for the Chief of Staff
 
-1. **Which goes first, CR-728 or this change?** Both rewrite the listing and the planning in `documentComments.ts`
-   and `commentPassage.ts`, and nothing in the planning orders them. Recommended: CR-728 first. It is already queued,
-   and this change is third in its stack; the file reads are then written once, where the work ends up. If this
-   change goes first, CR-728 must carry the file rules of "Reading the file" and C13. CR-728 also waits for the
-   owner's answer to its own question 1.
-2. **Where no comment is offered but the highlight shows, what does a plain click on a highlighted element of a
-   `.mmd` diagram do?** This is a preview that cannot write, a comment box already open or a save in flight. The
-   answers say both that a click on an element opens its thread, and that a click where no comment is offered opens
-   the file. Recommended: it opens the thread, as a highlight does on a diagram of the document; a Ctrl or Cmd click
-   still opens the file.
+None open. The two questions of the first version are answered by M1 and M2.

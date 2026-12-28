@@ -11,15 +11,17 @@ Order, each change stacked on the one before:
    in a `.mmd` file. Its branch is the base of this change.
 4. This change.
 
-CR-728 (`comment-threads-off-the-host-thread`) moves the listing and planning of comments to a worker. The `.mmd`
-change says in which order the two go and how the worker gets the diagram files; the same holds here for `.puml` files.
+CR-728 (`comment-threads-off-the-host-thread`) moves the listing and planning of comments to a worker. It goes before
+the `.mmd` change, so before this one. The `.mmd` change says how the worker gets the diagram files; the same holds
+here for `.puml` files.
 
-Code read at `origin/main` `1b846272`, before all of them. What the two Mermaid changes deliver is taken from their
+Code read at `origin/main` `f341e193`, before all of them. What the two Mermaid changes deliver is taken from their
 grill and specifications, not from their code: **read that code first**, and use its names where this text differs.
 
 Requirement ids are shortened: `REVIEW-NNN` is `SwRS-MDOKFSTUDIO-REVIEW-NNN`, `DIAG-NNN` is
-`SwRS-MDOKFSTUDIO-DIAG-NNN`. Q1 to Q17 are the answers `diagram-elements-Q1` to `-Q17`; P1 to P3 are
-`plantuml-elements-Q1` to `-Q3`. All that concern this change are in "Decisions".
+`SwRS-MDOKFSTUDIO-DIAG-NNN`. Q1 to Q18 are the answers `diagram-elements-Q1` to `-Q18`; P1 to P4 are
+`plantuml-elements-Q1` to `-Q4`; F1 and F2 are `mmd-elements-Q1` and `-Q2`, answers of the `.mmd` change. All that
+concern this change are in "Decisions".
 
 ## Goal
 
@@ -57,7 +59,7 @@ altered, and a `.puml` file is never written.
     highlighted. `[*]`, the regions of a concurrent state and a `box` without title or colour are not pickable.
 14. Q16: 1.19.0 waits for Mermaid 13, then for these changes.
 15. P1: a box that an include defines and that the diagram also names is not pickable. The other boxes and the
-    arrow are.
+    arrow are. Decision 18 is the one exception.
 16. P2, five points:
     - a message from or to the outside is pickable, and the outside sign is stored as its end;
     - `return` is not pickable;
@@ -68,6 +70,13 @@ altered, and a `.puml` file is never written.
       ships.
 17. P3: there is no check with a real PlantUML JAR. Only the built-in engine is proven, and this specification and the
     documentation say so. Nothing is downloaded.
+18. P4: with a JAR of the user's own and an `!include`, a box from the included file may be pickable. This is
+    accepted: the comment lands on the box of that name.
+19. F1: CR-728 goes first, then the `.mmd` change, then this one.
+20. F2: a plain click on an element that has a thread opens the thread, also when no new comment can be offered. A
+    Ctrl or Cmd click opens the file. The same holds for a `.puml` diagram.
+21. Q18, answered for Mermaid under the rule of P2: the interface circle of a class diagram (`bar ()-- foo`) is not
+    pickable, its link to `foo` is. It holds here too, as the intent gives PlantUML the targets of Mermaid.
 
 From the intent:
 
@@ -103,6 +112,7 @@ written, without the names of the frames around it. Two classes `X` in two packa
 
 - `[*]` for the start or the end of a state diagram;
 - the name of a `<<choice>>`, `<<fork>>`, `<<join>>`, `<<end>>` or port;
+- the name of an interface circle: `bar ()-- foo` has `from="bar"` and `to="foo"`;
 - the outside sign of a message (P2): `[-> A : in` has `from="["` and `to="A"`; `A ->] : out` has `to="]"`;
   `?-> A` has `from="?"`.
 
@@ -135,6 +145,8 @@ not found" when these ends carry several messages (Q11).
 - `return`, with or without a text (P2);
 - the start and end points `[*]`, the regions of a concurrent state, and a `box` without title or colour (Q13);
 - `<<choice>>`, `<<fork>>`, `<<join>>` and `<<end>>`, and the ports of a component (`port`, `portin`, `portout`) (P2);
+- the interface circle that a link of a class diagram makes, `bar ()-- foo` or `foo --() bar` (Q18). An interface
+  that is declared, `() bar` or `interface bar`, is a box;
 - a hidden link (`-[hidden]->`), which is not drawn;
 - an element of an included file or of a macro (Q7).
 
@@ -148,7 +160,8 @@ comes from a variable, a `!define` or a call (`class $name`). The rest of the sa
 **A box that the include defines and the diagram names** (P1). The included file holds `class Foo`, and the diagram
 writes `Foo --> Bar`. `Foo` is not pickable; `Bar` and the arrow are. The same holds when the diagram writes
 `class Foo` again after the include, and when a macro of the diagram or of the included file makes `Foo`. When the
-diagram makes `Foo` first and the include comes after, `Foo` is the diagram's own and is pickable.
+diagram makes `Foo` first and the include comes after, `Foo` is the diagram's own and is pickable. With a JAR, `Foo`
+may be pickable (P4): see "A JAR of the user's own".
 
 ## What the engine draws
 
@@ -179,6 +192,10 @@ These facts guide the work; the tests of "Evidence" prove them on the version lo
 - A `<<fork>>` or a `<<join>>` has **no markup at all**: a link to it names an entity id (`ent0002`) that no drawn
   element has. A `<<choice>>` is a `g.entity` with its name and no line; an `<<end>>` is a `g.end_entity` with its name.
 - A port is a `g.entity` with the name of its component (`C.p1`) and its line.
+- The interface circle of `bar ()-- foo` is a `g.entity` with a **made-up name** (`foolol2`, from the name of the
+  class) and its line. Its link names that entity, and the word `bar` is drawn outside of it. The interface declared
+  with `() bar` is a plain `g.entity` named `bar`.
+- The `diamond d` of a class diagram is a `g.entity` with its name and no line.
 - A sequence message is a `g.message` with its two ends and its line; an empty `g.message` with the same id is also
   there. A participant is drawn twice, `participant-head` and `participant-tail`, once with `hide footbox`.
 - **A message from or to the outside is drawn with the inner participant at both ends**, like a message to oneself:
@@ -205,8 +222,8 @@ These facts guide the work; the tests of "Evidence" prove them on the version lo
   another type (object, activity, mind map, Gantt, `@startjson`...) gives no element.
 - It knows the comments (`'` and `/' '/`), `@startuml` with or without a name and its absence, quoted names, `as`,
   stereotypes, colours, arrow styles (`-[#red]>`, `-up->`), members in braces, `skinparam`, `!theme`, `scale`,
-  `title`, `hide` and `show`. These statements, `return` and the small marks of P2 make no element and do not make a
-  source unreadable.
+  `title`, `hide` and `show`. These statements, `return` and the small marks of P2 and Q18 make no element and do not
+  make a source unreadable.
 - Only the first page of the first `@startuml` block is read.
 - A source the reader cannot read in full gives no element at all, never a guess. A preprocessor line is not a
   reason to give up: its own content is left out, as said under "Not written in the source".
@@ -234,14 +251,18 @@ their forms: `{uml} path`, `{plantuml} path`, an image link alone in its paragra
     name, a variable or a call; a doubt means not picked. The texts reach the page through `loadFile`
     (`plantumlDiagram.ts`), in the script of the engine, while the elements are read in the script of the page: they
     are kept with the drawing, for the time the drawing is kept.
+  - **Who drew.** A drawing of the built-in engine has `data-plantuml-engine="builtin"`. For it, an included text that
+    is missing is a doubt. The rule on the included texts is left out only for a drawing of a JAR, which has none
+    (P4).
+  - **A box drawn without a line** (`diamond d`) cannot be tied, so it is not picked. Its links are.
   - **A message**: same line and same ends. A message from or to the outside has its inner participant as both drawn
     ends. When two drawn messages share the line and the ends (one comes from an include), the label decides; the same
     label too means none is picked.
   - **Another link**: same two ends in either order, then the order of the links between these ends. When the drawing
     and the source do not hold the same number of links between them, or a label differs, none of them is picked.
-  - **A link to a fork or a join**: its end has an id and no drawn name. The id must stand for one and the same name of
-    the source in all the links of the diagram, in the order of the links. When this does not hold, the links with
-    this id are not picked.
+  - **A link to a fork, a join or an interface circle**: its end has an id, and no drawn name or a made-up one. The id
+    must stand for one and the same name of the source in all the links of the diagram, in the order of the links.
+    When this does not hold, the links with this id are not picked.
   - **A `box` frame**: its order among all the rectangles of frames, those without title or colour counted, and its
     title. **Check this first, on the engine.** If it does not hold, the frame is not pickable in PlantUML sequences:
     the coder reports it to the Chief of Staff, the table above, the documentation and the evidence say so in the PR,
@@ -253,7 +274,7 @@ their forms: `{uml} path`, `{plantuml} path`, an image link alone in its paragra
   element as its source writes it, for example `Alice -> Bob : Hello` or `package "Some Group"`.
 - **`DIAGRAM`** (picking, highlights, badges) includes PlantUML, in the document and in a file. A picture that shows
   an error of the engine offers nothing.
-- The click on a `.puml` diagram follows the rules the `.mmd` change sets for a `.mmd` one (Q10).
+- The click on a `.puml` diagram follows the rules the `.mmd` change sets for a `.mmd` one (Q10, F2).
 - The priority order, the 6-pixel reach, the outline, **Comment**, **Set target**, the badge and every text are
   unchanged. No new message is added.
 - Size limit of 800 lines: `commentCompose.ts` (792), `commentThreads.ts` (788), `src/session/features/comments.ts`
@@ -274,12 +295,16 @@ with prepared drawings only. The PR and the documentation say that only the buil
   badge "Target not found" (REVIEW-090, S3). The stored thread is not changed.
 - No version number is tested in the code: only what the drawing holds counts. If a JAR writes the names or counts
   the lines in another way, it is supported when the tie stays exact, else it counts as "does not carry".
-- The page does not receive the included texts when a JAR draws, so P1 cannot be checked in full: question 1.
+- **An `!include`** (P4). The page does not receive the included texts when a JAR draws, so it cannot apply P1 in full:
+  it compares the name and the line only. A box that the include makes and that the diagram names is then pickable
+  when its line in the included file is also the line of its first mention in the diagram. This is accepted. The
+  comment is stored on the box of that name, at its first mention in the diagram. An `!include` does not stop the
+  other boxes from being offered.
 
 ### Still not offered
 
-Every other PlantUML type, object diagrams included, draw.io, Excalidraw and charts, included content, the old side of
-a comparison, edit mode, a diagram that failed to draw, a preview that cannot write.
+Every other PlantUML type, object diagrams included, draw.io, Excalidraw and charts, included content (apart from
+P4), the old side of a comparison, edit mode, a diagram that failed to draw, a preview that cannot write.
 
 ## Requirements
 
@@ -302,9 +327,9 @@ Read `requirements/guidelines/requirements.guidelines.md` and `project.guideline
   owner's review is requested on the PR, as `project.guidelines.md` asks.
 - **`StRS-MDOKFSTUDIO-DIAG-007`** (proposed, not approved), path S3, step 1: the case the `.mmd` change adds for a
   Mermaid file also names a PlantUML file.
-- **SwRS to update**: REVIEW-087 to REVIEW-092 (types, `.puml` files, what is never an element, P1, the JAR) and
-  DIAG-036 (the click on a `.puml` diagram). Also each SwRS that the Mermaid changes made say "Mermaid": search for it.
-  A new SwRS is made with `okfreq new` only where none fits, for example to read the elements of a PlantUML source.
+- **SwRS to update**: REVIEW-087 to REVIEW-092 (types, `.puml` files, what is never an element, P1, the JAR with P4)
+  and DIAG-036 (the click on a `.puml` diagram). Also each SwRS that the Mermaid changes made say "Mermaid": search for
+  it. A new SwRS is made with `okfreq new` only where none fits, for example to read the elements of a PlantUML source.
 - `just requirements-update`, and a dated entry in `requirements/tiers/log.md`.
 
 ## Documentation
@@ -332,7 +357,8 @@ Read `requirements/guidelines/requirements.guidelines.md` and `project.guideline
 ## Out of scope
 
 - Other PlantUML types and object diagrams; notes and `alt` / `loop` / `opt` blocks; one member of a class.
-- Elements of an included file or of a macro; commenting inside the included file.
+- Elements of an included file or of a macro (P4 is a tolerance, not a feature); commenting inside the included file.
+- Sending the included texts to the page when a JAR draws.
 - draw.io, Excalidraw, charts, and any change to the Mermaid types.
 - Several elements in one thread, a second thread on one element, picking in edit mode or with the keyboard.
 - Writing in a `.puml` file, or showing threads when that file is opened alone.
@@ -351,7 +377,8 @@ real built-in engine in the headless browser of `test/page/`.
   `as`, `[ ]`, `( )`, `: :`, reversed and styled arrows, cardinalities, frames with and without content, messages from
   and to the outside. Comments and statements that make no element. Another type, another `@start` word, a source
   that declares an `object`, a `map` or a `json`, one with more than 500 arrows and an unreadable one give no element.
-  Nothing of "Never an element" is listed, and an arrow from or to `[*]`, a small mark or a port is.
+  Nothing of "Never an element" is listed, and an arrow from or to `[*]`, a small mark, a port or an interface circle
+  is.
 - **C3**: `test/core/comments/`: finding again, for each type: a renamed label, a renamed id, a renamed end with and
   without a label, a deleted element, the same id in two packages, a reworded message alone between its ends (found)
   and among several between the same ends (not found).
@@ -378,14 +405,15 @@ real built-in engine in the headless browser of `test/page/`.
 - **C11**: rank, with the same result on the page and in the host: Mermaid and PlantUML diagrams, written and in
   files, mixed between two markers.
 - **C12**: Chromium, a click on a `.puml` diagram: on an element, on a highlight and beside every element, plain and
-  with Ctrl or Cmd, in reading and edit mode, with comments on, hidden and off. Each does what a `.mmd` diagram does.
+  with Ctrl or Cmd, in reading and edit mode, with comments on, hidden and off, and where no new comment can be
+  offered (F2: a plain click on a highlight opens its thread). Each does what a `.mmd` diagram does.
 - **C13**: who draws, and what is checked:
 
   | Drawn by | Check |
   | --- | --- |
-  | the built-in engine (default) | C1 to C12, C21 to C23 |
+  | the built-in engine (default) | C1 to C12, C21 to C24 |
   | a real JAR (`useJar`, `jarPath`) or a real `plantuml` command (`useJar`, no path) | **not checked** (P3); the PR and the user documentation say so |
-  | a test program in the place of the JAR, then of the command, whose SVG has the element information (a prepared drawing of the built-in engine) | Chromium: a box, an arrow and a group are picked on the right element |
+  | a test program in the place of the JAR, then of the command, whose SVG has the element information (a prepared drawing of the built-in engine) | Chromium: a box, an arrow and a group are picked on the right element; C25 for an `!include` |
   | a test program whose SVG has no element information | Chromium: no outline, no button, the whole-diagram comment works, a stored thread shows its badge and its bytes do not change |
 
 - **C14**: Chromium: every case of "Still not offered" shows no outline and no button, an object diagram, an activity
@@ -410,19 +438,19 @@ real built-in engine in the headless browser of `test/page/`.
 - **C22**: Chromium, P2, sequence: `[-> A : in`, `A ->] : out`, `?-> A` and `A -> A : self` in one diagram each pick
   their own message, and the stored ends are those of "Ends of an arrow"; a `return`, with and without a text, offers
   nothing.
-- **C23**: Chromium, P2, other marks: `<<choice>>`, `<<fork>>`, `<<join>>`, `<<end>>` and ports offer nothing, and each
-  arrow to or from them is picked and stored with their name as its end, two arrows of one fork and a link between
-  two forks included.
+- **C23**: Chromium, P2 and Q18, other marks: `<<choice>>`, `<<fork>>`, `<<join>>`, `<<end>>`, ports and the interface
+  circles of `bar ()-- foo` and `foo --() baz` offer nothing, and each arrow to or from them is picked and stored with
+  their name as its end; two arrows of one fork, a link between two forks and two circles on one class are included.
+  A declared `() bar` is picked.
 - **C24**: the path S3 of `StRS-MDOKFSTUDIO-DIAG-007` is walked with a `.puml` file too, where the walks of CR-704 are
-  (`test/walks/diagrams.test.ts`, `test/integration/acceptance/diagrams.acceptance.ts`): a click on an element picks it
-  and the file stays closed, a click beside it opens the file.
+  (`test/walks/diagrams.test.ts`, `test/integration/acceptance/diagrams.acceptance.ts`; they are not on `main` at
+  `f341e193`, and are read at the head under test): a click on an element picks it and the file stays closed, a click
+  beside it opens the file.
+- **C25**: Chromium, P4: a test program in the place of the JAR returns the prepared drawing of the diagram of "A
+  wrong match is easy". `Foo` is picked; the comment is stored with the id `Foo` at its first mention in the diagram,
+  no byte of the diagram or of the included file changes, and the highlight stands on `Foo`. `Bar` and the arrow are
+  picked too. With `class Foo` on another line of the included file, `Foo` offers nothing and `Bar` is still picked.
 
 ## Questions for the Chief of Staff
 
-The five questions of the first version are answered by P1 to P3. One point is new.
-
-1. **P1 with a JAR.** The page gets only the drawing of a JAR, not the included files. When a diagram has an include,
-   it cannot always see that a box comes from the included file: the box is taken for the diagram's own when its line
-   number in the included file happens to be the line of its first mention. Recommended: accept it for a JAR, which is
-   not proven anyway (P3). The comment then stands on the right box, by its name, and nothing is lost. The other
-   choice is to offer no box in a diagram that has an include and is drawn by a JAR.
+None.
