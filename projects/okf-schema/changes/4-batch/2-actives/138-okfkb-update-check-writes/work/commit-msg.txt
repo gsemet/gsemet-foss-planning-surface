@@ -1,0 +1,10 @@
+fix(okfkb): make update --check and --diff write nothing
+
+Previewing a knowledge base update no longer creates or rewrites any
+index.md. Both options now report the index changes a real run would make,
+and --check fails when an index, a superseded link or a lint fix is due.
+
+okfreq also names why the base requirement schema cannot be read.
+
+Assisted-by: Claude:Sonnet-5.6
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
