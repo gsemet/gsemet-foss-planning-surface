@@ -75,8 +75,8 @@ Grade: 1. Tests and requirement files.
 - [x] Requirements site built at fbb2a7e: both use case pages list a file under "Tested by" and under "Accepted by".
 - [x] Requirements, at fbb2a7e: markers added and moved, `just requirements-update`, dated log entry. Every scenario of the area has a test marker.
 - [x] Changelog: No user-facing change
-- [x] Local gates: at fbb2a7e, before the later rebases, every `just check` step passed except `unit`, where one browser test timed out under load; `just unit` then passed (9001 pass, 0 fail). `just ci-viewer-graph` passed again at 6e1d577. `just integration` on Windows, on 3902dd0 content, was stopped by its launch time limit after the checkbox and radio choice tests had passed.
-- [x] Review: approved; carried to 7f437c1 across rebases (same own changes, plus one blank line in the requirements log, also reviewed).
+- [x] Local gates: at fbb2a7e (carried from 4d591a0: same files), before the later rebases, every `just check` step passed except `unit`, where one browser test timed out under load; `just unit` then passed (9001 pass, 0 fail). `just ci-viewer-graph` passed again at 6e1d577. `just integration` on Windows, on 3902dd0 content, was stopped by its launch time limit after the checkbox and radio choice tests had passed.
+- [x] Review: approved at 2d75031, carried to 7f437c1 (same files).
 - [x] CI green at 7f437c1 (the pull request jobs)
 
 ## Known gaps
