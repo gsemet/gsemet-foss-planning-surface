@@ -44,9 +44,9 @@ The Spending tab has one more tile. The other charts read as before.
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`
+- [ ] Local gates at `c4cce63`: CI of the PR is the pre-push gate; the local long gate `scenario` is pending
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `c4cce63` (carried from `2abebe7`)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
@@ -54,4 +54,4 @@ The Spending tab has one more tile. The other charts read as before.
 
 ## Internal references
 
-CR-701, batch-38; stacked on CR-700.
+CR-701, batch-38.
