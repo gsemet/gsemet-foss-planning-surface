@@ -57,17 +57,14 @@ function threadsInMarkdown(text, sidecar) {
   return { text: `${lines.join("\n").replace(/\n*$/u, "")}\n\n${blocks.join("\n\n")}\n`, placed: blocks.length };
 }
 
-/** The `index`-th plain "Probe " paragraph, characters 12 to 30, as the page posts a selection. */
+/** The `index`-th "Probe " paragraph, characters 12 to 30, as the page posts a selection (its rendered text). */
 function selectionIn(text, index) {
   const lines = text.split("\n");
-  const found = [];
-  for (let line = 0; line < lines.length; line += 1) {
-    const value = lines[line];
-    if (value.startsWith("Probe ") && value.length > 40 && !/[`*_[\]<>{}$|\\]/u.test(value)
-      && lines[line - 1] === "" && lines[line + 1] === "") found.push(line);
-  }
-  const line = found[index % found.length];
-  const edge = (offset) => ({ line: line + 1, endLine: line + 1, text: lines[line], offset });
+  const found = lines.map((value, line) => ({ value, line }))
+    .filter(({ value, line }) => value.startsWith("Probe ") && lines[line - 1] === "" && lines[line + 1] === "");
+  const { value, line } = found[index % found.length];
+  const rendered = value.replace(/\*\*|`/gu, "");
+  const edge = (offset) => ({ line: line + 1, endLine: line + 1, text: rendered, offset });
   return { kind: "range", start: edge(12), end: edge(30) };
 }
 

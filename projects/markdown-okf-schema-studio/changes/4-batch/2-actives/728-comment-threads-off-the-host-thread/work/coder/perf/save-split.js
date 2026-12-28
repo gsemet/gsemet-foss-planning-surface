@@ -28,7 +28,10 @@ const START = Number(option("--start", "11"));
 const PATCHES = option("--patch", "").split(",").filter(Boolean);
 const trial = require("./trial-patches.js");
 const req = createRequire(path.join(W, "package.json"));
-const out = (file) => require(path.join(W, "out", file));
+// CR-728 copy: --out <compiled dir> runs another build of the sources; --worker sets the render worker on the host.
+const OUT = path.resolve(option("--out", path.join(W, "out")));
+const WORKER = process.argv.includes("--worker");
+const out = (file) => require(path.join(OUT, file));
 const { chromium } = req("playwright-core");
 
 const { perfComplexDocument } = out("test/probe/perfComplexDocument.js");
@@ -137,7 +140,7 @@ const HOST_WATCH = [
 const calls = [];
 function timeExports(names) {
   for (const module of Object.values(require.cache)) {
-    if (!module.filename.startsWith(path.join(W, "out", "src"))) continue;
+    if (!module.filename.startsWith(path.join(OUT, "src"))) continue;
     for (const name of names) {
       const own = Object.getOwnPropertyDescriptor(module.exports, name);
       if (!own || !own.writable || typeof own.value !== "function") continue;
@@ -235,6 +238,9 @@ async function main() {
     log(`page: ${state.elements} elements, ${state.marks} marks`);
 
     const host = fixture({ text, ...(sidecar ? { sidecar } : {}) });
+    const renderer = WORKER ? out("src/node-services/renderWorker.js").createWorkerRenderer() : undefined;
+    if (renderer) { host.manager.host.previewRenderer = renderer; renderer.warm(); }
+    log(`compiled: ${path.basename(OUT)}; render worker set on the host: ${WORKER}`);
     const files = host.manager.host.files;
     const stubStat = files.stat;
     const stubRead = files.readFile;
@@ -348,6 +354,10 @@ async function main() {
       log(`page, Save click to post: ${ms(clickStart)} ms`);
 
       calls.length = 0;
+      let longest = 0;
+      let last = performance.now();
+      const gap = () => { const now = performance.now(); longest = Math.max(longest, now - last); last = now; };
+      const timer = setInterval(gap, 5);
       const known = host.changes().length;
       await node.post("Profiler.start");
       const hostStart = performance.now();
@@ -366,7 +376,9 @@ async function main() {
         log("no previewThreadChange", JSON.stringify(host.results().at(-1)), "renders:", host.renders.length);
         break;
       }
-      log(`host, create message to previewThreadChange: ${ms(posted)} ms`);
+      gap();
+      clearInterval(timer);
+      log(`host, create message to previewThreadChange: ${ms(posted)} ms, longest host block ${ms(longest)} ms`);
       const total = new Map();
       for (const call of calls) {
         const entry = total.get(call.name) ?? { ms: 0, n: 0 };
@@ -408,6 +420,7 @@ async function main() {
       log(`replica total of this Save (click+host+apply, no IPC, no real write): ${ms(clickStart + posted + applied.frame)} ms`);
     }
     node.disconnect();
+    if (renderer) { log(`renderer: ${JSON.stringify(renderer.stats)}`); renderer.dispose(); }
     log(`\nload after ${await machineLoad()} %`);
   } finally {
     await browser.close();
