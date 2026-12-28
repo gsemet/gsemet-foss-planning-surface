@@ -35,6 +35,6 @@ Grade: 2
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates at `35a8f6a`: `just check` passed; `just requirements-ids-check` passed
-- [x] Review: approved at `35a8f6a`
+- [x] Local gates at `c2cb9bb`: `just check`: every step passed but `unit`, with one failure in `restrictedSettingsSession` (PlantUML settings, untouched here); that file alone passes
+- [x] Review: approved at `c2cb9bb`
 - [ ] CI green
