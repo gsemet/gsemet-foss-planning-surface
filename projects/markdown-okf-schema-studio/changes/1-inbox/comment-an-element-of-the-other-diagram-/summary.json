@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Comment an element of Mermaid sequence, class, state and ER diagrams",
-  "summary": "Specified, no question open. Pick and comment one box, arrow or group of a Mermaid sequence, class, state or ER diagram, .mmd files included (flowcharts too); the source is never altered. After CR-717, before the PlantUML half. For 1.19.0, batch-16.",
+  "summary": "A reviewer can comment one box, arrow or group of a sequence, class, state or ER diagram written in the document, as on a flowchart today. After CR-717 (Mermaid 13); diagrams in .mmd files, then PlantUML, follow in stacked changes. For 1.19.0.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "8668ca8c81eb166ea534a0ee6ddce98ccdd9e2f9e1b47c4ed3b4b54e46e08cfb",
-    "02-answers.md": "2cb1bf58d0d084f616d85aae0488e705715abe15f5ba002fe2cfdcb129ae586c",
-    "03-change-spec.md": "c79abbcc3d89aff0c02d53a5613f644384a6b384e79399e50c08408a42e7b275",
+    "02-answers.md": "eeadc32d355617d42c219c15ddbbb6dee14131b04d6eab1e4b18fd25e06c52d6",
+    "03-change-spec.md": "788186b81f3124df50e616734027e5af3f6cec13260e9f8fc609b9828bc8bb86",
     "intake/request.md": "8f8f1dbd2a331f6138955041a934e5ac3d223918068f620946dc167995885339"
   },
-  "summarized": "2026-12-27T22:31:01Z"
+  "summarized": "2026-12-28T09:07:55Z"
 }
