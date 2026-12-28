@@ -24,3 +24,13 @@ Spec critic: yes (what the user sees, a stored format, several areas).
 - diagram-elements-Q11: a reworded message among several between the same ends is "Target not found".
 - diagram-elements-Q12: the option of REVIEW-091 approved by the owner names "a Mermaid or PlantUML box-and-arrow diagram".
 - diagram-elements-Q13: a diagram file counts in the rank; stored text is the arrow label, else the link, and the box label, else its id.
+
+## Split and questions of the PlantUML specification (2026-12-28)
+
+- diagram-elements-Q14: the Mermaid change writes the approved sentences with "a Mermaid box-and-arrow diagram"; this change puts in "a Mermaid or PlantUML box-and-arrow diagram", as approved.
+- diagram-elements-Q16: 1.19.0 waits for Mermaid 13, then these changes.
+- diagram-elements-Q17: the Mermaid part is split; this change is now stacked on `comment-an-element-of-a-mermaid-diagram-` (diagram files), itself on the four Mermaid types.
+
+10. plantuml-elements-Q1: **A box an include defines and the diagram also names is not pickable**; the other boxes and the arrow are. (Specification question 1.)
+11. plantuml-elements-Q2: **Accepted** (specification questions 2 to 4, and the `box` frame): an arrow from or to the outside is pickable, the outside sign stored as its end, `return` is not; `<<choice>>`, `<<fork>>`, `<<join>>`, `<<end>>` and ports are not pickable, arrows to them are (same rule for Mermaid); object diagrams keep the whole-diagram comment; a sequence `box` frame that cannot be tied to its source is not pickable, the coder reports it and the rest ships.
+12. plantuml-elements-Q3: **No check with a real PlantUML JAR** ("Pas de vérification JAR"): only the built-in engine is proven; the specification and docs say so. Nothing is downloaded. (Specification question 5.)
