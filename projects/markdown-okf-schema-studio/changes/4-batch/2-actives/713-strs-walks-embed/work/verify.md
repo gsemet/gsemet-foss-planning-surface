@@ -1,5 +1,6 @@
 # CR-713 verification: VERIFIED
-Head: a784667d4cc288ef5a87a063675587639adfa3df
+Head: 82a163c93cbda12413b4cf04a4f92ec71afcfbb1
+carried from a784667: clean rebase, same tree c4fca9d3 at both, so every claim below holds; description: verify-description.md
 open: none
 All 14 claims of the specification pass at the head; C14 as amended by the owner's rule (a product bug found by a walk is fixed here).
 The product fix acts in an embedded Studio in Chromium, and did not at the base ea03dd80.
