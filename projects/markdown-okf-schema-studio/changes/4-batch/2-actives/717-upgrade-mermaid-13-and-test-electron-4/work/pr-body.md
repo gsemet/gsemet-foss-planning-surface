@@ -1,5 +1,7 @@
 ## Summary
 
+*This description covers commit `5265e89`, which is not pushed yet.*
+
 Studio moves to Mermaid 13 and its real-window test runners to `@vscode/test-electron` 4. Mermaid 13 draws a different SVG (new element markup, labels as SVG text, colours as CSS variables, separate plugins for ELK, hand-drawn look and math), so the preview's drawing, theme and flowchart comments are adapted to keep working. This pull request replaces #812 and #810.
 
 ## Deliverables
@@ -31,12 +33,83 @@ flowchart LR
 
 ## Impacts
 
+Before and after pictures, side by side (before on the left: Mermaid 12.4.1; after on the right: `5265e89`; high contrast is Chromium's emulation):
+
+<details><summary>Sequence</summary>
+
+![sequence-light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/sequence-light-final.png)
+
+![sequence-dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/sequence-dark-final.png)
+
+![sequence-cream](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/sequence-cream-final.png)
+
+![sequence-high-contrast](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/sequence-high-contrast-final.png)
+
+</details>
+<details><summary>Gantt</summary>
+
+![gantt-light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/gantt-light-final.png)
+
+![gantt-dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/gantt-dark-final.png)
+
+</details>
+<details><summary>Mindmap</summary>
+
+![mindmap-light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/mindmap-light-final.png)
+
+![mindmap-dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/mindmap-dark-final.png)
+
+![mindmap-high-contrast](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/mindmap-high-contrast-final.png)
+
+</details>
+<details><summary>Entity relationship</summary>
+
+![er-light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/er-light-final.png)
+
+![er-dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/er-dark-final.png)
+
+</details>
+<details><summary>Flowchart</summary>
+
+![flowchart-light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/flowchart-light-final.png)
+
+![flowchart-dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/flowchart-dark-final.png)
+
+![flowchart-cream](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/flowchart-cream-final.png)
+
+</details>
+<details><summary>Class, state, treemap, Sankey, pie</summary>
+
+![class-light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/class-light-final.png)
+
+![class-dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/class-dark-final.png)
+
+![state-light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/state-light-final.png)
+
+![state-dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/state-dark-final.png)
+
+![treemap-light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/treemap-light-final.png)
+
+![treemap-dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/treemap-dark-final.png)
+
+![sankey-light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/sankey-light-final.png)
+
+![sankey-dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/sankey-dark-final.png)
+
+![pie-light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/pie-light-final.png)
+
+![pie-dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/pie-dark-final.png)
+
+</details>
+
 What a reader can see change:
 
 - Labels are SVG text: `br`, `b`, `strong`, `i`, `em`, `u`, `sub`, `sup` and links still work; other HTML in labels (styled `span`, `code`, `small`, `img`) and `fa:` icon names show as written.
-- A mindmap with no layout of its own is arranged differently.
-- In forced colours (Windows high contrast), a diagram now mostly keeps the theme colours. Before, the browser repainted the labels but not the shapes. Checked with Chromium's emulation only, not with Windows itself.
-- Two colour fixes: odd entity attribute rows are readable on dark themes, and a treemap leaf with its own class colour keeps its label colour.
+- A mindmap with no layout of its own is arranged differently, as a tree on both sides of its root.
+- Gantt chart text is about 10 % smaller, because the chart is drawn wider and scaled to fit; the date axis no longer overlaps itself.
+- A sequence loop title can now take two lines.
+- In forced colours (Windows high contrast), a diagram looks as it does without forced colours, on the preview's background. Before, the browser repainted the labels but not the shapes. Checked with Chromium's emulation only, not with Windows itself.
+- Fixes on top of the upgrade: sequence text keeps its former size and notes hold it at every alignment; dark Gantt labels, entity rows and markers, and treemap class colours are readable; mindmap nodes have no stray underlines.
 - Package sizes: the VSIX goes from 14.6 MB to about 15.1 MB and the embed package from 10.1 MB to about 10.6 MB.
 
 Changed test assertions, and why:
@@ -55,14 +128,13 @@ Grade: 2 — every diagram goes through the new Mermaid; reverting the pull requ
 
 - The 500-arrow limit of element comments stays, although Mermaid now draws up to 5,000 arrows: reading the elements of a very large drawing could freeze the preview.
 - The mindmap arrangement changes: Mermaid 13 no longer has the previous engine.
-- Forced colours are left as Mermaid 13 draws them: restoring the old repaint would bring back unreadable labels on dark themes.
+- In forced colours the diagram keeps the preview theme's colours: restoring the old label repaint would bring back unreadable labels on dark themes.
 
 ## Known gaps
 
-- With a dark preview and light forced colours, odd entity attribute rows are grey on grey.
-- With a light preview and dark forced colours, edge labels show as black boxes.
-- **UNVERIFIED:** before and after pictures of the diagrams, for acceptance before the merge.
-- **UNVERIFIED:** the real VS Code test jobs with `@vscode/test-electron` 4.
+- A widened sequence note can stick out of the sides of its loop frame; its text stays readable.
+- **UNVERIFIED:** the whole local check and the security scan at `5265e89`.
+- **UNVERIFIED:** CI at `5265e89`, which is not pushed yet; the last green runs were at `c35968c`, before these changes.
 
 ## Human decisions
 
@@ -75,8 +147,9 @@ Grade: 2 — every diagram goes through the new Mermaid; reverting the pull requ
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` and `just requirements-ids-check` pass at `c35968c`
-- [x] Review: approved, committed as `c35968c`
+- [ ] Local gates at `5265e89`: compile, requirements and limit checks and targeted diagram tests passed; the whole local check did not run again
+- [x] Review: approved, committed as `5265e89`
+- [x] Verified at `5265e89`
 - [ ] CI green
 
 ## Internal references
