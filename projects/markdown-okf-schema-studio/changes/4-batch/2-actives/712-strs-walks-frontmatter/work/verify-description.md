@@ -1,42 +1,55 @@
-# CR-712 description check, PR #854
+# CR-712 description check 2, PR #854
 
 Result: NOT VERIFIED (description pass; the full pass is `verify.md`)
 Head: 071b7e3f58809168820e159d8d2f544941442c56
-Failed: D1 (Impacts has neither before/after screenshots nor a "No visual change" line)
-Failed: D2 (what the specification says the pull request gives is absent: C4, C5, C10, C11, C12, C14)
-Passed: D3 to D6. Wording: 4, at the end.
+Failed: D4 ("Internal references" differs from the diff: tests named in a file they left, 24 marker lines missing, 4 wrong)
+Failed: D5 (three rows of the "Each walk fails" table state breaks that nobody ran at 071b7e3)
+Passed: D1, D2 (both failed last time), D3, D6. Wording: 14, at the end.
 
 ## Judged text
 
-`gh pr view 854 --json body,title,headRefOid` at 071b7e3f: head `071b7e3f58809168820e159d8d2f544941442c56`, draft. The posted body equals `scratch/pr-body.checked-1.md` but for one trailing blank line (`diff`, `scratch/verifier/pr-body.posted.md`).
+`gh pr view 854 --json body,headRefOid,isDraft,title` at 071b7e3f: head `071b7e3f58809168820e159d8d2f544941442c56` (same by `git ls-remote origin`; worktree clean), draft, body 46840 characters, equal to `work/pr-body.md` but for one trailing blank line (`scratch/verifier/pr-body.posted2.md`).
 
-## Failed
+## Claims
 
-D1 NOT MET (071b7e3). `.agents/guidelines/pull-request.guidelines.md`, "PR body for an external reader": "Impacts holds the evidence of the change: the before/after the Verifier produced (screenshots ...), or one line "No visual change" with the reason [...] the Verifier fails a body whose Impacts has neither." The posted Impacts is one paragraph of prose. `grep -cE "Before/after|No visual change|raw.githubusercontent|..."` on the posted body: 0. The change is visible (focus ring and tooltip kept), and the pairs exist: `verifier/evidence/link-after-edit-before.png` / `-after.png`, `scrolled-link-before.png` / `-after.png` (walk bench, built page in Chromium, not a VS Code window; the caption should say so). Opened in the full pass, no user name or home folder; unchanged.
+D1 MET (071b7e3). Impacts holds two before/after pairs, says before is `7f437c1`, after `071b7e3`, and that they are the bench, not a VS Code window. The four images downloaded from the posted URLs (HTTP 200, `image/png`) have the `sha256sum` of the four pairs in `verifier/evidence/`; each opened: table, link, tooltip, toolbar; each shows what its caption says; no user name, no home folder. Side note, no effect: they are attachments, not the side-branch raw URLs of the project guideline.
 
-D2 NOT MET (071b7e3). `03-change-spec.md`, "Evidence", says the pull request gives the items below; `verify.md` left them to this pass. The same command finds no `visual-3`, run id, `postMessage` or "Internal references" in the posted body, which holds no other section for them; `gh pr view 854 --json comments,reviews`: both empty. The walk pull request #851 of the same series gives them in Test plan and in a folded "Internal references".
+D2 MET (071b7e3). The items the specification gives to the pull request are present: C4 (breaks table, but see D5), C5 (the search), C10 (run link, times, limits), C11 (six completed tests, equal to `evidence/walks.md`), C12 (63 rows, marker block, but see D4), C14 (times).
 
-- C4: each walk's temporary break and the assertion that failed (source: `verifier/evidence/breaks.txt`, or `evidence/walks.md`).
-- C5: the search showing no walk posts a message, sets a hook or calls a controller or session.
-- C10: the heavy run's link (https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52306897971, at e1277d26), measured times (acceptance frontmatter-schema 70 s; integration 552, 566, 248 s; stress 478, 532 s) and the limits (unchanged from the base).
-- C11: what was added to each of the six completed tests (`evidence/walks.md`, table).
-- C12: the table of the 63 scenarios, and the markers corrected (`evidence/scenarios-63.md`; section 5 of the specification). Scenario ids go in "Internal references", not the body text.
-- C14: `visual-3` time before and after (352 s at 071b7e3f) and the time of each walk.
+D3 MET (071b7e3). `gh api graphql ... bodyHTML` (`scratch/verifier/bodyhtml.json`): 8 headings, 6 tables, 4 images, 2 folds, 6 checked boxes, no raw table row left. The Mermaid block is unchanged: carried from 071b7e3: rendered by the earlier description pass. `grep` for the user name, drive paths and home folders in the body: no match.
 
-## Passed
+D4 NOT MET (071b7e3). Command: `python -I scratch/verifier/bodycheck.py <worktree> 7f437c17 071b7e3f scratch/verifier/pr-body.posted2.md`. Output: `marker block: listed=160 from the diff=180`, `listed, not in diff: 4`, `in diff, not listed: 24`; `63 table: rows=63 unmarked at base=63 ... same set=True`, `test references checked=102, without the marker at head=4`.
+- The page tooltip tests moved to `test/page/runtimeFrontmatterTooltips.test.ts` (Changes says so), but the body still names `page/runtimeScroll.test.ts`: table row FM-010 S4 (one test) and row FM-016 S7 (three tests). `git grep -n "FM-010#S4" 071b7e3f -- test`: only `runtimeFrontmatterTooltips.test.ts:92` for this id.
+- The marker block, titled "against the base", lists those four lines as added where they are not, and misses 16 added and 8 removed lines, among them the Escape walk and `test/page/linkTooltipPending.test.ts`.
+- To fix: in both rows of the table, `page/runtimeScroll.test.ts` -> `page/runtimeFrontmatterTooltips.test.ts`; replace the content of the `text` block with `scratch/verifier/markers-071b7e3.txt` (180 lines, same format); fix `evidence/scenarios-63.md` too, `scratch/post/build.py` reads it.
 
-D3 MET (071b7e3). Rendering. `gh api graphql ... bodyHTML`: the five headings, the table, the nested list and six checked boxes render. `scratch/verifier/mermaid-check.js` renders the Mermaid block with the project's Mermaid: five nodes, as written; `scratch/verifier/mermaid.png` opened, no user name or home folder. No image in the body.
+D5 NOT MET (071b7e3). The table is headed "at `071b7e3`". The runs at that head are `verifier/evidence/breaks.txt` and `scratch/verifier/breaks.py`; these three rows instead repeat `evidence/walks.md`, round 1, on an uncommitted tree over `31a7bcad`:
 
-D4 MET (071b7e3). Against the diff (`git diff 7f437c17 071b7e3f`): each claimed change is there (walk and acceptance files, bench additions, CI matrix, three product fixes in 4 `src/` files, three corrected rows FM-003 S2, FM-006 S6, FM-034 S9, FM-016 S7/S8, moved tooltip tests). `scratch/verifier/counts.py` rerun: base paths without `tests_req` 11 and frontmatter accepted 1; head 11 and 11; `scenarios=245`, unmarked 63 then 0.
+| Walk | Posted | What ran at 071b7e3 |
+| --- | --- | --- |
+| FM-002 S2 | a column title is renamed; the column titles differ | the rows are sorted by name; the keys are no longer in the order of the source |
+| FM-003 S1 | the badge ignores error rows | the badge click no longer gives the value the focus (what failed: as posted) |
+| FM-007 S1 | the edit eats one more byte | the saved value gets one trailing space (what failed: as posted) |
 
-D5 MET (071b7e3, heavy run carried from e1277d2: the 4 `src/` files and the acceptance file are unchanged, `verify.md`, Scope). Stated facts and boxes: three fixes fail before and pass after (`verifier/evidence/walks-before.txt`, `walks-head.txt`); `just requirements-update` output is in the diff (`tested_in_files`, log entry); `just check` pass at 071b7e3f (`work/check-rebased.log`, Driver's note); review approved at 071b7e3f (`log CR-712`: "move 8d9eb3a..071b7e3 ... inspector approved at 071b7e3f..."); PR CI run 52330276764 all success or skipped (`statusCheckRollup`); `gh run view 52306897971`: success at e1277d26, integration, acceptance, stress included.
-The clause "unless the mouse pointer rests on the link" had no proof in `verify.md`; proven here: a temporary test appended to a copy of the built walk (`scratch/verifier/hover-probe.js`, `hover-probe.log`, copy removed after): `after Escape, pointer on the link: tooltips 0`, `after the update, pointer resting: tooltips 1 focus true`, pass 1.
+To fix: put the right column's text in the "Break" cell of the three rows, and for FM-002 S2 "the keys are no longer in the order of the source" in "What failed". The other eight rows match `breaks.py`.
 
-D6 MET (071b7e3). No CR number, batch, role or planning path in title or body; no `issue:` ticket (origin verbal); no `UNVERIFIED` claim in `verify.md`; no uncaptured pair in `before-after.md`; no `STALE` mark; no decision found that an agent took outside the owner's series rule (fix found defects).
+D6 MET (071b7e3). No CR number, batch, role or planning path in title or body; no `issue:` ticket; no `UNVERIFIED` claim in `verify.md`; no uncaptured pair in `before-after.md`; no `STALE` mark. Other figures checked: 11/1 to 11/11 paths, 245 and 63 scenarios (`counts.py` rerun); walk times 1.07 to 2.74 s (PR run 52330276764 log); `visual-3` 282 s on `main` (run 51917245573, `gh run view`) and 352 s at head, limit 540 s (specification); C5 search rerun: no line without `.evaluate(`. Boxes: all checks of run 52330276764 success or skipped; the rest carried from 071b7e3: same head, earlier description pass.
 
 ## Wording
 
-Wording: Changes: "plus tests of the generic table in Restricted Mode and of the box of an object field" -> "plus tests of the generic table in Restricted Mode, of the box of an object field, and of the focus and tooltip of a frontmatter link across table updates"
-Wording: Changes: "" -> "One visual scenario (a schema error in the cream preview theme) and checks on existing ones are added."
-Wording: Changes: "" -> "The contributor documentation lists `frontmatter-schema` among the groups with acceptance tests."
-Wording: Summary: "once on the in-memory bench" -> "once on a test bench (the Studio's real host logic over files in memory, the built page in Chromium)"
+The 4 lines of the last pass are applied.
+
+Wording: Evidence: "FM-001 S1 (fold the properties)" -> "Fold the properties"
+Wording: Evidence: "FM-001 S2 (value changed in the text)" -> "Value changed in the text"
+Wording: Evidence: "FM-002 S1 (nearest schema)" -> "Nearest schema"
+Wording: Evidence: "FM-002 S2 (no type)" -> "Document without a type"
+Wording: Evidence: "FM-003 S1 (schema order, badge)" -> "Schema order and badge"
+Wording: Evidence: "FM-004 S1 (follow a link)" -> "Follow a link"
+Wording: Evidence: "FM-004 S2 (missing file)" -> "Link to a missing file"
+Wording: Evidence: "FM-005 S1 (edit a text field)" -> "Edit a text field"
+Wording: Evidence: "FM-006 S1 (rename a key)" -> "Rename a key"
+Wording: Evidence: "FM-006 S2 (add a field)" -> "Add a field"
+Wording: Evidence: "FM-007 S1 (CRLF document)" -> "Save in a CRLF document"
+Wording: Evidence: "[heavy run]" -> "[CI run with the real VS Code jobs]"
+Wording: Evidence: "`visual-3` took 282 s" -> "`visual-3`, the CI job that runs the bench walks, took 282 s"
+Wording: Evidence: "with the walks of the whole series" -> "with the bench walks of this pull request and of those it is stacked on"

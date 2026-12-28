@@ -1,0 +1,7 @@
+fix(okfkb): print any character when output is redirected on Windows
+
+Redirecting or capturing okfkb output no longer crashes on titles or links
+with characters such as arrows or CJK text; the output is UTF-8.
+
+Assisted-by: Claude:Sonnet-5.6
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
