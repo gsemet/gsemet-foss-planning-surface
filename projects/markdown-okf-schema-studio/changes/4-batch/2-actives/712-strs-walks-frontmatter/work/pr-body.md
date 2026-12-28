@@ -21,7 +21,7 @@ Every one of the 245 scenarios of the frontmatter requirements now has a test ma
 
 ## Changes
 
-- `test/walks/frontmatter.test.ts`: 11 bench walks, and one test of the generic table in Restricted Mode. `test/walks/bench.ts` reads schemas from a real folder through the product's own file system, tells watchers when a file changes, and records which document the host was asked to show.
+- `test/walks/frontmatter.test.ts`: 11 bench walks, plus tests of the generic table in Restricted Mode and of the box of an object field. `test/walks/bench.ts` reads schemas from a real folder through the product's own file system, tells watchers when a file changes, and records which document the host was asked to show.
 - `test/integration/acceptance/frontmatter-schema.acceptance.ts`: 4 acceptances; six existing tests are completed to accept the other paths. The `acceptance` job runs the `frontmatter-schema` group.
 - Product fix: after the properties table was replaced in place, the next partial update of the page failed and reloaded it.
 - Three requirement rows that contradicted the product are corrected, the behaviour unchanged: fields stay editable in Restricted Mode (two rows), and a save in progress delays a navigation by at most 1 second.
