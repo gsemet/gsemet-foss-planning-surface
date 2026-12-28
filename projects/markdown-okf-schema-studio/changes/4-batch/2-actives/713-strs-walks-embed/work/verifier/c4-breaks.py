@@ -8,7 +8,7 @@ BREAKS = {
     # S2: a new text never counts as reaching the open edit, so it overwrites.
     "S2": [("src/host-web/webStudio.ts",
             "const touchesOpenEdit = (edit: TextEdit): boolean => {",
-            "const touchesOpenEdit = (edit: TextEdit): boolean => {\n    if (edit) return false;")],
+            "const touchesOpenEdit = (edit: TextEdit): boolean => {\n    if (edit.start >= 0) return false;")],
     # S3: a mode change does not write the typed text first.
     "S3": [("src/session/studioController.ts",
             "if (!(await this.manager.edits.flushSession(preview))) throw new Error(MODE_FLUSH_FAILED);",

@@ -35,3 +35,22 @@ Spec critic: yes (what the user sees, a stored format, several areas).
 11. plantuml-elements-Q2: **Accepted** (specification questions 2 to 4, and the `box` frame): an arrow from or to the outside is pickable, the outside sign stored as its end, `return` is not; `<<choice>>`, `<<fork>>`, `<<join>>`, `<<end>>` and ports are not pickable, arrows to them are (same rule for Mermaid); object diagrams keep the whole-diagram comment; a sequence `box` frame that cannot be tied to its source is not pickable, the coder reports it and the rest ships.
 12. plantuml-elements-Q3: **No check with a real PlantUML JAR** ("Pas de vérification JAR"): only the built-in engine is proven; the specification and docs say so. Nothing is downloaded. (Specification question 5.)
 13. plantuml-elements-Q4: **Accepted for a JAR**: with a user's own JAR and an `!include`, a box from the included file may be pickable; the comment lands on the box of that name. (Open question of the revised specification.)
+
+## Answers valid here, recorded in the Mermaid items
+
+- diagram-elements-Q18: the interface circle of a class diagram (`bar ()-- foo`) is not pickable; its link is. Applies to PlantUML too (same targets).
+- mmd-elements-Q1: CR-728 (`comment-threads-off-the-host-thread`) goes before the `.mmd` change.
+- mmd-elements-Q2: a plain click on a highlighted element opens its thread also when no new comment can be offered.
+
+## Spec critic of 2026-12-28 (7 findings)
+
+14. plantuml-elements-Q5: **No verification with a real JAR** ("Pas de vérification"): elements stay offered on a JAR's drawing; the risk that a click lands on a neighbouring element (a line count off by one) is accepted and written in the user documentation.
+15. plantuml-elements-Q6: **Split.** This change keeps diagrams written in the document, stacked on the Mermaid types change. `.puml` files move to `comment-an-element-of-a-plantuml-diagram-`, stacked on this one and on the `.mmd` change. Both ship in 1.19.0.
+16. plantuml-elements-Q7: **A box the diagram declares is pickable even when an include also writes it**, unless the included file holds it on the same line number; the specification names this second exception to plantuml-elements-Q1.
+17. plantuml-elements-Q8: **A class-diagram `diamond`, the outer frame of `namespace N.sub` and a relation cut by an association class (with the association) are not pickable**; listed in "Never an element", CFM and the user documentation.
+
+Critic fixes to apply, no question (each change takes those that concern it):
+- Finding 6: name CR-724 in the order paragraph; the include forms are those of `plantUmlIncludes.ts` at the head under test.
+- Finding 7: applied above.
+
+Spec critic: ran on 2026-12-28; none again.

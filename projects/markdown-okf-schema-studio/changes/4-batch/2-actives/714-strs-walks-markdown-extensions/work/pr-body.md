@@ -59,7 +59,7 @@ Grade: 1. Tests and requirement files.
 
 ## Test plan
 
-- [x] New or changed tests: each walk failed with its path broken in `src/`, on the content committed as 6e39056 (breaks not committed).
+- [x] New or changed tests: each walk failed with its path broken in `src/`, on the content committed as 3902dd0 (carried from 6e39056) (breaks not committed).
 
   | Break | Walk | Assertion that failed |
   | --- | --- | --- |
@@ -69,13 +69,13 @@ Grade: 1. Tests and requirement files.
   | The first option posted on a click (`page/features/checkboxes.ts`) | Radio choice | the document never holds the new choice |
   | No own undo step asked (`session/features/sourceEdits.ts`) | Radio choice | the change was not asked as its own undo step |
 
-- [x] No walk posts a page message, uses a test hook, or calls a controller or a session: at 6e39056, `grep -nE "postMessage|__[A-Za-z]|testHook|test-hook|dispatch(Event)?\(|\.handle\(|controller|session|executeCommand|sendRequest|fake"` over the new walk, reading and acceptance files finds only Node's `__dirname`.
+- [x] No walk posts a page message, uses a test hook, or calls a controller or a session: at 3902dd0 (carried from 6e39056), `grep -nE "postMessage|__[A-Za-z]|testHook|test-hook|dispatch(Event)?\(|\.handle\(|controller|session|executeCommand|sendRequest|fake"` over the new walk, reading and acceptance files finds only Node's `__dirname`.
 - [ ] Real VS Code: the `gfm` acceptance group passed locally on Windows; the CI run is pending.
 - [ ] Walks in CI (36 pass locally, none skipped; the new walks take 1.9 s and 0.45 s)
 - [x] Requirements: markers added and moved, `just requirements-update`, dated log entry. Every scenario of the area has a test marker.
 - [x] Changelog: No user-facing change
-- [x] Local gates: at 4d591a0, every `just check` step passed except `unit`, where one browser test timed out under load; `just unit` then passed (9001 pass, 0 fail). `just ci-viewer-graph` passed. `just integration` on Windows, on 6e39056 content, was stopped by its launch time limit after the checkbox and radio choice tests had passed.
-- [x] Review: approved, committed as 4d591a0
+- [x] Local gates: at fbb2a7e (carried from 4d591a0), every `just check` step passed except `unit`, where one browser test timed out under load; `just unit` then passed (9001 pass, 0 fail). `just ci-viewer-graph` passed. `just integration` on Windows, on 3902dd0 content, was stopped by its launch time limit after the checkbox and radio choice tests had passed.
+- [x] Review: approved, committed as fbb2a7e (carried from 4d591a0)
 - [ ] CI green
 
 ## Known gaps

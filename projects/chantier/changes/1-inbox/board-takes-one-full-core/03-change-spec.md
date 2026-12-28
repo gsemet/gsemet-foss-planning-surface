@@ -71,8 +71,8 @@ In `board/fingerprint.py`, and in the store it reads through (`store/base.py`, `
   closed). A file written and then closed must still show in the usual time.
 - `work/scratch/` of a CR is not walked, and a change in it opens no walk (`counts_for`). The
   folder's own entry is left out too, because its time moves when a file is added in it.
-- The growth of a gate log under `work/gates/` opens no walk and rebuilds no state. A log that
-  appears or goes still counts, because the "N files" figure moves with it. Today `counts_for` gets
+- The growth of any file under `work/gates/`, a gate log or a worker's output file, opens no walk
+  and rebuilds no state. A file that appears or goes still counts, because the "N files" figure moves with it. Today `counts_for` gets
   the path only, and `FileWatchThread.feed` (`board/watch_files.py`) drops the kind of change.
 - `counts_for` and `fingerprint` keep agreeing: what one leaves out, the other does too.
 
@@ -94,8 +94,8 @@ next opening, or when the figure next moves.
 ### 2. No state rebuilt for nothing
 
 The push loop rebuilds a project's state only when something the Board shows may have moved. The
-first change gives most of this. The Coder measures again after it, and reduces what is left only as
-far as the idle target needs.
+first change gives most of this. The Coder measures again after it, and reduces what is left, in the
+reading of any watched topic (`board/api/topics.py`), only as far as the idle target needs.
 
 **Idle** means that nothing the Board shows changes, even while agents write scratch files or a gate
 runs. **The idle target** is at most 3 % of one core over 90 s.
@@ -140,20 +140,22 @@ In `board/app.py` (`make_server`) or beside it. The Coder chooses the means. The
 
 The measures use a planning surface made for the test, outside the repository and with no remote. A
 copy of the owner's surface would let its planning sync push. It holds one project with at least
-25,000 files under `4-batch`, most of them in `work/scratch/`, and one small project. The owner's
-Board is never stopped or replaced for a measure.
+25,000 files under `4-batch`, most of them in `work/scratch/`, and five small projects, the shape of
+the owner's surface. The owner's Board is never stopped or replaced for a measure.
 
 - **C1**: the CPU of the Board's process before (`main`) and after (this branch), on Windows, on that
-  surface, over 90 s once started, with 4 connections open and a `--seat`, in three cases: no file
-  changes; one scratch file written every 5 s; one gate log growing every second. The report gives
+  surface, over 90 s once started, with 8 connections open (watchers and open web pages, the topics
+  watched named in the report) and a `--seat`, in three cases: no file changes; one scratch file written every 5 s; one gate log growing every second. The report gives
   the figures per thread. After: at most 3 % of one core in each case.
 - **C2**: the same surface with a real change every 10 s (a CR's `STATUS.json` rewritten): before and
   after figures, reported, with no target.
 - **C3**: the time of one `fingerprint` of the large project, before and after, on Windows. After: at
   most 0.5 s on the owner's machine.
-- **C4**: a test shows that a change under `work/scratch/` and a growing gate log open no walk and
-  leave the fingerprint as it was, and that a CR's document, `batch.json`, `events.jsonl` and a
-  `.lease-hold.*.run` file still move it, as does a gate log that appears or goes. It counts calls
+- **C4**: a test shows that a change under `work/scratch/` and a growing file under `work/gates/`
+  open no walk and leave the fingerprint as it was, and that a CR's document, `batch.json`,
+  `events.jsonl` and a `.lease-hold.*.run` file still move it, as does a gate file that appears or
+  goes. On Windows, with notifications, a file held open, written, then closed moves the fingerprint
+  within the usual settle time. It counts calls
   and holds no time limit.
 - **C5**: a test shows that the walk makes no per-entry path check, by counting the store's calls,
   and that a link leaving the planning folder is still left out.
