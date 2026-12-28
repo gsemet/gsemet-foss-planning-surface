@@ -13,11 +13,16 @@ const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const report = (label, value) => fs.appendFileSync(LOG, `${label.padEnd(64)} ${typeof value === "string" ? value : JSON.stringify(value)}\n`);
 
 let workbench;
-// The bundle the window loaded (same module instance), as test/integration/extensionApi.ts takes it.
-const api = () => require(path.join(vscode.extensions.getExtension("GaetanSemet.markdown-okf-schema-studio").extensionPath, "out/bundle/extension.js"));
+// The bundle the window loaded: the very module instance in the cache of the extension host.
+const api = () => {
+  const keys = Object.keys(require.cache).filter((key) => /batch-16-CR-720[\\/]out[\\/]bundle[\\/]extension\.js$/i.test(key));
+  if (keys.length !== 1) throw new Error(`${keys.length} loaded extension bundles`);
+  return require.cache[keys[0]].exports;
+};
 const counters = () => {
   const now = api().getActivePreviewForTests();
-  return now && { stages: now.renderedStages, html: now.htmlAssignments, patches: now.contentPatches };
+  if (!now) throw new Error("no active preview in the extension");
+  return { stages: now.renderedStages, html: now.htmlAssignments, patches: now.contentPatches };
 };
 
 async function frame(timeout = 30000) {
@@ -84,7 +89,7 @@ async function openEditor(text, typed) {
   await page.locator(TEXTBOX).waitFor({ timeout: 15000 });
   await page.locator(TEXTBOX).click();
   if (typed !== undefined) {
-    await workbench.keyboard.press("Control+a");
+    await page.locator(TEXTBOX).selectText();
     await workbench.keyboard.type(typed);
   }
 }
@@ -212,35 +217,36 @@ async function steps() {
   report("block that holds a hidden marker: only the typed words differ", fs.readFileSync(document.uri.fsPath, "utf8") === twice);
   report("chips", (await chips()).length);
 
-  report("== C12 comparison with the last commit", "");
+  report("== C12 side-by-side comparison with the last commit", "");
   let page = await frame();
-  report("comparison button present", await page.locator("[data-sphinx-preview-diff-toggle]").count());
-  await page.locator("[data-sphinx-preview-diff-toggle]").first().click();
-  await pause(4000);
+  if (await page.locator("[data-sphinx-preview-toolbar-collapse][aria-expanded='false']").count()) {
+    await page.locator("[data-sphinx-preview-toolbar-collapse]").click();
+    await pause(600);
+  }
+  await set("hiddenComments", ["markspec:"]);
+  await pause(1500);
   page = await frame();
-  const comparison = () => page.evaluate(() => {
-    const content = document.getElementById("sphinx-myst-preview-content");
+  await page.locator("[data-sphinx-preview-sbs-toggle]").first().click();
+  await pause(5000);
+  const comparison = async () => (await frame()).evaluate(() => {
+    const text = document.body.innerText;
     return {
-      oldTextShown: content.innerText.includes("A paragraph between the markers."),
-      newTextShown: content.innerText.includes("Typed and kept."),
-      chips: [...document.querySelectorAll(".okf-comment .okf-chip")].map((chip) => chip.title),
-      markspecInVisibleText: /markspec/i.test(content.innerText),
+      committedTextShown: text.includes("A paragraph between the markers."),
+      currentTextShown: text.includes("Typed and kept."),
+      visibleChips: [...document.querySelectorAll(".okf-comment .okf-chip")].filter((chip) => chip.getClientRects().length > 0).map((chip) => chip.title),
+      markspecInVisibleText: /markspec/i.test(text),
     };
   });
-  report("list markspec:, comparison shown", await comparison());
+  report("list markspec:, side by side", await comparison());
   await shot("vscode-5-comparison.png");
   await set("hiddenComments", []);
-  await pause(4000);
-  page = await frame();
-  report("list [], same comparison", await comparison());
+  await pause(5000);
+  report("list [] while side by side", await comparison());
   await set("hiddenComments", ["markspec:"]);
-  await pause(4000);
-  page = await frame();
+  await pause(5000);
   report("list markspec: again", await comparison());
-  if (await page.locator("[data-sphinx-preview-diff-toggle]").count()) {
-    await page.locator("[data-sphinx-preview-diff-toggle]").first().click();
-    await pause(1500);
-  }
+  await (await frame()).locator("[data-sphinx-preview-sbs-toggle]").first().click().catch((error) => report("leave side by side", error.message.split("\n")[0]));
+  await pause(1500);
 
   report("== C12 a review comment beside a hidden marker, then beside a tool comment", "");
   const inserted = {};

@@ -28,7 +28,7 @@ const freePort = () => new Promise((resolve) => {
 });
 
 async function main() {
-  fs.rmSync(base, { recursive: true, force: true });
+  fs.rmSync(base, { recursive: true, force: true, maxRetries: 20, retryDelay: 500 });
   fs.mkdirSync(workspace, { recursive: true });
   fs.mkdirSync(path.join(userData, "User"), { recursive: true });
   fs.mkdirSync(extensions, { recursive: true });
@@ -76,5 +76,6 @@ async function main() {
   clearTimeout(deadline);
   console.log(`VS Code exited ${exit}`);
   fs.writeFileSync(path.join(__dirname, "probe-vscode-window.log"), output.join("").split(require("node:os").homedir()).join("<home>"));
+  fs.rmSync(base, { recursive: true, force: true, maxRetries: 40, retryDelay: 500 });
 }
 main().catch((error) => { console.error(error); process.exit(1); });
