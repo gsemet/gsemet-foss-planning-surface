@@ -1,8 +1,8 @@
 # CR-705 verification
 
-Result: PENDING
+Result: VERIFIED
 Head: 8b1b9ce08979895dfac65c97b627a048ca82d1ca
-open: pending
+open: none
 
 ## Claims
 
@@ -31,7 +31,7 @@ My first form of the 002-S2 new-preview break broke nothing (the toolbar hint ha
 C5 PASS. `gh run view 52189338438`: head `8b1b9ce0`, workflow_dispatch, success. integration 1/2/3 (540, 583, 264 s), stress 1/2 (495, 516 s), acceptance block-editing (71 s) and palette-slash (91 s), all success, no `failed:` line in their logs. The 33 added `@accepts_req` lines are 29 distinct paths, and the logs name them:
 - 13 acceptance steps `editing-006-s3`, `007-s1`, `011-s1`, `012-s2`, `013-s1`, `013-s2`, `014-s1`, `014-s2`, `015-s2`, `016-s2`, `017-s1`, `018-s1`, `019-s1`;
 - 16 paths in completed tests: `checkbox-toggle` done; `passed: real-input/` paragraph-blur-commit, arrow-navigation, block-move-keys, block-selection (holds select-copy-paste and cut-copy-list), edit-affordances, edit-mode-no-reflow, raw-copy, insert-blocks-from-preview, typing-undo-grouping, slash-menu, palette, list-item-moves.
-The PR gives the run link, times and limits (5 min job, 3 min step for acceptance, about twice the slowest shard, trust-security 138 s). Remark, not judged (description): its time table has no `integration` row.
+The PR gives the run link, the times of `visual-3`, the two new acceptance shards and `stress`, and the 5 min limit (3 min step in `ci.yml`), about twice the slowest acceptance shard (trust-security, 138 s). Its table has no `integration` time; no limit of that job is changed.
 
 C6 PASS. `grep -rn "ForTests|showOpenDialog|TestHook|__test|_test"` over `test/walks/editing*.ts` and the two new acceptance files, and over the added lines of the completed tests: two hits, `previewGroupUnlocksSettledForTests` (waits for a lock) and `getActivePreviewForTests` (reads render counters). Neither acts for the writer; no `sendPreviewMessageForTests`, no replaced `showOpenDialog`.
 
@@ -41,7 +41,9 @@ C8 PASS. Walk `editing.test.ts` EDIT-009 S1 compares the whole text with the CRL
 
 C9 PASS. `git diff 1b846272 HEAD -- test/integration` (the completed files): removed lines are imports, lines moved (the `r25` capture, the reopen assertion, both still there), `selectBetween` replaced by a mouse drag, the `undo` command replaced by the key press, and in `scenarioPalette` the second Escape replaced by Done, which the specification asks ("Done instead of Escape at the end of one edit"). "A second Escape closes the editor" is still asserted in `textEditing.ts` and `editorWidgets.ts`. `captureAfter(` count in `textEditing.ts`: 15 before, 15 after. The PR lists the additions.
 
-C11 PASS. Head: `gh pr checks 847` all pass, `static` and `static-unit` among them (`just ci-static`: every `check` step but `check-secrets`, `check-markers` and `requirements-lint` included); `security` pass; driver note "before first push at e35a284: just check: pass". No baseline file in `git diff --name-only 1b846272 HEAD`.
+C10 retired by the specification ("its id is not reused"): nothing to prove.
+
+C11 PASS. Head: `gh pr checks 847` all pass, `static` and `static-unit` among them (`just ci-static`: every `check` step but `check-secrets`, `check-markers` and `requirements-lint` included); `security` pass; driver note "before first push at e35a284: just check: pass". No baseline file in `git diff --name-only 1b846272 HEAD`. Whole `just check` also run here at `dea2ff0c`, see below.
 
 C12 PASS. `gh pr checks 847` at head: all pass. `visual-3`: 336 s (PR run), 287 s (heavy run), under 540 s; it is the only job that runs walks. The PR gives before and after, and 33 walk times, equal to the heavy run log within 0.05 s.
 
@@ -62,4 +64,15 @@ Pairs and how to reproduce: `verifier/evidence/before-after.md`.
 
 ## `just check` at `dea2ff0c` (requested)
 
-PENDING
+Green. `just check` in this worktree detached at `dea2ff0c`: exit 0, every step passed (format, release-tests, compile, requirements-lint, check-min-vscode, check-browser, check-boundaries, check-limits, check-exports, check-markers, check-settings, clip-kit-test, release-notes-check, embed-api-check, check-secrets, unit, contracts, security), total 1144.6 s. Log: `verifier/check-dea2ff0c.log`. No tracked file changed; the branch is checked out again at `8b1b9ce0`.
+
+This run and the local walks were asked by my prompt; otherwise CI at the head is the proof.
+
+## Departures from the specification
+
+- Section 7, four commits instead of two: no claim depends on it. Its only rule at stake, each commit leaves `just check` green: `dea2ff0c` green (above); `e35a284d` by the driver's note (one flaky unit test, passed alone); `8b1b9ce0` by CI. `adffcdf7` was not run by anyone as far as the notes show; it differs from `8b1b9ce0` only in tests and CI files. It does not matter.
+- Section 1, the bench does not merge plain edits that follow one another: it does not matter, and the merge would have been wrong. Without the fix, real VS Code fails the one-undo check after two autosaves, so it keeps them as two undo steps. A bench that merged them would have hidden the bug that EDIT-009 S1 catches.
+
+## Images
+
+The two images of C7 were opened: no user name, no home folder. The PR body carries no image. CI artifacts under `work/scratch/` are not published.
