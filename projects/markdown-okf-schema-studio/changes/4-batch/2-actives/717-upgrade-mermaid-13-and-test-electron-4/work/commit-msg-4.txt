@@ -1,0 +1,7 @@
+fix(render): keep diagram text readable after the Mermaid upgrade
+
+Sequence text is its former size and notes hold it at every alignment,
+dark Gantt labels are readable, mindmap nodes lose their underlines and
+the optional ER marker is hollow again.
+
+Assisted-by: Claude:Sonnet-5.6

@@ -457,12 +457,6 @@ def empty() -> None:
     check("foreman set ran", f.code == 0, str(f.code))
     prints("foreman transcript, batch paused", "foreman", "transcript", "mcp:foreman-thread",
            "--batch", "batch-03", "--epoch", "1")
-    f = quiet("foreman set for the chief", "foreman", "set", THREAD, "--batch", "batch-03",
-              "--epoch", "1")
-    n = next((m[1] for x in f.out if (m := re.search(r"Foreman n\W+(\d+)", x))), "2")
-    d, _ = prints("foreman transcript of the chief (direct steering), paused", "foreman",
-                  "transcript", THREAD, "--batch", "batch-03", "--epoch", n)
-    check("the direct-steering branch ran", any(x.startswith("steering direct") for x in d.out))
     quiet("seat leave", "seat", "leave", THREAD)
     prints("board already running", "board")
     prints("board joined by --seat", "board", "--seat", THREAD)
@@ -612,6 +606,21 @@ def server_child() -> None:
     rmtree(w.data)
 
 
+def direct() -> None:
+    """C3: the Chief of Staff takes the steering (the direct-steering branch)."""
+    w = World("t", T3_VAR)
+    started = w.start("head", "board", "--host", "127.0.0.1", "--port", str(w.port), "--stop-idle")
+    w.cli("head", "open", str(w.ready[0]), "--default-branch", "main").show("open")
+    w.cli("head", "foreman", "set", THREAD, "--epoch", "1").show("foreman set")
+    r = w.cli("head", "foreman", "transcript", THREAD, "--epoch", "1")
+    r.show("foreman transcript of the chief")
+    check("the direct-steering branch ran", any(x.startswith("steering direct") for x in r.out))
+    one_link("C3 foreman transcript, direct steering, batch running", r)
+    w.stop()
+    started.end()
+    rmtree(w.data)
+
+
 def startboard() -> None:
     """C3: --new-key with no board, web and watch that start the board."""
     w = World("s", T3_VAR)
@@ -656,7 +665,7 @@ def silent() -> None:
         w = World("n", T3_VAR)
         out = [w.cli(side, "open", str(w.ready[0]), "--default-branch", "main"),
                w.cli(side, "seat", "take", THREAD),
-               w.cli(side, "foreman", "set", "mcp:foreman-thread"),
+               w.cli(side, "foreman", "set", "mcp:foreman-thread", "--epoch", "1"),
                w.cli(side, "foreman", "transcript", "mcp:foreman-thread", "--epoch", "1")]
         runs[side] = [(r, shape(r)) for r in out]
         rmtree(w.data)
@@ -677,7 +686,7 @@ def silent() -> None:
               board.proc.poll() is not None and "board" in w.state())
         out = [w.cli(side, "open", str(w.ready[0]), "--default-branch", "main"),
                w.cli(side, "seat", "take", THREAD),
-               w.cli(side, "foreman", "set", "mcp:foreman-thread"),
+               w.cli(side, "foreman", "set", "mcp:foreman-thread", "--epoch", "1"),
                w.cli(side, "foreman", "transcript", "mcp:foreman-thread", "--epoch", "1")]
         runs[side] = [(r, shape(r)) for r in out]
         rmtree(w.data)
@@ -697,7 +706,7 @@ def silent() -> None:
         out = []
         for args in (["open", str(w.ready[0]), "--default-branch", "main"],
                      ["seat", "take", THREAD],
-                     ["foreman", "set", "mcp:foreman-thread"],
+                     ["foreman", "set", "mcp:foreman-thread", "--epoch", "1"],
                      ["foreman", "transcript", "mcp:foreman-thread", "--epoch", "1"],
                      ["web"]):
             drop()
@@ -735,7 +744,7 @@ def silent() -> None:
                         extra=via)
         out = [board]
         for args in (["board"], ["open", str(w.ready[0]), "--default-branch", "main"],
-                     ["seat", "take", THREAD], ["foreman", "set", "mcp:foreman-thread"],
+                     ["seat", "take", THREAD], ["foreman", "set", "mcp:foreman-thread", "--epoch", "1"],
                      ["foreman", "transcript", "mcp:foreman-thread", "--epoch", "1"], ["web"]):
             out.append(w.cli(side, *args, extra=via))
         w.stop()

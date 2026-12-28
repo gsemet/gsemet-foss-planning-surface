@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "001904c8b141efee0968c57dce9d56c63ae11526", "blocking": [], "minor": ["mermaidSequenceNotes.ts:126: a widened note sticks out of both sides of its loop frame; text readable."], "confidence": 0.88}

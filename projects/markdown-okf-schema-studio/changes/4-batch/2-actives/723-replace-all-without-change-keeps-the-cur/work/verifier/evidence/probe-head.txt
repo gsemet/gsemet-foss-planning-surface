@@ -1,0 +1,31 @@
+after | short same text | before Replace all | {"count":"2 of 3","note":"","painted":"zebra two.","paintedInWindow":true,"scrollTop":0,"foldedSections":0,"hiddenBlocks":0} changes=0
+after | short same text | after Replace all | {"count":"1 of 3","note":"Replaced 3 matches","painted":"zebra one.","paintedInWindow":true,"scrollTop":0,"foldedSections":0,"hiddenBlocks":0} changes=0
+after | short same text | then Enter | {"count":"2 of 3","note":"Replaced 3 matches","painted":"zebra two.","paintedInWindow":true,"scrollTop":0,"foldedSections":0,"hiddenBlocks":0} changes=0
+✔ same text, all matches in view (7482.0013ms)
+after | long same text | before Replace all | {"count":"2 of 3","note":"","painted":"zebra two.","paintedInWindow":true,"scrollTop":1284,"foldedSections":0,"hiddenBlocks":0} changes=0
+after | long same text | after Replace all | {"count":"1 of 3","note":"Replaced 3 matches","painted":"zebra one.","paintedInWindow":false,"scrollTop":1284,"foldedSections":0,"hiddenBlocks":0} changes=0
+after | long same text | after a later content update | {"count":"1 of 3","note":"Replaced 3 matches","painted":"zebra one.","paintedInWindow":false,"scrollTop":1284,"foldedSections":0,"hiddenBlocks":0} changes=0
+✔ same text, first match out of view (6693.9528ms)
+after | move same text | before Replace all | {"count":"2 of 3","note":"","painted":"zebra two.","paintedInWindow":true,"scrollTop":1284,"foldedSections":0,"hiddenBlocks":0} changes=0
+after | move same text | note when the reader moved: "Replacing..."
+after | move same text | after the answer | {"count":"3 of 3","note":"Replaced 3 matches","painted":"zebra three.","paintedInWindow":true,"scrollTop":2776,"foldedSections":0,"hiddenBlocks":0} changes=0
+✔ same text, a move before the answer (5191.0871ms)
+after | long $& with regex | before Replace all | {"count":"2 of 3","note":"","painted":"zebra two.","paintedInWindow":true,"scrollTop":1284,"foldedSections":0,"hiddenBlocks":0} changes=0
+after | long $& with regex | after Replace all | {"count":"1 of 3","note":"Replaced 3 matches","painted":"zebra one.","paintedInWindow":false,"scrollTop":1284,"foldedSections":0,"hiddenBlocks":0} changes=0
+after | long $& with regex | after a later content update | {"count":"1 of 3","note":"Replaced 3 matches","painted":"zebra one.","paintedInWindow":false,"scrollTop":1284,"foldedSections":0,"hiddenBlocks":0} changes=0
+✔ $& with regex, first match out of view (6768.3306ms)
+after | move $& with regex | before Replace all | {"count":"2 of 3","note":"","painted":"zebra two.","paintedInWindow":true,"scrollTop":1284,"foldedSections":0,"hiddenBlocks":0} changes=0
+after | move $& with regex | note when the reader moved: "Replacing..."
+after | move $& with regex | after the answer | {"count":"3 of 3","note":"Replaced 3 matches","painted":"zebra three.","paintedInWindow":true,"scrollTop":2776,"foldedSections":0,"hiddenBlocks":0} changes=0
+✔ $& with regex, a move before the answer (5593.7659ms)
+after | folded | section folded, on the second match | {"count":"2 of 3","note":"","painted":"zebra two.","paintedInWindow":false,"scrollTop":0,"foldedSections":1,"hiddenBlocks":1} changes=0
+after | folded | after Replace all | {"count":"1 of 3","note":"Replaced 3 matches","painted":"zebra one.","paintedInWindow":true,"scrollTop":0,"foldedSections":1,"hiddenBlocks":1} changes=0
+✔ first match in a folded section (6082.5167ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37841.137
