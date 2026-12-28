@@ -557,7 +557,8 @@ def running() -> None:
     quiet("status", "status")
     quiet("next", "next")
     quiet("seat get", "seat", "get")
-    quiet("foreman set", "foreman", "set", "mcp:foreman-thread")
+    f = quiet("foreman set", "foreman", "set", "mcp:foreman-thread", "--epoch", "1")
+    check("foreman set ran", f.code == 0, str(f.code))
     prints("foreman transcript, batch running", "foreman", "transcript", "mcp:foreman-thread",
            "--epoch", "1")
     taken = quiet("take", "take", cr, "--epoch", "1", "--batch", "batch-03")

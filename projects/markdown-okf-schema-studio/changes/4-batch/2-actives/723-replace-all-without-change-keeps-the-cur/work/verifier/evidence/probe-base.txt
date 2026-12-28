@@ -10,3 +10,22 @@ before | move same text | before Replace all | {"count":"2 of 3","note":"","pain
 before | move same text | note when the reader moved: "Replacing..."
 before | move same text | after the answer | {"count":"3 of 3","note":"Replaced 3 matches","painted":"zebra three.","paintedInWindow":true,"scrollTop":2776,"foldedSections":0,"hiddenBlocks":0} changes=0
 ✔ same text, a move before the answer (5777.8464ms)
+before | long $& with regex | before Replace all | {"count":"2 of 3","note":"","painted":"zebra two.","paintedInWindow":true,"scrollTop":1284,"foldedSections":0,"hiddenBlocks":0} changes=0
+before | long $& with regex | after Replace all | {"count":"2 of 3","note":"Replaced 3 matches","painted":"zebra two.","paintedInWindow":true,"scrollTop":1284,"foldedSections":0,"hiddenBlocks":0} changes=0
+before | long $& with regex | after a later content update | {"count":"2 of 3","note":"Replaced 3 matches","painted":"zebra two.","paintedInWindow":true,"scrollTop":1284,"foldedSections":0,"hiddenBlocks":0} changes=0
+✔ $& with regex, first match out of view (6881.5548ms)
+before | move $& with regex | before Replace all | {"count":"2 of 3","note":"","painted":"zebra two.","paintedInWindow":true,"scrollTop":1284,"foldedSections":0,"hiddenBlocks":0} changes=0
+before | move $& with regex | note when the reader moved: "Replacing..."
+before | move $& with regex | after the answer | {"count":"3 of 3","note":"Replaced 3 matches","painted":"zebra three.","paintedInWindow":true,"scrollTop":2776,"foldedSections":0,"hiddenBlocks":0} changes=0
+✔ $& with regex, a move before the answer (5593.1745ms)
+before | folded | section folded, on the second match | {"count":"2 of 3","note":"","painted":"zebra two.","paintedInWindow":false,"scrollTop":0,"foldedSections":1,"hiddenBlocks":1} changes=0
+before | folded | after Replace all | {"count":"2 of 3","note":"Replaced 3 matches","painted":"zebra two.","paintedInWindow":false,"scrollTop":0,"foldedSections":1,"hiddenBlocks":1} changes=0
+✔ first match in a folded section (5767.1115ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41381.9873
