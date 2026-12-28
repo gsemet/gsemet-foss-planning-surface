@@ -1,0 +1,35 @@
+## Summary
+
+The product requirements are checked, and the requirements site is built, with a development tool, okf-schema. This moves it from 0.21.0 to 0.22.0 before the next release. Users of the extension see no change: nothing in `src/` or in the shipped writing skill calls it.
+
+## Deliverables
+
+| | before | after |
+| --- | --- | --- |
+| okf-schema | 0.21.0 | 0.22.0 |
+| Requirements in force with no test marker (new warning `W006`) | 2 | 0 |
+
+## Changes
+
+- `pyproject.toml` and `uv.lock`: `okf-schema[diagrams]>=0.22.0`; no other package moves.
+- Two requirements had tests that did not name them (a diagram cache and the first-block clearance of the preview toolbar). The tests now carry the markers; no test code, requirement statement or scenario changes.
+- The requirements log records the move, and `CONTRIBUTING.md` names the new Python floor version.
+
+## Impacts
+
+No visual change: a development tool, its lock and test comments. `okfreq validate` looks slower with 0.22.0 on the developer machine (46 to 71 s against 18 to 31 s, two noisy runs each); CI time was not compared.
+
+## Blast radius
+
+- **1**: local and isolated; a plain `git revert` restores the previous behaviour.
+
+Grade: 1
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code): no test code changes, marker comments only
+- [ ] Requirements: markers in tests, `just requirements-update`, log entry
+- [ ] Changelog: no user-facing change
+- [ ] Local gates:
+- [ ] Review
+- [ ] CI green
