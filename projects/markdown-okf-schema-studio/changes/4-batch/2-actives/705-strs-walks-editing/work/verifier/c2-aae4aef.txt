@@ -1,0 +1,20 @@
+StRS-MDOKFSTUDIO-EDIT-001 paths ['S1'] [('Tested', 1), ('Accepted', 1)] zero-columns 0
+StRS-MDOKFSTUDIO-EDIT-002 paths ['S1', 'S2'] [('Tested', 1), ('Accepted', 1), ('Tested', 1), ('Accepted', 1)] zero-columns 0
+StRS-MDOKFSTUDIO-EDIT-003 paths ['S1'] [('Tested', 1), ('Accepted', 1)] zero-columns 0
+StRS-MDOKFSTUDIO-EDIT-004 paths ['S1', 'S2'] [('Tested', 1), ('Accepted', 1), ('Tested', 1), ('Accepted', 1)] zero-columns 0
+StRS-MDOKFSTUDIO-EDIT-005 paths ['S1', 'S2'] [('Tested', 1), ('Accepted', 1), ('Tested', 1), ('Accepted', 1)] zero-columns 0
+StRS-MDOKFSTUDIO-EDIT-006 paths ['S1', 'S2', 'S3'] [('Tested', 1), ('Accepted', 1), ('Tested', 1), ('Accepted', 1), ('Tested', 1), ('Accepted', 1)] zero-columns 0
+StRS-MDOKFSTUDIO-EDIT-007 paths ['S1', 'S2', 'S3'] [('Tested', 1), ('Accepted', 1), ('Tested', 1), ('Accepted', 1), ('Tested', 1), ('Accepted', 1)] zero-columns 0
+StRS-MDOKFSTUDIO-EDIT-008 paths ['S1'] [('Tested', 1), ('Accepted', 1)] zero-columns 0
+StRS-MDOKFSTUDIO-EDIT-009 paths ['S1', 'S2'] [('Tested', 1), ('Accepted', 1), ('Tested', 1), ('Accepted', 1)] zero-columns 0
+StRS-MDOKFSTUDIO-EDIT-010 paths ['S1', 'S2'] [('Tested', 1), ('Accepted', 1), ('Tested', 1), ('Accepted', 1)] zero-columns 0
+StRS-MDOKFSTUDIO-EDIT-011 paths ['S1'] [('Tested', 1), ('Accepted', 1)] zero-columns 0
+StRS-MDOKFSTUDIO-EDIT-012 paths ['S1', 'S2'] [('Tested', 1), ('Accepted', 1), ('Tested', 1), ('Accepted', 1)] zero-columns 0
+StRS-MDOKFSTUDIO-EDIT-013 paths ['S1', 'S2'] [('Tested', 1), ('Accepted', 1), ('Tested', 1), ('Accepted', 1)] zero-columns 0
+StRS-MDOKFSTUDIO-EDIT-014 paths ['S1', 'S2'] [('Tested', 1), ('Accepted', 1), ('Tested', 1), ('Accepted', 1)] zero-columns 0
+StRS-MDOKFSTUDIO-EDIT-015 paths ['S1', 'S2'] [('Tested', 1), ('Accepted', 1), ('Tested', 1), ('Accepted', 1)] zero-columns 0
+StRS-MDOKFSTUDIO-EDIT-016 paths ['S1', 'S2'] [('Tested', 1), ('Accepted', 1), ('Tested', 1), ('Accepted', 1)] zero-columns 0
+StRS-MDOKFSTUDIO-EDIT-017 paths ['S1'] [('Tested', 1), ('Accepted', 1)] zero-columns 0
+StRS-MDOKFSTUDIO-EDIT-018 paths ['S1'] [('Tested', 1), ('Accepted', 1)] zero-columns 0
+StRS-MDOKFSTUDIO-EDIT-019 paths ['S1'] [('Tested', 1), ('Accepted', 1)] zero-columns 0
+pages 19 paths 33 problems []
