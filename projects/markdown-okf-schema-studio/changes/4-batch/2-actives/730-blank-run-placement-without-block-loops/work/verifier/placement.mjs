@@ -9,7 +9,7 @@ import { createRequire } from "node:module";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const [label, firstText, countText] = process.argv.slice(2);
+const [label, firstText, countText, sizeText] = process.argv.slice(2);
 const here = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(path.join(process.cwd(), "package.json"));
 const { buildPage, launch, openPage, recordOfPage } = require(path.join(process.cwd(), "out/test/page/chromiumPage.js"));
@@ -60,7 +60,7 @@ function documentOf(seed, edited) {
     () => `<div>raw ${(id += 1)}</div>`,
   ];
   let text = next(2) === 0 ? "\n\n" : "";
-  const count = 6 + next(30);
+  const count = sizeText ? Number(sizeText) : 6 + next(30);
   for (let index = 0; index < count; index += 1) {
     const shape = shapes[next(shapes.length)]();
     text += `${shape}\n${blank()}${next(3) === 0 ? "\n" : ""}`;
@@ -137,7 +137,7 @@ try {
 } finally {
   await browser.close();
 }
-fs.writeFileSync(path.join(here, `placement-${label}.json`), `${JSON.stringify({ errors, out })}\n`);
+fs.writeFileSync(path.join(here, `placement-${label}${sizeText ? "-large" : ""}.json`), `${JSON.stringify({ errors, out })}\n`);
 const all = (name) => out.reduce((sum, item) => sum + (item.states[name]?.places.length ?? 0), 0);
 console.log(JSON.stringify({ label, documents: out.length, patched: out.filter((item) => item.delta).length,
   blocks: { on: all("edit on"), patched: all("after patch"), folded: all("folded, edit on again") },
