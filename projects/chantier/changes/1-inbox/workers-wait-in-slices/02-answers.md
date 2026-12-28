@@ -16,3 +16,11 @@ Destination: none; not for batch-37.
 
 Destination: batch-38 (not open yet). This replaces "stays in the inbox" above.
 - slices-choices (2026-12-28): **Accepted by the owner** ("Oui"). This CR goes first in batch-38, so the batch is its trial; at the close the owner decides from the costs whether to keep the rule. A project's added review step stays outside the rule.
+
+- slices-critic (2026-12-28): **Accepted by the owner** ("ok mais avance stp"), the Chief of Staff's proposals on the spec critic's behaviour findings:
+  1. Only the roles that run tests or long checks wait in slices: Coder, Verifier, Inspector, Debugger, Conflict resolver. The other cards keep today's line; the page says who is excluded, a project's review step included.
+  2. `$CHANTIER gate` is not sliced: it stays as today. The gain is accepted as smaller than the study's figure.
+  3. A sliced command that hangs: the worker waits to the background shell's time limit, then reports no result; the page sets a ceiling on that limit.
+  4. Copilot, where the method was never tried, keeps today's rule.
+  5. No ceiling on the total wait; the trial reports any wait above 80 minutes.
+- slices-critic-fixes (2026-12-28, spec critic, no owner decision needed): mark the host figures (30 min, 2 min default, refused bare `sleep`) as seen on Claude Code and not proved in the repository, C4 to C6 recording what is seen; section 5 names the `BRIEF_BYTES` entries of `tests/test_brief_bytes.py` as ceilings that will be crossed (cut first, then raise in the PR); the page says "never end the turn" holds whatever the `end-turn-background` host row says, naming the trial of the intake; save batch-37's baseline figures as a file in this CR folder and name it in T1; "Out of scope" says what remains in `2-backlog/P2/keep-the-prompt-cache-warm-in-chantier-s`, which this CR does not close.
