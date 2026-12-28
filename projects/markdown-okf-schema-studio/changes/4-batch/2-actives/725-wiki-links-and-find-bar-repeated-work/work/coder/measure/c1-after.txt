@@ -1,42 +1,4 @@
 files 10001
-
-
-DevTools listening on ws://127.0.0.1:54960/devtools/browser/cdc57606-65b4-4c37-ad1e-62f448acd045
-Warning: 'remote-debugging-port' is not in the list of known options, but still passed to Electron/Chromium.
-Warning: 'remote-debugging-address' is not in the list of known options, but still passed to Electron/Chromium.
-[main 2026-12-28T19:15:50.551Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: C:\Users\gaeta\AppData\Local\studio-vscode-test\vscode-win32-x64-archive-1.151.1\5333c1dd67\resources\app\node-compile-cache\main, active: C:\Users\gaeta\AppData\Local\studio-vscode-test\vscode-win32-x64-archive-1.151.1\5333c1dd67\resources\app\node-compile-cache\main\v24.22.3-x64-c7cbf323)
-[main 2026-12-28T19:15:50.863Z] StorageMainService: creating application shared storage
-[main 2026-12-28T19:15:50.971Z] [shared storage] Creating shared storage database at ':memory:' (wasCreated: true)
-[main 2026-12-28T19:15:50.971Z] [shared storage] Initializing fallback application storage (path: in-memory)
-[main 2026-12-28T19:15:50.998Z] [shared storage] Fallback application storage initialized with 3 items
-[main 2026-12-28T19:15:50.998Z] update#setState disabled
-[main 2026-12-28T19:15:50.998Z] update#ctor - updates are disabled by the environment
-Via 'product.json#extensionEnabledApiProposals' extension 'ms-vscode.remote-repositories' wants API proposal 'timeline' but that proposal DOES NOT EXIST. Likely, the proposal has been finalized (check 'vscode.d.ts') or was abandoned.
-Via 'product.json#extensionEnabledApiProposals' extension 'github.vscode-pull-request-github' wants API proposal 'agentsWindowActivation' but that proposal DOES NOT EXIST. Likely, the proposal has been finalized (check 'vscode.d.ts') or was abandoned.
-Via 'product.json#extensionEnabledApiProposals' extension 'github.remotehub' wants API proposal 'timeline' but that proposal DOES NOT EXIST. Likely, the proposal has been finalized (check 'vscode.d.ts') or was abandoned.
-[RemoteAgentHost] Reconciling: desired=[], current=[]
-Started initializing default profile extensions in extensions installation folder. file:///c%3A/Users/gaeta/AppData/Local/Temp/studio-22817ead-x-CIgNf7
-Started local extension host with pid 43896.
-[AgentHost:renderer] Acquiring MessagePort to agent host...
-[main 2026-12-28T19:15:53.101Z] AgentHostProcessManager: agent host started
-[AgentHost:renderer] MessagePort acquired, creating client...
-[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
-[RemoteAgentHost] Reconciling: desired=[], current=[]
-Completed initializing default profile extensions in extensions installation folder. file:///c%3A/Users/gaeta/AppData/Local/Temp/studio-22817ead-x-CIgNf7
-Loading development extension at c:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-725
-[RemoteAgentHost] Reconciling: desired=[], current=[]
-Settings Sync: Account status changed from uninitialized to unavailable
-[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
-[CloudSandboxApi] No 'github' session with scopes [read:user, user:email, repo, workflow]
-[RemoteAgentHostProtocol] Sending initialize: address=local clientId=34530d6a-c5e5-405b-8b6f-e44c0f9030bc requestId=1
-[RemoteAgentHostProtocol] Initialized: address=local clientId=34530d6a-c5e5-405b-8b6f-e44c0f9030bc durationMs=7705
-[AgentHost:renderer] Protocol connection established; clientId=34530d6a-c5e5-405b-8b6f-e44c0f9030bc
-Extension host (LocalProcess pid: 43896) is unresponsive.
-Extension host (LocalProcess pid: 43896) is responsive.
-(node:43896) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
-(Use `Code --trace-deprecation ...` to show where the warning was created)
-[main 2026-12-28T19:16:23.641Z] Extension host with pid 43896 exited with code: 0, signal: unknown.
-Exit code:   0
 result {
   "runs": 7,
   "median": 37.6,

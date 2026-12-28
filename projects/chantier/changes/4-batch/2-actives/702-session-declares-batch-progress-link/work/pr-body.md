@@ -13,7 +13,7 @@ progress link: http://<address>:<port>/?k=<read key>&p=<project id>#t3progress
 
 No screenshot: the change is two plain text lines in a command's output, shown above; no page of the Board changes. At `7cad382`, the printed address opened in Chromium ends on the project's page with a read-only key, and the Board refuses writes made with it.
 
-They come from `open`, `seat take`, `foreman transcript`, `board`, `web` and a `watch` that starts the Board. The instruction lives only in the CLI's output, so no brief grows and no other host reads it.
+They come from `open`, `seat take`, `foreman transcript`, `board`, `web` and a `watch` that starts the Board as it starts (one that starts a Board later in its run prints none). The instruction lives only in the CLI's output, so no brief grows and no other host reads it.
 
 ## Blast radius
 
@@ -23,6 +23,12 @@ Grade: 2
 
 ## Autonomous decisions
 
+- T3 Code only: the `#t3progress` mark means nothing elsewhere and each printed line costs tokens.
+- The CLI builds the whole address and prints the instruction with it, so the model never composes one.
+- The address holds the read key, with the same exposure as the read-only link; a new key revokes it.
+- Nothing is printed, with no error, when there is no running Board or no read key.
+- The address names one project, with no every-project form: no role follows every project yet.
+- Two threads steering the same batch may both declare it: this is wanted.
 - `board` and `web` print their whole output: the two new lines would otherwise push an already running Board's last lines past the ten-line cut.
 
 ## Known gaps
@@ -43,12 +49,6 @@ Grade: 2
 - `board/command.py`, `commands/webui.py`, `commands/opening.py`, `commands/seat.py`, `forge/feed.py` and `forge/watch.py` call it.
 - `CONSTITUTION.md`, `docs/chantier-web.md` and `docs/server-api.md` describe the line, the read of the Board's record and the address's form.
 - The Board itself is not changed.
-
-## Human decisions
-
-- T3 Code only, and the CLI builds the whole line: the model never composes it.
-- It holds the read key, with the same exposure as the read-only link; a new key revokes it.
-- Nothing is printed, with no error, when there is no running Board or no read key.
 
 ## Impacts
 

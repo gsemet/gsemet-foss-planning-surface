@@ -1,4 +1,4 @@
-C1, C2, C3, C7. Head 4a0406b66b98317f2b1cbb25eaa05bb3b0a031da plus the uncommitted change of CR-727.
+C1, C2, C3, C7. Head 4a0406b66b98317f2b1cbb25eaa05bb3b0a031da plus the uncommitted change of CR-727 (round 2).
 
 pytest -v test/build/test_check_main_paths.py
 test/build/test_check_main_paths.py::test_valid_section_passes PASSED
@@ -22,19 +22,31 @@ test/build/test_check_main_paths.py::test_declared_path_without_a_written_path_f
 test/build/test_check_main_paths.py::test_declared_path_without_a_state_or_a_step_fails[no step] PASSED
 test/build/test_check_main_paths.py::test_declared_path_without_a_state_or_a_step_fails[Option bullets only] PASSED
 test/build/test_check_main_paths.py::test_declared_path_without_a_state_or_a_step_fails[no numbered state] PASSED
+test/build/test_check_main_paths.py::test_declared_path_without_a_state_or_a_step_fails[unindented bullet only] PASSED
 test/build/test_check_main_paths.py::test_only_the_path_without_steps_is_reported PASSED
+test/build/test_check_main_paths.py::test_empty_path_does_not_borrow_the_steps_of_the_next_one PASSED
 test/build/test_check_main_paths.py::test_declared_path_with_a_state_and_a_step_passes[LF] PASSED
 test/build/test_check_main_paths.py::test_declared_path_with_a_state_and_a_step_passes[CRLF] PASSED
-============================= 24 passed in 0.62s ==============================
+============================= 26 passed in 0.81s ==============================
 
 The same test file against the script of HEAD (before the change)
-FAILED test/build/test_check_main_paths.py::test_declared_path_without_a_written_path_fails[no section]
-FAILED test/build/test_check_main_paths.py::test_declared_path_without_a_written_path_fails[empty section]
-FAILED test/build/test_check_main_paths.py::test_declared_path_without_a_written_path_fails[no line in section]
-FAILED test/build/test_check_main_paths.py::test_declared_path_without_a_written_path_fails[no heading for the path]
-FAILED test/build/test_check_main_paths.py::test_declared_path_without_a_written_path_fails[paragraph only]
-FAILED test/build/test_check_main_paths.py::test_declared_path_without_a_state_or_a_step_fails[no step]
-FAILED test/build/test_check_main_paths.py::test_declared_path_without_a_state_or_a_step_fails[Option bullets only]
-FAILED test/build/test_check_main_paths.py::test_declared_path_without_a_state_or_a_step_fails[no numbered state]
-FAILED test/build/test_check_main_paths.py::test_only_the_path_without_steps_is_reported
-9 failed, 15 passed in 5.77s
+FAILED test_declared_path_without_a_written_path_fails[no section]
+FAILED test_declared_path_without_a_written_path_fails[empty section]
+FAILED test_declared_path_without_a_written_path_fails[no line in section]
+FAILED test_declared_path_without_a_written_path_fails[no heading for the path]
+FAILED test_declared_path_without_a_written_path_fails[paragraph only]
+FAILED test_declared_path_without_a_state_or_a_step_fails[no step]
+FAILED test_declared_path_without_a_state_or_a_step_fails[Option bullets only]
+FAILED test_declared_path_without_a_state_or_a_step_fails[no numbered state]
+FAILED test_declared_path_without_a_state_or_a_step_fails[unindented bullet only]
+FAILED test_only_the_path_without_steps_is_reported
+FAILED test_empty_path_does_not_borrow_the_steps_of_the_next_one
+11 failed, 15 passed in 0.87s
+
+The same test file against a mutant of the new script: reads-past-next-heading
+FAILED test_empty_path_does_not_borrow_the_steps_of_the_next_one
+1 failed, 25 passed in 0.84s
+
+The same test file against a mutant of the new script: unindented-bullet-is-a-step
+FAILED test_declared_path_without_a_state_or_a_step_fails[unindented bullet only]
+1 failed, 25 passed in 0.77s
