@@ -1,0 +1,10 @@
+perf: keep VS Code free while comment threads are read
+
+In a large document with comment threads, listing the threads and working
+out where a new comment goes no longer block the thread VS Code shares
+between extensions: both now run in the render worker. Threads, the text
+written to the file, messages and refusals are unchanged.
+
+Placing a passage comment in a very large document also no longer hangs.
+
+Assisted-by: Claude:Sonnet-5.6

@@ -33,7 +33,9 @@ Measured on one shared, loaded machine (medians of 3), a 2 MB document with 400 
 | Listing the threads | 3179 / 1647 ms | 3179 / 23 ms |
 | Creating a comment | 4449 / 3059 ms | 4449 / 31 ms |
 
-In a replica of one Save with the page in headless Chromium, the longest host block went from 3115 to 6943 ms before to 250 to 825 ms after; the remaining blocks come from the measuring script's own polling loop. The total time of a Save varied widely with load, and the first comment was slower in that replica.
+A new test on the previous code shows the host blocked for 2164 of the 2164 ms of a listing; with the worker it was blocked for 31 of 438 ms.
+
+In a replica of one Save with the page in headless Chromium (the run after the change used the worker: 3 jobs, no fallback), the longest host block went from 3115 to 6943 ms before to 250 to 825 ms after; the remaining blocks come from the measuring script's own polling loop. The total time of a Save varied widely with load, and the first comment was slower in that replica.
 
 ## Changes
 
