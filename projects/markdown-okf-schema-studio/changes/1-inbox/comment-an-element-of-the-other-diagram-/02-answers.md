@@ -38,3 +38,5 @@ Critic fixes to apply, no question (each change takes those that concern it):
 Spec critic: ran on 2026-12-27; none again.
 
 From the PlantUML grill (plantuml-elements-Q2, 2026-12-28): `<<choice>>`, `<<fork>>` and `<<join>>` of a Mermaid state diagram are not pickable either; arrows to them are.
+
+18. diagram-elements-Q18 (Griller, under the small-marks rule of plantuml-elements-Q2): the interface circle of a class diagram (`bar ()-- foo`) is not pickable; its link to `foo` is. (Open question of the specification.)

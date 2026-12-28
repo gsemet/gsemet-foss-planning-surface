@@ -11,3 +11,8 @@ and ER; the file is never written.
 
 Destination: running batch batch-16.
 Spec critic: ran on 2026-12-27 on the text before the split; none again.
+
+## Questions of the specification (2026-12-28)
+
+1. mmd-elements-Q1 (Griller, ordering): **CR-728 goes first**, this change after it. (Specification question 1.)
+2. mmd-elements-Q2 (Griller, from diagram-elements answer 19 of CR-696: an element with a thread opens that thread): **a plain click on a highlighted element opens its thread** also when no new comment can be offered; Ctrl/Cmd+click opens the file. (Specification question 2.)
