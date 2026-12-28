@@ -27,11 +27,13 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): no test code changes, marker comments only
-- [ ] Requirements: markers in tests, `just requirements-update`, log entry
+- [x] New or changed tests (they fail on the previous code): none, no test code changes, marker comments only
+- [x] Requirements: markers in tests, `just requirements-update`, log entry
   - `SwRS-MDOKFSTUDIO-DIAG-047` S1: source `src/core/render/plantUmlRenderer.ts`, test `test/core/render/plantUmlCache.test.ts`
   - `SwRS-MDOKFSTUDIO-PREVIEW-072` S1, S2: source `src/page/modules/firstClearance.ts`, test `test/page/modules/firstClearance.test.ts`
-- [ ] Changelog: no user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] Changelog: no user-facing change
+- [x] Local gates: at 4063424, `just check` passed; `just requirements-chunks` (diagrams drawn) and `just ci-viewer-graph` (60/60) passed on the same change before the commit
+- [x] Review: independent review of the diff, approved, committed as 4063424
 - [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
