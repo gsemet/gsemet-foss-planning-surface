@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "just check runs the unit tests on bundles built from the sources",
+  "summary": "Specification ready, no open question. When a web host bundle was built earlier, just unit rebuilds it before the tests, so no stale page gives a false failure or a false pass. Without one, nothing changes: those tests stay with CI. No time added to CI; locally, one build.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "ba3071e236a61b9273871ebc12c4d046cdbecdeb76012cb93fb2dc4284185f30",
+    "02-answers.md": "3f43e51a976de006a19ca88e3e3e46e63957511a07be0dcf1dc905c1eb7e93cd",
+    "03-change-spec.md": "668acb6d4bfcb89ddb522627577646ed97c896b23278a928d0533dc71bbc0acd",
+    "intake/request.md": "54bbe67f16e0f801a8ac2fe96f081b18ac2fb09e5b83c6a11083eeb599e6391c"
+  },
+  "summarized": "2026-12-28T16:25:50Z"
+}
