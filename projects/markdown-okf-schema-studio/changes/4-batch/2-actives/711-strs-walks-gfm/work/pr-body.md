@@ -37,6 +37,7 @@ Grade: 1. Tests, one CI matrix and requirement files.
 ## Autonomous decisions
 
 - The diff panel has a 1 px border and rounded corners with the dark code background (the default), and square corners with no border without it. The product is kept and the requirement rows now say so.
+- In forced colours the diff's added lines use the system `Highlight` colours and removed lines `Mark`; the requirement row said the opposite. The product is kept and the row corrected.
 
 ## Test plan
 
