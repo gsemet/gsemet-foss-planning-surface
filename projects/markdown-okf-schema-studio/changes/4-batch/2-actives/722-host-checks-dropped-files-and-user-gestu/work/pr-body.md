@@ -18,6 +18,16 @@ flowchart LR
   R -- no --> X
 ```
 
+Without the fix, the same drop in a real VS Code window writes a link to the outside file, titled with its heading. The address used here leaves the workspace by an encoded `..`.
+
+Before (954f4ee): the outside file is linked, with its heading "Outside heading".
+
+![Before: the source holds a link to the outside file](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/7801c5304c27bb2111332f0f97867041250d91f5/before-outside.png)
+
+After (d8d5c68): the drop writes nothing.
+
+![After: the source is unchanged](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/7801c5304c27bb2111332f0f97867041250d91f5/after-outside.png)
+
 ## Changes
 
 - `droppedFilePath` returns a normalized path and refuses a path that starts with two slashes or backslashes.
@@ -27,7 +37,7 @@ flowchart LR
 
 ## Impacts
 
-A writer who drops workspace files sees no difference. One visible change: a file reached through a workspace link that leads outside was accepted before and is now refused, as image paste and link following already do. When no dropped file is left, the existing notice shows: "Only files inside a workspace folder can be dropped."
+A writer who drops workspace files sees no difference. One visible change: a file reached through a workspace link that leads outside was accepted before and is now refused, as image paste and link following already do. When no dropped file is left, nothing is written and the existing notice "Only files inside a workspace folder can be dropped." is sent. Like the other drop refusals, it reaches screen readers only.
 
 Also fixed, already present before this change: at the top of a workspace folder, a document under a folder such as `..drafts` showed no preview and refused a pasted image.
 
@@ -36,6 +46,7 @@ No visual change otherwise: no layout or style is touched.
 ## Known gaps
 
 - Other checks of the same kind still take a name starting with two dots for outside, among them the one for images shown in the preview and the one for followed links.
+- The refusal notice is not visible on screen, as before this change.
 
 ## Blast radius
 
@@ -50,6 +61,6 @@ Grade: 1
 - [x] Changelog: user-facing lines under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at d8d5c685
 - [x] Review: approved, committed as d8d5c685
-- [ ] CI green
+- [x] CI green: the pull request checks pass at d8d5c68, and so do the on-demand real-window integration jobs. In that on-demand run, one acceptance test (a wide table) times out, as it does on `main` at db8e520.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
