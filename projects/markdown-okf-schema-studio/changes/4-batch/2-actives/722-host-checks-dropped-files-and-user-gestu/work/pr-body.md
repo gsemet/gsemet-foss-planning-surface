@@ -1,12 +1,12 @@
 ## Summary
 
-Dropping workspace files from the Explorer onto the preview writes a link to each, titled with the file's first heading. The extension checked the dropped address too late: a disguised path (an encoded `..`, a network path written without a host) or a workspace link leading outside could make it read a Markdown file outside the workspace.
+Dropping workspace files from the Explorer onto the preview writes a link to each, titled with the file's first heading. The extension checked the dropped address too late: a disguised path (an encoded `..`) or a workspace link leading outside could make it read a Markdown file outside the workspace.
 
 This is defence in depth. Sending such an address needs a script already running in the preview page, and no way for a document to get one there was found.
 
 ## Deliverables
 
-A dropped file is now kept only when both its normalized path and its real path are inside a workspace folder.
+For a document in a workspace folder, a dropped file is now kept only when both its normalized path and its real path are inside a workspace folder.
 
 ```mermaid
 flowchart LR
@@ -18,7 +18,7 @@ flowchart LR
   R -- no --> X
 ```
 
-Without the fix, the same drop in a real VS Code window writes a link to the outside file, titled with its heading. The address used here leaves the workspace by an encoded `..`.
+Without the fix, a drop of such an address in a real VS Code window writes a link to the outside file, titled with its heading. The address used here leaves the workspace by an encoded `..`.
 
 Before (954f4ee): the outside file is linked, with its heading "Outside heading".
 
@@ -56,7 +56,7 @@ Grade: 1
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code). The real-window test of the drop runs in the on-demand CI jobs.
+- [x] New or changed tests: those of the fix fail on the previous code; the embedded Studio one passes on both, to show its drops still work. The real-window test of the drop runs in the on-demand CI jobs.
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: user-facing lines under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at d8d5c685

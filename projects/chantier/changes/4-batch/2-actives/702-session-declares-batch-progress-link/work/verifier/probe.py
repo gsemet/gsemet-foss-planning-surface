@@ -85,6 +85,10 @@ def repository(env: dict[str, str], folder: Path, origin: Path) -> None:
 def make_surface(data: Path, env: dict[str, str]) -> Path:
     surface = data / "s"
     shutil.copytree(HEAD_ROOT / "docs" / "demo", surface)
+    ready = surface / "projects" / "mobile-app" / "changes" / "3-ready" / "barcode-scan"
+    spec = ready / "03-change-spec.md"
+    assert not spec.exists()
+    spec.write_text("# Barcode scan\n\nDo it.\n", encoding="utf-8")
     repository(env, surface, data / "o.git")
     project = surface / "projects" / "mobile-app"
     (project / ".repo").mkdir()
@@ -105,6 +109,7 @@ def shape(line: str) -> str:
     """A line with what differs between two runs masked: keys, ports, process ids."""
     line = re.sub(r"(127\.0\.0\.1|localhost):\d+", r"\1:<port>", line)
     line = re.sub(r"\?k=[^&#\s]+", "?k=<key>", line)
+    line = re.sub(r"\d{6}-\d{4}", "<stamp>", line)
     return re.sub(r"\b(PID|pid) \d+", r"\1 <pid>", line)
 
 

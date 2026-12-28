@@ -1,36 +1,30 @@
 # CR-722 description check (PR 864, as posted)
 
-Result: NOT VERIFIED (one stated fact of "Summary" has no proof, and the code says it is false)
+Result: VERIFIED (D1 fixed, the three Wording lines applied)
 Head: d8d5c6856a85dcd51b154a221c2e05193121d848
-Failed: D1
-Passed: D2 to D7
-Wording: 3, at the end.
+open: none
+Passed: D1; D2 to D7 carried
+Wording: none.
 
-## Failed
+## Judged in this pass (d8d5c685)
 
-D1: "a disguised path (an encoded `..`, a network path written without a host) or a workspace link leading outside could make it read a Markdown file outside the workspace."
-The `..` and the link are proven (verify.md C2, C3, C5). The network path is not: verify.md C1 proves only that `droppedFilePath` now refuses it, never that the previous code read such a file. By the code at 954f4eea it did not:
-- A document in a workspace folder: `handleDropFiles` asks `host.workspace.folderOf` (`vscode.Uri.file` in `vscodeHost.ts`) before any read. `node -e` with `vscode-uri`: `URI.file("//server/share/a.md")` gives authority `server`; `URI.file("C:\\ws")` gives authority empty. No local folder holds it, so it is refused. A workspace folder on that server is refused earlier for a host-written address, and a file under it is inside the workspace; leaving it needs a `..` or a link.
-- Any other document: `restrictedReads = workspaceFolder === undefined || !trusted` (`previewManager.ts`), so no file is read.
-Not run in a VS Code window.
-To post: "The extension checked the dropped address too late: a disguised path (an encoded `..`) or a workspace link leading outside could make it read a Markdown file outside the workspace." The refusal of network paths stays stated under "Changes" and in the diagram.
+Posted body = `work/pr-body.md`: `gh pr view 864 --json body --jq .body | diff --strip-trailing-cr - work/pr-body.md` shows one extra trailing empty line and nothing else. `headRefOid` is d8d5c6856a85..., as is the worktree's `git rev-parse HEAD`.
+Changes since the last check: `git diff --no-index work/scratch/pr-body.checked-1.md work/pr-body.md` shows four changed lines (Summary, two under Deliverables, one under Test plan) and no other.
 
-## Passed
+D1: VERIFIED at d8d5c685. The Summary now reads "a disguised path (an encoded `..`) or a workspace link leading outside could make it read a Markdown file outside the workspace." The network path is gone from that sentence. The encoded `..` is proven by verify.md C2 and C5, the link by C3. The refusal of network paths, still stated under "Changes" and in the diagram, is proven by C1.
 
-D2 (renders): the forge's `body_html` has the seven sections, the mermaid block, both images and six checked boxes; no fold. The posted diagram renders in headless Chromium with the project's `mermaid`: 6 nodes, edges yes/no. Both image URLs answer 200 `image/png`, and their SHA-256 equals `evidence/before-outside.png` (9b0633f6...) and `evidence/after-outside.png` (46d66b17...), on branch `...cr-722-...-assets` at 7801c530.
+Wording lines, all applied (same diff):
+- Deliverables, "For a document in a workspace folder, a dropped file is now kept only when...": applied as written.
+- Deliverables, "Without the fix, a drop of such an address in a real VS Code window...": applied as written.
+- Test plan, "New or changed tests: those of the fix fail on the previous code; the embedded Studio one passes on both...": applied as written. Proof: base failures in verify.md C1 to C4; the embedded Studio test on the previous code in `coder/r1-base-fail.log` line 8 (`base sources: ✔ a dropped project file stays inside the workspace folder by its real path too`), at the head in verify.md "Host matrix". The base run is the Coder's log, not run again here.
 
-D3 (look): both images opened. Source lines and preview only; no user name, no home folder. Before shows the "Outside heading" link on line 7, after does not, as the captions say.
+## Carried
 
-D4 (diff, `954f4eea..d8d5c685`, 10 files): each delivered change is mentioned (path normalization and network refusal, real-path check, `..` segment rule, SwRS, CHANGELOG, tests); no claimed change is missing. No `issue:` line, no decision invented or dropped. "Known gaps" holds the two gaps of verify.md "Observations"; the two named checks are in `resource-policy.ts:104` and `previewNavigator.ts:191` (`git grep` at the head).
+D2 (renders), carried from d8d5c68: same head; only the text of four lines changed, no section, block or image.
+D3 (look), carried from d8d5c68: same two image URLs, not opened again.
+D4 (diff), carried from d8d5c68: same head; no delivered change added to or removed from the text.
+D5 (`..drafts` and shared callers), carried from d8d5c68: that text is unchanged.
+D6 (gates, CI), carried from d8d5c68: head not moved, the "CI green" and "Local gates" lines unchanged.
+D7 (boxes), carried from d8d5c68: the same six boxes are checked.
 
-D5 (`..drafts` and shared callers): `node -e`, root `/w`, file `/w/..drafts/a.md`: base rule `inside=false`, head `inside=true`. That rule gates the preview (`previewManager.sourceAvailable`), image paste (`hostRequests.ts:317`), the image picker (`:272`) and restored panels (`activation.ts:517`). "showed no preview and refused a pasted image" rests on these call sites, not on a window run.
-
-D6 (gates, CI): `gh pr checks 864` at d8d5c68: every run job `pass`, the rest `skipping`. `gh run view 52347446279` (head d8d5c685, attempt 2): the only failures are `acceptance (layout-width)` and its consequences `report`, `checks`. The same test on `main` at db8e5200: verify.md C6. `out/just-check.log` has `check: passed`, with the Driver's note at d8d5c685. Head not moved.
-
-D7 (boxes): tests (verify.md C1 to C5, `coder/r1-base-fail.log`), `requirements-update` (`coder/r1.md` item 4), CHANGELOG (in the diff), local gates and CI (D6), Review (log: `r2 approved at 954f4eea, committed as d8d5c685`).
-
-## Wording
-
-Wording: Deliverables: "A dropped file is now kept only when both its normalized path and its real path are inside a workspace folder." -> "For a document in a workspace folder, a dropped file is now kept only when both its normalized path and its real path are inside a workspace folder."
-Wording: Deliverables: "Without the fix, the same drop in a real VS Code window writes a link to the outside file" -> "Without the fix, a drop of such an address in a real VS Code window writes a link to the outside file"
-Wording: Test plan: "New or changed tests (they fail on the previous code)." -> "New or changed tests: those of the fix fail on the previous code; the embedded Studio one passes on both, to show its drops still work."
+The base branch has moved since; not part of this pass.
