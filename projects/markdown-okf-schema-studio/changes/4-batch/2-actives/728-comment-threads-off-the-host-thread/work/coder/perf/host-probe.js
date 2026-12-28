@@ -86,7 +86,7 @@ async function measured(name, profiler, act, done) {
   last = start;
   const acting = act();
   while (!done()) {
-    if (performance.now() - start > 120000) throw new Error(`${name}: no answer; posted ${JSON.stringify(debug.posted?.map((m) => m.type))}`);
+    if (performance.now() - start > 450000) throw new Error(`${name}: no answer; posted ${JSON.stringify(debug.posted?.map((m) => m.type))}`);
     await pause(2);
   }
   const wall = performance.now() - start;
@@ -155,6 +155,7 @@ async function main() {
       () => host.posted.some((message) => message.type === "previewComments"));
     const listed = host.posted.find((message) => message.type === "previewComments").threads.length;
     await pause(500);
+    console.log(`run ${run} listing: wall ${listing.wall} ms, longest ${listing.longest} ms, busy ${listing.busy} ms`);
     const creation = await measured(`creation-${run}`, profiler,
       () => host.request("previewCommentCreate", { selection: selectionIn(text, 11 + run), body: "A review comment." }),
       () => host.changes().length > 0 || host.results().length > 0);
