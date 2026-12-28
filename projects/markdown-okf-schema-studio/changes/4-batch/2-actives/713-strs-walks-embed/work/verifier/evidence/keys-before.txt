@@ -1,0 +1,28 @@
+﻿block: opened                                {"tag":"TEXTAREA","value":"alpha line\nbravo line\ncharlie line","sel":[34,34]}
+block: typed " typed"                        {"tag":"TEXTAREA","value":"alpha line\nbravo line\ncharlie line typed","sel":[40,40]}
+block: Ctrl+Z (undo)                         {"tag":"TEXTAREA","value":"alpha line\nbravo line\ncharlie line typed","sel":[40,40]}
+block: Ctrl+Y (redo)                         {"tag":"TEXTAREA","value":"alpha line\nbravo line\ncharlie line typed","sel":[40,40]}
+block: Ctrl+Z again                          {"tag":"TEXTAREA","value":"alpha line\nbravo line\ncharlie line typed","sel":[40,40]}
+block: Ctrl+Shift+Z (redo)                   {"tag":"TEXTAREA","value":"alpha line\nbravo line\ncharlie line typed","sel":[40,40]}
+block: caret in line 2, Ctrl+Shift+K         {"tag":"TEXTAREA","value":"alpha line\nbravo line\ncharlie line typed","sel":[11,11]}
+block: Ctrl+Z (line back)                    {"tag":"TEXTAREA","value":"alpha line\nbravo line\ncharlie line typed","sel":[11,11]}
+block: Ctrl+A (select all)                   {"tag":"TEXTAREA","value":"alpha line\nbravo line\ncharlie line typed","sel":[11,11]}
+block: Ctrl+Shift+K (delete line)            {"tag":"TEXTAREA","value":"alpha line\nbravo line\ncharlie line typed","sel":[11,11]}
+cell: opened                                 {"tag":"TEXTAREA","value":"one two","sel":[7,7]}
+cell: typed " typed"                         {"tag":"TEXTAREA","value":"one two typed","sel":[13,13]}
+cell: Ctrl+Z (undo)                          {"tag":"TEXTAREA","value":"one two typed","sel":[13,13]}
+cell: Ctrl+Y (redo)                          {"tag":"TEXTAREA","value":"one two typed","sel":[13,13]}
+cell: Ctrl+Z again                           {"tag":"TEXTAREA","value":"one two typed","sel":[13,13]}
+cell: Ctrl+Shift+Z (redo)                    {"tag":"TEXTAREA","value":"one two typed","sel":[13,13]}
+cell: Ctrl+A (select all)                    {"tag":"TEXTAREA","value":"one two typed","sel":[13,13]}
+cell: Ctrl+Shift+K (delete line)             {"tag":"TEXTAREA","value":"one two typed","sel":[13,13]}
+keys the application heard                   []
+✔ editing keys in the text boxes of an embedded Studio (7874.2687ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8682.3985
