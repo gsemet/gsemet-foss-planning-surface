@@ -70,9 +70,9 @@ Workers on Claude Code and T3 Code issue a few more small calls on a long comman
 
 - [x] New or changed tests (those on the page, the cards and the trigger fail on the previous code; the gate-log test guards unchanged code and passes there)
 - [x] Local gates at `7d614f2`: the long `scenario` gate passed on Windows (parts ran over their time budgets)
-- [x] Evidence: before at `142ffb2` (the first pushed version), a red test and a wait over 4 minutes; after at `7d614f2` (carried from `d6cdc0e`), long failing runs in Git Bash and Windows PowerShell 5.1 with the true exit code; at `7d614f2` (carried from `142ffb2`; since then the wait loop's bound and a few sentences of the page changed), long passing runs in both shells, a worker on Claude Code and a command that never ends
-- [x] Review: approved at `7d614f2` (carried from `d6cdc0e`)
-- [x] Verified at `7d614f2` (carried from `d6cdc0e`)
+- [x] Evidence: before at `142ffb2` (the first pushed version), a red test and a wait over 4 minutes; after at `7d614f2` (carried from `d6cdc0e` over a clean rebase), long failing runs in Git Bash and Windows PowerShell 5.1 with the true exit code; at `7d614f2` (carried from `142ffb2`: the start form and the end line are unchanged; since then only the wait loop's bound and a few sentences of the page changed), long passing runs in both shells, a worker on Claude Code and a command that never ends
+- [x] Review: approved at `7d614f2` (carried from `d6cdc0e` over a clean rebase)
+- [x] Verified at `7d614f2` (carried from `d6cdc0e` over a clean rebase)
 - [x] CI green at `7d614f2`
 
 </details>

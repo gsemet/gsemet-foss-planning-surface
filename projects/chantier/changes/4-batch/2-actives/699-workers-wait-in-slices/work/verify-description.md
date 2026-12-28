@@ -34,3 +34,11 @@ Wording: Test plan: "after at `7d614f2` (carried from `d6cdc0e`)" -> "after at `
 Wording: Test plan: "(carried from `142ffb2`; since then the wait loop's bound and a few sentences of the page changed)" -> "(carried from `142ffb2`: the start form and the end line are unchanged; since then only the wait loop's bound and a few sentences of the page changed)"
 Wording: Test plan: "Review: approved at `7d614f2` (carried from `d6cdc0e`)" -> "Review: approved at `7d614f2` (carried from `d6cdc0e` over a clean rebase)"
 Wording: Test plan: "Verified at `7d614f2` (carried from `d6cdc0e`)" -> "Verified at `7d614f2` (carried from `d6cdc0e` over a clean rebase)"
+
+## Verdict not recorded
+
+`$CHANTIER verdict CR-699 VERIFIED` at 7d614f2, exit 2, exact text:
+
+`error: CR-699: verdict VERIFIED needs C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/699-workers-wait-in-slices/work/verify.md with a line "Head: <full SHA>" for the head 7d614f2 it records: its Head: line names d6cdc0e`
+
+`verify.md` is left as it was: this pass's brief says not to write it. The record still holds the earlier `NOT VERIFIED` at 7d614f2 (the description pass), which cancels the carried verdict until a `VERIFIED` is recorded.
