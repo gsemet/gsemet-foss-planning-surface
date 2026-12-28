@@ -1,0 +1,476 @@
+# C4: a frontmatter line that is not exactly ---
+
+## close-4dash: a.md = '---\ntype: Concept\ntitle: A\ndescription: A concept.\ngenerated: {by: "human:v", at: "2026-12-01T00:00:00Z"}\n----\n'
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\a.md
+  WARNING [W26] File 'kb\a.md' line 6 is '----' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   close-4dash: quoted line '----' is the file's line
+  ok   close-4dash: closing-line sentence only on closes
+  ok   close-4dash: names the file and the fix
+  ok   close-4dash: W26 at [(6, 'closes')] (got [(6, 'closes')])
+  ok   close-4dash: other codes [] (got [])
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --input kb/a.md
+
+kb\a.md
+  WARNING [W26] File 'kb\a.md' line 6 is '----' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+Validation passed: 1 warning(s).
+exit 0
+
+  ok   close-4dash: validate-md gives 1 W26 (['W26'])
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --input kb/a.md --strict
+
+kb\a.md
+  WARNING [W26] File 'kb\a.md' line 6 is '----' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+  ok   close-4dash: validate-md exit 0 / strict 1 (got 0/1)
+
+## close-space: a.md = '---\ntype: Concept\ntitle: A\ndescription: A concept.\ngenerated: {by: "human:v", at: "2026-12-01T00:00:00Z"}\n--- \n'
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\a.md
+  WARNING [W26] File 'kb\a.md' line 6 is '--- ' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   close-space: quoted line '--- ' is the file's line
+  ok   close-space: closing-line sentence only on closes
+  ok   close-space: names the file and the fix
+  ok   close-space: W26 at [(6, 'closes')] (got [(6, 'closes')])
+  ok   close-space: other codes [] (got [])
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --input kb/a.md
+
+kb\a.md
+  WARNING [W26] File 'kb\a.md' line 6 is '--- ' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+Validation passed: 1 warning(s).
+exit 0
+
+  ok   close-space: validate-md gives 1 W26 (['W26'])
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --input kb/a.md --strict
+
+kb\a.md
+  WARNING [W26] File 'kb\a.md' line 6 is '--- ' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+  ok   close-space: validate-md exit 0 / strict 1 (got 0/1)
+
+## open-space: a.md = '--- \ntype: Concept\ntitle: A\ndescription: A concept.\ngenerated: {by: "human:v", at: "2026-12-01T00:00:00Z"}\n---\n'
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\a.md
+  WARNING [W26] File 'kb\a.md' line 1 is '--- ' and opens the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   open-space: quoted line '--- ' is the file's line
+  ok   open-space: closing-line sentence only on closes
+  ok   open-space: names the file and the fix
+  ok   open-space: W26 at [(1, 'opens')] (got [(1, 'opens')])
+  ok   open-space: other codes [] (got [])
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --input kb/a.md
+
+kb\a.md
+  WARNING [W26] File 'kb\a.md' line 1 is '--- ' and opens the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line.
+
+Validation passed: 1 warning(s).
+exit 0
+
+  ok   open-space: validate-md gives 1 W26 (['W26'])
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --input kb/a.md --strict
+
+kb\a.md
+  WARNING [W26] File 'kb\a.md' line 1 is '--- ' and opens the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line.
+
+Validation failed: 0 error(s), 1 warning(s) (strict mode).
+exit 1
+
+  ok   open-space: validate-md exit 0 / strict 1 (got 0/1)
+
+## open-4dash: a.md = '----\ntype: Concept\ntitle: A\ndescription: A concept.\ngenerated: {by: "human:v", at: "2026-12-01T00:00:00Z"}\n---\n'
+[base] $ okf-schema validate --path kb
+
+kb\a.md
+  ERROR   [E1] File 'kb\a.md' has unparseable YAML frontmatter
+
+Validation failed: 1 error(s), 0 warning(s).
+exit 1
+
+[head] $ okf-schema validate --path kb
+
+kb\a.md
+  ERROR   [E1] File 'kb\a.md' has unparseable YAML frontmatter
+  WARNING [W26] File 'kb\a.md' line 1 is '----' and opens the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line.
+
+Validation failed: 1 error(s), 1 warning(s).
+exit 1
+
+  ok   open-4dash: quoted line '----' is the file's line
+  ok   open-4dash: closing-line sentence only on closes
+  ok   open-4dash: names the file and the fix
+  ok   open-4dash: W26 at [(1, 'opens')] (got [(1, 'opens')])
+  ok   open-4dash: other codes ['E1'] (got ['E1'])
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --input kb/a.md
+
+kb\a.md
+  ERROR   [E1] File 'kb\a.md' has unparseable YAML frontmatter
+  WARNING [W26] File 'kb\a.md' line 1 is '----' and opens the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line.
+
+Validation failed: 1 error(s), 1 warning(s).
+exit 1
+
+  ok   open-4dash: validate-md gives 1 W26 (['E1', 'W26'])
+
+## open-text-tab: a.md = '---text\ntype: Concept\ntitle: A\ndescription: A concept.\ngenerated: {by: "human:v", at: "2026-12-01T00:00:00Z"}\n---\t\n'
+[base] $ okf-schema validate --path kb
+
+kb\a.md
+  ERROR   [E1] File 'kb\a.md' has unparseable YAML frontmatter
+
+Validation failed: 1 error(s), 0 warning(s).
+exit 1
+
+[head] $ okf-schema validate --path kb
+
+kb\a.md
+  ERROR   [E1] File 'kb\a.md' has unparseable YAML frontmatter
+  WARNING [W26] File 'kb\a.md' line 1 is '---text' and opens the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line.
+  WARNING [W26] File 'kb\a.md' line 6 is '---	' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+Validation failed: 1 error(s), 2 warning(s).
+exit 1
+
+  ok   open-text-tab: quoted line '---text' is the file's line
+  ok   open-text-tab: closing-line sentence only on closes
+  ok   open-text-tab: names the file and the fix
+  ok   open-text-tab: quoted line '---\t' is the file's line
+  ok   open-text-tab: closing-line sentence only on closes
+  ok   open-text-tab: names the file and the fix
+  ok   open-text-tab: W26 at [(1, 'opens'), (6, 'closes')] (got [(1, 'opens'), (6, 'closes')])
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --input kb/a.md
+
+kb\a.md
+  ERROR   [E1] File 'kb\a.md' has unparseable YAML frontmatter
+  WARNING [W26] File 'kb\a.md' line 1 is '---text' and opens the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line.
+  WARNING [W26] File 'kb\a.md' line 6 is '---	' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+Validation failed: 1 error(s), 2 warning(s).
+exit 1
+
+  ok   open-text-tab: validate-md gives 2 W26 (['E1', 'W26', 'W26'])
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --input kb/a.md --strict
+
+kb\a.md
+  ERROR   [E1] File 'kb\a.md' has unparseable YAML frontmatter
+  WARNING [W26] File 'kb\a.md' line 1 is '---text' and opens the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line.
+  WARNING [W26] File 'kb\a.md' line 6 is '---	' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+Validation failed: 1 error(s), 2 warning(s).
+exit 1
+
+  ok   open-text-tab: validate-md exit 1 / strict 1 (got 1/1)
+
+## both-4dash: a.md = '----\ntype: Concept\ntitle: A\ndescription: A concept.\ngenerated: {by: "human:v", at: "2026-12-01T00:00:00Z"}\n----\n'
+[base] $ okf-schema validate --path kb
+
+kb\a.md
+  ERROR   [E1] File 'kb\a.md' has unparseable YAML frontmatter
+
+Validation failed: 1 error(s), 0 warning(s).
+exit 1
+
+[head] $ okf-schema validate --path kb
+
+kb\a.md
+  ERROR   [E1] File 'kb\a.md' has unparseable YAML frontmatter
+  WARNING [W26] File 'kb\a.md' line 1 is '----' and opens the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line.
+  WARNING [W26] File 'kb\a.md' line 6 is '----' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+Validation failed: 1 error(s), 2 warning(s).
+exit 1
+
+  ok   both-4dash: quoted line '----' is the file's line
+  ok   both-4dash: closing-line sentence only on closes
+  ok   both-4dash: names the file and the fix
+  ok   both-4dash: quoted line '----' is the file's line
+  ok   both-4dash: closing-line sentence only on closes
+  ok   both-4dash: names the file and the fix
+  ok   both-4dash: W26 at [(1, 'opens'), (6, 'closes')] (got [(1, 'opens'), (6, 'closes')])
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --input kb/a.md
+
+kb\a.md
+  ERROR   [E1] File 'kb\a.md' has unparseable YAML frontmatter
+  WARNING [W26] File 'kb\a.md' line 1 is '----' and opens the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line.
+  WARNING [W26] File 'kb\a.md' line 6 is '----' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+Validation failed: 1 error(s), 2 warning(s).
+exit 1
+
+  ok   both-4dash: validate-md gives 2 W26 (['E1', 'W26', 'W26'])
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --input kb/a.md --strict
+
+kb\a.md
+  ERROR   [E1] File 'kb\a.md' has unparseable YAML frontmatter
+  WARNING [W26] File 'kb\a.md' line 1 is '----' and opens the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line.
+  WARNING [W26] File 'kb\a.md' line 6 is '----' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+Validation failed: 1 error(s), 2 warning(s).
+exit 1
+
+  ok   both-4dash: validate-md exit 1 / strict 1 (got 1/1)
+
+## type-below: a.md = '---\ntitle: A\n----\ntype: Concept\n---\n'
+[base] $ okf-schema validate --path kb
+
+kb\a.md
+  WARNING [W19] File 'kb\a.md' is not a concept: it has frontmatter but no 'type' field. It is left out of the bundle's relations (list, search, graph, backlinks, indexes). Fix: add frontmatter with a 'type' field to make it a concept.
+
+Bundle is conformant (1 warning(s)).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\a.md
+  WARNING [W26] File 'kb\a.md' line 3 is '----' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+  WARNING [W19] File 'kb\a.md' is not a concept: it has frontmatter but no 'type' field. It is left out of the bundle's relations (list, search, graph, backlinks, indexes). Fix: add frontmatter with a 'type' field to make it a concept.
+
+No errors, but the bundle does not follow OKF 0.3 (2 warning(s)).
+exit 0
+
+  ok   type-below: quoted line '----' is the file's line
+  ok   type-below: closing-line sentence only on closes
+  ok   type-below: names the file and the fix
+  ok   type-below: W26 at [(3, 'closes')] (got [(3, 'closes')])
+  ok   type-below: other codes ['W19'] (got ['W19'])
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --input kb/a.md
+
+kb\a.md
+  WARNING [W26] File 'kb\a.md' line 3 is '----' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+  WARNING [W19] File 'kb\a.md' is not a concept: it has frontmatter but no 'type' field. It is left out of the bundle's relations (list, search, graph, backlinks, indexes). Fix: add frontmatter with a 'type' field to make it a concept.
+
+Validation passed: 2 warning(s).
+exit 0
+
+  ok   type-below: validate-md gives 1 W26 (['W26', 'W19'])
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --input kb/a.md --strict
+
+kb\a.md
+  WARNING [W26] File 'kb\a.md' line 3 is '----' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+  WARNING [W19] File 'kb\a.md' is not a concept: it has frontmatter but no 'type' field. It is left out of the bundle's relations (list, search, graph, backlinks, indexes). Fix: add frontmatter with a 'type' field to make it a concept.
+
+Validation failed: 0 error(s), 2 warning(s) (strict mode).
+exit 1
+
+  ok   type-below: validate-md exit 0 / strict 1 (got 0/1)
+
+## with-E1: a.md = '---\ntype: [oops\n----\n'
+[base] $ okf-schema validate --path kb
+
+kb\a.md
+  ERROR   [E1] File 'kb\a.md' has unparseable YAML frontmatter
+
+Validation failed: 1 error(s), 0 warning(s).
+exit 1
+
+[head] $ okf-schema validate --path kb
+
+kb\a.md
+  ERROR   [E1] File 'kb\a.md' has unparseable YAML frontmatter
+  WARNING [W26] File 'kb\a.md' line 3 is '----' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+Validation failed: 1 error(s), 1 warning(s).
+exit 1
+
+  ok   with-E1: quoted line '----' is the file's line
+  ok   with-E1: closing-line sentence only on closes
+  ok   with-E1: names the file and the fix
+  ok   with-E1: W26 at [(3, 'closes')] (got [(3, 'closes')])
+  ok   with-E1: other codes ['E1'] (got ['E1'])
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --input kb/a.md
+
+kb\a.md
+  ERROR   [E1] File 'kb\a.md' has unparseable YAML frontmatter
+  WARNING [W26] File 'kb\a.md' line 3 is '----' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+Validation failed: 1 error(s), 1 warning(s).
+exit 1
+
+  ok   with-E1: validate-md gives 1 W26 (['E1', 'W26'])
+
+## root-index: index.md = '---\nokf_version: "0.3"\n----\n'
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\index.md
+  WARNING [W26] File 'kb\index.md' line 3 is '----' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   root-index: quoted line '----' is the file's line
+  ok   root-index: closing-line sentence only on closes
+  ok   root-index: names the file and the fix
+  ok   root-index: W26 at [(3, 'closes')] (got [(3, 'closes')])
+  ok   root-index: other codes [] (got [])
+
+## root-index-open: index.md = '--- \nokf_version: "0.3"\n---\n'
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\index.md
+  WARNING [W26] File 'kb\index.md' line 1 is '--- ' and opens the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   root-index-open: quoted line '--- ' is the file's line
+  ok   root-index-open: closing-line sentence only on closes
+  ok   root-index-open: names the file and the fix
+  ok   root-index-open: W26 at [(1, 'opens')] (got [(1, 'opens')])
+  ok   root-index-open: other codes [] (got [])
+
+## CRLF with exact --- lines
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   CRLF: no finding ([])
+
+## CRLF with a ---- closing line
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\a.md
+  WARNING [W26] File 'kb\a.md' line 6 is '----' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   CRLF ----: one W26, no stray carriage return (['W26'])
+
+## a long line is cut at 40 characters
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\a.md
+  WARNING [W26] File 'kb\a.md' line 6 is '---xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   long line: quoted 40 characters
+
+## trailing spaces are kept in the quoted line
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\a.md
+  WARNING [W26] File 'kb\a.md' line 6 is '---   ' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   trailing spaces kept
+
+## nested index.md and log.md with a ---- frontmatter keep E3 alone
+[base] $ okf-schema validate --path kb
+
+kb\log.md
+  ERROR   [E3] Reserved file 'kb\log.md' has unexpected frontmatter
+
+kb\sub\index.md
+  ERROR   [E3] Reserved file 'kb\sub\index.md' has unexpected frontmatter (only bundle-root index.md may have frontmatter)
+
+Validation failed: 2 error(s), 0 warning(s).
+exit 1
+
+[head] $ okf-schema validate --path kb
+
+kb\log.md
+  ERROR   [E3] Reserved file 'kb\log.md' has unexpected frontmatter
+
+kb\sub\index.md
+  ERROR   [E3] Reserved file 'kb\sub\index.md' has unexpected frontmatter (only bundle-root index.md may have frontmatter)
+
+Validation failed: 2 error(s), 0 warning(s).
+exit 1
+
+  ok   reserved: E3 twice and nothing else (['E3', 'E3'])
+
+## a .md file that is not a concept: W19 alone when lines are exact
+[base] $ okf-schema validate --path kb
+
+kb\note.md
+  WARNING [W19] File 'kb\note.md' is not a concept: it has no YAML frontmatter. It is left out of the bundle's relations (list, search, graph, backlinks, indexes). Fix: add frontmatter with a 'type' field to make it a concept.
+
+Bundle is conformant (1 warning(s)).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\note.md
+  WARNING [W19] File 'kb\note.md' is not a concept: it has no YAML frontmatter. It is left out of the bundle's relations (list, search, graph, backlinks, indexes). Fix: add frontmatter with a 'type' field to make it a concept.
+
+Bundle is conformant (1 warning(s)).
+exit 0
+
+  ok   annex: W19 alone (['W19'])
+
+## lint: trailing space may go, ---- stays
+[head] $ okf-schema lint --path kb
+Linted: kb\a.md
+Linted: kb\b.md
+Linted: kb\index.md
+Linted 3 file(s).
+
+kb\b.md
+  WARNING [W26] File 'kb\b.md' line 8 is '----' and closes the frontmatter. OKF 0.3 takes only a line that is exactly '---'. Fix: write '---' alone on that line. Everything below it is read as the body: if the frontmatter goes on, remove the line.
+exit 0
+
+a.md after lint: '---\ntype: Concept\ntitle: A\ndescription: A concept.\ngenerated: {by: "human:v", at: "2026-12-01T00:00:00Z"}\nlinks: []\nbacklinks: []\n---\n'
+b.md after lint: '---\ntype: Concept\ntitle: A\ndescription: A concept.\ngenerated: {by: "human:v", at: "2026-12-01T00:00:00Z"}\nlinks: []\nbacklinks: []\n----\n'
+  ok   lint keeps the ---- line
+checks failed: 0

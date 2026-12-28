@@ -1,0 +1,576 @@
+# C5: an index.md with no section of links
+
+## root/empty: body = ''
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\index.md
+  WARNING [W27] File 'kb\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   root/empty: W27 given (['kb\\index.md'])
+
+## root/prose: body = 'Some words about this folder.\n'
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\index.md
+  WARNING [W27] File 'kb\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   root/prose: W27 given (['kb\\index.md'])
+
+## root/list-no-heading: body = '- [C](c.md)\n'
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\index.md
+  WARNING [W27] File 'kb\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   root/list-no-heading: W27 given (['kb\\index.md'])
+
+## root/heading-no-link: body = '# Contents\n\nwords\n'
+[head] $ okf-schema validate --path kb
+
+kb\index.md
+  WARNING [W27] File 'kb\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   root/heading-no-link: W27 given (['kb\\index.md'])
+
+## root/link-above-heading: body = '- [C](c.md)\n\n# Contents\n'
+[head] $ okf-schema validate --path kb
+
+kb\index.md
+  WARNING [W27] File 'kb\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   root/link-above-heading: W27 given (['kb\\index.md'])
+
+## root/link-in-fence: body = '# Contents\n\n```\n- [C](c.md)\n```\n'
+[head] $ okf-schema validate --path kb
+
+kb\index.md
+  WARNING [W27] File 'kb\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   root/link-in-fence: W27 given (['kb\\index.md'])
+
+## root/link-in-comment: body = '# Contents\n\n<!--\n- [C](c.md)\n-->\n'
+[head] $ okf-schema validate --path kb
+
+kb\index.md
+  WARNING [W27] File 'kb\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   root/link-in-comment: W27 given (['kb\\index.md'])
+
+## root/heading-in-fence: body = '```\n# Contents\n```\n\n- [C](c.md)\n'
+[head] $ okf-schema validate --path kb
+
+kb\index.md
+  WARNING [W27] File 'kb\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   root/heading-in-fence: W27 given (['kb\\index.md'])
+
+## root/heading-in-comment: body = '<!-- # Contents -->\n\n- [C](c.md)\n'
+[head] $ okf-schema validate --path kb
+
+kb\index.md
+  WARNING [W27] File 'kb\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   root/heading-in-comment: W27 given (['kb\\index.md'])
+
+## root/link-in-code-span: body = '# Contents\n\n- `[C](c.md)`\n'
+[head] $ okf-schema validate --path kb
+
+kb\index.md
+  WARNING [W27] File 'kb\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   root/link-in-code-span: W27 given (['kb\\index.md'])
+
+## root/image-only: body = '# Contents\n\n![C](c.md)\n'
+[head] $ okf-schema validate --path kb
+
+kb\index.md
+  WARNING [W27] File 'kb\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   root/image-only: W27 given (['kb\\index.md'])
+
+## root/inline: body = '# Contents\n\n- [C](c.md)\n'
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   root/inline: W27 not given ([])
+
+## root/h6: body = '###### Contents\n\n- [C](c.md)\n'
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   root/h6: W27 not given ([])
+
+## root/setext-equals: body = 'Contents\n===\n\n- [C](c.md)\n'
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   root/setext-equals: W27 not given ([])
+
+## root/setext-dash: body = 'Contents\n---\n\n- [C](c.md)\n'
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   root/setext-dash: W27 not given ([])
+
+## root/reference: body = '# Contents\n\n- [C][c]\n\n[c]: c.md\n'
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   root/reference: W27 not given ([])
+
+## root/shortcut-reference: body = '# Contents\n\n- [C]\n\n[C]: c.md\n'
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   root/shortcut-reference: W27 not given ([])
+
+## root/autolink: body = '# Contents\n\n- <https://example.org/c>\n'
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   root/autolink: W27 not given ([])
+
+## root/html-anchor: body = '# Contents\n\n<a href="c.md">C</a>\n'
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   root/html-anchor: W27 not given ([])
+
+## root/deep-below: body = '# A\n\n## B\n\nwords\n\n### C\n\n- [C](c.md)\n'
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   root/deep-below: W27 not given ([])
+
+## sub/empty: body = ''
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\sub\index.md
+  WARNING [W27] File 'kb\sub\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   sub/empty: W27 given (['kb\\sub\\index.md'])
+
+## sub/prose: body = 'Some words about this folder.\n'
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\sub\index.md
+  WARNING [W27] File 'kb\sub\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   sub/prose: W27 given (['kb\\sub\\index.md'])
+
+## sub/list-no-heading: body = '- [C](c.md)\n'
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\sub\index.md
+  WARNING [W27] File 'kb\sub\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   sub/list-no-heading: W27 given (['kb\\sub\\index.md'])
+
+## sub/heading-no-link: body = '# Contents\n\nwords\n'
+[head] $ okf-schema validate --path kb
+
+kb\sub\index.md
+  WARNING [W27] File 'kb\sub\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   sub/heading-no-link: W27 given (['kb\\sub\\index.md'])
+
+## sub/link-above-heading: body = '- [C](c.md)\n\n# Contents\n'
+[head] $ okf-schema validate --path kb
+
+kb\sub\index.md
+  WARNING [W27] File 'kb\sub\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   sub/link-above-heading: W27 given (['kb\\sub\\index.md'])
+
+## sub/link-in-fence: body = '# Contents\n\n```\n- [C](c.md)\n```\n'
+[head] $ okf-schema validate --path kb
+
+kb\sub\index.md
+  WARNING [W27] File 'kb\sub\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   sub/link-in-fence: W27 given (['kb\\sub\\index.md'])
+
+## sub/link-in-comment: body = '# Contents\n\n<!--\n- [C](c.md)\n-->\n'
+[head] $ okf-schema validate --path kb
+
+kb\sub\index.md
+  WARNING [W27] File 'kb\sub\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   sub/link-in-comment: W27 given (['kb\\sub\\index.md'])
+
+## sub/heading-in-fence: body = '```\n# Contents\n```\n\n- [C](c.md)\n'
+[head] $ okf-schema validate --path kb
+
+kb\sub\index.md
+  WARNING [W27] File 'kb\sub\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   sub/heading-in-fence: W27 given (['kb\\sub\\index.md'])
+
+## sub/heading-in-comment: body = '<!-- # Contents -->\n\n- [C](c.md)\n'
+[head] $ okf-schema validate --path kb
+
+kb\sub\index.md
+  WARNING [W27] File 'kb\sub\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   sub/heading-in-comment: W27 given (['kb\\sub\\index.md'])
+
+## sub/link-in-code-span: body = '# Contents\n\n- `[C](c.md)`\n'
+[head] $ okf-schema validate --path kb
+
+kb\sub\index.md
+  WARNING [W27] File 'kb\sub\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   sub/link-in-code-span: W27 given (['kb\\sub\\index.md'])
+
+## sub/image-only: body = '# Contents\n\n![C](c.md)\n'
+[head] $ okf-schema validate --path kb
+
+kb\sub\index.md
+  WARNING [W27] File 'kb\sub\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   sub/image-only: W27 given (['kb\\sub\\index.md'])
+
+## sub/inline: body = '# Contents\n\n- [C](c.md)\n'
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   sub/inline: W27 not given ([])
+
+## sub/h6: body = '###### Contents\n\n- [C](c.md)\n'
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   sub/h6: W27 not given ([])
+
+## sub/setext-equals: body = 'Contents\n===\n\n- [C](c.md)\n'
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   sub/setext-equals: W27 not given ([])
+
+## sub/setext-dash: body = 'Contents\n---\n\n- [C](c.md)\n'
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   sub/setext-dash: W27 not given ([])
+
+## sub/reference: body = '# Contents\n\n- [C][c]\n\n[c]: c.md\n'
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   sub/reference: W27 not given ([])
+
+## sub/shortcut-reference: body = '# Contents\n\n- [C]\n\n[C]: c.md\n'
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   sub/shortcut-reference: W27 not given ([])
+
+## sub/autolink: body = '# Contents\n\n- <https://example.org/c>\n'
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   sub/autolink: W27 not given ([])
+
+## sub/html-anchor: body = '# Contents\n\n<a href="c.md">C</a>\n'
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   sub/html-anchor: W27 not given ([])
+
+## sub/deep-below: body = '# A\n\n## B\n\nwords\n\n### C\n\n- [C](c.md)\n'
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   sub/deep-below: W27 not given ([])
+
+## folders with no concept at any depth
+[base] $ okf-schema validate --path kb
+
+kb\sub\note.md
+  WARNING [W19] File 'kb\sub\note.md' is not a concept: it has no YAML frontmatter. It is left out of the bundle's relations (list, search, graph, backlinks, indexes). Fix: add frontmatter with a 'type' field to make it a concept.
+
+Bundle is conformant (1 warning(s)).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\sub\note.md
+  WARNING [W19] File 'kb\sub\note.md' is not a concept: it has no YAML frontmatter. It is left out of the bundle's relations (list, search, graph, backlinks, indexes). Fix: add frontmatter with a 'type' field to make it a concept.
+
+Bundle is conformant (1 warning(s)).
+exit 0
+
+  ok   no concept below: no W27 ([])
+
+## root index of a bundle with no concept
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   empty bundle: no W27 ([])
+
+## a concept only deep below counts
+[base] $ okf-schema validate --path kb
+
+kb\sub\x\y
+  WARNING [W4] No 'index.md' in directory 'sub\x\y'. Fix: run 'okf-schema index --path <bundle>' to create it, or add the file by hand.
+
+Bundle is conformant (1 warning(s)).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\sub\index.md
+  WARNING [W27] File 'kb\sub\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+kb\sub\x\y
+  WARNING [W4] No 'index.md' in directory 'sub\x\y'. Fix: run 'okf-schema index --path <bundle>' to create it, or add the file by hand.
+
+No errors, but the bundle does not follow OKF 0.3 (2 warning(s)).
+exit 0
+
+  ok   deep concept: W27 on sub index (['kb\\sub\\index.md'])
+
+## okf-schema index on an index of prose keeps the warning; a heading above the list ends it
+[head] $ okf-schema index --path kb
+1 updated, 0 created, 0 unchanged, 0 skipped
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\index.md
+  WARNING [W27] File 'kb\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+index.md after index:
+---
+okf_version: "0.3"
+---
+
+Prose only.
+
+<!-- okf:index:start -->
+<!-- Generated by okf-schema index; write your own text outside this block. -->
+
+- [A](a.md) — A concept.  [Concept]
+
+<!-- okf:index:end -->
+
+  ok   after index on prose: W27 stays
+index.md with a heading added:
+---
+okf_version: "0.3"
+---
+
+Prose only.
+
+# Contents
+
+<!-- okf:index:start -->
+<!-- Generated by okf-schema index; write your own text outside this block. -->
+
+- [A](a.md) — A concept.  [Concept]
+
+<!-- okf:index:end -->
+
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   heading added above the list: W27 ends
+
+## a new concept in a fresh bundle warns until the index is generated
+[head] $ okf-schema init nb
+Created OKF bundle 'nb'.
+exit 0
+
+[head] $ okf-schema new --help
+Usage: okf-schema new [OPTIONS]
+
+  Create a new OKF concept file with a frontmatter template.
+
+  .. versionchanged:: 0.20.0     The frontmatter ends with a ``generated``
+  block: ``at`` is the current     UTC time and ``by`` is an empty string for
+  the author to fill in. A     warning on standard error reminds the author,
+  and it is kept by     ``--quiet``. The exit code stays 0.
+
+  Args:     ctx:         Active Click command context.     root_path:
+  Root directory in which to create the concept.     name:         Concept
+  path relative to ``root_path``, without the ``.md`` suffix.
+  concept_type:         Frontmatter type assigned to the concept.
+  concept_title:         Optional display title; defaults to the final path
+  component.
+
+  Examples:     okf-schema new --path bundle/concepts --name clock --title
+  "Clock"
+
+Options:
+  --path TEXT   Root directory for the new concept.  [required]
+  --name TEXT   Relative path of the concept (without .md).  [required]
+  --type TEXT   Concept type.
+  --title TEXT  Concept title.
+  -h, --help    Show this message and exit.
+exit 0
+
+[head] $ okf-schema validate --path nb/bundle
+
+nb\bundle\c.md
+  WARNING [W6] No schema found for type 'Concept' in 'nb\bundle\c.md'. Fix: add 'Concept.schema.yaml' to the bundle's '_schema/' directory, or change 'type' in 'c.md' to a type that has a schema.
+
+nb\bundle\index.md
+  WARNING [W27] File 'nb\bundle\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+
+No errors, but the bundle does not follow OKF 0.3 (2 warning(s)).
+exit 0
+
+  ok   fresh bundle with a concept: W27 before index
+[head] $ okf-schema index --path nb/bundle
+1 updated, 0 created, 0 unchanged, 0 skipped
+exit 0
+
+[head] $ okf-schema validate --path nb/bundle
+
+nb\bundle\c.md
+  WARNING [W6] No schema found for type 'Concept' in 'nb\bundle\c.md'. Fix: add 'Concept.schema.yaml' to the bundle's '_schema/' directory, or change 'type' in 'c.md' to a type that has a schema.
+
+Bundle is conformant (1 warning(s)).
+exit 0
+
+  ok   after index: no W27 (['W6'])
+---
+okf_version: "0.3"
+---
+
+# bundle
+
+<!-- okf:index:start -->
+<!-- Generated by okf-schema index; write your own text outside this block. -->
+
+- [C](c.md) — A concept.  [Concept]
+
+<!-- okf:index:end -->
+
+checks failed: 0

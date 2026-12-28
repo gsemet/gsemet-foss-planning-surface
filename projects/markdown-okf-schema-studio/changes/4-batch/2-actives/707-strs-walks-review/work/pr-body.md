@@ -56,11 +56,11 @@ Grade: 2. Two small fixes in comment placement and highlighting, more tests and 
 
 ## Test plan
 
-- [ ] New or changed tests (each walk fails when its path is broken)
-- [ ] Requirements: markers added and corrected, `just requirements-update`
-- [ ] Changelog: one line under `## Unreleased` for each fix
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (each walk fails when its path is broken, list below)
+- [x] Requirements: scenarios 019 S9 added and 046 S1 reworded, markers added and corrected, `just requirements-update`
+- [x] Changelog: one line under `## Unreleased` for each fix
+- [x] Local gates: `just check` passed at 182c7be
+- [x] Review at 89d5c90 (carried over a clean rebase to 182c7be)
 - [ ] CI green
 
 ## Internal references

@@ -1,0 +1,230 @@
+# C6: a log.md with entries and no date heading
+
+## prose: log.md = 'We changed things.\n'
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\log.md
+  WARNING [W28] log.md 'kb\log.md' has entries and no date heading. OKF 0.3 groups them by date, newest first. Fix: put each entry under a heading '## YYYY-MM-DD'.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   prose: codes ['W28'] (got ['W28'])
+
+## title-prose: log.md = '# Log\n\n- added a\n'
+[head] $ okf-schema validate --path kb
+
+kb\log.md
+  WARNING [W28] log.md 'kb\log.md' has entries and no date heading. OKF 0.3 groups them by date, newest first. Fix: put each entry under a heading '## YYYY-MM-DD'.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   title-prose: codes ['W28'] (got ['W28'])
+
+## h1-july: log.md = '# July 6\n\n- added a\n'
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\log.md
+  WARNING [W28] log.md 'kb\log.md' has entries and no date heading. OKF 0.3 groups them by date, newest first. Fix: put each entry under a heading '## YYYY-MM-DD'.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   h1-july: codes ['W28'] (got ['W28'])
+
+## h3-july: log.md = '### July 6\n\n- added a\n'
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\log.md
+  WARNING [W28] log.md 'kb\log.md' has entries and no date heading. OKF 0.3 groups them by date, newest first. Fix: put each entry under a heading '## YYYY-MM-DD'.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   h3-july: codes ['W28'] (got ['W28'])
+
+## impossible-date-h3: log.md = '### 2026-13-45\n\n- added a\n'
+[head] $ okf-schema validate --path kb
+
+kb\log.md
+  WARNING [W28] log.md 'kb\log.md' has entries and no date heading. OKF 0.3 groups them by date, newest first. Fix: put each entry under a heading '## YYYY-MM-DD'.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   impossible-date-h3: codes ['W28'] (got ['W28'])
+
+## date-in-fence: log.md = '- x\n\n```\n## 2026-07-06\n```\n'
+[head] $ okf-schema validate --path kb
+
+kb\log.md
+  WARNING [W28] log.md 'kb\log.md' has entries and no date heading. OKF 0.3 groups them by date, newest first. Fix: put each entry under a heading '## YYYY-MM-DD'.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   date-in-fence: codes ['W28'] (got ['W28'])
+
+## date-in-comment: log.md = '<!--\n### 2026-07-06\n-->\n- x\n'
+[head] $ okf-schema validate --path kb
+
+kb\log.md
+  WARNING [W28] log.md 'kb\log.md' has entries and no date heading. OKF 0.3 groups them by date, newest first. Fix: put each entry under a heading '## YYYY-MM-DD'.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   date-in-comment: codes ['W28'] (got ['W28'])
+
+## date-plain-text: log.md = '2026-07-06\n\n- x\n'
+[head] $ okf-schema validate --path kb
+
+kb\log.md
+  WARNING [W28] log.md 'kb\log.md' has entries and no date heading. OKF 0.3 groups them by date, newest first. Fix: put each entry under a heading '## YYYY-MM-DD'.
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+exit 0
+
+  ok   date-plain-text: codes ['W28'] (got ['W28'])
+
+## empty: log.md = ''
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   empty: codes [] (got [])
+
+## title-alone: log.md = '# Log\n'
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   title-alone: codes [] (got [])
+
+## title-rule: log.md = '# Log\n\n---\n'
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   title-rule: codes [] (got [])
+
+## h3-date: log.md = '### 2026-07-06\n\n- added a\n'
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   h3-date: codes [] (got [])
+
+## h1-date: log.md = '# 2026-07-06\n\n- added a\n'
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   h1-date: codes [] (got [])
+
+## indented-date: log.md = '   ### 2026-07-06\n\n- added a\n'
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   indented-date: codes [] (got [])
+
+## setext-dash-date: log.md = '2026-07-06\n---\n\n- added a\n'
+[base] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   setext-dash-date: codes [] (got [])
+
+## setext-equals-date: log.md = '2026-07-06\n===\n\n- added a\n'
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   setext-equals-date: codes [] (got [])
+
+## closed-atx-date: log.md = '### 2026-07-06 ###\n\n- added a\n'
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   closed-atx-date: codes [] (got [])
+
+## good: log.md = '# Log\n\n## 2026-07-06\n\n- entry\n'
+[head] $ okf-schema validate --path kb
+Bundle is conformant (0 errors, 0 warnings).
+exit 0
+
+  ok   good: codes [] (got [])
+
+## h2-july: log.md = '## July 6\n\n- added a\n'
+[base] $ okf-schema validate --path kb
+
+kb\log.md
+  WARNING [W5] log.md 'kb\log.md' date heading 'July 6' is not exactly ISO 8601 'YYYY-MM-DD'. Fix: keep the date alone and put a topic in a '### Topic' sub-heading.
+
+Bundle is conformant (1 warning(s)).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\log.md
+  WARNING [W5] log.md 'kb\log.md' date heading 'July 6' is not exactly ISO 8601 'YYYY-MM-DD'. Fix: keep the date alone and put a topic in a '### Topic' sub-heading.
+
+Bundle is conformant (1 warning(s)).
+exit 0
+
+  ok   h2-july: codes ['W5'] (got ['W5'])
+
+## a nested log.md is read too
+[base] $ okf-schema validate --path kb
+
+kb\sub
+  WARNING [W4] No 'index.md' in directory 'sub'. Fix: run 'okf-schema index --path <bundle>' to create it, or add the file by hand.
+
+Bundle is conformant (1 warning(s)).
+exit 0
+
+[head] $ okf-schema validate --path kb
+
+kb\sub
+  WARNING [W4] No 'index.md' in directory 'sub'. Fix: run 'okf-schema index --path <bundle>' to create it, or add the file by hand.
+
+kb\sub\log.md
+  WARNING [W28] log.md 'kb\sub\log.md' has entries and no date heading. OKF 0.3 groups them by date, newest first. Fix: put each entry under a heading '## YYYY-MM-DD'.
+
+No errors, but the bundle does not follow OKF 0.3 (2 warning(s)).
+exit 0
+
+  FAIL nested log: W28 (['W4', 'W28'])
+checks failed: 1
+- nested log: W28 (['W4', 'W28'])

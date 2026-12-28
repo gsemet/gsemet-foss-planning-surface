@@ -1,0 +1,8 @@
+base 1b846272
+  editing: use cases 19, paths 33, Tested by 0, Accepted by 4, without Tested by 33, without Accepted by 29, waivers 0
+  all scopes: use cases 108, paths 184, Tested by 47, Accepted by 60, without Tested by 137, without Accepted by 124, waivers 0
+  marker kinds: ['accepts', 'tests']
+head 8b1b9ce
+  editing: use cases 19, paths 33, Tested by 33, Accepted by 33, without Tested by 0, without Accepted by 0, waivers 0
+  all scopes: use cases 108, paths 184, Tested by 80, Accepted by 89, without Tested by 104, without Accepted by 95, waivers 0
+  marker kinds: ['accepts', 'tests']
