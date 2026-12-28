@@ -1,0 +1,6 @@
+test: check every editing scenario against a test that proves it
+
+Each editing scenario now names a test that checks all it says, and the
+requirement rows that disagreed with the product describe it.
+
+Assisted-by: Claude:Sonnet-5.6
