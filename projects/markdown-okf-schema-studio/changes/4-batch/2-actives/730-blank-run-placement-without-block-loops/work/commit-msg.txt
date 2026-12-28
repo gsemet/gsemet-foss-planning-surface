@@ -1,0 +1,7 @@
+perf: place blank-line blocks without searching every block
+
+On a large document with many runs of blank lines, turning edit mode on,
+or editing next to a run, no longer freezes the preview for seconds. The
+blank-line blocks go to the same places.
+
+Assisted-by: Claude:Sonnet-5.6
