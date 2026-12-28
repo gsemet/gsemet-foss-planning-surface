@@ -116,6 +116,29 @@ async function clipboardAfterCtrlC(page) {
   await page.evaluate(() => { document.getElementById("vr-sink").remove(); window.getSelection().removeAllRanges(); });
   return out;
 }
+async function clipboardAfterCtrlC_noCopy(page) {
+  await page.evaluate(() => {
+    const sink = document.createElement("div");
+    sink.id = "vr-sink";
+    sink.contentEditable = "true";
+    sink.style.cssText = "position:fixed;left:0;bottom:0;width:100px;height:40px;z-index:2147483647";
+    sink.addEventListener("paste", (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const d = e.clipboardData;
+      const out = {};
+      for (const t of d.types) out[t] = t === "Files" ? [...d.files].map((f) => f.name).join(",") : d.getData(t);
+      window.__pasted = out;
+    });
+    document.body.append(sink);
+    window.__pasted = undefined;
+    window.__sel = window.getSelection().rangeCount ? window.getSelection().getRangeAt(0).cloneRange() : null;
+    sink.focus();
+  });
+  await page.keyboard.press("Control+v");
+  const out = await (await page.waitForFunction(() => window.__pasted, undefined, { timeout: 15000 })).jsonValue();
+  await page.evaluate(() => { document.getElementById("vr-sink").remove(); window.getSelection().removeAllRanges(); });
+  return out;
+}
 async function sentinel(page) {
   await page.evaluate(() => {
     const t = document.createElement("textarea");
@@ -192,20 +215,19 @@ const live = (page) => page.evaluate(() => ({
     };
 
     const page = await openPage(browser, pagePath);
-    await page.setViewportSize({ width: 900, height: 300 });
+    await page.setViewportSize({ width: 900, height: 700 });
     await hintOver(page);
-    await page.mouse.wheel(0, 900);
-    await page.waitForTimeout(500);
-    const attrs = await page.evaluate(() => [...document.querySelectorAll("*")].flatMap((el) => [...el.attributes]
-      .filter((a) => !a.name.startsWith("data-"))
-      .map((a) => ({ inContent: !!el.closest("#sphinx-myst-preview-content"), tag: el.tagName.toLowerCase(), name: a.name, value: a.value }))));
-    const hits = {};
-    for (const a of attrs) if (leaks(a.value).length) hits[`${a.inContent ? "content" : "outside"} ${a.tag}[${a.name}]`] = (hits[`${a.inContent ? "content" : "outside"} ${a.tag}[${a.name}]`] || 0) + 1;
-    summary.nonDataAttributesWithPath = hits;
-    summary.textNodesWithPath = leaks(await page.evaluate(() => document.body.innerText));
-    summary.stickyShown = await page.evaluate(() => !!document.querySelector("[data-sphinx-preview-sticky-headings]:not([hidden])"));
-    summary.dataAttrOutsideContent = await page.evaluate(() => [...new Set([...document.querySelectorAll("body *")].filter((el) => !el.closest("#sphinx-myst-preview-content") && el.tagName !== "SCRIPT")
-      .flatMap((el) => [...el.attributes].filter((a) => a.name.startsWith("data-") && /file:|\.md|\.puml/.test(a.value)).map((a) => el.tagName + " " + a.name)))]);
+    await hostSays(page, { type: "previewSourceText", text: SOURCE });
+    await sentinel(page);
+    await select(page, `${CONTENT} table`);
+    await page.keyboard.press("Control+x");
+    let clip = await clipboardAfterCtrlC_noCopy(page);
+    record("Ctrl+X on a content selection in reading mode", clip, { plain: mask(clip["text/plain"] || "") });
+    await sentinel(page);
+    await select(page, `${CONTENT} table`);
+    await page.evaluate(() => document.execCommand("cut"));
+    clip = await clipboardAfterCtrlC_noCopy(page);
+    record("execCommand cut (menu Cut)", clip, { plain: mask(clip["text/plain"] || "") });
   } finally {
     await browser.close();
     fs.rmSync(base, { recursive: true, force: true, maxRetries: 5 });
