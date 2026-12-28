@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "7cd89b59fb3ae1a4a5a0b25fddc32b19b48563ae", "blocking": [], "minor": ["requirements/tiers/swrs/editing/SwRS-MDOKFSTUDIO-EDIT-049.md:132: S9's THEN claims footnote, properties, folded and overlapping cases that its GIVEN (paragraph and quote pages only) never sets up, so the scenario does not read as one testable flow."], "confidence": 0.93}
