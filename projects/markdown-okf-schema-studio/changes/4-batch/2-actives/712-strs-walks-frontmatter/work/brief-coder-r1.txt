@@ -1,0 +1,10 @@
+chantier coder for CR-712 "Use case walks: the frontmatter area, Tested by and Accepted by" of batch batch-16, in the project C:/Users/gaeta/Projets/markdown-okf-schema-studio.
+writes: C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-16-CR-712; C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/markdown-okf-schema-studio/changes/4-batch/2-actives/712-strs-walks-frontmatter
+worktree: C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-712 branch chantier/batch-16/cr-712-use-case-walks-the-frontmatter-area-test base chantier/batch-16/cr-710-use-case-walks-the-myst-area-tested-by-a
+Read C:/Users/gaeta/Projets/gsemet-foss-planning-surface/.git/chantier/briefs/markdown-okf-schema-studio/batch-16/CR-712-coder.md whole, first.
+=== start (not part of the prompt)
+agent: coder
+model: claudeAgent/claude-sonnet-5-6 skipped=gemini-4-carbon (not offered), gpt-6.1-sol (not offered)
+escalation: claudeAgent/claude-opus-5-6 skipped=gemini-4-neon (not offered), gpt-6.2-astra (not offered)
+effort: high
+step: coder, already recorded

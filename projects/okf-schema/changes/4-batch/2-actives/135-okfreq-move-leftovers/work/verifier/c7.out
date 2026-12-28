@@ -1,0 +1,130 @@
+[control head move (no hold)] exit=0
+   out: SwRS-default-001 -> SwRS-export-001 (scope default -> export)
+   out:   requirements/tiers/swrs/SwRS-default-001.md
+   out:   -> requirements/tiers/swrs/SwRS-export-001.md
+   out: Requirements that name it: 0
+   out: Markers: 1 in 1 file
+   out:   src/export.py: 1
+   out: Cited elsewhere, not changed: 0
+   out: Moved 1 requirement. Trace check: OK: 3 requirements before, 3 after, 1 mapped; files, marker counts and scenario fragments are the same.
+   out: Mapping: requirements/mappings/move-2026-12-28-1.yml
+   out: Run okfreq update-coverage and okfreq lint to refresh generated fields and indexes.
+[head move success] exit=0
+   out: SwRS-default-001 -> SwRS-export-001 (scope default -> export)
+   out:   requirements/tiers/swrs/SwRS-default-001.md
+   out:   -> requirements/tiers/swrs/SwRS-export-001.md
+   out: Requirements that name it: 0
+   out: Markers: 1 in 1 file
+   out:   src/export.py: 1
+   out: Cited elsewhere, not changed: 0
+   out: Moved 1 requirement. Trace check: OK: 3 requirements before, 3 after, 1 mapped; files, marker counts and scenario fragments are the same.
+   out: Mapping: requirements/mappings/move-2026-12-28-1.yml
+   out: Run okfreq update-coverage and okfreq lint to refresh generated fields and indexes.
+   err: Warning: the folder of copies could not be removed: <v>\c7t\okfreq-move-mwjcf3ow
+   folders left in temp: ['okfreq-move-mwjcf3ow']
+   warning exact and alone on its line: True count=1
+   report identical to control: True | stderr is only the warning: True
+[head move rolled back] exit=1
+   err: Warning: the folder of copies could not be removed: <v>\c7t\okfreq-move-62x3tywz
+   err: Error: disk is full
+   err: Nothing was changed.
+   folders left in temp: ['okfreq-move-62x3tywz']
+   warning exact and alone on its line: True count=1
+   stderr == warning + 'Error: disk is full / Nothing was changed.': True | project unchanged: True
+[base move success] exit=0
+   out: SwRS-default-001 -> SwRS-export-001 (scope default -> export)
+   out:   requirements/tiers/swrs/SwRS-default-001.md
+   out:   -> requirements/tiers/swrs/SwRS-export-001.md
+   out: Requirements that name it: 0
+   out: Markers: 1 in 1 file
+   out:   src/export.py: 1
+   out: Cited elsewhere, not changed: 0
+   out: Moved 1 requirement. Trace check: OK: 3 requirements before, 3 after, 1 mapped; files, marker counts and scenario fragments are the same.
+   out: Mapping: requirements/mappings/move-2026-12-28-1.yml
+   out: Run okfreq update-coverage and okfreq lint to refresh generated fields and indexes.
+   folders left in temp: ['okfreq-move-wt_qojhp']
+[base move rolled back] exit=1
+   err: Error: disk is full
+   err: Nothing was changed.
+   folders left in temp: ['okfreq-move-m35spm_c']
+[head-raise move success] exit=0
+   out: SwRS-default-001 -> SwRS-export-001 (scope default -> export)
+   out:   requirements/tiers/swrs/SwRS-default-001.md
+   out:   -> requirements/tiers/swrs/SwRS-export-001.md
+   out: Requirements that name it: 0
+   out: Markers: 1 in 1 file
+   out:   src/export.py: 1
+   out: Cited elsewhere, not changed: 0
+   out: Moved 1 requirement. Trace check: OK: 3 requirements before, 3 after, 1 mapped; files, marker counts and scenario fragments are the same.
+   out: Mapping: requirements/mappings/move-2026-12-28-1.yml
+   out: Run okfreq update-coverage and okfreq lint to refresh generated fields and indexes.
+   err: Warning: the folder of copies could not be removed: <v>\c7t\okfreq-move-8n11r62g
+   folders left in temp: ['okfreq-move-8n11r62g']
+   warning exact and alone on its line: True count=1
+   report identical to control: True | stderr is only the warning: True
+[head-raise move rolled back] exit=1
+   err: Warning: the folder of copies could not be removed: <v>\c7t\okfreq-move-xfo7xv1r
+   err: Error: disk is full
+   err: Nothing was changed.
+   folders left in temp: ['okfreq-move-xfo7xv1r']
+   warning exact and alone on its line: True count=1
+   stderr == warning + 'Error: disk is full / Nothing was changed.': True | project unchanged: True
+[control head purge (no hold)] exit=0
+   out: To purge: 1 requirement (1 superseded, 0 deprecated), all scopes
+   out:   SwRS-default-002 (superseded, now SwRS-default-001): requirements/tiers/swrs/SwRS-default-002.md
+   out: Requirements whose generated fields change: 0
+   out: Cited elsewhere, not changed: 0
+   out: Purged 1 requirement. Trace check: OK: 3 requirements before, 2 after, 1 mapped; files, marker counts and scenario fragments are the same.
+   out: Mapping: requirements/mappings/purge-2026-12-28-1.yml
+   out: Run okfreq update-coverage and okfreq lint to refresh generated fields and indexes.
+[head purge success] exit=0
+   out: To purge: 1 requirement (1 superseded, 0 deprecated), all scopes
+   out:   SwRS-default-002 (superseded, now SwRS-default-001): requirements/tiers/swrs/SwRS-default-002.md
+   out: Requirements whose generated fields change: 0
+   out: Cited elsewhere, not changed: 0
+   out: Purged 1 requirement. Trace check: OK: 3 requirements before, 2 after, 1 mapped; files, marker counts and scenario fragments are the same.
+   out: Mapping: requirements/mappings/purge-2026-12-28-1.yml
+   out: Run okfreq update-coverage and okfreq lint to refresh generated fields and indexes.
+   err: Warning: the folder of copies could not be removed: <v>\c7t\okfreq-purge-iplbc6pe
+   folders left in temp: ['okfreq-purge-iplbc6pe']
+   warning exact and alone on its line: True count=1
+   report identical to control: True | stderr is only the warning: True
+[head purge rolled back] exit=1
+   err: Warning: the folder of copies could not be removed: <v>\c7t\okfreq-purge-4s9b4_jo
+   err: Error: disk is full
+   err: Nothing was changed.
+   folders left in temp: ['okfreq-purge-4s9b4_jo']
+   warning exact and alone on its line: True count=1
+   stderr == warning + 'Error: disk is full / Nothing was changed.': True | project unchanged: True
+[base purge success] exit=0
+   out: To purge: 1 requirement (1 superseded, 0 deprecated), all scopes
+   out:   SwRS-default-002 (superseded, now SwRS-default-001): requirements/tiers/swrs/SwRS-default-002.md
+   out: Requirements whose generated fields change: 0
+   out: Cited elsewhere, not changed: 0
+   out: Purged 1 requirement. Trace check: OK: 3 requirements before, 2 after, 1 mapped; files, marker counts and scenario fragments are the same.
+   out: Mapping: requirements/mappings/purge-2026-12-28-1.yml
+   out: Run okfreq update-coverage and okfreq lint to refresh generated fields and indexes.
+   folders left in temp: ['okfreq-purge-6k__pdew']
+[base purge rolled back] exit=1
+   err: Error: disk is full
+   err: Nothing was changed.
+   folders left in temp: ['okfreq-purge-pdprqv05']
+[head-raise purge success] exit=0
+   out: To purge: 1 requirement (1 superseded, 0 deprecated), all scopes
+   out:   SwRS-default-002 (superseded, now SwRS-default-001): requirements/tiers/swrs/SwRS-default-002.md
+   out: Requirements whose generated fields change: 0
+   out: Cited elsewhere, not changed: 0
+   out: Purged 1 requirement. Trace check: OK: 3 requirements before, 2 after, 1 mapped; files, marker counts and scenario fragments are the same.
+   out: Mapping: requirements/mappings/purge-2026-12-28-1.yml
+   out: Run okfreq update-coverage and okfreq lint to refresh generated fields and indexes.
+   err: Warning: the folder of copies could not be removed: <v>\c7t\okfreq-purge-mlkkb633
+   folders left in temp: ['okfreq-purge-mlkkb633']
+   warning exact and alone on its line: True count=1
+   report identical to control: True | stderr is only the warning: True
+[head-raise purge rolled back] exit=1
+   err: Warning: the folder of copies could not be removed: <v>\c7t\okfreq-purge-ds6erac9
+   err: Error: disk is full
+   err: Nothing was changed.
+   folders left in temp: ['okfreq-purge-ds6erac9']
+   warning exact and alone on its line: True count=1
+   stderr == warning + 'Error: disk is full / Nothing was changed.': True | project unchanged: True
