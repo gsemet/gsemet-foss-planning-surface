@@ -1,0 +1,7 @@
+$ chantier board --host 127.0.0.1 --port 54722 --stop-idle    (running in the foreground)
+board on http://127.0.0.1:54722/?k=<private key> over C:/demo/s
+read-only: http://127.0.0.1:54722/?k=<read key> (it shows the board and acts on nothing; it can be shared)
+On its own line in your thread, write the address below alone and bare: copy it, never retype it, never give one as an example.
+progress link: http://127.0.0.1:54722/?k=<read key>&p=mobile-app#t3progress
+board: watches the planning files
+planning sync: syncing

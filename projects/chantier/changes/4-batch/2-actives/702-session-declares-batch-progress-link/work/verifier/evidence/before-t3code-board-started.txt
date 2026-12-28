@@ -1,0 +1,5 @@
+$ chantier board --host 127.0.0.1 --port 54651 --stop-idle    (running in the foreground)
+board on http://127.0.0.1:54651/?k=<private key> over C:/demo/s
+read-only: http://127.0.0.1:54651/?k=<read key> (it shows the board and acts on nothing; it can be shared)
+board: watches the planning files
+planning sync: syncing

@@ -1,0 +1,6 @@
+$ chantier seat take session-1    (exit 0)
+seat session-1
+title: none given; this session's title is "[Battle] 💬 Mobile-app · CoS"
+rename it now ($CHANTIER host set-own-title): `t3_thread_update` with `action: "rename"` and `title: "[Battle] 💬 Mobile-app · CoS"` (omit `threadId` for the current thread).
+then: $CHANTIER seat take session-1 --title "[Battle] 💬 Mobile-app · CoS"
+planning sync: synced, never pushed

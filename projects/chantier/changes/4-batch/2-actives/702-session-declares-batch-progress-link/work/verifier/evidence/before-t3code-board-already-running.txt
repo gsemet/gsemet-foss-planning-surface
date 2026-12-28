@@ -1,0 +1,5 @@
+$ chantier board    (exit 0)
+board already running at http://127.0.0.1:54651/?k=<private key>
+read-only: http://127.0.0.1:54651/?k=<read key> (it shows the board and acts on nothing; it can be shared)
+board: watches the planning files
+board: stops by itself after 30 min with no client (a watcher started it)

@@ -1,0 +1,7 @@
+$ chantier open C:/demo/s/projects/mobile-app/changes/3-ready/barcode-scan --default-branch main    (exit 0)
+opened batch-03 on t3code: 1 CRs, 4 slots, parallel, steering foreman
+next: complete the brief projects/mobile-app/changes/4-batch/brief.md, then start the Foreman with the output of `brief foreman --batch <b> --epoch <n>` above `=== start`, passed unchanged
+On its own line in your thread, write the address below alone and bare: copy it, never retype it, never give one as an example.
+progress link: http://127.0.0.1:54722/?k=<read key>&p=mobile-app#t3progress
+CR-101 Barcode scan: 3-ready/barcode-scan -> 4-batch/1-pending/101-barcode-scan
+watch: not running: for the Chief of Staff, start in the background: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/mobile-app" watch --after 0; after the user's no, at each user message: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/mobile-app" watch --once --after 0
