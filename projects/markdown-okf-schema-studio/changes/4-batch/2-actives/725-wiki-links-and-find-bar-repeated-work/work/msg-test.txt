@@ -1,0 +1,5 @@
+test: give the link search fake the watcher read
+
+The check of the folders a link search skips runs again.
+
+Assisted-by: Claude:Sonnet-5.6

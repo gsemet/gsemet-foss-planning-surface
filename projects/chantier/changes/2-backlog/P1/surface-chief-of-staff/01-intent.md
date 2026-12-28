@@ -46,3 +46,9 @@ The documentation and its SVG diagrams are to be updated. One SVG must show how 
 The user (2026-12-27): today's Chiefs of Staff (the future Site Managers) can already talk to each other; it only has to be made official. So this is to formalise, not to build.
 
 The user (2026-12-27): in the next batch (batch-38), this CR goes last.
+
+## Answers, 2026-12-28
+
+- The multi-project Chief of Staff never launches a batch: it relays the user's orders to the project's Site Manager, who opens and runs it.
+- The Board brings it the important events only: blocks, questions waiting for the user, merges to make, end of a batch, budget exceeded.
+- Today's per-project Chief of Staff is renamed Site Manager.
