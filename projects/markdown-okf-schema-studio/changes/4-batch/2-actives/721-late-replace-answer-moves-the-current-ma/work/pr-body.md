@@ -35,4 +35,6 @@ The change is local to the find bar's handling of one replacement; a plain `git 
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at 3c6f3e2
 - [x] Review: approved, committed as 3c6f3e2
-- [ ] CI green
+- [x] CI green: the pull request checks passed at 3c6f3e2; the real VS Code jobs do not run on pull requests
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
