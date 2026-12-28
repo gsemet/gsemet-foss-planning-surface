@@ -59,9 +59,9 @@ Grade: 3, because the public embedding API grows and applications may start to d
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests: renderer, session, web host and sample application tests for the list (they fail on the previous code, which has no list)
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at f572294; `just ci-embed` passed before the last rebase
+- [x] Review: independent review approved, committed as eb35ecf, carried over a clean rebase to f572294
 - [ ] CI green
