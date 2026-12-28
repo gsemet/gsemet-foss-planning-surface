@@ -1,0 +1,4 @@
+CR-719, head 35a8f6a8: the 4 failures of studioInChromium.test.js came from a bundle built before the rebase.
+Stale handler:   function d(m){return zr(m,Le())?(m.preventDefault?.(),!0):!1}
+Rebuilt handler: function d(m){let v=zr(m,Le());return v?(m.preventDefault?.(),Ri(e.context)&&h(v),!0):!1}
+Before the rebuild: tests 4, fail 4. After `npm run bundle && npm run bundle:web-host`: tests 4, pass 4, skipped 0.
