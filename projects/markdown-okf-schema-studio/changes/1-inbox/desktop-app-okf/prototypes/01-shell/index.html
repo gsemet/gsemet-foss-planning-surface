@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Desktop app shell (mock)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 12.5px/1.45 var(--font-sans, system-ui); color: var(--foreground, #222); }
+  .app { display: grid; grid-template-columns: 180px 1fr 210px; border: 1px solid var(--border, #ccc); border-radius: var(--radius, 8px); overflow: hidden; min-width: 660px; }
+  .wrap { overflow-x: auto; }
+  aside, main { padding: 10px; min-height: 420px; }
+  aside { background: var(--card, #f6f6f6); }
+  .left { border-right: 1px solid var(--border, #ccc); }
+  .right { border-left: 1px solid var(--border, #ccc); display: flex; flex-direction: column; gap: 8px; }
+  .muted { color: var(--muted-foreground, #777); }
+  .box { border: 1px solid var(--border, #ccc); border-radius: 6px; padding: 5px 8px; }
+  .h { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; margin: 12px 0 4px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 2px 6px; border-radius: 4px; }
+  li.on { background: var(--accent, #dde7ff); color: var(--accent-foreground, inherit); }
+  .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border, #ccc); margin: -10px -10px 12px; padding: 6px 10px 0; }
+  .tabs span { padding: 4px 10px; border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; }
+  .tabs span.on { border-color: var(--border, #ccc); background: var(--card, #f6f6f6); }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 10px; }
+  td { border: 1px solid var(--border, #ccc); padding: 3px 8px; }
+  h1 { font-size: 19px; margin: 6px 0; }
+  mark { background: var(--warning-surface, #fff0b3); color: inherit; }
+  .msg { padding: 6px 8px; border-radius: 6px; background: var(--secondary, #eee); }
+</style>
+</head>
+<body>
+<div class="wrap"><div class="app">
+  <aside class="left">
+    <div class="box muted">Search…</div>
+    <div class="box" style="margin-top:6px">type: <b>plan</b> · status: <b>draft</b> ▾</div>
+    <div class="h muted">Folder · 2 bundles</div>
+    <ul>
+      <li>▾ <b>product</b> (bundle)</li>
+      <li class="on">&nbsp;&nbsp;roadmap.md</li>
+      <li>&nbsp;&nbsp;pricing.md</li>
+      <li>▸ <b>research</b> (bundle)</li>
+      <li>▸ notes (plain folder)</li>
+    </ul>
+    <div class="h muted">Linked from</div>
+    <ul><li>pricing.md</li><li>research/users.md</li></ul>
+  </aside>
+  <main>
+    <div class="tabs"><span class="on">roadmap.md ×</span><span>pricing.md ×</span></div>
+    <table><tr><td class="muted">type</td><td>plan</td></tr><tr><td class="muted">status</td><td>draft</td></tr></table>
+    <h1>Roadmap</h1>
+    <p>The first version ships the reader and the chat. <mark>The planning views come later.</mark> 💬1</p>
+    <p>See <u>pricing</u> for the constraints.</p>
+    <div class="box muted">The page is the existing Studio: block editing, comments, diagrams.</div>
+  </main>
+  <aside class="right">
+    <div><b>Agent</b> <span class="muted">· Claude Code ▾</span></div>
+    <div class="msg">New comment on roadmap.md sent to the agent.</div>
+    <div class="msg">I replied in the thread and moved the date to the plan section.</div>
+    <div style="flex:1"></div>
+    <div class="box muted">Context: selection (1 sentence) ×</div>
+    <div class="box muted">Ask your agent…</div>
+    <label class="muted">☐ Tell the agent about new comments</label>
+  </aside>
+</div></div>
+</body>
+</html>

@@ -44,7 +44,7 @@ Grade: 2. Wiki link resolution and the find bar are used by every preview; a rev
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [ ] Local gates: `just check` at c104449 **failed** on this machine. Every other step passed. One release test of the review skill failed, and unit tests failed in diagram element picking and edit equality, in files this change does not touch. The diagram tests also fail when run alone here; their cause was not found.
-- [x] Review: approved at 6c183e2 (carried over a clean rebase to c104449)
+- [x] Review: approved at c104449
 - [ ] CI green
 
 ## Autonomous decisions

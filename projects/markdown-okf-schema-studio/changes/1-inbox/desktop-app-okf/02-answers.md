@@ -24,3 +24,12 @@ Grill in French, recorded in English.
 7. desk-Q7 (webview risk): **Tauri in any case**; the Studio is adapted to WebKit if needed.
 8. desk-Q8 (signing): macOS signed and notarized from the first version; Windows through SignPath
    once accepted, unsigned until then; Linux AppImage and deb.
+
+## Series 3 (2026-12-28)
+
+9. desk-Q9 (chat): chat; selection or open document sent as context; "ask the agent" on a comment;
+   **plus the agent told automatically of each new comment**.
+10. desk-Q10 (planning surface): **not decided yet**; v1 anticipates nothing.
+11. desk-Q11 (embed gaps in v1): **image paste** and **HTML export**. No Git change bars, no
+    PlantUML with Java.
+12. desk-Q12 (machines): the owner can try the app on Windows, a Mac and a Linux.
