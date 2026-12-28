@@ -1,0 +1,72 @@
+## intact / okfreq validate (same output: True; writes base=[] head=[])
+  base exit=0 []
+  head exit=0 []
+## intact / okfreq lint (same output: True; writes base=[] head=[])
+  base exit=0 []
+  head exit=0 []
+## intact / okfreq report (same output: True; writes base=[] head=[])
+  base exit=2 ["Error: No such command 'report'. Did you mean 'import'?"]
+  head exit=2 ["Error: No such command 'report'. Did you mean 'import'?"]
+## intact / okfreq list (same output: True; writes base=[] head=[])
+  base exit=2 ["Error: No such command 'list'. Did you mean 'lint'?"]
+  head exit=2 ["Error: No such command 'list'. Did you mean 'lint'?"]
+## not_utf8 / okfreq validate (same output: False; writes base=[] head=[])
+  base exit=1 ['Error: missing requirement schema: <project>\\requirements\\tiers\\_schema\\base.schema.yaml']
+  head exit=1 ["Error: missing requirement schema: <project>\\requirements\\tiers\\_schema\\base.schema.yaml (W17 <project>\\requirements\\tiers\\_schema\\base.schema.yaml: schema file 'base.schema.yaml' cannot be parsed: not valid UTF-8 (line 1, byte 0xe9))"]
+## not_utf8 / okfreq lint (same output: False; writes base=[] head=[])
+  base exit=1 ['Error: missing requirement schema: <project>\\requirements\\tiers\\_schema\\base.schema.yaml']
+  head exit=1 ["Error: missing requirement schema: <project>\\requirements\\tiers\\_schema\\base.schema.yaml (W17 <project>\\requirements\\tiers\\_schema\\base.schema.yaml: schema file 'base.schema.yaml' cannot be parsed: not valid UTF-8 (line 1, byte 0xe9))"]
+## not_utf8 / okfreq report (same output: True; writes base=[] head=[])
+  base exit=2 ["Error: No such command 'report'. Did you mean 'import'?"]
+  head exit=2 ["Error: No such command 'report'. Did you mean 'import'?"]
+## not_utf8 / okfreq list (same output: True; writes base=[] head=[])
+  base exit=2 ["Error: No such command 'list'. Did you mean 'lint'?"]
+  head exit=2 ["Error: No such command 'list'. Did you mean 'lint'?"]
+## syntax / okfreq validate (same output: False; writes base=[] head=[])
+  base exit=1 ['Error: missing requirement schema: <project>\\requirements\\tiers\\_schema\\base.schema.yaml']
+  head exit=1 ['Error: missing requirement schema: <project>\\requirements\\tiers\\_schema\\base.schema.yaml (W17 <project>\\requirements\\tiers\\_schema\\base.schema.yaml: schema file \'base.schema.yaml\' cannot be parsed: while parsing a flow sequence in "<unicode string>", line 2, column 13: properties: [unclosed ^ (line: 2) expected \',\' or \']\', but got \'<stream end>\' in "<unicode string>", line 3, column 1: ^ (line: 3))']
+## syntax / okfreq lint (same output: False; writes base=[] head=[])
+  base exit=1 ['Error: missing requirement schema: <project>\\requirements\\tiers\\_schema\\base.schema.yaml']
+  head exit=1 ['Error: missing requirement schema: <project>\\requirements\\tiers\\_schema\\base.schema.yaml (W17 <project>\\requirements\\tiers\\_schema\\base.schema.yaml: schema file \'base.schema.yaml\' cannot be parsed: while parsing a flow sequence in "<unicode string>", line 2, column 13: properties: [unclosed ^ (line: 2) expected \',\' or \']\', but got \'<stream end>\' in "<unicode string>", line 3, column 1: ^ (line: 3))']
+## syntax / okfreq report (same output: True; writes base=[] head=[])
+  base exit=2 ["Error: No such command 'report'. Did you mean 'import'?"]
+  head exit=2 ["Error: No such command 'report'. Did you mean 'import'?"]
+## syntax / okfreq list (same output: True; writes base=[] head=[])
+  base exit=2 ["Error: No such command 'list'. Did you mean 'lint'?"]
+  head exit=2 ["Error: No such command 'list'. Did you mean 'lint'?"]
+## value / okfreq validate (same output: False; writes base=[] head=[])
+  base exit=1 ['Error: missing requirement schema: <project>\\requirements\\tiers\\_schema\\base.schema.yaml']
+  head exit=1 ["Error: missing requirement schema: <project>\\requirements\\tiers\\_schema\\base.schema.yaml (W17 <project>\\requirements\\tiers\\_schema\\base.schema.yaml: schema file 'base.schema.yaml' cannot be parsed: month must be in 1..12)"]
+## value / okfreq lint (same output: False; writes base=[] head=[])
+  base exit=1 ['Error: missing requirement schema: <project>\\requirements\\tiers\\_schema\\base.schema.yaml']
+  head exit=1 ["Error: missing requirement schema: <project>\\requirements\\tiers\\_schema\\base.schema.yaml (W17 <project>\\requirements\\tiers\\_schema\\base.schema.yaml: schema file 'base.schema.yaml' cannot be parsed: month must be in 1..12)"]
+## value / okfreq report (same output: True; writes base=[] head=[])
+  base exit=2 ["Error: No such command 'report'. Did you mean 'import'?"]
+  head exit=2 ["Error: No such command 'report'. Did you mean 'import'?"]
+## value / okfreq list (same output: True; writes base=[] head=[])
+  base exit=2 ["Error: No such command 'list'. Did you mean 'lint'?"]
+  head exit=2 ["Error: No such command 'list'. Did you mean 'lint'?"]
+## empty / okfreq validate (same output: True; writes base=[] head=[])
+  base exit=1 ['Error: missing requirement schema: <project>\\requirements\\tiers\\_schema\\base.schema.yaml']
+  head exit=1 ['Error: missing requirement schema: <project>\\requirements\\tiers\\_schema\\base.schema.yaml']
+## empty / okfreq lint (same output: True; writes base=[] head=[])
+  base exit=1 ['Error: missing requirement schema: <project>\\requirements\\tiers\\_schema\\base.schema.yaml']
+  head exit=1 ['Error: missing requirement schema: <project>\\requirements\\tiers\\_schema\\base.schema.yaml']
+## empty / okfreq report (same output: True; writes base=[] head=[])
+  base exit=2 ["Error: No such command 'report'. Did you mean 'import'?"]
+  head exit=2 ["Error: No such command 'report'. Did you mean 'import'?"]
+## empty / okfreq list (same output: True; writes base=[] head=[])
+  base exit=2 ["Error: No such command 'list'. Did you mean 'lint'?"]
+  head exit=2 ["Error: No such command 'list'. Did you mean 'lint'?"]
+## absent / okfreq validate (same output: True; writes base=[] head=[])
+  base exit=1 ['Error: missing requirement schema: <project>\\requirements\\tiers\\_schema\\base.schema.yaml']
+  head exit=1 ['Error: missing requirement schema: <project>\\requirements\\tiers\\_schema\\base.schema.yaml']
+## absent / okfreq lint (same output: True; writes base=[] head=[])
+  base exit=1 ['Error: missing requirement schema: <project>\\requirements\\tiers\\_schema\\base.schema.yaml']
+  head exit=1 ['Error: missing requirement schema: <project>\\requirements\\tiers\\_schema\\base.schema.yaml']
+## absent / okfreq report (same output: True; writes base=[] head=[])
+  base exit=2 ["Error: No such command 'report'. Did you mean 'import'?"]
+  head exit=2 ["Error: No such command 'report'. Did you mean 'import'?"]
+## absent / okfreq list (same output: True; writes base=[] head=[])
+  base exit=2 ["Error: No such command 'list'. Did you mean 'lint'?"]
+  head exit=2 ["Error: No such command 'list'. Did you mean 'lint'?"]

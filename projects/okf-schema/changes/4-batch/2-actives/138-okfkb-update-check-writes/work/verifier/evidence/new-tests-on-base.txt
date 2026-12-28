@@ -1,0 +1,37 @@
+imported: <scratch>\base\src\okf_schema\__init__.py
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\Users\gaeta\Projets\okf-schema.worktrees\batch-05-CR-138
+configfile: pyproject.toml
+plugins: cov-7.1.0, mock-3.15.1, xdist-3.8.0
+collected 25 items
+
+tests\test_kb_update_dry_run.py FFFFFFFFFFFFFFFFFF.FF                    [ 84%]
+tests\test_unreadable_files.py FFF.                                      [100%]
+
+=========================== short test summary info ===========================
+FAILED tests/test_kb_update_dry_run.py::test_check_and_diff_write_nothing[missing]
+FAILED tests/test_kb_update_dry_run.py::test_check_and_diff_write_nothing[stale]
+FAILED tests/test_kb_update_dry_run.py::test_check_and_diff_write_nothing[damaged]
+FAILED tests/test_kb_update_dry_run.py::test_check_and_diff_write_nothing[nested]
+FAILED tests/test_kb_update_dry_run.py::test_check_and_diff_write_nothing[superseded]
+FAILED tests/test_kb_update_dry_run.py::test_check_and_diff_write_nothing[not_utf8_index]
+FAILED tests/test_kb_update_dry_run.py::test_check_and_diff_write_nothing[link_to_new_index]
+FAILED tests/test_kb_update_dry_run.py::test_dry_run_reports_the_actions_and_warnings_of_the_real_run[missing]
+FAILED tests/test_kb_update_dry_run.py::test_dry_run_reports_the_actions_and_warnings_of_the_real_run[stale]
+FAILED tests/test_kb_update_dry_run.py::test_dry_run_reports_the_actions_and_warnings_of_the_real_run[damaged]
+FAILED tests/test_kb_update_dry_run.py::test_dry_run_reports_the_actions_and_warnings_of_the_real_run[nested]
+FAILED tests/test_kb_update_dry_run.py::test_dry_run_reports_the_actions_and_warnings_of_the_real_run[superseded]
+FAILED tests/test_kb_update_dry_run.py::test_dry_run_reports_the_actions_and_warnings_of_the_real_run[not_utf8_index]
+FAILED tests/test_kb_update_dry_run.py::test_dry_run_reports_the_actions_and_warnings_of_the_real_run[link_to_new_index]
+FAILED tests/test_kb_update_dry_run.py::test_check_names_each_index_and_exits_1_until_a_real_run[okfkb]
+FAILED tests/test_kb_update_dry_run.py::test_check_names_each_index_and_exits_1_until_a_real_run[okf_schema_kb]
+FAILED tests/test_kb_update_dry_run.py::test_check_exits_1_for_an_index_alone
+FAILED tests/test_kb_update_dry_run.py::test_check_exits_1_for_a_superseded_link_alone
+FAILED tests/test_kb_update_dry_run.py::test_diff_shows_the_indexes_and_the_rewritten_links
+FAILED tests/test_kb_update_dry_run.py::test_index_bundle_diff_of_a_crlf_index_has_plain_line_breaks
+FAILED tests/test_unreadable_files.py::test_okfreq_unreadable_base_schema_is_refused_in_one_line[syntax]
+FAILED tests/test_unreadable_files.py::test_okfreq_unreadable_base_schema_is_refused_in_one_line[utf8]
+FAILED tests/test_unreadable_files.py::test_okfreq_unreadable_base_schema_is_refused_in_one_line[date]
+======================== 23 failed, 2 passed in 5.87s =========================
+exit 1

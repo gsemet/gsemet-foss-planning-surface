@@ -23,16 +23,23 @@ flowchart LR
 - `droppedFilePath` returns a normalized path and refuses a path that starts with two slashes or backslashes.
 - The drop handler also checks the real path (links resolved) against the real paths of the workspace folders, and reads the heading from it. Any workspace folder counts.
 - A standalone document keeps its rule: any local file, none read.
+- The shared "is this path inside that folder" check no longer takes a name starting with two dots (`..drafts`) for a way out; only a `..` segment leaves the folder.
 
 ## Impacts
 
 A writer who drops workspace files sees no difference. One visible change: a file reached through a workspace link that leads outside was accepted before and is now refused, as image paste and link following already do. When no dropped file is left, the existing notice shows: "Only files inside a workspace folder can be dropped."
 
+Also fixed, already present before this change: at the top of a workspace folder, a document under a folder such as `..drafts` showed no preview and refused a pasted image.
+
 No visual change otherwise: no layout or style is touched.
+
+## Known gaps
+
+- Other checks of the same kind still take a name starting with two dots for outside, among them the one for images shown in the preview and the one for followed links.
 
 ## Blast radius
 
-One handler and the decoding of dropped addresses; a plain `git revert` restores the previous behaviour.
+The drop handler, the decoding of dropped addresses, and the inside-a-folder check that the preview, image paste, the image picker and restored panels share; a plain `git revert` restores the previous behaviour.
 
 Grade: 1
 
