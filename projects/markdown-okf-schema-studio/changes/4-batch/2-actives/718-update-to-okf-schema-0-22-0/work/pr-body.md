@@ -13,7 +13,7 @@ The product requirements are checked, and the requirements site is built, with a
 
 - `pyproject.toml` and `uv.lock`: `okf-schema[diagrams]>=0.22.0`; no other package moves.
 - Two requirements had tests that did not name them (a diagram cache and the first-block clearance of the preview toolbar). The tests now carry the markers; no test code, requirement statement or scenario changes.
-- The requirements log records the move, and `CONTRIBUTING.md` names the new Python floor version.
+- The requirements log records the move, and `CONTRIBUTING.md` names 0.22 as the okf-schema version that sets the Python floor (still 3.12).
 
 ## Impacts
 
@@ -29,6 +29,8 @@ Grade: 1
 
 - [ ] New or changed tests (they fail on the previous code): no test code changes, marker comments only
 - [ ] Requirements: markers in tests, `just requirements-update`, log entry
+  - `SwRS-MDOKFSTUDIO-DIAG-047` S1: source `src/core/render/plantUmlRenderer.ts`, test `test/core/render/plantUmlCache.test.ts`
+  - `SwRS-MDOKFSTUDIO-PREVIEW-072` S1, S2: source `src/page/modules/firstClearance.ts`, test `test/page/modules/firstClearance.test.ts`
 - [ ] Changelog: no user-facing change
 - [ ] Local gates:
 - [ ] Review

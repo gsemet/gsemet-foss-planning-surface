@@ -2,10 +2,11 @@
 
 A `.md` file that is not valid UTF-8, or a frontmatter value that the YAML parser cannot build (such as the date `2026-13-45`), stopped the tools with a Python traceback. The tools now report one error that names the file and says what to correct, and they still handle the other files.
 
-- **`okf-schema` and `okfkb`:** both faults give `E1` on the file, on standard error where the command does not already print findings. Exit codes match those of invalid YAML; `okfkb get` exits 1, and `trust` on a file that is not UTF-8 keeps its `Error:` line and exit 2.
+- **`okf-schema` and `okfkb`:** on a concept, both faults give `E1` on the file, on standard error where the command does not already print findings. Exit codes match those of invalid YAML; `okfkb get` exits 1, and `trust` on a file that is not UTF-8 keeps its `Error:` line and exit 2. An `index.md` or `log.md` that is not UTF-8 gives `E1` where the command reads it. An impossible date there keeps `W25` (root `index.md`) or `E3` (the others), and `lint` and `okfkb update` now report `E3` instead of a traceback.
 - **No rewrite:** `lint`, `index` and `okfkb update` leave the bytes of a file they could not read. No encoding is guessed or converted.
-- **`okfreq`:** the same faults give one `Error:` line with the file and the cause, exit 1, with nothing changed. `retire` now reads `log.md` before it deletes anything.
+- **`okfreq`:** a requirement with either fault gives one `Error:` line with the file and the cause, exit 1, with nothing changed. So do `validate`, `lint`, `status` and `generate-report` on an `index.md` or `log.md` under `tiers/` that is not UTF-8, and `in-file` and `init --force` on their file. `move` and `purge` still run with such a `log.md` and keep its bytes. `retire` now reads `log.md` before it deletes anything.
 - **Schema and configuration files:** a schema with either fault is reported like a schema with a syntax error (`W17`); a configuration file gives `Error: invalid configuration`.
+- **`Base.schema.yaml`:** a syntax error in a knowledge base's `_schema/Base.schema.yaml` no longer stops `okfkb validate` and `update` with a traceback; they give `W17`, and `update` leaves `derives_to` as written.
 - **Python API:** functions on a whole bundle no longer raise `UnicodeDecodeError` or `ValueError` for these files. `show_bundle` still raises `UnicodeDecodeError`.
 - **Documentation, skills and requirements** say the same.
 
@@ -26,7 +27,7 @@ A `.md` file that is not valid UTF-8, or a frontmatter value that the YAML parse
 
 ## Blast radius
 
-**Medium.** One reading rule is now used by every command that reads bundle, schema or configuration files. Behaviour on readable files is meant to stay the same.
+**Medium.** The reading of bundle, schema and configuration files changed in all three CLIs. Behaviour on readable files is meant to stay the same.
 
 ## Known gaps
 
