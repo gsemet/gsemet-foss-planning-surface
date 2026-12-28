@@ -9,6 +9,7 @@ What was copied or dragged from the preview carried the path of the document on 
 | Raw copy, `text/html` | document and include paths, image address | none |
 | Copy the browser used to do itself (no source text, old side of a card, chrome only, block selection) | the same | shown text and cleaned HTML |
 | Drag of selected text, an image or a link | the same | cleaned HTML; no `text/uri-list` for an image |
+| Drag of an in-page link (heading link, table of contents) | the page's local address | cleared; web links keep their address |
 | HTML export | `data-plantuml-base` | removed |
 
 A copied local image now pastes as its alternative text: its address only worked inside VS Code, and pasting it wrote the path into the document.

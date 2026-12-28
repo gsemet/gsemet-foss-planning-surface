@@ -1,9 +1,13 @@
-# CR-704 rebase on origin/main (f341e193): done, 8 commits, head b1ebb33d, tree clean, nothing pushed
-Gate: `just check` and tests not run (the launch message forbids them); CI of ddf2177 is stale for this head.
-Ran: `fnm exec -- npm run check-types` passed; `requirements_log.py --check requirements/tiers/log.md` passed.
-Also: no conflict marker (`git grep`), no merge commit (`git log --merges`), commit messages identical to ddf2177's.
+# CR-704 rebase on origin/main (f341e193): done, 8 commits, head dc467904, tree clean, not pushed
+Gate: the rules name no fast gate; `just check` not run. CI of b1ebb33d is stale for this head.
+Ran at dc467904: `fnm exec -- npm run compile`, `node --test out/test/site/howWeTest.test.js`: 13 pass, 0 fail.
+Also: no merge commit (`git log --merges`), authors and commit messages identical to b1ebb33d's.
 Unproven: main's `code-blocks` and `gfm` walks have not run on this branch's bench and support code.
 open: none
+
+## Fix after b1ebb33d (CI: `How we test lists the groups of the acceptance job`)
+The group list of docs/how-we-test.md, wrapped by the earlier resolution, is back on one line. Amended into
+12832c93 (now be529610) by an `edit` stop and `git rebase --continue`; only that file differs from b1ebb33d.
 
 ## Hunks
 
