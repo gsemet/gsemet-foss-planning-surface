@@ -65,8 +65,12 @@ function documentOf(seed, edited) {
     const shape = shapes[next(shapes.length)]();
     text += `${shape}\n${blank()}${next(3) === 0 ? "\n" : ""}`;
   }
-  text += `The last paragraph${edited ? " added" : ""}.\n${next(2) === 0 ? "\n\n" : ""}`;
-  return edited ? text.replace("Para 1 of", "Para 1 edited of") : text;
+  text += `The last paragraph.\n${next(2) === 0 ? "\n\n" : ""}`;
+  if (!edited) return text;
+  // One word added to the paragraph in the middle of the document.
+  const found = [...text.matchAll(/Para \d+ of/g)];
+  const at = found[Math.floor(found.length / 2)];
+  return at ? `${text.slice(0, at.index + at[0].length)} added${text.slice(at.index + at[0].length)}` : `${text}added\n`;
 }
 
 /** The position of each blank-line block, and a hash of the whole content with temporary paths removed. */
