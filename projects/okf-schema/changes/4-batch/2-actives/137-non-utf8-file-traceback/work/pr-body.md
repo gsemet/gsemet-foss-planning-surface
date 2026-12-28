@@ -19,7 +19,7 @@ A `.md` file that is not valid UTF-8, or a frontmatter value that the YAML parse
 
 ## Checklist
 
-- [ ] I have run `just preflight` and all checks pass
+- [x] I have run `just preflight` and all checks pass (at 2b14e9e)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
@@ -35,4 +35,4 @@ A `.md` file that is not valid UTF-8, or a frontmatter value that the YAML parse
 
 ## Review
 
-- [ ] Code review of the diff
+- [x] Code review of the diff: committed as dbd3f99; the head adds only the generated `CHANGELOG.md` line
