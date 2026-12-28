@@ -44,6 +44,13 @@ In a replica of one Save with the page in headless Chromium, the longest host bl
 - When no worker can run, the same work runs on the host, with the same result. Marker repair on file save stays on the host.
 - Fixed in passing: a quadratic scan that hung on a 2 MB document while placing a passage comment. It was never released.
 
+Existing tests changed only for moved imports or new arguments, with no assertion changed:
+
+- `test/session/threadChangeFixture.ts`: a new `previewRenderer` option.
+- `test/session/hiddenComments.test.ts`: builds the placement input with the new function.
+- `test/page/imageFramesInChromium.test.ts` and `test/page/threadCreateInChromium.test.ts`: planners imported from `src/core/comments/`.
+- `test/node-services/renderWorker.test.ts`: the stub worker also answers comment jobs.
+
 ## Impacts
 
 No visual change: the same threads, comment boxes and messages; only the thread that does the work changes.
@@ -75,7 +82,7 @@ Grade: 2. All comment actions and the worker protocols change; no file format or
 
 ## Known gaps
 
-- With two web Studio instances sharing one worker, a listing already sent to the worker is not overtaken by that instance's later action, which then waits longer. Nothing is lost.
+- With two web Studio instances sharing one worker, a listing already sent to the worker is not overtaken by that instance's later action or render, which then waits longer. Nothing is lost.
 - **UNVERIFIED:** timings in a real VS Code window.
 
 ## Internal references
