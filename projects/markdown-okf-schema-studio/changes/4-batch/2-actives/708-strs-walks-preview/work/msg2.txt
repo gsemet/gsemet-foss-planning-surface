@@ -1,0 +1,6 @@
+fix(vscode): no false export error when the preview is closed early
+
+Closing the preview while the save dialog is open no longer reports that
+the page could not be exported after a good export.
+
+Assisted-by: Claude:Sonnet-5.6

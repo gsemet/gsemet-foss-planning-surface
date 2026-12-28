@@ -1,0 +1,7 @@
+test: walk every preview use case from start to end
+
+The requirements site now shows which test proves each way through the
+preview use cases, and two requirements no longer promise a list of
+diagnostics after a failed render.
+
+Assisted-by: Claude:Sonnet-5.6

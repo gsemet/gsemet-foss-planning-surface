@@ -1,0 +1,6 @@
+fix(render): keep your place when following a link from the preview
+
+In VS Code, following a link no longer scrolls the page to the top first,
+so Back returns to the line you left.
+
+Assisted-by: Claude:Sonnet-5.6
