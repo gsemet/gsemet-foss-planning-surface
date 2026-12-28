@@ -14,6 +14,14 @@ A new setting, `markdownOkfSchemaStudio.preview.hiddenComments`, default empty:
 
 A listed comment shows no chip and leaves no empty row. The entry is compared with the start of the trimmed comment, case-sensitive, with no wildcard. TODO chips, review threads and the Markdown source are not affected.
 
+The same document in the VS Code preview, with `["markspec:"]` in the settings. Before (db8e520), the three markers show a chip:
+
+![Before: three marker chips and one comment chip](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/fa5fb5cb2d0dfb893293d30f781650e4c981807c/c17-before.png)
+
+After (954f4ee), only the ordinary comment keeps its chip:
+
+![After: only the ordinary comment chip](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/fa5fb5cb2d0dfb893293d30f781650e4c981807c/c17-after.png)
+
 An application that embeds the Studio passes the same list, and can change it in place:
 
 ```ts
@@ -64,4 +72,4 @@ Grade: 3, because the public embedding API grows and applications may start to d
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` and `just ci-embed` passed at 954f4ee
 - [x] Review: independent review approved, at 954f4ee (carried from f572294)
-- [ ] CI green
+- [x] CI green at 954f4ee (the real VS Code jobs do not run on pull requests); behaviour checked at 954f4ee in Chromium and in a real VS Code window
