@@ -18,6 +18,10 @@ BREAKS = {
     "S4": [("src/host-web/webStudio.ts",
             "if (!(await manager.edits.flushSession(preview))) throw new Error(DISPOSE_FLUSH_FAILED);",
             "")],
+    # FIX: the product fix removed: an embedded page no longer runs the editing command itself.
+    "FIX": [("src/page/features/textControls.ts",
+             "if (isEmbeddedPage(rt.context)) runEditCommand(command);",
+             "")],
 }
 
 root = pathlib.Path(sys.argv[1])
