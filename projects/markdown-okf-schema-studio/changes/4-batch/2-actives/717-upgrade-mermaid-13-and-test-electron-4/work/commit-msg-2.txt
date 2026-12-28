@@ -1,0 +1,6 @@
+fix(render): keep diagrams readable in forced colours
+
+In Windows high contrast, a diagram lies on the preview background, so its
+labels and rows stay readable with any preview theme.
+
+Assisted-by: Claude:Sonnet-5.6

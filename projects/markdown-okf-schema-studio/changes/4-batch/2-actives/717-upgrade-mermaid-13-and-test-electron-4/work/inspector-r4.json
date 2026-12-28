@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "1e5b0bac9033609942c2c9885e49805b32f96cbe", "blocking": [], "minor": ["test/page/mermaidForcedColours.test.ts:17: draws no state diagram although DIAG-002 S8 GIVEN names one."], "confidence": 0.9}
