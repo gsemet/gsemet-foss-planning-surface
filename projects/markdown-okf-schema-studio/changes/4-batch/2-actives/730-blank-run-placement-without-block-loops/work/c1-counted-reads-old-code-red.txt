@@ -1,0 +1,28 @@
+✖ the attribute reads of the top-level blocks do not grow with the runs times the blocks (2539.7095ms)
+ℹ attribute reads of the top-level blocks: 16852 with 40 blocks and runs, 254632 with 160
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5961.903
+
+✖ failing tests:
+
+test at out\test\page\runtimeBlankLinesContainers.test.js:608:22
+✖ the attribute reads of the top-level blocks do not grow with the runs times the blocks (2539.7095ms)
+  AssertionError [ERR_ASSERTION]: 4 times the blocks and runs make at most 5 times the reads, attribute reads of the top-level blocks: 16852 with 40 blocks and runs, 254632 with 160
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-730\out\test\page\runtimeBlankLinesContainers.test.js:614:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
