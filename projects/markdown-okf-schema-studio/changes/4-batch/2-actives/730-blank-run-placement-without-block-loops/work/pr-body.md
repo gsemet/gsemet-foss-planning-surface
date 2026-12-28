@@ -39,9 +39,13 @@ Grade: 1. Only where the "Blank line" blocks are searched for in the preview pag
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): a counted test of the block reads, with no clock (x15.1 reads for a 4 times larger page before, x4.0 after), and a seeded comparison of the new search with a copy of the old one
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code): a counted test of the block reads, with no clock (15.1 times the reads for a 4 times larger page before, 4.0 times after; red on the previous code at 7cd89b5), and a seeded comparison of the new search with a copy of the old one
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at f74bfca
+- [x] Review: approved, committed as f74bfca
 - [ ] CI green
+
+## Internal references
+
+CR-730 (batch-16). Stacked on the pull request of the preceding branch (#869).

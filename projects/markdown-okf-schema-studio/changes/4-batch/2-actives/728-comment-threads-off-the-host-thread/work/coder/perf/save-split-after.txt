@@ -1,0 +1,358 @@
+R2: 400 threads written in the Markdown, 400 read back
+document: 2054412 chars, 19012 lines; load 100 %
+page built in 10120 ms
+trial patches: none (the bundle of HEAD, not minified); first probe 11
+page: 56569 elements, 0 marks
+compiled: out; render worker set on the host: true
+threads posted to the page: 400
+page with threads: 400 marks
+
+=== comment 0 (first of the session)
+compose box: 43 ms (Script 12, RecalcStyle 1, Layout 2, Task 71)
+  [page, compose box] busy 116 ms, gc 0 ms
+    inclusive by name: selectionOf=6 selectionBetween=6 edge=6 open=9
+    top self:
+          79 ms  (program) native
+          14 ms  (anonymous) native
+           8 ms  elementsFromPoint native
+           4 ms  children preview.js:18313
+           3 ms  getBoundingClientRect native
+           2 ms  querySelector native
+           1 ms  querySelectorAll native
+           1 ms  placeIn preview.js:18107
+           1 ms  _cached native
+           1 ms  textOf preview.js:18195
+           1 ms  previewNode native
+    top inclusive:
+         116 ms  (root) native
+          79 ms  (program) native
+          24 ms  (anonymous) native
+          23 ms  evaluate native
+          16 ms  _cached native
+          16 ms  query native
+          16 ms  queryAll native
+          16 ms  _queryEngineAll native
+          16 ms  querySelectorAll native
+          15 ms  _queryCSS native
+          15 ms  _querySimple native
+          15 ms  _callQuery native
+          15 ms  _queryEngine native
+           9 ms  open preview.js:20213
+    callers:
+           3 ms  getBoundingClientRect < live preview.js:19969 < placeBox preview.js:20003 < paint preview.js:20152 < showBox preview.js:20275
+           1 ms  querySelectorAll < query native < (anonymous) native < _cached native < _queryCSS native
+box open told to the host: true
+page, Save click to post: 1 ms
+host, create message to previewThreadChange: 8970 ms, longest host block 825 ms
+    timed calls: editDocument=8957ms/1 postedDocumentThreads=8ms/1 threadsFor=9ms/1
+  [host] busy 6915 ms, gc 585 ms
+    inclusive by name: handlePageMessage=3 handleCreate=3 editDocument=11 postedDocumentThreads=6 noteTold=1 collect=3 applyWrittenEdits=4
+    top self:
+        2369 ms  (program) native
+        1195 ms  main save-split.js:199
+         882 ms  registerDestroyHook native
+         585 ms  (garbage collector) native
+         447 ms  initAsyncResource timers:203
+         240 ms  destroyTracking async_hooks:341
+         197 ms  post node:inspector:115
+         131 ms  trackPromise async_hooks:315
+         107 ms  (anonymous) validators:547
+         104 ms  processImmediate timers:525
+          90 ms  promiseInitHookWithDestroyTracking async_hooks:336
+          89 ms  now native
+          71 ms  queueDestroyAsyncId native
+          48 ms  (anonymous) save-split.js:380
+    top inclusive:
+        6915 ms  (root) native
+        3579 ms  main save-split.js:199
+        2369 ms  (program) native
+        1375 ms  promiseInitHookWithDestroyTracking async_hooks:336
+        1125 ms  destroyTracking async_hooks:341
+         882 ms  registerDestroyHook native
+         585 ms  (garbage collector) native
+         547 ms  (anonymous) save-split.js:380
+         500 ms  Immediate timers:747
+         500 ms  setImmediate node:timers:215
+         466 ms  initAsyncResource timers:203
+         203 ms  now performance:137
+         198 ms  post node:inspector:115
+         198 ms  (anonymous) util:478
+    callers:
+
+    message: 250000 chars, threads 249333 chars, 401 threads
+selection posted: {"kind":"range","start":{"line":312,"endLine":312,"text":"Probe 12. Esse consequat ullamco eu quis magna nisi eiusmod esse exercitation in esse exercitation duis reprehenderit ullamco incididunt nulla lorem ex aliqua esse. Then deserunt enim and quis follow. Deserunt dolore ipsum aliquip sunt sit sed sint lorem eiusmod magna cupidatat duis adipiscing ad voluptate aute mollit deserunt sit non exercitation aliqua minim eu ut sit sit fugiat fugiat laboris. Pariatur tempor sed est est magna exercitation consectetur in lorem anim ea.","offset":204},"end":{"line":312,"endLine":312,"text":"Probe 12. Esse consequat ullamco eu quis magna nisi eiusmod esse exercitation in esse exercitation duis reprehenderit ullamco incididunt nulla lorem ex aliqua esse. Then deserunt enim and quis follow. Deserunt dolore ipsum aliquip sunt sit sed sint lorem eiusmod magna cupidatat duis adipiscing ad voluptate aute mollit deserunt sit non exercitation aliqua minim eu ut sit sit fugiat fugiat laboris. Pariatur tempor sed est est magna exercitation consectetur in lorem anim ea.","offset":223}}
+box closed: true, result {"type":"previewCommentResult","ok":true,"kind":"create","boxId":"my7tuytw-m458z6yl4i","documentId":"file://C%3A%5CUsers
+page, apply: handler 392 ms, to frame 425 ms (Script 384, RecalcStyle 1, Layout 8, Task 434); marks 400 -> 401; previewThreadChangeApplied
+  [page, apply] busy 466 ms, gc 23 ms
+    inclusive by name: applyThreadChange=374 plan=8 renumber=97 followThreadChange=23 remapLines=5 measure=10 setThreads=226 place=224 planThreads=183 update=224 elementAt=3 sanitize=2 walkRuns=166
+    top self:
+          72 ms  walk preview.js:9972
+          62 ms  (program) native
+          38 ms  querySelectorAll native
+          36 ms  getAttribute native
+          35 ms  closest native
+          33 ms  setAttribute native
+          23 ms  (garbage collector) native
+          22 ms  matches native
+          20 ms  renumber preview.js:10588
+          17 ms  end preview.js:9977
+          11 ms  expected preview.js:21216
+           9 ms  measure preview.js:14349
+           9 ms  renumberLine preview.js:10392
+           7 ms  renumberedPosition preview.js:24319
+    top inclusive:
+         466 ms  (root) native
+         381 ms  (anonymous) native
+         376 ms  evaluate native
+         374 ms  applyThreadChange preview.js:10641
+         374 ms  (anonymous) preview.js:10737
+         374 ms  dispatch preview.js:18891
+         374 ms  (anonymous) preview.js:18907
+         374 ms  (anonymous) preview.js:47
+         374 ms  dispatchEvent native
+         226 ms  setThreads preview.js:23379
+         224 ms  update preview.js:22014
+         224 ms  placeShown preview.js:22944
+         224 ms  placeAgain preview.js:23097
+         224 ms  place preview.js:23092
+    callers:
+          20 ms  querySelectorAll < renumber preview.js:10588 < applyThreadChange preview.js:10641 < (anonymous) preview.js:10737 < dispatch preview.js:18891
+           5 ms  querySelectorAll < count native < (anonymous) native < (root) native
+           5 ms  querySelectorAll < begin preview.js:21294 < update preview.js:22014 < placeShown preview.js:22944 < placeAgain preview.js:23097
+           4 ms  querySelectorAll < blocks preview.js:21150 < located preview.js:21162 < expected preview.js:21216 < begin preview.js:21294
+           3 ms  querySelectorAll < markerSpans preview.js:21198 < expected preview.js:21216 < begin preview.js:21294 < update preview.js:22014
+           2 ms  querySelectorAll < elementAt preview.js:10448 < plan preview.js:10557 < applyThreadChange preview.js:10641 < (anonymous) preview.js:10737
+replica total of this Save (click+host+apply, no IPC, no real write): 9396 ms
+
+=== comment 1
+compose box: 42 ms (Script 10, RecalcStyle 1, Layout 0, Task 71)
+  [page, compose box] busy 114 ms, gc 0 ms
+    inclusive by name: selectionOf=3 selectionBetween=3 edge=3 open=5
+    top self:
+          55 ms  (program) native
+          40 ms  (anonymous) native
+          12 ms  elementsFromPoint native
+           3 ms  children preview.js:18313
+           2 ms  querySelector native
+           1 ms  getBoundingClientRect native
+    top inclusive:
+         114 ms  (root) native
+          55 ms  (program) native
+          49 ms  (anonymous) native
+          47 ms  evaluate native
+          40 ms  _cached native
+          40 ms  _queryCSS native
+          40 ms  _querySimple native
+          40 ms  query native
+          40 ms  _callQuery native
+          40 ms  _queryEngine native
+          40 ms  queryAll native
+          40 ms  _queryEngineAll native
+          40 ms  querySelectorAll native
+          12 ms  elementsFromPoint native
+    callers:
+           1 ms  getBoundingClientRect < live preview.js:19969 < placeBox preview.js:20003 < paint preview.js:20152 < showBox preview.js:20275
+box open told to the host: true
+page, Save click to post: 2 ms
+host, create message to previewThreadChange: 3155 ms, longest host block 250 ms
+    timed calls: editDocument=3141ms/1 postedDocumentThreads=11ms/1 threadsFor=12ms/1
+  [host] busy 2412 ms, gc 382 ms
+    inclusive by name: editDocument=8 postedDocumentThreads=3 collect=2 applyWrittenEdits=8
+    top self:
+         633 ms  (program) native
+         382 ms  (garbage collector) native
+         354 ms  registerDestroyHook native
+         306 ms  main save-split.js:199
+         211 ms  post node:inspector:115
+          58 ms  promiseInitHookWithDestroyTracking async_hooks:336
+          51 ms  processImmediate timers:525
+          45 ms  queueDestroyAsyncId native
+          42 ms  changes threadChangeFixture.js:163
+          35 ms  lookupPublicResource async_hooks:178
+          31 ms  now native
+          27 ms  initAsyncResource timers:203
+          25 ms  (anonymous) threadChangeFixture.js:163
+          25 ms  destroyTracking async_hooks:341
+    top inclusive:
+        2412 ms  (root) native
+        1227 ms  main save-split.js:199
+         633 ms  (program) native
+         476 ms  promiseInitHookWithDestroyTracking async_hooks:336
+         385 ms  destroyTracking async_hooks:341
+         382 ms  (garbage collector) native
+         354 ms  registerDestroyHook native
+         212 ms  post node:inspector:115
+         212 ms  (anonymous) util:478
+         212 ms  fn util:477
+         103 ms  (anonymous) save-split.js:380
+         102 ms  processImmediate timers:525
+          85 ms  setImmediate node:timers:215
+          84 ms  Immediate timers:747
+    callers:
+
+    message: 250328 chars, threads 249661 chars, 402 threads
+selection posted: {"kind":"range","start":{"line":587,"endLine":587,"text":"Probe 21. Laborum dolor fugiat excepteur cillum voluptate amet enim do enim officia consequat nulla non do elit sint ex deserunt in enim consectetur occaecat amet. Then aute sint and laborum follow. Irure mollit ex anim dolore voluptate ut sunt deserunt sit sed voluptate irure amet aliquip laboris do tempor in ad sit sit consequat eu nisi dolor minim. Duis ex proident quis exercitation sit elit aliquip minim anim laborum aute.","offset":202},"end":{"line":587,"endLine":587,"text":"Probe 21. Laborum dolor fugiat excepteur cillum voluptate amet enim do enim officia consequat nulla non do elit sint ex deserunt in enim consectetur occaecat amet. Then aute sint and laborum follow. Irure mollit ex anim dolore voluptate ut sunt deserunt sit sed voluptate irure amet aliquip laboris do tempor in ad sit sit consequat eu nisi dolor minim. Duis ex proident quis exercitation sit elit aliquip minim anim laborum aute.","offset":221}}
+box closed: true, result {"type":"previewCommentResult","ok":true,"kind":"create","boxId":"my7tv9ws-ouflx2aipr","documentId":"file://C%3A%5CUsers
+page, apply: handler 545 ms, to frame 587 ms (Script 538, RecalcStyle 2, Layout 9, Task 603); marks 401 -> 402; previewThreadChangeApplied
+  [page, apply] busy 631 ms, gc 19 ms
+    inclusive by name: applyThreadChange=538 plan=11 renumber=182 followThreadChange=26 remapLines=5 measure=12 setThreads=295 place=294 planThreads=249 update=294 elementAt=8 sanitize=1 walkRuns=238
+    top self:
+         118 ms  walk preview.js:9972
+          97 ms  setAttribute native
+          66 ms  (program) native
+          62 ms  querySelectorAll native
+          51 ms  getAttribute native
+          45 ms  closest native
+          19 ms  end preview.js:9977
+          19 ms  (garbage collector) native
+          17 ms  renumberedPosition preview.js:24319
+          16 ms  expected preview.js:21216
+          16 ms  renumber preview.js:10588
+          16 ms  matches native
+          11 ms  measure preview.js:14349
+          11 ms  renumberLine preview.js:10392
+    top inclusive:
+         631 ms  (root) native
+         543 ms  (anonymous) native
+         538 ms  applyThreadChange preview.js:10641
+         538 ms  (anonymous) preview.js:10737
+         538 ms  dispatch preview.js:18891
+         538 ms  (anonymous) preview.js:18907
+         538 ms  (anonymous) preview.js:47
+         538 ms  dispatchEvent native
+         538 ms  evaluate native
+         295 ms  setThreads preview.js:23379
+         294 ms  update preview.js:22014
+         294 ms  placeShown preview.js:22944
+         294 ms  placeAgain preview.js:23097
+         294 ms  place preview.js:23092
+    callers:
+          34 ms  querySelectorAll < renumber preview.js:10588 < applyThreadChange preview.js:10641 < (anonymous) preview.js:10737 < dispatch preview.js:18891
+           8 ms  querySelectorAll < elementAt preview.js:10448 < plan preview.js:10557 < applyThreadChange preview.js:10641 < (anonymous) preview.js:10737
+           7 ms  querySelectorAll < begin preview.js:21294 < update preview.js:22014 < placeShown preview.js:22944 < placeAgain preview.js:23097
+           5 ms  querySelectorAll < count native < (anonymous) native < (root) native
+           4 ms  querySelectorAll < blocks preview.js:21150 < located preview.js:21162 < expected preview.js:21216 < begin preview.js:21294
+           3 ms  querySelectorAll < markerSpans preview.js:21198 < expected preview.js:21216 < begin preview.js:21294 < update preview.js:22014
+           1 ms  querySelectorAll < codesIn preview.js:9379 < walk preview.js:9972 < walkRuns preview.js:9969 < readContent preview.js:10043
+replica total of this Save (click+host+apply, no IPC, no real write): 3744 ms
+
+=== comment 2
+compose box: 29 ms (Script 7, RecalcStyle 1, Layout 0, Task 63)
+  [page, compose box] busy 111 ms, gc 0 ms
+    inclusive by name: selectionOf=2 selectionBetween=2 edge=2 open=3
+    top self:
+          74 ms  (program) native
+          19 ms  query native
+           6 ms  elementsFromPoint native
+           4 ms  querySelectorAll native
+           3 ms  querySelector native
+           1 ms  (anonymous) native
+           1 ms  getBoundingClientRect native
+           1 ms  children preview.js:18313
+           1 ms  keyOf preview.js:22803
+           1 ms  isPageChrome preview.js:18301
+    top inclusive:
+         111 ms  (root) native
+          74 ms  (program) native
+          31 ms  (anonymous) native
+          28 ms  evaluate native
+          23 ms  querySelectorAll native
+          23 ms  query native
+          23 ms  _cached native
+          23 ms  _queryCSS native
+          23 ms  _querySimple native
+          23 ms  _callQuery native
+          23 ms  _queryEngine native
+          23 ms  queryAll native
+          23 ms  _queryEngineAll native
+           6 ms  elementsFromPoint native
+    callers:
+           4 ms  querySelectorAll < query native < (anonymous) native < _cached native < _queryCSS native
+           1 ms  getBoundingClientRect < live preview.js:19969 < placeBox preview.js:20003 < paint preview.js:20152 < showBox preview.js:20275
+box open told to the host: true
+page, Save click to post: 2 ms
+host, create message to previewThreadChange: 3134 ms, longest host block 259 ms
+    timed calls: editDocument=3127ms/1 postedDocumentThreads=5ms/1 threadsFor=5ms/1
+  [host] busy 2426 ms, gc 356 ms
+    inclusive by name: editDocument=6 postedDocumentThreads=2 collect=2 applyWrittenEdits=4
+    top self:
+         630 ms  (program) native
+         385 ms  registerDestroyHook native
+         356 ms  (garbage collector) native
+         265 ms  main save-split.js:199
+         247 ms  post node:inspector:115
+          93 ms  promiseInitHookWithDestroyTracking async_hooks:336
+          43 ms  now native
+          37 ms  queueDestroyAsyncId native
+          35 ms  processImmediate timers:525
+          35 ms  changes threadChangeFixture.js:163
+          29 ms  emitHook async_hooks:230
+          27 ms  (anonymous) threadChangeFixture.js:163
+          27 ms  now performance:137
+          26 ms  trackPromise async_hooks:315
+    top inclusive:
+        2426 ms  (root) native
+        1280 ms  main save-split.js:199
+         630 ms  (program) native
+         546 ms  promiseInitHookWithDestroyTracking async_hooks:336
+         416 ms  destroyTracking async_hooks:341
+         385 ms  registerDestroyHook native
+         356 ms  (garbage collector) native
+         249 ms  post node:inspector:115
+         249 ms  (anonymous) util:478
+         249 ms  fn util:477
+          84 ms  processImmediate timers:525
+          80 ms  now performance:137
+          68 ms  (anonymous) save-split.js:380
+          62 ms  changes threadChangeFixture.js:163
+    callers:
+
+    message: 250656 chars, threads 249989 chars, 403 threads
+selection posted: {"kind":"range","start":{"line":876,"endLine":876,"text":"Probe 30. Qui et reprehenderit veniam incididunt labore exercitation aute consequat nulla proident id dolor amet aute id labore excepteur incididunt anim nulla veniam velit enim. Then sint irure and pariatur follow. Labore laboris aute ullamco consectetur est ea incididunt occaecat nulla est ut eu aliquip irure lorem amet sint. Pariatur reprehenderit anim sint aliqua nulla commodo amet et ipsum amet ex.","offset":219},"end":{"line":876,"endLine":876,"text":"Probe 30. Qui et reprehenderit veniam incididunt labore exercitation aute consequat nulla proident id dolor amet aute id labore excepteur incididunt anim nulla veniam velit enim. Then sint irure and pariatur follow. Labore laboris aute ullamco consectetur est ea incididunt occaecat nulla est ut eu aliquip irure lorem amet sint. Pariatur reprehenderit anim sint aliqua nulla commodo amet et ipsum amet ex.","offset":238}}
+box closed: true, result {"type":"previewCommentResult","ok":true,"kind":"create","boxId":"my7tvgn8-f7k8gmrid6","documentId":"file://C%3A%5CUsers
+page, apply: handler 355 ms, to frame 388 ms (Script 348, RecalcStyle 0, Layout 9, Task 397); marks 402 -> 403; previewThreadChangeApplied
+  [page, apply] busy 462 ms, gc 14 ms
+    inclusive by name: applyThreadChange=345 plan=8 renumber=23 followThreadChange=2 remapLines=5 measure=9 setThreads=205 place=204 planThreads=168 update=204 elementAt=5 walkRuns=155
+    top self:
+          97 ms  (program) native
+          48 ms  walk preview.js:9972
+          45 ms  applyThreadChange preview.js:10641
+          44 ms  querySelectorAll native
+          34 ms  getAttribute native
+          29 ms  closest native
+          28 ms  matches native
+          28 ms  setAttribute native
+          15 ms  end preview.js:9977
+          14 ms  (garbage collector) native
+          10 ms  skippedBetweenMarkers preview.js:9863
+           8 ms  markerOf preview.js:9913
+           8 ms  measure preview.js:14349
+           8 ms  expected preview.js:21216
+    top inclusive:
+         462 ms  (root) native
+         350 ms  (anonymous) native
+         346 ms  (anonymous) preview.js:18907
+         346 ms  (anonymous) preview.js:47
+         346 ms  dispatchEvent native
+         346 ms  evaluate native
+         345 ms  applyThreadChange preview.js:10641
+         345 ms  (anonymous) preview.js:10737
+         345 ms  dispatch preview.js:18891
+         205 ms  setThreads preview.js:23379
+         204 ms  update preview.js:22014
+         204 ms  placeShown preview.js:22944
+         204 ms  placeAgain preview.js:23097
+         204 ms  place preview.js:23092
+    callers:
+          22 ms  querySelectorAll < renumber preview.js:10588 < applyThreadChange preview.js:10641 < (anonymous) preview.js:10737 < dispatch preview.js:18891
+           7 ms  querySelectorAll < begin preview.js:21294 < update preview.js:22014 < placeShown preview.js:22944 < placeAgain preview.js:23097
+           4 ms  querySelectorAll < elementAt preview.js:10448 < plan preview.js:10557 < applyThreadChange preview.js:10641 < (anonymous) preview.js:10737
+           4 ms  querySelectorAll < count native < (anonymous) native < (root) native
+           3 ms  querySelectorAll < markerSpans preview.js:21198 < expected preview.js:21216 < begin preview.js:21294 < update preview.js:22014
+           3 ms  querySelectorAll < blocks preview.js:21150 < located preview.js:21162 < expected preview.js:21216 < begin preview.js:21294
+           1 ms  querySelectorAll < codesIn preview.js:9379 < walk preview.js:9972 < walkRuns preview.js:9969 < readContent preview.js:10043
+replica total of this Save (click+host+apply, no IPC, no real write): 3523 ms
+renderer: {"started":1,"aborted":0,"workerRenders":0,"fallbackRenders":0,"workerComments":3,"fallbackComments":0,"lastThreadId":3}
+
+load after 100 %
+wait-end exit=0
