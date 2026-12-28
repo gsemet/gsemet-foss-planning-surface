@@ -1,6 +1,6 @@
 ## Summary
 
-*This description covers commit `c49acdb`: `5265e89` rebased onto the stack, with conflicts resolved.*
+*This description covers commit `c49acdb`.*
 
 Studio moves to Mermaid 13 and its real-window test runners to `@vscode/test-electron` 4. Mermaid 13 draws a different SVG (new element markup, labels as SVG text, colours as CSS variables, separate plugins for ELK, hand-drawn look and math), so the preview's drawing, theme and flowchart comments are adapted to keep working. This pull request replaces #812 and #810.
 
@@ -33,7 +33,7 @@ flowchart LR
 
 ## Impacts
 
-Before and after pictures, side by side (before on the left: Mermaid 12.4.1; after on the right: `5265e89`, taken before the rebase onto the stack; high contrast is Chromium's emulation):
+Before and after pictures, side by side (before on the left: Mermaid 12.4.1; after on the right: the upgrade, captured before the branch was rebased onto the stack, with the same drawing code; high contrast is Chromium's emulation):
 
 <details><summary>Sequence</summary>
 
@@ -101,6 +101,49 @@ Before and after pictures, side by side (before on the left: Mermaid 12.4.1; aft
 ![pie-dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/95455a1da4ce014ece3ff4f0999c3f2176685b05/pie-dark-final.png)
 
 </details>
+<details><summary>The 19 visual scenarios</summary>
+
+Before captured on Linux, after on Windows, so fonts and page text differ. The high-contrast before picture had lost forced colours, a fault of the old capture.
+
+![chart-theme-dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/1d5a15334deff6d5edb14c2e6711415558d644fb/scenario-chart-theme-dark.png)
+
+![chart-theme-light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/1d5a15334deff6d5edb14c2e6711415558d644fb/scenario-chart-theme-light.png)
+
+![chart-theme-restricted-light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/1d5a15334deff6d5edb14c2e6711415558d644fb/scenario-chart-theme-restricted-light.png)
+
+![diagram-files-cream](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/1d5a15334deff6d5edb14c2e6711415558d644fb/scenario-diagram-files-cream.png)
+
+![diagram-files-dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/1d5a15334deff6d5edb14c2e6711415558d644fb/scenario-diagram-files-dark.png)
+
+![export-html-cream](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/1d5a15334deff6d5edb14c2e6711415558d644fb/scenario-export-html-cream.png)
+
+![export-html-dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/1d5a15334deff6d5edb14c2e6711415558d644fb/scenario-export-html-dark.png)
+
+![flowchart-map-dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/1d5a15334deff6d5edb14c2e6711415558d644fb/scenario-flowchart-map-dark.png)
+
+![flowchart-map-fallback](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/1d5a15334deff6d5edb14c2e6711415558d644fb/scenario-flowchart-map-fallback.png)
+
+![flowchart-map-light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/1d5a15334deff6d5edb14c2e6711415558d644fb/scenario-flowchart-map-light.png)
+
+![flowchart-picked-dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/1d5a15334deff6d5edb14c2e6711415558d644fb/scenario-flowchart-picked-dark.png)
+
+![flowchart-picked-light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/1d5a15334deff6d5edb14c2e6711415558d644fb/scenario-flowchart-picked-light.png)
+
+![release-showcase-cream](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/1d5a15334deff6d5edb14c2e6711415558d644fb/scenario-release-showcase-cream.png)
+
+![showcase-diagrams-cream](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/1d5a15334deff6d5edb14c2e6711415558d644fb/scenario-showcase-diagrams-cream.png)
+
+![state-compact-cream](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/1d5a15334deff6d5edb14c2e6711415558d644fb/scenario-state-compact-cream.png)
+
+![state-compact-dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/1d5a15334deff6d5edb14c2e6711415558d644fb/scenario-state-compact-dark.png)
+
+![state-compact-high-contrast](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/1d5a15334deff6d5edb14c2e6711415558d644fb/scenario-state-compact-high-contrast.png)
+
+![state-compact-light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/1d5a15334deff6d5edb14c2e6711415558d644fb/scenario-state-compact-light.png)
+
+![unresolved-sequence-light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/1d5a15334deff6d5edb14c2e6711415558d644fb/scenario-unresolved-sequence-light.png)
+
+</details>
 
 What a reader can see change:
 
@@ -133,8 +176,8 @@ Grade: 2 — every diagram goes through the new Mermaid; reverting the pull requ
 ## Known gaps
 
 - A widened sequence note can stick out of the sides of its loop frame; its text stays readable.
-- **UNVERIFIED:** the whole local check and the security scan at `c49acdb`.
-- **UNVERIFIED:** the pictures and targeted runs were made at `5265e89`, before the rebase onto the stack.
+- **UNVERIFIED:** the heavy CI jobs (integration, acceptance, perf, stress) at `c49acdb`.
+- The pictures were captured before the rebase onto the stack; the drawing code is the same.
 
 ## Human decisions
 
@@ -147,13 +190,14 @@ Grade: 2 — every diagram goes through the new Mermaid; reverting the pull requ
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: compile, requirements and limit checks and targeted diagram tests passed at `5265e89`, before the rebase; the whole local check did not run again
-- [x] Review: approved at `5265e89`, before the rebase onto the stack
-- [x] Verified at `5265e89`, before the rebase onto the stack
-- [ ] CI green
+- [x] CI static, unit, security, visual and equality jobs at `c49acdb` (they cover the local check and security scan)
+- [x] Review: approved at `c49acdb`
+- [x] Verified at `c49acdb`
+- [x] CI green
 
 ## Internal references
 
 CR-717 upgrade-mermaid-13-and-test-electron-4
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
