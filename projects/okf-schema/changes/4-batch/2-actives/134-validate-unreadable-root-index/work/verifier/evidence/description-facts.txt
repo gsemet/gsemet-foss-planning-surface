@@ -1,0 +1,72 @@
+== link in a code block indented by four spaces
+$ okf-schema validate --path kb
+
+kb\a.md
+
+Bundle is conformant (1 warning(s)).
+  WARNING [W3] No provenance timestamp in 'kb\a.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+[exit 0]
+  ok   no W27: the indented link counts
+== image only
+$ okf-schema validate --path kb
+
+kb\a.md
+
+kb\index.md
+
+No errors, but the bundle does not follow OKF 0.3 (2 warning(s)).
+  WARNING [W3] No provenance timestamp in 'kb\a.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+  WARNING [W27] File 'kb\index.md' has no section of links: OKF 0.3 groups the entries of an index under a heading. Fix: write a heading such as '# Contents' and list the links below it. 'okf-schema index' or 'okfkb update' writes the list; when the file holds text with no heading, add the heading by hand above the list.
+[exit 0]
+  ok   W27: an image is not a link
+== byte order mark
+$ okf-schema validate --path kb
+
+kb\a.md
+
+kb\index.md
+
+No errors, but the bundle does not follow OKF 0.3 (2 warning(s)).
+  WARNING [W3] No provenance timestamp in 'kb\a.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a byte order mark stands before the first '---'. Its keys, 'okf_version' included, are ignored. Fix: save the file as UTF-8 without it.
+[exit 0]
+  ok   BOM before a block: W25
+$ okf-schema validate --path kb
+
+kb\a.md
+
+Bundle is conformant (1 warning(s)).
+  WARNING [W3] No provenance timestamp in 'kb\a.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+[exit 0]
+  ok   BOM with no block: no W25
+== block never closed
+$ okf-schema validate --path kb
+
+kb\a.md
+
+kb\index.md
+
+No errors, but the bundle does not follow OKF 0.3 (2 warning(s)).
+  WARNING [W3] No provenance timestamp in 'kb\a.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: the block is never closed. Its keys, 'okf_version' included, are ignored. Fix: add a line '---' after the last key.
+[exit 0]
+  ok   key line after '---': W25
+$ okf-schema validate --path kb
+
+kb\a.md
+
+Bundle is conformant (1 warning(s)).
+  WARNING [W3] No provenance timestamp in 'kb\a.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+[exit 0]
+  ok   no key line: no W25
+== concept with a date that does not exist
+$ okf-schema validate --path kb
+Traceback (most recent call last): [frames cut]
+ValueError: month must be in 1..12
+[exit 1]
+  ok   traceback ValueError
+== every bundle under examples/
+  ok   examples/ai-llm-knowledge-base: none of W25-W28 (Bundle is conformant (0 errors, 0 warnings).)
+  ok   examples/okfkb-hw-knowledge-base: none of W25-W28 (Bundle is conformant (0 errors, 0 warnings).)
+  ok   examples/okfreq-examples/requirements/tiers: none of W25-W28 (  WARNING [W3] No provenance timestamp in 'examples\okfreq-examples\requirements\tiers\swrs\SwRS-CORE-003.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.)
+failed: 0
