@@ -17,7 +17,7 @@
 
 ## Checklist
 
-- [ ] I have run `just preflight` and all checks pass
+- [x] I have run `just preflight` and all checks pass (at 927125b)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
@@ -27,3 +27,7 @@
 - With a chain of superseded concepts, `--check` can still exit 1 after one real run. A run moves a link one step along the chain, so another run has something left to do; what a real run writes is not changed here.
 - Right after `okfkb init`, `--check` exits 1 until the first update, which adds the marked zone to the root `index.md`. It exited 0 before.
 - `Would lint:` is computed from the files as they are, so after rewriting a link the real run can lint more files than listed. The exit code is still 1.
+
+## Internal references
+
+CR-138, batch-05.
