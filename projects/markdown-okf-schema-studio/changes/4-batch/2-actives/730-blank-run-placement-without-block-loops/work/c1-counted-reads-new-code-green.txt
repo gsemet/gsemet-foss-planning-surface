@@ -1,0 +1,40 @@
+✔ a quote run shows inside the quote between its paragraphs, and at its start and end (6386.8697ms)
+✔ a quote run that starts on the first line of the quote shows before its first child (6.2874ms)
+✔ an alert run shows after the title and before the first block, with no container line (4.6279ms)
+✔ a run in an admonition, a context-tag panel and a quote directive carries the container line (14.8559ms)
+✔ a run in a figure, a card body and a grid item shows inside it; a grid alone shows none (17.7372ms)
+✔ a run in a loose definition shows in its dd; a run between two entries ends the dd above (8.6537ms)
+✔ a footnote run shows in the footnote: in its body, after a label alone, and between two footnotes (19.3926ms)
+✔ a run between a footnote and the body after it shows in the body, after the block above it (4.8363ms)
+✔ a run in the body of a footnote written inside a quote shows nothing (4ms)
+✔ a fence in a quote, a table, a tab panel and a table in an admonition show nothing (23.0156ms)
+✔ a list in an admonition shows the run in its item, with the item line (4.5922ms)
+✔ a quote run and a plain run next to each other both show (4.1437ms)
+✔ a run inside a folded quote shows nothing, and unfolding shows it (4.8118ms)
+✔ a run in a closed dropdown shows when it opens and goes when it closes (4.2669ms)
+✔ an insertion editor opened in a dropdown stays when the dropdown closes (8.1348ms)
+✔ a content patch keeps the element of an unchanged quote run (7.5351ms)
+✔ an editor opened from a quote run survives a patch that replaces the quote, and Cancel keeps the run (12.4507ms)
+✔ a click on a blank-line block in an admonition, a panel and an alert opens its own editor (15.0194ms)
+✔ Ctrl+V on a selected blank-line block in a container sends its container line (9.4955ms)
+✔ Down from a selected quote stops on each blank-line block inside it, then on the next block; Up walks back (8.0876ms)
+✔ a run on the first line of a quote comes after the quote: Down stops on it, Up selects the quote (6.8107ms)
+✔ Delete on the only blank line in a quote, an admonition and a definition list selects nothing (24.7856ms)
+✔ Delete on a blank line of a quote keeps the selection on the block of the same line number in its run (9.0591ms)
+✔ Delete on a footnote blank line selects nothing when its run has no line left (13.8383ms)
+✔ page scans of a content render that places the runs in containers again (38.9955ms)
+ℹ page scans of a content render that places the runs in containers again: page scans: 5 with 1 groups of runs, 5 with 6
+✔ page scans when edit mode is turned on with runs in containers (30.6164ms)
+ℹ page scans when edit mode is turned on with runs in containers: page scans: 3 with 1 groups of runs, 3 with 6
+✔ the attribute reads of the top-level blocks do not grow with the runs times the blocks (46.0092ms)
+ℹ attribute reads of the top-level blocks: 1312 with 40 blocks and runs, 5272 with 160
+✔ front matter lookups for runs with no block above them (15.485ms)
+ℹ front matter lookups for runs with no block above them: lookups of [data-okf-properties]: 2 with 1 groups of runs, 2 with 6
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9897.9409
