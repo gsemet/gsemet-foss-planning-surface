@@ -20,18 +20,19 @@ flowchart LR
 - **Back** now returns to the line you left after following a link from the preview. In VS Code, the page scrolled to the top first.
 - Closing the preview while the **Export to HTML** save dialog is open no longer reports a false export error.
 - Two requirements no longer promise a list of diagnostics after a failed render: the page stays, marked stale, with the reason.
+- Two other preview requirements now say what the preview does: a `{bibliography}` directive shows the usual placeholder with a warning, and in a 460 px pane the sticky heading band is narrower by the 16 px contents rail only.
 
 ## Changes
 
 - Walks: `test/walks/preview.test.ts`; the walk bench gains changing settings, closing and reopening a preview, and a save dialog answer; the simulated window gains an undo.
 - Acceptances: three new groups (`layout-width`, `theme-zoom`, `toolbar-navigation`), new paths in `rendering-core`, and existing real-window tests completed into walks.
 - Requirement markers on the preview scenarios, four new Chromium page tests in `test:breakout`, and text corrections of one use case and one scenario requirement.
-- CI: the three groups join the `acceptance` matrix. The job and test step limits are at their ceilings (30 and 20 minutes) until a heavy run has measured them.
-- Product: `src/page/modules/linkNavigation.ts` and `src/session/features/hostRequests.ts`.
+- CI: the three groups join the `acceptance` matrix. The job is limited to 5 minutes and its test step to 4, from a heavy run where the slowest group took 142 s and 98 s.
+- Product: `src/page/modules/linkNavigation.ts` and `src/session/features/hostRequests.ts`; a `{bibliography}` rule that could never run is removed from `src/core/render/mystNormalize.ts`.
 
 ## Impacts
 
-No visual change: the two fixes change where the page stays and which error shows, not what is drawn. In VS Code, an external link clicked in the preview is now opened by the extension only; this was read in the webview's preload script, not observed in a window.
+No visual change: the two fixes change where the page stays and which error shows, not what is drawn. In VS Code, an external link clicked in the preview is now opened by the extension only, no longer also handed to the webview's own opener.
 
 ## Blast radius
 
@@ -42,11 +43,15 @@ Grade: 2. The link fix stops a click on a preview link at the document, so link 
 - The two product bugs are fixed here with a small change and a test each, under the owner's standing rule for these walks.
 - Four new Chromium page tests run in `test:breakout`; the walks themselves run by `test:walks`.
 
+## Human decisions
+
+- Where a preview requirement contradicted the product and the product behaviour was reasonable, the behaviour is kept and the requirement corrected: the `{bibliography}` placeholder and the heading band width.
+- The owner allows small fixes of product bugs found by these walks.
+
 ## Known gaps
 
-- One preview scenario on the `{bibliography}` directive says it reads "Bibliography resolves at build time." with no warning; the product shows the generic placeholder with a warning. Left as it is, for the owner to decide.
-- One scenario on the sticky heading band says its width is not reduced in a narrow pane with the contents rail; it is 16 px narrower. Left without a test, for the owner to decide.
-- The time limits of the acceptance job are not measured yet.
+- **UNVERIFIED:** the external-link change was read in the code and the webview's preload script, not observed in a window.
+- An acceptance test step that hangs to its 4-minute limit leaves little of the 5-minute job limit for the hang dump.
 
 ## Test plan
 
