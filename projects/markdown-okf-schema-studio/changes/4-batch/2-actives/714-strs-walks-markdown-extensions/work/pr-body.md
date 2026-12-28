@@ -70,17 +70,18 @@ Grade: 1. Tests and requirement files.
   | No own undo step asked (`session/features/sourceEdits.ts`) | Radio choice | the change was not asked as its own undo step |
 
 - [x] No walk posts a page message, uses a test hook, or calls a controller or a session: at 3902dd0 (carried from 6e39056: same files), `grep -nE "postMessage|__[A-Za-z]|testHook|test-hook|dispatch(Event)?\(|\.handle\(|controller|session|executeCommand|sendRequest|fake"` over the new walk, reading and acceptance files finds only Node's `__dirname`.
-- [x] Real VS Code, at fbb2a7e ([run with the real VS Code jobs](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52267279861), green): `acceptance (gfm)` passed (62 s job, its limit is 5 minutes; the new step takes 2.1 s) and so did the three `integration` jobs, the radio choice step included. The run's `gfm` artifact holds a screenshot of the three panels and the two coloured spans.
-- [x] Walks in CI, at fbb2a7e: 36 pass, none skipped; the new walks take 1.1 s and 0.5 s. `visual-3`, the CI job that runs the walks, took 293 s on `main` (f341e19) and 329 s here, under the 540 s threshold.
+- [x] Real VS Code, at 6e1d577, before the last rebases ([run with the real VS Code jobs](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52287026757), green): `acceptance (gfm)` and the three `integration` jobs passed, the radio choice step included. The screenshot of the three panels and the two coloured spans was checked on the run at fbb2a7e ([run](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52267279861)).
+- [x] Walks in CI, at 7f437c1 ([PR run](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52303470047)): the walk job's 159 tests pass; the new walks take 0.9 s and 0.4 s. `visual-3`, the CI job that runs the walks, took 379 s here and 400 s on `main` (db8e520), under the 540 s threshold.
 - [x] Requirements site built at fbb2a7e: both use case pages list a file under "Tested by" and under "Accepted by".
 - [x] Requirements, at fbb2a7e: markers added and moved, `just requirements-update`, dated log entry. Every scenario of the area has a test marker.
 - [x] Changelog: No user-facing change
-- [x] Local gates: at fbb2a7e (carried from 4d591a0: same files), every `just check` step passed except `unit`, where one browser test timed out under load; `just unit` then passed (9001 pass, 0 fail). `just ci-viewer-graph` passed. `just integration` on Windows, on 3902dd0 content, was stopped by its launch time limit after the checkbox and radio choice tests had passed.
-- [x] Review: approved, committed as fbb2a7e (carried from 4d591a0: same files)
-- [x] CI green at fbb2a7e
+- [x] Local gates: at fbb2a7e, before the later rebases, every `just check` step passed except `unit`, where one browser test timed out under load; `just unit` then passed (9001 pass, 0 fail). `just ci-viewer-graph` passed again at 6e1d577. `just integration` on Windows, on 3902dd0 content, was stopped by its launch time limit after the checkbox and radio choice tests had passed.
+- [x] Review: approved; carried to 7f437c1 across rebases (same own changes, plus one blank line in the requirements log, also reviewed).
+- [x] CI green at 7f437c1 (the pull request jobs)
 
 ## Known gaps
 
+- The real VS Code jobs last ran at 6e1d577. The head sits on a newer `main`, with product changes in `src/` that these jobs have not run with this change; they run again on the push to `main`.
 - In real VS Code, the check that the page requests nothing from another site is proved with a request made from the VS Code window, not from inside the preview.
 
 ## Internal references

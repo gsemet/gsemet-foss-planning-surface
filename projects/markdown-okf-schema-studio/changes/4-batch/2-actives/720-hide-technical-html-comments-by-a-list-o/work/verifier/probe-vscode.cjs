@@ -22,7 +22,7 @@ const api = () => {
 const counters = () => {
   const now = api().getActivePreviewForTests();
   if (!now) throw new Error("no active preview in the extension");
-  return { stages: now.renderedStages, html: now.htmlAssignments, patches: now.contentPatches };
+  return { renderRequest: now.requestId, shownRequest: now.shownRequestId, stages: now.renderedStages };
 };
 
 async function frame(timeout = 30000) {
@@ -225,6 +225,11 @@ async function steps() {
   }
   await set("hiddenComments", ["markspec:"]);
   await pause(1500);
+  page = await frame();
+  if (await page.locator("[data-sphinx-preview-edit-toggle][data-edit-mode='on']").count()) {
+    await page.locator("[data-sphinx-preview-edit-toggle]").click();
+    await pause(1500);
+  }
   page = await frame();
   await page.locator("[data-sphinx-preview-sbs-toggle]").first().click();
   await pause(5000);
