@@ -1,6 +1,7 @@
 # CR-712 evidence: walks, breaks, counts
 
-All runs on Windows 11, in the worktree, on the uncommitted round 1 tree (base 31a7bcad).
+All runs on Windows 11, in the worktree, on the uncommitted tree (base 31a7bcad). Figures are from
+round 1 unless a line says round 2.
 
 ## C1: paths
 
@@ -34,6 +35,9 @@ C2 (the built site) is left to CI: `just site` was not run here.
 | FM-006 S2 | 1.3 |
 | FM-007 S1 | 1.3 |
 | Restricted Mode (generic table) | 1.2 |
+
+Round 2: `test/walks/frontmatter.test.ts` alone, 13 tests (one added: the YAML box of a field without
+a schema, FM-025 S6, 1.6 s), 13 pass, 0 skipped, 47.9 s.
 
 `npm run test:acceptance -- --group frontmatter-schema`: passed (trusted) in 30 s; steps
 `fm-001-s1-properties` 7.4 s, `fm-001-s2-changed-value` 4.1 s, `fm-002-s1-nearest-schema` 3.3 s,
@@ -71,6 +75,8 @@ that path is not the one that fills the table.
 
 ## C5: no walk posts a message, sets a hook, or calls a controller or a session
 
+Rerun in round 2. First the two new files:
+
     grep -nE "postMessage|handlePageMessage|ForTests|controller|manager\.|previewSession|PreviewManager|__walkPost|dispatchEvent|executeCommand" \
       test/walks/frontmatter.test.ts test/integration/acceptance/frontmatter-schema.acceptance.ts
 
@@ -78,6 +84,22 @@ No match (exit 1). The `page.evaluate` calls of the two files only read the page
 focus, scroll position, a mark, a `MutationObserver`). The acceptance file edits the document and the
 schema through the `vscode` API, as the text editor does. The bench (`test/walks/bench.ts`) connects
 the page to the host; the walks do not use that connection themselves.
+
+Then the bodies of the seven other tests that carry `@accepts_req` for the frontmatter paths (the six
+completed ones and `scenarioAddFieldPositionAndEscape`), with the same pattern plus
+`scrollTo|applyEdit|\.update\(` and the names of the shared wait and open helpers
+(`work/scratch/c5_search.py`). No body posts a page message, sets a hook, or calls a controller, a
+session or a preview manager. What it does find:
+
+| Found | Where | What it is |
+| --- | --- | --- |
+| `vscode.workspace.applyEdit` | `stepImplementationLink`, `stepSchemaOrderAndBadge` | an edit of the document, as the text editor makes it |
+| `configuration.update` | `stepSchemaOrderAndBadge` | a setting turned on, then put back |
+| `getActivePreviewForTests` | `stepSchemaOrderAndBadge`, and inside `waitForRender`, `waitForCurrentPreview`, `previewFrame`, `currentContext` | a test export that is only read, to know when the host's render is on screen; it starts and changes nothing |
+| `executeCommand` | inside `openSidePreview` (and `acceptance/support.ts`, which closes the side bars) | the command a user runs from the palette, and workbench layout |
+| `window.scrollTo(0, 1500)` | `scenarioReadableLinkDiagnostics` | a scripted scroll before the badge click; it was there before this change, and the path's own steps (the row says "File not found", the badge counts one error) are asserted before it |
+
+No step needed a change.
 
 ## C10 and C11: the completed tests in a real window
 
@@ -97,9 +119,18 @@ Integration part 2 (local): exit 0, `preview-editing`, `real-input/frontmatter-r
 
 Shared fixtures moved to `test/shared/frontmatterDocuments.ts`, used by the walks and these tests.
 
+Round 2: `scenarioSchemalessNumberCommits` now presses Enter in the YAML box before the save (the
+input of FM-024 S4). `STUDIO_REAL_INPUT_SCENARIO=qa210-replays`, `--trusted-only`, in a real window:
+exit 0, `passed: real-input/qa210-replays`.
+
 ## Visual scenarios
 
-Of the 9 changed visual scenarios, 8 pass locally. `theme-zoom/v06-forced-cream-paragraph-editor-cream-900`
-fails locally (`paragraph editor caret is not at the clicked word (selectionStart=63, clicked_word=None)`),
-also with the assertions this change adds to it removed. The change touches neither its fixture nor
-paragraph editing. Not run on the base.
+Of the 9 visual scenarios changed in round 1, 8 pass locally.
+`theme-zoom/v06-forced-cream-paragraph-editor-cream-900` fails locally
+(`paragraph editor caret is not at the clicked word (selectionStart=63, clicked_word=None)`). Round 2
+ran it on the base (`git archive HEAD` of 31a7bcad in an ignored folder, removed after): it fails there
+with the same message and the same figures, so the failure is not from this change.
+
+Round 2 added assertions and one scenario: v22 (properties hidden), v08 and v09
+(`schema-validation-error-dark` and `-light`) and the new
+`frontmatter-schema/v36-schema-compile-error-cream-900` pass locally.
