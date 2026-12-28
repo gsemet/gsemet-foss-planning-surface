@@ -71,6 +71,7 @@ function selectionIn(text, index) {
   return { kind: "range", start: edge(12), end: edge(30) };
 }
 
+const debug = {};
 async function measured(name, profiler, act, done) {
   let longest = 0;
   let last = performance.now();
@@ -85,7 +86,7 @@ async function measured(name, profiler, act, done) {
   last = start;
   const acting = act();
   while (!done()) {
-    if (performance.now() - start > 180000) throw new Error(`${name}: no answer`);
+    if (performance.now() - start > 120000) throw new Error(`${name}: no answer; posted ${JSON.stringify(debug.posted?.map((m) => m.type))}`);
     await pause(2);
   }
   const wall = performance.now() - start;
@@ -135,6 +136,7 @@ async function main() {
     // Another text per run, so that no run reads what an earlier one kept.
     const text = `${converted.text}\nRun ${run}.\n`;
     const host = fixture({ text });
+    debug.posted = host.posted;
     if (renderer) host.manager.host.previewRenderer = renderer;
     const files = host.manager.host.files;
     for (const method of ["stat", "readFile"]) {

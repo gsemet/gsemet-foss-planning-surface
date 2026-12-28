@@ -39,11 +39,25 @@ Grade: **1**. A development check and requirement text only; a plain `git revert
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: use case text updated, `just requirements-update`
+- [x] New or changed tests (the new failure cases fail on the previous code): 26 passed in `test/build/test_check_main_paths.py`, the earlier tests unedited
+- [x] Requirements: use case text updated, log entry dated, `just requirements-update`; no behaviour change
 - [x] Changelog: no user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates: `just check` passed at d42341f
+- [x] Review: approved at d42341f (carried over a clean rebase from 4a0406b)
 - [ ] CI green
+
+## Autonomous decisions
+
+- A numbered state is a line starting at column 0 with digits and a dot; a step bullet may start with `-`, `*` or `+`.
+- When two headings carry the same path id, the first one is checked.
+- The failure summary of the check now reads "main paths: N problem(s)"; the success line is unchanged.
+
+## Human decisions
+
+- The owner agreed to replace the paragraph of `StRS-MDOKFSTUDIO-WORK-009` S1 by steps restating the existing software requirements.
+
+## Internal references
+
+CR-727.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

@@ -1,0 +1,8 @@
+page {"elements":55698,"characters":2032661,"children":4771}
+text changes between the last search and Enter 0 during and after Enter 0
+text changes between the last search and Enter 0 during and after Enter 0
+text changes between the last search and Enter 0 during and after Enter 0
+text changes between the last search and Enter 0 during and after Enter 0
+text changes between the last search and Enter 0 during and after Enter 0
+count 1 of 3579
+runs 5 {"first":{"median":185.1,"min":183.1,"max":270.9,"samples":5},"next":{"median":72.7,"min":29.6,"max":119,"samples":20},"enter":{"median":25.2,"min":10.4,"max":44.4,"samples":5},"edit":{"median":99.7,"min":67.5,"max":158.2,"samples":5}}
