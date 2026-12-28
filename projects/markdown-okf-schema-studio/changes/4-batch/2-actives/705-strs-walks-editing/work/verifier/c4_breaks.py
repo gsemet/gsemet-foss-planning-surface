@@ -55,7 +55,7 @@ for name, suite, pattern, edits in BREAKS:
         if b:
             print(f"{name}: BUILD FAILED", (copy / "c4-build.log").read_text(encoding="utf-8")[-1500:])
             continue
-        rc = run(f'fnm exec --using=24 -- node --test --test-reporter=spec "--test-name-pattern={pattern}" out/test/walks/{suite}', "c4-walk.log", env)
+        rc = run(f'fnm exec --using=24 -- node --import ./scripts/register-myst-patches.mjs --test --test-reporter=spec "--test-name-pattern={pattern}" out/test/walks/{suite}', "c4-walk.log", env)
         log = (copy / "c4-walk.log").read_text(encoding="utf-8")
         counts = " ".join(re.findall(r"ℹ ((?:tests|pass|fail|skipped) \d+)", log))
         msg = [l.strip() for l in log.splitlines() if re.search(r"Error|timed out|!==|Timeout|the |waiting", l) and not l.strip().startswith("at ")]

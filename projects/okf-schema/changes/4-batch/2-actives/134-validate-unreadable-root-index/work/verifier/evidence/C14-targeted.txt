@@ -1,0 +1,33 @@
+$ python -m pytest tests/test_public_specs.py tests/test_okf03_*.py -q -n auto --no-cov
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.6.0
+rootdir: .
+configfile: pyproject.toml
+plugins: cov-7.1.0, mock-3.15.1, xdist-3.8.0
+created: 16/16 workers
+16 workers [534 items]
+
+........................................................................ [ 13%]
+........................................................................ [ 26%]
+........................................................................ [ 40%]
+........................................................................ [ 53%]
+........................................................................ [ 67%]
+........................................................................ [ 80%]
+........................................................................ [ 94%]
+..............................                                           [100%]
+============================ 534 passed in 11.91s =============================
+exit 0
+
+  ok   python -m pytest tests/test_public_specs.py tests/test_okf03_*.py -q -n auto --no-cov: exit 0
+$ okfreq lint requirements --check --check-links --project-root .
+0 indexes would change
+0 requirement OKF projections would change
+exit 0
+
+  ok   okfreq lint requirements --check --check-links --project-root .: exit 0
+$ okfreq update-coverage requirements --check
+0 files would change
+exit 0
+
+  ok   okfreq update-coverage requirements --check: exit 0
+checks failed: 0
