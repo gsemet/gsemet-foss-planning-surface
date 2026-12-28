@@ -1,0 +1,38 @@
+## Summary
+
+In the find bar, you replace a match, see the new content and press Enter to go on. If the answer to the replacement arrived after that, the current match jumped back to the one before. The match you move to now stays current.
+
+## Deliverables
+
+Four matches, the first or second one replaced, the new content shown, then Enter, then the late answer:
+
+| Replaced match | After the content | After Enter | After the answer, before | After the answer, now |
+| --- | --- | --- | --- | --- |
+| First | 1 of 3 | 2 of 3 | 1 of 3 | **2 of 3** |
+| Second | 2 of 3 | 3 of 3 | 2 of 3 | **3 of 3** |
+
+The same holds for Shift+Enter, F3 and the arrows. The late answer now only writes its note: neither the current match nor the page moves.
+
+## Changes
+
+- `src/page/modules/findBar.ts`: a move made among the matches of the new content drops the pending selection of the replacement.
+- In that case the accepted answer also asks which matches cannot be replaced, when that check fell due while the replacement was in flight. Without this, the count would stay missing until the next search.
+
+## Impacts
+
+No visual change.
+
+## Blast radius
+
+Grade: 1
+
+The change is local to the find bar's handling of one replacement; a plain `git revert` restores the previous behaviour.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates:
+- [ ] Review
+- [ ] CI green
