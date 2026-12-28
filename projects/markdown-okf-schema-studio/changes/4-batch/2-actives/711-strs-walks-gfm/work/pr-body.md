@@ -1,6 +1,6 @@
 ## Summary
 
-The requirements site showed no whole-path test for the three GitHub Flavored Markdown use cases: of their five paths, four had nothing under "Tested by" and none had anything under "Accepted by". Each path now has a walk in both columns. The GFM requirement scenarios that no test marked now have one, and markers that named the wrong scenario are moved.
+The requirements site showed no whole-path test for the three GitHub Flavored Markdown use cases: of their five paths, four had nothing under "Tested by" and none had anything under "Accepted by". Each path now has a walk (a test that goes through the whole path and checks what the reader sees) in both columns. The GFM requirement scenarios that no test marked now have one, and markers that named the wrong scenario are moved.
 
 No file under `src/` changes.
 
@@ -22,17 +22,18 @@ Both columns read the result through the same assertions (`test/shared/gfmReadin
 - The acceptance matrix of CI gains `code-blocks` and `gfm`, with the same time limits as the other shards.
 - Scenarios without a test are marked, completed or written, among them `test/page/gfmLayoutInChromium.test.ts` (run by `test:breakout`) and `test/core/render/rawHtmlTables.test.ts`.
 - Markers that named the wrong scenario are moved. The visual GFM gallery no longer counts as a use case test; its assertions carry the scenarios they check.
+- The contributor documentation (`docs/how-we-test.md` and the requirement guidelines) lists `code-blocks` and `gfm` among the groups with acceptance tests.
 - Requirement rows and notes are corrected where they disagreed with the product or credited a test with something it did not check.
 
 ## Impacts
 
-No visual change: tests, CI and requirement files only.
+No visual change: tests, CI, requirement files and contributor documentation only.
 
 ## Blast radius
 
 - **1**: local and isolated; a plain `git revert` restores the previous behaviour.
 
-Grade: 1. Tests, one CI matrix and requirement files.
+Grade: 1. Tests, one CI matrix, requirement files and contributor documentation.
 
 ## Autonomous decisions
 
