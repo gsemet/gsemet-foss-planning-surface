@@ -61,7 +61,7 @@ for name in sys.argv[2:] or BREAKS:
                 continue
         for test_file, pattern in tests:
             option = f'--test-name-pattern="{pattern}"' if pattern else ""
-            result = run(f'fnm exec -- node --test --test-reporter=spec {option} "{test_file}"')
+            result = run(f'fnm exec -- node --import ./scripts/register-myst-patches.mjs --test --test-reporter=spec {option} "{test_file}"')
             lines = (result.stdout + result.stderr).splitlines()
             summary = [line for line in lines if line.startswith(("ℹ tests", "ℹ pass", "ℹ fail", "ℹ skipped"))]
             print(f"  {test_file} [{pattern}] exit {result.returncode}: {'; '.join(summary)}")

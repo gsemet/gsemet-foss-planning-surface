@@ -17,7 +17,7 @@ flowchart LR
 | with "Tested by" | 3 | 16 |
 | with "Accepted by" | 1 | 16 |
 
-The steps of the path "Read a captioned listing" (StRS MYST-001 S1) are written: it had none.
+The steps of the path "Read a captioned listing" are written: it had none.
 
 ## Changes
 
@@ -29,6 +29,7 @@ The steps of the path "Read a captioned listing" (StRS MYST-001 S1) are written:
   - a GitHub alert between context tags no longer hides itself or the text after it;
   - a `{csv-table}` with no `:header:` and no `:header-rows:` has no header row;
   - context tags with no blank line are drawn as a panel in a list item and in an included document, and a `+++` line in a panel of an included document no longer stops the preview.
+- Two requirement rows that contradicted the product are corrected, the behaviour unchanged: emphasized lines are given by the displayed numbers, and an unregistered directive name shows the "not available outside a full build" block.
 
 <details>
 <summary>Tests added to the MyST scenarios, and markers corrected</summary>
@@ -105,7 +106,7 @@ With all 16 breaks but confLocator: 0 pass, 16 fail. With confLocator alone: onl
 | Walk | Break | Failing assertion |
 | --- | --- | --- |
 | 001 S1 | highlight.ts: emphasis class renamed | "the second line is not emphasized" |
-| 002 S1 | mystNormalize.ts: message drops the name | match `unknown-directive.md: Directive {autoclass}` |
+| 002 S1 | mystNormalize.ts: message drops the name | match `unknown-directive.md:3: Directive {autoclass}` |
 | 002 S2 | mystUnclosedFences.ts: "Unterminated fence" | match `Unclosed fence` |
 | 003 S1 | mathRenderer.ts: displayMode false | "the $$ block and the {math} directive are not both typeset" |
 | 004 S1 | diagnostics.ts: drop `\|\| sink.has(document.id)`; alone, confLocator.ts: invalidate() keeps its caches | timeout "waiting for the warning to go from the preview and the problems" |
@@ -121,12 +122,12 @@ With all 16 breaks but confLocator: 0 pass, 16 fail. With confLocator alone: onl
 | 009 S2 | html-sanitizer.ts: drops rowspan | timeout on `td[rowspan="2"]` |
 | 010 S1 | contentBlockStyles.ts: no kbd border | "the key has no border" |
 
-The bench walks post no page message, set no hook and call no controller or session. The acceptances only read the page, plus one test accessor for the previewed document and the maximize-editor command.
+The bench walks post no page message, set no hook and call no controller or session. The acceptances act on the page and the editor as a writer does (clicks, keys, undo); their only test accessor reads which document is previewed.
 
 </details>
 
 <details>
-<summary>Walk times (ms)</summary>
+<summary>Walk times (ms), local Windows run before the last review fixes</summary>
 
 | Walk | Bench | Acceptance |
 | --- | --- | --- |
@@ -153,6 +154,14 @@ The bench walks post no page message, set no hook and call no controller or sess
 
 The fixes change how some existing documents are drawn. The cards of a grid that have a header now show it first, a `{csv-table}` with no header option loses its header row, and text around alerts and context tags that was hidden now shows.
 
+| Grid card, base (1b84627) | After (c85abb2) |
+| --- | --- |
+| ![title above header](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/61a55b4372417b985eaf9578ae16ca7ac7f271ca/grid-card-base.png) | ![header above title](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/61a55b4372417b985eaf9578ae16ca7ac7f271ca/grid-card-head.png) |
+
+| Alert between context tags under a heading, base (1b84627) | After (c85abb2) |
+| --- | --- |
+| ![the alert and the text after it are missing](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/61a55b4372417b985eaf9578ae16ca7ac7f271ca/alert-in-context-base.png) | ![panel, note and following text](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/61a55b4372417b985eaf9578ae16ca7ac7f271ca/alert-in-context-head.png) |
+
 ## Blast radius
 
 The rendering fixes touch the MyST tables, alerts, context tags and grid cards; a plain `git revert` restores the previous rendering.
@@ -162,16 +171,15 @@ Grade: 2
 ## Autonomous decisions
 
 - Rendering bugs found while writing the tests are fixed here, with a test each, instead of being left for later.
-- A GitHub alert now ends at a closing context tag written right under it, which differs from CommonMark; SwRS GFM-015 states it in a new sentence and scenario S8.
-- Two requirement rows that contradicted the product are corrected, the behaviour unchanged: emphasized lines are given by the displayed numbers (SwRS MYST-002 S2), and an unregistered directive name shows the "not available outside a full build" block (SwRS MYST-003 S2).
+- A GitHub alert now ends at a closing context tag written right under it, which differs from CommonMark; the alert requirement states it in a new sentence and scenario.
 - The acceptance job keeps the time limits already measured on the base branch.
 
 ## Known gaps
 
 - A `{code-cell}` block shows a stray `+++` line above its code, as on the base branch.
-- The new acceptance scenario SwRS GFM-015 S8 is proposed, not yet reviewed.
+- The requirement scenario added for that alert rule is proposed, not yet reviewed.
 - Some text that the base branch showed inside a block it drew wrongly can now be hidden: unquoted lines right under a footnote definition that nothing references; what follows a directive whose first body line is an unclosed `---`; lines right under a lone upper-case tag such as `<Foo>`; comments, targets and block break metadata after a closing context tag.
-- As on the base branch: upper-case or dotted tags with no blank line around their content are dropped whole; an alert inside `<div>` or `<details>` with no blank line shows as literal `:::{note}`; context tags inside a directive container make no panel; a card holding an alert between context tags can turn the rest of the page into a code block; cards and grids in an included document show as unresolved directives.
+- As on the base branch: upper-case or dotted tags with no blank line around their content are dropped whole; an alert inside `<div>` or `<details>` with no blank line shows as literal `:::{note}`; context tags inside a directive container make no panel; a block of more than 512 context-tag lines that is not one exact pair is left as before; context tags around a card that holds an alert show the card as an unresolved directive, with the alert's source and a stray `:::` block; cards and grids in an included document show as unresolved directives.
 - Context tags directly after paragraph text: the closing tag now shows as literal text.
 - With `:lineno-start:`, `:emphasize-lines:` counts the displayed numbers, where Sphinx counts from the start of the block. Unchanged here.
 
@@ -180,10 +188,10 @@ Grade: 2
 - [x] New or changed tests (the tests of each fix fail on the previous code), at c85abb2
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`, at c85abb2
 - [x] Changelog: user-facing lines under `## Unreleased` in `CHANGELOG.md`, at c85abb2
-- [x] Local gates at c85abb2: `just check` passed; `npm run test:walks` 46 passed, 0 failed
-- [ ] Review
-- [x] CI green at c85abb2, and the [run of the real VS Code jobs on the branch](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52189800891) green at its second attempt (one stress shard timed out once; what was added since is requirement text and one unit test). `acceptance (myst)` took 44 s; its job limits stay at 5 and 3 minutes. `visual-3`: 303 s before, 315 s here
-- [x] A search of the bench walks for posted messages, hooks and controller or session calls finds nothing, at c85abb2
+- [x] Local gates at c85abb2 (since then only requirement text and one unit test changed): `just check` passed; `npm run test:walks` 46 passed, 0 failed
+- [x] Review: approved at c85abb2; the last requirement and test changes approved, committed as 31a7bca
+- [x] CI green at 31a7bca, and the [run of the real VS Code jobs on the branch at c85abb2](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52189800891) green at its second attempt (one stress shard timed out once; what was added since is requirement text and one unit test). `acceptance (myst)` took 44 s; its job limits stay at 5 and 3 minutes. `visual-3`: 303 s on the base, 315 s at c85abb2, 288 s at 31a7bca
+- [x] A search of the bench walks (`grep -nE "postMessage|Hook|controller|session\.|executeCommand|vscode\.|send\(" test/walks/myst.test.ts`) for posted messages, hooks and controller or session calls finds nothing, at c85abb2
 
 ## Internal references
 
