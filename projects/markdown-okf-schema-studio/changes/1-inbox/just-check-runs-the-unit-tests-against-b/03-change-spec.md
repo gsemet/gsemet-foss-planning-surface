@@ -80,7 +80,7 @@ and the job `static` does not build in `check` what `just audit` builds again af
   each result": a new scenario S8. GIVEN bundles older than the sources, WHEN `just check` or
   `just unit` runs, THEN the bundles the unit tests load are built from the current sources before
   the first unit test starts, and a failed build fails `unit` with no test run. Its statement, S1 to
-  S7 and the approved requirement above it do not change.
+  S7 and the user requirement it derives from do not change.
 - The new tests carry `@tests_req SwRS-MDOKFSTUDIO-DELIV-024#S8`. `just requirements-update` runs, and
   `requirements/tiers/log.md` gets a dated entry.
 
@@ -101,7 +101,7 @@ Known today, from the logs and file times of earlier runs:
 | Where | Added by the build | Source |
 | --- | --- | --- |
 | CI, Linux | About 4 s: 3.5 s for `bundle`, 0.5 s for `bundle:web-host` | Job `viewer-graph` of run 52267279861 |
-| CI, Windows | Not known | No Windows CI job was found that builds them |
+| CI, Windows | Not known | No log of a Windows CI job that builds them was found |
 | Local, Windows | 15 to 50 s in most worktrees of batch-16, 113 s in one under load | Times of the output files, so the start of the build is not counted |
 
 **The build is not the main cost on a local machine.** Where `out/embed/host/` does not exist today,
@@ -119,7 +119,9 @@ took 4 to 6 minutes.
 - The extension, the embedded Studio and the content of the bundles: no file of `src/` changes.
 - Which tests are in `unit`, and the tests themselves.
 - The CI jobs `visual`, `equality`, `viewer-graph` and `embed`, which already build what they load.
-- `just contracts` and `just security`: no test of theirs was found to load a bundle of the worktree.
+- `just security`: its tests that read the bundles build them in a folder of their own.
+- `just contracts`: it loads no bundle. It also runs no test today, because no file of the repository
+  matches its pattern `*.contract.js`. That is a separate matter, reported here and not fixed.
 - `out/requirements-chunks`, which two tests of `test/site/` read when it exists. It is generated
   pages, not a bundle; see question 3.
 
@@ -138,8 +140,8 @@ took 4 to 6 minutes.
   `test:unit`. It fails when the recipe of the base is put back.
 - **C5**: a failed build, of either bundle, ends `unit` with a non-zero status and no unit test run.
 - **C6**: no CI job builds a bundle twice because of this change. In the CI logs of the head,
-  `static-unit` and `static-windows-unit` show each build once, and `static` shows no build before
-  `just audit`; `static-windows` shows none.
+  `static-unit` and `static-windows-unit` show each build once, and `static` and `static-windows` show
+  no build of these bundles by `just check`.
 - **C7**: the matrix below, one result per line.
 
   | System | Chromium | `out/embed/host/` before the run | Expected | Proved by |
@@ -170,7 +172,7 @@ took 4 to 6 minutes.
    answer changes the `unit` recipe, S8, C7 and C9.
 2. **Does "CI must not build the same bundle twice" cover the duplicates that already exist?** Two were
    found: `just ci-equality` runs `bundle:web-host`, then `test:equality` runs it again (about 0.5 s),
-   and the job `security` runs `bundle` twice, for the VSIX and for the embed package (about 3 s). The
-   specification reads the decision as covering only what this CR adds, and leaves both.
+   and the job `security` runs `bundle` twice, for the VSIX and for the embed package (a few seconds).
+   The specification reads the decision as covering only what this CR adds, and leaves both.
 3. **Is a stale `out/requirements-chunks` to be handled here?** It can mislead two tests in the same
    way. The specification leaves it out: it is not a bundle, and generating it took about 80 s in CI.

@@ -17,3 +17,12 @@ Spec-writer's open questions (settled by the Chief of Staff as not impactful):
 1. `brief foreman` and `host start-foreman` use the calling session's host when it differs from the batch's (without it the Foreman cannot be started the new host's way).
 2. "No model list" means the user's files set no model for the new host.
 3. The gap in the Chief of Staff's own cost after a move is accepted and written in Known limits.
+
+After the spec critic (settled by the Chief of Staff, 2026-12-28; where they differ from the lines above, these hold):
+1. In direct mode the batch's host applies to `brief foreman`; the calling session's host applies only when the caller is not the one steering.
+2. After a move the team is read again for the new host, like the timing. This replaces "the frozen playbook is kept".
+3. The move from T3 Code to Claude is in, with evidence for `status`, `pause` and the idle check of `close` while a Driver of the old host is still held.
+4. A claim from a host the batch cannot move to prints one line with the reason; it is not refused.
+5. Copilot is neither a source nor a target.
+6. CR-702 (`changes/4-batch/1-pending/702-session-declares-batch-progress-link`) is named, and the order of the lines of `foreman set` and `foreman transcript` is stated, so that whichever lands second keeps both.
+7. The evidence on the watcher (C3) names the command and the expected text.
