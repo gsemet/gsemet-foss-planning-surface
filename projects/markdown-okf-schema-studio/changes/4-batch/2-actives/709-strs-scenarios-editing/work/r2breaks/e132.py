@@ -3,6 +3,6 @@ BREAKS = [
      "preview.scroll.ownEditUntil = Infinity;", "", ["session/blockReq.requirements.test.js"]),
     ("S1 autosave moves the caret", "src/page/features/blockEditor.ts",
      "edit.autosaveTimer = undefined;\n      postBlockEditSave(false);",
-     "edit.autosaveTimer = undefined;\n      postBlockEditSave(false);\n      edit.textarea.setSelectionRange(0, 0);",
+     "edit.autosaveTimer = undefined;\n      postBlockEditSave(false);\n      edit.textarea?.setSelectionRange(0, 0);",
      ["page/runtimeEditorScenarios.test.js"]),
 ]
