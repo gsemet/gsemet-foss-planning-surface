@@ -34,7 +34,7 @@ BREAKS = [
 ]
 
 def run(cmd, log, env=None):
-    with open(log, "w", encoding="utf-8") as out:
+    with open(copy / log, "w", encoding="utf-8") as out:
         return subprocess.run(cmd, cwd=copy, stdout=out, stderr=subprocess.STDOUT, shell=True, env=env).returncode
 
 env = dict(os.environ, STUDIO_REQUIRE_CHROMIUM="1")
