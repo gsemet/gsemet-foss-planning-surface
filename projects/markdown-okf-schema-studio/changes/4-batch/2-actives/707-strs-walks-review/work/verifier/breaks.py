@@ -11,6 +11,7 @@ WALKS = "out/test/walks/review.test.js"
 SKILL = "out/test/core/comments/reviewSkillReply.test.js"
 # name: (file, old, new, [(test file, test name pattern)])
 BREAKS = {
+    "control": ("src/core/comments/anchoring.ts", "export function lineChangesOf", "export function lineChangesOf", [(WALKS, None)]),
     "headBaseline-006S1": ("src/host-vscode/headBaseline.ts",
         'text = await repository.show("HEAD", uri.fsPath);', 'text = "";', [(WALKS, "walk REVIEW-006 S1")]),
     "rename-003S2": ("src/host-vscode/activation.ts",
