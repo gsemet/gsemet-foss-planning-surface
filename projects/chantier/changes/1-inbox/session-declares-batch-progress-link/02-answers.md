@@ -15,3 +15,8 @@ Decisions (Fable advisor, accepted by the Chief of Staff; none found to need the
 
 Destination: running batch batch-38.
 Spec critic: yes, it changes what the user sees and puts a link in a thread.
+
+Spec-writer's open questions (settled by the Chief of Staff as not impactful):
+- The card's sentence sits in the T3 Code host rows if both the Chief of Staff and Foreman briefs show them, else in the two cards.
+- Two threads (Chief of Staff and Foreman) may declare the same batch: wanted.
+- Both limits accepted: a Board changed from elsewhere leaves other threads on the old address until their next printing command; resuming a paused batch prints nothing new.

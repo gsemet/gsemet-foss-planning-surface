@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "On T3 Code, a session declares its batch's progress link",
+  "summary": "Specified, not started. On T3 Code, the CLI prints a read-only Board address ending in #t3progress when a batch opens, the seat is taken or the Board starts; the session repeats it in its thread, so G3code shows the progress. Three questions are open.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "2e78da814ba009d15e96a4d36c670af4092fe06183f6c7a40cdb26132bf34e70",
+    "03-change-spec.md": "082b736b38cb180c8da74208b9851f96ad2492f9abe543be0adab7ddacb38f19",
+    "intake/request.md": "532ae9073b9720d4ab5c86a14f4a17ac1bfc8360f4c8ca408f59687a0ffe6dc4"
+  },
+  "summarized": "2026-12-28T15:38:40Z"
+}

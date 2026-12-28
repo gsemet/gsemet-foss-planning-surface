@@ -1,0 +1,79 @@
+✔ typing a query right after a height change shows its match and reports the position (5542.66ms)
+✔ opening the find bar with its query right after a height change shows the match (9.659ms)
+✔ Enter, Shift+Enter, F3 and Shift+F3 right after a height change show the match they pick (36.852ms)
+✔ each search option right after a height change shows the match of the new search (30.9033ms)
+✔ a search run again for a content update leaves the reading place to the anchor (6.6755ms)
+✔ extending the block selection right after a height change keeps its end in view (13.5187ms)
+✔ selecting a blank-line block with the keyboard right after a height change keeps it in view (14.7067ms)
+✔ moving into a table by keyboard right after a height change keeps the cell in view (11.591ms)
+✔ a block editor opened by keyboard from another one right after a height change stays in view (17.1187ms)
+✔ the issue badge right after a height change keeps its property row in view (10.0055ms)
+✔ the label rename field that scrolls for its room right after a height change keeps that room (9.5809ms)
+✔ a link followed right after a height change rests where it does with no change (9.9016ms)
+✔ a line revealed right after a height change rests where it does with no change (15.054ms)
+✔ the scroll kept is reported once without a scroll event, and becomes the anchor (5.4586ms)
+✔ the scroll kept is reported as a state when the preview does not lead the editor (4.9557ms)
+✔ a second height change before the pass leaves the match where the scroll put it (5.2464ms)
+✔ with a block editor open, the editor's place follows the page's own scroll (17.4464ms)
+✔ an action that moves nothing keeps nothing: what the layout scrolled is undone (4.7262ms)
+✔ the reader's scroll after the page's own one is the one kept and reported (5.171ms)
+✔ a later scroll in the same frame wins: the text editor's, then a line marker's (31.2471ms)
+✔ an arrow key in a radio group right after a height change keeps the option it focuses in view (9.3498ms)
+✔ a focus move to an element already in view keeps nothing: the anchor is applied again (4.647ms)
+✔ opening the field in a list field right after a height change keeps the item it focuses in view (11.8464ms)
+✔ moving an item with its handle in a list field right after a height change keeps the item it focuses in view (10.9176ms)
+✔ dropping a dragged item in a list field right after a height change keeps the item it focuses in view (10.6349ms)
+✔ ending a drag in a list field right after a height change keeps the item it focuses in view (19.419ms)
+✔ Backspace on an empty item in a list field right after a height change keeps the item it focuses in view (10.2681ms)
+✔ removing an item in a list field right after a height change keeps the item it focuses in view (93.0597ms)
+✔ Enter for a new item in a list field right after a height change keeps the item it focuses in view (23.9051ms)
+✔ the Add item button in a list field right after a height change keeps the item it focuses in view (9.9072ms)
+✔ with a list field open, a second height change leaves the focused item where the scroll put it (4.9963ms)
+✔ an arrow key in a tab set right after a height change keeps the tab it focuses in view (10.0588ms)
+✔ Shift+Tab from the Copy button right after a height change keeps the code block in view (13.0671ms)
+✔ Reply with an empty field right after a height change keeps the field in view (11.2123ms)
+✔ after Replace, the next match is shown over the anchor of the new render, and reported once (7.4449ms)
+✔ the next match after Replace stays in view when the height of the page changes just after (5.5912ms)
+✔ a Replace by the same text shows the next match at once, and reports it once (6.0973ms)
+✔ Replace does not move a page that already shows the next match (5.2972ms)
+✔ a refused replacement moves neither the page nor the current match (4.6812ms)
+✔ a replacement that leaves no match does not move the page, at this update or a later one (5.949ms)
+✔ a find bar closed before the new content keeps the page where it is, opened again or not (9.6046ms)
+✔ Replace all with matches left does not move the page (5.1485ms)
+✔ after a Replace by the same text, a later update neither scrolls nor changes the current match (5.2142ms)
+✔ after a Replace all that changes nothing, a later update neither scrolls nor changes the current match (5.2909ms)
+✔ an unrelated patch between the answer and the replacement's render does not use the replacement up (5.7062ms)
+✔ Enter or F3 while a replacement is in flight wins over its late answer (11.8506ms)
+✖ an answer that follows the new content and a move of the reader leaves the page where it is (6.056ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 46
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11313.5477
+
+✖ failing tests:
+
+test at out\test\page\ownScroll.test.js:949:22
+✖ an answer that follows the new content and a move of the reader leaves the page where it is (6.056ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  980 !== 435
+  
+      at assertNotMoved (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-721\out\test\page\ownScroll.test.js:755:12)
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-721\out\test\page\ownScroll.test.js:961:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 980,
+    expected: 435,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
