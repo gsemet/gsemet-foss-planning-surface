@@ -60,7 +60,7 @@ Grade: 2
 - [ ] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` at `be19068`
+- [x] Local gates: `just check` at `be19068`; one release test failed once on a temporary file permission error and passed alone
 - [x] Review: approved at `be19068`
 - [ ] CI green
 
