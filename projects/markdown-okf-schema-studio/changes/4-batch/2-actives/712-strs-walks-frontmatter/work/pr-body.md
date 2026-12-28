@@ -28,6 +28,8 @@ Every one of the 245 scenarios of the frontmatter requirements now has a test ma
   - an update of the properties table dropped the keyboard focus from a frontmatter link, so its tooltip closed for good;
   - moving the keyboard focus to a link out of view scrolled the page and closed its tooltip at once.
 - Three requirement rows that contradicted the product are corrected, the behaviour unchanged: fields stay editable in Restricted Mode (two rows), and a save in progress delays a navigation by at most 1 second.
+- The requirement of the frontmatter link tooltips now also says what happens when a link out of view is focused, and when the table updates while a link has the focus.
+- Page tests of the frontmatter tooltips move to their own file, `test/page/runtimeFrontmatterTooltips.test.ts`.
 - Markers that named the wrong scenario are moved, and the scenarios that had no test have one.
 
 ## Impacts
@@ -40,9 +42,9 @@ Grade: 1. The product changes are confined to the properties table of the page: 
 
 ## Test plan
 
-- [ ] New or changed tests (the test of the product fix fails on the previous code)
-- [ ] Requirements: SwRS updated, markers in tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check`
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (with the product code of the base branch, the tests of the fixes fail; checked at `071b7e3f`)
+- [x] Requirements: SwRS updated, markers in tests, `just requirements-update`
+- [x] Changelog: user-facing lines under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at `071b7e3f`
+- [x] Review: approved at `071b7e3f`
+- [x] CI green at `071b7e3f`. The real VS Code jobs (integration, acceptance, stress) passed at `e1277d26`, before the branch was rebased; the product code of this change is the same.
