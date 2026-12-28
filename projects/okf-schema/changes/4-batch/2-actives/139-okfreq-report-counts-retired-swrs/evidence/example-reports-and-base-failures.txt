@@ -1,0 +1,22 @@
+Example reports, examples/okfreq-examples/dist: the Markdown report, before (HEAD) and after.
+
+-- Requirements: 4 (3 coverage targets)
+-- SwRS source coverage: 66.67% (2/3)
+-- SwRS test-link coverage: 66.67% (2/3)
+-- StRS test coverage: 0.0% (0/1)
++- Requirements: 3 (2 coverage targets)
++- SwRS source coverage: 100.0% (2/2)
++- SwRS test-link coverage: 100.0% (2/2)
++- StRS test coverage: 100.0% (1/1)
+-- Combined traceability: 66.67% (2/3)
++- Combined traceability: 100.0% (2/2)
+-| Core | Report export | Selecting rows and writing them as a *CSV* report for offline review. | 3 | 66.67% | 66.67% | 66.67% |
++| Core | Report export | Selecting rows and writing them as a *CSV* report for offline review. | 2 | 100.0% | 100.0% | 100.0% |
+-| Core | StRS | StRS-CORE-001 | A user exports a report | ❌ missing | 1/1 ✅ | 1/1 ✅ |
++| Core | StRS | StRS-CORE-001 | A user exports a report | ✅ covered | 1/1 ✅ | 1/1 ✅ |
+-| Core | SwRS | SwRS-CORE-003 | The export writes TSV output | ❌ missing | ❌ missing | S1, S2 |
+
+New and updated tests, run against the src of 0.23.0 (43f2217): the retired/exempt report test (3 modes),
+the before/after superseding test (3 modes), the configured lifecycle field test, the updated HTML state
+tests and the example test fail there. The surrogate-name test (stderr and stdout) passes on 43f2217 and
+fails on c75e4a6, the base of this branch: that fault came with CR-138.

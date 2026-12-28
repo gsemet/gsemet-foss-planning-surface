@@ -1,13 +1,13 @@
 # head tests against the base-branch script
-FAILED ..\..\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\727-check-main-paths-accepts-an-empty-sectio\work\scratch\verifier-base\test\build\test_check_main_paths.py::test_declared_path_without_a_written_path_fails[no section]
-FAILED ..\..\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\727-check-main-paths-accepts-an-empty-sectio\work\scratch\verifier-base\test\build\test_check_main_paths.py::test_declared_path_without_a_written_path_fails[empty section]
-FAILED ..\..\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\727-check-main-paths-accepts-an-empty-sectio\work\scratch\verifier-base\test\build\test_check_main_paths.py::test_declared_path_without_a_written_path_fails[no line in section]
-FAILED ..\..\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\727-check-main-paths-accepts-an-empty-sectio\work\scratch\verifier-base\test\build\test_check_main_paths.py::test_declared_path_without_a_written_path_fails[no heading for the path]
-FAILED ..\..\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\727-check-main-paths-accepts-an-empty-sectio\work\scratch\verifier-base\test\build\test_check_main_paths.py::test_declared_path_without_a_written_path_fails[paragraph only]
-FAILED ..\..\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\727-check-main-paths-accepts-an-empty-sectio\work\scratch\verifier-base\test\build\test_check_main_paths.py::test_declared_path_without_a_state_or_a_step_fails[no step]
-FAILED ..\..\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\727-check-main-paths-accepts-an-empty-sectio\work\scratch\verifier-base\test\build\test_check_main_paths.py::test_declared_path_without_a_state_or_a_step_fails[Option bullets only]
-FAILED ..\..\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\727-check-main-paths-accepts-an-empty-sectio\work\scratch\verifier-base\test\build\test_check_main_paths.py::test_declared_path_without_a_state_or_a_step_fails[no numbered state]
-FAILED ..\..\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\727-check-main-paths-accepts-an-empty-sectio\work\scratch\verifier-base\test\build\test_check_main_paths.py::test_declared_path_without_a_state_or_a_step_fails[unindented bullet only]
-FAILED ..\..\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\727-check-main-paths-accepts-an-empty-sectio\work\scratch\verifier-base\test\build\test_check_main_paths.py::test_only_the_path_without_steps_is_reported
-FAILED ..\..\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\727-check-main-paths-accepts-an-empty-sectio\work\scratch\verifier-base\test\build\test_check_main_paths.py::test_empty_path_does_not_borrow_the_steps_of_the_next_one
+FAILED test_declared_path_without_a_written_path_fails[no section]
+FAILED test_declared_path_without_a_written_path_fails[empty section]
+FAILED test_declared_path_without_a_written_path_fails[no line in section]
+FAILED test_declared_path_without_a_written_path_fails[no heading for the path]
+FAILED test_declared_path_without_a_written_path_fails[paragraph only]
+FAILED test_declared_path_without_a_state_or_a_step_fails[no step]
+FAILED test_declared_path_without_a_state_or_a_step_fails[Option bullets only]
+FAILED test_declared_path_without_a_state_or_a_step_fails[no numbered state]
+FAILED test_declared_path_without_a_state_or_a_step_fails[unindented bullet only]
+FAILED test_only_the_path_without_steps_is_reported
+FAILED test_empty_path_does_not_borrow_the_steps_of_the_next_one
 11 failed, 15 passed in 19.61s
