@@ -239,7 +239,18 @@ const live = (page) => page.evaluate(() => ({
     await select(page, `${CONTENT} table`);
     shown = await page.evaluate(() => window.getSelection().toString());
     clip = await clipboardAfterCtrlC(page);
-    record("C2 block selection active", clip, { plainIsShown: (clip["text/plain"] || "").replaceAll("\r\n", "\n") === shown.replaceAll("\r\n", "\n") });
+    record("C2 block selection active, keyboard Ctrl+C (block copy)", clip, { plain: mask(clip["text/plain"] || "") });
+    await sentinel(page);
+    await select(page, `${CONTENT} table`);
+    shown = await page.evaluate(() => window.getSelection().toString());
+    await page.waitForSelector("[data-sphinx-preview-block-selected]");
+    const menu = await page.evaluate(() => {
+      let out;
+      window.addEventListener("copy", (e) => { out = { "text/plain": e.clipboardData.getData("text/plain"), "text/html": e.clipboardData.getData("text/html"), prevented: String(e.defaultPrevented) }; }, { once: true });
+      document.execCommand("copy");
+      return out;
+    });
+    record("C2 block selection active, menu Copy", menu, { prevented: menu.prevented, plainIsShown: menu["text/plain"].replaceAll("\r\n", "\n") === shown.replaceAll("\r\n", "\n") });
     await page.context().close();
 
     page = await fresh(true);
@@ -324,18 +335,19 @@ const live = (page) => page.evaluate(() => ({
     await page.click(`${CONTENT} > p:last-of-type`);
     await page.waitForFunction(() => window.__posted.some((m) => m.type === "previewEditOpen"), undefined, { timeout: 15000 });
     const open = (await posted(page, "previewEditOpen"))[0];
-    await hostSays(page, { type: "previewEditOpened", requestId: open.requestId, clientRequestId: open.clientRequestId, editRequestId: open.editRequestId, ok: true, editable: true, text: "Closing line.\n", start: open.start, end: open.end, version: 1, fingerprint: "f" });
+    await hostSays(page, { type: "previewEditSource", documentId: open.documentId, revision: open.revision, requestId: open.requestId, editId: open.editId, originalText: "Closing line.\n" });
     const editor = await page.waitForSelector("textarea", { timeout: 8000 }).catch(() => null);
     if (editor) {
       await editor.focus();
+      await page.keyboard.press("Control+a");
       await page.keyboard.press("Control+v");
       await page.waitForFunction(() => window.__posted.some((m) => m.type === "previewPasteHtml"), undefined, { timeout: 8000 }).catch(() => undefined);
       const paste = (await posted(page, "previewPasteHtml"))[0];
       if (paste) {
         const md = htmlToMarkdown(paste.html);
-        record("C5 paste into the block editor (html sent to the host and its Markdown)", { "text/html": paste.html, markdown: md }, { markdown: mask(md) });
+        record("C5 paste into the block editor (html sent to the host and its Markdown)", { "text/html": paste.html, markdown: md }, { markdown: md.length, pasted: mask(md) });
       } else summary.c5 = "no previewPasteHtml posted";
-    } else summary.c5 = `no editor; message keys: ${Object.keys(open).join(",")}`;
+    } else summary.c5 = "no editor";
     summary.c5FromRawCopyHtml = mask(htmlToMarkdown(rawHtml)).slice(0, 700);
     await page.context().close();
 
