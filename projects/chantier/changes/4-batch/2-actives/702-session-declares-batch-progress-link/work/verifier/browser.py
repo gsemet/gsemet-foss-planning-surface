@@ -8,6 +8,7 @@ usage: uv run --offline --no-project --with playwright python -I browser.py \
 from __future__ import annotations
 
 import importlib.util
+import re
 import sys
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -35,6 +36,13 @@ try:
         page.on("response", lambda r: answers.append((r.status, r.url)))
         errors: list[str] = []
         page.on("pageerror", lambda x: errors.append(str(x)))
+        welcomes: list[str] = []
+
+        def socket(ws) -> None:
+            ws.on("framereceived", lambda f: welcomes.extend(
+                [f] if isinstance(f, str) and '"access"' in f else []))
+
+        page.on("websocket", socket)
         page.goto(address)
         page.get_by_text("mobile-app", exact=False).first.wait_for(state="attached", timeout=60000)
         page.wait_for_timeout(2500)
@@ -47,6 +55,10 @@ try:
         e.check("C7 final address ends #t3progress", final.endswith("#t3progress"))
         e.check("C7 final address holds no k and no key",
                 "k" not in query and w.state()["read_key"] not in final)
+        access = [re.findall(r'"access":\s*"(\w+)"', f) for f in welcomes]
+        print(f"  access in the socket's welcome frame(s): {access}")
+        e.check("C7 read-only mode: the socket opens with access read",
+                bool(access) and all(a == ["read"] for a in access))
         cookies = context.cookies()
         names = [c["name"] for c in cookies]
         print(f"  cookies: {names}")
