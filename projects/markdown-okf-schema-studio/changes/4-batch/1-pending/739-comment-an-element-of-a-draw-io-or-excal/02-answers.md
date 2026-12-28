@@ -55,3 +55,7 @@ Critic fixes to apply, no question (each change takes those that concern it):
 - draw.io: an arrow whose end has no visible state, or a free end without a terminal point, is not drawn (Core, C3, C4; replace "(a hidden one)" by a drawn example); count toward 500 only the arrows that are elements (C6); add to C3 an id shared by two cells and a group whose children are all hidden; a bare `<mxGraphModel>` is its one page whatever `:page:` asks (C9); name the document type case in "Still not offered", C13 and `docs/user/drawio.md`.
 
 Spec critic: ran on 2026-12-28; none again.
+
+## Owner approval of StRS-MDOKFSTUDIO-REVIEW-002 (2026-12-28)
+
+Asked by the Chief of Staff with both authored texts in front of the owner (the draw.io wording of CR-740, which covers Excalidraw). Owner's answer: "J'approuve". The texts are approved as written in the CR-740 specification. If draw.io is dropped, its mention is removed from them and the Excalidraw wording of CR-739 applies.

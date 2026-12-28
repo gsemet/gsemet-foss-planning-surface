@@ -35,3 +35,7 @@ Critic fixes to apply, no question (each change takes those that concern it):
 
 Spec critic: ran on 2026-12-28; none again.
 - drawing-elements-D8 (decided by the Griller, comment box only): of several `edgeLabel` children, an arrow without `value` quotes the first in the source that shows a text.
+
+## Owner approval of StRS-MDOKFSTUDIO-REVIEW-002 (2026-12-28)
+
+Asked by the Chief of Staff with both authored texts in front of the owner (the draw.io wording of CR-740, which covers Excalidraw). Owner's answer: "J'approuve". The texts are approved as written in the CR-740 specification. If draw.io is dropped, its mention is removed from them and the Excalidraw wording of CR-739 applies.
