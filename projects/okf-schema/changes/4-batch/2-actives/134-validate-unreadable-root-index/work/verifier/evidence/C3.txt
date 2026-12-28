@@ -1,0 +1,279 @@
+# C3: root index.md with date 2026-13-45; six commands, base then head
+
+## okf-schema validate --path kb
+[base] $ okf-schema validate --path kb
+Traceback (most recent call last): [frames cut]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: month must be in 1..12
+exit 1
+
+[head] $ okf-schema validate --path kb
+
+kb\index.md
+
+No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a value cannot be read: month must be in 1..12. Its keys, 'okf_version' included, are ignored. Fix: correct the value.
+exit 0
+
+  ok   okf-schema validate --path kb: no traceback (exit 0)
+
+## okf-schema lint --path kb --check
+[base] $ okf-schema lint --path kb --check
+Traceback (most recent call last): [frames cut]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: month must be in 1..12
+exit 1
+
+[head] $ okf-schema lint --path kb --check
+Would lint: kb\a.md
+
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a value cannot be read: month must be in 1..12. Its keys, 'okf_version' included, are ignored. Fix: correct the value.
+exit 1
+
+  ok   okf-schema lint --path kb --check: no traceback (exit 1)
+
+## okf-schema lint --path kb --diff
+[base] $ okf-schema lint --path kb --diff
+Traceback (most recent call last): [frames cut]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: month must be in 1..12
+exit 1
+
+[head] $ okf-schema lint --path kb --diff
+--- kb\a.md
++++ kb\a.md
+@@ -3,6 +3,8 @@
+ title: A
+ description: A concept.
+ generated: {by: "human:v", at: "2026-12-01T00:00:00Z"}
++links: []
++backlinks: []
+ ---
+ 
+ # A
+
+
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a value cannot be read: month must be in 1..12. Its keys, 'okf_version' included, are ignored. Fix: correct the value.
+exit 0
+
+  ok   okf-schema lint --path kb --diff: no traceback (exit 0)
+
+## okf-schema lint --path kb
+[base] $ okf-schema lint --path kb
+Traceback (most recent call last): [frames cut]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: month must be in 1..12
+exit 1
+
+[head] $ okf-schema lint --path kb
+Linted: kb\a.md
+Linted 1 file(s).
+
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a value cannot be read: month must be in 1..12. Its keys, 'okf_version' included, are ignored. Fix: correct the value.
+exit 0
+
+  ok   okf-schema lint --path kb: no traceback (exit 0)
+
+## okf-schema index --path kb
+[base] $ okf-schema index --path kb
+1 updated, 0 created, 0 unchanged, 0 skipped
+exit 0
+
+[head] $ okf-schema index --path kb
+1 updated, 0 created, 0 unchanged, 0 skipped
+exit 0
+
+  ok   okf-schema index --path kb: no traceback (exit 0)
+
+## okf-schema list --path kb
+[base] $ okf-schema list --path kb
+a.md  Concept  A
+exit 0
+
+[head] $ okf-schema list --path kb
+a.md  Concept  A
+exit 0
+
+  ok   okf-schema list --path kb: no traceback (exit 0)
+
+## okfkb validate kb
+[base] $ okfkb validate kb
+Traceback (most recent call last): [frames cut]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: month must be in 1..12
+exit 1
+
+[head] $ okfkb validate kb
+
+kb\index.md
+
+Validation passed (0 errors, 0 failing warnings, 1 warning(s) that do not fail).
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a value cannot be read: month must be in 1..12. Its keys, 'okf_version' included, are ignored. Fix: correct the value.
+exit 0
+
+  ok   okfkb validate kb: no traceback (exit 0)
+
+## okfkb update kb --check
+[base] $ okfkb update kb --check
+Traceback (most recent call last): [frames cut]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: month must be in 1..12
+exit 1
+
+[head] $ okfkb update kb --check
+Index: 1 updated, 0 created, 0 unchanged, 0 skipped
+Would lint: kb\a.md
+
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a value cannot be read: month must be in 1..12. Its keys, 'okf_version' included, are ignored. Fix: correct the value.
+exit 1
+
+  ok   okfkb update kb --check: no traceback (exit 1)
+
+## okfkb update kb --diff
+[base] $ okfkb update kb --diff
+Traceback (most recent call last): [frames cut]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: month must be in 1..12
+exit 1
+
+[head] $ okfkb update kb --diff
+Index: 1 updated, 0 created, 0 unchanged, 0 skipped
+--- kb\a.md
++++ kb\a.md
+@@ -3,6 +3,8 @@
+ title: A
+ description: A concept.
+ generated: {by: "human:v", at: "2026-12-01T00:00:00Z"}
++links: []
++backlinks: []
+ ---
+ 
+ # A
+
+
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a value cannot be read: month must be in 1..12. Its keys, 'okf_version' included, are ignored. Fix: correct the value.
+exit 0
+
+  ok   okfkb update kb --diff: no traceback (exit 0)
+
+## okfkb update kb
+[base] $ okfkb update kb
+Traceback (most recent call last): [frames cut]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: month must be in 1..12
+exit 1
+
+[head] $ okfkb update kb
+Index: 1 updated, 0 created, 0 unchanged, 0 skipped
+Linted: kb\a.md
+Linted 1 file(s).
+
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a value cannot be read: month must be in 1..12. Its keys, 'okf_version' included, are ignored. Fix: correct the value.
+exit 0
+
+  ok   okfkb update kb: no traceback (exit 0)
+
+## okf-schema kb validate kb
+[base] $ okf-schema kb validate kb
+Traceback (most recent call last): [frames cut]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: month must be in 1..12
+exit 1
+
+[head] $ okf-schema kb validate kb
+
+kb\index.md
+
+Validation passed (0 errors, 0 failing warnings, 1 warning(s) that do not fail).
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a value cannot be read: month must be in 1..12. Its keys, 'okf_version' included, are ignored. Fix: correct the value.
+exit 0
+
+  ok   okf-schema kb validate kb: no traceback (exit 0)
+
+# other commands that read a bundle: a traceback at head only would be a regression
+[base] $ okf-schema stats --path kb
+2 files · 1 concept · 1 type · 191 bytes
+  Health: 100% — all clear
+exit 0
+
+[head] $ okf-schema stats --path kb
+2 files · 1 concept · 1 type · 191 bytes
+  Health: 100% — all clear
+exit 0
+
+  ok   okf-schema stats --path kb: no new traceback (base False, head False)
+[base] $ okf-schema backlinks --help
+Usage: okf-schema backlinks [OPTIONS] TARGETS...
+
+  List all concepts that link to the given target concept(s).
+
+  One line is printed per backlink in the form ``target ← source``. Multiple
+  target paths may be provided.  The ``.md`` extension is optional and will be
+  added automatically if omitted.
+
+  Args:     ctx:         Active Click command context.     bundle_path:
+  Root directory of the bundle to inspect.     targets:         Bundle-
+  relative target paths whose backlinks should be listed.
+
+  Examples:     okf-schema backlinks --path bundle concepts/clock
+
+Options:
+  --path DIRECTORY  Root directory of the OKF bundle.  [required]
+  -h, --help        Show this message and exit.
+exit 0
+
+[head] $ okf-schema backlinks --help
+Usage: okf-schema backlinks [OPTIONS] TARGETS...
+
+  List all concepts that link to the given target concept(s).
+
+  One line is printed per backlink in the form ``target ← source``. Multiple
+  target paths may be provided.  The ``.md`` extension is optional and will be
+  added automatically if omitted.
+
+  Args:     ctx:         Active Click command context.     bundle_path:
+  Root directory of the bundle to inspect.     targets:         Bundle-
+  relative target paths whose backlinks should be listed.
+
+  Examples:     okf-schema backlinks --path bundle concepts/clock
+
+Options:
+  --path DIRECTORY  Root directory of the OKF bundle.  [required]
+  -h, --help        Show this message and exit.
+exit 0
+
+  ok   okf-schema backlinks --help: no new traceback (base False, head False)
+[base] $ okfkb query kb
+Error: Invalid filter term 'kb' (expected key:value).
+exit 1
+
+[head] $ okfkb query kb
+Error: Invalid filter term 'kb' (expected key:value).
+exit 1
+
+  ok   okfkb query kb: no new traceback (base False, head False)
+[base] $ okfkb search kb Text
+No matching nodes.
+exit 0
+
+[head] $ okfkb search kb Text
+No matching nodes.
+exit 0
+
+  ok   okfkb search kb Text: no new traceback (base False, head False)
+[base] $ okfkb read kb concepts
+Error: Unknown tier 'kb'. Valid tiers: concepts, experiments, findings, playbooks, hypotheses, outcomes, principles, reference, structures.
+exit 1
+
+[head] $ okfkb read kb concepts
+Error: Unknown tier 'kb'. Valid tiers: concepts, experiments, findings, playbooks, hypotheses, outcomes, principles, reference, structures.
+exit 1
+
+  ok   okfkb read kb concepts: no new traceback (base False, head False)
+checks failed: 0
