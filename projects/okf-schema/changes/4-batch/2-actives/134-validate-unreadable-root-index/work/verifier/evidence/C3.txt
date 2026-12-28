@@ -10,9 +10,9 @@ exit 1
 [head] $ okf-schema validate --path kb
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a value cannot be read: month must be in 1..12. Its keys, 'okf_version' included, are ignored. Fix: correct the value.
 
 No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a value cannot be read: month must be in 1..12. Its keys, 'okf_version' included, are ignored. Fix: correct the value.
 exit 0
 
   ok   okf-schema validate --path kb: no traceback (exit 0)
@@ -109,9 +109,9 @@ exit 1
 [head] $ okfkb validate kb
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a value cannot be read: month must be in 1..12. Its keys, 'okf_version' included, are ignored. Fix: correct the value.
 
 Validation passed (0 errors, 0 failing warnings, 1 warning(s) that do not fail).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a value cannot be read: month must be in 1..12. Its keys, 'okf_version' included, are ignored. Fix: correct the value.
 exit 0
 
   ok   okfkb validate kb: no traceback (exit 0)
@@ -189,9 +189,9 @@ exit 1
 [head] $ okf-schema kb validate kb
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a value cannot be read: month must be in 1..12. Its keys, 'okf_version' included, are ignored. Fix: correct the value.
 
 Validation passed (0 errors, 0 failing warnings, 1 warning(s) that do not fail).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a value cannot be read: month must be in 1..12. Its keys, 'okf_version' included, are ignored. Fix: correct the value.
 exit 0
 
   ok   okf-schema kb validate kb: no traceback (exit 0)

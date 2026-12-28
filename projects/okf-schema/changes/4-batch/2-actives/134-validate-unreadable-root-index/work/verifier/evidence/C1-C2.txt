@@ -12,9 +12,9 @@ exit 0
 [head] $ okf-schema validate --path kb
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: invalid YAML at line 3: expected ',' or ']', but got '<stream end>'. Its keys, 'okf_version' included, are ignored. Fix: correct the YAML at that line.
 
 No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: invalid YAML at line 3: expected ',' or ']', but got '<stream end>'. Its keys, 'okf_version' included, are ignored. Fix: correct the YAML at that line.
 exit 0
 
 [head] $ okf-schema validate --path kb --strict
@@ -43,9 +43,9 @@ exit 0
 [head] $ okf-schema validate --path kb
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: invalid YAML at line 3: found duplicate key "okf_version" with value "0.3" (original value: "0.3"). Its keys, 'okf_version' included, are ignored. Fix: correct the YAML at that line.
 
 No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: invalid YAML at line 3: found duplicate key "okf_version" with value "0.3" (original value: "0.3"). Its keys, 'okf_version' included, are ignored. Fix: correct the YAML at that line.
 exit 0
 
 [head] $ okf-schema validate --path kb --strict
@@ -74,9 +74,9 @@ exit 0
 [head] $ okf-schema validate --path kb
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: it is a list, not a mapping. Its keys, 'okf_version' included, are ignored. Fix: write 'key: value' lines, such as 'okf_version: "0.3"'.
 
 No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: it is a list, not a mapping. Its keys, 'okf_version' included, are ignored. Fix: write 'key: value' lines, such as 'okf_version: "0.3"'.
 exit 0
 
 [head] $ okf-schema validate --path kb --strict
@@ -105,9 +105,9 @@ exit 0
 [head] $ okf-schema validate --path kb
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: it is a text, not a mapping. Its keys, 'okf_version' included, are ignored. Fix: write 'key: value' lines, such as 'okf_version: "0.3"'.
 
 No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: it is a text, not a mapping. Its keys, 'okf_version' included, are ignored. Fix: write 'key: value' lines, such as 'okf_version: "0.3"'.
 exit 0
 
 [head] $ okf-schema validate --path kb --strict
@@ -136,9 +136,9 @@ exit 0
 [head] $ okf-schema validate --path kb
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: it is a single value, not a mapping. Its keys, 'okf_version' included, are ignored. Fix: write 'key: value' lines, such as 'okf_version: "0.3"'.
 
 No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: it is a single value, not a mapping. Its keys, 'okf_version' included, are ignored. Fix: write 'key: value' lines, such as 'okf_version: "0.3"'.
 exit 0
 
 [head] $ okf-schema validate --path kb --strict
@@ -171,9 +171,9 @@ exit 1
 [head] $ okf-schema validate --path kb
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a value cannot be read: month must be in 1..12. Its keys, 'okf_version' included, are ignored. Fix: correct the value.
 
 No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a value cannot be read: month must be in 1..12. Its keys, 'okf_version' included, are ignored. Fix: correct the value.
 exit 0
 
 [head] $ okf-schema validate --path kb --strict
@@ -202,9 +202,9 @@ exit 0
 [head] $ okf-schema validate --path kb
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: the block is never closed. Its keys, 'okf_version' included, are ignored. Fix: add a line '---' after the last key.
 
 No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: the block is never closed. Its keys, 'okf_version' included, are ignored. Fix: add a line '---' after the last key.
 exit 0
 
 [head] $ okf-schema validate --path kb --strict
@@ -233,9 +233,9 @@ exit 0
 [head] $ okf-schema validate --path kb
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: the block is never closed. Its keys, 'okf_version' included, are ignored. Fix: add a line '---' after the last key.
 
 No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: the block is never closed. Its keys, 'okf_version' included, are ignored. Fix: add a line '---' after the last key.
 exit 0
 
 [head] $ okf-schema validate --path kb --strict
@@ -264,9 +264,9 @@ exit 0
 [head] $ okf-schema validate --path kb
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a byte order mark stands before the first '---'. Its keys, 'okf_version' included, are ignored. Fix: save the file as UTF-8 without it.
 
 No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a byte order mark stands before the first '---'. Its keys, 'okf_version' included, are ignored. Fix: save the file as UTF-8 without it.
 exit 0
 
 [head] $ okf-schema validate --path kb --strict
@@ -295,9 +295,9 @@ exit 0
 [head] $ okf-schema validate --path kb
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a byte order mark stands before the first '---'. Its keys, 'okf_version' included, are ignored. Fix: save the file as UTF-8 without it.
 
 No errors, but the bundle does not follow OKF 0.3 (1 warning(s)).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a byte order mark stands before the first '---'. Its keys, 'okf_version' included, are ignored. Fix: save the file as UTF-8 without it.
 exit 0
 
 [head] $ okf-schema validate --path kb --strict
@@ -348,9 +348,9 @@ exit 0
 [head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/a.md --input kb/b.md
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: invalid YAML at line 3: expected ',' or ']', but got '<stream end>'. Its keys, 'okf_version' included, are ignored. Fix: correct the YAML at that line.
 
 Validation passed: 1 warning(s).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: invalid YAML at line 3: expected ',' or ']', but got '<stream end>'. Its keys, 'okf_version' included, are ignored. Fix: correct the YAML at that line.
 exit 0
 
 [head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/a.md --input kb/b.md --strict
@@ -363,22 +363,26 @@ exit 1
 
   ok   invalid-yaml: one W25, no W24 (['W25'])
   ok   invalid-yaml: validate-md exit 0 / strict 1 (got 0/1)
-[head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/**/*.md
-Usage: okf-schema validate-md [OPTIONS]
-Try 'okf-schema validate-md --help' for help.
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/index.md --input kb/a.md --input kb/b.md
 
-Error: Got unexpected extra arguments (kb\b.md kb\index.md)
-exit 2
+kb\index.md
+  ERROR   [E1] File 'kb\index.md' has unparseable YAML frontmatter
 
-  FAIL invalid-yaml: index among inputs: one W25 ([])
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: invalid YAML at line 3: expected ',' or ']', but got '<stream end>'. Its keys, 'okf_version' included, are ignored. Fix: correct the YAML at that line.
+
+Validation failed: 1 error(s), 1 warning(s).
+exit 1
+
+  ok   invalid-yaml: index among inputs: one W25 (['E1', 'W25'])
 
 ## duplicate-key
 [head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/a.md --input kb/b.md
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: invalid YAML at line 3: found duplicate key "okf_version" with value "0.3" (original value: "0.3"). Its keys, 'okf_version' included, are ignored. Fix: correct the YAML at that line.
 
 Validation passed: 1 warning(s).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: invalid YAML at line 3: found duplicate key "okf_version" with value "0.3" (original value: "0.3"). Its keys, 'okf_version' included, are ignored. Fix: correct the YAML at that line.
 exit 0
 
 [head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/a.md --input kb/b.md --strict
@@ -391,22 +395,26 @@ exit 1
 
   ok   duplicate-key: one W25, no W24 (['W25'])
   ok   duplicate-key: validate-md exit 0 / strict 1 (got 0/1)
-[head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/**/*.md
-Usage: okf-schema validate-md [OPTIONS]
-Try 'okf-schema validate-md --help' for help.
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/index.md --input kb/a.md --input kb/b.md
 
-Error: Got unexpected extra arguments (kb\b.md kb\index.md)
-exit 2
+kb\index.md
+  ERROR   [E1] File 'kb\index.md' has unparseable YAML frontmatter
 
-  FAIL duplicate-key: index among inputs: one W25 ([])
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: invalid YAML at line 3: found duplicate key "okf_version" with value "0.3" (original value: "0.3"). Its keys, 'okf_version' included, are ignored. Fix: correct the YAML at that line.
+
+Validation failed: 1 error(s), 1 warning(s).
+exit 1
+
+  ok   duplicate-key: index among inputs: one W25 (['E1', 'W25'])
 
 ## list
 [head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/a.md --input kb/b.md
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: it is a list, not a mapping. Its keys, 'okf_version' included, are ignored. Fix: write 'key: value' lines, such as 'okf_version: "0.3"'.
 
 Validation passed: 1 warning(s).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: it is a list, not a mapping. Its keys, 'okf_version' included, are ignored. Fix: write 'key: value' lines, such as 'okf_version: "0.3"'.
 exit 0
 
 [head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/a.md --input kb/b.md --strict
@@ -419,22 +427,26 @@ exit 1
 
   ok   list: one W25, no W24 (['W25'])
   ok   list: validate-md exit 0 / strict 1 (got 0/1)
-[head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/**/*.md
-Usage: okf-schema validate-md [OPTIONS]
-Try 'okf-schema validate-md --help' for help.
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/index.md --input kb/a.md --input kb/b.md
 
-Error: Got unexpected extra arguments (kb\b.md kb\index.md)
-exit 2
+kb\index.md
+  ERROR   [E1] File 'kb\index.md' has unparseable YAML frontmatter
 
-  FAIL list: index among inputs: one W25 ([])
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: it is a list, not a mapping. Its keys, 'okf_version' included, are ignored. Fix: write 'key: value' lines, such as 'okf_version: "0.3"'.
+
+Validation failed: 1 error(s), 1 warning(s).
+exit 1
+
+  ok   list: index among inputs: one W25 (['E1', 'W25'])
 
 ## text
 [head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/a.md --input kb/b.md
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: it is a text, not a mapping. Its keys, 'okf_version' included, are ignored. Fix: write 'key: value' lines, such as 'okf_version: "0.3"'.
 
 Validation passed: 1 warning(s).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: it is a text, not a mapping. Its keys, 'okf_version' included, are ignored. Fix: write 'key: value' lines, such as 'okf_version: "0.3"'.
 exit 0
 
 [head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/a.md --input kb/b.md --strict
@@ -447,22 +459,26 @@ exit 1
 
   ok   text: one W25, no W24 (['W25'])
   ok   text: validate-md exit 0 / strict 1 (got 0/1)
-[head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/**/*.md
-Usage: okf-schema validate-md [OPTIONS]
-Try 'okf-schema validate-md --help' for help.
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/index.md --input kb/a.md --input kb/b.md
 
-Error: Got unexpected extra arguments (kb\b.md kb\index.md)
-exit 2
+kb\index.md
+  ERROR   [E1] File 'kb\index.md' has unparseable YAML frontmatter
 
-  FAIL text: index among inputs: one W25 ([])
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: it is a text, not a mapping. Its keys, 'okf_version' included, are ignored. Fix: write 'key: value' lines, such as 'okf_version: "0.3"'.
+
+Validation failed: 1 error(s), 1 warning(s).
+exit 1
+
+  ok   text: index among inputs: one W25 (['E1', 'W25'])
 
 ## number
 [head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/a.md --input kb/b.md
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: it is a single value, not a mapping. Its keys, 'okf_version' included, are ignored. Fix: write 'key: value' lines, such as 'okf_version: "0.3"'.
 
 Validation passed: 1 warning(s).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: it is a single value, not a mapping. Its keys, 'okf_version' included, are ignored. Fix: write 'key: value' lines, such as 'okf_version: "0.3"'.
 exit 0
 
 [head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/a.md --input kb/b.md --strict
@@ -475,22 +491,26 @@ exit 1
 
   ok   number: one W25, no W24 (['W25'])
   ok   number: validate-md exit 0 / strict 1 (got 0/1)
-[head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/**/*.md
-Usage: okf-schema validate-md [OPTIONS]
-Try 'okf-schema validate-md --help' for help.
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/index.md --input kb/a.md --input kb/b.md
 
-Error: Got unexpected extra arguments (kb\b.md kb\index.md)
-exit 2
+kb\index.md
+  ERROR   [E1] File 'kb\index.md' has unparseable YAML frontmatter
 
-  FAIL number: index among inputs: one W25 ([])
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: it is a single value, not a mapping. Its keys, 'okf_version' included, are ignored. Fix: write 'key: value' lines, such as 'okf_version: "0.3"'.
+
+Validation failed: 1 error(s), 1 warning(s).
+exit 1
+
+  ok   number: index among inputs: one W25 (['E1', 'W25'])
 
 ## bad-date
 [head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/a.md --input kb/b.md
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a value cannot be read: month must be in 1..12. Its keys, 'okf_version' included, are ignored. Fix: correct the value.
 
 Validation passed: 1 warning(s).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a value cannot be read: month must be in 1..12. Its keys, 'okf_version' included, are ignored. Fix: correct the value.
 exit 0
 
 [head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/a.md --input kb/b.md --strict
@@ -503,22 +523,26 @@ exit 1
 
   ok   bad-date: one W25, no W24 (['W25'])
   ok   bad-date: validate-md exit 0 / strict 1 (got 0/1)
-[head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/**/*.md
-Usage: okf-schema validate-md [OPTIONS]
-Try 'okf-schema validate-md --help' for help.
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/index.md --input kb/a.md --input kb/b.md
 
-Error: Got unexpected extra arguments (kb\b.md kb\index.md)
-exit 2
+kb\index.md
+  ERROR   [E1] File 'kb\index.md' has unparseable YAML frontmatter
 
-  FAIL bad-date: index among inputs: one W25 ([])
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a value cannot be read: month must be in 1..12. Its keys, 'okf_version' included, are ignored. Fix: correct the value.
+
+Validation failed: 1 error(s), 1 warning(s).
+exit 1
+
+  ok   bad-date: index among inputs: one W25 (['E1', 'W25'])
 
 ## never-closed
 [head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/a.md --input kb/b.md
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: the block is never closed. Its keys, 'okf_version' included, are ignored. Fix: add a line '---' after the last key.
 
 Validation passed: 1 warning(s).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: the block is never closed. Its keys, 'okf_version' included, are ignored. Fix: add a line '---' after the last key.
 exit 0
 
 [head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/a.md --input kb/b.md --strict
@@ -531,22 +555,26 @@ exit 1
 
   ok   never-closed: one W25, no W24 (['W25'])
   ok   never-closed: validate-md exit 0 / strict 1 (got 0/1)
-[head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/**/*.md
-Usage: okf-schema validate-md [OPTIONS]
-Try 'okf-schema validate-md --help' for help.
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/index.md --input kb/a.md --input kb/b.md
 
-Error: Got unexpected extra arguments (kb\b.md kb\index.md)
-exit 2
+kb\index.md
+  WARNING [W19] File 'kb\index.md' is not a concept: it has no YAML frontmatter. It is left out of the bundle's relations (list, search, graph, backlinks, indexes). Fix: add frontmatter with a 'type' field to make it a concept.
 
-  FAIL never-closed: index among inputs: one W25 ([])
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: the block is never closed. Its keys, 'okf_version' included, are ignored. Fix: add a line '---' after the last key.
+
+Validation passed: 2 warning(s).
+exit 0
+
+  ok   never-closed: index among inputs: one W25 (['W19', 'W25'])
 
 ## never-closed-blank
 [head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/a.md --input kb/b.md
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: the block is never closed. Its keys, 'okf_version' included, are ignored. Fix: add a line '---' after the last key.
 
 Validation passed: 1 warning(s).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: the block is never closed. Its keys, 'okf_version' included, are ignored. Fix: add a line '---' after the last key.
 exit 0
 
 [head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/a.md --input kb/b.md --strict
@@ -559,22 +587,26 @@ exit 1
 
   ok   never-closed-blank: one W25, no W24 (['W25'])
   ok   never-closed-blank: validate-md exit 0 / strict 1 (got 0/1)
-[head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/**/*.md
-Usage: okf-schema validate-md [OPTIONS]
-Try 'okf-schema validate-md --help' for help.
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/index.md --input kb/a.md --input kb/b.md
 
-Error: Got unexpected extra arguments (kb\b.md kb\index.md)
-exit 2
+kb\index.md
+  WARNING [W19] File 'kb\index.md' is not a concept: it has no YAML frontmatter. It is left out of the bundle's relations (list, search, graph, backlinks, indexes). Fix: add frontmatter with a 'type' field to make it a concept.
 
-  FAIL never-closed-blank: index among inputs: one W25 ([])
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: the block is never closed. Its keys, 'okf_version' included, are ignored. Fix: add a line '---' after the last key.
+
+Validation passed: 2 warning(s).
+exit 0
+
+  ok   never-closed-blank: index among inputs: one W25 (['W19', 'W25'])
 
 ## bom
 [head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/a.md --input kb/b.md
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a byte order mark stands before the first '---'. Its keys, 'okf_version' included, are ignored. Fix: save the file as UTF-8 without it.
 
 Validation passed: 1 warning(s).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a byte order mark stands before the first '---'. Its keys, 'okf_version' included, are ignored. Fix: save the file as UTF-8 without it.
 exit 0
 
 [head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/a.md --input kb/b.md --strict
@@ -587,22 +619,26 @@ exit 1
 
   ok   bom: one W25, no W24 (['W25'])
   ok   bom: validate-md exit 0 / strict 1 (got 0/1)
-[head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/**/*.md
-Usage: okf-schema validate-md [OPTIONS]
-Try 'okf-schema validate-md --help' for help.
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/index.md --input kb/a.md --input kb/b.md
 
-Error: Got unexpected extra arguments (kb\b.md kb\index.md)
-exit 2
+kb\index.md
+  WARNING [W19] File 'kb\index.md' is not a concept: it has no YAML frontmatter. It is left out of the bundle's relations (list, search, graph, backlinks, indexes). Fix: add frontmatter with a 'type' field to make it a concept.
 
-  FAIL bom: index among inputs: one W25 ([])
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a byte order mark stands before the first '---'. Its keys, 'okf_version' included, are ignored. Fix: save the file as UTF-8 without it.
+
+Validation passed: 2 warning(s).
+exit 0
+
+  ok   bom: index among inputs: one W25 (['W19', 'W25'])
 
 ## bom-unknown-version
 [head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/a.md --input kb/b.md
 
 kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a byte order mark stands before the first '---'. Its keys, 'okf_version' included, are ignored. Fix: save the file as UTF-8 without it.
 
 Validation passed: 1 warning(s).
-  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a byte order mark stands before the first '---'. Its keys, 'okf_version' included, are ignored. Fix: save the file as UTF-8 without it.
 exit 0
 
 [head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/a.md --input kb/b.md --strict
@@ -615,33 +651,27 @@ exit 1
 
   ok   bom-unknown-version: one W25, no W24 (['W25'])
   ok   bom-unknown-version: validate-md exit 0 / strict 1 (got 0/1)
-[head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/**/*.md
-Usage: okf-schema validate-md [OPTIONS]
-Try 'okf-schema validate-md --help' for help.
+[head] $ okf-schema validate-md --schemas-dir kb/_schema --bundle-root kb --input kb/index.md --input kb/a.md --input kb/b.md
 
-Error: Got unexpected extra arguments (kb\b.md kb\index.md)
-exit 2
+kb\index.md
+  WARNING [W19] File 'kb\index.md' is not a concept: it has no YAML frontmatter. It is left out of the bundle's relations (list, search, graph, backlinks, indexes). Fix: add frontmatter with a 'type' field to make it a concept.
 
-  FAIL bom-unknown-version: index among inputs: one W25 ([])
+kb\index.md
+  WARNING [W25] File 'kb\index.md' has frontmatter that cannot be read: a byte order mark stands before the first '---'. Its keys, 'okf_version' included, are ignored. Fix: save the file as UTF-8 without it.
+
+Validation passed: 2 warning(s).
+exit 0
+
+  ok   bom-unknown-version: index among inputs: one W25 (['W19', 'W25'])
 
 ## control: a readable unknown version gives W24 and no W25
 [head] $ okf-schema validate --path kb
 
 kb\index.md
+  WARNING [W24] File 'kb\index.md' declares okf_version '9.9', which is not a version this tool knows (known versions: "0.1", "0.2", "0.3"). The OKF 0.3 rules were applied. Fix: write 'okf_version: "0.3"' in the frontmatter of the root index.md, or the older version the bundle was written for.
 
 Bundle is conformant (1 warning(s)).
-  WARNING [W24] File 'kb\index.md' declares okf_version '9.9', which is not a version this tool knows (known versions: "0.1", "0.2", "0.3"). The OKF 0.3 rules were applied. Fix: write 'okf_version: "0.3"' in the frontmatter of the root index.md, or the older version the bundle was written for.
 exit 0
 
   ok   control: W24 alone (['W24'])
-checks failed: 10
-- invalid-yaml: index among inputs: one W25 ([])
-- duplicate-key: index among inputs: one W25 ([])
-- list: index among inputs: one W25 ([])
-- text: index among inputs: one W25 ([])
-- number: index among inputs: one W25 ([])
-- bad-date: index among inputs: one W25 ([])
-- never-closed: index among inputs: one W25 ([])
-- never-closed-blank: index among inputs: one W25 ([])
-- bom: index among inputs: one W25 ([])
-- bom-unknown-version: index among inputs: one W25 ([])
+checks failed: 0
