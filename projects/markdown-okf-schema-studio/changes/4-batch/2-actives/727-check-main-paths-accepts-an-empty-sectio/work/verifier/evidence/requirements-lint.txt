@@ -1,0 +1,15 @@
+# just requirements-lint at 3c37a9b: exit=0
+uv run --no-sync --group requirements okfreq validate requirements --check-links --project-root .
+754 requirements, 0 errors, 44 warnings
+uv run --no-sync --group requirements python scripts/requirements_log.py --check requirements/tiers/log.md
+uv run --no-sync --group requirements okfreq lint requirements --check --check-links --project-root .
+0 indexes would change
+0 requirement OKF projections would change
+uv run --no-sync --group requirements okfreq update-coverage requirements --check
+0 files would change
+uv run --no-sync --group requirements python scripts/check_main_paths.py requirements
+main paths: 108 StRS checked, 757 SwRS citations, all valid
+uv run --no-sync --group requirements python scripts/check_requirement_wording.py --strict requirements
+requirement wording: 752 requirements checked, 2 warnings (one-shall and description-length block, the other rules warn), 0 exceptions applied
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ run check:diagrams
+use case diagrams: 108 StRS checked, all parse (Mermaid 12.4.1)
