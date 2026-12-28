@@ -1,0 +1,31 @@
+Studio requirements, git archive of origin/main c055fb2f, read with report() of okfreq 0.23.0 (43f2217) and of this worktree.
+Every use case (108 lines) and the totals were compared; only these lines differ.
+
+2,3c2,3
+< requirements 754 targets 642 tested 640 (99.69 %)
+< use cases covered 102 of 108
+---
+> requirements 752 targets 640 tested 640 (100.0 %)
+> use cases covered 108 of 108
+5c5
+< StRS-MDOKFSTUDIO-DELIV-002 missing
+---
+> StRS-MDOKFSTUDIO-DELIV-002 covered
+46c46
+< StRS-MDOKFSTUDIO-GFM-001 missing
+---
+> StRS-MDOKFSTUDIO-GFM-001 covered
+61c61
+< StRS-MDOKFSTUDIO-PREVIEW-001 missing
+---
+> StRS-MDOKFSTUDIO-PREVIEW-001 covered
+99,100c99,100
+< StRS-MDOKFSTUDIO-TRUST-005 missing
+< StRS-MDOKFSTUDIO-TRUST-006 missing
+---
+> StRS-MDOKFSTUDIO-TRUST-005 covered
+> StRS-MDOKFSTUDIO-TRUST-006 covered
+102c102
+< StRS-MDOKFSTUDIO-WORK-001 missing
+---
+> StRS-MDOKFSTUDIO-WORK-001 covered
