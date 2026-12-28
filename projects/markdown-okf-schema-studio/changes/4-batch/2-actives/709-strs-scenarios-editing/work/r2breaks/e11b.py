@@ -1,0 +1,1 @@
+BREAKS = [('plain-enter-finishes', 'src/page/features/blockSourceEditor.ts', 'event.key === "Enter" && (event.metaKey || event.ctrlKey)', 'event.key === "Enter"', ['page/blockReq.requirements.test.ts'])]
