@@ -1,25 +1,19 @@
-# CR-705 rebase onto CR-704 (dc467904)
+# CR-705 rebase onto CR-704 (6d50673c, holds main ef8600c1)
 
-- Result: `git rebase --onto dc467904 b1ebb33d` finished: 4 commits (`f0ff1e99`, `4fe7ede6`, `ba84b35a`, `ade5c2fd`), head `ade5c2fd`, messages unchanged, no merge commit, clean tree. Not pushed.
+- Result: `git rebase --onto 6d50673c dc467904` finished: 4 commits (`3a838623`, `ef84ccdc`, `9079e3be`, `aae4aef3`), head `aae4aef3`, messages unchanged, no merge commit, clean tree. Not pushed.
 - Gate (the one the order names): `npm run compile && node --test out/test/site/howWeTest.test.js`: pass (13 of 13).
-- Not run: `just check`, walks, other tests (the order excludes them), so UNVERIFIED on this head.
+- Requirements log: `requirements_log.py --check requirements/tiers/log.md`: passed.
+- Not run: `just check`, `just requirements-lint`, walks, other tests, so UNVERIFIED on this head.
 - open: none
 
-## Commit 2 (`8deddbad`, now `4fe7ede6`): docs/how-we-test.md
+## Commit 2 (`4fe7ede6`, now `ef84ccdc`): docs/how-we-test.md
 
-- Conflict: CR-704 put "Groups with acceptance files:" back on one line. Kept this CR's list, on one line, with the eight groups (`block-editing` and `palette-slash` added).
-- `git range-diff`: the other three commits are identical; this one differs only in the line it replaces.
+- Conflict: main added the embed walks paragraph just before "The walks of the use case paths"; this CR added "or two for a long one (...)" to that sentence. Kept both: main's embed paragraph, then this CR's sentence.
+- The "Groups with acceptance files:" line is one line with the eight groups of `ci.yml`'s matrix (no conflict on it this time).
+- `git range-diff`: the other three commits are identical.
 
-# Earlier record: rebase onto CR-704 (b1ebb33d, head then `f4e8ea80`)
+# Earlier records
 
-`tsc --noEmit`, `requirements_log.py --check` and `just requirements-lint` passed there; no tests run.
-
-- Commit 1, CHANGELOG.md "Unreleased": this CR's one-Undo line first, then CR-704's two lines, then CR-703's.
-- Commit 2, `test/walks/bench.ts`: CR-705's structure kept (one page per preview, `reopen`, edit keys, Undo history, file dialog, round trip), CR-704's additions moved into it. One settings method (`changeSettings`; the two calls in `editing.test.ts` use it) and one settings subscription.
-- Commit 2, `ci.yml` job `acceptance`: eight shards in `e2eGroups.ts` order. `test_workflows.py`: per-shard evaluation (`_run_if`), CR-704's `_shard_minutes` dropped.
-- Commit 2, `how-we-test.md`: both acceptance paragraphs, one groups line. `project.guidelines.md` "Benches": both sides' lists joined. `log.md`: missing blank line added.
-- Commit 4: limits, comments and `test_workflows.py` as CR-704's; only the matrix line differs from the base.
-
-# Earlier record: rebase on origin/main (`1b846272`, head then `e35a284d`)
-
-`just check` passed there on the second run (first run: one `commentRestyle` failure, then 3 of 3 alone). Conflicts were CHANGELOG.md, `ci.yml`, `bench.ts`, `project.guidelines.md` and `how-we-test.md`, all resolved keeping both sides.
+- Onto CR-704 `dc467904` (head `ade5c2fd`): one conflict, the groups line of `how-we-test.md`, kept on one line with eight groups; gate passed 13 of 13.
+- Onto CR-704 `b1ebb33d` (head `f4e8ea80`): `tsc --noEmit`, the log check and `just requirements-lint` passed; no tests run. CHANGELOG.md, `bench.ts`, `ci.yml` (eight shards), `test_workflows.py`, `how-we-test.md`, `project.guidelines.md` and `log.md` resolved keeping both sides.
+- On origin/main `1b846272` (head `e35a284d`): `just check` passed on the second run (first: one `commentRestyle` failure, then 3 of 3 alone).
