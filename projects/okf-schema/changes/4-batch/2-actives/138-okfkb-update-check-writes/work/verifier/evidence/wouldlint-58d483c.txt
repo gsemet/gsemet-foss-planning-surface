@@ -1,0 +1,7 @@
+SHA 58d483c3353a811aa1180527cdd85974afc6d475, script work/verifier/probe_wouldlint.py
+(clean updated bundle, then old.md marked superseded_by new.md)
+
+check exit 1 ['Superseded links rewritten: 1', '  concepts/src.md: concepts/old.md → concepts/new.md']
+real exit 0 changed ['concepts/new.md', 'concepts/old.md', 'concepts/src.md']
+
+No "Would lint:" line; the real run also changes new.md and old.md.

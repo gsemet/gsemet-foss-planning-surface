@@ -13,9 +13,7 @@ put(kb, "concepts/old.md", concept("Old"))
 put(kb, "concepts/src.md", concept("Source", "See [old](old.md)."))
 assert run("base", "okfkb", "update", str(kb))[0] == 0
 p = kb / "concepts/old.md"
-p.write_bytes(p.read_bytes().replace(b"type: Concept
-", ("type: Concept
-" + OLD_EXTRA).encode()))
+p.write_bytes(p.read_bytes().replace(b"type: Concept\n", ("type: Concept\n" + OLD_EXTRA).encode()))
 
 code, out, _ = run("head", "okfkb", "update", str(kb), "--check")
 listed = [x.replace(str(kb), "<kb>") for x in out.splitlines() if x.startswith(("Would ", "Super", "  "))]

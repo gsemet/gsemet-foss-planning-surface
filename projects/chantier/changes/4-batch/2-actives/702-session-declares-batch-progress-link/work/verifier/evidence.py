@@ -114,7 +114,7 @@ class World:
             summary.pop("origin", None)
             (copy / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
             self.ready.append(copy)
-        # a board started with no option takes this port; its host is then the default, `network`
+        # a board started with no option takes this port, on the default host 127.0.0.1
         (self.surface / "chantier.yaml").write_text(
             f"board:\n  port: {self.port}\n", encoding="utf-8"
         )
@@ -255,7 +255,8 @@ class World:
         if there is None:
             return
         key = self.state().get("key", "")
-        base = f"http://{there[0]}:{there[1]}"
+        at = "127.0.0.1" if there[0] == "0.0.0.0" else there[0]
+        base = f"http://{at}:{there[1]}"
         try:
             status, _, text = self.get(
                 f"{base}/api/v1/call/board.stop",
@@ -782,6 +783,31 @@ def odd_project() -> None:
           status == 303 and parse_qs(urlsplit(location).query) == {"p": [name]})
     w.stop()
     board.end()
+    rmtree(w.data)
+
+
+def network() -> None:
+    """C2 on a Board that listens on the network: the line's address and port are those of the
+    `read-only:` line, not those of the loopback form."""
+    w = World("l", T3_VAR)
+    started = w.start("head", "board", "--host", "0.0.0.0", "--port", str(w.port), "--stop-idle")
+    runs = [("board started", started),
+            ("board already running", w.cli("head", "board")),
+            ("open", w.cli("head", "open", str(w.ready[0]), "--default-branch", "main")),
+            ("seat take", w.cli("head", "seat", "take", THREAD))]
+    public = next(x.split()[1] for x in started.out if x.startswith("read-only: "))
+    local = next(x.split()[4] for x in started.out if x.startswith("on this machine, read-only: "))
+    host = urlsplit(public).hostname
+    check("the board listens on the network", w.address()[0] == "0.0.0.0" and host != "127.0.0.1")
+    for name, r in runs:
+        r.show(name)
+        one = len(r.links) == 1
+        same_at = one and urlsplit(r.links[0]).netloc == urlsplit(public).netloc
+        differs = one and urlsplit(r.links[0]).netloc != urlsplit(local).netloc
+        check(f"C2 network {name}: once, address and port of the read-only line, not loopback's",
+              same_at and differs and r.links[0].startswith(public + "&p=mobile-app"))
+    w.stop()
+    started.end()
     rmtree(w.data)
 
 
