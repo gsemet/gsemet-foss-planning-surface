@@ -49,4 +49,5 @@ The third run was noisy (preview after: 19.4 s). Under the profiler, the main co
 
 ## Known gaps
 
-- A differential check against a CommonMark parser over random bodies found that 1 to 4 pathological definitions per 40,000 bodies are neither rewritten nor listed.
+- A reference definition whose path is written with a backslash escape or an HTML entity is neither rewritten nor listed; inline links behave the same, as before this change.
+- The check of the definition reader against a CommonMark parser uses random bodies from a small vocabulary: evidence, not a proof.
