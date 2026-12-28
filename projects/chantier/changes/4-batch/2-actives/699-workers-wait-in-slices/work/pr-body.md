@@ -38,8 +38,7 @@ Grade: 2
 
 ## Known gaps
 
-- **UNVERIFIED:** the printed forms on a command of more than 5 minutes, in Git Bash and in PowerShell 5.1.
-- **UNVERIFIED:** a worker following the page on such a command, and a command that never ends.
+- A worker following the page was run on Claude Code only, not on T3 Code; on T3 Code, only direct waits on long commands were measured.
 - Linux and macOS were never tried with a real wait.
 - Copilot keeps the previous rule.
 - The expected cost gain was only simulated; it is smaller than the study's figure, by an amount not computed, since the long gate is not sliced.
@@ -70,10 +69,10 @@ Workers on Claude Code and T3 Code issue a few more small calls on a long comman
 
 - [x] New or changed tests (they fail on the previous code)
 - [ ] Local gates at `142ffb2`: `just check-changed origin/main`: pass; long gate on Windows running
-- [ ] Evidence: the long-run proofs, not run yet
-- [x] Review: approved at `142ffb2`
-- [ ] Verified at `142ffb2`
-- [ ] CI green at `142ffb2`
+- [x] Evidence: the failing behaviour at `142ffb2` (a red test, a wait over 4 minutes), passing at `d6cdc0e`; long runs in Git Bash and Windows PowerShell 5.1 with the true exit code at `d6cdc0e`; a worker on Claude Code and a command that never ends at `d6cdc0e` (carried from 142ffb2)
+- [x] Review: approved at `d6cdc0e`
+- [x] Verified at `d6cdc0e`
+- [x] CI green at `d6cdc0e`
 
 </details>
 
