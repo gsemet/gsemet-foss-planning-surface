@@ -1,0 +1,1 @@
+BREAKS=[("full not stored", "src/session/workspaceChoices.ts", "return this.storage?.update(PALETTE_MODE_STORAGE_KEY, mode);", "return this.storage?.update(PALETTE_MODE_STORAGE_KEY, mode === \"full\" ? \"gfm\" : mode);", ["session/diagReq.viewState.requirements.test.ts"])]
