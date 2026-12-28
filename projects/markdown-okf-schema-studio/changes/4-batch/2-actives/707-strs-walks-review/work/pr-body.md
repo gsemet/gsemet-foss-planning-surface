@@ -23,7 +23,7 @@ flowchart LR
 
 ## Changes
 
-- `test/walks/review.test.ts`; the walk bench gains undo and save, the window in memory gains a file rename and the built-in Git extension.
+- `test/walks/review.test.ts`: the new walks. The walk bench gains undo and save, the window in memory gains a file rename and the built-in Git extension.
 - `test/integration/acceptance/review-annotations.acceptance.ts`; existing integration tests completed.
 - The review-with-an-agent walks take their commands from `skills/review/SKILL.md` and fail when the skill no longer gives one.
 - Fix: lines typed at the start of a comments-file thread's line, or a whole line removed just above, move the stored line (`anchoring.ts`), with a test.
@@ -60,7 +60,7 @@ Grade: 2. Two small fixes in comment placement and highlighting, more tests and 
 - [x] Requirements: scenarios 019 S9 added and 046 S1 reworded, markers added and corrected, `just requirements-update`
 - [x] Changelog: one line under `## Unreleased` for each fix
 - [x] Local gates: `just check` passed at 182c7be; the last commit only sets CI time limits
-- [x] Review at 182c7be (carried from 89d5c90), and of the CI limits
+- [x] Review at 182c7be (carried from 89d5c90 over a clean rebase), and of the CI limits at a450680
 - [x] CI green at a450680
 - [x] [Heavy run](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52194850498) of the real VS Code jobs green at 182c7be
 
@@ -69,7 +69,7 @@ Grade: 2. Two small fixes in comment placement and highlighting, more tests and 
 <details>
 <summary>CI times and the limits set from them</summary>
 
-| Job | On `main` before | Heavy run at 182c7be |
+| Job | On `main` at 1b84627 | Heavy run at 182c7be |
 |---|---|---|
 | visual-3 | 303 s | 325 s (284 s in the pull request run) |
 | static-unit | 358 s | 332 s |
@@ -219,7 +219,7 @@ Numbers are scenarios of the named requirement; "x to y" means the marker moved.
 - 007-009: sideBySideCards 007#S1 removed, another 007#S1 to S2. runtimePageControls 007#S4 removed. reviewReqComments 008#S8 removed. commentThreads 009#S9 to S6, 009#S4 removed, 009#S1,S6 to S3. LongDocument 009#S2,S9 to S11.
 - 011-013: commentThreads 011#S4 removed from one test, 011#S4 to S6, 011#S1,S4 to S6, 011#S4 added to two tests. commentCompose 012#S2 removed. diagReq.diagrams 012#S4 removed. commentCompose 013#S7,S16 removed (now S8), 013#S11 to S6. commentThreads 013#S7 to S15.
 - 015-017: resolveAuthor 016#S5,S6 to S1,S2,S3,S5. package-contract 016#S5 to S6. commentEditing symlink and temp/rename tests 015#S2 removed (they keep S5 and 079#S3). fileRename 015#S2 to 079#S3. documentComments "a move that cannot be made" 015#S8 added. pageToHost 017#S8 added; resolve/delete validation 017#S6 to S11.
-- 019-023: anchoring 019#S5 removed from shift endLine; 021#S6/S8 on "cost stays bounded" to 021#S7; 021#S4 to 020#S13 ("resembles old lines"); 020#S13 removed from "lines inserted above"; 020#S5 removed from "short quote surroundings disagree"; 020#S12 added to "several copies"; 020#S4,S13 to S3; 021#S3 removed from the small-edit test; two new tests for 021#S3 and S8. reviewReqComments rename 023#S3,S4 to S1,S5; 023#S6 added.
+- 019-023: anchoring 019#S5 removed from shift endLine; 020#S6/S8 on "cost stays bounded" to 021#S7; 021#S4 to 020#S13 ("resembles old lines"); 020#S13 removed from "lines inserted above"; 020#S5 removed from "short quote surroundings disagree"; 020#S12 added to "several copies"; 020#S4,S13 to S3; 021#S3 removed from the small-edit test; two new tests for 021#S3 and S8. reviewReqComments rename 023#S3,S4 to S1,S5; 023#S6 added.
 - 024-027: commentMarkers 024#S7 removed from the inline comment; 024 list markers moved (S4 to S5 before and after lists, S8 to S5 on one line, S3,S6 to S5 in list items). chipToggle 027#S3 to S1,S2. previewStylesGutter and commentStyles 026#S6 removed; gutter 027#S3 to S7. reviewReqIncoming 027#S1,S2 to S4. commentsToggle 027#S3 removed, S5 added. runtimeCommentsHidden 027#S9 removed. commentThreads 027#S9 to S8 (twice).
 - 028-032: editActions 028#S7 to S1..S5, "toggle own inverse" to S3, S7 registry test added. THREAD markers of commentMarkers, inlineThread, holes, cardsTabs and gutter repaired (029#S1 to S5); cardsTabs 029#S5 removed. page inlineThread 030 markers S4 to S1, S2 to S3, S3,S5 to S5,S6. pageToHost 031#S5 to S8, 032#S3,S4 to S4,S5. sourceEdits 032#S3 to S1.
 - 033-043: lineDiff 033/034 scenarios remapped to S5, S6, S7. headBaseline 033#S11 to S8, S4 to S11. reviewReqIncoming 033#S6 removed (still marked elsewhere), S2,S3,S4 added. incomingChanges 034 and runtimePageControls remapped (S2 to S6 there, 035#S2 to S1). incomingChanges 036#S2,S3 to S1,S2; "range on line 1" S3 to S2. changeBarTooltipStyles 041#S2,S3 and 042#S2 removed (keeps S1). incomingChanges removal test 041#S1 also S2,S3. reviewReqComments 039#S4 to S2. commentRestyle 043#S1 to S2.
