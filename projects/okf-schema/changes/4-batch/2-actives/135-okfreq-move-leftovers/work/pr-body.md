@@ -45,14 +45,15 @@ No expected text of an existing test changed. One purge test now patches the rem
 
 ## Checklist
 
-- [x] I have run `just preflight` and all checks pass (at 41eab82, on Windows)
+- [x] I have run `just preflight` and all checks pass (at 083969f, on Windows)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
 
 ## Known gaps
 
-- **UNVERIFIED:** the Linux-only test of the folder of copies was not run yet; the CI `preflight` job runs it.
+- The long gate ran on Windows only. Linux, with the folder-permission tests of the folder of copies, is covered by the CI `preflight` jobs at 083969f.
+- macOS is not covered at 083969f: GitHub never gave the non-blocking job a runner.
 
 ## Internal references
 

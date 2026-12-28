@@ -61,7 +61,7 @@ Grade: 2. Two small fixes in comment placement and highlighting, more tests and 
 - [x] Changelog: one line under `## Unreleased` for each fix
 - [x] Local gates: `just check` passed at 182c7be; the last commit only sets CI time limits
 - [x] Review at 182c7be (carried from 89d5c90), and of the CI limits
-- [ ] CI green
+- [x] CI green at a450680
 - [x] [Heavy run](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52194850498) of the real VS Code jobs green at 182c7be
 
 ## Internal references
@@ -75,7 +75,13 @@ Grade: 2. Two small fixes in comment placement and highlighting, more tests and 
 | static-unit | 358 s | 332 s |
 | static-windows-unit | 475 s | 376 s |
 
-Acceptance shards at 182c7be, job: rendering-core 116 s, trust-security 100 s, lifecycle-sync 99 s, review-annotations 75 s (test step 71, 70, 62 and 40 s). The limits stay 5 minutes for the job and 3 for its test step. `visual-3` is under its 540 s spread threshold. The 14 bench walks take 0.4 to 3.0 s each on Windows.
+Acceptance shards at 182c7be, job: rendering-core 116 s, trust-security 100 s, lifecycle-sync 99 s, review-annotations 75 s (test step 71, 70, 62 and 40 s). The limits stay 5 minutes for the job and 3 for its test step. `visual-3` is under its 540 s spread threshold. Seconds per bench walk in the pull request run at a450680:
+
+| 001 S1 | 001 S2 | 002 S1 | 002 S2 | 003 S1 | 003 S2 | 004 S1 | 004 S2 | 005 S1 | 005 S2 | 005 S3 | 006 S1 | 007 S1 | 007 S2 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1.4 | 0.8 | 0.8 | 0.8 | 1.1 | 1.7 | 0.7 | 1.0 | 0.6 | 0.8 | 0.9 | 1.7 | 1.9 | 2.1 |
+
+In that run `visual-3` took 335 s, `static-unit` 279 s and `static-windows-unit` 356 s.
 
 </details>
 

@@ -1,0 +1,8 @@
+test: walk every GFM use case from start to end
+
+The requirements site now shows which test proves each way through the
+GitHub Flavored Markdown use cases, and every one of their scenarios is
+linked to a test. Requirement rows that described the diff panel
+differently from what the product draws are corrected.
+
+Assisted-by: Claude:Sonnet-5.6
