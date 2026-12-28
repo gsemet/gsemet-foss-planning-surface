@@ -26,7 +26,7 @@ for command, args in (
     show(f"control head {command} (no hold)", c)
     control_out = normalise(c.stdout, control)
     for side in ("head", "base", "head-raise"):
-        for mode, fail in (("success", None), ("rolled back", "requirement" if command == "move" else "log")):
+        for mode, fail in (("success", None), ("rolled back", "source" if command == "move" else "log")):
             folder = prepared("c7p", command)
             temporary = fresh("c7t")
             before = tree(folder)
