@@ -54,3 +54,6 @@ Grill in French, recorded in English.
     optimizations you want; you may even rewrite the whole renderer in Rust if you wish." This lifts
     desk-Q7 ("Tauri in any case"): the technology is the team's choice. The performance targets of
     point 13 stand.
+15. Owner (2026-12-29), translated: "OK, you will do the measurements later. For now, note these
+    hard performance criteria." Points 13 are hard criteria. No study or CR is started. The
+    definitions and budgets proposed in desk-Q15 are not confirmed.

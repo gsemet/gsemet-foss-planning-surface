@@ -1,0 +1,23 @@
+ok broken_yaml okfkb validate . exit 1 ('stdout', b'batch\\2-actives\\139-okfreq-report-counts-retired-swrs\\work\\scratch\\verifier-surrogate-head\\bundle\\bad\\udc80.md')
+ok broken_yaml okfkb update . --check exit 1 ('stdout', b'batch\\2-actives\\139-okfreq-report-counts-retired-swrs\\work\\scratch\\verifier-surrogate-head\\bundle\\bad\\udc80.md')
+TRACEBACK broken_yaml okfkb update . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 122: surrogates not allowed
+ok broken_yaml okf-schema validate --path . exit 1 ('stdout', b'batch\\2-actives\\139-okfreq-report-counts-retired-swrs\\work\\scratch\\verifier-surrogate-head\\bundle\\bad\\udc80.md')
+TRACEBACK broken_yaml okf-schema index --path . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 122: surrogates not allowed
+ok broken_yaml okf-schema kb validate . exit 1 ('stdout', b'batch\\2-actives\\139-okfreq-report-counts-retired-swrs\\work\\scratch\\verifier-surrogate-head\\bundle\\bad\\udc80.md')
+ok not_utf8 okfkb validate . exit 1 ('stdout', b'batch\\2-actives\\139-okfreq-report-counts-retired-swrs\\work\\scratch\\verifier-surrogate-head\\bundle\\bad\\udc80.md')
+ok not_utf8 okfkb update . --check exit 1 ('stdout', b'batch\\2-actives\\139-okfreq-report-counts-retired-swrs\\work\\scratch\\verifier-surrogate-head\\bundle\\bad\\udc80.md')
+TRACEBACK not_utf8 okfkb update . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 122: surrogates not allowed
+ok not_utf8 okf-schema validate --path . exit 1 ('stdout', b'batch\\2-actives\\139-okfreq-report-counts-retired-swrs\\work\\scratch\\verifier-surrogate-head\\bundle\\bad\\udc80.md')
+TRACEBACK not_utf8 okf-schema index --path . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 122: surrogates not allowed
+ok not_utf8 okf-schema kb validate . exit 1 ('stdout', b'batch\\2-actives\\139-okfreq-report-counts-retired-swrs\\work\\scratch\\verifier-surrogate-head\\bundle\\bad\\udc80.md')
+ok no_frontmatter okfkb validate . exit 0 ('stdout', b'batch\\2-actives\\139-okfreq-report-counts-retired-swrs\\work\\scratch\\verifier-surrogate-head\\bundle\\bad\\udc80.md')
+ok no_frontmatter okfkb update . --check exit 1 ('stdout', b'batch\\2-actives\\139-okfreq-report-counts-retired-swrs\\work\\scratch\\verifier-surrogate-head\\bundle\\bad\\udc80.md')
+ok no_frontmatter okf-schema validate --path . exit 0 ('stdout', b'batch\\2-actives\\139-okfreq-report-counts-retired-swrs\\work\\scratch\\verifier-surrogate-head\\bundle\\bad\\udc80.md')
+ok no_frontmatter okf-schema kb validate . exit 0 ('stdout', b'batch\\2-actives\\139-okfreq-report-counts-retired-swrs\\work\\scratch\\verifier-surrogate-head\\bundle\\bad\\udc80.md')
+ok valid okfkb validate . exit 1 ('stdout', b'batch\\2-actives\\139-okfreq-report-counts-retired-swrs\\work\\scratch\\verifier-surrogate-head\\bundle\\bad\\udc80.md')
+ok valid okfkb update . --check exit 1 ('stdout', b'batch\\2-actives\\139-okfreq-report-counts-retired-swrs\\work\\scratch\\verifier-surrogate-head\\bundle\\bad\\udc80.md')
+TRACEBACK valid okfkb update . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 125: surrogates not allowed
+ok valid okf-schema validate --path . exit 0 ('stdout', b'batch\\2-actives\\139-okfreq-report-counts-retired-swrs\\work\\scratch\\verifier-surrogate-head\\bundle\\bad\\udc80.md')
+TRACEBACK valid okf-schema index --path . -> UnicodeEncodeError: 'utf-8' codec can't encode character '\udc80' in position 125: surrogates not allowed
+ok valid okf-schema kb validate . exit 1 ('stdout', b'batch\\2-actives\\139-okfreq-report-counts-retired-swrs\\work\\scratch\\verifier-surrogate-head\\bundle\\bad\\udc80.md')
+runs 80

@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Desktop app to browse OKF bundles and edit with your agent",
-  "summary": "In grill. Tauri app, 3 OS: folders, bundles, backlinks, ACP chat, image paste, HTML export. New: performance targets (<100 MB RAM, <1 s cold start, 20k lines) may change the editor approach.",
+  "summary": "In grill. 3 OS: folders, bundles, backlinks, ACP chat, image paste, HTML export. Hard criteria: <100 MB RAM, <1 s cold start, 20k-line note responsive. Technology open. Measurements and CR split still to do.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "01-intent.md": "a116a90be7e26f4cd1d939b2b9db1a40df0aab89e899312e5ec8d77a576bcd97",
-    "02-answers.md": "595378957ffe252e0d2024771d5afe28fa40f403166449c8d99b87855f415556",
+    "01-intent.md": "e03f1e91ea1b99fc3f17ed3fb9bbeb70957d753778167acbee371ab2bff3cbf7",
+    "02-answers.md": "09fa8b7fb240034c2b45ab1684f7b0b3ab48f8ee318a7254f4bf4e23638df74e",
     "intake/request.md": "59bd3e397e530b436519bf027c1a0bf61d61af6884c4c7f607581d34fc3d6656"
   },
-  "summarized": "2026-12-28T23:15:16Z"
+  "summarized": "2026-12-28T23:17:25Z"
 }
