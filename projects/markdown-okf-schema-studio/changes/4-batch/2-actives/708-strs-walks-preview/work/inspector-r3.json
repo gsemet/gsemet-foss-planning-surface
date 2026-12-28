@@ -1,0 +1,1 @@
+{"verdict":"APPROVE","head":"9ddaf8481dbbb11fdfe9bb0b83d0b04855c7045f","blocking":[],"minor":["ci.yml:786: a step hung to 4 min leaves about 21 s of the 5-min job for the hang dump and uploads","CHANGELOG external-link note checked by reading only","diff had no CI run yet"],"confidence":0.9}
