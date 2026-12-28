@@ -13,7 +13,11 @@ const base = path.join(root, "out", "vf-vscode");
 const workspace = path.join(base, "notes");
 const userData = path.join(base, "u");
 const extensions = path.join(base, "e");
-const log = path.join(__dirname, "probe-vscode.log");
+// Optional: another module to run in the window, more user settings (JSON) and a name for its logs.
+const tests = path.resolve(__dirname, process.argv[4] || "probe-vscode.cjs");
+const extraSettings = JSON.parse(process.argv[5] || "{}");
+const name = process.argv[6] || "probe-vscode";
+const log = path.join(__dirname, `${name}.log`);
 
 const DOC = [
   "# Comments of a tool", "", "<!-- markspec:begin table -->", "", "A paragraph between the markers.", "",
@@ -51,6 +55,7 @@ async function main() {
     "window.commandCenter": false,
     "workbench.colorTheme": "Default Light Modern",
     "markdownOkfSchemaStudio.comments.authorName": "Reviewer",
+    ...extraSettings,
   }, null, 2));
 
   const port = await freePort();
@@ -61,7 +66,7 @@ async function main() {
     "--no-sandbox", "--disable-gpu-sandbox", "--disable-updates", "--skip-welcome", "--skip-release-notes",
     "--disable-workspace-trust", "--new-window", ...profile.testProfileLaunchArgs(),
     `--user-data-dir=${userData}`, `--extensions-dir=${extensions}`,
-    `--extensionDevelopmentPath=${root}`, `--extensionTestsPath=${path.join(__dirname, "probe-vscode.cjs")}`,
+    `--extensionDevelopmentPath=${root}`, `--extensionTestsPath=${tests}`,
     `--remote-debugging-port=${port}`, "--remote-debugging-address=127.0.0.1", workspace,
   ], { env, stdio: ["ignore", "pipe", "pipe"] });
   const output = [];
@@ -75,7 +80,7 @@ async function main() {
   const exit = await new Promise((resolve) => child.once("exit", resolve));
   clearTimeout(deadline);
   console.log(`VS Code exited ${exit}`);
-  fs.writeFileSync(path.join(__dirname, "probe-vscode-window.log"), output.join("").split(require("node:os").homedir()).join("<home>"));
+  fs.writeFileSync(path.join(__dirname, `${name}-window.log`), output.join("").split(require("node:os").homedir()).join("<home>"));
   fs.rmSync(base, { recursive: true, force: true, maxRetries: 40, retryDelay: 500 });
 }
 main().catch((error) => { console.error(error); process.exit(1); });
