@@ -66,15 +66,30 @@ In `board/fingerprint.py`, and in the store it reads through (`store/base.py`, `
 - A walk takes each entry's size and time from the folder listing instead of checking the whole path
   again for every entry. The read still goes through the store, and a link that leaves the planning
   folder is still neither listed nor entered.
-- `work/scratch/` of a CR is not walked, and a change in it opens no walk (`counts_for`).
-- The growth of a gate log under `work/gates/` opens no walk and rebuilds no state.
+- On Windows the listing can give an old size and time for a file that a program still holds open
+  (checked on 2026-12-28: 0 bytes listed for 1,000 written, and the right size once the file was
+  closed). A file written and then closed must still show in the usual time.
+- `work/scratch/` of a CR is not walked, and a change in it opens no walk (`counts_for`). The
+  folder's own entry is left out too, because its time moves when a file is added in it.
+- The growth of a gate log under `work/gates/` opens no walk and rebuilds no state. A log that
+  appears or goes still counts, because the "N files" figure moves with it. Today `counts_for` gets
+  the path only, and `FileWatchThread.feed` (`board/watch_files.py`) drops the kind of change.
 - `counts_for` and `fingerprint` keep agreeing: what one leaves out, the other does too.
-- A CR's "N files" figure leaves out its scratch files (`count_files`, `board/backlog.py`). The
-  panel's file list still shows them.
 
 Everything else that moves the fingerprint today still does, a `.lease-hold.*.run` file included.
 The settle times stay: a change shows about 1 s after the last write, and at most 5 s into writes
 that never pause. The 5 s check mode uses the same cheaper walk.
+
+A CR's "N files" figure leaves out its scratch files, in both places that show it:
+
+- On the cards: `count_files` (`board/backlog.py`), which `board/crs.py` uses too.
+- In the panel's head: `panelMarkup` (`clients/web/js/panel/panel.js`) takes the length of the file
+  list today. Left as it is, the card and the panel would give two figures for one CR. The web
+  client's `DESIGN.md` is read first and kept true.
+
+The panel's file list still shows the scratch files. An open panel reads its list again when the
+figure moves (`syncPanel`), so a new scratch file alone no longer refreshes it: the file shows at the
+next opening, or when the figure next moves.
 
 ### 2. No state rebuilt for nothing
 
@@ -119,6 +134,7 @@ In `board/app.py` (`make_server`) or beside it. The Coder chooses the means. The
 - The watchers' own CPU, the 5-minute live cost computation, the forge reader and the planning sync.
 - The 2 s push period, the settle times, the API and the look of the web client.
 - Restarting the Board by itself, or any new configuration key.
+- The file count of the backlog's index (`status/views.py`), which is not the Board's figure.
 
 ## Evidence
 
@@ -137,7 +153,8 @@ Board is never stopped or replaced for a measure.
   most 0.5 s on the owner's machine.
 - **C4**: a test shows that a change under `work/scratch/` and a growing gate log open no walk and
   leave the fingerprint as it was, and that a CR's document, `batch.json`, `events.jsonl` and a
-  `.lease-hold.*.run` file still move it. It counts calls and holds no time limit.
+  `.lease-hold.*.run` file still move it, as does a gate log that appears or goes. It counts calls
+  and holds no time limit.
 - **C5**: a test shows that the walk makes no per-entry path check, by counting the store's calls,
   and that a link leaving the planning folder is still left out.
 - **C6**: a test on the real server (`make_server`) makes one accept fail with `WinError 64`. A new
@@ -145,11 +162,12 @@ Board is never stopped or replaced for a measure.
   stderr line is there. It fails on `main`. It runs on Windows and is skipped elsewhere.
 - **C7**: the same with several failures in a row, then a normal stop: the Board ends within its usual
   bound and the port is free.
-- **C8**: `tests/test_file_watch.py`, `tests/test_board_stop.py`, `tests/test_server_api_ws.py` and
-  `tests/test_store_conformance.py` still pass, with their settle times unchanged.
+- **C8**: `test_file_watch.py`, `test_board_stop.py`, `test_server_api_ws.py` and
+  `test_store_conformance.py`, in `skills/chantier/scripts/cli/tests/`, still pass, with the settle
+  times unchanged.
 - **C9**: the long gate `scenario`, as the project's rules ask for a change to the CLI.
-- **C10**: a test shows that a CR's "N files" figure leaves out its `work/scratch/` files, and that
-  the panel's file list still shows them.
+- **C10**: a test shows that a CR's "N files" figure leaves out its `work/scratch/` files, the same on
+  its card and in the panel's head, and that the panel's file list still shows them.
 - **C11**: a test makes an accept fail while the port cannot be taken again: the Board says so on
   stderr and stops cleanly, within its usual bound. It runs on Windows and is skipped elsewhere.
 
