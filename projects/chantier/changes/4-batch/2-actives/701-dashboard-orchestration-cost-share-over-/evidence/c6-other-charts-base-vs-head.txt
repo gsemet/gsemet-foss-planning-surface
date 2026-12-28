@@ -1,0 +1,6 @@
+C6: dashboard-spend.js of the base (cr-700 branch) and of this change, same server answers.
+Compared: the 'Cost per merged CR' and 'Spend per batch' tiles, whole markup.
+full-en: per-cr and spend tiles identical; tiles base 2, head 3
+full-fr: per-cr and spend tiles identical; tiles base 2, head 3
+batch29x2-en: per-cr and spend tiles identical; tiles base 2, head 3
+batch29x2-fr: per-cr and spend tiles identical; tiles base 2, head 3
