@@ -1,0 +1,98 @@
+ref aae4aef3 = aae4aef319be7570c68c69ba0e35bbc8cf3bf98c
+lifecycles of StRS: ['approved', 'proposed']
+C1 all scopes: paths 184, without Tested by 78, without Accepted by 72
+C1 tables: paths 12, with tests_req outside integration 0, with accepts_req 4
+  StRS-MDOKFSTUDIO-TABLE-001#S1 tested=[] accepted=[]
+  StRS-MDOKFSTUDIO-TABLE-001#S2 tested=[] accepted=[]
+  StRS-MDOKFSTUDIO-TABLE-002#S1 tested=[] accepted=[]
+  StRS-MDOKFSTUDIO-TABLE-002#S2 tested=[] accepted=['test/integration/tableMoves.ts:302']
+  StRS-MDOKFSTUDIO-TABLE-003#S1 tested=[] accepted=['test/integration/realInput/editorWidgets.ts:909']
+  StRS-MDOKFSTUDIO-TABLE-004#S1 tested=[] accepted=[]
+  StRS-MDOKFSTUDIO-TABLE-004#S2 tested=[] accepted=[]
+  StRS-MDOKFSTUDIO-TABLE-005#S1 tested=[] accepted=[]
+  StRS-MDOKFSTUDIO-TABLE-005#S2 tested=[] accepted=[]
+  StRS-MDOKFSTUDIO-TABLE-006#S1 tested=[] accepted=['test/integration/realInput/blockKeys.ts:761']
+  StRS-MDOKFSTUDIO-TABLE-007#S1 tested=[] accepted=[]
+  StRS-MDOKFSTUDIO-TABLE-008#S1 tested=[] accepted=['test/integration/realInput/tableInsertSlash.ts:41']
+C9: table SwRS 30, scenarios 214, without tests_req 70 on 23 SwRS
+  unmarked SwRS-MDOKFSTUDIO-TABLE-001#S2
+  unmarked SwRS-MDOKFSTUDIO-TABLE-001#S6
+  unmarked SwRS-MDOKFSTUDIO-TABLE-001#S7
+  unmarked SwRS-MDOKFSTUDIO-TABLE-002#S9
+  unmarked SwRS-MDOKFSTUDIO-TABLE-003#S2
+  unmarked SwRS-MDOKFSTUDIO-TABLE-003#S3
+  unmarked SwRS-MDOKFSTUDIO-TABLE-004#S8
+  unmarked SwRS-MDOKFSTUDIO-TABLE-004#S9
+  unmarked SwRS-MDOKFSTUDIO-TABLE-005#S1
+  unmarked SwRS-MDOKFSTUDIO-TABLE-005#S3
+  unmarked SwRS-MDOKFSTUDIO-TABLE-005#S4
+  unmarked SwRS-MDOKFSTUDIO-TABLE-005#S5
+  unmarked SwRS-MDOKFSTUDIO-TABLE-005#S7
+  unmarked SwRS-MDOKFSTUDIO-TABLE-005#S8
+  unmarked SwRS-MDOKFSTUDIO-TABLE-006#S2
+  unmarked SwRS-MDOKFSTUDIO-TABLE-006#S6
+  unmarked SwRS-MDOKFSTUDIO-TABLE-006#S8
+  unmarked SwRS-MDOKFSTUDIO-TABLE-007#S11
+  unmarked SwRS-MDOKFSTUDIO-TABLE-007#S15
+  unmarked SwRS-MDOKFSTUDIO-TABLE-007#S16
+  unmarked SwRS-MDOKFSTUDIO-TABLE-007#S17
+  unmarked SwRS-MDOKFSTUDIO-TABLE-008#S4
+  unmarked SwRS-MDOKFSTUDIO-TABLE-009#S2
+  unmarked SwRS-MDOKFSTUDIO-TABLE-009#S3
+  unmarked SwRS-MDOKFSTUDIO-TABLE-009#S7
+  unmarked SwRS-MDOKFSTUDIO-TABLE-010#S4
+  unmarked SwRS-MDOKFSTUDIO-TABLE-010#S5
+  unmarked SwRS-MDOKFSTUDIO-TABLE-010#S6
+  unmarked SwRS-MDOKFSTUDIO-TABLE-010#S12
+  unmarked SwRS-MDOKFSTUDIO-TABLE-011#S6
+  unmarked SwRS-MDOKFSTUDIO-TABLE-011#S8
+  unmarked SwRS-MDOKFSTUDIO-TABLE-012#S7
+  unmarked SwRS-MDOKFSTUDIO-TABLE-013#S1
+  unmarked SwRS-MDOKFSTUDIO-TABLE-013#S4
+  unmarked SwRS-MDOKFSTUDIO-TABLE-014#S3
+  unmarked SwRS-MDOKFSTUDIO-TABLE-014#S5
+  unmarked SwRS-MDOKFSTUDIO-TABLE-014#S6
+  unmarked SwRS-MDOKFSTUDIO-TABLE-014#S7
+  unmarked SwRS-MDOKFSTUDIO-TABLE-014#S15
+  unmarked SwRS-MDOKFSTUDIO-TABLE-015#S1
+  unmarked SwRS-MDOKFSTUDIO-TABLE-015#S2
+  unmarked SwRS-MDOKFSTUDIO-TABLE-015#S3
+  unmarked SwRS-MDOKFSTUDIO-TABLE-015#S5
+  unmarked SwRS-MDOKFSTUDIO-TABLE-016#S1
+  unmarked SwRS-MDOKFSTUDIO-TABLE-016#S4
+  unmarked SwRS-MDOKFSTUDIO-TABLE-016#S6
+  unmarked SwRS-MDOKFSTUDIO-TABLE-016#S8
+  unmarked SwRS-MDOKFSTUDIO-TABLE-017#S3
+  unmarked SwRS-MDOKFSTUDIO-TABLE-017#S4
+  unmarked SwRS-MDOKFSTUDIO-TABLE-018#S1
+  unmarked SwRS-MDOKFSTUDIO-TABLE-018#S3
+  unmarked SwRS-MDOKFSTUDIO-TABLE-018#S4
+  unmarked SwRS-MDOKFSTUDIO-TABLE-018#S5
+  unmarked SwRS-MDOKFSTUDIO-TABLE-018#S8
+  unmarked SwRS-MDOKFSTUDIO-TABLE-020#S5
+  unmarked SwRS-MDOKFSTUDIO-TABLE-022#S2
+  unmarked SwRS-MDOKFSTUDIO-TABLE-022#S3
+  unmarked SwRS-MDOKFSTUDIO-TABLE-022#S5
+  unmarked SwRS-MDOKFSTUDIO-TABLE-022#S6
+  unmarked SwRS-MDOKFSTUDIO-TABLE-022#S7
+  unmarked SwRS-MDOKFSTUDIO-TABLE-022#S11
+  unmarked SwRS-MDOKFSTUDIO-TABLE-022#S16
+  unmarked SwRS-MDOKFSTUDIO-TABLE-022#S20
+  unmarked SwRS-MDOKFSTUDIO-TABLE-022#S21
+  unmarked SwRS-MDOKFSTUDIO-TABLE-022#S22
+  unmarked SwRS-MDOKFSTUDIO-TABLE-022#S24
+  unmarked SwRS-MDOKFSTUDIO-TABLE-023#S5
+  unmarked SwRS-MDOKFSTUDIO-TABLE-024#S3
+  unmarked SwRS-MDOKFSTUDIO-TABLE-024#S4
+  unmarked SwRS-MDOKFSTUDIO-TABLE-027#S6
+markers naming a table scenario that does not exist: []
+C10: test paths named by table SwRS 158, missing 7
+  missing SwRS-MDOKFSTUDIO-TABLE-006: test/integration/realInput/markers.ts
+  missing SwRS-MDOKFSTUDIO-TABLE-007: test/integration/realInput/markers.ts
+  missing SwRS-MDOKFSTUDIO-TABLE-009: test/integration/realInput/markers.ts
+  missing SwRS-MDOKFSTUDIO-TABLE-012: test/integration/realInput/markers.ts
+  missing SwRS-MDOKFSTUDIO-TABLE-014: test/integration/realInput/markers.ts
+  missing SwRS-MDOKFSTUDIO-TABLE-024: test/integration/realInput/markers.ts
+  missing SwRS-MDOKFSTUDIO-TABLE-026: test/integration/realInput/markers.ts
+C10 bare test file names not found: []
+C13: StRS with acceptance_exemption true: []

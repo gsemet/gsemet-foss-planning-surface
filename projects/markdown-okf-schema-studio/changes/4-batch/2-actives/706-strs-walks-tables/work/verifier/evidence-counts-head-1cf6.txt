@@ -1,0 +1,21 @@
+ref HEAD = 1cf6fe2334d95d6a0b7a6905b8151483529b4174
+lifecycles of StRS: ['approved', 'proposed']
+C1 all scopes: paths 184, without Tested by 66, without Accepted by 64
+C1 tables: paths 12, with tests_req outside integration 12, with accepts_req 12
+  StRS-MDOKFSTUDIO-TABLE-001#S1 tested=['test/walks/tables.test.ts:78'] accepted=['test/integration/realInput/blockKeys.ts:712']
+  StRS-MDOKFSTUDIO-TABLE-001#S2 tested=['test/walks/tables.test.ts:120'] accepted=['test/integration/realInput/tableInContainer.ts:58']
+  StRS-MDOKFSTUDIO-TABLE-002#S1 tested=['test/walks/tables.test.ts:159'] accepted=['test/integration/tableMoves.ts:300']
+  StRS-MDOKFSTUDIO-TABLE-002#S2 tested=['test/walks/tables.test.ts:191'] accepted=['test/integration/tableMoves.ts:374']
+  StRS-MDOKFSTUDIO-TABLE-003#S1 tested=['test/walks/tables.test.ts:221'] accepted=['test/integration/realInput/editorWidgets.ts:909']
+  StRS-MDOKFSTUDIO-TABLE-004#S1 tested=['test/walks/tables.test.ts:251'] accepted=['test/integration/tableStructureReal.ts:91']
+  StRS-MDOKFSTUDIO-TABLE-004#S2 tested=['test/walks/tables.test.ts:273'] accepted=['test/integration/tableStructureReal.ts:109']
+  StRS-MDOKFSTUDIO-TABLE-005#S1 tested=['test/walks/tables.test.ts:299'] accepted=['test/integration/acceptance/table-editing.acceptance.ts:60']
+  StRS-MDOKFSTUDIO-TABLE-005#S2 tested=['test/walks/tables.test.ts:331'] accepted=['test/integration/tableMoves.ts:195']
+  StRS-MDOKFSTUDIO-TABLE-006#S1 tested=['test/walks/tables.test.ts:354'] accepted=['test/integration/realInput/blockKeys.ts:842']
+  StRS-MDOKFSTUDIO-TABLE-007#S1 tested=['test/walks/tables.test.ts:378'] accepted=['test/integration/realInput/blockKeys.ts:746']
+  StRS-MDOKFSTUDIO-TABLE-008#S1 tested=['test/walks/tables.test.ts:398'] accepted=['test/integration/realInput/tableInsertSlash.ts:41']
+C9: table SwRS 30, scenarios 214, without tests_req 0 on 0 SwRS
+markers naming a table scenario that does not exist: []
+C10: test paths named by table SwRS 161, missing 0
+C10 bare test file names not found: []
+C13: StRS with acceptance_exemption true: []
