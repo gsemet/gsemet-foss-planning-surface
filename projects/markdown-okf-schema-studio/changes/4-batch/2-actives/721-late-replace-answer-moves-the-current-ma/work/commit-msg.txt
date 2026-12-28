@@ -1,0 +1,7 @@
+fix: keep the match you move to when Replace is answered late
+
+In the find bar, a match you move to after Replace, once the new content is
+shown, stays current when the answer to the replacement arrives after your
+move.
+
+Assisted-by: Claude:Sonnet-5.6
