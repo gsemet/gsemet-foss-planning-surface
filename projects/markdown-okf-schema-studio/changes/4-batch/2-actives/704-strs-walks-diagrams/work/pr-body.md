@@ -2,7 +2,7 @@
 
 The published requirements site showed no test under "Tested by" or "Accepted by" for any path of the eight diagram use cases, and many diagram scenarios had no test at all. This adds a walk for every path, on the preview with its real host logic and again in real VS Code, and gives every diagram scenario a test.
 
-Those walks found a bug, fixed here: with animations on (the default), PlantUML, Excalidraw and draw.io diagrams stayed light after the toolbar's theme button turned the page dark. Mermaid edge labels and the series colours of charts also kept those of the theme before.
+Those walks found two bugs, fixed here. First, with animations on (the default), PlantUML, Excalidraw and draw.io diagrams stayed light after the toolbar's theme button turned the page dark. Mermaid edge labels and the series colours of charts also kept those of the theme before. Second, with your own PlantUML JAR on a Linux machine whose display Java cannot open, each diagram showed an error instead of its picture.
 
 ## Deliverables
 
@@ -36,6 +36,7 @@ watchPreviewTheme(MutationObserver, document, () => {
 ## Changes
 
 - Fix: `watchPreviewTheme` in `src/page/modules/motion.ts`, used by the Mermaid, PlantUML, Excalidraw, draw.io and chart pages; a drawing pass during the fade no longer hides the change. With unit tests.
+- Fix: the product starts Java headless (`-Djava.awt.headless=true`) for your own PlantUML JAR, with unit tests.
 - New walks: `test/walks/diagrams.test.ts`, `test/integration/acceptance/diagrams.acceptance.ts` and `diagrams.vsix.acceptance.ts`; the live chart scenario completed into an acceptance walk. The walk bench gains changed files and settings, real programs and a missing engine.
 - CI: `diagrams` joins the acceptance matrix; `just dev-ci plantuml` installs PlantUML for that shard only; the acceptance job's limits are set from a measured run.
 - Packaging: `.vscodeignore` keeps the package archives that CI caches in the checkout out of the VSIX.
@@ -43,7 +44,7 @@ watchPreviewTheme(MutationObserver, document, () => {
 
 ## Impacts
 
-Diagrams and charts now follow the theme button. Everything else is tests, CI and documentation.
+Diagrams and charts now follow the theme button, and your own PlantUML JAR draws without a usable display. Everything else is tests, CI and documentation.
 
 No screenshot: the change is a redraw after a click, proven by the walks that failed before it (PlantUML, Excalidraw and draw.io stayed light on a dark page).
 
@@ -55,10 +56,12 @@ Grade: 2. One shared theme watcher for five diagram pages, one CI acceptance sha
 
 - The theme bug is fixed in this pull request, although it was planned to change tests only.
 - A small product bug found by these walks is fixed where it is found, with a test.
+- A requirement that contradicts reasonable product behaviour is corrected, and the behaviour kept.
 
 ## Known gaps
 
-- **UNVERIFIED:** the walks with your own PlantUML JAR have not run with a real JAR; only CI has one, the Ubuntu package.
+- With the `plantuml` command instead of a JAR, whether Java starts headless is up to that launcher.
+- **UNVERIFIED:** the walk with your own PlantUML JAR in real VS Code has not passed yet; it runs only in CI. The same walk on the preview passed there before the Java fix.
 - **UNVERIFIED:** the full run in CI (acceptance, integration) and the published site have not been checked yet.
 - The new `diagrams` acceptance shard runs on pushes to `main` or on demand, not on pull requests.
 
@@ -66,9 +69,9 @@ Grade: 2. One shared theme watcher for five diagram pages, one CI acceptance sha
 
 - [x] New or changed tests: the new unit tests fail without the fix; each walk fails when its path is broken
 - [x] Requirements: markers in code and tests, `just requirements-update`
-- [x] Changelog: one `fix:` line under `## Unreleased`
-- [x] Local gates: `just check`, `test:walks` and the diagram acceptance walks passed, the own-JAR walk against a stand-in
-- [x] Review: passed, committed as 746941dd
+- [x] Changelog: `fix:` lines under `## Unreleased`
+- [x] Local gates: `just check` passed at 0bf3978; the diagram acceptance walks passed before the last rebase, the own-JAR walk against a stand-in
+- [x] Review: passed at 0bf3978
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
