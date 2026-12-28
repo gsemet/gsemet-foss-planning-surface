@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Comment an element of an Excalidraw drawing",
-  "summary": "Specified, 6 open questions. Box, arrow or frame of an Excalidraw drawing, in the document or a .excalidraw file, the source never changed. The coder first proves the drawing gives each area. After CR-734, before draw.io. For 1.19.0, batch-16.",
+  "summary": "Specified; the owner still approves two requirement texts. Shape, arrow or frame of an Excalidraw drawing, in the document or a .excalidraw file, the source never changed. The coder first proves the drawing gives each area. After CR-734, before draw.io. For 1.19.0, batch-16.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "f3918bdcafbf59c394ad4e56dcbf9f30953b829b305e2ac74ce0c782c56a1dcd",
-    "02-answers.md": "11fa53ed1842a8033cb81405609322a61f38b929877b78f473974243ca8398c3",
-    "03-change-spec.md": "8dfcfae0b7eb7099289b54e6168f7f5d42a842ee600595e174c88bc599c813b7",
+    "02-answers.md": "a7cad1f1e686648b08f235adcb34b5c23bedd6f14b5625b80f953f1a7b7a5e6a",
+    "03-change-spec.md": "ffdcbd0b444ccb2fdabb5073687788fe2ca55804f9ac11b17d365ba73f178b71",
     "intake/request.md": "f1ae2f48ab8015017c1f83b09789e8a82600b3e403bb6619d6225bb4aff28378"
   },
-  "summarized": "2026-12-28T16:30:03Z"
+  "summarized": "2026-12-28T16:48:27Z"
 }

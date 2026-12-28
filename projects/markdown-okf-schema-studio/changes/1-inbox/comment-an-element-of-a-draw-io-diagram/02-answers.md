@@ -34,3 +34,4 @@ Critic fixes to apply, no question (each change takes those that concern it):
 - draw.io: an arrow whose end has no visible state, or a free end without a terminal point, is not drawn (Core, C3, C4; replace "(a hidden one)" by a drawn example); count toward 500 only the arrows that are elements (C6); add to C3 an id shared by two cells and a group whose children are all hidden; a bare `<mxGraphModel>` is its one page whatever `:page:` asks (C9); name the document type case in "Still not offered", C13 and `docs/user/drawio.md`.
 
 Spec critic: ran on 2026-12-28; none again.
+- drawing-elements-D8 (decided by the Griller, comment box only): of several `edgeLabel` children, an arrow without `value` quotes the first in the source that shows a text.
