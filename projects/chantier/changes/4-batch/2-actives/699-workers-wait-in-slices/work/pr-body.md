@@ -39,7 +39,6 @@ Grade: 2
 ## Known gaps
 
 - A worker following the page was run on Claude Code only, not on T3 Code; on T3 Code, only direct waits on long commands were measured.
-- **UNVERIFIED:** the long `scenario` run on Windows: it did not complete at this head, under machine load.
 - Linux and macOS were never tried with a real wait.
 - Copilot keeps the previous rule.
 - The expected cost gain was only simulated; it is smaller than the study's figure, by an amount not computed, since the long gate is not sliced.
@@ -69,7 +68,7 @@ Workers on Claude Code and T3 Code issue a few more small calls on a long comman
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `7d614f2`: the long gate on Windows did not pass (a part timed out under machine load); the `scenario` CI job on Ubuntu passed
+- [x] Local gates at `7d614f2`: the long `scenario` gate passed on Windows (parts ran over their time budgets); the `scenario` CI job on Ubuntu passed
 - [x] Evidence: before, a red test and a wait over 4 minutes; after, long runs in Git Bash and Windows PowerShell 5.1 with the true exit code, a worker on Claude Code and a command that never ends, at `7d614f2` (carried over a clean rebase)
 - [x] Review: approved at `7d614f2` (carried over a clean rebase)
 - [x] Verified at `7d614f2` (carried over a clean rebase)

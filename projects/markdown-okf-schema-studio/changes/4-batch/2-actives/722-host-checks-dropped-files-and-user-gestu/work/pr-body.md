@@ -1,0 +1,48 @@
+## Summary
+
+Dropping workspace files from the Explorer onto the preview writes a link to each, titled with the file's first heading. The extension checked the dropped address too late: a disguised path (an encoded `..`, a network path written without a host) or a workspace link leading outside could make it read a Markdown file outside the workspace.
+
+This is defence in depth. Sending such an address needs a script already running in the preview page, and no way for a document to get one there was found.
+
+## Deliverables
+
+A dropped file is now kept only when both its normalized path and its real path are inside a workspace folder.
+
+```mermaid
+flowchart LR
+  U[dropped file: address] --> N[resolve . and ..<br/>refuse network paths]
+  N --> F{path in a<br/>workspace folder?}
+  F -- yes --> R{real path in a<br/>workspace folder?}
+  R -- yes --> W[read the heading from the real path<br/>write the link to the dropped path]
+  F -- no --> X[skipped]
+  R -- no --> X
+```
+
+## Changes
+
+- `droppedFilePath` returns a normalized path and refuses a path that starts with two slashes or backslashes.
+- The drop handler also checks the real path (links resolved) against the real paths of the workspace folders, and reads the heading from it. Any workspace folder counts.
+- A standalone document keeps its rule: any local file, none read.
+
+## Impacts
+
+A writer who drops workspace files sees no difference. One visible change: a file reached through a workspace link that leads outside was accepted before and is now refused, as image paste and link following already do. When no dropped file is left, the existing notice shows: "Only files inside a workspace folder can be dropped."
+
+No visual change otherwise: no layout or style is touched.
+
+## Blast radius
+
+One handler and the decoding of dropped addresses; a plain `git revert` restores the previous behaviour.
+
+Grade: 1
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates:
+- [ ] Review
+- [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
