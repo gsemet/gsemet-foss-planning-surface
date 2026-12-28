@@ -47,7 +47,7 @@ Grade: 1
 ## Known gaps
 
 - Batches closed before the share was recorded have no point.
-- **UNVERIFIED:** the local Windows `scenario` run has not passed on this change. It failed twice on time limits on a loaded machine: at `2520e2c` three scenarios were killed, at `c4cce63` only `stack`. The `scenario` job of CI passed at `c4cce63`; the Windows run is owed by the change stacked on top of this one.
+- **UNVERIFIED:** the local Windows `scenario` run has not passed on this change, and failed twice on time limits on a loaded machine. Before the last rebase three scenarios were killed; at `c4cce63` only `stack` was. The `scenario` job of CI passed at `c4cce63`; the Windows run is owed by the change stacked on top of this one.
 
 <details>
 <summary>Details</summary>
@@ -70,7 +70,7 @@ The Spending tab has one more tile. The other charts read as before.
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code), checked at `c4cce63`
+- [x] New or changed tests, checked at `c4cce63`: the new ones fail on the previous code, except the guard that the other charts read as before
 - [ ] Local gates at `c4cce63`: CI of the PR is the pre-push gate; the local `scenario` run failed on time limits (see Known gaps)
 - [x] Evidence: before at `e716089`, after at `c4cce63`
 - [x] Review: approved at `c4cce63` (carried from `2abebe7`)
