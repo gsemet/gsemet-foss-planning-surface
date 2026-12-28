@@ -1,0 +1,5 @@
+declared paths 184 gfm paths 5
+gfm tested in test/walks 5
+gfm accepted 5
+paths without tests_req base 137 head 133
+paths without accepts_req base 124 head 119
