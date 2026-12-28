@@ -12,6 +12,7 @@ from __future__ import annotations
 import importlib.util
 import os
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -51,20 +52,29 @@ if STEP == "board-first":
             any(" on t3code:" in x for x in opened.out))
     address = e.one_link("C14 (a) the declaration follows open", opened)
     status, headers, _ = w.get(address.split("#")[0], {"Accept": "text/html"})
-    print(f"  GET -> {status}, Location: {w.redact(headers.get('Location', ''))}")
+    print(f"  GET -> {status}, Location: {w.redact(headers.get('Location') or headers.get('location', ''))}")
     e.check("C14 (a) the printed address answers 303 to the project's page", status == 303)
     w.stop()
     board.end()
     e.rmtree(w.data)
 elif STEP == "no-board":
     w = e.World("cb", HOST)
-    # no origin: the surface has no planning sync to wait for, so a batch opens with no Board
-    w._git(w.surface, "remote", "remove", "origin")
-    opened = w.cli("head", "open", str(w.ready[0]), "--default-branch", "main")
+    # on the demo's planning surface `open` writes nothing with no watcher (nor at the base): a
+    # batch opens with no Board in a project that keeps its changes in its own repository, so the
+    # demo's changes are copied into one
+    local = w.data / "l" / "mobile-app"
+    local.mkdir(parents=True)
+    shutil.copytree(w.project / "changes", local / ".agents" / "changes")
+    (local / "chantier.yaml").write_text(f"board:\n  port: {w.port}\n", encoding="utf-8")
+    (local / "AGENTS.md").write_text("# Mobile app\n", encoding="utf-8")
+    w._repository(local, w.data / "lo.git")
+    w.project = w.surface = local
+    w.ready = [local / ".agents" / "changes" / "3-ready" / "barcode-scan"]
+    opened = w.cli("head", "open", str(w.ready[0]), "--default-branch", "main", project=False)
     show(w, opened, "no Board")
     e.check("C14 (b) the batch opens", opened.code == 0)
     e.no_link("C14 (b) open prints none", opened)
-    seat = w.cli("head", "seat", "take", SEAT)
+    seat = w.cli("head", "seat", "take", SEAT, project=False)
     show(w, seat, "seat take, no Board")
     e.no_link("C14 (b) seat take prints none", seat)
     line = next(x for x in seat.out if x.startswith("watch: not running"))
@@ -79,8 +89,8 @@ elif STEP == "no-board":
 elif STEP == "after":
     data = e.DATA / "cb"
     w = e.World.__new__(e.World)
-    w.data, w.surface, w.keys = data, data / "s", {}
-    w.project = w.surface / "projects" / "mobile-app"
+    w.data, w.keys = data, {}
+    w.project = w.surface = data / "l" / "mobile-app"
     lines = Path(sys.argv[5]).read_text("utf-8").splitlines()
     watch = e.Result(w, ["watch", "--after", "0"], None, lines, [])
     w.learn_keys()
@@ -88,9 +98,24 @@ elif STEP == "after":
     e.check("C14 (b) the watcher started the Board", any("started the board" in x for x in lines))
     address = e.one_link("C14 (b) the declaration follows the watcher's output", watch)
     status, headers, _ = w.get(address.split("#")[0], {"Accept": "text/html"})
-    print(f"  GET -> {status}, Location: {w.redact(headers.get('Location', ''))}")
+    print(f"  GET -> {status}, Location: {w.redact(headers.get('Location') or headers.get('location', ''))}")
     e.check("C14 (b) the printed address answers 303 to the project's page", status == 303)
-    w.stop()
+elif STEP in ("move-seat", "stop"):
+    data = e.DATA / "cb"
+    w = e.World.__new__(e.World)
+    w.data, w.keys = data, {}
+    w.project = w.surface = data / "l" / "mobile-app"
+    if STEP == "move-seat":
+        # the watcher's own way to end: the seat becomes another session's
+        w.env = {k: v for k, v in os.environ.items()
+                 if not k.upper().startswith(("CHANTIER", "PYTHON", "VIRTUAL_ENV"))}
+        w.env.update(HOME=str(data / "h"), USERPROFILE=str(data / "h"),
+                     CHANTIER_CONFIG_HOME=str(data / "h" / "c"), UV_OFFLINE="1", PYTHONUTF8="1",
+                     PYTHONDONTWRITEBYTECODE="1", T3CODE_THREAD_ID="mcp:other-thread")
+        moved = w.cli("head", "seat", "take", "mcp:other-thread", "--over", SEAT, project=False)
+        show(w, moved, "the seat moves, so the watcher ends by itself")
+    else:
+        w.stop()
 print(f"\nFAILED CHECKS: {len(e.failures)}")
 for f in e.failures:
     print(f"  - {f}")

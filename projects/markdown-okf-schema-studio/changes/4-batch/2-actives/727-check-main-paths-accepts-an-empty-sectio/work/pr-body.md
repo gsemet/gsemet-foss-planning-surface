@@ -1,0 +1,49 @@
+## Summary
+
+A use case requirement declares its paths and writes their steps under "Main paths". The requirements lint checked only the software requirements cited there, so a declared path with no steps passed and its use case page had nothing to show. The lint now fails on such a path and names the use case file, the line and the path.
+
+## Deliverables
+
+For each declared path, `just requirements-lint` now wants a heading with at least one numbered state and one step (an indented bullet starting with a software requirement id; an `Option` bullet does not count):
+
+```text
+<path>:<line>: path S1 has no steps in Main paths
+```
+
+One use case (`StRS-MDOKFSTUDIO-WORK-009`, path S1, "Open Studio at a line") had a paragraph in place of steps. It now lists three states and cites the two software requirements the paragraph already described:
+
+```markdown
+1. A Markdown file shows in a text editor, with the caret on a line
+   - SwRS-MDOKFSTUDIO-WORK-049: the reader runs Open in Studio at This Line ...
+2. The Studio tab shows the line
+   - SwRS-MDOKFSTUDIO-WORK-047: the reader follows a link to another Markdown file ...
+3. The Studio tab of the other file shows the target
+```
+
+Run on the bundle as it was before the missing steps of the other use cases were written, the check reports exactly the three paths that had none.
+
+## Changes
+
+- `scripts/check_main_paths.py`: one problem per declared path without a numbered state and a step; the top docstring states the rule.
+- `test/build/test_check_main_paths.py`: cases for a missing section, an empty one, a missing heading, a paragraph only, states without steps, `Option` bullets only, one good and one bad path, a good path with LF and CRLF line ends.
+- `StRS-MDOKFSTUDIO-WORK-009` S1: steps in place of the paragraph. Id, title and test markers are unchanged, and no behaviour is added.
+- Project guideline, `docs/how-we-test.md`, the `justfile` comment and the requirements log say what the lint now verifies.
+
+## Impacts
+
+No visual change: nothing under `src/` is edited. Contributors will see the lint fail when they declare a path and write no steps for it.
+
+## Blast radius
+
+Grade: **1**. A development check and requirement text only; a plain `git revert` restores the previous behaviour.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Requirements: use case text updated, `just requirements-update`
+- [x] Changelog: no user-facing change
+- [ ] Local gates:
+- [ ] Review
+- [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

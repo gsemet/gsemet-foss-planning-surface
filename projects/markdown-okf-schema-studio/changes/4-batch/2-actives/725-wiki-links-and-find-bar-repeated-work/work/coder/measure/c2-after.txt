@@ -1,0 +1,11 @@
+page {"elements":55698,"characters":2032661,"children":4771}
+count 1 of 3579
+runs 9 {"first":{"median":104.6,"min":97.4,"max":128.8,"samples":9},"next":{"median":31.9,"min":14.6,"max":95.7,"samples":36},"enter":{"median":8.6,"min":3,"max":32.5,"samples":9},"edit":{"median":47.8,"min":30.4,"max":107,"samples":9}}
+ℹ tests 0
+ℹ suites 0
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14789.8159

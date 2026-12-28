@@ -1,0 +1,12 @@
+C6. Use case page of StRS-MDOKFSTUDIO-WORK-009 (just requirements-chunks, text of the page), head 4a0406b66b98317f2b1cbb25eaa05bb3b0a031da plus the uncommitted change of CR-727.
+
+Path S1: Open Studio at a line
+A Markdown file shows in a text editor, with the caret on a line SwRS-MDOKFSTUDIO-WORK-049 a Studio tab of the file already open in another group is revealed and given the line, and no second tab opens SwRS-MDOKFSTUDIO-WORK-049 · 3 tests the reader runs Open in Studio at This Line and a Studio tab opens in the same group, with the line revealed and marked; the text tab stays
+The Studio tab shows the line SwRS-MDOKFSTUDIO-WORK-047 · 4 tests the reader follows a link to another Markdown file and the Studio tab that shows it is given the line or the anchor of the target
+The Studio tab of the other file shows the target
+
+S1 Open Studio at a line
+Tested by 1
+test/walks/ workspace.test.ts
+Accepted by 1
+test/integration/ openAtLineStudio.test.ts
