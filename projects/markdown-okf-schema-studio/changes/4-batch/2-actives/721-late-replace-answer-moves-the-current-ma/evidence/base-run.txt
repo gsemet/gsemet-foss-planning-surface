@@ -1,0 +1,165 @@
+✔ the field takes the focus back when the window focus returns to the page body (11.4001ms)
+✔ Ctrl+F opens the bar with the field focused (0.9272ms)
+✔ Ctrl+F inside an editor field opens the bar at once; Escape gives the focus back to the field (0.5665ms)
+✔ Escape does not give the focus back to a field the page refuses (an editor whose final save is on its way) (0.3315ms)
+✔ Escape and the Close button give the focus back without scrolling to what takes it (0.5461ms)
+✔ the query starts with the text selected in the editor field the bar opens from (15.6683ms)
+✔ an open request while the reader is in the bar changes nothing; Ctrl+F in the bar selects the query again (1.0418ms)
+✔ typing paints every match of the rendered text, across inline markup, and counts them (0.8304ms)
+✔ Enter, Shift+Enter and F3 walk the matches and wrap around; Escape closes and clears the paint (0.7256ms)
+✔ match case, whole word and regular expression narrow the matches; a bad expression shows its reason (3.8626ms)
+✔ hidden text, controls and formula markup are not searched, a folded section is (0.3807ms)
+✔ a match is scrolled to the middle only when it is outside the pane (0.3724ms)
+✔ a hit left of a sideways-scrolled table box scrolls the box back to it, with a margin (0.3514ms)
+✔ a hit right of a sideways-scrolled table box scrolls the box forward to it (0.1793ms)
+✔ a hit already inside the table box does not write scrollLeft (0.2243ms)
+✔ a hit under the right margin of a code block scrolls the block until the margin is clear of it (0.2409ms)
+✔ replace all sends the source block, the occurrence and the expanded replacement of each match (1.3137ms)
+✔ replace replaces the current match only and moves on; a refusal of the host is shown (0.456ms)
+✔ with the replace row open, the note counts the matches the host would skip before any click (0.9704ms)
+✔ no dry run while the replace row is closed; opening it asks, closing it drops the host's count (0.5253ms)
+✔ a dry-run answer of an older search is ignored, and a refusal keeps the page's count (1.046ms)
+✔ the dry run sends no replacement text, so a replacement too long to apply still gets the announcement (0.3354ms)
+✔ a read-only preview disables replace with the reason and never asks the host (0.3479ms)
+✔ the matches are searched again when the content changes, keeping the current index (0.2581ms)
+✔ the native editing keys of the find and replace fields stop at the bar and keep their default action (0.6374ms)
+✔ undo and redo keys in the find and replace fields run one native command and stop at the bar (0.3404ms)
+✔ replacing the last match makes the first one current (0.5869ms)
+✔ the only match, replaced by a text that still matches, stays current (0.2241ms)
+✔ replacing a match by the same text moves on to the next one, after the last to the first (0.3341ms)
+✔ a regular expression replacement that gives the same text ("$&") moves on too (0.2973ms)
+✔ a replacement that changes the source but not the matches moves on by one match, not two (0.2836ms)
+✔ a content update that changes no block, so that nothing is searched again, still shows the next match (0.6661ms)
+✔ a patch of the same revision, that changes no block, does not use the replacement up (0.2615ms)
+✔ the match the reader moves to while a replacement is in flight stays current (0.2497ms)
+✔ a move between the answer and the new content wins too, before or after the replaced match (0.3806ms)
+✔ a reader who comes back to the replaced match gets the next one (0.2056ms)
+✔ a match that still matches keeps its place for the reader who moved (0.2059ms)
+✔ a Replace by the same text answered after the reader moved does not move on (0.1787ms)
+✔ a replacement rendered before its answer shows the next match when the answer comes (0.1985ms)
+✖ first match replaced: a move between the new content and the answer keeps the reader's match (1.1335ms)
+✖ second match replaced: a move between the new content and the answer keeps the reader's match (0.3414ms)
+✔ second match, Shift+Enter: the move made between the new content and the answer is kept (0.2842ms)
+✔ last match, Enter: the move made between the new content and the answer is kept (0.3231ms)
+✔ first match by a text that still matches, Enter: the move made between the new content and the answer is kept (0.2606ms)
+✖ a move before the new content and another one after it: the last one wins over the late answer (0.3872ms)
+✔ typing a query right after a height change shows its match and reports the position (2335.1699ms)
+✔ opening the find bar with its query right after a height change shows the match (11.9241ms)
+✔ Enter, Shift+Enter, F3 and Shift+F3 right after a height change show the match they pick (90.415ms)
+✔ each search option right after a height change shows the match of the new search (35.2828ms)
+✔ a search run again for a content update leaves the reading place to the anchor (6.0319ms)
+✔ extending the block selection right after a height change keeps its end in view (13.8857ms)
+✔ selecting a blank-line block with the keyboard right after a height change keeps it in view (15.0827ms)
+✔ moving into a table by keyboard right after a height change keeps the cell in view (9.4373ms)
+✔ a block editor opened by keyboard from another one right after a height change stays in view (15.2964ms)
+✔ the issue badge right after a height change keeps its property row in view (8.3901ms)
+✔ the label rename field that scrolls for its room right after a height change keeps that room (9.4638ms)
+✔ a link followed right after a height change rests where it does with no change (11.2627ms)
+✔ a line revealed right after a height change rests where it does with no change (14.3799ms)
+✔ the scroll kept is reported once without a scroll event, and becomes the anchor (5.5737ms)
+✔ the scroll kept is reported as a state when the preview does not lead the editor (6.5188ms)
+✔ a second height change before the pass leaves the match where the scroll put it (5.1067ms)
+✔ with a block editor open, the editor's place follows the page's own scroll (16.3611ms)
+✔ an action that moves nothing keeps nothing: what the layout scrolled is undone (4.3897ms)
+✔ the reader's scroll after the page's own one is the one kept and reported (4.0971ms)
+✔ a later scroll in the same frame wins: the text editor's, then a line marker's (25.2728ms)
+✔ an arrow key in a radio group right after a height change keeps the option it focuses in view (10.4374ms)
+✔ a focus move to an element already in view keeps nothing: the anchor is applied again (9.4056ms)
+✔ opening the field in a list field right after a height change keeps the item it focuses in view (10.2347ms)
+✔ moving an item with its handle in a list field right after a height change keeps the item it focuses in view (10.6221ms)
+✔ dropping a dragged item in a list field right after a height change keeps the item it focuses in view (10.3672ms)
+✔ ending a drag in a list field right after a height change keeps the item it focuses in view (11.2212ms)
+✔ Backspace on an empty item in a list field right after a height change keeps the item it focuses in view (20.0532ms)
+✔ removing an item in a list field right after a height change keeps the item it focuses in view (10.3861ms)
+✔ Enter for a new item in a list field right after a height change keeps the item it focuses in view (11.215ms)
+✔ the Add item button in a list field right after a height change keeps the item it focuses in view (11.5289ms)
+✔ with a list field open, a second height change leaves the focused item where the scroll put it (5.386ms)
+✔ an arrow key in a tab set right after a height change keeps the tab it focuses in view (9.7857ms)
+✔ Shift+Tab from the Copy button right after a height change keeps the code block in view (9.7076ms)
+✔ Reply with an empty field right after a height change keeps the field in view (9.7448ms)
+✔ after Replace, the next match is shown over the anchor of the new render, and reported once (6.3592ms)
+✔ the next match after Replace stays in view when the height of the page changes just after (5.2926ms)
+✔ a Replace by the same text shows the next match at once, and reports it once (5.6351ms)
+✔ Replace does not move a page that already shows the next match (5.1017ms)
+✔ a refused replacement moves neither the page nor the current match (6.6111ms)
+✔ a replacement that leaves no match does not move the page, at this update or a later one (5.561ms)
+✔ a find bar closed before the new content keeps the page where it is, opened again or not (10.1864ms)
+✔ Replace all with matches left does not move the page (5.1176ms)
+✔ after a Replace by the same text, a later update neither scrolls nor changes the current match (7.7826ms)
+✔ after a Replace all that changes nothing, a later update neither scrolls nor changes the current match (5.9115ms)
+✔ an unrelated patch between the answer and the replacement's render does not use the replacement up (6.0291ms)
+✔ Enter or F3 while a replacement is in flight wins over its late answer (12.3151ms)
+✔ an answer that follows the new content and a move of the reader leaves the page where it is (6.424ms)
+ℹ tests 92
+ℹ suites 0
+ℹ pass 89
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6263.1394
+
+✖ failing tests:
+
+test at out\test\page\modules\findBar.test.js:886:26
+✖ first match replaced: a move between the new content and the answer keeps the reader's match (1.1335ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '1 of 3' !== '2 of 3'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-721\out\test\page\modules\findBar.test.js:894:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '1 of 3',
+    expected: '2 of 3',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\page\modules\findBar.test.js:886:26
+✖ second match replaced: a move between the new content and the answer keeps the reader's match (0.3414ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '2 of 3' !== '3 of 3'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-721\out\test\page\modules\findBar.test.js:894:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '2 of 3',
+    expected: '3 of 3',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\page\modules\findBar.test.js:915:22
+✖ a move before the new content and another one after it: the last one wins over the late answer (0.3872ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '2 of 3' !== '3 of 3'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-721\out\test\page\modules\findBar.test.js:922:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '2 of 3',
+    expected: '3 of 3',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
