@@ -1,0 +1,9 @@
+fix(render): put a right-to-left list bullet beside its text
+
+In a list mixing Arabic or Hebrew and English items, a right-to-left item
+now has its bullet, number, checkbox or radio control on the right, beside
+its text, in the preview and in an exported HTML file. Its code, tables and
+other blocks still read left to right, and inline code, formulas and code
+blocks in right-to-left text no longer get their punctuation moved.
+
+Assisted-by: Claude:Sonnet-5.6
