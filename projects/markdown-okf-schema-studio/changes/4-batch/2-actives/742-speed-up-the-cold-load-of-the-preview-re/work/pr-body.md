@@ -36,9 +36,23 @@ The same page, the same edits and the same file access rules.
 
 ## Impacts
 
-No visual change. The first preview opens sooner. The measured figures are below.
+No visual change. **The measured gain is small**, much smaller than the 0.93 s and 11.5 times reported for
+an earlier version that rendered small documents outside the render thread. `main` itself opened this
+preview in 0.45 to 0.82 s here, not in the 4.71 s and 10.7 s recorded then.
 
-The first-preview times are not measured yet.
+Time from the opening request to the first contentful paint of the rendered document, ms, medians
+(lowest to highest), a new VS Code 1.151.1 process per sample, packaged VSIX, a clone of
+`pingdotgg/t3code` and its `CONTRIBUTING.md`, Windows 11, at least 8.7 GB free:
+
+| Preview | Asked | `main` | Earlier version with direct render | This change | `main` / this change |
+| --- | --- | --- | --- | --- | --- |
+| Side | at window start | 646 (528 to 702) | 484 (440 to 675) | 584 (451 to 799) | 1.11 |
+| Side | window at rest | 448 (302 to 980) | 254 (219 to 361) | 269 (252 to 393) | 1.67 |
+| Studio tab | at window start | 816 (640 to 1237) | 723 (636 to 907) | 769 (664 to 911) | 1.06 |
+| Studio tab | window at rest | 550 (462 to 620) | 515 (408 to 752) | 533 (442 to 627) | 1.03 |
+
+Five or six samples per cell. Only the side preview at rest differs by more than the spread of the samples
+suggests. The render thread is ready at about the same time on `main` and here.
 
 ## Blast radius
 
@@ -48,12 +62,19 @@ Grade: 2
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (they fail on the previous code). With the direct render of the earlier version, a
+      render asked before the thread is ready runs in the extension host (`a render asked before the thread is
+      ready never runs in the host`), and the same test after an idle stop times out
 - [x] Requirements: verification notes updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check`, run before the last rebase onto `main`: 9534 unit tests pass; one find-bar test in Chromium failed once under load and passes 6 of 6 alone; every other step passes
 - [x] Review: passed at 969a23d (carried from 82d9d70 over a rebase with no conflict)
 - [ ] CI green
+
+## Known gaps
+
+- The real-window comparison of the file reads with the VS Code file API has run on Windows only.
+- The remote and virtual workspaces are proven with a simulated host.
 
 ## Internal references
 
