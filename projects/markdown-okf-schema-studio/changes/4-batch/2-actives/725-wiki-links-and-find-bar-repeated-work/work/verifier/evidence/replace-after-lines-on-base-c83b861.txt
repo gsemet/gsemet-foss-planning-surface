@@ -1,0 +1,17 @@
+✔ Replace by Enter shows the next match, one window further down, and replaces one match only (3384.0136ms)
+✔ Replace by button shows the next match, one window further down, and replaces one match only (3539.5568ms)
+✔ a replacement that matches the query again shows the next match (2821.7301ms)
+✔ Replace unfolds the section that holds the next match and shows it (3522.1834ms)
+✔ replacing the last match by "horse" makes the first one current and shows it (2878.356ms)
+✔ replacing the last match by "big zebra" makes the first one current and shows it (2801.5023ms)
+✔ a Replace by the same text shows the next match, after the last the first, and writes nothing (3361.4802ms)
+✔ Replace after lines were added above the match sends its new lines and changes it only (2807.3029ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25706.073
+exit=0

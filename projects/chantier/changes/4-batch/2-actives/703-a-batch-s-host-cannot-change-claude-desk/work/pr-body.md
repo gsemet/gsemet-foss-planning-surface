@@ -19,7 +19,7 @@ Grade: 2
 
 ## Autonomous decisions
 
-- After a move away from T3 Code, `close` leaves out the old T3 Code Foreman threads: they have no Claude transcript, would block the close, and their messages can show a home folder path.
+- After a move away from T3 Code, `close` leaves out the old T3 Code Foreman threads: they have no Claude transcript, so they would be listed as unreadable, and those messages can show a home folder path.
 - The tutorial and use-case pages that said a running batch keeps its agents now add "until it moves to another host".
 
 ## Known gaps
