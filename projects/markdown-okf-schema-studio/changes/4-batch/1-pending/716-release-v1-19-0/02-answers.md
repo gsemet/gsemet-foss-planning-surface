@@ -38,3 +38,7 @@ The owner: "Finir les PR d'abord". CR-717 and the okf-schema 0.22.0 CR are part 
   and the parts of the specification that hold other merges.
 - D3 (the steering session merges by itself) was given for one earlier night: it is asked again
   before the release.
+
+## Release notes to add (from CR-736, PR #908)
+
+- Pairing of context tags now stays proportional to the text (not in its CHANGELOG line): name it in the release notes.
