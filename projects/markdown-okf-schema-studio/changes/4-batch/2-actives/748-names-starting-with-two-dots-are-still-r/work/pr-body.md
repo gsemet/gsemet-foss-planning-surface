@@ -44,8 +44,8 @@ Grade: 2. The check guards file reads and navigation in several features. It onl
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates: `just check` passed at a740de4
+- [x] Review: approved, at a740de4 (carried from 4a6f848)
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
