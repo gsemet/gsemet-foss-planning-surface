@@ -35,11 +35,11 @@ Grade: 2
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code): the item direction, the other blocks of an item, inline code and formulas, the table of contents and aligned figures
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at a847d01
+- [x] Review: independent review approved at c4aaacb, committed as a847d01
 - [ ] CI green
 
 ## Autonomous decisions
@@ -51,7 +51,12 @@ Grade: 2
 ## Known gaps
 
 - Block quotes are not changed: a right-to-left quote keeps its bar on the left.
+- The requirement text says a picture in a right-to-left item stays on the left; a picture aligned right or centred by its author keeps that alignment.
 - An item that starts with something other than a paragraph or a heading (a quote, a code block, a table) keeps its bullet where it was.
 - The handles that move list items in edit mode stay on the left of the list.
+
+## Internal references
+
+CR-737. Stacked on the pull request of CR-735.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
