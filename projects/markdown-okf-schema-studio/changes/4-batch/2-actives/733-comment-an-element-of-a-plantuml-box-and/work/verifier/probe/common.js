@@ -20,6 +20,14 @@ async function open(text, diagrams, theme = 'light', files = {}) {
   const browser = await chromium.launch();
   const { context, page } = await host.openHostPage(browser);
   const frame = await host.startStudio(page, { text, mode: 'readwrite', theme, files: { 'doc.md': text, ...files } });
+  if (theme === 'dark') {
+    // The preview keeps its own palette mode: cycle the toolbar button to the dark one.
+    for (let i = 0; i < 4 && await frame.evaluate(() => document.documentElement.getAttribute('data-sphinx-preview-theme-mode')) !== 'dark'; i += 1) {
+      await frame.evaluate(() => document.querySelector('[data-sphinx-preview-theme-toggle]').click());
+      await frame.waitForTimeout(600);
+    }
+    console.log('preview theme mode:', await frame.evaluate(() => document.documentElement.getAttribute('data-sphinx-preview-theme-mode')));
+  }
   await frame.waitForFunction((n) => Array.from(document.querySelectorAll('.myst-diagram img'))
     .filter((i) => i.complete && i.naturalWidth > 0).length === n, diagrams, { timeout: 60000 }).catch(async (e) => {
     console.log('drawings:', await frame.evaluate(() => Array.from(document.querySelectorAll('.myst-diagram'), (d) => d.getAttribute('data-render-state'))));

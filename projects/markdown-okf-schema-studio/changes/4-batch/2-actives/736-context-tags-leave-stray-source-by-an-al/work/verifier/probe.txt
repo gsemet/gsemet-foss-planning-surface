@@ -1,0 +1,121 @@
+## C5-example
+  base panels=0 | Some text. NoteAlerted. </context>
+  head panels=0 | Some text. NoteAlerted.
+## C5-blank-lines
+  base panels=0 | Some text. NoteAlerted. </context>
+  head panels=0 | Some text. NoteAlerted.
+## C5-quote  (same text and panels on both)
+  base panels=0 | Some text. [!NOTE] Alerted.
+  head panels=0 | Some text. [!NOTE] Alerted.
+## C5-quote-blank
+  base panels=0 | Some text. Held. </context> After.
+  head panels=0 | Some text. Held. After.
+## C5-quote-list
+  base panels=0 | Some text. Held. </context>
+  head panels=0 | Some text. Held.
+## C5-list-blank
+  base panels=0 | Some text. Held. </context>
+  head panels=0 | Some text. Held.
+## C5-list-nested-tags
+  base panels=0 | Some text. Held. </inner> </outer>
+  head panels=0 | Some text. Held.
+## C5-list-item
+  base panels=0 | Some text. NoteAlerted. </context>
+  head panels=0 | Some text. NoteAlerted.
+## C5-nested
+  base panels=0 | Some text. NoteAlerted. </inner> </outer>
+  head panels=0 | Some text. NoteAlerted.
+## C5-card
+  base panels=0 | Some text. TitleNoteAlerted. </context> After.
+  head panels=0 | Some text. TitleNoteAlerted. After.
+## C5-card-blank
+  base panels=0 | Some text. TitleBefore.NoteAlerted. </context> After.
+  head panels=0 | Some text. TitleBefore.NoteAlerted. After.
+## C5-after-list
+  base panels=0 | Some text. Alerted. </context> After.
+  head panels=0 | Some text. Alerted. After.
+## C5-crlf
+  base panels=0 | Some text. NoteAlerted. </context>
+  head panels=0 | Some text. NoteAlerted.
+## C6-unpaired  (same text and panels on both)
+  base panels=0 | Held. </context>
+  head panels=0 | Held. </context>
+## C6-in-sentence  (same text and panels on both)
+  base panels=0 | See here. </context>
+  head panels=0 | See here. </context>
+## C6-later-pair  (same text and panels on both)
+  base panels=1 | See here. </context> <context>Held.
+  head panels=1 | See here. </context> <context>Held.
+## C6-later-pair-after-hidden
+  base panels=1 | Some text. One. </context> <context>Two.
+  head panels=1 | Some text. One. <context>Two.
+## C6-second-close
+  base panels=0 | Some text. </context> </context>
+  head panels=0 | Some text. </context>
+## C6-other-name  (same text and panels on both)
+  base panels=0 | Some text. </context>
+  head panels=0 | Some text. </context>
+## gap-list-lazy  (same text and panels on both)
+  base panels=0 | item Held. </context>
+  head panels=0 | item Held. </context>
+## gap-quote-lazy  (same text and panels on both)
+  base panels=0 | quoted Held. </context>
+  head panels=0 | quoted Held. </context>
+## gap-line-holds-more  (same text and panels on both)
+  base panels=0 | Some text. more Held. </context>
+  head panels=0 | Some text. more Held. </context>
+## gap-underscore  (same text and panels on both)
+  base panels=0 | Some text. <my_tag> Held. </my_tag>
+  head panels=0 | Some text. <my_tag> Held. </my_tag>
+## gap-card-no-blank  (same text and panels on both)
+  base panels=0 | <context> {card} Title````{note} :class: simple Alerted. ```` </context> After.
+  head panels=0 | <context> {card} Title````{note} :class: simple Alerted. ```` </context> After.
+## gap-card-plain  (same text and panels on both)
+  base panels=1 | <context>{card} TitleBody. After.
+  head panels=1 | <context>{card} TitleBody. After.
+## label
+  base panels=0 | Some text. Held. </context> After words. Second words.
+  head panels=0 | Some text. Held. After words. Second words.
+  base after anchor: id="here" data-okf-label="here" data-okf-label-line="6" title="Anchor: here" role="img" aria-label="Anchor: here"></span>&#x3C;/context></p>\n<p data-line="9" data-end-line="9">After words.</p>\n<p data-line="11" data-end-line="11">Second words.</p><div hidden data-okf-blank-runs=""></div>
+  base id=here: <span class="okf-anchor" id="here" title="Anchor: here" role="img" aria-label="Anchor: here">
+  head after anchor: id="here" data-okf-label="here" data-okf-label-line="6" title="Anchor: here" role="img" aria-label="Anchor: here"></span>After words.</p>\n<p data-line="11" data-end-line="11">Second words.</p><div hidden data-okf-blank-runs=""></div>
+  head id=here: <span class="okf-anchor" id="here" title="Anchor: here" role="img" aria-label="Anchor: here">
+## known-open-blank-close-stuck  (same text and panels on both)
+  base panels=0 | <context> Held.
+  head panels=0 | <context> Held.
+## panel-kept  (same text and panels on both)
+  base panels=1 | <context>Intro.NoteBody.Outro.
+  head panels=1 | <context>Intro.NoteBody.Outro.
+## C7-included-C5-quote-blank
+  base panels=0 | Top. Some text. Held. </context> After. Bottom.
+  head panels=0 | Top. Some text. Held. After. Bottom.
+## C7-included-C5-list-blank
+  base panels=0 | Top. Some text. Held. </context> Bottom.
+  head panels=0 | Top. Some text. Held. Bottom.
+## C7-included-C5-example
+  base panels=0 | Top. Some text. NoteAlerted. </context> Bottom.
+  head panels=0 | Top. Some text. NoteAlerted. Bottom.
+## C7-included-C5-blank-lines
+  base panels=0 | Top. Some text. NoteAlerted. </context> Bottom.
+  head panels=0 | Top. Some text. NoteAlerted. Bottom.
+## C7-included-C5-quote  (same text and panels on both)
+  base panels=0 | Top. Some text. [!NOTE] Alerted. Bottom.
+  head panels=0 | Top. Some text. [!NOTE] Alerted. Bottom.
+## C7-included-C5-list-item
+  base panels=0 | Top. Some text. NoteAlerted. </context> Bottom.
+  head panels=0 | Top. Some text. NoteAlerted. Bottom.
+## C7-included-C5-nested
+  base panels=0 | Top. Some text. NoteAlerted. </inner> </outer> Bottom.
+  head panels=0 | Top. Some text. NoteAlerted. Bottom.
+## C7-included-C5-card
+  base panels=0 | Top. Some text. {card} Title````{note} :class: simple Alerted. ```` </context> After. Bottom.
+  head panels=0 | Top. Some text. {card} Title````{note} :class: simple Alerted. ```` After. Bottom.
+## C7-included-C6-unpaired  (same text and panels on both)
+  base panels=0 | Top. Held. </context> Bottom.
+  head panels=0 | Top. Held. </context> Bottom.
+## C7-included-C6-in-sentence  (same text and panels on both)
+  base panels=0 | Top. See here. </context> Bottom.
+  head panels=0 | Top. See here. </context> Bottom.
+## C7-included-C6-later-pair  (same text and panels on both)
+  base panels=1 | Top. See here. </context> <context>Held. Bottom.
+  head panels=1 | Top. See here. </context> <context>Held. Bottom.
