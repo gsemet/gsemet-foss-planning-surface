@@ -45,7 +45,12 @@ Grade: 2
 - [x] Requirements: `SwRS-MDOKFSTUDIO-DELIV-054` added, DELIV-024 and DELIV-048 updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: No user-facing change
 - [x] Local gates: at 802e38f, `just check` passed (`unit`: 9527 passed, 99 skipped, 0 failed; `security`: 222 passed; `clip-kit-test`: 70 passed; `release-tests`: 1084 passed). `just sphinx-check` run before the commit: 304 passed
-- [x] Review: at 27cd6f6 plus the change committed as 802e38f
-- [ ] CI green
+- [x] Review: at 802e38f (change reviewed before the commit, then checked at that head)
+- [x] CI green: at 802e38f, every check that runs on a pull request passed; the real VS Code jobs are skipped there. Against the base run at 27cd6f6, the unit suite goes from 9417 to 9421 tests on Linux and on Windows (the four new ones), security stays at 222 and the clip kit at 70
+
+## Known gaps
+
+- The check is per pattern, so one emptied folder inside a brace list still passes unseen. The unit suite's pattern is such a list.
+- `AGENTS.md` still lists contract tests among the content of `test/`, where none exists.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
