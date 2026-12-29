@@ -1,0 +1,7 @@
+removed test/site/requirementsSite/write.test.ts:73:   // @tests_req SwRS-MDOKFSTUDIO-DELIV-001#S2
+$ just requirements-update
+exit 0
+$ just requirements-lint
+exit 1
+requirements/tiers/swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-001.md: SwRS-MDOKFSTUDIO-DELIV-001: scenarios with no test: S2
+error: recipe `requirements-lint` failed on line 290 with exit code 1

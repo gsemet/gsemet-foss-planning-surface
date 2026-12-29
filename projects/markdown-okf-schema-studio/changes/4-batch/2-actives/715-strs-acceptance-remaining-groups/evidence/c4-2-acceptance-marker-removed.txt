@@ -1,0 +1,7 @@
+removed test/integration/acceptance/rendering-core.acceptance.ts:57: // @accepts_req StRS-MDOKFSTUDIO-DELIV-001#S1
+$ just requirements-update
+exit 0
+$ just requirements-lint
+exit 1
+requirements/tiers/strs/delivery/StRS-MDOKFSTUDIO-DELIV-001.md: StRS-MDOKFSTUDIO-DELIV-001: paths with no "Accepted by": S1
+error: recipe `requirements-lint` failed on line 290 with exit code 1
