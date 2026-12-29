@@ -67,11 +67,11 @@ Grade: 2. All comment actions and the worker protocols change; no file format or
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check`
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates: `just check` at 95ea213: every step passed except one unit test (9067 passed, 1 failed, 94 skipped): the test-runner time limit test, which this change does not touch, failed on the loaded machine and passed alone (6 of 6)
+- [x] Review: approved, committed as 0c7c213, then as 95ea213 after a rebase with a changelog conflict
 - [ ] CI green
 
 ## Autonomous decisions
