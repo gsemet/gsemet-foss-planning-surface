@@ -77,6 +77,13 @@ const sha = (value) => crypto.createHash("sha256").update(value).digest("hex").s
       && JSON.stringify(shown) === JSON.stringify(wanted);
     if (!same) failed += 1;
     console.log(`STEP ${label} | ${same ? "equals the whole render" : "DIFFERS"} | content sha ${sha(left)} | ${chunked.chunks.length} chunks, ${text.length} chars | built from chunks ${warm.sanitizedChunks !== undefined} | pictures ${shown.join(",")} | ${diagnostics(warm).length} diagnostics`);
+    if (!same) {
+      let at = 0; while (at < left.length && left[at] === right[at]) at += 1;
+      console.log(`  content equal ${left === right} at ${at}: chunks ${JSON.stringify(left.slice(Math.max(0, at - 120), at + 120))}`);
+      console.log(`  content whole  ${JSON.stringify(right.slice(Math.max(0, at - 120), at + 120))}`);
+      console.log(`  diag chunks ${JSON.stringify(diagnostics(warm))}`);
+      console.log(`  diag whole  ${JSON.stringify(diagnostics(whole))}`);
+    }
     result.stage.dispose();
   };
   try {
