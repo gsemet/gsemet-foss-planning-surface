@@ -1,0 +1,25 @@
+CI run 52484503890, head b2b9a55fc84aa3c90b576204b756e89e2ca6e3e4, extracts of the report artifacts (attempt 1)
+== static-unit/check/unit.log
+if [ -d out/embed/host ]; then npm --registry=https://registry.npmjs.org/ run bundle && npm --registry=https://registry.npmjs.org/ run bundle:web-host; fi
+> markdown-okf-schema-studio@1.18.0 test:unit
+lines 'out/embed/host/ is not built': 66
+ℹ tests 9407
+ℹ pass 8853
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 553
+== static-windows-unit/check/unit.log
+if [ -d out/embed/host ]; then npm --registry=https://registry.npmjs.org/ run bundle && npm --registry=https://registry.npmjs.org/ run bundle:web-host; fi
+> markdown-okf-schema-studio@1.18.0 test:unit
+lines 'out/embed/host/ is not built': 66
+ℹ tests 9407
+ℹ pass 8853
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 553
+== static/check
+======================= 1070 passed in 90.33s (0:01:30) ========================
+check-markers: 17 companion file(s), 641 in-force SwRS marked, 11 files on the marker baseline
+== static-windows/check
+====================== 1070 passed in 172.65s (0:02:52) =======================
+check-markers: 17 companion file(s), 641 in-force SwRS marked, 11 files on the marker baseline

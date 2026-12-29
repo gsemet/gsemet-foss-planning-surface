@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Faster first preview in a large workspace, rendered in the worker",
+  "summary": "Specification written, four questions open for the Chief of Staff. Starts from local commit 37832cd3, removes the render in the extension host, starts the worker with the first preview, keeps the other gains and measures again.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "3f56ce98361dc7011258153d11b8f85b7816dec218c824080db359939a4e023b",
+    "03-change-spec.md": "aca5e3c91c694a5f5d3e71d24a3f00b363b3faccea4a232fcd7097dcce4f446d",
+    "intake/request.md": "905a1cd7127dc7fdfde4a778ef48f6a3729f0a93953363567608f1875a5e68dc"
+  },
+  "summarized": "2026-12-29T08:56:47Z"
+}
