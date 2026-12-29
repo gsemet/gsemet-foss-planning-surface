@@ -5,3 +5,22 @@ Grilled with `surface-chief-of-staff` (`2-backlog/P1/surface-chief-of-staff`): i
 This CR depends on `surface-chief-of-staff` (the rename): second in the stack.
 
 Destination: next batch (3-ready).
+
+## The spec critic's points, 2026-12-29, settled by the Chief of Staff
+
+The user asks to be asked impactful questions only. These apply the critic's recommendations.
+
+1. An unread ask of a batch is told to the Chief of Staff as an event too, once per ask (a batch-level block, a refused push waiting for the user's word).
+2. Relayed agreements: the user's own answer stands, "Tout sauf les merges": every agreement relayed counts, merges excepted, the ones not named in the question included (settings files, stopping a process, a push of another branch). The floor's rules are unchanged; release publication keeps today's rule.
+3. The real-host checks (C17, C18, C19, C27) run after the merge, by the user with the Site Manager. Until then the rows say "untested" for the new role and the PR says so; a refused relay is recorded as the host's limit.
+4. The 30-minute re-arm wake while a batch runs is accepted; the PR gives the measured cost of one wake and the count per day.
+6. Started in a code checkout that declares a planning surface, the brief stops with one line naming the surface's folder as the place to start the Chief of Staff.
+
+Fixes to apply:
+
+5. `topics/reload.md` and `topics/seat.md` change: a session that holds a project's seat reloads as its Site Manager; a seatless session that loaded the new skill stays Chief of Staff; one evidence line covers both.
+7. `CONSTITUTION.md` "The forge reader" and `topics/seat.md` (and `topics/watcher.md` if it lists starters) gain the new Board starter.
+8. The relay sentence goes in `concepts.md` and the Site Manager's card; `floor.md` is unchanged.
+9. `docs/proofs/*.md` are changed files: each real run of C17 to C19 and C27 is recorded there with its date.
+10. The watch is built on the user's answers of 2026-12-27 to 2026-12-29; the no-idle-end rule was settled on the user's behalf.
+11. One line in "Where it stands": this specification holds the former "Second CR" section and its evidence whole.
