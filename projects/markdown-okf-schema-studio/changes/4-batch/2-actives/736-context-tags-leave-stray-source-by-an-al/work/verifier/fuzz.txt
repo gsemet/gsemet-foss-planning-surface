@@ -1,0 +1,43 @@
+differential: 6000 random documents, 18 render differently, 16 literal closing tag paragraphs gone, 0 refused by base, 4 differences of another kind
+": <context>\n    <context>\n# H\n</context>\n"
+ base "<p data-line=\"1\" data-end-line=\"2\">: \n</p>\n<h1 data-line=\"3\" data-end-line=\"3\">H</h1>\n<p data-line=\"4\" data-end-line=\"4\">&#x3C;/context></p>"
+ head "<p data-line=\"1\" data-end-line=\"2\">: \n</p>\n<h1 data-line=\"3\" data-end-line=\"3\">H</h1>"
+"</context> more\n  <context>\n<context> more\n<!-- c -->\n> Alerted.\n<a>\n(l)=\n  </context>\n"
+ base "<p data-line=\"1\" data-end-line=\"3\"> more\n\n more</p>\n<div class=\"okf-comment\" data-okf-comment-kind=\"comment\" data-line=\"4\" data-end-line=\"4\"><span class=\"okf-chip\" role=\"button\" tabindex=\"0\" title=\"c\" aria-expanded=\"false\">comment</span><div class=\"okf-comment-body\" hidden data-okf-tag=\"<!-- -->\">c</div></div>\n<blockquote data-line=\"5\" data-end-line=\"6\">\n<p data-line=\"5\" data-end-line=\"6\">Alerted.\n<a></a></p>\n</blockquote>\n<p data-line=\"8\" data-end-line=\"8\"><span class=\"okf-anchor\" id=\"l\" data-okf-label=\"l\" data-okf-label-line=\"7\" title=\"Anchor: l\" role=\"img\" aria-label=\"Anchor: l\"></span>&#x3C;/context></p>"
+ head "<p data-line=\"1\" data-end-line=\"3\"> more\n\n more</p>\n<div class=\"okf-comment\" data-okf-comment-kind=\"comment\" data-line=\"4\" data-end-line=\"4\"><span class=\"okf-chip\" role=\"button\" tabindex=\"0\" title=\"c\" aria-expanded=\"false\">comment</span><div class=\"okf-comment-body\" hidden data-okf-tag=\"<!-- -->\">c</div></div>\n<blockquote data-line=\"5\" data-end-line=\"6\">\n<p data-line=\"5\" data-end-line=\"6\">Alerted.\n<a></a></p>\n</blockquote>\n<div class=\"okf-anchor-row\"><span class=\"okf-anchor\" id=\"l\" data-okf-label=\"l\" data-okf-label-line=\"7\" title=\"Anchor: l\" role=\"img\" aria-label=\"Anchor: l\"></span></div>"
+"<context> more\n\n(l)=\nTerm\n</context>\n<context>\n\n</context>\n"
+ base "<p data-line=\"1\" data-end-line=\"1\"> more</p>\n<p data-line=\"4\" data-end-line=\"6\"><span class=\"okf-anchor\" id=\"l\" data-okf-label=\"l\" data-okf-label-line=\"3\" title=\"Anchor: l\" role=\"img\" aria-label=\"Anchor: l\"></span>Term\n\n</p>\n<p data-line=\"8\" data-end-line=\"8\">&#x3C;/context></p>"
+ head "<p data-line=\"1\" data-end-line=\"1\"> more</p>\n<p data-line=\"4\" data-end-line=\"6\"><span class=\"okf-anchor\" id=\"l\" data-okf-label=\"l\" data-okf-label-line=\"3\" title=\"Anchor: l\" role=\"img\" aria-label=\"Anchor: l\"></span>Term\n\n</p>"
+"| - |\n<context>\n(l)=\n</context>\n<other>\n</div>\n<!-- c -->\n    <context>\n<div>\n> [!NOTE]\nSome text.\n</a>\n"
+ base "<p data-line=\"1\" data-end-line=\"2\">| - |\n</p>\n<p data-line=\"4\" data-end-line=\"4\"><span class=\"okf-anchor\" id=\"l\" data-okf-label=\"l\" data-okf-label-line=\"3\" title=\"Anchor: l\" role=\"img\" aria-label=\"Anchor: l\"></span>&#x3C;/context></p>\n<p data-line=\"5\" data-end-line=\"5\">&#x3C;other></p>\n<div class=\"okf-html-block\" data-okf-tag=\"<div>\" data-line=\"9\" data-end-line=\"12\">\n:::{note}\n:class: simple\nSome text.\n\n:::</div>"
+ head "<p data-line=\"1\" data-end-line=\"2\">| - |\n</p>\n<p data-line=\"5\" data-end-line=\"5\"><span class=\"okf-anchor\" id=\"l\" data-okf-label=\"l\" data-okf-label-line=\"3\" title=\"Anchor: l\" role=\"img\" aria-label=\"Anchor: l\"></span>&#x3C;other></p>\n<div class=\"okf-html-block\" data-okf-tag=\"<div>\" data-line=\"9\" data-end-line=\"12\">\n:::{note}\n:class: simple\nSome text.\n\n:::</div>"
+comment on "Some text.\n<context>\n\nHeld words.\n\n</context>\n\nAfter it.\n"
+  base writes "Some text.\n<context>\n\nHeld words.\n\n<!-- COMMENT:t_1:start -->\n</context>\n<!-- COMMENT:t_1:end -->\n\n" + thread block
+  base: literal tags=1 | threads=1 reason=none | delete gives the source back=true
+  base page: <p>Some text.\n</p>\n<p>Held words.</p>\n<div hidden data-okf-comment-start="t_1"></div>\n<p>&#x3C;/context></p>\n<div hidden data-okf-comment-end="t_1"></div>\n<p>After it.</p>
+  head: literal tags=0 | threads=1 reason=none | delete gives the source back=true
+  head page: <p>Some text.\n</p>\n<p>Held words.</p>\n<div hidden data-okf-comment-start="t_1"></div>\n<div hidden data-okf-comment-end="t_1"></div>\n<p>After it.</p>
+  base: page element that starts at line 6 (the closing tag): true
+  head: page element that starts at line 6 (the closing tag): false
+comment on "Some text.\n<context>\n> [!NOTE]\n> Alerted.\n</context>\n"
+  base writes "Some text.\n<context>\n<!-- COMMENT:t_1:start -->\n> [!NOTE]\n> Alerted.\n</context>\n<!-- COMMENT:t_1:end -->\n\n" + thread block
+  base: literal tags=1 | threads=1 reason=none | delete gives the source back=true
+  base page: <p>Some text.\n</p>\n<div hidden data-okf-comment-start="t_1"></div>\n<aside class="admonition note simple" data-okf-github-alert="true"><p class="admonition-title" data-okf-generated-title="">Note</p><p>Alerted.</p></aside>\n<p>&#x3C;/context></p>\n<div hidden data-okf-comment-end="t_1"></div>
+  head: literal tags=0 | threads=1 reason=none | delete gives the source back=true
+  head page: <p>Some text.\n</p>\n<div hidden data-okf-comment-start="t_1"></div>\n<aside class="admonition note simple" data-okf-github-alert="true"><p class="admonition-title" data-okf-generated-title="">Note</p><p>Alerted.</p></aside>\n<div hidden data-okf-comment-end="t_1"></div>
+  base: page element that starts at line 5 (the closing tag): true
+  head: page element that starts at line 5 (the closing tag): false
+comment on "- Some text.\n  <context>\n\n  Held.\n\n  </context>\n"
+  base writes "<!-- COMMENT:t_1:start -->\n- Some text.\n  <context>\n\n  Held.\n\n  </context>\n<!-- COMMENT:t_1:end -->\n\n" + thread block
+  base: literal tags=1 | threads=1 reason=none | delete gives the source back=true
+  base page: <div hidden data-okf-comment-start="t_1"></div>\n<ul>\n<li>\n<p>Some text.\n</p>\n<p>Held.</p>\n<p>&#x3C;/context></p>\n</li>\n</ul>\n<div hidden data-okf-comment-end="t_1"></div>
+  head: literal tags=0 | threads=1 reason=none | delete gives the source back=true
+  head page: <div hidden data-okf-comment-start="t_1"></div>\n<ul>\n<li>\n<p>Some text.\n</p>\n<p>Held.</p>\n</li>\n</ul>\n<div hidden data-okf-comment-end="t_1"></div>
+  base: page element that starts at line 6 (the closing tag): true
+  head: page element that starts at line 6 (the closing tag): false
+time 20k unclosed tags: head 313 ms, base 10281 ms (processor time)
+time 20k closing tags: head 203 ms, base 313 ms (processor time)
+time 20k opening lines under text, then 20k closing: head 671 ms, base 828 ms (processor time)
+time one paragraph of 20k opening lines: head 360 ms, base 422 ms (processor time)
+time one paragraph of 20k names: head 203 ms, base 202 ms (processor time)
+time long runs of spaces between tags: head 16 ms, base 16 ms (processor time)

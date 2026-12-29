@@ -1,0 +1,6 @@
+card, no paragraph above: same page=true | literal closing tag head=false base=false | After. in a code block=true
+card, under a paragraph: same page=false | literal closing tag head=false base=true | After. in a code block=false
+grid, no paragraph above: same page=true | literal closing tag head=false base=false | After. in a code block=false
+grid, under a paragraph: same page=false | literal closing tag head=false base=true | After. in a code block=false
+tab-set, no paragraph above: same page=true | literal closing tag head=false base=false | After. in a code block=false
+tab-set, under a paragraph: same page=false | literal closing tag head=false base=true | After. in a code block=false

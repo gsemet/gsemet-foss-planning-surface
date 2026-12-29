@@ -20,7 +20,7 @@ const FRAGMENTS = [
   "See <context> here.", "<context> more", "</context> more", "Term", ": <context>", "<context />", "<context x=1>",
   "| a |", "| - |", "[^1]: note", "    <context>", "(l)=", "<!-- c -->", "<other>", "1. one", "   <a>", "   </a>",
 ];
-let seed = 736;
+let seed = Number(process.argv[5] ?? 736);
 const random = (n) => { seed = (seed * 48271) % 2147483647; return seed % n; };
 const document = () => Array.from({ length: 2 + random(12) }, () => FRAGMENTS[random(FRAGMENTS.length)]).join("\n") + "\n";
 
@@ -36,6 +36,9 @@ function without(html) {
   }
   return new RegExp(`^${pattern}${escape(html.slice(from))}$`, "u");
 }
+/** Anchors move with their block (a stated gap) and the last line break goes with the last block: neither counts. */
+const normal = (html) => html.replace(/<span class="okf-anchor"[^>]*><\/span>/gu, "")
+  .replace(/<div class="okf-anchor[^"]*"[^>]*>(?:<span[^>]*><\/span>)?<\/div>/gu, "").replace(/>\s*\n\s*</gu, "><").trim();
 const literals = (html) => [...html.matchAll(LITERAL)].length;
 
 async function differential(count) {
@@ -58,7 +61,7 @@ async function differential(count) {
     removed += literals(before) - literals(after);
     // A removed closing tag needs a line holding its opening tag directly under a line that is not blank.
     const under = /(?:^|\n)[^\n]*[^\s>-][^\n]*\n[ \t>-]*<(context|a|other)>[ \t]*(?=\n|$)/u.test(source);
-    if (!without(before).test(after) || literals(after) >= literals(before) || !under) bad.push(source);
+    if (!without(normal(before)).test(normal(after)) || literals(after) >= literals(before) || !under) bad.push(source);
   }
   console.log(`differential: ${count} random documents, ${changed} render differently, ${removed} literal closing tag paragraphs gone, ${thrown} refused by base, ${bad.length} differences of another kind`);
   for (const source of bad.slice(0, 5)) {
@@ -124,6 +127,7 @@ async function timing() {
 
 (async () => {
   await differential(6000);
+  if (process.argv[4] === "differential") return;
   await comments();
   await timing();
 })();
