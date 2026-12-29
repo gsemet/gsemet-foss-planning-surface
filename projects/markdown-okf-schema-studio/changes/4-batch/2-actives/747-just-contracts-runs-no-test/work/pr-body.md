@@ -41,9 +41,11 @@ Grade: 2
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] New or changed tests (they fail on the previous code): `test/build/testSuitePatterns.test.ts`; on the previous runner, three of its four tests fail and the accepting case passes
+- [x] Requirements: `SwRS-MDOKFSTUDIO-DELIV-054` added, DELIV-024 and DELIV-048 updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates: at 802e38f, `just check` passed (`unit`: 9527 passed, 99 skipped, 0 failed; `security`: 222 passed; `clip-kit-test`: 70 passed; `release-tests`: 1084 passed). `just sphinx-check` run before the commit: 304 passed
+- [x] Review: at 27cd6f6 plus the change committed as 802e38f
 - [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
