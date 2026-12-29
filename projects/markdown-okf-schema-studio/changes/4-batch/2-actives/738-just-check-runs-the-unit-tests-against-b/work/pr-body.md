@@ -32,7 +32,7 @@ No visual change and no change to the extension. On a machine with a web host al
 ## Autonomous decisions
 
 - The web host is rebuilt only where one was already built. Elsewhere `just unit` builds nothing and its tests stay with CI.
-- A web host already built is rebuilt on every run, changed or not: there is no staleness check, which could bring the fault back.
+- A web host already built is rebuilt on every run, changed or not: no staleness check was added, because a wrong one would bring the fault back.
 - The builds CI already runs twice are kept, and `out/requirements-chunks`, which unit tests read when present, is not rebuilt.
 
 ## Blast radius
