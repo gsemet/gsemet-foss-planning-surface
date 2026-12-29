@@ -24,7 +24,7 @@ function textWith(state) {
   if (state.added) parts.splice(300, 0, "A new block.\n\n![new](pic-d.png)\n");
   let text = parts.join("\n");
   for (let k = 0; k < state.words; k += 1) {
-    text = text.replace(`Body paragraph ${[120, 10, 390, 201, 3, 250][k % 6]} `, `Body sentence number ${k} `);
+    text = text.replace(`Body paragraph ${[120, 10, 390, 150, 30, 250, 60, 280, 340, 80, 100, 180][k]} `, `Body sentence number ${k} `);
   }
   return text;
 }
@@ -96,7 +96,8 @@ test("edited page equals a fresh load, images added and removed", async (t) => {
         }
         const content = (await stateOf(frame)).content;
         const seen = await frame.evaluate(() => window.__seen.splice(0));
-        assert.equal(difference, undefined, `${label}: ${difference}`);
+        if (difference !== undefined) console.log(`DIFFERS ${label}: ${difference}`);
+        assert.ok(difference === undefined, label);
         console.log(`same: ${label}; pictures ${JSON.stringify(await shownPictures(frame))}; content ${content.length} chars; patches ${seen.join(",") || "none"}`);
       } finally {
         await fresh.context.close();
@@ -105,14 +106,14 @@ test("edited page equals a fresh load, images added and removed", async (t) => {
 
     await check("load", () => {});
     await check("one word", () => { state.words = 1; });
-    await check("file pic-b added", () => { present.add("pic-b.png"); });
-    await check("file pic-c added, one word", () => { present.add("pic-c.png"); state.words = 2; });
-    await check("file pic-a removed, one word elsewhere", () => { present.delete("pic-a.png"); state.words = 3; });
-    await check("new block with a picture", () => { present.add("pic-d.png"); state.added = true; state.words = 4; });
-    await check("file pic-d removed", () => { present.delete("pic-d.png"); });
-    await check("block removed", () => { state.added = false; state.words = 5; });
-    await check("file pic-a back", () => { present.add("pic-a.png"); state.words = 6; });
-    await check("file pic-b removed", () => { present.delete("pic-b.png"); });
+    await check("file pic-b added", () => { present.add("pic-b.png"); state.words = 2; });
+    await check("file pic-c added, one word", () => { present.add("pic-c.png"); state.words = 3; });
+    await check("file pic-a removed, one word elsewhere", () => { present.delete("pic-a.png"); state.words = 4; });
+    await check("new block with a picture", () => { present.add("pic-d.png"); state.added = true; state.words = 5; });
+    await check("file pic-d removed", () => { present.delete("pic-d.png"); state.words = 6; });
+    await check("block removed", () => { state.added = false; state.words = 7; });
+    await check("file pic-a back", () => { present.add("pic-a.png"); state.words = 8; });
+    await check("file pic-b removed", () => { present.delete("pic-b.png"); state.words = 9; });
     await edited.context.close();
   } finally {
     await browser.close();
