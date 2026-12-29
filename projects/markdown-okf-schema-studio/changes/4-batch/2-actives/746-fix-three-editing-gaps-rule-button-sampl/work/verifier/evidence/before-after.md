@@ -1,56 +1,44 @@
 # CR-746 before and after
 
-Before: base `b9c26872f3c5769c9713745421b7d707ed8181c9`, in a detached worktree (removed at the end).
-After: head `5bf0c573e837b54b7538856766a397d5b301ac30`.
-Probe scripts and logs are in `..` (`work/verifier/`). Each probe takes the root of a compiled checkout.
+Before: base `fa2bc1ad7b5e923bad5e2a89faa6e22fef3cc4f5`, in a detached worktree (removed at the end).
+After: head `112aa57ab34f50ba6ab80053124a9bb243a9e91c`.
+Probe scripts and logs are in `..` (`work/verifier/`). The `b9c2687` and `5bf0c57` images are the earlier pass's: do not attach them.
 
-## Images (C10)
+## Images to attach (C10)
 
 | File | Caption |
 | --- | --- |
-| `c10-before-b9c2687-rule-bar-light.png` | Before (b9c2687, after is 5bf0c57), light: round buttons above a horizontal rule |
-| `c10-after-5bf0c57-rule-bar-light.png` | After (5bf0c57, before is b9c2687), light: the arrows and Delete block are shorter in front of the rule |
-| `c10-before-b9c2687-rule-bar-dark.png` | Before (b9c2687, after is 5bf0c57), dark: round buttons above a horizontal rule |
-| `c10-after-5bf0c57-rule-bar-dark.png` | After (5bf0c57, before is b9c2687), dark: the arrows and Delete block are shorter in front of the rule |
-| `c10-crop-b9c2687-5bf0c57-bars.png` | The four bars enlarged: b9c2687 (left), 5bf0c57 (right); light (top), dark (bottom) |
+| `c10-before-fa2bc1a-rule-bar-light.png` | Before (fa2bc1a; after is 112aa57), light theme: round buttons above a horizontal rule |
+| `c10-after-112aa57-rule-bar-light.png` | After (112aa57; before is fa2bc1a), light theme: the move and Delete block buttons are shorter in front of the rule |
+| `c10-before-fa2bc1a-rule-bar-dark.png` | Before (fa2bc1a; after is 112aa57), dark theme: round buttons above a horizontal rule |
+| `c10-after-112aa57-rule-bar-dark.png` | After (112aa57; before is fa2bc1a), dark theme: the move and Delete block buttons are shorter in front of the rule |
+| `c10-crop-fa2bc1a-112aa57-bars.png` | The bars enlarged: fa2bc1a (left), 112aa57 (right); light theme (top), dark theme (bottom) |
 
 Reproduce, from the checkout root: `node node_modules/typescript/bin/tsc -p .`, `node esbuild.mjs`,
 `node --import ./scripts/register-myst-patches.mjs -r <work>/verifier/only-rule-bar.cjs out/test/visual/renderFixtures.js`,
 then `.venv/Scripts/python.exe test/visual/capture.py --workers 1 --scenario block-editing/v60-delete-block-bar-rule-light-900 --scenario block-editing/v61-delete-block-bar-rule-dark-900`.
+The images are the `--hover` steps. The crop: `node <work>/verifier/crop-bars.cjs . <work>/verifier/evidence`.
 The base has no such scenarios: copy `test/visual/deleteBlockBarScenarios.ts`, `test/visual/scenarioIds.ts` and
-`test/visual/fixtures/110-delete-block-bar-rule.md` of the head into it first.
+`test/visual/fixtures/110-delete-block-bar-rule.md` of the head into it first. In a base worktree with no
+`node_modules` of its own, `esbuild.mjs` needs the Excalidraw fonts copied there; its last step (embed page
+assets) then fails, after the preview bundle the captures use is built.
 
-## Click 10 px above a rule (real click, built page, Chromium, 14 px, 100 %)
+## Click 10 px above a rule (real click, built page, Chromium, 14 px)
 
-| Block above the rule | b9c2687, at the x of Delete block | 5bf0c57 |
+| Block above the rule | fa2bc1a, at the x of Delete block | 112aa57 |
 | --- | --- | --- |
-| Paragraph, list, code, heading, labelled rule | `previewBlocksDelete` | `previewEditOpen` |
-| Table, `{note}` admonition | `previewBlocksDelete` | `previewBlocksDelete` (still wrong) |
-| Figure | not run | `previewBlocksDelete` (still wrong) |
+| Paragraph, list, code, heading, labelled rule (100 %) | `previewBlocksDelete` | `previewEditOpen` |
+| Table, admonition, figure, card, paragraph (70, 100, 200 %) | not run per block | `previewEditOpen` |
 
-At b9c2687 the table and the admonition were clicked in `probe-base.log` ("other rules", rules 3 and 4).
-
-Reproduce: `node --import ./scripts/register-myst-patches.mjs <work>/verifier/probe.cjs <root>` (the "other rules"
-body, rules 3 and 4), and `probe2.cjs`, `probe4.cjs` for the other blocks.
+Reproduce: `node --import ./scripts/register-myst-patches.mjs <work>/verifier/probe.cjs <root>` (base and head), and
+`probe9.cjs <root> <zoom>` (head).
 
 ## Sample with the caret at `one t|wo` (Collapsible)
 
-Before (b9c2687): `"one t\n\n<details>\n<summary>Summary</summary>\n\nContent\n\n</details>\n\nwo"`
+Before (b9c2687, earlier pass; the sample code is the same at fa2bc1a): `"one t\n\n<details>\n<summary>Summary</summary>\n\nContent\n\n</details>\n\nwo"`
 
-After (5bf0c57): `"one two\n\n<details>\n<summary>Summary</summary>\n\nContent\n\n</details>"`
-
-Reproduce: `probe.cjs` as above (all 17 sample actions: split before, whole after).
-
-## `/` menu, query typed at `one |two`, on the built page
-
-| Query and Enter | b9c2687 | 5bf0c57 |
-| --- | --- | --- |
-| `/mermaid` | `"one \n\n` mermaid fence `\n\ntwo"` | `"one two\n\n` mermaid fence `"` |
-| `/collapsible` | `"one \n\n` details block `\n\ntwo"` | `"one two\n\n` details block `"` |
-
-One native undo gives back the typed text (`one /mermaidtwo`) at both: one edit.
-Reproduce: `probe7.cjs <root>` with the same `--import`.
+After (112aa57): `"one two\n\n<details>\n<summary>Summary</summary>\n\nContent\n\n</details>"`
 
 ## Dead branch
 
-No visible change: `openFigureEditor` loses an unreachable block; the T32 tests pass unchanged at 5bf0c57.
+No visible change: `openFigureEditor` loses an unreachable block.
