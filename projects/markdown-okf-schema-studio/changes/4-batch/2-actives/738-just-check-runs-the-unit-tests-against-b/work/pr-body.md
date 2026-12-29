@@ -33,6 +33,10 @@ No visual change and no change to the extension. On a machine with a web host al
 
 Grade: 1. A local build recipe; a plain `git revert` restores the previous behaviour.
 
+## Known gaps
+
+- No single local `just check` run at this commit ended with every step passed: the `release-tests` process stopped without reporting a failing test, cause unknown. That step passed when run alone, and in CI on Linux and Windows.
+
 ## Test plan
 
 - [x] New tests (three of the four fail with the previous recipe; the fourth keeps the no-web-host case unchanged)

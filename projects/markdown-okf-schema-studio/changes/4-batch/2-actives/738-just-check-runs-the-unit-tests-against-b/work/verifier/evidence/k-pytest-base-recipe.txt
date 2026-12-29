@@ -2,7 +2,7 @@ F.FF                                                                     [100%]
 ================================== FAILURES ===================================
 ______ test_unit_rebuilds_a_web_host_built_earlier_before_the_unit_tests ______
 
-tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-gaeta/pytest-44379/test_unit_rebuilds_a_web_host_0')
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-44379/test_unit_rebuilds_a_web_host_0')
 
     def test_unit_rebuilds_a_web_host_built_earlier_before_the_unit_tests(tmp_path: Path) -> None:
         result, calls = _unit(tmp_path, web_host=True)
@@ -18,7 +18,7 @@ E         Use -v to get more diff
 test\build\test_check_runner.py:638: AssertionError
 __ test_a_failed_build_ends_unit_before_any_unit_test[run bundle-expected0] ___
 
-tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-gaeta/pytest-44379/test_a_failed_build_ends_unit_0')
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-44379/test_a_failed_build_ends_unit_0')
 failing = 'run bundle', expected = ['run bundle']
 
     @pytest.mark.parametrize(
@@ -36,7 +36,7 @@ E        +  where 0 = CompletedProcess(args=['just', '--justfile', '<home>\\Proj
 test\build\test_check_runner.py:656: AssertionError
 _ test_a_failed_build_ends_unit_before_any_unit_test[run bundle:web-host-expected1] _
 
-tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-gaeta/pytest-44379/test_a_failed_build_ends_unit_1')
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-44379/test_a_failed_build_ends_unit_1')
 failing = 'run bundle:web-host'
 expected = ['run bundle', 'run bundle:web-host']
 
