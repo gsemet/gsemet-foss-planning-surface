@@ -1,0 +1,7 @@
+✔ a pattern that matches no file is refused, with its suite named (676.5759ms)
+✔ a pattern that matches only a folder, a file under node_modules or nothing is refused, one line each (263.2456ms)
+✔ an empty pattern beside a matching one is refused and no test starts (305.6519ms)
+✔ patterns that match run their files, braces and ** included, and an option of Node is no pattern (1727.2832ms)
+ℹ tests 4
+ℹ pass 4
+ℹ fail 0

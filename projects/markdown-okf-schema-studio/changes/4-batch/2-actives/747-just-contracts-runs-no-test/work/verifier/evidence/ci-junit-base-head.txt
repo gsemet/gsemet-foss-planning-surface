@@ -1,0 +1,35 @@
+## reports-static-unit-attempt-1/unit/tests-unit.xml
+  base total=9417 skipped=554 failed=1
+  head total=9421 skipped=554 failed=1
+  + a pattern that matches no file is refused, with its suite named
+  + a pattern that matches only a folder, a file under node_modules or nothing is refused, one line each
+  + an empty pattern beside a matching one is refused and no test starts
+  + patterns that match run their files, braces and ** included, and an option of Node is no pattern
+  head case: passed a pattern that matches no file is refused, with its suite named
+  head case: passed a pattern that matches only a folder, a file under node_modules or nothing is refused, one line each
+  head case: passed an empty pattern beside a matching one is refused and no test starts
+  head case: passed patterns that match run their files, braces and ** included, and an option of Node is no pattern
+  head case: passed T32: the width pattern matches the renderer's
+## reports-static-windows-unit-attempt-1/unit/tests-unit.xml
+  base total=9417 skipped=554 failed=1
+  head total=9421 skipped=554 failed=1
+  + a pattern that matches no file is refused, with its suite named
+  + a pattern that matches only a folder, a file under node_modules or nothing is refused, one line each
+  + an empty pattern beside a matching one is refused and no test starts
+  + patterns that match run their files, braces and ** included, and an option of Node is no pattern
+  head case: passed a pattern that matches no file is refused, with its suite named
+  head case: passed a pattern that matches only a folder, a file under node_modules or nothing is refused, one line each
+  head case: passed an empty pattern beside a matching one is refused and no test starts
+  head case: passed patterns that match run their files, braces and ** included, and an option of Node is no pattern
+  head case: passed T32: the width pattern matches the renderer's
+## reports-static-attempt-1/security/tests-security.xml
+  base total=222 skipped=0 failed=0
+  head total=222 skipped=0 failed=0
+## reports-static-attempt-1/clip-kit/tests-clip-kit.xml
+  base total=70 skipped=0 failed=0
+  head total=70 skipped=0 failed=0
+## reports-static-attempt-1/contract/tests-sphinx.xml
+  base total=304 skipped=0 failed=0
+  head total=304 skipped=0 failed=0
+## base tests-contract.xml: testcases=0 <!-- tests 0 -->
+## head tests-contract.xml present: false

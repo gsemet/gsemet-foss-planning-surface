@@ -1,0 +1,64 @@
+## wrong extension: ["t/*.test.js"]
+  head runner : exit=1 ran=- | node-test: no test file matches "t/*.test.js" (suite unit)
+  base runner : exit=0 ran=- | ℹ tests 0
+  node --test : exit=0 ran=- | # tests 0
+## moved file, explicit path: ["t/b.test.mjs"]
+  head runner : exit=1 ran=- | node-test: no test file matches "t/b.test.mjs" (suite unit)
+  base runner : exit=1 ran=- | Could not find 't/b.test.mjs'
+  node --test : exit=1 ran=- | Could not find 't/b.test.mjs'
+## moved folder, glob: ["old/**/*.test.mjs"]
+  head runner : exit=1 ran=- | node-test: no test file matches "old/**/*.test.mjs" (suite unit)
+  base runner : exit=0 ran=- | ℹ tests 0
+  node --test : exit=0 ran=- | # tests 0
+## one good, one wrong: ["t/a.test.mjs","t/gone/*.test.mjs"]
+  head runner : exit=1 ran=- | node-test: no test file matches "t/gone/*.test.mjs" (suite unit)
+  base runner : exit=0 ran=a | ℹ tests 1
+  node --test : exit=0 ran=a | # tests 1
+## two wrong, one good: ["x/*.mjs","t/*.test.mjs","y/*.mjs"]
+  head runner : exit=1 ran=- | node-test: no test file matches "x/*.mjs" (suite unit) ; node-test: no test file matches "y/*.mjs" (suite unit)
+  base runner : exit=0 ran=a | ℹ tests 1
+  node --test : exit=0 ran=a | # tests 1
+## matching glob: ["t/**/*.test.mjs"]
+  head runner : exit=0 ran=a,b | ℹ tests 2
+  base runner : exit=0 ran=a,b | ℹ tests 2
+  node --test : exit=0 ran=a,b | # tests 2
+## brace and **: ["{t,gone}/**/*.test.mjs"]
+  head runner : exit=0 ran=a,b | ℹ tests 2
+  base runner : exit=0 ran=a,b | ℹ tests 2
+  node --test : exit=0 ran=a,b | # tests 2
+## folder argument: ["t"]
+  head runner : exit=1 ran=- | node-test: no test file matches "t" (suite unit)
+  base runner : exit=1 ran=- | ℹ tests 1
+  node --test : exit=1 ran=- | # tests 1
+## backslashes: ["t\\*.test.mjs"]
+  head runner : exit=0 ran=a | ℹ tests 1
+  base runner : exit=0 ran=a | ℹ tests 1
+  node --test : exit=0 ran=a | # tests 1
+## absolute path: ["<scratch>\\project\\t\\a.test.mjs"]
+  head runner : exit=0 ran=a | ℹ tests 1
+  base runner : exit=0 ran=a | ℹ tests 1
+  node --test : exit=0 ran=a | # tests 1
+## leading ./: ["./t/*.test.mjs"]
+  head runner : exit=0 ran=a | ℹ tests 1
+  base runner : exit=0 ran=a | ℹ tests 1
+  node --test : exit=0 ran=a | # tests 1
+## wrong letter case: ["T/*.test.mjs"]
+  head runner : exit=0 ran=a | ℹ tests 1
+  base runner : exit=0 ran=a | ℹ tests 1
+  node --test : exit=0 ran=a | # tests 1
+## dot folder: ["t/.hidden/*.test.mjs"]
+  head runner : exit=0 ran=h | ℹ tests 1
+  base runner : exit=0 ran=h | ℹ tests 1
+  node --test : exit=0 ran=h | # tests 1
+## extglob: ["t/@(a|z).test.mjs"]
+  head runner : exit=0 ran=a | ℹ tests 1
+  base runner : exit=0 ran=a | ℹ tests 1
+  node --test : exit=0 ran=a | # tests 1
+## option=value: ["--test-name-pattern=a","t/a.test.mjs"]
+  head runner : exit=0 ran=a | ℹ tests 1
+  base runner : exit=0 ran=a | ℹ tests 1
+  node --test : exit=0 ran=a | # tests 1
+## option, separate value: ["--test-name-pattern","a","t/a.test.mjs"]
+  head runner : exit=1 ran=- | node-test: no test file matches "a" (suite unit)
+  base runner : exit=0 ran=a | ℹ tests 1
+  node --test : exit=0 ran=a | # tests 1

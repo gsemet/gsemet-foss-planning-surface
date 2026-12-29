@@ -53,7 +53,7 @@ const cases = [
   ["option, separate value", ["--test-name-pattern", "a", "t/a.test.mjs"]],
 ];
 for (const [what, patterns] of cases) {
-  console.log(`## ${what}: ${clean(JSON.stringify(patterns))}`);
+  console.log(`## ${what}: ${JSON.stringify(patterns.map(clean))}`);
   console.log(`  head runner : ${run([path.join(worktree, "scripts/node-test.mjs"), "unit", ...patterns])}`);
   console.log(`  base runner : ${run([path.join(base, "scripts/node-test.mjs"), "unit", ...patterns])}`);
   console.log(`  node --test : ${run(["--test", "--test-reporter=tap", ...patterns])}`);

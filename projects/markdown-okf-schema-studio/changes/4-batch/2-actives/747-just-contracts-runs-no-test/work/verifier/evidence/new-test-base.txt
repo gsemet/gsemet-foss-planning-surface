@@ -1,0 +1,24 @@
+✖ a pattern that matches no file is refused, with its suite named (371.9471ms)
+✖ a pattern that matches only a folder, a file under node_modules or nothing is refused, one line each (495.3132ms)
+✖ an empty pattern beside a matching one is refused and no test starts (568.6388ms)
+✔ patterns that match run their files, braces and ** included, and an option of Node is no pattern (817.1215ms)
+ℹ tests 4
+ℹ pass 1
+ℹ fail 3
+✖ failing tests:
+✖ a pattern that matches no file is refused, with its suite named (371.9471ms)
+  ℹ pass 0
+  ℹ fail 0
+  0 !== 1
+    actual: 0,
+    expected: 1,
+✖ a pattern that matches only a folder, a file under node_modules or nothing is refused, one line each (495.3132ms)
+    actual: [],
+    expected: [ 'node-test: no test file matches "folder/*" (suite security)', 'node-test: no test file matches "node_modules/**/*.test.mjs" (suite security)', 'node-test: no test file matches "absent.test.mjs" (suite security)' ],
+✖ an empty pattern beside a matching one is refused and no test starts (568.6388ms)
+  ℹ tests 1
+  ℹ pass 1
+  ℹ fail 0
+  0 !== 1
+    actual: 0,
+    expected: 1,
