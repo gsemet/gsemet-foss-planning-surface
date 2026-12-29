@@ -1,0 +1,9 @@
+perf(vscode): show the first preview of a window sooner
+
+The first preview waits less, mostly in a large workspace. The render
+thread starts before anything else, files are read straight from disk,
+and the first render no longer waits for the typing delay or for the
+preview column to be locked. Every render still runs in the background
+thread, so a render that hangs can still be stopped.
+
+Assisted-by: Claude:Sonnet-5.6
