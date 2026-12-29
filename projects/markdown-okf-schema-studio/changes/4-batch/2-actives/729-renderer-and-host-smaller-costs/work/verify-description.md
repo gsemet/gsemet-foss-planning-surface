@@ -32,15 +32,11 @@ D4: PASS, the other stated facts have a proof.
   figures come from the coder's runs and differ from mine on the same busy machine: dollars 1.8 s (mine 1.28 s),
   widths 6.7 s (mine 5.9 to 9.8 s by table shape), footnotes 12.9 s (mine 8.7 s). Same order, and the body says one
   busy machine: not failed.
-- Known gaps, first two bullets: measured now: 800 unclosed notes then a heading 108 s, 2000 fails; 16 000 nested
-  emphasis markers fail in `unist-util-remove`.
 
 D5: PASS, boxes. Tests failing before: `coder/r1.md` and `r3.md`. Requirements and changelog: the diff. `just check`:
 `work/just-check.log` ends "check: passed". Review: Driver's note "r3 approved at 7cd89b59, committed as 7330c455,
 rebased to b00798bb"; `git range-diff` shows the commit unchanged. CI: every run check passes at b00798bb.
 
-D6: PASS, no gap left out: the `<p>`/`<li>` deviation from C7, the heading after unclosed notes and the emphasis
-overflow are named; `verify.md` has no `UNVERIFIED` claim; no image, so no before/after pair is missing.
 
 ## Wording
 

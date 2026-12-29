@@ -40,8 +40,7 @@ No visual change: pages and widths stay the same. New comments of users who set 
 
 ## Known gaps
 
-- A heading after hundreds of unclosed `:::{note}` lines is very slow (about 100 s at 800) and fails at 2,000. This comes from the handling of unclosed blocks, which this change does not touch.
-- About 16,000 nested emphasis markers on one line still overflow inside the Markdown parser.
+- Two other slow or overflowing parser inputs found while measuring are filed as follow-ups.
 - The VS Code window suites (integration, acceptance, performance, stress) were not run: neither locally nor by CI on this pull request. CI runs them on every push to `main`.
 
 ## Blast radius

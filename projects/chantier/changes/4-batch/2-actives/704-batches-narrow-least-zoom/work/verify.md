@@ -27,7 +27,7 @@ Kept 180 with `z=400`: `w 349`, stored stays `180`. Kept 540 with `z=124`: `inVi
 
 C3 VERIFIED at f14594c. `p_measure.py`, every step up and then down. Columns by box width: 294: 2,1; 318: 3,2,1; 334: 3,2,1; 349: 3,2,1;
 474: 4,3,2,1; 674: 5,4,3,2,1; 714 and 734: 6,4,3,2,1. In every line `sum` of widths = `box`, `cut=0`; `down-inView` rises at each `-` press.
-`p_two.py` (two) before its last part: two projects fill the box at `174.5+174.5=349` and `337+337=674`, dots hidden.
+`p_two.py` (surface two, `two.log`): two projects fill the box at `174.5+174.5=349` and `337+337=674`, dots hidden; one press gives one column, dots shown.
 
 C4 VERIFIED at f14594c. `p_behaviour.py` and `p_swipe2.py`. `›` and `‹` presses: `cut []`, dots `111000, 001110, 000111, 011100, 111000`.
 Touch drags dx -170, -60, -300, 250, 80, -200, -340, 340, and a diagonal one: `cut 0` each, dots follow (`swipe2.log`).

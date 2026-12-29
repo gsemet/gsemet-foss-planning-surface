@@ -12,6 +12,18 @@ At 760px of page width or less, with several projects, the Batches page:
 - keeps the CR number and state icon on one line, gives a title up to three lines, and leaves no card under the head when it places itself;
 - replaces the open legend with dots, a swipe hint and a folded **Legend** button.
 
+On a 375x812 phone, before (`27bee4c`) and after (`f14594c`), on made-up data:
+
+| Before | After |
+| --- | --- |
+| ![before phone](https://github.com/user-attachments/assets/e079c728-5ad7-47c9-b8d3-da71a36edb47) | ![after phone](https://github.com/user-attachments/assets/8f06b140-b17d-492b-bd3c-0df3ea19e5d3) |
+
+On a page about 700px wide, before (`27bee4c`) and after (`f14594c`):
+
+| Before | After |
+| --- | --- |
+| ![before 700px](https://github.com/user-attachments/assets/0b75a022-6943-409b-9c99-6bf5be9e5d14) | ![after 700px](https://github.com/user-attachments/assets/0d0c7d41-c211-4ab9-97f7-8cb41930d684) |
+
 ## Blast radius
 
 The change is in the web client, but it touches the card and the Batch graph scripts that the wide Batches page and the Graph tab also use. A plain `git revert` restores the previous behaviour.
@@ -26,8 +38,10 @@ Grade: 2
 
 ## Known gaps
 
-- When the page opens, it rests on the In progress middle of the longest column, so a project with few cards can look empty until scrolled. That rule for where the page rests is unchanged.
-- In windows of about 761 to 800px that still count as a narrow page, a card's priority chip can sit after the state icon or drop out of view, unlike what the design notes say.
+- On a short phone (375x667) or a 360px-wide one, the side columns can be empty when the page opens; this comes partly from the new rule that keeps cards out from under the heads, together with resting on the longest column.
+- On busy batches, the page can open with the In progress middle far off centre, so that no card is under a head.
+- In windows of about 761 to 800px, and about 1001 to 1040px with the sidebar, a card's priority chip can be hidden or sit after the state icon, unlike what the design notes say.
+- **UNVERIFIED:** that the new or changed tests fail on the previous code.
 
 <details>
 <summary>Details</summary>
@@ -51,12 +65,12 @@ Grade: 2
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [ ] New or changed tests; **UNVERIFIED:** that they fail on the previous code
 - [x] Local gates at `f14594c`: None: the PR's CI is the pre-push gate
-- [ ] Evidence: before at `27bee4c`, after at `f14594c`
+- [x] Evidence: before at `27bee4c`, after at `f14594c`
 - [x] Review: approved at `f14594c`
-- [ ] Verified at `f14594c`
-- [ ] CI green at `f14594c`
+- [x] Verified at `f14594c`
+- [x] CI green at `f14594c`
 
 </details>
 

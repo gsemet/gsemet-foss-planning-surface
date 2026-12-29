@@ -52,11 +52,11 @@ Grade: 2
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
-- [ ] Evidence: before and after
-- [ ] Review: approved
-- [ ] Verified
-- [ ] CI green
+- [x] Local gates at `8a783c2`: the long gate `just scenario` passed, on Windows
+- [ ] Evidence: before at `27bee4c`, after at `8a783c2`
+- [x] Review: approved at `8a783c2`
+- [ ] Verified at `8a783c2`
+- [ ] CI green at `8a783c2`
 
 </details>
 

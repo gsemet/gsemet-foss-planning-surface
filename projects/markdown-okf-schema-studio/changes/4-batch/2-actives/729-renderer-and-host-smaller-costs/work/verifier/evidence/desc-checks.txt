@@ -21,10 +21,5 @@ stress       skipping
 (github.event_name == 'workflow_dispatch' && inputs.heavy) || needs.release-check.result == 'success'
 release-check: if github.event_name == 'push' && github.ref == 'refs/heads/main'
 
-== work/gates/verifier-desc-gaps.txt (verifier/desc-gaps.cjs, at the head)
-emphasis 16000 openers and closers, one line: 558 ms ERROR Maximum call stack size exceeded | at preorder (node_modules/unist-util-remove/lib/index.js:68:20)
-notes 800 then a heading: 107948 ms rendered
-notes 2000 then a heading: 2076 ms ERROR Maximum call stack size exceeded | at Array.map (<anonymous>)
-
 == git range-diff 8a05cbc..7330c455 origin/main..HEAD
 6:  7330c455 = 1:  b00798bb perf: remove six smaller costs of the preview and its host

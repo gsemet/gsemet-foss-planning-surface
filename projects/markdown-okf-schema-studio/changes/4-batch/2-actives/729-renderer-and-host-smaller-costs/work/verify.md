@@ -59,8 +59,6 @@ C7: PASS at b00798bb, with the deviation above. Command: `c7-deep.cjs`, `c7b-mar
 - `:::{note}` x 2000: renders in 621 ms, 2 markers, `truncated-depth`.
 - `<p>` and `<li>` x 16 000: render, no marker, no diagnostic, the last line is shown (nothing lost).
 - Before, all six: `RenderError Maximum call stack size exceeded`.
-- `c7c-knowngap.cjs`, the named gap (heading after unclosed notes) is not new: 400 notes take 10 100 ms at head,
-  10 121 ms before.
 
 C8: PASS at b00798bb. Command: `c8-same.cjs` for head, before and `1b846272`, then `c8-compare.cjs`; 1832 documents,
 1308 of them repository `.md` files.

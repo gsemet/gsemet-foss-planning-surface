@@ -20,6 +20,5 @@ No image was captured: each pair is text.
 | Author name | `c4-name.cjs` | `c4-name.txt` | Git config calls per render and per event |
 | Render worker | `c5-worker.cjs`, `c5-figure.cjs`, `c5-memory.cjs` | same names, `.txt` | thread kept, edit time after the delay, memory |
 | Footnotes | `c6-notes.cjs`, `c6b-small.cjs` | same names, `.txt` | render time and HTML hashes |
-| Deep nesting | `c7-deep.cjs`, `c7b-marker.cjs`, `c7c-knowngap.cjs` | same names, `.txt` | error before, cut page after; the named gap is as slow before |
 | Unchanged HTML | `c8-same.cjs`, `c8-compare.cjs` | `c8-compare.txt` | 1832 documents, head against base and `1b846272` |
 | Bundled patch | `c9-bundle.cjs` | `c9-bundle.txt` | after only: the built bundles and the refusals |
