@@ -1,5 +1,7 @@
 ### Editing scenarios that had no marked test on `main`
 
+Marked 66, completed 67, written 73, removed 0: 206.
+
 | Scenario | Marked tests now (under `test/`) | How | Temporary break in `src/` and the assertion that failed |
 | --- | --- | --- | --- |
 | EDIT-001 S3 | core/edits/sourceEdits | written | checkbox regex `[ x]` -> refused "The checkbox is no longer in the source" |
@@ -167,7 +169,7 @@
 | EDIT-111 S2 | page/paletteReq.requirements, page/runtimePaletteActions | written + 2 existing tests marked (10 MB message now asserted whole) | last file sent instead of first -> deepEqual fails; limit 512 KB -> nothing posted for 1 MB |
 | EDIT-112 S2 | session/paletteReq.requirements | written | reason: String(error) -> deepEqual fails |
 | EDIT-112 S4 | page/paletteReq.requirements | written (3 tests) | no plain fallback -> "'say this now' !== 'say plain now'"; isCurrent removed -> "finishing"; position beyond the text sent to the start -> "'**rich**' !== 'cut**rich**'" |
-| EDIT-112 S5 | core/protocol/pageToHost |  |  |
+| EDIT-112 S5 | core/protocol/pageToHost | marked (section 3 repair, moved from S3) | existing test |
 | EDIT-113 S1 | core/paste/htmlToMarkdown, core/paste/htmlToMarkdown.holes | section 3 repair (one marker per row) + rows added | heading keeps markers / empty heading written / no default alt / empty link written / unchecked box dropped / never numbered / one indent only / rowspan ignored / nested table ignored / header needs th: each row fails |
 | EDIT-113 S2 | core/paste/htmlToMarkdown, core/paste/htmlToMarkdown.holes | section 3 repair (one marker per row) + rows added | heading keeps markers / empty heading written / no default alt / empty link written / unchecked box dropped / never numbered / one indent only / rowspan ignored / nested table ignored / header needs th: each row fails |
 | EDIT-113 S3 | core/paste/htmlToMarkdown | section 3 repair (one marker per row) + rows added | heading keeps markers / empty heading written / no default alt / empty link written / unchecked box dropped / never numbered / one indent only / rowspan ignored / nested table ignored / header needs th: each row fails |

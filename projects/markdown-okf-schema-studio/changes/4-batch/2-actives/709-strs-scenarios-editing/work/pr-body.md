@@ -17,11 +17,11 @@ On `main`, 206 of the 745 editing scenarios had no marked test; at `b02a524` non
 | Blank lines inside a code or math directive | no longer shown as blank-line blocks, and line markers stay on their line |
 | Copy inside, from or into the current side of a side-by-side change card | the clipboard holds the Markdown of the block |
 
-The table of scenarios with their tests, and the temporary breaks that made each new or completed test fail, are in a comment below.
+The table of scenarios with their tests, and the temporary breaks that made each new or completed test fail, are in a comment below, and the marker corrections in another.
 
 ## Changes
 
-- One commit per bug fix, then one commit with the tests and the requirement rows.
+- One commit per bug fix, and one commit with the tests and requirement rows; the copy fix and the changelog come after it.
 - New test files beside the existing ones; large groups of tests moved unchanged, with their markers, to keep files under the size limit.
 - Markers that named another scenario are moved.
 - Requirement rows that disagreed with the product now describe it; each is listed in `requirements/tiers/log.md`.
@@ -40,7 +40,7 @@ Grade: 2
 
 - Where a requirement row contradicted the product or another row and the behaviour is reasonable, the row was corrected, not the product.
 - No scenario was removed.
-- Tests and requirement rows are in one commit, not one per part of the work.
+- Tests and requirement rows are in one commit, not one per part of the work; the copy fix carries its own tests and notes.
 
 ## Human decisions
 
@@ -58,7 +58,7 @@ Grade: 2
 
 - [ ] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Changelog: one user-facing line per fix under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` at `4e2742f`; at `b02a524`, targeted tests, limits, markers and requirements lint
 - [x] Review: approved, committed as `b02a524`
 - [x] CI green at `b02a524`

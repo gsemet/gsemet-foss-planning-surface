@@ -20,8 +20,13 @@ Grade: 2
 
 ## Autonomous decisions
 
-- Where the columns are fitted to the box, arrow lanes may be closer than 2px, so that none leaves its column.
+- Where the columns are fitted to the box, arrow lanes may be closer than 2px, so that none leaves its column; under 16px of room the arrowheads are shorter, so that no line runs through one.
+- On opening, no card sits under the head even when that leaves the In progress middle well off centre.
 - Some rules and scripts moved to new files (`batch-graph-narrow.css`, `card-paper.css`, `graph-lanes.js`) because the files were at the project's length limit; the time card's rules moved unchanged.
+
+## Known gaps
+
+- In windows of about 761 to 800px that still count as a narrow page, a card's priority chip can sit after the state icon or drop out of view, unlike what the design notes say.
 
 <details>
 <summary>Details</summary>
