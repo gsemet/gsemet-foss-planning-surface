@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "A sample inserted inside a container goes after the whole block",
+  "summary": "Specification written; three questions wait for the Chief of Staff, the main one on a click on a list item, whose text box holds that item only. A sample inserted in a list, quote, code, math, HTML block, definition list or table goes after the whole block. Based on CR-746 (PR #901).",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "543031cb5d2a3daf18bb18e52b7a1781bfaf8e688620ad6770dfece00f9d6de6",
+    "02-answers.md": "75098178f72c8c3657e74a71aa6cab760b807f8f36a01bcae008401c89e265d0",
+    "03-change-spec.md": "34333cd5b599a8360f202c27780ac75bb86d8f9c6d4e31ad8aca7a781ca3d05d",
+    "intake/request.md": "244d8ffd8a3adf696e234fd8ac59bd2bb763d8090820daa84479078b6b030c2a"
+  },
+  "summarized": "2026-12-29T16:19:13Z"
+}

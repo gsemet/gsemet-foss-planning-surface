@@ -33,3 +33,30 @@ const extra = {
 const documentOf = (diagrams) => lines('# Review', '', ...Object.entries(diagrams).flatMap(([name, d]) => [`## ${name}`, '', d, '']), 'A closing paragraph.', '');
 
 module.exports = { six, extra, documentOf, lines };
+
+// Includes, macros and the marks that are never elements, in the verifier's own forms.
+const uml = (...body) => lines('```plantuml', '@startuml', ...body, '@enduml', '```');
+const marks = {
+  wrongmatch: uml('!include inc.puml', 'Foo --> Bar'),
+  declaredafter: uml('!include_once inc.puml', 'class Foo', 'class Bar', 'Bar --> Foo'),
+  otherline: uml('class Foo', '!include inc.puml', 'Foo --> Baz'),
+  sameline: uml('class Foo', '!include same.puml', 'class Other'),
+  macros: uml('!procedure $mk($n)', 'class $n', '!endprocedure', '!define HELPER class Defined', '!$name = "Dyn"', '$mk(Made)', 'HELPER', 'class $name',
+    'class Own', 'class Kept', 'Own --> Made', 'Own --> Kept : real', 'Kept --> $name'),
+  outside: uml('[-> A : in', 'A ->] : out', '?-> A : q', 'A -> A : self', 'A ->? : lost', 'A <-] : back', 'return nothing', 'A -> B : go', 'return'),
+  statemarks: uml('state c <<choice>>', 'state f <<fork>>', 'state j <<join>>', 'state e <<end>>', '[*] --> Start', 'Start --> c', 'c --> f : yes', 'c --> e : no',
+    'f --> Left', 'f --> Right', 'Left --> j', 'Right --> j', 'j --> Done'),
+  ports: uml('component Box {', '  portin p1', '  portout p2', '  component Inner', '}', '[Out] --> p1 : in', 'p2 --> [Sink]', 'p1 --> Inner'),
+  circles: uml('class Service', 'bar ()-- Service', 'Service --() baz', 'other ()-- Service', '() declared', 'declared -- Client', 'class Client'),
+  diamond: uml('diamond hub', 'class A', 'class B', 'class C', 'A --> hub : one', 'hub --> B : two', 'A -- B', '(A, B) .. C'),
+  nsub: uml('namespace shop.cart {', '  class Item', '}', 'class Loose', 'Loose --> shop.cart.Item'),
+  parallel: uml('class P', 'class Q', 'P --> Q : one', 'Q --> P : two', 'P --> Q : three'),
+  parallelinc: uml('class P', 'class Q', 'P --> Q : one', '!include link.puml', 'P --> Q : three'),
+  conditional: uml('!$legacy = %false()', '!procedure $wire()', 'A --> B', '!endprocedure', 'class A', 'class B', '!if $legacy', 'A --> B', '!endif', '$wire()'),
+};
+const marksFiles = {
+  'inc.puml': lines('@startuml', "' shared", 'class Foo', '@enduml'),
+  'same.puml': lines('@startuml', 'class Foo', '@enduml'),
+  'link.puml': lines('@startuml', 'P --> Q : inc', '@enduml'),
+};
+Object.assign(module.exports, { marks, marksFiles });

@@ -7,7 +7,7 @@ const d = require('./docs.js');
   const set = d[process.argv[3] || 'six'];
   const names = Object.keys(set);
   const text = d.documentOf(set);
-  const s = await c.open(text, names.length);
+  const s = await c.open(text, names.length, 'light', d[(process.argv[3] || 'six') + 'Files'] || {});
   const { page, frame } = s;
   const totals = {};
   for (const [rank, name] of names.entries()) {
