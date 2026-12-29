@@ -44,3 +44,11 @@ Done in 425ms
   out\bundle\excalidrawPreview.js  1.6mb
 
 Done in 230ms
+
+  out\bundle\preview.js  685.9kb
+
+Done in 201ms
+
+  out\bundle\mermaidPreview.js  5.8mb
+
+Done in 312ms

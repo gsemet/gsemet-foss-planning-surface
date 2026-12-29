@@ -1,0 +1,5 @@
+
+> markdown-okf-schema-studio@1.18.0 bundle:web-host
+> node scripts/web-host-bundle.mjs
+
+Web host built: out/embed/host/
