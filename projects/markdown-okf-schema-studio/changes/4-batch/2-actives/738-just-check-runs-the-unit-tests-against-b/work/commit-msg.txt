@@ -1,0 +1,7 @@
+build: test the embedded Studio on a web host built from the sources
+
+A maintainer who has already built the web host no longer gets a false failure
+or a false pass from the unit tests after the sources change: `just unit` and
+`just check` rebuild it first.
+
+Assisted-by: Claude:Sonnet-5.6

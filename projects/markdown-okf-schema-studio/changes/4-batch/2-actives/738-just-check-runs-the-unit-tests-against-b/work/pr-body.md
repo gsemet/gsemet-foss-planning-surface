@@ -27,7 +27,7 @@ unit:
 
 ## Impacts
 
-No visual change and no change to the extension. On a machine with a web host already built, `just check` takes the two builds longer: 6.9 s here (3.7 s `bundle`, 3.2 s `bundle:web-host`, before 927 s of `test:unit`; one Windows run), and up to about 2 minutes on a loaded machine. Without the folder nothing is added. CI adds nothing: no job that runs `unit` has the folder.
+No visual change and no change to the extension. On a machine with a web host already built, `just check` takes the two builds longer: 6.9 s here (3.7 s `bundle`, 3.2 s `bundle:web-host`, before 927 s of `test:unit`; one Windows run), and up to about 2 minutes seen on other Windows machines. Without the folder nothing is added. CI adds nothing: no job that runs `unit` has the folder.
 
 ## Blast radius
 
