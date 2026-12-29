@@ -36,7 +36,7 @@ A waived use case now shows "waived" and the reason under both columns, and the 
 - No change to the extension: nothing under `src/`.
 - No missing test had to be written for the switch: every path and scenario on the base already had one.
 - The only change to a use case, besides the two generated fields, is that the delivery use case lists the new behaviour row.
-- CI time of the job `static`: 4 min 10 s on the base, 6 min 31 s on this branch; its `requirements-lint` step 118 s and 208 s. The runner was slower across steps this change does not touch (security 86 s and 144 s, release tests 82 s and 126 s); the added trace takes about 6 s.
+- CI time of the job `static`: 4 min 10 s on the base, 6 min 31 s on this branch; its `requirements-lint` step 118 s and 208 s. The runner was slower: security, which this change does not touch, took 86 s and 144 s. Release tests (82 s and 126 s) also run the 28 new tests. The added trace takes about 6 s.
 
 At 992655b, a waived use case (no shipped use case is waived; this page is drawn from a prepared bundle):
 
