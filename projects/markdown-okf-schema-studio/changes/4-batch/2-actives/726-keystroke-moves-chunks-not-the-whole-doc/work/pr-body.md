@@ -1,6 +1,6 @@
 ## Summary
 
-In a long document, one typed word still made Studio search the whole page for files to load, check the whole page again, and receive the page twice from its renderer. These three costs now follow what changed, so the preview has less to do after each keystroke. The page shown does not change.
+In a long document, one typed word still made Studio search the whole page for files to load, check the whole page again, and receive the page twice from its renderer. The search and the check now follow what changed, and the page is received once instead of twice (it is still received whole), so the preview has less to do after each keystroke. The page shown does not change.
 
 ## Deliverables
 
