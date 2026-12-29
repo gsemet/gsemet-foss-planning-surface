@@ -1,0 +1,6 @@
+fix(render): place a PlantUML box title where it is written
+
+A comment on a box whose title follows an unusual blank character keeps the
+whole title, and picking stays quick on a very long cardinality.
+
+Assisted-by: Claude:Sonnet-5.6

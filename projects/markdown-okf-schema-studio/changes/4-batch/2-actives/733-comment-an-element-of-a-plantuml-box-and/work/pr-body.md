@@ -46,7 +46,19 @@ The owner's review is requested: two sentences of `StRS-MDOKFSTUDIO-REVIEW-002`,
 
 A visible change: outlines, the **Comment** button, highlights and badges now appear on PlantUML diagrams, with the same look as on Mermaid. Before, a PlantUML diagram offered only the whole-diagram comment.
 
-SCREENSHOTS
+Pictures, light and dark, follow the verification.
+
+## Human decisions
+
+- Only the built-in engine is checked; no real PlantUML JAR was run. With a JAR of one's own, elements stay offered and the risk of a click landing on a neighbouring element is accepted and documented.
+- A box an include defines and the diagram also names is not pickable, except when the diagram declares or names it before the include and the included file holds it on another line.
+- Object diagrams, notes, `alt` / `loop` / `opt` blocks and the marks listed above keep the whole-diagram comment.
+
+## Autonomous decisions
+
+- A frame without a name (`cloud {`) is not an element; what it holds is.
+- What `hide`, `show` or `remove` takes out of the drawing cannot be picked.
+- An `extends` or `implements` relation is an arrow whose stored text holds the keyword.
 
 ## Blast radius
 
@@ -56,11 +68,11 @@ Shared code of comment threads and the preview's diagram picking. A plain `git r
 
 ## Test plan
 
-- [ ] New or changed tests: core readers (including cost), session, Chromium page, visual and real VS Code scenarios
-- [ ] Requirements: StRS and SwRS updated, markers in code and tests, `just requirements-update`
+- [x] New or changed tests: core readers (including cost), session, Chromium page, visual and real VS Code scenarios; the real VS Code scenario has not run yet
+- [x] Requirements: StRS and SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates
-- [ ] Review
+- [ ] Local gates: `just check` at f812bf5 passed every step but one new timing test, which failed under parallel load and was then hardened; at 78337cd the affected test files and static checks passed, and the full `just check` was not repeated
+- [x] Review: diff approved at f812bf5, the last changes committed as 78337cd
 - [ ] CI green
 
 ## Known gaps
@@ -68,6 +80,7 @@ Shared code of comment threads and the preview's diagram picking. A plain `git r
 - **UNVERIFIED:** Only the built-in engine is checked. No real PlantUML JAR or `plantuml` command was run; with a JAR that counts lines differently, a click can land on a neighbouring element.
 - With a JAR and an `!include`, a box of the included file can be offered; its comment lands on the box of that name.
 - The engine can draw a diagram of 10 lines or more as the type of the previous drawing on the page. Then nothing is offered on it.
+- The real VS Code scenario has not run.
 - With `newpage`, participants first written on a later page are not offered.
 
 ## Internal references

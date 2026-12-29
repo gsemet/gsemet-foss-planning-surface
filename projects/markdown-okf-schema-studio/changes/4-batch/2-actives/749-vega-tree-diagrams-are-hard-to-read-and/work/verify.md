@@ -1,51 +1,45 @@
 # CR-749 verification
 
-Result: VERIFIED (C1 to C9)
-Head: ed5058ef11872112c1cb3961bea1c80fd2d1d601
-Base: 515fa1c0037a5f049f0d107667cb4830bf7dfa3e (claims judged at a896079 on base f2b88ee, carried: same tree, 5602738)
-PR: https://github.com/gsemet/markdown-okf-schema-studio/pull/905 (draft); description not judged, only its four pictures (C8)
-open: none
+Result: VERIFIED (C1 to C8); C9 UNVERIFIED (CI still running at this head)
+Head: 2b3a95599df65920208e40b701ab95db87ef8f44
+Base: b5d1943dbab206ab6ad260c102ef884fbe6c87be (stack move from ed5058e on 515fa1c)
+PR: https://github.com/gsemet/markdown-okf-schema-studio/pull/905 (draft); description not judged
+open: C9 UNVERIFIED (pending checks of run 52552332951); do not take this pass as green CI
 
-## Way out used
+## The move (judged at 2b3a955)
 
-The CR changes what `vegaChart.test.ts`, `writingSkill.test.ts` and the visual scenarios `diagrams/v27` to `v30` cover, so I ran those targeted files (and `chartCsp.test.ts`, for C7), one at a time. No `just check`, no `just preflight`, no lint. Logs are in `work/verifier/`, each starting with the SHA it ran on.
-
-## Method
-
-- Head: `npm run visual:render`, then `capture.py --scenario diagrams/v27... v30 --workers 1` in the worktree (`head-capture.log`).
-- Base: a detached worktree at f2b88ee in `out/verify-base`, with the head's three check files laid over it (`capture_chart_theme.py`, `vegaChart.test.ts`, `writingSkill.test.ts`); source and examples are the base's. Removed afterwards, with its `node_modules` junction; the head worktree is clean.
-- The fixture `gen-chart-theme` is generated from the shipped `references/examples.md` of the tree it runs in (`test/visual/generatedFixtures.ts`, `chartThemeDocument`).
+- `git rev-parse HEAD`, `git ls-remote origin <branch>` and `gh pr view 905 --json headRefOid`: all 2b3a95599df65920208e40b701ab95db87ef8f44; `git status --porcelain`: empty.
+- `git range-diff 515fa1c..ed5058e b5d1943..2b3a955`: one commit on each side; the only difference shown is context in `CHANGELOG.md` (the base's CR-732 and CR-744 lines).
+- `git diff <base>..<head> -- . ':!CHANGELOG.md' ':!requirements/tiers/log.md' | git patch-id --stable`: 6d3df6884f8de699c0e956708c938a901edd2094 for both. The added and removed lines of those two files are the same (`diff` of the `+`/`-` lines: no difference).
+- `git merge-base --is-ancestor 515fa1c b5d1943`: yes. The base adds 5 commits, 94 files. Shared with the CR: `CHANGELOG.md`, `requirements/tiers/log.md`, `SKILL.md`, `references/examples.md`. `git grep` for conflict markers on them: none. The base's hunks in `examples.md` and `SKILL.md` are about comments on diagrams, not charts. The base changes neither `vegaChart.ts` nor the chart visual scenarios; it does change `htmlExport.ts`, `renderPipeline.ts` and `resource-policy.ts`.
+- Seen, not judged: on the forge the PR's base is the CR-747 branch (515fa1c), so `gh pr view 905` lists 6 commits, 5 of them the base's.
 
 ## Claims
 
-C1: PASS carried from a896079: `git rev-parse a896079^{tree} ed5058e^{tree}` gives 5602738f050e2d1856c1ae24c91c4068d28d85c1 twice. `node scripts/node-test.mjs unit` on `vegaChart`, `chartCsp`, `writingSkill`: `tests 65, pass 65, fail 0` (`head-unit.log`); "a full Vega text mark with no colour is drawn in the page foreground and font, in light and dark" passes. On the base (`base-unit.log`, `tests 26, pass 24, fail 2`): that test fails, fill `'#000'`, expected `'#112233'`.
+The way out is used for the three targeted test files only, because the CR changes what they cover and the base edits the same skill files (`writingSkill.test.ts` limits the length of `SKILL.md`). Log: `work/verifier/head-2b3a955-unit.log` (first line the SHA): `npm run compile`, then `node scripts/node-test.mjs unit` on `vegaChart`, `chartCsp`, `writingSkill`: `tests 65, pass 65, fail 0, skipped 0`, `exit 0`.
 
-C2: PASS carried from a896079: `git rev-parse a896079^{tree} ed5058e^{tree}` gives 5602738f050e2d1856c1ae24c91c4068d28d85c1 twice. Same run: "the fill of a full Vega text mark and the config.text.fill of the spec win over the foreground" and "the default fill of text marks is in the full Vega config only" pass; the second asserts that the Vega-Lite and shared configs hold no `text.fill`.
+C1: PASS at 2b3a955. Same run: "a full Vega text mark with no colour is drawn in the page foreground and font, in light and dark" passes. It failed on the base f2b88ee (`base-unit.log`).
 
-C3: PASS carried from a896079: `git rev-parse a896079^{tree} ed5058e^{tree}` gives 5602738f050e2d1856c1ae24c91c4068d28d85c1 twice. `head-capture.log`: `passed:` v27, v28, v29, v30. The check requires all six tree labels to be filled with the page foreground at 4.5:1 or more. On the base (`base-capture.log`, four `failed:`): v28 labels `rgb(0, 0, 0)`, contrast 1.27, expected `#cccccc`; v27 labels black, expected `#3b3b3b`.
+C2: PASS at 2b3a955. Same run: "the fill of a full Vega text mark and the config.text.fill of the spec win over the foreground" passes, with the rest of the 65.
 
-C4: PASS carried from a896079: `git rev-parse a896079^{tree} ed5058e^{tree}` gives 5602738f050e2d1856c1ae24c91c4068d28d85c1 twice. Same runs. The check requires 5 links, each from the parent node's centre to the child node's centre within 1 px: passes at the head. On the base, light and dark: every link ends at "no node", 20 to 124 px off.
+C3: PASS carried from a896079: the CR's patch is unchanged (patch-id above) and the base changes no chart source, scenario or chart example. Judged then by `head-capture.log` and `base-capture.log` (v27, v28). The visual jobs at 2b3a955 are pending.
 
-C5: PASS carried from a896079: `git rev-parse a896079^{tree} ed5058e^{tree}` gives 5602738f050e2d1856c1ae24c91c4068d28d85c1 twice. Question 2 is yes (`02-answers.md`). The check samples 401 points of each link against each label box, and requires black treemap labels: passes at the head in both themes. On the base: "a tree link crosses the label of ['Core', 'Page']". The treemap labels are black on both, as intended. No label overlaps a node or another label in the pictures.
+C4: PASS carried from a896079: same reason. 5 links from node centre to node centre within 1 px at a896079; they miss on the base.
 
-C6: PASS carried from a896079: `git rev-parse a896079^{tree} ed5058e^{tree}` gives 5602738f050e2d1856c1ae24c91c4068d28d85c1 twice. v29 passes: the exported file, opened with `java_script_enabled=False` (`capture_export_html.py:63`), goes through the same checks (`:82`). v30 (Restricted Mode: untrusted workspace, restricted reads) passes. Both fail on the base on the same three faults (`export:` lines for v29), so the checks do run there. The v30 picture is scrolled to the Mermaid figures: its proof for the tree is the measurement, not the picture.
+C5: PASS carried from a896079: same reason. No link crosses a label and the treemap labels are black.
 
-C7: PASS carried from a896079: `git rev-parse a896079^{tree} ed5058e^{tree}` gives 5602738f050e2d1856c1ae24c91c4068d28d85c1 twice. 65/65 above; `chartCsp.test.ts` is unchanged in the diff; "the links and rules of a full Vega spec are muted" passes and `check_tree_links` is unchanged. In `git diff f2b88ee..HEAD`, `vegaChart.test.ts` removes no assertion (`sizesOf` now shares a helper). `writingSkill.test.ts` widens the colour pattern to flow maps and exempts one literal, `fill: {value: black}`, in the treemap example only, asserted to occur once: the exception the spec's section 3 asks for, not a weakening.
+C6: PASS carried from a896079: same reason; v29 (export, JavaScript off) and v30 (Restricted Mode). The base does change `htmlExport.ts`: I did not draw v29 again, and the pending visual jobs are what runs it at this head.
 
-C8: PASS carried from a896079: `git rev-parse a896079^{tree} ed5058e^{tree}` gives 5602738f050e2d1856c1ae24c91c4068d28d85c1 twice. The four pictures of the PR body, downloaded from their URLs, are byte-identical (sha256) to `evidence/749-*.png`. `compare.py` against my own drawings: before light and dark against the base, after light and dark against the head, 0 pixels differ by more than 24 levels (of 2,072,000 and 1,872,000).
+C7: PASS at 2b3a955. Same run: 65 of 65 over the three files. The CR's test diff is unchanged (patch-id above).
 
-C9: PASS at ed5058e. `gh pr checks 905`: every job that ran passes; `gh pr view`: `headRefOid` ed5058ef11872112c1cb3961bea1c80fd2d1d601. Earlier, at a896079: `gh pr checks 905`: every job that ran passes (static, static-unit, static-windows, static-windows-unit, visual 1 to 4, equality 1 to 4, security, embed, viewer-graph, visual-scope, checks, report). Run 52538398280: `headSha` a896079f59151d25f7a29451dbe8ae9a2d35f709, `conclusion` success; `gh pr view`: `headRefOid` the same. Skipped by the project's PR rules: integration, acceptance, perf, stress, toc-loop, pages, gallery, release jobs. Not run by me: `just check`; the Driver's note "before first push at a896079" records one timing failure of 1084 in `release-tests`, and CI on the same commit is green.
+C8: PASS carried from a896079: the CR's patch is unchanged and no picture is new or changed, so none was opened again. The PR body's pictures were compared and looked at then.
 
-## Images looked at
+C9: UNVERIFIED at 2b3a955. `gh pr checks 905` at 15:29:23Z: `visual-scope` pass; `static`, `static-unit`, `static-windows`, `static-windows-unit`, `visual` 1 to 4, `equality` 1 to 4, `security`, `embed`, `viewer-graph` pending; real VS Code jobs and release jobs skipped. `gh run view 52552332951`: `headSha` 2b3a955, `status` in_progress, created 15:27:00Z. Not waited for, as the brief asks. No `just check` at this head is recorded. The green CI at ed5058e and a896079 is for older commits.
 
-No username and no home folder in any of them.
+## Refusal
 
-- PR before light and dark: black tree labels (unreadable on dark), links away from the nodes and across "Core" and "Page".
-- PR after light and dark (same files as `evidence/749-after-*`): labels in the text colour, parent labels above their node, links from node to node, treemap labels black as before.
-- Head `v27`, `v28`: the same charts in the full page; the other charts and diagrams draw with no error.
-- Head `v29` export (dark, JavaScript off): the tree as in the preview. Head `v30`: Sankey and Mermaid treemap, no error.
-- `verifier/evidence/*.png`: my crops; they match the PR pictures pixel for pixel within the threshold above, so they show the same.
+A command of mine that wrote two scratch lists under `/tmp` was refused: "refused: a shell write to /tmp/cr749-own.txt is outside the folders this agent may write in (...)". Nothing was written; the comparison was run without files.
 
-## Before and after
+## Images
 
-`work/verifier/evidence/before-after.md`.
+No new or changed image; none opened in this pass. The earlier look (no username, no home folder) stands.
