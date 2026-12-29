@@ -1,0 +1,259 @@
+# whole real-CLI flow at the head 8a783c2c4e3ba159ba10bf9b8d74b1089d465e90: m (claude to t3code), r (t3code to claude), d (direct), b (broken configuration)
+=== m: a claude batch, resumed from t3code
+batch.json: {"host": "claude", "foreman_epoch": 1, "foreman_transcript": "made-up-claude-foreman", "steering_wake_s": 2400, "coder_agent": "claude-coder", "claims": [["made-up-claude-foreman", "claude"]], "host_events": []}
+--- before the claim
+[m | t3code session made-up-t3code-foreman] $ chantier host start-foreman  (exit 0)
+host: t3code (this session)
+start-foreman: Start the Foreman's session (proved)
+  `t3_thread_launch` with `title:` the brief's session title, `message: <prompt>`, `workspaceStrategy: {"type": "root"}` (no worktree) and `modelSelection`.
+  `modelSelection`: the `<provider>/<model>` of `brief foreman`'s start block, effort in `options` (`thought_level` counts); `inherit`: no model.
+  A provider or model the host lacks: take the next of `next=`. No effort option: start nothing and report the exact text.
+  Keep the returned `threadId` and `link`; a refused start is reported with its exact text.
+[m | t3code session made-up-t3code-foreman] $ chantier host start-driver  (exit 0)
+host: claude (batch-01)
+start-driver: Start a Driver or a worker (proved)
+  `Agent` with `subagent_type: chantier:<role>`; `run_in_background: true` for a Driver.
+  `model`: the first start value of the `model:` line of `brief`'s start block, none for `(its file's)`; `effort`: see `effort-at-start`.
+[m | t3code session made-up-t3code-foreman] $ chantier brief foreman --epoch 2 --offered claudeAgent/claude-sonnet-5-6  (exit 0)
+chantier Foreman n°2 of batch batch-01, for the Chief of Staff.
+session title: [Battle] ⚙️ M · Foreman (Batch 01)
+Read <scratch>/m/.git/chantier/briefs/m/batch-01/none-foreman.md whole, first.
+=== start (not part of the prompt)
+model: claudeAgent/claude-sonnet-5-6 skipped=gemini-4-carbon (not offered), gpt-6.1-terra (not offered)
+effort: medium
+  brief file: team: coder agent=t3-coder [repository]
+  brief file: timing: T3 Code subagent: cache TTL 5 min, CI re-runs 1
+  brief file: timing: T3 Code session: steering wake 20 min [repository], cache TTL 5 min
+  brief file: timing: T3 Code session: steering wake 20 min is above the cache TTL 5 min: each wake starts cold
+  brief file: === host rows: t3code
+batch.json sha256 before dd1c5c3bc8e25edf after dd1c5c3bc8e25edf
+[m | copilot session made-up-copilot-other] $ chantier host start-foreman  (exit 0)
+host: claude (batch-01)
+start-foreman: Start the Foreman's session (untested)
+  `mcp__ccd_session__start_session`: `initiation: "user_asked"`, `title:` the brief's session title, `context: "fresh"`, no `cwd`/`preset`, `use_worktree: false`.
+  `model`, `effort`: the `model:` and `effort:` lines of `brief foreman`'s start block; the user's permission mode; leave the session linked.
+  A stopped last Foreman on that model may be reused at epoch 1: first tell the user its old context has a cost, and recommend `/compact` (never `/clear`).
+  Never tell the user that a message wakes a closed session.
+  This path was never tried for real here.
+[m | copilot session made-up-copilot-other] $ chantier brief foreman --epoch 2  (exit 0)
+chantier Foreman n°2 of batch batch-01, for the Chief of Staff.
+session title: [Battle] ⚙️ M · Foreman (Batch 01)
+Read <scratch>/m/.git/chantier/briefs/m/batch-01/none-foreman.md whole, first.
+=== start (not part of the prompt)
+model: sonnet (claude-sonnet-5-6, Claude Sonnet 5.6)
+effort: medium
+  brief file: team: coder agent=claude-coder [repository]
+  brief file: timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+  brief file: timing: Claude Code session: steering wake 40 min [repository], cache TTL 60 min
+  brief file: === host rows: claude
+batch.json sha256 before dd1c5c3bc8e25edf after dd1c5c3bc8e25edf
+--- the claim
+[m | t3code session made-up-t3code-foreman] $ chantier foreman set s-typed --epoch 2  (exit 0)
+foreman made-up-t3code-foreman epoch 2
+recorded this session's own thread id ($T3CODE_THREAD_ID), not s-typed
+host: batch-01 moved from claude to t3code
+warning: no user file sets a model for any role on t3code: the shipped lists apply ($CHANTIER models shows them)
+next: read whole the brief your prompt names, if not done yet; with no such prompt (you steer in direct mode), run $CHANTIER brief foreman --batch batch-01 --epoch 2 and read its file whole; if the brief's `=== host rows:` line does not name t3code, run $CHANTIER brief foreman --batch batch-01 --epoch 2 again and read its file whole
+batch.json: {"host": "t3code", "foreman_epoch": 2, "foreman_transcript": null, "steering_wake_s": 1200, "coder_agent": "t3-coder", "claims": [["made-up-claude-foreman", "claude"]], "host_events": [{"host": "t3code", "old": "claude", "epoch": 2}]}
+[m | t3code session made-up-t3code-foreman] $ chantier host start-driver  (exit 0)
+host: t3code (batch-01)
+start-driver: Start a Driver or a worker (proved)
+  A Driver, from the steering session: `delegate_task` with `task: <prompt>`, `mode: "async"`, `isolation: "shared"`, `title`, `role`.
+  `target: {providerInstanceId, model}` for the printed pair, `options` for an effort (`effort-at-start`); keep `taskId`, `childThreadId`.
+  Driver's first call in chantier's repo, before the shorter `AGENTS.md`: 69.9k tokens; no setting cuts it: `docs/proofs/t3code.md#start-driver`.
+  A worker (the Demo driver too), brief unchanged: ways below; no `chantier:<role>` type: native subagent (never tried here), else `delegate_task`; note which.
+  way: Agent (proved)
+    Every worker but the next way's: `subagent_type: "chantier:<role>"`, also for a bare role name or no agent printed, `run_in_background: false`.
+    An agent the user named is passed as printed; a printed model that `Agent`'s `model` offers goes there (see `model-at-start`).
+    No model printed (the user's agent): no `model`, its file's runs. `inherit`: `delegate_task` with no model, so the parent's model runs.
+    Its `effort`: see `effort-at-start`.
+  way: delegate_task (untested)
+    A worker only for another provider's model, an id no listed `Agent` alias names, `inherit`, or a provider with no native subagent tool.
+    `target` with that exact model, `mode: "wait"` or `"async"`, `isolation: "shared"`; say why in the Driver's note.
+    This path was never tried for real here.
+[m | t3code session made-up-t3code-foreman] $ chantier brief foreman --epoch 2 --offered claudeAgent/claude-sonnet-5-6  (exit 0)
+chantier Foreman n°2 of batch batch-01, for the Chief of Staff.
+session title: [Battle] ⚙️ M · Foreman (Batch 01)
+Read <scratch>/m/.git/chantier/briefs/m/batch-01/none-foreman.md whole, first.
+=== start (not part of the prompt)
+model: claudeAgent/claude-sonnet-5-6 skipped=gemini-4-carbon (not offered), gpt-6.1-terra (not offered)
+effort: medium
+  brief file: team: coder agent=t3-coder [repository]
+  brief file: timing: T3 Code subagent: cache TTL 5 min, CI re-runs 1
+  brief file: timing: T3 Code session: steering wake 20 min [repository], cache TTL 5 min
+  brief file: timing: T3 Code session: steering wake 20 min is above the cache TTL 5 min: each wake starts cold
+  brief file: === host rows: t3code
+[m | t3code session made-up-t3code-foreman] $ chantier foreman transcript made-up-claude-native --epoch 2  (exit 0)
+transcript made-up-t3code-foreman
+recorded this session's own thread id ($T3CODE_THREAD_ID), not made-up-claude-native
+batch.json: {"host": "t3code", "foreman_epoch": 2, "foreman_transcript": "made-up-t3code-foreman", "steering_wake_s": 1200, "coder_agent": "t3-coder", "claims": [["made-up-claude-foreman", "claude"], ["made-up-t3code-foreman", "t3code"]], "host_events": [{"host": "t3code", "old": "claude", "epoch": 2}]}
+[m | t3code session made-up-t3code-foreman] $ chantier status  (exit 0)
+batch-01 running steering Foreman shape parallel live 0/4 queued 1 foreman made-up-t3code-foreman e2 heartbeat never spent unknown
+batch: shape parallel; slots 0/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <checkout>/skills/chantier/references/floor.md (after a compaction, run your brief again)
+last closed: none
+forge reader: none running; its last read of the forge is none yet, so a merge since then is not shown here
+figures: 1 CRs: 1 queued; started 0 min ago; spent unknown; no merged CR priced yet
+merged in this batch: none yet
+server: not running
+watcher: not running
+CR-101 queued r0/3 - | long gate - | -
+another session wrote 1-inbox/a (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+watch: not running: for the Foreman, start in the background: <CLI> watch --after 1
+[m | claude session made-up-claude-chief] $ chantier status  (exit 0)
+batch-01 running steering Foreman shape parallel live 0/4 queued 1 foreman made-up-t3code-foreman e2 heartbeat never spent unknown
+batch: shape parallel; slots 0/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <checkout>/skills/chantier/references/floor.md (after a compaction, run your brief again)
+last closed: none
+forge reader: none running; its last read of the forge is none yet, so a merge since then is not shown here
+foreman watch: not running
+figures: 1 CRs: 1 queued; started 0 min ago; spent unknown; no merged CR priced yet
+merged in this batch: none yet
+server: not running
+watcher: not running
+CR-101 queued r0/3 - | long gate - | -
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<checkout>" chantier --skill "<checkout>/skills/chantier" seat take <session id>), then start in the background: <CLI> watch --after 1 --stream; after the user's no, at each user message: uvx --from "<checkout>" chantier --skill "<checkout>/skills/chantier" watch --once --after 1
+=== r: a t3code batch, resumed from claude
+batch.json: {"host": "t3code", "foreman_epoch": 1, "foreman_transcript": "made-up-t3code-foreman", "steering_wake_s": 1200, "coder_agent": "t3-coder", "claims": [["made-up-t3code-foreman", "t3code"]], "host_events": []}
+--- before the claim
+[r | claude session made-up-claude-foreman] $ chantier host start-foreman  (exit 0)
+host: claude (this session)
+start-foreman: Start the Foreman's session (untested)
+  `mcp__ccd_session__start_session`: `initiation: "user_asked"`, `title:` the brief's session title, `context: "fresh"`, no `cwd`/`preset`, `use_worktree: false`.
+  `model`, `effort`: the `model:` and `effort:` lines of `brief foreman`'s start block; the user's permission mode; leave the session linked.
+  A stopped last Foreman on that model may be reused at epoch 1: first tell the user its old context has a cost, and recommend `/compact` (never `/clear`).
+  Never tell the user that a message wakes a closed session.
+  This path was never tried for real here.
+[r | claude session made-up-claude-foreman] $ chantier host start-driver  (exit 0)
+host: t3code (batch-01)
+start-driver: Start a Driver or a worker (proved)
+  A Driver, from the steering session: `delegate_task` with `task: <prompt>`, `mode: "async"`, `isolation: "shared"`, `title`, `role`.
+  `target: {providerInstanceId, model}` for the printed pair, `options` for an effort (`effort-at-start`); keep `taskId`, `childThreadId`.
+  Driver's first call in chantier's repo, before the shorter `AGENTS.md`: 69.9k tokens; no setting cuts it: `docs/proofs/t3code.md#start-driver`.
+  A worker (the Demo driver too), brief unchanged: ways below; no `chantier:<role>` type: native subagent (never tried here), else `delegate_task`; note which.
+  way: Agent (proved)
+    Every worker but the next way's: `subagent_type: "chantier:<role>"`, also for a bare role name or no agent printed, `run_in_background: false`.
+    An agent the user named is passed as printed; a printed model that `Agent`'s `model` offers goes there (see `model-at-start`).
+    No model printed (the user's agent): no `model`, its file's runs. `inherit`: `delegate_task` with no model, so the parent's model runs.
+    Its `effort`: see `effort-at-start`.
+  way: delegate_task (untested)
+    A worker only for another provider's model, an id no listed `Agent` alias names, `inherit`, or a provider with no native subagent tool.
+    `target` with that exact model, `mode: "wait"` or `"async"`, `isolation: "shared"`; say why in the Driver's note.
+    This path was never tried for real here.
+[r | claude session made-up-claude-foreman] $ chantier brief foreman --epoch 2  (exit 0)
+chantier Foreman n°2 of batch batch-01, for the Chief of Staff.
+session title: [Battle] ⚙️ R · Foreman (Batch 01)
+Read <scratch>/r/.git/chantier/briefs/r/batch-01/none-foreman.md whole, first.
+=== start (not part of the prompt)
+model: sonnet (claude-sonnet-5-6, Claude Sonnet 5.6)
+effort: medium
+  brief file: team: coder agent=claude-coder [repository]
+  brief file: timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+  brief file: timing: Claude Code session: steering wake 40 min [repository], cache TTL 60 min
+  brief file: === host rows: claude
+batch.json sha256 before 573206468633adef after 573206468633adef
+[r | copilot session made-up-copilot-other] $ chantier host start-foreman  (exit 0)
+host: t3code (batch-01)
+start-foreman: Start the Foreman's session (proved)
+  `t3_thread_launch` with `title:` the brief's session title, `message: <prompt>`, `workspaceStrategy: {"type": "root"}` (no worktree) and `modelSelection`.
+  `modelSelection`: the `<provider>/<model>` of `brief foreman`'s start block, effort in `options` (`thought_level` counts); `inherit`: no model.
+  A provider or model the host lacks: take the next of `next=`. No effort option: start nothing and report the exact text.
+  Keep the returned `threadId` and `link`; a refused start is reported with its exact text.
+[r | copilot session made-up-copilot-other] $ chantier brief foreman --epoch 2  (exit 0)
+chantier Foreman n°2 of batch batch-01, for the Chief of Staff.
+session title: [Battle] ⚙️ R · Foreman (Batch 01)
+Read <scratch>/r/.git/chantier/briefs/r/batch-01/none-foreman.md whole, first.
+=== start (not part of the prompt)
+model: claude-sonnet-5-6 next=gemini-4-carbon, gpt-6.1-terra
+effort: medium
+offered: not told (pass --offered <provider>/<model>)
+  brief file: team: coder agent=t3-coder [repository]
+  brief file: timing: T3 Code subagent: cache TTL 5 min, CI re-runs 1
+  brief file: timing: T3 Code session: steering wake 20 min [repository], cache TTL 5 min
+  brief file: timing: T3 Code session: steering wake 20 min is above the cache TTL 5 min: each wake starts cold
+  brief file: === host rows: t3code
+batch.json sha256 before 573206468633adef after 573206468633adef
+--- the claim
+[r | claude session made-up-claude-foreman] $ chantier foreman set s-typed --epoch 2  (exit 0)
+foreman s-typed epoch 2
+host: batch-01 moved from t3code to claude
+warning: no user file sets a model for any role on claude: the shipped lists apply ($CHANTIER models shows them)
+next: read whole the brief your prompt names, if not done yet; with no such prompt (you steer in direct mode), run $CHANTIER brief foreman --batch batch-01 --epoch 2 and read its file whole; if the brief's `=== host rows:` line does not name claude, run $CHANTIER brief foreman --batch batch-01 --epoch 2 again and read its file whole
+batch.json: {"host": "claude", "foreman_epoch": 2, "foreman_transcript": null, "steering_wake_s": 2400, "coder_agent": "claude-coder", "claims": [["made-up-t3code-foreman", "t3code"]], "host_events": [{"host": "claude", "old": "t3code", "epoch": 2}]}
+[r | claude session made-up-claude-foreman] $ chantier host start-driver  (exit 0)
+host: claude (batch-01)
+start-driver: Start a Driver or a worker (proved)
+  `Agent` with `subagent_type: chantier:<role>`; `run_in_background: true` for a Driver.
+  `model`: the first start value of the `model:` line of `brief`'s start block, none for `(its file's)`; `effort`: see `effort-at-start`.
+[r | claude session made-up-claude-foreman] $ chantier brief foreman --epoch 2  (exit 0)
+chantier Foreman n°2 of batch batch-01, for the Chief of Staff.
+session title: [Battle] ⚙️ R · Foreman (Batch 01)
+Read <scratch>/r/.git/chantier/briefs/r/batch-01/none-foreman.md whole, first.
+=== start (not part of the prompt)
+model: sonnet (claude-sonnet-5-6, Claude Sonnet 5.6)
+effort: medium
+  brief file: team: coder agent=claude-coder [repository]
+  brief file: timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+  brief file: timing: Claude Code session: steering wake 40 min [repository], cache TTL 60 min
+  brief file: === host rows: claude
+[r | claude session made-up-claude-foreman] $ chantier foreman transcript made-up-claude-foreman --epoch 2  (exit 0)
+transcript made-up-claude-foreman
+batch.json: {"host": "claude", "foreman_epoch": 2, "foreman_transcript": "made-up-claude-foreman", "steering_wake_s": 2400, "coder_agent": "claude-coder", "claims": [["made-up-t3code-foreman", "t3code"], ["made-up-claude-foreman", "claude"]], "host_events": [{"host": "claude", "old": "t3code", "epoch": 2}]}
+[r | claude session made-up-claude-foreman] $ chantier status  (exit 0)
+batch-01 running steering Foreman shape parallel live 0/4 queued 1 foreman s-typed e2 heartbeat never spent unknown
+batch: shape parallel; slots 0/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <checkout>/skills/chantier/references/floor.md (after a compaction, run your brief again)
+last closed: none
+forge reader: none running; its last read of the forge is none yet, so a merge since then is not shown here
+figures: 1 CRs: 1 queued; started 0 min ago; spent unknown; no merged CR priced yet
+merged in this batch: none yet
+server: not running
+watcher: not running
+CR-101 queued r0/3 - | long gate - | -
+another session wrote 1-inbox/a (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+watch: not running: for the Foreman, start in the background: <CLI> watch --after 1 --stream
+[r | t3code session made-up-t3code-chief] $ chantier status  (exit 0)
+batch-01 running steering Foreman shape parallel live 0/4 queued 1 foreman s-typed e2 heartbeat never spent unknown
+batch: shape parallel; slots 0/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <checkout>/skills/chantier/references/floor.md (after a compaction, run your brief again)
+last closed: none
+forge reader: none running; its last read of the forge is none yet, so a merge since then is not shown here
+foreman watch: not running
+figures: 1 CRs: 1 queued; started 0 min ago; spent unknown; no merged CR priced yet
+merged in this batch: none yet
+server: not running
+watcher: not running
+CR-101 queued r0/3 - | long gate - | -
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<checkout>" chantier --skill "<checkout>/skills/chantier" seat take <session id>), then start in the background: <CLI> watch --after 1; after the user's no, at each user message: uvx --from "<checkout>" chantier --skill "<checkout>/skills/chantier" watch --once --after 1
+=== d: a direct claude batch
+[d | t3code session made-up-other-thread] $ chantier host start-foreman  (exit 0)
+host: claude (batch-01)
+start-foreman: Start the Foreman's session (untested)
+  `mcp__ccd_session__start_session`: `initiation: "user_asked"`, `title:` the brief's session title, `context: "fresh"`, no `cwd`/`preset`, `use_worktree: false`.
+  `model`, `effort`: the `model:` and `effort:` lines of `brief foreman`'s start block; the user's permission mode; leave the session linked.
+  A stopped last Foreman on that model may be reused at epoch 1: first tell the user its old context has a cost, and recommend `/compact` (never `/clear`).
+  Never tell the user that a message wakes a closed session.
+  This path was never tried for real here.
+[d | t3code session made-up-other-thread] $ chantier brief foreman --epoch 1  (exit 0)
+chantier Foreman n°1 of batch batch-01, for the Chief of Staff.
+session title: [Battle] ⚙️ D · Foreman (Batch 01)
+Read <scratch>/d/.git/chantier/briefs/d/batch-01/none-foreman.md whole, first.
+=== start (not part of the prompt)
+model: sonnet (claude-sonnet-5-6, Claude Sonnet 5.6)
+effort: medium
+  brief file: team: coder agent=claude-coder [repository]
+  brief file: timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+  brief file: timing: Claude Code session: steering wake 40 min [repository], cache TTL 60 min
+  brief file: === host rows: claude
+batch.json sha256 before d5bb8806ed873c74 after d5bb8806ed873c74
+[d | t3code session made-up-chief] $ chantier foreman set s-typed --epoch 1  (exit 0)
+foreman made-up-chief epoch 1
+recorded this session's own thread id ($T3CODE_THREAD_ID), not s-typed
+host: batch-01 stays on claude: a batch does not change host in direct mode
+next: read whole the brief your prompt names, if not done yet; with no such prompt (you steer in direct mode), run $CHANTIER brief foreman --batch batch-01 --epoch 1 and read its file whole
+batch.json: {"host": "claude", "foreman_epoch": 1, "foreman_transcript": null, "steering_wake_s": 2400, "coder_agent": "claude-coder", "claims": [], "host_events": []}
+=== b: a claude batch, its chantier.yaml broken after open, claimed from t3code
+batch.json: {"host": "claude", "foreman_epoch": 0, "foreman_transcript": null, "steering_wake_s": 2400, "coder_agent": "claude-coder", "claims": [], "host_events": []}
+[b | t3code session made-up-t3code-foreman] $ chantier foreman set s-typed --epoch 1  (exit 0)
+foreman made-up-t3code-foreman epoch 1
+recorded this session's own thread id ($T3CODE_THREAD_ID), not s-typed
+host: batch-01 moved from claude to t3code
+warning: the configuration cannot be read for t3code, so the batch keeps the shipped team and timing of t3code: chantier.yaml:2: expected the node content, but found '<stream end>'
+next: read whole the brief your prompt names, if not done yet; with no such prompt (you steer in direct mode), run $CHANTIER brief foreman --batch batch-01 --epoch 1 and read its file whole; if the brief's `=== host rows:` line does not name t3code, run $CHANTIER brief foreman --batch batch-01 --epoch 1 again and read its file whole
+batch.json: {"host": "t3code", "foreman_epoch": 1, "foreman_transcript": null, "steering_wake_s": null, "coder_agent": null, "claims": [], "host_events": [{"host": "t3code", "old": "claude", "epoch": 1}]}

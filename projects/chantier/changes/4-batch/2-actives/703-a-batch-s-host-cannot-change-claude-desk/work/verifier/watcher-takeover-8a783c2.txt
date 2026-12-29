@@ -1,0 +1,33 @@
+# at the head 8a783c2c4e3ba159ba10bf9b8d74b1089d465e90
+# scratch project k (verifier/probe_setup.py): a t3code batch claimed on Claude Code (epoch 1),
+# then from a T3 Code thread (epoch 2), so moved twice. Board key and CLI paths redacted.
+batch.json: {"host": "t3code", "foreman_epoch": 2, "foreman_transcript": "made-up-t3code-foreman", "steering_wake_s": 1200, "coder_agent": "t3-coder", "claims": [["made-up-claude-foreman", "claude"], ["made-up-t3code-foreman", "t3code"]], "host_events": [{"host": "claude", "old": "t3code", "epoch": 1}, {"host": "t3code", "old": "claude", "epoch": 2}]}
+
+--- Chief's session (t3code made-up-chief-thread), no watcher: chantier status
+foreman watch: not running
+watcher: not running
+--- Foreman's session starts `chantier watch --after 1` (background), then Chief's session: status
+foreman watch: running
+watch: session made-up-t3code-foreman runs a watcher too; its end wakes that session, not this one
+watcher: another session's runs (made-up-t3code-foreman)
+--- Foreman's session: status
+watch: this session's watcher runs; pull path: <CLI> watch --once --after 1
+watcher: this session's runs
+
+--- direct takeover, Foreman's watcher stopped, board of k running
+[k | t3code session made-up-chief-thread] $ chantier foreman set s-typed --epoch 3  (exit 0)
+foreman made-up-chief-thread epoch 3
+recorded this session's own thread id ($T3CODE_THREAD_ID), not s-typed
+next: read whole the brief your prompt names, if not done yet; with no such prompt (you steer in direct mode), run $CHANTIER brief foreman --batch batch-01 --epoch 3 and read its file whole
+[k | t3code session made-up-chief-thread] $ chantier foreman transcript s-typed --epoch 3  (exit 0)
+transcript made-up-chief-thread
+recorded this session's own thread id ($T3CODE_THREAD_ID), not s-typed
+steering direct: the Chief of Staff steers batch-01 as Foreman n°3
+On its own line in your thread, write the address below alone and bare: copy it, never retype it, never give one as an example.
+progress link: http://127.0.0.1:<port>/?k=<key>&p=k#t3progress
+watch: not running: for the Chief of Staff, take the seat first (<CLI> seat take <session id>), then start in the background: <CLI> watch --after 1; after the user's no, at each user message: <CLI> watch --once --after 1
+
+--- scratch project b, after the move with a broken chantier.yaml, the file then restored
+[b | t3code session made-up-t3code-foreman] $ chantier take CR-101 --epoch 1  (timing lines)
+timing: T3 Code subagent: cache TTL 5 min, CI re-runs 1
+timing: T3 Code session: steering wake 30 min, cache TTL 5 min

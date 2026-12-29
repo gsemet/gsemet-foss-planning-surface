@@ -1,0 +1,81 @@
+# at the base 27bee4ccf92d50af5f7550b81d59b09606ae1270 (before)
+=== m: a claude batch, resumed from t3code
+batch.json: {"host": "claude", "foreman_epoch": 1, "foreman_transcript": "made-up-claude-foreman", "steering_wake_s": 2400, "coder_agent": "claude-coder", "claims": [["made-up-claude-foreman", null]], "host_events": []}
+--- before the claim
+[m | t3code session made-up-t3code-foreman] $ chantier host start-foreman  (exit 0)
+host: claude (batch-01)
+start-foreman: Start the Foreman's session (untested)
+  `mcp__ccd_session__start_session`: `initiation: "user_asked"`, `title:` the brief's session title, `context: "fresh"`, no `cwd`/`preset`, `use_worktree: false`.
+  `model`, `effort`: the `model:` and `effort:` lines of `brief foreman`'s start block; the user's permission mode; leave the session linked.
+  A stopped last Foreman on that model may be reused at epoch 1: first tell the user its old context has a cost, and recommend `/compact` (never `/clear`).
+  Never tell the user that a message wakes a closed session.
+  This path was never tried for real here.
+[m | t3code session made-up-t3code-foreman] $ chantier host start-driver  (exit 0)
+host: claude (batch-01)
+start-driver: Start a Driver or a worker (proved)
+  `Agent` with `subagent_type: chantier:<role>`; `run_in_background: true` for a Driver.
+  `model`: the first start value of the `model:` line of `brief`'s start block, none for `(its file's)`; `effort`: see `effort-at-start`.
+[m | t3code session made-up-t3code-foreman] $ chantier brief foreman --epoch 2 --offered claudeAgent/claude-sonnet-5-6  (exit 2)
+error: --offered and --provider are for T3 Code only: this host is Claude Code
+batch.json sha256 before fd88670f67418af1 after fd88670f67418af1
+[m | copilot session made-up-copilot-other] $ chantier host start-foreman  (exit 0)
+host: claude (batch-01)
+start-foreman: Start the Foreman's session (untested)
+  `mcp__ccd_session__start_session`: `initiation: "user_asked"`, `title:` the brief's session title, `context: "fresh"`, no `cwd`/`preset`, `use_worktree: false`.
+  `model`, `effort`: the `model:` and `effort:` lines of `brief foreman`'s start block; the user's permission mode; leave the session linked.
+  A stopped last Foreman on that model may be reused at epoch 1: first tell the user its old context has a cost, and recommend `/compact` (never `/clear`).
+  Never tell the user that a message wakes a closed session.
+  This path was never tried for real here.
+[m | copilot session made-up-copilot-other] $ chantier brief foreman --epoch 2  (exit 0)
+chantier Foreman n°2 of batch batch-01, for the Chief of Staff.
+session title: [Battle] ⚙️ M · Foreman (Batch 01)
+Read <scratch>/m/.git/chantier/briefs/m/batch-01/none-foreman.md whole, first.
+=== start (not part of the prompt)
+model: sonnet (claude-sonnet-5-6, Claude Sonnet 5.6)
+effort: medium
+  brief file: team: coder agent=claude-coder [repository]
+  brief file: timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+  brief file: timing: Claude Code session: steering wake 40 min [repository], cache TTL 60 min
+  brief file: === host rows: claude
+batch.json sha256 before fd88670f67418af1 after fd88670f67418af1
+--- the claim
+[m | t3code session made-up-t3code-foreman] $ chantier foreman set s-typed --epoch 2  (exit 0)
+foreman made-up-t3code-foreman epoch 2
+recorded this session's own thread id ($T3CODE_THREAD_ID), not s-typed
+next: read whole the brief your prompt names, if not done yet; with no such prompt (you steer in direct mode), run $CHANTIER brief foreman --batch batch-01 --epoch 2 and read its file whole
+batch.json: {"host": "claude", "foreman_epoch": 2, "foreman_transcript": null, "steering_wake_s": 2400, "coder_agent": "claude-coder", "claims": [["made-up-claude-foreman", null]], "host_events": []}
+[m | t3code session made-up-t3code-foreman] $ chantier host start-driver  (exit 0)
+host: claude (batch-01)
+start-driver: Start a Driver or a worker (proved)
+  `Agent` with `subagent_type: chantier:<role>`; `run_in_background: true` for a Driver.
+  `model`: the first start value of the `model:` line of `brief`'s start block, none for `(its file's)`; `effort`: see `effort-at-start`.
+[m | t3code session made-up-t3code-foreman] $ chantier brief foreman --epoch 2 --offered claudeAgent/claude-sonnet-5-6  (exit 2)
+error: --offered and --provider are for T3 Code only: this host is Claude Code
+[m | t3code session made-up-t3code-foreman] $ chantier foreman transcript made-up-claude-native --epoch 2  (exit 0)
+transcript made-up-claude-native
+batch.json: {"host": "claude", "foreman_epoch": 2, "foreman_transcript": "made-up-claude-native", "steering_wake_s": 2400, "coder_agent": "claude-coder", "claims": [["made-up-claude-foreman", null], ["made-up-claude-native", null]], "host_events": []}
+[m | t3code session made-up-t3code-foreman] $ chantier status  (exit 0)
+batch-01 running steering Foreman shape parallel live 0/4 queued 1 foreman made-up-t3code-foreman e2 heartbeat never spent unknown
+batch: shape parallel; slots 0/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <checkout>/scenario/results/base/skills/chantier/references/floor.md (after a compaction, run your brief again)
+last closed: none
+forge reader: none running; its last read of the forge is none yet, so a merge since then is not shown here
+foreman watch: not running
+figures: 1 CRs: 1 queued; started 0 min ago; spent unknown; no merged CR priced yet
+merged in this batch: none yet
+server: not running
+watcher: not running
+CR-101 queued r0/3 - | long gate - | -
+another session wrote 1-inbox/a (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<checkout>/scenario/results/base" chantier --skill "<checkout>/scenario/results/base/skills/chantier" seat take <session id>), then start in the background: <CLI> watch --after 1; after the user's no, at each user message: uvx --from "<checkout>/scenario/results/base" chantier --skill "<checkout>/scenario/results/base/skills/chantier" watch --once --after 1
+[m | claude session made-up-claude-chief] $ chantier status  (exit 0)
+batch-01 running steering Foreman shape parallel live 0/4 queued 1 foreman made-up-t3code-foreman e2 heartbeat never spent unknown
+batch: shape parallel; slots 0/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <checkout>/scenario/results/base/skills/chantier/references/floor.md (after a compaction, run your brief again)
+last closed: none
+forge reader: none running; its last read of the forge is none yet, so a merge since then is not shown here
+foreman watch: not running
+figures: 1 CRs: 1 queued; started 0 min ago; spent unknown; no merged CR priced yet
+merged in this batch: none yet
+server: not running
+watcher: not running
+CR-101 queued r0/3 - | long gate - | -
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<checkout>/scenario/results/base" chantier --skill "<checkout>/scenario/results/base/skills/chantier" seat take <session id>), then start in the background: <CLI> watch --after 1 --stream; after the user's no, at each user message: uvx --from "<checkout>/scenario/results/base" chantier --skill "<checkout>/scenario/results/base/skills/chantier" watch --once --after 1
