@@ -43,6 +43,6 @@ Grade: 1
 - [x] Changelog: no user-facing change
 - [x] Requirements: no behaviour change and no requirement change; `just requirements-lint` and `just requirements-ids-check` pass, `just requirements-update` changes no file
 - [x] Viewer graph tests on the regenerated requirements pages: 60 passed, none skipped
-- [ ] Local gates: `just check`
-- [ ] Review
+- [ ] Local gates: `just check` at 903d814: all steps passed except one unit test, a Chromium test added by the base pull request that fails intermittently (1 of 2 isolated reruns passed, with all its file's tests)
+- [x] Review: passed, committed as 903d814
 - [ ] CI green
