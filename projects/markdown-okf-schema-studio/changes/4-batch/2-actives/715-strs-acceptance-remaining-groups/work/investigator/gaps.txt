@@ -1,0 +1,13 @@
+SwRS scenarios: 3364
+exempt SwRS: 4
+exempt scenarios without test: 0
+live StRS: 108
+live SwRS: 644
+non-exempt scenarios: 3356
+paths: 184
+retired SwRS: 2
+paths with no Tested by: 0 in 0 StRS
+paths with no Accepted by: 0 in 0 StRS
+paths tested only under test/integration/: []
+StRS with no scenarios: 0 []
+SwRS scenarios with no test (not exempt): 0 in 0 SwRS
