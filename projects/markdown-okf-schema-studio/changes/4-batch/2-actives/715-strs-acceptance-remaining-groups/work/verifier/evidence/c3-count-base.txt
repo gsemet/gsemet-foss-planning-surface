@@ -1,0 +1,7 @@
+revision 191779a85b526efd5d05863be699ba92ea5da4e8
+live use cases: 108; declared paths: 184; use cases with no scenarios: 0; waived: 0
+paths with a tests marker: 184; with an accepts marker: 184
+paths whose only tests markers are in test/integration/: []
+live behaviours: 644 (all behaviour files 646); declared scenarios: 3366; of non-exempt behaviours: 3358; of exempt: 8
+non-exempt scenarios with a tests marker: 3358; without: []
+exempt scenarios with a tests marker: 8

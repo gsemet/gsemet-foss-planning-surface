@@ -1,0 +1,6 @@
+StRS files: base 108, head 108; added []; removed []
+frontmatter keys that differ, with the number of files: {'accepted_in_files': 108, 'tested_in_files': 108, 'derived_by': 1}
+approved StRS at head: 17, approved_by and approved_at unchanged in each
+StRS with acceptance_exemption at head: []
+differences other than the two generated fields:
+  ('StRS-MDOKFSTUDIO-DELIV-002.md', ['derived_by'], {'body_added': ['  - [SwRS-MDOKFSTUDIO-DELIV-053](../../swrs/delivery/SwRS-MDOKFSTUDIO-DELIV-053.md): The requirements lint refuses a path or a scenario with no test'], 'body_removed': []})

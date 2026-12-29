@@ -92,7 +92,6 @@ for _, d in strs:
         former_no.append(d["id"])
     if kids and all(scenarios_ok(k) for k in kids) and (d.get("acceptance_exemption") or all(("accepts", d["id"], c) in marks for c in ids)):
         strict += 1
-print(f"use cases covered, former mode: {former}/{len(strs)} (not covered: {former_no}); strict mode: {strict}/{len(strs)}")
 
 if len(sys.argv) > 4:
     print("\nPaths of the table of exceptions (section 3):")

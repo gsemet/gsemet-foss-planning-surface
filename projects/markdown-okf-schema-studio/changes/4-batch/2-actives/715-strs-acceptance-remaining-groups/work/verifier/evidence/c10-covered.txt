@@ -1,0 +1,6 @@
+bs/requirements/requirements-report.json
+  retired requirements: 2; mode: linked-swrs-and-validation-test
+  use cases covered: 104/108; not covered, with the behaviours that are not 'covered': {'StRS-MDOKFSTUDIO-DELIV-002': ['SwRS-MDOKFSTUDIO-DELIV-049'], 'StRS-MDOKFSTUDIO-TRUST-005': ['SwRS-MDOKFSTUDIO-TRUST-014'], 'StRS-MDOKFSTUDIO-TRUST-006': ['SwRS-MDOKFSTUDIO-DELIV-030'], 'StRS-MDOKFSTUDIO-WORK-001': ['SwRS-MDOKFSTUDIO-WORK-056']}
+rs/requirements/requirements-report.json
+  retired requirements: 2; mode: linked-swrs-and-acceptance-paths
+  use cases covered: 108/108; not covered, with the behaviours that are not 'covered': {}

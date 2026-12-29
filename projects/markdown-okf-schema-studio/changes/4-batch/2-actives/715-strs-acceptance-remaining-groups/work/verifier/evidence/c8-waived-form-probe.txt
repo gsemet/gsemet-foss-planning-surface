@@ -1,0 +1,4 @@
+expected form: returned, reason shown 2 time(s), unchanged=false, a.test.ts listed=false
+no Tested by column: throws: The page of the use case StRS-PROBE-001 has a waived path without the "Tested by" and "Accepted by" columns in the expected form.
+Accepted by renamed: throws: The page of the use case StRS-PROBE-001 has a waived path without the "Tested by" and "Accepted by" columns in the expected form.
+no waiver: returned, reason shown 0 time(s), unchanged=true, a.test.ts listed=false
