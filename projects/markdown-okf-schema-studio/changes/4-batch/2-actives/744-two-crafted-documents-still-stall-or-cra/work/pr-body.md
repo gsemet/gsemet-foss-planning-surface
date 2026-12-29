@@ -58,6 +58,6 @@ Grade: 2. Every parsed document goes through the patched parser and the unclosed
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed before the rebases; at 5ef96af CI is the gate
 - [x] Review: passed at 5ef96af
-- [ ] CI green
+- [x] CI green at 5ef96af
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
