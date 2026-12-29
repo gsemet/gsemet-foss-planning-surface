@@ -225,4 +225,5 @@ def main() -> None:
     print(f"written {report.name}: {len(f.lines)} entries")
 
 
-main()
+if __name__ == "__main__":
+    main()
