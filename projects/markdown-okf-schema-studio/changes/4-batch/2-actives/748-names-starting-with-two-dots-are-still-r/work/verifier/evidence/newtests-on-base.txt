@@ -1,0 +1,144 @@
+✖ links, configured roots and default roots accept a name that starts with two dots (10.256ms)
+✖ a file whose name starts with two dots is found by its stem, and a folder of such a name is skipped (8.6852ms)
+✖ a document below a folder whose name starts with two dots gets the conf.py of the workspace root, or the fallback (6.591ms)
+✖ a file event below a folder whose name starts with two dots is read from the root, not as a whole path (30380.0067ms)
+✖ a restricted-reads preview refuses a name that starts with two dots as a hidden path (11.5121ms)
+✖ the folder that contains a home folder whose name starts with two dots is a broad root (6.3148ms)
+✖ an image and an include below a folder whose name starts with two dots are read, and leaving the root is not (8.4794ms)
+✖ a link and a wikilink to a note below a folder whose name starts with two dots open, and leaving the workspace does not (5.5139ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 0
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31292.1089
+
+✖ failing tests:
+
+test at test\core\frontmatter\fileLinks.test.js:317:27
+✖ links, configured roots and default roots accept a name that starts with two dots (10.256ms)
+  AssertionError [ERR_ASSERTION]: document-relative
+  
+  'invalid' !== 'valid'
+  
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'valid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\core\frontmatter\stemIndex.test.js:132:27
+✖ a file whose name starts with two dots is found by its stem, and a folder of such a name is skipped (8.6852ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'invalid' !== 'valid'
+  
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'valid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\core\myst\confLocator.test.js:166:27
+✖ a document below a folder whose name starts with two dots gets the conf.py of the workspace root, or the fallback (6.591ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - '<home>\\AppData\\Local\\Temp\\conf-locator-XgroYU\\workspace\\conf.py'
+  
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: '<home>\\AppData\\Local\\Temp\\conf-locator-XgroYU\\workspace\\conf.py',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\host\lifeReq.requirements.test.js:826:27
+✖ a file event below a folder whose name starts with two dots is read from the root, not as a whole path (30380.0067ms)
+  AssertionError [ERR_ASSERTION]: timed out waiting for: the first rendered page
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test\security\readOnlyRoot.requirements.test.js:153:27
+✖ a restricted-reads preview refuses a name that starts with two dots as a hidden path (11.5121ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   refusal: 'resource-outside-root'
+  -   refusal: 'hidden-path'
+    }
+  
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { refusal: 'resource-outside-root' },
+    expected: { refusal: 'hidden-path' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\security\readOnlyRoot.requirements.test.js:165:27
+✖ the folder that contains a home folder whose name starts with two dots is a broad root (6.3148ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\security\resource-policy.test.js:158:27
+✖ an image and an include below a folder whose name starts with two dots are read, and leaving the root is not (8.4794ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   refusal: 'resource-outside-root'
+  -   path: '<home>\\AppData\\Local\\Temp\\liveview-two-dots-KKiOUt\\workspace\\..drafts\\pic.png'
+    }
+  
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { refusal: 'resource-outside-root' },
+    expected: { path: '<home>\\AppData\\Local\\Temp\\liveview-two-dots-KKiOUt\\workspace\\..drafts\\pic.png' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\session\previewNavigator.test.js:312:27
+✖ a link and a wikilink to a note below a folder whose name starts with two dots open, and leaving the workspace does not (5.5139ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   kind: 'blocked',
+  +   reason: 'The navigation target is outside the workspace.'
+  -   kind: 'local',
+  -   path: '<home>\\AppData\\Local\\Temp\\studio-two-dots-cBG8vA\\workspace\\..drafts\\note.md',
+  -   suffix: ''
+    }
+  
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { kind: 'blocked', reason: 'The navigation target is outside the workspace.' },
+    expected: { kind: 'local', path: '<home>\\AppData\\Local\\Temp\\studio-two-dots-cBG8vA\\workspace\\..drafts\\note.md', suffix: '' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

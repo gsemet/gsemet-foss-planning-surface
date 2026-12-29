@@ -1,0 +1,63 @@
+setup | file symbolic link | made
+setup | folder junction ws/..drafts/out -> outside | made
+resource | trusted image ../..drafts/pic.png from docs | refused resource-outside-root
+resource | trusted include ../..drafts/note.md from docs | refused resource-outside-root
+resource | trusted include text read | refused resource-outside-root
+resource | restricted image ../..drafts/pic.png from docs | refused resource-outside-root
+resource | restricted include ..drafts/note.md from the root document | refused resource-outside-root
+resource | restricted image ..drafts/pic.png from the root document | refused resource-outside-root
+resource | restricted include ../..drafts/note.md outside the document folder | refused resource-outside-root
+resource | control trusted ../../outside/secret.txt from docs | refused resource-outside-root
+resource | control trusted .. alone (parent of root) | refused resource-outside-root
+resource | control trusted junction leaving, ..drafts/out/secret.txt | refused resource-outside-root
+resource | control trusted D:/x/secret.txt | refused blocked-resource-scheme
+resource | control trusted %2e%2e%2foutside.md | refused resource-outside-root
+broad home | home ..home, its parent folder | broad=false
+broad home | home ..home, the home itself | broad=true
+broad home | control home me, its parent folder | broad=true
+broad home | control home ..home, a sibling folder of the parent | broad=false
+broad home | restricted preview in the folder containing ..home, include doc.txt | read <fx>/homes/doc.txt
+navigation | link ../..drafts/note.md | blocked: The navigation target is outside the workspace.
+navigation | link ../..top.md | blocked: The navigation target is outside the workspace.
+navigation | wikilink wiki:note found in ..drafts | blocked: The wikilink target is unavailable.
+navigation | wikilink wiki:../..drafts/note | blocked: The wikilink target is unavailable.
+navigation | control ../../outside.md | blocked: The navigation target is outside the workspace.
+navigation | control .. alone from the root | blocked: The navigation target is outside the workspace.
+navigation | control junction leaving | blocked: The navigation target is outside the workspace.
+navigation | control D:/x/note.md | blocked: The navigation scheme is not allowed in the preview.
+navigation | control wikilink match outside the root | blocked: The wikilink target is unavailable.
+frontmatter | document-relative ..drafts/note.md | invalid E10: target '..drafts/note.md' escapes its navigation root at 'target'
+frontmatter | control document-relative ../outside.md | invalid E10: target '../outside.md' escapes its navigation root at 'target'
+frontmatter | control document-relative .. | invalid E10: target '..' escapes its navigation root at 'target'
+frontmatter | control document-relative junction leaving | invalid E10: target '..drafts/out/secret.md' escapes its navigation root at 'target'
+frontmatter | control document-relative D:/x/a.md | invalid E10: absolute target 'D:/x/a.md' is not allowed at 'target'
+frontmatter | bundle-relative ..drafts/note.md | invalid E10: target '..drafts/note.md' escapes its bundle-relative root at 'target'
+frontmatter | control bundle-relative ../outside.md | invalid E10: target '../outside.md' escapes its bundle-relative root at 'target'
+frontmatter | control bundle-relative .. | invalid E10: target '..' escapes its bundle-relative root at 'target'
+frontmatter | control bundle-relative junction leaving | invalid E10: target '..drafts/out/secret.md' escapes its bundle-relative root at 'target'
+frontmatter | control bundle-relative D:/x/a.md | invalid E10: absolute target 'D:/x/a.md' is not allowed at 'target'
+frontmatter | project-relative ..drafts/note.md | invalid E10: target '..drafts/note.md' escapes its project-relative root at 'target'
+frontmatter | control project-relative ../outside.md | invalid E10: target '../outside.md' escapes its project-relative root at 'target'
+frontmatter | control project-relative .. | invalid E10: target '..' escapes its project-relative root at 'target'
+frontmatter | control project-relative junction leaving | invalid E10: target '..drafts/out/secret.md' escapes its project-relative root at 'target'
+frontmatter | control project-relative D:/x/a.md | invalid E10: absolute target 'D:/x/a.md' is not allowed at 'target'
+frontmatter | workspace-set bundleRoot/projectRoot ..drafts | bundle=undefined project=undefined ignored=bundleRoot,projectRoot
+frontmatter | control workspace-set bundleRoot .. | ignored=[bundleRoot]
+frontmatter | control workspace-set bundleRoot ../outside | ignored=[bundleRoot]
+frontmatter | control workspace-set bundleRoot D:\elsewhere | ignored=[bundleRoot]
+frontmatter | default roots of a document in ..drafts (index.md in ws, .git in ..drafts) | bundle=undefined project=undefined
+stem | ..top (ws/..top.md) | paths=[] escaped=true
+stem | control onlyindrafts (only inside ..drafts) | paths=[] escaped=false
+stem | control secret (behind the junction) | paths=[] escaped=false
+stem | frontmatter filename-stem ..top | invalid E10: filename stem '..top' escapes its filename-stem root at 'target'
+stem | control escapelink (file link leaving the root) | paths=[] escaped=true
+conf.py | document in ..drafts/chapters, conf.py at the root | none
+conf.py | document in ..drafts, only docs/conf.py (common folder) | none
+conf.py | control document outside the workspace | none
+conf.py | control conf.py above the workspace root | none
+watch | ..drafts/include.md below <tmp>/book | ignored
+watch | chapter/include.md (ordinary) | renders again
+watch | control ..drafts/out/include.md | ignored
+watch | control outside the root, path with tmp | ignored
+watch | control D:\tmp\include.md (another drive) | ignored
+katex | fonts embedded (../c.woff2 is the control) | fonts/a.woff2

@@ -31,9 +31,15 @@ return relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbs
 - A search of `src/` for `startsWith("..")` finds no line.
 - Requirements rows and scenarios for these cases, a requirements log entry and a changelog line.
 
+## Autonomous decisions
+
+- One shared containment test replaces the separate copies, the two that were already right included.
+- The KaTeX font check of HTML export is changed too, for the same rule everywhere, although its fonts cannot meet the fault.
+- A preview with restricted reads keeps refusing names that start with two dots, as it refuses any name that starts with a dot.
+
 ## Impacts
 
-No visual change: files and folders of such a name now behave like any other. A preview with restricted reads keeps refusing them, with a different refusal code.
+No visual change: files and folders of such a name now behave like any other. A preview with restricted reads keeps refusing them, with a different refusal code. The table above was checked before and after on real files on Windows with the built code, at a740de4.
 
 ## Blast radius
 
@@ -46,6 +52,6 @@ Grade: 2. The check guards file reads and navigation in several features. It onl
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at a740de4
 - [x] Review: approved, at a740de4 (carried from 4a6f848)
-- [ ] CI green
+- [x] CI green at a740de4 (the real VS Code jobs do not run on a pull request)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

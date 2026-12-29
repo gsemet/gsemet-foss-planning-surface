@@ -1,0 +1,30 @@
+preload: base hostEvents.js in use
+✖ a file event below a folder whose name starts with two dots is read from the root, not as a whole path (471.3523ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 475.3573
+
+✖ failing tests:
+
+test at out\test\host\lifeReq.requirements.test.js:870:22
+✖ a file event below a folder whose name starts with two dots is read from the root, not as a whole path (471.3523ms)
+  AssertionError [ERR_ASSERTION]: a two-dot folder below the root is examined
+  + actual - expected
+  
+  + []
+  - [
+  -   '\\home\\me\\tmp\\book\\..drafts\\include.md'
+  - ]
+  
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
