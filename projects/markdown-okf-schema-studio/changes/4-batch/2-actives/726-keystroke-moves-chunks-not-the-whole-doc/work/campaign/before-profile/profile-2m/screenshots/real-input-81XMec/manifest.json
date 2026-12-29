@@ -1,0 +1,11 @@
+{
+  "runId": null,
+  "campaignStartedAt": null,
+  "campaignCommand": null,
+  "startedAt": "2026-12-29T05:07:28.140Z",
+  "completedAt": "2026-12-29T05:08:03.874Z",
+  "status": "passed",
+  "instanceId": "20261229T050725Z-cf7ad9bb",
+  "suite": "real-input",
+  "captures": []
+}

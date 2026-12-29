@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "launch": "2m-1",
+  "command": "C:\\Users\\gaeta\\scoop\\apps\\fnm\\current\\aliases\\default\\node.exe C:\\Users\\gaeta\\Projets\\markdown-okf-schema-studio.worktrees\\batch-16-CR-726\\out\\test\\integration\\run-tests.js --campaign-only --run 2m-1",
+  "instanceId": "20261229T050037Z-27422b83",
+  "revision": "9f2810ef9dde101d3cbd64d84221cb98970eaab9",
+  "dirty": false,
+  "startedAt": "2026-12-29T05:00:37.521Z",
+  "completedAt": "2026-12-29T05:01:39.962Z"
+}

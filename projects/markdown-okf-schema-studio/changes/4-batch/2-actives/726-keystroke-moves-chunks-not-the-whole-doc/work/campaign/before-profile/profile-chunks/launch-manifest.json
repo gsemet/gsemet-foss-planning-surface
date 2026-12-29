@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "launch": "profile-chunks",
+  "command": "C:\\Users\\gaeta\\scoop\\apps\\fnm\\current\\aliases\\default\\node.exe C:\\Users\\gaeta\\Projets\\markdown-okf-schema-studio.worktrees\\batch-16-CR-726\\out\\test\\integration\\run-tests.js --campaign-only --run profile-chunks",
+  "instanceId": "20261229T050629Z-da983f4f",
+  "revision": "9f2810ef9dde101d3cbd64d84221cb98970eaab9",
+  "dirty": false,
+  "startedAt": "2026-12-29T05:06:29.212Z",
+  "completedAt": "2026-12-29T05:07:01.780Z"
+}
