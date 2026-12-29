@@ -118,7 +118,7 @@ def shown(d: dict) -> dict:
         "host": d.get("host"),
         "epoch": d.get("foreman_epoch"),
         "timing": d.get("timing"),
-        "coder_agent": team["roles"]["coder"].get("agent") if team else "no team recorded",
+        "coder_agent": (team["roles"].get("coder", {}).get("agent") if team else "no team recorded"),
         "claim_hosts": [c.get("host") for c in d.get("foreman_claims", [])],
     }
 

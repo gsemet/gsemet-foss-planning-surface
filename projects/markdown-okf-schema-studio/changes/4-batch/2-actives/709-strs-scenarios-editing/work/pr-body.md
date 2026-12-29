@@ -61,7 +61,7 @@ Grade: 2
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` at `4e2742f`; at `b02a524`, targeted tests, limits, markers and requirements lint
 - [x] Review: approved, committed as `b02a524`
-- [ ] CI green
+- [x] CI green at `b02a524`
 
 ## Internal references
 

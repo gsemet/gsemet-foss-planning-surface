@@ -1,0 +1,12 @@
+{"mode":"worker","round":1,"action":"listing","ms":2003,"hostBlockedMs":52,"hostParses":0,"hostRenders":0}
+{"mode":"worker","round":1,"action":"creation","ms":6423,"hostBlockedMs":32,"hostParses":0,"hostRenders":0}
+{"mode":"worker","round":1,"action":"comment box locate","ms":5337,"hostBlockedMs":18,"hostParses":0,"hostRenders":0}
+{"mode":"worker","round":1,"bytes":1778499,"threadsListed":400,"changes":1,"results":[[true,null]],"located":{"conflict":null,"keys":["type","documentId","revision","requestId","boxId","place"]},"rendererStats":{"started":1,"aborted":0,"workerRenders":1,"fallbackRenders":0,"workerComments":3,"fallbackComments":0,"lastThreadId":2}}
+{"mode":"worker","round":2,"action":"listing","ms":1872,"hostBlockedMs":24,"hostParses":0,"hostRenders":0}
+{"mode":"worker","round":2,"action":"creation","ms":3605,"hostBlockedMs":26,"hostParses":0,"hostRenders":0}
+{"mode":"worker","round":2,"action":"comment box locate","ms":5108,"hostBlockedMs":21,"hostParses":0,"hostRenders":0}
+{"mode":"worker","round":2,"bytes":1778499,"threadsListed":400,"changes":1,"results":[[true,null]],"located":{"conflict":null,"keys":["type","documentId","revision","requestId","boxId","place"]},"rendererStats":{"started":1,"aborted":0,"workerRenders":1,"fallbackRenders":0,"workerComments":7,"fallbackComments":0,"lastThreadId":2}}
+{"mode":"worker","round":3,"action":"listing","ms":1639,"hostBlockedMs":20,"hostParses":0,"hostRenders":0}
+{"mode":"worker","round":3,"action":"creation","ms":3509,"hostBlockedMs":32,"hostParses":0,"hostRenders":0}
+{"mode":"worker","round":3,"action":"comment box locate","ms":4560,"hostBlockedMs":24,"hostParses":0,"hostRenders":0}
+{"mode":"worker","round":3,"bytes":1778499,"threadsListed":400,"changes":1,"results":[[true,null]],"located":{"conflict":null,"keys":["type","documentId","revision","requestId","boxId","place"]},"rendererStats":{"started":1,"aborted":0,"workerRenders":1,"fallbackRenders":0,"workerComments":11,"fallbackComments":0,"lastThreadId":2}}
