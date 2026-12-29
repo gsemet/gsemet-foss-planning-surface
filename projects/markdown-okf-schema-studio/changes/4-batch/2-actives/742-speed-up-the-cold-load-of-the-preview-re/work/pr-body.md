@@ -48,11 +48,11 @@ Grade: 2
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: verification notes updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: verification notes updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check`: 9534 unit tests pass; one find-bar test in Chromium failed once under load and passes 6 of 6 alone; every other step passes
+- [x] Review: passed at 82d9d70
 - [ ] CI green
 
 ## Internal references
