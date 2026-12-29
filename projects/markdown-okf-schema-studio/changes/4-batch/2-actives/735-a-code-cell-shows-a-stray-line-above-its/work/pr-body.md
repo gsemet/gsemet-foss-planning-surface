@@ -23,7 +23,7 @@ The same holds for a cell in a note, a quote, a list item, an alert, context tag
 
 - The preview recognises the wrapper of a code cell by its kind and shows only its content.
 - A `+++` line written by the author behaves as before: text inside a container, no text at the root.
-- Tests for each place a code cell can be, and one more row in the requirement for `+++` lines.
+- Tests for a code cell at the root, in a note, a quote, a list item, an alert and context tags, after a `+++` line and in an included document, and one more row in the requirement for `+++` lines.
 
 ## Impacts
 
@@ -47,7 +47,7 @@ Grade: 1
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code, judged before the commit a6d2749)
+- [x] New or changed tests (on c83b861, 11 of the 12 new tests fail; the twelfth checks that a written `+++` line stays text and passes there too)
 - [x] Requirements: SwRS updated, markers in tests, `just requirements-update` (at a6d2749)
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at a6d2749
