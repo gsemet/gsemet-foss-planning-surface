@@ -10,12 +10,16 @@ In a list mixing Arabic or Hebrew and English items, a right-to-left item had it
 | Right-to-left task or radio choice | Box touching the text, outside the right edge of the column | Box inside the column, with a gap before the text |
 | Right-to-left entry of a `[TOC]` | Marker on the left | Marker on the right |
 | English item | Correct | Same place |
+| Code block, table, formula, note or picture inside a right-to-left item | Left to right | Still left to right |
+| Code or formula inside right-to-left text, in a list or not | Punctuation painted on the wrong side | Reads left to right |
 | English item nested in an Arabic one | Correct | Starts at the same place, with less room on the right, so a long line wraps sooner |
 
 ## Changes
 
 - The sanitizer no longer gives its own direction to the first paragraph or heading of a list item, so the item takes its direction from that text. A direction written by the author is kept.
 - The preview style sheet indents an item whose direction differs from the direction of its list on its own starting side. The lists of the properties table are not concerned.
+- The other blocks of such an item (code, tables, notes, pictures) keep reading left to right; a nested list follows the item.
+- Code and formulas always read left to right, also in right-to-left paragraphs, quotes and table cells.
 - The space after a checkbox or radio control is on the side of the text.
 - The message shown when a box change is refused no longer turns a right-to-left item to left-to-right while it is shown.
 
