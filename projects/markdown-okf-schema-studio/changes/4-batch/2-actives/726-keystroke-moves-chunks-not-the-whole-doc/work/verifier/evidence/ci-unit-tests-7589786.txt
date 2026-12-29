@@ -1,0 +1,16 @@
+✔ CR-726 C5: a chunked output of the web worker carries the HTML once (884.345874ms)
+✔ CR-726 C5: a chunked output of the worker, and of the in-process fallback, carries the HTML once (1554.478809ms)
+✔ CR-726 C6: the baseline of a chunked document does not put its HTML together (7.650597ms)
+✔ CR-726 C3: the requests found chunk by chunk are those found in the whole HTML (894.076906ms)
+✔ CR-726 C4: a file added or removed on disk is seen at the next render, its chunk unchanged (39.697675ms)
+✔ CR-726: the delta carries a chunk whose text is unchanged when its file is added or removed (14.191214ms)
+✔ CR-726: a refusal is reported once by a page built from chunks, as by the whole page (51.830037ms)
+✔ CR-726 C6: a chunk that needs the whole-page sanitizer gets the page the whole HTML gives (20.039897ms)
+✔ CR-726 C6: the PlantUML JAR gets every diagram of a chunked document, and the HTML is that of a whole render (92.852328ms)
+✔ CR-726 C5: the consumers of a shared chunked render do not put its HTML together (1.899921ms)
+✔ CR-726 C5: a session shows the edits of a chunked document without putting its HTML together (41.743643ms)
+✔ CR-726 C2: after a one-word edit the resource scan and the tag check read the changed chunk only (1035.678338ms)
+ℹ tests 9407
+ℹ pass 8853
+ℹ fail 0
+ℹ skipped 553

@@ -1,0 +1,51 @@
+1:  5b10ba53 ! 1:  d990b4bc perf: reread less of a long document after each keystroke
+    @@ CHANGELOG.md
+      ## Unreleased
+      
+     +- perf: on a long document, each keystroke now costs less to show: after the render, only the part of the document that changed is read again for the files it needs, and the content is no longer sent twice from the renderer (CR-726 keystroke-moves-chunks-not-the-whole-doc)
+    - - perf: on a long document with many comment threads, listing the threads and adding a comment no longer freeze VS Code; the reading of the document now runs in the background (2 MB document with 400 threads written in it, longest time the extension was busy without answering: listing 3.2 s → 0.02 s, a new comment 4.4 s → 0.03 s; medians of 3 in Node, on one loaded machine) (CR-728 comment-threads-off-the-host-thread)
+    - - perf: coming back to the preview no longer searches the whole workspace once for each wiki link in view, and typing in the find bar no longer reads the whole page at each character; the tooltip and the warning icon of a wiki link can now be one return to the preview late, while a click still searches (20 wiki links among 10,000 files, from the return to the last answer in a real VS Code window: 171 ms → 38 ms; find bar on a 2 MB document in headless Chromium, each character after the first: 168 ms → 32 ms, the search after a one-paragraph edit: 162 ms → 48 ms; medians, on one machine) (CR-725 wiki-links-and-find-bar-repeated-work)
+    - - perf: in edit mode, placing the blank-line blocks no longer searches every block of the document for each run of blank lines, so a large document with many runs no longer freezes for seconds; the blocks go to the same places. On a generated 2 MB page with 500 runs, turning edit mode on went from 6.1 s to 0.18 s and a one-word edit next to a run from 20.3 s to 0.22 s; on a 1 MB page with 1,000 runs, from 6.7 s to 0.15 s and from 19.2 s to 0.23 s (medians of 3 loads of the real preview page in headless Chromium, not a VS Code window, on one Windows 11 machine) (CR-730 blank-run-placement-without-block-loops)
+    + - fix: in a list, an Arabic or Hebrew item now has its bullet, number or box on the right, beside its text, in the preview and in an exported HTML file; the code, tables and other blocks of such an item stay left-to-right, and in any Arabic or Hebrew text inline code, formulas and code blocks are no longer painted with their punctuation moved; export again a file exported before (CR-737 right-to-left-list-bullet)
+    + - fix: a `{code-cell}` no longer shows a `+++` line above its code (CR-735 a-code-cell-shows-no-stray-line)
+    + - feat: a comment can name a box, an arrow or a group of a Mermaid sequence, class, state or ER diagram too, as on a flowchart: a participant, a message, a class, a relation, a state, a transition, an entity or a relationship is picked in the drawing, highlighted and found again when the diagram changes; version 0.2 of CFM defines these targets (CR-731 comment-an-element-of-the-other-diagram)
+     
+      ## requirements/tiers/log.md ##
+    -@@
+    - # Update Log
+    +@@ requirements/tiers/log.md: Reason: CR-735. The preview showed a `+++` paragraph above the code of every `{c
+    + - SwRS-MDOKFSTUDIO-MYST-030 (proposed): S1 gains a row for a `{code-cell}`, which shows its code and its output note with no `+++` paragraph, and the verification notes follow. The normative sentence is unchanged.
+    + - Verification: test/core/render/blockBreakInContainer.test.ts and test/core/render/mystScenarios.test.ts.
+      
+    -+## 2026-12-29
+    -+
+     +### After a keystroke, the file search and the tag check read only the changed chunk: SwRS-MDOKFSTUDIO-WORK-015 S21 new
+     +
+     +Reason: CR-726. After a keystroke in a document rendered by chunks, the whole HTML was sent a second time by the renderer and read again for the files it asks for and for document-level tags. No approved requirement changes.
+    @@ test/node-services/renderWorker.test.ts: test("warming starts one thread that th
+        assert.equal(renderer.stats().started, 1);
+        assert.equal(renderer.stats().workerRenders, 2);
+      });
+    -@@ test/node-services/renderWorker.test.ts: test("disposing the renderer cancels the comment jobs, the running one and the w
+    -   await assert.rejects(running, RenderCanceledError);
+    -   await assert.rejects(waiting, RenderCanceledError);
+    +@@ test/node-services/renderWorker.test.ts: test("the idle thread stays while a preview is visible; its idle time starts whe
+    +   assert.equal(renderer.stats().workerRenders, 4);
+    +   assert.equal(renderer.stats().fallbackRenders, 0);
+      });
+     +
+     +// @tests_req SwRS-MDOKFSTUDIO-WORK-015#S21
+2:  b3efc3de ! 2:  7589786f fix(render): show a picture added or removed in a long document
+    @@ CHANGELOG.md
+     -- perf: on a long document, each keystroke now costs less to show: after the render, only the part of the document that changed is read again for the files it needs, and the content is no longer sent twice from the renderer (CR-726 keystroke-moves-chunks-not-the-whole-doc)
+     +- perf: on a long document, Studio does less work after each keystroke: only the changed part is searched again for files and tags, and the renderer sends the page once instead of twice (documents of about 2 MB, preparing and posting the page after a one-word edit: 19 ms → 11 ms in prose, 29 ms → 17 ms in a mixed document; medians in Node, outside VS Code). The time from keystroke to preview as a whole does not measurably change (CR-726 keystroke-moves-chunks-not-the-whole-doc)
+     +- fix: on a long document, a picture file added or removed now shows in the open preview while the text of its block is unchanged; the warning for a file removed from such a document is no longer listed twice (CR-726 keystroke-moves-chunks-not-the-whole-doc)
+    - - perf: on a long document with many comment threads, listing the threads and adding a comment no longer freeze VS Code; the reading of the document now runs in the background (2 MB document with 400 threads written in it, longest time the extension was busy without answering: listing 3.2 s → 0.02 s, a new comment 4.4 s → 0.03 s; medians of 3 in Node, on one loaded machine) (CR-728 comment-threads-off-the-host-thread)
+    - - perf: coming back to the preview no longer searches the whole workspace once for each wiki link in view, and typing in the find bar no longer reads the whole page at each character; the tooltip and the warning icon of a wiki link can now be one return to the preview late, while a click still searches (20 wiki links among 10,000 files, from the return to the last answer in a real VS Code window: 171 ms → 38 ms; find bar on a 2 MB document in headless Chromium, each character after the first: 168 ms → 32 ms, the search after a one-paragraph edit: 162 ms → 48 ms; medians, on one machine) (CR-725 wiki-links-and-find-bar-repeated-work)
+    - - perf: in edit mode, placing the blank-line blocks no longer searches every block of the document for each run of blank lines, so a large document with many runs no longer freezes for seconds; the blocks go to the same places. On a generated 2 MB page with 500 runs, turning edit mode on went from 6.1 s to 0.18 s and a one-word edit next to a run from 20.3 s to 0.22 s; on a 1 MB page with 1,000 runs, from 6.7 s to 0.15 s and from 19.2 s to 0.23 s (medians of 3 loads of the real preview page in headless Chromium, not a VS Code window, on one Windows 11 machine) (CR-730 blank-run-placement-without-block-loops)
+    + - fix: in a list, an Arabic or Hebrew item now has its bullet, number or box on the right, beside its text, in the preview and in an exported HTML file; the code, tables and other blocks of such an item stay left-to-right, and in any Arabic or Hebrew text inline code, formulas and code blocks are no longer painted with their punctuation moved; export again a file exported before (CR-737 right-to-left-list-bullet)
+    + - fix: a `{code-cell}` no longer shows a `+++` line above its code (CR-735 a-code-cell-shows-no-stray-line)
+    + - feat: a comment can name a box, an arrow or a group of a Mermaid sequence, class, state or ER diagram too, as on a flowchart: a participant, a message, a class, a relation, a state, a transition, an entity or a relationship is picked in the drawing, highlighted and found again when the diagram changes; version 0.2 of CFM defines these targets (CR-731 comment-an-element-of-the-other-diagram)
+     
+      ## requirements/tiers/log.md ##
+     @@ requirements/tiers/log.md: Reason: CR-726. After a keystroke in a document rendered by chunks, the whole HT

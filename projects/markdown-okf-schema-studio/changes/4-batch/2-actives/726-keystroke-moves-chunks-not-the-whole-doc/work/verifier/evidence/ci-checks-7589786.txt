@@ -1,0 +1,28 @@
+checks	pass	3s	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162346930820	
+embed	pass	2m6s	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162342325333	
+equality (1)	pass	5m31s	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162342465723	
+equality (2)	pass	6m5s	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162342465809	
+equality (3)	pass	6m0s	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162342465761	
+equality (4)	pass	7m36s	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162342465783	
+report	pass	1m14s	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162346142702	
+security	pass	3m31s	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162342325451	
+static	pass	4m29s	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162342325413	
+static-unit	pass	5m53s	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162342325527	
+static-windows	pass	6m46s	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162342325514	
+static-windows-unit	pass	8m16s	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162342325408	
+viewer-graph	pass	6m53s	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162342325499	
+visual	pass	7m41s	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162342465717	
+visual-2	pass	5m37s	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162342465637	
+visual-3	pass	6m32s	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162342465653	
+visual-4	pass	6m38s	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162342465711	
+visual-scope	pass	12s	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162342325063	
+acceptance	skipping	0	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162342327892	
+gallery	skipping	0	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162346933445	
+integration	skipping	0	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162342328754	
+pages	skipping	0	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162347019801	
+perf	skipping	0	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162342327630	
+release	skipping	0	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162347018865	
+release-check	skipping	0	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162342327696	
+stress	skipping	0	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162342327766	
+tag-release	skipping	0	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162347017968	
+toc-loop	skipping	0	https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52477078320/job/162342327503	
