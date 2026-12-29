@@ -1,70 +1,68 @@
 # CR-728 verification: VERIFIED
 
-Result: VERIFIED. Delta pass. The gap of the last pass (C2, comment box not counted) is closed.
-Head: 55bce02297802d21a2e7e5b09c648d91ddd64a63
+Result: VERIFIED. Delta pass after a stack restack with a conflict; the CR's own added and removed lines did not change.
+Head: 9f2810ef9dde101d3cbd64d84221cb98970eaab9
 open: none
+Note: no real VS Code (heavy) run exists at this head; see C9.
 
 ## Context
 
-- PR 874 head 55bce022, base and merge-base c83b8613 (unchanged). Previous pass: head 95ea2139, NOT VERIFIED on C2 only.
-- Delta `git diff 95ea213..55bce02`: one file, `test/session/commentWorkerHosts.test.ts` (+19 -9), a file this CR adds. No product code changed.
-- CI cited, not rerun. `gh pr checks 874` at 55bce02: every job that runs on a PR passes. `gh run view 52431991511`: headSha 55bce02, success at attempt 2, 40 jobs succeed (integration, acceptance, perf, stress, visual, equality among them), 5 skipped (release-check, toc-loop, tag-release, release, pages).
-- Attempt 1 of that run failed in `acceptance (toolbar-navigation)`: "preview-010-s1-toolbar: Timed out waiting for the rendered Studio webview" (`scratch/toolbar-attempt1.log`); `report` and `checks` failed after it. The same head passed on the rerun. The delta cannot cause it: it is one unit test file.
-- Paths below are relative to this `work/` folder. Claims carried keep the detail written at 95ea2139.
+- PR 874 head 9f2810ef on base `chantier/batch-16/cr-709-...` at 191779a8; before: head 55bce022 (VERIFIED) on c83b8613. `git ls-remote` gives the same two heads; worktree clean; merge-base is 191779a8; 0 merge commits; `git diff --check` exit 0.
+- `git range-diff c83b8613..55bce022 191779a8..9f2810ef`: commit 2 identical (`=`), commit 1 differs (`!`) only in context lines of `CHANGELOG.md`, `docs/preview-lifecycle.md` and `requirements/tiers/log.md`.
+- `diff` of `git diff -U0` of both ranges, without the `index` and `@@` lines: exit 0. So the CR adds and removes the same lines on both bases, in the same files. Against the new base `CHANGELOG.md` is +1 -0 and `log.md` +9 -0: the resolution removed nothing from the base.
+- What the base changed near the comment code (`git diff c83b8613 191779a8 -- src/session src/core/render`): wiki link searches kept (`links.ts`, `hostEvents.ts`), source lines of code and math directives (`mystBoxLines.ts`), line splitting of GitHub alerts. None adds a comment parse or render on the host; the worker and the host share the renderer files.
+- CI cited, not rerun: run 52439799130 (`pull_request`), headSha 9f2810ef, completed, success, attempt 1. `gh pr checks 874`: every job that ran passes (static, static-unit, static-windows, static-windows-unit, security, embed, viewer-graph, visual 1 to 4, equality 1 to 4, report). `static-unit` log: "check: unit passed (414.0 s)", "ci-static: passed".
+- Paths below are relative to this `work/` folder. Carried claims keep the detail of the pass where they were judged.
 
 ## C1
 
-C1: VERIFIED, carried from 95ea213: neither the product code nor `commentHostThread.test.ts` changed.
+C1: VERIFIED at 9f2810ef by the unit jobs of run 52439799130, which run "the host thread stays free while a worker lists threads and plans a comment" (`test/session/commentHostThread.test.ts`) on the new base.
 
-- Head, `test/session/commentHostThread.test.ts` (`verifier/evidence/c1-head.txt`): pass. Listing with the worker blocked 18 of 240 ms, creation 19 of 1097 ms; in the host 1094 of 1094 and 1464 of 1464 ms.
-- Base c83b8613 with the head's test and fixture (`verifier/evidence/c1-base.txt`): fail, "the host was blocked 217 ms of 217 ms; creation ... 411 ms of 411 ms".
+- Figures and the failure on the old code, carried from 95ea213: the CR's lines did not change (`verifier/evidence/c1-head.txt`: listing 18 of 240 ms blocked, creation 19 of 1097 ms; `c1-base.txt`: fail, 217 of 217 ms and 411 of 411 ms).
 
 ## C2
 
-C2: VERIFIED at 55bce02. The counting test now places the comment box, and it fails if that runs on the host.
+C2: VERIFIED at 9f2810ef: `static-unit` and `static-windows-unit` pass with the counting test of `test/session/commentWorkerHosts.test.ts`, on the new base.
 
-- The test "with the worker no comment action parses or renders on the host thread" now opens a box, edits the document, asks where the passage is, and asserts zero parses and renders. With the `CASES` it already walked, every action of section 3 is counted.
-- Targeted run (`verifier/evidence/c2-delta-head.txt`): `node --import ./scripts/register-myst-patches.mjs --test --test-name-pattern="comment box asks|no comment action parses|marker repair on a save" out/test/session/commentWorkerHosts.test.js`: 3 pass, 0 fail, exit 0.
-- Same command with compiled `locateComment` forced onto the host (`verifier/evidence/c2-delta-mutation.txt`): the counting test fails, "placing the comment box: 6 !== 0", exit 1. At 95ea213 this mutation passed every test. The compiled file was restored (`cmp` equal, worktree clean).
-- The marker repair exception is in the same run and passes.
-- Behaviour, carried from 95ea213 (no product change): on the shipped bundle, 400 threads, three comment box locates made 0 parses and 0 renders on the host (`verifier/evidence/probe-head-worker.txt`).
+- The mutation that shows the test counts the comment box, carried from 55bce02: test and code unchanged (`verifier/evidence/c2-delta-mutation.txt`: "6 !== 0", exit 1).
 
 ## C3
 
-C3: VERIFIED at 55bce02. The delta only moves the comment box steps into `placeBox`; its two assertions (no conflict, same answer from worker and host) are unchanged, and it passes in the targeted run above. CI `static-unit` and `static-windows-unit` pass at this head, with the "the worker and the host answer the same" cases.
+C3: VERIFIED at 9f2810ef: the "the worker and the host answer the same" cases run in both unit jobs, which pass on the new base with its renderer changes.
 
 ## C4
 
-C4: VERIFIED, carried from 95ea213: these tests and the code are unchanged; the CI unit jobs pass at 55bce02 on Linux and Windows. Order on the shipped bundle and a failed listing: `verifier/evidence/probe-head-order.txt`.
+C4: VERIFIED, carried from 95ea213: the CR's code and tests of order and failure are unchanged; the unit jobs pass at 9f2810ef. Order on the shipped bundle: `verifier/evidence/probe-head-order.txt`.
 
 ## C5
 
-C5: VERIFIED, carried from 95ea213: "a document changed while a comment is planned is planned again, on the new text" is unchanged and the CI unit jobs pass at 55bce02.
+C5: VERIFIED, carried from 95ea213: "a document changed while a comment is planned is planned again, on the new text" is unchanged and the unit jobs pass at 9f2810ef.
 
 ## C6
 
-C6: VERIFIED, carried from 95ea213: the delta touches no renderer, worker or test of the host matrix. Real flow: 11 comment jobs in the worker, 0 fallbacks (`verifier/evidence/probe-head-worker.txt`).
+C6: VERIFIED, carried from 95ea213: the CR's renderer, worker and host matrix lines are unchanged; the unit jobs pass at 9f2810ef. Real flow: 11 comment jobs in the worker, 0 fallbacks (`verifier/evidence/probe-head-worker.txt`).
 
 ## C7
 
-C7: VERIFIED, carried from 95ea213: the delta changes only a test file this CR adds (`git diff --name-status c83b861..HEAD` gives `A`), so no pre-existing test changed since. The CI unit jobs pass at 55bce02.
+C7: VERIFIED at 9f2810ef: both unit jobs pass. The CR's changes to existing tests are the same lines as at 55bce02.
 
 ## C8
 
-C8: VERIFIED, carried from 95ea213: no product code changed, so the figures hold. The perf campaign was not rerun. Every launch of it ran on a loaded machine and is marked noisy.
+C8: VERIFIED, carried from 95ea213: the CR's product lines are unchanged. Not measured again on the new base.
 
-- Host profile and longest block, 2 MB, 400 threads: listing 1956 ms before, 10 ms after; creation 3290 ms before, 16 ms after (`verifier/evidence/host-probe-head.txt`, `host-probe-base.txt`).
-- Real VS Code window (`just perf-campaign --document 2m`, journeys comment and thread): no median more than 5 % above the base; Save to highlight 3469 to 3622 ms, first thread action 4559 to 3727 ms (`gates/verifier-campaign-*.txt`).
-- Save replica: from the coder's logs, measured before the rebase.
+- Longest block, 2 MB, 400 threads: listing 1956 ms before, 10 ms after; creation 3290 ms before, 16 ms after (`verifier/evidence/host-probe-head.txt`, `host-probe-base.txt`). Real VS Code window: `gates/verifier-campaign-*.txt`.
 
 ## C9
 
-C9: VERIFIED at 55bce02. PR checks and the heavy run 52431991511 are green at this head (see "Context"), which covers boundaries, file sizes and the browser build. The local `just check` at 95ea213 is the driver's note: every step passed but unit (9067 pass, 1 fail, testFileLimit under load, untouched by the CR; alone 6/6).
+C9: VERIFIED. The pull request CI is green at 9f2810ef (run 52439799130), with `static` and `static-windows` (boundaries, file sizes, browser build, requirement ids).
+
+- Real VS Code jobs (integration, acceptance, perf, stress): skipped on a pull request and not dispatched at 9f2810ef (`gh run list --commit 9f2810ef...` gives only run 52439799130). Carried from 55bce02 (heavy run 52431991511, success at attempt 2): the CR's lines are unchanged and the conflict was in documentation context only. That run did not include the base's new commits.
+- No long gate in the project's rules; no local `just check` at this head (the pull request CI covers it).
 
 ## Other items of the specification
 
-- Section 5 (requirement scenario S4, markers, log, `docs/preview-lifecycle.md`, CHANGELOG): carried from 95ea213, files unchanged.
+- Section 5 (requirement scenario, markers, log, `docs/preview-lifecycle.md`, CHANGELOG): carried from 95ea213, same added lines; `requirements-ids-check` passes in `static` at 9f2810ef.
 
 ## PR text
 
-Not judged in this pass: the description was not given to it. The two `Wording` lines of the pass at 95ea213 (Test plan "CI green", Known gaps "timings in a real VS Code window") were not checked again against the posted text.
+Not judged: the description was not given to this pass. `chantier log CR-728` (ship at 9f2810e) records that `pr-body.md` lines 40, 75, 76 and 77 still name 95ea213 and 55bce02, which are not in the head's history.
