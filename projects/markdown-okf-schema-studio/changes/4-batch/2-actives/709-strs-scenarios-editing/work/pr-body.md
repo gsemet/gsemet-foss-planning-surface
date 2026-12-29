@@ -1,10 +1,10 @@
 ## Summary
 
-Many scenarios of the editing requirements named no test, so nothing showed that the product still did what they say. Every editing scenario now names a test that checks it. Writing those tests found seven bugs in edit mode, which are fixed here.
+Many scenarios of the editing requirements named no test, so nothing showed that the product still did what they say. Every editing scenario now names a test that checks it. Writing those tests found seven bugs in edit mode and one in copying, which are fixed here.
 
 ## Deliverables
 
-On `main`, 206 of the 745 editing scenarios had no marked test; at `4e2742f` none lacks one.
+On `main`, 206 of the 745 editing scenarios had no marked test; at `b02a524` none lacks one.
 
 | Fixed bug | What you notice now |
 | --- | --- |
@@ -15,6 +15,7 @@ On `main`, 206 of the 745 editing scenarios had no marked test; at `4e2742f` non
 | Rich text pasted as Markdown | code blocks keep their blank lines |
 | GitHub alert in a document with lone CR line endings | it renders as an alert |
 | Blank lines inside a code or math directive | no longer shown as blank-line blocks, and line markers stay on their line |
+| Copy inside, from or into the current side of a side-by-side change card | the clipboard holds the Markdown of the block |
 
 The table of scenarios with their tests, and the temporary breaks that made each new or completed test fail, are in a comment below.
 
@@ -48,21 +49,19 @@ Grade: 2
 
 ## Known gaps
 
-- The `CHANGELOG.md` lines for the seven fixes are not written yet.
 - Three behaviours are left as they are and need a choice: a sample inserted with the caret inside a paragraph splits it; 10 px above a horizontal rule, at the left edge of the column, a click deletes the block above; one branch of the figure editor cannot be reached with a pointer.
 - In a tab holding two code directives where the first ends with a blank line, a line marker on a line of the first can mark a line of the second.
-- Copying inside the current side of a side-by-side change card gives the shown text, not Markdown; this is already so on `main`.
-- Two assertions of the copy chrome unit test cannot fail; the same behaviour is checked by the browser tests.
 - Visual captures and real VS Code tests were not run locally.
+- The full local check was not run again after the copy fix; only the targeted tests were.
 
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` at `4e2742f`
-- [x] Review: approved at `4e2742f`
-- [x] CI green at `4e2742f`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` at `4e2742f`; at `b02a524`, targeted tests, limits, markers and requirements lint
+- [x] Review: approved, committed as `b02a524`
+- [ ] CI green
 
 ## Internal references
 
