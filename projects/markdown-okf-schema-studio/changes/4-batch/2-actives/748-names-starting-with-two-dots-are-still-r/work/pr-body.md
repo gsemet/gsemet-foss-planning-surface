@@ -28,6 +28,7 @@ return relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbs
 
 - `src/core/path/isWithin.ts`: the shared test, used by resource reads, link navigation, frontmatter links and stems, `conf.py` lookup, file watching, the KaTeX fonts of HTML export, and the two checks that were already right.
 - One new test per case, with the refusals that must stay as controls.
+- A search of `src/` for `startsWith("..")` finds no line.
 - Requirements rows and scenarios for these cases, a requirements log entry and a changelog line.
 
 ## Impacts

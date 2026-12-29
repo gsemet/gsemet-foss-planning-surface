@@ -1,0 +1,7 @@
+fix: read files and folders whose name starts with two dots
+
+Images, includes, links, frontmatter links and conf.py files in a folder
+such as ..drafts are no longer taken as outside the workspace. A preview
+with restricted reads still refuses them, as any name starting with a dot.
+
+Assisted-by: Claude:Sonnet-5.6
