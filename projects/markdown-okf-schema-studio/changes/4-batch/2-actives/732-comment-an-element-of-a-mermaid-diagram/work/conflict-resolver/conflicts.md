@@ -1,4 +1,25 @@
-# CR-732 rebase onto origin/main 27cd6f626 (CR-724 merged), the three commits of ea11446b..8a2942a7
+# CR-732 stacked on CR-743 (b1933ed0a): `git rebase --onto b1933ed0a 27cd6f626`
+
+result: done, not pushed; 5d8a01f13 -> 3171cd7d1, 9e2b53e3f -> 3e6643074, c9b03f5e4 -> da7124984 (HEAD); no merge commit; tree clean.
+fast gate: the rules name none; `just check` not run (order: low memory). Checks run are listed below.
+open: none
+
+## CHANGELOG.md, "Unreleased" (only conflict, commit 1)
+
+- Sides: the base added the CR-743 entry at the place where the commit adds the CR-732 entry.
+- Choice: both kept, CR-732 above CR-743; the other entries as on the base.
+
+## Checks at da7124984 (raw files in `work/gates/`, `conflict-resolver-*-da7124984.txt`)
+
+- range-diff: commits 2 and 3 identical; commit 1 differs only in CHANGELOG.md context.
+- Files changed on both sides: CHANGELOG.md, `requirements/tiers/log.md`, `src/core/protocol/pageToHostMessages.ts` (CR-743 `dropId`, CR-732 comment of the box-open message: both kept).
+- `requirements_log.py --check`: passed; a blank line before and after every `##`/`###` heading of the log.
+- `just requirements-lint`: exit 0, refuses nothing. 755 requirements, 0 errors, 44 validate warnings; title-length warnings on EDIT-139 and EDIT-140 (not this CR's).
+- `just check-limits` (file size): passed, 0 on the baseline. `just compile` (`tsc -p .`): passed.
+- `node scripts/node-test.mjs narrow` on diagramFileComments, commentWorkerHosts, commentBoxes, dropFiles.requirements, diagramTarget, diagramKindsNested, runtimeFileDrop, e2eGroups: 109/109.
+- Same, `narrow-chromium`, on diagramPickInChromium and dropNoticeInChromium (after `npm run bundle` and `bundle:web-host`): 22/22, 0 skipped.
+
+# Earlier rebase onto origin/main 27cd6f626 (CR-724 merged), the three commits of ea11446b..8a2942a7
 
 result: done, not pushed; 639a10b4 -> 5d8a01f13, 6b9af567 -> 9e2b53e3f, 8a2942a7 -> c9b03f5e4 (HEAD); no merge commit; tree clean.
 fast gate: the rules name none; no test run (order: low memory). Checks run are listed below.
