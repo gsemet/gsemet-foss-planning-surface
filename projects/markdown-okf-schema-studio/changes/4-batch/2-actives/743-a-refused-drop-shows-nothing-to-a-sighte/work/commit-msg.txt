@@ -1,0 +1,6 @@
+fix(editor): say on screen why a dropped file is refused
+
+A writer whose drop on the preview is refused now sees a short notice by the
+insertion bar with the reason, instead of nothing on screen.
+
+Assisted-by: Claude:Sonnet-5.6

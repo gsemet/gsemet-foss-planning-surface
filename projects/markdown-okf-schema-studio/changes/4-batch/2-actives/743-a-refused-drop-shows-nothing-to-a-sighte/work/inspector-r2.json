@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "c83b8613fa95ea9d98b5671aff1dfc8179dbcc00", "blocking": [], "minor": ["fileDrop.ts:78: on a long page, a render after scrolling away may rebuild without the drop's bar; the notice falls back to another block's bar", "fileDrop.ts:176: a drop whose answer is discarded stays in `sent`"], "confidence": 0.87}
