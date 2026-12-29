@@ -29,6 +29,8 @@ The same holds for a cell in a note, a quote, a list item, an alert, context tag
 
 Code cells no longer show the stray `+++` line. Their code, output note and warnings are unchanged.
 
+Screenshots follow with the verification.
+
 ## Blast radius
 
 - **1**: local and isolated; a plain `git revert` restores the previous behaviour.
@@ -37,13 +39,15 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check`
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code, judged before the commit a6d2749)
+- [x] Requirements: SwRS updated, markers in tests, `just requirements-update` (at a6d2749)
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at a6d2749
+- [x] Review: approved, committed as a6d2749
 - [ ] CI green
 
 ## Internal references
 
 CR-735 a-code-cell-shows-no-stray-line, batch-16.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

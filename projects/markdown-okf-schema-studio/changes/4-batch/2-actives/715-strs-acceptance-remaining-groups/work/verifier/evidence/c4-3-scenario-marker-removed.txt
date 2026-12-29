@@ -1,2 +1,10 @@
 marker '@tests_req SwRS-MDOKFSTUDIO-EDIT-008#S5': 1 occurrence(s) in test/ src/ scripts/, removed from test/page/blockEditorInChromium.test.ts
 after removal: 0 occurrence(s)
+just requirements-update: exit 0
+just requirements-lint: exit 1
+0 files would change
+main paths: 108 StRS checked, 757 SwRS citations, all valid
+requirement wording: 753 requirements checked, 2 warnings (one-shall and description-length block, the other rules warn), 0 exceptions applied
+uv run --no-sync --group requirements python scripts/check_scenario_coverage.py requirements out/reports/requirements/scenario-coverage-trace.json
+requirements/tiers/swrs/editing/SwRS-MDOKFSTUDIO-EDIT-008.md: SwRS-MDOKFSTUDIO-EDIT-008: scenarios with no test: S5
+error: recipe `requirements-lint` failed on line 290 with exit code 1
