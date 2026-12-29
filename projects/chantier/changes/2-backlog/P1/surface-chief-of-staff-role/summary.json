@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "A multi-project Chief of Staff with its surface watch",
+  "summary": "Second CR of the stack, on the Site Manager rename. A Chief of Staff for all projects: the Board wakes it on blocks, questions, merges, batch ends and budgets exceeded; it relays the user's orders and yeses to Site Managers. Merges, releases and the grill stay there. Specified.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "dec26cfdfdb0d24c22458cc544cbba28dd4fb6a182f1c23b3c6089f4902dba74",
+    "02-answers.md": "f855dd60a97e7a722c85f63e6987bd41ce83b64e1294dc636869b66a5398a727",
+    "03-change-spec.md": "82215368c23d3965ce5bc9a6affe7a456509dba3c7364a48a5153898558796e3",
+    "intake/request.md": "0d8346b80480a5e090c487c8d208acd4163e987c97b7783568a985dccf7223cc"
+  },
+  "summarized": "2026-12-29T10:04:47Z"
+}
