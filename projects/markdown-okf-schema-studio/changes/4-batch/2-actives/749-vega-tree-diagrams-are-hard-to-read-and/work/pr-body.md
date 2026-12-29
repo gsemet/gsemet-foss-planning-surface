@@ -25,6 +25,13 @@ The example draws its nodes with `x` and `y` swapped, so `linkpath` needs the sa
   targetY: target.x
 ```
 
+The treemap and tree examples, before (802e38f) and after (a896079):
+
+| | Before | After |
+| --- | --- | --- |
+| Light | ![before, light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/0815a735ec507aa82f75378a730021558fc87142/749-before-treemap-tree-light.png) | ![after, light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/0815a735ec507aa82f75378a730021558fc87142/749-after-treemap-tree-light.png) |
+| Dark | ![before, dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/0815a735ec507aa82f75378a730021558fc87142/749-before-treemap-tree-dark.png) | ![after, dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/0815a735ec507aa82f75378a730021558fc87142/749-after-treemap-tree-dark.png) |
+
 ## Changes
 
 - `src/page/modules/vegaChart.ts`: the config of a full Vega chart gives text marks the theme foreground as `fill`. A `fill` on the mark, or `config.text.fill` in the specification, still wins. Vega-Lite charts, axes, legends and titles do not change.
