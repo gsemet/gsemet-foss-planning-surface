@@ -1,0 +1,19 @@
+# Grill answers
+
+## 2026-12-29
+
+The user:
+
+- The kanban card shows the machine at its bottom right only when the change request runs elsewhere than on the Board's machine.
+- "profites en pour mettre des info sur comment aider les gens a enregistrer un nouvel env dans t3code, dans des fichiers speciale t3 code dans le skill. pour amener l'utilisateur. appuie toi au max sur la doc t3": the skill gains T3 Code specific text that walks a user through registering a new machine, leaning on T3 Code's own documentation and linking to it.
+- This CR runs on `mediacenter`, to validate delegating to another environment. It is not brought back to the main machine on our own if that fails.
+
+## What the first set-up of `mediacenter` showed, 2026-12-29 (material for the guide)
+
+- A linked machine shows under "Linked machines" on T3 Code's Environments map; it is not an environment of the app until added there (pairing link from `t3 pair` on that machine).
+- `claude` installed by its official installer lands in `~/.local/bin`, which the T3 Code background service's PATH does not hold: set the provider's binary path ("Command").
+- Sign-ins (Claude, `gh`) are per Linux account: the one that runs T3 Code.
+- The machine also needed `uv`, `gh`, `just`, a git identity, the chantier plugin, and `chantier login <private link> --environment <name> --project <id>`.
+- `environments` in the surface's `chantier.yaml` describes it (name, tags, slots).
+
+Sources: https://t3.codes/docs/remote-access, https://t3.codes/docs/install, https://t3.codes/docs/cli, https://t3.codes/docs/providers-claude

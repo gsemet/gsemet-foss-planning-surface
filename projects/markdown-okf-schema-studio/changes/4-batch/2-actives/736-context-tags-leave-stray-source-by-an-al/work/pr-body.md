@@ -21,6 +21,12 @@ Some text.
 
 The same holds with blank lines around the content, in a quote or a list item, with nested tags, around a card and in an included document. No panel is drawn there.
 
+The preview in headless Chromium, light theme:
+
+| Before (fe8faaf) | After (1c6a6a0) |
+| --- | --- |
+| ![Before: a literal closing tag under the note](../evidence/case2-before.png) | ![After: the text and the note only](../evidence/case2-after.png) |
+
 ## Changes
 
 - A closing context tag shows nothing when its opening tag, of the same name, stands alone on a line of a paragraph above it in the same container. Any other unpaired closing tag stays visible as text, and a later well-formed pair still makes its panel.
@@ -50,8 +56,8 @@ Grade: 1
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: SwRS updated, markers in tests, `just requirements-update`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates: `just check` passed on the code of 1c6a6a0, run while the rebase had an unresolved `CHANGELOG.md` conflict
+- [x] Review: approved before the rebase (carried to 1c6a6a0; only `CHANGELOG.md` conflicted)
 - [ ] CI green
 
 ## Internal references
