@@ -81,7 +81,10 @@ async function sample(id, version, kind) {
         if (info && info.has && !info.workbench) found.push(info);
       }
     }
-    if (found.length !== 1 || found[0].fcp === null) throw new Error("rendered frames: " + JSON.stringify(found));
+    if (found.length !== 1 || found[0].fcp === null) {
+      const urls = browser.contexts().flatMap((c) => c.pages()).flatMap((p) => p.frames()).map((f) => f.url().slice(0, 40));
+      throw new Error(`rendered frames: ${JSON.stringify(found)}; frames: ${JSON.stringify(urls)}; command ${host.commandDone - host.request} ms; worker ready ${host.readies[0] - host.request} ms`);
+    }
     const f = found[0];
     record.fcpMs = Math.round(f.origin + f.fcp - host.request);
     record.pageCreatedMs = Math.round(f.origin - host.request);
