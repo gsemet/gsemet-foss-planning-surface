@@ -1,0 +1,14 @@
+page {"elements":55698,"characters":2032661,"children":4771}
+enter cost 0 [{"sync":13,"drawn":50.10000000009313,"cost":{"createRange":{"calls":3579,"ms":1.2000000000698492},"highlights.set":{"calls":2,"ms":0.30000000004656613},"range.rect":{"calls":1,"ms":0},"getComputedStyle":{"calls":1,"ms":0}}},{"sync":14.599999999976717,"drawn":49.90000000002328,"cost":{"createRange":{"calls":3579,"ms":1.7000000003026798},"highlights.set":{"calls":2,"ms":0},"range.rect":{"calls":1,"ms":0.09999999997671694},"getComputedStyle":{"calls":4,"ms":0.09999999997671694}}},{"sync":42.699999999953434,"drawn":109.40000000002328,"cost":{"createRange":{"calls":3579,"ms":1.3999999999068677},"highlights.set":{"calls":2,"ms":0},"range.rect":{"calls":1,"ms":0},"getComputedStyle":{"calls":4,"ms":0},"element.rect":{"calls":9615,"ms":16.29999999969732}}}]
+enter cost 1 [{"sync":12.20000000006985,"drawn":50.5,"cost":{"createRange":{"calls":3579,"ms":2.0999999997438863},"highlights.set":{"calls":2,"ms":0.09999999997671694},"range.rect":{"calls":1,"ms":0},"getComputedStyle":{"calls":1,"ms":0}}},{"sync":12.199999999953434,"drawn":49.5,"cost":{"createRange":{"calls":3579,"ms":1.8999999999068677},"highlights.set":{"calls":2,"ms":0},"range.rect":{"calls":1,"ms":0},"getComputedStyle":{"calls":4,"ms":0}}},{"sync":41,"drawn":103.40000000002328,"cost":{"createRange":{"calls":3579,"ms":1.999999999650754},"highlights.set":{"calls":2,"ms":0},"range.rect":{"calls":1,"ms":0},"getComputedStyle":{"calls":4,"ms":0},"element.rect":{"calls":9615,"ms":17.800000000512227}}}]
+enter cost 2 [{"sync":10.099999999976717,"drawn":33.09999999997672,"cost":{"createRange":{"calls":3579,"ms":1.4999999998835847},"highlights.set":{"calls":2,"ms":0},"range.rect":{"calls":1,"ms":0},"getComputedStyle":{"calls":1,"ms":0}}},{"sync":11.599999999976717,"drawn":50,"cost":{"createRange":{"calls":3579,"ms":1.400000000023283},"highlights.set":{"calls":2,"ms":0},"range.rect":{"calls":1,"ms":0},"getComputedStyle":{"calls":4,"ms":0}}},{"sync":38.90000000002328,"drawn":104,"cost":{"createRange":{"calls":3579,"ms":1.2000000001862645},"highlights.set":{"calls":2,"ms":0},"range.rect":{"calls":1,"ms":0},"getComputedStyle":{"calls":4,"ms":0},"element.rect":{"calls":9615,"ms":16.19999999983702}}}]
+count 7 of 3579
+runs 3 {"firstSync":{"median":12.2,"min":10.1,"max":13,"samples":3},"laterSync":{"median":39.8,"min":11.6,"max":46.1,"samples":15},"firstDrawn":{"median":50.1,"min":33.1,"max":50.5,"samples":3},"laterDrawn":{"median":83.7,"min":49.5,"max":109.4,"samples":15}}
+ℹ tests 0
+ℹ suites 0
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35696.4121

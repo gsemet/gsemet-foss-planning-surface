@@ -1,0 +1,14 @@
+page {"elements":55698,"characters":2032661,"children":4771}
+enter cost 0 [{"sync":8.400000000023283,"drawn":33.20000000006985,"cost":{"takeRecords":{"calls":1,"ms":0},"highlights.set":{"calls":1,"ms":0},"range.rect":{"calls":1,"ms":0},"getComputedStyle":{"calls":1,"ms":0}}},{"sync":8.5,"drawn":34,"cost":{"takeRecords":{"calls":1,"ms":0},"highlights.set":{"calls":1,"ms":0},"range.rect":{"calls":1,"ms":0.09999999997671694},"getComputedStyle":{"calls":4,"ms":0}}},{"sync":34.5,"drawn":101.5,"cost":{"takeRecords":{"calls":1,"ms":0.2000000000698492},"highlights.set":{"calls":1,"ms":0},"range.rect":{"calls":1,"ms":0},"getComputedStyle":{"calls":4,"ms":0},"element.rect":{"calls":9615,"ms":15.89999999909196}}}]
+enter cost 1 [{"sync":12.899999999906868,"drawn":32.79999999993015,"cost":{"takeRecords":{"calls":1,"ms":0},"highlights.set":{"calls":1,"ms":0},"range.rect":{"calls":1,"ms":0},"getComputedStyle":{"calls":1,"ms":0}}},{"sync":16.5,"drawn":50.09999999997672,"cost":{"takeRecords":{"calls":1,"ms":0},"highlights.set":{"calls":1,"ms":0},"range.rect":{"calls":1,"ms":0},"getComputedStyle":{"calls":4,"ms":0}}},{"sync":42.70000000006985,"drawn":107.40000000002328,"cost":{"takeRecords":{"calls":1,"ms":0},"highlights.set":{"calls":1,"ms":0},"range.rect":{"calls":1,"ms":0},"getComputedStyle":{"calls":4,"ms":0},"element.rect":{"calls":9615,"ms":17.900000000023283}}}]
+enter cost 2 [{"sync":21.5,"drawn":51.59999999997672,"cost":{"takeRecords":{"calls":1,"ms":0},"highlights.set":{"calls":1,"ms":0},"range.rect":{"calls":1,"ms":0},"getComputedStyle":{"calls":1,"ms":0}}},{"sync":24.300000000046566,"drawn":50.60000000009313,"cost":{"takeRecords":{"calls":1,"ms":0},"highlights.set":{"calls":1,"ms":0},"range.rect":{"calls":1,"ms":0},"getComputedStyle":{"calls":4,"ms":0}}},{"sync":49.5,"drawn":113.40000000002328,"cost":{"takeRecords":{"calls":1,"ms":0},"highlights.set":{"calls":1,"ms":0},"range.rect":{"calls":1,"ms":0},"getComputedStyle":{"calls":4,"ms":0},"element.rect":{"calls":9615,"ms":17.199999999604188}}}]
+count 7 of 3579
+runs 3 {"firstSync":{"median":12.9,"min":8.4,"max":21.5,"samples":3},"laterSync":{"median":36.2,"min":8.5,"max":49.6,"samples":15},"firstDrawn":{"median":33.2,"min":32.8,"max":51.6,"samples":3},"laterDrawn":{"median":67.3,"min":32.4,"max":120.8,"samples":15}}
+ℹ tests 0
+ℹ suites 0
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 42769.4661
