@@ -6,6 +6,22 @@ In edit mode, a click just above a horizontal rule could land on a transparent b
 
 In front of a horizontal rule, the move and delete buttons are shorter and end above the clickable zone of the rule. Other blocks keep the same buttons.
 
+Before (fa2bc1a; after is 112aa57), light theme: round buttons above a horizontal rule
+
+![Before (fa2bc1a; after is 112aa57), light theme: round buttons above a horizontal rule](https://github.com/user-attachments/assets/d1f03206-ee13-4f1e-bb3b-9618ca7d3424)
+
+After (112aa57; before is fa2bc1a), light theme: shorter move and Delete block buttons in front of the rule
+
+![After (112aa57; before is fa2bc1a), light theme: shorter move and Delete block buttons in front of the rule](https://github.com/user-attachments/assets/edfe862d-6a3f-4be6-9d6b-bb594a74d24b)
+
+Before (fa2bc1a; after is 112aa57), dark theme: round buttons above a horizontal rule
+
+![Before (fa2bc1a; after is 112aa57), dark theme: round buttons above a horizontal rule](https://github.com/user-attachments/assets/b14ce2f6-3b65-49ed-add1-ba9e715b19ff)
+
+After (112aa57; before is fa2bc1a), dark theme: shorter move and Delete block buttons in front of the rule
+
+![After (112aa57; before is fa2bc1a), dark theme: shorter move and Delete block buttons in front of the rule](https://github.com/user-attachments/assets/5f2fe37a-3c05-40fd-b478-9d38ece3f284)
+
 A sample block now goes after the paragraph that holds the caret. With the caret at `|`, the Collapsible action gives:
 
 ```text
@@ -61,10 +77,11 @@ Grade: 2
 - [x] Changelog: two user-facing lines under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at 112aa57 (9582 unit tests passed, 0 failed, 99 skipped)
 - [x] Review: approved, committed as 112aa57
-- [ ] CI green
+- [x] CI green at 112aa57 (real VS Code jobs do not run on a pull request)
 
 ## Internal references
 
 CR-746, batch-16.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
