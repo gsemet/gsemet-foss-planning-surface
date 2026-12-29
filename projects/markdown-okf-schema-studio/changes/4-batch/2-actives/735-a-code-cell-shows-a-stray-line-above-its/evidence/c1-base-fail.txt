@@ -1,0 +1,43 @@
+Base code (mystNestedBlockBreaks.ts unchanged), new tests of blockBreakInContainer.test.ts and mystScenarios.test.ts:
+✔ a +++ line in a directive body renders as text
+✔ a +++ line in a directive body with metadata renders as text
+✔ a +++ line in a quote renders as text
+✔ a +++ line in a list item renders as text
+✔ a +++ line in an alert followed by a list item renders as text
+✔ a +++ line in the end of an alert renders as text
+✔ a +++ line at the root stays a block break
+✖ a code cell at the root shows its code and its output note, with no +++ paragraph
+✖ a code cell in a note shows its code and its output note, with no +++ paragraph
+✖ a code cell in a quote shows its code and its output note, with no +++ paragraph
+✖ a code cell in a list item shows its code and its output note, with no +++ paragraph
+✖ a code cell in a GitHub alert shows its code and its output note, with no +++ paragraph
+✖ a code cell between context tags shows its code and its output note, with no +++ paragraph
+✖ a code cell between context tags with no blank line shows its code and its output note, with no +++ paragraph
+✖ a code cell after a +++ line at the root shows its code and its output note, with no +++ paragraph
+✖ a +++ line written after a code cell in a note is the only +++ paragraph
+✔ a written +++ line that names the kind of a code cell still renders as text
+✖ a +++ line in the code of a cell stays in its code block
+✔ a code directive without a file name shows no file name line
+✔ a captioned code block without a label is a figure with no reference id
+✔ an invalid start line numbers from 1 and an invalid emphasis entry is ignored
+✔ an admonition of no named kind is titled Admonition, and an unregistered directive name makes no panel
+✔ the simple class and the icon option each change only their own decoration
+✔ an admonition written inside another is inside its panel, a palette warning around a note too
+✔ an upper-case or dotted tag, or an HTML tag, never makes a panel
+✔ context tags in a list item, a block quote or a definition make their panel inside it
+✔ a raw HTML block of context tags around a GitHub alert is split and the alert is rendered
+✔ a GitHub alert between context tags hides nothing, however the tag lines are written
+✔ no line between or after context tags is hidden by what it means at the start of a document
+✔ the parts of a split HTML block that holds an HTML element all stay visible
+✔ context tags around a GitHub alert make a panel in an included document too
+✔ a block break inside a panel of an included document is text, and the document renders
+✖ a code cell of an included document shows its code and output note, with no +++ paragraph
+✔ the blank line after a GitHub alert still ends the HTML block around the alert
+✔ a figure directive without a body has no caption
+✔ a list table with a title, two header rows, widths and alignment is one block with inline Markdown cells
+✔ a table directive gives its alignment to a raw HTML table
+✔ a csv table holds a cell of two lines, with a header row only when the option says so
+✔ an empty card shows its empty body, and a card keeps at most eight classes of its own
+ℹ tests 39
+ℹ pass 28
+ℹ fail 11
