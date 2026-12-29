@@ -1,0 +1,11 @@
+feat(render): comment an element of a diagram kept in a .mmd file
+
+Reviewers can now comment a box, an arrow or a group of a Mermaid
+flowchart, sequence, class, state or ER diagram kept in a .mmd file, as on
+a diagram written in the document. The file is never written. A click
+beside every element, or with Ctrl or Cmd, still opens the file.
+
+A diagram file now counts in the rank of the diagrams that a comment's
+markers hold.
+
+Assisted-by: Claude:Sonnet-5.6
