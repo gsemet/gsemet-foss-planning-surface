@@ -32,6 +32,22 @@ The stored thread keeps its format. For `Alice->>Bob: Hello`:
 
 Threads already stored on flowcharts keep finding their element. Diagrams kept in a `.mmd` file still take only a comment on the whole diagram.
 
+Before (c83b861) on the left, after (cee9df6) on the right; each sheet shows a flowchart beside the four types.
+
+| | Before | After |
+| --- | --- | --- |
+| Clicked arrow (light) | ![before](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/fe00b1dcfb1d3f06faf6f92cc1ce1f20e4473025/before-sheet-arrow-clicked-light.png) | ![after](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/fe00b1dcfb1d3f06faf6f92cc1ce1f20e4473025/sheet-box-highlighted-arrow-picked-light.png) |
+| Clicked arrow (dark) | ![before](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/fe00b1dcfb1d3f06faf6f92cc1ce1f20e4473025/before-sheet-arrow-clicked-dark.png) | ![after](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/fe00b1dcfb1d3f06faf6f92cc1ce1f20e4473025/sheet-box-highlighted-arrow-picked-dark.png) |
+| Clicked group (light) | ![before](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/fe00b1dcfb1d3f06faf6f92cc1ce1f20e4473025/before-sheet-group-clicked-light.png) | ![after](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/fe00b1dcfb1d3f06faf6f92cc1ce1f20e4473025/sheet-arrow-highlighted-group-picked-light.png) |
+| Clicked group (dark) | ![before](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/fe00b1dcfb1d3f06faf6f92cc1ce1f20e4473025/before-sheet-group-clicked-dark.png) | ![after](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/fe00b1dcfb1d3f06faf6f92cc1ce1f20e4473025/sheet-arrow-highlighted-group-picked-dark.png) |
+
+Both drawings of a participant are highlighted and open the thread (cee9df6):
+
+| Light | Dark |
+| --- | --- |
+| ![popover light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/fe00b1dcfb1d3f06faf6f92cc1ce1f20e4473025/participant-popover-light.png) | ![popover dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/fe00b1dcfb1d3f06faf6f92cc1ce1f20e4473025/participant-popover-dark.png) |
+
+
 ## Blast radius
 
 Grade: 2. Shared code of diagram comments (reading, finding again, hit testing, highlight) changes; reverting is a plain revert, and threads written on the new types would then show as "Target not found".
@@ -70,6 +86,6 @@ Grade: 2. Shared code of diagram comments (reading, finding again, hit testing, 
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at cee9df6
 - [x] Review: passed, committed as cee9df6
-- [ ] CI green
+- [x] CI green at cee9df6, the real VS Code jobs included (two acceptance jobs passed on rerun)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
