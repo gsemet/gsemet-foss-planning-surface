@@ -1,0 +1,1 @@
+{"tables":2000,"shape":"PR body tables, 3 columns, 2 or 3 rows","styles":"shipped style sheet","baseMs":[9407,9953,9773],"headMs":[741,684,730],"medianRatio":0.075,"wide":667,"differing":0,"tablesMarked":2000}

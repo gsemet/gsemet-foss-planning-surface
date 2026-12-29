@@ -1,3 +1,6 @@
-docs: note the edit mode and copy fixes in the changelog
+docs(requirements): say which editing cases are now tested
+
+Verification notes of the editing requirements that still called a tested case
+untested now name the test, and the log entry counts 206 scenarios.
 
 Assisted-by: Claude:Sonnet-5.6
