@@ -64,8 +64,10 @@ The decisions on the rename alone are left to the first CR.
   release keeps today's rule, the user's own words for it.
 - **D21**: The Chief of Staff's watch has no idle end while a batch of the surface runs, or is paused
   with an open PR.
-- **D22**: An unread ask of a batch is told to the Chief of Staff as an event too, once per ask: a
-  block of the whole batch, a refused push that waits for the user's word.
+- **D22**: A new ask of a batch that needs the user is told to the Chief of Staff as an event too,
+  once per ask, whether it is read or not: a block of the whole batch, a refused push that waits for
+  the user's word. A line that only informs and an ask not due yet are not told. An ask that repeats
+  a merge or a block is told once, with its CR's own event.
 - **D23**: The checks on the real hosts run after the merge, by the user with the Site Manager. Until
   then the host rows say "untested" for the new role, and the PR says so. A relay a host refuses is
   recorded as that host's limit.
@@ -160,7 +162,7 @@ the command is the implementer's.
 | Merge to make | `needs_you`, kind `merge` |
 | End of a batch | new: the batch holds at least one CR, every CR has ended, and the batch is paused or closed |
 | Budget exceeded | new: `over_budget` (`<cli>/rails.py`) turns true for a batch, or `over_amount` (`<cli>/core/releases.py`) names a release whose own amount is spent (D16) |
-| Unread ask of a batch | new: an ask of the batch's record (`asks`, `AskRecord` in `<cli>/core/records.py`) with no `read` time (D22). The Board serves only their number today (`asks_unread`) |
+| Ask of a batch that needs the user | new: an ask of the batch's record (`asks`, `AskRecord` in `<cli>/core/records.py`), whether its `read` time is set or not (D22). The Board serves only the number of unread ones today (`asks_unread`) |
 
 - It reads what the Board already serves for "All projects" (`board.get` and the `board` topic, built
   in `<cli>/board/needs.py`, `state.py`, `overview.py` and `reads.py`), with the three missing events
@@ -170,8 +172,16 @@ the command is the implementer's.
 - `close` removes the open batch's files. A batch closed between two reads is still told, and a batch
   told at its pause is not told again at its close.
 - An ask is told with its id and its text. The watch only reads it: marking it read stays the Site
-  Manager's act (`asks --read`).
-- A refused push that waits for the user's word is recorded as an ask today in direct mode only
+  Manager's act (`asks --read`), and that mark does not stop the watch from telling it.
+- These asks are not told as events of their own (D22):
+  - a line that only informs: `merged <cr>`, `released <cr>`, `started <cr>`,
+    `<cr> waits for <environment>` (`topics/ask-lines.md`);
+  - an ask not due yet, which the CLI marks `delivery final, not due` (`marked_not_due` in
+    `<cli>/stack_final.py`);
+  - an ask that repeats a merge or a block: the CR's own `merge` or `blocked` event tells it, once.
+- The record gives an ask no kind, only its text. How the watch tells these asks from the others is
+  the implementer's choice.
+- A refused push that waits for the user is recorded as an ask today in direct mode only
   (`topics/refused-push-chief-more.md`, renamed by the first CR). In Foreman mode the Site Manager
   now records its question to the user with `asks` too. Without this, D22 would not hold there.
 - The Board's Notifications page, its count and its browser notifications are drawn from `needs_you`.
@@ -181,8 +191,8 @@ the command is the implementer's.
 ### When it tells
 
 - At a session's first start it tells the events open now. A batch closed before that start is not
-  one of them. After that each occurrence is told once, by a stable key; an ask's key is its batch
-  and its id.
+  one of them, nor is an ask already read before it. After that each occurrence is told once, by a
+  stable key; an ask's key is its batch and its id.
 - An event that clears and comes back is a new occurrence. So is a budget raised, then exceeded again,
   and the end of a batch that took new CRs after a first end.
 - A watch started again by the command it printed does not repeat an event already told, even one
@@ -334,25 +344,32 @@ The watch and the Board:
 
 - **C10**: On a prepared surface of two projects, the surface watch tells each important event once,
   with its project, its CR or batch and its link. One case per source: blocked, question, approval,
-  merge, end of a batch, batch budget, release amount, unread ask.
+  merge, end of a batch, batch budget, release amount, ask that needs the user.
 - **C11**: On the same surface, a progress change, a heartbeat, a planning sync line, a merged CR that
-  does not end the batch and comes with no ask, an empty paused batch and an event already told print
-  nothing and wake nothing.
+  does not end the batch (its `merged` ask included), an empty paused batch and an event already told
+  print nothing and wake nothing.
 - **C12**: While the surface watch starts, runs and ends, it changes no `seat.json`, batch record or
   planning file, and a project's own watcher keeps running and telling its lines.
 - **C25**: With no Board running, the watch starts one only when the user said yes, marked
   `seatless`, and takes no seat. A seat holder's watcher takes that Board over, and the surface watch
   links to the new one and tells nothing twice.
-- **C26**: With an end of batch, a budget exceeded and an unread ask open on the prepared surface, the
-  Notifications page and its count show the same entries as before this CR.
+- **C26**: With an end of batch, a budget exceeded and an ask that needs the user open on the prepared
+  surface, the Notifications page and its count show the same entries as before this CR.
 - **C28**: The occurrences: a watch started again by its printed command repeats no event already
   told; a budget raised then exceeded again is told again; a batch told at its pause is not told at
   its close; a batch closed between two reads is told; a batch closed before the first start is not.
 - **C29**: With a batch of either project running, or paused with an open PR, the watch passes 2 h of
   quiet without ending. With neither, it ends after 2 h with a line. The clock is the tests' own.
-- **C35**: The asks: a block of the whole batch and a refused push that waits for the user, in direct
-  and in Foreman mode, are each told once with their text; a second ask of the same batch is told on
-  its own; the watch leaves both unread in the record.
+- **C35**: The asks:
+  - a block of the whole batch and a refused push that waits for the user, in direct and in Foreman
+    mode, are each told once with their text, and a second such ask of the same batch is told on its
+    own;
+  - an ask marked read before the watch saw it is told, once; one told unread is not told again when
+    it is marked read;
+  - an ask that only informs (one case per form listed in "The events") and an ask not due yet are
+    not told;
+  - an ask that repeats a CR's merge or block adds nothing to that CR's own event, told once;
+  - the watch changes no ask's `read` time.
 - **C36**: The PR gives the measured cost of one wake that only arms the watch again, with the size of
   the context it was measured at, and the number of such wakes per day of running batch.
 
@@ -413,13 +430,5 @@ too, recorded as that host's limit. What is not run stays "untested".
 
 ## Questions for the Chief of Staff
 
-- **Q1**: Is every unread ask told, or only those that need the user? `asks` also records lines that
-  only inform (`merged <cr>`, `released <cr>`, `started <cr>`, `<cr> waits for <environment>`), asks
-  marked not due yet, and asks that repeat a merge or a block already told for the same CR. D22 as
-  written tells them all, which sits badly with "important events only" (D2). Recommended: leave out
-  those that only inform and those not due, and tell a repeated one with its CR's own event, once.
-- **Q2**: Is an ask still told when the Site Manager has already marked it read? Its rules mark an ask
-  read in the same turn it is said in the Site Manager's own session (`status-layout.md`), often
-  before the watch sees it, while the user may be looking at the Chief of Staff only. D22 says
-  "unread", so such an ask is not told. Recommended: tell each new ask that needs the user once, read
-  or not.
+None. The two questions of the previous version (which asks are told, and whether a read one still
+is) are answered in D22.

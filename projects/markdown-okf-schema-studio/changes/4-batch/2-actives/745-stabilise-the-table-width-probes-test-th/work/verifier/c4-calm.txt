@@ -1,0 +1,23 @@
+calm run 1/20: exit 0 tests 3 pass 3 fail 0 skipped 0 6s cpu 41%
+calm run 2/20: exit 0 tests 3 pass 3 fail 0 skipped 0 6s cpu 35%
+calm run 3/20: exit 0 tests 3 pass 3 fail 0 skipped 0 7s cpu 74%
+calm run 4/20: exit 0 tests 3 pass 3 fail 0 skipped 0 6s cpu 44%
+calm run 5/20: exit 0 tests 3 pass 3 fail 0 skipped 0 6s cpu 51%
+calm run 6/20: exit 0 tests 3 pass 3 fail 0 skipped 0 7s cpu 52%
+calm run 7/20: exit 0 tests 3 pass 3 fail 0 skipped 0 6s cpu 42%
+calm run 8/20: exit 0 tests 3 pass 3 fail 0 skipped 0 6s cpu 48%
+calm run 9/20: exit 0 tests 3 pass 3 fail 0 skipped 0 6s cpu 28%
+calm run 10/20: exit 0 tests 3 pass 3 fail 0 skipped 0 6s cpu 50%
+calm run 11/20: exit 0 tests 3 pass 3 fail 0 skipped 0 6s cpu 47%
+calm run 12/20: exit 0 tests 3 pass 3 fail 0 skipped 0 6s cpu 50%
+calm run 13/20: exit 0 tests 3 pass 3 fail 0 skipped 0 7s cpu 87%
+calm run 14/20: exit 0 tests 3 pass 3 fail 0 skipped 0 6s cpu 37%
+calm run 15/20: exit 0 tests 3 pass 3 fail 0 skipped 0 6s cpu 41%
+calm run 16/20: exit 0 tests 3 pass 3 fail 0 skipped 0 7s cpu 56%
+calm run 17/20: exit 0 tests 3 pass 3 fail 0 skipped 0 6s cpu 34%
+calm run 18/20: exit 0 tests 3 pass 3 fail 0 skipped 0 6s cpu 29%
+calm run 19/20: exit 0 tests 3 pass 3 fail 0 skipped 0 6s cpu 30%
+calm run 20/20: exit 0 tests 3 pass 3 fail 0 skipped 0 6s cpu 28%
+calm: 20/20 runs passed
+
+wait-end exit=0
