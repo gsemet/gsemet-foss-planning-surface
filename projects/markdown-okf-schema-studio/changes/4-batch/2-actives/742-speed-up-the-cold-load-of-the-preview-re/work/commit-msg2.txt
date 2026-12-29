@@ -1,0 +1,6 @@
+refactor(vscode): keep the file access of the host in its own module
+
+The real window tests of the file reads load it without the rest of the
+host.
+
+Assisted-by: Claude:Sonnet-5.6

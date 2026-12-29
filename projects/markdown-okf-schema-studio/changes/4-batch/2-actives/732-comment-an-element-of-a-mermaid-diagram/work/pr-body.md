@@ -53,19 +53,20 @@ Shared code of comment threads, the rank of diagrams and the click on file diagr
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): session, Chromium page, walk and real VS Code tests, at a66b620
+- [x] New or changed tests: session (also in the Node worker, the web worker and without a worker), Chromium page, walk and real VS Code tests
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` at 291ae10 passed every step but `requirements-lint`, whose one stale generated line is committed as a66b620, where `just requirements-lint` passes
-- [x] Review: diff approved, committed as a66b620
+- [x] Local gates: `just check` at 8a2942a passed every step but two unit tests outside this change (a compiled test left over from another branch, and a Chromium width test known to be unstable on Windows)
+- [x] Review: diff approved, carried over a clean rebase to c9b03f5
 - [ ] CI green
+- [x] Full real VS Code run at a66b620 (before the rebases): the diagram acceptance group and the integration jobs passed, one integration job on its second try; one rendering acceptance path failed for a reason that comes from the base, not from this change
 
 ## Known gaps
 
-- The changed acceptance case of the diagram click was not run locally; CI runs it.
+- The full real VS Code run was not repeated at c9b03f5.
 
 ## Internal references
 
-CR-732 comment-an-element-of-a-mermaid-diagram; stacked on the branch of pull request #881.
+CR-732 comment-an-element-of-a-mermaid-diagram.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
