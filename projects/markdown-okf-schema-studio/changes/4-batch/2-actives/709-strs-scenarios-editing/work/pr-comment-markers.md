@@ -314,3 +314,20 @@ Corrections found later, by requirement:
 - S2 visual marker : wrong (checks S3) : moved to S3 : -
 - S1 marker on work growth test : wrong (checks 139) : removed : -
 - S1 marker on footnote neighbour test : wrong (checks the neighbour a move sends) : moved to 020#S6 : -
+
+Corrections of the specification's section 3 that the lists above leave out:
+
+| Test | Marker change |
+| --- | --- |
+| `test/core/protocol/pageToHost.test.ts`, block move | 020 S4, S5 and 042 S10 removed (042 S7 kept) |
+| same file, block clipboard | 042 S7, S9 -> S8, S9, S10 |
+| same file, properties save | 042 S4, S5 removed |
+| `test/core/mapping/insertion.test.ts`, lone CR | 018 S2 -> S4 |
+| same file, leading blank lines | 018 S5 -> S6 |
+| `test/session/blockReq.requirements.test.ts`, first save for missing lines | 034 S6 -> S2 |
+| same file, five-second pin | 035 S1 -> S4 (S5 kept) |
+| `test/page/paletteReq.requirements.test.ts`, stale figure form | 105 S5 removed |
+| `test/page/runtimeBlockEditor.test.ts`, find bar | 039 S3 -> S1 |
+| `test/page/modules/editActions.test.ts`, keyboard role | 129 S6 removed (S7 kept) |
+| same file, role selection | 129 S7 -> S6, S8 |
+| `test/page/modules/inlineCodeAction.test.ts`, alert icon | 116 S2 -> S7 |
