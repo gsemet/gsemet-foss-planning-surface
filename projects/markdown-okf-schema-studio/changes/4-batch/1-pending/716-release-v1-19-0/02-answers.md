@@ -30,3 +30,11 @@ The owner: "Finir les PR d'abord". CR-717 and the okf-schema 0.22.0 CR are part 
 ## Seven P1 and four inbox items join (the owner, 2026-12-27, later)
 
 "Tout dans batch-16". This replaces "Apres la 1.19.0": the release waits for them too.
+
+## Owner's later decisions (2026-12-28 and 29), recorded by the Chief of Staff
+
+- 1.19.0 ships after every other change request of batch-16 ("Tout dans batch-16"), the diagram
+  element ones, the PlantUML file read hardening and the two parser cases included. This replaces D2
+  and the parts of the specification that hold other merges.
+- D3 (the steering session merges by itself) was given for one earlier night: it is asked again
+  before the release.

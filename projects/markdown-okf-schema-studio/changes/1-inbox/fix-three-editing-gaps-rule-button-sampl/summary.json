@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Fix three editing gaps: rule button, sample insertion, dead branch",
+  "summary": "Specification written; six questions wait for the Chief of Staff. A click just above a horizontal rule no longer deletes the block above, a sample block goes after the paragraph that holds the caret, and an unreachable branch of the figure editor goes. Starts after CR-709 merges.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "3643a1f2df10133890fe6a2534c44afb96b8f61bc939e429f172e6ad34adec1a",
+    "intake/request.md": "e841e70e8cea237caf69429fa2770ad3000fd5e5af30a30469948aa18eb62dfb"
+  },
+  "summarized": "2026-12-29T09:03:49Z"
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Two crafted documents no longer stall or crash the preview",
+  "summary": "Specification written: a heading after many unclosed note fences, and very many nested emphasis markers on one line, both render. For batch-16, after CR-729 and before 1.19.0. Three questions open: when full-size tests are published, a security advisory, CR-716.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "a92246dc1a2e172227260bab66e2dc1eb5b3700af16cf25b871148820dd16b3c",
+    "03-change-spec.md": "82b8f5a58c9076dc3673b415c464e87c163b795689d651e6aa63fab1f024294e",
+    "intake/request.md": "b1d817d896e0d09a836beac41099962d7d558ca73e17beebcc91fb312e9b9a35"
+  },
+  "summarized": "2026-12-29T09:02:48Z"
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Make the table width test and the stale preview test reliable",
+  "summary": "Specified, with three questions open. The table width test counts readings per layout pass; the stale preview test gets a sample that still fails to render, so its heavy CI job is green again. Tests only, unless a product defect is found.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "98f85352ccbc7cfca09f642e576c28ce96a4720ba185a278ed7425befa17c0a2",
+    "03-change-spec.md": "a8b7660dd7d401de835a2416fcd673e3f1b41fc1e624601e7b996dee2b1b6a28",
+    "intake/request.md": "63d1e6f7b1954622a24fd63a363bb236510d3113775affd887dca5184181065b"
+  },
+  "summarized": "2026-12-29T09:03:38Z"
+}
