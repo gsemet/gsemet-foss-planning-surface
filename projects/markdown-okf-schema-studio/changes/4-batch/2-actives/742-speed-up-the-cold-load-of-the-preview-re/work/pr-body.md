@@ -73,7 +73,7 @@ Grade: 2
 
 - [x] New or changed tests. With the direct render of the earlier version, a render asked before the thread
       is ready runs in the extension host, and the same test after an idle stop times out; without the early
-      thread start, the three tests of the ways into a preview fail
+      thread start, the three tests of the ways into a preview fail (shown at 969a23d; the earlier version is 37832cd)
 - [x] Requirements: verification notes updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` at 82d9d70, before the last rebase onto `main`: 9534 unit tests pass; one find-bar test in Chromium failed once under load and passes 6 of 6 alone; every other step passes
