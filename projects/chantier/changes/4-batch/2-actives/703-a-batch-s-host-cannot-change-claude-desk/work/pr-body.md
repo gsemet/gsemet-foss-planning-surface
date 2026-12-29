@@ -67,7 +67,7 @@ The user added this change to the running work and left the questions of scope t
 - [x] Evidence: before at `27bee4c`, after at `8a783c2`
 - [x] Review: approved at `8a783c2`
 - [x] Verified at `8a783c2`
-- [ ] CI green at `8a783c2`
+- [x] CI green at `8a783c2`
 
 </details>
 
