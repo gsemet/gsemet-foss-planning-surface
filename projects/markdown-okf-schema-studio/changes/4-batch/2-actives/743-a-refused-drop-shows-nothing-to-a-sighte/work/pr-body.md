@@ -24,7 +24,7 @@ sequenceDiagram
 - The drop message and its answer carry a drop number (`dropId`, optional), so each answer finds the bar of its own drop, also among the bars of included blocks, and the notice survives a re-render during its 6 seconds.
 - The page shows the notice by the insertion bar, or at the window edge nearest to it when the bar is out of view or under the toolbar. The page does not scroll. The notice goes away after 6 seconds, takes no focus, and a new refusal replaces it; an accepted drop removes it.
 - The notice is hidden from screen readers, which keep the single existing announcement, so the reason is not read twice.
-- One existing assertion changes: the test of an accepted drop now expects `drop` where it expected `paste`, for the new name only.
+- One existing assertion changes: the test of an accepted drop now expects `drop` where it expected `paste`, and also checks the drop number.
 
 ## Impacts
 
@@ -50,12 +50,12 @@ Grade: 1
 ## Autonomous decisions
 
 - Each answer is matched to its drop by a drop number, not by the line of the insertion bar alone, because the bars among included blocks share one line.
+- The notice shows inside the preview, with the wording "Drop refused: " followed by the existing reason.
+- A drop where some files are written and others skipped stays silent, as before.
 
 ## Human decisions
 
 - A short visible notice says that the file is refused and why.
-- The notice shows inside the preview, with the wording "Drop refused: " followed by the existing reason.
-- A drop where some files are written and others skipped stays silent, as before.
 
 ## Test plan
 
