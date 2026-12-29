@@ -1,1 +1,66 @@
 base c83b8613fa95ea9d98b5671aff1dfc8179dbcc00 with the two new test files of c104449c
+✖ the find bar reads the page once, then only the block a change touched
+✔ the matches are those of the page as it is after each change
+✖ a closed bar watches nothing, and opening it again finds the new text
+✖ Next and Previous show the matches around a comment highlight drawn with the bar open
+✖ Next and Previous step from the current match after the page changed around it
+✔ after Next, the count, the note and the Replace all check are about the same matches
+✖ a link check searches a name again only after a Markdown file appears or disappears
+✖ the link discovery of the page takes a kept result
+✖ a click always searches, and its result replaces the kept one
+✖ a link check that ends after a click in another preview does not replace what the click found
+✔ a name whose file can change unnoticed is searched at each link check
+✖ a kept path that no longer exists, an overtaken search and a failed one are searched again
+✖ the number of kept names is limited, and the oldest goes first
+ℹ tests 13
+ℹ pass 3
+ℹ fail 10
+ℹ skipped 0
+✖ failing tests:
+✖ the find bar reads the page once, then only the block a change touched
+  AssertionError [ERR_ASSERTION]: the next characters read nothing
+    actual: 33,
+    expected: 0,
+✖ a closed bar watches nothing, and opening it again finds the new text
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+    actual: 0,
+    expected: 1,
+✖ Next and Previous show the matches around a comment highlight drawn with the bar open
+  AssertionError [ERR_ASSERTION]: Enter to 2 of 3
+  + actual - expected
+    actual: { count: '2 of 3', all: [ '', '', 'needle' ], current: [ ' | A needle, then commented words, then a needle.' ] },
+    expected: { count: '2 of 3', all: [ 'needle', 'needle', 'needle' ], current: [ 'needle | A needle, then commented words, then a needle.' ] },
+✖ Next and Previous step from the current match after the page changed around it
+  AssertionError [ERR_ASSERTION]: the current text cut: step 1, Enter
+  + actual - expected
+    actual: { count: '3 of 3', current: [ ' | B' ] },
+    expected: { count: '3 of 3', current: [ 'needle | C needle.' ] },
+✖ a link check searches a name again only after a Markdown file appears or disappears
+  AssertionError [ERR_ASSERTION]: both results are kept, the empty one too
+  + actual - expected
+    actual: [ 'Missing.md', 'Note.md' ],
+    expected: [],
+✖ the link discovery of the page takes a kept result
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+    actual: [ 'Missing.md', 'Note.md' ],
+    expected: [],
+✖ a click always searches, and its result replaces the kept one
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+    actual: 'blocked',
+    expected: 'local',
+✖ a link check that ends after a click in another preview does not replace what the click found
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+    actual: [ 'Note.md' ],
+    expected: [],
+✖ a kept path that no longer exists, an overtaken search and a failed one are searched again
+  AssertionError [ERR_ASSERTION]: the new result is kept
+  + actual - expected
+    actual: [ 'Note.md' ],
+    expected: [],
+✖ the number of kept names is limited, and the oldest goes first
+  AssertionError [ERR_ASSERTION]: as many names as the limit are kept
+  + actual - expected
+    actual: [ 'Note.md' ],
+    expected: [],

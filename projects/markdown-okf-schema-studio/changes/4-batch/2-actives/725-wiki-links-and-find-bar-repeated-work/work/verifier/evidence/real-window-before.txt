@@ -1,0 +1,13 @@
+links | start: one Alpha.md, no Nowhere.md | Alpha=local Nowhere=blocked
+links | after hidden/Alpha.md and hidden/Nowhere.md (not reported by the watcher) | Alpha=blocked Nowhere=local
+links | after seen.md is created (reported by the watcher) | Alpha=blocked Nowhere=local
+links | after hidden/Nowhere.md, the kept answer, is deleted (not reported) | Alpha=blocked Nowhere=blocked
+find | top-level blocks in the page: 43
+find | first character | blocks read: 42 | count: 1 of 41
+find | five more characters | blocks read: 42 | count: 1 of 40
+find | case option on and off | blocks read: 42 | count: 1 of 40
+find | Enter, Shift+Enter, Next | blocks read: 0 | count: 2 of 40
+find | one paragraph edited in the source (whole update, the search it runs included) | blocks read: 42 | count: 2 of 39
+find | search again after that edit | blocks read: 42 | count: 1 of 39
+find | lines added above with no new block | blocks read: 42 | count: 1 of 39
+find | closed, edited, then opened again (with the search it runs) and a new query | blocks read: 42 | count: 1 of 1

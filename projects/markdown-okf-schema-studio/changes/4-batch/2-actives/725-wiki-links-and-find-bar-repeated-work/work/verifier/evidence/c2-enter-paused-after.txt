@@ -1,0 +1,11 @@
+page {"elements":55698,"characters":2032661,"children":4771}
+count 7 of 3579
+runs 9 {"firstSync":{"median":11.3,"min":3,"max":17.1,"samples":9},"laterSync":{"median":24.6,"min":3.5,"max":38.4,"samples":45},"firstDrawn":{"median":35.7,"min":25.1,"max":42.2,"samples":9},"laterDrawn":{"median":51.2,"min":26.4,"max":81.4,"samples":45}}
+ℹ tests 0
+ℹ suites 0
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80068.3279
