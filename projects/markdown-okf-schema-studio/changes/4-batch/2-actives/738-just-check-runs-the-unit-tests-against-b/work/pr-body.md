@@ -35,9 +35,9 @@ Grade: 1. A local build recipe; a plain `git revert` restores the previous behav
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] New tests (three of the four fail with the previous recipe; the fourth keeps the no-web-host case unchanged)
+- [x] Requirements: SwRS updated, markers in tests, `just requirements-update`, `just requirements-lint`, `just check-markers`
 - [x] Changelog: no user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates: `just check` at d306f80f with a web host already built: every step passed (`unit` rebuilt it first) except `release-tests`, whose process stopped with no failing test reported; `just release-tests` alone then passed 1042 tests
+- [x] Review: committed as d306f80f
 - [ ] CI green
