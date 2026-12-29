@@ -14,7 +14,7 @@ return relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbs
 | For a name that starts with two dots | Before | After |
 | --- | --- | --- |
 | Image or include, trusted workspace | refused | shown |
-| Same, preview with restricted reads | refused (`resource-outside-root`) | still refused (`hidden-path`, as for any name that starts with a dot) |
+| Same, preview with restricted reads | refused (`resource-outside-root`) | still refused (`hidden-path` below a folder the preview may read, as for any name that starts with a dot; an include outside the document folder stays `resource-outside-root`) |
 | Link or wikilink to a note | blocked | opens |
 | Frontmatter link, configured or default root | error or ignored | as for any other folder |
 | Filename stem of a file `..top.md` | error | found (a folder `..drafts` is still not indexed) |
@@ -51,7 +51,7 @@ Grade: 2. The check guards file reads and navigation in several features. It onl
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at a740de4
-- [x] Review: approved, at a740de4 (carried from 4a6f848)
+- [x] Review: approved, at a740de4 (carried from 4a6f848: clean rebase, same patch)
 - [x] CI green at a740de4 (the real VS Code jobs do not run on a pull request)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
