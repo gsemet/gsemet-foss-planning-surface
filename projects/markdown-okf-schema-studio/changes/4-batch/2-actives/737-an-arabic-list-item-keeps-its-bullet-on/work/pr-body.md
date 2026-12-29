@@ -1,6 +1,6 @@
 ## Summary
 
-In a list mixing Arabic or Hebrew and English items, a right-to-left item had its text on the right but its bullet, number or box on the left, far from the text. Each item now follows the direction of its own text: the bullet, number, checkbox or radio control of a right-to-left item is on the right, beside the text, in the preview and in an exported HTML file.
+In a list mixing Arabic or Hebrew and English items, a right-to-left item had its text on the right but its bullet or number on the left, far from the text; its checkbox or radio control touched the text, outside the right edge of the column. Each item now follows the direction of its own text: the bullet, number, checkbox or radio control of a right-to-left item is on the right, beside the text, in the preview and in an exported HTML file.
 
 ## Deliverables
 
@@ -10,7 +10,7 @@ In a list mixing Arabic or Hebrew and English items, a right-to-left item had it
 | Right-to-left task or radio choice | Box touching the text, outside the right edge of the column | Box inside the column, with a gap before the text |
 | Right-to-left entry of a `[TOC]` | Marker on the left | Marker on the right |
 | English item | Correct | Same place |
-| Code block, table, formula, note or picture inside a right-to-left item | Left to right | Still left to right |
+| Code block, table, formula, note or picture inside a right-to-left item | Left to right, except when a block of the item, such as a code comment, gave the whole item its right-to-left direction: then code punctuation moved and table columns were swapped | Left to right |
 | Code or formula inside right-to-left text, in a list or not | Punctuation painted on the wrong side | Reads left to right |
 | English item nested in an Arabic one | Correct | Starts at the same place, with less room on the right, so a long line wraps sooner |
 
@@ -53,8 +53,8 @@ Grade: 2
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): the item direction, the other blocks of an item, inline code and formulas, the table of contents and aligned figures
-- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] New or changed tests (at a847d01; they fail on the code of 2308f56): the item direction, the other blocks of an item, inline code and formulas, the table of contents and aligned figures
+- [x] Requirements: software requirements updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at a847d01
 - [x] Review: independent review approved at c4aaacb, committed as a847d01
