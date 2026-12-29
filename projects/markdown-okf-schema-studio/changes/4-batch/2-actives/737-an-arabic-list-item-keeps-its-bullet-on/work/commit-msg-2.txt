@@ -1,0 +1,6 @@
+fix(render): keep the gap of an aligned figure in a right-to-left item
+
+Text that wraps around a left-aligned figure or picture inside an Arabic or
+Hebrew list item keeps its space from it.
+
+Assisted-by: Claude:Sonnet-5.6

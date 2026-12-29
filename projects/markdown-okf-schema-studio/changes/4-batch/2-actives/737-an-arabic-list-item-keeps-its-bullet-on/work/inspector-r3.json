@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "c4aaacb593853604a359b305c8c89f671e435981", "blocking": [], "minor": ["requirements/tiers/swrs/gfm/SwRS-MDOKFSTUDIO-GFM-003.md:90: S5 says a picture in a right-to-left item stays on the left, but one aligned right or centred does not.", "package.json:499: not a defect; rebase keeps both sides."], "confidence": 0.87}
