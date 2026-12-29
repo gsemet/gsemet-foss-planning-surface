@@ -1,4 +1,21 @@
-# CR-732 rebase onto origin/main ea11446b, own commits only (a3626473..8d767cda)
+# CR-732 rebase onto origin/main 27cd6f626 (CR-724 merged), the three commits of ea11446b..8a2942a7
+
+result: done, not pushed; 639a10b4 -> 5d8a01f13, 6b9af567 -> 9e2b53e3f, 8a2942a7 -> c9b03f5e4 (HEAD); no merge commit; tree clean.
+fast gate: the rules name none; no test run (order: low memory). Checks run are listed below.
+open: none
+
+## CHANGELOG.md, "Unreleased" (only conflict, commit 1)
+
+- Sides: main added the two CR-724 entries at the place where the commit adds the CR-732 entry.
+- Choice: all kept; CR-732 first, then main's two CR-724 entries in main's wording, then the rest as on main.
+
+## Checks at c9b03f5e4
+
+- `requirements/tiers/log.md` auto-merged: `scripts/requirements_log.py --check` passed; against origin/main it only adds CR-732's `###` section under `## 2026-12-29`.
+- `just requirements-lint`: exit 0, "0 files would change", tree still clean; warnings only. Raw: `work/gates/conflict-resolver-requirements-lint-c9b03f5e4.txt`.
+- range-diff against 8d767cda's commits: commits 2 and 3 identical; commit 1 differs only in CHANGELOG.md context (main's reworded CR-724 line).
+
+# Earlier rebase onto origin/main ea11446b, own commits only (a3626473..8d767cda)
 
 result: done, not pushed; 5976ef33 -> 639a10b4, bbec3457 -> 6b9af567, 8d767cda -> 8a2942a7 (HEAD); no merge commit; tree clean.
 fast gate: the rules name none; `just check` not run (order: low memory). Checks run are listed below.

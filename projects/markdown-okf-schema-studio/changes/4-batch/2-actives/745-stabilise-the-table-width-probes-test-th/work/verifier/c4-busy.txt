@@ -1,0 +1,11 @@
+busy run 1/10: exit 0 tests 3 pass 3 fail 0 skipped 0 7s cpu 84%
+busy run 2/10: exit 0 tests 3 pass 3 fail 0 skipped 0 7s cpu 64%
+busy run 3/10: exit 0 tests 3 pass 3 fail 0 skipped 0 7s cpu 75%
+busy run 4/10: exit 0 tests 3 pass 3 fail 0 skipped 0 6s cpu 53%
+busy run 5/10: exit 0 tests 3 pass 3 fail 0 skipped 0 6s cpu 49%
+busy run 6/10: exit 0 tests 3 pass 3 fail 0 skipped 0 6s cpu 41%
+busy run 7/10: exit 0 tests 3 pass 3 fail 0 skipped 0 6s cpu 44%
+busy run 8/10: exit 0 tests 3 pass 3 fail 0 skipped 0 6s cpu 56%
+busy run 9/10: exit 0 tests 3 pass 3 fail 0 skipped 0 7s cpu 55%
+busy run 10/10: exit 0 tests 3 pass 3 fail 0 skipped 0 6s cpu 56%
+busy: 10/10 runs passed
