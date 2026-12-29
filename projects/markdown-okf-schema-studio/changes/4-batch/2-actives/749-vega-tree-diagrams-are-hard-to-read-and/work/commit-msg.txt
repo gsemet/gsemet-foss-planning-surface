@@ -1,0 +1,8 @@
+fix(render): make Vega tree labels readable on dark themes
+
+Text of a full Vega chart with no colour of its own now takes the text
+colour of the theme instead of black. Text drawn on a coloured mark needs
+its own fill. The Vega tree example of the writing skill draws links that
+reach their nodes and cross no label.
+
+Assisted-by: Claude:Sonnet-5.6
