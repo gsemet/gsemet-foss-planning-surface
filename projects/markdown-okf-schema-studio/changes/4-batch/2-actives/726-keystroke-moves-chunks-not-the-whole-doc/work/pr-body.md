@@ -22,11 +22,13 @@ No screenshot: nothing visible changes.
 - When a page is rendered in chunks, the renderer no longer sends the joined HTML beside them; it is joined only when read (`src/core/render/chunkedContent.ts`, `renderPipeline.ts`).
 - Both memories of answers live by chunk (`src/core/security/likelyResourceRequests.ts`, `incrementalSanitize.ts`).
 
+- Two older faults of long documents are fixed too: a picture whose file was added or removed stayed as before while the text of its block was unchanged, and the warning for a removed file was listed twice (`incrementalSanitize.ts`, `webview.ts`).
+
 ## Impacts
 
-No visual change.
+In a long document, a picture whose file is added or removed now shows at the next update of the preview, and its warning is listed once. No other visible change.
 
-Time Studio spends on a one-word edit, in milliseconds, medians (documents of about 2 MB; `chunks` is prose only, `2m` a mix with comment threads and diagrams). Base `9f2810e`, this change `5b10ba5`, same machine.
+Time Studio spends on a one-word edit, in milliseconds, medians (documents of about 2 MB; `chunks` is prose only, `2m` a mix with comment threads and diagrams). Base `9f2810e`, this change `5b10ba5` (before the two fixes above), same machine.
 
 | Step, measured in Node outside VS Code | `chunks` before | `chunks` after | `2m` before | `2m` after |
 |---|---|---|---|---|
@@ -60,9 +62,10 @@ Grade: 2
 - [x] New or changed tests (they fail on the previous code): the scan and tag-check count tests and the renderer-path tests failed without this change
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed at `5b10ba5`
-- [x] Review: approved at `5b10ba5`
-- [x] CI green at `5b10ba5`
+- [x] Local gates: `just check` passed at `5b10ba5`; for the two fixes, type checks, the boundary checks, the requirements lint and the unit tests of the changed areas passed at `b3efc3d`
+- [x] Review: approved at `b3efc3d`
+- [ ] Verified at `b3efc3d`
+- [ ] CI green at `b3efc3d`
 
 ## Human decisions
 

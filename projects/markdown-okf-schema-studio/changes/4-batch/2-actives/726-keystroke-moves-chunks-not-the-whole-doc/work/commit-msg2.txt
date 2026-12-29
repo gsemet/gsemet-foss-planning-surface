@@ -1,0 +1,7 @@
+fix(render): show a picture added or removed in a long document
+
+In a long document, a picture whose file is added or removed now shows in the
+preview at the next update, and the warning for a removed file is listed
+once.
+
+Assisted-by: Claude:Sonnet-5.6
