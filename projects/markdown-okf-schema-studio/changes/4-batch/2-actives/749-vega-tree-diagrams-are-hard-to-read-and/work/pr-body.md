@@ -25,7 +25,7 @@ The example draws its nodes with `x` and `y` swapped, so `linkpath` needs the sa
   targetY: target.x
 ```
 
-The treemap and tree examples, before (802e38f) and after (a896079):
+The treemap and tree examples, before (f2b88ee) and after (a896079):
 
 | | Before | After |
 | --- | --- | --- |
