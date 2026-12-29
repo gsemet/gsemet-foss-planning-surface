@@ -27,13 +27,15 @@ flowchart LR
 
 ## Impacts
 
-No visual change for documents that already rendered: the HTML and the diagnostics equal those of the base on every Markdown file of the repository, except for the difference listed under Autonomous decisions.
+No visual change for documents that already rendered: the HTML and the diagnostics equal those of the base on every Markdown file of the repository, except for the differences listed under Autonomous decisions.
 
 ## Autonomous decisions
 
 - When a block break already stands before one of the open fences, a block break written after several of them is now shown as text, as after a single one; the previous code turned some into breaks.
 - What stands before an open directive is read as in the whole document up to a fixed amount of lines read whole; past it, a reference to a definition written inside a later open directive may stay as written, and a later directive with options may be read differently. The reading of open fences also has fixed limits; past them, a fence stays as the parser reads it.
-- Case 4 and case 3 were fixed here because their fixes are small.
+- Cases 3 and 4 were added to this change because their fixes are small.
+- The full-size documents become committed tests in a later change, once 1.19.0 is published.
+- No GitHub security advisory: the changelog line is enough.
 
 ## Blast radius
 
@@ -42,18 +44,16 @@ Grade: 2. Every parsed document goes through the patched parser and the unclosed
 ## Human decisions
 
 - Both original cases are fixed before the 1.19.0 release, and public text names the cases only.
-- A third case was added to this change.
-- The full-size documents become committed tests in a later change, once 1.19.0 is published.
-- No GitHub security advisory: the changelog line is enough.
 
 ## Known gaps
 
 - The full-size documents are not committed tests yet.
 - The parser's own first pass, which this change does not touch, is not proven for documents far larger than the cases.
+- The requirements log says a block break difference needs one before the open fences; one before any of them is enough.
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (those of the fixes fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed before the rebases; at 5ef96af CI is the gate

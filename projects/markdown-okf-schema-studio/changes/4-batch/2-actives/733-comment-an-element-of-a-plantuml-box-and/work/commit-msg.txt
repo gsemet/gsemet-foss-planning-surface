@@ -1,0 +1,7 @@
+feat(render): comment one element of a PlantUML diagram
+
+A reviewer can comment a box, an arrow or a group of a PlantUML sequence,
+class, state, component, use case or deployment diagram written in the
+document, not only the whole diagram. The diagram source is never changed.
+
+Assisted-by: Claude:Sonnet-5.6
