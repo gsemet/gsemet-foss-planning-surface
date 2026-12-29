@@ -1,6 +1,6 @@
 ## Summary
 
-Six operations of the preview cost far more than they should: a long line with `$` or thousands of footnotes held a page for seconds, the Auto width mode was slow on pages with many tables, the first edit after a pause was slow, every render started Git to read your name, and a document with thousands of unclosed tags showed an error. This change removes these costs. Pages, widths and diagnostics stay the same.
+Six operations of the preview cost far more than they should: a long line with `$` or thousands of footnotes held a page for seconds, the Auto width mode was slow on pages with many tables, the first edit after a pause was slow, with no `comments.authorName`, every render started Git to read your name, and a document with thousands of unclosed tags showed an error. This change removes these costs. Pages, widths and diagnostics stay the same.
 
 ## Deliverables
 
@@ -32,7 +32,7 @@ flowchart LR
 
 ## Impacts
 
-No visual change. New comments of users who set their Git name only globally now carry that name; existing comments do not change. A name changed with `git config` alone shows at the next Git state change, settings change or preview open. A preview left visible keeps the render thread and its memory (40 to 65 MB for a 0.6 MB document).
+No visual change: pages and widths stay the same. New comments of users who set their Git name only globally now carry that name; existing comments do not change. A name changed with `git config` alone shows at the next Git state change, settings change or preview open. A preview left visible keeps the render thread and its memory (40 to 65 MB for a 0.6 MB document).
 
 ## Autonomous decisions
 
@@ -42,7 +42,7 @@ No visual change. New comments of users who set their Git name only globally now
 
 - A heading after hundreds of unclosed `:::{note}` lines is very slow (about 100 s at 800) and fails at 2,000. This comes from the handling of unclosed blocks, which this change does not touch.
 - About 16,000 nested emphasis markers on one line still overflow inside the Markdown parser.
-- The repository's VS Code window suites and `installAndPackage` test were not run locally; CI covers them.
+- The VS Code window suites (integration, acceptance, performance, stress) were not run: neither locally nor by CI on this pull request. CI runs them on every push to `main`.
 
 ## Blast radius
 
@@ -54,7 +54,7 @@ Grade: **2**. It touches the renderer, the width mode and the host; a plain `git
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: lines under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` at b00798b
-- [x] Review: approved at b00798b
-- [x] CI green
+- [x] Review: approved at b00798b (carried over a clean rebase, commit unchanged)
+- [x] CI green at b00798b (the real VS Code jobs are skipped on pull requests)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

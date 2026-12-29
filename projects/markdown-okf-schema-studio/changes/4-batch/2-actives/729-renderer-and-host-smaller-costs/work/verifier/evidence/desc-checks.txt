@@ -1,0 +1,30 @@
+Checks of the posted PR body, head b00798bbcc1d360d19fa00fcc4bf08da188d85ff
+
+== out/reports/check/security.log of the worktree (just check), written 2026-12-29 02:27:44 +01:00
+(after the head commit, 02:13:17, and before the push, 02:36:30); folders redacted
+install-package: npm ci: 167.9 s
+install-package: npm run package: 214.5 s
+✔ a maintainer installs from the pinned dependencies and packages the bundles the preview loads (441720.3994ms)
+ℹ tests 220
+ℹ pass 220
+ℹ fail 0
+ℹ skipped 0
+
+== gh pr checks 877 (the real VS Code jobs)
+integration  skipping
+acceptance   skipping
+perf         skipping
+stress       skipping
+(gh run list on the branch: one run, event pull_request, head b00798bb, success)
+
+== .github/workflows/ci.yml, `if` of integration, acceptance and stress
+(github.event_name == 'workflow_dispatch' && inputs.heavy) || needs.release-check.result == 'success'
+release-check: if github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+== work/gates/verifier-desc-gaps.txt (verifier/desc-gaps.cjs, at the head)
+emphasis 16000 openers and closers, one line: 558 ms ERROR Maximum call stack size exceeded | at preorder (node_modules/unist-util-remove/lib/index.js:68:20)
+notes 800 then a heading: 107948 ms rendered
+notes 2000 then a heading: 2076 ms ERROR Maximum call stack size exceeded | at Array.map (<anonymous>)
+
+== git range-diff 8a05cbc..7330c455 origin/main..HEAD
+6:  7330c455 = 1:  b00798bb perf: remove six smaller costs of the preview and its host

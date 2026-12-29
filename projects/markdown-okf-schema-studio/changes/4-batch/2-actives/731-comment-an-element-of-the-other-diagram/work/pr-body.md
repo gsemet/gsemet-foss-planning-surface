@@ -36,6 +36,11 @@ Threads already stored on flowcharts keep finding their element. Diagrams kept i
 
 Grade: 2. Shared code of diagram comments (reading, finding again, hit testing, highlight) changes; reverting is a plain revert, and threads written on the new types would then show as "Target not found".
 
+## Notes for review
+
+- Chromium, with the locked Mermaid version, ties a sequence `box` frame (`g.box`, numbered in source order) and an ER `subgraph` (`g.cluster`, by its id) to their source, so both can be picked.
+- Four older tests used a sequence diagram as the refused type. A sequence diagram is now accepted, so they use a pie chart or a mindmap, which stay refused.
+
 ## Approved requirements changed
 
 `StRS-MDOKFSTUDIO-REVIEW-002`, two texts approved by the maintainer:

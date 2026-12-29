@@ -20,3 +20,5 @@ One line each in requirements/tiers/log.md, 2026-12-28: EDIT-009, 014, 015, 031,
 - src/page/features/rawCopy.ts:38: copy inside the current side of a side-by-side card gives shown text, and a selection starting or ending there drops that block from the Markdown. Confirmed by the inspector on the fake page tree. Fix here or file apart.
 ## Edge case left
 - In a tab with two code directives, the first ending blank, a marker on a line of the first can mark a line of the second.
+
+Rounds 4 and 5: the CHANGELOG lines are in (8 fixes: the 8th, SwRS EDIT-055, a copy inside, from or into the current side of a side-by-side change card now holds the Markdown). Head 5d02648, verifier VERIFIED.

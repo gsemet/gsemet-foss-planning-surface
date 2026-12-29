@@ -1,9 +1,8 @@
 # CR-709 verification
-NOT VERIFIED
+VERIFIED
 Head: 5d026487020fb6c84733664c75006071efc8cb09
-Failed:
-- C5: the PR's list of corrected markers omits 12 of the spec's section 3 corrections (see "Delta pass at 5d02648").
-Passed: C1, C2, C3, C4, C6, C7, C8, C9, C10, C11 (as amended), the eight product fixes.
+open: none
+Passed: C1 to C11 (C11 as amended), the eight product fixes.
 Wording: none new; the six of the earlier pass are applied.
 
 ## Delta pass at 5d02648
@@ -20,24 +19,11 @@ C3 PASS. carried from b02a524: the only commit since changes requirement notes a
 
 C4 PASS. carried from b02a524: the only commit since changes requirement notes and the requirements log.
 
-C5 FAIL at 5d02648.
-- Now there: a second comment, "Existing editing markers read and corrected" (https://github.com/gsemet/markdown-okf-schema-studio/pull/871#issuecomment-8170241724), gives "Markers read: 2185 editing `@tests_req` marker lines in 225 test files" and a list of corrections. 2185 is the count at the start of the reading (`work/coder/r2.md`), not the count on `main` (1877 lines in 222 files by `git grep -c`): the comment says which.
-- Agreement with the head: 24 rows drawn at random (seed 5026) checked against the markers in the tree, all agree.
-- Missing: the criterion says "lists each correction, those of section 3 included". These section 3 corrections are made at the head (`work/verifier/evidence/c5-section3.log`) and neither comment lists them:
-  1. `test/core/protocol/pageToHost.test.ts`, block move test: 020 S4, S5 and 042 S10 removed (042 S7 kept).
-  2. same file, block clipboard test: 042 S7, S9 -> S8, S9, S10.
-  3. same file, properties save test: 042 S4, S5 removed.
-  4. `test/core/mapping/insertion.test.ts`, lone-CR test: 018 S2 -> S4.
-  5. same file, leading blank lines test: 018 S5 -> S6.
-  6. `test/session/blockReq.requirements.test.ts`, first save for missing lines: 034 S6 -> S2.
-  7. same file, five-second pin test: 035 S1 -> S4 (S5 kept).
-  8. `test/page/paletteReq.requirements.test.ts`, stale figure form test: 105 S5 removed.
-  9. `test/page/runtimeBlockEditor.test.ts`, find bar test: 039 S3 -> S1.
-  10. `test/page/modules/editActions.test.ts`, keyboard role test: 129 S6 removed (S7 kept).
-  11. same file, role selection test: 129 S7 -> S6, S8.
-  12. `test/page/modules/inlineCodeAction.test.ts`, alert icon test: 116 S2 -> S7.
-- The other section 3 repairs appear in the second comment or in the "How" column of the scenario table (007, 108, 112, 113, 114, 116 S8, 120, 123).
-- Fix: add these twelve lines to the marker comment. No code change.
+C5 PASS at 5d02648 (re-check after the marker comment was edited, 2026-12-29T02:15:12Z; head unchanged).
+- First half: the comment "Existing editing markers read and corrected" (https://github.com/gsemet/markdown-okf-schema-studio/pull/871#issuecomment-8170241724) gives "Markers read: 2185 editing `@tests_req` marker lines in 225 test files" (the count at the start of the reading, `work/coder/r2.md`; `main` has 1877 lines in 222 files by `git grep -c`, and the comment says which count it gives) and the list of corrections.
+- The edit only appends a table of the twelve section 3 corrections this pass had found missing (`diff` of the comment before and after). Each of the twelve rows compared with the markers of its test on c83b8613 and 5d02648 (`out/verifier/delta/s3b.py`): all twelve agree.
+- Earlier in this pass: 24 rows of the rest of the list, drawn at random (seed 5026), agree with the tree; the other section 3 repairs are in this comment or in the "How" column of the scenario table (007, 093, 104, 108, 112, 113, 114, 116 S8, 120, 123).
+- Remark, not a failed claim: the T31 figure test of `test/page/modules/editActions.test.ts` went from 104 S2, S7 to S1. The line "104 : S1/S2 markers swapped; ... carried S7 ..." covers it by requirement but does not name that test.
 - The 20 other markers (second half of C5): carried from b02a524: the only commit since changes requirement notes and the requirements log; all 20 named the scenario their test checks.
 
 C6 PASS. carried from b02a524: the only commit since changes requirement notes and the requirements log.
