@@ -1,6 +1,6 @@
 ## Summary
 
-In a full Vega chart, text with no colour of its own was drawn black, so on a dark theme the labels of a tree could hardly be read (contrast 1.27:1). The "Vega tree" example of the writing skill also drew links that did not reach their nodes.
+In a full Vega chart, text with no colour of its own was drawn black, so on a dark theme the labels of a tree could hardly be read (contrast 1.27:1). The "Vega tree" example of the writing skill (the guide that teaches coding agents to write Markdown for Studio) also drew links that did not reach their nodes.
 
 Stacked on #900, which must merge first.
 
@@ -25,13 +25,6 @@ The example draws its nodes with `x` and `y` swapped, so `linkpath` needs the sa
   targetY: target.x
 ```
 
-The treemap and tree examples, before and after, at ed5058e (the pictures were taken before the last rebase, which left the chart code and the examples unchanged):
-
-| | Before | After |
-| --- | --- | --- |
-| Light | ![before, light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/0815a735ec507aa82f75378a730021558fc87142/749-before-treemap-tree-light.png) | ![after, light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/0815a735ec507aa82f75378a730021558fc87142/749-after-treemap-tree-light.png) |
-| Dark | ![before, dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/0815a735ec507aa82f75378a730021558fc87142/749-before-treemap-tree-dark.png) | ![after, dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/0815a735ec507aa82f75378a730021558fc87142/749-after-treemap-tree-dark.png) |
-
 ## Changes
 
 - `src/page/modules/vegaChart.ts`: the config of a full Vega chart gives text marks the theme foreground as `fill`. A `fill` on the mark, or `config.text.fill` in the specification, still wins. Vega-Lite charts, axes, legends and titles do not change.
@@ -45,18 +38,25 @@ Labels of full Vega charts that set no colour change from black to the theme's t
 
 Studio does not rewrite the `linkpath` of your own specification.
 
+The treemap and tree examples, before and after the change, at ed5058e (carried from a896079: the last rebase left every file unchanged):
+
+| | Before | After |
+| --- | --- | --- |
+| Light | ![before, light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/0815a735ec507aa82f75378a730021558fc87142/749-before-treemap-tree-light.png) | ![after, light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/0815a735ec507aa82f75378a730021558fc87142/749-after-treemap-tree-light.png) |
+| Dark | ![before, dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/0815a735ec507aa82f75378a730021558fc87142/749-before-treemap-tree-dark.png) | ![after, dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/0815a735ec507aa82f75378a730021558fc87142/749-after-treemap-tree-dark.png) |
+
 ## Blast radius
 
 Grade: 1. One function of the chart config, two examples and their tests; a plain `git revert` restores the previous behaviour.
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): unit and visual checks, at ed5058e (carried from a896079)
+- [x] New or changed tests (they fail on the previous code): unit and visual checks, at ed5058e (carried from a896079: the rebase left every file unchanged)
 - [x] Requirements: SwRS updated, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check` once, at ed5058e (carried from a896079): one release test of another feature exceeded its time bound under load and passed alone; every other step passed
-- [x] Review: at ed5058e (carried from a896079)
-- [x] CI green at ed5058e (one job re-run: the runner had killed a test file this change does not touch)
+- [ ] Local gates: `just check` once, at ed5058e (carried from a896079: the rebase left every file unchanged): one release test of another feature exceeded its time bound under load and passed alone; every other step passed
+- [x] Review: at ed5058e (carried from a896079: the rebase left every file unchanged)
+- [x] CI green at ed5058e (one job re-run: a test file this change does not touch was ended by SIGKILL)
 
 ## Human decisions
 
