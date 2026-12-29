@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "title": "A Chief of Staff above the projects, a Site Manager in each",
-  "summary": "Rename today's per-project Chief of Staff to Site Manager, then add a new Chief of Staff above all projects: it follows them, gets only the important events from the Board and relays the user's orders. Merges, releases and the grill stay with the Site Manager.",
+  "summary": "Two stacked CRs, merged last in the batch: rename the per-project Chief of Staff to Site Manager, then add a Chief of Staff above all projects. The Board brings it only important events; it relays the user's orders, a launch included. Merges, releases and the grill stay with the Site Manager.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "3b0dc5023de82dc01eec3c31ab0a27b95d4436ac8891c62d6146b67865314ce5",
-    "02-answers.md": "67ea957e641fb71e2645478d378ac61d6f8ba6cdb549e20f6b328bf7e8f8aa4b",
-    "03-change-spec.md": "d8472a4c13d072eec82b92a4dd9801e65404d2b24dacac0b32fabb6e44fc7b6a",
+    "02-answers.md": "0dbcdfdd1f790c6a7ffad1c370078e7362a8e81ef3e9d90ec0a5cdf931847fe3",
+    "03-change-spec.md": "cbfaf1958cc23ca2ac52c82a66c4f543c8e8af398357d4795232cf74112276fc",
     "intake/captain-mode-request.md": "b7c5b417b78e1202e3ac5d2e18e7dc680859ee6103559bc6d93b1305f7152c21",
     "intake/request.md": "03d699561f98abff4f43381b3ea458a9592e89ad3dc31e80430e1d442cb1227b"
   },
-  "summarized": "2026-12-29T09:09:38Z"
+  "summarized": "2026-12-29T09:35:00Z"
 }
