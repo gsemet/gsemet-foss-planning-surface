@@ -1,6 +1,6 @@
 ## Summary
 
-A reviewer could comment one box, arrow or group of a Mermaid flowchart, but on a sequence, class, state or entity-relationship (ER) diagram only the whole diagram. On those four types too, they can now point at a participant, message, class, relation, state, transition, entity or group, click it, press **Comment** and save. The diagram source is never altered.
+A reviewer could comment one box, arrow or group of a Mermaid flowchart, but on a sequence, class, state or entity-relationship (ER) diagram only the whole diagram. On those four types too, they can now point at a participant, message, class, relation, state, transition, entity or group, click it, press **Comment** and save; **Set target** moves an existing thread to such an element. The diagram source is never altered.
 
 ## Deliverables
 
@@ -13,7 +13,7 @@ A reviewer could comment one box, arrow or group of a Mermaid flowchart, but on 
 
 Not targets: notes, `alt` / `loop` / `opt` blocks, start and end points, choice, fork and join points, the circle of a class interface. A diagram with more than 500 arrows, or a source that cannot be read in full, offers no element.
 
-The stored thread keeps its format. For `Alice->>Bob: Hello`:
+The stored thread keeps its format. For `Alice->>Bob: Hello`, indented by two spaces on line 4 of the diagram:
 
 ```text
 <target kind="diagram" diagram="1" element="arrow" from="Alice" to="Bob" start="4:14" end="4:20">
@@ -26,7 +26,7 @@ The stored thread keeps its format. For `Alice->>Bob: Hello`:
 - One entry point chooses a source reader by the first statement; there is one pure reader per type, sharing front-matter and comment handling and the arrow limit.
 - The preview ties each drawn shape to its source element. A participant is drawn twice and both drawings are one element.
 - Finding a comment again follows the existing order (id or ends, exact text, nearest position). A message reworded among several between the same two ends is "Target not found".
-- The CFM 0.2 draft, the user documentation, the writing skill and the review skill describe the new types; a new CFM example renumbers the ones after it.
+- The draft of version 0.2 of CFM (Collaborative Flavored Markdown, the syntax Studio reads), the user documentation, the writing skill and the review skill describe the new types; a new CFM example renumbers the ones after it.
 
 ## Impacts
 
@@ -68,12 +68,11 @@ Grade: 2. Shared code of diagram comments (reading, finding again, hit testing, 
 
 - The stored text of a sequence `box` frame is what follows the `box` keyword.
 - A state diagram using `@{ ... }` on a state offers no element.
-- Near a start, end or choice point, an arrow within reach can still be picked.
+- Near a start, end, choice, fork or join point, an arrow within reach can still be picked.
 
 ## Also fixed
 
-- A flowchart, state, class or ER diagram with a `direction` value starting a later line listed elements Mermaid does not draw (the flowchart part is unreleased code).
-- Statements split over two lines could be read as the alias of the previous participant, or as a box that is not drawn (sequence, state).
+- A flowchart with a `direction` value starting a later line listed elements Mermaid does not draw (unreleased code).
 
 ## Known gaps
 
