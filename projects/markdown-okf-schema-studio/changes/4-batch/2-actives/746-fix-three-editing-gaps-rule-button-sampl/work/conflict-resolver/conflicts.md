@@ -1,16 +1,23 @@
-# CR-746 rebase onto origin/main
-result: done, one commit d33f7dfee61b37feafb87769b122b1ed64c217b4 on cea3e07f6, message kept, not pushed
-gate: rules' fast gate not run (brief: tsc and requirements lint only, low memory)
-gate run: `npx --no-install tsc --noEmit -p .` -> exit 0; `just requirements-lint` -> exit 0 (run on the resolved tree, before continue)
+# CR-746 stack rebase onto CR-749 (2b3a95599)
+result: done, two commits e1673957e and bbb2f9da4 on 2b3a95599, messages kept, not pushed
+fast gate: the rules name none (brief: no `just check`, low memory); run instead, at bbb2f9da4, all exit 0:
+`just requirements-lint` (2 title-length warnings, EDIT-139 and EDIT-140); `requirements_log.py --check requirements/tiers/log.md`; `npm run check:limits`; `npm run compile`
+`node scripts/node-test.mjs unit` on e2eGroups, sampleInsertion, slashMenu, editActions, blockEditorInChromium (out/test/...): 275 pass, 0 fail, 0 skipped
 open: none
 
 ## CHANGELOG.md, "Unreleased"
-- HEAD added the CR-743 refused-drop line; this branch added two CR-746 lines at the same place.
-- Choice: kept all three, CR-746 first (newest on top), then CR-743.
+- HEAD had the CR-749, CR-744 and CR-732 lines; 0d8a873df added two CR-746 lines at the same place.
+- Choice: kept all, the CR-746 lines on top (newest first).
 
-## Auto-merged, checked
-- requirements/tiers/log.md: CR-746 and CR-743 entries both under 2026-12-29; `scripts/requirements_log.py` reports "unchanged".
-- src/core/preview/styles/editModeStyles.ts: main added the drop-notice styles (EDIT-075), the branch the before-rule button height (EDIT-134); separate hunks, both present.
+## test/site/e2eGroups.test.ts, scenario count
+- Both sides said 587 from a base of 585: HEAD added 2 (CR-732), 0d8a873df added 2 (CR-746, v60 and v61).
+- Choice: 589, HEAD's sentence followed by the CR-746 term (the sentences were otherwise identical). The test passes against the actual SCENARIOS at this head.
+
+## requirements/tiers/log.md (auto-merged, edited)
+- Added the missing blank line before the CR-746 heading (line 13), in the first commit.
 
 ## Not run
-- Tests (unit, Chromium, visual) and `just check`; browser-build type check (`check:browser`).
+- `just check`, the rest of the unit suite, visual captures, browser-build type check (`check:browser`).
+
+# Earlier rebase (onto origin/main, cea3e07f6 -> d33f7dfee)
+- CHANGELOG.md: kept the CR-743 line and both CR-746 lines. log.md and editModeStyles.ts auto-merged, both sides present.
