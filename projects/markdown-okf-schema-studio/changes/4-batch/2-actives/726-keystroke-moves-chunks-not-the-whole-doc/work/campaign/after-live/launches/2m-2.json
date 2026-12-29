@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "run": {
+    "size": "2m",
+    "variant": "mix",
+    "journeys": [
+      "live"
+    ],
+    "output": "2m-2.json"
+  },
+  "startedAt": "2026-12-29T05:14:23.029Z",
+  "environment": {
+    "vscode": "1.151.1",
+    "node": "24.22.3",
+    "electron": "43.8.13",
+    "extension": "1.18.0",
+    "plantumlUseJar": false,
+    "totalMemoryGB": 31,
+    "freeMemoryGB": 14
+  },
+  "document": {
+    "bytes": 2026526,
+    "mainBytes": 1854430,
+    "lines": 15415,
+    "mermaid": 24,
+    "plantuml": 24,
+    "vegaLite": 24,
+    "drawio": 24,
+    "admonitions": 144,
+    "grids": 24,
+    "tabSets": 24,
+    "tables": 200,
+    "includes": 32,
+    "images": 16,
+    "threads": 400,
+    "threadsInCells": 200,
+    "messages": 799,
+    "references": 0,
+    "sha256": "36efa232286750eaa3ac0f6e360599ab326cb3417ca5643c24a93f3ac1fd15d3"
+  },
+  "memoryAfterOpen": {
+    "webview": {
+      "heapUsedMB": 65.6,
+      "heapTotalMB": 72.4,
+      "domNodes": 180856,
+      "documents": 95,
+      "listeners": 470,
+      "elements": 62449
+    },
+    "processes": [
+      {
+        "role": "main",
+        "pid": 33824,
+        "workingSetMB": 211.3,
+        "privateMB": 171.4
+      },
+      {
+        "role": "gpu",
+        "pid": 11852,
+        "workingSetMB": 120.9,
+        "privateMB": 140.8
+      },
+      {
+        "role": "utility",
+        "pid": 29252,
+        "workingSetMB": 53.4,
+        "privateMB": 13.6
+      },
+      {
+        "role": "renderer",
+        "pid": 46496,
+        "workingSetMB": 602.3,
+        "privateMB": 568.3
+      },
+      {
+        "role": "utility",
+        "pid": 49676,
+        "workingSetMB": 171.1,
+        "privateMB": 192.9
+      },
+      {
+        "role": "utility",
+        "pid": 41020,
+        "workingSetMB": 130.4,
+        "privateMB": 92.4
+      },
+      {
+        "role": "extension host",
+        "pid": 4984,
+        "workingSetMB": 702.6,
+        "privateMB": 672.7
+      },
+      {
+        "role": "utility",
+        "pid": 25180,
+        "workingSetMB": 213.6,
+        "privateMB": 201.5
+      },
+      {
+        "role": "renderer",
+        "pid": 30076,
+        "workingSetMB": 745.7,
+        "privateMB": 667.3
+      },
+      {
+        "role": "code other",
+        "pid": 44344,
+        "workingSetMB": 208.9,
+        "privateMB": 135.5
+      },
+      {
+        "role": "code other",
+        "pid": 10460,
+        "workingSetMB": 111.1,
+        "privateMB": 26.1
+      },
+      {
+        "role": "child copilot-runtime.exe",
+        "pid": 27928,
+        "workingSetMB": 33.5,
+        "privateMB": 16.4
+      },
+      {
+        "role": "child conhost.exe",
+        "pid": 44796,
+        "workingSetMB": 7.6,
+        "privateMB": 1.2
+      }
+    ],
+    "host": {
+      "rssMB": 448.5,
+      "heapUsedMB": 140.3,
+      "externalMB": 10.5
+    }
+  },
+  "contentChildren": 4772,
+  "live": {
+    "keyToPreview": {
+      "samples": [
+        228.9,
+        233.3,
+        211.6,
+        223.8,
+        232.3,
+        223.5,
+        221,
+        224.9
+      ],
+      "count": 8,
+      "median": 224.3,
+      "p95": 233.3,
+      "max": 233.3
+    },
+    "longTasks": [],
+    "reloadedDuringKey": 0,
+    "renders": {
+      "before": {
+        "reloads": 4,
+        "patches": 1,
+        "threadChangeFallbacks": 0
+      },
+      "after": {
+        "reloads": 4,
+        "patches": 9,
+        "threadChangeFallbacks": 0
+      }
+    },
+    "patches": [
+      {
+        "requestId": 3,
+        "postedAt": 27493.2555,
+        "receivedAt": 27494.4552,
+        "readyAt": 27508.9493
+      },
+      {
+        "requestId": 4,
+        "postedAt": 31288.3294,
+        "receivedAt": 31289.4957,
+        "readyAt": 31311.0697
+      },
+      {
+        "requestId": 5,
+        "postedAt": 35065.7429,
+        "receivedAt": 35066.9247,
+        "readyAt": 35080.5112
+      },
+      {
+        "requestId": 6,
+        "postedAt": 38864.9663,
+        "receivedAt": 38866.1838,
+        "readyAt": 38880.4662
+      },
+      {
+        "requestId": 7,
+        "postedAt": 42700.8331,
+        "receivedAt": 42701.9091,
+        "readyAt": 42717.5932
+      },
+      {
+        "requestId": 8,
+        "postedAt": 46444.9554,
+        "receivedAt": 46446.0392,
+        "readyAt": 46461.0329
+      },
+      {
+        "requestId": 9,
+        "postedAt": 50228.0553,
+        "receivedAt": 50229.1538,
+        "readyAt": 50243.4577
+      },
+      {
+        "requestId": 10,
+        "postedAt": 54019.9381,
+        "receivedAt": 54021.1593,
+        "readyAt": 54036.5546
+      }
+    ],
+    "cpu": [
+      {
+        "role": "extension host",
+        "pid": 4984,
+        "cpuSeconds": 4.2,
+        "percentOfOneCore": 13.7
+      },
+      {
+        "role": "renderer",
+        "pid": 46496,
+        "cpuSeconds": 2.2,
+        "percentOfOneCore": 7.2
+      },
+      {
+        "role": "renderer",
+        "pid": 30076,
+        "cpuSeconds": 2.1,
+        "percentOfOneCore": 6.9
+      },
+      {
+        "role": "code other",
+        "pid": 44344,
+        "cpuSeconds": 1.9,
+        "percentOfOneCore": 6.3
+      },
+      {
+        "role": "gpu",
+        "pid": 11852,
+        "cpuSeconds": 0.2,
+        "percentOfOneCore": 0.6
+      },
+      {
+        "role": "main",
+        "pid": 33824,
+        "cpuSeconds": 0.1,
+        "percentOfOneCore": 0.4
+      },
+      {
+        "role": "utility",
+        "pid": 49676,
+        "cpuSeconds": 0.1,
+        "percentOfOneCore": 0.2
+      },
+      {
+        "role": "utility",
+        "pid": 41020,
+        "cpuSeconds": 0.1,
+        "percentOfOneCore": 0.3
+      },
+      {
+        "role": "utility",
+        "pid": 25180,
+        "cpuSeconds": 0.1,
+        "percentOfOneCore": 0.5
+      }
+    ]
+  },
+  "completedAt": "2026-12-29T05:15:19.095Z"
+}

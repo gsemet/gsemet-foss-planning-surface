@@ -1,0 +1,364 @@
+{
+  "schema": 2,
+  "startedAt": "2026-12-29T05:08:12.407Z",
+  "commit": {
+    "sha": "5b10ba533f687437d8799bb2514e1b3bc81b628f",
+    "dirty": false
+  },
+  "machine": {
+    "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "logicalCores": 16,
+    "totalMemoryGB": 31,
+    "os": "Windows 11 Home",
+    "build": "10.0.26200"
+  },
+  "versions": {
+    "VS Code": "1.151.1",
+    "Electron": "43.8.13",
+    "extension host Node": "24.22.3",
+    "system Node": "24.22.2",
+    "extension": "1.18.0",
+    "PlantUML JAR": false
+  },
+  "options": {
+    "launches": 3,
+    "sessionMinutes": 10,
+    "restSeconds": 120,
+    "maxWaitMinutes": 2,
+    "profile": false,
+    "profileCommits": 1,
+    "noQuietWait": false,
+    "documents": [
+      "chunks",
+      "2m"
+    ],
+    "journeys": [
+      "live"
+    ]
+  },
+  "totalSeconds": 574,
+  "waitedSeconds": 216,
+  "notRun": [],
+  "cut": [],
+  "kpis": [
+    {
+      "journey": "live",
+      "key": "keyToPreview",
+      "label": "keystroke in source editor to preview",
+      "limitMs": 100,
+      "document": "2m",
+      "marginPercent": 15,
+      "setBy": {
+        "commit": "1a162bdc",
+        "dates": [
+          "2026-12-22 23:25 UTC",
+          "2026-12-22 23:55 UTC"
+        ]
+      },
+      "median": 223.7,
+      "overLimit": true,
+      "lowest": 217.1,
+      "highest": 224.4,
+      "samples": 24,
+      "noisy": false
+    }
+  ],
+  "launches": [
+    {
+      "name": "chunks-1",
+      "exit": 0,
+      "seconds": 54,
+      "waitedSeconds": 21,
+      "loadBefore": 3,
+      "loadAfter": 2,
+      "noisy": false,
+      "cut": false
+    },
+    {
+      "name": "chunks-2",
+      "exit": 0,
+      "seconds": 54,
+      "waitedSeconds": 21,
+      "loadBefore": 6,
+      "loadAfter": 3,
+      "noisy": false,
+      "cut": false
+    },
+    {
+      "name": "chunks-3",
+      "exit": 0,
+      "seconds": 54,
+      "waitedSeconds": 51,
+      "loadBefore": 4,
+      "loadAfter": 3,
+      "noisy": false,
+      "cut": false
+    },
+    {
+      "name": "2m-1",
+      "exit": 0,
+      "seconds": 61,
+      "waitedSeconds": 21,
+      "loadBefore": 5,
+      "loadAfter": 17,
+      "noisy": false,
+      "cut": false
+    },
+    {
+      "name": "2m-2",
+      "exit": 0,
+      "seconds": 61,
+      "waitedSeconds": 21,
+      "loadBefore": 4,
+      "loadAfter": 4,
+      "noisy": false,
+      "cut": false
+    },
+    {
+      "name": "2m-3",
+      "exit": 0,
+      "seconds": 62,
+      "waitedSeconds": 81,
+      "loadBefore": 9,
+      "loadAfter": 65,
+      "noisy": false,
+      "cut": false
+    }
+  ],
+  "documents": [
+    {
+      "name": "chunks",
+      "journeys": [
+        "live"
+      ],
+      "launches": 3,
+      "cutLaunches": 0,
+      "counts": {
+        "bytes": 1968876,
+        "mainBytes": 1968876,
+        "lines": 32083,
+        "mermaid": 0,
+        "plantuml": 0,
+        "vegaLite": 0,
+        "drawio": 0,
+        "admonitions": 0,
+        "grids": 0,
+        "tabSets": 0,
+        "tables": 0,
+        "includes": 0,
+        "images": 0,
+        "threads": 0,
+        "threadsInCells": 0,
+        "messages": 0,
+        "references": 0
+      },
+      "sha256": "23841ba220d12706b2fabd7a830ccea85fac81eb50d8b2cb59a4b8dc116e2402",
+      "figures": [
+        {
+          "journey": "live",
+          "key": "keyToPreview",
+          "label": "keystroke in source editor to preview",
+          "limitMs": 100,
+          "median": 115.7,
+          "p95": 125.6,
+          "count": 24,
+          "overThreshold": true
+        }
+      ],
+      "resources": {
+        "childProcesses": [
+          "conhost.exe",
+          "copilot-runtime.exe",
+          "git.exe"
+        ],
+        "cpu": {
+          "live": [
+            {
+              "role": "extension host",
+              "percent": 13.3
+            },
+            {
+              "role": "renderer",
+              "percent": 9
+            },
+            {
+              "role": "code other",
+              "percent": 4.6
+            },
+            {
+              "role": "utility",
+              "percent": 0.8
+            },
+            {
+              "role": "gpu",
+              "percent": 0.5
+            },
+            {
+              "role": "main",
+              "percent": 0.5
+            }
+          ]
+        },
+        "memoryAfterOpen": {
+          "extensionHostRssMB": 352.5,
+          "extensionHostHeapMB": 130.2,
+          "webviewHeapMB": 6.9,
+          "webviewElements": 10310,
+          "webviewDomNodes": 30326,
+          "rendererWorkingSetMB": 1022.6
+        }
+      },
+      "reloads": {
+        "live": [
+          0,
+          0,
+          0
+        ]
+      },
+      "fallbacks": {},
+      "receipts": {
+        "live": {
+          "patches": 24,
+          "withoutReceipt": 0,
+          "withoutReady": 0,
+          "receiptBeforeReady": 24,
+          "slowWithoutEarlyReceipt": 0,
+          "deliveryOverWait": 0,
+          "postToReceipt": {
+            "median": 0.9,
+            "max": 1.2,
+            "count": 24
+          },
+          "delivery": {
+            "median": 0.9,
+            "max": 1.2,
+            "count": 24
+          },
+          "receiptToReady": {
+            "median": 9.7,
+            "max": 15.1,
+            "count": 24
+          }
+        }
+      }
+    },
+    {
+      "name": "2m",
+      "journeys": [
+        "live"
+      ],
+      "launches": 3,
+      "cutLaunches": 0,
+      "counts": {
+        "bytes": 2026526,
+        "mainBytes": 1854430,
+        "lines": 15415,
+        "mermaid": 24,
+        "plantuml": 24,
+        "vegaLite": 24,
+        "drawio": 24,
+        "admonitions": 144,
+        "grids": 24,
+        "tabSets": 24,
+        "tables": 200,
+        "includes": 32,
+        "images": 16,
+        "threads": 400,
+        "threadsInCells": 200,
+        "messages": 799,
+        "references": 0
+      },
+      "sha256": "36efa232286750eaa3ac0f6e360599ab326cb3417ca5643c24a93f3ac1fd15d3",
+      "figures": [
+        {
+          "journey": "live",
+          "key": "keyToPreview",
+          "label": "keystroke in source editor to preview",
+          "limitMs": 100,
+          "median": 223.7,
+          "p95": 245.9,
+          "count": 24,
+          "overThreshold": true
+        }
+      ],
+      "resources": {
+        "childProcesses": [
+          "conhost.exe",
+          "copilot-runtime.exe"
+        ],
+        "cpu": {
+          "live": [
+            {
+              "role": "extension host",
+              "percent": 15.3
+            },
+            {
+              "role": "renderer",
+              "percent": 13.7
+            },
+            {
+              "role": "code other",
+              "percent": 6.2
+            },
+            {
+              "role": "utility",
+              "percent": 0.9
+            },
+            {
+              "role": "main",
+              "percent": 0.6
+            },
+            {
+              "role": "gpu",
+              "percent": 0.5
+            }
+          ]
+        },
+        "memoryAfterOpen": {
+          "extensionHostRssMB": 448.5,
+          "extensionHostHeapMB": 140.4,
+          "webviewHeapMB": 65.6,
+          "webviewElements": 62449,
+          "webviewDomNodes": 180856,
+          "rendererWorkingSetMB": 1348
+        }
+      },
+      "reloads": {
+        "live": [
+          0,
+          0,
+          0
+        ]
+      },
+      "fallbacks": {},
+      "receipts": {
+        "live": {
+          "patches": 24,
+          "withoutReceipt": 0,
+          "withoutReady": 0,
+          "receiptBeforeReady": 24,
+          "slowWithoutEarlyReceipt": 0,
+          "deliveryOverWait": 0,
+          "postToReceipt": {
+            "median": 1.2,
+            "max": 6.9,
+            "count": 24
+          },
+          "delivery": {
+            "median": 1.2,
+            "max": 6.9,
+            "count": 24
+          },
+          "receiptToReady": {
+            "median": 14.5,
+            "max": 21.6,
+            "count": 24
+          }
+        }
+      }
+    }
+  ],
+  "profiles": {},
+  "failures": [],
+  "completedAt": "2026-12-29T05:17:46.706Z"
+}
