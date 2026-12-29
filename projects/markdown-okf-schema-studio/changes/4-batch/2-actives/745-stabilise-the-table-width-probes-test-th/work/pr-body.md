@@ -34,7 +34,7 @@ Grade: 1
 - [x] Changelog: No user-facing change
 - [x] Local gates: `just check` passed before the clean rebase that gave b9c2687
 - [x] Review: at b9c2687
-- [x] CI green at b9c2687; in the manually started run, the real VS Code acceptance job `acceptance (rendering-core)` passes
+- [x] CI green at b9c2687; in the manually started run, the real VS Code acceptance job `acceptance (rendering-core)` passes. Two other jobs of that run, `acceptance (gfm)` and `acceptance (palette-slash)`, timed out waiting for the VS Code window; both passed on `main` and in the earlier run of this change
 
 ## Autonomous decisions
 
