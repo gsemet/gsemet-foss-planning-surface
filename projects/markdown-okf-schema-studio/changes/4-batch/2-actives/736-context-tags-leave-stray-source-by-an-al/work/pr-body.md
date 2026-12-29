@@ -25,7 +25,7 @@ The preview in headless Chromium, light theme:
 
 | Before (fe8faaf) | After (1c6a6a0) |
 | --- | --- |
-| ![Before: a literal closing tag under the note](../evidence/case2-before.png) | ![After: the text and the note only](../evidence/case2-after.png) |
+| ![Before: a literal closing tag under the note](../work/verifier/evidence/case2-before.png) | ![After: the text and the note only](../work/verifier/evidence/case2-after.png) |
 
 ## Changes
 
@@ -53,12 +53,12 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] New or changed tests (the scenario and timing tests fail on the previous code; the depth test pins the existing limit)
+- [x] Requirements: SwRS updated, markers in tests, `just requirements-update` (at 1c6a6a0)
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed on the code of 1c6a6a0, run while the rebase had an unresolved `CHANGELOG.md` conflict
-- [x] Review: approved before the rebase (carried to 1c6a6a0; only `CHANGELOG.md` conflicted)
-- [ ] CI green
+- [x] Review: approved before the rebase and the rebased change approved at 1c6a6a0 (only `CHANGELOG.md` conflicted)
+- [x] CI green at 1c6a6a0 (jobs that only run on `main` are skipped)
 
 ## Internal references
 
