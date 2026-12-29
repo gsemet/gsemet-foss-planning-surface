@@ -1,0 +1,18 @@
+head c104449ca617a1b4286d59994e01cff5ed5d9e52
+✔ the find bar reads the page once, then only the block a change touched
+✔ the matches are those of the page as it is after each change
+✔ a closed bar watches nothing, and opening it again finds the new text
+✔ Next and Previous show the matches around a comment highlight drawn with the bar open
+✔ Next and Previous step from the current match after the page changed around it
+✔ after Next, the count, the note and the Replace all check are about the same matches
+✔ a link check searches a name again only after a Markdown file appears or disappears
+✔ the link discovery of the page takes a kept result
+✔ a click always searches, and its result replaces the kept one
+✔ a link check that ends after a click in another preview does not replace what the click found
+✔ a name whose file can change unnoticed is searched at each link check
+✔ a kept path that no longer exists, an overtaken search and a failed one are searched again
+✔ the number of kept names is limited, and the oldest goes first
+ℹ tests 13
+ℹ pass 13
+ℹ fail 0
+ℹ skipped 0

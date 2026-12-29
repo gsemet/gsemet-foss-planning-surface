@@ -62,7 +62,7 @@ Grade: 2
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` at `4e2742f`
 - [x] Review: approved at `4e2742f`
-- [ ] CI green
+- [x] CI green at `4e2742f`
 
 ## Internal references
 
