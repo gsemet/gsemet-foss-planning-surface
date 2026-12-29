@@ -1,4 +1,21 @@
-# CR-732 on e272a68b2: log blank line restored after the stack driver's rebase
+# CR-732 on f2b88ee27: log blank line restored after the stack driver's rebase
+
+result: done, not pushed; ee1fcf962 -> 9aef60d46, 2ab44dd8b -> 093a49ffb, d62e40f7a -> 2e9ff2a8d (HEAD); same base, 3 commits, no merge commit; tree clean.
+fast gate: the rules name none; `just check` not run (order: low memory). Checks run are listed below.
+open: none
+
+## requirements/tiers/log.md, line 22 (no conflict: the auto-merge dropped a blank line)
+
+- Cause: no blank line before CR-732's `###` heading; the log check failed at line 22 on d62e40f7a.
+- Choice: one blank line added in commit 1, every entry kept (`rebase -i f2b88ee27` with `edit` on commit 1, then `--continue`).
+- range-diff: commits 2 and 3 identical; d62e40f7a..HEAD is that one line.
+
+## Checks at 2e9ff2a8d (raw files in `work/gates/`, `conflict-resolver-*-2e9ff2a8d.txt`)
+
+- `requirements_log.py --check`: passed. `just check-limits` (file size): passed. `just compile`: exit 0.
+- `just requirements-lint`: exit 0; tree still clean.
+
+# Earlier: CR-732 on e272a68b2: log blank line restored after the stack driver's rebase
 
 result: done, not pushed; 8b9dd7fb4 -> 6d9c6e7c1, dfed55afb -> 7d4e33169, 265dfbdd8 -> 02a68e6a8 (HEAD); same base, 3 commits, no merge commit; tree clean.
 fast gate: the rules name none; `just check` not run (order: low memory). Checks run are listed below.
