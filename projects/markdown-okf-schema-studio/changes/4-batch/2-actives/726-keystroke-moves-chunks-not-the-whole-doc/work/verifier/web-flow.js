@@ -32,7 +32,10 @@ function textWith(state) {
 async function start(page, config) {
   await page.evaluate((value) => { window.__cfg = value; return window.__start(value); }, config);
   const frame = await host.shownFrame(page);
-  await frame.waitForSelector("#sphinx-myst-preview-content h1, #sphinx-myst-preview-content h2", { timeout: TIMEOUT_MS });
+  await frame.waitForSelector("#sphinx-myst-preview-content h1, #sphinx-myst-preview-content h2", { timeout: TIMEOUT_MS }).catch(async (error) => {
+    console.log("FRAME:", (await (await host.shownFrame(page)).evaluate(() => document.body.innerText)).slice(0, 600));
+    throw error;
+  });
   return frame;
 }
 
