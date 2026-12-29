@@ -1,43 +1,45 @@
-# CR-747 verification: VERIFIED
+# CR-747 verification: VERIFIED (delta after the stack move)
 
-Head: 802e38f3948b157cc5ce66ea6d2553a01c853d85
+Head: f2b88ee27fa8f3b3c04a14e4d9be9ae99c81c93e
 open: none
 
-PR 900 head = worktree head = the SHA above; base `origin/main` = merge base = `27cd6f626c59abdf3e01f7a5a0ffd6a9869b0dc5` (`git ls-remote`). Worktree clean before and after this pass.
-Every claim below was judged at `802e38f`. Evidence: `verifier/evidence/before-after.md`.
-Targeted tests were run although CI runs them: the CR changes what a check covers and adds one, and the evidence plan asks for it. No `just check`, `just unit` or suite run.
+Old head `802e38f` (VERIFIED) on `27cd6f6`; new head on base `90dea39` (CR-742), pushed to PR 900 (`git ls-remote` `refs/pull/900/head` = worktree HEAD; worktree clean).
+`git range-diff 27cd6f6..802e38f 90dea39..f2b88ee`: one commit, the same added and removed lines; only context differs (`package.json`, `requirements/tiers/log.md`).
+The base changes none of `justfile` or `scripts/`; in `package.json` it only adds one explicit file to `test:breakout`.
+CI: run 52529890429 at this head, all run checks pass (below). Its jobs check out `Merge f2b88ee into cea3e07f`; `cea3e07` is an ancestor of the head, so the tree is the head's.
+No test, gate or `just check` run by this pass. Logs and reports read: `work/scratch/ci-*-f2b88ee*`, `work/gates/verifier-ci-watch-f2b88ee.txt`.
 
 ## Claims
 
-C1 VERIFIED (802e38f). `just --summary` lists no `contracts`; `just contracts` answers ``error: justfile does not contain recipe `contracts` `` (exit 1). `git grep -nE "just contracts|test:contracts|\.contract\.js"` finds only `docs/unit-test-audit.md:12` (the dated table) and `:15` (the new note), `requirements/tiers/log.md:7` and `test/page/tableBreakout.test.ts:164`. `git ls-files "*.contract.ts" "*.contract.js"`: nothing.
+C1 VERIFIED (f2b88ee). `just --summary` in the worktree lists no `contracts`. `git grep -nE "just contracts|test:contracts|\.contract\.js" f2b88ee`: only `docs/unit-test-audit.md:12` and `:15`, `requirements/tiers/log.md:16`, `test/page/tableBreakout.test.ts:164`. `git ls-files "*.contract.ts" "*.contract.js"`: nothing.
 
-C2 VERIFIED (802e38f). `uv run --no-sync ... python -m pytest test/build/test_check_runner.py -k "recipe or start_only_after_compile"`: `3 passed, 28 deselected` (17 steps, `unit` and `security` alone after `compile`, read from the real justfile). The whole file runs in `release-tests`: `check: release-tests passed` in CI `static` (job 162494606231) and `static-windows` (162494606580).
+C2 VERIFIED (f2b88ee). `test_check_runner.py` runs in `release-tests`: `check: release-tests passed` in CI `static` (job 162520324209, 103.3 s) and `static-windows` (162520324846, 205.4 s).
 
-C3 VERIFIED (802e38f). `work/gates/check.log`: the summary has 17 rows, none `contracts`, and ends `check: passed`. Driver's note: `before first push at 802e38f: just check: pass`; the step logs are dated 13:26 to 13:37, after the commit (13:26:45). CI `static` at the head: same, no `contracts` row (the base job 162414388432 had `check:   contracts passed 0.6 s`).
+C3 VERIFIED (f2b88ee). The `just ci-static checks` summaries of both jobs have no `contracts` row and end `check: passed`, `ci-static: passed`. The local `just check` summary with 17 rows is carried from 802e38f: the move changes neither `justfile` nor `scripts/`.
 
-C4 VERIFIED (802e38f). `just sphinx-check` run here: `304 passed in 141.85s`, exit 0; `out/reports/contract/tests-sphinx.xml` rewritten with `tests="304" failures="0"`. CI base and head reports: 304 and 304. The number in the PR is for the description pass.
+C4 VERIFIED (f2b88ee). CI `static`: `uv run ... pytest sphinx/tests/... --junitxml=out/reports/contract/tests-sphinx.xml`, `304 passed`; `static-windows`: `304 passed`.
 
-C5 VERIFIED (802e38f). `node --test out/test/site/howWeTest.test.js`: all pass. `git diff origin/main..HEAD -- test/site/howWeTest.test.ts` is empty.
+C5 VERIFIED (f2b88ee). CI unit JUnit, Linux and Windows: `howWeTest.test.js` 13 cases, all passed (the base changed two lines of `docs/how-we-test.md`). The CR's diff does not touch `test/site/howWeTest.test.ts`.
 
-C6 VERIFIED (802e38f). `node --test out/test/build/testSuitePatterns.test.js`: 4 pass. The same compiled test against the base runner (27cd6f6): 3 fail, first one `0 !== 1` with `tests 0` (the base exits 0). Own patterns, real runner: `t/*.test.js` (wrong extension) and `old/**/*.test.mjs` (moved folder) exit 1 with `node-test: no test file matches "<pattern>" (suite unit)`; base: exit 0, `tests 0`. A moved explicit file exits 1 at both.
+C6 VERIFIED (f2b88ee). CI unit JUnit, Linux and Windows: `testSuitePatterns.test.js` 4 cases, all passed. The failure of the new test on the base runner is carried from 802e38f: runner and test are unchanged.
 
-C7 VERIFIED (802e38f). Own run: `t/a.test.mjs` with `t/gone/*.test.mjs`: exit 1, only the empty one named, no marker file (the base ran `a` and exited 0). Two empty around one matching: two lines, nothing ran. The new test's S2 case passes at the head and fails on the base.
+C7 VERIFIED (f2b88ee). The S2 case (one matching, one empty pattern, nothing ran) is among the 4 passed. Own run carried from 802e38f: `scripts/node-test.mjs` unchanged by the move.
 
-C8 VERIFIED (802e38f). Own run: `{t,gone}/**/*.test.mjs`: exit 0, both files ran, as with plain `node --test`. CI JUnit at the head: the four new cases `passed` in `static-unit` (job 162494606134) and `static-windows-unit` (162494606305).
+C8 VERIFIED (f2b88ee). The S3 case (braces and `**`) is among the 4 passed on Linux (`static-unit`, job 162520324511) and Windows (`static-windows-unit`, 162520324759).
 
-C9 VERIFIED (802e38f). `node --test out/test/build/testFileLimit.test.js` (run with howWeTest, 19 tests in all): 19 pass, 0 fail, 0 skipped. Its source diff against the base is empty.
+C9 VERIFIED (f2b88ee). CI unit JUnit, both systems: `testFileLimit.test.js` 6 cases, all passed; the CR does not change its source.
 
-C10 VERIFIED (802e38f). CI JUnit, base push run 52498585349 (27cd6f6) against PR run 52522323852: unit 9417 -> 9421 on Linux and on Windows, the only names added are the four new tests, none removed, skipped 554 both sides; security 222 -> 222; clip-kit 70 -> 70. The one `failure` element in the unit report is a `todo` test (CR 617), the same on the base. The numbers in the PR are for the description pass.
+C10 VERIFIED (carried from 802e38f: the CR removes no test and its patch is unchanged; the counts against the base there were unit +4, security and clip-kit equal). At f2b88ee the unit report holds 9460 cases on each system, 556 skipped; its one `failure` element is the `todo` CR 617 test. The numbers in the PR body are those of 802e38f.
 
-C11 VERIFIED (802e38f). `just check` passed on this head, which sits on `origin/main` (C3). `gh pr checks 900`: every run check passes (`checks`, `static`, `static-unit`, `static-windows`, `static-windows-unit`, `security`, `embed`, `equality` 1 to 4, `visual` 1 to 4, `viewer-graph`, `report`, `visual-scope`); the real VS Code jobs are skipped on a PR.
+C11 VERIFIED (f2b88ee). `gh pr checks 900 --watch`, exit 0: `checks`, `static`, `static-unit`, `static-windows`, `static-windows-unit`, `security`, `embed`, `equality` 1 to 4, `visual` 1 to 4, `viewer-graph`, `report`, `visual-scope` pass; the real VS Code jobs are skipped on a PR. No local `just check` is recorded at f2b88ee (the last is `before first push at 802e38f: just check: pass`); CI runs its steps at this head in `static`, `static-unit` and `security`.
 
 ## Beyond the criteria
 
-- Runner against plain `node --test`, 16 cases (backslashes, absolute path, `./`, letter case on Windows, dot folder, extglob, `--option=value`): the head accepts what Node runs and refuses what Node runs nothing for. A folder argument is refused (the base also exited 1).
-- One difference, documented in DELIV-054 and in the PR: an option's value given as a separate argument (`--test-name-pattern a`) is now refused. Every pattern of every `package.json` script matches files today, and no script passes such an option.
-- Spec sections outside the criteria, read in the diff: DELIV-054 (S1 to S3, markers in code and tests), DELIV-024 and DELIV-048, the log entry, the documents; no `CHANGELOG.md` or `.github` change.
+- Every explicit test file named in a `package.json` script has a source at f2b88ee (50 files, the base's new `dropNoticeInChromium.test.ts` included).
+- Carried from 802e38f: the runner against plain `node --test`, and the reading of the spec sections outside the criteria.
 
 ## Notes, no verdict effect
 
-- The check is per pattern, as specified: one emptied folder of the `test:unit` brace list still passes unseen (`{t,gone}/**` is accepted).
-- `AGENTS.md:51` still describes `test/` as "unit, contract, integration and visual tests"; no contract test is in `test/`. Stale since 2026-10-27; the specification does not name this line.
+- The PR body still states its local gates, review and CI proofs at `802e38f`, which is not in the new head's history (`$CHANTIER ship` reports lines 47 to 49). Not judged here; the description pass at `802e38f` does not cover this head.
+- The check is per pattern, as specified: one emptied folder of a brace list still passes unseen.
+- `AGENTS.md` still describes `test/` as holding contract tests; the specification does not name that line.
