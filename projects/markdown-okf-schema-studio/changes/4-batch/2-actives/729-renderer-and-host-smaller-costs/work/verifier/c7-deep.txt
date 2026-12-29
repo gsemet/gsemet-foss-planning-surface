@@ -1,0 +1,18 @@
+head <div> x 16000        rendered {"ms":1095,"renderDiagnostics":[],"pageDiagnosticsInHtml":0,"markers":[],"tags":255,"lastLineShown":false,"bytes":3648}
+head   record diagnostics [{"code":"truncated-depth","message":"Cut content nested too deeply for the preview."}]
+head <span> x 16000       rendered {"ms":250,"renderDiagnostics":[],"pageDiagnosticsInHtml":0,"markers":[],"tags":253,"lastLineShown":false,"bytes":4162}
+head   record diagnostics [{"code":"truncated-depth","message":"Cut content nested too deeply for the preview."}]
+head <p> x 16000          rendered {"ms":233,"renderDiagnostics":[],"pageDiagnosticsInHtml":0,"markers":[],"tags":31999,"lastLineShown":true,"bytes":576801}
+head   record diagnostics []
+head <li> x 16000         rendered {"ms":216,"renderDiagnostics":[],"pageDiagnosticsInHtml":0,"markers":[],"tags":16000,"lastLineShown":true,"bytes":320794}
+head   record diagnostics []
+head <details> x 16000    rendered {"ms":205,"renderDiagnostics":[],"pageDiagnosticsInHtml":0,"markers":[],"tags":254,"lastLineShown":false,"bytes":5684}
+head   record diagnostics [{"code":"truncated-depth","message":"Cut content nested too deeply for the preview."}]
+head :::{note} x 2000     rendered {"ms":621,"renderDiagnostics":["myst-diagnostic"],"pageDiagnosticsInHtml":0,"markers":[],"tags":254,"lastLineShown":false,"bytes":117719}
+head   record diagnostics [{"code":"truncated-depth","message":"Cut content nested too deeply for the preview."},{"code":"truncated-depth","message":"Cut content nested too deeply for the preview."}]
+base <div> x 16000        ERROR RenderError Maximum call stack size exceeded
+base <span> x 16000       ERROR RenderError Maximum call stack size exceeded
+base <p> x 16000          ERROR RenderError Maximum call stack size exceeded
+base <li> x 16000         ERROR RenderError Maximum call stack size exceeded
+base <details> x 16000    ERROR RenderError Maximum call stack size exceeded
+base :::{note} x 2000     ERROR RenderError Maximum call stack size exceeded

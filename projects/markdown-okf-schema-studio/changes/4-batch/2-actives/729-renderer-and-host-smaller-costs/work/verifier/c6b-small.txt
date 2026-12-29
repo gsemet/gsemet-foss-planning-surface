@@ -1,0 +1,4 @@
+head {"500":{"median":60,"min":54},"2000":{"median":202,"min":110}}
+base {"500":{"median":42,"min":34},"2000":{"median":307,"min":247}}
+head {"500":{"median":41,"min":33},"2000":{"median":130,"min":117}}
+base {"500":{"median":38,"min":31},"2000":{"median":226,"min":187}}
