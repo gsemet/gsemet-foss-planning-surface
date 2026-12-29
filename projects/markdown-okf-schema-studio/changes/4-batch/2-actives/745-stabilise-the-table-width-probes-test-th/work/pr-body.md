@@ -32,9 +32,9 @@ Grade: 1
 - [x] New or changed tests: the old table width test fails when an extra layout pass is forced, the new one passes; it still fails on both defects it guards
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just check` passed at 1fe58de47
-- [x] Review: at ea11446b2 on the uncommitted change, committed as 1fe58de47
-- [ ] CI green
+- [x] Local gates: `just check` passed before the clean rebase that gave b9c2687
+- [x] Review: at b9c2687
+- [x] CI green at b9c2687; in the manually started run, the real VS Code acceptance job `acceptance (rendering-core)` passes
 
 ## Autonomous decisions
 
