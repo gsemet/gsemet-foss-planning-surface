@@ -1,0 +1,20 @@
+The scenario's Copilot `close` section on a prepared state (CLI in-process, made-up transcript,
+missing usage command). The batch is claimed on Claude Code, then `host` is set to `copilot`.
+Paths are left out.
+
+CR head 51d3b37, only `host` rewritten (what scenario/run_scenario.py does)
+  claim: {"transcript": "uuid-foreman", "host": "claude"}
+  close             -> exit 0, "Total: $0.01, no budget"
+  close --unpriced  -> exit 2, "the flag covers only a batch whose final cost cannot be priced, ..."
+
+CR head 51d3b37, `host` and the claim's host both rewritten
+  close             -> exit 2, "its final cost cannot be priced (... not found: chantier needs uv ...)"
+  close --unpriced  -> exit 0, "Spent: unknown: copilot-session-usage cannot run: uv is not found"
+
+origin/main 27bee4c, only `host` rewritten
+  claim: {"transcript": "uuid-foreman"}            (claims hold no host there)
+  close             -> exit 2, "its final cost cannot be priced (...)"
+  close --unpriced  -> exit 0, "Spent: unknown: copilot-session-usage cannot run: uv is not found"
+
+A T3 Code thread id in the outer environment changes nothing: with CHANTIER_HOST=claude set, as in
+the scenario's World.env, the claim records `claude`.

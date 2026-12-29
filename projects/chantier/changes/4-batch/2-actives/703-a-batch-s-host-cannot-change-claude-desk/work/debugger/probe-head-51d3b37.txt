@@ -1,0 +1,14 @@
+code under test: C:\Users\gaeta\Projets\chantier.worktrees\batch-38-CR-703\skills\chantier\scripts\cli\src\chantier\__init__.py
+claims after `foreman transcript`: [{'transcript': 'uuid-foreman', 'since': '2026-12-29T01:42:29Z', 'host': 'claude'}]
+`close ` -> exit 0
+    Total: $0.01, no budget
+`close --unpriced` -> exit 2
+    error: cannot close batch-01 with --unpriced: the flag covers only a batch whose final cost cannot be priced, and this one's can (or it has nothing to price); run `chantier close` without it. Nothing was deleted.
+.claims after `foreman transcript`: [{'transcript': 'uuid-foreman', 'since': '2026-12-29T01:42:31Z', 'host': 'claude'}]
+`close ` -> exit 2
+    error: cannot close batch-01: its final cost cannot be priced (`C:\Users\gaeta\AppData\Local\Temp\pytest-of-gaeta\pytest-44327\test_copilot_close_claims_too_0\missing-session-usage` not found: chantier needs uv to run co
+    Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+`close --unpriced` -> exit 0
+    Spent: unknown: copilot-session-usage cannot run: uv is not found
+.
+2 passed in 8.08s
