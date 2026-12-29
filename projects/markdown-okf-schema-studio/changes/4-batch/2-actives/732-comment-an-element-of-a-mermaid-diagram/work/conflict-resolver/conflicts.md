@@ -1,25 +1,27 @@
-# CR-732 rebase onto a3626473 (from 980b9446)
+# CR-732 rebase onto origin/main ea11446b, own commits only (a3626473..8d767cda)
 
-result: done, not pushed; 291ae105 -> 5976ef33, a66b6209 -> bbec3457 (second one identical by range-diff); tree clean.
-fast gate: the rules name none; `just check` not run (brief: low memory). Checks actually run are listed below.
+result: done, not pushed; 5976ef33 -> 639a10b4, bbec3457 -> 6b9af567, 8d767cda -> 8a2942a7 (HEAD); no merge commit; tree clean.
+fast gate: the rules name none; `just check` not run (order: low memory). Checks run are listed below.
 open: none
 
 ## CHANGELOG.md, "Unreleased" (only conflict, commit 1)
 
-- Sides: base added the CR-724, CR-726, CR-737 and CR-735 entries; the commit added the CR-732 entry at the same place.
-- Choice: kept all, CR-732 first (newest first), then the base's six lines, then CR-731 and older unchanged.
+- Sides: main has no line at this place; the commit's side held the CR-732 entry plus the two CR-724 entries of its old base.
+- Choice: kept the CR-732 entry, first; left the two CR-724 entries out (not on main, left out by the Foreman's order). Main's entries are unchanged.
 
-## Auto-merged files changed on both sides
+## Nothing of CR-724
 
-- `src/core/render/renderPipeline.ts`: CR-726 (chunked `html` getter, `withStage`) and CR-732 (`diagramFiles`) both kept. `withStage` carries the stage with `diagramFiles`. A cached chunk re-reads its diagram file through the recording context (`verificationsStillMatch`), so the file is still recorded (by code reading, no test written).
-- `.agents/glossary/common.md`, `requirements/tiers/strs/diagrams/StRS-MDOKFSTUDIO-DIAG-007.md`, `requirements/tiers/log.md`: each holds the commit's change on top of the base.
+- `git diff 8d767cda HEAD --name-only` lists exactly the files of CR-724's three commits; CHANGELOG.md and the requirements log are the only ones this CR also touches.
+- Against origin/main: 57 files, no added line names CR-724, no difference in CR-724's own files.
+- range-diff: commits 2 and 3 identical; commit 1 differs only by the two CR-724 changelog lines.
 
-## Checks at bbec3457
+## Checks at 8a2942a7
 
-- `uv run --no-sync --group requirements python scripts/requirements_log.py --check requirements/tiers/log.md`: passed; blank lines around headings: none missing.
-- `just check-limits`: passed (2223 files, 0 on the size baseline).
-- `just requirements-lint` (strict): exit 0, nothing refused. Non-blocking: title-length warnings on EDIT-139 and EDIT-140 (not this CR's files); okfreq W2/W12 warnings. Raw: `work/gates/conflict-resolver-requirements-lint-bbec3457.txt`.
-- `just compile`: exit 0.
-- `node scripts/node-test.mjs unit <11 files>`: 128 pass, 0 fail (renderPipeline, incrementalRender, chunkedRenderEqualsWhole, diagramKindsNested, diagramTarget, sharedRenders, webview.chunkedContent, diagramFileComments, commentWorkerHosts, diagramCreate, commentBoxes). Raw: `work/gates/conflict-resolver-narrow-tests-2-bbec3457.txt`.
-- `conflict-resolver-narrow-tests-bbec3457.txt` is my first, wrong invocation (bare `node --test`, without the project runner: `markdown-it/lib/common/utils.js` not found). It is not a result.
-- A local pass of commentWorkerHosts says nothing about the CI timer leak of the pending 4th round, which was not touched.
+- `uv run --no-sync --group requirements python scripts/requirements_log.py --check requirements/tiers/log.md`: passed (CR-732 entry is a `###` under `## 2026-12-29`).
+- `just requirements-lint`: exit 0, coverage files not stale, so no `just requirements-update` and no extra commit. Title-length warnings on EDIT-139 and EDIT-140 (not this CR's). Raw: `work/gates/conflict-resolver-requirements-lint-8a2942a7.txt`.
+- check-types not run: no source file conflicted or merged (origin/main's tree equals the old base without CR-724, whose only `src/` file this CR does not touch).
+
+## Earlier rebase, onto a3626473 (from 980b9446), for history
+
+- 291ae105 -> 5976ef33, a66b6209 -> bbec3457. Only conflict: CHANGELOG.md, all entries kept.
+- `src/core/render/renderPipeline.ts` auto-merged: CR-726 chunked `html` getter and CR-732 `diagramFiles` both kept.
