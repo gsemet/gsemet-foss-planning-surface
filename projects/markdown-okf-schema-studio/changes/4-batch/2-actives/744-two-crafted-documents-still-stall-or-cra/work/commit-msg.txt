@@ -1,0 +1,7 @@
+fix(render): crafted documents no longer stall or crash the preview
+
+Opening a few crafted documents now shows a page instead of holding the preview
+for a long time or failing with an error. Content nested too deep is cut with
+the usual marker.
+
+Assisted-by: Claude:Sonnet-5.6
