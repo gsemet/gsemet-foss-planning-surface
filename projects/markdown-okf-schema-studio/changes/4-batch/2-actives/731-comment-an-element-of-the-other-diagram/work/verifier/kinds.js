@@ -6,7 +6,8 @@ const P = require("./probe.js");
 const { HOVER, PICKED, COMMENT, settle, click, escape, withStudio } = P;
 const WT = "C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-16-CR-731";
 const out = (...a) => console.log(...a);
-const fixtureFence = (file, kind) => fs.readFileSync(`${WT}/test/visual/fixtures/${file}`, "utf8").replace(/\r\n/g, "\n")
+const VEGA = ["```vega-lite", JSON.stringify({ data: { values: [{ a: "x", b: 3 }, { a: "y", b: 5 }] }, mark: "bar", width: 300, height: 120, encoding: { x: { field: "a", type: "nominal" }, y: { field: "b", type: "quantitative" } } }), "```"].join("\n");
+const fixtureFence = (file, kind) => kind === "vega-lite" ? VEGA : fs.readFileSync(`${WT}/test/visual/fixtures/${file}`, "utf8").replace(/\r\n/g, "\n")
   .match(new RegExp("^```" + kind + "\\n[\\s\\S]*?\\n```$", "m"))[0];
 
 test("kinds", { timeout: 600000 }, async (t) => {
