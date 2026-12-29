@@ -1,23 +1,32 @@
-# CR-746 stack rebase onto CR-749 (2b3a95599)
-result: done, two commits e1673957e and bbb2f9da4 on 2b3a95599, messages kept, not pushed
-fast gate: the rules name none (brief: no `just check`, low memory); run instead, at bbb2f9da4, all exit 0:
-`just requirements-lint` (2 title-length warnings, EDIT-139 and EDIT-140); `requirements_log.py --check requirements/tiers/log.md`; `npm run check:limits`; `npm run compile`
-`node scripts/node-test.mjs unit` on e2eGroups, sampleInsertion, slashMenu, editActions, blockEditorInChromium (out/test/...): 275 pass, 0 fail, 0 skipped
+# CR-746 rebase off CR-749, onto origin/main (fe8faaf1a)
+result: done, two commits 3aaae65fd and c1fcadab8 on fe8faaf1a, messages kept, tree clean, not pushed
+fast gate: the rules name none (brief: no `just check`, low memory); run instead, at c1fcadab8, all exit 0:
+`uv run --no-sync --group requirements python scripts/requirements_log.py --check requirements/tiers/log.md`; `node scripts/check-file-sizes.mjs`
+`npm run compile`; `just requirements-lint` (warnings only); `npm run bundle`
+`node scripts/node-test.mjs unit --test-concurrency=1` on e2eGroups, sampleInsertion, slashMenu, editActions, blockEditorInChromium (out/test/...): 275 pass, 0 fail, 0 skipped
 open: none
 
-## CHANGELOG.md, "Unreleased"
-- HEAD had the CR-749, CR-744 and CR-732 lines; 0d8a873df added two CR-746 lines at the same place.
-- Choice: kept all, the CR-746 lines on top (newest first).
+## CHANGELOG.md, "Unreleased" (conflict, first commit)
+- HEAD (main) had nothing at this place; e1673957e's side held its two CR-746 lines and the CR-749 line.
+- Choice: kept the two CR-746 lines above main's entries, dropped the CR-749 line. Against main the file only adds the two lines.
 
-## test/site/e2eGroups.test.ts, scenario count
-- Both sides said 587 from a base of 585: HEAD added 2 (CR-732), 0d8a873df added 2 (CR-746, v60 and v61).
-- Choice: 589, HEAD's sentence followed by the CR-746 term (the sentences were otherwise identical). The test passes against the actual SCENARIOS at this head.
+## requirements/tiers/log.md (no conflict reported, edited)
+- `merge=union` carried CR-749's DIAG-022 section in with the CR-746 section. CR-749 is not on main: removed that section, in the first commit.
+- The second commit replayed unchanged (range-diff `=`).
 
-## requirements/tiers/log.md (auto-merged, edited)
-- Added the missing blank line before the CR-746 heading (line 13), in the first commit.
+## test/site/e2eGroups.test.ts (no conflict, unchanged)
+- CR-749 did not touch this file: 589 is main's 587 plus CR-746's 2 (v60, v61). The brief's premise that 589 counted CR-749 additions does not hold; the test passes at this head.
+
+## Checked for other CR-749 content
+- docs/user/charts.md: only CR-746's sentence differs from main.
 
 ## Not run
 - `just check`, the rest of the unit suite, visual captures, browser-build type check (`check:browser`).
+
+# Earlier rebase (stack, onto CR-749 2b3a95599; commits e1673957e and bbb2f9da4)
+- CHANGELOG.md: kept the CR-749, CR-744, CR-732 and both CR-746 lines.
+- e2eGroups.test.ts: 589, main's sentence followed by the CR-746 term.
+- log.md: auto-merged; added the missing blank line before the CR-746 heading.
 
 # Earlier rebase (onto origin/main, cea3e07f6 -> d33f7dfee)
 - CHANGELOG.md: kept the CR-743 line and both CR-746 lines. log.md and editModeStyles.ts auto-merged, both sides present.
