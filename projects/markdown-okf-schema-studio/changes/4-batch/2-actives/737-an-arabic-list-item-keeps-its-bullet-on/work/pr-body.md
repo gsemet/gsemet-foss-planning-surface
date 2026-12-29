@@ -27,6 +27,24 @@ In a list mixing Arabic or Hebrew and English items, a right-to-left item had it
 
 Right-to-left list items change place; left-to-right items do not move. Files exported before must be exported again. The first lines of a page flow around the toolbar, so a right-to-left item there ends a little before the others, as a right-to-left paragraph already does.
 
+Lists at 900 px:
+
+| Before (2308f56) | After (a847d01) |
+| --- | --- |
+| ![before, lists at 900 px](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/0b9e38b245bb1ce67a7b9e778e944961c0c291d4/before-lists-900.png) | ![after, lists at 900 px](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/0b9e38b245bb1ce67a7b9e778e944961c0c291d4/after-lists-900.png) |
+
+Lists at 460 px (nothing scrolls sideways):
+
+| Before (2308f56) | After (a847d01) |
+| --- | --- |
+| ![before, lists at 460 px](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/0b9e38b245bb1ce67a7b9e778e944961c0c291d4/before-lists-460.png) | ![after, lists at 460 px](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/0b9e38b245bb1ce67a7b9e778e944961c0c291d4/after-lists-460.png) |
+
+Code, table and formula in a right-to-left item, at 900 px:
+
+| Before (2308f56) | After (a847d01) |
+| --- | --- |
+| ![before, other blocks of an item](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/0b9e38b245bb1ce67a7b9e778e944961c0c291d4/before-blocks-900.png) | ![after, other blocks of an item](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/0b9e38b245bb1ce67a7b9e778e944961c0c291d4/after-blocks-900.png) |
+
 ## Blast radius
 
 - **2**: the sanitizer and the preview style sheet are used by every rendered page; a plain revert restores the previous behaviour.
@@ -40,7 +58,7 @@ Grade: 2
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at a847d01
 - [x] Review: independent review approved at c4aaacb, committed as a847d01
-- [ ] CI green
+- [x] CI green at a847d01
 
 ## Autonomous decisions
 
