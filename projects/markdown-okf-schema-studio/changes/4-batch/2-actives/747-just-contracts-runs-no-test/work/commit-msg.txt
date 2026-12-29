@@ -1,0 +1,7 @@
+build: fail a test suite whose pattern matches no file
+
+The contracts check of just check ran no test and always passed, so it
+is removed. A suite whose file pattern matches nothing now fails and names
+the pattern, so a moved or deleted test file cannot empty it unseen.
+
+Assisted-by: Claude:Sonnet-5.6
