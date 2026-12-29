@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "The HTML writer no longer crashes on context tags",
+  "summary": "Specified, with questions open. Two crashes found: one needs context tags, is already fixed on main by CR-729 and only lacks a test; the other is still open on main and has a small fix. To decide: include the second one, and whether the tests may be public.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "1f4e1c6ddc31be70b49f62895089d850ba6b3c61c8d433ff9487a22cd951c9d5",
+    "intake/request.md": "8def6987c3133a15e33df30917e97bb840fd50000fc6ee0375541dee817a043e"
+  },
+  "summarized": "2026-12-29T10:11:36Z"
+}

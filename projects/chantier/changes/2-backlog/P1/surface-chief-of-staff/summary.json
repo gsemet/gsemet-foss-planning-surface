@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "title": "A Chief of Staff above the projects, a Site Manager in each",
-  "summary": "Two stacked CRs, merged last in the batch: rename the per-project Chief of Staff to Site Manager, then add a Chief of Staff above all projects. The Board brings it only important events; it relays the user's orders, a launch included. Merges, releases and the grill stay with the Site Manager.",
+  "title": "Rename the per-project Chief of Staff to Site Manager",
+  "summary": "First of two stacked CRs, merged last in the batch. Today's per-project Chief of Staff becomes the Site Manager everywhere: command, cards, messages, titles, Board, docs. Its work does not change. No alias, but old batches and costs stay readable. It frees the name for the new multi-project role.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "3b0dc5023de82dc01eec3c31ab0a27b95d4436ac8891c62d6146b67865314ce5",
-    "02-answers.md": "0dbcdfdd1f790c6a7ffad1c370078e7362a8e81ef3e9d90ec0a5cdf931847fe3",
-    "03-change-spec.md": "cbfaf1958cc23ca2ac52c82a66c4f543c8e8af398357d4795232cf74112276fc",
+    "02-answers.md": "22d67393884666ac6e88d70a4e55cb73280cbe6bf359ef260f36c54b8af10f8f",
+    "03-change-spec.md": "268390f0fea881b19143c5827d6208822e18685b5e44705996d8607b11bd45d7",
     "intake/captain-mode-request.md": "b7c5b417b78e1202e3ac5d2e18e7dc680859ee6103559bc6d93b1305f7152c21",
     "intake/request.md": "03d699561f98abff4f43381b3ea458a9592e89ad3dc31e80430e1d442cb1227b"
   },
-  "summarized": "2026-12-29T09:35:00Z"
+  "summarized": "2026-12-29T10:11:15Z"
 }
