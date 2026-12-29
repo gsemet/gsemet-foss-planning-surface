@@ -53,11 +53,11 @@ Grade: 2. Every parsed document goes through the patched parser and the unclosed
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check`
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code), at 5968eef
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at 5968eef
+- [x] Review: passed at 5968eef
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
