@@ -1,0 +1,12 @@
+perf: remove six smaller costs of the preview and its host
+
+A long line with a dollar sign, thousands of footnotes and, in the Auto
+width mode, a page of many tables no longer hold the preview for seconds.
+The first edit after a pause is quick while the preview stays visible, and
+a render no longer starts Git to read the comment author name, which now
+also comes from the global Git configuration.
+
+Documents with thousands of unclosed or nested tags render instead of
+failing, content nested too deep being cut with the usual marker.
+
+Assisted-by: Claude:Sonnet-5.6
