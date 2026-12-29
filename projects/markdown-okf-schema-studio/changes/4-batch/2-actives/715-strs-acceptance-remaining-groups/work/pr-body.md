@@ -12,13 +12,7 @@ scenario coverage: 108 use cases, 184 paths tested and accepted, 0 waived; 3366 
 
 It fails, naming the file, the requirement and the scenarios, on a use case path with no test or no acceptance, on a use case that declares no paths, and on a behaviour scenario with no test. A waived use case and a behaviour exempt from markers pass.
 
-A waived use case now shows "waived" and the reason under both columns (no shipped use case is waived; this page is drawn from a prepared bundle):
-
-<!-- screenshot: waived page -->
-
-The home of the site, built from the real requirements:
-
-<!-- screenshot: home figures -->
+A waived use case now shows "waived" and the reason under both columns, and the home of the site counts every use case as covered (screenshots under Impacts).
 
 | Figure | Before | After |
 | --- | --- | --- |
@@ -41,6 +35,14 @@ The home of the site, built from the real requirements:
 - The command-line requirements report counts retired behaviours and therefore shows 106 of 108 use cases covered; the site shows 108.
 - No change to the extension: nothing under `src/`.
 
+At 992655b, a waived use case (no shipped use case is waived; this page is drawn from a prepared bundle):
+
+![Page of a waived use case](https://github.com/user-attachments/assets/51938356-2b07-4d1a-8f1f-833177608e85)
+
+At 992655b, the home of the site built from the real requirements:
+
+![Figures of the site home](https://github.com/user-attachments/assets/43f7edfd-807c-45d3-bef7-5834d8ae9b50)
+
 ## Blast radius
 
 - **2**: several features or shared code; revert is possible but needs checks or follow-ups.
@@ -49,13 +51,15 @@ Grade: 2. It changes a check every pull request runs; a revert restores the form
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] New or changed tests (they fail on the previous code): the check and the waived page, at 992655b
+- [x] Requirements: one SwRS added, two corrected, markers in code and tests, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates: `just check` passed at 992655b
+- [x] Review: approved, committed as 992655b
 - [ ] CI green
 
 ## Internal references
 
 CR-715 (batch-16). Stacked on the branch `chantier/batch-16/cr-709-editing-scenarios-a-test-for-each-unmark`.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

@@ -214,7 +214,8 @@ const NEVER = [
   ["state", "concurrent region", "g.statediagram-cluster.statediagram-state g.divider rect, g.statediagram-cluster[data-id*=\":region\"] rect, g.divider rect", "corner"],
 ];
 
-test(`probe ${THEME}`, { timeout: 900000 }, async (t) => {
+module.exports = { DIAGRAMS, KEYS, DOCUMENT, HOVER, PICKED, ANY_OUTLINE, COMMENT, BOX, HIGHLIGHT, settle, rects, drawn, move, click, escape, rectsOf, changed, withStudio, nodeSel, arrowSel, groupSel, fences };
+if (require.main === module) test(`probe ${THEME}`, { timeout: 900000 }, async (t) => {
   fs.mkdirSync(EVIDENCE, { recursive: true });
   await withStudio(t, DOCUMENT, {}, KEYS.length, THEME, async (page, frame) => {
     out("render states:", await frame.evaluate(() => Array.from(document.querySelectorAll(".myst-mermaid-diagram"), (e) => e.getAttribute("data-render-state")).join(" ")));
