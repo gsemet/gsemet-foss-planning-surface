@@ -1,0 +1,11 @@
+STEP load | equals the whole render | content sha 7417cea1ab98 | 301 chunks, 387071 chars | built from chunks true | pictures pic-a.png | 6 diagnostics
+STEP one word | equals the whole render | content sha c77200acd95c | 301 chunks, 387075 chars | built from chunks true | pictures pic-a.png | 6 diagnostics
+STEP file pic-b added | equals the whole render | content sha 48a78d24c3ac | 301 chunks, 387075 chars | built from chunks true | pictures pic-a.png,pic-b.png | 4 diagnostics
+STEP files pic-c and pic-e added, one word | equals the whole render | content sha e87921977905 | 301 chunks, 387080 chars | built from chunks true | pictures pic-a.png,pic-b.png,pic-c.png,pic-e.png | 0 diagnostics
+STEP file pic-a removed, one word elsewhere | DIFFERS | content sha 953e8b8a57e5 | 301 chunks, 387083 chars | built from chunks true | pictures pic-b.png,pic-c.png,pic-e.png | 3 diagnostics
+STEP new block with a picture | DIFFERS | content sha f3f8a37c497e | 301 chunks, 387119 chars | built from chunks true | pictures pic-b.png,pic-c.png,pic-d.png,pic-e.png | 3 diagnostics
+STEP file pic-d removed | DIFFERS | content sha b11502366122 | 301 chunks, 387119 chars | built from chunks true | pictures pic-b.png,pic-c.png,pic-e.png | 6 diagnostics
+STEP block removed | DIFFERS | content sha 28ef9e8c2905 | 301 chunks, 387091 chars | built from chunks true | pictures pic-b.png,pic-c.png,pic-e.png | 3 diagnostics
+STEP file pic-a back | equals the whole render | content sha 0faf5422200a | 301 chunks, 387095 chars | built from chunks true | pictures pic-a.png,pic-b.png,pic-c.png,pic-e.png | 0 diagnostics
+STEP file pic-b removed | DIFFERS | content sha 19ccf13ca902 | 301 chunks, 387095 chars | built from chunks true | pictures pic-a.png,pic-c.png,pic-e.png | 3 diagnostics
+failed steps: 5; worker renders 10, fallback 0
