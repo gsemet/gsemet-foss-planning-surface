@@ -1,15 +1,25 @@
-# CR-744 rebase onto origin/main (cea3e07f6)
-Result: done, one commit replayed, 5968eef -> 976f69fda248c2ffd1473d4480fa32eedc31ba76; not pushed; worktree clean.
-Fast gate: `just check` at 976f69fda: FAILED (exit 1) on release-tests and security; every other step passed, unit included.
-- release-tests: `FAILED test/build/test_review_skill.py::test_watch_refuses_a_missing_file_before_any_wait` (took 5.6 s, limit 4 s, under load; 1083 others passed); rerun alone: passed.
-- security: 221 of 222 pass; `builtPackage.test.js` "network use in the shipped code" lists only four files under `out/private/verifier/{base,head}/` (the Verifier's leftover copies, untracked; left in place).
-Also run: `just requirements-lint` exit 0; `npm run compile` exit 0.
-Full output: `work/gates/conflict-resolver-check-976f69fda.txt`.
+# CR-744 rebase onto origin/main (fa2bc1ad7)
+Result: done, no conflict, 976f69fda -> aa1ac6ef4181807f07ac142a4b0718b6a1933198; not pushed.
+NOT CLEAN: `requirements/tiers/log.md` has one blank line STAGED, not committed. Amend it in (`commit --amend --no-edit`) before the push.
+Fast gate, as run: `just requirements-lint` on aa1ac6ef4 alone: exit 1, "requirements-log: line 13: a heading needs exactly one blank line before it".
+With the staged line: `just requirements-lint` exit 0; `fnm exec -- npm.cmd run compile` exit 0.
+`just check` and tests: not run (order of the launching agent: low memory, CI is the gate).
 open: none
 
-## CHANGELOG.md, "Unreleased"
-Both sides added one line at the top of the list. Kept both: CR-744 first (newest), then CR-743. No other line changed.
+## requirements/tiers/log.md (merged by git, no conflict)
+Upstream's "Faster first preview" entry and CR-744's entry, both under 2026-12-29, lost the blank line between them.
+Choice: add that one line. Both entries are otherwise whole.
 
-## Merged without conflict
-`requirements/tiers/log.md` (CR-744's entry sits at the top of 2026-12-29). No other file conflicted.
-`git range-diff` of the old and new commit differs only in the CHANGELOG context.
+## CHANGELOG.md (merged by git, no conflict)
+Both sides' "Unreleased" lines kept.
+
+## Overlap with upstream (cea3e07f6..fa2bc1ad7)
+Files changed by both: `CHANGELOG.md` and `requirements/tiers/log.md` only. No source, test or SwRS file.
+No source file was edited by this rebase. Upstream did change `src/core/render/mystRenderer.ts` and
+`highlight.ts`, next to CR-744's render files; the compile passes, their tests together were not run.
+`git range-diff` of the old and new commit differs only in the log.md context.
+
+## Earlier rebase (onto cea3e07f6, 5968eef -> 976f69fda)
+CHANGELOG.md "Unreleased" conflicted: kept both lines, CR-744 first. Its `just check` failed on
+release-tests (a time limit, passed alone) and security (Verifier's leftover copies under `out/`);
+output in `work/gates/conflict-resolver-check-976f69fda.txt`.
