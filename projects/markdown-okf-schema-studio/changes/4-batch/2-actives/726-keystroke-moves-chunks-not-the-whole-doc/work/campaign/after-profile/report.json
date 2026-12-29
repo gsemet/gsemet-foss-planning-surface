@@ -1,0 +1,1010 @@
+{
+  "schema": 2,
+  "startedAt": "2026-12-29T05:17:54.873Z",
+  "commit": {
+    "sha": "5b10ba533f687437d8799bb2514e1b3bc81b628f",
+    "dirty": false
+  },
+  "machine": {
+    "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "logicalCores": 16,
+    "totalMemoryGB": 31,
+    "os": "Windows 11 Home",
+    "build": "10.0.26200"
+  },
+  "versions": {
+    "VS Code": "1.151.1",
+    "Electron": "43.8.13",
+    "extension host Node": "24.22.3",
+    "system Node": "24.22.2",
+    "extension": "1.18.0",
+    "PlantUML JAR": false
+  },
+  "options": {
+    "launches": 3,
+    "sessionMinutes": 10,
+    "restSeconds": 120,
+    "maxWaitMinutes": 2,
+    "profile": true,
+    "profileCommits": 1,
+    "noQuietWait": false,
+    "documents": [
+      "chunks",
+      "2m"
+    ],
+    "journeys": [
+      "live"
+    ]
+  },
+  "totalSeconds": 820,
+  "waitedSeconds": 377,
+  "notRun": [],
+  "cut": [],
+  "kpis": [
+    {
+      "journey": "live",
+      "key": "keyToPreview",
+      "label": "keystroke in source editor to preview",
+      "limitMs": 100,
+      "document": "2m",
+      "marginPercent": 15,
+      "setBy": {
+        "commit": "1a162bdc",
+        "dates": [
+          "2026-12-22 23:25 UTC",
+          "2026-12-22 23:55 UTC"
+        ]
+      },
+      "median": 224.4,
+      "overLimit": true,
+      "lowest": 222.1,
+      "highest": 231.1,
+      "samples": 24,
+      "noisy": false
+    }
+  ],
+  "launches": [
+    {
+      "name": "chunks-1",
+      "exit": 0,
+      "seconds": 55,
+      "waitedSeconds": 21,
+      "loadBefore": 3,
+      "loadAfter": 38,
+      "noisy": false,
+      "cut": false
+    },
+    {
+      "name": "chunks-2",
+      "exit": 0,
+      "seconds": 54,
+      "waitedSeconds": 31,
+      "loadBefore": 7,
+      "loadAfter": 10,
+      "noisy": false,
+      "cut": false
+    },
+    {
+      "name": "chunks-3",
+      "exit": 0,
+      "seconds": 54,
+      "waitedSeconds": 21,
+      "loadBefore": 9,
+      "loadAfter": 20,
+      "noisy": false,
+      "cut": false
+    },
+    {
+      "name": "2m-1",
+      "exit": 0,
+      "seconds": 62,
+      "waitedSeconds": 91,
+      "loadBefore": 4,
+      "loadAfter": 13,
+      "noisy": false,
+      "cut": false
+    },
+    {
+      "name": "2m-2",
+      "exit": 0,
+      "seconds": 62,
+      "waitedSeconds": 21,
+      "loadBefore": 8,
+      "loadAfter": 37,
+      "noisy": false,
+      "cut": false
+    },
+    {
+      "name": "2m-3",
+      "exit": 0,
+      "seconds": 63,
+      "waitedSeconds": 120,
+      "loadBefore": 16,
+      "loadAfter": 10,
+      "noisy": false,
+      "cut": false
+    },
+    {
+      "name": "profile-chunks",
+      "exit": 0,
+      "seconds": 34,
+      "waitedSeconds": 51,
+      "loadBefore": 15,
+      "loadAfter": 5,
+      "noisy": false,
+      "cut": false
+    },
+    {
+      "name": "profile-2m",
+      "exit": 0,
+      "seconds": 40,
+      "waitedSeconds": 21,
+      "loadBefore": 18,
+      "loadAfter": 12,
+      "noisy": false,
+      "cut": false
+    }
+  ],
+  "documents": [
+    {
+      "name": "chunks",
+      "journeys": [
+        "live"
+      ],
+      "launches": 3,
+      "cutLaunches": 0,
+      "counts": {
+        "bytes": 1968876,
+        "mainBytes": 1968876,
+        "lines": 32083,
+        "mermaid": 0,
+        "plantuml": 0,
+        "vegaLite": 0,
+        "drawio": 0,
+        "admonitions": 0,
+        "grids": 0,
+        "tabSets": 0,
+        "tables": 0,
+        "includes": 0,
+        "images": 0,
+        "threads": 0,
+        "threadsInCells": 0,
+        "messages": 0,
+        "references": 0
+      },
+      "sha256": "23841ba220d12706b2fabd7a830ccea85fac81eb50d8b2cb59a4b8dc116e2402",
+      "figures": [
+        {
+          "journey": "live",
+          "key": "keyToPreview",
+          "label": "keystroke in source editor to preview",
+          "limitMs": 100,
+          "median": 115,
+          "p95": 140.3,
+          "count": 24,
+          "overThreshold": true
+        }
+      ],
+      "resources": {
+        "childProcesses": [
+          "conhost.exe",
+          "copilot-runtime.exe"
+        ],
+        "cpu": {
+          "live": [
+            {
+              "role": "extension host",
+              "percent": 13.4
+            },
+            {
+              "role": "renderer",
+              "percent": 8.5
+            },
+            {
+              "role": "code other",
+              "percent": 4.7
+            },
+            {
+              "role": "utility",
+              "percent": 0.7
+            },
+            {
+              "role": "gpu",
+              "percent": 0.6
+            },
+            {
+              "role": "main",
+              "percent": 0.5
+            }
+          ]
+        },
+        "memoryAfterOpen": {
+          "extensionHostRssMB": 353.6,
+          "extensionHostHeapMB": 130.2,
+          "webviewHeapMB": 7,
+          "webviewElements": 10310,
+          "webviewDomNodes": 30326,
+          "rendererWorkingSetMB": 1015
+        }
+      },
+      "reloads": {
+        "live": [
+          0,
+          0,
+          0
+        ]
+      },
+      "fallbacks": {},
+      "receipts": {
+        "live": {
+          "patches": 24,
+          "withoutReceipt": 0,
+          "withoutReady": 0,
+          "receiptBeforeReady": 24,
+          "slowWithoutEarlyReceipt": 0,
+          "deliveryOverWait": 0,
+          "postToReceipt": {
+            "median": 1,
+            "max": 1.3,
+            "count": 24
+          },
+          "delivery": {
+            "median": 1,
+            "max": 1.3,
+            "count": 24
+          },
+          "receiptToReady": {
+            "median": 11,
+            "max": 16.4,
+            "count": 24
+          }
+        }
+      }
+    },
+    {
+      "name": "2m",
+      "journeys": [
+        "live"
+      ],
+      "launches": 3,
+      "cutLaunches": 0,
+      "counts": {
+        "bytes": 2026526,
+        "mainBytes": 1854430,
+        "lines": 15415,
+        "mermaid": 24,
+        "plantuml": 24,
+        "vegaLite": 24,
+        "drawio": 24,
+        "admonitions": 144,
+        "grids": 24,
+        "tabSets": 24,
+        "tables": 200,
+        "includes": 32,
+        "images": 16,
+        "threads": 400,
+        "threadsInCells": 200,
+        "messages": 799,
+        "references": 0
+      },
+      "sha256": "36efa232286750eaa3ac0f6e360599ab326cb3417ca5643c24a93f3ac1fd15d3",
+      "figures": [
+        {
+          "journey": "live",
+          "key": "keyToPreview",
+          "label": "keystroke in source editor to preview",
+          "limitMs": 100,
+          "median": 224.4,
+          "p95": 245,
+          "count": 24,
+          "overThreshold": true
+        }
+      ],
+      "resources": {
+        "childProcesses": [
+          "conhost.exe",
+          "copilot-runtime.exe"
+        ],
+        "cpu": {
+          "live": [
+            {
+              "role": "extension host",
+              "percent": 17.4
+            },
+            {
+              "role": "renderer",
+              "percent": 14.5
+            },
+            {
+              "role": "code other",
+              "percent": 6.1
+            },
+            {
+              "role": "utility",
+              "percent": 0.7
+            },
+            {
+              "role": "gpu",
+              "percent": 0.5
+            },
+            {
+              "role": "main",
+              "percent": 0.5
+            }
+          ]
+        },
+        "memoryAfterOpen": {
+          "extensionHostRssMB": 448.1,
+          "extensionHostHeapMB": 140.3,
+          "webviewHeapMB": 65.6,
+          "webviewElements": 62449,
+          "webviewDomNodes": 180856,
+          "rendererWorkingSetMB": 1353.1
+        }
+      },
+      "reloads": {
+        "live": [
+          0,
+          0,
+          0
+        ]
+      },
+      "fallbacks": {},
+      "receipts": {
+        "live": {
+          "patches": 24,
+          "withoutReceipt": 0,
+          "withoutReady": 0,
+          "receiptBeforeReady": 24,
+          "slowWithoutEarlyReceipt": 0,
+          "deliveryOverWait": 0,
+          "postToReceipt": {
+            "median": 1.2,
+            "max": 1.7,
+            "count": 24
+          },
+          "delivery": {
+            "median": 1.2,
+            "max": 1.7,
+            "count": 24
+          },
+          "receiptToReady": {
+            "median": 14.7,
+            "max": 17.4,
+            "count": 24
+          }
+        }
+      }
+    }
+  ],
+  "profiles": {
+    "chunks": {
+      "live": {
+        "result": {
+          "keyToPreview": {
+            "samples": [
+              123.9,
+              125.3
+            ],
+            "count": 2,
+            "median": 124.6,
+            "p95": 125.3,
+            "max": 125.3
+          },
+          "longTasks": [],
+          "reloadedDuringKey": 0,
+          "renders": {
+            "before": {
+              "reloads": 4,
+              "patches": 1,
+              "threadChangeFallbacks": 0
+            },
+            "after": {
+              "reloads": 4,
+              "patches": 3,
+              "threadChangeFallbacks": 0
+            }
+          },
+          "patches": [
+            {
+              "requestId": 3,
+              "postedAt": 21823.7483,
+              "receivedAt": 21824.694,
+              "readyAt": 21836.0578
+            },
+            {
+              "requestId": 4,
+              "postedAt": 25501.0752,
+              "receivedAt": 25502.0333,
+              "readyAt": 25512.8212
+            }
+          ],
+          "cpu": [
+            {
+              "role": "renderer",
+              "pid": 44720,
+              "cpuSeconds": 1.2,
+              "percentOfOneCore": 15.4
+            },
+            {
+              "role": "extension host",
+              "pid": 32888,
+              "cpuSeconds": 1.2,
+              "percentOfOneCore": 15.6
+            },
+            {
+              "role": "main",
+              "pid": 5028,
+              "cpuSeconds": 0.4,
+              "percentOfOneCore": 4.7
+            },
+            {
+              "role": "code other",
+              "pid": 37448,
+              "cpuSeconds": 0.4,
+              "percentOfOneCore": 5.1
+            },
+            {
+              "role": "renderer",
+              "pid": 42784,
+              "cpuSeconds": 0.3,
+              "percentOfOneCore": 4.1
+            }
+          ]
+        },
+        "renderer": {
+          "hotSpots": [
+            {
+              "fn": "(garbage collector)",
+              "at": "native",
+              "selfMs": 17
+            },
+            {
+              "fn": "E",
+              "at": "preview.js:94:22876",
+              "selfMs": 14
+            },
+            {
+              "fn": "querySelectorAll",
+              "at": "native",
+              "selfMs": 6
+            },
+            {
+              "fn": "d",
+              "at": "preview.js:92:2318",
+              "selfMs": 6
+            },
+            {
+              "fn": "querySelector",
+              "at": "native",
+              "selfMs": 4
+            },
+            {
+              "fn": "getAttribute",
+              "at": "native",
+              "selfMs": 4
+            },
+            {
+              "fn": "readPageState",
+              "at": "native",
+              "selfMs": 3
+            },
+            {
+              "fn": "w",
+              "at": "preview.js:92:9606",
+              "selfMs": 2
+            },
+            {
+              "fn": "applyDelta",
+              "at": "preview.js:122:1669",
+              "selfMs": 1
+            },
+            {
+              "fn": "getBoundingClientRect",
+              "at": "native",
+              "selfMs": 1
+            },
+            {
+              "fn": "P",
+              "at": "preview.js:92:14151",
+              "selfMs": 1
+            },
+            {
+              "fn": "$",
+              "at": "preview.js:263:8234",
+              "selfMs": 1
+            },
+            {
+              "fn": "(anonymous)",
+              "at": "preview.js:92:10218",
+              "selfMs": 1
+            },
+            {
+              "fn": "K",
+              "at": "preview.js:263:8765",
+              "selfMs": 1
+            },
+            {
+              "fn": "HostMessaging.channel.port1.onmessage",
+              "at": "index.html:320:36",
+              "selfMs": 1
+            }
+          ],
+          "profiledMs": 72,
+          "events": [
+            {
+              "name": "RunTask",
+              "totalMs": 184,
+              "count": 5093,
+              "longestMs": 24
+            },
+            {
+              "name": "ThreadControllerImpl::RunTask",
+              "totalMs": 168,
+              "count": 5018,
+              "longestMs": 24
+            },
+            {
+              "name": "ThreadPool_RunTask",
+              "totalMs": 139,
+              "count": 287,
+              "longestMs": 12
+            },
+            {
+              "name": "FunctionCall",
+              "totalMs": 85,
+              "count": 164,
+              "longestMs": 24
+            },
+            {
+              "name": "HandlePostMessage",
+              "totalMs": 45,
+              "count": 20,
+              "longestMs": 13
+            },
+            {
+              "name": "TimerFire",
+              "totalMs": 28,
+              "count": 81,
+              "longestMs": 24
+            },
+            {
+              "name": "V8.StackGuard",
+              "totalMs": 25,
+              "count": 37,
+              "longestMs": 24
+            },
+            {
+              "name": "V8.HandleInterrupts",
+              "totalMs": 25,
+              "count": 36,
+              "longestMs": 24
+            },
+            {
+              "name": "V8.InvokeApiInterruptCallbacks",
+              "totalMs": 24,
+              "count": 1,
+              "longestMs": 24
+            },
+            {
+              "name": "PrePaint",
+              "totalMs": 22,
+              "count": 6,
+              "longestMs": 6
+            },
+            {
+              "name": "V8.GC_MC_BACKGROUND_MARKING",
+              "totalMs": 17,
+              "count": 45,
+              "longestMs": 2
+            },
+            {
+              "name": "Layout",
+              "totalMs": 13,
+              "count": 7,
+              "longestMs": 6
+            },
+            {
+              "name": "V8.GC_MC_INCREMENTAL",
+              "totalMs": 13,
+              "count": 40,
+              "longestMs": 2
+            },
+            {
+              "name": "SimpleWatcher::OnHandleReady",
+              "totalMs": 12,
+              "count": 139,
+              "longestMs": 5
+            }
+          ]
+        },
+        "extensionHost": {
+          "hotSpots": [
+            {
+              "fn": "writeChannelMessage",
+              "at": "serialization:121:22",
+              "selfMs": 308
+            },
+            {
+              "fn": "post",
+              "at": "node:inspector:115:7",
+              "selfMs": 221
+            },
+            {
+              "fn": "writeUtf8String",
+              "at": "native",
+              "selfMs": 107
+            },
+            {
+              "fn": "(garbage collector)",
+              "at": "native",
+              "selfMs": 74
+            },
+            {
+              "fn": "spawn",
+              "at": "native",
+              "selfMs": 42
+            },
+            {
+              "fn": "ns.pretest",
+              "at": "extension.js:207:35034",
+              "selfMs": 24
+            },
+            {
+              "fn": "profileRenderer",
+              "at": "perfComplexMeasure.js:290:31",
+              "selfMs": 20
+            },
+            {
+              "fn": "JA",
+              "at": "main.js:34:2949",
+              "selfMs": 18
+            },
+            {
+              "fn": "(anonymous)",
+              "at": "extension.js:299:3179",
+              "selfMs": 18
+            },
+            {
+              "fn": "R2.process",
+              "at": "extension.js:206:5970",
+              "selfMs": 18
+            },
+            {
+              "fn": "processTimers",
+              "at": "timers:603:25",
+              "selfMs": 18
+            },
+            {
+              "fn": "postMessage",
+              "at": "native",
+              "selfMs": 16
+            }
+          ],
+          "profiledMs": 1205
+        }
+      }
+    },
+    "2m": {
+      "live": {
+        "result": {
+          "keyToPreview": {
+            "samples": [
+              234.6,
+              234.6
+            ],
+            "count": 2,
+            "median": 234.6,
+            "p95": 234.6,
+            "max": 234.6
+          },
+          "longTasks": [],
+          "reloadedDuringKey": 0,
+          "renders": {
+            "before": {
+              "reloads": 4,
+              "patches": 1,
+              "threadChangeFallbacks": 0
+            },
+            "after": {
+              "reloads": 4,
+              "patches": 3,
+              "threadChangeFallbacks": 0
+            }
+          },
+          "patches": [
+            {
+              "requestId": 3,
+              "postedAt": 27964.8391,
+              "receivedAt": 27966.2092,
+              "readyAt": 27982.7555
+            },
+            {
+              "requestId": 4,
+              "postedAt": 31771.7818,
+              "receivedAt": 31773.0091,
+              "readyAt": 31789.3211
+            }
+          ],
+          "cpu": [
+            {
+              "role": "extension host",
+              "pid": 24404,
+              "cpuSeconds": 1.4,
+              "percentOfOneCore": 17.2
+            },
+            {
+              "role": "renderer",
+              "pid": 26236,
+              "cpuSeconds": 1.3,
+              "percentOfOneCore": 16.4
+            },
+            {
+              "role": "renderer",
+              "pid": 24224,
+              "cpuSeconds": 1.1,
+              "percentOfOneCore": 13.4
+            },
+            {
+              "role": "code other",
+              "pid": 5232,
+              "cpuSeconds": 0.5,
+              "percentOfOneCore": 6.3
+            },
+            {
+              "role": "main",
+              "pid": 10196,
+              "cpuSeconds": 0.4,
+              "percentOfOneCore": 4.5
+            },
+            {
+              "role": "utility",
+              "pid": 46064,
+              "cpuSeconds": 0.1,
+              "percentOfOneCore": 0.8
+            },
+            {
+              "role": "utility",
+              "pid": 32120,
+              "cpuSeconds": 0.1,
+              "percentOfOneCore": 1
+            }
+          ]
+        },
+        "renderer": {
+          "hotSpots": [
+            {
+              "fn": "(anonymous)",
+              "at": "index.html:64:16",
+              "selfMs": 685
+            },
+            {
+              "fn": "(garbage collector)",
+              "at": "native",
+              "selfMs": 128
+            },
+            {
+              "fn": "querySelectorAll",
+              "at": "native",
+              "selfMs": 34
+            },
+            {
+              "fn": "querySelector",
+              "at": "native",
+              "selfMs": 24
+            },
+            {
+              "fn": "E",
+              "at": "preview.js:94:22876",
+              "selfMs": 14
+            },
+            {
+              "fn": "getAttribute",
+              "at": "native",
+              "selfMs": 8
+            },
+            {
+              "fn": "readPageState",
+              "at": "native",
+              "selfMs": 8
+            },
+            {
+              "fn": "d",
+              "at": "preview.js:92:2318",
+              "selfMs": 5
+            },
+            {
+              "fn": "applyDelta",
+              "at": "preview.js:122:1669",
+              "selfMs": 3
+            },
+            {
+              "fn": "$",
+              "at": "preview.js:263:8234",
+              "selfMs": 3
+            },
+            {
+              "fn": "w",
+              "at": "preview.js:92:9606",
+              "selfMs": 2
+            },
+            {
+              "fn": "x",
+              "at": "preview.js:116:6235",
+              "selfMs": 2
+            },
+            {
+              "fn": "getBoundingClientRect",
+              "at": "native",
+              "selfMs": 2
+            },
+            {
+              "fn": "begin",
+              "at": "preview.js:113:14741",
+              "selfMs": 2
+            },
+            {
+              "fn": "(anonymous)",
+              "at": "index.html:1336:39",
+              "selfMs": 2
+            }
+          ],
+          "profiledMs": 950,
+          "events": [
+            {
+              "name": "RunTask",
+              "totalMs": 1140,
+              "count": 3652,
+              "longestMs": 686
+            },
+            {
+              "name": "ThreadControllerImpl::RunTask",
+              "totalMs": 1105,
+              "count": 3621,
+              "longestMs": 686
+            },
+            {
+              "name": "FunctionCall",
+              "totalMs": 816,
+              "count": 179,
+              "longestMs": 686
+            },
+            {
+              "name": "TimerFire",
+              "totalMs": 690,
+              "count": 81,
+              "longestMs": 686
+            },
+            {
+              "name": "V8.StackGuard",
+              "totalMs": 688,
+              "count": 88,
+              "longestMs": 686
+            },
+            {
+              "name": "V8.HandleInterrupts",
+              "totalMs": 688,
+              "count": 87,
+              "longestMs": 686
+            },
+            {
+              "name": "V8.InvokeApiInterruptCallbacks",
+              "totalMs": 686,
+              "count": 2,
+              "longestMs": 686
+            },
+            {
+              "name": "ThreadPool_RunTask",
+              "totalMs": 422,
+              "count": 314,
+              "longestMs": 64
+            },
+            {
+              "name": "V8.GC_MC_BACKGROUND_MARKING",
+              "totalMs": 134,
+              "count": 52,
+              "longestMs": 17
+            },
+            {
+              "name": "HandlePostMessage",
+              "totalMs": 108,
+              "count": 23,
+              "longestMs": 22
+            },
+            {
+              "name": "MajorGC",
+              "totalMs": 102,
+              "count": 1,
+              "longestMs": 102
+            },
+            {
+              "name": "V8.GC_MARK_COMPACTOR",
+              "totalMs": 102,
+              "count": 1,
+              "longestMs": 102
+            },
+            {
+              "name": "V8.GC_HEAP_EMBEDDER_TRACING_EPILOGUE",
+              "totalMs": 83,
+              "count": 1,
+              "longestMs": 83
+            },
+            {
+              "name": "PrePaint",
+              "totalMs": 62,
+              "count": 9,
+              "longestMs": 13
+            }
+          ]
+        },
+        "extensionHost": {
+          "hotSpots": [
+            {
+              "fn": "writeChannelMessage",
+              "at": "serialization:121:22",
+              "selfMs": 439
+            },
+            {
+              "fn": "writeUtf8String",
+              "at": "native",
+              "selfMs": 236
+            },
+            {
+              "fn": "post",
+              "at": "node:inspector:115:7",
+              "selfMs": 220
+            },
+            {
+              "fn": "ZPe",
+              "at": "extension.js:7182:3757",
+              "selfMs": 191
+            },
+            {
+              "fn": "(garbage collector)",
+              "at": "native",
+              "selfMs": 96
+            },
+            {
+              "fn": "fJ",
+              "at": "extension.js:7182:8504",
+              "selfMs": 42
+            },
+            {
+              "fn": "spawn",
+              "at": "native",
+              "selfMs": 38
+            },
+            {
+              "fn": "profileRenderer",
+              "at": "perfComplexMeasure.js:290:31",
+              "selfMs": 32
+            },
+            {
+              "fn": "ns.pretest",
+              "at": "extension.js:207:35034",
+              "selfMs": 31
+            },
+            {
+              "fn": "mc",
+              "at": "extension.js:206:6085",
+              "selfMs": 23
+            },
+            {
+              "fn": "as",
+              "at": "extension.js:7182:800",
+              "selfMs": 23
+            },
+            {
+              "fn": "(anonymous)",
+              "at": "coreBundle.js:42058:23",
+              "selfMs": 18
+            }
+          ],
+          "profiledMs": 1797
+        }
+      }
+    }
+  },
+  "failures": [],
+  "completedAt": "2026-12-29T05:31:34.379Z"
+}
