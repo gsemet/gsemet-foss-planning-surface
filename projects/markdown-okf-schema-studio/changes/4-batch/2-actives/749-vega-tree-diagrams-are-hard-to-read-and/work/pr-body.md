@@ -25,7 +25,7 @@ The example draws its nodes with `x` and `y` swapped, so `linkpath` needs the sa
   targetY: target.x
 ```
 
-The treemap and tree examples, before (f2b88ee) and after (a896079):
+The treemap and tree examples, before and after, at ed5058e (the pictures were taken before the last rebase, which left the chart code and the examples unchanged):
 
 | | Before | After |
 | --- | --- | --- |
@@ -51,11 +51,11 @@ Grade: 1. One function of the chart config, two examples and their tests; a plai
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code): unit and visual checks, at ed5058e (carried from a896079)
+- [x] Requirements: SwRS updated, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates: `just check` once, at ed5058e (carried from a896079): one release test of another feature exceeded its time bound under load and passed alone; every other step passed
+- [x] Review: at ed5058e (carried from a896079)
 - [ ] CI green
 
 ## Human decisions
