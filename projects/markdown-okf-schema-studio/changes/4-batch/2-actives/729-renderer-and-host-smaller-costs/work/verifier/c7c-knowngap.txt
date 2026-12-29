@@ -1,0 +1,6 @@
+. notes 100 then a heading: 1006 ms rendered
+. notes 200 then a heading: 1783 ms rendered
+. notes 400 then a heading: 10100 ms rendered
+out/verifier-base notes 100 then a heading: 916 ms rendered
+out/verifier-base notes 200 then a heading: 1408 ms rendered
+out/verifier-base notes 400 then a heading: 10121 ms rendered
