@@ -50,9 +50,11 @@ Grade: **2**. It touches the renderer, the width mode and the host; a plain `git
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: lines under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check`
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: lines under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` at b00798b
+- [x] Review: approved at b00798b
 - [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
