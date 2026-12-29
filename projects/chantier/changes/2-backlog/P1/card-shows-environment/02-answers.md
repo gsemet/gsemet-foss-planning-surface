@@ -17,3 +17,16 @@ The user:
 - `environments` in the surface's `chantier.yaml` describes it (name, tags, slots).
 
 Sources: https://t3.codes/docs/remote-access, https://t3.codes/docs/install, https://t3.codes/docs/cli, https://t3.codes/docs/providers-claude
+
+## Smoke test on mediacenter, 2026-12-29
+
+- Plugin, remote board, gh, dry-run push, uv, just, subagents: pass.
+- Failed until fixed: system node 12 (web tests) and git 2.30 (chantier needs 2.39): node 24 and git 2.56 were installed for the user account.
+- A Driver on a Linux machine got a `floor:` path under the Windows main machine in `status`: check that a remote brief names no path of the Board machine.
+- The guide lists these prerequisites (node, git >= 2.39).
+
+## Grilled enough, 2026-12-29: yes
+
+Allocation by machine load is out of scope.
+
+Destination: running batch batch-38.

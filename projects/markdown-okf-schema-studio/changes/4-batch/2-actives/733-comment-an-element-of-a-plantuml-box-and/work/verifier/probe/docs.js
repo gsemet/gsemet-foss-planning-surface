@@ -60,3 +60,10 @@ const marksFiles = {
   'link.puml': lines('@startuml', 'P --> Q : inc', '@enduml'),
 };
 Object.assign(module.exports, { marks, marksFiles });
+
+module.exports.outer = {
+  outer: uml('[-> A : in', 'A ->] : out', '?-> A : q', 'A -> A : self', '[<- A : west', 'A <-] : back', '[o-> A : circle', 'A -> B ++ : go', 'return ok', 'A -> B ++ : again', 'return'),
+  twocircles: uml('class Service', 'Service --() baz', 'class Client', 'Client --> Service'),
+  falsebranch: uml('class A', 'class B', '!ifdef DEBUG', 'A --> B', '!endif', '!include wiring.puml'),
+};
+module.exports.outerFiles = { 'wiring.puml': lines('@startuml', "' wiring", "' more", "' more", "' more", "' more", "' more", "' more", 'A --> B', '@enduml') };
