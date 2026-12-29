@@ -57,6 +57,7 @@ const STA = ["stateDiagram-v2", "  Open --> Done : go"];
 const ER = ["erDiagram", "  CUSTOMER ||--o{ ORDER : places"];
 
 test("extra", { timeout: 900000 }, async (t) => {
+  if (process.argv[2] !== "B") {
   // A. Diagrams kept in a file, every other Mermaid type; the first diagram is the positive control.
   const files = { "seq.mmd": `${SEQ.join("\n")}\n`, "cls.mmd": `${CLS.join("\n")}\n`, "sta.mmd": `${STA.join("\n")}\n`, "er.mmd": `${ER.join("\n")}\n` };
   const others = [
@@ -90,6 +91,7 @@ test("extra", { timeout: 900000 }, async (t) => {
     out("failed diagram, after a click: outlines and buttons =", await frame.locator(`${HOVER}, ${PICKED}, ${COMMENT}`).count(), Boolean(fbox));
   });
 
+  }
   // B. Directive form, title, member of a class, copy and export, edit mode.
   const directive = ["# Directive", "", "```{mermaid}", ":align: center", "", "sequenceDiagram", "  title Order flow", "  participant A", "  participant B", "  A->>B: Hello", "```", "",
     fence(["classDiagram", "  class Animal {", "    +int age", "    +bark()", "  }", "  Animal --> Food"]), "", "End.", ""].join("\n");
@@ -109,7 +111,7 @@ test("extra", { timeout: 900000 }, async (t) => {
     out("picked before copy/export:", await frame.locator(PICKED).count());
     const after = { copy: await copied(frame), file: await exported(frame) };
     out("Markdown copy unchanged by a pick:", before.copy === after.copy, "| HTML export unchanged:", before.file === after.file,
-      "| export holds overlay attr:", /data-okf-comment-(pick|element|create)/.test(after.file), "| copy holds overlay attr:", /data-okf-comment-(pick|element|create)/.test(after.copy));
+      "| export holds overlay attr:", /data-okf-comment-(pick|element|create)/.test(after.file.replace(/<style[\s\S]*?<\/style>/g, "")), "| copy holds overlay attr:", /data-okf-comment-(pick|element|create)/.test(after.copy));
     await escape(frame);
 
     part = await drawn(frame, 0, arrowSel("m:A>B"));
@@ -124,7 +126,7 @@ test("extra", { timeout: 900000 }, async (t) => {
     out(text);
     const commented = { copy: await copied(frame), file: await exported(frame) };
     out("with a stored comment: copy holds overlay attr:", /data-okf-comment-(pick|element|create)/.test(commented.copy),
-      "| export holds overlay attr:", /data-okf-comment-(pick|element|create)/.test(commented.file));
+      "| export holds overlay attr:", /data-okf-comment-(pick|element|create)/.test(commented.file.replace(/<style[\s\S]*?<\/style>/g, "")), "| the only mentions are in <style>:", /<style[\s\S]*?data-okf-comment-(pick|element|create)[\s\S]*?<\/style>/.test(commented.file));
 
     part = await drawn(frame, 1, "g.node[data-id=\"Animal\"] text[data-id=\"Animal#2\"], g.node[data-id=\"Animal\"] [data-id=\"Animal#2\"]");
     if (part) {
@@ -143,6 +145,7 @@ test("extra", { timeout: 900000 }, async (t) => {
     out("edit mode, click on a class: outlines and buttons =", await frame.locator(`${HOVER}, ${PICKED}, ${COMMENT}`).count());
   });
 
+  if (process.argv[2] === "B") return;
   // C. The saved file of the first probe, opened again: every stored target is found.
   const saved = fs.readFileSync(path.join(__dirname, "saved-document-light.md"), "utf8");
   out("\n## REOPEN THE SAVED DOCUMENT");

@@ -1,0 +1,4 @@
+{"requirements": 754, "coverage_target_requirements": 642, "implemented": 640, "tested": 640, "fully_traceable": 640, "source_coverage_percent": 99.69, "test_coverage_percent": 99.69, "combined_coverage_percent": 99.69}
+SwRS entries 646
+{"requirements": 752, "coverage_target_requirements": 640, "implemented": 640, "tested": 640, "fully_traceable": 640, "source_coverage_percent": 100.0, "test_coverage_percent": 100.0, "combined_coverage_percent": 100.0}
+SwRS entries 646
