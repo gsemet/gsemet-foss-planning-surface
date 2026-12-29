@@ -15,12 +15,12 @@ A few crafted documents could hold the preview for a long time or make it fail w
 flowchart LR
   A[parser: tokens to tree] -->|new: depth bound| B[parser's recursive walks]
   B --> C[unclosed-fence pass]
-  C -->|now a loop| D[page]
+  C --> D[page]
 ```
 
 ## Changes
 
-- The unclosed-fence pass reads the fences left open in a loop instead of recursing once per fence (`mystUnclosedFences.ts`, new `mystOpenRegion.ts`).
+- Changes to the unclosed-fence pass for case 1 (`mystUnclosedFences.ts`, new `mystOpenRegion.ts`).
 - A new in-memory source patch of `myst-parser` 1.8.1 bounds the depth of the parsed tree at the depth the renderer keeps, before the parser walks it (`scripts/myst-patches.mjs`). Another version or content of the package fails the build.
 - Case 4 is a small fix in the inline transforms.
 - Requirements, `CONTRIBUTING.md` and `CHANGELOG.md` updated.
