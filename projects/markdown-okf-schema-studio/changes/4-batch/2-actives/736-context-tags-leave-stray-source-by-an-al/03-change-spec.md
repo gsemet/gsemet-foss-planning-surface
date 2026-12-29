@@ -2,6 +2,14 @@
 
 Destination: running batch batch-16. Code read, and both bugs reproduced, at `main` `adea5c41`.
 
+## Amendment (2026-12-29, the user's decision): split
+
+**Only part 2 is in this CR**: a closing context tag right after paragraph text shows nothing
+(section "2. The closing tag after paragraph text shows nothing", with its tests, requirement
+scenario and changelog line). Evidence that applies: C5, C6, C7 (its case 2 half), C8, C9 (second
+example), C10, C11. Part 1 (cards between context tags, C1 to C4) is out of this CR: it is filed on
+its own. Build on current `main`; comment placement and `mystGithubAlerts.ts` behaviour do not change.
+
 ## Goal
 
 An author who puts context tags (`<context>` … `</context>`) around a card sees the card, with its
