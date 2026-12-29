@@ -13,7 +13,7 @@ const CODE = path.join(process.env.CODE_DIR, "Code.exe");
 const CLI = path.join(process.env.CODE_DIR, "bin", "code.cmd");
 const OUT = process.env.OUT;
 const VERSIONS = ["main", "ref", "head"];
-const CASES = ["side", "tab"];
+const CASES = ["side-early", "tab-early", "side-settled", "tab-settled"];
 const NEEDLE = "Truthful, plain-text attribution is fine"; // last paragraph of the document
 const env = { ...process.env };
 for (const k of Object.keys(env)) if (/^(VSCODE_|ELECTRON_)/i.test(k)) delete env[k];
@@ -51,7 +51,7 @@ async function sample(id, version, kind) {
     "--disable-extension=vscode.npm", "--disable-extension=GitHub.copilot-chat", "--disable-updates",
     "--skip-welcome", "--skip-release-notes", "--disable-workspace-trust", `--remote-debugging-port=${port}`,
     "--remote-debugging-address=127.0.0.1", path.join(ROOT, "t3"),
-  ], { env: { ...env, COLD_OUT: dir, COLD_CASE: kind }, stdio: "ignore" });
+  ], { env: { ...env, COLD_OUT: dir, COLD_CASE: kind.split("-")[0], COLD_WHEN: kind.split("-")[1] }, stdio: "ignore" });
   const exited = new Promise((r) => child.once("exit", r));
   let browser;
   try {

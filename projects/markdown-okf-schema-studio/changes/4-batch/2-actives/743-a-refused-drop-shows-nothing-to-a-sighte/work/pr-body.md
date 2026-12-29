@@ -30,11 +30,26 @@ sequenceDiagram
 
 A refused drop becomes visible, in VS Code and in the embedded Studio alike. Which files are accepted and the wording of the reasons are unchanged, and a refusal still writes nothing.
 
+| Theme | Before (27cd6f6) | After (6dc4eba) |
+| --- | --- | --- |
+| Cream | ![Before: a refused drop shows nothing](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/5327fd7bbf3326f7706a7ef43b9f8ffa997e4517/before-cream.png) | ![After: the notice says why](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/5327fd7bbf3326f7706a7ef43b9f8ffa997e4517/after-cream.png) |
+| Dark | ![Before, dark theme](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/5327fd7bbf3326f7706a7ef43b9f8ffa997e4517/before-dark.png) | ![After, dark theme](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/5327fd7bbf3326f7706a7ef43b9f8ffa997e4517/after-dark.png) |
+
+In a real VS Code window, at 6dc4eba:
+
+![The notice by the insertion bar in VS Code](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/5327fd7bbf3326f7706a7ef43b9f8ffa997e4517/after-cream-real-window-ci.png)
+
+The pairs are taken with the embedded Studio in Chromium, with the preview's own themes.
+
 ## Blast radius
 
 - **1**: local to file drops on the preview; a plain `git revert` restores the previous behaviour.
 
 Grade: 1
+
+## Autonomous decisions
+
+- Each answer is matched to its drop by a drop number, not by the line of the insertion bar alone, because the bars among included blocks share one line.
 
 ## Human decisions
 
@@ -49,12 +64,12 @@ Grade: 1
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at 6dc4eba
 - [x] Review: approved at 6dc4eba
-- [ ] CI green
+- [x] CI green: the pull request checks pass at 6dc4eba. In the extra run of the real VS Code window tests, the integration tests (the drop test among them) pass; one acceptance test about a stale preview fails there, as it already does on `main`
 
 ## Known gaps
 
 - A drop where some files are written and others are skipped still says nothing about the skipped ones.
 - On a long page, if the preview is re-rendered after the writer scrolled away from the drop, the notice can move to another block's insertion bar for the rest of its 6 seconds.
-- **UNVERIFIED:** the notice in a real VS Code window.
+- While it shows, the notice covers part of the block under the bar.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

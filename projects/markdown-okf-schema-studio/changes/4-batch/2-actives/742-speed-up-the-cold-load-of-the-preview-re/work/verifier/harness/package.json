@@ -1,2 +1,2 @@
 { "name": "cold-open-harness", "publisher": "measure", "version": "0.0.1", "engines": { "vscode": "^1.100.0" },
-  "activationEvents": ["onStartupFinished"], "main": "./extension.js", "contributes": {} }
+  "activationEvents": ["*"], "main": "./extension.js", "contributes": {} }

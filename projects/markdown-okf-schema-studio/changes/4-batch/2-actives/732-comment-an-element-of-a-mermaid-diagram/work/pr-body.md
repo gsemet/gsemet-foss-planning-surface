@@ -21,12 +21,12 @@ flowchart LR
   job --> parse["Parse the document, count diagrams and files"]
   job --> read["Read the .mmd under the render's rules"]
   read --> find["Find the element in the file text"]
-  job --> md["Write markers and thread in the Markdown only"]
+  job --> md["On save: write markers and thread in the Markdown only"]
 ```
 
 ## Changes
 
-- A diagram file now counts in the rank of the diagrams between the markers of a comment, also when it cannot be read. An empty diagram directive and included content still do not.
+- A diagram file now counts in the rank (the number that says which diagram, among those between a comment's start and end markers, is meant), also when it cannot be read. An empty diagram directive and included content still do not.
 - The jobs that list threads, check a new comment and change a target read the `.mmd` file with the render's rules (allowed folders, size, include budget). A refused or missing file gives "Target not found", not an orphaned thread.
 - What is kept from a read depends on the text of the file, or on its refusal, so a changed file is re-read.
 - An open comment box follows an element that moved in the file. A changed text, id or end is a conflict and nothing is written.
@@ -39,7 +39,8 @@ Test assertions that changed, and why:
 - Refused-file HTML expectations carry the new `data-diagram-refused` attribute.
 - A test that expected nothing on a `.mmd` sequence diagram now uses a mindmap file, a type that is still not offered.
 - The "nothing is offered" page test now uses a pie file and an included document that names another file.
-- The walk and acceptance case that clicked the centre of `flow.mmd` now click its margin to open the file: the centre is its arrow, which now offers a comment.
+- The browser walk-through and the real VS Code case that clicked the centre of `flow.mmd` now click its margin to open the file: the centre is its arrow, which now offers a comment.
+- The count of visual scenarios goes from 585 to 587.
 
 ## Impacts
 
@@ -57,11 +58,11 @@ Shared code of comment threads, the rank of diagrams and the click on file diagr
 
 ## Test plan
 
-- [x] New or changed tests: session (also in the Node worker, the web worker and without a worker), Chromium page, walk and real VS Code tests
-- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] New or changed tests: session (also in the Node worker, the web worker and without a worker), Chromium page, browser walk-through and real VS Code tests, and two visual scenarios (light and dark)
+- [x] Requirements: software requirements and one proposed use case requirement updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` before the last rebase onto `main`, which left this change as it was, passed every step but two unit tests outside this change (a compiled test left over from another branch, and a Chromium width test known to be unstable on Windows)
-- [x] Review: diff approved, carried over a clean rebase to c9b03f5
+- [x] Review: diff approved, carried to c9b03f5 over rebases whose only conflicts were in `CHANGELOG.md`
 - [x] CI green at c9b03f5
 - [x] Full real VS Code run before the rebases onto `main`: the diagram acceptance group and the integration jobs passed, one integration job on its second try; one rendering acceptance path failed for a reason that comes from the base, not from this change
 

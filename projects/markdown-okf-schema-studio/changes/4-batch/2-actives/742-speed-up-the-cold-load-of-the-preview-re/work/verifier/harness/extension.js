@@ -22,9 +22,11 @@ exports.activate = () => {
   (async () => {
     const uri = vscode.Uri.joinPath(vscode.workspace.workspaceFolders[0].uri, "CONTRIBUTING.md");
     const side = process.env.COLD_CASE === "side";
-    await wait(3000);
+    // "early": ask as soon as an extension can; "settled": ten seconds after the window started.
+    const settled = process.env.COLD_WHEN === "settled";
+    if (settled) await wait(3000);
     if (side) await vscode.window.showTextDocument(uri);
-    await wait(7000);
+    if (settled) await wait(7000);
     events.workersBeforeRequest = events.workers.length;
     events.request = Date.now();
     if (side) await vscode.commands.executeCommand("markdown-okf-schema-studio.openPreview");
