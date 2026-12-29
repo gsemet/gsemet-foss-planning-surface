@@ -1,0 +1,53 @@
+## Summary
+
+In a list mixing Arabic or Hebrew and English items, a right-to-left item had its text on the right but its bullet, number or box on the left, far from the text. Each item now follows the direction of its own text: the bullet, number, checkbox or radio control of a right-to-left item is on the right, beside the text, in the preview and in an exported HTML file.
+
+## Deliverables
+
+| Item | Before | After |
+| --- | --- | --- |
+| Arabic or Hebrew item, bulleted or numbered, nested or in a quote | Marker on the left, text on the right | Marker on the right, inside the column |
+| Right-to-left task or radio choice | Box touching the text, outside the right edge of the column | Box inside the column, with a gap before the text |
+| Right-to-left entry of a `[TOC]` | Marker on the left | Marker on the right |
+| English item | Correct | Same place |
+| English item nested in an Arabic one | Correct | Starts at the same place, with less room on the right, so a long line wraps sooner |
+
+## Changes
+
+- The sanitizer no longer gives its own direction to the first paragraph or heading of a list item, so the item takes its direction from that text. A direction written by the author is kept.
+- The preview style sheet indents an item whose direction differs from the direction of its list on its own starting side. The lists of the properties table are not concerned.
+- The space after a checkbox or radio control is on the side of the text.
+- The message shown when a box change is refused no longer turns a right-to-left item to left-to-right while it is shown.
+
+## Impacts
+
+Right-to-left list items change place; left-to-right items do not move. Files exported before must be exported again. The first lines of a page flow around the toolbar, so a right-to-left item there ends a little before the others, as a right-to-left paragraph already does.
+
+## Blast radius
+
+- **2**: the sanitizer and the preview style sheet are used by every rendered page; a plain revert restores the previous behaviour.
+
+Grade: 2
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates:
+- [ ] Review
+- [ ] CI green
+
+## Autonomous decisions
+
+- An English item nested in an Arabic one keeps its place but has less room on the right.
+- An Arabic item nested in an English one ends where a top-level Arabic item ends; only the shape of its bullet shows the level.
+- Radio choice lists and the `[TOC]` follow the same rule as other lists.
+
+## Known gaps
+
+- Block quotes are not changed: a right-to-left quote keeps its bar on the left.
+- An item that starts with something other than a paragraph or a heading (a quote, a code block, a table) keeps its bullet where it was.
+- The handles that move list items in edit mode stay on the left of the list.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
