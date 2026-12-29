@@ -1,2 +1,8 @@
 marker '@accepts_req StRS-MDOKFSTUDIO-TABLE-003#S1': 1 occurrence(s) in test/ src/ scripts/, removed from test/integration/realInput/editorWidgets.ts
 after removal: 0 occurrence(s)
+just requirements-update: exit 0
+just requirements-lint: exit 0
+0 files would change
+main paths: 108 StRS checked, 757 SwRS citations, all valid
+requirement wording: 752 requirements checked, 2 warnings (one-shall and description-length block, the other rules warn), 0 exceptions applied
+true run check:diagrams
