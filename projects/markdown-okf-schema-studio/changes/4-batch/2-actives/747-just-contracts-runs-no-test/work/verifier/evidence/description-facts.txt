@@ -1,0 +1,32 @@
+# node v24.22.2, lib internal/fs/glob, the options of the matcher
+109:  * @param {options} options
+110:  * @returns {Minimatch}
+111:  */
+112: function createMatcher(pattern, options = kEmptyObject) {
+113:   const opts = {
+114:     __proto__: null,
+115:     nocase: isWindows || isMacOS,
+116:     windowsPathsNoEscape: true,
+117:     nonegate: true,
+118:     nocomment: true,
+119:     optimizationLevel: 2,
+120:     platform: process.platform,
+121:     nocaseMagicOnly: true,
+122:     ...options,
+123:   };
+124:   return new (lazyMinimatch().Minimatch)(pattern, opts);
+125: }
+126: 
+
+# contract test files at b4e6b6ae0^ (before the deletion)
+test/core/render/sphinxFeatures.contract.ts
+# its import of the tested module
+import {
+  buildSphinxSnapshot,
+  type PreviewDocument,
+} from "../../../src/node-services/build/sphinxBuild";
+# deleted by b4e6b6ae0
+b4e6b6ae0 chore: add unused-exports check to just check and remove dead exports
+src/node-services/build/sphinxBuild.ts
+test/core/render/sphinxFeatures.contract.ts
+test/node-services/build/sphinxBuild.test.ts
