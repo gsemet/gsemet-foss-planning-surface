@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Six use cases no longer wrongly reported as missing coverage",
+  "summary": "The traceability report calls GFM-001 and five other use cases missing because of two okfreq defects, fixed in okf-schema 0.23.1. The project moves from 0.22.0 to 0.23.1 and all 108 use cases read covered. No requirement, test or product change.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "9827446989ecc3f9312c399c95cc9820fec0e446c30a847596fde5d554f8d068",
+    "02-answers.md": "d029f801baecd1cd5436ba426661e54bafc8ebefe32381f7c800a1644f0c26db",
+    "03-change-spec.md": "fb6cd438447451fc3e9d49c9ece8c8c526927ca5bbb155a3bc3e1745ee260657",
+    "intake/request.md": "c9b14c54fbb3ae3802ecd7707b335ad15a96c689991c34634e53edd66d84c355"
+  },
+  "summarized": "2026-12-29T01:38:37Z"
+}
