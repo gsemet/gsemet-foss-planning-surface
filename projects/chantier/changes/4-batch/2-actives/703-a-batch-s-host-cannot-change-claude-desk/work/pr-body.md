@@ -5,7 +5,7 @@ A batch kept the host it was opened on. Resumed from the other host (Claude Code
 ## Deliverables
 
 - `foreman set` from the other host moves the batch: host, timing and team are read again, one event is logged and one line says so. It warns, and never refuses, when no user file sets a model for the new host or the configuration cannot be read. From Copilot, to Copilot, or for the Chief of Staff's own session, the batch stays and one line says why.
-- Before the claim, `brief foreman` and `host start-foreman` answer for the calling session's host, so the Foreman can be started the new host's way. Both only read.
+- Before the claim, `brief foreman` and `host start-foreman` answer for the calling session's host, so the Foreman can be started the new host's way. Neither changes the batch's record; a direct batch keeps its own host.
 - On T3 Code, `foreman transcript` records the session's own thread id, so the watcher and the record agree.
 - The cost prices each Foreman stint with the reader of the host it ran on.
 
@@ -30,6 +30,10 @@ Grade: 2
 
 - After a move away from T3 Code, `close` leaves out the old T3 Code Foreman threads: they have no Claude transcript, so they would be listed as unreadable, and those messages can show a home folder path.
 - The tutorial and use-case pages that said a running batch keeps its agents now add "until it moves to another host".
+- These three were not put to the user, who asks for impactful questions only; they were settled with an advisor:
+  - a batch's host moves at the Foreman's claim, with no new command;
+  - a move goes between Claude Code and T3 Code in both directions, and Copilot is neither a source nor a target;
+  - running Drivers of the old host, a Chief of Staff changing host in direct mode, and copying model lists are out of scope.
 
 ## Known gaps
 
@@ -50,9 +54,7 @@ Grade: 2
 
 ## Human decisions
 
-- A batch's host moves at the Foreman's claim, with no new command.
-- A Claude Code and T3 Code move in both directions; Copilot is neither a source nor a target.
-- Running Drivers of the old host, a Chief of Staff changing host in direct mode, and copying model lists are out of scope.
+The user added this change to the running work and left the questions of scope to an advisor.
 
 ## Impacts
 
