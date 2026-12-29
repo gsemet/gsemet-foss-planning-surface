@@ -10,7 +10,7 @@ const old = spawnSync("git", ["show", "origin/main:test/page/widthVerdictsInChro
 const title = old.indexOf("Auto adds the probes of all tables");
 const open = old.indexOf("const page = await openPage(browser, pagePath);", title);
 const end = open + "const page = await openPage(browser, pagePath);".length;
-const waited = `${old.slice(0, end)}\n      await (await import("./chromiumPage")).hintOver(page);\n      await rest(page);${old.slice(end)}`;
+const waited = `${old.slice(0, end)}\n      await require("./chromiumPage.js").hintOver(page);\n      await rest(page);${old.slice(end)}`;
 const rest = waited.indexOf("await rest(page);", waited.indexOf("spacer.style.height", waited.indexOf("Auto adds the probes of all tables")));
 const forced = `${waited.slice(0, rest)}await rest(page);\n      await page.evaluate(() => window.dispatchEvent(new Event("resize")));\n      ${waited.slice(rest)}`;
 for (const [name, code] of [["old as it was", old], ["old + hintOver", waited], ["old + hintOver + forced pass", forced]]) {
@@ -23,6 +23,7 @@ for (const [name, code] of [["old as it was", old], ["old + hintOver", waited], 
     { env: { ...process.env, STUDIO_REQUIRE_CHROMIUM: "1" }, encoding: "utf8" });
     const doubled = /actual: \[ 'PRE', 'PRE', 'TABLE', 'TABLE', 'TABLE', 'TABLE' \]/u.test(done.stdout);
     results.push(done.status === 0 ? "pass" : doubled ? "FAIL(doubled)" : "FAIL(other)");
+    if (results.at(-1) === "FAIL(other)") console.log(done.stdout.slice(-1500));
   }
   console.log(`${name}: ${results.filter((r) => r !== "pass").length}/10 failed: ${results.join(" ")}`);
   fs.rmSync(file, { force: true });
