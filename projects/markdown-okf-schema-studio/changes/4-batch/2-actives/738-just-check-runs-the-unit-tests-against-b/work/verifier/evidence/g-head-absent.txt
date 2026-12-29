@@ -1,0 +1,21 @@
+head d306f80f62f04ceeda2888fd366ec702f4665e53
+status before: 
+out/embed/host before: absent
+if [ -d out/embed/host ]; then bash <home>/Projets/gsemet-foss-planning-surface/projects/markdown-okf-schema-studio/changes/4-batch/2-actives/738-just-check-runs-the-unit-tests-against-b/work/verifier/npm-standin.sh run bundle && bash <home>/Projets/gsemet-foss-planning-surface/projects/markdown-okf-schema-studio/changes/4-batch/2-actives/738-just-check-runs-the-unit-tests-against-b/work/verifier/npm-standin.sh run bundle:web-host; fi
+bash <home>/Projets/gsemet-foss-planning-surface/projects/markdown-okf-schema-studio/changes/4-batch/2-actives/738-just-check-runs-the-unit-tests-against-b/work/verifier/npm-standin.sh run test:unit
+standin: call: run test:unit
+﹣ the application opens a document, the reader edits a block, and undo and redo are reported (1.3302ms) # out/embed/host/ is not built (npm run bundle, then npm run bundle:web-host)
+﹣ a text the application sets while a block is open never overwrites what is typed (0.7718ms) # out/embed/host/ is not built (npm run bundle, then npm run bundle:web-host)
+﹣ the application changes the mode at run time and the page follows it (0.8034ms) # out/embed/host/ is not built (npm run bundle, then npm run bundle:web-host)
+﹣ dispose writes the typed text last, and a new Studio works in the same container (0.8212ms) # out/embed/host/ is not built (npm run bundle, then npm run bundle:web-host)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 4
+ℹ todo 0
+ℹ duration_ms 492.6532
+standin: done: run test:unit: 0.6 s, exit 0
+just exit 0
+out/embed/host after: absent

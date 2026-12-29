@@ -1,0 +1,77 @@
+head d306f80f62f04ceeda2888fd366ec702f4665e53
+status before:  M src/host-web/index.ts 
+out/embed/host before: present
+if [ -d out/embed/host ]; then bash <home>/Projets/gsemet-foss-planning-surface/projects/markdown-okf-schema-studio/changes/4-batch/2-actives/738-just-check-runs-the-unit-tests-against-b/work/verifier/npm-standin.sh run bundle && bash <home>/Projets/gsemet-foss-planning-surface/projects/markdown-okf-schema-studio/changes/4-batch/2-actives/738-just-check-runs-the-unit-tests-against-b/work/verifier/npm-standin.sh run bundle:web-host; fi
+standin: call: run bundle
+
+> markdown-okf-schema-studio@1.18.0 bundle
+> node esbuild.mjs
+
+
+  out\bundle\extension.js      1.8mb
+  out\bundle\extension.js.map  7.1mb
+
+Done in 148ms
+
+  out\test\bundle\mystRenderer.js  4.8mb
+
+Done in 118ms
+
+  out\bundle\renderWorker.js      1.0mb
+  out\bundle\renderWorker.js.map  4.3mb
+
+Done in 120ms
+
+  out\bundle\lazy\highlight.js        2.4mb
+  out\bundle\lazy\katex.js          262.1kb
+  out\bundle\lazy\highlight.js.map    3.9mb
+  out\bundle\lazy\katex.js.map      979.8kb
+
+Done in 43ms
+
+  out\bundle\mermaid-chunks\engine-PTGV2S43.js     1.8mb
+  out\bundle\mermaid-chunks\adapter-VYMNWY5M.js    1.4mb
+  out\bundle\mermaid-chunks\chunk-7AZLQP5Q.js    152.0kb
+  out\bundle\mermaid-chunks\dist-5A77FHSX.js     149.6kb
+  out\bundle\mermaid-chunks\dist-WUQF6JAE.js     136.9kb
+  ...and 216 more output files...
+
+Done in 510ms
+
+  out\bundle\vegaPreview.js  904.5kb
+
+Done in 107ms
+
+  out\bundle\plantumlPreview.js  3.2mb
+
+Done in 376ms
+
+  out\bundle\excalidrawPreview.js  1.6mb
+
+Done in 122ms
+
+  out\bundle\preview.js  686.0kb
+
+Done in 46ms
+
+  out\bundle\mermaidPreview.js  5.8mb
+
+Done in 269ms
+standin: done: run bundle: 2.9 s, exit 0
+standin: call: run bundle:web-host
+
+> markdown-okf-schema-studio@1.18.0 bundle:web-host
+> node scripts/web-host-bundle.mjs
+
+X [ERROR] Expected identifier but found "="
+
+    src/host-web/index.ts:42:6:
+      42 │ const = ;
+         ╵       ^
+
+Build failed with 1 error:
+src/host-web/index.ts:42:6: ERROR: Expected identifier but found "="
+standin: done: run bundle:web-host: 0.3 s, exit 1
+error: recipe `unit` failed on line 204 with exit code 1
+just exit 1
+out/embed/host after: present

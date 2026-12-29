@@ -1,0 +1,86 @@
+head d306f80f62f04ceeda2888fd366ec702f4665e53
+status before: 
+out/embed/host before: present
+if [ -d out/embed/host ]; then bash <home>/Projets/gsemet-foss-planning-surface/projects/markdown-okf-schema-studio/changes/4-batch/2-actives/738-just-check-runs-the-unit-tests-against-b/work/verifier/npm-standin.sh run bundle && bash <home>/Projets/gsemet-foss-planning-surface/projects/markdown-okf-schema-studio/changes/4-batch/2-actives/738-just-check-runs-the-unit-tests-against-b/work/verifier/npm-standin.sh run bundle:web-host; fi
+standin: call: run bundle
+
+> markdown-okf-schema-studio@1.18.0 bundle
+> node esbuild.mjs
+
+
+  out\bundle\extension.js      1.8mb
+  out\bundle\extension.js.map  7.1mb
+
+Done in 145ms
+
+  out\test\bundle\mystRenderer.js  4.8mb
+
+Done in 127ms
+
+  out\bundle\renderWorker.js      1.0mb
+  out\bundle\renderWorker.js.map  4.3mb
+
+Done in 113ms
+
+  out\bundle\lazy\highlight.js        2.4mb
+  out\bundle\lazy\katex.js          262.1kb
+  out\bundle\lazy\highlight.js.map    3.9mb
+  out\bundle\lazy\katex.js.map      979.8kb
+
+Done in 48ms
+
+  out\bundle\mermaid-chunks\engine-PTGV2S43.js     1.8mb
+  out\bundle\mermaid-chunks\adapter-VYMNWY5M.js    1.4mb
+  out\bundle\mermaid-chunks\chunk-7AZLQP5Q.js    152.0kb
+  out\bundle\mermaid-chunks\dist-5A77FHSX.js     149.6kb
+  out\bundle\mermaid-chunks\dist-WUQF6JAE.js     136.9kb
+  ...and 216 more output files...
+
+Done in 477ms
+
+  out\bundle\vegaPreview.js  904.5kb
+
+Done in 87ms
+
+  out\bundle\plantumlPreview.js  3.2mb
+
+Done in 378ms
+
+  out\bundle\excalidrawPreview.js  1.6mb
+
+Done in 110ms
+
+  out\bundle\preview.js  686.0kb
+
+Done in 29ms
+
+  out\bundle\mermaidPreview.js  5.8mb
+
+Done in 286ms
+standin: done: run bundle: 2.9 s, exit 0
+standin: call: run bundle:web-host
+
+> markdown-okf-schema-studio@1.18.0 bundle:web-host
+> node scripts/web-host-bundle.mjs
+
+Web host built: out/embed/host/
+standin: done: run bundle:web-host: 2.8 s, exit 0
+bash <home>/Projets/gsemet-foss-planning-surface/projects/markdown-okf-schema-studio/changes/4-batch/2-actives/738-just-check-runs-the-unit-tests-against-b/work/verifier/npm-standin.sh run test:unit
+standin: call: run test:unit
+✔ the application opens a document, the reader edits a block, and undo and redo are reported (2463.8854ms)
+✔ a text the application sets while a block is open never overwrites what is typed (5980.006ms)
+✔ the application changes the mode at run time and the page follows it (3873.3347ms)
+ℹ setMode was called before the autosave at try 1
+✔ dispose writes the typed text last, and a new Studio works in the same container (4150.0465ms)
+ℹ dispose was called before the autosave at try 1
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16951.1395
+standin: done: run test:unit: 17.1 s, exit 0
+just exit 0
+out/embed/host after: present

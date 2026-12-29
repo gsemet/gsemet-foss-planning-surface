@@ -1,0 +1,60 @@
+F.FF                                                                     [100%]
+================================== FAILURES ===================================
+______ test_unit_rebuilds_a_web_host_built_earlier_before_the_unit_tests ______
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-gaeta/pytest-44379/test_unit_rebuilds_a_web_host_0')
+
+    def test_unit_rebuilds_a_web_host_built_earlier_before_the_unit_tests(tmp_path: Path) -> None:
+        result, calls = _unit(tmp_path, web_host=True)
+        assert result.returncode == 0, result.stdout + result.stderr
+        # the web host is built from the page bundle that `bundle` writes
+>       assert calls == ["run bundle", "run bundle:web-host", "run test:unit"]
+E       AssertionError: assert ['run test:unit'] == ['run bundle'...un test:unit']
+E         
+E         At index 0 diff: 'run test:unit' != 'run bundle'
+E         Right contains 2 more items, first extra item: 'run bundle:web-host'
+E         Use -v to get more diff
+
+test\build\test_check_runner.py:638: AssertionError
+__ test_a_failed_build_ends_unit_before_any_unit_test[run bundle-expected0] ___
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-gaeta/pytest-44379/test_a_failed_build_ends_unit_0')
+failing = 'run bundle', expected = ['run bundle']
+
+    @pytest.mark.parametrize(
+        ("failing", "expected"),
+        [("run bundle", ["run bundle"]), ("run bundle:web-host", ["run bundle", "run bundle:web-host"])],
+    )
+    def test_a_failed_build_ends_unit_before_any_unit_test(tmp_path: Path, failing: str, expected: list[str]) -> None:
+        result, calls = _unit(tmp_path, web_host=True, fail=failing)
+>       assert result.returncode != 0, result.stdout + result.stderr
+E       AssertionError: bash fake-npm.sh run test:unit
+E         
+E       assert 0 != 0
+E        +  where 0 = CompletedProcess(args=['just', '--justfile', '<home>\\Projets\\markdown-okf-schema-studio.worktrees\\batch-1...t-44379\\test_a_failed_build_ends_unit_0', 'unit'], returncode=0, stdout='', stderr='bash fake-npm.sh run test:unit\n').returncode
+
+test\build\test_check_runner.py:656: AssertionError
+_ test_a_failed_build_ends_unit_before_any_unit_test[run bundle:web-host-expected1] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-gaeta/pytest-44379/test_a_failed_build_ends_unit_1')
+failing = 'run bundle:web-host'
+expected = ['run bundle', 'run bundle:web-host']
+
+    @pytest.mark.parametrize(
+        ("failing", "expected"),
+        [("run bundle", ["run bundle"]), ("run bundle:web-host", ["run bundle", "run bundle:web-host"])],
+    )
+    def test_a_failed_build_ends_unit_before_any_unit_test(tmp_path: Path, failing: str, expected: list[str]) -> None:
+        result, calls = _unit(tmp_path, web_host=True, fail=failing)
+>       assert result.returncode != 0, result.stdout + result.stderr
+E       AssertionError: bash fake-npm.sh run test:unit
+E         
+E       assert 0 != 0
+E        +  where 0 = CompletedProcess(args=['just', '--justfile', '<home>\\Projets\\markdown-okf-schema-studio.worktrees\\batch-1...t-44379\\test_a_failed_build_ends_unit_1', 'unit'], returncode=0, stdout='', stderr='bash fake-npm.sh run test:unit\n').returncode
+
+test\build\test_check_runner.py:656: AssertionError
+=========================== short test summary info ===========================
+FAILED test/build/test_check_runner.py::test_unit_rebuilds_a_web_host_built_earlier_before_the_unit_tests
+FAILED test/build/test_check_runner.py::test_a_failed_build_ends_unit_before_any_unit_test[run bundle-expected0]
+FAILED test/build/test_check_runner.py::test_a_failed_build_ends_unit_before_any_unit_test[run bundle:web-host-expected1]
+3 failed, 1 passed, 27 deselected in 0.37s

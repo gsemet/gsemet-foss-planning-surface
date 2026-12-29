@@ -1,0 +1,20 @@
+.F..                                                                     [100%]
+================================== FAILURES ===================================
+_________________ test_unit_builds_nothing_without_a_web_host _________________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-gaeta/pytest-44380/test_unit_builds_nothing_witho0')
+
+    def test_unit_builds_nothing_without_a_web_host(tmp_path: Path) -> None:
+        result, calls = _unit(tmp_path, web_host=False)
+        assert result.returncode == 0, result.stdout + result.stderr
+>       assert calls == ["run test:unit"]
+E       AssertionError: assert ['run bundle'...un test:unit'] == ['run test:unit']
+E         
+E         At index 0 diff: 'run bundle' != 'run test:unit'
+E         Left contains 2 more items, first extra item: 'run bundle:web-host'
+E         Use -v to get more diff
+
+test\build\test_check_runner.py:645: AssertionError
+=========================== short test summary info ===========================
+FAILED test/build/test_check_runner.py::test_unit_builds_nothing_without_a_web_host
+1 failed, 3 passed, 27 deselected in 5.08s
