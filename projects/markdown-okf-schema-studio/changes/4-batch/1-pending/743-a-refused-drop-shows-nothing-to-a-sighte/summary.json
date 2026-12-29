@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Show on screen why a file dropped on the preview is refused",
+  "summary": "Specification written. A refused drop will show a short notice on screen with the refusal and its reason; today only screen readers get it. Three points to confirm: where the notice shows, its wording, and whether a partly refused drop shows it too.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "f7d1abeec5f84b7e62eaf8cad786d8b9e81b04090ece54ec58653737c477247e",
+    "03-change-spec.md": "081e54570f74901386cf26c5ba39131c593aa8cc81f48410c27d30ffc2e001ea",
+    "intake/request.md": "9b1bf5ada3341b11281049a015864221503f29701a4c486f41734a48022d3d55"
+  },
+  "summarized": "2026-12-29T09:00:16Z"
+}

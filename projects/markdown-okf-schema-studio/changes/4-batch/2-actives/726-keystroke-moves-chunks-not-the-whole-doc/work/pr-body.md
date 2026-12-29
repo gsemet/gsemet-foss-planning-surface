@@ -42,6 +42,8 @@ Time Studio spends on a one-word edit, in milliseconds, medians (documents of ab
 | `chunks` | 128.8 | 115.0 |
 | `2m` | 240.8 | 224.4 |
 
+About these before and after figures: the pair compares `9f2810e` (the restacked base) with `5b10ba5`, the nearest base and head measured, one commit short of the current head. Free memory and open windows were not recorded. Two baseline launches were flagged noisy.
+
 The whole-keystroke difference is within the campaign's repeat margin of 15 %, so no gain is claimed there. Other runs of the campaign were made while the machine was busy with other work and are not used.
 
 ## Blast radius
@@ -73,3 +75,4 @@ Grade: 2
 ## Internal references
 
 CR-726 keystroke-moves-chunks-not-the-whole-doc, batch-16; follows CR-728.
+
