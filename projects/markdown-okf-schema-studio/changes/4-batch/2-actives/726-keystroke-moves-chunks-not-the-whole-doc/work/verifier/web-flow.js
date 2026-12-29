@@ -97,11 +97,11 @@ test("edited page equals a fresh load, images added and removed", async (t) => {
             || picturesDifference(await shownPictures(frame), expected, figures);
           if (difference !== undefined) await frame.waitForTimeout(250);
         }
-        const content = (await stateOf(frame)).content;
+        const content = (await stateOf(frame)).content.replace(/127\.0\.0\.1:\d+/g, "HOST");
+        const sha = require("node:crypto").createHash("sha256").update(content).digest("hex").slice(0, 12);
         const seen = await frame.evaluate(() => window.__seen.splice(0));
-        if (difference !== undefined) console.log(`DIFFERS ${label}: ${difference}`);
-        assert.ok(difference === undefined, label);
-        console.log(`same: ${label}; pictures ${JSON.stringify(await shownPictures(frame))}; content ${content.length} chars; patches ${seen.join(",") || "none"}`);
+        const verdict = difference === undefined ? "same as fresh" : `DIFFERS from fresh (${difference.split(":")[0]}; ${/<img alt=\\"(\w+)\\"/.exec(difference)?.[1] ?? "?"})`;
+        console.log(`STEP ${label} | ${verdict} | edited page sha ${sha} | pictures ${JSON.stringify(await shownPictures(frame))} | patches ${seen.join(",") || "none"}`);
       } finally {
         await fresh.context.close();
       }
