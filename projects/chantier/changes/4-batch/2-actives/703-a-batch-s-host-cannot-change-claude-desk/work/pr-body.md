@@ -9,6 +9,15 @@ A batch kept the host it was opened on. Resumed from the other host (Claude Code
 - On T3 Code, `foreman transcript` records the session's own thread id, so the watcher and the record agree.
 - The cost prices each Foreman stint with the reader of the host it ran on.
 
+The same commands before and after, on a made-up Claude Code batch resumed from a T3 Code thread:
+
+| From the T3 Code thread | Before, at `27bee4c` | After, at `8a783c2` |
+| --- | --- | --- |
+| `host start-foreman` | the Claude Code row | the T3 Code row |
+| `foreman set` | the record stays on Claude Code | the batch moves to T3 Code |
+| `foreman transcript` | records the typed id | records the thread id |
+| `status` | takes the session for the Chief of Staff's | takes it for the Foreman's |
+
 No screenshot: the new lines are plain uncoloured text.
 
 ## Blast radius
@@ -51,11 +60,11 @@ Grade: 2
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (they fail on the previous code)
 - [x] Local gates at `8a783c2`: the long gate `just scenario` passed, on Windows
-- [ ] Evidence: before at `27bee4c`, after at `8a783c2`
+- [x] Evidence: before at `27bee4c`, after at `8a783c2`
 - [x] Review: approved at `8a783c2`
-- [ ] Verified at `8a783c2`
+- [x] Verified at `8a783c2`
 - [ ] CI green at `8a783c2`
 
 </details>

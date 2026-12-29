@@ -1,9 +1,42 @@
 # CR-709 verification
 VERIFIED
-Head: 5d026487020fb6c84733664c75006071efc8cb09
+Head: 191779a85b526efd5d05863be699ba92ea5da4e8
 open: none
-Passed: C1 to C11 (C11 as amended), the eight product fixes.
-Wording: none new; the six of the earlier pass are applied.
+Passed: C1 to C11 (C11 as amended), the eight product fixes. Delta pass on the stack restack with conflicts.
+
+## Restack pass at 191779a
+
+- `git rev-parse HEAD` = 191779a85b526efd5d05863be699ba92ea5da4e8, `git status --porcelain` empty, PR 871 `headRefOid` equal, `baseRefOid` 5eb9a89dacbbced4ddcb2c5cb07a79a984af1fbd, `mergeable` MERGEABLE. No tracked file changed by this pass, no test run.
+- `git range-diff c83b861..5d02648 5eb9a89..191779a`: commits 1 to 7 and 10 are identical (`=`); 8, 9 and 11 differ by conflict resolution in `package.json`, `test/build/test_workflows.py`, `requirements/tiers/log.md` and SwRS EDIT-049.
+- `work/verifier/restack.py` (added and removed lines of the whole patch, old against new): 326 files both times, none only on one side. The lines differ in `package.json` and `test_workflows.py` only: the merged Chromium test lists. On both bases the CR adds `blockEditorInChromium` and `rawCopyChromeInChromium` and removes no name, so the base's `findBarReadsInChromium` is kept. No conflict marker in the tree.
+- `git diff 5eb9a89 191779a -- log.md EDIT-049.md`: the CR's log entry and requirement lines sit beside the entries of the base (CR-730), which are unchanged.
+- The new base adds four commits (CR-730, CR-725: blank-line placement, find bar, wiki link search, their tests).
+
+C1 PASS at 191779a. `uv run --no-sync --group requirements okfreq trace requirements --json` (`work/scratch/trace-191779a.json`), then `work/verifier/restack_trace.py`: "swrs 141 scenarios 746 unmarked []", "markers naming no scenario []". The one scenario more than at 5d02648 is EDIT-049 S9, from the base, and it is marked. The script's "declared/body mismatch" for EDIT-082 is its own artifact: the description holds `---`, which cuts its front matter split; the file declares S1 to S3 and the CR does not touch it.
+
+C2 PASS at 191779a. Same script on the posted table comment 8165824930, fetched in this pass (work/scratch/comment-191779a.md): "table rows 206", "rows whose tests differ from the markers 0".
+
+C3 PASS. carried from 5d02648: the CR's added and removed lines in tests, sources and requirements are the same.
+
+C4 PASS. carried from 5d02648: the CR's patch in `src/` and `test/` is the same, apart from the test list; the base's changes under it pass in CI.
+
+C5 PASS. carried from 5d02648: the CR's marker changes are the same; the comment was not part of the restack.
+
+C6 PASS. carried from 5d02648: the CR removes and adds the same lines, so no assertion changed in the restack.
+
+C7 PASS. carried from 5d02648: the CR removes no scenario; no marker names a missing one (C1).
+
+C8 PASS at 191779a. `out/verifier/delta/paths.py`: "files 142 distinct test paths named 263 missing []". The merged Method lines of EDIT-049 checked against the test titles and markers of `test/page/runtimeBlankLinesContainers.test.ts` (containers, cases that show nothing, page and front matter scans at lines 580-660) agree. The other notes are carried from 5d02648.
+
+C9 PASS at 191779a. Driver note "before first push at 4e2742f: just check: pass"; the static jobs of PR 871, requirements lint and markers included, pass at 191779a. `scripts/marker-baseline.json`: the same one line. Not rerun here.
+
+C10 PASS at 191779a. `gh pr checks 871`: every job that ran passes (checks, embed, equality 1-4, report, security, static, static-unit, static-windows, static-windows-unit, viewer-graph, visual, visual-2, visual-3, visual-4, visual-scope), run 52433141829. The jobs that run only on `main` or on a release are skipped. No heavy run is owed: the CR's `test/integration/` difference is the same comment lines.
+
+C11 PASS, as amended. carried from 5d02648: the CR's difference with its base is the same in `src/`, `.github/`, StRS and SwRS.
+
+Eight product fixes: carried from 5d02648: same source and test lines; their tests pass in CI at 191779a.
+
+The PR's description was not judged in this pass.
 
 ## Delta pass at 5d02648
 
@@ -11,36 +44,36 @@ Wording: none new; the six of the earlier pass are applied.
 - `git log b02a524..5d02648`: one commit, "docs(requirements): say which editing cases are now tested". `git diff --stat`: 25 files, 32+/32-: `requirements/tiers/log.md` and the notes of editing SwRS 002, 004, 006, 009, 010, 011, 013, 016, 017, 018, 020, 022, 025, 029, 032, 033, 036, 043, 072, 078, 090, 102, 109, 119. No file under `src/` or `test/`, so the other claims are carried.
 - Targeted reads and searches only (memory is low): no test run, no `just check`.
 
-C1 PASS. carried from b02a524: the only commit since changes requirement notes and the requirements log.
+Earlier C1 PASS. carried from b02a524: the only commit since changes requirement notes and the requirements log.
 
-C2 PASS at 5d02648. `work/verifier/table_check.py` rerun on the edited scenario table comment (head export of b02a524, whose tests are those of 5d02648): 206 rows, none missing, none extra, no row whose tests differ from the markers; marked 66, completed 67, written 73, which is the line now under the title.
+Earlier C2 PASS at 5d02648. `work/verifier/table_check.py` rerun on the edited scenario table comment (head export of b02a524, whose tests are those of 5d02648): 206 rows, none missing, none extra, no row whose tests differ from the markers; marked 66, completed 67, written 73, which is the line now under the title.
 
-C3 PASS. carried from b02a524: the only commit since changes requirement notes and the requirements log.
+Earlier C3 PASS. carried from b02a524: the only commit since changes requirement notes and the requirements log.
 
-C4 PASS. carried from b02a524: the only commit since changes requirement notes and the requirements log.
+Earlier C4 PASS. carried from b02a524: the only commit since changes requirement notes and the requirements log.
 
-C5 PASS at 5d02648 (re-check after the marker comment was edited, 2026-12-29T02:15:12Z; head unchanged).
+Earlier C5 PASS at 5d02648 (re-check after the marker comment was edited, 2026-12-29T02:15:12Z; head unchanged).
 - First half: the comment "Existing editing markers read and corrected" (https://github.com/gsemet/markdown-okf-schema-studio/pull/871#issuecomment-8170241724) gives "Markers read: 2185 editing `@tests_req` marker lines in 225 test files" (the count at the start of the reading, `work/coder/r2.md`; `main` has 1877 lines in 222 files by `git grep -c`, and the comment says which count it gives) and the list of corrections.
 - The edit only appends a table of the twelve section 3 corrections this pass had found missing (`diff` of the comment before and after). Each of the twelve rows compared with the markers of its test on c83b8613 and 5d02648 (`out/verifier/delta/s3b.py`): all twelve agree.
 - Earlier in this pass: 24 rows of the rest of the list, drawn at random (seed 5026), agree with the tree; the other section 3 repairs are in this comment or in the "How" column of the scenario table (007, 093, 104, 108, 112, 113, 114, 116 S8, 120, 123).
 - Remark, not a failed claim: the T31 figure test of `test/page/modules/editActions.test.ts` went from 104 S2, S7 to S1. The line "104 : S1/S2 markers swapped; ... carried S7 ..." covers it by requirement but does not name that test.
 - The 20 other markers (second half of C5): carried from b02a524: the only commit since changes requirement notes and the requirements log; all 20 named the scenario their test checks.
 
-C6 PASS. carried from b02a524: the only commit since changes requirement notes and the requirements log.
+Earlier C6 PASS. carried from b02a524: the only commit since changes requirement notes and the requirements log.
 
-C7 PASS. carried from b02a524: the only commit since changes requirement notes and the requirements log; the diff of the SwRS files touches verification notes only.
+Earlier C7 PASS. carried from b02a524: the only commit since changes requirement notes and the requirements log; the diff of the SwRS files touches verification notes only.
 
-C8 PASS at 5d02648.
+Earlier C8 PASS at 5d02648.
 - Named files: `out/verifier/delta/paths.py` on the 142 editing SwRS files: 262 distinct test paths named, none missing.
 - The corrected notes of the 24 SwRS above read against the tests they name: they agree.
 - Stale notes: searched the editing SwRS for "untested", "not tested", "not asserted", "no test", "no assertion", "does not assert", "no unit test", "has no ... test" and like wording. The notes that remain (001, 005, 013 (three), 016, 032, 033, 043, 056, 078, 102) name cases for which no test was found.
 - Remark, not a failed claim: EDIT-033 line 146 ends "no test holds a pending block edit in it" (`settleHostEdits`). `test/integration/previewHistory.test.ts` lines 137-157 sends a final block save and Back without waiting between them, so that step may hold a pending edit there; whether it does depends on timing and was not run here. `test/session/blockReq.requirements.test.ts` S7 also runs the step, with a stand-in pending save, beside the link test the note names.
 
-C9 PASS. carried from b02a524: the only commit since changes requirement notes and the requirements log; requirements lint is part of the static jobs, green at 5d02648.
+Earlier C9 PASS. carried from b02a524: the only commit since changes requirement notes and the requirements log; requirements lint is part of the static jobs, green at 5d02648.
 
-C10 PASS at 5d02648. `gh pr checks 871`: every job that ran passes (checks, embed, equality 1-4, report, security, static, static-unit, static-windows, static-windows-unit, viewer-graph, visual, visual-2, visual-3, visual-4, visual-scope); the jobs that run only on `main` or on a release are skipped.
+Earlier C10 PASS at 5d02648. `gh pr checks 871`: every job that ran passes (checks, embed, equality 1-4, report, security, static, static-unit, static-windows, static-windows-unit, viewer-graph, visual, visual-2, visual-3, visual-4, visual-scope); the jobs that run only on `main` or on a release are skipped.
 
-C11 PASS, as amended. carried from b02a524: the only commit since changes requirement notes and the requirements log.
+Earlier C11 PASS, as amended. carried from b02a524: the only commit since changes requirement notes and the requirements log.
 
 Eight product fixes: carried from b02a524: the only commit since changes requirement notes and the requirements log.
 
