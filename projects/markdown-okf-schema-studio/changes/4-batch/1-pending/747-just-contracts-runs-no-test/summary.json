@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Remove the contracts check that runs no test, and refuse empty suites",
+  "summary": "Specification written, not grilled; two questions wait for the Chief of Staff. Confirmed: just contracts has run no test since 2026-10-27, yet passes. Proposed: remove it, and make a test suite whose pattern matches no file fail.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "fac7db953ab14892137eda22bb21c72a3db8ae91d4387a1c518355685ce1d74b",
+    "intake/request.md": "1aa3e79f25b176305c67d76ad33ba0338f9eca7b6bb2bb11f551f389e07f335f"
+  },
+  "summarized": "2026-12-29T09:08:46Z"
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Make Vega tree charts readable, with links that reach their nodes",
+  "summary": "Labels of full Vega charts take the page's text colour instead of black, and the tree example's links join its nodes; specified without a recorded grill, three questions open.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "a7dbb191f978c2fa9c5208f7f8c404f2be1bc8844e735046c2322be4358a24a7",
+    "intake/request.md": "b6101878a83be3ab19ff865ce047ee37a8f3f548f7edb0c09d72961335c4ec83"
+  },
+  "summarized": "2026-12-29T09:09:26Z"
+}
