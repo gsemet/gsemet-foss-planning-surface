@@ -1,0 +1,26 @@
+compiled: out (the worktree now); worker: false
+document: 2054412 chars, 400 threads in the Markdown; cpu 80 %, free 10.6 GB
+  listing-0 request resolved after 0 ms
+run 0 listing: wall 8303 ms, longest 8302 ms, busy 8401 ms
+  creation-0 request resolved after 10258 ms
+run 0: listing of 400 threads: wall 8303 ms, longest host block 8302 ms, host CPU busy 8401 ms
+        top self: makeSyncRequest hooks 2253; set filename native 671; ownLine inFileStart.js 669; headingText inFileStart.js 656; visit index.js 561; (program) native 247
+run 0: creation (ok true, changes 1): wall 10260 ms, longest host block 10260 ms, host CPU busy 10478 ms
+        top self: (garbage collector) native 798; visit index.js 622; headingText inFileStart.js 569; one walk.js 535; ownLine inFileStart.js 441; collectExternalReferencesInRules index.js 390
+  listing-1 request resolved after 0 ms
+run 1 listing: wall 1956 ms, longest 1956 ms, busy 2259 ms
+  creation-1 request resolved after 2923 ms
+run 1: listing of 400 threads: wall 1956 ms, longest host block 1956 ms, host CPU busy 2259 ms
+        top self: headingText inFileStart.js 417; ownLine inFileStart.js 387; post node:inspector 296; visit index.js 195; scanSource rawCopyScan.js 130; all walk.js 99
+run 1: creation (ok true, changes 1): wall 2927 ms, longest host block 2927 ms, host CPU busy 3285 ms
+        top self: ownLine inFileStart.js 363; post node:inspector 357; headingText inFileStart.js 337; visit index.js 205; (garbage collector) native 170; all walk.js 133
+  listing-2 request resolved after 0 ms
+run 2 listing: wall 1680 ms, longest 1680 ms, busy 2051 ms
+  creation-2 request resolved after 3277 ms
+run 2: listing of 400 threads: wall 1680 ms, longest host block 1680 ms, host CPU busy 2051 ms
+        top self: post node:inspector 370; headingText inFileStart.js 364; ownLine inFileStart.js 351; visit index.js 173; one walk.js 81; count walk.js 69
+run 2: creation (ok true, changes 1): wall 3290 ms, longest host block 3290 ms, host CPU busy 3722 ms
+        top self: post node:inspector 428; ownLine inFileStart.js 385; headingText inFileStart.js 369; visit index.js 349; all walk.js 226; one walk.js 155
+median listing: wall 1956 ms, longest block 1956 ms, host CPU 2259 ms
+median creation: wall 3290 ms, longest block 3290 ms, host CPU 3722 ms
+load after: cpu 98 %, free 9.2 GB

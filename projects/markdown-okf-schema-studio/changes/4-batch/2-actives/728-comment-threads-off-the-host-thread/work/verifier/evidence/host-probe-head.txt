@@ -1,0 +1,27 @@
+compiled: out (the worktree now); worker: true
+document: 2054412 chars, 400 threads in the Markdown; cpu 49 %, free 10.9 GB
+  listing-0 request resolved after 0 ms
+run 0 listing: wall 920 ms, longest 12 ms, busy 83 ms
+  creation-0 request resolved after 3768 ms
+run 0: listing of 400 threads: wall 920 ms, longest host block 12 ms, host CPU busy 83 ms
+        top self: post node:inspector 41; (program) native 8; (garbage collector) native 5; emitHook async_hooks 5; sourceLines textEdit.js 2; emitBeforeScript async_hooks 2
+run 0: creation (ok true, changes 1): wall 3769 ms, longest host block 22 ms, host CPU busy 77 ms
+        top self: post node:inspector 36; (program) native 8; copyData inFileSource.js 5; queueDestroyAsyncId native 3; (garbage collector) native 3; insert timers 2
+  listing-1 request resolved after 0 ms
+run 1 listing: wall 942 ms, longest 10 ms, busy 65 ms
+  creation-1 request resolved after 1785 ms
+run 1: listing of 400 threads: wall 942 ms, longest host block 10 ms, host CPU busy 65 ms
+        top self: post node:inspector 36; (program) native 5; listOnTimeout timers 4; registerDestroyHook native 2; Timeout timers 1; insert priority_queue 1
+run 1: creation (ok true, changes 1): wall 1786 ms, longest host block 16 ms, host CPU busy 101 ms
+        top self: post node:inspector 36; (program) native 14; registerDestroyHook native 4; listOnTimeout timers 3; insert timers 3; copyData inFileSource.js 3
+  listing-2 request resolved after 0 ms
+run 2 listing: wall 996 ms, longest 7 ms, busy 48 ms
+  creation-2 request resolved after 1574 ms
+run 2: listing of 400 threads: wall 996 ms, longest host block 7 ms, host CPU busy 48 ms
+        top self: post node:inspector 35; (program) native 3; findThreadComments inFileThreads.js 2; listOnTimeout timers 1; (anonymous) validators 1; (anonymous) documentComments.js 1
+run 2: creation (ok true, changes 1): wall 1574 ms, longest host block 11 ms, host CPU busy 84 ms
+        top self: post node:inspector 39; (program) native 14; measured host-probe.js 6; processTimers timers 2; registerDestroyHook native 2; copyData inFileSource.js 2
+median listing: wall 942 ms, longest block 10 ms, host CPU 65 ms
+median creation: wall 1786 ms, longest block 16 ms, host CPU 84 ms
+renderer: {"started":1,"aborted":0,"workerRenders":0,"fallbackRenders":0,"workerComments":6,"fallbackComments":0,"lastThreadId":2}
+load after: cpu 48 %, free 10.3 GB
