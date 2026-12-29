@@ -56,7 +56,7 @@ Grade: 1. One function of the chart config, two examples and their tests; a plai
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [ ] Local gates: `just check` once, at ed5058e (carried from a896079): one release test of another feature exceeded its time bound under load and passed alone; every other step passed
 - [x] Review: at ed5058e (carried from a896079)
-- [ ] CI green
+- [x] CI green at ed5058e (one job re-run: the runner had killed a test file this change does not touch)
 
 ## Human decisions
 
