@@ -1,0 +1,46 @@
+CR-745, Coder round 1, Windows, base ea11446b2. Table width test (C1, C2, C3).
+
+C1. Trace of the layout passes around the counted frames of the OLD test
+Probe: work/scratch/trace-passes.cjs (run from the worktree root after `npm run compile`,
+`node --import ./scripts/register-myst-patches.mjs <probe> 1 4 6 12`). Times in ms from page load.
+"Caller" is the end of the pass's call chain: endHint = the hint's 700 ms timer; "toolbar callback" =
+the two-level anonymous callback that runs when the 200 ms animation mark is removed; "frame" =
+stabilizeLayout's animation frame (ResizeObserver).
+
+CPU throttling x6 (two passes inside the counted frames, with no forcing):
+   645  toolbar hint set, animating set
+   857  toolbar animating removed
+   879  test: click Auto
+   931  pass (click: apply > update)
+   944  pass (frame)
+  1177  test: COUNT FROM HERE, 50px added
+  1208  pass (frame: the height change)
+  1362  pass (endHint)                        <- second pass, from the toolbar hint
+  1365  toolbar hint removed, animating set
+  1371  test: COUNT ENDS
+  1542  pass (frame)
+  1647  pass (toolbar callback, animation end)
+
+Unthrottled: endHint ran at 878, after the count ended at 688. x4: endHint at 1004, inside 869..1090.
+x6: endHint at 1362, inside 1177..1371. x12: the hint was over before the count. The hint starts
+about two frames after load, before openPage returns.
+Conclusion: the second pass comes from the end of the toolbar load hint (and the passes that the
+rows rolling up then start). Each pass read each element once: no product defect.
+
+C2. Forced extra pass, temporary line in the test, after the 50px spacer:
+    await rest(page); await page.evaluate(() => window.dispatchEvent(new Event("resize")));
+OLD test: fails.
+    actual:   [ 'PRE', 'PRE', 'TABLE', 'TABLE', 'TABLE', 'TABLE' ]
+    expected: [ 'PRE', 'TABLE', 'TABLE' ]
+NEW test, same line: passes; the passes it counted were
+    [["TABLE","TABLE","PRE"],["TABLE","TABLE","PRE"]]
+
+C3. NEW test against temporary changes of src/page/modules (both reverted, `git diff src` empty):
+widthMode.ts, a probe read just after it is added: fails.
+    actual:   [ 'added', 'read', 'added', 'read', 'read', 'read' ]
+    expected: [ 'added', 'added', 'read', 'read' ]
+widthVerdicts.ts, `remember` reads again the content `keep` just read: fails, "each element once in a pass".
+    actual:   [ 'PRE', 'PRE', 'TABLE', 'TABLE', 'TABLE', 'TABLE' ]
+    expected: [ 'PRE', 'TABLE', 'TABLE' ]
+
+Final test file, STUDIO_REQUIRE_CHROMIUM=1: 5 runs in a row, all 3 tests pass each time.
