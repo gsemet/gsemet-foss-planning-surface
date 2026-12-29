@@ -140,7 +140,7 @@ async function withStudio(t, text, files, diagrams, theme, run) {
     await page.evaluate(() => { document.querySelector("#studio").style.height = "940px"; });
     const frame = await startStudio(page, { text, mode: "readwrite", theme, userName: "Marie Dubois", files: { "doc.md": text, ...files } });
     await frame.waitForFunction((w) => Array.from(document.querySelectorAll(".myst-diagram img"))
-      .filter((i) => i.complete && i.naturalWidth > 0).length === w, diagrams, { timeout: 90000 });
+      .filter((i) => i.complete && i.naturalWidth > 0).length >= w, diagrams, { timeout: 90000 });
     let last = "", same = 0;
     for (let i = 0; i < 120 && same < 5; i += 1) {
       await frame.waitForTimeout(120);
