@@ -19,7 +19,7 @@ The second pass came from the hint the toolbar shows when a page loads: it opens
 
 ## Impacts
 
-No visual change: tests and one guideline sentence only, no product code.
+No visual change and no product code: tests, the project guidelines (the new exception) and one related sentence of `docs/how-we-test.md`.
 
 ## Blast radius
 
@@ -32,9 +32,9 @@ Grade: 1
 - [x] New or changed tests: the old table width test fails when an extra layout pass is forced, the new one passes; it still fails on both defects it guards
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just check` passed before the clean rebase that gave b9c2687
+- [x] Local gates: `just check` passed before the clean rebase that gave b9c2687, which left the commit unchanged
 - [x] Review: at b9c2687
-- [x] CI green at b9c2687; in the manually started run, the real VS Code acceptance job `acceptance (rendering-core)` passes. Two other jobs of that run, `acceptance (gfm)` and `acceptance (palette-slash)`, timed out waiting for the VS Code window; both passed on `main` and in the earlier run of this change
+- [x] CI green at b9c2687; in the manually started run, the real VS Code acceptance job `acceptance (rendering-core)` passes. Two other jobs of that run, `acceptance (gfm)` and `acceptance (palette-slash)`, timed out waiting for the Studio page to be ready; both passed on `main` and in the earlier run of this change
 
 ## Autonomous decisions
 
