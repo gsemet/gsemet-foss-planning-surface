@@ -1,58 +1,73 @@
-# CR-726 verification
+# CR-726 verification (delta pass, round 3)
 
 Result: VERIFIED
-Head: 5b10ba533f687437d8799bb2514e1b3bc81b628f
-open: none
-C1 to C9 proved; C10 and C11 do not apply (part 4 not built).
+Head: b3efc3de2a1a09e5e6bccd6cd40993704ccbaf9a
+open: no failed claim; C9 CI at b3efc3d is UNVERIFIED (still running, the Driver reads it); PR body: 7 wording items below.
+C1 to C9 as under "Claims"; C10 and C11 do not apply (part 4 not built).
 
 ## Setting
 
-- `<worktree>` is the CR's worktree, `<work>` this work folder, `<base>` a throwaway copy of `git archive 9f2810ef` inside `<worktree>/.artifacts/` (removed after the runs).
-- `git rev-parse HEAD` in `<worktree>`: `5b10ba533f687437d8799bb2514e1b3bc81b628f`; `git status --short`: empty, at the start and at the end. PR 885 `headRefOid` is the same SHA.
-- Tests compiled with `npx tsc -p .` (exit 0), each run with `node --import ./scripts/register-myst-patches.mjs --test <file>`.
-- Gate: no long gate is configured (`$CHANTIER handoff CR-726`: "none in chantier.yaml"). Note "before first push at 5b10ba5: just check: pass"; `<work>/just-check.log`, first line "check: format passed (0.4 s)", ends "check: passed".
+- `<worktree>` is the CR's worktree, `<work>` this work folder, `<prev>` a throwaway copy of `git archive 5b10ba53` in `<worktree>/.artifacts/base5b` (removed after the runs).
+- `git rev-parse HEAD`: `b3efc3de2a1a09e5e6bccd6cd40993704ccbaf9a`; `git status --short`: empty. PR 885 head is the same SHA.
+- Interdiff `git diff 5b10ba53 b3efc3d`: 7 files (CHANGELOG, two SwRS and the log, `incrementalSanitize.ts`, `webview.ts`, `webview.chunkedContent.test.ts`). No protocol, `package.json`, lock or workflow file.
+- `npx tsc -p .` at head and in `<prev>`: exit 0. No long gate is configured. Not run by me: `just check`, the suite, VS Code.
+
+## The two fixes (judged b3efc3d)
+
+Picture and diagnostic, tests. In `<worktree>`, `node --import ./scripts/register-myst-patches.mjs --test out/test/session/webview.chunkedContent.test.js out/test/session/webview.keystrokeCost.test.js`: 9/9 pass. Head's test file run in `<prev>`: the two new tests FAIL (6 pass, 2 fail): "the added picture is in the patch", and `missing-resource` listed twice. `<prev>` with head's `incrementalSanitize.ts` only: the diagnostic test still fails on "a page that gave up on its chunks", so the `webview.ts` lines are needed too.
+
+Web flow (headless Chromium, web render worker, real session and page, 51 chunks). `node <work>/verifier/web-flow.js <worktree>`: 10/10 steps same as a fresh load, all patches "delta" (8 steps differed at 5b10ba5). Steps `load` and `one word` have the same page hash as before. `<work>/verifier/evidence/web-flow-b3efc3d.txt`.
+
+Desktop flow (Node render worker, real files, 301 chunks). `<work>/verifier/node-flow.js <worktree>`: failed steps 0 (5 at 5b10ba5, diagnostics only); content hash equal to 5b10ba5's at all 10 steps. `<work>/verifier/evidence/node-flow-b3efc3d.txt`.
+
+Security decisions, blocked resources (judged b3efc3d). `<work>/verifier/security-probe.js`, in `<prev>` and `<worktree>`: hostile HTML in three chunks (remote, traversal, absolute, `file:`, `data:`, script links, event handler, iframe, object, form, srcset) and a whole-page fallback variant, six steps each with pictures added and removed. `security-compare.js` on the two outputs (`evidence/security-compare.txt`), all 12 steps: content, loaded and linked URLs as at 5b10ba5; chunked equals whole page for content and diagnostics; same distinct diagnostics; no active element, event attribute or script URL left. The chunked variant was built from chunks at all 6 steps. Read in the code: the truncation in `sanitizeEachChunk` drops only what a failed re-check just recorded, and the same chunk is sanitized again; `ResourcePolicy` has no dedupe state that would hide a later report; `takeUnprimed` is untouched.
+
+CHANGELOG (b3efc3d). `perf:` figures match `<work>/investigator/measure.md` rounded (page build and post 19.1/19.4 to 10.5/10.6, 28.5/28.6 to 17.0/16.4); it claims no gain on the whole keystroke, as specification section 5 asks. `fix:` line matches the tests and flows. It names only the removed-file case of the double warning, not the fallback case: true, narrower than the fix.
+
+Requirements (b3efc3d). WORK-015 S11 and TRUST-022 S2 rows say what the two new tests check; marker and log entry present in the interdiff. `just requirements-lint` and `requirements-update`: the Coder's note `<work>/coder/r3.md`, on the tree committed as b3efc3d (Driver's note "r3 approved at 5b10ba5, committed as b3efc3d").
 
 ## Claims
 
-C1: met (5b10ba53). `<work>/campaign/run.log`: live and `--profile` runs at base `9f2810ef` exit 0; `before-profile/summary.md`: `chunks` 128.8 ms, `2m` 240.8 ms. `<work>/investigator/measure.md` gives per keystroke, base and head: resource scan, tag check, output send, output receipt, source post and GC mean. The step times are from Node with stand-ins for VS Code, not from the profile; the PR says so.
+C1: met. carried from 5b10ba5: campaign, profile and per-step times at base 9f2810ef; the interdiff does not touch them.
 
-C2: met (5b10ba53). `out/test/session/webview.keystrokeCost.test.js`: pass 1/1 at head; the test reads the same counts at 120 and at 1200 sections. Same test on `<base>`: FAILS, actual `{resourceScan: 53427, tagCheck: 53413}`, expected `{resourceScan: 3558, tagCheck: 3599}`.
+C2: met (b3efc3d). `webview.keystrokeCost.test.js` passes at head. Its failure on base 9f2810ef: carried from 5b10ba5.
 
-C3: met (5b10ba53). `out/test/session/webview.chunkedContent.test.js`: 6/6 pass, among them the comparison of per-chunk requests with whole-HTML requests on the chunked render fixtures.
+C3: met (b3efc3d). The C3 test passes in the run above.
 
-C4: met (5b10ba53). Same run: the image added then removed on disk under an unchanged chunk case passes. Also in the desktop flow below, files are added and removed and the content equals a whole render at every step.
+C4: met (b3efc3d). The C4 test and the two new ones pass; web and desktop flows show the new file state at every step, the patched web page included.
 
-C5: met (5b10ba53). `renderWorker.test.js --test-name-pattern="CR-726|renders in a worker thread|worker renders as"` 2/2; `browserRenderWorker.test.js` 4/4; the shared render and session cases of `webview.chunkedContent.test.js` pass. On `<base>` (head's two worker tests and the `chunkedContent.ts` helper copied in) both fail with "no second copy of the HTML": web worker, and Node worker.
+C5: met. carried from 5b10ba5: the renderer paths are not in the interdiff; the two C5 tests of the chunked content file pass at b3efc3d.
 
-C6: met (5b10ba53). `webview.chunkedContent.test.js`: whole-page fallback and PlantUML JAR cases pass; `baselineDiff.test.js --test-name-pattern="CR-726|CR632"` 3/3. Only two callers of `buildPreviewWebviewHtml` exist (`rendering.ts`, `baselineDiff.ts`) and both pass no joined HTML for a chunked output.
+C6: met (b3efc3d). The C6 tests pass in the run above; fallback variant of the security probe equals the whole page. Baseline: carried from 5b10ba5: `baselineDiff.ts` and its test are unchanged.
 
-C7: met (5b10ba53). `git diff 9f2810ef HEAD -- test`: the 11 removed assertion lines all reappear identical but for `html!`; the other changes to existing tests are local async wrappers for the lazy `html`. CI `checks`, `static-unit`, `static-windows-unit`, `equality (1-4)` pass at the head.
+C7: met (b3efc3d). The interdiff only adds to tests (one import, one helper, two tests); no existing assertion changed. Earlier part carried from 5b10ba5.
 
-C8: met (5b10ba53). `run.log`: same commands, same machine, exit 0 at base and head; `after-profile/summary.md`: `chunks` 115 ms, `2m` 224.4 ms, not worse. `measure.md`, base to head, two runs: scan `chunks` 8.23/8.65 to 0.33/0.35, `2m` 10.21/10.24 to 0.22/0.21; tag check 1.01/1.13 to 0.13/0.14, 1.96/1.95 to 0.08/0.07; receipt 0.65/0.66 to 0.38/0.37, 0.84/0.81 to 0.38/0.37. Observed there: GC mean of `2m` rose (0.51/0.56 to 0.94/0.97 ms), cause not looked for.
+C8: met. carried from 5b10ba5: campaign and step times. Not measured again; the fix adds one key join per chunk, and the C2 count test still passes.
 
-C9: met (5b10ba53). `just-check.log`: "check: requirements-lint passed (364.0 s)", "check: passed" (note at 5b10ba5 above). `gh pr checks 885`: every job that runs on a pull request passes, `embed` and `static` included; `integration`, `acceptance`, `perf`, `stress`, `gallery`, `pages`, `release*`, `toc-loop` are skipped.
+C9: **UNVERIFIED:** CI at b3efc3d: `gh pr checks 885` at the end of this pass shows only `visual-scope` passed, the other pull request jobs pending; the Driver reads it. `just check` passed: carried from 5b10ba5 ("before first push at 5b10ba5: just check: pass").
 
-C10: not applicable (5b10ba53). Changed chunks only are not sent: `git diff --name-only 9f2810ef HEAD` has no protocol file, and `measure.md` puts that half at -0.1 to 0.6 ms, under the 5 ms rule.
+C10: not applicable. carried from 5b10ba5: part 4 is not built.
 
-C11: not applicable (5b10ba53). The source text is not sent as a change: same file list; `measure.md`: 3.0 to 3.5 ms on a normally loaded machine, under the 5 ms rule.
+C11: not applicable. carried from 5b10ba5: part 4 is not built.
 
 ## What must not change
 
-Desktop flow (5b10ba53): `<work>/verifier/node-flow.js`, Node render worker, real files, 301 chunks (more than the 256 cache entries), 10 steps of word edits, a block added and removed, pictures added and removed on disk. Content built from chunks with the kept answers against whole-page sanitizing of a whole render: content equal at all 10 steps, expected pictures shown at all 10. Output of base and head identical, diagnostics included (`evidence/node-flow-{base,head}.txt`).
+Page after an edit equals a full render: the two flows above (b3efc3d). Diagnostics: only repeats of one report are gone, and the chunked page now reports what the whole page reports. Copy as Markdown and dependencies: carried from 5b10ba5: no file of theirs in the interdiff.
 
-Web flow (5b10ba53): `<work>/verifier/web-flow.js`, headless Chromium, web render worker, real session and page, 51 chunks, all patches "delta". `cmp` of base and head outputs: identical (same page hash at all 10 steps); word edits equal a fresh load (`evidence/web-flow-{base,head}.txt`).
+## PR 885 body (as posted, `<work>/verifier/evidence/pr-body-b3efc3d.md`)
 
-No `package.json`, lock, boundary or workflow file in the diff; `check-boundaries` passed. Source text posting is untouched, so Copy as Markdown is as before.
+Read as markdown source: sections well formed, no image; the Mermaid block renders (`verifier/mermaid-check.js`: "renders, 4078 characters of SVG"). Title fine. Internal references are in their section only. Both fixes are named. Figures match `measure.md` and the campaign summaries, and are labelled `5b10ba5`, before the fixes. "Review: approved at b3efc3d": Driver's notes "r3 inspector approved" and "committed as b3efc3d". "Verified" and "CI green" boxes are unchecked. No `issue:` line. The owner's 5 ms decision is in `02-answers.md`. The faults left are wording:
 
-## PR figures
+Wording: Summary: "The page shown does not change." -> "Apart from the two fixes listed under Changes, the page shown does not change."
 
-`gh pr view 885`: the two tables match `measure.md` and the `before-profile` / `after-profile` summaries, base `9f2810e`, change `5b10ba5`. The body claims no gain on the whole keystroke.
+Wording: Deliverables: "No screenshot: nothing visible changes." -> "No screenshot: the page looks the same; the fix only makes a picture appear or go when its file does."
 
-## Seen, not this CR's (identical on the base)
+Wording: Changes: "and the warning for a removed file was listed twice" -> "and a warning about a refused file could be listed twice, after its file was removed or when the page could not be built chunk by chunk"
 
-- Web flow: after a picture file alone is added or removed, the patched page keeps the old block while its chunk is unchanged; a fresh load shows the new state (`DIFFERS` steps in `web-flow-*.txt`).
-- Desktop flow: with missing pictures, the chunked path reports "The staged resource does not exist or is not a regular file." once more than the whole-page path (`DIFFERS` steps in `node-flow-*.txt`: diagnostics only).
+Wording: Impacts: "No other visible change." -> "No visual change otherwise: the page looks the same, so there is no screenshot."
 
-## For the next commit
+Wording: Test plan: "the scan and tag-check count tests and the renderer-path tests failed without this change" -> "the scan and tag-check count tests and the renderer-path tests fail on the base `9f2810e` (run at `5b10ba5`); the two tests of the fixes fail on `5b10ba5` (run at `b3efc3d`)"
 
-The `CHANGELOG.md` line opens "each keystroke now costs less to show". Specification section 5 asks the line to give no gain on the whole keystroke when the campaign shows none beyond 15 %. The figures are still to be added; settle the wording then. This verdict holds for 5b10ba5 only.
+Wording: Test plan: "Requirements: SwRS updated, markers in code and tests, `just requirements-update`" -> "Requirements: SwRS updated, markers in code and tests, `just requirements-update` (at `b3efc3d`)"
+
+Wording: Test plan: "Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`" -> "Changelog: two user-facing lines (`perf:` and `fix:`) under `## Unreleased` in `CHANGELOG.md`"

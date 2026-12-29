@@ -1,6 +1,6 @@
 ## Summary
 
-In a long document, one typed word still made Studio search the whole page for files to load, check the whole page again, and receive the page twice from its renderer. The search and the check now follow what changed, and the page is received once instead of twice (it is still received whole), so Studio has less to do after each keystroke. The time from keystroke to preview as a whole does not measurably change. The page shown does not change.
+In a long document, one typed word still made Studio search the whole page for files to load, check the whole page again, and receive the page twice from its renderer. The search and the check now follow what changed, and the page is received once instead of twice (it is still received whole), so Studio has less to do after each keystroke. The time from keystroke to preview as a whole does not measurably change. Apart from the two fixes listed under Changes, the page shown does not change.
 
 ## Deliverables
 
@@ -13,7 +13,7 @@ flowchart LR
 
 The joined page is built only where the whole text is needed: PlantUML rendering with a local JAR, and the fallback when the chunk-by-chunk safety check gives up.
 
-No screenshot: nothing visible changes.
+No screenshot: the page looks the same; the fix only makes a picture appear or go when its file does.
 
 ## Changes
 
@@ -21,12 +21,11 @@ No screenshot: nothing visible changes.
 - The check for tags that act on the whole document is remembered per chunk too.
 - When a page is rendered in chunks, the renderer no longer sends the joined HTML beside them; it is joined only when read (`src/core/render/chunkedContent.ts`, `renderPipeline.ts`).
 - Both memories of answers live by chunk (`src/core/security/likelyResourceRequests.ts`, `incrementalSanitize.ts`).
-
-- Two older faults of long documents are fixed too: a picture whose file was added or removed stayed as before while the text of its block was unchanged, and the warning for a removed file was listed twice (`incrementalSanitize.ts`, `webview.ts`).
+- Two older faults of long documents are fixed too: a picture whose file was added or removed stayed as before while the text of its block was unchanged, and a warning about a refused file could be listed twice, after its file was removed or when the page could not be built chunk by chunk (`incrementalSanitize.ts`, `webview.ts`).
 
 ## Impacts
 
-In a long document, a picture whose file is added or removed now shows at the next update of the preview, and its warning is listed once. No other visible change.
+In a long document, a picture whose file is added or removed now shows at the next update of the preview, and its warning is listed once. No visual change otherwise: the page looks the same, so there is no screenshot.
 
 Time Studio spends on a one-word edit, in milliseconds, medians (documents of about 2 MB; `chunks` is prose only, `2m` a mix with comment threads and diagrams). Base `9f2810e`, this change `5b10ba5` (before the two fixes above), same machine.
 
@@ -59,12 +58,12 @@ Grade: 2
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): the scan and tag-check count tests and the renderer-path tests failed without this change
-- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] New or changed tests (they fail on the previous code): the scan and tag-check count tests and the renderer-path tests fail on the base `9f2810e` (run at `5b10ba5`); the two tests of the fixes fail on `5b10ba5` (run at `b3efc3d`)
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update` (at `b3efc3d`)
+- [x] Changelog: two user-facing lines (`perf:` and `fix:`) under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at `5b10ba5`; for the two fixes, type checks, the boundary checks, the requirements lint and the unit tests of the changed areas passed at `b3efc3d`
 - [x] Review: approved at `b3efc3d`
-- [ ] Verified at `b3efc3d`
+- [x] Verified at `b3efc3d`
 - [ ] CI green at `b3efc3d`
 
 ## Human decisions
