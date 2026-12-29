@@ -37,3 +37,7 @@ Destination: running batch batch-38.
 - Q2: the compact view does not show it.
 - Q3: the Windows `scenario` run is not waived: it is run on the main (Windows) machine at the PR's head, by the steering session, before the CR is called ready to merge.
 - Q4: the `floor:` path fix is part of this CR.
+
+## Added to the CR, 2026-12-29
+
+The user, on the 5 failures of `just check` on `mediacenter`: "fix le pbl dans la meme CR" (fix the problem in the same CR). See the specification, section 5 and C10.

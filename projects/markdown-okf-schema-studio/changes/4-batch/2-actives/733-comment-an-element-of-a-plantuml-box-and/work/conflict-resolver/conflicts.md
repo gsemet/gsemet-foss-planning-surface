@@ -1,24 +1,27 @@
-# CR-733 rebase onto 68d5de919
-Result: rebased, one commit, f812bf595a8fc79bd7074f951085804ef2fd9d99; tree clean, no merge commit.
-Gate: `just check` not run (the launching prompt forbids heavy runs, memory very low); no compile either.
-Run instead: `uv run --no-sync pytest test/build/test_workflows.py -q -k table_breakout_width`: 5 passed.
+# CR-733 rebase of 68d5de919..78337cd49 onto origin/main (fe8faaf1a)
+Result: rebased, 3 commits (d788cc114, 9d4229ee9, 1258c04e2), head 1258c04e26e4a3d0caea3e32047c478a316f0a65; messages kept, tree clean, no merge commit, not pushed.
+Gate: the rules name no fast gate; `just check` not run (the launching prompt forbids a full suite, memory very low).
+Run instead: `npm run compile`: pass. `node scripts/node-test.mjs unit <file>`, one file at a time: core/comments/plantUmlSources 17/17,
+plantUmlSourceCost 32/32, core/render/plantUmlIncludes 7/7, plantUmlJarIncludes 38/38, session/plantUmlComments 3/3.
+`just requirements-lint` once: exit 0 (wording warns on the title length of EDIT-139 and EDIT-140, files this branch does not change).
 open: none
 
-## package.json, `scripts.test:breakout`
-- Base added `dropNoticeInChromium.test.js`; CR-733 added `plantUmlTies`, `plantUmlPick` and `plantUmlDrawnByHost` `InChromium.test.js`.
-- Choice: union. The three PlantUML files stay after `diagramTypesInChromium`, `dropNotice` after `listDirection`.
-- The removal of `test:contracts` by the base merged without conflict and is kept.
-
-## test/build/test_workflows.py, `chromium_files`
-- Same two additions, same union, same order as `test:breakout`.
+## CHANGELOG.md, "Unreleased" (commit 1, the only conflicted hunk)
+- Base added the CR-744 "crafted documents" fix line; CR-733 added its feat line at the same place.
+- Choice: both kept, unchanged; CR-733 on top, then CR-744, then the older entries.
 
 ## Auto-merged files checked
-- CHANGELOG.md: one added line, the replayed commit's, on top; the base entries are unchanged.
-- requirements/tiers/log.md: same added lines. The union merge had lost the blank line before the CR-733 heading;
-  `scripts/requirements_log.py` put it back (1 blank line, no other change). It is in the replayed commit.
+- requirements/tiers/log.md (with CHANGELOG.md, the only files changed on both sides): one `## 2026-12-29` heading, both sides' entries present;
+  `scripts/requirements_log.py` answers "unchanged".
+- No requirement row, CFM example or visual scenario id changed on the base side since 68d5de919, so no number can collide.
 
-## Suites that now refuse a pattern with no file
-- All 45 files of `test:breakout` have a `.ts` source (file check, not a run).
-- The seven new `*.test.ts` files are under `test/core`, `test/page` or `test/session`, which the `unit` pattern matches.
-- Our commit names no `*.contract.js` file and no `test:contracts` script.
-- No `src/` file changed on both sides, so type errors from the new base are unlikely; this is not checked by a compile.
+## Include pattern (spec C29)
+- The base did not change src/core/render/plantUmlIncludes.ts since 68d5de919 (fe8faaf1a changes MyST fences and nesting, not PlantUML).
+- One pattern, `PLANTUML_INCLUDE_LINE` in src/core/render/plantUmlIncludeLine.ts, identical to the base's former `JAR_INCLUDE_LINE`;
+  plantUmlIncludes.ts and core/comments/plantUmlLines.ts import it; no second copy in src/.
+
+## range-diff
+- Commits 2 and 3 are identical (`=`); commit 1 differs only by the CHANGELOG resolution and its context.
+
+## Earlier rebase (onto 68d5de919, head f812bf595)
+- package.json `test:breakout` and test/build/test_workflows.py `chromium_files`: union of both sides' Chromium files.

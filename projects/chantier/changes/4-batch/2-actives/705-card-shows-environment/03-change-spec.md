@@ -111,6 +111,20 @@ machine. The cause is `batch_line` in `<cli>/status/ready_line.py`, which prints
   its plugin folder, nor the planning surface. Another such path the check finds in a brief or in
   `status` is fixed here.
 
+### 5. `just check` passes on a machine whose git does not answer in English
+
+On `mediacenter` (`LANG=fr_FR.UTF-8`), a full `just check` before this CR's work gave 5 failed and
+5457 passed: `test_surface_init::test_the_remote_s_missing_things[unreachable]`,
+`test_plansync_failing` (`git-dir-gone`, `dubious-ownership`),
+`test_board_read_key::test_a_new_key_closes_nothing_but_old_links_stop_working` and
+`test_release_tag::test_a_failed_commit_release_puts_the_version_back[staging]`. Git there answers
+in French, which the output shows for at least three of them; the cause of the others is to be found.
+
+- All five pass on that machine with its locale left as it is: the fix is in the repository, not in
+  the machine's set-up.
+- Where the CLI or `just release` reads git's output to decide something, the decision does not depend
+  on git's language. This is a fault of the product too, not only of the tests.
+
 ## Decisions of the grill, and where they are
 
 - The machine shows at the card's bottom right, only when the CR runs elsewhere: 1 and 2.
@@ -167,3 +181,5 @@ The checks read the shipped files at the head under test.
   as `AGENTS.md` asks for a change to the CLI and the cards.
 - **C9**: the long gate `scenario` passes on the main (Windows) machine at the PR's head, run by the
   steering session before the CR is called ready to merge. The CR's Driver does not owe this run.
+- **C10**: a full `just check` passes on `mediacenter` at the PR's head, with its French locale
+  unchanged, run there by the Verifier. This one run is owed on top of what `AGENTS.md` asks.
