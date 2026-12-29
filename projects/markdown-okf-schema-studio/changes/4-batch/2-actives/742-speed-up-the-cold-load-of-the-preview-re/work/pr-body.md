@@ -69,11 +69,12 @@ Grade: 2
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check`, run before the last rebase onto `main`: 9534 unit tests pass; one find-bar test in Chromium failed once under load and passes 6 of 6 alone; every other step passes
 - [x] Review: passed at 969a23d (carried from 82d9d70 over a rebase with no conflict)
-- [ ] CI green
+- [ ] CI green: the pull request checks pass at 969a23d; in the on-demand real-window run, one acceptance test
+      (`preview-003-s1-stale`) fails, as it does on `main`
 
 ## Known gaps
 
-- The real-window comparison of the file reads with the VS Code file API has run on Windows only.
+- The real-window comparison of the file reads with the VS Code file API has run on Windows and Linux, not macOS.
 - The remote and virtual workspaces are proven with a simulated host.
 
 ## Internal references
