@@ -1,60 +1,48 @@
 ## Summary
 
-Context tags (`<context>` … `</context>`) around a card left the source in the preview: a literal opening tag, an unresolved directive, a warning, and a code block that swallowed the closing tag and the rest of the document. Context tags written directly after a line of text showed `</context>` as literal text.
+Context tags (`<context>` … `</context>`) written directly under a line of text left `</context>` as literal text in the preview. The opening tag is part of the paragraph and shows nothing, so the closing tag was read as alone.
 
 ## Deliverables
 
 For this document:
 
 ```markdown
+Some text.
 <context>
-:::{card} Title
 > [!NOTE]
 > Alerted.
-:::
 </context>
-
-After.
 ```
 
 | | The preview shows |
 | --- | --- |
-| Before | a literal `<context>`, the card as source with a warning, `</context>` and `After.` inside a code block |
-| After | the `context` panel, holding the card, holding the note; `After.` below the panel |
+| Before | the text, the note, then a literal `</context>` |
+| After | the text and the note |
 
-The same holds for a card without an alert or with blank lines, a grid, a tab set, a note around an alert, nested tags and a list item. In an included document, the text after the closing tag is outside the panel, but the card still shows as source.
-
-For context tags directly after a line of text, the closing tag no longer shows; no panel is drawn there.
+The same holds with blank lines around the content, in a quote or a list item, with nested tags, around a card and in an included document. No panel is drawn there.
 
 ## Changes
 
-- A blank line inside a card, grid, tab set or note no longer ends the block that an opening context tag starts. The parser confirms that the tag is a real one; a tag shown in code keeps its text and line numbers as written. The source text is not changed.
-- Cards, grids and tab sets between context tags are now drawn. Before, the pass that draws cards ran before the context tags were read, so it never saw these.
-- Where tags and containers do not nest, the document is read as before.
-- A closing tag whose opening tag stands alone on a line of a paragraph above it, in the same container, is removed. Any other unpaired closing tag stays visible as text.
-- Context tags are paired in time proportional to the text.
-- Comments follow the page: text, code, pictures and diagrams in a card between context tags can be commented, and deleting a comment on such a card gives the source back as it did before.
-- Tests for both cases, for code that shows these tags, for comments, for lines beside the card and for reading time; the requirement for context tags is updated.
+- A closing context tag shows nothing when its opening tag, of the same name, stands alone on a line of a paragraph above it in the same container. Any other unpaired closing tag stays visible as text, and a later well-formed pair still makes its panel.
+- Context tags are now paired in one reading of the blocks, so a document with many unclosed tags no longer slows down the preview.
+- Tests for the hidden and the visible cases, comments, the depth limit and reading time; the requirement for context tags has a new scenario.
 
 ## Impacts
 
-Panels, cards and alerts written between context tags are drawn. An unclosed card between context tags is drawn, as it is with no tags.
+A closing context tag written under a paragraph no longer shows. No other text changes and no panel is added.
 
 ## Known gaps
 
-- A card between context tags in an included document still shows as source.
-- The card can stay as source, as before this change, when HTML stands right above or around it with no blank line, when a tag pair crosses the fence of the card or opens in it right under text, when the card starts on the line of a list or quote marker and holds a blank line, or with more than 256 opening tags in one block.
-- When an element, comment, code block or container is left open between the tags, or a card's text starts with a `---` that nothing closes, the page can differ from before: in rare cases a panel or some text is lost.
+- A card, grid or tab set between context tags written with no blank lines can still show as source; with an alert inside it, the text after it can show in a code block. This change does not touch that case.
 - A closing tag still shows as text when its opening tag continues the text of a list item or a quote that ends before it.
-- Lines that show nothing in any card (option lines such as `:class-card:`, `%` comments, labels, link definitions and footnotes that nothing refers to) were visible while the card showed as source. They are now hidden, because the card is drawn.
-- Some comments in such a card go around the whole pair of tags instead of the word, when the text touches the closing tag. Some list items in it still take no comment, as before.
-- In a document that also holds `<picture>`, `<kbd>`, `<ins>`, `<del>` or `<mark>` alone on a line, comments on code, pictures and diagrams between context tags work as before this change.
+- A closing tag still shows as text when the line of its opening tag holds something else, or when the tag name holds `_` and the opening tag itself shows as text.
+- The closing tag can no longer be selected for a comment. A comment made on it before stays in the file, highlights nothing and can still be deleted.
 
 ## Blast radius
 
-- **2**: shared rendering and comment-placement code; a plain `git revert` restores the previous behaviour.
+- **1**: local and isolated; a plain `git revert` restores the previous behaviour.
 
-Grade: 2
+Grade: 1
 
 ## Test plan
 

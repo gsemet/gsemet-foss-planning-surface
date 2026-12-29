@@ -1,56 +1,56 @@
 # CR-746 verification
 
-Result: VERIFIED
-Head: 112aa57ab34f50ba6ab80053124a9bb243a9e91c
+Result: VERIFIED (stack move; CI at this head not finished)
+Head: bbb2f9da4ad7b7a6b9436417586a734d4e39fba0
 
-open: none
+C11: UNVERIFIED. CI still running at this head (15:45 UTC), no check red. See "Claims", C11.
+open: no failed claim
 
-The C1 failure of the pass at 5bf0c57 is fixed. Images to attach: see "Images".
+Seen, for the Driver: PR 901 now conflicts with main; see "State of the PR". A new head will follow.
 
 ## Setup
 
-- Re-proved at `112aa57ab34f50ba6ab80053124a9bb243a9e91c`. Base: `fa2bc1ad7b5e923bad5e2a89faa6e22fef3cc4f5` (origin/main), in a detached worktree `out/vb`, removed at the end. `git status --porcelain` was empty at the end.
-- Delta since 5bf0c57: commit 112aa57a (`editModeStyles.ts`, `blockEditorInChromium.test.ts`, a verification note of EDIT-134, one blank line in `log.md`) and two rebases. `git diff --stat 5bf0c573e 112aa57ab` over the CR's source and test files lists only those two code files and `test/site/e2eGroups.test.ts` (counts moved by the base). No sample insertion, figure editor or slash menu file of the CR changed.
-- Compile: `node node_modules/typescript/bin/tsc -p .` passed at head and base.
-- Targeted tests, one at a time (`node scripts/node-test.mjs unit out/test/<file>.test.js`): `blockEditorInChromium` (the CR changes what it covers) at head and base, `sampleInsertion` and `editActions` at head. I did not run `just check`, the gate or CI.
-- Probes: `verifier/probe9.cjs`, `probe10.cjs`, `probe.cjs`, each run with `node --import ./scripts/register-myst-patches.mjs`; logs beside them.
+- Delta pass: 112aa57ab34f50ba6ab80053124a9bb243a9e91c on base fa2bc1ad7b5e923bad5e2a89faa6e22fef3cc4f5, moved to bbb2f9da4ad7b7a6b9436417586a734d4e39fba0 on base 2b3a95599df65920208e40b701ab95db87ef8f44.
+- Nothing changed in the branch; `git status --porcelain` empty. No test, probe or capture was run in this pass: the patch did not move.
+
+## The move (judged at bbb2f9d)
+
+- `git range-diff fa2bc1ad7..112aa57ab 2b3a95599..bbb2f9da4`: two commits against two. Differences: context in `CHANGELOG.md`, `docs/user/charts.md` and `requirements/tiers/log.md`; the blank line in `log.md` that the second commit added is now in the first; the scenario count line of `test/site/e2eGroups.test.ts`.
+- `diff` of the `+`/`-` lines of `git diff -U0` old against new: one line pair differs, the count assertion (585 to 587 became 587 to 589). `git diff --numstat` is identical for all 41 files.
+- Count: keys of `LOCKS_BY_ID` in `test/visual/scenarioIds.ts` are 587 at 2b3a955 and 589 at bbb2f9d, equal to the asserted numbers. The two added are the CR's `block-editing/v60` and `v61`. The test itself runs in CI.
+- Base changes fa2bc1ad7..2b3a95599 in files the CR also changes: `CHANGELOG.md`, `docs/user/charts.md`, `requirements/tiers/log.md`, `requirements/tiers/swrs/diagrams/index.md`, `test/site/e2eGroups.test.ts`, `test/visual/scenarioIds.ts`. None is a source file of the CR (edit mode styles, edit action helpers, markdown syntax, block quote range, block moves, figure editor).
+- `git diff --check 2b3a95599 bbb2f9da4`: exit 0. `git rev-list --merges --count`: 0.
 
 ## Claims
 
-C1: VERIFIED (112aa57). `probe9.cjs <root> 70|100|200` (`probe9-head-{70,100,200}.log`, "failures 0" each): built page, a fresh page per click, real `page.mouse.click`, pointer first resting on the button above. Under a paragraph, table, admonition, figure and card, at the left edge and at the x of up, down and Delete block, both 10 px above the line and 0.5 px below the top of the rule's zone post only `previewEditOpen` for the rule's line. Fails on the base: `base2-blockEditorInChromium.log` (base sources, head test) gives "a click at the x of left edge", and `probe-base-fa2bc1a.log` posts `previewBlocksDelete` and `previewBlockMove`. Head `head2-blockEditorInChromium.log`: 13 pass, 0 fail, 0 skipped, including the new `elementFromPoint` sweep over ten kinds of block.
+C1: VERIFIED. carried from 112aa57: patch and the sources it exercises unchanged by the move (`probe9-head-{70,100,200}.log`, `head2-blockEditorInChromium.log` 13 pass; base fails).
 
-C2: VERIFIED (112aa57). `probe-head-112aa57.log`, "cr-tests body" (paragraph, list, code, heading above): all three button boxes end at the top of the rule's box at 70 %, 2.00 to 3.41 px above it at 100 %, 16.00 to 18.81 px above at 200 % (`MAX_VIEW_ZOOM`). `probe9` logs: no button bottom below the rule top under the five kinds. The head test asserts it (pass); on the base it fails with "up ends 5.546875 px into the rule".
+C2: VERIFIED. carried from 112aa57: same reason (`probe-head-112aa57.log`, button boxes end at or above the rule's box).
 
-C3: VERIFIED (112aa57). `probe9` logs, at 70, 100 and 200 %, five kinds: a real click on the centre of Delete block posts only `previewBlocksDelete` for line 11, the block above; up and down centres post `previewBlockMove`; `remove.left - down.right` is 0.00 to 0.02 px. In front of a paragraph the four boxes are identical at base and head (`probe-base-fa2bc1a.log`, `probe-head-112aa57.log`: Delete block `x=32.75 y=-10.08 w=17.63 h=17.63`).
+C3: VERIFIED. carried from 112aa57: same reason (`probe9` logs, Delete block and arrows still post their messages).
 
-C4: VERIFIED (112aa57). "a horizontal rule takes a click 10 px off its line and keeps the spacing of a bare rule" passes in `head2-blockEditorInChromium.log`; the CR's diff of that file against fa2bc1a removes only a type import line, no assertion.
+C4: VERIFIED. carried from 112aa57: same reason (rule click zone test in `head2-blockEditorInChromium.log`).
 
-C5: VERIFIED (carried from 5bf0c57: the sample insertion code is unchanged). Rerun at 112aa57: `sampleInsertion` 17 pass, 0 fail (`head2-sampleInsertion.log`); `probe-head-112aa57.log` gives "paragraph whole, sample after it, same words selected = true" for every action at `one t|wo`. Base failure: from the 5bf0c57 pass (4 pass, 13 fail).
+C5: VERIFIED. carried from 112aa57 (code proof from 5bf0c57): insertion code and `sampleInsertion.test.ts` unchanged (`head2-sampleInsertion.log`, 17 pass).
 
-C6: VERIFIED (carried from 5bf0c57: code and `sampleInsertion.test.ts` unchanged; the 17 tests pass again at 112aa57).
+C6: VERIFIED. carried from 112aa57 (code proof from 5bf0c57): same reason.
 
-C7: VERIFIED (carried from 5bf0c57: code and `editActions.test.ts` unchanged). Rerun at 112aa57: `editActions` 187 pass, 0 fail (`head2-editActions.log`). Still to say in the pull request: TABLE-015 S5, a table no longer splits after a selection and goes after its paragraph (`02-answers.md` Q3, as the earlier pass noted).
+C7: VERIFIED. carried from 112aa57 (code proof from 5bf0c57): `editActions` code and test unchanged (`head2-editActions.log`, 187 pass).
 
-C8: VERIFIED (carried from 5bf0c57: slash menu and sample insertion code and `slashMenu.test.ts` unchanged by the delta; CI `static-unit` passes at 112aa57).
+C8: VERIFIED. carried from 112aa57 (code proof from 5bf0c57): slash menu code and test unchanged.
 
-C9: VERIFIED (carried from 5bf0c57: `editorChrome.ts` and `runtimePaletteActions.test.ts` unchanged by the delta).
+C9: VERIFIED. carried from 112aa57 (code proof from 5bf0c57): `editorChrome.ts` and `runtimePaletteActions.test.ts` unchanged.
 
-C10: VERIFIED (112aa57). New captures of `block-editing/v60...light-900` and `v61...dark-900` at head and base (2 passed each). The `×` and both arrows are whole, light and dark. `probe10.cjs` (`probe10-head.log`): the bar with the CR's clip against the same bar with `overflow: visible`, at 70, 100 and 200 % and device scale 1, 1.5 and 2: no differing pixel, except one faint pixel (delta 14 of 255) at scale 1, 70 and 100 %. Control: `overflow: hidden` differs by up to 245, so the comparison sees a cut. Seen, not a failure: the three shortened buttons are flat ovals beside a round `+`, and at 70 and 100 % the arrows fill most of their height.
+C10: VERIFIED. carried from 112aa57: the CR's styles are unchanged and the base changes no edit mode style; images not reopened.
 
-C11: VERIFIED (112aa57). Handoff note: "before first push at 112aa57: just check: pass" (`$CHANTIER handoff CR-746`; not rerun). `gh pr checks 901` at head `112aa57ab...`: every job that ran passed (checks, static, static-unit, static-windows, static-windows-unit, security, embed, viewer-graph, equality 1-4, visual 1-4, visual-scope, report); the real VS Code jobs are skipped on a pull request.
+C11: UNVERIFIED (bbb2f9d). `gh pr checks 901 --repo gsemet/markdown-okf-schema-studio` at head bbb2f9da4, 15:45 UTC: pass: embed, security, static-windows, static-windows-unit, visual-scope; pending: static, static-unit, viewer-graph, visual 1-4, equality 1-4; skipped on a pull request: acceptance, integration, perf, release-check, stress, toc-loop; none red. `report` is not listed yet. No `just check` note names bbb2f9d (the last is "before first push at 112aa57: just check: pass").
 
-## Note, not a claim
+## State of the PR (not a claim of the specification)
 
-An engine without `overflow-clip-margin` (the embedded Studio in such a browser) would cut inside the border, as `work/coder/r4.md` says; only Chromium was run.
+- `gh pr view 901`: head bbb2f9da4, `mergeable: CONFLICTING`, `mergeStateStatus: DIRTY` against `main` (origin/main fe8faaf1a). The lower CRs of the stack were merged into main under new SHAs. `git merge-tree --write-tree --name-only origin/main bbb2f9da4` conflicts in `CHANGELOG.md` and `test/site/e2eGroups.test.ts`.
+- The CR below (PR 905) is now at 850046a8459591d74af417fecae6d35a1fdd88d9, same patch id as 2b3a955. `git merge-tree --write-tree --merge-base 2b3a95599 850046a84 bbb2f9da4`: exit 0, so the CR's two commits move onto it without conflict.
+- The PR body was not judged in this pass. It still names 112aa57 as the head of its `just check`, review and CI boxes.
 
 ## Images
 
-To attach, in `work/verifier/evidence/` (captions in `before-after.md` there):
-
-- `c10-before-fa2bc1a-rule-bar-light.png`: "Before (fa2bc1a; after is 112aa57), light theme: round buttons above a horizontal rule"
-- `c10-after-112aa57-rule-bar-light.png`: "After (112aa57; before is fa2bc1a), light theme: the move and Delete block buttons are shorter in front of the rule"
-- `c10-before-fa2bc1a-rule-bar-dark.png`: "Before (fa2bc1a; after is 112aa57), dark theme: round buttons above a horizontal rule"
-- `c10-after-112aa57-rule-bar-dark.png`: "After (112aa57; before is fa2bc1a), dark theme: the move and Delete block buttons are shorter in front of the rule"
-- `c10-crop-fa2bc1a-112aa57-bars.png`: "The bars enlarged: fa2bc1a (left), 112aa57 (right); light theme (top), dark theme (bottom)"
-
-Looked at, all five and the CR's `evidence/c10-after-rule-bar-{light,dark}.png`: page content and toolbar only, no login name, home folder or path.
+Unchanged from the pass at 112aa57: `work/verifier/evidence/c10-*.png`, captions in `before-after.md` there. Looked at then; not reopened.
