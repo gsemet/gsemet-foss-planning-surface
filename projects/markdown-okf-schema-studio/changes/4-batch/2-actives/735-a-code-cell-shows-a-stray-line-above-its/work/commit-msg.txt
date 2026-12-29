@@ -1,0 +1,6 @@
+fix(render): show no +++ line above a code cell
+
+A code cell shows its code and its output note, without a +++ line that the
+author never wrote.
+
+Assisted-by: Claude:Sonnet-5.6
