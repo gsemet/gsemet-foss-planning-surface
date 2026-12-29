@@ -1,0 +1,34 @@
+== .
+after opening the side preview                             {"local":2,"global":0}
+after 5 edits, each rendered                               {"local":2,"global":0,"author":"Probe Local"}
+after a settings change + 5 renders                        {"local":3,"global":0,"author":"Probe Local"}
+after a repository state change + 5 renders                {"local":4,"global":0,"author":"Probe Local","listeners":2}
+after another preview opens + 5 renders                    {"local":5,"global":0,"author":"Probe Local"}
+local name removed by git config only, 2 renders           {"local":5,"global":0,"author":"Probe Local"}
+after the next state change + 5 renders                    {"local":6,"global":1,"author":"Probe Global"}
+✔ probe (4977.1735ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4979.8372
+== out/verifier-base
+after opening the side preview                             {"local":2,"global":0}
+after 5 edits, each rendered                               {"local":12,"global":0,"author":"Probe Local"}
+after a settings change + 5 renders                        {"local":22,"global":0,"author":"Probe Local"}
+after a repository state change + 5 renders                {"local":32,"global":0,"author":"Probe Local","listeners":1}
+after another preview opens + 5 renders                    {"local":43,"global":0,"author":"Probe Local"}
+local name removed by git config only, 2 renders           {"local":47,"global":0,"author":"<operating system user>"}
+after the next state change + 5 renders                    {"local":57,"global":0,"author":"<operating system user>"}
+✔ probe (11645.7442ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11648.7268
