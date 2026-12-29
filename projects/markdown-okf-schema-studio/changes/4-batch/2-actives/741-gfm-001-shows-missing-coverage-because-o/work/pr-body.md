@@ -39,6 +39,8 @@ Grade: 1
 
 ## Test plan
 
+- [x] New or changed tests: none, no code changes
+- [x] Changelog: no user-facing change
 - [x] Requirements: no behaviour change and no requirement change; `just requirements-lint` and `just requirements-ids-check` pass, `just requirements-update` changes no file
 - [x] Viewer graph tests on the regenerated requirements pages: 60 passed, none skipped
 - [ ] Local gates: `just check`

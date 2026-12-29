@@ -37,6 +37,8 @@ A new test on the previous code shows the host blocked for 2164 of the 2164 ms o
 
 In a replica of one Save with the page in headless Chromium (the run after the change used the worker: 3 jobs, no fallback), the longest host block went from 3115 to 6943 ms before to 250 to 825 ms after; the remaining blocks come from the measuring script's own polling loop. The total time of a Save varied widely with load, and the first comment was slower in that replica.
 
+In a real VS Code window (`just perf-campaign --document 2m`, comment and thread journeys, threads in the comments file, at 95ea213 on a loaded machine where every launch was noisy), no median was more than 5 % above the base: Save to highlight 3469 ms before and 3622 ms after, first thread action to reply shown 4559 ms before and 3727 ms after.
+
 ## Changes
 
 - The preview renderer port gains two jobs beside rendering: read the threads of a text, and plan a comment on it. The VS Code worker, the web worker and the shared web worker carry them.
@@ -70,9 +72,9 @@ Grade: 2. All comment actions and the worker protocols change; no file format or
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check` at 95ea213: every step passed except one unit test (9067 passed, 1 failed, 94 skipped): the test-runner time limit test, which this change does not touch, failed on the loaded machine and passed alone (6 of 6)
-- [x] Review: approved, at 95ea213 (the rebase, with a changelog conflict, was reviewed)
-- [ ] CI green
+- [x] Local gates: `just check` at 95ea213 (55bce02 adds one test): every step passed except one unit test (9067 passed, 1 failed, 94 skipped): the test-runner time limit test, which this change does not touch, failed on the loaded machine and passed alone (6 of 6)
+- [x] Review: approved; the last test-only change, committed as 55bce02, was reviewed too
+- [x] CI green at 55bce02, with the real VS Code jobs of run 52431991511 (one toolbar scenario timed out once and passed when rerun)
 
 ## Autonomous decisions
 
@@ -85,7 +87,6 @@ Grade: 2. All comment actions and the worker protocols change; no file format or
 ## Known gaps
 
 - With two web Studio instances sharing one worker, a listing already sent to the worker is not overtaken by that instance's later action or render, which then waits longer. Nothing is lost.
-- **UNVERIFIED:** timings in a real VS Code window.
 
 ## Internal references
 

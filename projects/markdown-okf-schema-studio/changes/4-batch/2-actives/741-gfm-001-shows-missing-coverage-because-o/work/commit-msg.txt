@@ -1,0 +1,7 @@
+build: require okf-schema 0.23.1 for the requirements report
+
+The traceability report no longer lists six covered use cases as missing
+coverage: replaced requirements no longer count, and the tests of
+requirements that need no code marker are taken into account.
+
+Assisted-by: Claude:Sonnet-5.6
