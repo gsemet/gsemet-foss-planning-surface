@@ -30,3 +30,10 @@ Sources: https://t3.codes/docs/remote-access, https://t3.codes/docs/install, htt
 Allocation by machine load is out of scope.
 
 Destination: running batch batch-38.
+
+## The specification's questions, 2026-12-29, settled by the Chief of Staff
+
+- Q1: a finished CR keeps its machine's name.
+- Q2: the compact view does not show it.
+- Q3: the Windows `scenario` run is not waived: it is run on the main (Windows) machine at the PR's head, by the steering session, before the CR is called ready to merge.
+- Q4: the `floor:` path fix is part of this CR.

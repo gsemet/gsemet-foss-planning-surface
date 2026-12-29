@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Show on a card the machine its change request runs on",
+  "summary": "The batch Kanban's card names, at its bottom right, the machine of a CR that runs elsewhere. The skill gains a T3 Code guide to register a machine, and a Driver elsewhere reads no path of the Board's machine. Specified for batch-38, to run on mediacenter; no open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "09394f91eb6921c2122e855c422897939fd8c35bdbf17370b19de8fa976ec281",
+    "03-change-spec.md": "9855e8500efdbca445efd2bb071e44b6f780fd68098cbfd361cbfc193c39a393",
+    "intake/request.md": "75068e6ef2fd242622160db32cc57c86ff7a26453cd1c5a7c1a892de2cd308c2"
+  },
+  "summarized": "2026-12-29T16:25:42Z"
+}
