@@ -1,0 +1,8 @@
+build: refuse a use case path or scenario with no test
+
+Maintainers now learn from the requirements lint that a use case path
+has no test or no acceptance, or that a behaviour scenario has no test,
+so the published requirements site keeps every column filled. A waived
+use case shows its reason under both columns.
+
+Assisted-by: Claude:Sonnet-5.6

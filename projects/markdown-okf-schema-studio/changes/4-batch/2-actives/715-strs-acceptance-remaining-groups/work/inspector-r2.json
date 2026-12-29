@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "191779a85b526efd5d05863be699ba92ea5da4e8", "blocking": [], "minor": ["r1 minor fixed; wrong-shaped scenarios: is refused by okfreq validate earlier in the recipe"], "confidence": 0.9}
