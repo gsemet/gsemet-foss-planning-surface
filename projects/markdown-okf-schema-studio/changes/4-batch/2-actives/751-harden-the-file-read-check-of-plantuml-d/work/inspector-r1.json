@@ -1,0 +1,1 @@
+{"verdict":"FIX-REQUIRED","head":"fa2bc1ad7b5e923bad5e2a89faa6e22fef3cc4f5","blocking":["case 13 with further case 1","case 14 variant A","case 14 variant B","case 20 variant","cases 17/18 variant"],"minor":["coverage sentence to match once fixed"]}
