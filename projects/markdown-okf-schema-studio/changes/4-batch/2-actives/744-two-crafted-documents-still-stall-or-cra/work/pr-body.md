@@ -32,7 +32,7 @@ No visual change for documents that already rendered: the HTML and the diagnosti
 ## Autonomous decisions
 
 - A block break written after several open fences is now always shown as text, as the requirement on that syntax states; the previous code turned some into breaks.
-- What stands before an open directive is read as in the whole document up to a fixed amount of lines read whole; past it, a reference to a definition written inside a later open directive may stay as written. The reading of open fences also has fixed limits; past them, a fence stays as the parser reads it.
+- What stands before an open directive is read as in the whole document up to a fixed amount of lines read whole; past it, a reference to a definition written inside a later open directive may stay as written, and a later directive with options may be read differently. The reading of open fences also has fixed limits; past them, a fence stays as the parser reads it.
 - Case 4 and case 3 were fixed here because their fixes are small.
 
 ## Blast radius
