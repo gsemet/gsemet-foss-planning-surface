@@ -1,6 +1,6 @@
 ## Summary
 
-Six operations of the preview cost far more than they should: a long line with `$` or thousands of footnotes held a page for seconds, the Auto width mode was slow on pages with many tables, the first edit after a pause was slow, with no `comments.authorName`, every render started Git to read your name, and a document with thousands of unclosed tags showed an error. This change removes these costs. Pages, widths and diagnostics stay the same.
+Six operations of the preview cost far more than they should: a long line with `$` or thousands of footnotes held a page for seconds, the Auto width mode was slow on pages with many tables, the first edit after a pause was slow, every render started Git to read your name when `comments.authorName` was not set, and a document with thousands of unclosed tags showed an error. This change removes these costs. Pages, widths and diagnostics stay the same.
 
 ## Deliverables
 
