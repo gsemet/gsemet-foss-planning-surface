@@ -1,0 +1,8 @@
+feat(render): comment an element of four more Mermaid diagrams
+
+Reviewers can now comment a participant, message, class, relation,
+state, transition, entity, relationship or group of a Mermaid sequence,
+class, state or ER diagram, as on a flowchart. The diagram source stays
+unchanged.
+
+Assisted-by: Claude:Sonnet-5.6
