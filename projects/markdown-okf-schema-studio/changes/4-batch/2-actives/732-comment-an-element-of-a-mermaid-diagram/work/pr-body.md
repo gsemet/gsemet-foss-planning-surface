@@ -45,8 +45,6 @@ Test assertions that changed, and why:
 
 A visible change: highlights, the **Comment** button and badges now appear on diagrams kept in `.mmd` files, with the same look as on a diagram written in the document.
 
-SCREENSHOTS
-
 ## Blast radius
 
 Grade: 2
@@ -55,11 +53,11 @@ Shared code of comment threads, the rank of diagrams and the click on file diagr
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code): session, Chromium page, walk and real VS Code tests, at a66b620
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` at 291ae10 passed every step but `requirements-lint`, whose one stale generated line is committed as a66b620, where `just requirements-lint` passes
+- [x] Review: diff approved, committed as a66b620
 - [ ] CI green
 
 ## Known gaps
