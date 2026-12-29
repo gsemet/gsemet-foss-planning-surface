@@ -2,8 +2,6 @@
 
 In a full Vega chart, text with no colour of its own was drawn black, so on a dark theme the labels of a tree could hardly be read (contrast 1.27:1). The "Vega tree" example of the writing skill (the guide that teaches coding agents to write Markdown for Studio) also drew links that did not reach their nodes.
 
-Stacked on #900, which must merge first.
-
 ## Deliverables
 
 | | Before | After |
@@ -30,6 +28,7 @@ The example draws its nodes with `x` and `y` swapped, so `linkpath` needs the sa
 - `src/page/modules/vegaChart.ts`: the config of a full Vega chart gives text marks the theme foreground as `fill`. A `fill` on the mark, or `config.text.fill` in the specification, still wins. Vega-Lite charts, axes, legends and titles do not change.
 - Writing skill: the tree and treemap examples, and the exception to "leave colours out".
 - One requirement scenario, the chart user documentation and the changelog say the same.
+- `AGENTS.md`: the line that describes `test/` no longer says it holds contract tests; they are in `sphinx/tests/`.
 - Tests: unit tests of the text colour, and checks on the drawn tree (colour, contrast, link ends, no link across a label) in light, dark, exported HTML and Restricted Mode.
 
 ## Impacts
@@ -38,7 +37,7 @@ Labels of full Vega charts that set no colour change from black to the theme's t
 
 Studio does not rewrite the `linkpath` of your own specification.
 
-The treemap and tree examples, before and after the change, at ed5058e (carried from a896079: the last rebase left every file unchanged):
+The treemap and tree examples, before and after the change, at 850046a (carried from a896079: the rebases since kept the same change):
 
 | | Before | After |
 | --- | --- | --- |
@@ -51,12 +50,12 @@ Grade: 1. One function of the chart config, two examples and their tests; a plai
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): unit and visual checks, at ed5058e (carried from a896079: the rebase left every file unchanged)
+- [x] New or changed tests (they fail on the previous code): unit and visual checks, at 850046a (carried from a896079: the rebases since kept the same change)
 - [x] Requirements: SwRS updated, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check` once, at ed5058e (carried from a896079: the rebase left every file unchanged): one release test of another feature exceeded its time bound under load and passed alone; every other step passed
-- [x] Review: at ed5058e (carried from a896079: the rebase left every file unchanged)
-- [x] CI green at ed5058e (one job re-run: a test file this change does not touch was ended by SIGKILL)
+- [ ] Local gates: `just check` once, at 850046a (carried from a896079: the rebases since kept the same change): one release test of another feature exceeded its time bound under load and passed alone; every other step passed
+- [x] Review: the change at 850046a (carried from a896079); the `AGENTS.md` line, committed as 38601f6
+- [ ] CI green
 
 ## Human decisions
 

@@ -1,0 +1,6 @@
+docs: list the tests that test/ holds
+
+Contributors and agents no longer look for contract tests under test/; the
+Python Sphinx contract tests and their fixtures are in sphinx/tests/.
+
+Assisted-by: Claude:Sonnet-5.6
