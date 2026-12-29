@@ -1,0 +1,12 @@
+head <div> x 16000        rendered {"ms":1009,"renderDiagnostics":[],"pageDiagnosticsInHtml":0,"markers":[],"tags":255,"lastLineShown":false,"bytes":3648}
+head   record diagnostics [{"code":"truncated-depth","message":"Cut content nested too deeply for the preview."}]
+head <span> x 16000       rendered {"ms":232,"renderDiagnostics":[],"pageDiagnosticsInHtml":0,"markers":[],"tags":253,"lastLineShown":false,"bytes":4162}
+head   record diagnostics [{"code":"truncated-depth","message":"Cut content nested too deeply for the preview."}]
+head <p> x 16000          rendered {"ms":222,"renderDiagnostics":[],"pageDiagnosticsInHtml":0,"markers":[],"tags":31999,"lastLineShown":true,"bytes":576801}
+head   record diagnostics []
+head <li> x 16000         rendered {"ms":217,"renderDiagnostics":[],"pageDiagnosticsInHtml":0,"markers":[],"tags":16000,"lastLineShown":true,"bytes":320794}
+head   record diagnostics []
+head <details> x 16000    rendered {"ms":202,"renderDiagnostics":[],"pageDiagnosticsInHtml":0,"markers":[],"tags":254,"lastLineShown":false,"bytes":5684}
+head   record diagnostics [{"code":"truncated-depth","message":"Cut content nested too deeply for the preview."}]
+head :::{note} x 2000     rendered {"ms":521,"renderDiagnostics":["myst-diagnostic"],"pageDiagnosticsInHtml":0,"markers":[],"tags":254,"lastLineShown":false,"bytes":117719}
+head   record diagnostics [{"code":"truncated-depth","message":"Cut content nested too deeply for the preview."},{"code":"truncated-depth","message":"Cut content nested too deeply for the preview."}]

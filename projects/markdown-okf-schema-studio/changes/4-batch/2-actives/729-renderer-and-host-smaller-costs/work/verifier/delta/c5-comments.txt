@@ -1,0 +1,23 @@
+visible: edit (render and listing)                         {"started":1,"thread":2,"renders":2,"comments":1,"fallback":0}
+visible 10 min: comment job alone (threads read 1)         {"started":1,"thread":2,"renders":2,"comments":2,"fallback":0}
+visible 10 min after a comment job: edit                   {"started":1,"thread":2,"renders":3,"comments":3,"fallback":0}
+aborted comment job ends with                              RenderCanceledError
+visible 10 min after an aborted comment job (threads read 1) {"started":1,"thread":2,"renders":3,"comments":5,"fallback":0}
+hidden: comment job (threads read 1)                       {"started":1,"thread":2,"renders":3,"comments":6,"fallback":0}
+hidden 4 min: comment job (threads read 1)                 {"started":1,"thread":2,"renders":3,"comments":7,"fallback":0}
+hidden 6 min: comment job (a new thread expected) (threads read 1) {"started":2,"thread":4,"renders":3,"comments":8,"fallback":0}
+job ran over a show, then 10 min visible (threads read 1)  {"started":2,"thread":4,"renders":3,"comments":10,"fallback":0}
+job ran over a hide, then 6 min (a new thread expected) (threads read 1) {"started":3,"thread":6,"renders":3,"comments":12,"fallback":0}
+shown again: edit                                          {"started":3,"thread":6,"renders":4,"comments":13,"fallback":0}
+three queued jobs, then 10 min visible (threads read 1)    {"started":3,"thread":6,"renders":4,"comments":17,"fallback":0}
+closed: comment job (threads read 1)                       {"started":3,"thread":6,"renders":4,"comments":18,"fallback":0}
+closed 6 min: comment job (a new thread expected) (threads read 1) {"started":4,"thread":8,"renders":4,"comments":19,"fallback":0}
+✔ probe (4485.5921ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4490.1782

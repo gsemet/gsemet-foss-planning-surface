@@ -1,0 +1,5 @@
+== head against base: same HTML and diagnostics 1814
+  sameSanitized: 15 unclosed <table><tr><td> x250 ; unclosed <table><tr><td> x254 ; unclosed <table><tr><td> x255 ; unclosed <table><tr><td> x256 ; unclosed <table><tr><td> x257 ; unclosed <table><tr><td> x300 ; unclosed <table><tr><td> x499 ; unclosed <table><tr><td> x500 ; unclosed <table><tr><td> x501 ; unclosed <table><tr><td> x600 ; unclosed <table><tr><td> x300 one line ; closed <table><tr><td> x200 ; closed <table><tr><td> x250 ; closed <table><tr><td> x256 ; closed <table><tr><td> x300
+  differentNotCut: 0 
+  differentAndCut: 0 
+  baseError: 3 unclosed <table><tr><td> x700: ERROR Maximum call stack size exceeded | head 7ca27 ; unclosed <table><tr><td> x1000: ERROR Maximum call stack size exceeded | head 63a73 ; unclosed <table><tr><td> x1500: ERROR Maximum call stack size exceeded | head cae8b

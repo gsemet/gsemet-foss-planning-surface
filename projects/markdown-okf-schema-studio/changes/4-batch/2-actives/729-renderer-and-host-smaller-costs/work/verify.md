@@ -1,83 +1,80 @@
 # CR-729 verification: VERIFIED
 
-Result: VERIFIED (C1 to C10)
-Head: b00798bbcc1d360d19fa00fcc4bf08da188d85ff
+Result: VERIFIED (C1 to C10), delta pass after the restack
+Head: b7b4044019e1f5b3b8cb493e17e9d3fce2a9135f
 open: none
-Accepted deviation (C7): unclosed `<p>` and `<li>` lines never nest, so they get no marker; the PR body names it.
-To know (C2): with the shipped style sheet and 30-cell tables the ratio is 0.262, not under a quarter.
+Accepted deviation (C7), unchanged: unclosed `<p>` and `<li>` lines never nest, so they get no marker; the PR body names it.
+To know (C2), carried: with the shipped style sheet and 30-cell tables the ratio is 0.262, not under a quarter.
+Follow-ups: 1 named by the reworded test comment (the unclosed-fence pass).
 
 ## Conditions
 
-All claims judged at `b00798bbcc1d360d19fa00fcc4bf08da188d85ff`. Before: `c83b8613` (origin/main), detached worktree
-`out/verifier-base`; `1b846272` extracted in `out/verifier-1b8`. For `widthMode.ts`, `widthVerdicts.ts`,
-`mystInlineTransforms.ts`, `myst-patches.mjs`, `headBaseline.ts` and `renderWorker.ts`,
-`git diff 1b846272 c83b8613` is empty. Windows, Node 24.22.2, one busy machine, no VS Code window.
-`npx tsc -p .` at head, then `node --import ./scripts/register-myst-patches.mjs verifier/<script> . out/verifier-base`.
-Scripts and outputs: `verifier/` and `verifier/evidence/before-after.md`. No image captured; the PR body carries none.
+Judged at `b7b4044019e1f5b3b8cb493e17e9d3fce2a9135f` (PR 877 head, `gh pr view`), against its new base `9f2810ef`.
+`npx tsc -p .` at head; the base copied with `git archive` into the worktree's `out/`, built, run with its own
+patch script, then removed. Windows, one busy machine, about 14 GB free at the start, no VS Code window.
+Scripts: `verifier/`; outputs of this pass: `verifier/delta/`. No image captured.
+
+The move (`git range-diff` c83b8613..b00798bb against 9f2810ef..b7b40440): for this change, the comment-job port and
+tests merged beside its own in `previewRenderer.ts` and `renderWorker.test.ts`, requirement scenarios renumbered, one
+test comment. `git diff b00798bb b7b40440` is empty for `mystRenderer.ts`, `mystInlineTransforms.ts`,
+`mystFootnotes.ts`, `headBaseline.ts`, `previewManager.ts`, `widthMode.ts`, `widthVerdicts.ts`, the preview styles and
+`scripts/*.mjs`; in `renderDepth.test.ts` only the comment differs.
 
 ## Claims
 
-C1: PASS at b00798bb. Command: `c1-dollars.cjs`.
-- Head ms at 100 KB then 200 KB: 2.2/4.42, 6.38/12.67, 4.49/7.07, 0.92/2.19 (ratios 2.01, 1.99, 1.57, 2.38; limit 3).
-- At 200 KB, `1b846272` code takes 1279, 2161, 179, 343 ms.
-- Outputs equal at 50, 100 and 200 KB; 300 000 random texts (143 079 rewritten) and 1308 repository `.md` files: 0 differences.
-- Long backtick run: head 0.5/1.34/2.82 ms at 50/100/200 KB; before 5321 ms (50 KB), 18 564 ms (100 KB; the PR body says 40 s).
+C1: PASS at b7b4044. Command: `verifier/c1-dollars.cjs . out/<base>`.
+- Ratio 200 KB over 100 KB on the four inputs of the specification: 1.69, 2.11, 1.18, 2.00 (limit 3).
+- Output equal to the base's at each size; 300 000 random texts (143 079 rewritten) and 1308 `.md` files: 0 differences.
+- `mystInlineTransforms.ts` in the base is the one of `1b846272` (the move's base commits do not touch it).
 
-C2: PASS at b00798bb. Command: `c2b-width.cjs` (also `c2-width.cjs`, `c2c-width.cjs`), Chromium, 2000 tables, 3 runs, medians.
-- The specification's method (30-cell tables, no style sheet): before 8397/7700/8579 ms, head 696/676/669 ms, ratio 0.081.
-- Same tables with the shipped style sheet: before 5964/6446/7207, head 1691/1633/1724, ratio 0.262.
-- PR body shape (3 columns, 2 or 3 rows), shipped style sheet: before about 9773, head 730 ms, ratio 0.075.
-- Widths and marks: 0 differing tables out of 2000 in each run, including 1000 wide tables with the style sheet.
+C2: PASS at b7b4044. carried from b00798b: the width mode sources and the preview styles are the same at both heads and
+the new base commits do not touch them. Judged values: ratio 0.081 (specification's method), 0 of 2000 tables differ.
 
-C3: PASS at b00798bb. Command: `c3-serialise.cjs`, Chromium, 8 eligible blocks, 82 elements.
-- Pass with no change: before every element is serialised 2 times, head 1 time (two spacer passes).
-- First measure: before 15 reads per element, head 8.
+C3: PASS at b7b4044. carried from b00798b: same reason. Judged value: 1 serialisation per element, 2 before.
 
-C4: PASS at b00798bb. Command: `c4-name.cjs` (real `StudioActivation` over a fake `vscode`, real `git config` in a scratch repository).
-- Head: after the preview opens local=2; 5 edits local=2; settings change 3; state change 4; another preview opens 5.
-- Before, the same steps: 2, 12, 22, 32, 43.
-- Local name removed by `git config` alone: not seen until the next state change (the specification's known limit), then
-  the global name "Probe Global" (answer "Oui" of `02-answers.md`). Before: the operating system user's name.
-- Read in the installed VS Code Git extension: `config()` returns "" on failure, so an unset local name falls to global.
+C4: PASS at b7b4044. Command: `verifier/c4-name.cjs` (real activation, real `git config`, made-up names).
+- `getConfig` calls: 2 after the preview opens, 2 after 5 edits, 3 after a settings change, 4 after a state change,
+  5 after another preview opens; the same counts as at b00798b. Name then "Probe Local".
+- Local name removed by `git config` alone: seen at the next state change, then "Probe Global".
 
-C5: PASS at b00798bb. Command: `c5-worker.cjs` (real activation and worker thread, 300 000 ms delay, mocked clock).
-- Visible 10 min: same thread. Hidden 4 min: same. Hidden 6 min: new thread. One of two previews visible: same.
-- Closing the last preview sends visible=false. Before: a new thread after each 6 or 10 min wait.
-- `c5-figure.cjs`, 0.6 MB edit after the delay: head 35/32/31 ms, before 1089/993/1046 ms. After `dispose` the
-  render falls back in process.
-- `c5-memory.cjs`, resident memory after the delay: head 249/263/270 MB, before 188/198/199 MB, so about 65 MB
-  kept here (the PR body says about 40 MB, the specification's rough figure).
+C5: PASS at b7b4044. Commands: `verifier/c5-worker.cjs`, `verifier/c5-comments.cjs` (real activation and worker thread,
+5 minute delay, mocked clock).
+- Renders: visible 10 min same thread; hidden 4 min same; hidden 6 min new thread; one of two previews visible same.
+- Comment jobs: visible 10 min, the next job, edit and listing use the same thread (also after an aborted job and after
+  three queued jobs). Hidden 4 min same; hidden or closed 6 min new thread. A job running over a show leaves the thread
+  kept; one running over a hide starts the delay when it ends. No in-process fallback.
+- Comment work reaches the same renderer as renders (`commentWork.ts`: `host.previewRenderer?.comments`), and each
+  finished job goes through `release` then `startIdleTime`, which starts no timer while a preview is visible.
 
-C6: PASS at b00798bb. Command: `c6-notes.cjs`.
-- Head median ms at 2000/4000/8000/16 000 notes: 540/813/1589/3772; 16 000 over 8000 = 2.37 (limit 3).
-- Before 264/792/2972/8668 (2.92); `1b846272` 288/766/2335/8250 (3.53).
-- HTML and diagnostic hashes identical for head, before and `1b846272` at the four sizes and on 1500 random footnote texts.
-- `c6b-small.cjs` recheck of small sizes: 2000 notes head 202 and 130 ms, before 307 and 226 ms.
+C6: PASS at b7b4044. Command: `verifier/c6-notes.cjs` for head and base.
+- Head median ms at 2000/4000/8000/16 000 notes: 160/259/567/1293; 16 000 over 8000 = 2.28 (limit 3). Base 3.35.
+- HTML and diagnostic hashes equal for head, the base and the earlier pass's `1b846272` run at the four sizes and on
+  1500 random footnote texts.
 
-C7: PASS at b00798bb, with the deviation above. Command: `c7-deep.cjs`, `c7b-marker.cjs` (main thread, render and page build).
-- `<div>`, `<span>`, `<details>` x 16 000: render in 1095/250/205 ms, 1 marker each, `truncated-depth`.
-- `:::{note}` x 2000: renders in 621 ms, 2 markers, `truncated-depth`.
-- `<p>` and `<li>` x 16 000: render, no marker, no diagnostic, the last line is shown (nothing lost).
-- Before, all six: `RenderError Maximum call stack size exceeded`.
+C7: PASS at b7b4044, with the deviation above. Commands: `verifier/c7-deep.cjs`, `verifier/c7b-marker.cjs`.
+- The six inputs of the specification's point 6 test render on the main thread. Four hold the marker and
+  `truncated-depth` after the sanitizer; the `<p>` and `<li>` ones have neither and show their last line, as before.
 
-C8: PASS at b00798bb. Command: `c8-same.cjs` for head, before and `1b846272`, then `c8-compare.cjs`; 1832 documents,
-1308 of them repository `.md` files.
-- Head against before: 1814 same HTML and diagnostics; 15 differ only before sanitizing, all `<table><tr><td>` shapes
-  past the sanitizer's 256 levels (`truncated-depth`), same sanitized page; 3 fail before and render at head.
-- Head against `1b846272`: 21 more documents differ (`<kbd>` shapes, 8 repository files). None differs between head
-  and before, so these come from other changes merged since `1b846272`, not from this one.
+C8: PASS at b7b4044. Command: `verifier/c8-same.cjs` for head and base, then `c8-compare.cjs` limited to the base
+(1832 documents, 1308 of them `.md` files).
+- Same HTML and diagnostics: 1814. Differ only before sanitizing, same sanitized page: 15. Different sanitized page: 0.
+  Fail on the base and render at head: 3. The same counts and names as at b00798b against its base.
+- Against `1b846272`: the new base commits change rendering on their own (`mystBoxLines.ts`, `mystGithubAlerts.ts`), so
+  the isolation of this change is head against base.
 
-C9: PASS at b00798bb. Commands: `npm run bundle`, `npm run bundle:web-host`, `node scripts/copilot-canvas.mjs`,
-then `c9-bundle.cjs`.
-- 9 built files hold the footnote plugin (extension, render worker, test renderer, web host, embed worker, canvas):
-  each has 1 append loop and 0 `tokens.concat` copy.
-- A scratch copy of the package built with the plugin: version 4.0.1 fails ("Review the MyST source patch for
-  markdown-it-footnote@4.0.1 (reviewed: 4.0.0)"); other content fails ("index.mjs has unexpected content").
+C9: PASS at b7b4044. carried from b00798b: `scripts/myst-patches.mjs` and the bundle scripts are the same at both
+heads; of `package.json` the base commits change one test script only. CI built the bundles at this head (see C10).
 
-C10: PASS at b00798bb. Not rerun.
-- `just check`: facts note "before first push at b00798bb: just check: pass"; `work/just-check.log` first line
-  "check: format passed (1.5 s)", last line "check: passed". `handoff CR-729` shows the same note.
-- `gh pr checks 877`, head `b00798bbcc1d360d19fa00fcc4bf08da188d85ff` (`gh pr view`): checks, embed, equality 1 to 4,
-  report, security, static, static-unit, static-windows, static-windows-unit, viewer-graph, visual 1 to 4,
-  visual-scope: pass. Real VS Code jobs, pages and release jobs: skipping, as on every pull request.
-  Run: https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52426460638
+C10: PASS at b7b4044. Not rerun.
+- Facts note "before first push at b7b4044: just check: pass"; `work/just-check-3.log` first line
+  "check: format passed (0.7 s)", last line "check: passed". `handoff CR-729` shows the same note.
+- `gh pr checks 877` at this head: checks, embed, equality 1 to 4, report, security, static, static-unit,
+  static-windows, static-windows-unit, viewer-graph, visual 1 to 4, visual-scope: pass. Real VS Code jobs, gallery,
+  pages and release jobs: skipping. Run: https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/52444297293
+
+## Render-worker tests
+
+Run here because this change adds to what they cover and the move merged them with the comment jobs:
+`node --import ./scripts/register-myst-patches.mjs --test --test-concurrency=1` on `renderWorker.test.js`,
+`previewVisibility.test.js`, `commentWorkerHosts.test.js`, `commentHostThread.test.js` (under `out/test/`):
+tests 49, pass 49, fail 0, at b7b4044.

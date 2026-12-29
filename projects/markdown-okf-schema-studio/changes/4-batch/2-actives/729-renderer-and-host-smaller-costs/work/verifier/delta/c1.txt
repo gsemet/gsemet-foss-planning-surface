@@ -1,0 +1,7 @@
+{"input":"backtick space $ space","head50":1.01,"base50":78.1,"equal50":true,"head100":1.66,"base100":323.4,"equal100":true,"head200":2.81,"base200":1174.8,"equal200":true,"ratio200over100":1.69}
+{"input":"$ backtick space","head50":2.42,"base50":97.5,"equal50":true,"head100":4.42,"base100":395,"equal100":true,"head200":9.33,"base200":1803.6,"equal200":true,"ratio200over100":2.11}
+{"input":"<a $","head50":1.67,"base50":12.8,"equal50":true,"head100":4.22,"base100":49.4,"equal100":true,"head200":4.99,"base200":161.7,"equal200":true,"ratio200over100":1.18}
+{"input":"<a after one $","head50":0.43,"base50":21.3,"equal50":true,"head100":0.87,"base100":80.9,"equal100":true,"head200":1.74,"base200":318.1,"equal200":true,"ratio200over100":2}
+{"input":"(PR body) one backtick run","head50":0.43,"base50":4161.9,"equal50":true,"head100":0.83,"base100":15165,"equal100":true,"head200":1.62,"ratio200over100":1.95}
+random texts 300000, rewritten by the former code 143079, differences 0
+repository Markdown files 1308, with a $ 87, differences 0

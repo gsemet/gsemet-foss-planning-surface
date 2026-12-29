@@ -52,8 +52,8 @@ Grade: **2**. It touches the renderer, the width mode and the host; a plain `git
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: lines under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` at b00798b
-- [x] Review: approved at b00798b (carried over a clean rebase, commit unchanged)
-- [x] CI green at b00798b (the real VS Code jobs are skipped on pull requests)
+- [x] Local gates: `just check` at b7b4044
+- [x] Review: approved at b7b4044
+- [x] CI green at b7b4044 (the real VS Code jobs are skipped on pull requests)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

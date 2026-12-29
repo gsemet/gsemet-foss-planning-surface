@@ -1,0 +1,7 @@
+perf: reread less of a long document after each keystroke
+
+In a long document, a typed word no longer makes the preview search the whole
+page again for the files it needs, nor receive the page twice from its
+renderer. The page shown does not change.
+
+Assisted-by: Claude:Sonnet-5.6
