@@ -64,7 +64,7 @@ Grade: 2
 - [x] Local gates: `just check` passed at `5b10ba5`; for the two fixes, type checks, the boundary checks, the requirements lint and the unit tests of the changed areas passed at `b3efc3d`
 - [x] Review: approved at `b3efc3d`
 - [x] Verified at `b3efc3d`
-- [ ] CI green at `b3efc3d`
+- [x] CI green at `b3efc3d`
 
 ## Human decisions
 
