@@ -37,6 +37,7 @@ A closing context tag written under a paragraph no longer shows. No other text c
 - A closing tag still shows as text when its opening tag continues the text of a list item or a quote that ends before it.
 - A closing tag still shows as text when the line of its opening tag holds something else, or when the tag name holds `_` and the opening tag itself shows as text.
 - The closing tag can no longer be selected for a comment. A comment made on it before stays in the file, highlights nothing and can still be deleted.
+- A `(label)=` line just above a removed closing tag now names the block after it.
 
 ## Blast radius
 
