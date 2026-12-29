@@ -1,0 +1,42 @@
+# head 55bce02297802d21a2e7e5b09c648d91ddd64a63, compiled locateComment mutated to run on the host: node --import ./scripts/register-myst-patches.mjs --test --test-reporter=spec --test-name-pattern="comment box asks|no comment action parses|marker repair on a save" out/test/session/commentWorkerHosts.test.js
+function locateComment(manager, preview, source, held, passage) {
+    const job = {
+        kind: "locate",
+        source,
+        passage,
+        ...(held !== undefined ? { held } : {}),
+        view: commentViewOf(preview),
+    };
+    return require("../../core/comments/commentJobs").runCommentJob(job, manager.host.files);
+}
+✔ CR-728: a comment box asks where its passage is after the document changed: the same answer (682.9955ms)
+✖ CR-728: with the worker no comment action parses or renders on the host thread (7653.9068ms)
+✔ CR-728: the marker repair on a save of a text just listed, with nothing to repair, parses nothing on the host (2.7911ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38282.8021
+
+✖ failing tests:
+
+test at out\test\session\commentWorkerHosts.test.js:297:22
+✖ CR-728: with the worker no comment action parses or renders on the host thread (7653.9068ms)
+  AssertionError [ERR_ASSERTION]: placing the comment box
+  
+  6 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-728\out\test\session\commentWorkerHosts.test.js:316:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 6,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit 1
