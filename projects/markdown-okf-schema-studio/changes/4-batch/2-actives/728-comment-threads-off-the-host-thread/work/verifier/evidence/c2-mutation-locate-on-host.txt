@@ -1,0 +1,10 @@
+✔ CR-728: a comment box asks where its passage is after the document changed: the same answer (1000.8872ms)
+✔ CR-728: with the worker no comment action parses or renders on the host thread (9164.1723ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 40783.2776

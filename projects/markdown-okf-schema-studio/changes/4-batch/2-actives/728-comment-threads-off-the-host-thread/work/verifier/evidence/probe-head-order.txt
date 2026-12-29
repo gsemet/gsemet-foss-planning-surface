@@ -1,0 +1,3 @@
+{"check":"order","done":["dropped listing:RenderCanceledError","running render","action","waiting render","listing"],"stats":{"started":1,"aborted":0,"workerRenders":3,"fallbackRenders":0,"workerComments":2,"fallbackComments":0,"lastThreadId":2}}
+{"check":"render aborted","rendered":"RenderCanceledError","sameAnswer":true,"threads":1,"stats":{"started":2,"aborted":1,"workerRenders":3,"fallbackRenders":0,"workerComments":3,"fallbackComments":0,"lastThreadId":4}}
+{"check":"failed listing","first":{"asked":1,"posted":1,"threads":1},"failed":{"asked":2,"posted":1},"again":{"asked":3,"posted":2,"threads":1},"logged":["Showing the review comments failed. worker died"],"otherMessages":[]}

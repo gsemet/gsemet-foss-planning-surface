@@ -1,0 +1,110 @@
+"use strict";
+/**
+ * Where the comment work of a preview runs: in the render worker when the host has one, on this
+ * thread otherwise (`runCommentJob`, the same function). The host keeps the thread reads the answers
+ * bring, so a text read once is not read again, and a text without a thread comment is never asked.
+ */
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.createCommentWork = void 0;
+exports.dropStaleListing = dropStaleListing;
+exports.closeCommentWork = closeCommentWork;
+exports.readThreads = readThreads;
+exports.listThreads = listThreads;
+exports.planComment = planComment;
+exports.locateComment = locateComment;
+const commentJobs_1 = require("../../core/comments/commentJobs");
+const inFileSource_1 = require("../../core/comments/inFileSource");
+const textEdit_1 = require("../../core/edits/textEdit");
+const placementContext_1 = require("./placementContext");
+const createCommentWork = () => ({ closed: new AbortController() });
+exports.createCommentWork = createCommentWork;
+// @implements_req SwRS-MDOKFSTUDIO-WORK-004
+/** Drops the listing that reads another text than `text`: a waiting one never runs. */
+function dropStaleListing(work, text) {
+    const { listing } = work;
+    if (!listing || listing.text === text)
+        return;
+    work.listing = undefined;
+    listing.controller.abort();
+}
+// @implements_req SwRS-MDOKFSTUDIO-WORK-004
+/** The preview closed: its waiting comment work ends. */
+function closeCommentWork(work) {
+    work.closed.abort();
+    work.listing?.controller.abort();
+    work.listing = undefined;
+}
+// @implements_req SwRS-MDOKFSTUDIO-WORK-004
+/** Runs `job` where the renders of this host run. */
+function run(manager, job, priority, signal) {
+    const worker = manager.host.previewRenderer?.comments;
+    return worker ? worker(job, priority, signal) : (0, commentJobs_1.runCommentJob)(job, manager.host.files);
+}
+async function askThreads(manager, source, priority, signal) {
+    const read = await run(manager, { kind: "read", source }, priority, signal);
+    (0, inFileSource_1.keepThreadRead)(source, read);
+    return read;
+}
+/** The threads of `source`, for an action of the reader or the update that follows one. */
+async function readThreads(manager, preview, source) {
+    return (0, inFileSource_1.knownThreadRead)(source) ?? askThreads(manager, source, "action", preview.comments.work.closed.signal);
+}
+/**
+ * The threads of `source`, for a listing: it runs after a waiting render and after any action. A new
+ * text drops the listing that waits for another one; the same text asked again joins it.
+ */
+async function listThreads(manager, preview, source) {
+    const { work } = preview.comments;
+    dropStaleListing(work, source);
+    const known = (0, inFileSource_1.knownThreadRead)(source);
+    if (known)
+        return known;
+    if (work.listing)
+        return work.listing.read;
+    const controller = new AbortController();
+    if (work.closed.signal.aborted)
+        controller.abort();
+    const read = askThreads(manager, source, "listing", controller.signal);
+    const listing = { text: source, read, controller };
+    work.listing = listing;
+    try {
+        return await read;
+    }
+    finally {
+        if (work.listing === listing)
+            work.listing = undefined;
+    }
+}
+/** What a job that plans needs of the preview; the preview shows a page when an action is planned. */
+function commentViewOf(preview) {
+    const render = (0, placementContext_1.placementInputOf)(preview);
+    return {
+        ...(render ? { render } : {}),
+        documentPath: preview.stage.activeDocumentPath,
+        resources: preview.webview?.resources ?? new Map(),
+    };
+}
+/** Plans one comment action on the text `job.source`. */
+async function planComment(manager, preview, job) {
+    const asked = { ...job, view: commentViewOf(preview) };
+    const result = await run(manager, asked, "action", preview.comments.work.closed.signal);
+    if ("refused" in result)
+        return result;
+    const { after, ...planned } = result;
+    // The listing that follows the write finds the read of the text it writes.
+    if (after)
+        (0, inFileSource_1.keepThreadRead)((0, textEdit_1.applyTextEdits)(job.source, planned.edits), after);
+    return planned;
+}
+/** Where the passage of a comment box is in `source`, a text the box was not opened on. */
+function locateComment(manager, preview, source, held, passage) {
+    const job = {
+        kind: "locate",
+        source,
+        passage,
+        ...(held !== undefined ? { held } : {}),
+        view: commentViewOf(preview),
+    };
+    return run(manager, job, "action", preview.comments.work.closed.signal);
+}
+//# sourceMappingURL=commentWork.js.map
