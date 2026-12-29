@@ -1,28 +1,28 @@
-# CR-729 restack on 191779a8 (CR-709)
-result: rebased, b00798bb -> d5c2cfec, not pushed; HEAD then amended by another actor to 68cb533e (see Notes)
-fast gate: the rules name none; `just check` and the full suite not run by me. Narrow checks: all pass
+# CR-729 restack on 9f2810ef (CR-728)
+result: rebased, 68cb533e -> b7b4044019e1f5b3b8cb493e17e9d3fce2a9135f, not pushed; commit message unchanged
+fast gate: the rules name none; `just check` and the full suite not run. Narrow checks below: all pass
 open: none
 
 ## Hunks
-- CHANGELOG.md, Unreleased: kept all entries, HEAD's (CR-725, CR-730) first, then CR-729's perf and two fix entries.
-- SwRS-EDIT-049, scenarios: both sides added an S9. CR-730 keeps S9 (already in the stack); CR-729's footnote scenario is now S10.
-  Followed in its verification note, `@tests_req ...EDIT-049#S9` twice in test/core/render/footnoteCost.test.ts, and CR-729's entry of log.md.
-- SwRS-EDIT-049, implemented_in_files: both (mystBoxLines.ts, mystFootnotes.ts).
-- SwRS-EDIT-049, tested_in_files: lineMarkerCodeLines, blankRunSearch and footnoteCost. test/integration/blankLines.test.ts was
-  only base context on CR-729's side: CR-709 removed it (and pageToHost.test.ts), so both stay removed.
-- SwRS-EDIT-049, verification notes: CR-709's and CR-730's two lines, then CR-729's footnote line (S10). Its copy of the
-  older runtimeBlankLinesContainers line was the base text.
-- requirements/tiers/log.md (union merge, no marker): it had dropped the blank line before CR-729's heading; added back.
+- src/host-api/previewRenderer.ts: CR-728's `comments` port and its dispose comment (renders and comment jobs), plus
+  CR-729's optional `setAnyPreviewVisible`.
+- test/node-services/renderWorker.test.ts: both blocks kept, CR-728's comment-job tests first, then CR-729's visibility test.
+- SwRS-WORK-004: both sides added an S4. CR-728 keeps S4 (below in the stack); CR-729's scenario is now S5. Followed in
+  its verification note, `@tests_req ...WORK-004#S5` in renderWorker.test.ts and previewVisibility.test.ts, and CR-729's log.md entry.
+- SwRS-WORK-004 title, description, normative text: CR-728's title and text, with CR-729's "keep its background thread
+  while a preview is visible" added. implemented_in_files and tested_in_files: both.
+- workspace/index.md: one line for WORK-004, with the combined description.
 
-## Checks, run on d5c2cfec (68cb533e differs by one test comment)
-- `tsc -p .`, browser tsconfig + check-browser-build.mjs: pass.
-- check-file-sizes (2195 files, 0 on the baseline), check-boundaries, check-unused-exports, check-marker-companions: pass.
-- `just requirements-lint`: exit 0 (two title-length warnings, EDIT-139 and EDIT-140); `just requirements-ids-check <CR-709 branch>`: pass.
-- node-test.mjs unit on footnote*, dollarAmountCost, blankRuns*, quoteBlankRuns, lineMarkerCodeLines, mystSourcePatches,
-  previewVisibility, gitUserName, headBaselineUserName, renderWorker: 110/110. security renderDepth: 26/26.
-- Scenario ids in the SwRS files of the commit: no duplicate. No conflict marker left.
+## Auto-merged renderWorker.ts
+- The idle rule holds for comment jobs: every finished job goes through `release` -> `startIdleTime`, which starts no timer
+  while a preview is visible; an aborted comment job stays busy until it answers, then takes the same path.
+- One-off probe (real worker, idle 40 ms, nothing kept): visible, two comment jobs 500 ms apart, 1 thread; hidden, 500 ms, a
+  new thread. No committed test covers this pair.
 
-## Notes
-- At 03:53:14 the commit was amended (reflog), not by me: only a doc comment of test/security/renderDepth.test.ts changed
-  (work/coder/r4.md). work/just-check-2.log was being written at the same time: someone else works in this worktree.
-- origin's branch is still at b00798bb.
+## Checks on b7b40440
+- `tsc -p .`, browser tsconfig, check-browser-build.mjs: pass.
+- unit: renderWorker, previewVisibility 22/22; commentWorkerHosts, commentHostThread 27/27; mystSourcePatches,
+  dollarAmountCost, footnoteCost, gitUserName, headBaselineUserName 24/24. renderDepth (security) not rerun.
+- `just requirements-lint`: exit 0 (title-length warnings on EDIT-139 and EDIT-140); requirements-ids-check against CR-728: pass.
+- check-boundaries, check-limits, check-markers, check-exports: pass. No duplicate scenario id in the commit's requirement files.
+- scripts/requirements_log.py on log.md: unchanged, nothing to amend.
