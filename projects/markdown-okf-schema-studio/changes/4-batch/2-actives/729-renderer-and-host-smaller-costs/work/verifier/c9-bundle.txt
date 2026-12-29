@@ -1,0 +1,13 @@
+out/bundle/extension.js: copy form 0, append form 1: for(let v of u)a.tokens.push(v)
+out/bundle/renderWorker.js: copy form 0, append form 1: for(let k of a)u.tokens.push(k)
+out/test/bundle/mystRenderer.js: copy form 0, append form 1: for (const token2 of tokens) state.tokens.push(token2)
+out/embed/page/render-worker.js: copy form 0, append form 1: for(let v of c)o.tokens.push(v)
+out/embed/host/dist-7YYUDUNA.js: copy form 0, append form 1: for (const token of tokens) state.tokens.push(token)
+out/embed/host/render-worker-JWJKTF2M.js: copy form 0, append form 1: for(let v of c)o.tokens.push(v)
+com.github.copilot/extensions/markdown-studio/build/host.cjs: copy form 0, append form 1: for (const token of tokens) state.tokens.push(token)
+com.github.copilot/extensions/markdown-studio/build/assets/dist-DJHEDIDN.js: copy form 0, append form 1: for(let E of a)s.tokens.push(E)
+com.github.copilot/extensions/markdown-studio/build/assets/render-worker-VA3ATHMC.js: copy form 0, append form 1: for(let v of c)o.tokens.push(v)
+reviewed package: build passes; copy form 0, append form 1
+already patched content: build passes; copy form 0, append form 1
+other version: build fails: Review the MyST source patch for markdown-it-footnote@4.0.1 (reviewed: 4.0.0)
+other content: build fails: Review the MyST source patch for markdown-it-footnote@4.0.0: index.mjs has unexpected content

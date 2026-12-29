@@ -1,0 +1,61 @@
+## Summary
+
+A reviewer could comment one box, arrow or group of a Mermaid flowchart, but on a sequence, class, state or entity-relationship (ER) diagram only the whole diagram. On those four types too, they can now point at a participant, message, class, relation, state, transition, entity or group, click it, press **Comment** and save. The diagram source is never altered.
+
+## Deliverables
+
+| Type | Box | Arrow | Group |
+| --- | --- | --- | --- |
+| `sequenceDiagram` | participant or actor | message | `box` frame with a title or colour |
+| `classDiagram` | class | relation | `namespace` |
+| `stateDiagram` | simple state | transition | composite state |
+| `erDiagram` | entity | relationship | `subgraph` |
+
+Not targets: notes, `alt` / `loop` / `opt` blocks, start and end points, choice, fork and join points, the circle of a class interface. A diagram with more than 500 arrows, or a source that cannot be read in full, offers no element.
+
+The stored thread keeps its format. For `Alice->>Bob: Hello`:
+
+```text
+<target kind="diagram" diagram="1" element="arrow" from="Alice" to="Bob" start="4:14" end="4:20">
+: Hello
+</target>
+```
+
+## Changes
+
+- One entry point chooses a source reader by the first statement; there is one pure reader per type, sharing front-matter and comment handling and the arrow limit.
+- The preview ties each drawn shape to its source element. A participant is drawn twice and both drawings are one element.
+- Finding a comment again follows the existing order (id or ends, exact text, nearest position). A message reworded among several between the same two ends is "Target not found".
+- The CFM 0.2 draft, the user documentation, the writing skill and the review skill describe the new types; a new CFM example renumbers the ones after it.
+
+## Impacts
+
+Threads already stored on flowcharts keep finding their element. Diagrams kept in a `.mmd` file still take only a comment on the whole diagram.
+
+## Blast radius
+
+Grade: 2. Shared code of diagram comments (reading, finding again, hit testing, highlight) changes; reverting is a plain revert, and threads written on the new types would then show as "Target not found".
+
+## Approved requirements changed
+
+`StRS-MDOKFSTUDIO-REVIEW-002`, two texts approved by the maintainer:
+
+- "Selections in diagrams, math, the properties table and open editors offer no comment; picking a box, an arrow or a group of a Mermaid box-and-arrow diagram comments on that element, and a selection inside one code block comments on that exact passage, the source left unchanged in both cases."
+- "the reader clicks a box, an arrow or a group of a Mermaid box-and-arrow diagram, and a Comment button appears beside it"
+
+## Autonomous decisions
+
+- The stored text of a sequence `box` frame is what follows the `box` keyword.
+- A state diagram using `@{ ... }` on a state offers no element.
+- Near a start, end or choice point, an arrow within reach can still be picked.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates:
+- [ ] Review
+- [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

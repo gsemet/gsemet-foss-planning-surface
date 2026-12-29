@@ -1,0 +1,7 @@
+marker text: Content cut: nesting is too deep for the preview.
+<div> x 16000        markers in the sanitized page: 1 | diagnostics: truncated-depth
+<span> x 16000       markers in the sanitized page: 1 | diagnostics: truncated-depth
+<details> x 16000    markers in the sanitized page: 1 | diagnostics: truncated-depth
+:::{note} x 2000     markers in the sanitized page: 2 | diagnostics: truncated-depth,truncated-depth
+<p> x 16000          markers in the sanitized page: 0 | diagnostics: none
+<li> x 16000         markers in the sanitized page: 0 | diagnostics: none

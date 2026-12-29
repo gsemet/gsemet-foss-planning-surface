@@ -60,8 +60,8 @@ Grade: 2
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line per fix under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` at `4e2742f`; at `b02a524`, targeted tests, limits, markers and requirements lint
-- [x] Review: approved, committed as `b02a524`
-- [x] CI green at `b02a524`
+- [x] Review: approved, committed as `b02a524`; the requirement notes after it, approved too
+- [x] CI green at `5d02648`
 
 ## Internal references
 
