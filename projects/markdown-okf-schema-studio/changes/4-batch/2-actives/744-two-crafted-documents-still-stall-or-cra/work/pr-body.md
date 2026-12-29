@@ -1,0 +1,63 @@
+## Summary
+
+A few crafted documents could hold the preview for a long time or make it fail with an error instead of showing a page. They now render. The cases are named here without their content, because users of the published version are still exposed to them: case 1 (fences), case 2 (emphasis), and two further crashes, cases 3 and 4.
+
+## Deliverables
+
+| Case | Before | After |
+| --- | --- | --- |
+| Case 1 (fences) | the preview is held, then fails | the page renders, with the usual `unclosed-fence` warnings |
+| Case 2 (emphasis) | the preview fails | the page renders; content deeper than 256 levels is replaced by the existing marker, with `truncated-depth` |
+| Case 3 | the preview fails | same as case 2 |
+| Case 4 | the preview fails | the page renders |
+
+```mermaid
+flowchart LR
+  A[parser: tokens to tree] -->|new: depth bound| B[parser's recursive walks]
+  B --> C[unclosed-fence pass]
+  C -->|now a loop| D[page]
+```
+
+## Changes
+
+- The unclosed-fence pass reads the fences left open in a loop instead of recursing once per fence (`mystUnclosedFences.ts`, new `mystOpenRegion.ts`).
+- A new in-memory source patch of `myst-parser` 1.8.1 bounds the depth of the parsed tree at the depth the renderer keeps, before the parser walks it (`scripts/myst-patches.mjs`). Another version or content of the package fails the build.
+- Case 4 is a small fix in the inline transforms.
+- Requirements, `CONTRIBUTING.md` and `CHANGELOG.md` updated.
+
+## Impacts
+
+No visual change for documents that already rendered: the HTML and the diagnostics equal those of the base on every Markdown file of the repository, except for the difference listed under Autonomous decisions.
+
+## Autonomous decisions
+
+- A block break written after several open fences is now always shown as text, as the requirement on that syntax states; the previous code turned some into breaks.
+- A definition that crosses one of the loop's cuts is kept as before up to a fixed number of whole reads; past it, a definition written inside a later open fence may not be seen by an earlier use.
+- Case 4 and case 3 were fixed here because their fixes are small.
+
+## Blast radius
+
+Grade: 2. Every parsed document goes through the patched parser and the unclosed-fence pass; a plain `git revert` restores the previous behaviour.
+
+## Human decisions
+
+- Both original cases are fixed before the 1.19.0 release, and public text names the cases only.
+- A third case was added to this change.
+- The full-size documents become committed tests in a later change, once 1.19.0 is published.
+- No GitHub security advisory: the changelog line is enough.
+
+## Known gaps
+
+- The full-size documents are not committed tests yet.
+- The parser's own first pass, which this change does not touch, is not proven for documents far larger than the cases.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates: `just check`
+- [ ] Review
+- [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
