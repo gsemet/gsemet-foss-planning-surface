@@ -43,9 +43,9 @@ Grade: 2. Wiki link resolution and the find bar are used by every preview; a rev
 - [x] New or changed tests: kept wiki searches and the find bar's block reads fail without the change. The test of Replace after added lines also passes without it: it guards against old source lines.
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check` at c104449 **failed** on this machine. Every other step passed. One release test of the review skill failed, and 17 unit tests of diagram element picking failed, in files this change does not touch. They also fail when run alone here; their cause was not found.
-- [x] Review: approved at c104449
-- [x] CI green: pull request checks, and the real VS Code jobs run on this branch, at c104449
+- [ ] Local gates: `just check` **failed** on this machine at c104449, before the rebase, and was not run again. Every other step passed; one release test of the review skill and 17 unit tests of diagram element picking failed, in files this change does not touch. They also failed when run alone there; their cause was not found. The pull request CI is green at 5eb9a89.
+- [x] Review: approved at c104449; the rebase onto CR-730 approved at 5eb9a89
+- [x] CI green: pull request checks at 5eb9a89. The real VS Code jobs ran at c104449, before the rebase
 
 ## Autonomous decisions
 
@@ -60,7 +60,7 @@ Grade: 2. Wiki link resolution and the find bar are used by every preview; a rev
 
 - A folder moved outside VS Code, without its files being reported, leaves a kept result old until the next Markdown file is created or deleted. A click searches again.
 - Folders under `files.watcherExclude` or reached through a symbolic link were not checked: they may report no new file.
-- **UNVERIFIED:** `just check` has not passed as one run on this machine at c104449; the same tests pass in CI at that commit.
+- **UNVERIFIED:** `just check` has not passed as one run on this machine; the pull request checks pass in CI at 5eb9a89.
 - The gain on another machine or workspace is not shown: the tests count searches and blocks read, not time.
 
 ## Internal references
