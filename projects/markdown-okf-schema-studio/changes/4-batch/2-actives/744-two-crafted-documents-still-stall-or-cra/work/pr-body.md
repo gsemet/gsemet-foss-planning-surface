@@ -31,7 +31,7 @@ No visual change for documents that already rendered: the HTML and the diagnosti
 
 ## Autonomous decisions
 
-- A block break written after several open fences is now always shown as text, as the requirement on that syntax states; the previous code turned some into breaks.
+- When a block break already stands before the open fences, a block break written after several of them is now shown as text, as after a single one; the previous code turned some into breaks.
 - What stands before an open directive is read as in the whole document up to a fixed amount of lines read whole; past it, a reference to a definition written inside a later open directive may stay as written, and a later directive with options may be read differently. The reading of open fences also has fixed limits; past them, a fence stays as the parser reads it.
 - Case 4 and case 3 were fixed here because their fixes are small.
 
@@ -53,11 +53,11 @@ Grade: 2. Every parsed document goes through the patched parser and the unclosed
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code), at 5968eef
+- [x] New or changed tests (they fail on the previous code), at 976f69f, carried over a rebase that conflicted in the changelog only
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed at 5968eef
-- [x] Review: passed at 5968eef
+- [x] Local gates: `just check` passed before the rebase; at 976f69f CI is the gate
+- [x] Review: passed at 976f69f, carried over a rebase that conflicted in the changelog only
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
