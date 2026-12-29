@@ -34,6 +34,9 @@ A waived use case now shows "waived" and the reason under both columns, and the 
 - The check counts markers; it runs no test.
 - The command-line requirements report counts retired behaviours and therefore shows 106 of 108 use cases covered; the site shows 108.
 - No change to the extension: nothing under `src/`.
+- No missing test had to be written for the switch: every path and scenario on the base already had one.
+- The only change to a use case, besides the two generated fields, is that the delivery use case lists the new behaviour row.
+- CI time of the job `static`: 4 min 10 s on the base, 6 min 31 s on this branch; its `requirements-lint` step 118 s and 208 s. The runner was slower across steps this change does not touch (security 86 s and 144 s, release tests 82 s and 126 s); the added trace takes about 6 s.
 
 At 992655b, a waived use case (no shipped use case is waived; this page is drawn from a prepared bundle):
 
@@ -56,7 +59,7 @@ Grade: 2. It changes a check every pull request runs; a revert restores the form
 - [x] Changelog: No user-facing change
 - [x] Local gates: `just check` passed at 992655b
 - [x] Review: approved, committed as 992655b
-- [ ] CI green
+- [x] CI green at 992655b
 
 ## Internal references
 

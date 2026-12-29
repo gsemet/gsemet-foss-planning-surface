@@ -2,7 +2,7 @@
 // Run: node probe.js <light|dark> [dump]
 "use strict";
 process.env.STUDIO_REQUIRE_CHROMIUM = "1";
-const WT = "C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-16-CR-731";
+const WT = process.env.PROBE_WT || "C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-16-CR-731";
 const path = require("node:path");
 const fs = require("node:fs");
 const { launchHost, openHostPage, startStudio, appState } = require(`${WT}/out/test/host-web/hostPage.js`);
