@@ -26,6 +26,7 @@ one t|wo       one t                     one two
 - Insertion: with no selection, Collapsible, Admonition, Dropdown, Definition list, Math, Figure, Card, Grid, Vega-Lite, Vega, Content tabs, PlantUML, Mermaid and the three table actions insert after the paragraph. With the caret inside a heading, the sample goes after the heading.
 - A selection still becomes the content of the actions that wrap it. The other actions insert after the paragraph and leave the selected text as it is.
 - Table of contents, horizontal rule and empty code block still insert after the caret's line.
+- Math blocks and block-level HTML directly under a paragraph are read as the preview reads them, so the block lands on the right side of them.
 - The figure editor loses a branch that nothing could reach.
 - The user documentation on charts and the requirements say where the block goes. Five existing test assertions expected the split paragraph and now expect the block after it.
 
@@ -39,17 +40,33 @@ Users no longer lose a block by clicking a rule, and no longer get a split parag
 
 Grade: 2
 
+## Autonomous decisions
+
+- The two move buttons are shortened like the delete button, so the bar stays even and the left edge of a rule opens the rule.
+- The table actions, and the actions that do not wrap a selection, follow the same placement rule.
+- With the caret in a heading, the sample goes after the heading; lists, quotes and code blocks are left as before.
+
+## Human decisions
+
+- Narrow the button in front of a horizontal rule.
+- Insert a sample after the paragraph.
+
 ## Known gaps
 
 - Inside a list item, a quote, a code block, a definition list or a pipe table (table actions excepted for pipe tables), a sample is still written at the caret and splits it.
+- In one rare shape (a `<br>` line inside a list, directly followed by a heading), a sample written with the caret inside that heading splits the heading, as before this change.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: two user-facing lines under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check`
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code, checked before the review fixes)
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: two user-facing lines under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at 5bf0c57 (9543 unit tests passed, 0 failed, 99 skipped)
+- [x] Review: approved, committed as 5bf0c57
 - [ ] CI green
+
+## Internal references
+
+CR-746, batch-16.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
