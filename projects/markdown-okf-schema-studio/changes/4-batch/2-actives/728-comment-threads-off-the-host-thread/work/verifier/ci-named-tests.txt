@@ -1,0 +1,84 @@
+== ci-linux/unit/tests-unit.xml: 8957 cases, 1 failed, 514 skipped
+pass  core/comments/inFilePlacement.test.js: the check that a passage is the only one scans the document once, whatever its length
+pass  core/comments/inFileReadCost.test.js: CR 668: one read scans the document and lists its comments as often for 40 threads as for 2
+pass  host-memory/endpointRenderer.test.js: an aborted render stops the worker and the comment job that waits runs on a new one; an aborted comment job stops none
+pass  host-memory/endpointRenderer.test.js: a comment job given up while it waits is never posted to the worker, and the work after it runs
+pass  host-memory/endpointRenderer.test.js: a comment job fails with the worker's error, or with a worker that stops, and ends with the renderer
+pass  host-memory/endpointRenderer.test.js: a comment job runs in the worker with the files of the host, and answers as the host does
+pass  host-web/webWorker.test.js: comment jobs of two instances share the worker: each answered to its own, a comment action before a listing
+pass  node-services/renderWorker.test.js: the host thread stays free while a worker renders
+pass  node-services/renderWorker.test.js: a comment job runs in the worker thread, with the answer of the host
+pass  node-services/renderWorker.test.js: an aborted render stops the thread, and the comment job that waits runs on a new one
+pass  node-services/renderWorker.test.js: an aborted comment job ends at once and never stops the thread; what waits follows it
+pass  node-services/renderWorker.test.js: a thread that dies during a comment job fails it; after three such deaths the host does the work
+pass  node-services/renderWorker.test.js: with a thread that cannot start, the comment job runs in the host with the same answer
+pass  node-services/renderWorker.test.js: disposing the renderer cancels the comment jobs, the running one and the waiting one
+pass  session/commentHostThread.test.js: the host thread stays free while a worker lists threads and plans a comment
+pass  session/commentWorkerHosts.test.js: CR-728: a comment on a passage: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a comment on a passage, CRLF: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a comment on a whole block: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a comment on a passage after front matter: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a comment after an included file: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a comment under a conf.py with extensions: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a comment in an untrusted workspace: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a comment on code, then other code: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a comment on a picture, then another frame: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a comment on a diagram box, then another box: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a refused retarget: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: other ends for a thread on text: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a reply: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a reply, CRLF: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: resolve then reopen: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a delete: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a move from the comments file: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a listing of invalid and overlapping threads: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a comment box asks where its passage is after the document changed: the same answer
+pass  session/commentWorkerHosts.test.js: CR-728: with the worker no comment action parses or renders on the host thread
+pass  session/commentWorkerHosts.test.js: CR-728: the marker repair on a save of a text just listed, with nothing to repair, parses nothing on the host
+pass  session/commentWorkerHosts.test.js: CR-728: a document changed while a comment is planned is planned again, on the new text
+pass  session/commentWorkerHosts.test.js: CR-728: a Node worker that dies during a comment plan: nothing is written, the failure is shown
+pass  session/commentWorkerHosts.test.js: CR-728: a web worker that dies during a comment plan: nothing is written, the failure is shown
+pass  session/commentWorkerHosts.test.js: CR-728: a waiting listing of a text that is no longer the current one is dropped; the same text joins it
+pass  session/commentWorkerHosts.test.js: CR-728: a preview closed with comment jobs waiting says nothing and writes nothing
+== ci-windows/unit/tests-unit.xml: 8957 cases, 1 failed, 514 skipped
+pass  core/comments/inFilePlacement.test.js: the check that a passage is the only one scans the document once, whatever its length
+pass  core/comments/inFileReadCost.test.js: CR 668: one read scans the document and lists its comments as often for 40 threads as for 2
+pass  host-memory/endpointRenderer.test.js: an aborted render stops the worker and the comment job that waits runs on a new one; an aborted comment job stops none
+pass  host-memory/endpointRenderer.test.js: a comment job given up while it waits is never posted to the worker, and the work after it runs
+pass  host-memory/endpointRenderer.test.js: a comment job fails with the worker's error, or with a worker that stops, and ends with the renderer
+pass  host-memory/endpointRenderer.test.js: a comment job runs in the worker with the files of the host, and answers as the host does
+pass  host-web/webWorker.test.js: comment jobs of two instances share the worker: each answered to its own, a comment action before a listing
+pass  node-services/renderWorker.test.js: the host thread stays free while a worker renders
+pass  node-services/renderWorker.test.js: a comment job runs in the worker thread, with the answer of the host
+pass  node-services/renderWorker.test.js: an aborted render stops the thread, and the comment job that waits runs on a new one
+pass  node-services/renderWorker.test.js: an aborted comment job ends at once and never stops the thread; what waits follows it
+pass  node-services/renderWorker.test.js: a thread that dies during a comment job fails it; after three such deaths the host does the work
+pass  node-services/renderWorker.test.js: with a thread that cannot start, the comment job runs in the host with the same answer
+pass  node-services/renderWorker.test.js: disposing the renderer cancels the comment jobs, the running one and the waiting one
+pass  session/commentHostThread.test.js: the host thread stays free while a worker lists threads and plans a comment
+pass  session/commentWorkerHosts.test.js: CR-728: a comment on a passage: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a comment on a passage, CRLF: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a comment on a whole block: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a comment on a passage after front matter: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a comment after an included file: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a comment under a conf.py with extensions: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a comment in an untrusted workspace: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a comment on code, then other code: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a comment on a picture, then another frame: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a comment on a diagram box, then another box: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a refused retarget: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: other ends for a thread on text: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a reply: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a reply, CRLF: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: resolve then reopen: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a delete: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a move from the comments file: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a listing of invalid and overlapping threads: the worker and the host answer the same
+pass  session/commentWorkerHosts.test.js: CR-728: a comment box asks where its passage is after the document changed: the same answer
+pass  session/commentWorkerHosts.test.js: CR-728: with the worker no comment action parses or renders on the host thread
+pass  session/commentWorkerHosts.test.js: CR-728: the marker repair on a save of a text just listed, with nothing to repair, parses nothing on the host
+pass  session/commentWorkerHosts.test.js: CR-728: a document changed while a comment is planned is planned again, on the new text
+pass  session/commentWorkerHosts.test.js: CR-728: a Node worker that dies during a comment plan: nothing is written, the failure is shown
+pass  session/commentWorkerHosts.test.js: CR-728: a web worker that dies during a comment plan: nothing is written, the failure is shown
+pass  session/commentWorkerHosts.test.js: CR-728: a waiting listing of a text that is no longer the current one is dropped; the same text joins it
+pass  session/commentWorkerHosts.test.js: CR-728: a preview closed with comment jobs waiting says nothing and writes nothing
