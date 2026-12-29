@@ -53,11 +53,11 @@ Grade: 2. Every parsed document goes through the patched parser and the unclosed
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code), at 976f69f, carried over a rebase that conflicted in the changelog only
+- [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed before the rebase; at 976f69f CI is the gate
-- [x] Review: passed at 976f69f, carried over a rebase that conflicted in the changelog only
+- [x] Local gates: `just check` passed before the rebases; at 5ef96af CI is the gate
+- [x] Review: passed at 5ef96af
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

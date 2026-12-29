@@ -24,7 +24,7 @@ const { chromium } = require(require.resolve("playwright-core", { paths: [root] 
             document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
           }, [zoom, css.join("=")]);
           if (await page.getAttribute("html", "data-sphinx-preview-edit-mode") !== "on") await page.click("[data-sphinx-preview-edit-toggle]");
-          await page.locator("#sphinx-myst-preview-content p:nth-of-type(2)").hover({ position: { x: 60, y: 8 } });
+          await page.locator("#sphinx-myst-preview-content p:nth-of-type(2)").hover({ position: { x: 300, y: 8 } });
           await page.waitForTimeout(400);
           const clip = await page.evaluate(() => {
             const point = document.querySelector("#sphinx-myst-preview-content p:nth-of-type(2)").nextElementSibling;
