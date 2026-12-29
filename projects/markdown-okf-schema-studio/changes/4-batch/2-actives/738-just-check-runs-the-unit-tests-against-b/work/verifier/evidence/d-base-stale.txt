@@ -1,0 +1,122 @@
+head d306f80f62f04ceeda2888fd366ec702f4665e53
+status before: 
+out/embed/host before: present
+bash <home>/Projets/gsemet-foss-planning-surface/projects/markdown-okf-schema-studio/changes/4-batch/2-actives/738-just-check-runs-the-unit-tests-against-b/work/verifier/npm-standin.sh run test:unit
+standin: call: run test:unit
+✖ the application opens a document, the reader edits a block, and undo and redo are reported (1972.2726ms)
+✖ a text the application sets while a block is open never overwrites what is typed (2773.8097ms)
+✖ the application changes the mode at run time and the page follows it (1442.2932ms)
+ℹ setMode was called before the autosave at try 1
+✖ dispose writes the typed text last, and a new Studio works in the same container (1612.7536ms)
+ℹ dispose was called before the autosave at try 1
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8281.7725
+
+✖ failing tests:
+
+test at out\test\host-web\studioInChromium.test.js:120:22
+✖ the application opens a document, the reader edits a block, and undo and redo are reported (1972.2726ms)
+  AssertionError [ERR_ASSERTION]: the whole text, after the autosave
+  + actual - expected
+  
+    [
+  +   '# Title\n\nFirst paragraph.First, edited.\n\nSecond paragraph.\n\n- [ ] task\n'
+  -   '# Title\n\nFirst, edited.\n\nSecond paragraph.\n\n- [ ] task\n'
+    ]
+  
+      at TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-738\out\test\host-web\studioInChromium.test.js:133:20)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '# Title\n\nFirst paragraph.First, edited.\n\nSecond paragraph.\n\n- [ ] task\n' ],
+    expected: [ '# Title\n\nFirst, edited.\n\nSecond paragraph.\n\n- [ ] task\n' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host-web\studioInChromium.test.js:154:22
+✖ a text the application sets while a block is open never overwrites what is typed (2773.8097ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'First paragraph.First, typed.'
+  - 'First, typed.'
+          ^
+  
+      at TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-738\out\test\host-web\studioInChromium.test.js:169:20)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'First paragraph.First, typed.',
+    expected: 'First, typed.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host-web\studioInChromium.test.js:209:22
+✖ the application changes the mode at run time and the page follows it (1442.2932ms)
+  AssertionError [ERR_ASSERTION]: the text typed in the open block arrives in onChange before setMode resolves
+  + actual - expected
+  
+    [
+  +   '# Title\n' +
+  +     '\n' +
+  +     'First paragraph.Typed, not yet saved.\n' +
+  +     '\n' +
+  +     'Second paragraph.\n' +
+  +     '\n' +
+  +     '- [ ] task\n'
+  -   '# Title\n\nTyped, not yet saved.\n\nSecond paragraph.\n\n- [ ] task\n'
+    ]
+  
+      at TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-738\out\test\host-web\studioInChromium.test.js:222:20)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '# Title\n\nFirst paragraph.Typed, not yet saved.\n\nSecond paragraph.\n\n- [ ] task\n' ],
+    expected: [ '# Title\n\nTyped, not yet saved.\n\nSecond paragraph.\n\n- [ ] task\n' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host-web\studioInChromium.test.js:262:22
+✖ dispose writes the typed text last, and a new Studio works in the same container (1612.7536ms)
+  AssertionError [ERR_ASSERTION]: the last onChange is the text typed and not yet saved, before dispose resolves
+  + actual - expected
+  
+    [
+  +   '# Title\n' +
+  +     '\n' +
+  +     'First paragraph.Typed, not yet saved.\n' +
+  +     '\n' +
+  +     'Second paragraph.\n' +
+  +     '\n' +
+  +     '- [ ] task\n'
+  -   '# Title\n\nTyped, not yet saved.\n\nSecond paragraph.\n\n- [ ] task\n'
+    ]
+  
+      at TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-738\out\test\host-web\studioInChromium.test.js:275:20)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:541:9)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '# Title\n\nFirst paragraph.Typed, not yet saved.\n\nSecond paragraph.\n\n- [ ] task\n' ],
+    expected: [ '# Title\n\nTyped, not yet saved.\n\nSecond paragraph.\n\n- [ ] task\n' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+standin: done: run test:unit: 8.4 s, exit 1
+error: recipe `unit` failed on line 204 with exit code 1
+just exit 1
+out/embed/host after: present

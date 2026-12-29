@@ -1,0 +1,22 @@
+head d306f80f62f04ceeda2888fd366ec702f4665e53
+status before:  M src/page/features/textControls.ts 
+out/embed/host before: present
+bash <home>/Projets/gsemet-foss-planning-surface/projects/markdown-okf-schema-studio/changes/4-batch/2-actives/738-just-check-runs-the-unit-tests-against-b/work/verifier/npm-standin.sh run test:unit
+standin: call: run test:unit
+✔ the application opens a document, the reader edits a block, and undo and redo are reported (2550.3429ms)
+✔ a text the application sets while a block is open never overwrites what is typed (5881.4512ms)
+✔ the application changes the mode at run time and the page follows it (4025.4914ms)
+ℹ setMode was called before the autosave at try 1
+✔ dispose writes the typed text last, and a new Studio works in the same container (3856.2598ms)
+ℹ dispose was called before the autosave at try 1
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16785.2441
+standin: done: run test:unit: 16.9 s, exit 0
+just exit 0
+out/embed/host after: present
