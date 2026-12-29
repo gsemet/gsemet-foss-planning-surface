@@ -12,8 +12,8 @@ sequenceDiagram
     participant P as Preview page
     participant H as Extension host
     W->>P: drop a file on an insertion bar
-    P->>H: previewDropFiles
-    H-->>P: previewBlocksResult, op "drop", refused, reason
+    P->>H: previewDropFiles, dropId
+    H-->>P: previewBlocksResult, op "drop", dropId, refused, reason
     P->>P: announce the reason (as before)
     P->>W: show the notice for 6 seconds (new)
 ```
@@ -21,6 +21,7 @@ sequenceDiagram
 ## Changes
 
 - A drop is now answered with its own result kind, `drop`, instead of `paste`, so the page can tell a refused drop from a refused paste.
+- The drop message and its answer carry a drop number (`dropId`, optional), so each answer finds the bar of its own drop, also among the bars of included blocks, and the notice survives a re-render during its 6 seconds.
 - The page shows the notice by the insertion bar, or at the window edge nearest to it when the bar is out of view or under the toolbar. The page does not scroll. The notice goes away after 6 seconds, takes no focus, and a new refusal replaces it; an accepted drop removes it.
 - The notice is hidden from screen readers, which keep the single existing announcement, so the reason is not read twice.
 - One existing assertion changes: the test of an accepted drop now expects `drop` where it expected `paste`, for the new name only.
@@ -43,13 +44,17 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code): page, session and Chromium tests of the notice; the real-window drop test (runs in the integration jobs)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at 6dc4eba
+- [x] Review: approved at 6dc4eba
 - [ ] CI green
 
 ## Known gaps
 
 - A drop where some files are written and others are skipped still says nothing about the skipped ones.
+- On a long page, if the preview is re-rendered after the writer scrolled away from the drop, the notice can move to another block's insertion bar for the rest of its 6 seconds.
+- **UNVERIFIED:** the notice in a real VS Code window.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
