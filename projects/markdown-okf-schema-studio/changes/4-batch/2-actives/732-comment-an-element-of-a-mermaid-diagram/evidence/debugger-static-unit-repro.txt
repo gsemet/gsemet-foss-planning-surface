@@ -1,0 +1,24 @@
+CR-732, static-unit at a66b620: test/session/commentWorkerHosts.test.js alone, Linux-like 20 ms waits.
+
+PROBE debounce 97 set during [CR-732: a comment on a diagram file with a web worker whose ] fired during [CR-728: with the worker no comment action parses or renders ]
+PROBE renderMyst during=[CR-728: with the worker no comment action parses or renders on the hos] startedBy=[(before the tests)]
+PROBE     at findFileElements (src\core\comments\diagramFileElements.js:36:90)
+PROBE     at async listThreads (src\session\features\commentWork.js:95:16)
+PROBE mystParse during=[CR-728: with the worker no comment action parses or renders on the hos] startedBy=[(before the tests)]
+PROBE     at async findFileElements (src\core\comments\diagramFileElements.js:36:54)
+
+ℹ tests 28
+ℹ pass 27
+ℹ fail 1
+  AssertionError [ERR_ASSERTION]: a comment on a passage
+  2 !== 0
+
+Control, web worker test skipped:
+ℹ tests 27
+ℹ pass 27
+ℹ fail 0
+
+Control, fix emulated:
+ℹ tests 28
+ℹ pass 28
+ℹ fail 0
