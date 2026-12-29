@@ -1,0 +1,46 @@
+{
+  "okfreq": [
+    "0.22.0",
+    "0.23.1"
+  ],
+  "use_cases_covered": [
+    "102/108",
+    "108/108"
+  ],
+  "requirements_total": [
+    754,
+    752
+  ],
+  "swrs_fully_traceable": [
+    "640/642",
+    "640/640"
+  ],
+  "status_changes": {
+    "StRS-MDOKFSTUDIO-DELIV-002": [
+      "missing",
+      "covered"
+    ],
+    "StRS-MDOKFSTUDIO-GFM-001": [
+      "missing",
+      "covered"
+    ],
+    "StRS-MDOKFSTUDIO-PREVIEW-001": [
+      "missing",
+      "covered"
+    ],
+    "StRS-MDOKFSTUDIO-TRUST-005": [
+      "missing",
+      "covered"
+    ],
+    "StRS-MDOKFSTUDIO-TRUST-006": [
+      "missing",
+      "covered"
+    ],
+    "StRS-MDOKFSTUDIO-WORK-001": [
+      "missing",
+      "covered"
+    ]
+  },
+  "changed_are_exactly_the_six": true,
+  "after_use_cases_linking_replaced_swrs": {}
+}

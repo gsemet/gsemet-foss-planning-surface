@@ -1,0 +1,209 @@
+{
+  "generated_at": "2026-12-29T02:32:59.662502+00:00",
+  "generated_by": {
+    "tool": "okfreq",
+    "version": "0.23.1",
+    "command": "okfreq generate-report"
+  },
+  "totals": {
+    "requirements": 752,
+    "coverage_target_requirements": 640,
+    "implemented": 640,
+    "tested": 640,
+    "fully_traceable": 640,
+    "source_coverage_percent": 100.0,
+    "test_coverage_percent": 100.0,
+    "combined_coverage_percent": 100.0
+  },
+  "stakeholder_test_coverage": {
+    "mode": "linked-swrs-and-validation-test",
+    "requirements": 108,
+    "covered": 108,
+    "coverage_percent": 100.0
+  },
+  "lifecycle": {
+    "proposed": 735,
+    "approved": 17,
+    "superseded": 2
+  },
+  "six_use_cases": {
+    "StRS-MDOKFSTUDIO-GFM-001": {
+      "status": "covered",
+      "linked_swrs_not_covered": [],
+      "validation_tests": {
+        "status": "defined",
+        "files": [
+          "test/walks/gfm.test.ts"
+        ],
+        "count": 1
+      }
+    },
+    "StRS-MDOKFSTUDIO-PREVIEW-001": {
+      "status": "covered",
+      "linked_swrs_not_covered": [],
+      "validation_tests": {
+        "status": "defined",
+        "files": [
+          "test/walks/preview.test.ts"
+        ],
+        "count": 1
+      }
+    },
+    "StRS-MDOKFSTUDIO-DELIV-002": {
+      "status": "covered",
+      "linked_swrs_not_covered": [],
+      "validation_tests": {
+        "status": "defined",
+        "files": [
+          "test/build/test_release_walk.py"
+        ],
+        "count": 1
+      }
+    },
+    "StRS-MDOKFSTUDIO-TRUST-005": {
+      "status": "covered",
+      "linked_swrs_not_covered": [],
+      "validation_tests": {
+        "status": "defined",
+        "files": [
+          "test/security/installAndPackage.test.ts",
+          "test/walks/trust.test.ts"
+        ],
+        "count": 2
+      }
+    },
+    "StRS-MDOKFSTUDIO-TRUST-006": {
+      "status": "covered",
+      "linked_swrs_not_covered": [],
+      "validation_tests": {
+        "status": "defined",
+        "files": [
+          "test/security/installAndPackage.test.ts"
+        ],
+        "count": 1
+      }
+    },
+    "StRS-MDOKFSTUDIO-WORK-001": {
+      "status": "covered",
+      "linked_swrs_not_covered": [],
+      "validation_tests": {
+        "status": "defined",
+        "files": [
+          "test/walks/workspace.test.ts"
+        ],
+        "count": 1
+      }
+    }
+  },
+  "use_cases_linking_replaced_swrs": {},
+  "use_case_status": {
+    "StRS-MDOKFSTUDIO-DELIV-001": "covered",
+    "StRS-MDOKFSTUDIO-DELIV-002": "covered",
+    "StRS-MDOKFSTUDIO-DELIV-003": "covered",
+    "StRS-MDOKFSTUDIO-DELIV-004": "covered",
+    "StRS-MDOKFSTUDIO-DELIV-005": "covered",
+    "StRS-MDOKFSTUDIO-DELIV-006": "covered",
+    "StRS-MDOKFSTUDIO-DELIV-007": "covered",
+    "StRS-MDOKFSTUDIO-DIAG-001": "covered",
+    "StRS-MDOKFSTUDIO-DIAG-002": "covered",
+    "StRS-MDOKFSTUDIO-DIAG-003": "covered",
+    "StRS-MDOKFSTUDIO-DIAG-004": "covered",
+    "StRS-MDOKFSTUDIO-DIAG-005": "covered",
+    "StRS-MDOKFSTUDIO-DIAG-006": "covered",
+    "StRS-MDOKFSTUDIO-DIAG-007": "covered",
+    "StRS-MDOKFSTUDIO-DIAG-008": "covered",
+    "StRS-MDOKFSTUDIO-EDIT-001": "covered",
+    "StRS-MDOKFSTUDIO-EDIT-002": "covered",
+    "StRS-MDOKFSTUDIO-EDIT-003": "covered",
+    "StRS-MDOKFSTUDIO-EDIT-004": "covered",
+    "StRS-MDOKFSTUDIO-EDIT-005": "covered",
+    "StRS-MDOKFSTUDIO-EDIT-006": "covered",
+    "StRS-MDOKFSTUDIO-EDIT-007": "covered",
+    "StRS-MDOKFSTUDIO-EDIT-008": "covered",
+    "StRS-MDOKFSTUDIO-EDIT-009": "covered",
+    "StRS-MDOKFSTUDIO-EDIT-010": "covered",
+    "StRS-MDOKFSTUDIO-EDIT-011": "covered",
+    "StRS-MDOKFSTUDIO-EDIT-012": "covered",
+    "StRS-MDOKFSTUDIO-EDIT-013": "covered",
+    "StRS-MDOKFSTUDIO-EDIT-014": "covered",
+    "StRS-MDOKFSTUDIO-EDIT-015": "covered",
+    "StRS-MDOKFSTUDIO-EDIT-016": "covered",
+    "StRS-MDOKFSTUDIO-EDIT-017": "covered",
+    "StRS-MDOKFSTUDIO-EDIT-018": "covered",
+    "StRS-MDOKFSTUDIO-EDIT-019": "covered",
+    "StRS-MDOKFSTUDIO-EMBED-001": "covered",
+    "StRS-MDOKFSTUDIO-FM-001": "covered",
+    "StRS-MDOKFSTUDIO-FM-002": "covered",
+    "StRS-MDOKFSTUDIO-FM-003": "covered",
+    "StRS-MDOKFSTUDIO-FM-004": "covered",
+    "StRS-MDOKFSTUDIO-FM-005": "covered",
+    "StRS-MDOKFSTUDIO-FM-006": "covered",
+    "StRS-MDOKFSTUDIO-FM-007": "covered",
+    "StRS-MDOKFSTUDIO-GFM-001": "covered",
+    "StRS-MDOKFSTUDIO-GFM-002": "covered",
+    "StRS-MDOKFSTUDIO-GFM-003": "covered",
+    "StRS-MDOKFSTUDIO-MDEXT-001": "covered",
+    "StRS-MDOKFSTUDIO-MDEXT-002": "covered",
+    "StRS-MDOKFSTUDIO-MYST-001": "covered",
+    "StRS-MDOKFSTUDIO-MYST-002": "covered",
+    "StRS-MDOKFSTUDIO-MYST-003": "covered",
+    "StRS-MDOKFSTUDIO-MYST-004": "covered",
+    "StRS-MDOKFSTUDIO-MYST-005": "covered",
+    "StRS-MDOKFSTUDIO-MYST-006": "covered",
+    "StRS-MDOKFSTUDIO-MYST-007": "covered",
+    "StRS-MDOKFSTUDIO-MYST-008": "covered",
+    "StRS-MDOKFSTUDIO-MYST-009": "covered",
+    "StRS-MDOKFSTUDIO-MYST-010": "covered",
+    "StRS-MDOKFSTUDIO-PREVIEW-001": "covered",
+    "StRS-MDOKFSTUDIO-PREVIEW-002": "covered",
+    "StRS-MDOKFSTUDIO-PREVIEW-003": "covered",
+    "StRS-MDOKFSTUDIO-PREVIEW-004": "covered",
+    "StRS-MDOKFSTUDIO-PREVIEW-005": "covered",
+    "StRS-MDOKFSTUDIO-PREVIEW-006": "covered",
+    "StRS-MDOKFSTUDIO-PREVIEW-007": "covered",
+    "StRS-MDOKFSTUDIO-PREVIEW-008": "covered",
+    "StRS-MDOKFSTUDIO-PREVIEW-009": "covered",
+    "StRS-MDOKFSTUDIO-PREVIEW-010": "covered",
+    "StRS-MDOKFSTUDIO-PREVIEW-011": "covered",
+    "StRS-MDOKFSTUDIO-PREVIEW-012": "covered",
+    "StRS-MDOKFSTUDIO-PREVIEW-013": "covered",
+    "StRS-MDOKFSTUDIO-PREVIEW-014": "covered",
+    "StRS-MDOKFSTUDIO-PREVIEW-015": "covered",
+    "StRS-MDOKFSTUDIO-PREVIEW-016": "covered",
+    "StRS-MDOKFSTUDIO-PREVIEW-017": "covered",
+    "StRS-MDOKFSTUDIO-PREVIEW-018": "covered",
+    "StRS-MDOKFSTUDIO-REVIEW-001": "covered",
+    "StRS-MDOKFSTUDIO-REVIEW-002": "covered",
+    "StRS-MDOKFSTUDIO-REVIEW-003": "covered",
+    "StRS-MDOKFSTUDIO-REVIEW-004": "covered",
+    "StRS-MDOKFSTUDIO-REVIEW-005": "covered",
+    "StRS-MDOKFSTUDIO-REVIEW-006": "covered",
+    "StRS-MDOKFSTUDIO-REVIEW-007": "covered",
+    "StRS-MDOKFSTUDIO-REVIEW-008": "covered",
+    "StRS-MDOKFSTUDIO-TABLE-001": "covered",
+    "StRS-MDOKFSTUDIO-TABLE-002": "covered",
+    "StRS-MDOKFSTUDIO-TABLE-003": "covered",
+    "StRS-MDOKFSTUDIO-TABLE-004": "covered",
+    "StRS-MDOKFSTUDIO-TABLE-005": "covered",
+    "StRS-MDOKFSTUDIO-TABLE-006": "covered",
+    "StRS-MDOKFSTUDIO-TABLE-007": "covered",
+    "StRS-MDOKFSTUDIO-TABLE-008": "covered",
+    "StRS-MDOKFSTUDIO-TRUST-001": "covered",
+    "StRS-MDOKFSTUDIO-TRUST-002": "covered",
+    "StRS-MDOKFSTUDIO-TRUST-003": "covered",
+    "StRS-MDOKFSTUDIO-TRUST-004": "covered",
+    "StRS-MDOKFSTUDIO-TRUST-005": "covered",
+    "StRS-MDOKFSTUDIO-TRUST-006": "covered",
+    "StRS-MDOKFSTUDIO-TRUST-007": "covered",
+    "StRS-MDOKFSTUDIO-WORK-001": "covered",
+    "StRS-MDOKFSTUDIO-WORK-002": "covered",
+    "StRS-MDOKFSTUDIO-WORK-003": "covered",
+    "StRS-MDOKFSTUDIO-WORK-004": "covered",
+    "StRS-MDOKFSTUDIO-WORK-005": "covered",
+    "StRS-MDOKFSTUDIO-WORK-006": "covered",
+    "StRS-MDOKFSTUDIO-WORK-007": "covered",
+    "StRS-MDOKFSTUDIO-WORK-008": "covered",
+    "StRS-MDOKFSTUDIO-WORK-009": "covered",
+    "StRS-MDOKFSTUDIO-WORK-010": "covered"
+  }
+}
