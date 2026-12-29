@@ -43,7 +43,11 @@ Test assertions that changed, and why:
 
 ## Impacts
 
-A visible change: highlights, the **Comment** button and badges now appear on diagrams kept in `.mmd` files, with the same look as on a diagram written in the document.
+A visible change: highlights, the **Comment** button and badges now appear on diagrams kept in `.mmd` files, with the same look as on a diagram written in the document. Before, a diagram kept in a file showed no highlight or button and a click only opened the file. After, at c9b03f5 (the diagram written in the document above, the same one kept in a file below):
+
+| Light | Dark |
+| --- | --- |
+| ![light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/bfdfe85639c1a632a4a1b5bfdd2bfb7f0db7152f/after-v67-light.png) | ![dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/bfdfe85639c1a632a4a1b5bfdd2bfb7f0db7152f/after-v68-dark.png) |
 
 ## Blast radius
 
@@ -56,10 +60,10 @@ Shared code of comment threads, the rank of diagrams and the click on file diagr
 - [x] New or changed tests: session (also in the Node worker, the web worker and without a worker), Chromium page, walk and real VS Code tests
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` at 8a2942a passed every step but two unit tests outside this change (a compiled test left over from another branch, and a Chromium width test known to be unstable on Windows)
+- [x] Local gates: `just check` before the last rebase onto `main`, which left this change as it was, passed every step but two unit tests outside this change (a compiled test left over from another branch, and a Chromium width test known to be unstable on Windows)
 - [x] Review: diff approved, carried over a clean rebase to c9b03f5
-- [ ] CI green
-- [x] Full real VS Code run at a66b620 (before the rebases): the diagram acceptance group and the integration jobs passed, one integration job on its second try; one rendering acceptance path failed for a reason that comes from the base, not from this change
+- [x] CI green at c9b03f5
+- [x] Full real VS Code run before the rebases onto `main`: the diagram acceptance group and the integration jobs passed, one integration job on its second try; one rendering acceptance path failed for a reason that comes from the base, not from this change
 
 ## Known gaps
 
