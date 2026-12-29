@@ -26,6 +26,7 @@ Grade: 2
 
 ## Known gaps
 
+- When the page opens, it rests on the In progress middle of the longest column, so a project with few cards can look empty until scrolled. That rule for where the page rests is unchanged.
 - In windows of about 761 to 800px that still count as a narrow page, a card's priority chip can sit after the state icon or drop out of view, unlike what the design notes say.
 
 <details>
@@ -51,11 +52,11 @@ Grade: 2
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at ``:
-- [ ] Evidence: before at ``, after at ``
-- [ ] Review: approved at ``
-- [ ] Verified at ``
-- [ ] CI green at ``
+- [x] Local gates at `f14594c`: None: the PR's CI is the pre-push gate
+- [ ] Evidence: before at `27bee4c`, after at `f14594c`
+- [x] Review: approved at `f14594c`
+- [ ] Verified at `f14594c`
+- [ ] CI green at `f14594c`
 
 </details>
 
