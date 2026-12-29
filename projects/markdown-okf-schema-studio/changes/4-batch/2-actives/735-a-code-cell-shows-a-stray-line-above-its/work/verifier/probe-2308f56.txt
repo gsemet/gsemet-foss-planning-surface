@@ -1,0 +1,24 @@
+root (source at the top of the spec) | base +++ paragraphs=0 | head +++ paragraphs=0 | head pre=1 | head output notes=1 | HTML identical
+note | base +++ paragraphs=0 | head +++ paragraphs=0 | head pre=1 | head output notes=1 | HTML identical
+quote | base +++ paragraphs=0 | head +++ paragraphs=0 | head pre=1 | head output notes=1 | HTML identical
+list item | base +++ paragraphs=0 | head +++ paragraphs=0 | head pre=1 | head output notes=1 | HTML identical
+GitHub alert | base +++ paragraphs=0 | head +++ paragraphs=0 | head pre=1 | head output notes=1 | HTML identical
+context tags | base +++ paragraphs=0 | head +++ paragraphs=0 | head pre=1 | head output notes=1 | HTML identical
+context tags, no blank line | base +++ paragraphs=0 | head +++ paragraphs=0 | head pre=1 | head output notes=1 | HTML identical
+after a root +++ | base +++ paragraphs=0 | head +++ paragraphs=0 | head pre=1 | head output notes=1 | HTML identical
+card | base +++ paragraphs=0 | head +++ paragraphs=0 | head pre=1 | head output notes=1 | HTML identical
+grid card | base +++ paragraphs=0 | head +++ paragraphs=0 | head pre=1 | head output notes=1 | HTML identical
+tab | base +++ paragraphs=0 | head +++ paragraphs=0 | head pre=1 | head output notes=1 | HTML identical
+dropdown | base +++ paragraphs=0 | head +++ paragraphs=0 | head pre=1 | head output notes=1 | HTML identical
+footnote | base +++ paragraphs=0 | head +++ paragraphs=0 | head pre=1 | head output notes=1 | HTML identical
+definition | base +++ paragraphs=0 | head +++ paragraphs=0 | head pre=1 | head output notes=1 | HTML identical
+two cells in a note | base +++ paragraphs=0 | head +++ paragraphs=0 | head pre=2 | head output notes=2 | HTML identical
+C3 written +++ after a cell in a note | base +++ paragraphs=1 | head +++ paragraphs=1 ["+++"] | head pre=1 | head output notes=1 | HTML identical
+C3 written +++ naming the kind | base +++ paragraphs=1 | head +++ paragraphs=1 ["+++ {\"kind\": \"notebook-code\"}"] | head pre=0 | head output notes=0 | HTML identical
+C4 +++ in the code of a cell | base +++ paragraphs=0 | head +++ paragraphs=0 | head pre=1 | head output notes=1 | HTML identical
+code-block (no cell) | base +++ paragraphs=0 | head +++ paragraphs=0 | head pre=1 | head output notes=0 | HTML identical
+written +++ in a quote (stays text) | base +++ paragraphs=1 | head +++ paragraphs=1 ["+++"] | head pre=0 | head output notes=0 | HTML identical
+root +++ (no text) | base +++ paragraphs=0 | head +++ paragraphs=0 | head pre=0 | head output notes=0 | HTML identical
+card footer separator | base +++ paragraphs=0 | head +++ paragraphs=0 | head pre=0 | head output notes=0 | HTML identical
+included cell | base +++ paragraphs=0 | head +++ paragraphs=0 | head pre=1 | head output notes=1
+included cell in a note | base +++ paragraphs=0 | head +++ paragraphs=0 | head pre=1 | head output notes=1
