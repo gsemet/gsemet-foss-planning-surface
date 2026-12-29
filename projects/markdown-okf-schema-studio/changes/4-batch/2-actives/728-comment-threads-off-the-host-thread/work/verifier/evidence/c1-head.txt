@@ -1,0 +1,13 @@
+✔ the host thread stays free while a worker lists threads and plans a comment (5202.579ms)
+ℹ listing with the worker: the host was blocked 18 ms of 240 ms
+ℹ creation with the worker: the host was blocked 19 ms of 1097 ms
+ℹ listing in the host: the host was blocked 1094 ms of 1094 ms
+ℹ creation in the host: the host was blocked 1464 ms of 1464 ms
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35882.6255

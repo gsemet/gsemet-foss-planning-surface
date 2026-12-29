@@ -1,0 +1,31 @@
+✖ the host thread stays free while a worker lists threads and plans a comment (4827.3383ms)
+ℹ listing with the worker: the host was blocked 998 ms of 998 ms
+ℹ creation with the worker: the host was blocked 1638 ms of 1638 ms
+ℹ listing with the worker: the host was blocked 198 ms of 198 ms
+ℹ creation with the worker: the host was blocked 435 ms of 435 ms
+ℹ listing with the worker: the host was blocked 217 ms of 217 ms
+ℹ creation with the worker: the host was blocked 411 ms of 411 ms
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35419.5471
+
+✖ failing tests:
+
+test at out\test\session\commentHostThread.test.js:88:22
+✖ the host thread stays free while a worker lists threads and plans a comment (4827.3383ms)
+  AssertionError [ERR_ASSERTION]: listing with the worker: the host was blocked 217 ms of 217 ms; creation with the worker: the host was blocked 411 ms of 411 ms
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-728\out\verifier-base\out\test\session\commentHostThread.test.js:120:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
