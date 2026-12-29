@@ -33,13 +33,16 @@ Grade: 2
 ## Autonomous decisions
 
 - Where the columns are fitted to the box, arrow lanes may be closer than 2px, so that none leaves its column; under 16px of room the arrowheads are shorter, so that no line runs through one.
-- On opening, no card sits under the head even when that leaves the In progress middle well off centre.
+- On opening, no card sits under the head even when that leaves the middle of the In progress band well off centre.
 - Some rules and scripts moved to new files (`batch-graph-narrow.css`, `card-paper.css`, `graph-lanes.js`) because the files were at the project's length limit; the time card's rules moved unchanged.
+- The project's coloured mark stays, small, before the name, and there is one dot per project.
+- The number of columns is the nearest whole number: three on a 375px phone, four in a wider sidebar.
+- "No card under the head" applies when the page places itself, not while the user scrolls.
 
 ## Known gaps
 
 - On a short phone (375x667) or a 360px-wide one, the side columns can be empty when the page opens; this comes partly from the new rule that keeps cards out from under the heads, together with resting on the longest column.
-- On busy batches, the page can open with the In progress middle far off centre, so that no card is under a head.
+- On busy batches, the page can open with the middle of the In progress band far off centre, so that no card is under a head.
 - In windows of about 761 to 800px, and about 1001 to 1040px with the sidebar, a card's priority chip can be hidden or sit after the state icon, unlike what the design notes say.
 - **UNVERIFIED:** that the new or changed tests fail on the previous code.
 
@@ -55,9 +58,7 @@ Grade: 2
 
 ## Human decisions
 
-- The layout follows a mock approved by the user: three columns on a phone, a head of three short lines, a folded legend. The project's coloured mark stays before the name, with one dot per project.
-- The number of columns is the nearest whole number: three on a 375px phone, four in a wider sidebar.
-- "No card under the head" applies when the page places itself, not while the user scrolls.
+- The layout follows a mock approved by the user: three columns on a phone, a head of three short lines, dots with a swipe hint and a folded legend.
 
 ## Impacts
 
@@ -66,7 +67,7 @@ Grade: 2
 ## Test plan
 
 - [ ] New or changed tests; **UNVERIFIED:** that they fail on the previous code
-- [x] Local gates at `f14594c`: None: the PR's CI is the pre-push gate
+- [x] Local gates at `f14594c`: `just scenario`: pass
 - [x] Evidence: before at `27bee4c`, after at `f14594c`
 - [x] Review: approved at `f14594c`
 - [x] Verified at `f14594c`
