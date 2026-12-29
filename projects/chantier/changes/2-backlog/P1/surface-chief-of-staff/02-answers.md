@@ -37,3 +37,25 @@ Settled by the Chief of Staff on the critic's recommendations (the user asks to 
 - Messages between Site Managers: the prefix and the rule "never the user's word" only; what is sent and where it is filed stays with `forward-a-point-to-another-project-seat-`.
 - The Chief of Staff checks strategic direction only when the user asks, against what the user says in that session and the projects' backlog priorities.
 - The critic's points 7 to 11 (claims and consistency) are applied as it wrote them.
+
+## Answers after the specification's second run, 2026-12-29
+
+The user:
+
+- Relayed agreements: every agreement the Chief of Staff relays counts, merges excepted (the batch go, a raised budget, taking a live seat, a model outside the role's list, deleting a branch or folder). Merges stay with the user. Publishing a release was not named in the question: it keeps today's rule (the user's own words for it).
+
+Settled by the Chief of Staff:
+
+- The Chief of Staff's watch has no idle end while a batch of the surface runs, or is paused with an open PR.
+
+The critic's points 7 to 11, for the writer:
+
+7. Messages between sessions of different projects, and their listing, are unproved by any host row: the checks name a Site Manager of another project.
+8. The planning surface's `AGENTS.md` and a user's own rule files that name the Chief of Staff are reworded to Site Manager at the switch: the release notes say so.
+9. The search check for the old name is case-insensitive, with `-`, `_` or a space between the words, plus `CoS` as a word (`chief_of_staff`, `COS`, `cos`, `Chief-of-Staff` included).
+10. Every card and topic that names the role takes the new name (not a closed list: `configure.md`, `demo-driver.md`, `pruning-driver.md`, `researcher.md`, `spec-writer.md`, `hosts/claude-code.md` included).
+11. `CONSTITUTION.md`, "The watchers", says what the surface watch is built on: the user's answers of 2026-12-27 and 2026-12-28, with no measured cost.
+
+## The second CR's folder, 2026-12-29
+
+The new role and its watch are now their own CR, `2-backlog/P1/surface-chief-of-staff-role`. This CR's specification covers the rename only.

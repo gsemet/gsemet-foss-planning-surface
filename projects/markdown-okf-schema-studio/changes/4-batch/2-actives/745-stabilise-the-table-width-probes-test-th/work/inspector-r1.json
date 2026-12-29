@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "ea11446b2bc398c837d926f5e0d4925ad47f0eca", "blocking": [], "minor": ["docs/how-we-test.md:92: still calls TRUST-005 S2 \"the one exception to the rule of the walks\", while project.guidelines.md now says \"One exception\" and also names the simulated render failure of PREVIEW-003 S1."], "confidence": 0.85}

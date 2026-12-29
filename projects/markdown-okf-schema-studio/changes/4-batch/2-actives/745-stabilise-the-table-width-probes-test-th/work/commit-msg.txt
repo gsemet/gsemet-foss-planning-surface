@@ -1,0 +1,7 @@
+test: keep the table width and stale preview checks reliable
+
+A sound change no longer looks broken on a slow machine, and the heavy run
+checks the stale preview again: its render failure is now simulated, so a
+renderer fix cannot take it away.
+
+Assisted-by: Claude:Sonnet-5.6
