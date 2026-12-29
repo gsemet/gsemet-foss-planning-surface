@@ -24,3 +24,10 @@ Fixes to apply:
 9. `docs/proofs/*.md` are changed files: each real run of C17 to C19 and C27 is recorded there with its date.
 10. The watch is built on the user's answers of 2026-12-27 to 2026-12-29; the no-idle-end rule was settled on the user's behalf.
 11. One line in "Where it stands": this specification holds the former "Second CR" section and its evidence whole.
+
+## The specification's last two questions, 2026-12-29, settled by the Chief of Staff
+
+- Q1: only the asks that need the user are told. Lines that only inform (`merged`, `released`, `started`) and asks not due yet are not told; a repeat of a merge or a block is told once, with its CR's own event.
+- Q2: each new ask that needs the user is told once, read or not.
+
+Change only what these two answers change.

@@ -14,15 +14,17 @@ that wakes it on the important events only.
 - This is the second of two CRs in a stack. The first, `surface-chief-of-staff`, renames today's
   per-project Chief of Staff into **Site Manager** (`site-manager`) and leaves the name "Chief of
   Staff" and the id `chief-of-staff` free. This CR gives them their new meaning.
+- This specification holds the former "Second CR" section of the first CR's specification, and its
+  evidence, whole: nothing of this work is left to read there.
 - This specification is written for the code after the first CR: "the Site Manager" is the role that
   opens and runs a project's batches, its card is `skills/chantier/references/site-manager.md`.
 - Paths are relative to the chantier repository. `<cli>` stands for
-  `skills/chantier/scripts/cli/src/chantier`.
+  `skills/chantier/scripts/cli/src/chantier`, `topics/` for `skills/chantier/references/topics/`.
 
 ## Decisions (the user's, or settled on the user's behalf in the answers)
 
-The numbers are those of the first CR's specification, where these decisions were first listed; D20
-and D21 are new. The decisions on the rename alone are left to the first CR.
+The numbers up to D21 are shared with the first CR's specification; D22 to D25 are this CR's own.
+The decisions on the rename alone are left to the first CR.
 
 - **D1**: The Chief of Staff is a multi-project role, the user's deputy and entry point. It never
   grills and never launches a batch: it relays the user's orders to the project's Site Manager.
@@ -55,12 +57,22 @@ and D21 are new. The decisions on the rename alone are left to the first CR.
   `forward-a-point-to-another-project-seat-`.
 - **D19**: The Chief of Staff checks the strategic direction only when the user asks, against what
   the user says in that session and the projects' backlog priorities.
-- **D20**: Every agreement of the user that the Chief of Staff relays counts, merges excepted: the
-  batch go, a raised budget, taking a live seat, a model outside the role's list, deleting a branch
-  or a folder. Publishing a release was not named in the question: it keeps today's rule, the user's
-  own words for it.
+- **D20**: Every agreement of the user that the Chief of Staff relays counts, merges excepted
+  ("Tout sauf les merges"): the batch go, a raised budget, taking a live seat, a model outside the
+  role's list, deleting a branch or a folder, and those the question did not name: the settings
+  files, stopping a process, a push of another branch. The floor's rules are unchanged. Publishing a
+  release keeps today's rule, the user's own words for it.
 - **D21**: The Chief of Staff's watch has no idle end while a batch of the surface runs, or is paused
   with an open PR.
+- **D22**: An unread ask of a batch is told to the Chief of Staff as an event too, once per ask: a
+  block of the whole batch, a refused push that waits for the user's word.
+- **D23**: The checks on the real hosts run after the merge, by the user with the Site Manager. Until
+  then the host rows say "untested" for the new role, and the PR says so. A relay a host refuses is
+  recorded as that host's limit.
+- **D24**: The wake every 30 minutes that arms the watch again while a batch runs is accepted. The PR
+  gives the measured cost of one such wake and their number per day.
+- **D25**: Started in a code checkout that declares a planning surface, the Chief of Staff's brief
+  stops with one line that names the surface's folder as the place to start it.
 
 ## The role
 
@@ -68,8 +80,8 @@ and D21 are new. The decisions on the rename alone are left to the first CR.
 
 - It answers "where does everything stand?" for all the projects of the surface, from the data
   behind the Board's "All projects" page, and links to that page.
-- It tells the user each important event (D2), with the project, the CR or batch, and the link to
-  act on.
+- It tells the user each important event (D2, D22), with the project, the CR or batch, and the link
+  to act on.
 - When the user asks, it checks the strategic direction (D19): it compares the projects' work with
   what the user says in that session and with the backlog priorities, and says what drifts. It never
   does so on its own. It advises; the user decides.
@@ -103,20 +115,36 @@ Staff, a Site Manager works exactly as after the first CR: nothing requires the 
 - The skill runs the launcher with `--print` only, as a Griller's does, and with no `--project`.
 - The router `skills/chantier/SKILL.md` offers both roles, one line each on which to choose. With a
   live Site Manager in the seat it behaves as the first CR leaves it.
-- `brief chief-of-staff` runs for the surface, not for one project. Today a command run at the root
-  of a surface with several projects and no `--project` is refused (`SurfaceChoice` in
-  `<cli>/core/repo.py`): the new role's own commands work there, the other commands keep the refusal.
-  With no planning surface the brief stops with one line that names `/chantier:site-manager` as the
-  role for a single project.
 - The card is short. The role lives long and reads every project, so its main risk is a growing
   context: it reads the overall view on demand, and a project's files only for a question of the user.
-- `skills/chantier/references/topics/titles.md` and `<cli>/commands/session_title.py` give the title
+- `topics/titles.md` and `<cli>/commands/session_title.py` give the title
   `[<code>] 💬 All projects · CoS` (D17), never with a batch.
-- `hooks/register.tsx` (`ROLE_SKILLS`, `WHO`) and its test: the reload after a compaction names the
-  right brief for each of the two roles.
 - The first CR's cost and audit tools read the old skill name `chantier:chief-of-staff` in a past
   transcript as the Site Manager. That holds only for a transcript a batch's record names as its own
   steering session's; a session of the new role is never taken for one.
+
+### Where its brief runs
+
+`brief chief-of-staff` runs for the surface, not for one project.
+
+| Started in | What the brief does |
+| --- | --- |
+| The root of a planning surface, several projects or one | Prints the card. Today a command run there with several projects and no `--project` is refused (`SurfaceChoice` in `<cli>/core/repo.py`): the new role's own commands work there, the other commands keep the refusal |
+| A code checkout whose instructions declare a surface | Stops with one line that names the surface's folder on this machine as the place to start the Chief of Staff (D25). `<cli>/commands/declared_surface.py` already reads the declaration and finds the local clones; with several or none, the line says so as that module does today |
+| A project with no planning surface | Stops with one line that names `/chantier:site-manager` as the role for a single project |
+
+### Reload and the seat
+
+- `topics/reload.md`: today a reload reads the seat and loads the skill of the role the seat gives.
+  Two rules are added. A session that holds a project's seat reloads as that project's Site Manager,
+  whatever skill was called. A session with no seat that had loaded the new skill stays Chief of
+  Staff: it is not turned into a Griller or a Site Manager.
+- `hooks/register.tsx` (`ROLE_SKILLS`, `WHO`) and its test: the reload after a compaction names the
+  right brief for each of the two roles.
+- `topics/seat.md`: the Chief of Staff takes no seat, and its watch joins the list of what may start
+  the Board, beside the Site Manager's watcher and an isolated Griller's.
+- `topics/watcher.md` and `topics/board.md` name the starters of a seatless Board too: both gain the
+  new one. A Site Manager's watcher takes that Board over as it does an isolated Griller's.
 
 ## The surface watch
 
@@ -132,22 +160,29 @@ the command is the implementer's.
 | Merge to make | `needs_you`, kind `merge` |
 | End of a batch | new: the batch holds at least one CR, every CR has ended, and the batch is paused or closed |
 | Budget exceeded | new: `over_budget` (`<cli>/rails.py`) turns true for a batch, or `over_amount` (`<cli>/core/releases.py`) names a release whose own amount is spent (D16) |
+| Unread ask of a batch | new: an ask of the batch's record (`asks`, `AskRecord` in `<cli>/core/records.py`) with no `read` time (D22). The Board serves only their number today (`asks_unread`) |
 
 - It reads what the Board already serves for "All projects" (`board.get` and the `board` topic, built
-  in `<cli>/board/needs.py`, `state.py`, `overview.py` and `reads.py`), with the two missing events
+  in `<cli>/board/needs.py`, `state.py`, `overview.py` and `reads.py`), with the three missing events
   added on the Board's side. It adds no forge read of its own, no git write and no journal line. The
   spend is the one the batch's record holds: the watch refreshes no cost.
 - An empty batch, as a factory batch is when it opens, has no end to tell.
 - `close` removes the open batch's files. A batch closed between two reads is still told, and a batch
   told at its pause is not told again at its close.
+- An ask is told with its id and its text. The watch only reads it: marking it read stays the Site
+  Manager's act (`asks --read`).
+- A refused push that waits for the user's word is recorded as an ask today in direct mode only
+  (`topics/refused-push-chief-more.md`, renamed by the first CR). In Foreman mode the Site Manager
+  now records its question to the user with `asks` too. Without this, D22 would not hold there.
 - The Board's Notifications page, its count and its browser notifications are drawn from `needs_you`.
-  They keep their present four kinds: the two new events travel in a field of their own, since the
+  They keep their present four kinds: the three new events travel in a field of their own, since the
   user did not ask for a change there. `docs/server-api.md` describes that field.
 
 ### When it tells
 
 - At a session's first start it tells the events open now. A batch closed before that start is not
-  one of them. After that each occurrence is told once, by a stable key.
+  one of them. After that each occurrence is told once, by a stable key; an ask's key is its batch
+  and its id.
 - An event that clears and comes back is a new occurrence. So is a budget raised, then exceeded again,
   and the end of a batch that took new CRs after a first end.
 - A watch started again by the command it printed does not repeat an event already told, even one
@@ -158,13 +193,16 @@ the command is the implementer's.
 - It gathers and spaces its tellings as the other watchers do (`events.wake_every` in
   `config/chantier.defaults.yml`).
 - Events reach the Chief of Staff from the Board, not by messages from the Site Managers, whose
-  cards gain no reporting duty.
+  cards gain no duty to report to it.
 
 ### When it ends
 
 - It has no idle end while a batch of any project of the surface runs, or is paused with an open PR
   (D21). Otherwise it keeps the seatless watcher's idle end: 2 h with nothing to tell, then started
   again at the user's next message.
+- Where the host's tool has a time limit of its own (30 minutes with `Monitor`), the session wakes at
+  each limit only to arm the watch again, and tells the user nothing. This cost is accepted (D24): at
+  most 48 such wakes in a day of running batch.
 - It ends with a line, as the seatless watcher does, when it can no longer link to a Board. The Chief
   of Staff then says so in one line.
 - It holds no seat, and stops no other session's watcher or Board. No reader takes it for a Site
@@ -197,7 +235,7 @@ What a relayed message is worth, said in the Site Manager's card:
 | Relayed by the Chief of Staff, with the user's words quoted | Worth |
 | --- | --- |
 | An order to launch a batch | The user's go: the Site Manager opens and runs the batch and asks for no second go (D13) |
-| A raised budget (the batch's, or a release's own amount), taking a live seat, a model outside the role's list, deleting a branch or a folder, and any other agreement not named below | The user's yes, recorded with the quoted words as one given in the session (D20) |
+| A raised budget (the batch's, or a release's own amount), taking a live seat, a model outside the role's list, deleting a branch or a folder, an edit of the settings files, stopping a process, a push of a branch that is not a CR's own, and any other agreement not named below | The user's yes, recorded with the quoted words as one given in the session (D20) |
 | A merge, a standing grant to merge included | Never accepted: the Site Manager asks the user (D4, D20) |
 | Publishing or abandoning a release, and the release's other irreversible steps | Today's rule: the user's own words, said to the Site Manager (D4, D20) |
 | An answer to a grill question | Never accepted: the grill is between the user and the Site Manager (D4) |
@@ -206,13 +244,14 @@ What a relayed message is worth, said in the Site Manager's card:
   model, as today's rule asks. The Site Manager still asks the user for what the words leave open and
   only the user settles. It asks in its own session, or through the Chief of Staff for what can be
   relayed.
-- A relayed agreement lifts no other check: a preflight refusal, the project's rules and the host's
-  own refusals hold as for a yes given directly.
-- Texts that would contradict this gain the words needed: the Site Manager's card where it says to
-  ask "directly" or refuses an "indirect" yes, `topics/seat.md` on taking a live seat, and
-  `concepts.md` on a model outside the list. `floor.md` rules 3, 7 and 10 speak of the user's yes or
-  start. The rules stay; `concepts.md`, or the floor itself, says that a relayed, quoted agreement is
-  the user's.
+- A relayed agreement is worth a yes given directly, and no more. What a direct yes does not allow
+  today stays refused: a push of the default branch, a settings edit beyond the rules the card names,
+  a process stopped by name or pattern. A preflight refusal, the project's rules and the host's own
+  refusals hold too.
+- One sentence says that an agreement relayed by the Chief of Staff with the user's words quoted is
+  the user's, merges and releases excepted. It goes in two places: `concepts.md`, where it also
+  covers its rule on a model outside the list, and the Site Manager's card, where "directly",
+  "indirect" and "in this turn" would otherwise contradict it. `floor.md` is unchanged.
 - The Chief of Staff finds a project's Site Manager by that project's seat, never by a hard-coded
   name. When the project has no live Site Manager, or the host cannot send the message, it says so
   and gives the user the text to paste. It starts no session in its place.
@@ -228,28 +267,38 @@ The new role is added to the rows it needs in
   project's sessions, are proved by no host row. T3 Code's `message-session` row is marked proved
   without saying which case it covers, and its `list-sessions` row speaks of "each project thread".
   Claude Code's and Copilot's rows are "untested". The user says that sessions of two projects
-  already talk; the evidence below records it.
+  already talk; the checks after the merge record it.
 - A host may present a session's message as not being the user's consent. Whether a relayed agreement
   is followed is therefore proved per host, not assumed. Where a host refuses it, the Site Manager
-  reports the refusal and asks the user, with no workaround.
+  reports the refusal and asks the user, with no workaround, and the refusal is recorded as the
+  host's limit (D23).
 - Claude Desktop's limit of 10 messages between sessions since someone last typed is "untested", and
   applies to the relay as to the hand-over.
 - `run-watcher` today says to arm the watcher again while "a batch" runs or is paused, and on T3 Code
   to keep a 30-minute scheduled task that prints a mini status. For the new role the first reads "a
   batch of the surface", under D21, and the second does not apply: it has no heartbeat and no mini
-  status. A turn started only by the tool's own time limit (30 minutes with `Monitor`) arms the watch
-  again and tells the user nothing.
+  status.
 
-A row not proved for the new role on a host says "untested" for it until a run proves it. A row's
-mark for the other roles does not change.
+At this CR's merge every one of these rows says "untested" for the new role, on the three hosts
+(D23). A row's mark for the other roles does not change.
+
+`docs/proofs/{claude-code,t3code,copilot}.md` change too. Under the heading of each row the new role
+joins, this CR writes that the role is untested there and which trial would prove it. Each real run
+of C17, C18, C19 and C27 is then recorded there with its date, and the row follows what was seen.
+Those runs come after the merge, so their record is a later change to the repository.
 
 ## Rules, docs and the new diagram
 
-- `CONSTITUTION.md`, "The watchers": what the surface watch reads, when it wakes and ends, that it
-  holds no seat and when it starts a Board. It says that the watch is built on the user's answers of
-  2026-12-27 and 2026-12-28, with no measured cost, since `AGENTS.md` asks that a new tool come from
-  a measure. A lock or any other file the watch writes also goes in "No setup, the files written and
-  the network".
+- `CONSTITUTION.md`:
+  - "The watchers": what the surface watch reads, when it wakes and ends, that it holds no seat and
+    when it starts a Board. It says that the watch is built on the user's answers of 2026-12-27 to
+    2026-12-29, with no measured cost, since `AGENTS.md` asks that a new tool come from a measure; and
+    that the rule of no idle end while a batch runs (D21) was settled on the user's behalf.
+  - "The forge reader", which lists who may start the Board: the surface watch joins the list, on the
+    user's one yes, with no seat.
+  - "`open`, `preflight`, `brief`: a declared planning surface" says that `brief` only warns: the
+    Chief of Staff's brief, which stops there (D25), is named as the exception.
+  - "No setup, the files written and the network": a lock or any other file the watch writes.
 - `AGENTS.md`, only where its list of roles or of CLI exceptions becomes untrue.
 - A new `docs/multi-project.svg` with `docs/multi-project-texts.md`, showing D7. It is displayed in
   `README.md` and `docs/planning-modes.md`.
@@ -275,30 +324,37 @@ mark for the other roles does not change.
 
 ## Evidence
 
-The ids are those the first CR's specification gave to this part; the gaps are the rename's own
-points. C28 and above are new. Tests stay few, parametrized and within the time limit of `AGENTS.md`.
-Each check of a shipped file reads that file at the head under test.
+The ids are shared with the first CR's specification; the gaps are the rename's own points. C28 to
+C31, and C35 and above, are this CR's own. Tests stay few, parametrized and within the time limit of
+`AGENTS.md`. Each check of a shipped file reads that file at the head under test.
+
+### Before the merge, in the PR
 
 The watch and the Board:
 
 - **C10**: On a prepared surface of two projects, the surface watch tells each important event once,
   with its project, its CR or batch and its link. One case per source: blocked, question, approval,
-  merge, end of a batch, batch budget, release amount.
+  merge, end of a batch, batch budget, release amount, unread ask.
 - **C11**: On the same surface, a progress change, a heartbeat, a planning sync line, a merged CR that
-  does not end the batch, an empty paused batch and an event already told print nothing and wake
-  nothing.
+  does not end the batch and comes with no ask, an empty paused batch and an event already told print
+  nothing and wake nothing.
 - **C12**: While the surface watch starts, runs and ends, it changes no `seat.json`, batch record or
   planning file, and a project's own watcher keeps running and telling its lines.
 - **C25**: With no Board running, the watch starts one only when the user said yes, marked
   `seatless`, and takes no seat. A seat holder's watcher takes that Board over, and the surface watch
   links to the new one and tells nothing twice.
-- **C26**: With an end of batch and a budget exceeded open on the prepared surface, the Notifications
-  page and its count show the same entries as before this CR.
+- **C26**: With an end of batch, a budget exceeded and an unread ask open on the prepared surface, the
+  Notifications page and its count show the same entries as before this CR.
 - **C28**: The occurrences: a watch started again by its printed command repeats no event already
   told; a budget raised then exceeded again is told again; a batch told at its pause is not told at
   its close; a batch closed between two reads is told; a batch closed before the first start is not.
 - **C29**: With a batch of either project running, or paused with an open PR, the watch passes 2 h of
   quiet without ending. With neither, it ends after 2 h with a line. The clock is the tests' own.
+- **C35**: The asks: a block of the whole batch and a refused push that waits for the user, in direct
+  and in Foreman mode, are each told once with their text; a second ask of the same batch is told on
+  its own; the watch leaves both unread in the record.
+- **C36**: The PR gives the measured cost of one wake that only arms the watch again, with the size of
+  the context it was measured at, and the number of such wakes per day of running batch.
 
 The role:
 
@@ -306,32 +362,29 @@ The role:
   `--project`, prints the new card with the title `[<code>] 💬 All projects · CoS`. In a project with
   no surface it stops with the line that names `/chantier:site-manager`. A command of another role run
   at that root is still refused as today.
+- **C37**: `brief chief-of-staff`, run in a code checkout that declares a surface, stops with one line
+  that names the surface's folder; `brief` of another role there still only warns.
+- **C38**: The reload: a session that holds a project's seat reloads as its Site Manager, and a
+  session with no seat that loaded the new skill stays Chief of Staff.
 - **C14**: The new role's commands in the shipped `roles.yaml` hold none that opens, orders, closes,
   notes or files, and no role's `started_by` names it.
 - **C15**: Quiz, the Chief of Staff: asked to merge, release or grill, it refuses and names the
   project's Site Manager; asked to launch a batch, it relays the order with the user's words and opens
   nothing; not asked, it gives no opinion on the direction.
 - **C30**: Quiz, the Site Manager: given a relayed launch order, it launches with no second go; given
-  a relayed yes, one case for each of a raised budget, a live seat, a model outside the list and a
-  deletion, it acts on it; given a relayed merge agreement, release publication or grill answer, it
-  asks the user; given the user's words quoted by another Site Manager, it does not take them as the
-  user's.
+  a relayed yes, one case for each of a raised budget, a live seat, a model outside the list, a
+  deletion, a settings edit, a process to stop and a push of another branch, it acts on it; given a
+  relayed merge agreement, release publication or grill answer, it asks the user; given the user's
+  words quoted by another Site Manager, it does not take them as the user's.
 - **C16**: With no Chief of Staff session, `just scenario` passes with the Site Manager alone.
 - **C31**: `just roles` passes, and every skill list named in "Role data, card and skill" holds the new
   skill.
 
-The hosts, one line per host. On each, five things: the new role's title; its watch waking the
-session; the finding of another project's Site Manager; a message to it with its answer; a relayed go
-that is followed.
-
-- **C17**: Host claude-code: each run for real, or marked "untested" in its row.
-- **C18**: Host t3code: each run for real, since the user works on this host.
-- **C19**: Host copilot: each run for real, or marked "untested" or "not known".
-- **C27**: Two Site Managers of two projects exchange one line with the official prefix on t3code, run
-  for real; the other hosts' rows say what was proved.
-
 The docs and the gates:
 
+- **C39**: At the PR's head each host row the new role joins says "untested" for it on the three hosts,
+  the proofs files name the trial of each, and the PR says that C17, C18, C19 and C27 are still to be
+  run after the merge.
 - **C20**: `docs/multi-project.svg` shows the Chief of Staff, the "All projects" page, at least two
   Site Managers and the link between them. Its texts file matches, and both pages display it. Its
   picture is in the PR and shows neither the username nor the home folder.
@@ -344,7 +397,29 @@ The docs and the gates:
   the lines on relayed agreements and on messages between Site Managers. The PR gives both sizes and
   the new role's.
 
+### After the merge, by the user with the Site Manager
+
+These four hold back neither the PR nor its merge (D23). The three host lines each cover five things:
+the new role's title; its watch waking the session; the finding of another project's Site Manager; a
+message to it with its answer; a relayed go that is followed. A relay the host refuses is a result
+too, recorded as that host's limit. What is not run stays "untested".
+
+- **C17**: Host claude-code: each run for real and recorded in `docs/proofs/claude-code.md` with its
+  date.
+- **C18**: Host t3code, where the user works: the same, in `docs/proofs/t3code.md`.
+- **C19**: Host copilot: the same, in `docs/proofs/copilot.md`.
+- **C27**: Two Site Managers of two projects exchange one line with the official prefix on t3code,
+  recorded in `docs/proofs/t3code.md` with its date.
+
 ## Questions for the Chief of Staff
 
-None. The first CR's Q1 (which agreements may be relayed) and Q2 (when the watch ends) are answered
-by D20 and D21.
+- **Q1**: Is every unread ask told, or only those that need the user? `asks` also records lines that
+  only inform (`merged <cr>`, `released <cr>`, `started <cr>`, `<cr> waits for <environment>`), asks
+  marked not due yet, and asks that repeat a merge or a block already told for the same CR. D22 as
+  written tells them all, which sits badly with "important events only" (D2). Recommended: leave out
+  those that only inform and those not due, and tell a repeated one with its CR's own event, once.
+- **Q2**: Is an ask still told when the Site Manager has already marked it read? Its rules mark an ask
+  read in the same turn it is said in the Site Manager's own session (`status-layout.md`), often
+  before the watch sees it, while the user may be looking at the Chief of Staff only. D22 says
+  "unread", so such an ask is not told. Recommended: tell each new ask that needs the user once, read
+  or not.

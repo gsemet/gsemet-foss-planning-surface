@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Harden the file-read check of PlantUML diagrams",
+  "summary": "Before 1.19.0: with an own PlantUML JAR or command, refuse more diagrams that could read a file outside the allowed folders. Specification drafted without a grill; three questions are open: the scope, how the fix and its tests are published, and a private Linux machine for the JAR proof.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "8b8a6df0d10029a201d7947c022a8bb9efa6a7e037f4dd7b6309887c655a929e",
+    "intake/request.md": "6421a5b4292f67899147a559a0309713f866d7fba440eef8c4ede712475f9e58"
+  },
+  "summarized": "2026-12-29T10:20:58Z"
+}
