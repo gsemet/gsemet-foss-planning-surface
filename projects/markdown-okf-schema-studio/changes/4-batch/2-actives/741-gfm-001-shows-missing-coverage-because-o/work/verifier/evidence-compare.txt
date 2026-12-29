@@ -1,0 +1,16 @@
+before: generated_by={"tool": "okfreq", "version": "0.22.0", "command": "okfreq generate-report"}
+before: use cases=108 statuses={'covered': 102, 'missing': 6}
+before: requirements total=754 fully_traceable=640/642
+before: use cases linking GFM-004/GFM-012={'StRS-MDOKFSTUDIO-GFM-001': ['SwRS-MDOKFSTUDIO-GFM-012'], 'StRS-MDOKFSTUDIO-PREVIEW-001': ['SwRS-MDOKFSTUDIO-GFM-004']}
+after: generated_by={"tool": "okfreq", "version": "0.23.1", "command": "okfreq generate-report"}
+after: use cases=108 statuses={'covered': 108}
+after: requirements total=752 fully_traceable=640/640
+after: use cases linking GFM-004/GFM-012={}
+changed: StRS-MDOKFSTUDIO-DELIV-002 missing -> covered
+changed: StRS-MDOKFSTUDIO-GFM-001 missing -> covered
+changed: StRS-MDOKFSTUDIO-PREVIEW-001 missing -> covered
+changed: StRS-MDOKFSTUDIO-TRUST-005 missing -> covered
+changed: StRS-MDOKFSTUDIO-TRUST-006 missing -> covered
+changed: StRS-MDOKFSTUDIO-WORK-001 missing -> covered
+changed set is exactly the six, each missing -> covered: True
+same use case ids in both: True

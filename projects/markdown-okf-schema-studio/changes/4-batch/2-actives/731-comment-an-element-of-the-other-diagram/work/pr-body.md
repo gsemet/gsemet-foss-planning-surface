@@ -54,13 +54,22 @@ Grade: 2. Shared code of diagram comments (reading, finding again, hit testing, 
 - A state diagram using `@{ ... }` on a state offers no element.
 - Near a start, end or choice point, an arrow within reach can still be picked.
 
+## Also fixed
+
+- A flowchart, state, class or ER diagram with a `direction` value starting a later line listed elements Mermaid does not draw (the flowchart part is unreleased code).
+- Statements split over two lines could be read as the alias of the previous participant, or as a box that is not drawn (sequence, state).
+
+## Known gaps
+
+- In a composite state, a few statements split over two lines are drawn by Mermaid but make the diagram offer no element.
+
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at cee9df6
+- [x] Review: passed, committed as cee9df6
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
