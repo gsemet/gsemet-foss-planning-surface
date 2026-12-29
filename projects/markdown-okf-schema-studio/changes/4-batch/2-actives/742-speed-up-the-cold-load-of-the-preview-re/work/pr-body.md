@@ -51,10 +51,10 @@ Grade: 2
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: verification notes updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check`: 9534 unit tests pass; one find-bar test in Chromium failed once under load and passes 6 of 6 alone; every other step passes
-- [x] Review: passed at 82d9d70
+- [x] Local gates: `just check`, run before the last rebase onto `main`: 9534 unit tests pass; one find-bar test in Chromium failed once under load and passes 6 of 6 alone; every other step passes
+- [x] Review: passed at 969a23d (carried from 82d9d70 over a rebase with no conflict)
 - [ ] CI green
 
 ## Internal references
 
-CR-742 (batch-16). Stacked on the branch of #885.
+CR-742 (batch-16).
