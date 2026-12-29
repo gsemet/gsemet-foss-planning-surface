@@ -28,13 +28,19 @@ For context tags directly after a line of text, the closing tag no longer shows;
 
 ## Changes
 
-- A new block rule of the Markdown parser ends the HTML block of a tag line after that line when a card, grid or tab set, or a colon container a blank line would cut, follows. The source text is not changed, so shown code and source line numbers stay as written.
+- A new block rule of the Markdown parser: when a card, grid or tab set, or a colon container a blank line would cut, stands between a pair of context tags, the lines between the two tags are read as a container of their own, as for a quote. The source text is not changed, so shown code and source line numbers stay as written.
+- A guard: when that reading would lose a panel or text the usual reading shows, the pair is read as before.
 - A closing tag whose opening tag stands alone on a line of a paragraph above it, in the same container, is removed. Any other unpaired closing tag stays visible as text.
-- Tests for both cases and for code that shows these tags; the requirement for context tags is updated.
+- Tests for both cases, for code that shows these tags, for lines beside the card and for reading time; the requirement for context tags is updated.
 
 ## Impacts
 
-Panels, cards and alerts written between context tags are drawn, and no text of the document is hidden. A context tag with no closing tag above a card stays literal text, and the card below it is now drawn.
+Panels, cards and alerts written between context tags are drawn. An opening tag with no closing tag above a card stays as before.
+
+## Known gaps
+
+- The card can stay as source, as before this change, when HTML stands right above or around it with no blank line, or when an element, comment, code block or directive is left open, or a tag line sits inside the directive, or an unknown element or a link definition stands between the tags.
+- A comment written below the pair that showed as code only because the unclosed card swallowed it is now hidden, as any comment is.
 
 ## Blast radius
 
