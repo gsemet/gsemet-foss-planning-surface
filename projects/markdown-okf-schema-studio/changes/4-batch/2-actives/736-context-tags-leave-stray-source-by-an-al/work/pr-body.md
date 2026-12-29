@@ -28,13 +28,13 @@ For context tags directly after a line of text, the closing tag no longer shows;
 
 ## Changes
 
-- Before parsing, a balanced pair of context tags that holds a card, grid or tab set, or a colon container with a blank line, has its tag lines separated by blank lines; source line numbers are kept.
-- A closing tag whose opening tag stands alone on a line of a paragraph above it is removed. Any other unpaired closing tag stays visible as text.
-- Tests for both cases and two new scenarios in the requirement for context tags.
+- A new block rule of the Markdown parser ends the HTML block of a tag line after that line when a card, grid or tab set, or a colon container a blank line would cut, follows. The source text is not changed, so shown code and source line numbers stay as written.
+- A closing tag whose opening tag stands alone on a line of a paragraph above it, in the same container, is removed. Any other unpaired closing tag stays visible as text.
+- Tests for both cases and for code that shows these tags; the requirement for context tags is updated.
 
 ## Impacts
 
-Panels, cards and alerts written between context tags are drawn, and no text of the document is hidden.
+Panels, cards and alerts written between context tags are drawn, and no text of the document is hidden. A context tag with no closing tag above a card stays literal text, and the card below it is now drawn.
 
 ## Blast radius
 

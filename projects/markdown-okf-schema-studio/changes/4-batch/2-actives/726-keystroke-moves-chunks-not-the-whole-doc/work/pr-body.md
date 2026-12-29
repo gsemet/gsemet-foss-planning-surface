@@ -1,6 +1,6 @@
 ## Summary
 
-In a long document, one typed word still made Studio search the whole page for files to load, check the whole page again, and receive the page twice from its renderer. The search and the check now follow what changed, and the page is received once instead of twice (it is still received whole), so the preview has less to do after each keystroke. The page shown does not change.
+In a long document, one typed word still made Studio search the whole page for files to load, check the whole page again, and receive the page twice from its renderer. The search and the check now follow what changed, and the page is received once instead of twice (it is still received whole), so Studio has less to do after each keystroke. The time from keystroke to preview as a whole does not measurably change. The page shown does not change.
 
 ## Deliverables
 
@@ -24,7 +24,24 @@ No screenshot: nothing visible changes.
 
 ## Impacts
 
-No visual change. See Known gaps for the timing.
+No visual change.
+
+Time Studio spends on a one-word edit, in milliseconds, medians (documents of about 2 MB; `chunks` is prose only, `2m` a mix with comment threads and diagrams). Base `9f2810e`, this change `5b10ba5`, same machine.
+
+| Step, measured in Node outside VS Code | `chunks` before | `chunks` after | `2m` before | `2m` after |
+|---|---|---|---|---|
+| Resource scan | 8.2 to 8.7 | 0.3 | 10.2 | 0.2 |
+| Document-level tag check | 1.0 to 1.1 | 0.1 | 2.0 | 0.1 |
+| Renderer sends the output | 1.9 | 0.8 | 3.0 | 1.2 |
+| Extension receives the output | 0.65 | 0.38 | 0.82 | 0.38 |
+| Preparing and posting the page, in all | 19.1 to 19.4 | 10.5 to 10.6 | 28.5 | 16.4 to 17.0 |
+
+| Keystroke to preview, in a real VS Code window | before | after |
+|---|---|---|
+| `chunks` | 128.8 | 115.0 |
+| `2m` | 240.8 | 224.4 |
+
+The whole-keystroke difference is within the campaign's repeat margin of 15 %, so no gain is claimed there. Other runs of the campaign were made while the machine was busy with other work and are not used.
 
 ## Blast radius
 
@@ -34,8 +51,9 @@ Grade: 2
 
 ## Known gaps
 
-- **UNVERIFIED:** the time gained per keystroke in a real window is not measured yet; before and after figures will be added here.
-- The page received by the preview panel after an edit was already only the changed range; sending only changed chunks from the renderer, and the source text as a change, are not built. They are worth building only if a profile shows at least 5 ms saved per keystroke.
+- The keystroke is still well over its 100 ms limit: the render itself takes most of the time and is not changed here.
+- Sending only changed chunks from the renderer, and the source text as a change, are not built: the measured saving is under 5 ms per keystroke on a normally loaded machine (source text 3.0 to 3.5 ms, chunks under 1 ms; loaded runs went above 5 ms).
+- The step times are measured in Node with stand-ins for the VS Code calls, on a machine that was never idle.
 
 ## Test plan
 
@@ -44,7 +62,11 @@ Grade: 2
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at `5b10ba5`
 - [x] Review: approved at `5b10ba5`
-- [ ] CI green
+- [x] CI green at `5b10ba5`
+
+## Human decisions
+
+- Sending changed chunks only, and the source text as a change, are built only if they save at least 5 ms per keystroke.
 
 ## Internal references
 

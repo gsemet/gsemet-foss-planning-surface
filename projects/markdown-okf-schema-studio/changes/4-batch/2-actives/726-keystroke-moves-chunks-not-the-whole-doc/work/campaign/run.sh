@@ -1,7 +1,7 @@
 #!/bin/sh
 # Baseline (base commit) then head, live journey on chunks and 2m, plain then --profile.
 D="$(cd "$(dirname "$0")" && pwd)"
-WT=C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-16-CR-726
+WT=$HOME/Projets/markdown-okf-schema-studio.worktrees/batch-16-CR-726
 cd "$WT" || exit 1
 [ -z "$(git status --porcelain)" ] || { echo "dirty worktree"; exit 1; }
 trap 'git -C "$WT" checkout -q chantier/batch-16/cr-726-a-keystroke-moves-the-changed-chunks-not' EXIT
