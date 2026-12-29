@@ -1,0 +1,20 @@
+document: 62632 characters, 51 chunks
+STEP load | same as fresh | edited page sha 8e41437ed9e5 | pictures ["first"] | patches delta
+STEP one word | same as fresh | edited page sha 4230c30fb270 | pictures ["first"] | patches delta
+STEP file pic-b added | same as fresh | edited page sha 7631cff60236 | pictures ["first","middle"] | patches delta
+STEP file pic-c added, one word | same as fresh | edited page sha 4dea84663f87 | pictures ["","first","middle"] | patches delta
+STEP file pic-a removed, one word elsewhere | same as fresh | edited page sha 1620ad04e26d | pictures ["","middle"] | patches delta
+STEP new block with a picture | same as fresh | edited page sha ddb26c4e62e6 | pictures ["","middle","new"] | patches delta
+STEP file pic-d removed | same as fresh | edited page sha dd4e81394eab | pictures ["","middle"] | patches delta
+STEP block removed | same as fresh | edited page sha cdbb96efdcd0 | pictures ["","middle"] | patches delta
+STEP file pic-a back | same as fresh | edited page sha 05b0ef6d75fa | pictures ["","first","middle"] | patches delta
+STEP file pic-b removed | same as fresh | edited page sha 3176d0eb7649 | pictures ["","first"] | patches delta
+✔ edited page equals a fresh load, images added and removed (16062.0868ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16072.3441
