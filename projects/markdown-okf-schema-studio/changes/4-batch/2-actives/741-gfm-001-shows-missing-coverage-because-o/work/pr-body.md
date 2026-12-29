@@ -37,6 +37,10 @@ No visual change: no product code and no requirement changes. A maintainer sees 
 
 Grade: 1
 
+## Known gaps
+
+- `just check` did not pass whole on the author's machine. One Chromium unit test from the base pull request fails intermittently there, and CI skips it for lack of Chromium.
+
 ## Test plan
 
 - [x] New or changed tests: none, no code changes
@@ -45,4 +49,6 @@ Grade: 1
 - [x] Viewer graph tests on the regenerated requirements pages: 60 passed, none skipped
 - [ ] Local gates: `just check` at 903d814: all steps passed except one unit test, a Chromium test added by the base pull request that fails intermittently (1 of 2 isolated reruns passed, with all its file's tests)
 - [x] Review: passed, committed as 903d814
-- [ ] CI green
+- [x] CI green at 903d814 (the jobs a pull request runs)
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
