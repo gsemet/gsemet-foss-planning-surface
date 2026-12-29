@@ -1,13 +1,14 @@
-# CR-732 diagnosis: static-unit red at a66b620
+# CR-732 diagnosis: two red checks at a66b620
 
-Cause (test only, proved): a 150 ms comment debounce left by the host-mode run of the new web worker test
-fires inside the counting test, and lists a `.mmd` thread on the main thread (1 renderMyst + 1 parse = 2).
-Linux only: `idle()` waits about 100 ms there, about 155 ms with Windows timers.
-Fix: `test/session/commentWorkerHosts.test.ts`, close every fixture's preview after each test.
-Product code: no defect. Round 2's `drawnDiagramFiles` and box `requestId` are not involved.
-open: "Not proved: C13 coverage" (no test runs C2 or C3 in either worker)
+1. static-unit, test only (proved): a comment debounce left by the new web worker test fires in the counting
+   test on Linux and renders a `.mmd` thread on the main thread. Fix: close each fixture's preview after each test.
+2. heavy `preview-003-s1-stale`, from the base, not CR-732 (proved): `b7b40440` (CR-729) cuts deep trees, so the
+   worker now renders `UNRENDERABLE`. Fix on CR-729: a sample that still fails, in `previewPageFacts.ts`.
+Product code of CR-732: no defect.
+open: "Not proved: C13 coverage"; "Not proved: the new sample in VS Code and the walk";
+"Not diagnosed: integration (1)"
 
-## Reproduction
+## 1. static-unit: reproduction
 
 From the worktree root, `out/` compiled; `D` is this folder as a `file:///` URL:
 
@@ -64,3 +65,9 @@ C13 asks for C1 to C3 to give the same results in the Node worker, the web worke
 `test/session/diagramFileComments.test.ts` (the file changes, the box is open) never passes a renderer.
 No test runs C2 or C3 in a worker, nor counts host parses for a box located on a `.mmd` element.
 This is a gap in the tests, not a shown failure.
+
+## 2. Heavy CI: `preview-003-s1-stale`
+
+From the base, not CR-732: a base commit of CR-729 changes what the render-failure sample of the test does, so
+the preview no longer goes stale. The fix belongs to that test sample (`test/shared/previewPageFacts.ts`),
+also used by the walk `PREVIEW-003 S1`. Product code of CR-732: no defect. Details kept outside this folder.
