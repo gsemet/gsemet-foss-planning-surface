@@ -27,7 +27,7 @@ Code read at `ea11446b` (`origin/main`). "Run" means seen by calling the built c
 | `src/session/previewNavigator.ts:191`, `isWithin` | A link to `../..drafts/note.md` is blocked with "The navigation target is outside the workspace." A wikilink to a note of that folder is refused too | Run |
 | `src/core/frontmatter/fileLinks.ts:107`, `isWithin` | Document-relative and project-relative links to `..drafts/note.md` give E10 "escapes its … root". A `bundleRoot` or `projectRoot` set by the workspace to `..drafts` is ignored. For a document in `..drafts`, the default bundle root and the project root are not found | Run |
 | `src/core/frontmatter/stemIndex.ts:35`, `isWithin` | The stem `..top`, with `..top.md` at the workspace root, gives "escapes its filename-stem root" | Run |
-| `src/core/myst/confLocator.ts:49`, `isInside` | A document in `..drafts` does not get the `conf.py` of the workspace root, nor the one of a common folder such as `docs/` | Run |
+| `src/core/myst/confLocator.ts:49`, `isInside` | A document in `..drafts` does not get the `conf.py` of the workspace root, nor the one of a common folder such as `docs/` | Run for the workspace root, read for the common folder |
 | `src/session/hostEvents.ts:63`, `isIgnoredWatchPath` | Only when the workspace is stored below a folder such as `tmp` or `out`: a change of an include or a `conf.py` in `..drafts` is ignored, because the whole path is read instead of the part below the root | Read |
 | `src/session/features/htmlExport.ts:118`, `readKatex` | Nothing: the 20 font addresses of the KaTeX sheet shipped with Studio are all `fonts/…` | Read |
 
@@ -56,7 +56,7 @@ Results after the change:
 | Document in `..drafts` | Gets the `conf.py` that governs it, by the usual order |
 | `../outside.md`, `..` alone, another drive, a symbolic link that leaves the root | Refused, as today |
 
-`src/core` cannot import `src/session`, so the five sites cannot call `isPathWithin` where it is now: see Q1.
+`src/core` cannot import `src/session`, so its four sites cannot call `isPathWithin` where it is now: see Q1.
 
 ## Requirements
 
@@ -93,7 +93,7 @@ The open pull requests 876 (CR-724) and 891 (CR-732) both list `src/session/host
 
 Tests C1 to C7 use real folders in a temporary directory, or the paths of the existing test where it uses none. Each new case fails on the base, except those marked as controls.
 
-- **C1**: `test/security/resource-policy.test.ts`: with the document folder and the workspace folder as roots, an image and an include below `..drafts` resolve to their real path. Controls: `../outside/secret.txt` stays `resource-outside-root`, and a symbolic link in `..drafts` that leaves the root is `symlink-escape`.
+- **C1**: `test/security/resource-policy.test.ts`: with the document folder and the workspace folder as roots, an image and an include below `..drafts` resolve to their real path. Controls: `../outside/secret.txt` stays `resource-outside-root`, and a symbolic link that leaves the root is still refused with `symlink-escape`.
 - **C2**: `test/security/readOnlyRoot.requirements.test.ts`: with restricted reads, an image below `..drafts` of the workspace is refused with `hidden-path`, and the folder that contains a home folder named `..home` is too broad.
 - **C3**: `test/session/previewNavigator.test.ts`: a relative link and a wikilink to a note in `..drafts` open. Controls: `../secret.md` stays blocked as outside the workspace, and a symbolic link that leaves it stays blocked.
 - **C4**: `test/core/frontmatter/fileLinks.test.ts`: document-relative, bundle-relative and project-relative links to a file below `..drafts` are valid; a `bundleRoot` of `..drafts` set by the workspace is used; a document in `..drafts` gets its default bundle root and its project root. Control: `../outside.md` still gives E10.

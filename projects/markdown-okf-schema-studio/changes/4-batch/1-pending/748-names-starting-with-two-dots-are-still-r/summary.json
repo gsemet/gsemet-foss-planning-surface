@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Accept names starting with two dots in the seven remaining checks",
+  "summary": "Specification written with no grill on file; three questions wait for the Chief of Staff. Images, includes, links, frontmatter links and conf.py work for a folder such as ..drafts, and paths that really leave their folder are still refused.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "e79aa6ecbf7e0fc34604b7ee846e56a278b42dbab42e1d611e4571478b9de2ba",
+    "intake/request.md": "324f8cb0e0d5990cc631841a584f55f433f8e666ded0b667682d08db388ad977"
+  },
+  "summarized": "2026-12-29T09:10:35Z"
+}
