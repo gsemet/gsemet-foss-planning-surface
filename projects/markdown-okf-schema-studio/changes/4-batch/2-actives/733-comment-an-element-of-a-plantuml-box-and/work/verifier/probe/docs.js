@@ -67,3 +67,24 @@ module.exports.outer = {
   falsebranch: uml('class A', 'class B', '!ifdef DEBUG', 'A --> B', '!endif', '!include wiring.puml'),
 };
 module.exports.outerFiles = { 'wiring.puml': lines('@startuml', "' wiring", "' more", "' more", "' more", "' more", "' more", "' more", 'A --> B', '@enduml') };
+
+// Delta pass: diagrams next to the forms that the newer default branch reads differently (context tags, rules, fences, Vega).
+const move = {
+  ctxclosed: uml('class CtxA', 'class CtxB', 'CtxA --> CtxB : inside'),
+  ctxunder: uml('class UnderA', 'class UnderB', 'UnderA --> UnderB : under'),
+  rule: uml('component [RuleA]', 'component [RuleB]', '[RuleA] --> [RuleB] : after rule'),
+  vega: uml('Ann -> Ben : after chart', 'Ben --> Ann'),
+  incforms: uml('!include ./inc.puml', 'class Extra', 'Extra --> Foo : uses'),
+};
+Object.defineProperty(move, 'wrap', { value: {
+  ctxclosed: [lines('A line of text written above the tag.', '<context>', ''), lines('', '</context>')],
+  ctxunder: [lines('Another line.', '<context>', 'background for the agent', '</context>', '', 'Then text', ''), ''],
+  rule: [lines('Text above.', '', '---', ''), lines('', '---')],
+  vega: [lines('```vega-lite', '{"data":{"values":[{"a":"x","b":2}]},"mark":"bar","encoding":{"x":{"field":"a","type":"nominal"},"y":{"field":"b","type":"quantitative"}}}', '```', ''), ''],
+  incforms: ['', lines('', 'An unclosed fence ends the page:', '', '```text', 'left open')],
+} });
+Object.assign(module.exports, { move, moveFiles: marksFiles });
+module.exports.documentOf = (diagrams) => lines('# Review', '', ...Object.entries(diagrams).flatMap(([name, d]) => {
+  const [before, after] = diagrams.wrap?.[name] ?? ['', ''];
+  return [`## ${name}`, '', ...(before ? [before] : []), d, ...(after ? [after] : []), ''];
+}), ...(diagrams.wrap ? [] : ['A closing paragraph.', '']));
