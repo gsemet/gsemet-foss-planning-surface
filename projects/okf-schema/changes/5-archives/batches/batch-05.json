@@ -2,16 +2,363 @@
   "schema": 1,
   "batch": "batch-05",
   "number": 5,
-  "state": "running",
+  "state": "closed",
   "opened": "2026-12-28T14:17:40Z",
-  "closed": null,
+  "closed": "2026-12-30T20:06:15Z",
   "mode": "stack",
   "steering": "foreman",
   "host": "t3code",
   "budget_usd": null,
-  "cost_usd": null,
+  "cost_usd": 23.5174,
   "cost_unpriced": {},
-  "crs": [],
-  "cost_receipt": null,
-  "report": null
+  "crs": [
+    {
+      "cr": "CR-138",
+      "title": "okfkb update --check and --diff write nothing",
+      "result": "merged",
+      "archive": "5-archives/261228-1911-138-okfkb-update-check-writes",
+      "pr": "https://github.com/gsemet/okf-schema/pull/124",
+      "rounds": 2,
+      "cost_usd": 10.962,
+      "cost_unpriced": {},
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-28T19:11:09Z",
+      "shipped": "2026-12-28T16:12:18Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-28T14:22:19Z",
+            "to": "2026-12-28T14:25:16Z"
+          },
+          {
+            "state": "blocked",
+            "from": "2026-12-28T14:25:16Z",
+            "to": "2026-12-28T14:29:00Z"
+          },
+          {
+            "state": "working",
+            "from": "2026-12-28T14:29:00Z",
+            "to": "2026-12-28T19:10:07Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-28T19:10:07Z",
+            "to": "2026-12-28T19:11:09Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-28T14:30:52Z",
+            "inspector_at": "2026-12-28T15:20:56Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-28T17:34:59Z",
+            "inspector_at": "2026-12-28T17:39:51Z"
+          }
+        ],
+        "verifier_at": "2026-12-28T18:53:29Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-28T19:09:11Z",
+        "runs": [
+          {
+            "start": "2026-12-28T14:22:19Z",
+            "end": "2026-12-28T14:25:16Z",
+            "result": "blocked",
+            "steps": [
+              {
+                "kind": "coder",
+                "round": null,
+                "start": "2026-12-28T14:24:35Z"
+              }
+            ]
+          },
+          {
+            "start": "2026-12-28T14:29:00Z",
+            "end": "2026-12-28T19:10:07Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-28T14:30:52Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-28T15:20:56Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-28T15:30:40Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-28T15:32:02Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-28T16:11:42Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-28T16:12:18Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-28T16:12:29Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-28T17:34:59Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-28T17:39:51Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-28T17:41:34Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-28T17:41:43Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-28T18:22:55Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-28T18:23:35Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-28T18:53:29Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-28T19:09:53Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cr": "CR-139",
+      "title": "The okfreq reports leave out retired SwRS and see the tests of exempt ones",
+      "result": "merged",
+      "archive": "5-archives/261228-2335-139-okfreq-report-counts-retired-swrs",
+      "pr": "https://github.com/gsemet/okf-schema/pull/125",
+      "rounds": 2,
+      "cost_usd": 9.1645,
+      "cost_unpriced": {},
+      "order": 2,
+      "after": [
+        "CR-138"
+      ],
+      "kind": "change",
+      "ended": "2026-12-28T23:35:59Z",
+      "shipped": "2026-12-28T22:18:09Z",
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-28T19:10:31Z",
+            "to": "2026-12-28T23:32:50Z"
+          },
+          {
+            "state": "draft",
+            "from": "2026-12-28T23:32:50Z",
+            "to": "2026-12-28T23:35:59Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-28T19:25:37Z",
+            "inspector_at": "2026-12-28T20:13:50Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-28T20:23:14Z",
+            "inspector_at": "2026-12-28T20:54:02Z"
+          }
+        ],
+        "verifier_at": "2026-12-28T22:46:40Z",
+        "verdict": "VERIFIED",
+        "verdict_at": "2026-12-28T23:31:55Z",
+        "runs": [
+          {
+            "start": "2026-12-28T19:10:31Z",
+            "end": "2026-12-28T23:32:50Z",
+            "result": "ready",
+            "steps": [
+              {
+                "kind": "investigator",
+                "round": null,
+                "start": "2026-12-28T19:11:53Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-28T19:25:37Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-28T20:13:50Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-28T20:23:14Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-28T20:54:02Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-28T20:57:08Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-28T20:57:16Z"
+              },
+              {
+                "kind": "gate",
+                "round": null,
+                "start": "2026-12-28T21:23:17Z"
+              },
+              {
+                "kind": "pr",
+                "round": null,
+                "start": "2026-12-28T22:17:27Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-28T22:18:09Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-28T22:18:17Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-28T22:45:49Z"
+              },
+              {
+                "kind": "verifier",
+                "round": null,
+                "start": "2026-12-28T22:46:40Z"
+              },
+              {
+                "kind": "ci",
+                "round": null,
+                "start": "2026-12-28T23:32:30Z"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "cost_receipt": {
+    "steering": {
+      "label": "Foreman",
+      "usd": 3.39,
+      "calls": 171,
+      "unpriced": {},
+      "wakes": 77,
+      "context_avg": 140825
+    },
+    "drivers": [
+      {
+        "type": "T3 Code task",
+        "usd": 20.1264,
+        "calls": 644,
+        "unpriced": {}
+      }
+    ],
+    "split": [
+      {
+        "part": "steering",
+        "usd": 3.39,
+        "calls": 171,
+        "unpriced": {}
+      },
+      {
+        "part": "drivers",
+        "usd": 3.33,
+        "calls": 132,
+        "unpriced": {}
+      },
+      {
+        "part": "workers",
+        "usd": 16.8,
+        "calls": 512,
+        "unpriced": {}
+      }
+    ],
+    "models": [
+      {
+        "model": "claude-sonnet-5-6",
+        "calls": 815,
+        "usd": 23.52,
+        "unpriced": 0
+      }
+    ],
+    "outside": {
+      "grill": {
+        "usd": 1.7402,
+        "calls": 16,
+        "unpriced": {}
+      },
+      "steering": {
+        "usd": 16.1367,
+        "calls": 171,
+        "unpriced": {}
+      }
+    },
+    "shares": {
+      "orchestration": {
+        "pct": 29,
+        "floor": false,
+        "cause": null
+      },
+      "chief": {
+        "pct": 76,
+        "floor": false,
+        "cause": null
+      }
+    }
+  },
+  "report": "batch-05.md"
 }
