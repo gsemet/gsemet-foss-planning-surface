@@ -1,0 +1,44 @@
+"x[^1]\n\n[^1]: a no‸te\n    (x)=\n# Head\n" 
+  without sample -> footnote section: "Footnotes a note ↩"
+  base mermaid -> footnote section: "Footnotes a no ↩"
+  head mermaid -> NO footnote section
+  base math -> footnote section: "Footnotes a no ↩"
+  head math -> NO footnote section
+  base table -> footnote section: "Footnotes a no ↩"
+  head table -> NO footnote section
+  base details -> footnote section: "Footnotes a no ↩"
+  head details -> NO footnote section
+  head writes at "x[^1]\n\n[^1]: a note\n    (x)=§\n# Head\n"
+"x[^1]\n\n[^1]: a no‸te\n    (x)=\n\nZed.\n" 
+  without sample -> footnote section: "Footnotes a note ↩"
+  base mermaid -> footnote section: "Footnotes a no ↩"
+  head mermaid -> NO footnote section
+  base math -> footnote section: "Footnotes a no ↩"
+  head math -> NO footnote section
+  base table -> footnote section: "Footnotes a no ↩"
+  head table -> NO footnote section
+  base details -> footnote section: "Footnotes a no ↩"
+  head details -> NO footnote section
+  head writes at "x[^1]\n\n[^1]: a note\n    (x)=§\n\nZed.\n"
+"x[^1]\n\n[^1]: a no‸te\n\n    second paragraph\n    (x)=\n\nZed.\n" 
+  without sample -> footnote section: "Footnotes a note second paragraph ↩"
+  base mermaid -> footnote section: "Footnotes a no ↩"
+  head mermaid -> footnote section: "Footnotes a note second paragraph ↩"
+  base math -> footnote section: "Footnotes a no ↩"
+  head math -> footnote section: "Footnotes a note second paragraph ↩"
+  base table -> footnote section: "Footnotes a no ↩"
+  head table -> footnote section: "Footnotes a note second paragraph ↩"
+  base details -> footnote section: "Footnotes a no ↩"
+  head details -> footnote section: "Footnotes a note second paragraph ↩"
+  head writes at "x[^1]\n\n[^1]: a note\n\n    second paragraph\n    (x)=§\n\nZed.\n"
+"x[^1]\n\n[^1]: a no‸te\n\n# Head\n" 
+  without sample -> footnote section: "Footnotes a note ↩"
+  base mermaid -> footnote section: "Footnotes a no ↩"
+  head mermaid -> footnote section: "Footnotes a note ↩"
+  base math -> footnote section: "Footnotes a no ↩"
+  head math -> footnote section: "Footnotes a note ↩"
+  base table -> footnote section: "Footnotes a no ↩"
+  head table -> footnote section: "Footnotes a note ↩"
+  base details -> footnote section: "Footnotes a no ↩"
+  head details -> footnote section: "Footnotes a note ↩"
+  head writes at "x[^1]\n\n[^1]: a note§\n\n# Head\n"

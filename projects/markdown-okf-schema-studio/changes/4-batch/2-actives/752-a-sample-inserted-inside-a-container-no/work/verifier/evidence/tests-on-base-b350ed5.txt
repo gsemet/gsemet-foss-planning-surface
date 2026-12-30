@@ -1,0 +1,1604 @@
+TAP version 13
+# Subtest: Collapsible, Admonition and Dropdown leave the paragraph of the caret whole
+ok 1 - Collapsible, Admonition and Dropdown leave the paragraph of the caret whole
+  ---
+  duration_ms: 3.4942
+  type: 'test'
+  ...
+# Subtest: Definition list, Math block and Figure leave the paragraph of the caret whole
+ok 2 - Definition list, Math block and Figure leave the paragraph of the caret whole
+  ---
+  duration_ms: 0.4823
+  type: 'test'
+  ...
+# Subtest: Card and Grid leave the paragraph of the caret whole
+ok 3 - Card and Grid leave the paragraph of the caret whole
+  ---
+  duration_ms: 0.3626
+  type: 'test'
+  ...
+# Subtest: the starter charts, tabs and diagrams leave the paragraph of the caret whole
+ok 4 - the starter charts, tabs and diagrams leave the paragraph of the caret whole
+  ---
+  duration_ms: 0.7262
+  type: 'test'
+  ...
+# Subtest: the table actions leave the paragraph of the caret whole
+ok 5 - the table actions leave the paragraph of the caret whole
+  ---
+  duration_ms: 0.9467
+  type: 'test'
+  ...
+# Subtest: an action that does not wrap a selection puts its sample after the paragraph and leaves the selected text
+ok 6 - an action that does not wrap a selection puts its sample after the paragraph and leaves the selected text
+  ---
+  duration_ms: 1.0337
+  type: 'test'
+  ...
+# Subtest: the sample goes after the last line of the paragraph, never inside the block that follows it
+ok 7 - the sample goes after the last line of the paragraph, never inside the block that follows it
+  ---
+  duration_ms: 1.4606
+  type: 'test'
+  ...
+# Subtest: at the end of a paragraph, before its first character, on a blank line and in an empty text, as before
+ok 8 - at the end of a paragraph, before its first character, on a blank line and in an empty text, as before
+  ---
+  duration_ms: 0.2487
+  type: 'test'
+  ...
+# Subtest: after a heading with the caret in it, and after a paragraph inside a directive
+ok 9 - after a heading with the caret in it, and after a paragraph inside a directive
+  ---
+  duration_ms: 0.4032
+  type: 'test'
+  ...
+# Subtest: a list item, a quote, code, math, a table and a definition list are left whole
+not ok 10 - a list item, a quote, code, math, a table and a definition list are left whole
+  ---
+  duration_ms: 0.9096
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:154:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    mermaid on "- one t|wo\n  more§"
+    + actual - expected
+    
+      [
+    +   7,
+    +   7
+    -   16,
+    -   16
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 16
+    1: 16
+  actual:
+    0: 7
+    1: 7
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPlace (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:85:12)
+    assertPlaces (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:138:13)
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:155:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a block tag or a math environment directly after a paragraph: the sample goes between the two
+ok 11 - a block tag or a math environment directly after a paragraph: the sample goes between the two
+  ---
+  duration_ms: 0.5493
+  type: 'test'
+  ...
+# Subtest: a line of the paragraph that looks like a block stays in it
+ok 12 - a line of the paragraph that looks like a block stays in it
+  ---
+  duration_ms: 0.2498
+  type: 'test'
+  ...
+# Subtest: inside an HTML block or a math block, the sample goes after the block
+not ok 13 - inside an HTML block or a math block, the sample goes after the block
+  ---
+  duration_ms: 0.2328
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:168:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    mermaid on "<h3>\nte|xt\n</h3>§"
+    + actual - expected
+    
+      [
+    +   7,
+    +   7
+    -   15,
+    -   15
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 15
+    1: 15
+  actual:
+    0: 7
+    1: 7
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPlace (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:85:12)
+    assertPlaces (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:138:13)
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:169:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a `\#` line or an underline inside an HTML comment or another HTML block is no heading: after the block
+not ok 14 - a `\#` line or an underline inside an HTML comment or another HTML block is no heading: after the block
+  ---
+  duration_ms: 0.1843
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:172:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    mermaid on "<!--\n# Ti|tle\n-->§"
+    + actual - expected
+    
+      [
+    +   9,
+    +   9
+    -   16,
+    -   16
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 16
+    1: 16
+  actual:
+    0: 9
+    1: 9
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPlace (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:85:12)
+    assertPlaces (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:138:13)
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:173:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a `:` line after two lines of text defines nothing: the sample goes after the whole paragraph
+not ok 15 - a `:` line after two lines of text defines nothing: the sample goes after the whole paragraph
+  ---
+  duration_ms: 0.2933
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:177:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    mermaid on "<!-- c -->\nTe|rm\n: def§"
+    + actual - expected
+    
+      [
+    +   13,
+    +   13
+    -   21,
+    -   21
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 21
+    1: 21
+  actual:
+    0: 13
+    1: 13
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPlace (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:85:12)
+    assertPlaces (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:138:13)
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:178:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a definition list with blank lines or several definitions is never cut: after the whole list
+not ok 16 - a definition list with blank lines or several definitions is never cut: after the whole list
+  ---
+  duration_ms: 0.1679
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:184:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    mermaid on "Te|rm\n\n: Definition§"
+    + actual - expected
+    
+      [
+    +   2,
+    +   2
+    -   18,
+    -   18
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 18
+    1: 18
+  actual:
+    0: 2
+    1: 2
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPlace (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:85:12)
+    assertPlaces (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:138:13)
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:185:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a paragraph beside a definition list, or before a `:` line that defines nothing, stays whole
+ok 17 - a paragraph beside a definition list, or before a `:` line that defines nothing, stays whole
+  ---
+  duration_ms: 0.2022
+  type: 'test'
+  ...
+# Subtest: with the caret in a block, the sample follows the whole block, one blank line on each side
+not ok 18 - with the caret in a block, the sample follows the whole block, one blank line on each side
+  ---
+  duration_ms: 0.3341
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:223:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    mermaid on "- one t|wo\n- three"
+    + actual - expected
+    
+    + '- one t\n' +
+    - '- one two\n' +
+    -   '- three\n' +
+        '\n' +
+        '```mermaid\n' +
+        'flowchart TD\n' +
+        '  A[Start] --> B[End]\n' +
+        '```\n' +
+        '\n' +
+    +   'wo\n' +
+    +   '- three\n' +
+    +   '\n' +
+        '## After\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    - one two
+    - three
+    
+    ```mermaid
+    flowchart TD
+      A[Start] --> B[End]
+    ```
+    
+    ## After
+    
+  actual: |-
+    - one t
+    
+    ```mermaid
+    flowchart TD
+      A[Start] --> B[End]
+    ```
+    
+    wo
+    - three
+    
+    ## After
+    
+  operator: 'strictEqual'
+  stack: |-
+    assertAfterBlock (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:217:16)
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:225:9)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: each block renders as without the sample, and the sample is a block of its own after it
+not ok 19 - each block renders as without the sample, and the sample is a block of its own after it
+  ---
+  duration_ms: 737.073
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:230:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    mermaid on "- one t|wo\n- three"
+    + actual - expected
+    
+      '<ul>\n' +
+        '<li>\n' +
+    +   '<p>one t</p>\n' +
+    -   '<p>one two</p>\n' +
+        '</li>\n' +
+    -   '<li>\n' +
+    -   '<p>three</p>\n' +
+    -   '</li>\n' +
+        '</ul>\n' +
+        '<figure class="myst-diagram-figure myst-mermaid-figure"><div class="myst-diagram myst-mermaid-diagram" data-diagram-kind="mermaid" aria-label="Mermaid diagram">flowchart TD\n' +
+        '  A[Start] --> B[End]</div><details class="myst-diagram-source myst-mermaid-source"><summary>Diagram source</summary><pre><code class="language-text" data-myst-auto-numbers="true"><span class="myst-code-line" data-line-number="1">flowchart TD\n' +
+        '</span><span class="myst-code-line" data-line-number="2">  A[Start] --&gt; B[End]\n' +
+        '</span></code></pre></details></figure>\n' +
+    +   '<p>wo</p>\n' +
+    +   '<ul>\n' +
+    +   '<li>\n' +
+    +   '<p>three</p>\n' +
+    +   '</li>\n' +
+    +   '</ul>\n' +
+        '<h2>After</h2>'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    <ul>
+    <li>
+    <p>one two</p>
+    </li>
+    <li>
+    <p>three</p>
+    </li>
+    </ul>
+    <figure class="myst-diagram-figure myst-mermaid-figure"><div class="myst-diagram myst-mermaid-diagram" data-diagram-kind="mermaid" aria-label="Mermaid diagram">flowchart TD
+      A[Start] --> B[End]</div><details class="myst-diagram-source myst-mermaid-source"><summary>Diagram source</summary><pre><code class="language-text" data-myst-auto-numbers="true"><span class="myst-code-line" data-line-number="1">flowchart TD
+    </span><span class="myst-code-line" data-line-number="2">  A[Start] --&gt; B[End]
+    </span></code></pre></details></figure>
+    <h2>After</h2>
+  actual: |-
+    <ul>
+    <li>
+    <p>one t</p>
+    </li>
+    </ul>
+    <figure class="myst-diagram-figure myst-mermaid-figure"><div class="myst-diagram myst-mermaid-diagram" data-diagram-kind="mermaid" aria-label="Mermaid diagram">flowchart TD
+      A[Start] --> B[End]</div><details class="myst-diagram-source myst-mermaid-source"><summary>Diagram source</summary><pre><code class="language-text" data-myst-auto-numbers="true"><span class="myst-code-line" data-line-number="1">flowchart TD
+    </span><span class="myst-code-line" data-line-number="2">  A[Start] --&gt; B[End]
+    </span></code></pre></details></figure>
+    <p>wo</p>
+    <ul>
+    <li>
+    <p>three</p>
+    </li>
+    </ul>
+    <h2>After</h2>
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:241:20)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: with the caret in a list item, every sample follows the whole list
+not ok 20 - with the caret in a list item, every sample follows the whole list
+  ---
+  duration_ms: 0.2409
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:248:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    details on "- one t|wo\n- three"
+    + actual - expected
+    ... Skipped lines
+    
+    + '- one t\n' +
+    - '- one two\n' +
+    -   '- three\n' +
+        '\n' +
+        '<details>\n' +
+        '<summary>Summary</summary>\n' +
+        '\n' +
+        'Content\n' +
+    ...
+        '\n' +
+    +   'wo\n' +
+    +   '- three\n' +
+    +   '\n' +
+        'Next.\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    - one two
+    - three
+    
+    <details>
+    <summary>Summary</summary>
+    
+    Content
+    
+    </details>
+    
+    Next.
+    
+  actual: |-
+    - one t
+    
+    <details>
+    <summary>Summary</summary>
+    
+    Content
+    
+    </details>
+    
+    wo
+    - three
+    
+    Next.
+    
+  operator: 'strictEqual'
+  stack: |-
+    assertAfterBlock (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:217:16)
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:249:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: with nested blocks, the sample follows the outermost one
+not ok 21 - with nested blocks, the sample follows the outermost one
+  ---
+  duration_ms: 0.2232
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:253:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    mermaid on "> - one\n> - t|wo\n> more"
+    + actual - expected
+    
+      '> - one\n' +
+    +   '> - t\n' +
+    -   '> - two\n' +
+    -   '> more\n' +
+        '\n' +
+        '```mermaid\n' +
+        'flowchart TD\n' +
+        '  A[Start] --> B[End]\n' +
+        '```\n' +
+        '\n' +
+    +   'wo\n' +
+    +   '> more\n' +
+    +   '\n' +
+        'Next.\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    > - one
+    > - two
+    > more
+    
+    ```mermaid
+    flowchart TD
+      A[Start] --> B[End]
+    ```
+    
+    Next.
+    
+  actual: |-
+    > - one
+    > - t
+    
+    ```mermaid
+    flowchart TD
+      A[Start] --> B[End]
+    ```
+    
+    wo
+    > more
+    
+    Next.
+    
+  operator: 'strictEqual'
+  stack: |-
+    assertAfterBlock (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:217:16)
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:261:9)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: HTML table and Table with caption work on the table of a list item, which stays in the item
+not ok 22 - HTML table and Table with caption work on the table of a list item, which stays in the item
+  ---
+  duration_ms: 0.4963
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:267:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+      '- item\n' +
+        '\n' +
+    +   '<table>\n' +
+    +   '  <thead>\n' +
+    +   '    <tr>\n' +
+    +   '      <th>a</th>\n' +
+    +   '    </tr>\n' +
+    +   '  </thead>\n' +
+    +   '  <tbody>\n' +
+    +   '    <tr>\n' +
+    +   '      <td>bb</td>\n' +
+    +   '    </tr>\n' +
+    +   '  </tbody>\n' +
+    +   '</table>\n'
+    -   '  <table>\n' +
+    -   '    <thead>\n' +
+    -   '      <tr>\n' +
+    -   '        <th>a</th>\n' +
+    -   '      </tr>\n' +
+    -   '    </thead>\n' +
+    -   '    <tbody>\n' +
+    -   '      <tr>\n' +
+    -   '        <td>bb</td>\n' +
+    -   '      </tr>\n' +
+    -   '    </tbody>\n' +
+    -   '  </table>\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    - item
+    
+      <table>
+        <thead>
+          <tr>
+            <th>a</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>bb</td>
+          </tr>
+        </tbody>
+      </table>
+    
+  actual: |-
+    - item
+    
+    <table>
+      <thead>
+        <tr>
+          <th>a</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>bb</td>
+        </tr>
+      </tbody>
+    </table>
+    
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:270:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: before a block the sample goes above it, and from inside it, a blank line included, after it
+not ok 23 - before a block the sample goes above it, and from inside it, a blank line included, after it
+  ---
+  duration_ms: 0.1877
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:278:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    mermaid on "§  |- one\n  - two"
+    + actual - expected
+    
+      [
+    +   2,
+    +   2
+    -   0,
+    -   0
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 0
+    1: 0
+  actual:
+    0: 2
+    1: 2
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPlace (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:85:12)
+    assertPlaces (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:138:13)
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:279:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a block ends where the renderer ends it
+not ok 24 - a block ends where the renderer ends it
+  ---
+  duration_ms: 0.142
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:282:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    mermaid on "- o|ne§\n* two"
+    + actual - expected
+    
+      [
+    +   3,
+    +   3
+    -   5,
+    -   5
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 5
+    1: 5
+  actual:
+    0: 3
+    1: 3
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPlace (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:85:12)
+    assertPlaces (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:138:13)
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:283:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a heading after a list that holds an HTML line is not cut
+not ok 25 - a heading after a list that holds an HTML line is not cut
+  ---
+  duration_ms: 0.1893
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:287:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    mermaid on "- a\n\n  <br>\n# Ti|tle§"
+    + actual - expected
+    
+      [
+    +   16,
+    +   16
+    -   19,
+    -   19
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 19
+    1: 19
+  actual:
+    0: 16
+    1: 16
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPlace (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:85:12)
+    assertPlaces (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:138:13)
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:288:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a comment line, a rule, a break and the front matter are not cut either
+not ok 26 - a comment line, a rule, a break and the front matter are not cut either
+  ---
+  duration_ms: 0.1228
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:292:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    mermaid on "% a com|ment§"
+    + actual - expected
+    
+      [
+    +   7,
+    +   7
+    -   11,
+    -   11
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 11
+    1: 11
+  actual:
+    0: 7
+    1: 7
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPlace (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:85:12)
+    assertPlaces (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:138:13)
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:293:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a directive with a Markdown body is written in, and left from its opening, option and closing lines
+not ok 27 - a directive with a Markdown body is written in, and left from its opening, option and closing lines
+  ---
+  duration_ms: 0.15
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:296:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    mermaid on ":::{note}\n- one t|wo\n- three§\n:::"
+    + actual - expected
+    
+      [
+    +   17,
+    +   17
+    -   27,
+    -   27
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 27
+    1: 27
+  actual:
+    0: 17
+    1: 17
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPlace (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:85:12)
+    assertPlaces (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:138:13)
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:297:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: from the summary or a tag line of <details> the sample follows it, from its content it stays inside
+not ok 28 - from the summary or a tag line of <details> the sample follows it, from its content it stays inside
+  ---
+  duration_ms: 0.2561
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:300:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    mermaid on "<details>\n<summary>Sum|mary</summary>\n\ntext\n\n</details>§"
+    + actual - expected
+    
+      [
+    +   22,
+    +   22
+    -   54,
+    -   54
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 54
+    1: 54
+  actual:
+    0: 22
+    1: 22
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPlace (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:85:12)
+    assertPlaces (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:138:13)
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:302:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: with a selection in a list item, a wrapping action is unchanged and the others leave the selected text
+not ok 29 - with a selection in a list item, a wrapping action is unchanged and the others leave the selected text
+  ---
+  duration_ms: 0.3892
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:305:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    card
+    + actual - expected
+    
+    + '- one two\n\n:::{card} Title\n\nContent\n:::\n\n three\n- four\n\nNext.'
+    - '- one two three\n- four\n\n:::{card} Title\n\nContent\n:::\n\nNext.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    - one two three
+    - four
+    
+    :::{card} Title
+    
+    Content
+    :::
+    
+    Next.
+  actual: |-
+    - one two
+    
+    :::{card} Title
+    
+    Content
+    :::
+    
+     three
+    - four
+    
+    Next.
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:321:16)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a fence opened on a marker line closes where the renderer closes it
+not ok 30 - a fence opened on a marker line closes where the renderer closes it
+  ---
+  duration_ms: 0.2031
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:326:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    mermaid on "Term\n: ```\n  co|de\n  ```"
+    + actual - expected
+    
+      'Term\n' +
+        ': ```\n' +
+    +   '  co\n' +
+    -   '  code\n' +
+    -   '  ```\n' +
+        '\n' +
+        '```mermaid\n' +
+        'flowchart TD\n' +
+        '  A[Start] --> B[End]\n' +
+        '```\n' +
+        '\n' +
+    +   'de\n' +
+    +   '  ```\n' +
+    +   '\n' +
+        'Next\n' +
+        '\n' +
+        '## Later\n' +
+        '\n' +
+        '```\n' +
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    Term
+    : ```
+      code
+      ```
+    
+    ```mermaid
+    flowchart TD
+      A[Start] --> B[End]
+    ```
+    
+    Next
+    
+    ## Later
+    
+    ```
+    code
+    ```
+    
+  actual: |-
+    Term
+    : ```
+      co
+    
+    ```mermaid
+    flowchart TD
+      A[Start] --> B[End]
+    ```
+    
+    de
+      ```
+    
+    Next
+    
+    ## Later
+    
+    ```
+    code
+    ```
+    
+  operator: 'strictEqual'
+  stack: |-
+    assertAfterBlock (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:217:16)
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:343:9)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a `(label)=` line stays with the block that follows it, and the sample goes after that block
+not ok 31 - a `(label)=` line stays with the block that follows it, and the sample goes after that block
+  ---
+  duration_ms: 0.1334
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:350:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    mermaid on "(my-la|bel)=\n# Title§"
+    + actual - expected
+    
+      [
+    +   6,
+    +   6
+    -   19,
+    -   19
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 19
+    1: 19
+  actual:
+    0: 6
+    1: 6
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPlace (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:85:12)
+    assertPlaces (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:138:13)
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:351:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a definition between a `(label)=` line and its block is passed over, as the renderer does
+not ok 32 - a definition between a `(label)=` line and its block is passed over, as the renderer does
+  ---
+  duration_ms: 0.1185
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:354:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    mermaid on "(a|)=\n[r]: u\n\n# T§"
+    + actual - expected
+    
+      [
+    +   2,
+    +   2
+    -   16,
+    -   16
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 16
+    1: 16
+  actual:
+    0: 2
+    1: 2
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPlace (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:85:12)
+    assertPlaces (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:138:13)
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:355:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a `(label)=` line directly under a block is no line of it: the sample goes between the two
+not ok 33 - a `(label)=` line directly under a block is no line of it: the sample goes between the two
+  ---
+  duration_ms: 0.2696
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:358:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    mermaid on "- one t|wo\n- three"
+    + actual - expected
+    
+    + '- one t\n' +
+    - '- one two\n' +
+    -   '- three\n' +
+        '\n' +
+        '```mermaid\n' +
+        'flowchart TD\n' +
+        '  A[Start] --> B[End]\n' +
+        '```\n' +
+        '\n' +
+    +   'wo\n' +
+    +   '- three\n' +
+        '(x)=\n' +
+        '# Head\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    - one two
+    - three
+    
+    ```mermaid
+    flowchart TD
+      A[Start] --> B[End]
+    ```
+    
+    (x)=
+    # Head
+    
+  actual: |-
+    - one t
+    
+    ```mermaid
+    flowchart TD
+      A[Start] --> B[End]
+    ```
+    
+    wo
+    - three
+    (x)=
+    # Head
+    
+  operator: 'strictEqual'
+  stack: |-
+    assertAfterBlock (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:217:16)
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:375:13)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a `(label)=` line indented into a list item, or into a line of text, stays with the block above
+not ok 34 - a `(label)=` line indented into a list item, or into a line of text, stays with the block above
+  ---
+  duration_ms: 0.1312
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:391:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    mermaid on "- one t|wo\n  (x)=§\n# Head"
+    + actual - expected
+    
+      [
+    +   7,
+    +   7
+    -   16,
+    -   16
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 16
+    1: 16
+  actual:
+    0: 7
+    1: 7
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPlace (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:85:12)
+    assertPlaces (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:138:13)
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:392:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a line the renderer reads as no target stays in the list item, quote or table above it
+not ok 35 - a line the renderer reads as no target stays in the list item, quote or table above it
+  ---
+  duration_ms: 0.1469
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:395:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    mermaid on "- one t|wo\n(x y)=§\n# Head"
+    + actual - expected
+    
+      [
+    +   7,
+    +   7
+    -   16,
+    -   16
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 16
+    1: 16
+  actual:
+    0: 7
+    1: 7
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPlace (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:85:12)
+    assertPlaces (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:138:13)
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:397:9)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a `(label)=` line that ends a list item or a quote labels nothing after it
+not ok 36 - a `(label)=` line that ends a list item or a quote labels nothing after it
+  ---
+  duration_ms: 0.1232
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\sampleInsertion.test.js:401:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    mermaid on "- item\n\n  (a|)=§\n\nfoo"
+    + actual - expected
+    
+      [
+    +   12,
+    +   12
+    -   14,
+    -   14
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 14
+    1: 14
+  actual:
+    0: 12
+    1: 12
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPlace (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:85:12)
+    assertPlaces (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:138:13)
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\sampleInsertion.test.js:402:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: the slash menu finds Table of contents by each of its names, and not in a table cell
+ok 37 - the slash menu finds Table of contents by each of its names, and not in a table cell
+  ---
+  duration_ms: 8.5249
+  type: 'test'
+  ...
+# Subtest: P11: a slash at a line start or after whitespace may open the menu, other slashes may not
+ok 38 - P11: a slash at a line start or after whitespace may open the menu, other slashes may not
+  ---
+  duration_ms: 0.5114
+  type: 'test'
+  ...
+# Subtest: P11: no menu inside inline code, a fenced block or a fence info string
+ok 39 - P11: no menu inside inline code, a fenced block or a fence info string
+  ---
+  duration_ms: 0.347
+  type: 'test'
+  ...
+# Subtest: P11: typing a slash opens the menu; a slash in a word, URL or code does not
+ok 40 - P11: typing a slash opens the menu; a slash in a word, URL or code does not
+  ---
+  duration_ms: 2.6208
+  type: 'test'
+  ...
+# Subtest: P11: // and / followed by a space close the menu; a paste or composition does not open it
+ok 41 - P11: // and / followed by a space close the menu; a paste or composition does not open it
+  ---
+  duration_ms: 1.9348
+  type: 'test'
+  ...
+# Subtest: P11: a slash typed while text is selected does not open the menu
+ok 42 - P11: a slash typed while text is selected does not open the menu
+  ---
+  duration_ms: 0.207
+  type: 'test'
+  ...
+# Subtest: P11: the menu lists exactly the actions of the palette for each mode
+ok 43 - P11: the menu lists exactly the actions of the palette for each mode
+  ---
+  duration_ms: 1.9888
+  type: 'test'
+  ...
+# Subtest: P11: the table cell palette lists only the actions allowed in a cell
+ok 44 - P11: the table cell palette lists only the actions allowed in a cell
+  ---
+  duration_ms: 0.2292
+  type: 'test'
+  ...
+# Subtest: P11: heading is offered as Heading 1 to 6 and Paragraph, alerts and admonitions as their types
+ok 45 - P11: heading is offered as Heading 1 to 6 and Paragraph, alerts and admonitions as their types
+  ---
+  duration_ms: 0.2684
+  type: 'test'
+  ...
+# Subtest: P11: the MyST slash menu lists every admonition directive, each with its own icon
+ok 46 - P11: the MyST slash menu lists every admonition directive, each with its own icon
+  ---
+  duration_ms: 1.2676
+  type: 'test'
+  ...
+# Subtest: P11: /versionadded inserts a valid version admonition with the version selected
+ok 47 - P11: /versionadded inserts a valid version admonition with the version selected
+  ---
+  duration_ms: 8.0774
+  type: 'test'
+  ...
+# Subtest: P11: the colour-code button is listed only with the caret inside a colour code
+ok 48 - P11: the colour-code button is listed only with the caret inside a colour code
+  ---
+  duration_ms: 0.7319
+  type: 'test'
+  ...
+# Subtest: P11: ranking puts a prefix before a word start before a subsequence
+ok 49 - P11: ranking puts a prefix before a word start before a subsequence
+  ---
+  duration_ms: 0.3515
+  type: 'test'
+  ...
+# Subtest: P11: the registry's aliases find the expected command first
+ok 50 - P11: the registry's aliases find the expected command first
+  ---
+  duration_ms: 4.7216
+  type: 'test'
+  ...
+# Subtest: typing each alias of the examples lists its command, first where the label or alias is exact
+ok 51 - typing each alias of the examples lists its command, first where the label or alias is exact
+  ---
+  duration_ms: 4.5542
+  type: 'test'
+  ...
+# Subtest: every command carries the aliases of the table, and each alias lists it
+ok 52 - every command carries the aliases of the table, and each alias lists it
+  ---
+  duration_ms: 13.3722
+  type: 'test'
+  ...
+# Subtest: P11: the arrows move through the list and wrap; typing filters and resets the highlight
+ok 53 - P11: the arrows move through the list and wrap; typing filters and resets the highlight
+  ---
+  duration_ms: 0.7276
+  type: 'test'
+  ...
+# Subtest: P11: the empty query groups by category, a query lists best match first with the category
+ok 54 - P11: the empty query groups by category, a query lists best match first with the category
+  ---
+  duration_ms: 1.6947
+  type: 'test'
+  ...
+# Subtest: P11: Enter applies the highlighted command and removes the /query text in one native edit
+ok 55 - P11: Enter applies the highlighted command and removes the /query text in one native edit
+  ---
+  duration_ms: 0.4263
+  type: 'test'
+  ...
+# Subtest: P11: Tab applies too, and the menu runs the action as its palette button does
+ok 56 - P11: Tab applies too, and the menu runs the action as its palette button does
+  ---
+  duration_ms: 8.7112
+  type: 'test'
+  ...
+# Subtest: P11: variants write what choosing the option in the palette popover writes
+ok 57 - P11: variants write what choosing the option in the palette popover writes
+  ---
+  duration_ms: 2.047
+  type: 'test'
+  ...
+# Subtest: P11: the query is removed from the middle of a text and the rest stays
+ok 58 - P11: the query is removed from the middle of a text and the rest stays
+  ---
+  duration_ms: 0.3806
+  type: 'test'
+  ...
+# Subtest: P11: a command with a picker removes the /query then behaves like its palette button
+ok 59 - P11: a command with a picker removes the /query then behaves like its palette button
+  ---
+  duration_ms: 3.0154
+  type: 'test'
+  ...
+# Subtest: P11: Escape closes and keeps the typed text; the next Escape is not consumed
+ok 60 - P11: Escape closes and keeps the typed text; the next Escape is not consumed
+  ---
+  duration_ms: 0.2458
+  type: 'test'
+  ...
+# Subtest: P11: Backspace past the slash closes the menu; Backspace inside the query narrows it
+ok 61 - P11: Backspace past the slash closes the menu; Backspace inside the query narrows it
+  ---
+  duration_ms: 0.4737
+  type: 'test'
+  ...
+# Subtest: P11: no command shows a No command row; Enter and Tab are left to the editor
+ok 62 - P11: no command shows a No command row; Enter and Tab are left to the editor
+  ---
+  duration_ms: 1.3266
+  type: 'test'
+  ...
+# Subtest: P11: click applies, hover highlights, mousedown keeps the focus in the text box
+ok 63 - P11: click applies, hover highlights, mousedown keeps the focus in the text box
+  ---
+  duration_ms: 0.3765
+  type: 'test'
+  ...
+# Subtest: P11: modifier chords, composition and the other keys are not taken
+ok 64 - P11: modifier chords, composition and the other keys are not taken
+  ---
+  duration_ms: 1.8126
+  type: 'test'
+  ...
+# Subtest: P11: a slash chord given to the menu never opens it
+ok 65 - P11: a slash chord given to the menu never opens it
+  ---
+  duration_ms: 0.2066
+  type: 'test'
+  ...
+# Subtest: P11: moving the caret out of the /query closes the menu
+ok 66 - P11: moving the caret out of the /query closes the menu
+  ---
+  duration_ms: 1.341
+  type: 'test'
+  ...
+# Subtest: P11: ARIA: listbox, options, activedescendant on the text box and a polite live count
+ok 67 - P11: ARIA: listbox, options, activedescendant on the text box and a polite live count
+  ---
+  duration_ms: 0.9352
+  type: 'test'
+  ...
+# Subtest: P11: entry text is set as text, never as markup
+ok 68 - P11: entry text is set as text, never as markup
+  ---
+  duration_ms: 0.6684
+  type: 'test'
+  ...
+# Subtest: the plain comment shortcut has no palette button and no menu entry; the TODO entry keeps its comment, with no shortcut
+ok 69 - the plain comment shortcut has no palette button and no menu entry; the TODO entry keeps its comment, with no shortcut
+  ---
+  duration_ms: 0.7469
+  type: 'test'
+  ...
+# Subtest: each heading, alert and admonition variant writes what its popover option writes
+ok 70 - each heading, alert and admonition variant writes what its popover option writes
+  ---
+  duration_ms: 12.2093
+  type: 'test'
+  ...
+# Subtest: typing narrows the list and Backspace widens it again, the first entry lit each time
+ok 71 - typing narrows the list and Backspace widens it again, the first entry lit each time
+  ---
+  duration_ms: 0.8821
+  type: 'test'
+  ...
+# Subtest: a command label that holds a tag is shown as text, as are its shortcut and category
+ok 72 - a command label that holds a tag is shown as text, as are its shortcut and category
+  ---
+  duration_ms: 0.2713
+  type: 'test'
+  ...
+# Subtest: an alias two commands share: the MyST one first in MyST mode, an exact label first in GFM
+ok 73 - an alias two commands share: the MyST one first in MyST mode, an exact label first in GFM
+  ---
+  duration_ms: 0.622
+  type: 'test'
+  ...
+# Subtest: a command outside its mode or place is not listed
+ok 74 - a command outside its mode or place is not listed
+  ---
+  duration_ms: 1.4445
+  type: 'test'
+  ...
+# Subtest: /link, /table and the list entries remove the query, then act as their buttons do
+ok 75 - /link, /table and the list entries remove the query, then act as their buttons do
+  ---
+  duration_ms: 3.4086
+  type: 'test'
+  ...
+# Subtest: a command found by an alias runs as its palette button, picker or dialog included
+ok 76 - a command found by an alias runs as its palette button, picker or dialog included
+  ---
+  duration_ms: 6.5986
+  type: 'test'
+  ...
+# Subtest: a mode that does not list a starter block offers neither its button nor its slash command
+ok 77 - a mode that does not list a starter block offers neither its button nor its slash command
+  ---
+  duration_ms: 5.4601
+  type: 'test'
+  ...
+# Subtest: P11: the menu opens under the caret inside the viewport and flips above near the bottom
+ok 78 - P11: the menu opens under the caret inside the viewport and flips above near the bottom
+  ---
+  duration_ms: 0.4199
+  type: 'test'
+  ...
+# Subtest: P11: the menu follows the caret on scroll and closes when the caret scrolls out of view
+ok 79 - P11: the menu follows the caret on scroll and closes when the caret scrolls out of view
+  ---
+  duration_ms: 0.3731
+  type: 'test'
+  ...
+# Subtest: P11: the menu keeps the same left edge as the query grows
+ok 80 - P11: the menu keeps the same left edge as the query grows
+  ---
+  duration_ms: 0.2856
+  type: 'test'
+  ...
+# Subtest: P11 r2: /bullet /ul /- find the Bulleted list, /num /ol /numbered the Numbered list, /list both
+ok 81 - P11 r2: /bullet /ul /- find the Bulleted list, /num /ol /numbered the Numbered list, /list both
+  ---
+  duration_ms: 2.9462
+  type: 'test'
+  ...
+# Subtest: P11 r2: choosing the list entries writes the list prefix as one edit
+ok 82 - P11 r2: choosing the list entries writes the list prefix as one edit
+  ---
+  duration_ms: 2.4356
+  type: 'test'
+  ...
+# Subtest: P11 r2: in MyST the MyST entry ranks before its GFM equivalent; GFM and exact labels are unchanged
+ok 83 - P11 r2: in MyST the MyST entry ranks before its GFM equivalent; GFM and exact labels are unchanged
+  ---
+  duration_ms: 2.5919
+  type: 'test'
+  ...
+# Subtest: P11 r2: the best match being only fuzzy leaves Enter and Tab to the text unless the user moved
+ok 84 - P11 r2: the best match being only fuzzy leaves Enter and Tab to the text unless the user moved
+  ---
+  duration_ms: 1.1602
+  type: 'test'
+  ...
+# Subtest: P11 r2: scrolling inside the menu does not move it; page scroll does
+ok 85 - P11 r2: scrolling inside the menu does not move it; page scroll does
+  ---
+  duration_ms: 0.2503
+  type: 'test'
+  ...
+# Subtest: the MyST preference is 5 points for an exact match and 8 below it, from three letters on
+ok 86 - the MyST preference is 5 points for an exact match and 8 below it, from three letters on
+  ---
+  duration_ms: 0.214
+  type: 'test'
+  ...
+# Subtest: P11 r3: the MyST preference needs 3+ letters: /h and /h1 still find Heading first
+ok 87 - P11 r3: the MyST preference needs 3+ letters: /h and /h1 still find Heading first
+  ---
+  duration_ms: 1.003
+  type: 'test'
+  ...
+# Subtest: /toc chosen in the slash menu writes [TOC] set apart after the paragraph
+ok 88 - /toc chosen in the slash menu writes [TOC] set apart after the paragraph
+  ---
+  duration_ms: 0.3502
+  type: 'test'
+  ...
+# Subtest: the Full palette adds the chart and PlantUML buttons after those of MyST, and their aliases find them
+ok 89 - the Full palette adds the chart and PlantUML buttons after those of MyST, and their aliases find them
+  ---
+  duration_ms: 1.8171
+  type: 'test'
+  ...
+# Subtest: a sample chosen with a query typed in the middle of a paragraph goes after it, in one replacement
+ok 90 - a sample chosen with a query typed in the middle of a paragraph goes after it, in one replacement
+  ---
+  duration_ms: 0.6224
+  type: 'test'
+  ...
+# Subtest: a sample chosen with a query typed in the middle of a list item follows the whole list, in one replacement
+not ok 91 - a sample chosen with a query typed in the middle of a list item follows the whole list, in one replacement
+  ---
+  duration_ms: 1.786
+  type: 'test'
+  location: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\markdown-okf-schema-studio\\changes\\4-batch\\2-actives\\752-a-sample-inserted-inside-a-container-no\\work\\scratch\\verify-base\\out\\test\\page\\modules\\slashMenu.test.js:1282:22'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /^- one two\n- three\n\n```mermaid\n[\s\S]*\n```\n\nNext\.$/u. Input:
+    
+    '- one \n' +
+      '\n' +
+      '```mermaid\n' +
+      'flowchart TD\n' +
+      '  A[Start] --> B[End]\n' +
+      '```\n' +
+      '\n' +
+      'two\n' +
+      '- three\n' +
+      '\n' +
+      'Next.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    - one 
+    
+    ```mermaid
+    flowchart TD
+      A[Start] --> B[End]
+    ```
+    
+    two
+    - three
+    
+    Next.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\752-a-sample-inserted-inside-a-container-no\work\scratch\verify-base\out\test\page\modules\slashMenu.test.js:1288:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..91
+# tests 91
+# suites 0
+# pass 66
+# fail 25
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 999.8365

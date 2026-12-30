@@ -1,0 +1,12 @@
+"x[^1]\n\n- aa\n[^1]: n\n  (x)=\n\nZed." without sample: <span>
+  base: <span> "x[^1]\n\n- a\n\nSAMPLE\n\na\n[^1]: n\n  (x)=\n\nZed."
+  head: <figure> "x[^1]\n\n- aa\n[^1]: n\n  (x)=\n\nSAMPLE\n\nZed."
+"x[^1]\n\n- aa\n  (x)=\n    more\n[^1]: n\n\nZed." without sample: <span>
+  base: <code> "x[^1]\n\n- a\n\nSAMPLE\n\na\n  (x)=\n    more\n[^1]: n\n\nZed."
+  head: <figure> "x[^1]\n\n- aa\n  (x)=\n    more\n[^1]: n\n\nSAMPLE\n\nZed."
+"x[^1]\n\n- aa\n  (x)=\n    more\n  [^1]: n\n\nZed." without sample: <span>
+  base: <code> "x[^1]\n\n- a\n\nSAMPLE\n\na\n  (x)=\n    more\n  [^1]: n\n\nZed."
+  head: <figure> "x[^1]\n\n- aa\n  (x)=\n    more\n  [^1]: n\n\nSAMPLE\n\nZed."
+"- aa\n  (x)=\n    more\n\nZed." without sample: <span>
+  base: <code> "- a\n\nSAMPLE\n\na\n  (x)=\n    more\n\nZed."
+  head: <span> "- aa\n  (x)=\n    more\n\nSAMPLE\n\nZed."

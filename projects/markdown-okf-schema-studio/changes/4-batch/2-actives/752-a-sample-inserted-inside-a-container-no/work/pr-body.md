@@ -65,9 +65,9 @@ Grade: 2
 
 ## Known gaps
 
-- A line shaped like a label that the preview does not accept, such as `(x y)=`, is still partly read as one: with the caret above it in the same list item or quote, the sample lands just before the text that follows that line, and from that line itself the sample goes after the block below.
-- **HTML table** and **Table with caption** on a table with a label line directly under it insert a new table instead of converting or wrapping it, as the table tool already read that line as part of the table.
-- A label line indented into a footnote is no longer shown as a link target once a sample follows it.
+- A line shaped like a label that the preview does not accept, such as `(x y)=`, is still partly read as one: with the caret above it in the same list item or quote, the sample lands just before the text that follows that line; under a definition, before the line itself, which leaves the definition; and from that line the sample goes after the block below.
+- On a table with a label line directly under it, **HTML table** and **Table with caption** insert a new table when the table has two columns or more; on a one-column table they still take the label and the lines below it into the table, as before this change.
+- A label line indented into a footnote is no longer shown as a link target once a sample follows it, and when it ends a footnote of one paragraph the preview no longer shows that footnote.
 - Clicking a list item, or a paragraph inside an alert or admonition, opens a text box with that part only, so the sample lands right after that part, which can still split the list or the alert in the document.
 - A fenced sample written inside a directive body with the same kind and length of fence can close that directive, as it already could before this change.
 - A reference definition written over several lines right under a `(label)=` line can leave the sample between the label and its block, or move the label to the sample.

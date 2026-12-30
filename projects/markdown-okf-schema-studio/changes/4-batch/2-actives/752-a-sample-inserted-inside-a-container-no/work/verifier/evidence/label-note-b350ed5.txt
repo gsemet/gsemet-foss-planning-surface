@@ -1,0 +1,6 @@
+":::{note}\n- a‸a\n(x)=\n\nZed.\n:::\n" label without sample: <span>
+  base -> ":::{note}\n- a§a\n(x)=\n\nZed.\n:::\n" label: <span>
+  head -> ":::{note}\n- aa§\n(x)=\n\nZed.\n:::\n" label: <span>
+":::{note}\n- a‸a\n(x)=\n## Head\n:::\n" label without sample: <span>
+  base -> ":::{note}\n- a§a\n(x)=\n## Head\n:::\n" label: <span>
+  head -> ":::{note}\n- aa§\n(x)=\n## Head\n:::\n" label: <span>

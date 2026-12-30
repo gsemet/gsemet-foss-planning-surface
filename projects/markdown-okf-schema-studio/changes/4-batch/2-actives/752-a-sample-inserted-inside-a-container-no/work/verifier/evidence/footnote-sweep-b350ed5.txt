@@ -1,0 +1,12 @@
+{
+ "takes": [
+  "x[^1]\n\n- aa\n[^1]: n\n  (x)=\n\n```mermaid\nflowchart TD\n  A[Start] --> B[End]\n```\n\nZed.",
+  "x[^1]\n\n- aa\n  (x)=\n    more\n[^1]: n\n\n```mermaid\nflowchart TD\n  A[Start] --> B[End]\n```\n\nZed.",
+  "x[^1]\n\n- aa\n  (x)=\n    more\n  [^1]: n\n\n```mermaid\nflowchart TD\n  A[Start] --> B[End]\n```\n\nZed."
+ ],
+ "further": [
+  "x[^1]\n\n- aa\n[^1]: n\n  (x)=\n- b\n\n```mermaid\nflowchart TD\n  A[Start] --> B[End]\n```\n\nZed.",
+  "x[^1]\n\n- aa\n[^1]: n\n- b\n\n```mermaid\nflowchart TD\n  A[Start] --> B[End]\n```\n\n(x)=\n\nZed.",
+  "x[^1]\n\n- aa\n[^1]: n\n- b\n  (x)=\n\n```mermaid\nflowchart TD\n  A[Start] --> B[End]\n```\n\nZed."
+ ]
+}
