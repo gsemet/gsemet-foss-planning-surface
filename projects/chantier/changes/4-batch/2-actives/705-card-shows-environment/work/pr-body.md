@@ -1,0 +1,65 @@
+## Summary
+
+With a batch running on several machines, the Kanban did not say which change requests run elsewhere than on the Board's machine. A card now names that machine. The skill also gains a T3 Code guide to register a new machine, and the project's checks pass on a machine whose git answers in another language.
+
+## Deliverables
+
+- On the Kanban, a card whose change request runs on another machine shows its name at the bottom right, after the state icon and the cost, with a tooltip. A card with no name runs on the Board's machine. A long name is cut with an ellipsis. The compact view is unchanged.
+- A new help topic, `add-machine`, walks a user through registering a machine on T3 Code, linking to T3 Code's documentation.
+- A command run from a logged-in machine no longer prints a path of the Board's plugin folder.
+- A revoked read key of the Board is refused even when the new key is written within the same clock tick as the old one.
+
+## Blast radius
+
+Several features are touched (Board rows, web client, a help topic, the `batch:` status line, the Board's key file); a plain `git revert` restores the previous behaviour.
+
+Grade: 2
+
+## Autonomous decisions
+
+- The new style and i18n strings live in their own or batch-specific files, because the usual ones are at the file-size limit.
+- A test failure that was not about git's language turned out to be a fault of the Board's key reload, and it is fixed here.
+
+## Known gaps
+
+- The "Linked machines" label in the guide comes from the first set-up of a machine, not from a T3 Code page.
+- Other caches of the CLI also detect a change by size and modification time, so a same-size write within one clock tick could go unseen there. They are left unchanged: outside this change's scope.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- `board/crs.py`: each row carries `environment`, the machine's name or `null`; documented in `docs/server-api.md`.
+- `js/views/kanban-cards.js` and `css/components/card-machine.css`: the name on the card; `DESIGN.md` and `docs/chantier-web.md` say it.
+- `references/topics/add-machine-t3code.md` and `topics.json`: the guide; lines in the remote-driver topic, the Chief of Staff card and `docs/configuring-a-project.md` lead to it.
+- `status/ready_line.py`: no floor path for a command from a logged-in machine.
+- `board/key.py`: a replaced key file is seen by its inode too.
+- Tests no longer expect git's messages in English.
+
+## Human decisions
+
+- The machine shows at the card's bottom right, only when the change request runs elsewhere.
+- A finished change request keeps its machine's name; the compact view does not show it.
+- T3 Code specific guidance leans on T3 Code's documentation and links to it.
+- The Windows run of the `scenario` gate is not waived.
+- Choosing a machine by its load is out of scope.
+
+## Impacts
+
+Users see the machine on the Kanban and get a guide to add one. Developers on a machine with a non-English git can run the checks.
+
+## Test plan
+
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `c6a9628`: None: the PR's CI is the pre-push gate
+- [ ] Evidence: before at `78bc076`, after at `c6a9628`
+- [x] Review: approved at `c6a9628`
+- [ ] Verified at `c6a9628`
+- [ ] CI green at `c6a9628`
+
+</details>
+
+## Internal references
+
+CR-705, batch 38.
