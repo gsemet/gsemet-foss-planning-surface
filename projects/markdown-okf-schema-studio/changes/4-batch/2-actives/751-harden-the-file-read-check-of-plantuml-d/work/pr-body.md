@@ -1,6 +1,6 @@
 ## Summary
 
-A PlantUML diagram drawn with your own JAR or command is checked, before any process starts, for the files it may read. This hardens the file-read check: where it cannot follow what a diagram would read, the diagram is refused. The built-in engine is not concerned.
+A PlantUML diagram drawn with your own JAR or command is checked, before any process starts, for the files it may read. This hardens the file-read check: where it finds something it cannot follow, the diagram is refused. It remains a check of the diagram's text, not a sandbox. The built-in engine is not concerned.
 
 ## Deliverables
 
@@ -16,12 +16,12 @@ flowchart LR
 ## Changes
 
 - The check is split into modules under `src/core/render/`; the earlier logic is moved, not changed.
-- A second reading runs after it and can only refuse more. The existing messages and bounds are reused.
+- A second reading runs after it and can only refuse more. It follows the way PlantUML reads a diagram's lines, and reuses the existing messages and bounds.
 - `SwRS-MDOKFSTUDIO-DIAG-048`, the security evidence page and the PlantUML user page are updated.
 
 ## Impacts
 
-No visual change. With your own JAR or command, some diagrams that were drawn are now refused, including some harmless ones that compute what they read.
+No visual change. With your own JAR or command, some diagrams that were drawn are now refused, including some harmless ones that compute what they read; write the path out in full.
 
 ## Blast radius
 
@@ -31,15 +31,32 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check`
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passes on de0b0ca43
+- [x] Review: approved at de0b0ca43
 - [ ] CI green
+
+## Human decisions
+
+- Every known case is handled by refusing what the check cannot follow, even if some harmless diagrams are refused.
+- The fix is published as a normal pull request with its tests.
+- Cases that a Windows host cannot settle are refused as a precaution.
+
+## Autonomous decisions
+
+- A read that a diagram assembles from text while it runs stays a known limit, to be handled separately.
 
 ## Known gaps
 
-- One case is not closed by a check of the diagram's text and stays a known limit of the file-read check.
+- A read that a diagram assembles from text while it runs is not covered by a check of the diagram's text.
+- The check is not proof that no other form exists.
 - Some cases are not confirmed with the PlantUML JAR on a Windows host; they are refused as a precaution.
 - macOS was not run.
+
+## Internal references
+
+CR-751, batch-16.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
