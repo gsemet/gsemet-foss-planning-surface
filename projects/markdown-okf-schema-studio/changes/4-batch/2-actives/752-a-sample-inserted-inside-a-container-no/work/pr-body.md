@@ -26,7 +26,7 @@ caret            before this change       with this change
 | A definition list, a pipe table | After the whole list or table |
 | A directive with a Markdown body (note, card, tab) | Inside it, after the block that holds the caret |
 | A directive's opening, option or closing line, or a data directive | After the directive |
-| A `(label)=` line, or the block it names | After the block; one shape still moves the label, see Known gaps |
+| A `(label)=` line, or the block it names | Between the block above and the label line, or after the block the label names, so the label stays on it |
 
 With nested blocks, "the whole block" is the outermost one.
 
@@ -65,7 +65,9 @@ Grade: 2
 
 ## Known gaps
 
-- A `(label)=` line written directly under a list, a quote, a table or a footnote, with no blank line between them: a sample written from that block goes after the label line and takes the label from the text below it. This is new with this change and is to be fixed before the change merges.
+- A line shaped like a label that the preview does not accept, such as `(x y)=`, is still partly read as one: with the caret above it in the same list item or quote, the sample lands just before the text that follows that line, and from that line itself the sample goes after the block below.
+- **HTML table** and **Table with caption** on a table with a label line directly under it insert a new table instead of converting or wrapping it, as the table tool already read that line as part of the table.
+- A label line indented into a footnote is no longer shown as a link target once a sample follows it.
 - Clicking a list item, or a paragraph inside an alert or admonition, opens a text box with that part only, so the sample lands right after that part, which can still split the list or the alert in the document.
 - A fenced sample written inside a directive body with the same kind and length of fence can close that directive, as it already could before this change.
 - A reference definition written over several lines right under a `(label)=` line can leave the sample between the label and its block, or move the label to the sample.
@@ -76,8 +78,8 @@ Grade: 2
 - [x] New or changed tests (the tests of the new behaviour fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed at 80f865c (9639 unit tests passed, 0 failed, 103 skipped)
-- [x] Review: approved, committed as 80f865c
+- [x] Local gates: `just check` at b350ed5 (every step passed; 9642 unit tests passed, 0 failed, 103 skipped)
+- [x] Review: approved, committed as b350ed5
 - [ ] CI green
 
 ## Internal references
