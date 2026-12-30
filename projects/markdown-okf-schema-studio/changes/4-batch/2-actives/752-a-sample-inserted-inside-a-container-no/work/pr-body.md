@@ -26,7 +26,7 @@ caret            before this change       with this change
 | A definition list, a pipe table | After the whole list or table |
 | A directive with a Markdown body (note, card, tab) | Inside it, after the block that holds the caret |
 | A directive's opening, option or closing line, or a data directive | After the directive |
-| A `(label)=` line, or the block it names | After the block, so the label stays on it |
+| A `(label)=` line, or the block it names | After the block; one shape still moves the label, see Known gaps |
 
 With nested blocks, "the whole block" is the outermost one.
 
@@ -65,6 +65,7 @@ Grade: 2
 
 ## Known gaps
 
+- A `(label)=` line written directly under a list, a quote, a table or a footnote, with no blank line between them: a sample written from that block goes after the label line and takes the label from the text below it. This is new with this change and is to be fixed before the change merges.
 - Clicking a list item, or a paragraph inside an alert or admonition, opens a text box with that part only, so the sample lands right after that part, which can still split the list or the alert in the document.
 - A fenced sample written inside a directive body with the same kind and length of fence can close that directive, as it already could before this change.
 - A reference definition written over several lines right under a `(label)=` line can leave the sample between the label and its block, or move the label to the sample.
