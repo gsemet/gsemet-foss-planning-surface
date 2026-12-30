@@ -79,10 +79,10 @@ Shared code of comment threads and the preview's diagram picking. A plain `git r
 
 ## Test plan
 
-- [x] New or changed tests: core readers (including cost), session, Chromium page, visual and real VS Code scenarios; the real VS Code scenario passed in the heavy CI run at 78337cd
+- [x] New or changed tests: core readers (including cost), session, Chromium page, visual and real VS Code scenarios; the real VS Code scenario passed in the heavy CI run at 78337cd, before the rebases onto `main`, which did not change it
 - [x] Requirements: StRS and SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` before the first push passed every step but one new timing test, which failed under parallel load and was then hardened; it was not repeated after the rebases, where the files they touched were compiled and tested one at a time
+- [ ] Local gates: `just check` before the first push passed every step but one new timing test, which failed under parallel load and was then hardened; it did not pass as a whole and was not repeated after the rebases, where the files they touched were compiled and tested one at a time
 - [x] Review: diff approved at b1374aa
 - [ ] CI green
 
