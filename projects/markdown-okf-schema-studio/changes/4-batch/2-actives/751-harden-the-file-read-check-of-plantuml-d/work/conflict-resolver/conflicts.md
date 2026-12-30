@@ -1,39 +1,36 @@
 # CR-751 rebase on origin/main (9108e58b3)
-rebase: done, head ec95ab3b94a1445420205708440709399f6fdc3a
-gate: `just check` on ec95ab3b9 + unstaged log.md fix: FAIL (exit 1)
-  unit: `the file-read check: guard`, "not refused": guard #3, #4 (9678 pass, 1 fail, 103 skipped)
-  release-tests: `test_chained_test_merge_of_a_linear_stack_passes` (`git commit` exit 1, empty stderr);
-    its file rerun alone: 21 passed
-open: "Semantic conflict: guard #3 and #4" (needs a code or test decision); log.md fix to commit
+rebase: done; CR commit amended, head de0b0ca43d8680eb1ad420370ebab12940acd9a3
+gate: `just check` on de0b0ca43, clean tree: PASS (exit 0)
+open: none
 
 ## CHANGELOG.md (textual conflict, resolved)
 Both sides kept under "Unreleased": the CR-751 line first (newest on top, as the file does), then
 every line of origin/main unchanged. No BOM before or after.
 
-## requirements/tiers/log.md (auto-merged, layout fix, NOT committed)
-Git dropped the blank line between the CR-736 entry and the CR-751 heading. Added back in the working
-tree after the rebase; it is the worktree's only modification (`git status`: ` M requirements/tiers/log.md`).
-Whoever commits next takes it in.
+## requirements/tiers/log.md (auto-merged, layout fix)
+Git dropped the blank line between the CR-736 entry and the CR-751 heading. Added back, in the CR commit.
 
-## Semantic conflict: guard #3 and #4 (not resolved)
-- Cases (`GUARD_CASE`, test/core/render/plantUmlFileReadCases.ts), "refused before this change; they stay refused":
-  - #3 `!theme t from "<a/../..>" /' c '/`
-  - #4 `!theme t from "<a/../..>'/'/`
-- CR-751 intent: both are refused.
-- origin/main intent (46368e1f4, "fix: read files and folders whose name starts with two dots"; new
-  src/core/path/isWithin.ts, used by resource-policy.ts): only a `..` segment or another drive leaves the root.
-- Why they clash: `<a/../..>` normalizes to the name `..>`. The old rule (`startsWith("..")`) took it as
-  outside; the new rule takes it as a folder inside the root.
-- Cause checked: with the old rule put back in memory only, `guard` passes.
-- Not checked: what PlantUML itself reads for these two lines; the test was not run at the old head 175c1291d.
-- To decide (Coder): if PlantUML reads only inside the folder, these two expectations are obsolete; if it
-  reads above it, the PlantUML check must refuse them itself, without undoing main's `isWithin`.
-- Side note: in that in-memory run (no `--test`, no patches hook), `hostile lines and texts stay fast`
-  failed; it passed in both normal runs.
+## Semantic conflict: guard #3 and #4 (settled, on the coordinator's order to edit and amend)
+- Old lines `!theme t from "<a/../..>" /' c '/` and `!theme t from "<a/../..>'/'/`: expectations obsolete.
+  - PlantUML 1.2026.8 source (`ThemeUtils.loadTheme`, `EaterTheme`, `PathSystem.getInputFile`): quotes are
+    kept, so this is not a library name; the file opened is below a folder named `..>"` or `..>'`, inside
+    the root. Read from the source, PlantUML not run.
+  - origin/main's check (bundled from 9108e58b3 and run) accepts both, except with restricted reads.
+- New #3 and #4 climb above the root, in the shape of #1 and #2: `"<a/../../x>"`.
+- The narrowing (`libraryArgument`): with it removed, #1 to #4 still passed, the second reading refusing
+  them too. Added #5 to #8, the same four lines inside an open `/'` comment, which only the reading as
+  written examines. With the narrowing removed in the build output, #5 to #8 all fail; with it, `guard` passes.
+- origin/main's check refuses all 48 variants of the eight lines.
+- main's `isWithin` is unchanged; no file under src/ changed by this step.
+- Other silent dependence on the old rule: the two rules were compared on every `isWithin` call of the
+  PlantUML tests (`plantUml*.test.js`): no difference. Positive control with the old #4 line: differences
+  seen. The CR's two own containment tests (plantUmlIncludes.ts, plantUmlOpenedFiles.ts) already use
+  main's rule.
 
-## Other checks on the rebased head
-- `npx tsc -p .`: pass.
-- `node --import ./scripts/register-myst-patches.mjs --test out/test/core/render/plantUml*.test.js`:
-  141 pass, 1 fail (`guard`).
-- `npm run check:limits`: pass. `just requirements-lint`: pass (2 title-length warnings).
-- Gate log: work/gates/conflict-resolver-just-check-ec95ab3b9.txt; step logs in the worktree's out/reports/check/.
+## Checks on the final head
+- `npx tsc -p .`: pass. PlantUML tests (`node --import ./scripts/register-myst-patches.mjs --test
+  out/test/core/render/plantUml*.test.js`): 142 pass, 0 fail.
+- `just check`: pass, unit and release-tests included (the earlier release-tests failure did not recur).
+- `npm run check:limits`, `just requirements-lint`: also run inside `just check`, pass.
+- Gate logs: work/gates/conflict-resolver-just-check-de0b0ca43.txt (pass), -ec95ab3b9.txt (first run, fail).
+- No merge commit over origin/main; nothing pushed.

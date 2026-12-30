@@ -27,7 +27,7 @@ Grade: 1
 ## Test plan
 
 - [x] New or changed tests (they fail without the earlier fixes), at 3fe8b9a
-- [x] Requirements: SwRS added, markers in tests, `just requirements-update` leaves nothing to commit, at 3fe8b9a
+- [x] Requirements: SwRS updated, markers in tests, `just requirements-update` leaves nothing to commit, at 3fe8b9a
 - [x] No user-facing change, so no changelog line
 - [x] Local gates: `just check` passed at 3fe8b9a
 - [x] Review: approved at 3fe8b9a (carried from 37772e9 by a rebase without conflict)
