@@ -1,0 +1,40 @@
+one column [htmlTable] "| a |\n| - |\n| b‸b |\n(x)=\n# Head\n"
+  base: replaces "| a |\n| - |\n| bb |\n(x)=\n# Head"
+     "<table>\n  <thead>\n    <tr>\n      <th>a</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>bb</td>\n    </tr>\n    <tr>\n      <td>(x)=</td>\n    </tr>\n    <tr>\n      <td># Head</td>\n    </tr>\n  </tbody>\n</table>\n"
+  head: replaces "| a |\n| - |\n| bb |\n(x)=\n# Head"
+     "<table>\n  <thead>\n    <tr>\n      <th>a</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>bb</td>\n    </tr>\n    <tr>\n      <td>(x)=</td>\n    </tr>\n    <tr>\n      <td># Head</td>\n    </tr>\n  </tbody>\n</table>\n"
+one column [tableCaption] "| a |\n| - |\n| b‸b |\n(x)=\n# Head\n"
+  base: replaces "| a |\n| - |\n| bb |\n(x)=\n# Head"
+     ":::{table} Caption\n\n| a |\n| - |\n| bb |\n(x)=\n# Head\n:::\n"
+  head: replaces "| a |\n| - |\n| bb |\n(x)=\n# Head"
+     ":::{table} Caption\n\n| a |\n| - |\n| bb |\n(x)=\n# Head\n:::\n"
+one column [htmlTable] "| a |\n| - |\n| b‸b |\n(x)=\n\nZed.\n"
+  base: replaces "| a |\n| - |\n| bb |\n(x)="
+     "<table>\n  <thead>\n    <tr>\n      <th>a</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>bb</td>\n    </tr>\n    <tr>\n      <td>(x)=</td>\n    </tr>\n  </tbody>\n</table>\n\nZed.\n"
+  head: replaces "| a |\n| - |\n| bb |\n(x)="
+     "<table>\n  <thead>\n    <tr>\n      <th>a</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>bb</td>\n    </tr>\n    <tr>\n      <td>(x)=</td>\n    </tr>\n  </tbody>\n</table>\n\nZed.\n"
+one column [tableCaption] "| a |\n| - |\n| b‸b |\n(x)=\n\nZed.\n"
+  base: replaces "| a |\n| - |\n| bb |\n(x)="
+     ":::{table} Caption\n\n| a |\n| - |\n| bb |\n(x)=\n:::\n\nZed.\n"
+  head: replaces "| a |\n| - |\n| bb |\n(x)="
+     ":::{table} Caption\n\n| a |\n| - |\n| bb |\n(x)=\n:::\n\nZed.\n"
+two columns [htmlTable] "| a | c |\n| - | - |\n| b‸b | d |\n(x)=\n# Head\n"
+  base: inserts a new table
+     "| a | c |\n| - | - |\n| b\n\n<table>\n  <thead>\n    <tr>\n      <th>Column 1</th>\n      <th>Column 2</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td></td>\n      <td></td>\n    </tr>\n  </tbody>\n</table>\n\nb | d |\n(x)=\n# Head\n"
+  head: inserts a new table
+     "| a | c |\n| - | - |\n| bb | d |\n\n<table>\n  <thead>\n    <tr>\n      <th>Column 1</th>\n      <th>Column 2</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td></td>\n      <td></td>\n    </tr>\n  </tbody>\n</table>\n\n(x)=\n# Head\n"
+two columns [tableCaption] "| a | c |\n| - | - |\n| b‸b | d |\n(x)=\n# Head\n"
+  base: inserts a new table
+     "| a | c |\n| - | - |\n| b\n\n:::{table} Caption\n\n| Column 1 | Column 2 |\n| --- | --- |\n|  |  |\n:::\n\nb | d |\n(x)=\n# Head\n"
+  head: inserts a new table
+     "| a | c |\n| - | - |\n| bb | d |\n\n:::{table} Caption\n\n| Column 1 | Column 2 |\n| --- | --- |\n|  |  |\n:::\n\n(x)=\n# Head\n"
+two columns [htmlTable] "| a | c |\n| - | - |\n| b‸b | d |\n(x)=\n\nZed.\n"
+  base: inserts a new table
+     "| a | c |\n| - | - |\n| b\n\n<table>\n  <thead>\n    <tr>\n      <th>Column 1</th>\n      <th>Column 2</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td></td>\n      <td></td>\n    </tr>\n  </tbody>\n</table>\n\nb | d |\n(x)=\n\nZed.\n"
+  head: inserts a new table
+     "| a | c |\n| - | - |\n| bb | d |\n\n<table>\n  <thead>\n    <tr>\n      <th>Column 1</th>\n      <th>Column 2</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td></td>\n      <td></td>\n    </tr>\n  </tbody>\n</table>\n\n(x)=\n\nZed.\n"
+two columns [tableCaption] "| a | c |\n| - | - |\n| b‸b | d |\n(x)=\n\nZed.\n"
+  base: inserts a new table
+     "| a | c |\n| - | - |\n| b\n\n:::{table} Caption\n\n| Column 1 | Column 2 |\n| --- | --- |\n|  |  |\n:::\n\nb | d |\n(x)=\n\nZed.\n"
+  head: inserts a new table
+     "| a | c |\n| - | - |\n| bb | d |\n\n:::{table} Caption\n\n| Column 1 | Column 2 |\n| --- | --- |\n|  |  |\n:::\n\n(x)=\n\nZed.\n"
