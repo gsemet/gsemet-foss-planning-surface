@@ -1,0 +1,23 @@
+list + "(x)=\n\nZed.": head changes the old content (base changes it)
+  head -> "- aa\n(x)=§\n\nZed.\n"
+list + "(x)=\n# Head": head changes the old content (base changes it)
+  head -> "- aa\n(x)=§\n# Head\n"
+list + "(x)=\nZed.": head changes the old content (base changes it)
+  head -> "- aa\n(x)=§\nZed.\n"
+quote + "(x)=\n\nZed.": head changes the old content (base changes it)
+  head -> "> aa\n(x)=§\n\nZed.\n"
+quote + "(x)=\n# Head": head changes the old content (base changes it)
+  head -> "> aa\n(x)=§\n# Head\n"
+quote + "(x)=\nZed.": head changes the old content (base changes it)
+  head -> "> aa\n(x)=§\nZed.\n"
+table + "(x)=\n\nZed.": head changes the old content (base changes it)
+  head -> "| a |\n| - |\n| bb |\n(x)=§\n\nZed.\n"
+table + "(x)=\n# Head": head changes the old content (base changes it)
+  head -> "| a |\n| - |\n| bb |\n(x)=§\n# Head\n"
+footnote + "(x)=\n\nZed.": head changes the old content (base changes it)
+  head -> "[^1]: nn\n(x)=§\n\nZed.\n\nx[^1]\n"
+footnote + "(x)=\n# Head": head changes the old content (base changes it)
+  head -> "[^1]: nn\n(x)=§\n# Head\n\nx[^1]\n"
+footnote + "(x)=\nZed.": head changes the old content (base changes it)
+  head -> "[^1]: nn\n(x)=§\nZed.\n\nx[^1]\n"
+done
