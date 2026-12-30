@@ -12,7 +12,7 @@ Two situations could make the preview of a document fail with an error instead o
 ## Changes
 
 - Tests for both situations.
-- Requirements: one more row in an existing context tag scenario, one new wikilink scenario, their verification notes and a log entry.
+- Requirements: one new context tag scenario, one new wikilink scenario, their verification notes and a log entry.
 
 ## Impacts
 
@@ -26,8 +26,8 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests (they fail without the earlier fixes)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] New or changed tests (they fail without the earlier fixes), at 3fe8b9a
+- [x] Requirements: SwRS added, markers in tests, `just requirements-update` leaves nothing to commit, at 3fe8b9a
 - [x] No user-facing change, so no changelog line
 - [x] Local gates: `just check` passed at 3fe8b9a
 - [x] Review: approved at 3fe8b9a (carried from 37772e9 by a rebase without conflict)
