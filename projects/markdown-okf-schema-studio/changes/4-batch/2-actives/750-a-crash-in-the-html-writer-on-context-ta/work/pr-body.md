@@ -29,8 +29,8 @@ Grade: 1
 - [ ] New or changed tests (they fail without the earlier fixes)
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] No user-facing change, so no changelog line
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates: `just check` passed at 3fe8b9a
+- [x] Review: approved at c7a6da7, committed as 37772e9, rebased without conflict to 3fe8b9a
 - [ ] CI green
 
 ## Autonomous decisions
@@ -39,4 +39,4 @@ Grade: 1
 
 ## Internal references
 
-- CR-750, batch-16. Stacked on #908.
+- CR-750, batch-16.
