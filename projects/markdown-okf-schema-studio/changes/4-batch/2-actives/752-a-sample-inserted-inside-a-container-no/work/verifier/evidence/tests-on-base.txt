@@ -1,0 +1,42 @@
+ok 1 - Collapsible, Admonition and Dropdown leave the paragraph of the caret whole
+ok 2 - Definition list, Math block and Figure leave the paragraph of the caret whole
+ok 3 - Card and Grid leave the paragraph of the caret whole
+ok 4 - the starter charts, tabs and diagrams leave the paragraph of the caret whole
+ok 5 - the table actions leave the paragraph of the caret whole
+ok 6 - an action that does not wrap a selection puts its sample after the paragraph and leaves the selected text
+ok 7 - the sample goes after the last line of the paragraph, never inside the block that follows it
+ok 8 - at the end of a paragraph, before its first character, on a blank line and in an empty text, as before
+ok 9 - after a heading with the caret in it, and after a paragraph inside a directive
+not ok 10 - a list item, a quote, code, math, a table and a definition list are left whole
+ok 11 - a block tag or a math environment directly after a paragraph: the sample goes between the two
+ok 12 - a line of the paragraph that looks like a block stays in it
+not ok 13 - inside an HTML block or a math block, the sample goes after the block
+not ok 14 - a `\#` line or an underline inside an HTML comment or another HTML block is no heading: after the block
+not ok 15 - a `:` line after two lines of text defines nothing: the sample goes after the whole paragraph
+not ok 16 - a definition list with blank lines or several definitions is never cut: after the whole list
+ok 17 - a paragraph beside a definition list, or before a `:` line that defines nothing, stays whole
+not ok 18 - with the caret in a block, the sample follows the whole block, one blank line on each side
+not ok 19 - each block renders as without the sample, and the sample is a block of its own after it
+not ok 20 - with the caret in a list item, every sample follows the whole list
+not ok 21 - with nested blocks, the sample follows the outermost one
+not ok 22 - HTML table and Table with caption work on the table of a list item, which stays in the item
+not ok 23 - before a block the sample goes above it, and from inside it, a blank line included, after it
+not ok 24 - a block ends where the renderer ends it
+not ok 25 - a heading after a list that holds an HTML line is not cut
+not ok 26 - a comment line, a rule, a break and the front matter are not cut either
+not ok 27 - a directive with a Markdown body is written in, and left from its opening, option and closing lines
+not ok 28 - from the summary or a tag line of <details> the sample follows it, from its content it stays inside
+not ok 29 - with a selection in a list item, a wrapping action is unchanged and the others leave the selected text
+not ok 30 - a fence opened on a marker line closes where the renderer closes it
+not ok 31 - a `(label)=` line stays with the block that follows it, and the sample goes after that block
+not ok 32 - a definition between a `(label)=` line and its block is passed over, as the renderer does
+not ok 33 - a `(label)=` line that ends a list item or a quote labels nothing after it
+# tests 33
+# pass 12
+# fail 21
+ok 1 - P11: the query is removed from the middle of a text and the rest stays
+ok 2 - a sample chosen with a query typed in the middle of a paragraph goes after it, in one replacement
+not ok 3 - a sample chosen with a query typed in the middle of a list item follows the whole list, in one replacement
+# tests 3
+# pass 2
+# fail 1

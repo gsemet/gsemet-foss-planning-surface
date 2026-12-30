@@ -1,0 +1,142 @@
+== C1: caret in the middle, text after the block; base then head
+PASS list item / mermaid: base not after, head after
+PASS list item / math: base not after, head after
+PASS quote with lazy line / mermaid: base not after, head after
+PASS quote with lazy line / math: base not after, head after
+PASS GitHub alert / mermaid: base not after, head after
+PASS GitHub alert / math: base not after, head after
+PASS fenced code / mermaid: base not after, head after
+PASS fenced code / math: base not after, head after
+PASS indented code / mermaid: base not after, head after
+PASS indented code / math: base not after, head after
+PASS {code-block} / mermaid: base not after, head after
+PASS {code-block} / math: base not after, head after
+PASS {mermaid} / mermaid: base not after, head after
+PASS {mermaid} / math: base not after, head after
+PASS $$ math / mermaid: base not after, head after
+PASS $$ math / math: base not after, head after
+PASS \begin{align} / mermaid: base not after, head after
+PASS \begin{align} / math: base not after, head after
+PASS HTML block / mermaid: base not after, head after
+PASS HTML block / math: base not after, head after
+PASS HTML comment / mermaid: base not after, head after
+PASS HTML comment / math: base not after, head after
+PASS definition list, term / mermaid: base not after, head after
+PASS definition list, term / math: base not after, head after
+PASS definition list, definition / mermaid: base not after, head after
+PASS definition list, definition / math: base not after, head after
+PASS definition list, continuation / mermaid: base not after, head after
+PASS definition list, continuation / math: base not after, head after
+PASS pipe table / mermaid: base not after, head after
+PASS pipe table / math: base not after, head after
+PASS footnote definition / mermaid: base not after, head after
+PASS footnote definition / math: base not after, head after
+
+== C2: every sample action, caret in a list item; same words selected as in an empty text
+PASS details : base not after, head after, same selection
+PASS admonition note: base not after, head after, same selection
+PASS dropdown : base not after, head after, same selection
+PASS deflist : base not after, head after, same selection
+PASS math display: base not after, head after, same selection
+PASS math aligned: base not after, head after, same selection
+PASS figure pic.png: base not after, head after, same selection
+PASS card : base not after, head after, same selection
+PASS grid : base not after, head after, same selection
+PASS vegaLite : base not after, head after, same selection
+PASS vega : base not after, head after, same selection
+PASS tabs : base not after, head after, same selection
+PASS plantuml : base not after, head after, same selection
+PASS mermaid : base not after, head after, same selection
+PASS table 2x2: base not after, head after, same selection
+PASS htmlTable : base not after, head after, same selection
+PASS tableCaption : base not after, head after, same selection
+
+== C3: nesting
+PASS list in a quote / mermaid: base not after, head after
+PASS list in a quote / math: base not after, head after
+PASS quote in a list / mermaid: base not after, head after
+PASS quote in a list / math: base not after, head after
+PASS code in a list item / mermaid: base not after, head after
+PASS code in a list item / math: base not after, head after
+PASS table in a list / mermaid: base not after, head after
+PASS table in a list / math: base not after, head after
+PASS table in a list / table: base not after, head after
+-- table in a list, HTML table (converts) and Table with caption (wraps)
+base htmlTable "- alpha\n\n<table>\n  <thead>\n    <tr>\n      <th>h</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>cc</td>\n    </tr>\n  </tbody>\n</table>\n\n- charlie"
+head htmlTable "- alpha\n\n  <table>\n    <thead>\n      <tr>\n        <th>h</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>cc</td>\n      </tr>\n    </tbody>\n  </table>\n\n- charlie"
+base tableCaption "- alpha\n\n:::{table} Caption\n\n  | h |\n  | - |\n  | cc |\n:::\n\n- charlie"
+head tableCaption "- alpha\n\n  :::{table} Caption\n\n  | h |\n  | - |\n  | cc |\n  :::\n\n- charlie"
+
+== C4: the places from CR-746 (§ = where the edit is written)
+PASS before the first character of the block / mermaid: base "§- alpha\n- bravo" | head "§- alpha\n- bravo"
+PASS before the first character of the block / math: base "§- alpha\n- bravo" | head "§- alpha\n- bravo"
+PASS before the first character of the second item / mermaid: base "- alpha\n§- bravo" | head "- alpha\n- bravo§"
+PASS before the first character of the second item / math: base "- alpha\n§- bravo" | head "- alpha\n- bravo§"
+PASS blank line between two items / mermaid: base "- alpha\n§\n- bravo\n\nTail" | head "- alpha\n\n- bravo§\n\nTail"
+PASS blank line between two items / math: base "- alpha\n§\n- bravo\n\nTail" | head "- alpha\n\n- bravo§\n\nTail"
+PASS blank line in a code block / mermaid: base "```\none\n§\ntwo\n```\n\nTail" | head "```\none\n\ntwo\n```§\n\nTail"
+PASS blank line in a code block / math: base "```\none\n§\ntwo\n```\n\nTail" | head "```\none\n\ntwo\n```§\n\nTail"
+PASS blank line after the block / mermaid: base "- alpha\n§\n\nTail" | head "- alpha\n§\n\nTail"
+PASS blank line after the block / math: base "- alpha\n§\n\nTail" | head "- alpha\n§\n\nTail"
+
+== C5: a selection inside a list item
+PASS wrapping details : same as base -> "- alpha\n<details>\n<summary>Summary</summary>\n\n- bravo\n\n</details>\n- charlie"
+PASS wrapping admonition note: same as base -> "- alpha\n:::{note}\n- bravo\n:::\n- charlie"
+PASS wrapping dropdown : same as base -> "- alpha\n:::{note} Title\n:class: dropdown\n\n- bravo\n:::\n- charlie"
+PASS wrapping deflist : same as base -> "- alpha\n- bravo\n: Definition\n- charlie"
+PASS wrapping math display: same as base -> "- alpha\n$$\n- bravo\n$$\n- charlie"
+PASS wrapping math aligned: same as base -> "- alpha\n$$\n\\begin{align}\n- bravo\n\\end{align}\n$$\n- charlie"
+PASS wrapping figure pic.png: same as base -> "- alpha\n:::{figure} pic.png\n:alt: pic\n\n- bravo\n:::\n- charlie"
+PASS mermaid after the list, selected text unchanged: "- alpha\n- bravo\n- charlie\n\n```mermaid\nflowchart TD"
+
+== C6: heading after a list with an HTML line
+PASS <br> / mermaid: base "- a\n\n  <br>\n# Ti§tle" | head "- a\n\n  <br>\n# Title§"
+PASS <br> / math: base "- a\n\n  <br>\n# Ti§tle" | head "- a\n\n  <br>\n# Title§"
+PASS <div> / mermaid: base "- a\n\n  <div>\n# Ti§tle" | head "- a\n\n  <div>\n# Title§"
+PASS <div> / math: base "- a\n\n  <div>\n# Ti§tle" | head "- a\n\n  <div>\n# Title§"
+PASS <br>, underlined heading / mermaid: base "- a\n\n  <br>\nTi§tle\n===" | head "- a\n\n  <br>\nTitle\n===§"
+PASS <br>, underlined heading / math: base "- a\n\n  <br>\nTi§tle\n===" | head "- a\n\n  <br>\nTitle\n===§"
+
+== C7: the renderer: HTML with the sample == HTML without it + the sample alone before the next heading
+PASS list item / mermaid: head block unchanged, sample apart; base differs
+PASS list item / math: head block unchanged, sample apart; base differs
+PASS quote with lazy line / mermaid: head block unchanged, sample apart; base differs
+PASS quote with lazy line / math: head block unchanged, sample apart; base differs
+PASS GitHub alert / mermaid: head block unchanged, sample apart; base differs
+PASS GitHub alert / math: head block unchanged, sample apart; base differs
+PASS fenced code / mermaid: head block unchanged, sample apart; base differs
+PASS fenced code / math: head block unchanged, sample apart; base differs
+PASS indented code / mermaid: head block unchanged, sample apart; base differs
+PASS indented code / math: head block unchanged, sample apart; base differs
+PASS {code-block} / mermaid: head block unchanged, sample apart; base differs
+PASS {code-block} / math: head block unchanged, sample apart; base differs
+PASS {mermaid} / mermaid: head block unchanged, sample apart; base differs
+PASS {mermaid} / math: head block unchanged, sample apart; base differs
+PASS $$ math / mermaid: head block unchanged, sample apart; base differs
+PASS $$ math / math: head block unchanged, sample apart; base differs
+PASS \begin{align} / mermaid: head block unchanged, sample apart; base differs
+PASS \begin{align} / math: head block unchanged, sample apart; base differs
+PASS HTML block / mermaid: head block unchanged, sample apart; base differs
+PASS HTML block / math: head block unchanged, sample apart; base differs
+PASS HTML comment / mermaid: head block unchanged, sample apart; base differs
+PASS HTML comment / math: head block unchanged, sample apart; base differs
+PASS definition list, term / mermaid: head block unchanged, sample apart; base differs
+PASS definition list, term / math: head block unchanged, sample apart; base differs
+PASS definition list, definition / mermaid: head block unchanged, sample apart; base differs
+PASS definition list, definition / math: head block unchanged, sample apart; base differs
+PASS definition list, continuation / mermaid: head block unchanged, sample apart; base differs
+PASS definition list, continuation / math: head block unchanged, sample apart; base differs
+PASS pipe table / mermaid: head block unchanged, sample apart; base differs
+PASS pipe table / math: head block unchanged, sample apart; base differs
+PASS footnote definition / mermaid: head block unchanged, sample apart; base differs
+PASS footnote definition / math: head block unchanged, sample apart; base differs
+PASS list in a quote / mermaid: head block unchanged, sample apart; base differs
+PASS list in a quote / math: head block unchanged, sample apart; base differs
+PASS quote in a list / mermaid: head block unchanged, sample apart; base differs
+PASS quote in a list / math: head block unchanged, sample apart; base differs
+PASS code in a list item / mermaid: head block unchanged, sample apart; base differs
+PASS code in a list item / math: head block unchanged, sample apart; base differs
+PASS table in a list / mermaid: head block unchanged, sample apart; base differs
+PASS table in a list / math: head block unchanged, sample apart; base differs
+
+failures: 0

@@ -1,0 +1,152 @@
+== Deliverables example
+example [mermaid]
+  base "- one\n- tw\n\n```mermaid\nflowchart TD\n  A[Start] --> B[End]\n```\n\no\n- three"
+  head "- one\n- two\n- three\n\n```mermaid\nflowchart TD\n  A[Start] --> B[End]\n```"
+
+== Deliverables table: directives, labels, details
+note body paragraph [mermaid]
+  base ":::{note}\nin the note§\n\nsecond\n:::"
+  head ":::{note}\nin the note§\n\nsecond\n:::"
+note body list [mermaid]
+  base ":::{note}\n- a§a\n- bb\n\ntail\n:::"
+  head ":::{note}\n- aa\n- bb§\n\ntail\n:::"
+card body [mermaid]
+  base ":::{card} Title\nbody§\n\nmore\n:::"
+  head ":::{card} Title\nbody§\n\nmore\n:::"
+tab body [mermaid]
+  base "::::{tab-set}\n:::{tab-item} One\nbody§\n:::\n::::"
+  head "::::{tab-set}\n:::{tab-item} One\nbody§\n:::\n::::"
+opening line [mermaid]
+  base ":::{no§te}\nbody\n:::"
+  head ":::{note}\nbody\n:::§"
+option line [mermaid]
+  base "```{note}\n:class: ti§p\nbody\n```"
+  head "```{note}\n:class: tip\nbody\n```§"
+closing line [mermaid]
+  base ":::{note}\nbody\n:§::"
+  head ":::{note}\nbody\n:::§"
+data directive list-table [mermaid]
+  base "```{list-table}\n* - a§a\n  - bb\n```\n\ntail"
+  head "```{list-table}\n* - aa\n  - bb\n```§\n\ntail"
+data directive csv/toctree [mermaid]
+  base "```{toctree}\n:maxdepth: 2\n\nindex§\n```\n\ntail"
+  head "```{toctree}\n:maxdepth: 2\n\nindex\n```§\n\ntail"
+label line [mermaid]
+  base "(my-la§bel)=\n# Title\n\ntail"
+  head "(my-label)=\n# Title§\n\ntail"
+block a label names [mermaid]
+  base "(lbl)=\n- on§e\n- two\n\ntail"
+  head "(lbl)=\n- one\n- two§\n\ntail"
+details summary [mermaid]
+  base "<details>\n<summary>Sum§mary</summary>\n\nContent\n\n</details>\n\ntail"
+  head "<details>\n<summary>Summary</summary>\n\nContent\n\n</details>§\n\ntail"
+details closing tag [mermaid]
+  base "<details>\n<summary>S</summary>\n\nContent\n\n</det§ails>\n\ntail"
+  head "<details>\n<summary>S</summary>\n\nContent\n\n</details>§\n\ntail"
+details content [mermaid]
+  base "<details>\n<summary>S</summary>\n\nContent§\n\n</details>\n\ntail"
+  head "<details>\n<summary>S</summary>\n\nContent§\n\n</details>\n\ntail"
+directive inside a list (autonomous decision) [mermaid]
+  base "- item\n\n  :::{note}\n  te§xt\n  :::\n- two\n\ntail"
+  head "- item\n\n  :::{note}\n  text\n  :::\n- two§\n\ntail"
+directive inside a quote [mermaid]
+  base "> :::{note}\n> te§xt\n> :::\n> more\n\ntail"
+  head "> :::{note}\n> text\n> :::\n> more§\n\ntail"
+
+== Changes: before the first character of the whole block, tables included
+before pipe table [table]
+  base "| a |\n| - |\n| 1 |§"
+  head "§| a |\n| - |\n| 1 |"
+before pipe table [mermaid]
+  base "§| a |\n| - |\n| 1 |"
+  head "§| a |\n| - |\n| 1 |"
+before HTML table [table]
+  base "<table>\n<tr><td>a</td></tr>\n</table>§"
+  head "§<table>\n<tr><td>a</td></tr>\n</table>"
+before HTML table [htmlTable]
+  base "<table>\n<tr><td>a</td></tr>\n</table>§"
+  head "§<table>\n<tr><td>a</td></tr>\n</table>"
+before HTML table [tableCaption]
+  base "<table>\n<tr><td>a</td></tr>\n</table>§"
+  head "§<table>\n<tr><td>a</td></tr>\n</table>"
+before HTML table [mermaid]
+  base "§<table>\n<tr><td>a</td></tr>\n</table>"
+  head "§<table>\n<tr><td>a</td></tr>\n</table>"
+before list-table [table]
+  base "```{list-table}\n* - a\n```§"
+  head "§```{list-table}\n* - a\n```"
+before list-table [htmlTable]
+  base "```{list-table}\n* - a\n```§"
+  head "§```{list-table}\n* - a\n```"
+before list-table [tableCaption]
+  base "```{list-table}\n* - a\n```§"
+  head "§```{list-table}\n* - a\n```"
+before list-table [mermaid]
+  base "§```{list-table}\n* - a\n```"
+  head "§```{list-table}\n* - a\n```"
+
+== Changes: comment line, +++ break, rule, front matter
+% comment [mermaid]
+  base "text\n\n% a com§ment\n\ntail"
+  head "text\n\n% a comment§\n\ntail"
++++ [mermaid]
+  base "text\n\n++§+\n\ntail"
+  head "text\n\n+++§\n\ntail"
+rule [mermaid]
+  base "text\n\n*§**\n\ntail"
+  head "text\n\n***§\n\ntail"
+front matter [mermaid]
+  base "---\ntitle: a\n---§\n\ntail"
+  head "---\ntitle: a\n---§\n\ntail"
+
+== Changes: indented table of a list item, rendered
+html convert head [htmlTable]
+  text "- item\n\n  <table>\n    <thead>\n      <tr>\n        <th>a</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>bb</td>\n      </tr>\n    </tbody>\n  </table>\n\n- last"
+  html "<ul>\n<li>\n<p>item</p>\n<p><div class=\"myst-raw-html-table\"><table>\n  <thead>\n    <tr>\n      <th>a</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>bb</td>\n    </tr>\n  </tbody>\n</table></div></p>\n</li>\n<li>\n<p>last</p>\n</li>\n</ul>"
+html convert base [htmlTable]
+  text "- item\n\n<table>\n  <thead>\n    <tr>\n      <th>a</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>bb</td>\n    </tr>\n  </tbody>\n</table>\n\n- last"
+  html "<ul>\n<li>\n<p>item</p>\n</li>\n</ul>\n<div class=\"myst-raw-html-table\"><table>\n  <thead>\n    <tr>\n      <th>a</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>bb</td>\n    </tr>\n  </tbody>\n</table></div>\n<ul>\n<li>\n<p>last</p>\n</li>\n</ul>"
+caption head [tableCaption]
+  text "- item\n\n  :::{table} Caption\n\n  | a |\n  | - |\n  | bb |\n  :::\n\n- last"
+  html "<ul>\n<li>\n<p>item</p>\n<figure class=\"numbered\"><figcaption><p>Caption</p></figcaption><table>\n<thead>\n<tr>\n<th>a</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>bb</td>\n</tr>\n</tbody>\n</table></figure>\n</li>\n<li>\n<p>last</p>\n</li>\n</ul>"
+caption base [tableCaption]
+  text "- item\n\n:::{table} Caption\n\n  | a |\n  | - |\n  | bb |\n:::\n\n- last"
+  html "<ul>\n<li>\n<p>item</p>\n</li>\n</ul>\n<figure class=\"numbered\"><figcaption><p>Caption</p></figcaption><table>\n<thead>\n<tr>\n<th>a</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>bb</td>\n</tr>\n</tbody>\n</table></figure>\n<ul>\n<li>\n<p>last</p>\n</li>\n</ul>"
+
+== Changes: ::: with no directive name
+<pre><code data-myst-auto-numbers="true"><span class="myst-code-line" data-line-number="1">- a
+</span><span class="myst-code-line" data-line-number="2">- b
+</span></code></pre>
+nameless fence [mermaid]
+  base ":::\ncode§\n:::"
+  head ":::\ncode\n:::§"
+
+== Known gap 1: the box holds one item only
+item box [mermaid]
+  base "- tw\n\n```mermaid\nflowchart TD\n  A[Start] --> B[End]\n```\n\no"
+  head "- two\n\n```mermaid\nflowchart TD\n  A[Start] --> B[End]\n```"
+alert paragraph box [mermaid]
+  base "in the alert\n\n```mermaid\nflowchart TD\n  A[Start] --> B[End]\n```"
+  head "in the alert\n\n```mermaid\nflowchart TD\n  A[Start] --> B[End]\n```"
+
+== Known gap 2: same-fence sample inside a directive body
+admonition in :::{note}, head [admonition]
+  text ":::{note}\ntext\n\n:::{note}\n\n:::\n\nafter\n:::"
+  html "<aside class=\"admonition note\"><p class=\"admonition-title\" data-okf-generated-title=\"\">Note</p><p>text</p><aside class=\"admonition note\"><p class=\"admonition-title\" data-okf-generated-title=\"\">Note</p></aside></aside>\n<p>after</p>\n<pre><code></code></pre>"
+mermaid in ```{note}, head [mermaid]
+  text "```{note}\ntext\n\n```mermaid\nflowchart TD\n  A[Start] --> B[End]\n```\n\nafter\n```"
+  html "<aside class=\"admonition note\"><p class=\"admonition-title\" data-okf-generated-title=\"\">Note</p><p>text</p><figure class=\"myst-diagram-figure myst-mermaid-figure\"><div class=\"myst-diagram myst-mermaid-diagram\" data-diagram-kind=\"mermaid\" aria-label=\"Mermaid diagram\">flowchart TD\n  A[Start] --> B[End]</div><details class=\"myst-diagram-source myst-mermaid-source\"><summary>Diagram source</summary><pre><code class=\"language-text\" data-myst-auto-numbers=\"true\"><span class=\"myst-code-line\" data-line-number=\"1\">flowchart TD\n</span><span class=\"myst-code-line\" data-line-number=\"2\">  A[Start] --&gt; B[End]\n</span></code></pre></details></figure></aside>\n<p>after</p>\n<pre><code></code></pre>"
+mermaid in ```{note}, base [mermaid]
+  text "```{note}\ntext\n\n```mermaid\nflowchart TD\n  A[Start] --> B[End]\n```\n\nafter\n```"
+  html "<aside class=\"admonition note\"><p class=\"admonition-title\" data-okf-generated-title=\"\">Note</p><p>text</p><figure class=\"myst-diagram-figure myst-mermaid-figure\"><div class=\"myst-diagram myst-mermaid-diagram\" data-diagram-kind=\"mermaid\" aria-label=\"Mermaid diagram\">flowchart TD\n  A[Start] --> B[End]</div><details class=\"myst-diagram-source myst-mermaid-source\"><summary>Diagram source</summary><pre><code class=\"language-text\" data-myst-auto-numbers=\"true\"><span class=\"myst-code-line\" data-line-number=\"1\">flowchart TD\n</span><span class=\"myst-code-line\" data-line-number=\"2\">  A[Start] --&gt; B[End]\n</span></code></pre></details></figure></aside>\n<p>after</p>\n<pre><code></code></pre>"
+
+== Known gap 3: multi-line reference definition under a label
+multi-line ref [mermaid]
+  base "(lbl)=\n[ref]:\n  http://x.org\n# Heading§"
+  head "(lbl)=\n[ref]:\n  http://x.org\n# Heading§"
+multi-line ref [mermaid]
+  base "(l§bl)=\n[ref]:\n  http://x.org\n# Heading"
+  head "(lbl)=\n[ref]:\n  http://x.org§\n# Heading"
+multi-line ref [mermaid]
+  base "(lbl)=\n[ref]: http://x.org\n  \"Title\n  more\"§\n# Heading"
+  head "(lbl)=\n[ref]: http://x.org\n  \"Title\n  more\"§\n# Heading"

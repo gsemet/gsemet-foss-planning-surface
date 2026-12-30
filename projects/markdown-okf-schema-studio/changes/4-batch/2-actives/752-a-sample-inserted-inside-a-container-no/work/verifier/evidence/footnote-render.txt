@@ -1,0 +1,20 @@
+"x[^1]\n\n- a‸a\n\n  (x)=\n[^1]: note\n\n# Head\n"
+  head -> "x[^1]\n\n- aa\n\n  (x)=§\n[^1]: note\n\n# Head\n"
+  label without sample: <span class="okf-anchor" id="x" data-okf-label="x" data-okf-label-line="5" title="Anchor: x" role="img" aria-label="Anchor: x">
+  label with sample:    <h1 id="x" data-line="14" data-end-line="14">Head
+"x[^1]\n\n- a‸a\n\n  [^1]: note\n\n      (x)=\n\n# Head\n"
+  head -> "x[^1]\n\n- aa\n\n  [^1]: note\n\n      (x)=§\n\n# Head\n"
+  label without sample: (no id x)
+  label with sample:    <h1 id="x" data-line="14" data-end-line="14">Head
+"x[^1]\n\n- a‸a\n\n[^1]: note\n\n  (x)=\n\n# Head\n"
+  head -> "x[^1]\n\n- aa§\n\n[^1]: note\n\n  (x)=\n\n# Head\n"
+  label without sample: <h1 id="x" data-line="9" data-end-line="9">
+  label with sample:    <h1 id="x" data-line="14" data-end-line="14">
+"x[^1]\n\n(x)=\n[^1]: no‸te\n- item\n\ntail\n"
+  head -> "x[^1]\n\n(x)=\n[^1]: note\n- item§\n\ntail\n"
+  label without sample: <span class="okf-anchor" id="x" data-okf-label="x" data-okf-label-line="3" title="Anchor: x" role="img" aria-label="Anchor: x">
+  label with sample:    <span class="okf-anchor" id="x" data-okf-label="x" data-okf-label-line="3" title="Anchor: x" role="img" aria-label="Anchor: x">
+"x[^1]\n\n- a‸a\n  (x)=\n  [^1]: note\n- b\n\ntail\n"
+  head -> "x[^1]\n\n- aa\n  (x)=\n  [^1]: note\n- b§\n\ntail\n"
+  label without sample: <span class="okf-anchor" id="x" data-okf-label="x" data-okf-label-line="4" title="Anchor: x" role="img" aria-label="Anchor: x">
+  label with sample:    <span class="okf-anchor" id="x" data-okf-label="x" data-okf-label-line="4" title="Anchor: x" role="img" aria-label="Anchor: x">

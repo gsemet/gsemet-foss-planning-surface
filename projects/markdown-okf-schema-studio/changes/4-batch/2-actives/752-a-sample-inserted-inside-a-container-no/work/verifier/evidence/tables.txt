@@ -1,0 +1,204 @@
+same pipe, no outer pipes [table]
+  base "a | b\n--|--\n1 | 2§\n\ntail"
+  head "a | b\n--|--\n1 | 2§\n\ntail"
+same pipe, no outer pipes [htmlTable]
+  base replace "a | b\n--|--\n1 | 2"
+  head replace "a | b\n--|--\n1 | 2"
+same pipe, no outer pipes [tableCaption]
+  base replace "a | b\n--|--\n1 | 2"
+  head replace "a | b\n--|--\n1 | 2"
+DIFF pipe, no outer pipes [mermaid]
+  base "a | b\n--|--\n1§ | 2\n\ntail"
+  head "a | b\n--|--\n1 | 2§\n\ntail"
+same pipe, directly under text [table]
+  base "text\n| a |\n| - |\n| 1 |§\n\ntail"
+  head "text\n| a |\n| - |\n| 1 |§\n\ntail"
+same pipe, directly under text [htmlTable]
+  base replace "| a |\n| - |\n| 1 |"
+  head replace "| a |\n| - |\n| 1 |"
+same pipe, directly under text [tableCaption]
+  base replace "| a |\n| - |\n| 1 |"
+  head replace "| a |\n| - |\n| 1 |"
+DIFF pipe, directly under text [mermaid]
+  base "text\n| a |\n| - |\n| 1§ |\n\ntail"
+  head "text\n| a |\n| - |\n| 1 |§\n\ntail"
+same pipe, text directly after [table]
+  base "| a |\n| - |\n| 1 |\nmore§\n\ntail"
+  head "| a |\n| - |\n| 1 |\nmore§\n\ntail"
+same pipe, text directly after [htmlTable]
+  base replace "| a |\n| - |\n| 1 |\nmore"
+  head replace "| a |\n| - |\n| 1 |\nmore"
+same pipe, text directly after [tableCaption]
+  base replace "| a |\n| - |\n| 1 |\nmore"
+  head replace "| a |\n| - |\n| 1 |\nmore"
+DIFF pipe, text directly after [mermaid]
+  base "| a |\n| - |\n| 1§ |\nmore\n\ntail"
+  head "| a |\n| - |\n| 1 |\nmore§\n\ntail"
+same pipe, caret in the header [table]
+  base "| a |\n| - |\n| 1 |§\n\ntail"
+  head "| a |\n| - |\n| 1 |§\n\ntail"
+same pipe, caret in the header [htmlTable]
+  base replace "| a |\n| - |\n| 1 |"
+  head replace "| a |\n| - |\n| 1 |"
+same pipe, caret in the header [tableCaption]
+  base replace "| a |\n| - |\n| 1 |"
+  head replace "| a |\n| - |\n| 1 |"
+DIFF pipe, caret in the header [mermaid]
+  base "| a§ |\n| - |\n| 1 |\n\ntail"
+  head "| a |\n| - |\n| 1 |§\n\ntail"
+DIFF pipe, in a quote [table]
+  base "> | a |\n> | - |\n> | 1§ |\n\ntail"
+  head "> | a |\n> | - |\n> | 1 |§\n\ntail"
+DIFF pipe, in a quote [htmlTable]
+  base "> | a |\n> | - |\n> | 1§ |\n\ntail"
+  head "> | a |\n> | - |\n> | 1 |§\n\ntail"
+DIFF pipe, in a quote [tableCaption]
+  base "> | a |\n> | - |\n> | 1§ |\n\ntail"
+  head "> | a |\n> | - |\n> | 1 |§\n\ntail"
+DIFF pipe, in a quote [mermaid]
+  base "> | a |\n> | - |\n> | 1§ |\n\ntail"
+  head "> | a |\n> | - |\n> | 1 |§\n\ntail"
+DIFF pipe, in a note [table]
+  base ":::{note}\n| a |\n| - |\n| 1 |\n:::§\n\ntail"
+  head ":::{note}\n| a |\n| - |\n| 1 |§\n:::\n\ntail"
+same pipe, in a note [htmlTable]
+  base replace "| a |\n| - |\n| 1 |\n:::"
+  head replace "| a |\n| - |\n| 1 |\n:::"
+same pipe, in a note [tableCaption]
+  base replace "| a |\n| - |\n| 1 |\n:::"
+  head replace "| a |\n| - |\n| 1 |\n:::"
+DIFF pipe, in a note [mermaid]
+  base ":::{note}\n| a |\n| - |\n| 1§ |\n:::\n\ntail"
+  head ":::{note}\n| a |\n| - |\n| 1 |§\n:::\n\ntail"
+DIFF pipe, in {table} [table]
+  base ":::{table} T\n\n| a |\n| - |\n| 1 |\n:::§\n\ntail"
+  head ":::{table} T\n\n| a |\n| - |\n| 1 |§\n:::\n\ntail"
+same pipe, in {table} [htmlTable]
+  base replace "| a |\n| - |\n| 1 |\n:::"
+  head replace "| a |\n| - |\n| 1 |\n:::"
+same pipe, in {table} [tableCaption]
+  base no edit
+  head no edit
+DIFF pipe, in {table} [mermaid]
+  base ":::{table} T\n\n| a |\n| - |\n| 1§ |\n:::\n\ntail"
+  head ":::{table} T\n\n| a |\n| - |\n| 1 |§\n:::\n\ntail"
+DIFF pipe, on the line of a list marker [table]
+  base "- | a |\n  | - |\n  | 1§ |\n\ntail"
+  head "- | a |\n  | - |\n  | 1 |§\n\ntail"
+DIFF pipe, on the line of a list marker [htmlTable]
+  base "- | a |\n  | - |\n  | 1§ |\n\ntail"
+  head "- | a |\n  | - |\n  | 1 |§\n\ntail"
+DIFF pipe, on the line of a list marker [tableCaption]
+  base "- | a |\n  | - |\n  | 1§ |\n\ntail"
+  head "- | a |\n  | - |\n  | 1 |§\n\ntail"
+DIFF pipe, on the line of a list marker [mermaid]
+  base "- | a |\n  | - |\n  | 1§ |\n\ntail"
+  head "- | a |\n  | - |\n  | 1 |§\n\ntail"
+DIFF pipe, in a definition [table]
+  base "Term\n: | a |\n  | - |\n  | 1§ |\n\ntail"
+  head "Term\n: | a |\n  | - |\n  | 1 |§\n\ntail"
+DIFF pipe, in a definition [htmlTable]
+  base "Term\n: | a |\n  | - |\n  | 1§ |\n\ntail"
+  head "Term\n: | a |\n  | - |\n  | 1 |§\n\ntail"
+DIFF pipe, in a definition [tableCaption]
+  base "Term\n: | a |\n  | - |\n  | 1§ |\n\ntail"
+  head "Term\n: | a |\n  | - |\n  | 1 |§\n\ntail"
+DIFF pipe, in a definition [mermaid]
+  base "Term\n: | a |\n  | - |\n  | 1§ |\n\ntail"
+  head "Term\n: | a |\n  | - |\n  | 1 |§\n\ntail"
+same list-table [table]
+  base "```{list-table}\n* - a\n  - b\n\n* - c\n  - d\n```§\n\ntail"
+  head "```{list-table}\n* - a\n  - b\n\n* - c\n  - d\n```§\n\ntail"
+same list-table [htmlTable]
+  base "```{list-table}\n* - a\n  - b\n\n* - c\n  - d\n```§\n\ntail"
+  head "```{list-table}\n* - a\n  - b\n\n* - c\n  - d\n```§\n\ntail"
+same list-table [tableCaption]
+  base "```{list-table}\n* - a\n  - b\n\n* - c\n  - d\n```§\n\ntail"
+  head "```{list-table}\n* - a\n  - b\n\n* - c\n  - d\n```§\n\ntail"
+DIFF list-table [mermaid]
+  base "```{list-table}\n* - a§\n  - b\n\n* - c\n  - d\n```\n\ntail"
+  head "```{list-table}\n* - a\n  - b\n\n* - c\n  - d\n```§\n\ntail"
+same list-table in a list [table]
+  base "- x\n\n  ```{list-table}\n  * - a\n  ```§\n\ntail"
+  head "- x\n\n  ```{list-table}\n  * - a\n  ```§\n\ntail"
+same list-table in a list [htmlTable]
+  base "- x\n\n  ```{list-table}\n  * - a\n  ```§\n\ntail"
+  head "- x\n\n  ```{list-table}\n  * - a\n  ```§\n\ntail"
+same list-table in a list [tableCaption]
+  base "- x\n\n  ```{list-table}\n  * - a\n  ```§\n\ntail"
+  head "- x\n\n  ```{list-table}\n  * - a\n  ```§\n\ntail"
+DIFF list-table in a list [mermaid]
+  base "- x\n\n  ```{list-table}\n  * - a§\n  ```\n\ntail"
+  head "- x\n\n  ```{list-table}\n  * - a\n  ```§\n\ntail"
+same list-table colon fence [table]
+  base ":::{list-table}\n* - a\n\n* - c\n:::§\n\ntail"
+  head ":::{list-table}\n* - a\n\n* - c\n:::§\n\ntail"
+same list-table colon fence [htmlTable]
+  base ":::{list-table}\n* - a\n\n* - c\n:::§\n\ntail"
+  head ":::{list-table}\n* - a\n\n* - c\n:::§\n\ntail"
+same list-table colon fence [tableCaption]
+  base ":::{list-table}\n* - a\n\n* - c\n:::§\n\ntail"
+  head ":::{list-table}\n* - a\n\n* - c\n:::§\n\ntail"
+DIFF list-table colon fence [mermaid]
+  base ":::{list-table}\n* - a§\n\n* - c\n:::\n\ntail"
+  head ":::{list-table}\n* - a\n\n* - c\n:::§\n\ntail"
+same HTML table, no blank line [table]
+  base "<table>\n<tr><td>a</td></tr>\n<tr><td>b</td></tr>\n</table>§\n\ntail"
+  head "<table>\n<tr><td>a</td></tr>\n<tr><td>b</td></tr>\n</table>§\n\ntail"
+same HTML table, no blank line [htmlTable]
+  base "<table>\n<tr><td>a</td></tr>\n<tr><td>b</td></tr>\n</table>§\n\ntail"
+  head "<table>\n<tr><td>a</td></tr>\n<tr><td>b</td></tr>\n</table>§\n\ntail"
+same HTML table, no blank line [tableCaption]
+  base "<table>\n<tr><td>a</td></tr>\n<tr><td>b</td></tr>\n</table>§\n\ntail"
+  head "<table>\n<tr><td>a</td></tr>\n<tr><td>b</td></tr>\n</table>§\n\ntail"
+DIFF HTML table, no blank line [mermaid]
+  base "<table>\n<tr><td>a§</td></tr>\n<tr><td>b</td></tr>\n</table>\n\ntail"
+  head "<table>\n<tr><td>a</td></tr>\n<tr><td>b</td></tr>\n</table>§\n\ntail"
+DIFF HTML table with a blank line, caret above it [table]
+  base "<table>\n<tr><td>a§</td></tr>\n\n<tr><td>b</td></tr>\n</table>\n\ntail"
+  head "<table>\n<tr><td>a</td></tr>§\n\n<tr><td>b</td></tr>\n</table>\n\ntail"
+DIFF HTML table with a blank line, caret above it [htmlTable]
+  base "<table>\n<tr><td>a§</td></tr>\n\n<tr><td>b</td></tr>\n</table>\n\ntail"
+  head "<table>\n<tr><td>a</td></tr>§\n\n<tr><td>b</td></tr>\n</table>\n\ntail"
+DIFF HTML table with a blank line, caret above it [tableCaption]
+  base "<table>\n<tr><td>a§</td></tr>\n\n<tr><td>b</td></tr>\n</table>\n\ntail"
+  head "<table>\n<tr><td>a</td></tr>§\n\n<tr><td>b</td></tr>\n</table>\n\ntail"
+DIFF HTML table with a blank line, caret above it [mermaid]
+  base "<table>\n<tr><td>a§</td></tr>\n\n<tr><td>b</td></tr>\n</table>\n\ntail"
+  head "<table>\n<tr><td>a</td></tr>§\n\n<tr><td>b</td></tr>\n</table>\n\ntail"
+DIFF HTML table with a blank line, caret below it [table]
+  base "<table>\n<tr><td>a</td></tr>\n\n<tr><td>b§</td></tr>\n</table>\n\ntail"
+  head "<table>\n<tr><td>a</td></tr>\n\n<tr><td>b</td></tr>\n</table>§\n\ntail"
+DIFF HTML table with a blank line, caret below it [htmlTable]
+  base "<table>\n<tr><td>a</td></tr>\n\n<tr><td>b§</td></tr>\n</table>\n\ntail"
+  head "<table>\n<tr><td>a</td></tr>\n\n<tr><td>b</td></tr>\n</table>§\n\ntail"
+DIFF HTML table with a blank line, caret below it [tableCaption]
+  base "<table>\n<tr><td>a</td></tr>\n\n<tr><td>b§</td></tr>\n</table>\n\ntail"
+  head "<table>\n<tr><td>a</td></tr>\n\n<tr><td>b</td></tr>\n</table>§\n\ntail"
+DIFF HTML table with a blank line, caret below it [mermaid]
+  base "<table>\n<tr><td>a</td></tr>\n\n<tr><td>b§</td></tr>\n</table>\n\ntail"
+  head "<table>\n<tr><td>a</td></tr>\n\n<tr><td>b</td></tr>\n</table>§\n\ntail"
+DIFF HTML table with a blank line, in a list [table]
+  base "- x\n\n  <table>\n  <tr><td>a§</td></tr>\n\n  <tr><td>b</td></tr>\n  </table>\n\ntail"
+  head "- x\n\n  <table>\n  <tr><td>a</td></tr>\n\n  <tr><td>b</td></tr>\n  </table>§\n\ntail"
+DIFF HTML table with a blank line, in a list [htmlTable]
+  base "- x\n\n  <table>\n  <tr><td>a§</td></tr>\n\n  <tr><td>b</td></tr>\n  </table>\n\ntail"
+  head "- x\n\n  <table>\n  <tr><td>a</td></tr>\n\n  <tr><td>b</td></tr>\n  </table>§\n\ntail"
+DIFF HTML table with a blank line, in a list [tableCaption]
+  base "- x\n\n  <table>\n  <tr><td>a§</td></tr>\n\n  <tr><td>b</td></tr>\n  </table>\n\ntail"
+  head "- x\n\n  <table>\n  <tr><td>a</td></tr>\n\n  <tr><td>b</td></tr>\n  </table>§\n\ntail"
+DIFF HTML table with a blank line, in a list [mermaid]
+  base "- x\n\n  <table>\n  <tr><td>a§</td></tr>\n\n  <tr><td>b</td></tr>\n  </table>\n\ntail"
+  head "- x\n\n  <table>\n  <tr><td>a</td></tr>\n\n  <tr><td>b</td></tr>\n  </table>§\n\ntail"
+DIFF HTML table indented cells and blank line [table]
+  base "<table>\n  <thead>\n    <tr><th>a§</th></tr>\n  </thead>\n\n  <tbody>\n    <tr><td>b</td></tr>\n  </tbody>\n</table>\n\ntail"
+  head "<table>\n  <thead>\n    <tr><th>a</th></tr>\n  </thead>§\n\n  <tbody>\n    <tr><td>b</td></tr>\n  </tbody>\n</table>\n\ntail"
+DIFF HTML table indented cells and blank line [htmlTable]
+  base "<table>\n  <thead>\n    <tr><th>a§</th></tr>\n  </thead>\n\n  <tbody>\n    <tr><td>b</td></tr>\n  </tbody>\n</table>\n\ntail"
+  head "<table>\n  <thead>\n    <tr><th>a</th></tr>\n  </thead>§\n\n  <tbody>\n    <tr><td>b</td></tr>\n  </tbody>\n</table>\n\ntail"
+DIFF HTML table indented cells and blank line [tableCaption]
+  base "<table>\n  <thead>\n    <tr><th>a§</th></tr>\n  </thead>\n\n  <tbody>\n    <tr><td>b</td></tr>\n  </tbody>\n</table>\n\ntail"
+  head "<table>\n  <thead>\n    <tr><th>a</th></tr>\n  </thead>§\n\n  <tbody>\n    <tr><td>b</td></tr>\n  </tbody>\n</table>\n\ntail"
+DIFF HTML table indented cells and blank line [mermaid]
+  base "<table>\n  <thead>\n    <tr><th>a§</th></tr>\n  </thead>\n\n  <tbody>\n    <tr><td>b</td></tr>\n  </tbody>\n</table>\n\ntail"
+  head "<table>\n  <thead>\n    <tr><th>a</th></tr>\n  </thead>§\n\n  <tbody>\n    <tr><td>b</td></tr>\n  </tbody>\n</table>\n\ntail"
