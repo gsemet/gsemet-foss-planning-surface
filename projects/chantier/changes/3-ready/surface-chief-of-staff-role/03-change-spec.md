@@ -23,7 +23,7 @@ that wakes it on the important events only.
 
 ## Decisions (the user's, or settled on the user's behalf in the answers)
 
-The numbers up to D21 are shared with the first CR's specification; D22 to D25 are this CR's own.
+The numbers up to D21 are shared with the first CR's specification; D22 to D28 are this CR's own.
 The decisions on the rename alone are left to the first CR.
 
 - **D1**: The Chief of Staff is a multi-project role, the user's deputy and entry point. It never
@@ -75,15 +75,26 @@ The decisions on the rename alone are left to the first CR.
   gives the measured cost of one such wake and their number per day.
 - **D25**: Started in a code checkout that declares a planning surface, the Chief of Staff's brief
   stops with one line that names the surface's folder as the place to start it.
+- **D26**: Every time the Chief of Staff names something to the user, it gives its link: the
+  conversation of the Site Manager (or other session) concerned, and the CR, issue, pull request or
+  batch. This holds for a report, an event, a question and a relayed answer, the short ones included.
+- **D27**: It never names something by its number or id alone. Each time, a few words say which
+  project it is and what the item is about, so that the user needs no memory of an earlier message.
+- **D28**: When the user asks where things stand ("état des lieux", "où en est-on", "status", or the
+  same in other words and in any language), it reads the data again and reports on **every** project
+  of the surface, one with no change included: what waits for the user first, then what runs, what
+  is queued and what is blocked. It never answers from an earlier report.
 
 ## The role
 
 ### What it does
 
-- It answers "where does everything stand?" for all the projects of the surface, from the data
-  behind the Board's "All projects" page, and links to that page.
+- It answers "where does everything stand?" for all the projects of the surface (D28), from the data
+  behind the Board's "All projects" page, read again at each question, and links to that page.
 - It tells the user each important event (D2, D22), with the project, the CR or batch, and the link
   to act on.
+- In all it says to the user, each item comes with its links and a few words of context (D26, D27).
+  Where a host gives no link to a session, it names that session by its title.
 - When the user asks, it checks the strategic direction (D19): it compares the projects' work with
   what the user says in that session and with the backlog priorities, and says what drifts. It never
   does so on its own. It advises; the user decides.
@@ -339,6 +350,17 @@ C31, and C35 and above, are this CR's own. Tests stay few, parametrized and with
 `AGENTS.md`. Each check of a shipped file reads that file at the head under test.
 
 ### Before the merge, in the PR
+
+How it reports:
+
+- **C40**: Quiz, the Chief of Staff: asked about a CR, a PR or a batch, and told an event, its answer
+  holds the link of the item and of the conversation concerned, and names the project and the
+  subject in words, never a bare number (D26, D27).
+- **C41**: Quiz, the Chief of Staff: asked "état des lieux", "où en est-on" or "status" after an
+  earlier report, it reads the data again and reports every project, an unchanged one included, what
+  waits for the user first (D28).
+- **C42**: The data the Chief of Staff reads for the whole surface gives, for each item it can name,
+  what D26 and D27 need: its title, its link and the session concerned where the host records one.
 
 The watch and the Board:
 

@@ -1,0 +1,6 @@
+test(render): guard previews that failed with an error
+
+Documents with context tags or wikilinks that once stopped the preview with an
+error stay covered, so that failure cannot come back unnoticed.
+
+Assisted-by: Claude:Sonnet-5.6

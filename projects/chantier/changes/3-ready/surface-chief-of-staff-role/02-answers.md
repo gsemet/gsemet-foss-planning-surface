@@ -31,3 +31,13 @@ Fixes to apply:
 - Q2: each new ask that needs the user is told once, read or not.
 
 Change only what these two answers change.
+
+## How the Chief of Staff reports to the user, 2026-12-30
+
+The user, to the session that follows the surface's steering sessions today (quoted as typed, in French):
+
+- "Il faut que tu me donnes les liens vers chaque conversation à chaque fois. Pareil pour les tickets ou issues, sinon je ne m'en sors pas." (Every time: a link to each conversation, and to each ticket or issue.)
+- "Pareil, toujours me rappeler un minimum de contexte pour que je sache de quoi tu me parles." (Always a minimum of context, so that the user knows what is being talked about.)
+- "Il faut que quand je dise état des lieux, ou où en est-on, ou status, tu fasses un topo actualisé d'où en est chacun." (Asked for the state of things, give an up-to-date account of where each one stands.)
+
+The user asked that these be included in this CR. They are D26 to D28 of the specification.
