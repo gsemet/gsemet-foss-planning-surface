@@ -17,6 +17,7 @@ flowchart LR
 
 - The check is split into modules under `src/core/render/`; the earlier logic is moved, not changed.
 - A second reading runs after it and can only refuse more. It follows the way PlantUML reads a diagram's lines, and reuses the existing messages and bounds.
+- A local copy of a library that builds names while it runs is still drawn.
 - `SwRS-MDOKFSTUDIO-DIAG-048`, the security evidence page and the PlantUML user page are updated.
 
 ## Impacts
@@ -34,8 +35,8 @@ Grade: 1
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passes on de0b0ca43
-- [x] Review: approved at de0b0ca43
+- [x] Local gates: `just check` passes on 5b61255ae
+- [x] Review: approved at 5b61255ae
 - [ ] CI green
 
 ## Human decisions
