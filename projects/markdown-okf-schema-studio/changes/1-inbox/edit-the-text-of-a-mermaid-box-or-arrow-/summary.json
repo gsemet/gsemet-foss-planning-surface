@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Edit the text of a Mermaid box or arrow label from the preview",
+  "summary": "Specification written for 1.19.0, batch-16: pick a Mermaid box or arrow label in the preview and edit its text in place, never its structure, plus a clip in three beats. Six questions are open: gesture, boxes that show their id, empty text, .mmd files, threads, the clip's agent.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "b3964039130bf6b3a73e34c6ca250b30639ca99dc6ccbf72778245141105e1bf",
+    "02-answers.md": "60b373a647a3fd9ca94cd9d271dedf805e9094e3c63aa1fba7feabf3eb65a6f5",
+    "03-change-spec.md": "1b7a607736daa208ebd9a5ceeaae89fe0276fbc8b51e411a1d9c09faecf5b7f9",
+    "intake/request.md": "7cc92d5abbe26aab18bb63951410cf88ee1a0d37eb99f7896d8a9a50631dc45f"
+  },
+  "summarized": "2026-12-30T21:13:27Z"
+}
