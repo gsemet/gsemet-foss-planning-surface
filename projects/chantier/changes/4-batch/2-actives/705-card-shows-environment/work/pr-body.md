@@ -6,8 +6,10 @@ With a batch running on several machines, the Kanban did not say which change re
 
 - On the Kanban, a card whose change request runs on another machine shows its name at the bottom right, after the state icon and the cost, with a tooltip. A card with no name runs on the Board's machine. A long name is cut with an ellipsis. The compact view is unchanged.
 - A new help topic, `add-machine`, walks a user through registering a machine on T3 Code, linking to T3 Code's documentation.
-- A command run from a logged-in machine no longer prints a path of the Board's plugin folder.
+- The `batch:` line of a command run from a logged-in machine no longer prints a path of the Board's plugin folder. With a Board running, the `server:` line of `status` still does.
 - A revoked read key of the Board is refused even when the new key is written within the same clock tick as the old one.
+
+No screenshot: the browser cannot start on the machine that checked this change (system libraries missing).
 
 ## Blast radius
 
@@ -22,6 +24,10 @@ Grade: 2
 
 ## Known gaps
 
+- On a logged-in machine, `status` still names the Board's plugin folder on its `server:` line, a path that may hold a user name. To fix before merging.
+- **UNVERIFIED:** the look of the card, its long-name ellipsis included: no browser capture was possible.
+- **UNVERIFIED:** the card on a running Board that holds this change.
+- **UNVERIFIED:** the `scenario` run on Windows.
 - The "Linked machines" label in the guide comes from the first set-up of a machine, not from a T3 Code page.
 - Other caches of the CLI also detect a change by size and modification time, so a same-size write within one clock tick could go unseen there. They are left unchanged: outside this change's scope.
 
@@ -53,9 +59,9 @@ Users see the machine on the Kanban and get a guide to add one. Developers on a 
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Local gates at `c6a9628`: None: the PR's CI is the pre-push gate
-- [ ] Evidence: before at `78bc076`, after at `c6a9628`
+- [ ] Evidence: none, no browser capture was possible at `c6a9628`
 - [x] Review: approved at `c6a9628`
-- [ ] Verified at `c6a9628`
+- [ ] Verified at `c6a9628`: not verified, one path still leaks (see Known gaps)
 - [ ] CI green at `c6a9628`
 
 </details>
