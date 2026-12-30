@@ -1,0 +1,47 @@
+## Summary
+
+A reader of the preview can already click a box or an arrow of a Mermaid diagram and comment on it, but to fix a typo in its text they had to find it in the source. Now they can double-click the element, edit the text in place, and the diagram is redrawn.
+
+## Deliverables
+
+Double-click a box or a labelled arrow of a flowchart, sequence, class, state or entity-relationship diagram, type, press Enter.
+
+```mermaid
+sequenceDiagram
+    participant Page as Preview page
+    participant Session as Extension session
+    participant Planner as Text edit planner
+    Page->>Session: previewDiagramTextEdit (block lines, element, new text)
+    Session->>Planner: document, element, new text
+    Planner-->>Session: text edits, or a reason to refuse
+    Session-->>Page: previewDiagramTextEditResult
+```
+
+## Changes
+
+- A new planner in the core writes the label alone, adds quotes or entities where the diagram grammar needs them, keeps ids, shapes and styles, and refuses an edit that would change any other element.
+- A new page module opens a one-line field over the element on a double-click, whether comments are shown, hidden or turned off.
+- One request and one answer message, handled by a new session handler; the write is one undo step that also updates the stored target of the comment threads on the element.
+- User documentation: a section in the Mermaid guide, linked from the review comments guide.
+
+## Impacts
+
+- A double-click on a box or a labelled arrow of a diagram opens a text field. A single click behaves as before. There is no button for it.
+- A label written over several source lines, or longer than 2000 characters, opens no field. A sequence participant whose name holds a space and has no alias cannot take a label: the save is refused with a message.
+
+## Blast radius
+
+Grade: 2. It writes into the document from the preview and touches the diagram pick and thread code; a revert of the commits restores the previous behaviour.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Requirements: SwRS added and amended, markers in code and tests, `just requirements-update`
+- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates
+- [ ] Review
+- [ ] CI green
+
+## Known gaps
+
+- The short feature clip and its GIF in the Mermaid guide are not made yet: the storyboard waits for the maintainer's approval.
