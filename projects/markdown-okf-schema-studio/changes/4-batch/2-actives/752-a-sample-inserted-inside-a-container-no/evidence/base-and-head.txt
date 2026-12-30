@@ -1,0 +1,27 @@
+CR-752: where the sample goes, on the base modules and with the change (2026-12-30).
+`cut` = written at the caret, `after` = written after the whole text. Both actions: mermaid, math display.
+The base is editActionHelpers and tableEditActions of HEAD, transpiled over the build output.
+
+C1 rows (in the order of BLOCKS in test/page/modules/sampleInsertion.test.ts)    base   head
+list item                                                                        cut    after
+quote with continuation lines                                                    cut    after
+GitHub alert                                                                     cut    after
+fenced code                                                                      cut    after
+indented code                                                                    cut    after
+{code-block}                                                                     cut    after
+{mermaid}                                                                        cut    after
+$$ math                                                                          cut    after
+\begin{align}                                                                    cut    after
+HTML block                                                                       cut    after
+HTML comment                                                                     cut    after
+definition list                                                                  cut    after
+pipe table                                                                       cut    after
+footnote definition                                                              cut    after
+
+C6 shapes
+list with <br>, then heading                                                     cut    after
+list with <div>, then heading                                                    cut    after
+list with <br>, then underlined heading                                          cut    after
+
+sampleInsertion.test.ts against the base modules: 12 pass, 17 fail. With the change: 29 pass.
+C5: on the base, the seven wrapping results of the test pass; its first failure is in the non-wrapping actions.
