@@ -46,7 +46,18 @@ The owner's review is requested: two sentences of `StRS-MDOKFSTUDIO-REVIEW-002`,
 
 A visible change: outlines, the **Comment** button, highlights and badges now appear on PlantUML diagrams, with the same look as on Mermaid. Before, a PlantUML diagram offered only the whole-diagram comment.
 
-Pictures, light and dark, follow the verification.
+Before and after, at 68d5de9 and 78337cd (the change before its rebases onto `main`):
+
+| Before | After |
+| --- | --- |
+| ![before-pick-message-light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/a651be8ee36b79f26511ba50f89ae9dcf3275356/before-pick-message-light.png)<br>A click on a message offers nothing (light). | ![after-pick-message-light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/a651be8ee36b79f26511ba50f89ae9dcf3275356/after-pick-message-light.png)<br>The message is outlined and offers Comment (light). |
+| ![before-pick-box-dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/a651be8ee36b79f26511ba50f89ae9dcf3275356/before-pick-box-dark.png)<br>A click on a component offers nothing (dark). | ![after-pick-box-dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/a651be8ee36b79f26511ba50f89ae9dcf3275356/after-pick-box-dark.png)<br>The component is outlined and offers Comment (dark). |
+
+After saving:
+
+| Light | Dark |
+| --- | --- |
+| ![after-commented-sequence-light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/a651be8ee36b79f26511ba50f89ae9dcf3275356/after-commented-sequence-light.png)<br>The commented message is highlighted. | ![after-commented-component-dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/a651be8ee36b79f26511ba50f89ae9dcf3275356/after-commented-component-dark.png)<br>The commented component is highlighted. |
 
 ## Human decisions
 
@@ -68,11 +79,11 @@ Shared code of comment threads and the preview's diagram picking. A plain `git r
 
 ## Test plan
 
-- [x] New or changed tests: core readers (including cost), session, Chromium page, visual and real VS Code scenarios; the real VS Code scenario has not run yet
+- [x] New or changed tests: core readers (including cost), session, Chromium page, visual and real VS Code scenarios; the real VS Code scenario passed in the heavy CI run at 78337cd
 - [x] Requirements: StRS and SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check` at f812bf5 passed every step but one new timing test, which failed under parallel load and was then hardened; at 78337cd the affected test files and static checks passed, and the full `just check` was not repeated
-- [x] Review: diff approved at f812bf5, the last changes committed as 78337cd
+- [x] Local gates: `just check` before the first push passed every step but one new timing test, which failed under parallel load and was then hardened; it was not repeated after the rebases, where the files they touched were compiled and tested one at a time
+- [x] Review: diff approved at b1374aa
 - [ ] CI green
 
 ## Known gaps
@@ -80,11 +91,11 @@ Shared code of comment threads and the preview's diagram picking. A plain `git r
 - **UNVERIFIED:** Only the built-in engine is checked. No real PlantUML JAR or `plantuml` command was run; with a JAR that counts lines differently, a click can land on a neighbouring element.
 - With a JAR and an `!include`, a box of the included file can be offered; its comment lands on the box of that name.
 - The engine can draw a diagram of 10 lines or more as the type of the previous drawing on the page. Then nothing is offered on it.
-- The real VS Code scenario has not run.
+- A link written in a false `!if` or `!ifdef` branch and drawn by a macro or an include between the same ends is offered, and its comment points at the line in the branch. A box first written in such a branch is not offered.
 - With `newpage`, participants first written on a later page are not offered.
 
 ## Internal references
 
-CR-733 comment-an-element-of-a-plantuml-box-and. Stacked on the pull request for diagrams kept in `.mmd` files (#891).
+CR-733 comment-an-element-of-a-plantuml-box-and. Built on the pull request for diagrams kept in `.mmd` files (#891), now merged.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
