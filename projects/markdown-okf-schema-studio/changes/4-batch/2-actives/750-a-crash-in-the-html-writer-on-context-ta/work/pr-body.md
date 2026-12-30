@@ -30,7 +30,7 @@ Grade: 1
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] No user-facing change, so no changelog line
 - [x] Local gates: `just check` passed at 3fe8b9a
-- [x] Review: approved at c7a6da7, committed as 37772e9, rebased without conflict to 3fe8b9a
+- [x] Review: approved at 3fe8b9a (carried from 37772e9 by a rebase without conflict)
 - [ ] CI green
 
 ## Autonomous decisions
