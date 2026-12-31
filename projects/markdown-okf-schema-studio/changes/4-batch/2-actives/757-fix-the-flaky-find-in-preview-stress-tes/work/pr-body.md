@@ -37,6 +37,6 @@ Grade: 1
 
 Known gaps:
 - The fix was not run in a real VS Code window, and the `stress` job does not run on pull requests: the proof is the heavy run of `main` before the version commit.
-- What replaces the frame is not proven. A replacement between an input the old page already took and its effect would still end red.
+- What replaces the frame is not proven. A replacement between an input the old page already took and its effect can still end red; an input sent again on the fresh page can also let the run pass.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
