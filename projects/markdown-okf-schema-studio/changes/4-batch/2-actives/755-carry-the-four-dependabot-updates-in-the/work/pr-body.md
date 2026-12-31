@@ -8,7 +8,7 @@ This carries the four open dependency updates (#915, #916, #917 and #918) in one
 |---|---|
 | Embedded sample (#915) | vite 8.4.5 to 8.4.6 |
 | Release workflow (#916) | softprops/action-gh-release 3.1.0 to 3.1.1 |
-| npm group (#917) | katex 0.19.4, vega 6.4.5, vega-interpreter 2.3.5, @stryker-mutator/core 10.3.0, ajv 8.21.0 |
+| npm group (#917, partly) | katex 0.19.4, vega 6.4.5, vega-interpreter 2.3.5, @stryker-mutator/core 10.3.0, ajv 8.21.0 |
 | Python group (#918) | commitizen 4.21.2, plugin-scanner 3.63.0 |
 
 The frontmatter check now behaves like this:
@@ -22,7 +22,7 @@ The frontmatter check now behaves like this:
 | `required: [constructor]`, field not written | accepted | reported as missing |
 | `properties.constructor: {type: string}`, field not written | type error | nothing |
 | `$ref` to a definition named `constructor` that does not exist | accepted anything | unresolved, like any missing definition |
-| a written `__proto__` field named by `properties` or a dependency | ignored | checked like any other field |
+| a written `__proto__` field named by `properties` or a dependency | ignored, or the schema refused as invalid | checked like any other field |
 | a schema key named `__proto__` | the schema could be refused as invalid | kept as an ordinary key |
 
 ## Changes
@@ -44,6 +44,7 @@ Grade: 2
 
 ## Known gaps
 
+- #917 was updated after this work started and now proposes vega 6.4.6 and vega-interpreter 2.3.6; this pull request still carries 6.4.5 and 2.3.5. Do not close #917 as superseded until they are carried.
 - A reference from one schema file to a definition in another, such as `base.yaml#/$defs/x`, resolves to nothing; this is older than this change.
 - A field named `__proto__` listed in `tooltip_shows_fields` or `preview_shows_fields` is not shown; this is older than this change.
 
