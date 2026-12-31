@@ -5,10 +5,11 @@ A batch stopped for hours at night: a question form kept messages from the Site 
 ## Deliverables
 
 - Rounds 4 and 5 (`max_rounds` + 2) are given at once, their Coder on the role's `escalation:` model. The "rounds exception" is gone.
-- A small fix that blocks delivery: the Foreman asks for one repair change (`order add --repair`) and, after 20 minutes with no answer, adds it alone (`--asked`). It is placed first in the chain.
+- A small fix that blocks delivery: the Foreman asks the Site Manager for one repair change (its yes is `order add --repair`) and, after 20 minutes with no answer, adds it alone (`--asked`). It is placed first in the chain.
 - A chained change starts once the one below is approved and verified at its pushed head, without waiting for its CI.
 - While a batch runs, the Site Manager asks in text, not with a question form.
 - The two steering cards state that a step that delivers the batch and can be undone is decided and reported, not asked. The Foreman may raise the slots by one, then put them back.
+- The Site Manager restarts a Chantier Board that is down, as it listened, and says so.
 
 **Board batch page: rounds read out of 5 instead of 3**
 
@@ -58,7 +59,7 @@ Grade: 2
 - The CLI does not refuse an own repair add after the Site Manager's "no" (an order note); the card says to abide by it. The add checks no budget; `take` does.
 - With no `escalation:` line, `round` still says the Coder starts on that line; the rule then gives the ordinary model and a note.
 - The pictures of `docs/views.md` still show rounds as `1/3`.
-- A chained start fires only when CI turns red or is unread after a verdict (a re-run, a carried verdict, or during the closing), since CI is read before the verification.
+- The chained start waits for no CI, but a Driver reads CI before the verification: it gets ahead of a green CI only where CI turns red or is unread after a verdict (a re-run, a carried verdict); otherwise it saves the closing, or the time the one below stays blocked.
 - The Board restart rule asks for the last `--host` and `--port`; no command prints them after a clean stop.
 - Between the user dropping a verified change and it being cancelled, a chained change can still be taken on the dropped branch.
 - Seen in the code, not run: the idle-slot accounting could count as takeable a change that `take` refuses, when the one below carries a departed change.
@@ -80,6 +81,8 @@ Grade: 2
 - Rounds 4 and 5 at once on the escalation model; past the fifth the grant stays the user's.
 - The Foreman decides alone what only unblocks work, asking the Site Manager first; merging, publishing, dropping and deleting stay the user's.
 - Never stop for a minor decision: push each PR as far as it can go without asking.
+
+- Confirmed by the user: the Site Manager counts as blocked after 20 minutes with no answer; the repair change for a shared red check goes at the bottom of the stack and is started; a chained change does not wait for the CI below; questions during a batch are asked in text.
 
 ## Impacts
 
