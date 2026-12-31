@@ -20,13 +20,19 @@ ROLES = (
 ).split()
 
 
+EXTRA = {
+    "retro-critic": ["--points", str(flow.SCRATCH / "points.md")],
+    "demo-driver": ["--kind", "batch", "--crs", "CR-103", "--commit", "HEAD", "--record-cr", "CR-103"],
+}
+
+
 def brief(which: str, role: str, units: list[str]) -> tuple[int | None, str]:
     checkout = flow.BASE if which == "base" else flow.HEAD
     name = "chief-of-staff" if which == "base" and role == "site-manager" else role
     why = ""
     for unit in ["", *units]:
         done = subprocess.run(
-            [str(flow.PYTHON), "-m", "chantier", "brief", name, *([unit] if unit else [])],
+            [str(flow.PYTHON), "-m", "chantier", "brief", name, *([unit] if unit else []), *EXTRA.get(role, [])],
             cwd=flow.PROJ, env=flow.environment(checkout, "s-old"), capture_output=True, text=True,
             encoding="utf-8", timeout=120,
         )
