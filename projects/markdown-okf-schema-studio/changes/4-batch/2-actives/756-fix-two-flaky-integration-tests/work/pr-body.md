@@ -67,7 +67,7 @@ Grade: 1
 - [x] Changelog: no user-facing change
 - [x] Local gates: `just check` passed before the first push; TypeScript and the static checks passed on the
   last changes
-- [x] Review: approved at 31c8f473b before the commit, committed as 646f90b
+- [x] Review: approved, committed as 0ec8ab8
 - [ ] CI green
 
 ## Autonomous decisions
