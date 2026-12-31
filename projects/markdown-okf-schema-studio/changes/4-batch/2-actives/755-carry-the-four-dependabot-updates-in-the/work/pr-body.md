@@ -1,0 +1,52 @@
+## Summary
+
+This carries the four open dependency updates (#915, #916, #917 and #918) in one pull request, stacked on the js-yaml update. The update of the npm group failed the unit tests: its newer schema validator, used as the reference for the frontmatter check, showed that fields named like a built-in member of an object (`constructor`, `toString`, `__proto__`) were judged wrongly. That is fixed here.
+
+## Deliverables
+
+| Update | Versions |
+|---|---|
+| Embedded sample (#915) | vite 8.4.5 to 8.4.6 |
+| Release workflow (#916) | softprops/action-gh-release 3.1.0 to 3.1.1 |
+| npm group (#917) | katex 0.19.4, vega 6.4.5, vega-interpreter 2.3.5, @stryker-mutator/core 10.3.0, ajv 8.21.0 |
+| Python group (#918) | commitizen 4.21.2, plugin-scanner 3.63.0 |
+
+The frontmatter check now behaves like this:
+
+| Schema and document | Before | After |
+|---|---|---|
+| `unevaluatedProperties`, undeclared field `constructor` | accepted | judged like any other field |
+| `const` or `enum`, value with a field `toString` | the check stopped with an error | compared field by field |
+| `uniqueItems`, `__proto__` twice | accepted | duplicate reported |
+| `not` with a `$dynamicRef` and a `const` | the `const` was ignored | the `const` applies |
+
+## Changes
+
+- The lock files come from npm and uv. They differ from the four update branches only by js-yaml 4.3.3 (kept from the base) and the wording of one equivalent platform marker.
+- `src/core/frontmatter/jsonSchema/`: sets of property names have no prototype, deep equality calls only real `valueOf` and `toString` functions, and `$dynamicRef` no longer skips its sibling keywords.
+- `THIRD-PARTY-NOTICES.md` follows the fast-deep-equal version.
+
+## Impacts
+
+Math and Vega charts render with newer patch versions. The frontmatter check can now report a problem on a document that passed before. No other visual change.
+
+## Blast radius
+
+The dependency updates touch rendering, the release workflow and the security scan; each can be reverted with a plain `git revert`, and the fix must be reverted together with the npm update.
+
+Grade: 2
+
+## Known gaps
+
+- `required`, `properties` and `dependencies` still count inherited member names as present, as the reference validator does.
+
+## Test plan
+
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates:
+- [ ] Review
+- [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
