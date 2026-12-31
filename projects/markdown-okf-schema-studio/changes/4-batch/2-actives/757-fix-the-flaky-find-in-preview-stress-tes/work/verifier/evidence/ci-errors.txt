@@ -1,0 +1,8 @@
+run 53008891218: 2026-12-31T17:48:59.4690023Z failed: real-input/stress: stress round 2/11, scenario find-in-preview: locator.getAttribute: Frame was detached
+run 53014319638: 2026-12-31T18:24:17.2746002Z failed: real-input/stress: stress round 6/11, scenario find-in-preview: locator.click: Frame was detached
+run 53014319638: 2026-12-31T18:24:17.2746651Z Call log:
+run 53014319638: 2026-12-31T18:24:17.2747014Z   - waiting for locator('[data-sphinx-preview-edit-toggle]')
+run 53014319638: 2026-12-31T18:24:17.2748363Z     - locator resolved to <button type="button" title="Edit mode" data-edit-mode="off" aria-pressed="false" data-tooltip="Edit mode" aria-label="Toggle edit mode" data-sphinx-preview-edit-toggle="">…</button>
+run 53014319638: 2026-12-31T18:24:17.2749493Z   - attempting click action
+run 53014319638: 2026-12-31T18:24:17.2750112Z     - waiting for element to be visible, enabled and stable
+run 53014319638: 2026-12-31T18:24:17.2750375Z 
