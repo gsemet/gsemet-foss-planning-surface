@@ -1,4 +1,45 @@
-# CR-751 rebase on origin/main (9108e58b3)
+# CR-751 rebase on origin/main (dc84f3805)
+rebase: done; 3 commits replayed, head 1afa4b336, no merge commit, nothing pushed
+gate: `just check` NOT run (the coordinator's order); run instead on 1afa4b336: `just dev`, `npx tsc -p .`,
+  the plantUml and writingSkill tests (167 pass, 0 fail), `check:limits`, `check:boundaries`,
+  `just requirements-lint`: all exit 0
+open: none
+
+## CHANGELOG.md (commit 1 of 3)
+All three new lines of main kept, then the CR-751 line, then the older lines. No line of main is missing.
+
+## src/core/render/plantUmlIncludes.ts, imports (commit 1 of 3)
+Both kept: main's import of the include line pattern, and the CR's imports of its new modules. The
+type import the CR dropped stays dropped.
+
+## src/core/render/plantUmlIncludes.ts, constants (commit 1 of 3)
+Neither copy kept, because each side had moved one constant out of this file:
+- the include line pattern: main moved it, unchanged, to plantUmlIncludeLine.ts, shared with the
+  reading of diagram elements. The check of the lines as written now uses that one;
+- the sprite line pattern: the CR moved it, unchanged, to plantUmlLineReads.ts.
+main made no other change to the file-read logic, so nothing else had to move into the CR's modules.
+
+## requirements/tiers/log.md, docs/user/plantuml.md (auto-merged, read)
+Every entry of main is there, with the CR's; the blank lines are right.
+
+## Is the text PlantUML receives still the text judged? Yes
+- In plantUmlRenderer.ts the same `source` goes to the check and then to the JAR or command. main did not
+  change that file, nor anything under src/session, src/host-vscode, src/host-api or src/node-services.
+- The comment features read the diagram's text and the drawing; they add no mark and rewrite nothing before
+  PlantUML runs. This is from reading the code; PlantUML was not run.
+- The strict reading keeps its own, wider include pattern (plantUmlCommands.ts); not merged with main's.
+
+## Commit count
+The order said 4 commits; the branch had 3 over its old base (de0b0ca43, 5b61255ae, d22ac7dc2). All 3 are
+replayed, with message and trailer; `git range-diff` shows commits 2 and 3 identical.
+
+## Other checks
+- main's PlantUML comment tests (core and session) and diagramTarget: 75 pass, 0 fail.
+- `check:exports` and `check:markers`: pass.
+
+---
+
+# Earlier rebase, on 9108e58b3 (kept as written)
 rebase: done; CR commit amended, head de0b0ca43d8680eb1ad420370ebab12940acd9a3
 gate: `just check` on de0b0ca43, clean tree: PASS (exit 0)
 open: none
