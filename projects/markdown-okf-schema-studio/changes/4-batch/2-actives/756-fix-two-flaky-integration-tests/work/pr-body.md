@@ -34,12 +34,12 @@ const hold = walk.holdRenders(); // edit, wait for the new value,
   attempts, 5 on the undo and 3 on the save, the first on 2026-12-29, after previews started their first
   render at once; the job of run 52984961041 failed on both attempts. The test now waits for the source
   editor to have the focus, checks that the effect is still absent, acts, asks again after 2 seconds within
-  the same 20 second limit, waits for the page highlight and the group unlock, and names the focused part in
+  the same 20 second limit, waits for the page highlight and the group unlock and names the focused part in
   its timeout message. No assertion is removed and no timeout is raised.
 - **Changed frontmatter value test.** Cause: it expected the table patch, 300 ms after an edit, to come
   before the next render, which waits longer only when the previous render was slow. In CI it failed with
   the page already rendered again (3 renders seen, 2 expected). The acceptance test and its simulated-host
-  twin now hold the render.
+  twin now hold the render; the acceptance test first waits for the preview to be idle, so that a second render on open cannot land late.
 - A test hook, `holdRendersForTests`, delays the start of a build. It does nothing unless a test calls it.
 
 ## Impacts
@@ -55,11 +55,11 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] Changed tests (the failures they address are intermittent in CI, so they do not fail every time on the previous code)
 - [x] Requirements: no behaviour change
 - [x] Changelog: no user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates: `just check` passed at 6768842
+- [x] Review: approved at c8d52b250 before the commit, committed as 6768842
 - [ ] CI green
 
 ## Autonomous decisions
@@ -71,3 +71,9 @@ Grade: 1
 
 - The focus theft was not observed directly: no focus trace exists in the failed CI runs, and it was not
   reproduced locally. The cause rests on the CI history and on the editor's and the test's code.
+
+## Internal references
+
+CR-756 (batch-16).
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

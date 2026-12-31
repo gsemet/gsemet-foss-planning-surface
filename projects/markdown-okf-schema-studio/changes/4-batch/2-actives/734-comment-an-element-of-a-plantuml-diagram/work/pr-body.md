@@ -40,8 +40,8 @@ flowchart LR
 The reviewer gets an outline and a **Comment** button on the elements of a `.puml` diagram. A plain click on an element
 no longer opens the file.
 
-The same diagram written in the document (top) and kept in a `.puml` file (bottom). Before is `1afa4b3`, after is
-`23e14bb` (no product file changed since).
+The same diagram written in the document (top) and kept in a `.puml` file (bottom). The pictures were taken before the
+branch was rebased; they still show what this change does.
 
 | | Before | After |
 | --- | --- | --- |
@@ -61,10 +61,9 @@ Grade: 2
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check` ran once: every step passed but `unit`, with one failing test (the count of visual
-      scenarios); it is fixed and its tests pass. The full `just check` was not run again.
-- [x] Review: approved at 23e14bb; the one later test-only commit was reviewed and approved before it was made.
-- [ ] CI green: at 294980d the `visual` job is cancelled at its 12-minute limit (see Known gaps).
+- [x] Local gates: `just check` passed at 40d536d, before the last rebase.
+- [x] Review: approved at 9f0ce51.
+- [x] CI green: every pull request check passes at 9f0ce51.
 
 ## Autonomous decisions
 
@@ -72,16 +71,19 @@ Grade: 2
   on the way is fixed with a small change and a test.
 - Two requirements were corrected to what a reasonable product does: a comment shows its badge on a diagram that is
   not available, not only on one that fails to draw; a `.puml` file no longer offers nothing.
+- The page tests of the `.puml` diagrams run in the second visual job, because the first one no longer had room for
+  them within its time limit. No time limit was raised.
 
 ## Known gaps
 
-- No real PlantUML JAR or `plantuml` command was run; a test program stands in.
-- **The `visual` job does not finish within its 12-minute limit at 294980d**, in the pull request checks and in the
-  real VS Code run 52976789007. It passed at 23e14bb in 10.5 minutes; the new browser tests add about a minute.
-- The real VS Code acceptance job `acceptance (diagrams)` passes at 294980d.
+- No real PlantUML JAR or `plantuml` command was run. A test program stands in.
+- The real VS Code run at 9f0ce51 is not green. Only `acceptance (lifecycle-sync)` failed (run 52994796051), in a test
+  this change does not touch; `main` has shown the same failure (run 52261775744). The `.puml` steps passed.
+- The first visual job has little time to spare. It took 11 minutes 24 seconds of its 12 at 9f0ce51.
+- `just check` was not run again after the last rebase. The pull request checks cover that head.
 
 ## Internal references
 
-CR-734, batch-16; stacked on the branch of CR-751.
+CR-734, batch-16; stacked on the branch of CR-751 (which now holds CR-753).
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
