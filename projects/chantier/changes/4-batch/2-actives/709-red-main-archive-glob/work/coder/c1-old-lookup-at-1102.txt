@@ -1,0 +1,17 @@
+# C1: clock pinned at 2026-12-31T11:02:00Z, lookup not yet changed (`next`, `*{n}-*`), base dfb40f9f.
+# Command (from the worktree root), exit code 1; venv setup lines removed, machine paths as <worktree>:
+# uv run --locked --group dev pytest -q --tb=short -k cannot_price skills/chantier/scripts/cli/tests/test_open_empty_batch.py
+FF                                                                      [100%]
+================================== FAILURES ===================================
+_ test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown[case0] _
+<worktree>\skills\chantier\scripts\cli\tests\test_open_empty_batch.py:278: in test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown
+    assert (
+E   AssertionError: assert ('The final cost is unknown; no figure was recorded.' in '# CR-101 Held\n\n✅ merged · batch-01\n\n**Now:** Merged: its PR/MR.\n**Next:** Nothing.\n\n## Progress\n\n\n## Docume...s and open questions\n\n- None.\n\n## Cost\n\n$0.50, the last figure recorded, not final: the final cost is unknown.\n')
+_ test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown[case1] _
+<worktree>\skills\chantier\scripts\cli\tests\test_open_empty_batch.py:278: in test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown
+    assert (
+E   AssertionError: assert ('The final cost is unknown; no figure was recorded.' in '# CR-101 Held\n\n✅ merged · batch-01\n\n**Now:** Merged: its PR/MR.\n**Next:** Nothing.\n\n## Progress\n\n\n## Docume...s and open questions\n\n- None.\n\n## Cost\n\n$0.50, the last figure recorded, not final: the final cost is unknown.\n')
+=========================== short test summary info ===========================
+FAILED skills/chantier/scripts/cli/tests/test_open_empty_batch.py::test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown[case0]
+FAILED skills/chantier/scripts/cli/tests/test_open_empty_batch.py::test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown[case1]
+2 failed, 13 deselected in 7.11s
