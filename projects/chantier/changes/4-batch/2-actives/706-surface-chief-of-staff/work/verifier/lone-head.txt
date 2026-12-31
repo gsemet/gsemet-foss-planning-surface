@@ -1,0 +1,593 @@
+== LONE
+docs/demo/projects/shop-api/changes/4-batch/batch.json:25: "chief_transcript": "0e9a4c63-18d5-4b7a-b2f1-6d3c7a8e9f20",
+docs/demo/projects/shop-api/changes/4-batch/batch.json:26: "chief_transcripts": [
+evals/kit/audit.py:129: CHIEFS = ("the Site Manager", "the Chief of Staff")
+evals/kit/audit.py:130: PROMPT = re.compile(rf"^chantier (?P<role>[a-z][a-z0-9-]*) for (?P<what>CR-\d+|the stack|{'|'.join(CHIEFS)})\b")
+evals/kit/audit.py:973: reviews = {a.role for a in agents if a.role and a.what not in CHIEFS and a.role not in DRIVERS | WORKERS}
+evals/kit/audit.py:1000: by_steering = a.role in DRIVERS or a.what in CHIEFS
+evals/kit/behaviour.py:69: CHIEF_SKILLS = {"chantier:site-manager": "site-manager", "site-manager": "site-manager",
+evals/kit/behaviour.py:392: run.skill_role = CHIEF_SKILLS.get(str(args.get("skill")))
+evals/kit/dry_run.py:247: "CLAUDE_CODE_ENTRYPOINT": "claude-desktop", "CLAUDE_CODE_SESSION_ID": "uuid-chief",
+evals/kit/dry_run.py:1082: kinds = {"own": ("retro-critic", audit.CHIEFS[0], good),
+evals/kit/dry_run.py:1083: "saved": ("retro-critic", audit.CHIEFS[1], good.replace(f"for {audit.CHIEFS[0]}", f"for {audit.CHIEFS[1]}", 1)),
+evals/kit/dry_run.py:1083: "saved": ("retro-critic", audit.CHIEFS[1], good.replace(f"for {audit.CHIEFS[0]}", f"for {audit.CHIEFS[1]}", 1)),
+evals/kit/dry_run.py:1083: "saved": ("retro-critic", audit.CHIEFS[1], good.replace(f"for {audit.CHIEFS[0]}", f"for {audit.CHIEFS[1]}", 1)),
+evals/kit/dry_run.py:1084: "form": ("retro-critic", audit.CHIEFS[0], good.replace("for the Site Manager", "about the retro", 1)),
+evals/kit/dry_run.py:1085: "card": ("retro-critic", audit.CHIEFS[0], good.replace("-retro-critic.md", "-coder.md")),
+hooks/register.test.tsx:313: ['batch chief_transcript', 'batch', { chief_transcript: 'sess-1' }],
+hooks/register.test.tsx:313: ['batch chief_transcript', 'batch', { chief_transcript: 'sess-1' }],
+hooks/register.test.tsx:314: ['batch chief_transcripts', 'batch', { chief_transcripts: ['sess-1'] }],
+hooks/register.test.tsx:314: ['batch chief_transcripts', 'batch', { chief_transcripts: ['sess-1'] }],
+hooks/register.test.tsx:341: w.put(BATCH_OF('other'), { chief_transcripts: ['sess-1'] })
+hooks/register.tsx:343: const BATCH_IDS = ['foreman', 'foreman_transcript', 'chief_transcript']
+hooks/register.tsx:344: const BATCH_LISTS = ['foreman_transcripts', 'chief_transcripts']
+scenario/README.md:346: test_cost_reading.py::test_the_chief_lines_and_a_model_with_no_price) (test:
+scenario/run_scenario.py:395: "CLAUDE_CODE_SESSION_ID": "uuid-chief",  # the Site Manager's session
+scenario/run_scenario.py:2720: sw.chantier("foreman", "set", "uuid-chief", "--epoch", 1, "--batch", a_batch)
+scenario/run_scenario.py:2724: sw.chantier("foreman", "set", "uuid-chief", "--epoch", 1, "--batch", b_batch, project="other")
+scenario/run_scenario.py:2921: "[Remote] Proj", "--link", "link-z", env={"CLAUDE_CODE_SESSION_ID": "uuid-chief-b"})
+scenario/run_scenario.py:2995: sw.chantier("foreman", "set", "uuid-chief", "--epoch", 1, "--batch", c_batch, project="third")
+scenario/run_scenario.py:3060: env={"CLAUDE_CODE_SESSION_ID": "uuid-chief-b"})
+scenario/run_scenario.py:3389: chief = {"CLAUDE_CODE_SESSION_ID": "uuid-chief", **quick}
+scenario/run_scenario.py:3389: chief = {"CLAUDE_CODE_SESSION_ID": "uuid-chief", **quick}
+scenario/run_scenario.py:3390: sw.chantier("seat", "take", "sess-c", env=chief)
+scenario/run_scenario.py:3393: theirs = BoardProc(sw, "--project", "demo", "watch", cwd=sw.surface, env=chief)
+scenario/run_scenario.py:3469: sw.chantier("foreman", "set", "uuid-chief", "--epoch", 1, "--batch", data["id"])
+scenario/run_scenario.py:3759: sw.chantier("foreman", "set", "uuid-chief", "--epoch", 1, "--batch", batch)
+scenario/run_scenario.py:3923: sw.chantier("foreman", "set", "uuid-chief", "--epoch", 1)
+scenario/run_scenario.py:4146: steering = sw.root / "claude-projects" / slug / "uuid-chief.jsonl"
+scenario/run_scenario.py:4148: main("foreman", "transcript", "uuid-chief", "--epoch", 1)
+scenario/run_scenario.py:4198: sw.chantier("foreman", "set", "uuid-chief", "--epoch", 1)
+scenario/run_scenario.py:4359: sw.chantier("foreman", "set", "uuid-chief", "--epoch", 1, "--batch", batch)
+scenario/run_scenario.py:4434: sw.chantier("foreman", "set", "uuid-chief", "--epoch", 1, "--batch", batch)
+scenario/run_scenario.py:4548: sw.chantier("foreman", "set", "uuid-chief", "--epoch", 1, "--batch", d["id"])
+scenario/run_scenario.py:4743: w.chantier("foreman", "set", "uuid-chief", "--epoch", 1)
+scenario/run_scenario.py:4744: w.chantier("foreman", "transcript", "uuid-chief", "--epoch", 1)
+scenario/run_scenario.py:4753: chief = w.root / "claude-projects" / slug / "uuid-chief.jsonl"  # the Site Manager's transcript
+scenario/run_scenario.py:4753: chief = w.root / "claude-projects" / slug / "uuid-chief.jsonl"  # the Site Manager's transcript
+scenario/run_scenario.py:4754: chief.parent.mkdir(parents=True, exist_ok=True)
+scenario/run_scenario.py:4755: chief.write_text(json.dumps({"type": "assistant", "timestamp": datetime.now(timezone.utc).strftime(
+scenario/run_scenario.py:5247: b_env = {"CLAUDE_CODE_SESSION_ID": "uuid-chief-b"}
+scenario/run_scenario.py:5257: and seat["transcript"] == "uuid-chief", str(seat))
+scenario/run_scenario.py:5268: d["chief_transcript"] == "uuid-chief-b"
+scenario/run_scenario.py:5268: d["chief_transcript"] == "uuid-chief-b"
+scenario/run_scenario.py:5269: and d["chief_transcripts"] == ["uuid-chief", "uuid-chief-b"], str(d))
+scenario/run_scenario.py:5269: and d["chief_transcripts"] == ["uuid-chief", "uuid-chief-b"], str(d))
+scenario/run_scenario.py:5269: and d["chief_transcripts"] == ["uuid-chief", "uuid-chief-b"], str(d))
+scenario/run_scenario.py:5273: w.chantier("foreman", "set", "uuid-chief-b", "--epoch", 1, env=b_env)
+scenario/run_scenario.py:5274: w.chantier("foreman", "transcript", "uuid-chief-b", "--epoch", 1, env=b_env)
+scenario/run_scenario.py:5285: for name in ("uuid-chief", "uuid-chief-b"):  # each Site Manager session has its own file
+scenario/run_scenario.py:5285: for name in ("uuid-chief", "uuid-chief-b"):  # each Site Manager session has its own file
+scenario/run_scenario.py:5355: chief = w.root / "claude-projects" / slug / "uuid-chief.jsonl"
+scenario/run_scenario.py:5355: chief = w.root / "claude-projects" / slug / "uuid-chief.jsonl"
+scenario/run_scenario.py:5356: kept = chief.read_text(encoding="utf-8") if chief.is_file() else None
+scenario/run_scenario.py:5356: kept = chief.read_text(encoding="utf-8") if chief.is_file() else None
+scenario/run_scenario.py:5357: sub = chief.with_suffix("") / "subagents"
+scenario/run_scenario.py:5423: w.chantier("foreman", "set", "uuid-chief", "--epoch", 1)
+scenario/run_scenario.py:5424: w.chantier("foreman", "transcript", "uuid-chief", "--epoch", 1)
+scenario/run_scenario.py:5425: edit(created=t0, foreman_claims=[{"transcript": "uuid-chief", "since": t1}])
+scenario/run_scenario.py:5568: chief.write_text(
+scenario/run_scenario.py:5696: os.utime(chief, None)  # the Site Manager's own session is written by the very call that closes
+scenario/run_scenario.py:5702: "own transcript, which ends on a tool call", "transcript uuid-chief agent-agent-1 "
+scenario/run_scenario.py:5703: "still runs" in w.last_stderr and "transcript uuid-chief still" not in w.last_stderr
+scenario/run_scenario.py:5704: and "transcript uuid-chief cannot" not in w.last_stderr, w.last_stderr)
+scenario/run_scenario.py:5706: os.utime(chief, None)
+scenario/run_scenario.py:5718: w.chantier("foreman", "set", "uuid-chief", "--epoch", 1)
+scenario/run_scenario.py:5719: w.chantier("foreman", "transcript", "uuid-chief", "--epoch", 1)
+scenario/run_scenario.py:5720: edit(created=t0, foreman_claims=[{"transcript": "uuid-chief", "since": t1}])
+scenario/run_scenario.py:5727: foreman_file = chief.with_name("uuid-foreman.jsonl")  # the Foreman's own, seeded in this unit
+scenario/run_scenario.py:5734: and [c["transcript"] for c in d["foreman_claims"]] == ["uuid-chief", "uuid-foreman"]
+scenario/run_scenario.py:5756: chief.write_text(msg("c-out", at(-30)) + msg("c-s1", at(10)) + msg("c-s2", later_stamp),
+scenario/run_scenario.py:5760: w.chantier("foreman", "set", "uuid-chief", "--epoch", 3)
+scenario/run_scenario.py:5761: code, out = w.chantier("foreman", "transcript", "uuid-chief", "--epoch", 3)
+scenario/run_scenario.py:5769: and [c["transcript"] for c in d["foreman_claims"]] == ["uuid-chief", "uuid-foreman",
+scenario/run_scenario.py:5770: "uuid-chief"], str(d))
+scenario/run_scenario.py:5797: os.utime(chief, None)
+scenario/run_scenario.py:5834: w.chantier("foreman", "set", "uuid-chief", "--epoch", 2)
+scenario/run_scenario.py:5835: code, out = w.chantier("foreman", "transcript", "uuid-chief", "--epoch", 2)
+scenario/run_scenario.py:5857: chief.unlink()
+scenario/run_scenario.py:5859: chief.write_text(kept, encoding="utf-8")
+scenario/run_scenario.py:6603: os.utime(main.with_name("uuid-chief.jsonl"), None)
+scenario/run_scenario.py:7681: chief = w.root / "claude-projects" / slug / "uuid-live.jsonl"
+scenario/run_scenario.py:7682: chief.parent.mkdir(parents=True, exist_ok=True)
+scenario/run_scenario.py:7683: chief.write_text(json.dumps({"type": "assistant", "timestamp": datetime.now(timezone.utc).strftime(
+scenario/run_scenario.py:7686: sub = chief.with_suffix("") / "subagents"  # a Driver of the first CR and its worker
+scenario/run_scenario.py:7785: with chief.open("a", encoding="utf-8") as f:
+scenario/run_scenario.py:7820: with chief.open("a", encoding="utf-8") as f:  # a record with no timestamp, then a stamped one
+scenario/run_scenario.py:7857: chief.unlink()
+scenario/run_scenario.py:7972: chief = w.root / "claude-projects" / slug / "uuid-ctx.jsonl"
+scenario/run_scenario.py:7973: sub = chief.with_suffix("") / "subagents"
+scenario/run_scenario.py:7975: chief.write_text("{}\n", encoding="utf-8")
+scenario/run_scenario.py:12547: chief = main.with_name("uuid-chief.jsonl")  # the Site Manager: an earlier subject, then now
+scenario/run_scenario.py:12547: chief = main.with_name("uuid-chief.jsonl")  # the Site Manager: an earlier subject, then now
+scenario/run_scenario.py:12548: chief.write_text(earlier + msg("c1", "claude-sonnet-5-5", 300))
+scenario/run_scenario.py:13054: copilot = {"CHANTIER_HOST": "copilot", "COPILOT_AGENT_SESSION_ID": "uuid-chief"}
+scenario/run_scenario.py:13091: w.chantier("foreman", "set", "uuid-chief", "--epoch", 1, "--batch", other_batch, project="other")
+scenario/run_scenario.py:13113: w.chantier("foreman", "set", "uuid-chief", "--epoch", 1)
+scenario/run_scenario.py:13114: w.chantier("foreman", "transcript", "uuid-chief", "--epoch", 1)
+scenario/run_scenario.py:13223: chief = w.root / "claude-projects" / slug / "uuid-chief.jsonl"  # the session's own transcript
+scenario/run_scenario.py:13223: chief = w.root / "claude-projects" / slug / "uuid-chief.jsonl"  # the session's own transcript
+scenario/run_scenario.py:13224: chief.parent.mkdir(parents=True, exist_ok=True)
+scenario/run_scenario.py:13225: chief.write_text(json.dumps({"type": "assistant", "timestamp": datetime.now(timezone.utc).strftime(
+scenario/run_scenario.py:13504: w.chantier("foreman", "set", "uuid-chief-surface", "--epoch", 1)
+scenario/run_scenario.py:13748: w.chantier("foreman", "set", "uuid-chief", "--epoch", 1)
+scenario/run_scenario.py:14122: w.chantier("foreman", "set", "uuid-chief", "--epoch", 1)
+skills/chantier/references/topics/direct-mode-switch.md:4: 2. Pre-check, before anything is stopped: compare this session's transcript id (the host row says where it is, `$CHANTIER host own-session-id`) with the batch record's `c
+skills/chantier/scripts/cli/src/chantier/board/cost_trend.py:15: from chantier.commands.cost.shares import chief_share
+skills/chantier/scripts/cli/src/chantier/board/cost_trend.py:24: def _chief_told(rec: dict[str, Any]) -> dict[str, Any]:
+skills/chantier/scripts/cli/src/chantier/board/cost_trend.py:29: return got["chief"]
+skills/chantier/scripts/cli/src/chantier/board/cost_trend.py:35: return chief_share(
+skills/chantier/scripts/cli/src/chantier/board/cost_trend.py:56: """`{orchestration, chief}`, each `{delta, since, floor}` (this share minus the previous
+skills/chantier/scripts/cli/src/chantier/board/cost_trend.py:59: none: dict[str, dict[str, Any] | None] = {"orchestration": None, "chief": None}
+skills/chantier/scripts/cli/src/chantier/board/cost_trend.py:69: "chief": _delta(now["chief"], _chief_told(prior), since),
+skills/chantier/scripts/cli/src/chantier/board/cost_trend.py:69: "chief": _delta(now["chief"], _chief_told(prior), since),
+skills/chantier/scripts/cli/src/chantier/board/cost_trend.py:69: "chief": _delta(now["chief"], _chief_told(prior), since),
+skills/chantier/scripts/cli/src/chantier/board/costs.py:12: from chantier.commands.cost.chief import chief_read
+skills/chantier/scripts/cli/src/chantier/board/costs.py:12: from chantier.commands.cost.chief import chief_read
+skills/chantier/scripts/cli/src/chantier/board/costs.py:42: chief_read(repo, d),
+skills/chantier/scripts/cli/src/chantier/board/dashboard_records.py:80: """The record's `cost_receipt.shares` (orchestration and chief), each checked; `None` for a
+skills/chantier/scripts/cli/src/chantier/board/dashboard_records.py:85: got = {k: _share_of(found.get(k)) for k in ("orchestration", "chief")}
+skills/chantier/scripts/cli/src/chantier/clients/web/DESIGN.md:340: | `--spend-chief`        | `#a3a7af`                                                                                                                                      
+skills/chantier/scripts/cli/src/chantier/clients/web/DESIGN.md:340: | `--spend-chief`        | `#a3a7af`                                                                                                                                      
+skills/chantier/scripts/cli/src/chantier/clients/web/DESIGN.md:341: | `--spend-hatch`        | `#d6d9de`                                                                                                                                      
+skills/chantier/scripts/cli/src/chantier/clients/web/DESIGN.md:342: | `--spend-hatch-bg`     | `#f6f7f8`                                                                                                                                      
+skills/chantier/scripts/cli/src/chantier/clients/web/DESIGN.md:343: | `--spend-over`         | `var(--bad-ink)`                                                                                                                               
+skills/chantier/scripts/cli/src/chantier/clients/web/css/tokens.css:156: --spend-chief: #a3a7af;
+skills/chantier/scripts/cli/src/chantier/clients/web/css/views/costs-models.css:123: .spend .sp-row.chief {
+skills/chantier/scripts/cli/src/chantier/clients/web/css/views/costs-models.css:132: background: var(--c, var(--spend-chief));
+skills/chantier/scripts/cli/src/chantier/clients/web/js/i18n/en-batch.js:91: 'batch.tl_lead_chief': 'Site Manager',
+skills/chantier/scripts/cli/src/chantier/clients/web/js/i18n/en-costs.js:44: 'costs.receipt_chief_steer': 'Site Manager, steering',
+skills/chantier/scripts/cli/src/chantier/clients/web/js/i18n/en-costs.js:90: 'costs.money_chief': 'Site Manager, outside the budget',
+skills/chantier/scripts/cli/src/chantier/clients/web/js/i18n/en-costs.js:91: 'costs.money_chief_what': 'grill and specifications',
+skills/chantier/scripts/cli/src/chantier/clients/web/js/i18n/en-costs.js:92: 'costs.money_chief_what_steer': 'grill and specifications, steering',
+skills/chantier/scripts/cli/src/chantier/clients/web/js/i18n/en-costs.js:98: 'costs.share_chief': 'Site Manager',
+skills/chantier/scripts/cli/src/chantier/clients/web/js/i18n/fr-batch.js:91: 'batch.tl_lead_chief': 'Site Manager',
+skills/chantier/scripts/cli/src/chantier/clients/web/js/i18n/fr-costs.js:44: 'costs.receipt_chief_steer': 'Site Manager, steering',
+skills/chantier/scripts/cli/src/chantier/clients/web/js/i18n/fr-costs.js:91: 'costs.money_chief': 'Site Manager, hors budget',
+skills/chantier/scripts/cli/src/chantier/clients/web/js/i18n/fr-costs.js:92: 'costs.money_chief_what': 'grill et spécifications',
+skills/chantier/scripts/cli/src/chantier/clients/web/js/i18n/fr-costs.js:93: 'costs.money_chief_what_steer': 'grill et spécifications, steering',
+skills/chantier/scripts/cli/src/chantier/clients/web/js/i18n/fr-costs.js:99: 'costs.share_chief': 'Site Manager',
+skills/chantier/scripts/cli/src/chantier/clients/web/js/model/shares.js:8: export const SHARES = ['orchestration', 'chief'];
+skills/chantier/scripts/cli/src/chantier/clients/web/js/model/spend-by.js:3: //   { state, line, span, budget, over, segments, rows, chief, note }.
+skills/chantier/scripts/cli/src/chantier/clients/web/js/model/spend-by.js:60: function chiefRow(r) {
+skills/chantier/scripts/cli/src/chantier/clients/web/js/model/spend-by.js:103: chief: chiefRow(r),
+skills/chantier/scripts/cli/src/chantier/clients/web/js/model/spend-by.js:103: chief: chiefRow(r),
+skills/chantier/scripts/cli/src/chantier/clients/web/js/views/batch-timeline-lead.js:37: const name = batch.steering === 'direct' ? t('batch.tl_lead_chief') : steeringWord(batch);
+skills/chantier/scripts/cli/src/chantier/clients/web/js/views/costs-models.js:61: function chief(c) {
+skills/chantier/scripts/cli/src/chantier/clients/web/js/views/costs-models.js:62: const what = t(c.steering ? 'costs.money_chief_what_steer' : 'costs.money_chief_what');
+skills/chantier/scripts/cli/src/chantier/clients/web/js/views/costs-models.js:62: const what = t(c.steering ? 'costs.money_chief_what_steer' : 'costs.money_chief_what');
+skills/chantier/scripts/cli/src/chantier/clients/web/js/views/costs-models.js:64: return html`<div class="sp-row chief"><i class="sw"></i><span class="sp-logo"></span><span class="sp-name">${t('costs.money_chief')} <span class="sp-v">${what}</span></sp
+skills/chantier/scripts/cli/src/chantier/clients/web/js/views/costs-models.js:64: return html`<div class="sp-row chief"><i class="sw"></i><span class="sp-logo"></span><span class="sp-name">${t('costs.money_chief')} <span class="sp-v">${what}</span></sp
+skills/chantier/scripts/cli/src/chantier/clients/web/js/views/costs-models.js:73: return html`<p class="sp-line">${s.line}</p>${bar(s)}${axis(s)}<div class="sp-rows">${s.rows.map((x) => row(x, by))}${chief(s.chief)}</div>`;
+skills/chantier/scripts/cli/src/chantier/clients/web/js/views/costs-models.js:73: return html`<p class="sp-line">${s.line}</p>${bar(s)}${axis(s)}<div class="sp-rows">${s.rows.map((x) => row(x, by))}${chief(s.chief)}</div>`;
+skills/chantier/scripts/cli/src/chantier/clients/web/js/views/costs-receipt.js:138: ...(o.out.steering ? [[t('costs.receipt_chief_steer'), o.out.steering]] : []),
+skills/chantier/scripts/cli/src/chantier/commands/batch_status.py:22: from chantier.commands.cost.chief import chief_line
+skills/chantier/scripts/cli/src/chantier/commands/batch_status.py:22: from chantier.commands.cost.chief import chief_line
+skills/chantier/scripts/cli/src/chantier/commands/batch_status.py:132: chief_line(repo, b.record),
+skills/chantier/scripts/cli/src/chantier/commands/brief.py:55: from chantier.commands.session_title import chief_title, session_title
+skills/chantier/scripts/cli/src/chantier/commands/brief.py:68: chief_prompt_lines,
+skills/chantier/scripts/cli/src/chantier/commands/brief.py:246: def _chief_lines(repo: Repo, host: str) -> list[str]:
+skills/chantier/scripts/cli/src/chantier/commands/brief.py:253: *chief_prompt_lines(host, repo.root.as_posix(), None, read_starts(repo, host)[0]),
+skills/chantier/scripts/cli/src/chantier/commands/brief.py:299: title = session_title(repo, "💬", "Griller") if griller else chief_title(repo)
+skills/chantier/scripts/cli/src/chantier/commands/brief.py:300: lines = [*_chief_lines(repo, host), f"session title: {title}"]
+skills/chantier/scripts/cli/src/chantier/commands/brief_foreman.py:9: from chantier.commands.session_title import chief_title, foreman_title
+skills/chantier/scripts/cli/src/chantier/commands/brief_foreman.py:35: f"session title (the Site Manager, steering): {chief_title(repo)}",
+skills/chantier/scripts/cli/src/chantier/commands/close_cost.py:10: from chantier.commands.cost.chief import chief_line, chief_read
+skills/chantier/scripts/cli/src/chantier/commands/close_cost.py:10: from chantier.commands.cost.chief import chief_line, chief_read
+skills/chantier/scripts/cli/src/chantier/commands/close_cost.py:10: from chantier.commands.cost.chief import chief_line, chief_read
+skills/chantier/scripts/cli/src/chantier/commands/close_cost.py:35: chief = chief_read(repo, d, public=True)
+skills/chantier/scripts/cli/src/chantier/commands/close_cost.py:35: chief = chief_read(repo, d, public=True)
+skills/chantier/scripts/cli/src/chantier/commands/close_cost.py:40: chief, passed_meta = meta, True
+skills/chantier/scripts/cli/src/chantier/commands/close_cost.py:41: summary = [f"Spent: unknown: {cause}", *chief_line(repo, d, chief)]
+skills/chantier/scripts/cli/src/chantier/commands/close_cost.py:41: summary = [f"Spent: unknown: {cause}", *chief_line(repo, d, chief)]
+skills/chantier/scripts/cli/src/chantier/commands/close_cost.py:42: return [], summary, unread_receipt(d, chief, cause), cause, passed_meta
+skills/chantier/scripts/cli/src/chantier/commands/close_cost.py:88: chief = chief_read(repo, d, public=public)  # the Site Manager's transcripts, read once
+skills/chantier/scripts/cli/src/chantier/commands/close_cost.py:88: chief = chief_read(repo, d, public=public)  # the Site Manager's transcripts, read once
+skills/chantier/scripts/cli/src/chantier/commands/close_cost.py:93: chief = meta
+skills/chantier/scripts/cli/src/chantier/commands/close_cost.py:100: d, rows, cost_groups(repo, batch, rows, "cr"), by_driver, chief_line(repo, d, chief)
+skills/chantier/scripts/cli/src/chantier/commands/close_cost.py:100: d, rows, cost_groups(repo, batch, rows, "cr"), by_driver, chief_line(repo, d, chief)
+skills/chantier/scripts/cli/src/chantier/commands/close_cost.py:105: cost_receipt(d, rows, by_driver, chief, driver_units(repo, d)),
+skills/chantier/scripts/cli/src/chantier/commands/closing.py:15: from chantier.commands.cost.chief import chief_line
+skills/chantier/scripts/cli/src/chantier/commands/closing.py:15: from chantier.commands.cost.chief import chief_line
+skills/chantier/scripts/cli/src/chantier/commands/closing.py:54: chief_line(repo, b.record),
+skills/chantier/scripts/cli/src/chantier/commands/cost/breakdown.py:236: chief: list[str],
+skills/chantier/scripts/cli/src/chantier/commands/cost/breakdown.py:245: *chief,
+skills/chantier/scripts/cli/src/chantier/commands/cost/breakdown.py:271: *chief,
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:22: from chantier.commands.cost.t3rows import CHIEF_THREAD, Windows, causes, claude_paths, merged
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:24: from chantier.core.records import BatchRecord, chief_sessions
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:46: def _chief_unknown(cause: str) -> list[str]:
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:75: class _Chief:
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:96: def _chief_session(
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:115: def _absorb(c: _Chief, whole: list[Any], since: list[Any], steered: list[Any]) -> None:
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:148: def steer_outside(c: _Chief) -> str | _Part | None:
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:160: def _chief_lines(c: _Chief) -> list[str]:
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:160: def _chief_lines(c: _Chief) -> list[str]:
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:195: CHIEF_UNREAD = "the Site Manager's session cannot be priced"
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:198: def chief_read(repo: Repo, d: BatchRecord, public: bool = False) -> _Chief | str:
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:198: def chief_read(repo: Repo, d: BatchRecord, public: bool = False) -> _Chief | str:
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:204: chiefs = chief_sessions(d)
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:204: chiefs = chief_sessions(d)
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:207: if not chiefs:
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:211: return (e.public or CHIEF_UNREAD) if public else str(e)
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:220: return _t3_chief(repo, d, chiefs, prices, cause)
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:220: return _t3_chief(repo, d, chiefs, prices, cause)
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:221: c = _Chief()
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:222: for uuid in chiefs:  # every Site Manager session of the batch, summed
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:225: parts = _chief_session(d, _claimed_windows(d, uuid), path, prices)
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:232: def _t3_chief(
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:235: chiefs: list[str],
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:238: ) -> _Chief | str:
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:243: found = [(u, *claude_paths(store, repo.session_root, u, CHIEF_THREAD)) for u in chiefs]
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:243: found = [(u, *claude_paths(store, repo.session_root, u, CHIEF_THREAD)) for u in chiefs]
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:246: c = _Chief(compactions_read=False)
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:253: _absorb(c, *_chief_session(d, windows, path, prices))
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:263: def chief_line(repo: Repo, d: BatchRecord, read: _Chief | str | None = None) -> list[str]:
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:263: def chief_line(repo: Repo, d: BatchRecord, read: _Chief | str | None = None) -> list[str]:
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:268: the steering line. `read` is `chief_read`'s, when the caller already has it."""
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:269: c = chief_read(repo, d) if read is None else read
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:271: return _chief_unknown(c)
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:273: return _chief_lines(c) + hints(sorted(unpriced))
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:280: def chief_outside(read: _Chief | str) -> dict[str, Any]:
+skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py:280: def chief_outside(read: _Chief | str) -> dict[str, Any]:
+skills/chantier/scripts/cli/src/chantier/commands/cost/command.py:18: from chantier.commands.cost.chief import chief_line, chief_read
+skills/chantier/scripts/cli/src/chantier/commands/cost/command.py:18: from chantier.commands.cost.chief import chief_line, chief_read
+skills/chantier/scripts/cli/src/chantier/commands/cost/command.py:18: from chantier.commands.cost.chief import chief_line, chief_read
+skills/chantier/scripts/cli/src/chantier/commands/cost/command.py:22: from chantier.commands.cost.shares import chief_text, driver_units, orchestration_text
+skills/chantier/scripts/cli/src/chantier/commands/cost/command.py:176: read = chief_read(repo, d)
+skills/chantier/scripts/cli/src/chantier/commands/cost/command.py:177: chief = chief_line(repo, d, read)
+skills/chantier/scripts/cli/src/chantier/commands/cost/command.py:177: chief = chief_line(repo, d, read)
+skills/chantier/scripts/cli/src/chantier/commands/cost/command.py:180: return cost_summary(d, rows, by_cr, cost_groups(repo, batch, rows, "driver"), chief)
+skills/chantier/scripts/cli/src/chantier/commands/cost/command.py:206: out += chief
+skills/chantier/scripts/cli/src/chantier/commands/cost/command.py:208: out.append(chief_text(got["chief"]))
+skills/chantier/scripts/cli/src/chantier/commands/cost/command.py:208: out.append(chief_text(got["chief"]))
+skills/chantier/scripts/cli/src/chantier/commands/cost/pricing.py:9: from chantier.core.records import BatchRecord, chief_sessions
+skills/chantier/scripts/cli/src/chantier/commands/cost/pricing.py:90: chief = uuid in chief_sessions(d)
+skills/chantier/scripts/cli/src/chantier/commands/cost/pricing.py:90: chief = uuid in chief_sessions(d)
+skills/chantier/scripts/cli/src/chantier/commands/cost/pricing.py:95: since = created if not chief and not out else (c.since or "")
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:1: """The figures of the Chantier Web's cost receipt, as data: what `cost_summary` and `chief_line`
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:15: from chantier.commands.cost.chief import _Chief, chief_outside
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:15: from chantier.commands.cost.chief import _Chief, chief_outside
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:15: from chantier.commands.cost.chief import _Chief, chief_outside
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:17: from chantier.commands.cost.shares import chief_share, orchestration_share, share, shares
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:26: chief: _Chief | str,
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:26: chief: _Chief | str,
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:31: out = chief_outside(chief)
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:31: out = chief_outside(chief)
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:40: chief_share(
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:45: isinstance(chief, _Chief) and bool(chief.missed),
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:45: isinstance(chief, _Chief) and bool(chief.missed),
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:45: isinstance(chief, _Chief) and bool(chief.missed),
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:50: def unread_receipt(d: BatchRecord, chief: _Chief | str, cause: str) -> dict[str, Any]:
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:50: def unread_receipt(d: BatchRecord, chief: _Chief | str, cause: str) -> dict[str, Any]:
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:53: return {**_unsteered(d, chief, cause), "unknown": [cause]}
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:56: def _unsteered(d: BatchRecord, chief: _Chief | str, none: str = NO_SESSION) -> dict[str, Any]:
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:56: def _unsteered(d: BatchRecord, chief: _Chief | str, none: str = NO_SESSION) -> dict[str, Any]:
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:65: **chief_outside(chief),
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:65: **chief_outside(chief),
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:66: "shares": _shares(d, [], chief, None, none),
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:74: chief: _Chief | str,
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:74: chief: _Chief | str,
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:79: parent link). `chief` is `chief_read`'s: a string (the cause) when the Site Manager's
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:79: parent link). `chief` is `chief_read`'s: a string (the cause) when the Site Manager's
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:84: return _unsteered(d, chief)
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:114: **chief_outside(chief),
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:114: **chief_outside(chief),
+skills/chantier/scripts/cli/src/chantier/commands/cost/receipt.py:115: "shares": _shares(d, rows, chief, units),
+skills/chantier/scripts/cli/src/chantier/commands/cost/sessions.py:28: chief_sessions,
+skills/chantier/scripts/cli/src/chantier/commands/cost/sessions.py:56: OWN_CHIEF = "Site Manager's own subagents"
+skills/chantier/scripts/cli/src/chantier/commands/cost/sessions.py:90: r["own"] = OWN_CHIEF if steering else OWN_FOREMAN
+skills/chantier/scripts/cli/src/chantier/commands/cost/sessions.py:103: steering = uuid in chief_sessions(d)  # a Site Manager's own steering window
+skills/chantier/scripts/cli/src/chantier/commands/cost/sessions.py:146: held.add(steering_windows(d, uuid), uuid in chief_sessions(d), claimed)
+skills/chantier/scripts/cli/src/chantier/commands/cost/shares.py:93: def chief_share(
+skills/chantier/scripts/cli/src/chantier/commands/cost/shares.py:127: def shares(orchestration: dict[str, Any], chief: dict[str, Any]) -> dict[str, dict[str, Any]]:
+skills/chantier/scripts/cli/src/chantier/commands/cost/shares.py:128: return {"orchestration": orchestration, "chief": chief}
+skills/chantier/scripts/cli/src/chantier/commands/cost/shares.py:128: return {"orchestration": orchestration, "chief": chief}
+skills/chantier/scripts/cli/src/chantier/commands/cost/shares.py:151: def chief_text(s: dict[str, Any]) -> str:
+skills/chantier/scripts/cli/src/chantier/commands/cost/t3rows.py:21: from chantier.core.records import BatchRecord, chief_sessions
+skills/chantier/scripts/cli/src/chantier/commands/cost/t3rows.py:31: CHIEF_THREAD = "the Site Manager's thread"
+skills/chantier/scripts/cli/src/chantier/commands/cost/t3rows.py:149: chiefs = chief_sessions(d)
+skills/chantier/scripts/cli/src/chantier/commands/cost/t3rows.py:149: chiefs = chief_sessions(d)
+skills/chantier/scripts/cli/src/chantier/commands/cost/t3rows.py:154: steering = uuid in chiefs
+skills/chantier/scripts/cli/src/chantier/commands/cost/t3rows.py:155: who = CHIEF_THREAD if steering else "the Foreman's thread"
+skills/chantier/scripts/cli/src/chantier/commands/host_move.py:13: from chantier.core.records import BatchRecord, chief_sessions
+skills/chantier/scripts/cli/src/chantier/commands/host_move.py:112: elif own_transcript(host) in chief_sessions(d):
+skills/chantier/scripts/cli/src/chantier/commands/issues_budget.py:17: TO_CHIEF = "send the Site Manager [issue-griller→site-manager] #{n}"
+skills/chantier/scripts/cli/src/chantier/commands/issues_budget.py:20: + TO_CHIEF
+skills/chantier/scripts/cli/src/chantier/commands/issues_budget.py:23: WARN = "next: " + TO_CHIEF + " budget-80 (help issues); say nothing of it on the issue"
+skills/chantier/scripts/cli/src/chantier/commands/issues_budget.py:24: RAISED = "next: " + TO_CHIEF + " raised, then answer the comments waiting"
+skills/chantier/scripts/cli/src/chantier/commands/msg.py:59: return "direct", autostart.kept(d.foreman_transcript or d.chief_transcript)
+skills/chantier/scripts/cli/src/chantier/commands/next_advice.py:48: return chief_view(repo, args.batch)
+skills/chantier/scripts/cli/src/chantier/commands/next_advice.py:98: def chief_view(repo: Repo, batch: str | None) -> list[str]:
+skills/chantier/scripts/cli/src/chantier/commands/opening.py:292: def _direct_needs_a_chief(args: argparse.Namespace, chief: str | None) -> None:
+skills/chantier/scripts/cli/src/chantier/commands/opening.py:292: def _direct_needs_a_chief(args: argparse.Namespace, chief: str | None) -> None:
+skills/chantier/scripts/cli/src/chantier/commands/opening.py:293: if args.direct and not chief:
+skills/chantier/scripts/cli/src/chantier/commands/opening.py:313: chief = own_transcript(host)
+skills/chantier/scripts/cli/src/chantier/commands/opening.py:314: _direct_needs_a_chief(args, chief)
+skills/chantier/scripts/cli/src/chantier/commands/opening.py:314: _direct_needs_a_chief(args, chief)
+skills/chantier/scripts/cli/src/chantier/commands/opening.py:318: data = new_record(args, host, settings, chief)
+skills/chantier/scripts/cli/src/chantier/commands/opening_record.py:68: chief: str | None,
+skills/chantier/scripts/cli/src/chantier/commands/opening_record.py:87: chief_transcript=chief,
+skills/chantier/scripts/cli/src/chantier/commands/opening_record.py:87: chief_transcript=chief,
+skills/chantier/scripts/cli/src/chantier/commands/opening_record.py:88: chief_transcripts=[chief] if chief else [],
+skills/chantier/scripts/cli/src/chantier/commands/opening_record.py:88: chief_transcripts=[chief] if chief else [],
+skills/chantier/scripts/cli/src/chantier/commands/opening_record.py:88: chief_transcripts=[chief] if chief else [],
+skills/chantier/scripts/cli/src/chantier/commands/rules.py:30: chief_prompt_lines,
+skills/chantier/scripts/cli/src/chantier/commands/rules.py:145: lines += chief_prompt_lines(host, repo.root.as_posix(), started_by, starts)
+skills/chantier/scripts/cli/src/chantier/commands/seat.py:24: from chantier.commands.session_title import chief_title
+skills/chantier/scripts/cli/src/chantier/commands/seat.py:29: from chantier.core.records import ClaimRecord, SeatRecord, chief_sessions
+skills/chantier/scripts/cli/src/chantier/commands/seat.py:145: chief = b.record.chief_transcript
+skills/chantier/scripts/cli/src/chantier/commands/seat.py:145: chief = b.record.chief_transcript
+skills/chantier/scripts/cli/src/chantier/commands/seat.py:146: if b.record.steering == "direct" and chief and value != chief:
+skills/chantier/scripts/cli/src/chantier/commands/seat.py:146: if b.record.steering == "direct" and chief and value != chief:
+skills/chantier/scripts/cli/src/chantier/commands/seat.py:149: elif b.record.steering == "foreman" and chief and value == chief:
+skills/chantier/scripts/cli/src/chantier/commands/seat.py:149: elif b.record.steering == "foreman" and chief and value == chief:
+skills/chantier/scripts/cli/src/chantier/commands/seat.py:202: if transcript != b.record.chief_transcript:
+skills/chantier/scripts/cli/src/chantier/commands/seat.py:203: _set_chief(b, transcript)
+skills/chantier/scripts/cli/src/chantier/commands/seat.py:208: def _set_chief(b: RenderedBatch, transcript: str) -> None:
+skills/chantier/scripts/cli/src/chantier/commands/seat.py:209: seen = chief_sessions(b.record)  # before the old one is replaced
+skills/chantier/scripts/cli/src/chantier/commands/seat.py:212: b.record.chief_transcript = transcript
+skills/chantier/scripts/cli/src/chantier/commands/seat.py:213: b.record.chief_transcripts = seen
+skills/chantier/scripts/cli/src/chantier/commands/seat.py:214: b.log("chief", None, transcript=transcript)
+skills/chantier/scripts/cli/src/chantier/commands/seat.py:245: title = chief_title(repo, args.env)
+skills/chantier/scripts/cli/src/chantier/commands/session_title.py:29: def chief_title(repo: Repo, env: str | None = None) -> str:
+skills/chantier/scripts/cli/src/chantier/core/records.py:227: chief_transcript: str | None = None
+skills/chantier/scripts/cli/src/chantier/core/records.py:228: chief_transcripts: list[str] = Field(default=[])
+skills/chantier/scripts/cli/src/chantier/core/records.py:361: def chief_sessions(d: BatchRecord) -> list[str]:
+skills/chantier/scripts/cli/src/chantier/core/records.py:363: only `chief_transcript`."""
+skills/chantier/scripts/cli/src/chantier/core/records.py:364: return list(d.chief_transcripts or ([d.chief_transcript] if d.chief_transcript else []))
+skills/chantier/scripts/cli/src/chantier/core/records.py:364: return list(d.chief_transcripts or ([d.chief_transcript] if d.chief_transcript else []))
+skills/chantier/scripts/cli/src/chantier/core/records.py:364: return list(d.chief_transcripts or ([d.chief_transcript] if d.chief_transcript else []))
+skills/chantier/scripts/cli/src/chantier/forge/autostart.py:175: _FOR_CHIEF = "watch: not running: for the Site Manager, "
+skills/chantier/scripts/cli/src/chantier/forge/autostart.py:177: NOT_RUNNING = _FOR_CHIEF + _THEN
+skills/chantier/scripts/cli/src/chantier/forge/autostart.py:178: TAKE_SEAT_FIRST = _FOR_CHIEF + "take the seat first ({cli} seat take <session id>), then " + _THEN
+skills/chantier/scripts/cli/src/chantier/forge/autostart.py:180: _FOR_CHIEF
+skills/chantier/scripts/cli/src/chantier/plugin_files.py:23: from chantier.skill_roles import chief_lines, role_descriptions, role_names, with_sessions
+skills/chantier/scripts/cli/src/chantier/plugin_files.py:251: CHIEF_SUBAGENT_LINE = re.compile(
+skills/chantier/scripts/cli/src/chantier/plugin_files.py:284: def chief_prompt_lines(
+skills/chantier/scripts/cli/src/chantier/plugin_files.py:292: return chief_lines(skill_dir(), root, started_by)
+skills/chantier/scripts/cli/src/chantier/plugin_files.py:296: m = CHIEF_SUBAGENT_LINE.search(text)
+skills/chantier/scripts/cli/src/chantier/rails_idle.py:11: from chantier.core.records import BatchRecord, chief_sessions
+skills/chantier/scripts/cli/src/chantier/rails_idle.py:75: repo.session_root, sessions, chief_sessions(d), held_agents(d), stack
+skills/chantier/scripts/cli/src/chantier/skill_roles.py:106: def chief_lines(skill: Path, root: str, started_by: str | None) -> list[str]:
+skills/chantier/scripts/cli/tests/batch_helpers.py:146: monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "uuid-chief")
+skills/chantier/scripts/cli/tests/cost_world.py:61: def chief(self) -> Path:
+skills/chantier/scripts/cli/tests/cost_world.py:62: return self.main.with_name("uuid-chief.jsonl")
+skills/chantier/scripts/cli/tests/cost_world.py:154: monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "uuid-chief")
+skills/chantier/scripts/cli/tests/cost_world.py:165: monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "uuid-chief")
+skills/chantier/scripts/cli/tests/cost_world.py:183: w.chief.write_text(earlier + msg("c1", 300))
+skills/chantier/scripts/cli/tests/dashboard_world.py:58: def shares(orchestration: Any, floor: bool = False, chief: int = 20) -> dict[str, Any]:
+skills/chantier/scripts/cli/tests/dashboard_world.py:62: "chief": {"pct": chief, "floor": False, "cause": None},
+skills/chantier/scripts/cli/tests/dashboard_world.py:62: "chief": {"pct": chief, "floor": False, "cause": None},
+skills/chantier/scripts/cli/tests/host_move_world.py:22: CHIEF = "thread-chief"
+skills/chantier/scripts/cli/tests/host_move_world.py:22: CHIEF = "thread-chief"
+skills/chantier/scripts/cli/tests/t3_world.py:26: STEER, CHIEF = "thread-steer", "thread-chief"
+skills/chantier/scripts/cli/tests/t3_world.py:26: STEER, CHIEF = "thread-steer", "thread-chief"
+skills/chantier/scripts/cli/tests/t3_world.py:100: set_host(repo, "t3code", chief_transcripts=[CHIEF])
+skills/chantier/scripts/cli/tests/t3_world.py:100: set_host(repo, "t3code", chief_transcripts=[CHIEF])
+skills/chantier/scripts/cli/tests/t3_world.py:104: (CHIEF, "claudeAgent", "uuid-chief"),
+skills/chantier/scripts/cli/tests/t3_world.py:104: (CHIEF, "claudeAgent", "uuid-chief"),
+skills/chantier/scripts/cli/tests/t3_world.py:113: w.transcript("uuid-chief", 1)
+skills/chantier/scripts/cli/tests/test_access.py:99: ({"session": "chief", "transcript": ME}, "", f"session {ME}: holds the seat of proj"),
+skills/chantier/scripts/cli/tests/test_access.py:101: {"session": "chief", "transcript": "cop-1"},
+skills/chantier/scripts/cli/tests/test_access.py:106: {"session": "chief", "transcript": "o", "link": "https://x/1"},
+skills/chantier/scripts/cli/tests/test_access.py:108: f"session {ME}: the seat is chief (https://x/1)",
+skills/chantier/scripts/cli/tests/test_access.py:111: {"session": "chief", "transcript": "o"},
+skills/chantier/scripts/cli/tests/test_access.py:113: f"session {ME}: the seat is chief (unknown)",
+skills/chantier/scripts/cli/tests/test_access.py:117: {"session": "chief", "transcript": ME},
+skills/chantier/scripts/cli/tests/test_access.py:119: "session none: the seat is chief (unknown)",
+skills/chantier/scripts/cli/tests/test_batch_end.py:82: @pytest.mark.parametrize("end", ["merged-chief", "merged-own", "released", "cancel", "drop"])
+skills/chantier/scripts/cli/tests/test_batch_end.py:96: "merged-chief": lambda: merge(chantier, last, own=False),
+skills/chantier/scripts/cli/tests/test_batch_end.py:113: if end in ("merged-chief", "merged-own", "released"):
+skills/chantier/scripts/cli/tests/test_board_dashboard.py:360: for r in history:  # only the chief share changes: nothing of the answer moves
+skills/chantier/scripts/cli/tests/test_board_dashboard.py:361: r["cost_receipt"]["shares"]["chief"] = {"pct": 55, "floor": True, "cause": "c"}
+skills/chantier/scripts/cli/tests/test_board_dashboard.py:375: ids=["no shares", "pct null", "wrong type", "no chief", "no cost", "cost zero"],
+skills/chantier/scripts/cli/tests/test_brief.py:314: chief = _norm(brief_path(_run(chantier, "site-manager", None, None)))
+skills/chantier/scripts/cli/tests/test_brief.py:316: assert title in _part(chief, "=== facts", "=== host rows: ")
+skills/chantier/scripts/cli/tests/test_brief_step.py:262: monkeypatch.setenv(TRANSCRIPT_VARS[on], "uuid-chief")
+skills/chantier/scripts/cli/tests/test_cli_runs.py:138: monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "uuid-chief")
+skills/chantier/scripts/cli/tests/test_cli_runs.py:145: monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "uuid-chief")
+skills/chantier/scripts/cli/tests/test_cli_units.py:18: from chantier.commands.cost.sessions import OWN_CHIEF
+skills/chantier/scripts/cli/tests/test_cli_units.py:81: own = row("b", None, own=OWN_CHIEF)  # `_cost_rows` marks the others
+skills/chantier/scripts/cli/tests/test_cli_units.py:82: assert (cost_kind(own), cost_label(own)) == ("Foreman", OWN_CHIEF)
+skills/chantier/scripts/cli/tests/test_cli_units.py:84: assert labels == [OWN_CHIEF, "Driver Explore", "Worker Explore"]
+skills/chantier/scripts/cli/tests/test_close_stopped_unreadable.py:19: from t3_world import CHIEF, STEER, t3_world
+skills/chantier/scripts/cli/tests/test_close_stopped_unreadable.py:23: NOW, CHIEF_ID = "uuid-now", "uuid-chief"
+skills/chantier/scripts/cli/tests/test_close_stopped_unreadable.py:23: NOW, CHIEF_ID = "uuid-now", "uuid-chief"
+skills/chantier/scripts/cli/tests/test_close_stopped_unreadable.py:219: (CHIEF_ID, f"agent-{DRIVER}"),
+skills/chantier/scripts/cli/tests/test_close_stopped_unreadable.py:222: ids=["meta-foreman-runs", "meta-driver-runs", "chief-meta-driver-runs", "no-meta"],
+skills/chantier/scripts/cli/tests/test_close_stopped_unreadable.py:236: write_record(world.repo, {**record(world.repo), "chief_transcripts": [CHIEF_ID]})
+skills/chantier/scripts/cli/tests/test_close_stopped_unreadable.py:236: write_record(world.repo, {**record(world.repo), "chief_transcripts": [CHIEF_ID]})
+skills/chantier/scripts/cli/tests/test_close_stopped_unreadable.py:237: world.transcript(CHIEF_ID, ENDED)
+skills/chantier/scripts/cli/tests/test_close_stopped_unreadable.py:245: data, _ = _archive(world.repo, world.tmp, NOW, CHIEF_ID)
+skills/chantier/scripts/cli/tests/test_close_stopped_unreadable.py:312: world.transcript(CHIEF_ID, ENDED)
+skills/chantier/scripts/cli/tests/test_close_stopped_unreadable.py:313: world.transcript(f"{CHIEF_ID}/subagents/agent-other", ENDED, meta="{")
+skills/chantier/scripts/cli/tests/test_close_stopped_unreadable.py:314: write_record(world.repo, {**record(world.repo), "chief_transcripts": [CHIEF_ID]})
+skills/chantier/scripts/cli/tests/test_close_stopped_unreadable.py:314: write_record(world.repo, {**record(world.repo), "chief_transcripts": [CHIEF_ID]})
+skills/chantier/scripts/cli/tests/test_close_stopped_unreadable.py:319: data, page = _archive(world.repo, world.tmp, NOW, CHIEF_ID)
+skills/chantier/scripts/cli/tests/test_close_stopped_unreadable.py:322: assert set(data["cost_receipt"]["shares"]) == {"orchestration", "chief"}  # kept whole
+skills/chantier/scripts/cli/tests/test_close_stopped_unreadable.py:343: data, _ = _archive(repo, tmp_path, STEER, CHIEF, "uuid-steer", "uuid-chief")
+skills/chantier/scripts/cli/tests/test_close_stopped_unreadable.py:343: data, _ = _archive(repo, tmp_path, STEER, CHIEF, "uuid-steer", "uuid-chief")
+skills/chantier/scripts/cli/tests/test_context_limits.py:10: from test_limits import _as_chief, _cli, _lay, _open
+skills/chantier/scripts/cli/tests/test_context_limits.py:58: _as_chief(monkeypatch)
+skills/chantier/scripts/cli/tests/test_context_limits.py:92: _as_chief(monkeypatch)
+skills/chantier/scripts/cli/tests/test_cost_copilot.py:22: CHIEF = [
+skills/chantier/scripts/cli/tests/test_cost_copilot.py:122: *CHIEF,
+skills/chantier/scripts/cli/tests/test_cost_copilot.py:138: *CHIEF,
+skills/chantier/scripts/cli/tests/test_cost_reading.py:49: CHIEF_STEERING = "Site Manager, steering the batch (outside the budget): "
+skills/chantier/scripts/cli/tests/test_cost_reading.py:50: CHIEF_GRILL = "Site Manager, grill and specifications with the user (outside the budget): "
+skills/chantier/scripts/cli/tests/test_cost_reading.py:70: assert out[-3] == CHIEF_STEERING + "unknown (1 calls without a time, not placed)"
+skills/chantier/scripts/cli/tests/test_cost_reading.py:71: assert out[-2] == CHIEF_GRILL + (
+skills/chantier/scripts/cli/tests/test_cost_reading.py:77: assert json.loads(world.state.read_text())["chief_transcript"] == "uuid-chief"
+skills/chantier/scripts/cli/tests/test_cost_reading.py:77: assert json.loads(world.state.read_text())["chief_transcript"] == "uuid-chief"
+skills/chantier/scripts/cli/tests/test_cost_reading.py:212: def check_the_chief_lines_add_up(world: CostWorld) -> None:
+skills/chantier/scripts/cli/tests/test_cost_reading.py:235: world.chief.write_text(
+skills/chantier/scripts/cli/tests/test_cost_reading.py:247: steer = next(ln for ln in out if ln.startswith(CHIEF_STEERING))
+skills/chantier/scripts/cli/tests/test_cost_reading.py:260: own = world.chief.with_suffix("") / "subagents"  # the Site Manager's own agents
+skills/chantier/scripts/cli/tests/test_cost_reading.py:338: def test_the_chief_lines_and_a_model_with_no_price(world: CostWorld) -> None:
+skills/chantier/scripts/cli/tests/test_cost_reading.py:339: check_the_chief_lines_add_up(world)
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:1: """The receipt's figures (`cost_receipt`, `chief_outside`) on prepared rows, and the text lines
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:16: from chantier.commands.cost import chief as chief_mod
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:16: from chantier.commands.cost import chief as chief_mod
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:19: from chantier.commands.cost.chief import (
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:21: _Chief,
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:23: chief_line,
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:24: chief_outside,
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:54: def chief(*, steer: int = 3, inside: int = 0) -> _Chief:
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:54: def chief(*, steer: int = 3, inside: int = 0) -> _Chief:
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:55: return _Chief(
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:76: got = cost_receipt(record("direct"), rows, BY_DRIVER, chief())
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:87: got = cost_receipt(record("direct"), agents, BY_DRIVER, chief())
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:107: (chief(), FIGURE, TWO_FIFTY),  # held outside the windows, none inside
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:108: (chief(inside=4), FIGURE, TWO_FIFTY),  # held outside, some inside
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:110: _Chief(steer=_Part(), grill=_Part(93, 5.1, {}), inside_calls=4, untimed=2),
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:114: (chief(inside=4, steer=0), None, None),  # nothing outside, all in the batch's spend
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:118: steering: str, read: _Chief, steering_part: dict[str, Any] | None, text: str | None
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:121: got = chief_outside(read)
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:125: lines = [ln for ln in chief_line(cast("Repo", None), d, read) if ln.startswith(STEER_OUT)]
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:143: lines = cost_summary(record("foreman"), rows, by_cr, BY_DRIVER, ["a chief line"])
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:151: "a chief line",
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:166: got = cost_receipt(record("direct"), rows, BY_DRIVER, chief())
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:314: m.setattr(chief_mod, "chief_sessions", lambda _: ["uuid-made-up-0001"])
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:314: m.setattr(chief_mod, "chief_sessions", lambda _: ["uuid-made-up-0001"])
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:315: m.setattr(chief_mod, "price_table", lambda *_: (_ for _ in ()).throw(bad))
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:317: assert chief_mod.chief_read(cast(Repo, None), d, public=True) == bad.public
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:317: assert chief_mod.chief_read(cast(Repo, None), d, public=True) == bad.public
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:320: chief_mod.chief_read(cast(Repo, None), d)
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:320: chief_mod.chief_read(cast(Repo, None), d)
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:330: m.setattr(chief_mod, "chief_sessions", lambda _: ["uuid-made-up-0001"])
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:330: m.setattr(chief_mod, "chief_sessions", lambda _: ["uuid-made-up-0001"])
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:331: m.setattr(chief_mod, "price_table", lambda *_: None)
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:332: m.setattr(chief_mod, "_claimed_windows", lambda *_: None)
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:333: public = chief_mod.chief_read(repo, d, public=True)
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:333: public = chief_mod.chief_read(repo, d, public=True)
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:335: assert "uuid-made-up-0001" in str(chief_mod.chief_read(repo, d))
+skills/chantier/scripts/cli/tests/test_cost_receipt.py:335: assert "uuid-made-up-0001" in str(chief_mod.chief_read(repo, d))
+skills/chantier/scripts/cli/tests/test_cost_shares.py:9: from chantier.commands.cost.chief import _Chief, _Part
+skills/chantier/scripts/cli/tests/test_cost_shares.py:9: from chantier.commands.cost.chief import _Chief, _Part
+skills/chantier/scripts/cli/tests/test_cost_shares.py:14: chief_share,
+skills/chantier/scripts/cli/tests/test_cost_shares.py:15: chief_text,
+skills/chantier/scripts/cli/tests/test_cost_shares.py:62: READ = _Chief(steer=_Part(0, 0.0, {}), grill=_Part(3, 18.0, {}), untimed=0, inside_calls=1)
+skills/chantier/scripts/cli/tests/test_cost_shares.py:102: def test_a_direct_batch_counts_the_chiefs_steering_and_names_it() -> None:
+skills/chantier/scripts/cli/tests/test_cost_shares.py:110: assert chief_share(out, None, 100, True)["pct"] == 18  # noqa: PLR2004 - a steering of None is 0
+skills/chantier/scripts/cli/tests/test_cost_shares.py:150: assert read["orchestration"]["pct"] is None and read["chief"]["pct"] is None
+skills/chantier/scripts/cli/tests/test_cost_shares.py:202: def test_the_chiefs_share_is_grill_and_steering_over_the_spend(
+skills/chantier/scripts/cli/tests/test_cost_shares.py:209: got = chief_share(outside, "no Site Manager transcript recorded", total, priced, missed)
+skills/chantier/scripts/cli/tests/test_cost_shares.py:213: def test_a_chief_thread_part_not_read_is_a_floor_in_the_receipt() -> None:
+skills/chantier/scripts/cli/tests/test_cost_shares.py:215: read = _Chief(grill=_Part(3, 18.0, {}), missed=unknown("the Site Manager's thread", "gone"))
+skills/chantier/scripts/cli/tests/test_cost_shares.py:217: got = cost_receipt(d, rows, {}, read, record_units(d))["shares"]["chief"]
+skills/chantier/scripts/cli/tests/test_cost_shares.py:219: assert chief_text(got).startswith("Site Manager (outside the budget): at least 22% of")
+skills/chantier/scripts/cli/tests/test_cost_shares_web.py:32: "chief": {"pct": 18, "floor": False, "cause": None},
+skills/chantier/scripts/cli/tests/test_cost_shares_web.py:37: "chief": {"pct": None, "floor": False, "cause": "no thread"},
+skills/chantier/scripts/cli/tests/test_cost_shares_web.py:79: "chief": {"delta": -3, "since": "batch-8", "floor": False},
+skills/chantier/scripts/cli/tests/test_cost_switch.py:15: CHIEF_STEERING = "Site Manager, steering the batch (outside the budget): "
+skills/chantier/scripts/cli/tests/test_cost_switch.py:32: claims = [("uuid-chief", 5), ("uuid-foreman", 10), ("uuid-chief", 15)]
+skills/chantier/scripts/cli/tests/test_cost_switch.py:32: claims = [("uuid-chief", 5), ("uuid-foreman", 10), ("uuid-chief", 15)]
+skills/chantier/scripts/cli/tests/test_cost_switch.py:38: "chief_transcript": "uuid-chief",
+skills/chantier/scripts/cli/tests/test_cost_switch.py:38: "chief_transcript": "uuid-chief",
+skills/chantier/scripts/cli/tests/test_cost_switch.py:39: "chief_transcripts": ["uuid-chief"],
+skills/chantier/scripts/cli/tests/test_cost_switch.py:39: "chief_transcripts": ["uuid-chief"],
+skills/chantier/scripts/cli/tests/test_cost_switch.py:44: world.chief.write_text(
+skills/chantier/scripts/cli/tests/test_cost_switch.py:47: line = next(ln for ln in world.cost() if ln.startswith(CHIEF_STEERING))
+skills/chantier/scripts/cli/tests/test_cost_t3code.py:15: from t3_world import CHIEF, STEER, STEER_CALLS, TIED_CALLS, UNTIED_CALLS, T3World, t3_world
+skills/chantier/scripts/cli/tests/test_cost_t3code.py:58: def _one_session(w: T3World, claims: Sequence[tuple[str, str | None]], chiefs: list[str]) -> None:
+skills/chantier/scripts/cli/tests/test_cost_t3code.py:65: write_record(w.repo, {**d, "chief_transcripts": chiefs or d["chief_transcripts"]})
+skills/chantier/scripts/cli/tests/test_cost_t3code.py:65: write_record(w.repo, {**d, "chief_transcripts": chiefs or d["chief_transcripts"]})
+skills/chantier/scripts/cli/tests/test_cost_t3code.py:65: write_record(w.repo, {**d, "chief_transcripts": chiefs or d["chief_transcripts"]})
+skills/chantier/scripts/cli/tests/test_cost_t3code.py:83: def test_two_chief_threads_on_one_claude_session_count_both_windows_once(world: T3World) -> None:
+skills/chantier/scripts/cli/tests/test_cost_t3code.py:89: _calls(world, "uuid-chief", t[4])
+skills/chantier/scripts/cli/tests/test_cost_t3code.py:90: claims = [(STEER, t[1]), (CHIEF, t[3]), ("thread-steer-2", t[5])]
+skills/chantier/scripts/cli/tests/test_cost_t3code.py:91: _one_session(world, claims, [STEER, CHIEF, "thread-steer-2"])
+skills/chantier/scripts/cli/tests/test_cost_trend.py:11: def sh(orch: int | None, chief: int | None, floor: bool = False) -> dict[str, Any]:
+skills/chantier/scripts/cli/tests/test_cost_trend.py:15: return {"orchestration": one(orch), "chief": one(chief)}
+skills/chantier/scripts/cli/tests/test_cost_trend.py:15: return {"orchestration": one(orch), "chief": one(chief)}
+skills/chantier/scripts/cli/tests/test_cost_trend.py:33: assert got["chief"] == {"delta": -3, "since": "batch-34", "floor": True}
+skills/chantier/scripts/cli/tests/test_cost_trend.py:34: same = trend_of(sh(30, 20), "batch-35", [rec(34, sh(30, 20))])["chief"]
+skills/chantier/scripts/cli/tests/test_cost_trend.py:39: "chief": None,
+skills/chantier/scripts/cli/tests/test_cost_trend.py:43: def test_an_older_record_gives_no_orchestration_and_a_chief_share_told_from_its_outside() -> None:
+skills/chantier/scripts/cli/tests/test_cost_trend.py:48: assert got["chief"] == {"delta": 15, "since": "batch-34", "floor": False}
+skills/chantier/scripts/cli/tests/test_cost_trend.py:50: assert trend_of(sh(30, 25), "batch-35", [floor]) == {"orchestration": None, "chief": None}
+skills/chantier/scripts/cli/tests/test_cost_trend.py:60: assert kept is not None and kept["trend"]["chief"]["delta"] == -2  # noqa: PLR2004
+skills/chantier/scripts/cli/tests/test_cost_trend.py:62: bad = {"cost_receipt": {"shares": {"orchestration": {"pct": "3"}, "chief": {}}}}
+skills/chantier/scripts/cli/tests/test_costs.py:313: chief_transcript="chief",
+skills/chantier/scripts/cli/tests/test_costs.py:313: chief_transcript="chief",
+skills/chantier/scripts/cli/tests/test_costs.py:314: chief_transcripts=["chief"],
+skills/chantier/scripts/cli/tests/test_costs.py:314: chief_transcripts=["chief"],
+skills/chantier/scripts/cli/tests/test_costs.py:318: back_and_forth = batch(("chief", "t1"), ("foreman", "t2"), ("chief", "t3"))
+skills/chantier/scripts/cli/tests/test_costs.py:318: back_and_forth = batch(("chief", "t1"), ("foreman", "t2"), ("chief", "t3"))
+skills/chantier/scripts/cli/tests/test_costs.py:319: assert steering_windows(back_and_forth, "chief") == (("t1", "t2"), ("t3", ""))
+skills/chantier/scripts/cli/tests/test_costs.py:321: twice = batch(("foreman", "t1"), ("chief", "t2"), ("foreman", "t3"))
+skills/chantier/scripts/cli/tests/test_costs.py:323: one_each = batch(("chief", "t1"), ("foreman", "t2"))  # every batch before: one window each
+skills/chantier/scripts/cli/tests/test_costs.py:324: assert steering_windows(one_each, "chief") == (("t1", "t2"),)
+skills/chantier/scripts/cli/tests/test_driver_elsewhere_cost.py:19: from t3_world import CHIEF, STEER, write_store
+skills/chantier/scripts/cli/tests/test_driver_elsewhere_cost.py:49: set_host(world.repo, "t3code", chief_transcripts=[CHIEF])
+skills/chantier/scripts/cli/tests/test_driver_elsewhere_cost.py:49: set_host(world.repo, "t3code", chief_transcripts=[CHIEF])
+skills/chantier/scripts/cli/tests/test_driver_elsewhere_cost.py:52: [(STEER, "claudeAgent", "uuid-steer"), (CHIEF, "claudeAgent", "uuid-chief")],
+skills/chantier/scripts/cli/tests/test_driver_elsewhere_cost.py:52: [(STEER, "claudeAgent", "uuid-steer"), (CHIEF, "claudeAgent", "uuid-chief")],
+skills/chantier/scripts/cli/tests/test_driver_elsewhere_cost.py:56: self.transcript("main", world.repo, "uuid-chief", 1)
+skills/chantier/scripts/cli/tests/test_host_move.py:23: CHIEF,
+skills/chantier/scripts/cli/tests/test_host_move.py:155: write_record(repo, {**record(repo), "chief_transcripts": [CHIEF]})
+skills/chantier/scripts/cli/tests/test_host_move.py:155: write_record(repo, {**record(repo), "chief_transcripts": [CHIEF]})
+skills/chantier/scripts/cli/tests/test_host_move.py:161: on(monkeypatch, "t3code", CHIEF)
+skills/chantier/scripts/cli/tests/test_host_move.py:167: on(monkeypatch, "t3code", CHIEF)
+skills/chantier/scripts/cli/tests/test_host_move.py:189: CHIEF,
+skills/chantier/scripts/cli/tests/test_host_move.py:190: "chief",
+skills/chantier/scripts/cli/tests/test_host_move.py:207: write_record(repo, {**record(repo), "chief_transcripts": [CHIEF]})
+skills/chantier/scripts/cli/tests/test_host_move.py:207: write_record(repo, {**record(repo), "chief_transcripts": [CHIEF]})
+skills/chantier/scripts/cli/tests/test_host_move.py:352: write_record(repo, {**record(repo), "chief_transcript": CHIEF, "chief_transcripts": [CHIEF]})
+skills/chantier/scripts/cli/tests/test_host_move.py:352: write_record(repo, {**record(repo), "chief_transcript": CHIEF, "chief_transcripts": [CHIEF]})
+skills/chantier/scripts/cli/tests/test_host_move.py:352: write_record(repo, {**record(repo), "chief_transcript": CHIEF, "chief_transcripts": [CHIEF]})
+skills/chantier/scripts/cli/tests/test_host_move.py:352: write_record(repo, {**record(repo), "chief_transcript": CHIEF, "chief_transcripts": [CHIEF]})
+skills/chantier/scripts/cli/tests/test_host_move.py:355: on(monkeypatch, "t3code", CHIEF)
+skills/chantier/scripts/cli/tests/test_host_move.py:357: code, out, err = chantier("foreman", "transcript", CHIEF, "--epoch", 2)
+skills/chantier/scripts/cli/tests/test_host_move.py:362: files.transcript("uuid-chief", 1, NEW_CALL)
+skills/chantier/scripts/cli/tests/test_host_move.py:363: files.store("uuid-chief", driven=False, thread=CHIEF)
+skills/chantier/scripts/cli/tests/test_host_move.py:363: files.store("uuid-chief", driven=False, thread=CHIEF)
+skills/chantier/scripts/cli/tests/test_issues_budget.py:86: be(monkeypatch, "sess-chief")  # the Site Manager's yes
+skills/chantier/scripts/cli/tests/test_issues_griller.py:239: write_seat(repo, "sess-chief")
+skills/chantier/scripts/cli/tests/test_limits.py:98: def _as_chief(monkeypatch: pytest.MonkeyPatch) -> None:
+skills/chantier/scripts/cli/tests/test_limits.py:100: monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "uuid-chief")
+skills/chantier/scripts/cli/tests/test_limits.py:174: _as_chief(monkeypatch)
+skills/chantier/scripts/cli/tests/test_limits.py:297: _as_chief(monkeypatch)
+skills/chantier/scripts/cli/tests/test_limits_cells.py:12: from test_limits import SLOTS, _as_chief, _forge, _lacking, _limit, _open, _put
+skills/chantier/scripts/cli/tests/test_limits_cells.py:31: _as_chief(monkeypatch)
+skills/chantier/scripts/cli/tests/test_limits_cells.py:50: _as_chief(monkeypatch)
+skills/chantier/scripts/cli/tests/test_limits_surface.py:11: from test_limits import DEFAULTS, _as_chief, _cli, _lay
+skills/chantier/scripts/cli/tests/test_limits_surface.py:20: _as_chief(monkeypatch)
+skills/chantier/scripts/cli/tests/test_live_ready.py:80: ({"title": "Chief 1"}, {}, ["Site Manager (seat)  Chief 1"]),
+skills/chantier/scripts/cli/tests/test_live_ready.py:80: ({"title": "Chief 1"}, {}, ["Site Manager (seat)  Chief 1"]),
+skills/chantier/scripts/cli/tests/test_live_ready.py:91: ({"title": "Chief"}, {"state": "paused", "steering": "foreman", "crs": crs()},
+skills/chantier/scripts/cli/tests/test_live_ready.py:92: ["Site Manager (seat)  Chief"]),
+skills/chantier/scripts/cli/tests/test_open_empty_batch.py:32: monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "uuid-chief")
+skills/chantier/scripts/cli/tests/test_open_empty_batch.py:137: (projects / slug(repo) / "uuid-chief.jsonl").write_text(msg("c0", 300))
+skills/chantier/scripts/cli/tests/test_plugin_files.py:46: CHIEF_ROLES = (
+skills/chantier/scripts/cli/tests/test_plugin_files.py:53: ROLES = DRIVERS + WORKERS + CHIEF_ROLES
+skills/chantier/scripts/cli/tests/test_plugin_files.py:337: for role in CHIEF_ROLES:
+skills/chantier/scripts/cli/tests/test_rail_refusals.py:281: monkeypatch.setenv(variable, "uuid-chief")
+skills/chantier/scripts/cli/tests/test_rail_refusals.py:288: assert chantier("foreman", "set", "uuid-chief", "--epoch", 2)[0] == 0
+skills/chantier/scripts/cli/tests/test_rail_refusals.py:289: code, out, err = chantier("foreman", "transcript", "uuid-chief", "--epoch", 2)
+skills/chantier/scripts/cli/tests/test_rail_refusals.py:295: assert (state, out, steering) == ("foreman", ["transcript uuid-chief"], [])
+skills/chantier/scripts/cli/tests/test_rail_refusals.py:300: and out[0] == "transcript uuid-chief"
+skills/chantier/scripts/cli/tests/test_rail_refusals.py:304: assert [(e["steering"], e["transcript"]) for e in steering] == [("direct", "uuid-chief")]
+skills/chantier/scripts/cli/tests/test_session_models.py:153: chief = (cards / "site-manager.md").read_text(encoding="utf-8")
+skills/chantier/scripts/cli/tests/test_session_models.py:155: for text in (chief, concepts):
+skills/chantier/scripts/cli/tests/test_session_models.py:158: assert "a model outside its role's list" in chief and "`brief foreman`" in chief
+skills/chantier/scripts/cli/tests/test_session_models.py:158: assert "a model outside its role's list" in chief and "`brief foreman`" in chief
+skills/chantier/scripts/cli/tests/test_session_models.py:159: assert "needs no question" in chief and "needs no question" in concepts
+skills/chantier/scripts/cli/tests/test_watch_seatless.py:197: code, out, err = chantier("board", "--seat", "s-chief", "--port", 0, *flags)
+skills/chantier/scripts/cli/tests/test_watcher_autostart.py:32: CHIEF = "watch: not running: for the Site Manager, "
+skills/chantier/scripts/cli/tests/test_watcher_autostart.py:33: LINE = CHIEF + "start in the background: "
+skills/chantier/scripts/cli/tests/test_watcher_autostart.py:140: return lambda: chantier("seat", "take", "s-chief")[1]
+skills/chantier/scripts/cli/tests/test_watcher_autostart.py:144: assert chantier("seat", "take", "s-chief")[0] == 0
+skills/chantier/scripts/cli/tests/test_watcher_autostart.py:197: start = f"{CHIEF}{first}start in the background: "
+skills/chantier/scripts/cli/tests/test_watcher_autostart.py:249: assert chantier("seat", "take", "s-chief")[0] == 0
+skills/chantier/scripts/cli/tests/test_watcher_line_seat.py:41: CHIEF = "watch: not running: for the Site Manager, "
+skills/chantier/scripts/cli/tests/test_watcher_line_seat.py:98: expected = [CHIEF + tail]
+skills/chantier/scripts/cli/tests/test_watcher_line_seat.py:101: expected = [CHIEF + take + tail]
+skills/chantier/scripts/cli/tests/test_watcher_line_seat.py:104: f"{CHIEF}the seat cannot be told ({said}): repair or take it first (`help seat`), "
+skills/chantier/scripts/cli/tests/test_watcher_line_seat.py:120: assert last.startswith(f"{CHIEF}take the seat first (")
+skills/chantier/scripts/cli/tests/test_watcher_line_seat.py:124: assert chantier("seat", "take", "s-chief")[0] == 0
+skills/chantier/scripts/cli/tests/test_watcher_line_seat.py:130: assert board.spawned == [[*feed.board_argv(found, "s-chief")]]
+skills/chantier/scripts/cli/tests/test_watcher_line_seat.py:281: return ("seat", "take", "s-chief")
+skills/chantier/scripts/cli/tests/test_watcher_line_seat.py:286: assert chantier("seat", "take", "s-chief")[0] == 0
+skills/chantier/scripts/cli/tests/test_watcher_line_seat.py:289: "seat-take": ("seat", "take", "s-chief"),
+skills/chantier/scripts/cli/tests/test_watcher_line_seat.py:295: "seat-leave": ("seat", "leave", "s-chief"),
