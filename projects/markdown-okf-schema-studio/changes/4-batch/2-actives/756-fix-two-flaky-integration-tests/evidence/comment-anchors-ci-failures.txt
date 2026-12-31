@@ -1,0 +1,15 @@
+comment-anchors failures, read from the job logs of ci.yml (step line only).
+run | attempt | head | job | step line
+52504687207 | 1 | 969a23d3 (CR-742 branch) | 162435184451 | 22091 ms: Timed out waiting for the document to be saved
+52553164928 | 1 | 78337cd4 (CR-733 branch) | 162600585890 | 26666 ms: Timed out waiting for the undo to restore the buffer
+52566495965 | 1 | 1258c04e (CR-733 branch) | 162647072021 | 26526 ms: Timed out waiting for the undo to restore the buffer
+52576234191 | 1 | 5dcde808 (main)          | 162681240717 | 26532 ms: Timed out waiting for the undo to restore the buffer
+52957190884 | 1 | f14a3f46 (main)          | 163961094986 | 26837 ms: Timed out waiting for the undo to restore the buffer
+52963627496 | 1 | e247771b (CR-753 branch) | 163982268459 | 22098 ms: Timed out waiting for the document to be saved
+52984961041 | 1 | c8d52b25 (main)          | 164053394221 | 26374 ms: Timed out waiting for the undo to restore the buffer
+52984961041 | 2 | c8d52b25 (main)          | 164062328213 | 22141 ms: Timed out waiting for the document to be saved
+Green for comparison: run 52950658939 (dc84f380, main), job 163939458647: STEP done: comment-anchors (8885 ms).
+Same VS Code 1.151.1 and runner image 20261214.36.1 in that green run and the red f14a3f46 run.
+All eight red heads carry "immediate: !session.stage" (commit 20fbd9c68, first render without delay).
+No comment-anchors failure in the red or re-run attempts from 12-21 to 12-29 10:50 (112 push/dispatch runs).
+Since 12-29 10:50: 19 push/dispatch runs, 7 of them with this failure.
