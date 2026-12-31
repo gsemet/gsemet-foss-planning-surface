@@ -28,3 +28,10 @@ skipped or weakened, and no timeout is raised as the only fix.
 ## Out of scope
 
 The `real-input` timeout and every other known flaky test.
+
+## Amendment (2026-12-31, Site Manager)
+
+Also check `acceptance (lifecycle-sync)`, `work-003-s1-typing`: "Timed out waiting for the text editor to hold
+the keyboard" (run 52994796051, on the branch of CR-734). If its cause is the same as that of
+`comment-anchors`, fix it here under the same rules and add its job to the two green heavy runs. If it is
+not, say so with the evidence and leave it.
