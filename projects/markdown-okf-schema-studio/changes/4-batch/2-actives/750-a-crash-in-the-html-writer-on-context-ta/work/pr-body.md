@@ -2,6 +2,8 @@
 
 Two situations could make the preview of a document fail with an error instead of showing the page, one of them with context tags. Earlier changes already fixed both, but no test guarded those documents. This change adds the tests and writes the behaviour into the requirements, so the failures cannot come back unnoticed.
 
+Stacked on #919: merge that one first.
+
 ## Deliverables
 
 | Behaviour | Guarded by |
@@ -26,12 +28,12 @@ Grade: 1
 
 ## Test plan
 
-- [x] New or changed tests (they fail without the earlier fixes), at 3fe8b9a
-- [x] Requirements: SwRS updated, markers in tests, `just requirements-update` leaves nothing to commit, at 3fe8b9a
+- [x] New or changed tests (they fail without the earlier fixes), at ccff1d1 (carried from 3fe8b9a by a rebase without conflict)
+- [x] Requirements: SwRS updated, markers in tests, `just requirements-update` leaves nothing to commit, at ccff1d1 (carried from 3fe8b9a by a rebase without conflict)
 - [x] No user-facing change, so no changelog line
-- [x] Local gates: `just check` passed at 3fe8b9a
-- [x] Review: approved at 3fe8b9a (carried from 37772e9 by a rebase without conflict)
-- [ ] CI green
+- [x] Local gates: `just check` passed at ccff1d1 (carried from 3fe8b9a by a rebase without conflict)
+- [x] Review: approved at ccff1d1 (carried from 3fe8b9a by a rebase without conflict)
+- [x] CI green at ccff1d1 (the jobs that run on a pull request; the others are skipped)
 
 ## Autonomous decisions
 
