@@ -39,6 +39,7 @@ Grade: 2
 - Limit and escalation line: `core/rounds.py`, `rails_round.py`.
 - Repair order and own orders: `core/repair.py`, `commands/orders_own.py`, `declare/orders.py`, `status/due.py`.
 - Chained start: `rails_proven.py`, with every reader of the wait fed the same fact.
+- Site Manager role list: `board` added, since the card now runs it.
 - Cards: new topic `repair-cr`, `rounds-exception` removed, `foreman` and `site-manager` condensed: `foreman.md` 1066 words before and after, together with `site-manager.md` 2701 before, 2683 after.
 
 ## Human decisions

@@ -1,0 +1,79 @@
+## Summary
+
+Someone running several projects on one planning surface talks to one steering session per project today. This adds one entry point for the whole surface: a Chief of Staff that knows where every project stands, brings the user only what matters and carries their words to the right project's Site Manager. It also gives every talking role one rule: name a thing, link it; make deciding take one word.
+
+## Deliverables
+
+- A new role, started with `/chantier:chief-of-staff` at the surface's root: it reports all projects, relays orders and agreements (merges excepted), and never grills, launches, merges or takes a seat.
+- A surface watch: it tells each important event once (blocked, question, approval, merge, end of a batch, budget spent, an ask that needs the user), wakes every 10 minutes while work is open and stops when nothing is left to do.
+- Relayed-agreement rules in the Site Manager's card, and three message prefixes between the two roles.
+- A shared rule on links and one-word decisions, cited by every talking card.
+- A diagram, `docs/multi-project.svg`, and the related docs, host rows and quiz cases.
+- Two older images retaken with the new role name, and long-removed card file names dropped from the card-name test.
+
+Release note text (replaces the one of the rename):
+
+> **The Chief of Staff is now the Site Manager.**
+>
+> - New name and command: the session you talk to for a project is the Site Manager. Start it with `/chantier:site-manager`; its role id is `site-manager` and its session title ends in `· SM`.
+> - `/chantier:chief-of-staff` now starts a different role: the Chief of Staff of the whole planning surface, started at the surface's root, which follows every project and passes your words on to each Site Manager. It is not the old project role, and it is optional.
+> - What was recorded before is still read: old stored values show as Site Manager, and recorded text (reports, notes, titles) stays as written.
+> - Start every session again: for each project, a new `/chantier:site-manager`, and a new Foreman for a batch that is still running. A session started before still holds the old name.
+> - T3 Code: run `scripts/install_t3code_skills.py` again.
+> - Your own rules: reword to Site Manager the planning surface's `AGENTS.md`, and any rule file of your own that names the Chief of Staff for a project's work.
+
+## Blast radius
+
+The Board serves a new field, a new read and watch command are added, and every talking card gains one line. A revert of the commits restores the previous behaviour.
+
+Grade: 2
+
+## Autonomous decisions
+
+- "An ask that is due and unread" means an ask the watch would tell: an informing line or a not-due ask keeps no watch alive.
+- The 10-minute wake is a fixed interval in the code; a longer `events.wake_every` of the user's still spaces the tellings.
+- Cost and audit tools tell the new role from the old skill name by a marker in the session's own text.
+
+## Known gaps
+
+- **UNVERIFIED:** the measured cost of one wake with nothing new and its context size. Wakes per day of open work: 144 at 10 minutes, 48 at 30 minutes, beside one per event.
+- **UNVERIFIED:** the quiz cases on the new role and on relayed messages were written and never graded.
+- Every host row for the new role says "untested"; the trials on Claude Code, T3 Code and Copilot, and the line between two Site Managers, run after the merge.
+- The two retaken images are the old captures with the role name repainted, not new captures.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- `roles.yaml`, a card and a skill for the role; a brief that runs at a surface's root and stops elsewhere with where to start it.
+- Board: the three new events travel in their own field, so the Notifications page is unchanged; ask texts are withheld from the read-only key.
+- `watch --surface`, a read of the whole surface, and the memory of what was already told.
+- `help talk-to-user`: the shared rule.
+
+## Human decisions
+
+- The role never grills and never launches a batch; it relays. Merges, releases and the grill stay between the user and the Site Manager.
+- A relayed go is enough; every relayed agreement counts, merges excepted.
+- Wake every 10 minutes while work is open, none once nothing is left.
+- A link to every resource named, and decisions that take as little action as possible.
+
+## Impacts
+
+- `/chantier:chief-of-staff` now means the surface role.
+- With no such session, a Site Manager works as before.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Local gates
+- [ ] Evidence
+- [ ] Review
+- [ ] Verified
+- [ ] CI green
+
+</details>
+
+## Internal references
+
+- CR-708, stacked on CR-706 (merged).

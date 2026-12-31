@@ -54,3 +54,9 @@ Fixed: a double-click just after a save could open a text field on a Mermaid dia
 ## Release notes to add (from CR-751, PR #913)
 
 Fixed: a slowdown on long lines in the PlantUML file-read check.
+
+## Release notes to add (from CR-734, PR #922)
+
+- Fixed: a comment on an element of a diagram that could not be drawn showed neither highlight nor badge.
+- Fixed: lines above `@startuml` were listed as elements although the engine draws none.
+- Fixed (embeddable Studio): `refresh()` left a PlantUML drawing stale after an included file changed.
