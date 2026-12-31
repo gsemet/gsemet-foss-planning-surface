@@ -1,13 +1,13 @@
 ## Summary
 
-A batch stopped for hours at night: a question form kept messages from the Chief of Staff, finished changes waited for a shared fix nobody was allowed to add, chained changes waited for CI, and changes needing one more round waited for a grant. This lets the Foreman keep the batch moving while a question waits.
+A batch stopped for hours at night: a question form kept messages from the Site Manager, finished changes waited for a shared fix nobody was allowed to add, chained changes waited for CI, and changes needing one more round waited for a grant. This lets the Foreman keep the batch moving while a question waits.
 
 ## Deliverables
 
 - Rounds 4 and 5 (`max_rounds` + 2) are given at once, their Coder on the role's `escalation:` model. The "rounds exception" is gone.
 - A small fix that blocks delivery: the Foreman asks for one repair change (`order add --repair`) and, after 20 minutes with no answer, adds it alone (`--asked`). It is placed first in the chain.
 - A chained change starts once the one below is approved and verified at its pushed head, without waiting for its CI.
-- While a batch runs, the Chief of Staff asks in text, not with a question form.
+- While a batch runs, the Site Manager asks in text, not with a question form.
 - The two steering cards state that a step that delivers the batch and can be undone is decided and reported, not asked. The Foreman may raise the slots by one, then put them back.
 
 ## Blast radius
@@ -25,7 +25,7 @@ Grade: 2
 
 ## Known gaps
 
-- The CLI does not refuse an own repair add after the Chief of Staff's "no" (an order note); the card says to abide by it. The add checks no budget; `take` does.
+- The CLI does not refuse an own repair add after the Site Manager's "no" (an order note); the card says to abide by it. The add checks no budget; `take` does.
 - With no `escalation:` line, `round` still says the Coder starts on that line; the rule then gives the ordinary model and a note.
 - The pictures of `docs/views.md` still show rounds as `1/3`.
 - A chained start fires only when CI turns red or is unread after a verdict (a re-run, a carried verdict, or during the closing), since CI is read before the verification.
@@ -39,12 +39,12 @@ Grade: 2
 - Limit and escalation line: `core/rounds.py`, `rails_round.py`.
 - Repair order and own orders: `core/repair.py`, `commands/orders_own.py`, `declare/orders.py`, `status/due.py`.
 - Chained start: `rails_proven.py`, with every reader of the wait fed the same fact.
-- Cards: new topic `repair-cr`, `rounds-exception` removed, `foreman` and `chief-of-staff` condensed: `foreman.md` 1073 words before and after, both cards together 2710 before, 2692 after.
+- Cards: new topic `repair-cr`, `rounds-exception` removed, `foreman` and `site-manager` condensed: `foreman.md` 1066 words before and after, together with `site-manager.md` 2701 before, 2683 after.
 
 ## Human decisions
 
 - Rounds 4 and 5 at once on the escalation model; past the fifth the grant stays the user's.
-- The Foreman decides alone what only unblocks work, asking the Chief of Staff first; merging, publishing, dropping and deleting stay the user's.
+- The Foreman decides alone what only unblocks work, asking the Site Manager first; merging, publishing, dropping and deleting stay the user's.
 - Never stop for a minor decision: push each PR as far as it can go without asking.
 
 ## Impacts
