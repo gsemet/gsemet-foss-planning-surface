@@ -68,7 +68,7 @@ Grade: 1
 - [x] Local gates: `just check` passed before the first push; TypeScript and the static checks passed on the
   last changes
 - [x] Review: approved, committed as 0ec8ab8
-- [ ] CI green
+- [x] CI green: pull request checks and two full heavy runs at 0ec8ab8 (integration (1), frontmatter-schema, lifecycle-sync and rendering-core acceptance green in both)
 
 ## Autonomous decisions
 
