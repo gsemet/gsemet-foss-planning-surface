@@ -1,0 +1,16 @@
+head helpers: REPLACED_FRAME, waitFor, liveFrame, onLiveFrame | REPLACED_FRAME /frame.*detach|execution context was destroyed|cannot find context with specified id|no visible Studio webview frame/iu
+PASS getAttribute detached once: resolved "dark" after 30 ms, 2 attempts
+PASS click detached once: resolved undefined after 31 ms, 2 attempts
+PASS "Execution context was destroyed, most likely because of a navigation" once: resolved "dark" after 31 ms
+PASS "Cannot find context with specified id" once: resolved "dark" after 31 ms
+PASS another error: rejected "locator.click: Timeout 30000ms exceeded. ..." after 0 ms, 1 attempt
+PASS another error: rejected "locator.click: Target page, context or browser has been closed" after 0 ms, 1 attempt
+PASS another error: rejected "Expected values to be strictly equal" after 0 ms, 1 attempt
+PASS getAttribute always detached: rejected "Timed out waiting for a Studio webview frame that stays. Last frame error: Error: locator.getAttribute: Frame was detached ..." after 220 ms, 7 attempts
+PASS click always detached: rejected "Timed out waiting for a Studio webview frame that stays. Last frame error: Error: locator.click: Frame was detached ..." after 218 ms, 7 attempts
+PASS never a visible frame: rejected "Timed out waiting for a Studio webview frame that stays. Last frame error: Error: no visible Studio webview frame" after 219 ms
+PASS nested wait, always detached: rejected "Timed out waiting for outer. Last frame error: Error: Timed out waiting for a Studio webview frame that stays. Last frame error: Error: locator.click: Frame was detached ... State: explained" after 311 ms
+PASS waitFor predicate detached once: resolved undefined after 32 ms
+PASS predicate always false: rejected "Timed out waiting for never true." after 218 ms
+PASS counter-proof, origin/main waitFor, detached once: rejected "locator.getAttribute: Frame was detached ..." after 0 ms
+all cases passed

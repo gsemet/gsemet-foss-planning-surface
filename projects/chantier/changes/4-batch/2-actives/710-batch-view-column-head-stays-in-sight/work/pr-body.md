@@ -52,7 +52,7 @@ Grade: 1
 ## Known gaps
 
 - **UNVERIFIED:** not tried on a real phone, Safari or Firefox; the browser checks ran on Playwright's Chromium.
-- **UNVERIFIED:** the narrow-width audit script did not run where the verification rules ask (file path too long for it there).
+- **UNVERIFIED:** the narrow-width audit at `c769efc`: the script failed during verification on a Windows path-length limit.
 - At 900x400 the legend tooltip is taller than the window and its lower part is under the bottom bar; scrolling shows it.
 - With a mouse, an empty strip about 10px wide shows at the right of a narrow window.
 - On the narrow Graph, the `−` button does not shrink the column below the width of its box, as before this change.
@@ -84,7 +84,7 @@ Users of a narrow window or a phone keep the context of the batch while they rea
 - [x] Evidence: before at `4b79d1d`, after at `c769efc` (carried from `f484a69`)
 - [x] Review: approved at `c769efc`
 - [x] Verified at `c769efc`
-- [ ] CI green at `<sha7>`
+- [x] CI green at `c769efc`
 
 </details>
 

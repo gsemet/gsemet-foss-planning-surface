@@ -1,0 +1,56 @@
+== asserts: base 24, head 25
+  - 1x assert.equal(await toggle.getAttribute("aria-disabled"), null, `the replace toggle is enabled; state: ${await pageState()}`)
+  - 1x assert.equal(await (await liveFrame(page)).evaluate(() => CSS.highlights.get("studio-find")?.size ?? 0), total)
+  + 1x assert.equal(disabled, null, `the replace toggle is enabled; state: ${await pageState()}`)
+  + 1x assert.equal(await onLiveFrame(page, (live) => live.evaluate(() => CSS.highlights.get("studio-find")?.size ?? 0)), total)
+  + 1x assert.equal(mode, "on", "edit mode is still on before it is turned off")
+== waits: base 33, head 32
+  - 2x settle("edit mode")
+  - 1x settle("edit mode off")
+  + 1x waitFor("a Studio webview frame that stays", timeout timeoutMs)
+  + 1x settle(`edit mode ${mode}`)
+== keyboard: base 19, head 19
+== actions: base 22, head 23
+  - 1x live.locator("[data-sphinx-preview-edit-toggle]").click()
+  - 1x live.locator("h1").first().click()
+  - 3x (await liveFrame(page)).locator("[data-find-toggle-replace]").click()
+  - 1x (await liveFrame(page)).locator("[data-find-replace-input]").fill("horse")
+  - 1x (await liveFrame(page)).locator("[data-find-replace-input]").press("Enter")
+  - 1x (await liveFrame(page)).locator("[data-find-replace-input]").fill("zebra")
+  - 1x (await liveFrame(page)).locator("[data-find-replace]").click()
+  - 2x frame.locator("h1").first().click()
+  - 3x (await liveFrame(page)).locator("[data-find-case]").click()
+  - 1x frame.locator("h2", { hasText: "Details" }).locator("[data-okf-fold-toggle]").click()
+  - 1x (await liveFrame(page)).locator("[data-find-input]").fill("studio")
+  - 2x (await liveFrame(page)).locator("[data-find-replace-input]").fill("atelier")
+  - 1x (await liveFrame(page)).locator("[data-find-replace-all]").click()
+  - 1x (await liveFrame(page)).locator("[data-sphinx-preview-edit-toggle]").click()
+  + 1x live.locator(selector).click()
+  + 1x live.locator(selector).fill(value)
+  + 4x clickTitle()
+  + 3x click("[data-find-toggle-replace]")
+  + 1x fill("[data-find-replace-input]", "horse")
+  + 1x live.locator("[data-find-replace-input]").press("Enter")
+  + 1x fill("[data-find-replace-input]", "zebra")
+  + 1x click("[data-find-replace]")
+  + 3x click("[data-find-case]")
+  + 1x live.locator("h2", { hasText: "Details" }).locator("[data-okf-fold-toggle]").click()
+  + 1x fill("[data-find-input]", "studio")
+  + 2x fill("[data-find-replace-input]", "atelier")
+  + 1x click("[data-find-replace-all]")
+== numbers: base 45, head 46
+  + 1x 2_000
+== markers: base 11, head 11
+== liveFrame(page) calls at head, by what holds them {
+  waitFor: 1,
+  settle: 16,
+  'helper findFieldFocused': 1,
+  'helper readNote': 1
+}
+== uses of the frame-reading helpers at head {
+  findFieldFocused: [
+    'await settle("the find field to hold the focus", findFieldFocused);',
+    'await settle("the find field to hold the focus", findFieldFocused);'
+  ],
+  readNote: [ 'note = await readNote();' ]
+}
