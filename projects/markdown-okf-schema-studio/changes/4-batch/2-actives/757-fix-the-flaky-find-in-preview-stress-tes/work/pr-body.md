@@ -31,10 +31,12 @@ Grade: 1
 - [ ] New or changed tests (they fail on the previous code): the failure is intermittent and seen on CI only, so it was not reproduced locally
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates: `just check` passed at 9201ec0
+- [x] Review: approved, committed as 9201ec0
 - [ ] CI green
 
 Known gaps:
 - The fix was not run in a real VS Code window: the proof is the heavy run of `main` before the version commit.
 - What replaces the frame is not proven. A replacement between an input the old page already took and its effect would still end red.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
