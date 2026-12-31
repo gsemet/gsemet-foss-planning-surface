@@ -37,6 +37,8 @@ if LOG and "watch" in ARGV and "chantier" in ARGV and "--once" not in ARGV:
         except FileExistsError:
             pass
         else:
+            # give up sooner: in the red run the watcher had ended before the next `status`
+            watch.SILENT_S = float(os.environ.get("PROBE_SILENT_S", watch.SILENT_S))
             opened = link.Link._open
 
             def late_open(self):
