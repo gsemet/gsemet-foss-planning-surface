@@ -42,3 +42,7 @@ The owner: "Finir les PR d'abord". CR-717 and the okf-schema 0.22.0 CR are part 
 ## Release notes to add (from CR-736, PR #908)
 
 - Pairing of context tags now stays proportional to the text (not in its CHANGELOG line): name it in the release notes.
+
+## Release notes to add (from CR-752, PR #912)
+
+Fixed: inserting a sample no longer takes the label of a block written directly under a list, a quote, a table or a footnote.
