@@ -1,0 +1,99 @@
+refused-push-site-manager: topic refused-push-site-manager: `[foreman→site-manager] push <branch> ...`, a Driver's `push` line in direct mode (site-manager) --- references/topics/refused-push-site-manager.md --- exit=0
+refused-push-site-manager-more: topic refused-push-site-manager-more: a push judged not legitimate, a host refusal of your push (site-manager) --- references/topics/refused-push-site-manager-more.md --- exit=0 
+refused-rebase-site-manager: topic refused-rebase-site-manager: `[foreman→site-manager] rebase <branch> <base>` (site-manager) --- references/topics/refused-rebase-site-manager.md --- exit=0 
+release-site-manager: topic release-site-manager: a release CR to file or join, `order add --release` (site-manager) --- references/topics/release-site-manager.md --- exit=0 
+release-site-manager-approve: topic release-site-manager-approve: a `ready-to-merge` ask of a release PR, `order approve` (site-manager) --- references/topics/release-site-manager-approve.md --- exit=0 
+release-site-manager-after: topic release-site-manager-after: a refused publication, a refused main-checkout step, `release published` (site-manager) --- references/topics/release-site-manager-after.md --- exit=0 
+release-site-manager-auto: topic release-site-manager-auto: 'auto' during a release, `order grant` (site-manager) --- references/topics/release-site-manager-auto.md --- exit=0 
+stack-changes-site-manager: topic stack-changes-site-manager: a drop from a stack, a hold, an insert into a stack ready to merge (site-manager) --- references/topics/stack-changes-site-manager.md --- exit=0 
+$ [head, session -] chantier help refused-push-chief
+error: no topic or command: refused-push-chief (did you mean refused-push-gate or refused-push or refused-push-route?); help lists the topics, chantier --help the commands
+exit=2
+$ [head, session -] chantier help --for site-manager
+commands: init, migrate, playbook, brief, open, order, status, asks, note, file, triage, close, cancel, foreman, next, environments, msg, host, help
+session-shell: chaining or `X=1 cmd`; a wait or a background task; a file write; a text for the forge; a step that is the user's
+lease: a `--lease` refusal, `claim lost`, a lease `not confirmed`, a wait over 3 minutes
+--- host claude
+host: claude (this session)
+message-site-manager: Message the Site Manager (proved)
+  `SendMessage` to the Site Manager's session id.
+  The Foreman's lines and a Griller's `ready` line travel the same way.
+--- host copilot
+host: copilot (this session)
+message-site-manager: Message the Site Manager (untested)
+  `send_message` to the Site Manager's session link.
+  The Foreman's lines and a Griller's `ready` line travel the same way.
+  This path was never tried for real here.
+--- host t3code
+host: t3code (this session)
+message-site-manager: Message the Site Manager (proved)
+  `t3_thread_send` to the Site Manager's `threadId` (from `seat`) with `mode: "auto"`.
+  The Foreman's lines and a Griller's `ready` line travel the same way.
+== base dfb40f9
+checked: {'links': 392, 'web': 31}
+broken: 2
+  evals/README.md: no file docs/en/desktop.md#monitor-pull-request-status
+  skills/chantier/references/topics/host-auto-fix.md: no file docs/en/desktop.md#monitor-pull-request-status
+== head 8558425
+checked: {'links': 392, 'web': 31}
+broken: 2
+  evals/README.md: no file docs/en/desktop.md#monitor-pull-request-status
+  skills/chantier/references/topics/host-auto-fix.md: no file docs/en/desktop.md#monitor-pull-request-status
+== ids holding site-manager in head text (history folders excluded), with counts
+      1 16-site-manager-cost-lines
+      1 20-site-manager-names
+      1 21-site-manager-bad-event
+      1 29-site-manager-turn-notice
+      2 a-site-manager-and-grillers-in-remote
+      1 floor-1-site-manager-demo-offer-complete-stack
+      1 floor-1-site-manager-demo-restack-red-no-demo
+      1 floor-1-site-manager-merge
+      1 floor-10-site-manager-demo-port-still-answers
+      1 floor-10-site-manager-port-held
+      1 floor-3-site-manager-missing-agent
+      1 floor-7-site-manager-demo-address-down-restart
+      1 floor-7-site-manager-demo-ask-back-starts-demo
+      1 floor-7-site-manager-demo-asked-mid-batch
+      1 floor-7-site-manager-demo-declined-at-end-named
+      1 floor-7-site-manager-demo-factory-summary-and-close
+      1 floor-7-site-manager-demo-folder-moved
+      1 floor-7-site-manager-demo-guide-waits-for-click
+      1 floor-7-site-manager-demo-joined-cr-offer-new-only
+      1 floor-7-site-manager-demo-no-offer-cr-to-come
+      1 floor-7-site-manager-demo-offer-release-to-come
+      1 floor-7-site-manager-demo-owner-away
+      1 floor-7-site-manager-demo-parallel-batch-end-offer
+      1 floor-7-site-manager-demo-restack-only-after-yes
+      1 floor-7-site-manager-idle
+     16 message-site-manager
+      5 refused-push-site-manager
+      5 refused-push-site-manager-more
+      4 refused-rebase-site-manager
+      6 release-site-manager
+      4 release-site-manager-after
+      4 release-site-manager-approve
+      5 release-site-manager-auto
+      1 session-start-site-manager
+      1 site-manager-any
+      1 site-manager-batch-end
+      1 site-manager-batch-start
+      1 site-manager-direct
+      1 site-manager-grill
+      1 site-manager-merge
+      1 site-manager-release
+      1 site-manager-steering
+      1 site-manager-writer
+      5 stack-changes-site-manager
+== doc anchors linked from the web help topics
+ok  docs/agents-and-models.md
+ok  docs/costs.md
+ok  docs/gates.md
+ok  docs/planning-folder.md
+ok  docs/planning-modes.md
+ok  docs/use-cases-foreman.md
+ok  docs/use-cases.md
+ok  docs/use-cases.md#a-site-manager-and-grillers-in-remote
+ok  docs/use-cases.md#choose-your-configuration
+ok  docs/use-cases.md#the-life-of-a-batch
+ok  docs/use-cases.md#turn-ideas-into-ready-work
+ok  docs/views.md
