@@ -54,7 +54,7 @@ Grade: 2
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [ ] Local gates: `just check` ran once: every step passed but `unit`, with one failing test (the count of visual
       scenarios); it is fixed and its tests pass. The full `just check` was not run again.
-- [x] Review: approved at 1b7ecba; the final head adds only the reviewed count fix.
+- [x] Review: approved at 23e14bb.
 - [ ] CI green
 
 ## Autonomous decisions
