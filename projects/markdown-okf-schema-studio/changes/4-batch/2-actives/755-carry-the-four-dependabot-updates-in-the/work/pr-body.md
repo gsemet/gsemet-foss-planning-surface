@@ -1,6 +1,6 @@
 ## Summary
 
-This carries the four open dependency updates (#915, #916, #917 and #918) in one pull request, stacked on the js-yaml update. The update of the npm group failed the unit tests: its newer schema validator, used as the reference for the frontmatter check, showed that fields named like a built-in member of an object (`constructor`, `toString`, `__proto__`) were judged wrongly. That is fixed here.
+This carries the four open dependency updates (#915, #916, #917 and #918) in one pull request, on top of the js-yaml update. The update of the npm group failed the unit tests: its newer schema validator, used as the reference for the frontmatter check, showed that fields named like a built-in member of an object (`constructor`, `toString`, `__proto__`) were judged wrongly. That is fixed here.
 
 ## Deliverables
 
@@ -34,7 +34,7 @@ The frontmatter check now behaves like this:
 
 ## Impacts
 
-This PR is stacked on the js-yaml update and is to be merged after it; #915 to #918 are then superseded. Math and Vega charts render with newer patch versions. The frontmatter check can now report a problem on a document that passed before. No other visual change.
+This PR is on top of the js-yaml update and is to be merged after it; #915 to #918 are then superseded. Math and Vega charts render with newer patch versions. The frontmatter check can now report a problem on a document that passed before. No other visual change.
 
 ## Blast radius
 
@@ -52,8 +52,8 @@ Grade: 2
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed at a87ede4
-- [x] Review: approved at a87ede4
+- [x] Local gates: `just check` passed before the rebase onto `main` (at a87ede4); after it, compile and the frontmatter tests passed at 8da72d7, and CI covers the rest
+- [x] Review: approved at a87ede4, carried over a rebase whose only conflict was the changelog, at 8da72d7
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
