@@ -16,7 +16,7 @@ def rewrite(name: str) -> str:
 
 
 sections = (work / "body-sections.md").read_text(encoding="utf-8")
-sections = sections.replace("- [ ] Local gates: `just check`, then", "- [ ] Local gates: `just check` passed on the head; then")
+sections = sections.replace("- [ ] Local gates: `just check`, then", "- [ ] Local gates: `just check` passed on the tree before the two wording fixes; `just release-notes-check` passed on the head; then")
 body = (
     sections
     + "\n---\n\n# 📰 Release notes (rendered)\n\n" + rewrite("release-notes.md")

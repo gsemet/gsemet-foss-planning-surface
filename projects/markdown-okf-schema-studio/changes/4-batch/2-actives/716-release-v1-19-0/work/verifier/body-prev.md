@@ -11,6 +11,8 @@ The version files, the dated changelog heading, and the release folder `docs/rel
 - Version 1.18.0 to 1.19.0 in the package, the lock file, the plugin manifests and the two plugin catalogs.
 - Changelog lines moved under `## 1.19.0`, each with its commit and pull request.
 - Release notes, announcement thread and five images.
+- `test/integration/acceptanceRunner.ts`: `semgrep.js-shell-command`.
+- Copilot catalog pin `copilot-plugin-v1.19.0`.
 
 ## Impacts
 
@@ -22,7 +24,7 @@ Grade: 3. A published version cannot be taken back; a fault is fixed by a new ve
 
 ## Test plan
 
-- [x] New or changed tests: none, no code change
+- [x] New or changed tests: no new test; `test/integration/acceptanceRunner.ts` changed
 - [x] Requirements: no behaviour change
 - [x] Changelog: the version heading and references
 - [ ] Local gates: `just check` passed on the head; then `just preflight` on the final head (on Windows: static and security stages)
@@ -56,25 +58,25 @@ Grade: 3. A published version cannot be taken back; a fault is fixed by a new ve
 
 A comment thread can now name one element of a Mermaid flowchart, sequence, class, state or ER diagram, written in the document or kept in a `.mmd` file. Previously, you could only comment on the diagram as a whole. Now the element is highlighted in the drawing and found again when the diagram changes. In reading mode, click the element (a dotted outline shows it first), and use **Set target** to move a thread. The diagram source is never changed, and a thread whose element is gone is marked "Target not found". Other Mermaid diagram kinds take no element comments.
 
-<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/bf714a153c3d22613f9dd154e5ffedd2175a1cb7/docs/releases-notes/2026-12-31-v1.19.0/comment-mermaid-element.png" alt="A flowchart with comment highlights on a group, on the Review box and on the arrow labelled yes">
+<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/89db563276becc0bd3aa6603a9f1e4be43f070e8/docs/releases-notes/2026-12-31-v1.19.0/comment-mermaid-element.png" alt="A flowchart with comment highlights on a group, on the Review box and on the arrow labelled yes">
 
 ## 🌿 Comment one element of a PlantUML diagram
 
 PlantUML sequence, class, state, component, use case and deployment diagrams take the same comments, on a box, an arrow or a group. Previously, a comment could only cover the whole PlantUML diagram. It now stays on the element, also in a diagram kept in a `.puml` file, which is never written. Click the element in reading mode; in a `.puml` file, a click beside every element or with <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> opens the file. Element comments are checked with the built-in engine only. With your own PlantUML JAR that counts lines another way, a click can land on a neighbouring element.
 
-<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/bf714a153c3d22613f9dd154e5ffedd2175a1cb7/docs/releases-notes/2026-12-31-v1.19.0/comment-plantuml-element.png" alt="A PlantUML component diagram with one component highlighted and the Comment button over it">
+<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/89db563276becc0bd3aa6603a9f1e4be43f070e8/docs/releases-notes/2026-12-31-v1.19.0/comment-plantuml-element.png" alt="A PlantUML component diagram with one component highlighted and the Comment button over it">
 
 ## ✏️ Edit a Mermaid label with a double-click
 
 You can now change the text of a box or a labelled arrow without opening the diagram source. Previously, you had to edit the Mermaid block and find the right line. Now a field opens on the element: <kbd>Enter</kbd> writes it, <kbd>Escape</kbd> cancels, and its comment threads stay on it. Double-click in reading mode, on a flowchart, sequence, class, state or ER diagram written in the document. A text that cannot be written without changing the diagram is refused with its reason.
 
-<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/bf714a153c3d22613f9dd154e5ffedd2175a1cb7/docs/releases-notes/2026-12-31-v1.19.0/edit-mermaid-label.png" alt="A text field open on a flowchart box, with the label Alpha selected">
+<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/89db563276becc0bd3aa6603a9f1e4be43f070e8/docs/releases-notes/2026-12-31-v1.19.0/edit-mermaid-label.png" alt="A text field open on a flowchart box, with the label Alpha selected">
 
 ## 🙈 Hide technical HTML comments
 
 Tools often leave HTML comments in a document, and each one showed as a gray chip in the preview. Previously, you could not hide them. The setting `markdownOkfSchemaStudio.preview.hiddenComments` now hides the chips of comments that start with a listed prefix, such as `markspec:`. The list is empty by default; add prefixes in the VS Code settings. TODO chips and review threads are not affected.
 
-<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/bf714a153c3d22613f9dd154e5ffedd2175a1cb7/docs/releases-notes/2026-12-31-v1.19.0/hidden-comments.png" alt="The same report before, with four comment chips, and after listing markspec:, with only the reviewer note chip left">
+<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/89db563276becc0bd3aa6603a9f1e4be43f070e8/docs/releases-notes/2026-12-31-v1.19.0/hidden-comments.png" alt="The same report before, with four comment chips, and after listing markspec:, with only the reviewer note chip left">
 
 ## ⚡ Large documents answer much faster
 
@@ -88,7 +90,7 @@ Previously, keys in edit mode, comment actions and edits on a very large documen
 | Save a comment and see it (2 MB, 400 threads, replica) | 5046 ms | 1531 ms |
 | Render after a one-word edit (44,800 lines, Node) | 2.0 s | 45 ms |
 
-<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/bf714a153c3d22613f9dd154e5ffedd2175a1cb7/docs/releases-notes/2026-12-31-v1.19.0/performance-before-after.png" alt="Five pairs of bars on a log scale showing each measured time before and after, all much shorter after">
+<img src="https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/89db563276becc0bd3aa6603a9f1e4be43f070e8/docs/releases-notes/2026-12-31-v1.19.0/performance-before-after.png" alt="Five pairs of bars on a log scale showing each measured time before and after, all much shorter after">
 
 ## Embedding API
 
@@ -164,7 +166,7 @@ Known issue: a comment is refused when a `% text` line directly follows its bloc
 - Fixed: code block colours no longer depend on how busy your machine is.
 - Fixed: some C# lines that took minutes to colour now take milliseconds.
 - Fixed: closing the find bar or a picker no longer moves the page.
-- Fixed: a chart could make an exported page contact a remote server.
+- Fixed: a chart can no longer make an exported page contact a remote server.
 - Fixed: many long runs of characters and toctree wildcards no longer slow the preview.
 - Fixed: a crafted comment thread or SVG style no longer freezes Studio.
 - Fixed: Strikethrough now strikes a word between single tildes glued to the text.
@@ -192,7 +194,7 @@ Known issue: a comment is refused when a `% text` line directly follows its bloc
 - Fixed: copying from a side-by-side card puts its Markdown on the clipboard.
 - Fixed: a comment on a diagram element that cannot be drawn keeps its highlight and badge.
 - Fixed: lines above `@startuml` are no longer listed as diagram elements.
-- Fixed: a double-click just after a save could open a label field that never saved.
+- Fixed: a double-click just after a save no longer opens a label field that never saves.
 
 </details>
 
@@ -245,7 +247,7 @@ A draft that the owner posts.
 
 I was reviewing an agent's design note and wanted to say "this arrow is wrong", not "this diagram is wrong". In 1.19 I click the arrow in a Mermaid or PlantUML diagram and comment on it. I can also double-click a Mermaid box and fix its label in place. And large documents answer much faster: in one measured case, an arrow key in edit mode on a 2 MB file went from 60 s to 132 ms.
 
-Image: ![comment-mermaid-element.png](https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/bf714a153c3d22613f9dd154e5ffedd2175a1cb7/docs/releases-notes/2026-12-31-v1.19.0/comment-mermaid-element.png)
+Image: ![comment-mermaid-element.png](https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/89db563276becc0bd3aa6603a9f1e4be43f070e8/docs/releases-notes/2026-12-31-v1.19.0/comment-mermaid-element.png)
 
 ## 2/
 
@@ -260,3 +262,4 @@ https://marketplace.visualstudio.com/items?itemName=GaetanSemet.markdown-okf-sch
 ---
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+

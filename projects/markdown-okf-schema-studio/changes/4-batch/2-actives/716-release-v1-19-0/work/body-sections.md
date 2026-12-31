@@ -11,6 +11,8 @@ The version files, the dated changelog heading, and the release folder `docs/rel
 - Version 1.18.0 to 1.19.0 in the package, the lock file, the plugin manifests and the two plugin catalogs.
 - Changelog lines moved under `## 1.19.0`, each with its commit and pull request.
 - Release notes, announcement thread and five images.
+- `test/integration/acceptanceRunner.ts`: `semgrep.js-shell-command`.
+- Copilot catalog pin `copilot-plugin-v1.19.0`.
 
 ## Impacts
 
@@ -22,7 +24,7 @@ Grade: 3. A published version cannot be taken back; a fault is fixed by a new ve
 
 ## Test plan
 
-- [x] New or changed tests: none, no code change
+- [x] New or changed tests: no new test; `test/integration/acceptanceRunner.ts` changed
 - [x] Requirements: no behaviour change
 - [x] Changelog: the version heading and references
 - [ ] Local gates: `just check`, then `just preflight` on the final head (on Windows: static and security stages)
