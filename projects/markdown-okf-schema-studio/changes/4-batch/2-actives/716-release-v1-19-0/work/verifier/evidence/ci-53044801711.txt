@@ -1,0 +1,46 @@
+# CI run 53044801711, head bf714a153 (pull_request, merge cf52c42 into e5a8b1106)
+static-windows success
+security success
+viewer-graph success
+static-windows-unit success
+embed success
+static-unit success
+static failure
+visual-scope success
+release-check skipped
+perf skipped
+stress skipped
+toc-loop skipped
+integration skipped
+acceptance skipped
+visual-2 success
+visual-3 success
+visual success
+equality (2) success
+equality (3) success
+visual-4 success
+equality (1) success
+equality (4) success
+report success
+checks failure
+gallery skipped
+pages skipped
+tag-release skipped
+release skipped
+## static
+check-no-merge-commits: passed (3 commits since origin/main, no merge commit)
+check-requirement-ids: passed (0 ids added, 24 refs compared)
+COPILOT_PLUGIN_AUDIT {"time":"2026-12-31T21:58:39.345Z","action":"verify","mode":"manual","consent":"not applicable","actor":"gsemet","trigger":"pull_request","run":"53044801711","sourceCandidate":"cf
+copilot-plugin-publish: The release PR head bf714a153c3d22613f9dd154e5ffedd2175a1cb7 has not been accepted for copilot-plugin-v1.19.0
+ci-static: FAILED
+## checks
+job results: failure success success success success success success success success success success success success success
+visual jobs (visual, visual-2, visual-3, visual-4, equality, report): success success success success success success; visual scope: true; equality scope: true
+## security
+security-scan: passed for commit cf52c42e7a49585830dcfa4d3fd0cace8a4742bb (blocking findings 0, failures 0)
+ci-security: passed
+## static-windows
+check: release-notes-check passed (8.0 s)
+check: passed
+============================ 304 passed in 14.34s =============================
+ci-static: passed

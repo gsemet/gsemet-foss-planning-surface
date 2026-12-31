@@ -1,60 +1,68 @@
 # CR-716 verification: NOT VERIFIED
 
-Head: 063eba6b8657c9a4322757a4776171fb65ab9400
-- FAILED (C7): three self-check questions of the release notes are answered no
-- FAILED (C8): one figure is attributed to the wrong case; the code-line limit line drops the other limits
-- FAILED (A1): one line of "Release notes to add" (CR-752, labels) is missing from the notes
-- FAILED (C11): local preflight failed, also in its security stage (not only the plugin check); CI `static` and `checks` red
-- UNVERIFIED (C11): Copilot plugin promotion (not dispatched) and preflight's plugin check; `audit`, `requirements-report`, `requirements-lint` at this head
+Head: bf714a153c3d22613f9dd154e5ffedd2175a1cb7
+- FAILED (C7): self-check question 4 is "no" for two "Fixed:" lines (two one-line wording fixes)
+- UNVERIFIED (C11): plugin promotion not dispatched (owner's word pending); CI `static` and `checks` red for that only; local `just preflight` not passed at this head
+- UNVERIFIED (C11): `audit`, ubuntu `sphinx-check`, `requirements-report` and CI `requirements-lint` not run at this head
 - UNVERIFIED (C12, C13, C14, C15, C16): publication has not happened
-- UNVERIFIED (N1): whether known issues recorded in merged pull requests, beyond the three in the notes, still hold
-Do not promote at this head: fixing the notes changes the head, and acceptance must follow it.
 
 ## Claims
 
-All at 063eba6b8657c9a4322757a4776171fb65ab9400 unless a claim names another SHA. Paths are relative to the worktree, `verifier/` to the work folder. No test, gate or check was run by this pass.
+All judged at bf714a153c3d22613f9dd154e5ffedd2175a1cb7 unless a line says `carried from`. Previous proof: `verifier/verify-063eba6.md`. Interdiff: `git diff --stat 063eba6b8 bf714a153`: `release-notes.md`, `hidden-comments.png`, `test/integration/acceptanceRunner.ts` only. `git rev-parse bf714a153^{tree} 35f5a342a^{tree}`: both 32254df0e. `git ls-remote`: branch at bf714a153, `main` at e5a8b1106, no `v1.19.0`. `gh pr view 926`: open, draft, mergeable, head bf714a153.
 
-C1 VERIFIED (the stack, per the amendment). `gh pr view <n> --json state,headRefOid,statusCheckRollup` and `chantier log`: #914 merged at e82ba90, `checks` SUCCESS, verdict VERIFIED at e82ba90; #913 at 403fc525b, same, VERIFIED at 403fc525b; #922 at 16c5344, `checks` SUCCESS, VERIFIED carried from 9f0ce51 (`carry` event). `git log --merges v1.18.0..HEAD`: none. Remark, outside C1 as amended: #837 merged at 1fc3ecc, its last recorded verdict is at 9160101.
+C1 VERIFIED, carried from 063eba6: the history below the version commit is unchanged. `git log --merges v1.18.0..bf714a153 | wc -l`: 0.
 
-C2 VERIFIED. `git log v1.18.0..e75de2396^` holds #837, #914, #913, #922; no Dependabot commit after #914 (`git log 370fe8d91..e75de2396^ --author=dependabot`: empty). The owner's later decision puts every batch-16 CR in 1.19.0. No mention of draw.io or Excalidraw element comments in the notes (`grep -iE "excalidraw|draw\.io|drawio"` on the two files: empty).
+C2 VERIFIED, carried from 063eba6: same range on `main`. New notes and thread: `grep -ciE "excalidraw|draw\.io|drawio"`: 0 and 0.
 
-C3 VERIFIED (e5a8b1106). `gh run view 53029106976`: push on `main`, headSha e5a8b1106238beda33164b51673f48d7c02c48f4, equal to `git rev-parse e75de2396^`; attempt 1; `integration (1..3)`, every `acceptance` shard, `stress (1)`, `stress (2)`, `perf`, `checks`: success.
+C3 VERIFIED. New version commit 03187f25a: `git rev-parse 03187f25a^` = e5a8b1106, the `headSha` of heavy run 53029106976 (job results carried from 063eba6).
 
-C4 VERIFIED. `git diff origin/main..HEAD`: package.json, package-lock.json, plugin.json, .claude-plugin/plugin.json, .codex-plugin/plugin.json and the three catalogs carry 1.19.0 (the pin commit 063eba6b8 sets `copilot-plugin-v1.19.0`). `## Unreleased` is empty above `## 1.19.0 - 2026-12-31`. No `Signed-off-by` in `e5a8b1106..HEAD`.
+C4 VERIFIED. `git log e5a8b1106..bf714a153`: 03187f25a `chore: version 1.19.0`, 2a95cfe78 `build:` pin, bf714a153 `test:`; `Signed-off-by` count: 0. Version files and `CHANGELOG.md` are not in the interdiff.
 
-C5 VERIFIED. CHANGELOG.md line of CR-651 ends `(commit e2099325d, CR-651 edge-grip-flicker, PR #760)`.
+C5 VERIFIED, carried from 063eba6: `CHANGELOG.md` not in the interdiff.
 
-C6 VERIFIED. `verifier/match-refs.py`: every 1.19.0 line has a commit in `v1.18.0..e75de2396^` and a pull request. `verifier/pr-map.py`: every `feat`, `fix` and `perf` commit of the range belongs to a pull request a line names (none left). `verifier/line-commit.py`: every named commit is in its line's pull request. Remark: the eight CR-709 lines name da0de58a7, the docs commit that added them, not the fix commits.
+C6 VERIFIED, carried from 063eba6: `CHANGELOG.md` unchanged; the one new commit is `test:`, which needs no line.
 
-C7 FAILED. `just release-notes-check` itself passes: job `static-windows` of run 53033655490, `check: release-notes-check passed`. The procedure's "Self-check", read on `docs/releases-notes/2026-12-31-v1.19.0/`:
-- Q1, Q2, Q3, Q5, Q7, Q8, Q10, Q11: yes (bullets: 20 words and one sentence at most, `verifier/count.py`: no offender).
-- Q4 NO: the three smaller changes "Find and replace", "Comments", "Undo" are fixes (CHANGELOG `fix:` of CR-679, CR-671, CR-705) and do not start with "Fixed:".
-- Q6 NO: two behaviour changes have no `Changed:` line and are nowhere in the notes: "A copied local image now pastes as its alternative text" (CR-719 line) and an external link clicked in edit mode now only edits its block (CR-708 line). `grep -ciE "alternative text|pastes as|external link"`: 0.
-- Q9 NO: `hidden-comments.png` shows the floating toolbar in both halves; "Images" says no toolbar.
+C7 FAILED. `release-notes-check` passes: `check: release-notes-check passed` in job `static-windows` of run 53044801711 (`verifier/evidence/ci-53044801711.txt`). Self-check:
+- Q4 NO: `grep -nE "^- Fixed: .*\bcould\b" release-notes.md` gives lines 130 and 158, which state the old fault, not what works now. Both were there at 063eba6; the earlier pass missed them. Suggested text:
+  - 130: "Fixed: a chart can no longer make an exported page contact a remote server."
+  - 158: "Fixed: a double-click just after a save no longer opens a label field that never saves."
+- Q4, the three earlier lines: fixed (now "Fixed:" lines in "All fixes").
+- Q6 yes (was no): two new `Changed:` lines, copied local image and external link in edit mode.
+- Q9 yes (was no): `hidden-comments.png` shows no toolbar.
+- Q7 yes: `verifier/count.py` prints no offender; visible part without highlights 246 words of 250; performance table 5 rows.
+- Q1, Q2 yes (read). Q3, Q5, Q8, Q10, Q11 yes, carried from 063eba6 for unchanged text; new lines read.
 
-C8 FAILED.
-- Wrong: "Long runs of `[` or `[^` render in 0.2 s, were 5 to 25 s (Node)". The CR-701 line gives 5.0 s (`[^`) and 10.8 s (`[`); 24.5 s is a long citation key, another case.
-- Incomplete: "Changed: code lines over 3,000 characters now show as plain text." The spec asks for "the other limits of CR-678": 1,000 in Markdown, Haml and blocks with a Ruby HAML heredoc. `grep -ciE "haml|1,000 in"`: 0.
-- The other three required lines are in the visible part (export again, toctree `]` class, long-lines known issue).
-- The five table rows match the CR-685, CR-730, CR-728, CR-668 and CR-687 lines with their conditions; the other figures of "Details" match their lines.
-- Remarks: "source over 50,000 characters as an error, with line and column" joins two separate statements of the CR-717 line; "19 ms to 11 ms" drops that keystroke-to-preview time does not measurably change; "7.9 s to 7 ms" drops "step timed alone"; "Details" names no runs, load or measured version.
+C8 VERIFIED (both earlier findings fixed). `grep` of the 1.19.0 CHANGELOG lines (`scratch/changelog-119.md`):
+- "0.2 s, was 5.0 s or 10.8 s" matches CR-701.
+- "3,000 ... (1,000 in Markdown, Haml, `HAML` heredocs; 20,000 in JSON)" matches CR-678.
+- "19 ms to 11 ms" (CR-726), "7.9 s to 7 ms, 8,000 labels, step timed alone" (CR-686), "17 s to 2 ms" (CR-693) match.
+- The four required lines are in the visible part; "Details" now says December 2026, not 1.19.0, and names runs and load. Table rows unchanged: carried from 063eba6.
+- Remark: the 0.2 s line omits the size measured (100 KB).
 
-C9 VERIFIED. Each of the five images opened: mermaid highlights (group, box, arrow), PlantUML component with the Comment button, label field open, before/after comment chips, performance bars equal to the table. No user name or home folder. PNG, 900 to 1100 px wide, at most 570 high. Folder holds no clip and no docs diagram. Remarks: the PlantUML alt text says the button is "beside" the component, it lies over it and hides its name; the toolbar is counted in C7.
+C9 VERIFIED. `hidden-comments.png` opened: before with four chips, after with one, no toolbar, no user name or home folder; 1000 x 387. PNG sizes read: 900 to 1100 wide, 570 high at most. Other four images unchanged: carried from 063eba6. No clip or docs diagram in the folder.
 
-C10 VERIFIED (content only; the description is not judged in this pass). `verifier/body-compare.py` on the posted body of #926: notes equal; thread equal once the added sentence "A draft that the owner posts." is removed. Image links point at e75de2396, same images. A change of the notes needs a new body.
+C10 VERIFIED (content only; the description is not judged). `gh pr view 926 --json body` then `verifier/body-compare.py`: notes equal; thread equal once "A draft that the owner posts." is removed; image links at bf714a153.
 
-C11 FAILED, and UNVERIFIED in part.
-- Local preflight (`work/preflight.log`, sourceCandidate 063eba6b8): `preflight` failed. `ci-static` stopped at `copilot-plugin-release-check`, "has not been accepted" (expected before promotion). `ci-security` also failed: `BLOCKING semgrep: test/integration/acceptanceRunner.ts: semgrep.js-shell-command`; `security-scan: FAILED for commit 063eba6b8…`. This is not the plugin check, and the status note of 20:50 does not report it.
-- The same head passes that stage on Linux: job `security` of run 53033655490, `security-scan: passed for commit 063eba6b8…`, `ci-security: passed`. The file is unchanged by this release (`git diff origin/main HEAD -- test/integration`: empty). So promotion alone will not make the local preflight pass on this Windows machine. Not run on `main` by itself; no earlier record of the finding in the planning folder.
-- CI dispatch run 53033655490 at 063eba6b8: `static` (same plugin acceptance error) and `checks` failed; `static-unit`, `static-windows`, `static-windows-unit`, `security`, `visual` 1-4, `equality` 1-4, `viewer-graph`, `embed`, `report`: success. Pull-request run 53033663126: `action_required`, not approved. #926 is a draft with no check in its rollup.
-- UNVERIFIED: promotion (not dispatched); tag `copilot-plugin-v1.19.0` exists (`git ls-remote`), not promoted or accepted. `static` stopped before `check`, `audit`, `requirements-report`; `check` steps and the Sphinx tests passed in `static-windows`, which leaves `requirements-lint` out. `requirements-lint` passed locally before the pin commit (`work/check.log`), not at this head.
+C11 UNVERIFIED, by design before the promotion.
+- CI run 53044801711 (`verifier/evidence/ci-53044801711.txt`): every job that ran succeeded but `static` and `checks`. `static` stops at `copilot-plugin-release-check`: "has not been accepted for copilot-plugin-v1.19.0". `checks` only aggregates: its one `failure` result is `static`. Heavy jobs skipped (pull request).
+- The same log lists the guards passed: versions match the tag, build files, "immutable tag matches rebuilt tree", catalog references the tag.
+- Earlier security finding (`test/integration/acceptanceRunner.ts`, `semgrep.js-shell-command`): resolved. CI `security`: passed, 0 blocking, merge of this head into e5a8b1106. Local `work/security-scan.log`: passed for 35f5a342a (same tree).
+- Local `just preflight`: last run at 063eba6 (`work/preflight.log`, failed); not run at this head, and it cannot pass before the promotion. No gate pass is recorded (`chantier log CR-716`).
+- Not run at this head: `audit`, ubuntu `sphinx-check`, `requirements-report` (after the stop in `static`), `requirements-lint` in CI. Indications only: `static` of the `main` run 53029106976 (runs `audit`) succeeded at e5a8b1106, and `package.json` and the lock differ from it only in the version; `static-windows` ran 304 Sphinx tests, passed; `work/check-fixes-2.log` (first line `check: format passed (0.3 s)`) ends `check: passed` with `requirements-lint`, but names no SHA.
+- UNVERIFIED: promotion, not dispatched.
 
-C12 UNVERIFIED: no version push, no tag `v1.19.0` (`git ls-remote`).
+C12 UNVERIFIED: no version push, no tag `v1.19.0`. Remark: `scripts/version.py:129` tags the pushed `HEAD`, so the tag will sit on the last commit (today bf714a153), not on the version commit as C12 words it.
 C13 UNVERIFIED: no Release VSIX run.
 C14 UNVERIFIED: nothing published.
 C15 UNVERIFIED: Pages not deployed from the tag.
-C16 UNVERIFIED: no `04-report.md` or `retro.md` yet. No agent posted the thread is not checkable.
+C16 UNVERIFIED: no `04-report.md` or `retro.md` yet.
 
-A1 (amendment, content of the notes) FAILED. `02-answers.md`, "Release notes to add": CR-752 "inserting a sample no longer takes the label of a block written directly under a list, a quote, a table or a footnote". The notes only say where the sample lands; `grep -ciE "label of a block|takes the label|\(label\)"`: 0. The CR-736, CR-753, CR-751 and CR-734 lines are there. The "Embedding API" section matches `git diff v1.18.0 HEAD -- docs/embed/api.d.ts` (two additions). Each CHANGELOG line has its mention in the notes (read through).
+A1 VERIFIED (was failed). `release-notes.md` now has "Fixed: inserting a sample no longer takes the label of a block directly under a list, quote, table or footnote." The other lines of "Release notes to add" carried from 063eba6.
 
-N1 (amendment, known issues of merged pull requests) UNVERIFIED in part. The notes carry three. #787 "Known gaps" records that Save is refused when a `% text` line follows the passage's block with no blank line; not in the notes. Whether it still holds at this head was not checked, nor were all 70 bodies judged one by one.
+N1 VERIFIED. The #787 gap still holds: probe `verifier/n1/probe.ts` (built by `verifier/n1/build.mjs`) calls `planNewThread`: "percent line directly after the block => refused", "blank line between block and percent line => placed". Its `Known issue:` line is in the notes. "Known gaps" sections of the release's merged pull requests read with `verifier/gaps.py` and `gaps-user.py` (test and security bullets filtered out past 420 characters). Judgement, not proof: the narrower limits left out of the notes (skipped files of a partly refused drop, #897; further PlantUML element cases, #906; sample placement by a label line, #912) do not each need a line.
+
+## Remarks (no claim fails on them)
+
+- The new `acceptanceRunner.ts` code has had no real VS Code run in CI (no heavy run after 063eba6). The changed path is the Windows branch; on Linux, where CI's heavy jobs run, the call is the same as before (`git diff 063eba6b8 bf714a153 -- test/integration`).
+- "223 changes since 1.18.0" is the count up to `main`; with the tag on the last commit the procedure's `vX.Y.Z^` formula gives 224 (the pin commit).
+- "Smoother editing" now heads only `Changed:` and `Known issue:` lines.
