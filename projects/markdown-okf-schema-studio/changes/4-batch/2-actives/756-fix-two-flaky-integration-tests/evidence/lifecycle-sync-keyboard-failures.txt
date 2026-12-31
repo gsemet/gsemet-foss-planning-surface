@@ -1,0 +1,10 @@
+acceptance (lifecycle-sync): "Timed out waiting for the text editor to hold the keyboard" (CI, Linux)
+
+UTC time            job or run        step                 duration
+2026-12-28 03:08    job 161465650914  work-002-s2-refresh  11566 ms   (kept by CR-711)
+2026-12-28 03:55    run 52219585823   work-003-s1-typing   11571 ms   (kept by CR-708)
+2026-12-28 21:10    job 162029220515  work-003-s1-typing   11583 ms   (kept by CR-734's Verifier)
+2026-12-31 00:32    job 163662915872  work-002-s2-refresh  11646 ms   (kept by CR-734's Verifier)
+2026-12-31 15:57    job 164086117119  work-003-s1-typing   11620 ms   (run 52994796051, attempt 1; attempt 2 green)
+
+20fbd9c68 (faster first render) is dated 2026-12-29 11:15: the first three are older than it.

@@ -10,6 +10,36 @@ A batch stopped for hours at night: a question form kept messages from the Site 
 - While a batch runs, the Site Manager asks in text, not with a question form.
 - The two steering cards state that a step that delivers the batch and can be undone is decided and reported, not asked. The Foreman may raise the slots by one, then put them back.
 
+**Board batch page: rounds read out of 5 instead of 3**
+
+Before (`4b79d1d`):
+
+![before](https://github.com/user-attachments/assets/5994d6f6-d50e-4054-97c4-873fbe77b9d7)
+
+After (`9266ed6`):
+
+![after](https://github.com/user-attachments/assets/cd4cca28-6243-4e14-b654-1d219ddacf47)
+
+**Change lifecycle diagram: the round limit**
+
+Before (`4b79d1d`):
+
+![before](https://github.com/user-attachments/assets/9fd4523e-3910-4b40-b22c-fb8a3c886e4f)
+
+After (`9266ed6`):
+
+![after](https://github.com/user-attachments/assets/feb84c20-1ab6-4f95-a86c-0836f85e2e9a)
+
+**Simple lifecycle diagram: the round limit**
+
+Before (`4b79d1d`):
+
+![before](https://github.com/user-attachments/assets/d8e04faa-d19b-418f-833c-766edc8fa158)
+
+After (`9266ed6`):
+
+![after](https://github.com/user-attachments/assets/ed1bdd3a-bb5c-4e26-a2d1-12b7fe9d75f2)
+
 ## Blast radius
 
 - **2**: shared code (rails, takeable grounds, orders, cards); a `git revert` restores the previous behaviour.
@@ -30,6 +60,9 @@ Grade: 2
 - The pictures of `docs/views.md` still show rounds as `1/3`.
 - A chained start fires only when CI turns red or is unread after a verdict (a re-run, a carried verdict, or during the closing), since CI is read before the verification.
 - The Board restart rule asks for the last `--host` and `--port`; no command prints them after a clean stop.
+- Between the user dropping a verified change and it being cancelled, a chained change can still be taken on the dropped branch.
+- Seen in the code, not run: the idle-slot accounting could count as takeable a change that `take` refuses, when the one below carries a departed change.
+- `order rounds` below the automatic limit answers `up to <n> rounds` while the limit stays 5.
 
 <details>
 <summary>Details</summary>
@@ -55,11 +88,11 @@ Grade: 2
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `ee65cff`: `just scenario` on Windows: pass; `just check-changed` on the code: pass
-- [x] Evidence: the matrix of the model of rounds above `max_rounds` (seven settings) at `ef1440e`, by the real commands
-- [x] Review: approved at `ee65cff`
-- [ ] Verified at `ee65cff`
-- [ ] CI green at `ee65cff`
+- [x] Local gates at `9266ed6`: `just scenario` on Windows: pass
+- [x] Evidence: before at `4b79d1d`, after at `9266ed6`; the matrix of the model of rounds above `max_rounds` (seven settings) at `9266ed6`, by the real commands
+- [x] Review: approved at `9266ed6`
+- [x] Verified at `9266ed6`
+- [x] CI green at `9266ed6`
 
 </details>
 
