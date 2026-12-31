@@ -1,0 +1,29 @@
+FAILED <base>/skills\chantier\scripts\cli\tests\test_own_orders.py::test_the_foreman_raises_the_slots_by_one_and_puts_them_back[never-over-a-hold]
+FAILED <base>/skills\chantier\scripts\cli\tests\test_own_orders.py::test_the_foremans_repair_add_waits_for_an_answer_that_did_not_come[no-answer]
+FAILED <base>/skills\chantier\scripts\cli\tests\test_round_matrix.py::test_the_rounds_above_max_rounds_start_on_the_escalation_line[M7-max-rounds-2]
+FAILED <base>/skills\chantier\scripts\cli\tests\test_own_orders.py::test_the_foremans_repair_add_waits_for_an_answer_that_did_not_come[answered]
+FAILED <base>/skills\chantier\scripts\cli\tests\test_round_matrix.py::test_the_rounds_above_max_rounds_start_on_the_escalation_line[M1-claude]
+FAILED <base>/skills\chantier\scripts\cli\tests\test_own_orders.py::test_a_repair_cr_goes_below_the_open_ones_and_starts_on_the_default_branch
+FAILED <base>/skills\chantier\scripts\cli\tests\test_round_matrix.py::test_the_rounds_above_max_rounds_start_on_the_escalation_line[M2-copilot]
+FAILED <base>/skills\chantier\scripts\cli\tests\test_own_orders.py::test_a_repair_add_says_where_a_release_leaves_it[release-waits]
+FAILED <base>/skills\chantier\scripts\cli\tests\test_rail_refusals.py::test_the_round_limit_is_max_rounds_and_two_escalated_ones_and_more_can_be_granted
+FAILED <base>/skills\chantier\scripts\cli\tests\test_own_orders.py::test_a_repair_add_says_where_a_release_leaves_it[release-started]
+FAILED <base>/skills\chantier\scripts\cli\tests\test_round_matrix.py::test_the_rounds_above_max_rounds_start_on_the_escalation_line[M3-t3code]
+FAILED <base>/skills\chantier\scripts\cli\tests\test_own_orders.py::test_the_foreman_raises_the_slots_by_one_and_puts_them_back[one-more-then-back]
+FAILED <base>/skills\chantier\scripts\cli\tests\test_round_matrix.py::test_the_rounds_above_max_rounds_start_on_the_escalation_line[M4-chantier-yaml]
+FAILED <base>/skills\chantier\scripts\cli\tests\test_own_orders.py::test_the_foreman_raises_the_slots_by_one_and_puts_them_back[the-users-number-ends-the-raise]
+FAILED <base>/skills\chantier\scripts\cli\tests\test_round_matrix.py::test_the_rounds_above_max_rounds_start_on_the_escalation_line[M5-no-escalation]
+FAILED <base>/skills\chantier\scripts\cli\tests\test_round_matrix.py::test_the_rounds_above_max_rounds_start_on_the_escalation_line[M6-no-usable-model]
+FAILED <base>/skills\chantier\scripts\cli\tests\test_ready_line.py::test_the_batch_line_names_the_shape_and_who_steers[foreman-stack]
+FAILED <base>/skills\chantier\scripts\cli\tests\test_ready_line.py::test_the_batch_line_names_the_shape_and_who_steers[foreman-series]
+FAILED <base>/skills\chantier\scripts\cli\tests\test_ready_line.py::test_the_batch_line_names_the_shape_and_who_steers[foreman-parallel]
+FAILED <base>/skills\chantier\scripts\cli\tests\test_ready_line.py::test_the_batch_line_names_the_shape_and_who_steers[direct-stack]
+FAILED <base>/skills\chantier\scripts\cli\tests\test_ready_line.py::test_the_batch_line_names_the_shape_and_who_steers[direct-series]
+FAILED <base>/skills\chantier\scripts\cli\tests\test_ready_line.py::test_the_batch_line_names_the_shape_and_who_steers[direct-parallel]
+FAILED <base>/skills\chantier\scripts\cli\tests\test_ready_line.py::test_the_batch_line_gives_each_limit_and_the_budget
+FAILED <base>/skills\chantier\scripts\cli\tests\test_takeable_grounds.py::test_each_ground_gives_one_take_line_with_its_note[rounds left]
+24 failed, 95 passed in 18.95s
+E   ImportError: cannot import name 'rails_proven' from 'chantier' (<base>/skills\chantier\scripts\cli\src\chantier\__init__.py)
+ERROR <base>/skills\chantier\scripts\cli\tests\test_order_after.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.37s
