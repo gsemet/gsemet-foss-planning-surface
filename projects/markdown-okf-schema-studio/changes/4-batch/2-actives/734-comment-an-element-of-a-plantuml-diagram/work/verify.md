@@ -1,78 +1,85 @@
 # CR-734 verification: NOT VERIFIED
 
-Head: 23e14bb659e2bebd0e4fd1a2c3c8f466e939fb7b
+Head: 294980d14199bc242ee7e4ca65c240202de77ed9
 
-- FAILED C14: the real VS Code walk of DIAG-007 S3 fails at this head (heavy run 52972540848, job `acceptance (diagrams)`); see "C14".
-- FAILED C17: that same step carries the base and `.mmd` assertions, so it does not pass; see "C17".
-- UNVERIFIED C13 (heavy-green part only): the heavy run is red; the C13 scenario itself passed; see "C13".
+- FAILED C20: PR CI is red at this head: job `visual` cancelled at its 12 minute limit, `checks` fail; see "C20".
+- FAILED C13 (heavy-green part only): the heavy run at this head cannot be green, its `visual` job was cancelled too; see "C13".
+- Fixed since 23e14bb: C14 and C17 (`diag-007-s3-diagram-click` passes in real VS Code).
 
-The product behaviour is shown right in Chromium and in the C13 real window. The one defect found is in the CR's own test code.
+The product behaviour and the one-line test fix are right. What is left: `visual` (part 1) no longer fits its time limit reliably with the page tests this CR adds.
 
 ## Proof, common
 
-Judged SHA for every claim: 23e14bb (PR 922 head, `gh pr view 922 --json headRefOid`; unchanged at the end). Base: 1afa4b3.
+Second pass. PR 922 head `gh pr view 922 --json headRefOid` = 294980d (same at the end; worktree clean). Base 1afa4b3 (`git ls-remote` of the CR-751 branch, unchanged).
 
-- PR CI: `gh pr checks 922` at the head: every run job pass (checks, static*, security, embed, equality 1-4, visual*, viewer-graph, report); real VS Code jobs skipped. Run 52970678291: success.
-- Unit results: artifacts of that run, `unit/tests-unit.xml` (Linux and Windows): 9718 cases, one `failure` element each, a `skipped type="todo"` test of CR 617, not this CR's. Page tests are skipped in the unit jobs (no Chromium).
-- Page results: job `visual` log (164005733386): tests 261, pass 261, fail 0, skipped 0; every `CR 734` page test passed. `visual-3` (walks): 176 pass, 0 fail, 0 skipped.
-- Before the first push: note `before first push at 23e14bb65: just check (run at 1b7ecba): every step passed but unit, 1 failure (visual scenario count), fixed; its targeted tests pass`; log `work/gates/just-check.log` (first line `check: format passed (0.4 s)`, ends `check: FAILED (unit)`).
-- Own real flow: `verifier/probe.cjs` on builds of the head and of a detached base worktree (removed at the end). Logs `verifier/probe-after.log`, `probe-before.log`, `probe-after-dark.log`, `probe-before-dark.log`; images and pairs in `verifier/evidence/before-after.md`.
-  - Head, light and dark: box and arrow of `parts.puml`: `outline=1`, `CommentButton=1`, `fileOpened=0`; stored `start="8:12" end="8:14"` (box) and `8:17`-`8:23` (arrow), the lines of the whole file; `highlights=4 each standing on its element`; `documentChanges=4 pumlUnchanged=true`; click beside every element: `filesOpened=1 {"file":"parts.puml"}`.
-  - Base, light and dark: box and arrow of `parts.puml`: `outline=0 CommentButton=0 fileOpened=1`; the written diagram offers (control).
-- Source diff read (`git diff 1afa4b3..23e14bb -- src`, 8 files): matches the specification.
+- Delta: `git diff --stat 23e14bb 294980d`: `test/integration/acceptance/diagrams.acceptance.ts | 3 +--`, one commit `294980d14`. The diff removes `await setEditMode(page, false);` and rewords one comment. No product file, no assertion, no other test moved.
+- PR CI at 294980d: `gh pr checks 922` after the wait, run 52976792044: `visual fail 12m20s`, `checks fail`; pass: static, static-unit, static-windows, static-windows-unit, security, embed, equality 1-4, visual-2, visual-3, visual-4, viewer-graph, report; real VS Code jobs skipped.
+- Heavy run 52976789007 (head 294980d, `workflow_dispatch`): job `acceptance (diagrams)` 164025914487 success. Not concluded when read.
+- Images, probe logs and looks of 23e14bb stand: no product change, no window opened, nothing captured.
+- Logs read this pass: `scratch/verifier-294980d/` (`acceptance-diagrams.log`, `visual.log`, `visual-23e14bb.log`, `visual-base.log`).
+- Below, "carried" proofs are of 23e14bb: its PR run 52970678291 (all run jobs pass), its heavy run 52972540848, and `verifier/` files.
 
 ## Claims
 
-C1 VERIFIED. Unit XML, pass on Linux and Windows: `CR 734 C1: a comment on an element of a .puml file writes the markers and a target in the document alone, in one undo step` (the five forms, the six types, BOM forms; file bytes unchanged, one edit with its own undo step) and `CR 734 C1: Set target on an element of a .puml file writes the target alone, or nothing` (whole-diagram thread included).
+C1 VERIFIED. carried from 23e14bb: no source or unit test moved. Unit XML, Linux and Windows, pass: `CR 734 C1: a comment on an element of a .puml file writes the markers and a target in the document alone, in one undo step` and `CR 734 C1: Set target on an element of a .puml file writes the target alone, or nothing`.
 
-C2 VERIFIED. Unit XML pass: `CR 734 C2: the element of a thread is found again in the .puml file as it is now, and its absence orphans nothing` (moved, deleted, restored, file gone, back, refused; no warning, no write) and `CR 734 C2: a .puml file past the include budget of a render leaves its element not found`.
+C2 VERIFIED. carried from 23e14bb: no source or unit test moved. Unit XML pass: `CR 734 C2: the element of a thread is found again in the .puml file as it is now, and its absence orphans nothing` and `CR 734 C2: a .puml file past the include budget of a render leaves its element not found`.
 
-C3 VERIFIED. Unit XML pass: both `CR 734 C3` session tests (moved element and moved block saved at the new place; changed text, id, end or lost file writes nothing with the shipped alert).
+C3 VERIFIED. carried from 23e14bb: no source or unit test moved. Unit XML pass: both `CR 734 C3` session tests.
 
-C4 VERIFIED. Unit XML pass `CR 734 C4: .puml and .mmd files count in one rank with the written diagrams, a lost one and a repeated one included`; `visual` log pass `CR 734 C4: the page counts .puml and .mmd files and written diagrams in one rank, a refused and a repeated file included`.
+C4 VERIFIED. carried from 23e14bb: no source or test of it moved. Unit XML and `visual` log 164005733386 pass: both `CR 734 C4` tests.
 
-C5 VERIFIED. `visual` log pass `CR 734 C5: in a .puml file, a box, an arrow and a group of each type are outlined, commented and highlighted`; own probe for component box and arrow.
+C5 VERIFIED. carried from 23e14bb: no source or page test moved. `visual` log 164005733386 pass `CR 734 C5`; own probe (`verifier/probe-after*.log`).
 
-C6 VERIFIED. Unit XML pass: two `CR 734 C6` core tests and `CR 734 C6: on a CRLF .puml file ...`; `visual` log pass `CR 734 C6: lines above @startuml, a byte order mark, CRLF, no @startuml and several blocks keep the places of the file`; probe: three lines above `@startuml`, positions on line 8.
+C6 VERIFIED. carried from 23e14bb: no source or test of it moved. Unit XML, `visual` log pass `CR 734 C6`; probe positions on line 8.
 
-C7 VERIFIED. `visual` log pass `CR 734 C7: the include next to the .puml file is read, and what it or a macro may have made is not picked` (test read: decoy next to the document, the P1 and P7 cases, macro-brought elements).
+C7 VERIFIED. carried from 23e14bb: no source or page test moved. `visual` log pass `CR 734 C7`, test read.
 
-C8 VERIFIED. `visual` log pass `CR 734 C8: two files of one text on one page each follow the include of their own folder`.
+C8 VERIFIED. carried from 23e14bb: no source or page test moved. `visual` log pass `CR 734 C8`.
 
-C9 VERIFIED. `visual` log pass `CR 734 C9: an included file that changes takes the highlight of Foo away and gives it back, and nothing is written`; unit XML pass `CR 734 C9: a changed include next to a .puml file, in another folder than the document, is told to the page and nothing is written`.
+C9 VERIFIED. carried from 23e14bb: no source or test of it moved. `visual` log and unit XML pass `CR 734 C9`.
 
-C10 VERIFIED. `visual` log pass, three `CR 734 C10` tests (click table, no comment offered, save in flight). `git diff --stat ... test/page/diagramFileClick.test.ts`: empty (cases kept); unit XML: its 4 cases, 0 fail, 0 skipped.
+C10 VERIFIED. carried from 23e14bb: no source or page test moved. `visual` log pass, three `CR 734 C10` tests; `diagramFileClick.test.ts` unchanged, its 4 cases pass.
 
-C11 VERIFIED. `visual` log pass, four `CR 734 C11` page tests (Restricted default; JAR and command stand-in picking box, arrow and group, blank lines included; no element information; `useJar` in Restricted Mode); unit XML pass `CR 734 C11: with useJar on, a host that cannot start programs draws with the built-in engine ...`. A real JAR or command is not checked (P3); `docs/user/plantuml.md` says the comments are checked with the built-in engine only, in a `.puml` file too. The PR's sentence is not judged in this pass.
+C11 VERIFIED. carried from 23e14bb: no source or page test moved. `visual` log pass, four `CR 734 C11` page tests; unit XML pass. A real JAR or command is not checked (P3), as `docs/user/plantuml.md` says.
 
-C12 VERIFIED. `visual` log pass, two `CR 734 C12` tests (kinds not offered, 500 and 501 arrows; no copy or HTML export holds an overlay).
+C12 VERIFIED. carried from 23e14bb: no source or page test moved. `visual` log pass, two `CR 734 C12` tests.
 
-C13 UNVERIFIED (heavy-green part). The scenario is there and passed: job `integration (2)` (164011787918) log `passed: real-input/comment-plantuml-file (2297 ms)`; test read: mouse pick, file not opened and bytes kept, target in the document, one undo removes, highlight follows the moved component. "Heavy CI green before the PR is ready" is not met: run 52972540848 has a failed job (C14).
+C13 FAILED (heavy-green part). Judged at 294980d.
+- Scenario, carried from 23e14bb (its test did not move): job `integration (2)` 164011787918 log `passed: real-input/comment-plantuml-file (2297 ms)`; test read.
+- "Heavy CI green before the PR is ready" is not met: `gh api .../runs/52976789007/jobs`, filtered to `visual`: `294980d visual completed cancelled 14:02:42Z 14:15:03Z` (12 min 21 s, limit 12 min). The same job was cancelled in heavy run 52972540848 at 23e14bb (13:26:42Z to 13:38:42Z); the first pass read that run while `visual` was still running.
+- The steering order was to read only `acceptance (diagrams)` in run 52976789007. I also read this one job's name, state and times (read-only, nothing cancelled or rerun).
 
-C14 FAILED. The walk part passes (`visual-3` log: `a click on an element of a .puml file offers a comment and a click beside it opens the file`). The acceptance part fails in real VS Code:
-- `gh run view 52972540848 --json jobs`: `completed failure acceptance (diagrams)` (164011788212), head 23e14bb.
-- Its log: `STEP failed: diag-007-s3-diagram-click (12153 ms): Error: Timed out waiting for the page runtime to set its edit mode ... Last read: no current frame`, at `setEditMode` called from `opensWhatADiagramComesFrom (.../diagrams.acceptance.js:529:5)`.
-- Cause, by reading: `test/integration/acceptance/diagrams.acceptance.ts:560` `await setEditMode(page, false);` stands after the `withFixturePreview(...)` block of line 536, whose `finally` closes all editors (`support.ts` `withPreviewOf`). No preview is left to read, so the wait times out; this is not a flake, and the line is new in this CR.
-- So the `.puml` part (`opensWhatAPlantUmlFileComesFrom`, line 561) has never run in a real window. A fix needs a new heavy run.
-- Acceptance output of the other diagram paths in the same job passed (diag-003 to diag-008 steps `STEP done`, but diag-007-s3).
+C14 VERIFIED. Judged at 294980d.
+- Real VS Code: job 164025914487 log: checkout `294980d14199bc242ee7e4ca65c240202de77ed9`, `STEP start: diag-007-s3-diagram-click`, `STEP done: diag-007-s3-diagram-click (4254 ms)`, `ci-acceptance: passed`. The step now runs through `opensWhatAPlantUmlFileComesFrom` (element click offers a comment, file stays closed; click beside opens `parts.puml`).
+- Walk part: `visual-3` pass at 294980d (`gh pr checks 922`); its test carried from 23e14bb (`a click on an element of a .puml file offers a comment and a click beside it opens the file`).
 
-C15 VERIFIED. Job `visual-4` log: `review-annotations/v81-plantuml-file-element-light-900` and `v82-...-dark-900` passed. Images opened (`evidence/ci-v81-...`, `ci-v82-...`, `after-*-highlighted.png`): box highlighted alike in the written diagram and the file's, light and dark; the file's arrow picked with its outline and the button.
+C15 VERIFIED. carried from 23e14bb: no product, fixture or scenario moved. `visual-4` v81 and v82 passed, images looked at then; `visual-4` also pass at 294980d.
 
-C16 VERIFIED. Unit XML pass: three `CR-732: ... diagram file ...` worker-host tests, which the diff extends to `.puml` (Node worker, web worker with host file queries, no worker: same results for listing, save and retarget), and `CR 734 C16: listing and planning on a .puml file read no file it includes`.
+C16 VERIFIED. carried from 23e14bb: no source or unit test moved. Unit XML pass: three `CR-732: ... diagram file ...` worker-host tests and `CR 734 C16`.
 
-C17 FAILED. PR CI tests pass, and the changed assertions of existing tests read: `plantUmlSources` (`fileDiagram` of a `.puml` file now true), `plantUmlPickInChromium` (`.puml` leaves the "offers nothing" list, a click picks), `diagramPickInChromium` (other-kind fixture `flow.puml` becomes `flow.drawio`), `plantUmlDrawnByHostInChromium` (a regex became a position check that implies it for fences, while parametrising the test); counts and lists in `e2eGroups`, `realInputNames`, `test_workflows.py`. But the path test `diag-007-s3-diagram-click`, which holds the base and `.mmd` assertions, fails at this head (C14). The PR's reasons for each assertion are not judged in this pass.
+C17 VERIFIED. Judged at 294980d. The one test that failed, `diag-007-s3-diagram-click` (it holds the base and `.mmd` assertions), passes (C14). The delta changes no assertion. The other tests of the PlantUML and `.mmd` changes: carried from 23e14bb (same test code and product; `visual` 261 of 261 there, run 52970678291). At 294980d the `visual` job was cut before all of them reported; no failed test line in its log. The PR's reasons for each changed assertion are not judged in this pass.
 
-C18 VERIFIED. Unit XML: `cfmSpecExamples` 137 cases, 0 failed; `writingSkill` 17, 0 failed. `git diff --stat ... -- docs/cfm`: only `docs/cfm/0.2/index.md`, nothing in `0.1/`.
+C18 VERIFIED. carried from 23e14bb: no spec or skill file moved. Unit XML: `cfmSpecExamples` 137 and `writingSkill` 17, 0 failed; no change in `docs/cfm/0.1/`.
 
-C19 VERIFIED. Job `static` (164005605811) log: `check: requirements-lint passed (121.9 s)`, `check-requirement-ids: passed`, `ci-static: passed`. `git diff ... -- requirements/tiers/strs`: only the two alt texts of StRS-DIAG-007; StRS-REVIEW-002 unchanged. `git grep` counts: each changed SwRS (DIAG-012, DIAG-036, EMBED-011, REVIEW-087 to 091) has source and test markers.
+C19 VERIFIED. carried from 23e14bb: no requirement or marker moved. `requirements-lint passed`; `static` pass again at 294980d.
 
-C20 VERIFIED. Green PR CI at the pushed commit 23e14bb (see "Proof, common"), the completion gate's second form; the local `just check` before the push ran at 1b7ecba with one unit failure, fixed. Long gate: none in the project's rules.
+C20 FAILED. Judged at 294980d. "`just check` before the push, then green CI at the same commit, or `just preflight`": CI is not green at 294980d.
+- `gh pr checks 922`: `visual fail 12m20s` (job 164029219195), `checks fail`.
+- `gh api .../check-runs/164029219195/annotations`: `failure: The job has exceeded the maximum execution time of 12m0s`.
+- Its log: `just ci-visual 1` started 14:06:25Z, `The operation was canceled` 14:17:26Z; 203 passed lines of the 261 tests, no failed line. Last result 14:15:21Z; the next one at 23e14bb was `CR 734 C12`, 109.3 s there.
+- Not red on the default branch: `visual` passed on main at f14a3f4 (10 min 27 s) and dc84f38 (11 min 07 s), and on the base 1afa4b3 (9 min 43 s, run 52957624540, 246 tests, `duration_ms` 316734).
+- This CR's part: at 23e14bb the job took 10 min 31 s, 261 tests, `duration_ms` 381705 (+65 s over the base). The new `test/page/plantUmlFileInChromium.test.ts` and the 15 `CR 734` page tests sum to 243.6 s of test time (run in parallel), `CR 734 C12` alone 109.3 s.
+- So not only a slow runner: of four runs of this job on the CR's product, one passed (23e14bb PR) and three were cancelled at 12 min (23e14bb heavy, 294980d PR, 294980d heavy).
+- Also: the note before this push is `npm run compile pass` and the one acceptance step run locally, not `just check`; the CI form of the gate is the one that applies.
+- Long gate: none in the project's rules.
 
 ## Looks
 
-Images opened once each: the eight probe images and two CI images kept in `verifier/evidence/`. No username, no home folder in any.
+carried from 23e14bb: no new or changed image. The images in `verifier/evidence/` were opened then: no username, no home folder.
 
 ## Other notes
 
-- At the last read of the heavy run, `visual` was still running and every other job that ran had passed but `acceptance (diagrams)`; not waited for, not rerun.
-- `host-web/webStudio.ts` `refresh()` now tells the page to read PlantUML includes again (CHANGELOG fix line); test `refresh tells the page to read the files its PlantUML diagrams include again` is in the diff with its SwRS-EMBED-011 marker.
+- A rerun of `visual` could pass on a faster runner and would not remove the thin margin (main itself came within 53 s of the limit).
+- Heavy run 52972540848 ended `failure`: `acceptance (diagrams)` failed, `visual` cancelled, `checks` and `report` failed; every other run job passed, `perf`, `stress`, `integration` and the other acceptance groups included.
+- `host-web/webStudio.ts` `refresh()` now tells the page to read PlantUML includes again (CHANGELOG fix line), with its test and SwRS-EMBED-011 marker.
