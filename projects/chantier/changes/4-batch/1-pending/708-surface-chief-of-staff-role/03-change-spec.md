@@ -562,3 +562,23 @@ A relay the host refuses is a result too, recorded as that host's limit. What is
 ## Questions for the Chief of Staff
 
 None. The critic's second pass of 2026-12-31 is applied whole.
+
+## D34 and C46: a direct link to every resource, from every session
+
+Added on the user's words of 2026-12-31 (02-answers.md). It widens D26, which covers only the multi-project Chief of Staff.
+
+- **D34**: every session that talks to the user, or hands up text meant for them (the multi-project Chief of Staff, the Site Manager, the Griller, the Researcher, and the Foreman's and Drivers' asks), gives with each resource it names a link that opens that very thing: file or document (storyboard, specification, study, capture, demo), CR, issue, PR, release, CI run, page, conversation. A link to the conversation does not replace the thing's link. A question that asks the user to judge a document always carries that document's link. An ask handed up already carries it, so the session above passes it on.
+- The link opens on a phone: for a file of the surface or of a repository, its forge page once pushed; a local path only when there is no pushed page, and the text says so. Never a Board key.
+- Where: one shared rule, cited by every steering and talking card, not copied into each.
+- **C46**: the rule is in one place; the cards of the roles above and the ask formats lead to it; a test checks each leads there.
+
+## D35 and C47: minimal actions to decide
+
+Added on the user's words of 2026-12-31. D34's shared rule is worded in two lines, the same for every session that talks to the user; where it is more detailed than these lines, these lines are its text.
+
+> **Name it, link it.** Each thing you name to the user is a link that opens that thing, with a few words on what it is.
+> **One word to decide.** Ask only what is theirs to decide. Say in the message itself what they need to know, link the thing to judge, recommend one answer, and make "yes" enough. Group the open questions, numbered, so that "yes to all" answers them. Settle the rest yourself and say what you chose.
+
+- Merging, publishing, dropping and deleting stay the user's.
+- **C47**: the shared rule holds these two points and every card of C46 leads to it.
+

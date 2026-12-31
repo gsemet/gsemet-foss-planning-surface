@@ -55,3 +55,19 @@ The user asked for everything to be delivered today and for only the decisions t
 12. A relayed yes for a model outside the list counts only as the quoted answer to the Site Manager's own question (role, model, effect on cost), carried to the user by the Chief of Staff.
 
 Findings with a stated fix, to apply as written: (5) on a host row marked proved, the new role's case is a way of its own marked untested, with its heading in `docs/proofs/`; (6) the rows `session-link`, `own-session-id`, `skills` and `load-skill`, and the "six skills" count texts, join the lists C31 checks; (9) a start inside a surface's project folder or with `--project` is a row of the table, treated as the surface's root, `--project` ignored for the new role's own commands; (10) the two closing sentences of `routing.md` about whom the user talks with are changed text; (11) the launch row also names "any other order, and an answer to a CR's question or block", an approval of a release follows the release row, C30 gains one such case; (13) C35 says "after the session's first start" and C28 gains the read-before-the-start case; (14) the `CONSTITUTION.md` sections "The scope of the CLI and how a tool is added", "The Chantier Board" and "`brief`" join the list, each saying what it reads and writes and that it is built on the user's answers with no measured cost.
+
+## Added by the user, 2026-12-31, relayed by the surface Chief of Staff
+
+Verbatim:
+
+> Tu as compris l histoire des lien ? Il me faut un accès direct a chaque ressource que tu parles. Fait en sorte que ça soit dans chantier
+
+Trigger: asked several times to approve "le storyboard" of a clip with a link to the conversation and none to the file, the user answered "quel storyboard ?". See the specification, D34 and C46. The reading of "a link that opens" (forge page, phone) is the surface Chief of Staff's, kept by the Chief of Staff, not the user's words.
+
+## Added by the user, 2026-12-31, relayed by the surface Chief of Staff
+
+Verbatim:
+
+> Trouve une formulation simple mais fait en sorte que mes actions pour décider soient minimale
+
+The wording below (D35) is the surface Chief of Staff's, kept by the Chief of Staff.
