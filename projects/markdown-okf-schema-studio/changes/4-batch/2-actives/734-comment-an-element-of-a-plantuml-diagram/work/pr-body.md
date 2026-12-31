@@ -55,7 +55,7 @@ Grade: 2
 - [ ] Local gates: `just check` ran once: every step passed but `unit`, with one failing test (the count of visual
       scenarios); it is fixed and its tests pass. The full `just check` was not run again.
 - [x] Review: approved at 23e14bb.
-- [ ] CI green
+- [ ] CI green: the pull request checks pass at 23e14bb; the real VS Code run fails (see Known gaps).
 
 ## Autonomous decisions
 
@@ -67,7 +67,9 @@ Grade: 2
 ## Known gaps
 
 - No real PlantUML JAR or `plantuml` command was run; a test program stands in.
-- The real VS Code walk and acceptance test for a `.puml` file were compiled, not run locally.
+- **The real VS Code acceptance run fails at 23e14bb** (run 52972540848, job `acceptance (diagrams)`): the new step reads
+  a preview it has already closed, so its `.puml` part never ran. The fault is in the test code; the real-window
+  integration step for a `.puml` file passed.
 
 ## Internal references
 

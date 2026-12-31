@@ -1,70 +1,54 @@
-# CR-706 description pass: NOT VERIFIED
+# CR-706 description pass: VERIFIED
 
 Head: 8558425ac25589cf54cb1476c4aa690606036ed2
-Judged: the body of https://github.com/gsemet/chantier/pull/769 as posted (`scratch/pr-body.forge.md`)
-Failed: D1 Impacts, brief size figures: no proof at a judged SHA, and at odds with verify.md C22
-Failed: D2 Test plan, "added ones read ... receipt label": no test reads a stored receipt label
-Failed: D3 Test plan, box "they fail on the previous code" checked with no recorded proof
-Failed: D4 Human decisions, "The session title says `SM`": not the user's decision
-Failed: D5 Deliverables, "message prefixes are refused": no proof, nothing refuses them
-Wording: 4, below
+Judged: the body of https://github.com/gsemet/chantier/pull/769 as posted (short pass: D1-D5 and the earlier wording lines)
+open: none
+Wording: 1, below
 
 ## Claims
 
-All judged at 8558425 (`8558425ac25589cf54cb1476c4aa690606036ed2`).
+All judged at 8558425 (`8558425ac25589cf54cb1476c4aa690606036ed2`). The forge's body equals
+`pr-body.md` (`gh pr view 769 --json headRefOid,body`, one blank line apart); head unchanged.
 
-D1 FAIL (8558425). Posted: "Site Manager's brief goes from 12515 to 12535 bytes ... the Foreman's
-from 8696 to 8697 ... the others are unchanged or smaller". `grep -rnE "12515|12535|8696|8697"` in
-the CR folder: besides the body and its copies, only `work/coder/r1.md`, measured at base `78bc0764`
-on the uncommitted round 1 tree, a coder's note and no gate or evidence; the head and the base
-(`dfb40f9`) both moved since. `verify.md` C22 and `verifier/brief-sizes.txt`, at `dfb40f9` and
-`8558425`: site-manager 12521 -> 12537, foreman 8796 -> 8790 (shrinks).
-Fix, the sentence from "Brief sizes" on: "Brief sizes, measured on `brief` output at `dfb40f9` and
-`8558425`: no ceiling of `test_brief_bytes.py` is raised; the Site Manager's brief grows from 12521
-to 12537 bytes and the 21 others shrink by 4 to 22 bytes."
+D1 PASS (8558425). "12521 to 12537 bytes and the 21 others shrink by 4 to 22 bytes", "no ceiling ...
+raised": `verify.md` C22 and `verifier/brief-sizes.txt` (`dfb40f9` -> `8558425`), 22 rows, the same.
 
-D2 FAIL (8558425). `git diff dfb40f9 8558425 -- .../tests/test_cost_receipt.py
-.../tests/test_board_activity_client.py`: the added cases are an old stored event `actor`, and an
-old cost **row type** (`parametrize("kind", ...)`). `git grep -nE "steeringName|Chief of Staff,
-steering" 8558425 -- .../tests hooks scenario`: no match (exit 1), so no test reads the stored
-receipt label (`receipt.js` `steeringName`). `verify.md` C3 shows that label by a probe, not a test.
-Fix: "added ones read an old stored event actor and an old cost row type".
+D2 PASS (8558425). "an old stored event actor and an old cost row type": the two added parametrized
+cases in `test_board_activity_client.py` and `test_cost_receipt.py` (`git diff dfb40f9 8558425`).
 
-D3 FAIL (8558425). Posted: "[x] New or changed tests (they fail on the previous code)". Neither
-`verify.md`, `work/gates/` nor the evidence records a run of the new cases on the base; a search of
-`work/` for "fails on the previous/base/old" finds nothing. Fix: record such a run with its SHA, or
-post the box unchecked.
+D3 PASS (8558425), recorded now. Detached worktree of `dfb40f9` under `work/scratch` (removed
+after), the head's test files copied in, `PYTHONPATH` on the base's `src` (`chantier.__file__`
+printed from there).
+- Two files (`verifier/d3-base-two-files.log`): 7 failed, 38 passed. The `chief-of-staff` actor case
+  fails and its `site-manager` control passes; both cost row cases fail (the base prints the old
+  label). Each failure is an assertion on the role's name or label.
+- All 72 changed test files with the head's three helpers (`verifier/d3-base-changed-files.log`,
+  `pytest -n auto`): 272 failed, 1271 passed; 63 files have a failure. The 9 with none
+  (batch_end_routes, board_journal, board_needs, card_names, cost_shares_web, idle_slots,
+  open_empty_batch, watch_idle, watch_stack) change docstrings, test names, made-up ids, "not in"
+  checks or a list of removed card names, which pass on both.
+So "they fail on the previous code" holds for the tests that check the change, not for every test
+touched.
 
-D4 FAIL (8558425). `02-answers.md` line 36 gives the `SM` title under "Settled by the Chief of Staff
-on the critic's recommendations", not under the user's answers. Fix: remove the line from "Human
-decisions" and add to "Autonomous decisions": "- The session title says `SM`, settled on the user's
-behalf."
+D4 PASS (8558425). The `SM` title line is under Autonomous decisions, "settled on the user's
+behalf", and gone from Human decisions (`02-answers.md`, the Chief of Staff's section).
 
-D5 FAIL (8558425). Posted: "the old command, role id and message prefixes are refused". Role id:
-`verify.md` C2. Command: `skills/chief-of-staff/` is renamed away. Prefixes: no claim in
-`verify.md`, gates or evidence; the messages are read by agents, and `git grep` of the CLI and the
-cards finds no code or rule that refuses an old prefix. Fix: "There is no alias: the old command and
-role id are refused, and the message prefixes are the new ones only."
+D5 PASS (8558425). "old command and role id are refused, and the message prefixes are the new ones
+only": `verify.md` C2 (`brief chief-of-staff` unknown role); `git ls-tree 8558425 skills/` has
+`site-manager` and no `chief-of-staff`; `git grep` for an old-name prefix in `skills hooks agents
+com.github.copilot scripts types` at 8558425: no match (exit 1).
 
-## Checked and sound
-
-- Render and diff (8558425): `gh pr view 769 --json body`: table, fold and five images in
-  Deliverables; same text as `work/pr-body.md` (one blank line apart). The eight topics, the two
-  unchanged pictures, the readers of old data and the four release note points match the diff and
-  `verify.md` C1, C3, C33, C34. No `issue:` line, so no Issues References.
-- Proofs (8558425): `gates/check-changed-rebase.txt` 5507 passed, 39 skipped
-  (`conflict-resolver/conflicts.md` names the head); `gates/mod-rebase.txt` 137 pass; `log CR-706`:
-  inspector approved at 8558425ac25589cf54cb1476c4aa690606036ed2, verdict VERIFIED at it;
-  `gh pr checks 769`: six jobs `pass`, `headRefOid` is this head.
-- Known gaps (8558425): the two pictures; `verify.md` has no `UNVERIFIED` claim and no pair that
-  was not captured.
-- Images (8558425): the five attachments answer 200 `image/png`; `sha256sum` of each equals its file
-  in `verifier/evidence/`. Each was opened again: no username, login name or home folder (demo
-  projects `shop-api`, `mobile-app`); captions and SHAs (`dfb40f9`, `8558425`) match.
+Earlier wording lines (8558425): the four are applied (`git diff --no-index
+scratch/pr-body.checked-1.md pr-body.md`). CI: `gh pr checks 769`, six jobs `pass`. The five image
+links answer 200 `image/png` and hash-equal their files in `verifier/evidence/` (re-downloaded to
+`scratch/desc-images-2`); same bytes the previous pass opened and looked at, so not opened again.
 
 ## Wording
 
-Wording: Deliverables: "Inbox page:" -> "Notifications page:"
-Wording: Deliverables: "![Inbox page, before dfb40f9, after 8558425]" -> "![Notifications page, before dfb40f9, after 8558425]"
-Wording: Changes: ", and two dated lines of `evals/results/`" -> ""
-Wording: Human decisions: "The rename reaches `main` at the end of the batch." -> "The rename reaches `main` after the other changes under way, then every session starts again."
+Wording: Test plan: "New or changed tests (they fail on the previous code):" -> "New or changed tests (they fail on the previous code: at `dfb40f9`, the added old-name cases and 63 of the 72 changed test files fail; the 9 others pass on both):"
+
+## Aside, not about the description
+
+`test_card_names.py` renames the historical list of removed card files (`chief-of-staff-any` to
+`site-manager-any`, ...), so a stale reference to an old `chief-of-staff-*.md` card is no longer
+caught by that guard. Read at 8558425; not probed.

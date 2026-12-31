@@ -12,6 +12,10 @@ One test file; a plain `git revert` restores the previous test.
 
 Grade: 1
 
+## Known gaps
+
+- **UNVERIFIED:** the local `just scenario` run on Windows has not passed. This PR does not owe it: it changes one test and sits at the bottom of a stack, where the project's rules ask that run of the top PR only. The first run failed where a freshly started board did not answer within 20 s on a loaded machine; the second failed on the count of forge calls per watcher cycle, not diagnosed. The `just scenario (ubuntu-latest)` job is green at `a890604`.
+
 <details>
 <summary>Details</summary>
 
@@ -30,11 +34,11 @@ None for users. The test no longer depends on the time it runs at.
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): with the clock at 11:02 and the old lookup, both cases fail; with the new one, both pass, also at 11:01 and 15:30
-- [ ] Local gates at `a890604`: `just check-changed origin/main` passed; the local `just scenario` is not passed yet
+- [ ] Local gates at `a890604`: `just check-changed origin/main` passed on the change before it was committed as `a890604`; **UNVERIFIED:** the local `just scenario` on Windows, not owed by this PR, failed twice, on different `surface-board` checks of the forge watcher, which this change does not touch
 - [x] Evidence: before at `dfb40f9`, after at `a890604`
 - [x] Review: approved at `dfb40f9` (committed as `a890604`)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `a890604`
+- [x] CI green at `a890604`
 
 </details>
 

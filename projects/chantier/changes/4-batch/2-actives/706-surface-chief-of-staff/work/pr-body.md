@@ -60,6 +60,7 @@ Grade: 2
 ## Known gaps
 
 - `docs/direct-mode-session.png` and `docs/status-report-done.png` still show the old name. They are captures of real desktop sessions, to take again from a session under the new name after the merge.
+- `test_card_names.py` now lists long-removed card files under the new name. It no longer catches a leftover reference to an old `chief-of-staff-*.md` card; restoring that list is a follow-up.
 
 <details>
 <summary>Details</summary>
@@ -85,7 +86,7 @@ Users start `/chantier:site-manager`; T3 Code users run the install script again
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): tests follow the new name; added ones read an old stored event actor and an old cost row type
+- [x] New or changed tests (they fail on the previous code: at `dfb40f9`, the added old-name cases and 63 of the 72 changed test files fail; the 9 others pass on both): tests follow the new name; added ones read an old stored event actor and an old cost row type
 - [x] Local gates at `8558425`: `just check-changed origin/main` passed (5507 passed, 39 skipped); `just mod` passed (137 passed)
 - [x] Evidence: before at `dfb40f9`, after at `8558425`
 - [x] Review: approved at `8558425`
