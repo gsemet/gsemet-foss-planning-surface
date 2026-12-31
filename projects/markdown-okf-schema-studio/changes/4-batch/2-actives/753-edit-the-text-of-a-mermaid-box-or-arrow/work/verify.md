@@ -1,110 +1,112 @@
-# CR-753 verification: NOT VERIFIED
+# CR-753 verification: VERIFIED (the clip, C9 and C10, not judged)
 
-Head: b6c4dc6a8565c2cb22968617a2f7aaf6c02dc9ba
+Head: e247771b227b6f59e39499fe3a3d04e8b27ae120
 
-FAILED C8: PR CI is not green at this head (`embed` and `security` on CR-751 files under this branch, `static` on an audit advisory).
-UNVERIFIED C9, C10: the clip is out of scope until the owner approves the storyboard.
-Closed since 38900e5: C2, C3, C13 (order), C4 (reason contrast), C8 (the CR's page test in CI).
+VERIFIED covers C1 to C8 and C11 to C14.
+UNVERIFIED C9, C10: the clip is not made (it waits for a granted round); not part of this pass.
+Failed claims: none. Closed since b6c4dc6: C8 (PR CI green).
+Not to be marked ready or merged as a whole CR on this verdict: the clip and its GIF are still owed,
+and adding them moves the head, so a new pass is needed.
 
 ## Scope of the run
 
-- Second pass. PR 914, draft, head `b6c4dc6a8565c2cb22968617a2f7aaf6c02dc9ba`; base of the PR `origin/main`
-  at `9108e58b3a675fb83e4dfc76a06ff21500816541`. Under this CR: `de0b0ca43`, `5b61255ae` (CR-751, the
-  stack base). This CR: `4365cb058` (the feature; differs from 38900e54a by one CHANGELOG context line)
-  and `b6c4dc6a8` (the four fixes).
-- `just check` at this head: `work/check.log`, `check: passed`. Not run again here.
-- Targeted tests, one at a time, `STUDIO_REQUIRE_CHROMIUM=1`: core `diagramTextEdit` 9/9, session
-  `diagramTextEdit` 6/6, page `diagramTextInChromium` 1/1, page `diagramTextEditInChromium` 8/8.
-- Web host bundle rebuilt at this head (`npm run bundle:web-host`); probes drive it in headless Chromium.
-  No local VS Code window. `git status` of the worktree stayed clean.
-- Probes and logs: `work/scratch/verifier2/`. Before and after: `verifier/evidence/before-after.md`.
+- Third pass. PR 914, draft, mergeable, head `e247771b227b6f59e39499fe3a3d04e8b27ae120`, base `main` at
+  `f14a3f469e56a3bf2b0335653e224a49756afa5c`. Two commits: `3e3bf59a6` and `e247771b2`; CR-751's left.
+- Delta since b6c4dc6 (`git range-diff`): the rebase onto a newer main (PlantUML element comments,
+  dependency updates), one adaptation (a field only on a Mermaid diagram of the document), its tests and
+  wording. The planner and the session handler are as before.
+- Run here at this head (`compile`, `bundle`, `bundle:web-host`, `STUDIO_REQUIRE_CHROMIUM=1`): core
+  `diagramTextEdit` 9/9, page `diagramTextEditInChromium` 9/9, one probe (`plantuml.cjs`). Nothing else.
+  No local VS Code window, no background task. `git status` clean after.
+- Gate: `work/check.log` `check: passed`, with the note `before first push at e247771: just check: pass`.
+- Logs and probe: `work/scratch/verifier3/`. Previous report kept there as `verify-b6c4dc6.md`.
 
 ## Claims
 
-C1 VERIFIED (b6c4dc6). Core `diagramTextEdit` 9/9, with the "every written form" tests.
-`verifier2/types.cjs` through the page, exit 0: flowchart, graph, flowchart-elk, sequence, class (and v2),
-state (and v2), ER and line breaks, all `drawn=true`, the source diff the label only or one declaration line.
+C1 VERIFIED (e247771). Core `diagramTextEdit` 9/9, the three "every written form" tests included
+(`test-core.log`). The nine-type probe `verifier2/types.cjs`: carried from b6c4dc6, planner unchanged.
 
-C2 VERIFIED (b6c4dc6). `verifier2/adversarial.cjs`, 92 texts (9 new with quotes and backticks) at 25
-positions: `drawn 2277`, `WRONG 0`, 23 refused (all `direction LR`). The quote with backtick of the first
-pass is drawn as typed. `<br/>` is a line break (page test `diagramTextInChromium` 1/1).
+C2 VERIFIED (e247771). Core "CR 753 C2" tests pass here; CI `visual` (job 163982252744, success):
+`CR 753 C2 C13: Mermaid draws the typed text, and keeps the order of the boxes`. The 92-text probe
+(2277 drawn, 0 wrong) is carried from b6c4dc6: planner unchanged, Mermaid path untouched.
 
-C3 VERIFIED (b6c4dc6). `verifier2/order.cjs`, the source that failed: drawn before `Client | Server`,
-Enter writes `+7: participant Server as Backend`, drawn after `Client | Backend`
-(`order-3-fixed-before-edit.png`, `order-4-fixed-after-edit.png`). `verifier2/edges2.cjs`, 16 sequence
-sources (activate, destroy, `+`/`-`, note, create, box, par, link, properties, rect): every one
-`order-same`, only the edited element's drawn text changes. A participant named by `activate Z` alone plus
-a self message is not offered (Mermaid draws none).
+C3 VERIFIED (e247771). Core "CR 753 C3: what cannot be written leaves the document as it is" passes; it
+now also refuses every PlantUML element as out of date. `order.cjs` and `edges2.cjs`: carried from
+b6c4dc6, planner unchanged.
 
-C4 VERIFIED (b6c4dc6). Page `diagramTextEditInChromium` 8/8. `verifier2/pairs.cjs`: field focused with the
-bare label (`Request`, `Review`, `sends`); empty text and Enter keeps the field and "The text cannot be
-empty."; 0 changes after the refusal and Escape. Reason contrast, `verifier2/contrast.cjs` (2 host themes x
-4 page modes): 10.15 to 14.85:1 (was 1.11 at worst); field text 7.44 to 16.48:1. Right after a save,
-`verifier2/aftersave.cjs`, 9 rounds without and 9 with a 900 ms render delay: every save taken, `refused 0`
-(a double-click before the new picture opens no field, the next one does); an unchanged save writes 0 and
-the field opens again. Web host, not real VS Code. Known limit (`work/coder/r4.md`, not reproduced here): after
-a change typed in the source editor, a field can open on the old picture; the save is refused, nothing wrong
-is written.
+C4 VERIFIED (e247771). Page 9/9 here (`test-page.log`): open with the bare label, Enter, Escape, press
+outside, refusals, no field on an out-of-date drawing, readable reason. Contrast and after-save probes:
+carried from b6c4dc6.
 
-C5 VERIFIED (b6c4dc6). The `CR 753 C5` page tests pass in the 8/8 run (group, unlabelled arrow, class
-member, entity attribute, `.mmd`, pie, edit mode, cannot write). `diagramPickInChromium` (Comment still
-works; test file untouched by the CR) not run again here: in the `just check` unit pass of `check.log`.
+C5 VERIFIED (e247771). The five "CR 753 C5" page tests pass here. PlantUML case, `plantuml.cjs` on one
+document with a Mermaid and a PlantUML diagram, exit 0, `page errors 0`:
+- double-click on a PlantUML box, and on an arrow label: `field false`, `comment 1`, `changes 0`;
+- **Comment** pressed: `textareas 1` (the comment box opens); Escape closes it;
+- double-click on the Mermaid box: `field true`, value `Request`; after Escape, a double-click on
+  another PlantUML box: `field false`, `comment 1`.
 
-C6 VERIFIED (b6c4dc6). Session `diagramTextEdit` 6/6: each refusal answers its reason and leaves the
-document as it is; list item, quote, indent and CRLF kept; a save with no change answers `unchanged`.
+Pick still works on the existing surfaces: CI `visual` at this head, 256 pass, 0 fail; real VS Code
+`comment-diagram-pick` and `comment-plantuml` passed (job 163982268468).
 
-C7 VERIFIED (b6c4dc6). Run 52945413127, job `integration (2)` (163921670091), success. Log:
-`passed: real-input/diagram-text-edit (4125 ms)` (real double-click on a box and on an arrow, source and
-picture redrawn, each undone).
+C6 VERIFIED (e247771). CI `static-unit` (job 163982111365, success): `check: unit passed`, which holds
+`test/session/diagramTextEdit.test.ts`. Handler and test as at b6c4dc6 (range-diff).
 
-C8 FAILED (b6c4dc6). `requirements-lint` and `check: passed` in `work/check.log`. The CR's own page tests,
-red in CI at 38900e5, now pass: job `visual` (163921552690), 235 pass, 0 fail. The real VS Code jobs ran on
-the branch. But the PR CI is not green (run 52945337417):
-- `embed` (163921402553) and `security` (163921402724): `eval(` outside the allowlist, and plugin-scanner
-  `DANGEROUS_DYNAMIC_EXECUTION`, on `src/core/render/plantUmlNamedReads.ts`,
-  `test/core/render/plantUmlFileReads.test.ts` and `plantUmlFileReadCases.ts`; `security` also fails the
-  embed package checks that follow. These files come from `de0b0ca43` and `5b61255ae` (CR-751), not from
-  this CR's commits. `embed` stops there: the sample application never ran at this head.
-- `static` (163921402738): `just audit`, js-yaml GHSA-2xrw-5p2q-h55j, red on main at 9108e58 too
-  (run 52829795227). Not this CR's.
-- `checks` fails with them. All other PR jobs and `report` passed.
+C7 VERIFIED (e247771). Run 52963627496, job `integration (2)` (163982268468), success:
+`passed: real-input/diagram-text-edit (3731 ms)`.
 
-So C8 cannot pass until the CR-751 files are fixed, this branch restacked and CI run again.
+C8 VERIFIED (e247771).
+- `requirements-lint` passed: `check.log`, and PR job `static` (163982111169).
+- `just check` passed: `check.log` and the Driver's note at this SHA.
+- PR CI run 52963581776, same commit: every job success or skipped (`checks`, `static*`, `security`,
+  `embed`, `visual` to `visual-4`, `equality (1)` to `(4)`, `viewer-graph`, `report`).
+- Real VS Code jobs run on the branch: run 52963627496 (`workflow_dispatch`, same SHA), finished. All
+  `acceptance` shards, `integration (2)` and `(3)`, `stress (2)` and `perf` succeeded. Two jobs are red
+  (below), with `report` and `checks` after them. Judged not this CR's.
 
-Heavy run 52945413127 (at 10:26 UTC only `report` still running): all jobs succeeded except `embed`,
-`security`, `static` (as above; `release-check`, `toc-loop` skipped) and two acceptance groups:
-- `acceptance (frontmatter-schema)` (163921670096), `fm-001-s2-changed-value`, "the table changed after the
-  document was rendered again", `'3' !== '2'`. Red on this branch at both heads judged (also job
-  163662915865 at 38900e5), green in 9 other recent runs (main and the CR-733 branch). The page was already
-  at render 2 before the test's edit. No cause found in the diff, none ruled out: look at it before calling
-  it flaky.
-- `acceptance (layout-width)` (163921670225), `preview-004-s1-wide-table`, timed out waiting for the rendered
-  webview. Passed at 38900e5. Cause not established.
+C9 UNVERIFIED. No clip: `docs/demo-video/clips/` has no clip for this change. Not part of this pass.
 
-C9 UNVERIFIED. Clip out of scope: the storyboard waits for the owner's approval.
+C10 UNVERIFIED. Same reason. `docs/user/mermaid.md` has its section, without the GIF the specification
+asks for.
 
-C10 UNVERIFIED. Same reason; no clip exists to look at.
+C11 VERIFIED (e247771). Page test `CR 753 C11 C12` passes here (shown, thread, covering popover, hidden,
+off).
 
-C11 VERIFIED (b6c4dc6). Page test `CR 753 C11 C12` passes (8/8 run and CI `visual`). `pairs.cjs`: with the
-field open, comment button 0, popover 0.
+C12 VERIFIED (e247771). Same test; `grep -rn "Edit text" src` finds nothing.
 
-C12 VERIFIED (b6c4dc6). Same test; `pairs.cjs` counts 0 "Edit text" button; `grep -rn "Edit text" src`
-finds nothing.
+C13 VERIFIED (e247771). Core `CR 753 C1 C13` tests and page `CR 753 C4 C13` pass here; CI `visual`
+`CR 753 C2 C13`.
 
-C13 VERIFIED (b6c4dc6). Order kept (see C3, `order.cjs`, `edges2.cjs`); ids, arrows and new text on the nine
-diagram types (`types.cjs`), participant named only by messages included; page test `CR 753 C2 C13`.
+C14 VERIFIED (e247771). Core "CR 753 C14" tests (2) pass here; the session test "one write, its own undo
+step" is in CI `static-unit`.
 
-C14 VERIFIED (b6c4dc6). Core tests `CR 753 C14` and session test `the text and its threads are one write,
-its own undo step, with comments shown or off` pass. `pairs.cjs` source diff: the label and the thread target
-only (`end="2:41"`, `[Security check]`). The real undo ran in C7, without a thread.
+## The two red jobs of the heavy run
+
+Neither was re-run (project rule: a flake is fixed, not retried). Both are judged timing faults that
+this CR does not cause. This is a judgement from the logs, not a proof of cause.
+
+- `integration (1)` (163982268459): `comment-anchors`, "Timed out waiting for the document to be saved",
+  after Ctrl+S in `keepsThreadsOnTheirText`.
+  - Its document has no diagram. The CR's page listeners act on diagrams and on its own field only, with
+    no key listener on the document.
+  - The `File Modified Since` save errors of the log belong to an earlier step (`comments-*/review.md`).
+  - Green on this branch at b6c4dc6 (run 52945413127).
+  - The same scenario fails without this CR, at another wait ("the undo to restore the buffer"): main at
+    f14a3f469 (run 52957190884, attempt 1, job 163961094986) and the CR-733 branch (job 162647072021).
+    I found no earlier failure at the save wait itself.
+  - Filed in the inbox: `fix-two-flaky-integration-tests` (names the undo wait; add the save wait).
+- `stress (1)` (163982268389): `find-in-preview`, round 3 of 11, `locator.getAttribute: Frame was
+  detached`.
+  - The same error on 2026-12-29, before this CR, on the CR-733 branch at 1258c04e2 (run 52566495965,
+    job 162647072216, round 1 of 11).
+  - Green on this branch at b6c4dc6. `stress` is not part of the required `checks` job.
+  - Not in that inbox item: it should be added.
 
 ## Images
 
-Opened at this head: `fixed-refusal-*` (2), `order-3`, `order-4`, and the `after-{light,dark}-*` captured
-again (10). The other images of `verifier/evidence/` and `evidence/diagram-text-field.png` are unchanged
-and were opened in the first pass. All show only the test documents ("Release flow", "Order", "Review"): no
-user name, no home folder. The reason is readable in the new refusal images.
+One new image, opened: `verifier/evidence/after-plantuml-dblclick.png` (double-click on the PlantUML box
+`Square`: outline and **Comment**, no field). Made-up document, no user name, no home folder. The other
+images are as in the earlier passes and were not opened again.
 
 ## Security
 
-No security finding in this CR's change. The `security` job's blocking findings name CR-751 files (above).
+No security finding. PR `security` job (163982111587) succeeded.

@@ -1,0 +1,20 @@
+============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\user\Projets\chantier.worktrees\batch-38-CR-709\.venv\Scripts\python.exe
+rootdir: C:\Users\user\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\709-red-main-archive-glob\work\scratch\vt
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.8, split-0.11.0, xdist-3.8.0
+created: 2/2 workers
+2 workers [4 items]
+
+scheduling tests via LoadScheduling
+
+..\..\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\709-red-main-archive-glob\work\scratch\vt\skills\chantier\scripts\cli\tests\test_v_new1101.py::test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown[case0] 
+..\..\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\709-red-main-archive-glob\work\scratch\vt\skills\chantier\scripts\cli\tests\test_v_new1530.py::test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown[case0] 
+[gw1] [ 25%] PASSED ..\..\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\709-red-main-archive-glob\work\scratch\vt\skills\chantier\scripts\cli\tests\test_v_new1530.py::test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown[case0] 
+..\..\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\709-red-main-archive-glob\work\scratch\vt\skills\chantier\scripts\cli\tests\test_v_new1530.py::test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown[case1] 
+[gw0] [ 50%] PASSED ..\..\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\709-red-main-archive-glob\work\scratch\vt\skills\chantier\scripts\cli\tests\test_v_new1101.py::test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown[case0] 
+..\..\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\709-red-main-archive-glob\work\scratch\vt\skills\chantier\scripts\cli\tests\test_v_new1101.py::test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown[case1] 
+[gw1] [ 75%] PASSED ..\..\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\709-red-main-archive-glob\work\scratch\vt\skills\chantier\scripts\cli\tests\test_v_new1530.py::test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown[case1] 
+[gw0] [100%] PASSED ..\..\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\709-red-main-archive-glob\work\scratch\vt\skills\chantier\scripts\cli\tests\test_v_new1101.py::test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown[case1] 
+
+============================= 4 passed in 12.17s ==============================

@@ -1,0 +1,30 @@
+============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\user\Projets\chantier.worktrees\batch-38-CR-709\.venv\Scripts\python.exe
+rootdir: C:\Users\user\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\709-red-main-archive-glob\work\scratch\vt
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.8, split-0.11.0, xdist-3.8.0
+created: 2/2 workers
+2 workers [2 items]
+
+scheduling tests via LoadScheduling
+
+..\..\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\709-red-main-archive-glob\work\scratch\vt\skills\chantier\scripts\cli\tests\test_v_old1102.py::test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown[case1] 
+..\..\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\709-red-main-archive-glob\work\scratch\vt\skills\chantier\scripts\cli\tests\test_v_old1102.py::test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown[case0] 
+[gw1] [ 50%] FAILED ..\..\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\709-red-main-archive-glob\work\scratch\vt\skills\chantier\scripts\cli\tests\test_v_old1102.py::test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown[case0] 
+[gw0] [100%] FAILED ..\..\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\709-red-main-archive-glob\work\scratch\vt\skills\chantier\scripts\cli\tests\test_v_old1102.py::test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown[case1] 
+
+================================== FAILURES ===================================
+_ test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown[case0] _
+[gw1] win32 -- Python 3.15.2 C:\Users\user\Projets\chantier.worktrees\batch-38-CR-709\.venv\Scripts\python.exe
+C:\Users\user\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\709-red-main-archive-glob\work\scratch\vt\skills\chantier\scripts\cli\tests\test_v_old1102.py:278: in test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown
+    assert (
+E   AssertionError: assert ('The final cost is unknown; no figure was recorded.' in '# CR-101 Held\n\n✅ merged · batch-01\n\n**Now:** Merged: its PR/MR.\n**Next:** Nothing.\n\n## Progress\n\n\n## Documents\n\n- [request](intake/request.md)\n- [specification](03-change-spec.md)\n\n## Where\n\n- Branch: `chantier/batch-01/cr-101-held`\n- Worktree: `C:\\Users\\user\\AppData\\Local\\Temp\\pytest-of-user\\pytest-44697\\popen-gw1\\test_close_refuses_a_claude_ba0\\proj.worktrees\\batch-01-CR-101`\n- Driver: `-`\n\n## Decisions and open questions\n\n- None.\n\n## Cost\n\n$0.50, the last figure recorded, not final: the final cost is unknown.\n')
+_ test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown[case1] _
+[gw0] win32 -- Python 3.15.2 C:\Users\user\Projets\chantier.worktrees\batch-38-CR-709\.venv\Scripts\python.exe
+C:\Users\user\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\709-red-main-archive-glob\work\scratch\vt\skills\chantier\scripts\cli\tests\test_v_old1102.py:278: in test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown
+    assert (
+E   AssertionError: assert ('The final cost is unknown; no figure was recorded.' in '# CR-101 Held\n\n✅ merged · batch-01\n\n**Now:** Merged: its PR/MR.\n**Next:** Nothing.\n\n## Progress\n\n\n## Documents\n\n- [request](intake/request.md)\n- [specification](03-change-spec.md)\n\n## Where\n\n- Branch: `chantier/batch-01/cr-101-held`\n- Worktree: `C:\\Users\\user\\AppData\\Local\\Temp\\pytest-of-user\\pytest-44697\\popen-gw0\\test_close_refuses_a_claude_ba0\\proj.worktrees\\batch-01-CR-101`\n- Driver: `-`\n\n## Decisions and open questions\n\n- None.\n\n## Cost\n\n$0.50, the last figure recorded, not final: the final cost is unknown.\n')
+=========================== short test summary info ===========================
+FAILED ..\..\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\709-red-main-archive-glob\work\scratch\vt\skills\chantier\scripts\cli\tests\test_v_old1102.py::test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown[case0]
+FAILED ..\..\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\709-red-main-archive-glob\work\scratch\vt\skills\chantier\scripts\cli\tests\test_v_old1102.py::test_close_refuses_a_claude_batch_it_cannot_price_and_unpriced_closes_it_unknown[case1]
+============================= 2 failed in 34.34s ==============================
