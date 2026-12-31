@@ -74,8 +74,13 @@ order of the links in D26 and the condition on a model in D20 were settled by th
 - **D23**: The checks on the real hosts run after the merge, by the user with the Site Manager. Until
   then the host rows say "untested" for the new role, and the PR says so. A relay a host refuses is
   recorded as that host's limit.
-- **D24**: The wake every 30 minutes that arms the watch again while a batch runs is accepted. The PR
-  gives the measured cost of one such wake and their number per day.
+- **D24** (changed 2026-12-31): While work is open, the role wakes every 10 minutes, and these wakes
+  stop by themselves when nothing is left to do. "Work is open" means a batch of the surface runs, or
+  is paused with an open PR (D21), or an ask that is due is unread. The user's words: "on est d
+  accord que toi ou le futur chief of staff vous garder ces reveilles toutes les 10 min par exemple
+  mais c est desarme quand il n y a plus rien a faire (tout merge, ...)?". The interval is fixed: no
+  new setting. The PR gives the measured cost of one such wake, their number per day, and both
+  beside the same figures for a 30-minute wake.
 - **D25**: Started in a code checkout that declares a planning surface, the Chief of Staff's brief
   stops with one line that names the surface's folder as the place to start it.
 - **D26**: Every time the Chief of Staff names something to the user, it gives its link: the
@@ -256,12 +261,13 @@ the command is the implementer's.
 
 ### When it ends
 
-- It has no idle end while a batch of any project of the surface runs, or is paused with an open PR
-  (D21). Otherwise it keeps the seatless watcher's idle end: 2 h with nothing to tell, then started
-  again at the user's next message.
-- Where the host's tool has a time limit of its own (30 minutes with `Monitor`), the session wakes at
-  each limit only to arm the watch again, and tells the user nothing. This cost is accepted (D24): at
-  most 48 such wakes in a day of running batch.
+- While work is open (D24) it has no idle end, and the session wakes every 10 minutes. At such a wake
+  it reads the surface again, arms the watch again where needed, and tells the user only what is new
+  and needs them: an event is still told once, and a wake with nothing new says nothing. At most 144
+  such wakes in a day of open work. What gives the wake on each host is the implementer's choice.
+- When no work is left open, no further wake is armed and the watch ends, with no 2 h idle wait. It
+  is started again at the user's next message, or when the role itself sets a batch going (a relayed
+  go).
 - It ends with a line, as the seatless watcher does, when it can no longer link to a Board. The Chief
   of Staff then says so in one line.
 - It holds no seat, and stops no other session's watcher or Board. No reader takes it for a Site
@@ -354,7 +360,7 @@ the repository records today, and no more, is taken as known:
 - `run-watcher` today says to arm the watcher again while "a batch" runs or is paused, and on T3 Code
   to keep a 30-minute scheduled task that prints a mini status. For the new role the first reads "a
   batch of the surface", under D21, and the second does not apply: it has no heartbeat and no mini
-  status.
+  status. Its 10-minute wake (D24) is its own, and stops when no work is left open.
 
 At this CR's merge every one of these rows says "untested" for the new role, on the three hosts
 (D23), and a row's mark for the other roles does not change:
@@ -474,8 +480,12 @@ The watch and the Board:
   - an ask that repeats a merge, a block, a question, an approval or a budget (one case each) adds
     nothing to that event, told once;
   - the watch changes no ask's `read` time.
-- **C36**: The PR gives the measured cost of one wake that only arms the watch again, with the size of
-  the context it was measured at, and the number of such wakes per day of running batch.
+- **C36**: The PR gives the measured cost of one wake with nothing new, with the size of the context
+  it was measured at, the number of such wakes per day of open work at 10 minutes (D24), and the same
+  daily figure at 30 minutes beside it.
+- **C48**: Quiz, the role with a batch running and nothing new: it wakes within 10 minutes and tells
+  the user nothing. With every PR of the surface merged, no batch running and no ask unread: it arms
+  no further wake and no watch, and at the user's next message it starts the watch again.
 - **C45**: Quiz, the Chief of Staff on a host whose `run-watcher` row gives it no way: it says once, in
   one line, that no event will reach the session, offers and starts no Board, and at the next user
   message reads the surface again before it answers (D31).
