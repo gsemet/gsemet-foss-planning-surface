@@ -34,7 +34,7 @@ The frontmatter check now behaves like this:
 
 ## Impacts
 
-Math and Vega charts render with newer patch versions. The frontmatter check can now report a problem on a document that passed before. No other visual change.
+This PR is stacked on the js-yaml update and is to be merged after it; #915 to #918 are then superseded. Math and Vega charts render with newer patch versions. The frontmatter check can now report a problem on a document that passed before. No other visual change.
 
 ## Blast radius
 
@@ -42,13 +42,18 @@ The dependency updates touch rendering, the release workflow and the security sc
 
 Grade: 2
 
+## Known gaps
+
+- A reference from one schema file to a definition in another, such as `base.yaml#/$defs/x`, resolves to nothing; this is older than this change.
+- A field named `__proto__` listed in `tooltip_shows_fields` or `preview_shows_fields` is not shown; this is older than this change.
+
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates: `just check` passed at a87ede4
+- [x] Review: approved at a87ede4
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
