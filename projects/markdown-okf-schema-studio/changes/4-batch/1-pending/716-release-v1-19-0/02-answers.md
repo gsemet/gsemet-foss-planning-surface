@@ -50,3 +50,7 @@ Fixed: inserting a sample no longer takes the label of a block written directly 
 ## Release notes to add (from CR-753, PR #914)
 
 Fixed: a double-click just after a save could open a text field on a Mermaid diagram that could never be saved.
+
+## Release notes to add (from CR-751, PR #913)
+
+Fixed: a slowdown on long lines in the PlantUML file-read check.
