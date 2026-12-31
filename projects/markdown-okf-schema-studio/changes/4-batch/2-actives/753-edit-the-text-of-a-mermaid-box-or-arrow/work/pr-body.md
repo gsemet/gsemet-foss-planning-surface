@@ -51,4 +51,8 @@ Grade: 2. It writes into the document from the preview and touches the diagram p
 ## Known gaps
 
 - The short feature clip and its GIF in the Mermaid guide are not made yet: the storyboard waits for the maintainer's approval.
-- The real VS Code scenario has not run yet: it runs in the CI jobs started on the branch.
+- **UNVERIFIED:** renaming a sequence participant that an `activate` line names before its first message can change the participant order without being refused.
+- The refusal message is unreadable with a dark VS Code theme on the default page theme (and in the reverse pairing).
+- A typed text wrapped in a quote and a backtick is drawn without them in sequence and class diagrams.
+- CI is not green at 38900e5: one of this change's page tests failed once in the visual job; `static` fails on a dependency advisory that this change does not touch.
+- The real VS Code scenario of this change passed at 38900e5; other real VS Code jobs of that run failed and are not yet explained.
