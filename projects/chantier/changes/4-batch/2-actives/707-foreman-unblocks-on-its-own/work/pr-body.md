@@ -53,12 +53,12 @@ Grade: 2
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
-- [ ] Evidence
-- [ ] Review
-- [ ] Verified
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `ee65cff`: `just scenario` on Windows: pass; `just check-changed` on the code: pass
+- [x] Evidence: the matrix of the model of rounds above `max_rounds` (seven settings) at `ef1440e`, by the real commands
+- [x] Review: approved at `ee65cff`
+- [ ] Verified at `ee65cff`
+- [ ] CI green at `ee65cff`
 
 </details>
 
