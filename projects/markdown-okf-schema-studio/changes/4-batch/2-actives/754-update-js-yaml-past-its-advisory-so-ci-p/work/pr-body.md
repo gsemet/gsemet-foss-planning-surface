@@ -28,6 +28,6 @@ Grade: 1
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed; both `npm audit` runs report 0 vulnerabilities
 - [x] Review: approved (committed as 2dd36a9)
-- [ ] CI green
+- [x] CI green at 2dd36a9
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
