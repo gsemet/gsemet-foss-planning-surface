@@ -32,11 +32,12 @@ Grade: 2
 
 - "An ask that is due and unread" means an ask the watch would tell: an informing line or a not-due ask keeps no watch alive.
 - The 10-minute wake is a fixed interval in the code; a longer `events.wake_every` of the user's still spaces the tellings.
+- A watch started on a relayed go waits for that batch to open, 30 minutes at most.
 - Cost and audit tools tell the new role from the old skill name by a marker in the session's own text.
 
 ## Known gaps
 
-- **UNVERIFIED:** the measured cost of one wake with nothing new and its context size. Wakes per day of open work: 144 at 10 minutes, 48 at 30 minutes, beside one per event.
+- The cost of one wake was measured only in a short headless Claude Code session with no Board, no user settings and a small made-up surface; a real session costs more. T3 Code and Copilot are not measured.
 - **UNVERIFIED:** the quiz cases on the new role and on relayed messages were written and never graded.
 - Every host row for the new role says "untested"; the trials on Claude Code, T3 Code and Copilot, and the line between two Site Managers, run after the merge.
 - The two retaken images are the old captures with the role name repainted, not new captures.
@@ -60,12 +61,21 @@ Grade: 2
 
 ## Impacts
 
+Cost of one wake with nothing new (read the surface, start the watch again, say nothing), measured with `claude-sonnet-5-6` on a made-up surface of two projects:
+
+| | Wake 1 | Wake 2 |
+| --- | --- | --- |
+| Cost, USD at list price | 0.0272 | 0.0254 |
+| Context, first to last request, tokens | 42,274 to 43,825 | 44,704 to 46,155 |
+
+Per day of open work: 144 wakes at 10 minutes (about 3.7 to 3.9 USD at these figures), against 48 at 30 minutes (about 1.2 to 1.3 USD).
+
 Brief sizes in bytes (run paths counted as one byte):
 
 | Brief | Before | After |
 | --- | --- | --- |
 | Site Manager | 12,550 | 13,826 |
-| Chief of Staff (new) | none | 5,289 |
+| Chief of Staff (new) | none | 5,546 |
 | Each other talking or driving role (10 briefs) | as before | +75 |
 
 The six worker and specification briefs do not change.
