@@ -38,7 +38,7 @@ Grade: 1
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passes on 403fc525b
 - [x] Review: approved at 403fc525b (carried from c61606aa5, same files)
-- [ ] CI green
+- [x] CI green on 403fc525b (real VS Code jobs not run on a pull request)
 
 ## Human decisions
 
