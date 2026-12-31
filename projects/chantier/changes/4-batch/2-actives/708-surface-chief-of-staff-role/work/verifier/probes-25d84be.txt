@@ -1,0 +1,105 @@
+== No Board
+$ [head] chantier surface read
+no Chantier Board runs on this surface: links are the forge's pages or folder paths
+harbor: batch-07 paused (stack), 1 of 1 merged, spent $52.40 of $50.00; inbox 0, backlog 0
+  no Site Manager seat recorded
+  waits for you:
+    batch-07 exceeded the budget: $52.40 of $50.00: <S>/v/projects/harbor/changes/4-batch
+  ended batches:
+    batch-07: <S>/v/projects/harbor/changes/4-batch
+orchard: batch-04 running (parallel), 0 of 12 merged, spent $31.50 of $80.00; inbox 1, backlog 0
+  no Site Manager seat recorded
+  waits for you:
+    CR-6 "Migrate the store" [approval]: https://github.com/acme/orchard/issues/6
+    CR-5 "Choose the order" [question]: https://acme.atlassian.net/browse/P-5
+    inbox item dark-mode "Dark mode" [question]: https://github.com/acme/orchard/issues/20
+    batch-04 exceeded release CR-7's own amount: $6.00 of $5.00: https://github.com/acme/orchard/issues/7
+    ask A-3 of batch-04: CR-3: push b/cr-3 refused: https://github.com/acme/orchard/issues/3
+    ask A-10 of batch-04: CR-10: push b/cr-10 refused: https://example.com/orchard/pull/40
+  running:
+    CR-2 "Add a login page" [ready]: https://example.com/orchard/pull/12
+    CR-7 "Publish the plugin" [working]: https://github.com/acme/orchard/issues/7
+    CR-10 "Draw the map" [ready]: https://example.com/orchard/pull/40
+    CR-11 "Count the boats" [working]: https://github.com/acme/orchard/issues/11
+  queued:
+    CR-3 "Sort the search results" [queued]: https://github.com/acme/orchard/issues/3
+    CR-12 "Name the piers" [queued]: https://github.com/acme/orchard/issues/12
+  blocked:
+    CR-13 "Short issue reference" [blocked]: <S>/v/projects/orchard/changes/4-batch/2-actives/013-short-issue-reference
+    CR-1 "Import the price list" [blocked]: https://github.com/acme/orchard/issues/1
+    CR-8 "Read a local note" [blocked]: <S>/v/projects/orchard/changes/4-batch/2-actives/008-read-a-local-note
+    CR-9 "Tidy the logs" [blocked]: <S>/v/projects/orchard/changes/4-batch/2-actives/009-tidy-the-logs
+exit=0
+
+$ [head] chantier watch --surface
+watch: no Chantier Board runs for this planning surface; none started; ended: ask the user once this session whether to start it (it runs in the background and publishes the surface through their own git). On yes: uvx --from "~/Projets/chantier.worktrees/batch-38-CR-708" chantier --skill "~/Projets/chantier.worktrees/batch-38-CR-708/skills/chantier" watch --surface --start-board. On no: say that no event will reach this session, and answer from the recorded files (uvx --from "~/Projets/chantier.worktrees/batch-38-CR-708" chantier --skill "~/Projets/chantier.worktrees/batch-38-CR-708/skills/chantier" surface read)
+exit=0
+
+ok   surface read, CR-1: 1 line(s), each holds https://github.com/acme/orchard/issues/1
+FAIL watch, CR-1: 0 line(s), each holds https://github.com/acme/orchard/issues/1
+ok   surface read, CR-2: 1 line(s), each holds https://example.com/orchard/pull/12
+FAIL watch, CR-2: 0 line(s), each holds https://example.com/orchard/pull/12
+ok   surface read, CR-3: 2 line(s), each holds https://github.com/acme/orchard/issues/3
+FAIL watch, CR-3: 0 line(s), each holds https://github.com/acme/orchard/issues/3
+ok   surface read, CR-5: 1 line(s), each holds https://acme.atlassian.net/browse/P-5
+FAIL watch, CR-5: 0 line(s), each holds https://acme.atlassian.net/browse/P-5
+ok   surface read, CR-6: 1 line(s), each holds https://github.com/acme/orchard/issues/6
+FAIL watch, CR-6: 0 line(s), each holds https://github.com/acme/orchard/issues/6
+ok   surface read, CR-7: 2 line(s), each holds https://github.com/acme/orchard/issues/7
+FAIL watch, CR-7: 0 line(s), each holds https://github.com/acme/orchard/issues/7
+ok   surface read, CR-8: 1 line(s), each holds /changes/4-batch/2-actives/008-read-a-local-note
+FAIL watch, CR-8: 0 line(s), each holds /changes/4-batch/2-actives/008-read-a-local-note
+ok   surface read, CR-9: 1 line(s), each holds /changes/4-batch/2-actives/009-tidy-the-logs
+FAIL watch, CR-9: 0 line(s), each holds /changes/4-batch/2-actives/009-tidy-the-logs
+ok   surface read, CR-10: 2 line(s), each holds https://example.com/orchard/pull/40
+FAIL watch, CR-10: 0 line(s), each holds https://example.com/orchard/pull/40
+ok   surface read, CR-11: 1 line(s), each holds https://github.com/acme/orchard/issues/11
+ok   watch, CR-11: nothing told of a CR with nothing to tell
+ok   surface read, CR-12: 1 line(s), each holds https://github.com/acme/orchard/issues/12
+ok   watch, CR-12: nothing told of a CR with nothing to tell
+ok   surface read, CR-13: 1 line(s), each holds /changes/4-batch/2-actives/013-short-issue-reference
+FAIL watch, CR-13: 0 line(s), each holds /changes/4-batch/2-actives/013-short-issue-reference
+ok   surface read, inbox item: 1 line(s), each holds https://github.com/acme/orchard/issues/20
+FAIL watch, inbox item: 0 line(s), each holds https://github.com/acme/orchard/issues/20
+ok   no line holds a key
+
+== With the CR's Board
+$ [head] chantier watch --surface --start-board
+watch: the Chantier Board did not start within 20 s (`help board`): say that no event will reach this session, and answer from the recorded files ({cli} surface read)
+exit=1
+
+Traceback (most recent call last):
+  File "C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\708-surface-chief-of-staff-role\work\verifier\c42_probe.py", line 232, in <module>
+    full, public = board_get()
+                   ~~~~~~~~~^^
+  File "C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\708-surface-chief-of-staff-role\work\verifier\c42_probe.py", line 182, in board_get
+    data = record()
+  File "C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\708-surface-chief-of-staff-role\work\verifier\c42_probe.py", line 151, in record
+    return json.loads((ROOT / ".git" / "chantier" / "board.json").read_text(encoding="utf-8"))
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\pathlib\__init__.py", line 986, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\pathlib\__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\chantier\\changes\\4-batch\\2-actives\\708-surface-chief-of-staff-role\\work\\scratch\\c42\\v\\.git\\chantier\\board.json'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\708-surface-chief-of-staff-role\work\verifier\c42_probe.py", line 236, in <module>
+    stop()
+    ~~~~^^
+  File "C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\708-surface-chief-of-staff-role\work\verifier\c42_probe.py", line 165, in stop
+    data = record()
+  File "C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\708-surface-chief-of-staff-role\work\verifier\c42_probe.py", line 151, in record
+    return json.loads((ROOT / ".git" / "chantier" / "board.json").read_text(encoding="utf-8"))
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\pathlib\__init__.py", line 986, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\pathlib\__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\chantier\\changes\\4-batch\\2-actives\\708-surface-chief-of-staff-role\\work\\scratch\\c42\\v\\.git\\chantier\\board.json'
