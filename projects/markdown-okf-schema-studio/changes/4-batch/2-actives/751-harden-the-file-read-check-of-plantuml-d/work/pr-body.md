@@ -35,8 +35,8 @@ Grade: 1
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passes on 5b61255ae
-- [x] Review: approved at 5b61255ae
+- [x] Local gates: `just check` passes on 1afa4b336
+- [x] Review: approved at 1afa4b336
 - [ ] CI green
 
 ## Human decisions

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Fix the time-dependent test that turns main red",
+  "summary": "Specified. main is red when a test's archive lookup confuses the time 11:02 with CR-102. The fix, in one test file: match the number as a whole part, require one match, and pin the clock at 11:02. Cause reproduced; no product code changes.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "f62b24f991e0c349aa8cd6c7ce3edfdd4d67f90fbf2b7c888e757e0b352d8663",
+    "03-change-spec.md": "0d3ddd9155e649a6ed3039454cc6410fde92308fc3b7fcf1072a315fb732fdb8",
+    "intake/request.md": "3c47e7a057ff6704e41fe0988642822f69308070a9e759068c186131f9947fbf"
+  },
+  "summarized": "2026-12-31T11:38:35Z"
+}
