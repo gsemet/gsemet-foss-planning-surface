@@ -1,0 +1,1 @@
+{"verdict":"FIX-REQUIRED","head":"2dd36a9c4a3dec2a001f70031e64c4fe413f94da","blocking":["SwRS-MDOKFSTUDIO-FM-018.md: no Known issue line for inherited names: required [constructor] passes on {}, an absent constructor is type-checked"],"minor":["CHANGELOG overclaims","THIRD-PARTY-NOTICES.md:37 names ajv 8.20.0"],"confidence":0.75}
