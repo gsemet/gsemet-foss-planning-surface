@@ -12,13 +12,13 @@ One deputy above all of a user's projects is to be named **Chief of Staff**. Tha
 | `[chief-of-staff→foreman]` and the other message prefixes | the same with `site-manager` |
 | `[<code>] 💬 Project · CoS` | `[<code>] 💬 Project · SM` |
 
-The cards, skills, agents, host rows, the CLI's messages, the Board and terminal client (English and French), the docs, diagrams and evals follow. There is no alias: the old command, role id and message prefixes are refused. What was recorded before is not rewritten; old stored values are read and shown as Site Manager.
+The cards, skills, agents, host rows, the CLI's messages, the Board and terminal client (English and French), the docs, diagrams and evals follow. There is no alias: the old command and role id are refused, and the message prefixes are the new ones only. What was recorded before is not rewritten; old stored values are read and shown as Site Manager.
 
 Before and after (left `dfb40f9`, right `8558425`):
 
-Inbox page:
+Notifications page:
 
-![Inbox page, before dfb40f9, after 8558425](https://github.com/user-attachments/assets/f8c86bcb-cd16-4404-a321-c1ee7415a496)
+![Notifications page, before dfb40f9, after 8558425](https://github.com/user-attachments/assets/f8c86bcb-cd16-4404-a321-c1ee7415a496)
 
 Costs page:
 
@@ -53,6 +53,7 @@ Grade: 2
 
 ## Autonomous decisions
 
+- The session title says `SM`, settled on the user's behalf.
 - The eight help topics with the role in their id are renamed with `site-manager`, since none may keep the word `chief`.
 - The two pictures of real desktop sessions are kept unchanged (see Known gaps).
 
@@ -68,7 +69,7 @@ Grade: 2
 - `skills/chantier/roles.yaml`, the role's card, topics, `topics.json` and the host files (capability `message-site-manager`).
 - `skills/site-manager/`, both hosts' agent files, `hooks/`, and the CLI, Board and terminal client.
 - Reading of old data: the event actor, the cost row type, the stored receipt label, and the eval tools that read saved runs.
-- What still holds the old name, outside release notes, eval results and the dated proofs: the readers of old data (`evals/kit/audit.py`, `evals/kit/behaviour.py`, `clients/web/js/model/receipt.js`, `core/steering.py`), their tests and saved-run fixtures, and two dated lines of `evals/results/`.
+- What still holds the old name, outside release notes, eval results and the dated proofs: the readers of old data (`evals/kit/audit.py`, `evals/kit/behaviour.py`, `clients/web/js/model/receipt.js`, `core/steering.py`), their tests and saved-run fixtures.
 - The word `chief` alone remains only in internal names (identifiers, record keys, CSS names).
 
 ## Human decisions
@@ -76,16 +77,15 @@ Grade: 2
 - The per-project role is renamed Site Manager; the Foreman, the Drivers and the workers are unchanged.
 - No backward compatibility; the project's existing history keeps working.
 - Merges, releases and the grill stay between the user and the Site Manager.
-- Delivery in two stacked changes: the rename, then the new role. The rename reaches `main` at the end of the batch.
-- The session title says `SM`.
+- Delivery in two stacked changes: the rename, then the new role. The rename reaches `main` after the other changes under way, then every session starts again.
 
 ## Impacts
 
-Users start `/chantier:site-manager`; T3 Code users run the install script again. Brief sizes, from `test_brief_bytes.py`: no ceiling is raised; the Site Manager's brief goes from 12515 to 12535 bytes (ceiling 12600) and the Foreman's from 8696 to 8697 (ceiling 8700), from the longer topic names; the others are unchanged or smaller.
+Users start `/chantier:site-manager`; T3 Code users run the install script again. Brief sizes, measured on `brief` output at `dfb40f9` and `8558425`: no ceiling of `test_brief_bytes.py` is raised; the Site Manager's brief grows from 12521 to 12537 bytes and the 21 others shrink by 4 to 22 bytes.
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): tests follow the new name; added ones read an old stored event actor and receipt label
+- [x] New or changed tests (they fail on the previous code): tests follow the new name; added ones read an old stored event actor and an old cost row type
 - [x] Local gates at `8558425`: `just check-changed origin/main` passed (5507 passed, 39 skipped); `just mod` passed (137 passed)
 - [x] Evidence: before at `dfb40f9`, after at `8558425`
 - [x] Review: approved at `8558425`

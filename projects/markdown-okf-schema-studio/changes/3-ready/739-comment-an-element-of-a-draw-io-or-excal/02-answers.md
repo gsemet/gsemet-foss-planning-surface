@@ -59,3 +59,7 @@ Spec critic: ran on 2026-12-28; none again.
 ## Owner approval of StRS-MDOKFSTUDIO-REVIEW-002 (2026-12-28)
 
 Asked by the Chief of Staff with both authored texts in front of the owner (the draw.io wording of CR-740, which covers Excalidraw). Owner's answer: "J'approuve". The texts are approved as written in the CR-740 specification. If draw.io is dropped, its mention is removed from them and the Excalidraw wording of CR-739 applies.
+
+## Target release (2026-12-31)
+
+The user's answer "Oui pour reporter", relayed by the Surface Chief of Staff: this change leaves 1.19.0 and goes to 1.20.0. Postponed, not cancelled.
