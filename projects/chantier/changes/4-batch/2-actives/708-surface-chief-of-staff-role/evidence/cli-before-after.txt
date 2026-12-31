@@ -1,0 +1,111 @@
+CR-708: the CLI before (base: CR-706's head) and after, on a made-up surface `acme/planning`
+with the projects `harbor` and `orchard`. Paths of the machine are replaced.
+
+== At the surface's root
+
+-- before
+$ chantier brief chief-of-staff
+error: brief: unknown role 'chief-of-staff'; roles: cr-driver, pruning-driver, release-driver, stack-driver, qa-driver, coder, conflict-resolver, debugger, inspector, investigator, verifier, spec-writer, spec-critic, board-griller, retro-critic, study-reviewer, demo-driver, site-manager, griller, researcher, issue-griller, foreman
+[exit 2]
+
+-- after
+$ chantier brief chief-of-staff
+session title: [Battle] 💬 All projects · CoS
+Read <world>/planning/.git/chantier/briefs/planning/none/none-chief-of-staff.md whole, first.
+[exit 0]
+
+== In a project's folder of the surface
+
+-- before
+$ chantier brief chief-of-staff
+error: brief: unknown role 'chief-of-staff'; roles: cr-driver, pruning-driver, release-driver, stack-driver, qa-driver, coder, conflict-resolver, debugger, inspector, investigator, verifier, spec-writer, spec-critic, board-griller, retro-critic, study-reviewer, demo-driver, site-manager, griller, researcher, issue-griller, foreman
+[exit 2]
+
+-- after
+$ chantier brief chief-of-staff
+session title: [Battle] 💬 All projects · CoS
+Read <world>/planning/.git/chantier/briefs/planning/none/none-chief-of-staff.md whole, first.
+[exit 0]
+
+== With --project
+
+-- before
+$ chantier --project projects/orchard brief chief-of-staff
+error: brief: unknown role 'chief-of-staff'; roles: cr-driver, pruning-driver, release-driver, stack-driver, qa-driver, coder, conflict-resolver, debugger, inspector, investigator, verifier, spec-writer, spec-critic, board-griller, retro-critic, study-reviewer, demo-driver, site-manager, griller, researcher, issue-griller, foreman
+[exit 2]
+
+-- after
+$ chantier --project projects/orchard brief chief-of-staff
+session title: [Battle] 💬 All projects · CoS
+Read <world>/planning/.git/chantier/briefs/planning/none/none-chief-of-staff.md whole, first.
+[exit 0]
+
+== In a checkout that declares the surface
+
+-- before
+$ chantier brief chief-of-staff
+error: brief: unknown role 'chief-of-staff'; roles: cr-driver, pruning-driver, release-driver, stack-driver, qa-driver, coder, conflict-resolver, debugger, inspector, investigator, verifier, spec-writer, spec-critic, board-griller, retro-critic, study-reviewer, demo-driver, site-manager, griller, researcher, issue-griller, foreman
+[exit 2]
+
+-- after
+$ chantier brief chief-of-staff
+error: brief: this project plans in the surface https://github.com/acme/planning, projects/harbor (AGENTS.md): start /chantier:chief-of-staff in <world>/planning
+[exit 2]
+
+== In a project with no surface
+
+-- before
+$ chantier brief chief-of-staff
+error: brief: unknown role 'chief-of-staff'; roles: cr-driver, pruning-driver, release-driver, stack-driver, qa-driver, coder, conflict-resolver, debugger, inspector, investigator, verifier, spec-writer, spec-critic, board-griller, retro-critic, study-reviewer, demo-driver, site-manager, griller, researcher, issue-griller, foreman
+[exit 2]
+
+-- after
+$ chantier brief chief-of-staff
+error: brief: no planning surface here: this command works on a whole surface, so run it at the surface's root; a project with no surface has its Site Manager, /chantier:site-manager
+[exit 2]
+
+== The whole surface's data
+
+-- before
+$ chantier surface read
+usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+                [--skill SKILL]
+                <command> ...
+chantier: error: argument <command>: invalid choice: 'surface' (choose from 'preflight', 'init', 'migrate', 'file', 'triage', 'abandon', 'restore', 'open', 'order', 'park', 'foreman', 'seat', 'board', 'web', 'live', 'status', 'asks', 'agents', 'brief', 'take', 'round', 'handback', 'note', 'phase', 'log', 'lease', 'wait', 'access', 'next', 'msg', 'inbox', 'judge', 'conflicts', 'host', 'rules', 'playbook', 'models', 'environments', 'help', 'handoff', 'gate', 'verdict', 'ship', 'push', 'stack', 'forge-stack', 'release', 'cancel', 'login', 'logout', 'pause', 'close', 'retro', 'cost', 'summary', 'interests', 'issues', 'journal', 'sync', 'validate', 'watch')
+[exit 2]
+
+-- after
+$ chantier surface read
+no Chantier Board runs on this surface: links are the forge's pages or folder paths
+harbor: batch-07 paused (stack), 1 of 1 merged, spent $52.40 of $50.00; inbox 0, backlog 0
+  no Site Manager seat recorded
+  waits for you:
+    batch-07 exceeded the budget: $52.40 of $50.00: <world>/planning/projects/harbor/changes/4-batch
+  ended batches:
+    batch-07: <world>/planning/projects/harbor/changes/4-batch
+orchard: batch-04 running (parallel), 0 of 3 merged, spent $31.50 of $80.00; inbox 0, backlog 0
+  no Site Manager seat recorded
+  waits for you:
+    CR-2 "Add a login page" [merge]: https://example.com/orchard/pull/12
+    ask A-3 of batch-04: planning sync blocked: the push was refused: <world>/planning/projects/orchard/changes/4-batch
+  queued:
+    CR-3 "Sort the search results" [queued]: <world>/planning/projects/orchard/changes
+  blocked:
+    CR-1 "Import the price list" [blocked]: <world>/planning/projects/orchard/changes
+[exit 0]
+
+== The watch with no Board and no yes
+
+-- before
+$ chantier watch --surface
+usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+                [--skill SKILL]
+                <command> ...
+chantier: error: unrecognized arguments: --surface
+[exit 2]
+
+-- after
+$ chantier watch --surface
+watch: no Chantier Board runs for this planning surface; none started; ended: ask the user once this session whether to start it (it runs in the background and publishes the surface through their own git). On yes: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" watch --surface --start-board --stream. On no: say that no event will reach this session, and answer from the recorded files (uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" surface read)
+[exit 0]
+
