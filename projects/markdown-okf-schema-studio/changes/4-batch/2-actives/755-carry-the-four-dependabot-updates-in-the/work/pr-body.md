@@ -52,8 +52,8 @@ Grade: 2
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed before the rebase onto `main` (at a87ede4); after it, compile and the frontmatter tests passed at 8da72d7, and CI covers the rest
-- [x] Review: approved at a87ede4, carried over a rebase whose only conflict was the changelog, at 8da72d7
+- [x] Local gates: `just check` passed before the rebase onto `main`; after it, compile, the frontmatter, workflow and requirements tests passed at 8da72d7, and CI covers the rest
+- [x] Review: approved at 8da72d7
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
