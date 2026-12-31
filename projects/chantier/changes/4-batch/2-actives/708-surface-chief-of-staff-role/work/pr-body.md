@@ -39,6 +39,9 @@ Grade: 2
 
 - The cost of one wake was measured only in a short headless Claude Code session with no Board, no user settings and a small made-up surface; a real session costs more. T3 Code and Copilot are not measured.
 - **UNVERIFIED:** the quiz cases on the new role and on relayed messages were written and never graded.
+- A read "blocked" or "question" ask with no open event stays in the whole-surface read until its CR moves.
+- An unread question or block ask naming an ended CR is never told, even if it asks something new.
+- A go relayed just before the running batch closes, meant for the next one, is no longer awaited at the close; a go that opens no batch, with none running, is awaited up to 30 minutes.
 - Every host row for the new role says "untested"; the trials on Claude Code, T3 Code and Copilot, and the line between two Site Managers, run after the merge.
 - The two retaken images are the old captures with the role name repainted, not new captures.
 
@@ -86,10 +89,10 @@ The six worker and specification briefs do not change.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `13d32ca`: `just check-changed origin/main` pass, `just mod` pass, `just chantier gate` long gate `just scenario` pass on Windows
 - [ ] Evidence
-- [ ] Review
+- [x] Review: approved at `13d32ca`
 - [ ] Verified
 - [ ] CI green
 
@@ -97,4 +100,4 @@ The six worker and specification briefs do not change.
 
 ## Internal references
 
-- CR-708, stacked on CR-706 (merged).
+- CR-708, stacked on CR-706 (merged); it also closes CR-706's two leftovers (the two images, the card-name test).
