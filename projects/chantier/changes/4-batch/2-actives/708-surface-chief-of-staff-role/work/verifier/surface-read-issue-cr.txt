@@ -1,0 +1,26 @@
+$ [head] (in v) chantier surface read
+no Chantier Board runs on this surface: links are the forge's pages or folder paths
+harbor: batch-07 paused (stack), 1 of 1 merged, spent $52.40 of $50.00; inbox 0, backlog 0
+  no Site Manager seat recorded
+  waits for you:
+    batch-07 exceeded the budget: $52.40 of $50.00: ~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v/projects/harbor/changes/4-batch
+  ended batches:
+    batch-07: ~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v/projects/harbor/changes/4-batch
+orchard: batch-04 running (parallel), 0 of 6 merged, spent $31.50 of $80.00; inbox 0, backlog 0
+  no Site Manager seat recorded
+  waits for you:
+    CR-6 "Rotate the signing key" [approval]: ~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v/projects/orchard/changes
+    CR-5 "Export the report" [question]: ~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v/projects/orchard/changes
+    batch-04 exceeded release CR-7's own amount: $6.00 of $5.00: ~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v/projects/orchard/changes/4-batch
+  asks read by the Site Manager, maybe still waiting for you:
+    ask A-3 of batch-04: planning sync blocked: the push was refused: ~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v/projects/orchard/changes/4-batch
+    ask A-4 of batch-04: CR-3: push of b/cr-3 refused, your word is needed: ~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v/projects/orchard/changes/4-batch
+    ask A-6 of batch-04: qa found 2 problems, your word is needed: ~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v/projects/orchard/changes/4-batch
+  running:
+    CR-2 "Add a login page" [ready]: https://example.com/orchard/pull/12
+    CR-7 "Publish the plugin" [working]: ~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v/projects/orchard/changes
+  queued:
+    CR-3 "Sort the search results" [queued]: ~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v/projects/orchard/changes/4-batch/2-actives/003-sort-the-search-results
+  blocked:
+    CR-1 "Import the price list" [blocked]: ~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v/projects/orchard/changes
+exit=0

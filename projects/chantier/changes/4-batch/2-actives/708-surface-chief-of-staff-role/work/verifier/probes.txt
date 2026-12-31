@@ -1,0 +1,167 @@
+===== ['plans in the surface', 'no planning surface here', 'unknown role', 'session title: [Battle]']
+$ [head] (in v) chantier brief chief-of-staff
+session title: [Battle] 💬 All projects · CoS
+Read ~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v/.git/chantier/briefs/v/none/none-chief-of-staff.md whole, first.
+exit=0
+$ [head] (in v/projects/orchard) chantier brief chief-of-staff
+session title: [Battle] 💬 All projects · CoS
+Read ~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v/.git/chantier/briefs/v/none/none-chief-of-staff.md whole, first.
+exit=0
+$ [head] (in v) chantier --project v-none brief chief-of-staff
+session title: [Battle] 💬 All projects · CoS
+Read ~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v/.git/chantier/briefs/v/none/none-chief-of-staff.md whole, first.
+exit=0
+$ [head] (in v) chantier --project ~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v/projects/harbor brief chief-of-staff
+session title: [Battle] 💬 All projects · CoS
+Read ~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v/.git/chantier/briefs/v/none/none-chief-of-staff.md whole, first.
+exit=0
+$ [head] (in vlone) chantier --project ~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v/projects/harbor brief chief-of-staff
+session title: [Battle] 💬 All projects · CoS
+Read ~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v/.git/chantier/briefs/v/none/none-chief-of-staff.md whole, first.
+exit=0
+$ [head] (in vcode) chantier brief chief-of-staff
+
+stderr: error: brief: this project plans in the surface https://example.com/acme/planning.git, projects/harbor (AGENTS.md): start /chantier:chief-of-staff in ~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v
+exit=2
+$ [head] (in vcode) chantier brief site-manager
+Read ~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/vcode/.git/chantier/briefs/vcode/none/none-site-manager.md whole, first.
+stderr: warning: this project plans in the surface https://example.com/acme/planning.git, projects/harbor (AGENTS.md), and no --project was given; use: uvx --from "~/Projets/chantier.worktrees/batch-38-CR-708" chantier --skill "~/Projets/chantier.worktrees/batch-38-CR-708/skills/chantier" --project "~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v/projects/harbor" brief site-manager
+exit=0
+$ [head] (in vlone) chantier brief chief-of-staff
+
+stderr: error: brief: no planning surface here: this command works on a whole surface, so run it at the surface's root; a project with no surface has its Site Manager, /chantier:site-manager
+exit=2
+$ [head] (in v) chantier brief site-manager
+
+stderr: error: this is a planning surface with projects harbor, orchard: pass --project <name>
+exit=2
+$ [head] (in v) chantier status
+
+stderr: error: this is a planning surface with projects harbor, orchard: pass --project <name>
+exit=2
+$ [base] (in v) chantier brief chief-of-staff
+
+stderr: error: brief: unknown role 'chief-of-staff'; roles: cr-driver, pruning-driver, release-driver, stack-driver, qa-driver, coder, conflict-resolver, debugger, inspector, investigator, verifier, spec-writer, spec-critic, board-griller, retro-critic, study-reviewer, demo-driver, site-manager, griller, researcher, issue-griller, foreman
+exit=2
+===== ["this session holds harbor's seat"]
+$ [head] (in v) chantier brief chief-of-staff
+
+stderr: error: brief: this session holds harbor's seat, so it stays its Site Manager; start /chantier:chief-of-staff in a session of its own at the surface's root (~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v)
+exit=2
+$ [head] (in v/projects/orchard) chantier brief chief-of-staff
+
+stderr: error: brief: this session holds harbor's seat, so it stays its Site Manager; start /chantier:chief-of-staff in a session of its own at the surface's root (~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v)
+exit=2
+$ [head] (in v) chantier brief chief-of-staff
+session title: [Battle] 💬 All projects · CoS
+Read ~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v/.git/chantier/briefs/v/none/none-chief-of-staff.md whole, first.
+exit=0
+===== ['no Chantier Board runs']
+$ [head] (in v) chantier watch --surface
+watch: no Chantier Board runs for this planning surface; none started; ended: ask the user once this session whether to start it (it runs in the background and publishes the surface through their own git). On yes: uvx --from "~/Projets/chantier.worktrees/batch-38-CR-708" chantier --skill "~/Projets/chantier.worktrees/batch-38-CR-708/skills/chantier" watch --surface --start-board. On no: say that no event will reach this session, and answer from the recorded files (uvx --from "~/Projets/chantier.worktrees/batch-38-CR-708" chantier --skill "~/Projets/chantier.worktrees/batch-38-CR-708/skills/chantier" surface read)
+exit=0
+briefs
+surface-watch
+===== ['started the board (PID']
+$ [head] (in v) chantier watch --surface --start-board
+watch: the planning surface, for blocks, questions, merges, batch ends, budgets; started the board (PID 19648); All projects: http://127.0.0.1:8766/?p=*
+watch: harbor: batch-07 ended, every CR of it: http://127.0.0.1:8766/?p=harbor&v=batch&b=batch-07
+watch: harbor: batch-07 exceeded its budget ($52.40 of $50.00): http://127.0.0.1:8766/?p=harbor&v=batch&b=batch-07
+watch: orchard: CR-1 "Import the price list" is blocked and waits for you: http://127.0.0.1:8766/?p=orchard&v=batch&b=batch-04
+watch: orchard: CR-2 "Add a login page" is ready to merge (1 of 1 in the merge order): https://example.com/orchard/pull/12
+watch: orchard: batch-04 has a new ask for you (A-3): planning sync blocked: the push was refused: http://127.0.0.1:8766/?p=orchard&v=batch&b=batch-04
+watch: the surface is still watched: start again in the background: uvx --from "~/Projets/chantier.worktrees/batch-38-CR-708" chantier --skill "~/Projets/chantier.worktrees/batch-38-CR-708/skills/chantier" watch --surface --start-board
+exit=0
+===== ['A-6']
+--- after 45 s of a restarted watch with nothing changed, output so far:
+---(end)
+$ [head] (in v) chantier watch --surface
+watch: the planning surface, for blocks, questions, merges, batch ends, budgets; All projects: http://127.0.0.1:8766/?p=*
+watch: orchard: batch-04 has a new ask for you (A-6): qa found 2 problems, your word is needed: http://127.0.0.1:8766/?p=orchard&v=batch&b=batch-04
+watch: the surface is still watched: start again in the background: uvx --from "~/Projets/chantier.worktrees/batch-38-CR-708" chantier --skill "~/Projets/chantier.worktrees/batch-38-CR-708/skills/chantier" watch --surface
+exit=0
+===== ['asks read by the Site Manager']
+$ [head] (in v) chantier surface read
+All projects: http://127.0.0.1:8766/?p=*
+harbor: batch-07 paused (stack), 1 of 1 merged, spent $52.40 of $50.00; inbox 0, backlog 0
+  no Site Manager seat recorded
+  waits for you:
+    batch-07 exceeded the budget: $52.40 of $50.00: http://127.0.0.1:8766/?p=harbor&v=batch&b=batch-07
+  ended batches:
+    batch-07: http://127.0.0.1:8766/?p=harbor&v=batch&b=batch-07
+orchard: batch-04 running (parallel), 0 of 6 merged, spent $31.50 of $80.00; inbox 0, backlog 0
+  no Site Manager seat recorded
+  waits for you:
+    CR-6 "Rotate the signing key" [approval]: http://127.0.0.1:8766/?p=orchard&v=batch&b=batch-04
+    CR-5 "Export the report" [question]: http://127.0.0.1:8766/?p=orchard&v=batch&b=batch-04
+    batch-04 exceeded release CR-7's own amount: $6.00 of $5.00: http://127.0.0.1:8766/?p=orchard&v=batch&b=batch-04
+  asks read by the Site Manager, maybe still waiting for you:
+    ask A-3 of batch-04: planning sync blocked: the push was refused: http://127.0.0.1:8766/?p=orchard&v=batch&b=batch-04
+    ask A-4 of batch-04: CR-3: push of b/cr-3 refused, your word is needed: http://127.0.0.1:8766/?p=orchard&v=batch&b=batch-04
+    ask A-6 of batch-04: qa found 2 problems, your word is needed: http://127.0.0.1:8766/?p=orchard&v=batch&b=batch-04
+  running:
+    CR-2 "Add a login page" [ready]: https://example.com/orchard/pull/12
+    CR-7 "Publish the plugin" [working]: http://127.0.0.1:8766/?p=orchard&v=batch&b=batch-04
+  queued:
+    CR-3 "Sort the search results" [queued]: http://127.0.0.1:8766/?p=orchard&v=batch&b=batch-04
+  blocked:
+    CR-1 "Import the price list" [blocked]: http://127.0.0.1:8766/?p=orchard&v=batch&b=batch-04
+exit=0
+a5ebbccffdcc6ec5d3efadec0af3fcbf8da878ffe873b2da3e7090dade3e74c7 *v/projects/harbor/changes/4-batch/batch.json
+7cf28f3bbb4e9a2faaa0519a0e0ea084b8aeec365346a8a1cacef108348bce81 *v/projects/harbor/checkout.yml
+7c506c4255717eadd29a92e9ee60653b7465443dbbd8008ceab7d4c16c2a366d *v/projects/orchard/changes/.gitignore
+34594f4d744f0d648cb67f7a488ad5d6b15a9286adb675a581a4c326df65a8d8 *v/projects/orchard/changes/4-batch/batch.json
+7cf28f3bbb4e9a2faaa0519a0e0ea084b8aeec365346a8a1cacef108348bce81 *v/projects/orchard/checkout.yml
+projects unchanged
+{
+  "key": "<key>",
+  "created": "2026-12-31T19:20:28Z",
+  "read_key": "<key>",
+  "board": {
+    "pid": 19648,
+    "host": "127.0.0.1",
+    "port": 8766,
+    "version": "0.20.0",
+    "source": "~/Projets/chantier.worktrees/batch-38-CR-708/skills/chantier/scripts/cli/src/chantier",
+    "served": "~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/708-surface-chief-of-staff-role/work/scratch/v",
+    "started": "2026-12-31T19:20:29Z",
+    "files": "notify",
+    "stop_idle": 1800,
+    "seatless": true
+  },
+  "forge": {
+    "pid": 19648,
+    "version": "0.20.0",
+    "source": "~/Projets/chantier.worktrees/batch-38-CR-708/skills/chantier/scripts/cli/src/chantier",
+    "started": "2026-12-31T19:20:29Z",
+    "projects": {
+      "orchard": {
+        "read_at": null,
+        "error": "no connector reads https://example.com/orch
+===== ['end=idle']
+at 10812 s: end=None wakes=17 wake_s=600.0
+last line: (still watching)
+.
+at 10812 s: end=None wakes=17 wake_s=600.0
+last line: (still watching)
+.
+at 10812 s: end=None wakes=17 wake_s=600.0
+last line: (still watching)
+.
+at 72 s: end=idle wakes=0 wake_s=600.0
+last line: watch: no work of the surface is known to be open (no batch running, no paused one with an open PR, no due ask unread); ended: arm no further wake and no watch; start again at the user's next message, or when you relay a go, then with --await-batch <project>: uvx --from "~/Projets/chantier.worktrees/batch-38-CR-708" chantier --skill "~/Projets/chantier.worktrees/batch-38-CR-708/skills/chantier" watch --surface --stream
+.
+4 passed in 6.32s
+===== fresh watch after more work was added
+$ [head] (in v) chantier watch --surface
+watch: the planning surface, for blocks, questions, merges, batch ends, budgets; All projects: http://127.0.0.1:8766/?p=*
+watch: harbor: batch-07 ended, every CR of it: http://127.0.0.1:8766/?p=harbor&v=batch&b=batch-07
+watch: harbor: batch-07 exceeded its budget ($52.40 of $50.00): http://127.0.0.1:8766/?p=harbor&v=batch&b=batch-07
+watch: orchard: CR-6 "Rotate the signing key" waits for your approval: http://127.0.0.1:8766/?p=orchard&v=batch&b=batch-04
+watch: orchard: CR-5 "Export the report" has a question waiting for you: http://127.0.0.1:8766/?p=orchard&v=batch&b=batch-04
+watch: orchard: CR-1 "Import the price list" is blocked and waits for you: http://127.0.0.1:8766/?p=orchard&v=batch&b=batch-04
+watch: orchard: the release CR-7 "Publish the plugin" of batch-04 spent its own amount ($6.00 of $5.00): http://127.0.0.1:8766/?p=orchard&v=batch&b=batch-04
+watch: orchard: batch-04 has a new ask for you (A-3): planning sync blocked: the push was refused: http://127.0.0.1:8766/?p=orchard&v=batch&b=batch-04
+watch: orchard: batch-04 has a new ask for you on CR-3 (A-4): CR-3: push of b/cr-3 refused, your word is needed: http://127.0.0.1:8766/?p=orchard&v=batch&b=batch-04
+watch: the surface is still watched: start again in the background: uvx --from "~/Projets/chantier.worktrees/batch-38-CR-708" chantier --skill "~/Projets/chantier.worktrees/batch-38-CR-708/skills/chantier" watch --surface
+exit=0
