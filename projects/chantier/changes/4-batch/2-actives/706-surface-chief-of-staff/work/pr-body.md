@@ -63,10 +63,10 @@ Users start `/chantier:site-manager`; T3 Code users run the install script again
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`:
-- [ ] Evidence: before at `78bc076`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): tests follow the new name; added ones read an old stored event actor and receipt label
+- [x] Local gates at `8558425`: `just check-changed origin/main` passed (5507 passed, 39 skipped); `just mod` passed (137 passed)
+- [ ] Evidence: before at `dfb40f9`, after at `<sha7>`
+- [x] Review: approved at `8558425`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
