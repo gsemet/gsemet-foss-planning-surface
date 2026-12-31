@@ -1,0 +1,3 @@
+test: open the .puml acceptance click without reading a closed preview
+
+Assisted-by: Claude:Sonnet-5.6
