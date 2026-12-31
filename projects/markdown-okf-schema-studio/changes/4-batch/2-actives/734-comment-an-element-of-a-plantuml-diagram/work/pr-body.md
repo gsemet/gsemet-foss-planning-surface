@@ -81,8 +81,8 @@ Grade: 2
 ## Known gaps
 
 - No real PlantUML JAR or `plantuml` command was run. A test program stands in.
-- The real VS Code run at 9f0ce51 is not green. Only `acceptance (lifecycle-sync)` failed, and the `report` and `checks` jobs that follow it (run 52994796051), in a test
-  this change does not touch; `main` has shown the same failure (run 52261775744). The `.puml` steps passed.
+- The real VS Code run at 9f0ce51 (run 52994796051) is green on its second attempt. `acceptance (lifecycle-sync)`
+  failed once, in a test this change does not touch (`main` has shown the same failure), and passed when re-run.
 - The first visual job has little time to spare. It took 11 minutes 24 seconds of its 12 at 9f0ce51.
 - `just check` was not run again after the last rebase. The pull request checks cover that head.
 
