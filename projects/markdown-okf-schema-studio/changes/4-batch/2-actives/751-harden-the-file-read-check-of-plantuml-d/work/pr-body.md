@@ -36,7 +36,7 @@ Grade: 1
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passes on 403fc525b (run at c61606aa5, same tree)
+- [x] Local gates: `just check` passes on 403fc525b (run before the last rebase, same tree)
 - [x] Review: approved at 403fc525b (carried from c61606aa5, same files)
 - [x] CI green on 403fc525b (real VS Code jobs not run on a pull request)
 
