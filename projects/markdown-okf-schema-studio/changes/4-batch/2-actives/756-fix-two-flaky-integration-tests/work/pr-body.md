@@ -1,0 +1,73 @@
+## Summary
+
+The full CI of `main` often fails on two tests, so a release cannot rely on it. Both failures come from
+what the tests assumed, not from a defect of the extension: one sends keyboard commands to whatever has
+the focus, the other expects the render to be slower than a timer.
+
+## Deliverables
+
+```mermaid
+sequenceDiagram
+  participant T as Test
+  participant P as New preview
+  participant E as Source editor
+  T->>P: open beside the editor
+  T->>E: show the editor
+  P-->>P: takes the focus back late
+  T->>P: undo / Ctrl+S (follows the focus, buffer unchanged)
+  Note over T: before: times out
+  T->>E: after: wait for focus, act, check the effect, ask again
+```
+
+For the second test, the next render is now held by an inert test hook, so the test no longer depends on
+the speed of the runner:
+
+```ts
+const release = walk.holdRenders(); // edit, wait for the new value,
+// assert the document was not rendered again, then release
+```
+
+## Changes
+
+- **Comment anchors integration test.** Cause: `undo` and Ctrl+S follow the focus, and a preview that was
+  just opened can take it back late (the group unlock of a closed preview can too). Evidence: 8 failed CI
+  attempts, 5 on the undo and 3 on the save, the first on 2026-12-29, after previews started their first
+  render at once; the job of run 52984961041 failed on both attempts. The test now waits for the source
+  editor to have the focus, checks that the effect is still absent, acts, asks again after 2 seconds within
+  the same 20 second limit, waits for the page highlight and the group unlock, and names the focused part in
+  its timeout message. No assertion is removed and no timeout is raised.
+- **Changed frontmatter value test.** Cause: it expected the table patch, 300 ms after an edit, to come
+  before the next render, which waits longer only when the previous render was slow. In CI it failed with
+  the page already rendered again (3 renders seen, 2 expected). The acceptance test and its simulated-host
+  twin now hold the render.
+- A test hook, `holdRendersForTests`, delays the start of a build. It does nothing unless a test calls it.
+
+## Impacts
+
+No visual change and no behaviour change for users: tests, and one inert test hook in the extension.
+
+## Blast radius
+
+The hook sits on the path that starts every preview build, so a mistake there would affect rendering; a
+plain `git revert` restores the previous behaviour.
+
+Grade: 1
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [x] Requirements: no behaviour change
+- [x] Changelog: no user-facing change
+- [ ] Local gates:
+- [ ] Review
+- [ ] CI green
+
+## Autonomous decisions
+
+- The frontmatter test was fixed by holding the render, not by changing the product delays: no requirement
+  promises that the table changes before the next render.
+
+## Known gaps
+
+- The focus theft was not observed directly: no focus trace exists in the failed CI runs, and it was not
+  reproduced locally. The cause rests on the CI history and on the editor's and the test's code.
