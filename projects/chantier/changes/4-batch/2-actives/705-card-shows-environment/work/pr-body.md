@@ -9,7 +9,13 @@ With a batch running on several machines, the Kanban did not say which change re
 - A machine logged in to the Board is no longer told where the Board's clone, its worktrees, the planning surface and the plugin are: not in the `batch:` and `server:` lines of `status`, nor in a recorded error that `status` quotes. On the Board's machine the output does not change.
 - A revoked read key of the Board is refused even when the new key is written within the same clock tick as the old one.
 
-No screenshot yet: the browser cannot start on the machine that checked this change (system libraries missing). The captures are to be made on the Board's machine.
+Before, at `78bc076`: no machine on the cards.
+
+![Kanban before, at 78bc076: no machine on the cards](https://github.com/user-attachments/assets/4ce4bc3a-a3bd-4c7e-9077-bfd9da725979)
+
+After, at `dbfd71f`: CR-142 runs on Laptop, CR-141 has a 64-character name cut with an ellipsis.
+
+![Kanban after, at dbfd71f: CR-142 runs on Laptop, CR-141 has a 64-character name cut with an ellipsis](https://github.com/user-attachments/assets/cea59732-bf35-4477-a588-e966d1c8f1e1)
 
 ## Blast radius
 
@@ -29,9 +35,7 @@ Grade: 2
 - On a logged-in machine, the command of the `status` line about further arrivals names this machine's own copy and starts, but `watch` then stops (`--after` past the journal's end), as before this change: it reads the clone's own journal.
 - On a logged-in machine, a folder of the Board's machine written inside a `file:///` address in a quoted error is not hidden.
 - On a logged-in machine, only those four folders are hidden: another folder of the Board's machine quoted in an error (a file in its home folder, say) is still shown, and `status`'s refusals are not rewritten.
-- **UNVERIFIED:** the look of the card, its long-name ellipsis included: no browser capture was possible.
 - **UNVERIFIED:** the card on a running Board that holds this change, and the machine's name staying recorded until the work is complete.
-- **UNVERIFIED:** the `scenario` run on Windows.
 - The "Linked machines" label in the guide comes from the first set-up of a machine, not from a T3 Code page.
 - Other caches of the CLI also detect a change by size and modification time, so a same-size write within one clock tick could go unseen there. They are left unchanged: outside this change's scope.
 
@@ -63,10 +67,11 @@ Users see the machine on the Kanban and get a guide to add one. Developers on a 
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Local gates at `dbfd71f`: full `just check` on a Linux machine with a French locale: 5468 passed, 75 skipped (the PR's CI is the pre-push gate)
-- [ ] Evidence: none, no browser capture was possible at `c6a9628` (carried to `dbfd71f`: no web file changed)
+- [x] Evidence: the Kanban before (`78bc076`) and after (`dbfd71f`), in Deliverables
 - [x] Review: approved, committed as `dbfd71f`
 - [x] Verified at `dbfd71f`
 - [x] CI green at `dbfd71f`
+- [x] `scenario` gate on Windows passed at `dbfd71f`
 
 </details>
 
