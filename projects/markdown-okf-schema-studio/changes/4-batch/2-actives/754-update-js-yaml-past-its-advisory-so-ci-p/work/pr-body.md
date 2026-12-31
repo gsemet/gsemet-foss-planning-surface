@@ -13,7 +13,7 @@ None: a one-version update in the lock file.
 
 ## Impacts
 
-No visual change. Of the shipped packages, only the Copilot canvas plugin carries `js-yaml`; the VS Code extension and the embedded Studio do not.
+No visual change: a lock-file update only. Of the shipped packages, only the Copilot canvas plugin carries `js-yaml`; the VS Code extension and the embedded Studio do not.
 
 ## Blast radius
 
@@ -23,10 +23,10 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests: none, a lock-file update; the existing audit step is the check that failed before
+- [x] New or changed tests: none, a lock-file update; the existing audit step is the check that failed before
 - [x] Requirements: No behaviour change
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed; both `npm audit` runs report 0 vulnerabilities
+- [x] Local gates: `just check` passed and both `npm audit` runs report 0 vulnerabilities, at 2dd36a9
 - [x] Review: approved (committed as 2dd36a9)
 - [x] CI green at 2dd36a9
 
