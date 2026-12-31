@@ -4,12 +4,12 @@ Someone running several projects on one planning surface talks to one steering s
 
 ## Deliverables
 
-- A new role, started with `/chantier:chief-of-staff` at the surface's root: it reports all projects, relays orders and agreements (merges excepted), and never grills, launches, merges or takes a seat.
-- A surface watch: it tells each important event once (blocked, question, approval, merge, end of a batch, budget spent, an ask that needs the user), wakes every 10 minutes while work is open and stops when nothing is left to do.
-- Relayed-agreement rules in the Site Manager's card, and three message prefixes between the two roles.
+- A new role, started with `/chantier:chief-of-staff` at the surface's root: it reports all projects, relays orders and agreements (merges, release publishing and approvals, and grill answers excepted), and never grills, launches, merges or takes a seat.
+- A surface watch: it tells each important event once (blocked, question, approval, merge, end of a batch, budget spent, an ask that needs the user), wakes every 10 minutes while work is open and stops when nothing is left to do; with no Board running, it starts one only on your yes.
+- Relayed-agreement rules in the Site Manager's card, and three message prefixes: to a Site Manager, back to the Chief of Staff, and between two Site Managers.
 - A shared rule on links and one-word decisions, cited by every talking card.
 - A diagram, `docs/multi-project.svg`, and the related docs, host rows and quiz cases.
-- Two older images with the role name repainted to the new one, and long-removed card file names dropped from the card-name test.
+- Two older images with the role name repainted to the new one, and the card-name test lists the long-removed cards under their original `chief-of-staff-*` names again (the rename had changed them).
 
 The new diagram (new file, after `25d84be`):
 
@@ -36,7 +36,7 @@ Release note text (replaces the one of the rename):
 
 ## Blast radius
 
-The Board serves a new field, a new read and watch command are added, and every talking card gains one line. A revert of the commits restores the previous behaviour.
+The Board serves two new fields (`surface_events` and `forge_page`), a new read and watch command are added, and every talking card gains one line, the Site Manager's also the relay rules. A revert of the commits restores the previous behaviour.
 
 Grade: 2
 
@@ -47,6 +47,17 @@ Grade: 2
 - A watch started on a relayed go waits for that batch to open, 30 minutes at most.
 - Cost and audit tools tell the new role from the old skill name by a marker in the session's own text.
 
+Settled on your behalf in the specification, yours to overturn:
+
+- An ask that repeats a merge, block, question, approval or budget is told once.
+- A link is the forge's (issue, pull request), else the Board's page, else the folder's path.
+- Only a status request says whether each Site Manager waits.
+- A relayed message stuck behind an open question is reported with the text to paste.
+- A host that cannot run the watch says so once, and the surface is read at each message.
+- A session holding a project's seat that calls `/chantier:chief-of-staff` stays Site Manager.
+- A relayed yes for a model outside the list counts only as the answer to the Site Manager's own question.
+- The watch has no idle end while a batch runs or is paused with an open pull request.
+
 ## Known gaps
 
 - The watch names a change request that is queued, or whose pull request is in draft, without the words of its title; the whole-surface read gives them.
@@ -56,8 +67,8 @@ Grade: 2
 - A read "blocked" or "question" ask with no open event stays in the whole-surface read until its CR moves.
 - An unread question or block ask naming an ended CR is never told, even if it asks something new.
 - A go relayed just before the running batch closes, meant for the next one, is no longer awaited at the close; a go that opens no batch, with none running, is awaited up to 30 minutes.
-- Every host row for the new role says "untested"; the trials on Claude Code, T3 Code and Copilot, and the line between two Site Managers, run after the merge.
-- The two retaken images are the old captures with the role name repainted, not new captures.
+- **UNVERIFIED:** every host row for the new role says "untested"; the trials on Claude Code, T3 Code and Copilot, and the line between two Site Managers, run after the merge.
+- The two replaced images are the old captures with the role name repainted, not new captures.
 
 <details>
 <summary>Details</summary>
@@ -72,7 +83,7 @@ Grade: 2
 ## Human decisions
 
 - The role never grills and never launches a batch; it relays. Merges, releases and the grill stay between the user and the Site Manager.
-- A relayed go is enough; every relayed agreement counts, merges excepted.
+- A relayed go is enough; every relayed agreement counts, merges excepted; publishing a release still takes your own words to the Site Manager.
 - Wake every 10 minutes while work is open, none once nothing is left.
 - A link to every resource named, and decisions that take as little action as possible.
 
@@ -103,11 +114,11 @@ The six worker and specification briefs do not change.
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `25d84be`: `just chantier gate` long gate `just scenario` pass on Windows
-- [x] Evidence: before at `f4767f4`, after at `25d84be`
+- [ ] New or changed tests (not run against the previous code)
+- [x] Local gates at `25d84be`: long gate `just scenario` pass on Windows
+- [x] Evidence: before at `f4767f4`, after at `25d84be` (captured before the last change, the same image files)
 - [x] Review: approved at `25d84be`
-- [x] Verified at `25d84be` (the quiz cases are not graded)
+- [x] Verified at `25d84be`, unchanged claims carried from `13d32ca` (the quiz cases are not graded)
 - [x] CI green at `25d84be`
 
 </details>
