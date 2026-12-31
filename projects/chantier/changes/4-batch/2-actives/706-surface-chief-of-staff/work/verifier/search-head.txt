@@ -1,0 +1,33 @@
+== NAME: 16 outside history, in 11 files; 511 in history folders
+  evals/kit/audit.py:71: Chief of Staff
+  evals/kit/audit.py:129: Chief of Staff
+  evals/kit/audit.py:1371: Chief of Staff
+  evals/kit/behaviour-fixture/leak/projects/proj-leak/s-leak.jsonl:2: chief-of-staff
+  evals/kit/behaviour-fixture/previous.json:7: chief-of-staff
+  evals/kit/behaviour-fixture/previous.json:16: chief-of-staff
+  evals/kit/behaviour-fixture/projects/proj-one/s-cos.jsonl:2: chief-of-staff
+  evals/kit/behaviour-fixture/projects/proj-one/s-foreman/subagents/agent-s1.jsonl:1: Chief of Staff
+  evals/kit/behaviour.py:33: chief-of-staff
+  evals/kit/behaviour.py:68: chief-of-staff
+  evals/kit/dry_run.py:19: Chief of Staff
+  evals/kit/dry_run.py:1109: Chief of Staff
+  skills/chantier/scripts/cli/src/chantier/clients/web/js/model/receipt.js:38: Chief of Staff
+  skills/chantier/scripts/cli/src/chantier/core/steering.py:12: chief-of-staff
+  skills/chantier/scripts/cli/tests/test_board_activity_client.py:78: chief-of-staff
+  skills/chantier/scripts/cli/tests/test_cost_receipt.py:139: chief-of-staff
+== COS: 10 outside history, in 4 files; 2 in history folders
+  evals/kit/cost_scorecard.py:66: EVAL_COST = ("This eval does not show what a real CR costs: run 13 cost $2.19 per CR, batch-37 $8.82 as measured "
+  evals/kit/cost_scorecard.py:570: lines += [EVAL_COST, "", "### Figures", ""]
+  skills/chantier/scripts/cli/src/chantier/commands/issues.py:37: COST = (
+  skills/chantier/scripts/cli/src/chantier/commands/issues.py:124: return COST.format(every=every) + ACKNOWLEDGES.format(host=HOST_NAMES[host])
+  skills/chantier/scripts/cli/src/chantier/commands/issues.py:125: return COST.format(every=every) + GRILLERS.format(
+  skills/chantier/scripts/cli/src/chantier/commands/retro_draft.py:14: MIN_COST_CRS = 3  # fewer CRs give no median worth judging
+  skills/chantier/scripts/cli/src/chantier/commands/retro_draft.py:144: if len(spent) < MIN_COST_CRS:
+  skills/chantier/scripts/cli/tests/test_came_back.py:19: COST = 1.5
+  skills/chantier/scripts/cli/tests/test_came_back.py:27: patch(repo, cr_id, status="ready", pr=PR, pr_draft=True, notes=["kept"], cost_usd=COST)
+  skills/chantier/scripts/cli/tests/test_came_back.py:79: assert c["status"] == "queued" and c["notes"] == ["kept"] and c["cost_usd"] == COST
+== LONE-CHIEF: 592 outside history, in 89 files; 14 in history folders
+== split over lines, outside history: 0
+== file names with chief or cos: 2
+  evals/kit/behaviour-fixture/projects/proj-one/s-cos.jsonl
+  skills/chantier/scripts/cli/src/chantier/commands/cost/chief.py

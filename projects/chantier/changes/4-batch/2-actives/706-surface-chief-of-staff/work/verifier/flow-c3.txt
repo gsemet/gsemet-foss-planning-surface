@@ -12,7 +12,7 @@ watch: not running: for the Chief of Staff, start in the background: uvx --from 
 another session wrote 1-inbox/old-batch-closed (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
 another session wrote 1-inbox/old-batch-open (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
 exit=0
-$ [base, session uuid-old] chantier open C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/706-surface-chief-of-staff/work/scratch/p/.agents/changes/1-inbox/old-batch-closed --direct --default-branch main --budget 50
+$ [base, session uuid-old] chantier open <home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/706-surface-chief-of-staff/work/scratch/p/.agents/changes/1-inbox/old-batch-closed --direct --default-branch main --budget 50
 error: no remote 'origin': pass --remote <remote>
 exit=4
 transcript uuid-old.jsonl: +30 calls
@@ -82,7 +82,7 @@ workers: $CHANTIER brief <role> CR-101 --batch batch-01 --lease 1 --hold (roles:
 lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-101 renew --lease 1)
 brief: uvx --from "<scratch>/b" chantier --skill "<scratch>/b/skills/chantier" brief cr-driver CR-101 --lease 1 --batch batch-01
 next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
-spend not refreshed: no priced calls in Chief of staff transcript: <scratch>\cp\C--Users-gaeta-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-706-surface-chief-of-staff-work-scratch-p\uuid-old.jsonl; budget checked on unknown (age unknown)
+spend not refreshed: no priced calls in Chief of staff transcript: <scratch>\cp\C--Users-<user>-Projets-gsemet-foss-planning-surface-projects-chantier-changes-4-batch-2-actives-706-surface-chief-of-staff-work-scratch-p\uuid-old.jsonl; budget checked on unknown (age unknown)
 exit=0
 transcript uuid-old.jsonl: +10 calls
 $ [base, session uuid-old] chantier handback CR-101 ready findings in work --no-pr --no-gate "no long gate" --lease 1
@@ -258,7 +258,7 @@ exit=0
 /cost_receipt/shares/chief = {"pct": 300, "floor": false, "cause": null}
 $ [head, session uuid-new] chantier status --batch batch-02
 batch-02 running steering direct (the Site Manager) shape parallel live 1/4 queued 0 foreman s-old e1 heartbeat 1 min spent $2.18 of $50, 0 min old
-batch: shape parallel; slots 1/4; steering direct (the Site Manager); rounds 3; budget $2.18 of $50; long gate owed: none; merges: the user; floor: C:/Users/gaeta/Projets/chantier.worktrees/batch-38-CR-706/skills/chantier/references/floor.md (after a compaction, run your brief again)
+batch: shape parallel; slots 1/4; steering direct (the Site Manager); rounds 3; budget $2.18 of $50; long gate owed: none; merges: the user; floor: <home>/Projets/chantier.worktrees/batch-38-CR-706/skills/chantier/references/floor.md (after a compaction, run your brief again)
 last closed: batch-01, closed 2026-12-31, 0 merged, 0 dropped, 1 done, $1.09
 forge reader: none running; its last read of the forge is none yet, so a merge since then is not shown here
 figures: 1 CRs: 1 working; started 1 min ago; spent $2.18; no merged CR priced yet
@@ -352,12 +352,12 @@ exit=2
 $ [head, session uuid-new] chantier seat take s-new --title "[Demo] 💬 P · SM (Batch 02)" --env Workstation --over s-old
 seat s-new
 batch-02: Site Manager transcript uuid-new
-watch: not running: for the Site Manager, start in the background: uvx --from "C:/Users/gaeta/Projets/chantier.worktrees/batch-38-CR-706" chantier --skill "C:/Users/gaeta/Projets/chantier.worktrees/batch-38-CR-706/skills/chantier" watch --after 2 --stream; after the user's no, at each user message: uvx --from "C:/Users/gaeta/Projets/chantier.worktrees/batch-38-CR-706" chantier --skill "C:/Users/gaeta/Projets/chantier.worktrees/batch-38-CR-706/skills/chantier" watch --once --after 2
+watch: not running: for the Site Manager, start in the background: uvx --from "<home>/Projets/chantier.worktrees/batch-38-CR-706" chantier --skill "<home>/Projets/chantier.worktrees/batch-38-CR-706/skills/chantier" watch --after 2 --stream; after the user's no, at each user message: uvx --from "<home>/Projets/chantier.worktrees/batch-38-CR-706" chantier --skill "<home>/Projets/chantier.worktrees/batch-38-CR-706/skills/chantier" watch --once --after 2
 exit=0
 $ [head, session uuid-new] chantier seat get
 seat s-new env Workstation title "[Demo] 💬 P · SM (Batch 02)" link unknown
 transcript uuid-new
-watch: not running: for the Site Manager, start in the background: uvx --from "C:/Users/gaeta/Projets/chantier.worktrees/batch-38-CR-706" chantier --skill "C:/Users/gaeta/Projets/chantier.worktrees/batch-38-CR-706/skills/chantier" watch --after 2 --stream; after the user's no, at each user message: uvx --from "C:/Users/gaeta/Projets/chantier.worktrees/batch-38-CR-706" chantier --skill "C:/Users/gaeta/Projets/chantier.worktrees/batch-38-CR-706/skills/chantier" watch --once --after 2
+watch: not running: for the Site Manager, start in the background: uvx --from "<home>/Projets/chantier.worktrees/batch-38-CR-706" chantier --skill "<home>/Projets/chantier.worktrees/batch-38-CR-706/skills/chantier" watch --after 2 --stream; after the user's no, at each user message: uvx --from "<home>/Projets/chantier.worktrees/batch-38-CR-706" chantier --skill "<home>/Projets/chantier.worktrees/batch-38-CR-706/skills/chantier" watch --once --after 2
 exit=0
 transcript uuid-new.jsonl: +2 calls
 $ [head, session uuid-new] chantier foreman set s-new --batch batch-02 --epoch 2
@@ -415,7 +415,7 @@ context: not measured (no agent recorded); autocompact 300000 (Claude Code compa
 exit=0
 $ [head, session uuid-new] chantier status --refresh --batch batch-02 --epoch 2
 batch-02 paused steering direct (the Site Manager) shape parallel live 0/4 queued 0 foreman s-new e2 heartbeat 0 min (2 min since the last) spent $3.05 of $50, 0 min old (paused, cost to date)
-batch: shape parallel; slots 0/4; steering direct (the Site Manager); rounds 3; budget $3.05 of $50; long gate owed: none; merges: the user; floor: C:/Users/gaeta/Projets/chantier.worktrees/batch-38-CR-706/skills/chantier/references/floor.md (after a compaction, run your brief again)
+batch: shape parallel; slots 0/4; steering direct (the Site Manager); rounds 3; budget $3.05 of $50; long gate owed: none; merges: the user; floor: <home>/Projets/chantier.worktrees/batch-38-CR-706/skills/chantier/references/floor.md (after a compaction, run your brief again)
 last closed: batch-01, closed 2026-12-31, 0 merged, 0 dropped, 1 done, $1.09
 figures: 1 CRs: 1 done; started 2 min ago; spent $3.05; no merged CR priced yet
 merged in this batch: none yet
@@ -423,7 +423,7 @@ server: not running
 watcher: not running
 CR-102 done r0/3 - | long gate exempt: no PR: nothing is delivered | -
 spent $3.05
-watch: not running: for the Site Manager, start in the background: uvx --from "C:/Users/gaeta/Projets/chantier.worktrees/batch-38-CR-706" chantier --skill "C:/Users/gaeta/Projets/chantier.worktrees/batch-38-CR-706/skills/chantier" watch --after 2 --stream; after the user's no, at each user message: uvx --from "C:/Users/gaeta/Projets/chantier.worktrees/batch-38-CR-706" chantier --skill "C:/Users/gaeta/Projets/chantier.worktrees/batch-38-CR-706/skills/chantier" watch --once --after 2
+watch: not running: for the Site Manager, start in the background: uvx --from "<home>/Projets/chantier.worktrees/batch-38-CR-706" chantier --skill "<home>/Projets/chantier.worktrees/batch-38-CR-706/skills/chantier" watch --after 2 --stream; after the user's no, at each user message: uvx --from "<home>/Projets/chantier.worktrees/batch-38-CR-706" chantier --skill "<home>/Projets/chantier.worktrees/batch-38-CR-706/skills/chantier" watch --once --after 2
 exit=0
 $ [head, session uuid-new] chantier cost --batch batch-02
 batch-02: $3.053 over 28 model calls
@@ -581,7 +581,7 @@ last closed: batch-02, closed 2026-12-31, 0 merged, 0 dropped, 1 done, $3.05
 forge reader: PID 43344, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
 figures: 1 CRs: 1 queued; started 0 min ago; spent $0.76; no merged CR priced yet
 merged in this batch: none yet
-server: running, PID 43344, chantier 0.20.0, server runs another build of chantier 0.20.0 (C:/Users/gaeta/Projets/chantier.worktrees/batch-38-CR-706/skills/chantier/scripts/cli/src/chantier), read-only: http://127.0.0.1:51313/?k=<key> (it shows the board and acts on nothing; it can be shared)
+server: running, PID 43344, chantier 0.20.0, server runs another build of chantier 0.20.0 (<home>/Projets/chantier.worktrees/batch-38-CR-706/skills/chantier/scripts/cli/src/chantier), read-only: http://127.0.0.1:51313/?k=<key> (it shows the board and acts on nothing; it can be shared)
 watcher: not running
 CR-103 queued r0/3 - | long gate - | -
 spent $0.76
@@ -589,17 +589,17 @@ watch: not running: for the Chief of Staff, start in the background: uvx --from 
 exit=0
 $ [head, session uuid-new] chantier status --batch batch-03
 batch-03 running steering direct (the Site Manager) shape parallel live 0/4 queued 1 foreman s-old e1 heartbeat 0 min spent $0.76 of $50, 0 min old
-batch: shape parallel; slots 0/4; steering direct (the Site Manager); rounds 3; budget $0.76 of $50; long gate owed: none; merges: the user; floor: C:/Users/gaeta/Projets/chantier.worktrees/batch-38-CR-706/skills/chantier/references/floor.md (after a compaction, run your brief again)
+batch: shape parallel; slots 0/4; steering direct (the Site Manager); rounds 3; budget $0.76 of $50; long gate owed: none; merges: the user; floor: <home>/Projets/chantier.worktrees/batch-38-CR-706/skills/chantier/references/floor.md (after a compaction, run your brief again)
 last closed: batch-02, closed 2026-12-31, 0 merged, 0 dropped, 1 done, $3.05
 forge reader: PID 43344, the Chantier Board, idle (no client subscribed); its last read of the forge is none yet, so a merge since then is not shown here
 figures: 1 CRs: 1 queued; started 0 min ago; spent $0.76; no merged CR priced yet
 merged in this batch: none yet
-server: running, PID 43344, chantier 0.20.0, C:/Users/gaeta/Projets/chantier.worktrees/batch-38-CR-706/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:51313/?k=<key> (it shows the board and acts on nothing; it can be shared)
+server: running, PID 43344, chantier 0.20.0, <home>/Projets/chantier.worktrees/batch-38-CR-706/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:51313/?k=<key> (it shows the board and acts on nothing; it can be shared)
 watcher: not running
 CR-103 queued r0/3 - | long gate - | -
 exit=0
 $ [head, session uuid-new] chantier live --once
-Chantier Live  C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/706-surf…
+Chantier Live  <home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/706-surf…
 working 0  ready 0  held 0  done 0
 ╭─ ▸ Flow ─────────────────────────────────────────────────────────────────╮╭─ Ready ──────────────────────────────────╮
 │ Time           Who             Event                                     ││ PR CR State Age Title                    │
@@ -612,7 +612,7 @@ working 0  ready 0  held 0  done 0
 Ctrl-C to quit
 exit=0
 $ [base, session uuid-old] chantier live --once
-Chantier Live  C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/706-surf…
+Chantier Live  <home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/706-surf…
 working 0  ready 0  held 0  done 0
 ╭─ ▸ Flow ─────────────────────────────────────────────────────────────────╮╭─ Ready ──────────────────────────────────╮
 │ Time           Who             Event                                     ││ PR CR State Age Title                    │
