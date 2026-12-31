@@ -8,25 +8,25 @@ In a narrow window, scrolling a project's Batch view (Graph or DAG) left only th
 - When less than 200px would be left under that block, the title and figures scroll away and the line of buttons and the head stay.
 - The wide page and the Batches page are meant to look as before.
 
-Graph, phone (375x812), scrolled: before `4b79d1d`, after `f484a69` (same web files as the current head).
+Graph, phone (375x812), scrolled: before `4b79d1d`, after `c769efc` (carried from `f484a69`).
 
 | Before | After |
 | --- | --- |
 | ![before graph-phone](https://github.com/user-attachments/assets/9e03a1f5-0cf8-4aeb-a89e-739fce65412f) | ![after graph-phone](https://github.com/user-attachments/assets/1fb3f121-b50a-443d-ab64-73c1b6cda664) |
 
-DAG, phone, scrolled: before `4b79d1d`, after `f484a69` (same web files as the current head).
+DAG, phone, scrolled: before `4b79d1d`, after `c769efc` (carried from `f484a69`).
 
 | Before | After |
 | --- | --- |
 | ![before dag-phone](https://github.com/user-attachments/assets/d6aed2f2-97ab-44a2-a997-5b321cbb3627) | ![after dag-phone](https://github.com/user-attachments/assets/5b2a1106-30e0-4623-a192-f2fc930dd74c) |
 
-Graph, narrow window (900x700), scrolled: before `4b79d1d`, after `f484a69` (same web files as the current head).
+Graph, narrow window (900x700), scrolled: before `4b79d1d`, after `c769efc` (carried from `f484a69`).
 
 | Before | After |
 | --- | --- |
 | ![before graph-narrow](https://github.com/user-attachments/assets/fff60b06-12f1-45a9-a155-66d8f34fe68d) | ![after graph-narrow](https://github.com/user-attachments/assets/055fcfa3-3ce0-4b4f-8d03-3e1910de1747) |
 
-DAG, narrow window, scrolled: before `4b79d1d`, after `f484a69` (same web files as the current head).
+DAG, narrow window, scrolled: before `4b79d1d`, after `c769efc` (carried from `f484a69`).
 
 | Before | After |
 | --- | --- |
