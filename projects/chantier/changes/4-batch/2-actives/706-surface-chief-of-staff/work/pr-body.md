@@ -14,6 +14,28 @@ One deputy above all of a user's projects is to be named **Chief of Staff**. Tha
 
 The cards, skills, agents, host rows, the CLI's messages, the Board and terminal client (English and French), the docs, diagrams and evals follow. There is no alias: the old command, role id and message prefixes are refused. What was recorded before is not rewritten; old stored values are read and shown as Site Manager.
 
+Before and after (left `dfb40f9`, right `8558425`):
+
+Inbox page:
+
+![Inbox page, before dfb40f9, after 8558425](https://github.com/user-attachments/assets/f8c86bcb-cd16-4404-a321-c1ee7415a496)
+
+Costs page:
+
+![Costs page, before dfb40f9, after 8558425](https://github.com/user-attachments/assets/4cffe449-740a-438f-8d28-5504e6ae0b99)
+
+Help page:
+
+![Help page, before dfb40f9, after 8558425](https://github.com/user-attachments/assets/d29ea6c2-d9bd-46cb-898c-e3eb253a6dad)
+
+Main diagram:
+
+![Main diagram, before dfb40f9, after 8558425](https://github.com/user-attachments/assets/6362edc5-8e83-4c33-8f9e-c75588f88696)
+
+Batch flow diagram:
+
+![Batch flow diagram, before dfb40f9, after 8558425](https://github.com/user-attachments/assets/466c32cd-0070-4d37-b751-19292dc31443)
+
 **Text for the release notes**
 
 > **The Chief of Staff is now the Site Manager.**
