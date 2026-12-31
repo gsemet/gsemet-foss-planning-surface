@@ -1,0 +1,8 @@
+$ npm ls js-yaml --all
+markdown-okf-schema-studio@1.18.0
+`-- myst-parser@1.8.1
+  +-- markdown-it-myst@1.1.0
+  | `-- js-yaml@4.3.3
+  `-- myst-directives@1.8.1
+    `-- js-yaml@4.3.3 deduped
+

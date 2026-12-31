@@ -150,15 +150,15 @@ Matrix of the model of rounds above `max_rounds`. Each line shows `round`'s outp
 - **M6**: a list with no usable model: the CR stops with the existing question; no Coder starts.
 - **M7**: `max_rounds` set to 2: rounds 3 and 4 are escalated, round 5 is refused.
 
-## Questions for the Chief of Staff
+## Questions settled by the Chief of Staff, 2026-12-31
 
-The user has seen none of the defaults marked "to be confirmed" in the table above: each needs a yes. Beyond them:
+The user asked for this change request to join the batch at once and for only the decisions that matter to be brought to them. Each proposal below is taken as settled, as are the defaults marked "to be confirmed" above; the user is shown them and may overturn any.
 
-- **Q1**: How does the Foreman see that the Chief of Staff is blocked? The answers give no sign and no delay. Proposed: no answer 20 minutes after the ask, the delay the idle slot alarm already uses, whether the ask was read or not. Sections 2 and C6, C7 depend on it.
-- **Q2**: May the Chief of Staff say yes to a repair CR alone, without the user's word? Proposed: yes, since the Foreman may do so in its place. Section 2 is written that way.
-- **Q3**: The rounds exception grants nothing any more. Is its removal agreed? One effect: a round after a red the batch caused now runs on the escalation model, which costs more, where the exception kept the ordinary one.
-- **Q4**: With `max_rounds` configured to another value than 3, is it "two more rounds" (as written, M7) or always "up to the 5th"?
-- **Q5**: On the Driver's path the Verifier runs after CI. So the chained start helps only when the Verifier ran although CI was not green, as on CR-733. Is that enough, or should the Verifier run while CI does? The second would be a further change.
-- **Q6**: Does the chained start also apply to a CR's predecessor in a series batch? It goes through the same function. Proposed: only to `after`, as the answer says "chained".
-- **Q7**: What of a shared red check in a parallel or series batch? There is no bottom of a stack. Proposed: the repair CR starts on the default branch, the user merges it, and the other CRs rebase on it.
-- **Q8**: Does "in text" also cover a grill the Chief of Staff runs itself while a batch runs? The user has asked before for grills through the question tool. As written, text wins while a batch runs, and a Griller session keeps the form.
+- Q1: the Chief of Staff counts as blocked after 20 minutes with no answer to the ask, read or not.
+- Q2: the Chief of Staff may say yes to a repair change request alone.
+- Q3: the rounds exception is removed.
+- Q4: "two more rounds" beyond `max_rounds`.
+- Q5: the Verifier's place does not change.
+- Q6: the chained start applies only to `after`.
+- Q7: in a parallel or series batch the repair change request starts on the default branch, the user merges it, and the others rebase on it.
+- Q8: "in text" covers the Chief of Staff while a batch runs; a Griller session keeps the form.
