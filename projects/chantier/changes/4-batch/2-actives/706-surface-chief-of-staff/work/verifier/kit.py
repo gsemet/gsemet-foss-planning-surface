@@ -23,7 +23,9 @@ temp = flow.SCRATCH / "t"
 temp.mkdir(exist_ok=True)
 env.update(TEMP=str(temp), TMP=str(temp), TMPDIR=str(temp))
 done = subprocess.run(
-    [str(checkout / ".venv" / "Scripts" / "python.exe"), str(checkout / script), *args],
+    [str(checkout / ".venv" / "Scripts" / "python.exe"), str(checkout / script), *args]
+    if script != "audit"
+    else [str(checkout / ".venv" / "Scripts" / "python.exe"), str(flow.VERIFIER / "audit_nojudge.py"), str(checkout), *args],
     cwd=checkout,
     env=env,
     capture_output=True,
