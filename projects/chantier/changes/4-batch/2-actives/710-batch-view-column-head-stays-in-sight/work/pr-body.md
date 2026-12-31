@@ -4,7 +4,7 @@ In a narrow window, scrolling a project's Batch view (Graph or DAG) left only th
 
 ## Deliverables
 
-- On a narrow Graph or DAG, the title row, figures, banners, tabs, line of buttons and a new column head (project, batch, state, merged of total, spend) stay in sight. The legend and the pull requests stay under the drawing.
+- On a narrow Graph or DAG, the title row, figures, banners, tabs, line of buttons and a new column head (project, batch, state, merged of total, spend) stay in sight. The legend and the pull requests stay under the drawing; on a narrow touch screen wider than 960px the pull requests stay beside it.
 - When less than 200px would be left under that block, the title and figures scroll away and the line of buttons and the head stay.
 - The wide page and the Batches page are meant to look as before.
 
