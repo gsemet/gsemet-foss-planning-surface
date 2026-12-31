@@ -1,0 +1,11 @@
+feat(render): comment one element of a diagram kept in a .puml file
+
+A box, an arrow or a group of a sequence, class, state, component, use case or
+deployment diagram can be picked and commented when the document shows a .puml
+file. The thread is stored in the document and the file is never written.
+
+A comment on an element of a diagram that could not be drawn shows its badge
+again, lines above @startuml are no longer read as elements, and refreshing an
+embedded Studio redraws a PlantUML diagram whose included file changed.
+
+Assisted-by: Claude:Sonnet-5.6

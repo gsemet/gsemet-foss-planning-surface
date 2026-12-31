@@ -1,0 +1,1 @@
+{"verdict":"APPROVE","head":"823eda0614a92ae5cba47355f7b2239620810a86","blocking":[],"minor":["webStudio.test.ts:202 marker EMBED-011#S1 only","dependencyWatch.test.ts:199 REVIEW-089#S6 marker wider than the test","round 1 parts not judged again"],"confidence":0.82}

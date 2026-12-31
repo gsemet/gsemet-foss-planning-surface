@@ -29,10 +29,10 @@ None for users. The test no longer depends on the time it runs at.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): with the clock at 11:02 and the old lookup, both cases fail; with the new one, both pass, also at 11:01 and 15:30
-- [ ] Local gates at `<sha7>`: `just check-changed origin/main`
-- [ ] Evidence: before at `dfb40f9`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): with the clock at 11:02 and the old lookup, both cases fail; with the new one, both pass, also at 11:01 and 15:30
+- [ ] Local gates at `a890604`: `just check-changed origin/main` passed; the local `just scenario` is not passed yet
+- [x] Evidence: before at `dfb40f9`, after at `a890604`
+- [x] Review: approved at `dfb40f9` (committed as `a890604`)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 

@@ -8,3 +8,6 @@
 13:39:39 watcher 6164 demo: Linked transport=ws after=1.06 s
 13:40:00 watcher 35892 other: Linked transport=ws after=1.09 s
 13:40:20 watcher 7436 third: Linked transport=ws after=1.1 s
+13:41:06 watcher 24424 third: Linked transport=ws after=1.03 s
+13:41:44 watcher 27436 fourth: Linked transport=ws after=1.03 s
+13:41:44 watcher 41672 fourth: Linked transport=ws after=1.08 s
