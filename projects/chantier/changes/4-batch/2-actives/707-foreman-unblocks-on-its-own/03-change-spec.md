@@ -150,6 +150,15 @@ Matrix of the model of rounds above `max_rounds`. Each line shows `round`'s outp
 - **M6**: a list with no usable model: the CR stops with the existing question; no Coder starts.
 - **M7**: `max_rounds` set to 2: rounds 3 and 4 are escalated, round 5 is refused.
 
+## Never stop for a minor decision
+
+Added on the user's words of 2026-12-31 (02-answers.md): the user keeps the merge, and the steering sessions push every change request's PR as far as it can go without asking.
+
+- The Chief of Staff's and the Foreman's cards state it as a rule of its own: a step that delivers the batch and can be undone is decided, recorded and told in the next report, never asked. No stop and no wait for it.
+- Still asked, or left to the user: merging, publishing, dropping, deleting, and whatever the floor names.
+- What stopped batch-38 on that day is covered, each case named in the cards: a ready PR waiting in draft for a free slot (the Foreman raises the slots by one for that step and puts them back); the Chantier Board down (the Chief of Staff restarts it as it listened before, and says so); an extra round (M7).
+- **C-autonomy**: the two cards hold the rule and the three cases; no other text of the steering cards asks the user for one of them.
+
 ## Questions settled by the Chief of Staff, 2026-12-31
 
 The user asked for this change request to join the batch at once and for only the decisions that matter to be brought to them. Each proposal below is taken as settled, as are the defaults marked "to be confirmed" above; the user is shown them and may overturn any.

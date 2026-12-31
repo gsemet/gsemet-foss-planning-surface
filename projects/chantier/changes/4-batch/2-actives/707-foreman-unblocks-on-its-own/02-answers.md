@@ -36,3 +36,11 @@ Destination: running batch batch-38.
 ## Confirmed by the user, 2026-12-31
 
 Shown the six behaviour choices (Chief of Staff blocked after 20 minutes without an answer; 4th and 5th rounds on Opus with no question; repair change request for a shared red check, at the bottom of the stack, started; chained start without waiting for the CI below; questions in text during a batch; merge, publish, drop and delete stay the user's), the user answered: "Oui à tout".
+
+## Added by the user, 2026-12-31
+
+Verbatim:
+
+> Il faut vraiment que tu renforces ça dans chantier: arrête de t arrêter pour un rien, je suis le maître du mergé, il faut avancer et finaliser les PR au maximum sans m emmerder
+
+See the specification, "Never stop for a minor decision".
