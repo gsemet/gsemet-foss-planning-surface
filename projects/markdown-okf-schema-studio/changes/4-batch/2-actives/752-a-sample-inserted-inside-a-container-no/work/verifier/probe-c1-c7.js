@@ -100,7 +100,8 @@ for (const [name, marked] of [["<br>", "- a\n\n  <br>\n# Ti‸tle"], ["<div>", "
 
 console.log("\n== C7: the renderer: HTML with the sample == HTML without it + the sample alone before the next heading");
 (async () => {
-  const { renderMyst } = head.m("core/render/mystRenderer");
+  // The renderer comes from the worktree (its ESM imports resolve only there); src/core is the same at both commits.
+  const { renderMyst } = require(require("path").join(require("./lib").W, "out/src/core/render/mystRenderer"));
   const html = async (s) => (await renderMyst(s)).html.replace(/ data-(?:okf-footnote-|end-)?line="\d+"/g, "").replace(/\n+/g, "\n");
   for (const [name, marked] of [...ROWS, ...NEST]) {
     const { value: block, start } = parse(marked);

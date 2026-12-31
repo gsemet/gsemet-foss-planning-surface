@@ -13,3 +13,25 @@
 2026-12-28T20:47:07Z	main	9cad4e89c	52382348564	162027983377	success	1
 2026-12-28T20:47:00Z	main	188c20977	52382329183	162026057647	success	1
 2026-12-28T19:12:30Z	main	c055fb2f6	52365992424	161970259165	success	1
+2026-12-31T10:09:04Z	chantier/batch-16/cr-753-edit-the-text-of-a-mermaid-box-or-arrow-	b6c4dc6a8	52945413127	163921670096	failure	1
+2026-12-31T00:03:09Z	chantier/batch-16/cr-753-edit-the-text-of-a-mermaid-box-or-arrow-	38900e54a	52867074802	163662915865	failure	1
+2026-12-30T20:42:32Z	chantier/batch-16/cr-733-comment-an-element-of-a-plantuml-box-and	b1374aa77	52836096092	163557707053	success	1
+2026-12-29T16:42:24Z	chantier/batch-16/cr-733-comment-an-element-of-a-plantuml-box-and	1258c04e2	52566495965	162647071858	success	1
+2026-12-29T15:31:25Z	chantier/batch-16/cr-733-comment-an-element-of-a-plantuml-box-and	78337cd49	52553164928	162600586586	success	1
+2026-12-29T15:31:25Z	chantier/batch-16/cr-733-comment-an-element-of-a-plantuml-box-and	78337cd49	52553164928	162628481608	success	2
+2026-12-29T10:59:07Z	chantier/batch-16/cr-745-make-the-table-width-test-and-the-stale-	b9c26872f	52506044600	162439833133	success	1
+2026-12-29T10:50:35Z	chantier/batch-16/cr-742-faster-first-preview-in-a-large-workspac	969a23d3e	52504687207	162435184333	success	1
+2026-12-29T10:50:35Z	chantier/batch-16/cr-742-faster-first-preview-in-a-large-workspac	969a23d3e	52504687207	162491866769	success	2
+2026-12-29T10:47:12Z	chantier/batch-16/cr-743-show-on-screen-why-a-file-dropped-on-the	6dc4eba12	52504138340	162434112420	success	1
+2026-12-29T10:20:13Z	chantier/batch-16/cr-745-make-the-table-width-test-and-the-stale-	1fe58de47	52499769309	162418404439	success	1
+2026-12-29T08:53:19Z	chantier/batch-16/cr-726-a-keystroke-moves-the-changed-chunks-not	7589786f3	52485659313	162370880163	success	1
+2026-12-29T07:23:13Z	chantier/batch-16/cr-732-comment-an-element-of-a-mermaid-diagram-	a66b62098	52472310276	162326671667	success	1
+2026-12-29T07:23:13Z	chantier/batch-16/cr-732-comment-an-element-of-a-mermaid-diagram-	a66b62098	52472310276	162340071149	success	2
+2026-12-29T03:44:27Z	chantier/batch-16/cr-731-comment-an-element-of-mermaid-sequence-c	cee9df6b3	52443287963	162231370737	success	1
+2026-12-29T03:44:27Z	chantier/batch-16/cr-731-comment-an-element-of-mermaid-sequence-c	cee9df6b3	52443287963	162239959597	success	2
+2026-12-29T02:18:17Z	chantier/batch-16/cr-728-comment-threads-whole-document-parses-le	55bce0229	52431991511	{		
+2026-12-29T02:18:17Z	chantier/batch-16/cr-728-comment-threads-whole-document-parses-le	55bce0229	52431991511	  "message": "Server Error"		
+2026-12-29T02:18:17Z	chantier/batch-16/cr-728-comment-threads-whole-document-parses-le	55bce0229	52431991511	}		
+2026-12-29T00:20:56Z	chantier/batch-16/cr-728-comment-threads-whole-document-parses-le	95ea2139c	52416063619	162139832553	success	1
+2026-12-28T23:18:04Z	chantier/batch-16/cr-725-wiki-links-and-find-bar-no-repeated-whol	c104449ca	52406928360	162109130976	success	1
+2026-12-28T20:53:01Z	chantier/batch-16/cr-717-upgrade-mermaid-to-13-and-vscode-test-el	efc0202ff	52383338202	162029220496	success	1

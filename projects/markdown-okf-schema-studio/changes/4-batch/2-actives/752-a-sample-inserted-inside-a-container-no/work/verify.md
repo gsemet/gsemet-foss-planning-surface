@@ -1,59 +1,42 @@
-# CR-752 verification, second pass: NOT VERIFIED (PR description only; no code change asked)
+# CR-752 verification, third pass (restack on CR-750): VERIFIED
 
-Head: b350ed5ebe668d4255a76c47fb36a20daf68ba43
+Head: 6294c2359dde3db525a77a947b25448bab5cdc67
 
-- FIXED: [Label line directly under a block](#the-failed-point-of-the-first-pass), the code failure of the first pass.
-- FAILED: [PR description, Known gaps](#failed-pr-description-known-gaps-as-posted-on-pr-912): gap 2 is false for a one-column table; gap 3 leaves out that the footnote disappears; gap 1 leaves out the definition list.
-- UNVERIFIED: [C10](#claims-c1-to-c10), CI green only: the checks are pending.
+- Move judged: b350ed5 (base 9108e58) to 6294c23 (base ccff1d1); code, page tests and docs are byte-identical.
+- C1 to C8 run again at this head against the new base; C10 settled from the forge on PR 912.
+- Not judged in this pass: the PR description as re-posted at 6294c23.
 
-open: the FAILED PR description; C10 CI
+open: none
 
-Probes ran at b350ed5 (the worktree's `out/`, newer than every `src/` and `test/` file) and 9108e58b3 (base, transpiled into `scratch/verify-base`). Files: `verifier/` and `verifier/evidence/*-b350ed5.*`. The renderer probes need `node --import <worktree>/scripts/register-myst-patches.mjs`.
+## The move
 
-## The failed point of the first pass
+VERIFIED (6294c23): the restack changes nothing of CR-752's work.
 
-VERIFIED (b350ed5): a target line directly under a list, quote, table or footnote definition is no longer part of it.
-
-- `label-html-b350ed5.txt`: `- aa§` / `(x)=` / `# Head` and `| bb |§` / `(x)=`: the sample goes between, the heading keeps `id="x"`, no figure takes it (`mermaid`, `math`, `details`, `table`, `card`).
-- `followers-b350ed5.txt`: the 11 faults of the first pass are gone ("done", no line).
-- `under-b350ed5.txt` (`probe-under.js`, 1536 cases, 16 block shapes): with a target indented 0 to 3, the old content renders as without the sample for every shape but the GitHub alert. The alert cases are the renderer's: without a sample it puts the label's anchor inside the alert, with the sample between the two the heading gets `id="x"` (`alert-b350ed5.txt`).
-- Non-target `(x y)=`, `(x, y)=`, `(été)=`, `()=` under a list, quote, alert, table or footnote: the block is left whole, with a heading, a blank line or nothing after (same sweep). Plain text directly after such a line in a list item, quote or footnote is still cut off it (accepted, Known gap 1).
-
-## FAILED: PR description, Known gaps, as posted on PR 912
-
-`gh pr view 912` (`evidence/pr-b350ed5.json`): head b350ed5, base main, draft.
-
-1. "HTML table and Table with caption on a table with a label line directly under it insert a new table instead of converting or wrapping it". False on a one-column table: both still convert or wrap it, and pull `(x)=` and `# Head` into the table (`<td>(x)=</td>`, `<td># Head</td>`; inside `:::{table}`). Two columns or more: a new table, as stated. The base does the same as head on one column (`probe-gap2.js`, `gap2-b350ed5.txt`).
-   Replacement: "On a table with a label line directly under it, **HTML table** and **Table with caption** insert a new table when the table has two columns or more; on a one-column table they still take the label and the lines below it into the table, as before this change."
-2. "A label line indented into a footnote is no longer shown as a link target once a sample follows it." Incomplete: on `[^1]: a note` / 4 spaces `(x)=`, every sample tried (`mermaid`, `math`, `table`, `details`) makes the whole footnote section vanish from the preview; on the base it stays, cut short. The source text is kept. A footnote of two paragraphs stays (`footnote-gone-b350ed5.txt`).
-   Replacement: "A label line indented into a footnote is no longer shown as a link target once a sample follows it, and when it ends a footnote of one paragraph the preview no longer shows that footnote."
-3. The `(x y)=` gap names "list item or quote" only. Under a definition it also happens, and differs: `: def§` / `(x y)=`, where the renderer reads the line into the definition (`alert-b350ed5.txt`, `gaps-b350ed5.txt`). The Deliverables row "After the whole list or table" does not hold for that shape.
-   Replacement: "A line shaped like a label that the preview does not accept, such as `(x y)=`, is still partly read as one: with the caret above it in the same list item or quote, the sample lands just before the text that follows that line; under a definition, before the line itself, which leaves the definition; and from that line the sample goes after the block below."
-
-Checked true at b350ed5:
-
-- Deliverables example and table, Changes, Autonomous and Human decisions: `pr-claims-b350ed5.txt` is identical to the first pass's run, which proved them; `tables-b350ed5.txt` identical too.
-- Row "A `(label)=` line, or the block it names": from the block above, between; from the label line or the named block, after that block (`gaps-b350ed5.txt`).
-- Known gap 1 for a list item and a quote, gap 3's first statement, the footnote gap (`takes-b350ed5.txt`, `footnote-sweep-b350ed5.txt`: all with a footnote definition; without it the label stays).
-- The remaining gaps (item or alert box, same-fence sample in a directive, multi-line reference definition): carried from 80f865c: the interdiff touches only the target line under a list, quote, footnote or table.
-- Test plan: new tests fail on the base (below); unit figures match `out/reports/check/unit.log` (9746 tests, 9642 pass, 0 fail, 103 skipped, 1 todo); "Review: approved, committed as b350ed5": CR log, "r5 approved at 80f865c4b, committed as b350ed5" and the move's "inspector approved at b350ed5"; "CI green" unchecked, true.
-- Changelog line and `docs/user/charts.md` in the diff; no image in the body; CR and batch only under Internal references.
+- `git range-diff 9108e58b3..b350ed5eb ccff1d106..6294c2359`: second commit `=`; first commit `!` with context lines only (CHANGELOG, `requirements/tiers/log.md`).
+- `git diff --stat b350ed5 6294c23 -- src test/page docs skills scripts justfile`: empty. The whole diff is CHANGELOG, `package-lock.json` (js-yaml 4.3.2 to 4.3.3), `requirements/tiers/log.md`, two CR-750 requirement files and its two `test/core/render` tests.
+- Base move: `git diff --stat 9108e58b3 ccff1d106 -- src sphinx scripts justfile package.json`: empty.
+- Interaction with CR-750: `git show --stat ccff1d106` is tests and requirements only (MYST-005 S11, PREVIEW-004 S5); it shares only `log.md` with CR-752. CR-752 changes nothing under `src/core` or `test/core` (`git diff --stat ccff1d106 HEAD -- src/core test/core`: empty). Both sets of tests pass together: CI static-unit at 6294c23.
+- Resolved conflicts: `git diff --numstat ccff1d106 HEAD` is 1 added, 0 removed for CHANGELOG and 14 added, 0 removed for `log.md`, so both sides are kept. One `## 2026-12-30` heading, the CR-750 entry, a blank line, the CR-752 entry. `git diff --check`: clean; no conflict marker in CHANGELOG, `requirements`, `docs`, `src`, `test`.
 
 ## Claims C1 to C10
 
-C1 VERIFIED (b350ed5): `probe-c1-c7.js`, `evidence/c1-c7-b350ed5.txt`: 32 of 32 "base not after, head after", one blank line on each side.
-C2 VERIFIED (b350ed5): the 17 sample actions in a list item, same words selected as in an empty text (same file, "C2").
-C3 VERIFIED (b350ed5): list in a quote, quote in a list, code in a list item, table in a list; `htmlTable` converts and `tableCaption` wraps (same file, "C3").
-C4 VERIFIED (b350ed5): the five places from CR-746 (same file, "C4").
-C5 VERIFIED (b350ed5): wrapping actions as on the base, Mermaid after the list (same file, "C5").
-C6 VERIFIED (b350ed5): `<br>`, `<div>`, underlined heading (same file, "C6").
-C7 VERIFIED (b350ed5): 40 of 40 blocks render as without the sample, "failures: 0"; the whole output is identical to the 80f865c run.
-C8 VERIFIED (b350ed5): `/mermaid` typed in a list item through the slash menu: list whole, one replacement (`evidence/c8-b350ed5.txt`).
-C9 VERIFIED (b350ed5): the interdiff only adds 3 tests to `sampleInsertion.test.ts`; `git diff 9108e58b3 HEAD -- src/core` is empty, so the raw copy and its tests are untouched; unit: 0 fail (Driver's note "before push at b350ed5eb").
-C10 UNVERIFIED (CI only): `just check` passed at b350ed5: Driver's note "before push at b350ed5eb: just check once: every step passed ... 9642 pass, 0 fail, 103 skipped"; `work/just-check-r5.log` (first line `check: format passed (0.4 s)`, `requirements-lint passed`, last `check: passed`). `gh pr checks 912`: static, static-unit, static-windows, static-windows-unit, security, visual-scope, viewer-graph, embed `pending`.
+Probes: `verifier/build-at.js` transpiles the `git archive` of `src/` at ccff1d1 (new base) and at 6294c23; then `probe-c1-c7.js` and `probe-c8.js`. The C7 renderer is the worktree's `out/` (`src/core` is the same at both commits).
 
-Way out of "no tests": the CR adds tests, so the head's two changed test files were run over the base sources only: 91 tests, 66 pass, 25 fail, the new target-line tests among the failures (`evidence/tests-on-base-b350ed5.txt`). Nothing else of the suite was run.
+C1 VERIFIED (6294c23): `evidence/c1-c7-6294c23.txt`: 32 of 32 "base not after, head after".
+C2 VERIFIED (6294c23): same file, "C2": the 17 sample actions, list item, same words selected.
+C3 VERIFIED (6294c23): same file, "C3": the four nestings; `htmlTable` converts, `tableCaption` wraps.
+C4 VERIFIED (6294c23): same file, "C4": the five places.
+C5 VERIFIED (6294c23): same file, "C5": wrapping actions as on the base, Mermaid after the list.
+C6 VERIFIED (6294c23): same file, "C6": `<br>`, `<div>`, underlined heading.
+C7 VERIFIED (6294c23): same file, "C7": 40 of 40 "block unchanged, sample apart". The whole file is identical to the b350ed5 run (`diff` empty), 122 PASS, "failures: 0".
+C8 VERIFIED (6294c23): `evidence/c8-6294c23.txt`, identical to the b350ed5 run: base cuts the item, head keeps the list whole, one replacement.
+C9 VERIFIED (6294c23): carried from b350ed5: the test files of CR-752 and the raw copy code and tests are unchanged by the move; CI static-unit "check: unit passed" at 6294c23 (`evidence/ci-6294c23.txt`).
+C10 VERIFIED (6294c23): `evidence/ci-6294c23.txt`: run 52942830647 `success` at headSha 6294c23, PR 912 head the same. static ("requirements-lint passed", "check: passed"), static-unit, static-windows, static-windows-unit, security, embed, viewer-graph, visual 1 to 4, equality 1 to 4 pass; the real VS Code jobs are skipped on a pull request. `just check` was not run again on this machine at 6294c23: the last local pass is the Driver's note "before push at b350ed5eb", and CI covers its steps at this head (secrets: the `security` job).
 
-## Background tasks
+## Carried findings
 
-None started.
+Target line under a list, quote, table or footnote (the first pass's code failure): VERIFIED, carried from b350ed5: `src/` and the page tests are byte-identical. The first pass's description items were proven fixed at b350ed5 (`verify-description.md`).
+
+## Not run
+
+No test suite, `just check`, lint or type check on this machine. No background task started.

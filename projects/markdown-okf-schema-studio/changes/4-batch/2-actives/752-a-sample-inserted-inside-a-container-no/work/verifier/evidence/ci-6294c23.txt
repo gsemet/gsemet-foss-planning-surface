@@ -1,0 +1,39 @@
+== gh pr view 912 --json headRefOid,baseRefName
+{"baseRefName":"chantier/batch-16/cr-750-the-html-writer-no-longer-crashes-on-con","headRefOid":"6294c2359dde3db525a77a947b25448bab5cdc67"}
+== gh run view 52942830647 --json headSha,conclusion
+{"conclusion":"success","headSha":"6294c2359dde3db525a77a947b25448bab5cdc67"}
+== gh pr checks 912 (name, result)
+checks	pass
+embed	pass
+equality (1)	pass
+equality (2)	pass
+equality (3)	pass
+equality (4)	pass
+report	pass
+security	pass
+release	skipping
+integration	skipping
+visual-3	pass
+visual-4	pass
+visual	pass
+visual-2	pass
+pages	skipping
+static-windows-unit	pass
+viewer-graph	pass
+static-unit	pass
+gallery	skipping
+static	pass
+visual-scope	pass
+static-windows	pass
+acceptance	skipping
+perf	skipping
+release-check	skipping
+stress	skipping
+tag-release	skipping
+toc-loop	skipping
+== job static, log lines
+static	2026-12-31T09:54:05.2196873Z check: requirements-lint passed (145.8 s)
+static	2026-12-31T09:54:05.2323759Z check: passed
+== job static-unit, log lines
+static-unit	2026-12-31T10:00:14.8582046Z check: unit passed (347.8 s)
+static-unit	2026-12-31T10:00:14.8643744Z check: passed

@@ -1,0 +1,4 @@
+base: replacements=1 list whole and sample after it=false
+"- alpha \n\n```mermaid\nflowchart TD\n  A[Start] --> B[End]\n```\n\nbr\n- charlie\n\nNext."
+head: replacements=1 list whole and sample after it=true
+"- alpha br\n- charlie\n\n```mermaid\nflowchart TD\n  A[Start] --> B[End]\n```\n\nNext."

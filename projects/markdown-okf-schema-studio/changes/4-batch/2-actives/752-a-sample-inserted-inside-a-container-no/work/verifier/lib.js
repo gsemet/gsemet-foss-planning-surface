@@ -1,4 +1,4 @@
-// Loads the real page sample actions of the base (transpiled 9108e58b3) and of the head (the worktree's out/).
+// Loads the real page sample actions of the base and of the head, each transpiled from its commit by build-at.js.
 const path = require("path");
 const W = "C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-16-CR-752";
 const K = path.resolve(__dirname, "..");
@@ -20,7 +20,7 @@ function load(root) {
   return { m, tools, registry, apply };
 }
 const base = load(path.join(K, "scratch/verify-base/out"));
-const head = load(path.join(W, "out"));
+const head = load(path.join(K, "scratch/verify-head/out"));
 
 /** `‸` is the caret, `«` `»` a selection. */
 function parse(marked) {
