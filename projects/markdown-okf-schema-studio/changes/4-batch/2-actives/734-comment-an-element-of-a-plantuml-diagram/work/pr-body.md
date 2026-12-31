@@ -30,6 +30,7 @@ flowchart LR
   showed neither highlight nor badge.
 - Fixed: lines above `@startuml` were listed as elements although the engine draws none of them, also in a diagram
   written in the document.
+- Fixed: in the embeddable Studio, `refresh()` left a PlantUML drawing stale after a file it includes changed.
 - Changed assertions, each because a `.puml` file now offers elements: the two "offers nothing" lists of the PlantUML
   pick and session tests, the "file of another kind" case of the Mermaid pick test (now a draw.io file), and one
   marker check made to fit both forms.
@@ -48,13 +49,28 @@ Grade: 2
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates: `just check` ran once: every step passed but `unit`, with one failing test (the count of visual
+      scenarios); it is fixed and its tests pass. The full `just check` was not run again.
+- [x] Review: approved at 1b7ecba; the final head adds only the reviewed count fix.
 - [ ] CI green
+
+## Autonomous decisions
+
+- The `refresh()` defect of the embeddable Studio predates this change and is fixed here, because a product bug found
+  on the way is fixed with a small change and a test.
+- Two requirements were corrected to what a reasonable product does: a comment shows its badge on a diagram that is
+  not available, not only on one that fails to draw; a `.puml` file no longer offers nothing.
 
 ## Known gaps
 
 - No real PlantUML JAR or `plantuml` command was run; a test program stands in.
+- The real VS Code walk and acceptance test for a `.puml` file were compiled, not run locally.
+
+## Internal references
+
+CR-734, batch-16; stacked on the branch of CR-751.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
