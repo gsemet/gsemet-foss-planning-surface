@@ -2,6 +2,8 @@
 
 A writer puts the caret in a list, a quote, a code block or a table and inserts a sample block (Collapsible, Mermaid diagram, Table and so on). The sample was written at the caret and cut that block in two. It now goes after the whole block, which stays as it was.
 
+Stacked on #911: the base is that pull request's branch, and the head is 6294c23.
+
 ## Deliverables
 
 With the caret at `|`, the Mermaid diagram action gives:
@@ -33,6 +35,7 @@ With nested blocks, "the whole block" is the outermost one.
 ## Changes
 
 - The block ranges are read in a new module, `src/page/modules/sampleBlocks.ts`; one placement rule serves every sample and table action.
+- A sample that goes after a list, a quote, a GitHub alert, a pipe table or a footnote with a `(label)=` line directly under it is written before that line, so the label stays on the block that follows it. A test in `test/page/modules/sampleInsertion.test.ts` covers it; worth naming in the release notes.
 - With the caret before the first character of the whole block, the sample goes above it. This now includes tables, where the table actions put it below.
 - A `%` comment line, a `+++` break, a horizontal rule and the front matter are not cut either.
 - A `<br>` or `<div>` line inside a list no longer makes the heading that follows the list count as HTML, so a sample no longer splits that heading.
@@ -78,9 +81,9 @@ Grade: 2
 - [x] New or changed tests (the tests of the new behaviour fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` at b350ed5 (every step passed; 9642 unit tests passed, 0 failed, 103 skipped)
-- [x] Review: approved, committed as b350ed5
-- [ ] CI green
+- [x] Local gates: `just check` at 6294c23 (carried from b350ed5: every step passed; 9642 unit tests passed, 0 failed, 103 skipped; the restack only resolved `CHANGELOG.md` and a blank line in the requirements log)
+- [x] Review: approved at 6294c23 (carried from b350ed5)
+- [x] CI green at 6294c23 (the jobs a pull request skips did not run)
 
 ## Internal references
 

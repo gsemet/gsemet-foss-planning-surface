@@ -2,6 +2,8 @@
 
 A reviewer can comment one box, arrow or group of a Mermaid box-and-arrow diagram, but on a PlantUML diagram only the whole diagram could be commented. This change offers the same elements on PlantUML sequence, class, state, component, use case and deployment diagrams written in the document. The diagram source is never changed.
 
+This pull request is stacked on #912; its head is 823eda0.
+
 ## Deliverables
 
 What can be picked, by diagram type:
@@ -37,8 +39,6 @@ One existing test assertion changes: a rank test expected no element on a PlantU
 
 ## Approved requirements changed
 
-This pull request is stacked on the pull request below it and is at 823eda0.
-
 Two sentences of `StRS-MDOKFSTUDIO-REVIEW-002`, approved by the owner beforehand, now name "a Mermaid or PlantUML box-and-arrow diagram" instead of "a Mermaid box-and-arrow diagram". The owner approved both changes.
 
 - Rationale and constraints: "Selections in diagrams, math, the properties table and open editors offer no comment; picking a box, an arrow or a group of a Mermaid or PlantUML box-and-arrow diagram comments on that element, and a selection inside one code block comments on that exact passage, the source left unchanged in both cases."
@@ -48,7 +48,7 @@ Two sentences of `StRS-MDOKFSTUDIO-REVIEW-002`, approved by the owner beforehand
 
 A visible change: outlines, the **Comment** button, highlights and badges now appear on PlantUML diagrams, with the same look as on Mermaid. Before, a PlantUML diagram offered only the whole-diagram comment.
 
-Before and after, captured before the last rebases of the change:
+Before and after, captured at 68d5de9 (before) and 78337cd (after), before the last rebases of the change:
 
 | Before | After |
 | --- | --- |
@@ -81,17 +81,17 @@ Shared code of comment threads and the preview's diagram picking. A plain `git r
 
 ## Test plan
 
-- [x] New or changed tests: core readers (including cost), session, Chromium page, visual and real VS Code scenarios; the PlantUML real VS Code scenario passed in the heavy CI runs of this change before the restack (see Known gaps for the other steps)
+- [x] New or changed tests: core readers (including cost), session, Chromium page, visual and real VS Code scenarios; the PlantUML real VS Code scenario passed in the heavy CI runs (the real VS Code jobs) at 78337cd, 1258c04 and b1374aa, before the last rebase (see Known gaps for what failed in the last one)
 - [x] Requirements: StRS and SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [ ] Local gates: `just check` before the first push passed every step but one new timing test, which failed under parallel load and was then hardened; it did not pass as a whole and was not repeated after the rebases, where the files they touched were compiled and tested one at a time
-- [x] Review: diff approved; at 823eda0 (carried from b1374aa), the restack changing only `CHANGELOG.md` context
+- [x] Review: diff approved at 823eda0 (carried from b1374aa: the last rebase changed only `CHANGELOG.md` context)
 - [x] CI green: pull request checks at 823eda0, where the real VS Code jobs are skipped
 - [x] Approved requirement sentences: the owner approved the two changes above
 
 ## Known gaps
 
-- **UNVERIFIED:** No heavy CI run exists at 823eda0, and the last one of this change before the restack was red. Besides an audit failure since fixed below this pull request, the checkbox toggle integration step and one table editing acceptance step timed out; no cause was found in the code of this change, and none is proven.
+- **UNVERIFIED:** No heavy CI run exists at 823eda0, and the last one of this change, at b1374aa before the last rebase, was red. Besides an audit failure since fixed below this pull request, the checkbox toggle integration step and one table editing acceptance step timed out; no cause was found in the code of this change, and none is proven.
 - **UNVERIFIED:** Only the built-in engine is checked. No real PlantUML JAR or `plantuml` command was run; with a JAR that counts lines differently, a click can land on a neighbouring element.
 - With a JAR and an `!include`, a box of the included file can be offered; its comment lands on the box of that name.
 - The engine can draw a diagram of 10 lines or more as the type of the previous drawing on the page. Then nothing is offered on it.

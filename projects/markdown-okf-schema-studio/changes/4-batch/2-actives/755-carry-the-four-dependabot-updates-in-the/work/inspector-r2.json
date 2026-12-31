@@ -1,0 +1,1 @@
+{"verdict":"APPROVE","head":"2dd36a9c4a3dec2a001f70031e64c4fe413f94da","blocking":[],"minor":["written __proto__ not type-checked by properties, no dependencies trigger","okfFrontmatter.ts:323 schema key __proto__ sets the copy prototype"],"confidence":0.85}
