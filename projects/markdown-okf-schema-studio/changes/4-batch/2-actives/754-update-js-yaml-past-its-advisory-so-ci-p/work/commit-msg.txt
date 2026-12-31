@@ -1,0 +1,6 @@
+build: update js-yaml past GHSA-2xrw-5p2q-h55j
+
+The dependency audit passes again: js-yaml 4.3.3 fixes a high-severity
+resource consumption advisory.
+
+Assisted-by: Claude:Sonnet-5.6
