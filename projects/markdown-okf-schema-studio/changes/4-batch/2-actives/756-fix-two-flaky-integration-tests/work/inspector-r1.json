@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "c8d52b25008be3525bf6f08ebcf6da4716c10246", "blocking": [], "minor": ["acceptance test: hold does not cover a render already in flight", "pr-body code sketch shows the wrong API", "within() hides the cause of errors"], "confidence": 0.82}

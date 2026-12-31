@@ -23,8 +23,8 @@ For the second test, the next render is now held by an inert test hook, so the t
 the speed of the runner:
 
 ```ts
-const release = walk.holdRenders(); // edit, wait for the new value,
-// assert the document was not rendered again, then release
+const hold = walk.holdRenders(); // edit, wait for the new value,
+// assert the document was not rendered again, then hold.release()
 ```
 
 ## Changes

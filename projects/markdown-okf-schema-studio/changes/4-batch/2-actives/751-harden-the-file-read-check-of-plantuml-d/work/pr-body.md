@@ -15,7 +15,7 @@ flowchart LR
 
 ## Changes
 
-- The check is split into modules under `src/core/render/`; the earlier logic is moved, not changed.
+- The check is split into modules under `src/core/render/`; the earlier logic is moved; what it accepts and refuses does not change.
 - A second reading runs after it and can only refuse more. It follows the way PlantUML reads a diagram's lines, and reuses the existing messages and bounds.
 - A local copy of a library that builds names while it runs is still drawn.
 - A very long line in a diagram no longer stalls the preview while the check runs, including in one older pattern of the check.
@@ -23,7 +23,7 @@ flowchart LR
 
 ## Impacts
 
-No visual change. With your own JAR or command, some diagrams that were drawn are now refused, including some harmless ones that compute what they read; write the path out in full.
+No visual change: only which diagrams are drawn or refused changes, with the existing messages. With your own JAR or command, some diagrams that were drawn are now refused, including some harmless ones that compute what they read; write the path out in full.
 
 ## Blast radius
 
@@ -36,26 +36,23 @@ Grade: 1
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passes on 403fc525b
+- [x] Local gates: `just check` passes on 403fc525b (run at c61606aa5, same tree)
 - [x] Review: approved at 403fc525b (carried from c61606aa5, same files)
 - [x] CI green on 403fc525b (real VS Code jobs not run on a pull request)
 
 ## Human decisions
 
-- Every known case is handled by refusing what the check cannot follow, even if some harmless diagrams are refused.
+- Every other known case is handled by refusing what the check cannot follow, even if some harmless diagrams are refused.
 - The fix is published as a normal pull request with its tests.
 - Cases that a Windows host cannot settle are refused as a precaution.
-
-## Autonomous decisions
-
-- A read that a diagram assembles from text while it runs stays a known limit, to be handled separately.
+- One known case, a read that a diagram assembles from text while it runs, stays a known limit for this release and is handled separately.
 
 ## Known gaps
 
 - A read that a diagram assembles from text while it runs is not covered by a check of the diagram's text.
 - The check is not proof that no other form exists.
 - Some cases are not confirmed with the PlantUML JAR on a Windows host; they are refused as a precaution.
-- macOS was not run.
+- macOS was not run; on Linux only the tests in CI ran, not the PlantUML JAR.
 
 ## Internal references
 
