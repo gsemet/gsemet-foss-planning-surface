@@ -17,3 +17,7 @@ User, 2026-12-30:
 - Q4: no .mmd edit in 1.19.0; file it apart.
 - Q5: yes, the same undo step updates the stored target of the element's threads.
 - Q6: the clip's agent is scripted, and the storyboard says so.
+
+## Clip storyboard approved (2026-12-31)
+
+The user's answer "Ok pour tout", relayed by the Surface Chief of Staff, to the question whether to shoot the clip as written in work/storyboard-draft.md: yes.
