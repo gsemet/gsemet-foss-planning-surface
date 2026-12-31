@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "title": "Batch view: the column head stays in sight while the page scrolls",
-  "summary": "Specified. In a project's paged Graph and DAG, a column head stays under the page's bar and the button line. The code draws no head there today, so the CR adds the Batches page's one. Two questions open: the head's content, and none on a wide window.",
+  "title": "Batch view: the whole top block stays in sight while the rest scrolls",
+  "summary": "In progress, specification amended: in a project's narrow Graph and DAG, the title, figures, button line and a new column head stay in sight; only what is under them scrolls, as on the Batches page. One question open: a very low window.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "727ee504cad2412dbaa332d841fcd1ea592f298c1ce3213249eef4ed1c3ff982",
-    "03-change-spec.md": "c3c03a1e5f77123a8b87342b88b0c37fc6aa372e753c596d02c24bd198608981",
+    "02-answers.md": "8b4cbf1ec25537557fa693cc8a42b249ee5026c2ad6449f62a4e3814924a879f",
+    "03-change-spec.md": "3f5ca72f4912e9e33722ffdd986bbfdc9e699dac235446ab2d1824e4f94628b1",
     "intake/request.md": "dacca6572d552949f8a0d62bc2640282ccaf1ae716ef4854813494a152fbadc1"
   },
-  "summarized": "2026-12-31T15:10:54Z"
+  "summarized": "2026-12-31T15:15:50Z"
 }
