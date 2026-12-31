@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Release v0.21.0",
+  "summary": "Specification written: version PR for 0.21.0, a breaking minor, with everything since v0.20.0 and this batch's CRs. Merge, tag and publication wait for the user. Open: the closing cost eval's go, the other campaigns, whether to wait for the unfinished CRs.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "eb9d118679b78676947b2a411b87c8d20604c1187afa046bf2f23881278e7631",
+    "03-change-spec.md": "e851f1142d5a412611109cd33eefed9f15b5cea84e48e7cb4ea53d15ce373978",
+    "intake/request.md": "772afefa4f54cb639ba711ed44f333d834f9b07ec9edc3dae01b54fcd754f4b1"
+  },
+  "summarized": "2026-12-31T15:13:42Z"
+}
