@@ -44,6 +44,7 @@ Grade: 1
 
 ## Autonomous decisions
 
+- No column head on a wide window, where the page does not scroll.
 - The narrow page now works like the Batches page: the view fills the window and only the part under the head scrolls.
 - The tabs stay with the block, since they sit between the figures and the line of buttons.
 - The project mark in this head is smaller (22px), which keeps the head at 60px on a phone instead of 72px.
@@ -53,7 +54,7 @@ Grade: 1
 
 - **UNVERIFIED:** not tried on a real phone, Safari or Firefox; the browser checks ran on Playwright's Chromium.
 - **UNVERIFIED:** the narrow-width audit at `c769efc`: the script failed during verification on a Windows path-length limit.
-- At 900x400 the legend tooltip is taller than the window and its lower part is under the bottom bar; scrolling shows it.
+- At 900x400 the legend tooltip reaches under the bottom bar; scrolling the page shows its lower part.
 - With a mouse, an empty strip about 10px wide shows at the right of a narrow window.
 - On the narrow Graph, the `−` button does not shrink the column below the width of its box, as before this change.
 
@@ -71,7 +72,6 @@ Grade: 1
 ## Human decisions
 
 - The whole top block stays in sight, as on the multi-project Batches page: title, figures, line of buttons and column head.
-- No column head on a wide window, where the page does not scroll.
 
 ## Impacts
 

@@ -1,2 +1,0 @@
-a=http://127.0.0.1:58067/?k=9Y00mwEp7tGL9l7i_Pre1buf8v4_3fWDDRo999UrGws
-o=http://127.0.0.1:58067/?k=9Y00mwEp7tGL9l7i_Pre1buf8v4_3fWDDRo999UrGws

@@ -17,6 +17,7 @@ with sync_playwright() as pw:
         with page_of(br, "900low", "a") as page:
             open_tab(page, "graph", "a")
             page.mouse.move(1, 1)
+            page.evaluate("document.querySelector('.main').scrollTop = 0")
             page.evaluate("document.activeElement && document.activeElement.blur()")
             page.wait_for_timeout(250)
             q = page.evaluate("(() => { const r = document.querySelector('[aria-describedby=lgtip]').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()")
