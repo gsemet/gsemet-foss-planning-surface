@@ -1,8 +1,8 @@
 ## Summary
 
-The full CI of `main` often fails on two tests, so a release cannot rely on it. Both failures come from
-what the tests assumed, not from a defect of the extension: one sends keyboard commands to whatever has
-the focus, the other expects the render to be slower than a timer.
+The full CI of `main` often fails on a few tests, so a release cannot rely on it. The failures come from
+what the tests assumed, not from a defect of the extension: two send keyboard input to whatever has the
+focus, one expects the render to be slower than a timer.
 
 ## Deliverables
 
@@ -19,7 +19,7 @@ sequenceDiagram
   T->>E: after: wait for focus, act, check the effect, ask again
 ```
 
-For the second test, the next render is now held by an inert test hook, so the test no longer depends on
+For the changed frontmatter value test, the next render is now held by an inert test hook, so the test no longer depends on
 the speed of the runner:
 
 ```ts
@@ -36,10 +36,15 @@ const hold = walk.holdRenders(); // edit, wait for the new value,
   editor to have the focus, checks that the effect is still absent, acts, asks again after 2 seconds within
   the same 20 second limit, waits for the page highlight and the group unlock and names the focused part in
   its timeout message. No assertion is removed and no timeout is raised.
+- **Typing acceptance test (`work-003-s1-typing`).** Same cause: the test asked for the editor's focus once,
+  and a preview that had just opened took it back. It now asks again until the editor has kept the focus for
+  500 ms, within the same 10 second limit, and reports the focused part if that fails.
 - **Changed frontmatter value test.** Cause: it expected the table patch, 300 ms after an edit, to come
   before the next render, which waits longer only when the previous render was slow. In CI it failed with
   the page already rendered again (3 renders seen, 2 expected). The acceptance test and its simulated-host
-  twin now hold the render; the acceptance test first waits for the preview to be idle, so that a second render on open cannot land late.
+  twin now hold the render; the acceptance test first waits for the preview to be idle, so that a second
+  render on open cannot land late. While the render is held, the test reads the page through a frame taken
+  before the hold, because the usual lookup only accepts a page showing the latest document version.
 - A test hook, `holdRendersForTests`, delays the start of a build. It does nothing unless a test calls it.
 
 ## Impacts
@@ -58,8 +63,8 @@ Grade: 1
 - [x] Changed tests (the failures they address are intermittent in CI, so they do not fail every time on the previous code)
 - [x] Requirements: no behaviour change
 - [x] Changelog: no user-facing change
-- [x] Local gates: `just check` passed at 6768842
-- [x] Review: approved at c8d52b250 before the commit, committed as 6768842
+- [ ] Local gates:
+- [ ] Review
 - [ ] CI green
 
 ## Autonomous decisions
@@ -70,7 +75,8 @@ Grade: 1
 ## Known gaps
 
 - The focus theft was not observed directly: no focus trace exists in the failed CI runs, and it was not
-  reproduced locally. The cause rests on the CI history and on the editor's and the test's code.
+  reproduced locally. The cause rests on the CI history and on the editor's and the test's code. A focus
+  report arriving more than 500 ms late would still steal the focus in the typing test.
 
 ## Internal references
 
