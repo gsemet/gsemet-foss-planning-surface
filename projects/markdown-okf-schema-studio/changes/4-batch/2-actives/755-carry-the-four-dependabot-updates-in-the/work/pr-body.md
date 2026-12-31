@@ -19,11 +19,15 @@ The frontmatter check now behaves like this:
 | `const` or `enum`, value with a field `toString` | the check stopped with an error | compared field by field |
 | `uniqueItems`, `__proto__` twice | accepted | duplicate reported |
 | `not` with a `$dynamicRef` and a `const` | the `const` was ignored | the `const` applies |
+| `required: [constructor]`, field not written | accepted | reported as missing |
+| `properties.constructor: {type: string}`, field not written | type error | nothing |
+| `$ref` to a definition named `constructor` that does not exist | accepted anything | unresolved, like any missing definition |
 
 ## Changes
 
 - The lock files come from npm and uv. They differ from the four update branches only by js-yaml 4.3.3 (kept from the base) and the wording of one equivalent platform marker.
-- `src/core/frontmatter/jsonSchema/`: sets of property names have no prototype, deep equality calls only real `valueOf` and `toString` functions, and `$dynamicRef` no longer skips its sibling keywords.
+- `src/core/frontmatter/jsonSchema/`: sets of property names have no prototype, `required`, `properties`, dependencies and lookups by name see only what the document or the schema really writes, deep equality calls only real `valueOf` and `toString` functions, and `$dynamicRef` no longer skips its sibling keywords.
+- The parity test runs the reference validator with its `ownProperties` option, so that it too reads only written fields. No case is dropped and no assertion changed.
 - `THIRD-PARTY-NOTICES.md` follows the fast-deep-equal version.
 
 ## Impacts
@@ -35,10 +39,6 @@ Math and Vega charts render with newer patch versions. The frontmatter check can
 The dependency updates touch rendering, the release workflow and the security scan; each can be reverted with a plain `git revert`, and the fix must be reverted together with the npm update.
 
 Grade: 2
-
-## Known gaps
-
-- `required`, `properties` and `dependencies` still count inherited member names as present, as the reference validator does.
 
 ## Test plan
 
