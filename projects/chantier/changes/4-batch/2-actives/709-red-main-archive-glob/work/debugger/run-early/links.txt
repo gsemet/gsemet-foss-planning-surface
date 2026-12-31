@@ -1,0 +1,10 @@
+13:38:25 watcher 23908 demo: SILENT end (limit 2.0 s)
+13:38:27 watcher 40172 other: Linked transport=ws after=1.06 s
+13:38:33 watcher 43768 demo: Linked transport=ws after=1.07 s
+13:38:33 watcher 2660 demo: Linked transport=ws after=1.06 s
+13:38:59 watcher 27280 demo: Linked transport=ws after=1.1 s
+13:39:13 watcher 30688 demo: Linked transport=ws after=1.08 s
+13:39:19 watcher 42992 demo: Linked transport=ws after=1.08 s
+13:39:39 watcher 6164 demo: Linked transport=ws after=1.06 s
+13:40:00 watcher 35892 other: Linked transport=ws after=1.09 s
+13:40:20 watcher 7436 third: Linked transport=ws after=1.1 s
