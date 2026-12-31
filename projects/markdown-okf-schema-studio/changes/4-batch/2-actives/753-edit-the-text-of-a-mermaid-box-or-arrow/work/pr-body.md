@@ -60,7 +60,7 @@ Grade: 2. It writes into the document from the preview and touches the diagram p
 ## Autonomous decisions
 
 - If the diagram's source changes while the field is open, the save is refused as out of date and the typed text is kept.
-- Typed characters that Mermaid reads as formatting or formulas are written as entities, so the drawing shows what was typed; editing a label that draws a formula therefore writes it as plain text.
+- Typed characters that Mermaid reads as formatting or formulas are written as entities, so the drawing shows what was typed (a label written as a Markdown string stays Markdown); editing a label that draws a formula therefore writes it as plain text.
 - A double-click opens the field even while a comment box is already open.
 - Right after a save, no field opens until the new drawing is shown.
 
