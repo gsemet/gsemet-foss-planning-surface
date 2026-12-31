@@ -54,9 +54,9 @@ Users of a narrow window or a phone keep the context of the batch while they rea
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`:
-- [ ] Evidence: before at `4b79d1d`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Local gates at `f484a69`: `just check-changed origin/main`: pass, run on the same tree before its commit
+- [x] Evidence: before at `4b79d1d`, after at `f484a69`
+- [x] Review: approved at `f484a69`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
