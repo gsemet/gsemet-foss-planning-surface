@@ -14,7 +14,7 @@ No scenario, round, assertion or timeout is skipped or removed.
 
 ## Changes
 
-- `test/integration/findInPreview.test.ts`: `waitFor` retries on frame errors only and throws any other error at once; `onLiveFrame` wraps each read and action; `setEditMode` replaces three copies of the toggle step.
+- `test/integration/findInPreview.test.ts`: `waitFor` retries on frame errors only and throws any other error at once; `onLiveFrame` wraps each read and action outside a wait; `setEditMode` replaces three copies of the toggle step.
 
 ## Impacts
 
@@ -33,10 +33,10 @@ Grade: 1
 - [x] Changelog: No user-facing change
 - [x] Local gates: `just check` passed at 9201ec0
 - [x] Review: approved, committed as 9201ec0
-- [ ] CI green
+- [x] CI green at 9201ec0
 
 Known gaps:
-- The fix was not run in a real VS Code window: the proof is the heavy run of `main` before the version commit.
+- The fix was not run in a real VS Code window, and the `stress` job does not run on pull requests: the proof is the heavy run of `main` before the version commit.
 - What replaces the frame is not proven. A replacement between an input the old page already took and its effect would still end red.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
