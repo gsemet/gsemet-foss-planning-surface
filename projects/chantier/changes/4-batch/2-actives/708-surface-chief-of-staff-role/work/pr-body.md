@@ -11,6 +11,18 @@ Someone running several projects on one planning surface talks to one steering s
 - A diagram, `docs/multi-project.svg`, and the related docs, host rows and quiz cases.
 - Two older images with the role name repainted to the new one, and long-removed card file names dropped from the card-name test.
 
+The new diagram (new file, after `13d32ca`):
+
+![Multi-project diagram, after 13d32ca](https://github.com/user-attachments/assets/5f2d1e82-0d7d-49ee-9139-a846e76eca7e)
+
+The two older captures with the role name repainted (before `f4767f4`, after `13d32ca`):
+
+![Direct mode session, before f4767f4](https://github.com/user-attachments/assets/17012c0a-9dee-432e-8be5-45ae3f7b8ded)
+![Direct mode session, after 13d32ca](https://github.com/user-attachments/assets/dc3e0191-bd85-464a-ac42-eb505a711bc3)
+
+![Status report, before f4767f4](https://github.com/user-attachments/assets/525f1edc-d42e-4fcf-964d-0125e26598ae)
+![Status report, after 13d32ca](https://github.com/user-attachments/assets/6e1192f8-894c-4301-aabf-c2ca4ae6a01c)
+
 Release note text (replaces the one of the rename):
 
 > **The Chief of Staff is now the Site Manager.**
@@ -37,6 +49,7 @@ Grade: 2
 
 ## Known gaps
 
+- A change request that has an issue and no pull request yet is linked to the Board's page or its folder, not to its issue, in the whole-surface read and in the watch's lines. The specification asks for the issue link.
 - The cost of one wake was measured only in a short headless Claude Code session with no Board, no user settings and a small made-up surface; a real session costs more. T3 Code and Copilot are not measured.
 - **UNVERIFIED:** the quiz cases on the new role and on relayed messages were written and never graded.
 - A read "blocked" or "question" ask with no open event stays in the whole-surface read until its CR moves.
@@ -91,10 +104,10 @@ The six worker and specification briefs do not change.
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Local gates at `13d32ca`: `just check-changed origin/main` pass, `just mod` pass, `just chantier gate` long gate `just scenario` pass on Windows
-- [ ] Evidence
+- [x] Evidence: before at `f4767f4`, after at `13d32ca`
 - [x] Review: approved at `13d32ca`
-- [ ] Verified
-- [ ] CI green
+- [ ] Verified: checked at `13d32ca`; the one claim that failed is the issue link above, and the quiz cases are not graded
+- [x] CI green at `13d32ca`
 
 </details>
 
