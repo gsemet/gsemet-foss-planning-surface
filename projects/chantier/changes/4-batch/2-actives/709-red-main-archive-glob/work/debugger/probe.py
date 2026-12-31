@@ -1,6 +1,6 @@
 """Run only `forge_hub` (scenario section 16d) of the `surface-board` unit, with the link probe.
 
-usage: python -B probe.py <worktree> <out dir>   (PROBE_WELCOME_DELAY=<s> to hold one welcome)
+usage: python -B probe.py <worktree> <out dir> [<seconds to hold one welcome>]
 """
 
 import argparse
@@ -17,6 +17,8 @@ import run_scenario as rs  # noqa: E402
 rs.ARGS = argparse.Namespace(forge="github", keep=False, verbose=False)
 rs.UNITS["surface-board"] = (780, ["github"], ["forge_hub"])
 os.environ["PROBE_LOG"] = str(out / "links.txt")
+if len(sys.argv) > 3:
+    os.environ["PROBE_WELCOME_DELAY"] = sys.argv[3]
 for old in ("links.txt", "links.txt.delayed"):
     (out / old).unlink(missing_ok=True)
 
