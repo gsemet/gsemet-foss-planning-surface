@@ -26,6 +26,7 @@ Grade: 2
 ## Known gaps
 
 - The CLI does not refuse an own repair add after the Chief of Staff's "no" (an order note); the card says to abide by it. The add checks no budget; `take` does.
+- With no `escalation:` line, `round` still says the Coder starts on that line; the rule then gives the ordinary model and a note.
 - The pictures of `docs/views.md` still show rounds as `1/3`.
 - A chained start fires only when CI turns red or is unread after a verdict (a re-run, a carried verdict, or during the closing), since CI is read before the verification.
 - The Board restart rule asks for the last `--host` and `--port`; no command prints them after a clean stop.
@@ -38,7 +39,7 @@ Grade: 2
 - Limit and escalation line: `core/rounds.py`, `rails_round.py`.
 - Repair order and own orders: `core/repair.py`, `commands/orders_own.py`, `declare/orders.py`, `status/due.py`.
 - Chained start: `rails_proven.py`, with every reader of the wait fed the same fact.
-- Cards: new topic `repair-cr`, `rounds-exception` removed, `foreman` and `chief-of-staff` condensed to keep their total word count (2710 before and after).
+- Cards: new topic `repair-cr`, `rounds-exception` removed, `foreman` and `chief-of-staff` condensed: `foreman.md` 1073 words before and after, both cards together 2710 before, 2692 after.
 
 ## Human decisions
 
