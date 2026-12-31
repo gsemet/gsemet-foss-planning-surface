@@ -1,0 +1,6 @@
+test: install the acceptance VSIX without a shell
+
+The local security scan passes semgrep js-shell-command again in
+test/integration/acceptanceRunner.ts.
+
+Assisted-by: Claude:Sonnet-5.6
