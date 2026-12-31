@@ -1,0 +1,31 @@
+$ [head] chantier watch --surface
+watch: the planning surface, for blocks, questions, merges, batch ends, budgets; All projects: http://127.0.0.1:65463/?p=*
+watch: harbor: batch-07 ended, every CR of it: http://127.0.0.1:65463/?p=harbor&v=batch&b=batch-07
+watch: harbor: batch-07 exceeded its budget ($52.40 of $50.00): http://127.0.0.1:65463/?p=harbor&v=batch&b=batch-07
+watch: orchard: inbox item dark-mode "Dark mode" has a question waiting for you: https://github.com/acme/orchard/issues/20
+watch: orchard: CR-14 "Add a logout page" is ready to merge (1 of 1 in the merge order): https://example.com/orchard/pull/14
+watch: the surface is still watched: start again in the background: uvx --from "~/Projets/chantier.worktrees/batch-38-CR-708" chantier --skill "~/Projets/chantier.worktrees/batch-38-CR-708/skills/chantier" watch --surface
+exit=0
+
+$ [head] chantier surface read
+All projects: http://127.0.0.1:65463/?p=*
+harbor: batch-07 paused (stack), 1 of 1 merged, spent $52.40 of $50.00; inbox 0, backlog 0
+  no Site Manager seat recorded
+  waits for you:
+    batch-07 exceeded the budget: $52.40 of $50.00: http://127.0.0.1:65463/?p=harbor&v=batch&b=batch-07
+  ended batches:
+    batch-07: http://127.0.0.1:65463/?p=harbor&v=batch&b=batch-07
+orchard: batch-04 running (parallel), 0 of 1 merged, spent $31.50 of $80.00; inbox 1, backlog 0
+  no Site Manager seat recorded
+  waits for you:
+    inbox item dark-mode "Dark mode" [question]: https://github.com/acme/orchard/issues/20
+    CR-14 "Add a logout page" [merge]: https://example.com/orchard/pull/14
+exit=0
+
+stop: POST http://127.0.0.1:65463/api/v1/call/board.stop (PID 23380, key <key>)
+ok   the board on 65463 is gone from board.json and no longer answers
+head board process exit=0
+ok   watch, merge line of CR-14: 1 line(s), each holds https://example.com/orchard/pull/14
+ok   surface read, merge row of CR-14: 1 line(s), each holds https://example.com/orchard/pull/14
+FAILED checks: none
+scratch surface removed: True

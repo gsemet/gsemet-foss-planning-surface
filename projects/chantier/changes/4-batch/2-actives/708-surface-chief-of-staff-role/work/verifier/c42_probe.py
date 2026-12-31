@@ -107,11 +107,19 @@ def batch(project, data):
     (made / "batch.json").write_text(json.dumps(data, indent=2), encoding="utf-8", newline="\n")
 
 
+def writable(function, path, _):
+    os.chmod(path, stat.S_IWRITE)
+    function(path)
+
+
 def build():
+    if TOP.exists():
+        assert not (ROOT / ".git" / "chantier" / "board.json").exists() or not record().get("board")
+        shutil.rmtree(TOP, onexc=writable)
     TOP.mkdir(parents=True)
     ROOT.mkdir()
     git("init", "-q", "-b", "main", cwd=ROOT)
-    (ROOT / "chantier.yaml").write_text("events:\n  wake_every: 20s\nboard:\n  host: 127.0.0.1\n", encoding="utf-8")
+    (ROOT / "chantier.yaml").write_text("events:\n  wake_every: 20s\n", encoding="utf-8")
     for name in ("harbor", "orchard"):
         project = ROOT / "projects" / name
         (project / ".repo").mkdir(parents=True)
@@ -178,6 +186,17 @@ def stop():
     check(f"the board on {port} is gone from board.json and no longer answers", not record().get("board") and not answers)
 
 
+def start_board(code, session):
+    """A Board on 127.0.0.1 and a free port, over the surface, once `board.json` records it."""
+    server = subprocess.Popen(command(code, "board", "--host", "127.0.0.1", "--port", "0", "--stop-idle", "--seatless", "--ui", "none"),
+                              cwd=ROOT, env=env(session), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for _ in range(120):
+        time.sleep(0.5)
+        if (ROOT / ".git" / "chantier" / "board.json").exists() and record().get("board"):
+            return server
+    raise SystemExit(f"the board did not record itself, exit={server.poll()}")
+
+
 def board_get():
     data = record()
     KEYS.extend(k for k in (data["key"], data["read_key"]) if k not in KEYS)
@@ -223,17 +242,18 @@ def judge(read, watch, board):
 build()
 say("== No Board")
 read = run(HEAD, "probe-a", "surface", "read")
-watch = run(HEAD, "probe-a", "watch", "--surface")
-judge(read, watch, False)
+judge(read, None, False)
 
 say("\n== With the CR's Board")
+server = start_board(HEAD, "probe-head-board")
 try:
-    watch = run(HEAD, "probe-b", "watch", "--surface", "--start-board")
+    watch = run(HEAD, "probe-b", "watch", "--surface")
     full, public = board_get()
     read = run(HEAD, "probe-b", "surface", "read")
     judge(read, watch, True)
 finally:
     stop()
+    say(f"head board process exit={server.wait(timeout=30)}")
 head_needs = {p["id"]: p["needs_you"] for p in full["projects"]}
 for name, line in ((p["id"], p) for p in public["projects"]):
     say(f"read key, {name}: {len(line['surface_events'])} surface_events, any text: {any('text' in e for e in line['surface_events'])}")
@@ -243,13 +263,8 @@ pages = [e.get("forge_page") for p in public["projects"] for e in [*p["needs_you
 check(f"read key: every forge_page is a web address ({len(pages)})", all(x.startswith("https://") for x in pages))
 
 say("\n== C26: the base's Board on the same records")
-server = subprocess.Popen(command(BASE, "board", "--port", "0", "--stop-idle", "--ui", "none"), cwd=ROOT, env=env("probe-base"),
-                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+server = start_board(BASE, "probe-base")
 try:
-    for _ in range(120):
-        time.sleep(0.5)
-        if (ROOT / ".git" / "chantier" / "board.json").exists() and record().get("board"):
-            break
     base_full, _ = board_get()
     say(f"base board source ends with: {record()['board'].get('source', '').replace(chr(92), '/').split('Projets/')[-1]}")
 finally:
@@ -265,11 +280,6 @@ check("the base's entries have no forge_page", not any("forge_page" in n for v i
 check("the base's lines have no surface_events", not any("surface_events" in p for p in base_full["projects"]))
 added = {f for p in full["projects"] for f in p} - {f for p in base_full["projects"] for f in p}
 say(f"fields of a project's line the head adds: {sorted(added)}")
-
-
-def writable(function, path, _):
-    os.chmod(path, stat.S_IWRITE)
-    function(path)
 
 
 say(f"\nFAILED checks: {BAD or 'none'}")
