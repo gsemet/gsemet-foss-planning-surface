@@ -38,7 +38,9 @@ const hold = walk.holdRenders(); // edit, wait for the new value,
   its timeout message. No assertion is removed and no timeout is raised.
 - **Typing acceptance test (`work-003-s1-typing`).** Same cause: the test asked for the editor's focus once,
   and a preview that had just opened took it back. It now asks again until the editor has kept the focus for
-  500 ms, within the same 10 second limit, and reports the focused part if that fails.
+  500 ms, within the same 10 second limit, and reports the focused part if that fails. Evidence: 5 sightings
+  from 2026-12-28 to 2026-12-31, each at the first typing right after a preview opened; in job 164086117119
+  the focus never came back during the whole 10 second wait, and a second attempt of the same commit passed.
 - **Changed frontmatter value test.** Cause: it expected the table patch, 300 ms after an edit, to come
   before the next render, which waits longer only when the previous render was slow. In CI it failed with
   the page already rendered again (3 renders seen, 2 expected). The acceptance test and its simulated-host
@@ -63,14 +65,17 @@ Grade: 1
 - [x] Changed tests (the failures they address are intermittent in CI, so they do not fail every time on the previous code)
 - [x] Requirements: no behaviour change
 - [x] Changelog: no user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates: `just check` passed before the first push; TypeScript and the static checks passed on the
+  last changes
+- [x] Review: approved at 31c8f473b before the commit, committed as 646f90b
 - [ ] CI green
 
 ## Autonomous decisions
 
 - The frontmatter test was fixed by holding the render, not by changing the product delays: no requirement
   promises that the table changes before the next render.
+- Both focus fixes ask for the focus again, a retry the CI guidelines otherwise rule out: only the setup of
+  the input is repeated, never an assertion, and the editor gives no signal for the preview's late focus.
 
 ## Known gaps
 
