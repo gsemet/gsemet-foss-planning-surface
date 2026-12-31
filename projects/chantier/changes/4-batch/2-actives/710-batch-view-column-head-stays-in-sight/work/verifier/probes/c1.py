@@ -110,7 +110,7 @@ def case(browser, size, tab, kind, side="a"):
                 off = 0 if low else int(bar_b)
                 top = int(vbar[1] if not low else rects(page, [".batch .vbar"])[".batch .vbar"][1]) - off
                 d.paste((0, 0, 0), (0, max(top - 2, 0), d.width, max(top + int(vbar[3]) + 2, 0)))
-            diffs.append(d.getbbox())
+            diffs.append((d.getbbox(), max(hi for _, hi in d.convert('RGB').getextrema())) if d.getbbox() else None)
         print("  block pixel diff bbox vs", "middle" if low else "top", ":", diffs)
         print("  end:", page.evaluate(LAST))
 

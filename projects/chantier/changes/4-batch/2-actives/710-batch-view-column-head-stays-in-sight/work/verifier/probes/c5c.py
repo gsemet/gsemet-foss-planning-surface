@@ -12,7 +12,7 @@ TIP = """() => { const t = document.getElementById('lgtip'); const s = getComput
   return { box: [r.left, r.top, r.width, r.height].map(Math.round), headTop: Math.round(h.top), overHead: r.bottom > h.top, n, bad, by: [...by].slice(0, 3) }; }"""
 with sync_playwright() as pw:
     br = pw.chromium.launch()
-    for side in ("o",):
+    for side in ("a", "o"):
         for size in ("900low", "375low"):
             with page_of(br, size, side) as page:
                 open_tab(page, "graph", side)

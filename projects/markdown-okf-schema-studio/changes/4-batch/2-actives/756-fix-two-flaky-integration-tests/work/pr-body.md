@@ -82,6 +82,8 @@ Grade: 1
 - The focus theft was not observed directly: no focus trace exists in the failed CI runs, and it was not
   reproduced locally. The cause rests on the CI history and on the editor's and the test's code. A focus
   report arriving more than 500 ms late would still steal the focus in the typing test.
+- Not fixed here: the find-in-preview stress scenario can still fail now and then with "Frame was detached"
+  (a defect of the test). It failed in one of the two full runs at this head and passed in the other.
 
 ## Internal references
 
