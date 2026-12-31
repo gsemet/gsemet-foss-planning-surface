@@ -31,14 +31,14 @@ sequenceDiagram
 
 ## Blast radius
 
-Grade: 2. It writes into the document from the preview and touches the diagram pick and thread code; a revert of the commit restores the previous behaviour.
+Grade: 2. It writes into the document from the preview and touches the diagram pick and thread code; a revert of the commits restores the previous behaviour.
 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): planner, session, page and protocol tests; a real VS Code scenario
 - [x] Requirements: SwRS added and amended, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed at 38900e5
+- [x] Local gates: `just check` passed at b6c4dc6
 - [ ] Review
 - [ ] CI green
 
@@ -47,12 +47,11 @@ Grade: 2. It writes into the document from the preview and touches the diagram p
 - If the diagram's source changes while the field is open, the save is refused as out of date and the typed text is kept.
 - Typed characters that Mermaid reads as formatting or formulas are written as entities, so the drawing shows what was typed; editing a label that draws a formula therefore writes it as plain text.
 - A double-click opens the field even while a comment box is already open.
+- Right after a save, no field opens until the new drawing is shown.
 
 ## Known gaps
 
 - The short feature clip and its GIF in the Mermaid guide are not made yet: the storyboard waits for the maintainer's approval.
-- **UNVERIFIED:** renaming a sequence participant that an `activate` line names before its first message can change the participant order without being refused.
-- The refusal message is unreadable with a dark VS Code theme on the default page theme (and in the reverse pairing).
-- A typed text wrapped in a quote and a backtick is drawn without them in sequence and class diagrams.
-- CI is not green at 38900e5: one of this change's page tests failed once in the visual job; `static` fails on a dependency advisory that this change does not touch.
-- The real VS Code scenario of this change passed at 38900e5; other real VS Code jobs of that run failed and are not yet explained.
+- If a document is closed and reopened under a live preview just after a save, a double-click can open no field until the document changes again (from reading the code, not reproduced).
+- After an outside edit of the source, a field can briefly open on the old drawing; its save is then refused as out of date and nothing is written.
+- `static` and `checks` fail at `just audit` on a dependency advisory, for a reason outside this change.
