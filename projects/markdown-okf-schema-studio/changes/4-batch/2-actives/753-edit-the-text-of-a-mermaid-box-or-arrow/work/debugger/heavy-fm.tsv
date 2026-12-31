@@ -35,3 +35,12 @@
 2026-12-29T00:20:56Z	chantier/batch-16/cr-728-comment-threads-whole-document-parses-le	95ea2139c	52416063619	162139832553	success	1
 2026-12-28T23:18:04Z	chantier/batch-16/cr-725-wiki-links-and-find-bar-no-repeated-whol	c104449ca	52406928360	162109130976	success	1
 2026-12-28T20:53:01Z	chantier/batch-16/cr-717-upgrade-mermaid-to-13-and-vscode-test-el	efc0202ff	52383338202	162029220496	success	1
+2026-12-28T17:26:57Z	chantier/batch-16/cr-722-keep-files-dropped-on-the-preview-inside	d8d5c6856	52347446279	{		
+2026-12-28T17:26:57Z	chantier/batch-16/cr-722-keep-files-dropped-on-the-preview-inside	d8d5c6856	52347446279	  "message": "Server Error"		
+2026-12-28T17:26:57Z	chantier/batch-16/cr-722-keep-files-dropped-on-the-preview-inside	d8d5c6856	52347446279	}		
+2026-12-28T13:40:05Z	chantier/batch-16/cr-712-use-case-walks-the-frontmatter-area-test	e1277d26a	52306897971	161767462741	success	1
+2026-12-28T12:45:52Z	chantier/batch-16/cr-718-update-to-okf-schema-0-22-0	1fd0f6949	52297857825	{		
+2026-12-28T12:45:52Z	chantier/batch-16/cr-718-update-to-okf-schema-0-22-0	1fd0f6949	52297857825	  "message": "Server Error"		
+2026-12-28T12:45:52Z	chantier/batch-16/cr-718-update-to-okf-schema-0-22-0	1fd0f6949	52297857825	}		
+2026-12-28T08:02:50Z	chantier/batch-16/cr-712-use-case-walks-the-frontmatter-area-test	6d15ea314	52252968804	161588337116	success	1
+2026-12-28T08:02:50Z	chantier/batch-16/cr-712-use-case-walks-the-frontmatter-area-test	6d15ea314	52252968804	161647903531	success	2
