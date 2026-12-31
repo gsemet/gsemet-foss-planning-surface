@@ -1,0 +1,5 @@
+ci: run the .puml diagram page tests in the second visual job
+
+The first visual job no longer had room for them within its time limit.
+
+Assisted-by: Claude:Sonnet-5.6
