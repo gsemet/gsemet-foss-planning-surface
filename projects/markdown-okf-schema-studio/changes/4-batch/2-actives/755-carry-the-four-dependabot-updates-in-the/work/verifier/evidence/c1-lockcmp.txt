@@ -1,0 +1,35 @@
+   (#917 package-lock.json: dependabot head 79c8a1935, its parent dc84f3805)
+== #917 package-lock.json: 41 version changes in the Dependabot PR, 12 identical at head
+   DIFFERS node_modules/vega: base 6.4.4 dependabot 6.4.6 head 6.4.5
+   DIFFERS node_modules/vega-canvas: base 2.0.0 dependabot 2.0.2 head 2.0.1
+   DIFFERS node_modules/vega-crossfilter: base 5.1.6 dependabot 5.1.8 head 5.1.7
+   DIFFERS node_modules/vega-dataflow: base 6.1.6 dependabot 6.1.8 head 6.1.7
+   DIFFERS node_modules/vega-encode: base 5.2.4 dependabot 5.2.6 head 5.2.5
+   DIFFERS node_modules/vega-expression: base 6.2.4 dependabot 6.2.6 head 6.2.5
+   DIFFERS node_modules/vega-force: base 5.1.5 dependabot 5.1.7 head 5.1.6
+   DIFFERS node_modules/vega-format: base 2.1.5 dependabot 2.1.7 head 2.1.6
+   DIFFERS node_modules/vega-functions: base 6.2.4 dependabot 6.2.6 head 6.2.5
+   DIFFERS node_modules/vega-geo: base 5.1.5 dependabot 5.1.7 head 5.1.6
+   DIFFERS node_modules/vega-hierarchy: base 5.1.5 dependabot 5.1.7 head 5.1.6
+   DIFFERS node_modules/vega-interpreter: base 2.3.4 dependabot 2.3.6 head 2.3.5
+   DIFFERS node_modules/vega-label: base 2.1.6 dependabot 2.1.8 head 2.1.7
+   DIFFERS node_modules/vega-loader: base 5.1.5 dependabot 5.1.7 head 5.1.6
+   DIFFERS node_modules/vega-parser: base 7.1.5 dependabot 7.1.7 head 7.1.6
+   DIFFERS node_modules/vega-projection: base 2.1.5 dependabot 2.1.7 head 2.1.6
+   DIFFERS node_modules/vega-regression: base 2.1.6 dependabot 2.1.8 head 2.1.7
+   DIFFERS node_modules/vega-runtime: base 7.1.5 dependabot 7.1.7 head 7.1.6
+   DIFFERS node_modules/vega-scale: base 8.1.5 dependabot 8.1.7 head 8.1.6
+   DIFFERS node_modules/vega-scenegraph: base 5.3.3 dependabot 5.3.5 head 5.3.4
+   DIFFERS node_modules/vega-selections: base 6.1.7 dependabot 6.1.9 head 6.1.8
+   DIFFERS node_modules/vega-time: base 3.3.3 dependabot 3.3.5 head 3.3.4
+   DIFFERS node_modules/vega-transforms: base 5.2.5 dependabot 5.2.7 head 5.2.6
+   DIFFERS node_modules/vega-typings: base 2.3.3 dependabot 2.3.5 head 2.3.4
+   DIFFERS node_modules/vega-util: base 2.1.5 dependabot 2.1.7 head 2.1.6
+   DIFFERS node_modules/vega-view: base 6.2.3 dependabot 6.2.5 head 6.2.4
+   DIFFERS node_modules/vega-view-transforms: base 5.2.4 dependabot 5.2.6 head 5.2.5
+   DIFFERS node_modules/vega-voronoi: base 5.1.5 dependabot 5.1.7 head 5.1.6
+   DIFFERS node_modules/vega-wordcloud: base 5.1.5 dependabot 5.1.7 head 5.1.6
+   (#915 examples/embed-vite/package-lock.json: dependabot head f3f4e05b1, its parent 9108e58b3)
+== #915 examples/embed-vite/package-lock.json: 19 version changes in the Dependabot PR, 19 identical at head
+   (#918 uv.lock: dependabot head 3da163121, its parent 9108e58b3)
+== #918 uv.lock: 4 version changes in the Dependabot PR, 4 identical at head
