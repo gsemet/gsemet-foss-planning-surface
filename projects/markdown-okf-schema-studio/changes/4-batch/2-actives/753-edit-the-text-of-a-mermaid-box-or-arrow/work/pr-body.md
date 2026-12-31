@@ -22,7 +22,7 @@ sequenceDiagram
 - A new planner in the core writes the label alone, adds quotes or entities where the diagram grammar needs them, keeps ids, shapes and styles, and refuses an edit that would change any other element.
 - A new page module opens a one-line field over the element on a double-click, whether comments are shown, hidden or turned off.
 - One request and one answer message, handled by a new session handler; the write is one undo step that also updates the stored target of the comment threads on the element.
-- User documentation: a section in the Mermaid guide, linked from the review comments guide.
+- Requirements: one new software requirement and four amended; user documentation in the Mermaid guide, linked from the review comments guide.
 
 ## Impacts
 
@@ -31,17 +31,24 @@ sequenceDiagram
 
 ## Blast radius
 
-Grade: 2. It writes into the document from the preview and touches the diagram pick and thread code; a revert of the commits restores the previous behaviour.
+Grade: 2. It writes into the document from the preview and touches the diagram pick and thread code; a revert of the commit restores the previous behaviour.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS added and amended, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates
+- [x] New or changed tests (they fail on the previous code): planner, session, page and protocol tests; a real VS Code scenario
+- [x] Requirements: SwRS added and amended, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at 38900e5
 - [ ] Review
 - [ ] CI green
+
+## Autonomous decisions
+
+- If the diagram's source changes while the field is open, the save is refused as out of date and the typed text is kept.
+- Typed characters that Mermaid reads as formatting or formulas are written as entities, so the drawing shows what was typed; editing a label that draws a formula therefore writes it as plain text.
+- A double-click opens the field even while a comment box is already open.
 
 ## Known gaps
 
 - The short feature clip and its GIF in the Mermaid guide are not made yet: the storyboard waits for the maintainer's approval.
+- The real VS Code scenario has not run yet: it runs in the CI jobs started on the branch.
