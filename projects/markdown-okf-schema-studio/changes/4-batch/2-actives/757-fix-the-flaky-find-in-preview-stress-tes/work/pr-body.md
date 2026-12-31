@@ -10,7 +10,7 @@ The find-in-preview scenario of the stress job failed now and then with "Frame w
 | Read or action on the preview | Frame held across steps | Live frame resolved for each step, again when it was replaced |
 | Timeout diagnostics | No page load count | `htmlAssignments` printed |
 
-No scenario, round, assertion or timeout is skipped or removed. One step changed: the last "edit mode off" toggle is now clicked only when the mode is not already off.
+No scenario, round, assertion or timeout is skipped or removed.
 
 ## Changes
 
