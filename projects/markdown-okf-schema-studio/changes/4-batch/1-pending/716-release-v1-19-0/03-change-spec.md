@@ -189,3 +189,20 @@ with a question to the owner; it does not go out without #837.
   promotion. Recommended: yes, by the manual dispatch
   `gh workflow run copilot-plugin-candidate.yml --ref <release-branch> -f tag=v1.19.0 -f operation=promote`,
   once the head is verified. Without a yes, the release waits for the owner at this step.
+
+## Amendment (2026-12-31, the user's decisions). It wins over every section above.
+
+- **Content**: `main` plus the pull requests of CR-753 (#914), CR-751 (#913) and CR-734 (#922).
+  CR-739 and CR-740 (element comments on Excalidraw and draw.io) go to 1.20.0: the notes and the
+  CHANGELOG of 1.19.0 announce nothing of them.
+- **Merges and publication (replaces D3 and section 4.1)**: the steering session merges nothing on its
+  own. The user gets one merge question for the whole stack once it is ready, then a separate question
+  for the publication go. The version pull request is made after the stack is on `main`.
+- **Section 3, state**: stale; read it again at the start. #837 has landed. Nothing about "every other
+  merge is held" applies before the version pull request.
+- **Heavy run**: one full green run on the top of the final stack before the merge question, and the
+  run of section 4.2 on the `main` HEAD before the version commit.
+- **Section 4.4, content of the notes**: built from the CHANGELOG since `v1.18.0` as it is then, not from
+  the lists of 4.4, which predate this batch's later changes. Add the lines of "Release notes to add"
+  in `02-answers.md`, and the known issues named in the merged pull requests.
+- **Section 5 and evidence C1, C2**: read "the stack above" in place of "#837".

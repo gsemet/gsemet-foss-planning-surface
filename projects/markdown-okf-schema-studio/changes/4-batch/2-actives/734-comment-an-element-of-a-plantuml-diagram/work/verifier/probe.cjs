@@ -1,9 +1,10 @@
 // CR-734 verifier probe: the real web host page bundle and built-in engine of the checkout ROOT.
-// usage: node --import file:///ROOT/scripts/register-myst-patches.mjs probe.cjs ROOT before|after OUTDIR
+// usage: node --import file:///ROOT/scripts/register-myst-patches.mjs probe.cjs ROOT before|after OUTDIR [themes]
+// The dark run turns the preview dark with its toolbar button: the host theme alone leaves the preview cream.
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const [, , root, side, out] = process.argv;
+const [, , root, side, out, themes = "light,dark"] = process.argv;
 const use = (name) => require(path.join(root, "out/test", name));
 const { launchHost, openHostPage, startStudio, appState } = use("host-web/hostPage.js");
 const P = use("page/diagramPickPage.js");
@@ -27,6 +28,13 @@ async function run(theme) {
     await frame.waitForFunction(() => Array.from(document.querySelectorAll(".myst-diagram img"))
       .filter((image) => image.complete && image.naturalWidth > 0).length === 2, undefined, { timeout: 120000 });
     await frame.waitForTimeout(1500);
+    if (theme === "dark") {
+      for (let step = 0; step < 4 && await frame.getAttribute("html", "data-sphinx-preview-theme-mode") !== "dark"; step += 1) {
+        await frame.dispatchEvent("[data-sphinx-preview-theme-toggle]", "click");
+      }
+      await frame.waitForTimeout(4000);
+    }
+    note(theme, "preview theme mode", await frame.getAttribute("html", "data-sphinx-preview-theme-mode"));
     const shoot = async (name) => {
       await frame.evaluate(() => window.scrollTo(0, 0));
       await P.settle(frame);
@@ -111,7 +119,7 @@ async function run(theme) {
 
 (async () => {
   fs.mkdirSync(out, { recursive: true });
-  for (const theme of ["light", "dark"]) await run(theme);
+  for (const theme of themes.split(",")) await run(theme);
   note("done");
   process.exit(0);
 })().catch((error) => { console.error(error); process.exit(1); });
