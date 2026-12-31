@@ -9,7 +9,7 @@ Someone running several projects on one planning surface talks to one steering s
 - Relayed-agreement rules in the Site Manager's card, and three message prefixes between the two roles.
 - A shared rule on links and one-word decisions, cited by every talking card.
 - A diagram, `docs/multi-project.svg`, and the related docs, host rows and quiz cases.
-- Two older images retaken with the new role name, and long-removed card file names dropped from the card-name test.
+- Two older images with the role name repainted to the new one, and long-removed card file names dropped from the card-name test.
 
 Release note text (replaces the one of the rename):
 
@@ -59,6 +59,17 @@ Grade: 2
 - A link to every resource named, and decisions that take as little action as possible.
 
 ## Impacts
+
+Brief sizes in bytes (run paths counted as one byte):
+
+| Brief | Before | After |
+| --- | --- | --- |
+| Site Manager | 12,550 | 13,826 |
+| Chief of Staff (new) | none | 5,289 |
+| Each other talking or driving role (10 briefs) | as before | +75 |
+
+The six worker and specification briefs do not change.
+
 
 - `/chantier:chief-of-staff` now means the surface role.
 - With no such session, a Site Manager works as before.
