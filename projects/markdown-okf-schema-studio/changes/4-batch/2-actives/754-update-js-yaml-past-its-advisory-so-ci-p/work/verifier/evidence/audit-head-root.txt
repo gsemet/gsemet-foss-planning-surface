@@ -1,0 +1,3 @@
+$ npm --prefix <copy of head-root> audit --omit=dev --audit-level=high --package-lock-only --registry=https://registry.npmjs.org/
+found 0 vulnerabilities
+exit=0

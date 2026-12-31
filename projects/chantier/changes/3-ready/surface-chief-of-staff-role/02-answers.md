@@ -41,3 +41,17 @@ The user, to the session that follows the surface's steering sessions today (quo
 - "Il faut que quand je dise état des lieux, ou où en est-on, ou status, tu fasses un topo actualisé d'où en est chacun." (Asked for the state of things, give an up-to-date account of where each one stands.)
 
 The user asked that these be included in this CR. They are D26 to D28 of the specification.
+
+## The spec critic's second pass, 2026-12-31 (after D26-D28)
+
+The user asked for everything to be delivered today and for only the decisions that matter to be brought to them. The Chief of Staff settled the critic's questions with its recommended answer each; the user has not seen them and may overturn any.
+
+1. An ask that repeats any event of the table (merge, block, question, approval, budget) is told once, with that event.
+2. The link for a CR or a batch: the forge link when there is one (issue, PR), else the Board page, else the folder's path in the surface.
+3. At a status request only, the status also says, per project, whether its Site Manager's session is alive and waiting for the user, where the host tells it; no event for it.
+4. A relayed message that gets no answer because the Site Manager waits on an open question: the Chief of Staff says so in one line, gives the session's link and the text to paste; the case joins the after-merge trials of each host.
+7. A host that cannot run the watch: one line says no event will reach the session; it reads the surface again at each user message and answers from that; it starts no Board.
+8. A session that holds a project's seat and calls `/chantier:chief-of-staff` stays Site Manager and says in one line that the Chief of Staff starts in a session of its own at the surface's root. This CR's PR also amends CR-706's release text: `/chantier:chief-of-staff` now starts the multi-project role and `/chantier:site-manager` the project's.
+12. A relayed yes for a model outside the list counts only as the quoted answer to the Site Manager's own question (role, model, effect on cost), carried to the user by the Chief of Staff.
+
+Findings with a stated fix, to apply as written: (5) on a host row marked proved, the new role's case is a way of its own marked untested, with its heading in `docs/proofs/`; (6) the rows `session-link`, `own-session-id`, `skills` and `load-skill`, and the "six skills" count texts, join the lists C31 checks; (9) a start inside a surface's project folder or with `--project` is a row of the table, treated as the surface's root, `--project` ignored for the new role's own commands; (10) the two closing sentences of `routing.md` about whom the user talks with are changed text; (11) the launch row also names "any other order, and an answer to a CR's question or block", an approval of a release follows the release row, C30 gains one such case; (13) C35 says "after the session's first start" and C28 gains the read-before-the-start case; (14) the `CONSTITUTION.md` sections "The scope of the CLI and how a tool is added", "The Chantier Board" and "`brief`" join the list, each saying what it reads and writes and that it is built on the user's answers with no measured cost.

@@ -6,10 +6,10 @@ With a batch running on several machines, the Kanban did not say which change re
 
 - On the Kanban, a card whose change request runs on another machine shows its name at the bottom right, after the state icon and the cost, with a tooltip. A card with no name runs on the Board's machine. A long name is cut with an ellipsis. The compact view is unchanged.
 - A new help topic, `add-machine`, walks a user through registering a machine on T3 Code, linking to T3 Code's documentation.
-- The `batch:` line of a command run from a logged-in machine no longer prints a path of the Board's plugin folder. With a Board running, the `server:` line of `status` still does.
+- A machine logged in to the Board is told no folder of the Board's machine: not in the `batch:` and `server:` lines of `status`, nor in a recorded error that `status` quotes. On the Board's machine the output does not change.
 - A revoked read key of the Board is refused even when the new key is written within the same clock tick as the old one.
 
-No screenshot: the browser cannot start on the machine that checked this change (system libraries missing).
+No screenshot yet: the browser cannot start on the machine that checked this change (system libraries missing). The captures are to be made on the Board's machine.
 
 ## Blast radius
 
@@ -24,7 +24,8 @@ Grade: 2
 
 ## Known gaps
 
-- On a logged-in machine, `status` still names the Board's plugin folder on its `server:` line, a path that may hold a user name. To fix before merging.
+- On a logged-in machine, the command of the `status` line about further arrivals names this machine's own copy and starts, but `watch` then stops (`--after` past the journal's end), as before this change: it reads the clone's own journal.
+- On a logged-in machine, a folder of the Board's machine written inside a `file:///` address in a quoted error is not hidden.
 - **UNVERIFIED:** the look of the card, its long-name ellipsis included: no browser capture was possible.
 - **UNVERIFIED:** the card on a running Board that holds this change.
 - **UNVERIFIED:** the `scenario` run on Windows.
@@ -39,7 +40,8 @@ Grade: 2
 - `board/crs.py`: each row carries `environment`, the machine's name or `null`; documented in `docs/server-api.md`.
 - `js/views/kanban-cards.js` and `css/components/card-machine.css`: the name on the card; `DESIGN.md` and `docs/chantier-web.md` say it.
 - `references/topics/add-machine-t3code.md` and `topics.json`: the guide; lines in the remote-driver topic, the Chief of Staff card and `docs/configuring-a-project.md` lead to it.
-- `status/ready_line.py`: no floor path for a command from a logged-in machine.
+- `status/ready_line.py`, `status/figures.py`: no floor path and no build path for a command from a logged-in machine.
+- `status/away.py`: the other folders of the Board's machine that a `status` line quotes are hidden from it.
 - `board/key.py`: a replaced key file is seen by its inode too.
 - Tests no longer expect git's messages in English.
 
@@ -58,11 +60,11 @@ Users see the machine on the Kanban and get a guide to add one. Developers on a 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `c6a9628`: None: the PR's CI is the pre-push gate
-- [ ] Evidence: none, no browser capture was possible at `c6a9628`
-- [x] Review: approved at `c6a9628`
-- [ ] Verified at `c6a9628`: not verified, one path still leaks (see Known gaps)
-- [ ] CI green at `c6a9628`
+- [x] Local gates at `dbfd71f`: None: the PR's CI is the pre-push gate
+- [ ] Evidence: none, no browser capture was possible at `dbfd71f`
+- [x] Review: approved, committed as `dbfd71f`
+- [ ] Verified at `dbfd71f`
+- [ ] CI green at `dbfd71f`
 
 </details>
 

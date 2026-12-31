@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "The Foreman keeps the batch moving while a question waits",
+  "summary": "Specified, open questions left. Rounds 4 and 5 come at once on the escalation model; the Foreman adds a small repair CR when the Chief of Staff is blocked; a chained CR starts before the CI below it; the Chief of Staff asks in text during a batch.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "65ed633967a4e8b88675f9b60c4598f1d0c78f1d2dd97a163dcd56778514c293",
+    "03-change-spec.md": "20a1d20bc9bc03817305df5a836166e86a7a8de26bab1a99d11719154f73809d",
+    "intake/request.md": "271049a2b7419281bca0875038e5ff2ed681ac9a052baf4ac8b74048443609eb"
+  },
+  "summarized": "2026-12-31T09:24:41Z"
+}

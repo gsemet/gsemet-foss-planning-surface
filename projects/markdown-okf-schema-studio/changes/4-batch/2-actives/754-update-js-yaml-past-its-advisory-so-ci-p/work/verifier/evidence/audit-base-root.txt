@@ -1,0 +1,14 @@
+$ npm --prefix <copy of base-root> audit --omit=dev --audit-level=high --package-lock-only --registry=https://registry.npmjs.org/
+# npm audit report
+
+js-yaml  4.0.0 - 4.3.2
+Severity: high
+js-yaml: Uncontrolled Resource Consumption - https://github.com/advisories/GHSA-2xrw-5p2q-h55j
+fix available via `npm audit fix`
+node_modules/js-yaml
+
+1 high severity vulnerability
+
+To address all issues, run:
+  npm audit fix
+exit=1
