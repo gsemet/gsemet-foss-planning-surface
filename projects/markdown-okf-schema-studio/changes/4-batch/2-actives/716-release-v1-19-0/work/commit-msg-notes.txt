@@ -1,0 +1,7 @@
+docs: complete and correct the 1.19.0 release notes
+
+The notes now name every behaviour change, the missing sample fix and the
+comment refused next to a `% text` line, and give the measured figures and
+code line limits as they are.
+
+Assisted-by: Claude:Sonnet-5.6
