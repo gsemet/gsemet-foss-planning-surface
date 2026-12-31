@@ -18,7 +18,7 @@ The cards, skills, agents, host rows, the CLI's messages, the Board and terminal
 
 > **The Chief of Staff is now the Site Manager.**
 >
-> - New name and command: the session you talk to for a project is the Site Manager. Start it with `/chantier:site-manager`; its role id is `site-manager` and its session title ends in `· SM`. The old command and role id (`/chantier:chief-of-staff`, `brief chief-of-staff`) are not accepted. What was recorded before is read as it is and shown as Site Manager.
+> - New name and command: the session you talk to for a project is the Site Manager. Start it with `/chantier:site-manager`; its role id is `site-manager` and its session title ends in `· SM`. The old command and role id (`/chantier:chief-of-staff`, `brief chief-of-staff`) are not accepted. What was recorded before is still read: old stored values show as Site Manager, and recorded text (reports, notes, titles) stays as written.
 > - Start every session again: for each project, a new `/chantier:site-manager`, and a new Foreman for a batch that is still running. A session started before still holds the old name.
 > - T3 Code: run `scripts/install_t3code_skills.py` again.
 > - Your own rules: reword to Site Manager the planning surface's `AGENTS.md`, and any rule file of your own that names the Chief of Staff for a project's work.

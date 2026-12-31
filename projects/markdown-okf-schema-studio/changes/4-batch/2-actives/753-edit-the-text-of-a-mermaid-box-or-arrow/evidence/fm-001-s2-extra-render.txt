@@ -1,0 +1,12 @@
+FM-001 S2 on the walk bench (simulated host, Chromium), head b6c4dc6, work/debugger/probe-extra-render.cjs
+PROBE extraRender=false before=1 seen=1 valueAfterMs=312
+PROBE extraRender=true before=2 seen=3 valueAfterMs=157
+PROBE extraRender=false before=1 seen=2 valueAfterMs=96
+PROBE extraRender=true before=2 seen=3 valueAfterMs=78
+PROBE extraRender=false before=1 seen=2 valueAfterMs=84
+PROBE extraRender=true before=2 seen=3 valueAfterMs=87
+
+Green and red CI runs of acceptance (frontmatter-schema), 34 heavy runs read:
+     31 FM-001 S2 in VS Code: render 1 before the edit and 1 when the new value appeared, then 2
+      1 FM-001 S2 in VS Code: render 2 before the edit and 2 when the new value appeared, then 3
+2 red: jobs 163662915865 (38900e5), 163921670096 (b6c4dc6): '3' !== '2'

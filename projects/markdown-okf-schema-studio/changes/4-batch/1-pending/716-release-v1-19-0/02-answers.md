@@ -46,3 +46,7 @@ The owner: "Finir les PR d'abord". CR-717 and the okf-schema 0.22.0 CR are part 
 ## Release notes to add (from CR-752, PR #912)
 
 Fixed: inserting a sample no longer takes the label of a block written directly under a list, a quote, a table or a footnote.
+
+## Release notes to add (from CR-753, PR #914)
+
+Fixed: a double-click just after a save could open a text field on a Mermaid diagram that could never be saved.

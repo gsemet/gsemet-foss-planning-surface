@@ -22,6 +22,8 @@ The frontmatter check now behaves like this:
 | `required: [constructor]`, field not written | accepted | reported as missing |
 | `properties.constructor: {type: string}`, field not written | type error | nothing |
 | `$ref` to a definition named `constructor` that does not exist | accepted anything | unresolved, like any missing definition |
+| a written `__proto__` field named by `properties` or a dependency | ignored | checked like any other field |
+| a schema key named `__proto__` | the schema could be refused as invalid | kept as an ordinary key |
 
 ## Changes
 
