@@ -8,6 +8,8 @@ Double-click a box or a labelled arrow of a flowchart, sequence, class, state or
 
 ![A comment asks an agent to split a box, then a double-click rewords another box](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/44e6914e124ae13d4cb49e40c672e9498f69d427/edit-mermaid-text.gif)
 
+Watch the [MP4](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/e3d9087af5a5461a350226fa5096359171525d2d/edit-mermaid-text.mp4) or the [WebM](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/e3d9087af5a5461a350226fa5096359171525d2d/edit-mermaid-text.webm); Git LFS keeps GitHub from playing the clip from the head, so its files are on the assets branch.
+
 ```mermaid
 sequenceDiagram
     participant Page as Preview page
@@ -28,17 +30,17 @@ sequenceDiagram
 
 ## Impacts
 
-- A double-click on a box or a labelled arrow of a diagram opens a text field. A single click behaves as before. There is no button for it.
+- In reading mode, a double-click on a box or a labelled arrow of a Mermaid diagram written in the document opens a text field. A single click behaves as before. There is no button for it.
 - A label written over several source lines, or longer than 2000 characters, opens no field. A sequence participant whose name holds a space and has no alias cannot take a label: the save is refused with a message.
 
-Double-click on a box and on a labelled arrow, before (base 9108e58) and after (b6c4dc6):
+Double-click on a box and on a labelled arrow, before (base 9108e58) and after (b6c4dc6, carried to e82ba90: the field on a Mermaid diagram is unchanged):
 
 | | Before | After |
 | --- | --- | --- |
 | Box | ![before, box](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/44e6914e124ae13d4cb49e40c672e9498f69d427/before-light-box.png) | ![after, box](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/44e6914e124ae13d4cb49e40c672e9498f69d427/after-light-box.png) |
 | Arrow | ![before, arrow](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/44e6914e124ae13d4cb49e40c672e9498f69d427/before-light-arrow.png) | ![after, arrow](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/44e6914e124ae13d4cb49e40c672e9498f69d427/after-light-arrow.png) |
 
-A refused text keeps the field open with its reason (b6c4dc6):
+A refused text keeps the field open with its reason (b6c4dc6, carried to e82ba90: unchanged):
 
 ![refusal](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/44e6914e124ae13d4cb49e40c672e9498f69d427/after-light-refusal.png)
 
@@ -48,12 +50,12 @@ Grade: 2. It writes into the document from the preview and touches the diagram p
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): planner, session, page and protocol tests; a real VS Code scenario
-- [x] Requirements: SwRS added and amended, markers in code and tests, `just requirements-update`
-- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] New or changed tests (they fail on the previous code): planner, session, page and protocol tests, passed at e82ba90; a real VS Code scenario, passed at e247771 (carried from e247771: documentation only since)
+- [x] Requirements: SwRS added and amended, markers in code and tests, `just requirements-update`, checked at e82ba90
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`, at e82ba90
 - [x] Local gates: `just check` passed at e82ba90
 - [x] Review: inspected, last at e82ba90
-- [ ] CI green
+- [x] CI green at e82ba90
 
 ## Autonomous decisions
 
@@ -67,3 +69,4 @@ Grade: 2. It writes into the document from the preview and touches the diagram p
 - In the clip, the editor tab shows unsaved changes for a moment after the comment is saved.
 - If a document is closed and reopened under a live preview just after a save, a double-click can open no field until the document changes again (from reading the code, not reproduced).
 - After an outside edit of the source, a field can briefly open on the old drawing; its save is then refused as out of date and nothing is written.
+- No field opens on a diagram kept in a `.mmd` file, on a PlantUML diagram or in edit mode, and there is no keyboard way to open it.
