@@ -1,0 +1,223 @@
+e5a8b1106|Gaetan SEMET|test: stop find-in-preview failing on a replaced preview frame
+8f5a28fa3|Gaetan SEMET|test: keep the focus and held-render checks reliable in VS Code
+709867cfc|Gaetan SEMET|test: stabilise the comment anchor and frontmatter heavy tests
+2ea73b866|Gaetan SEMET|ci: run the .puml diagram page tests in the second visual job
+4d3cf8bc3|Gaetan SEMET|test: open the .puml acceptance click without reading a closed preview
+75973dbb4|Gaetan SEMET|feat(render): comment one element of a diagram kept in a .puml file
+a9ca89d26|Gaetan SEMET|fix(render): stop a long diagram line stalling the PlantUML preview
+e6200bf9b|Gaetan SEMET|fix(render): tighten the file-read check of PlantUML diagrams
+e9a756956|Gaetan SEMET|fix(render): draw a local copy of a PlantUML library again
+c506bd02a|Gaetan SEMET|fix(render): harden the file-read check of PlantUML diagrams
+c8d52b250|Gaetan SEMET|docs: show the Mermaid label edit in a short clip
+3212fe163|Gaetan SEMET|fix(editor): keep a Mermaid label edit reliable right after a save
+370fe8d91|Gaetan SEMET|feat(editor): edit a Mermaid label with a double-click
+f14a3f469|Gaetan SEMET|build: update commitizen and plugin-scanner
+fd4897388|Gaetan SEMET|ci: update the GitHub release action to 3.1.1
+5553f40e1|Gaetan SEMET|build: update vite of the embedded sample to 8.4.6
+9a57a74cd|Gaetan SEMET|fix(frontmatter): judge fields named like object members as written
+dc84f3805|Gaetan SEMET|fix(render): place a PlantUML box title where it is written
+240289e51|Gaetan SEMET|test: keep the reading time check steady on a loaded machine
+066a264f0|Gaetan SEMET|feat(render): comment one element of a PlantUML diagram
+c445f3d86|Gaetan SEMET|fix(editor): keep a label line on the block that follows it
+b0b3f5e03|Gaetan SEMET|fix(editor): insert a sample after the block that holds the caret
+ba63147fa|Gaetan SEMET|test(render): guard previews that failed with an error
+42b333883|Gaetan SEMET|build: update js-yaml past GHSA-2xrw-5p2q-h55j
+9108e58b3|Gaetan SEMET|fix(render): hide a closing context tag written under a paragraph
+5dcde8087|Gaetan SEMET|docs: list the tests that test/ holds
+c2f9ebc88|Gaetan SEMET|fix(render): make Vega tree labels readable on dark themes
+704435746|Gaetan SEMET|fix(editor): open the rule when a button symbol sits above it
+588bdf38b|Gaetan SEMET|fix(editor): keep blocks intact on rule clicks and sample inserts
+fe8faaf1a|Gaetan SEMET|fix(render): crafted documents no longer stall or crash the preview
+46368e1f4|Gaetan SEMET|fix: read files and folders whose name starts with two dots
+df49c749b|Gaetan SEMET|test: check comments on a diagram file with and without a worker
+bdfb58f88|Gaetan SEMET|docs: list where the comment conflict rule is implemented
+e88c84058|Gaetan SEMET|feat(render): comment an element of a diagram kept in a .mmd file
+2d826ae6c|Gaetan SEMET|build: fail a test suite whose pattern matches no file
+fa2bc1ad7|Gaetan SEMET|refactor(vscode): keep the file access of the host in its own module
+20fbd9c68|Gaetan SEMET|perf(vscode): show the first preview of a window sooner
+cea3e07f6|Gaetan SEMET|fix(editor): say on screen why a dropped file is refused
+ee3c6bb3f|Gaetan SEMET|test: keep the table width and stale preview checks reliable
+27cd6f626|Gaetan SEMET|fix: keep the PlantUML file check as strict as before
+9b7d6a33c|Gaetan SEMET|fix: serve the last release to Claude Code and Codex plugin installs
+7c03f758d|Gaetan SEMET|build: pin the dependency update tool with the lock file
+a703278e5|Gaetan SEMET|fix: check more PlantUML forms that read a file, before the JAR starts
+ea11446b2|Gaetan SEMET|build: test the embedded Studio on a web host built from the sources
+0cb6e9ed0|Gaetan SEMET|fix(render): show a picture added or removed in a long document
+32bf93d52|Gaetan SEMET|perf: reread less of a long document after each keystroke
+f097a0c83|Gaetan SEMET|fix(render): keep the gap of an aligned figure in a right-to-left item
+4b1c57284|Gaetan SEMET|fix(render): put a right-to-left list bullet beside its text
+9576e5cb8|Gaetan SEMET|fix(render): show no +++ line above a code cell
+8616de293|Gaetan SEMET|build: refuse a use case path or scenario with no test
+b3ebd250c|Gaetan SEMET|feat(render): comment an element of four more Mermaid diagrams
+5d75f1584|Gaetan SEMET|build: require okf-schema 0.23.1 for the requirements report
+363ad3455|Gaetan SEMET|perf: remove six smaller costs of the preview and its host
+17342d8d1|Gaetan SEMET|test: count no host parse while the comment box is placed
+528ffc805|Gaetan SEMET|perf: keep VS Code free while comment threads are read
+2c08d96be|Gaetan SEMET|docs(requirements): say which editing cases are now tested
+da0de58a7|Gaetan SEMET|docs: note the edit mode and copy fixes in the changelog
+f0f49a687|Gaetan SEMET|fix(render): copy the Markdown of the current side of a change card
+47115d03f|Gaetan SEMET|test: check every editing scenario against a test that proves it
+edbdfc1b0|Gaetan SEMET|fix(render): keep blank lines of code directives inside them
+c16ffb259|Gaetan SEMET|fix(render): render GitHub alerts with lone CR line endings
+f767f240b|Gaetan SEMET|fix(editor): keep blank lines of code in pasted rich text
+dd829e932|Gaetan SEMET|fix(editor): do not break backticks with Inline code
+4d0ad5896|Gaetan SEMET|fix(editor): pass over included blocks inside containers
+4ec52414e|Gaetan SEMET|fix(editor): clear the pending mark of a move that got no answer
+c04f63efd|Gaetan SEMET|fix(editor): keep the move shortcut inside a table cell editor
+db377ef28|Gaetan SEMET|test: give the link search fake the watcher read
+4c363421c|Gaetan SEMET|perf: type in the find bar without reading the whole page again
+0a66ec228|Gaetan SEMET|perf: check wiki links without searching again at each return
+f526fb954|Gaetan SEMET|perf: place blank-line blocks without searching every block
+c83b8613f|Gaetan SEMET|build: refuse a use case path with no steps in the requirements lint
+b554c895b|Gaetan SEMET|fix(render): keep diagram text readable after the Mermaid upgrade
+17d08f3d3|Gaetan SEMET|test(render): keep the diagram checks true with Mermaid 13
+cc508ae46|Gaetan SEMET|fix(render): keep diagrams readable in forced colours
+3007a67e2|Gaetan SEMET|feat(render): draw diagrams with Mermaid 13
+9cad4e89c|Gaetan SEMET|fix(editor): check where a dropped file really is
+188c20977|Gaetan SEMET|fix: go to the first match after a Replace all that changes nothing
+c055fb2f6|Gaetan SEMET|feat(render): hide technical HTML comments listed by prefix
+174b56586|Gaetan SEMET|test: check that a walk edit replaces one occurrence only
+ad631e84d|Gaetan SEMET|test: move the frontmatter tooltip tests to their own file
+e463aff1a|Gaetan SEMET|ci: limit each acceptance shard to its measured time again
+fe3141229|Gaetan SEMET|test: check the frontmatter badge, blur save and header colour
+e349f3787|Gaetan SEMET|fix(render): keep a frontmatter link tooltip open across updates
+81b026f73|Gaetan SEMET|ci: run the frontmatter acceptance tests
+927ab0e31|Gaetan SEMET|test: walk every frontmatter use case from start to end
+b9c9ee7ce|Gaetan SEMET|fix(render): keep the preview from reloading after a frontmatter edit
+68d0e1045|Gaetan SEMET|docs: keep the requirements log in form
+830a1912c|Gaetan SEMET|test: keep the radio choice example of the requirements home
+b4ad61975|Gaetan SEMET|test: walk every Markdown extension use case from start to end
+2567b41b6|Gaetan SEMET|fix: keep the match you move to when Replace is answered late
+adea5c41d|Gaetan SEMET|fix: keep local paths out of what is copied, dragged or exported
+db8e52007|Gaetan SEMET|build: check the product requirements with okf-schema 0.22.0
+fb338b7a6|Gaetan SEMET|docs: state how emphasized lines and unknown directives behave
+29a0c903e|Gaetan SEMET|test: walk every MyST use case from start to end
+3564c36da|Gaetan SEMET|fix(render): keep text visible around context tags and alerts
+52bed9feb|Gaetan SEMET|ci: stop a hung acceptance run sooner
+4d89523e3|Gaetan SEMET|test: match two preview requirements to what the preview shows
+780c0c279|Gaetan SEMET|test: walk every preview use case from start to end
+dd52f50e5|Gaetan SEMET|fix(vscode): no false export error when the preview is closed early
+59d62919c|Gaetan SEMET|fix(render): keep your place when following a link from the preview
+c7eed1552|Gaetan SEMET|docs: make three review requirements say what the preview does
+a07dd4331|Gaetan SEMET|ci: give the acceptance shards their measured time limits
+cb40843dc|Gaetan SEMET|test: walk every review use case from start to end
+95256abcd|Gaetan SEMET|fix: keep review comments on their text and off edit buttons
+21e4045d8|Gaetan SEMET|test: state what a table cell does when emptied or opened
+1a028cdc9|Gaetan SEMET|test: check the open table cell layout with any system font
+f114540c8|Gaetan SEMET|test: walk every table use case from start to end
+a95f6a817|Gaetan SEMET|test: wait for the page to settle before selecting and scrolling
+3706cc2c3|Gaetan SEMET|fix(editor): keep an autosave when the editor is hidden meanwhile
+3a72abf0f|Gaetan SEMET|test: walk every editing use case from start to end
+88acf08d1|Gaetan SEMET|fix(editor): take back a whole block editing session with one Undo
+26f335937|Gaetan SEMET|test: keep the walks out of the other browser test run
+7dabbed2c|Gaetan SEMET|fix(render): draw with your own PlantUML JAR without a usable display
+0e927c2a3|Gaetan SEMET|ci: keep cached package archives out of the packaged extension
+d344077da|Gaetan SEMET|test: make the diagram walks hold on a CI runner
+84ede90e0|Gaetan SEMET|fix(render): keep diagrams in step when the theme is switched quickly
+78d8dac91|Gaetan SEMET|ci: run the diagram acceptance walks in a shard with PlantUML
+5d1a6de1c|Gaetan SEMET|test: walk every diagram use case from start to end
+3bd1e4899|Gaetan SEMET|fix(render): redraw diagrams when the toolbar theme button is used
+ef8600c11|Gaetan SEMET|test: walk the embed use case from start to end
+2bbbfd56d|Gaetan SEMET|fix(editor): apply the editing keys in an embedded Studio
+f341e193c|Gaetan SEMET|test: walk every GFM use case from start to end
+1b846272f|Gaetan SEMET|fix: bring a reloaded side preview back where you were reading
+ce3cc4805|Gaetan SEMET|ci: give each acceptance shard its measured time limit
+f0b28945d|Gaetan SEMET|test: walk every workspace use case from start to end
+5f1d5c26a|dependabot[bot]|build: bump the npm-minor-and-patch group across 1 directory with 3 updates
+ba522f48e|dependabot[bot]|build: bump commitizen
+02e884ee1|dependabot[bot]|ci: bump softprops/action-gh-release
+3c4322ff2|Gaetan SEMET|perf: keep a very long line of brackets from holding the preview
+056bb573c|Gaetan SEMET|feat(render): pick a flowchart element to comment it
+b2d72fc16|Gaetan SEMET|fix: refuse a Copilot reply to a comment thread you resolved
+4d811acb4|Gaetan SEMET|test: walk every delivery use case from start to end
+100129415|Gaetan SEMET|feat(render): show a comment on one element of a flowchart
+9bdf633ce|Gaetan SEMET|test: time a keystroke in a very large document in the campaign
+89eb04266|Gaetan SEMET|build: record the duration of the audit job and fix its details
+9f1d423c3|Gaetan SEMET|build: audit every npm package that ships
+ede76b782|Gaetan SEMET|ci: build the release VSIX in a job that cannot publish
+8ff00b5e0|Gaetan SEMET|docs: name the C# lines that can still take seconds to colour
+8e394c6cd|Gaetan SEMET|test: keep the install and package check within its Windows job
+730085f49|Gaetan SEMET|test: walk every trust use case path in simulation and on the product
+c7340cc50|Gaetan SEMET|build: patch the shipped nanoid, show vendor pins and ignore .env
+e9cea7d4f|Gaetan SEMET|perf: read long lines and runs of labels in linear time
+17f10de55|Gaetan SEMET|perf: edit mode places blank-line blocks with fewer page reads
+ab9bf227a|Gaetan SEMET|fix: tell Copilot what a canvas comment can ask it to do
+bf85fcacd|Gaetan SEMET|fix: make the review skill ask before doing more than edit or reply
+2ccccff6e|Gaetan SEMET|fix: keep an exported HTML file from contacting a remote server
+44bab38ad|Gaetan SEMET|perf: keep typing fast in very large documents
+87315de39|Gaetan SEMET|perf: keep the preview quick with many labels or unclosed tags
+384ea2135|Gaetan SEMET|test: time block clicks and arrow keys in the performance campaign
+430a291d6|Gaetan SEMET|perf: keys and block clicks in large documents answer much faster
+0b5528293|Gaetan SEMET|test: stop the other timing tests failing on a busy machine
+98d52a9f2|Gaetan SEMET|fix(render): colour every C# line in a fraction of a second
+c18843614|dependabot[bot]|build: bump the npm-minor-and-patch group across 1 directory with 7 updates
+582032c2f|Gaetan SEMET|build: stop Dependabot from splitting the Playwright pair
+63fad5429|Gaetan SEMET|build: keep both Playwright packages on one version
+56886db9b|dependabot[bot]|build: bump the uv-minor-and-patch group across 1 directory with 6 updates
+7761815af|dependabot[bot]|build: bump vite
+0240f6c9d|dependabot[bot]|ci: bump the github-actions-minor-and-patch group across 1 directory with 2 updates
+ac9561e82|Gaetan SEMET|test: run the test suites without the MaxListeners warning
+ab2b3c5ad|Gaetan SEMET|docs: film three comment clips again so each tells its whole story
+d24879a64|Gaetan SEMET|fix: show the next match after Replace in the find bar
+de52a4cf5|Gaetan SEMET|fix(render): keep code block colours on a busy machine
+24afb542e|Gaetan SEMET|fix: keep the page in place when the focus moves or is given back
+8fb2c7734|Gaetan SEMET|refactor: build edit bars for the current view when edit mode starts
+2ad920586|Gaetan SEMET|test: balance the equality shards
+2b0ba5024|Gaetan SEMET|test: record the new durations of the equality shards
+130d4c26b|Gaetan SEMET|test: fail the equality tests on a page they cannot edit
+8a51fd970|Gaetan SEMET|fix: keep review comments editable during concurrent changes
+03506bdaa|Gaetan SEMET|fix: keep the page on the match or block it was asked to show
+284cc7c3d|Gaetan SEMET|docs: put the requirements log in form
+234bbcbbd|Gaetan SEMET|ci: stop a stuck check job sooner
+62b82463f|Gaetan SEMET|ci: cut the wait for the checks of a pull request
+6c3c09845|Gaetan SEMET|build: show the radio list as the requirements home example again
+7d73b50fd|Gaetan SEMET|build: end the local check on Windows and spare one-line pushes
+7ac71c079|Gaetan SEMET|docs: record that PlantUML's SVG marks no failure
+ea6babe65|Gaetan SEMET|docs: name the pull request on the changelog line
+1a2297ed3|Gaetan SEMET|fix: open the comment box on a page with a % comment line
+d2b79f101|Gaetan SEMET|docs: give the comment save figures measured on the current base
+523716572|Gaetan SEMET|docs: name the pull request on the changelog line
+144bd40d1|Gaetan SEMET|docs: give the comment save figures and the covered marker places
+9b233b07a|Gaetan SEMET|perf: save a comment faster with many threads in the Markdown
+cba22efd4|Gaetan SEMET|docs: show the 1.18 comment features in short clips
+445e91ff2|Gaetan SEMET|docs: put a blank line before a requirements log heading
+eb30c6f86|Gaetan SEMET|docs: give the measured timings and the remaining comment-line case
+f2fe0bfdf|Gaetan SEMET|perf: open the comment box and Save faster on large documents
+3d6a6ab03|Gaetan SEMET|docs: name the pull request on the changelog line
+d4c13296e|Gaetan SEMET|fix: a hostile comment list no longer runs Studio out of memory
+2c71f88b9|Gaetan SEMET|fix: hostile comment threads and SVG styles no longer freeze Studio
+8ba430fb9|Gaetan SEMET|docs: name the pull request in the changelog line
+ae0f09d9e|Gaetan SEMET|fix(render): keep the preview fast on long runs and unclosed tags
+68292b260|Gaetan SEMET|test: keep the six stable campaign KPIs and record their margins
+985bd36e8|Gaetan SEMET|test: fit the performance campaign in 45 minutes and list its KPIs
+50dc839d6|Gaetan SEMET|docs: state the measured redraw time of an edited diagram in the changelog
+2fe7f5d46|Gaetan SEMET|perf(render): redraw an edited diagram on screen before the offscreen ones
+99fb2d839|dependabot[bot]|build: bump es-toolkit from 1.52.0 to 1.54.0
+b25bc32e2|Gaetan SEMET|docs: put a blank line before a requirements log heading
+5bcffb3b0|Gaetan SEMET|test: drop the map overlap check and record it as a known issue
+23f7dab81|Gaetan SEMET|docs: describe the okf-schema 0.20 requirements site in the delivery SwRS
+8d1f18c1d|Gaetan SEMET|test: check the delivery scenarios on the real okfreq site again
+1387db77d|Gaetan SEMET|test: build the old task item with one space in the repair test
+bf60fc125|Gaetan SEMET|fix(editor): keep every space after a task box when a comment thread is deleted
+81e1786b6|Gaetan SEMET|docs: name the pull request in the changelog line
+5dc592915|Gaetan SEMET|fix(editor): start a first-word comment on the word the reader selected
+06935b053|Gaetan SEMET|docs: keep the requirements log valid after a rebase
+b14728eaf|Gaetan SEMET|ci: comment on the issues a release closes
+1be4e091d|Gaetan SEMET|docs: name the pull request in the changelog line
+4ef3610c0|Gaetan SEMET|fix(render): keep a MyST comment's text inside its comment
+3ed0713cb|Gaetan SEMET|docs: explain each feature in the release notes guideline
+11aa137dd|Gaetan SEMET|docs: keep the requirements log valid after a rebase
+ee6c3ad67|Gaetan SEMET|docs: name the pull request in the changelog line
+c65c2bebd|Gaetan SEMET|fix(editor): strike a word between glued single tildes
+1971ce346|Gaetan SEMET|build: run detect-secrets in just check and document pinned digests
+bedfdac70|Gaetan SEMET|test: check a block's line after a comment change in the real Studio
+e4516b2a1|Gaetan SEMET|docs: name the pull request in the changelog line
+83312466f|Gaetan SEMET|docs: keep the requirements log valid after a rebase
+4611a8ae9|Gaetan SEMET|test: play consecutive comments in a real Studio window
+572676284|Gaetan SEMET|fix(editor): keep earlier comment threads valid after a new comment
+69a3126a5|Gaetan SEMET|docs: note the smoother comment grip drag in the changelog
+e2099325d|Gaetan SEMET|fix(render): keep a comment's highlight smooth while dragging a grip
+66d7ea18a|Gaetan Semet|test: fix canvas publication checks across CI platforms
+45380b62a|Gaetan Semet|fix: prepare and promote canvas builds in one release PR
+7a0542c66|Gaetan Semet|docs: link the canvas distribution pull request
+13af5f7c3|Gaetan Semet|fix: distribute the prebuilt Markdown Studio canvas

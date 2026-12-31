@@ -1,0 +1,221 @@
+L1 CR=['734'] PR=[922] | - feat: a comment can name a box, an arrow or a group of a PlantUML diagram kept in a `.puml` file too, as on 
+      75973dbb4 [922] feat(render): comment one element of a diagram kept in a .puml file
+L2 CR=['753'] PR=[914] | - feat: in reading mode, a double-click on a box or a labelled arrow of a Mermaid diagram written in the docum
+      370fe8d91 [914] feat(editor): edit a Mermaid label with a double-click
+L3 CR=['755'] PR=[921] | - fix: the frontmatter check now treats a field or schema name like a built-in member of an object (`construct
+      9a57a74cd [921] fix(frontmatter): judge fields named like object members as written
+L4 CR=['755'] PR=[921] | - chore: math is now rendered with KaTeX 0.19.4, and Vega charts with Vega 6.4.5 and vega-interpreter 2.3.5 (c
+      9a57a74cd [921] fix(frontmatter): judge fields named like object members as written
+L5 CR=['733'] PR=[906] | - feat: a comment can name a box, an arrow or a group of a PlantUML sequence, class, state, component, use cas
+      066a264f0 [] feat(render): comment one element of a PlantUML diagram
+L6 CR=['734'] PR=[922] | - fix: in the embedded Studio, `refresh()` now also draws again a PlantUML diagram whose included file changed
+      75973dbb4 [922] feat(render): comment one element of a diagram kept in a .puml file
+L7 CR=['752'] PR=[912] | - fix: a palette or slash menu action that inserts a sample block, with the caret in a list, a quote, a code, 
+      b0b3f5e03 [] fix(editor): insert a sample after the block that holds the caret
+L8 CR=['754'] PR=[919] | - fix: the Copilot canvas plugin now carries js-yaml 4.3.3 (it was 4.3.2), which fixes the advisory GHSA-2xrw-
+      42b333883 [919] build: update js-yaml past GHSA-2xrw-5p2q-h55j
+L9 CR=['751'] PR=[913] | - fix: with your own PlantUML JAR or command, more diagrams that would read a file outside the workspace folde
+      a9ca89d26 [913] fix(render): stop a long diagram line stalling the PlantUML preview
+L10 CR=['736'] PR=[908] | - fix: a closing context tag such as `</context>` no longer shows as text when its opening tag is written dire
+      9108e58b3 [908] fix(render): hide a closing context tag written under a paragraph
+L11 CR=['749'] PR=[905] | - fix: in a full Vega chart, a text mark with no colour of its own now takes the text colour of the theme inst
+      c2f9ebc88 [] fix(render): make Vega tree labels readable on dark themes
+L12 CR=['746'] PR=[901] | - fix: in edit mode, in front of a horizontal rule, the Delete block and move buttons of the insert bar now en
+      588bdf38b [] fix(editor): keep blocks intact on rule clicks and sample inserts
+L13 CR=['746'] PR=[901] | - fix: a palette or slash menu action that inserts a sample block, such as Collapsible, Table or Mermaid diagr
+      588bdf38b [] fix(editor): keep blocks intact on rule clicks and sample inserts
+L14 CR=['744'] PR=[903] | - fix: two crafted documents no longer stall or crash the preview (case 1: fences; case 2: emphasis), and two 
+      fe8faaf1a [903] fix(render): crafted documents no longer stall or crash the preview
+L15 CR=['732'] PR=[891] | - feat: a comment can name a box, an arrow or a group of a Mermaid diagram kept in a `.mmd` file, as on a diag
+      e88c84058 [] feat(render): comment an element of a diagram kept in a .mmd file
+L16 CR=['743'] PR=[897] | - fix: a file dropped on the preview and refused now says why in a short notice by the insertion bar, not only
+      cea3e07f6 [897] fix(editor): say on screen why a dropped file is refused
+L17 CR=['724'] PR=[876] | - fix: with your own PlantUML JAR or command, a diagram that reads a file outside the workspace folder through
+      27cd6f626 [876] fix: keep the PlantUML file check as strict as before
+L18 CR=['724'] PR=[876] | - fix: installing the agent plugin with Claude Code or Codex now takes the skills of the last release, not tho
+      9b7d6a33c [876] fix: serve the last release to Claude Code and Codex plugin installs
+L19 CR=['726'] PR=[885] | - perf: on a long document, Studio does less work after each keystroke: only the changed part is searched agai
+      0cb6e9ed0 [885] fix(render): show a picture added or removed in a long document
+L20 CR=['726'] PR=[885] | - fix: on a long document, a picture file added or removed now shows in the open preview while the text of its
+      0cb6e9ed0 [885] fix(render): show a picture added or removed in a long document
+L21 CR=['737'] PR=[890] | - fix: in a list, an Arabic or Hebrew item now has its bullet, number or box on the right, beside its text, in
+      4b1c57284 [] fix(render): put a right-to-left list bullet beside its text
+L22 CR=['735'] PR=[886] | - fix: a `{code-cell}` no longer shows a `+++` line above its code (commit 9576e5cb8, CR-735 a-code-cell-shows
+      9576e5cb8 [886] fix(render): show no +++ line above a code cell
+L23 CR=['731'] PR=[881] | - feat: a comment can name a box, an arrow or a group of a Mermaid sequence, class, state or ER diagram too, a
+      b3ebd250c [881] feat(render): comment an element of four more Mermaid diagrams
+L24 CR=['728'] PR=[874] | - perf: on a long document with many comment threads, listing the threads and adding a comment no longer freez
+      528ffc805 [] perf: keep VS Code free while comment threads are read
+L25 CR=['725'] PR=[873] | - perf: coming back to the preview no longer searches the whole workspace once for each wiki link in view, and
+      4c363421c [] perf: type in the find bar without reading the whole page again
+L26 CR=['730'] PR=[872] | - perf: in edit mode, placing the blank-line blocks no longer searches every block of the document for each ru
+      f526fb954 [872] perf: place blank-line blocks without searching every block
+L27 CR=['729'] PR=[877] | - perf: several smaller costs of the preview are gone, with the same pages: in the Auto width mode, the first 
+      363ad3455 [877] perf: remove six smaller costs of the preview and its host
+L28 CR=['729'] PR=[877] | - fix: a document with thousands of nested tags renders instead of failing: with unclosed `<div>`, `<span>` or
+      363ad3455 [877] perf: remove six smaller costs of the preview and its host
+L29 CR=['729'] PR=[877] | - fix: with no `comments.authorName`, a new comment is signed with the `user.name` of your global Git configur
+      363ad3455 [877] perf: remove six smaller costs of the preview and its host
+L30 CR=['717'] PR=[858] | - feat: Studio draws Mermaid diagrams with Mermaid 13 (it was Mermaid 12). What you may see change: labels are
+      b554c895b [858] fix(render): keep diagram text readable after the Mermaid upgrade
+L31 CR=['723'] PR=[866] | - fix: in the find bar, a Replace all that leaves the text as it was, by the same text or by `$&`, now makes t
+      188c20977 [866] fix: go to the first match after a Replace all that changes nothing
+L32 CR=['720'] PR=[861] | - feat: the new setting `markdownOkfSchemaStudio.preview.hiddenComments` hides the gray chips of the HTML comm
+      c055fb2f6 [861] feat(render): hide technical HTML comments listed by prefix
+L33 CR=['722'] PR=[864] | - fix: the preview checks the real place of a file dropped from the Explorer before reading its title: a disgu
+      9cad4e89c [864] fix(editor): check where a dropped file really is
+L34 CR=['722'] PR=[864] | - fix: a file or folder whose name starts with two dots, such as `..drafts`, is no longer taken as outside the
+      9cad4e89c [864] fix(editor): check where a dropped file really is
+L35 CR=['748'] PR=[904] | - fix: the same now holds for images, includes, links, frontmatter links and `conf.py`: a file or folder whose
+      46368e1f4 [904] fix: read files and folders whose name starts with two dots
+L36 CR=['721'] PR=[863] | - fix: in the find bar, a match you move to after Replace, once the new content is shown, now stays current wh
+      2567b41b6 [863] fix: keep the match you move to when Replace is answered late
+L37 CR=['719'] PR=[859] | - fix: what you copy or drag from the preview no longer carries the path of the document, and an exported page
+      adea5c41d [859] fix: keep local paths out of what is copied, dragged or exported
+L38 CR=['710'] PR=[848] | - fix: a GitHub alert between context tags no longer hides itself or the text after it: it renders in its pane
+      3564c36da [] fix(render): keep text visible around context tags and alerts
+L39 CR=['710'] PR=[848] | - fix: a `{csv-table}` with no `:header:` and no `:header-rows:` has no header row (commit 3564c36da, CR-710 w
+      3564c36da [] fix(render): keep text visible around context tags and alerts
+L40 CR=['710'] PR=[848] | - fix: a card of a grid shows its header above its title, as a card on its own does and as MyST does (commit 3
+      3564c36da [] fix(render): keep text visible around context tags and alerts
+L41 CR=['710'] PR=[848] | - fix: context tags in a list item with no blank line around their content are drawn as a panel, instead of be
+      3564c36da [] fix(render): keep text visible around context tags and alerts
+L42 CR=['710'] PR=[848] | - fix: context tags with no blank line around their content are drawn as a panel in an included document too, 
+      3564c36da [] fix(render): keep text visible around context tags and alerts
+L43 CR=['707'] PR=[849] | - fix: a review comment of a comments file now stays on its text when you type or paste lines at the start of 
+      95256abcd [] fix: keep review comments on their text and off edit buttons
+L44 CR=['707'] PR=[849] | - fix: in edit mode, a review comment around a whole block no longer highlights the buttons of the insert bar 
+      95256abcd [] fix: keep review comments on their text and off edit buttons
+L45 CR=['707'] PR=[849] | - Test-only: no behaviour change; three review requirements now say what the preview does (a resolved orphaned
+      c7eed1552 [849] docs: make three review requirements say what the preview does
+L46 CR=['705'] PR=[847] | - fix: after you type in a block in the preview, one Undo now takes back everything typed in that editing sess
+      88acf08d1 [] fix(editor): take back a whole block editing session with one Undo
+L47 CR=['704'] PR=[845] | - fix: with your own PlantUML JAR, diagrams are now drawn on a Linux machine whose display Java cannot open (a
+      7dabbed2c [] fix(render): draw with your own PlantUML JAR without a usable display
+L48 CR=['704'] PR=[845] | - fix: with animations on (the default), PlantUML, Excalidraw and draw.io diagrams now follow the theme button
+      3bd1e4899 [] fix(render): redraw diagrams when the toolbar theme button is used
+L49 CR=['703'] PR=[844] | - fix: after a window reload, the side preview comes back where you were reading, instead of a few lines earli
+      1b846272f [844] fix: bring a reloaded side preview back where you were reading
+L50 CR=['701'] PR=[843] | - perf: a very long line of `[^` or of `[`, and a very long citation key followed by a line break, no longer h
+      3c4322ff2 [843] perf: keep a very long line of brackets from holding the preview
+L51 CR=['698'] PR=[842] | - feat: in reading mode, click a box, an arrow or a subgraph of a Mermaid flowchart to comment on that element
+      056bb573c [842] feat(render): pick a flowchart element to comment it
+L52 CR=['700'] PR=[841] | - fix: the Copilot canvas no longer lets Copilot add a reply to a comment thread you have resolved; the reply 
+      b2d72fc16 [841] fix: refuse a Copilot reply to a comment thread you resolved
+L53 CR=['696'] PR=[837] | - feat: the preview shows a review thread on one box, arrow or subgraph of a Mermaid flowchart, highlighted in
+      100129415 [837] feat(render): show a comment on one element of a flowchart
+L54 CR=['694'] PR=[839] | - Test-only: `just perf-campaign` also times a keystroke on a generated document of about 400 render chunks, s
+      9bdf633ce [839] test: time a keystroke in a very large document in the campaign
+L55 CR=['693'] PR=[832] | - perf: some steps that read a very long line or a long run of labels no longer take a time that grows with th
+      e9cea7d4f [832] perf: read long lines and runs of labels in linear time
+L56 CR=['692'] PR=[830] | - perf: in edit mode, placing the blank-line blocks reads the page a fixed number of times, however many runs 
+      17f10de55 [830] perf: edit mode places blank-line blocks with fewer page reads
+L57 CR=['688'] PR=[820] | - fix: a chart could make an exported HTML file contact a remote server when it was opened, although no script
+      2ccccff6e [820] fix: keep an exported HTML file from contacting a remote server
+L58 CR=['687'] PR=[817] | - perf: typing in a document larger than the preview's caches (more than 256 chunks) no longer renders and san
+      44bab38ad [817] perf: keep typing fast in very large documents
+L59 CR=['686'] PR=[815] | - perf: a document with thousands of `(label)=` lines, or with one very long line of tags that are never close
+      87315de39 [815] perf: keep the preview quick with many labels or unclosed tags
+L60 CR=['685'] PR=[813] | - perf: in edit mode on a large document, an arrow key, Enter or Escape with no editor open, and a click on an
+      430a291d6 [] perf: keys and block clicks in large documents answer much faster
+L61 CR=['684'] PR=[819] | - fix: some lines of C# no longer hold up the preview: a line such as `f(var .var .var …` of 140 characters, o
+      98d52a9f2 [819] fix(render): colour every C# line in a fraction of a second
+L62 CR=['679'] PR=[802] | - fix: Replace in the find bar now shows the next match: the page scrolls to it and stays there when the conte
+      d24879a64 [802] fix: show the next match after Replace in the find bar
+L63 CR=['678'] PR=[801] | - fix: the colours of a code block no longer depend on how busy the machine is: part of a line could be left p
+      de52a4cf5 [801] fix(render): keep code block colours on a busy machine
+L64 CR=['677'] PR=[800] | - fix: closing the find bar or a confirmation or picker no longer scrolls the page back to what had the focus,
+      24afb542e [800] fix: keep the page in place when the focus moves or is given back
+L65 CR=['671'] PR=[793] | - fix: a review comment or reply is no longer lost when the document changes while you write it: a new comment
+      8a51fd970 [793] fix: keep review comments editable during concurrent changes
+L66 CR=['668'] PR=[786] | - perf: with the comment threads stored in the Markdown file itself, saving a comment on a large document with
+      9b233b07a [786] perf: save a comment faster with many threads in the Markdown
+L67 CR=['661'] PR=[780] | - perf: a diagram you edit while it is on screen is redrawn before the offscreen diagrams that were already wa
+      2fe7f5d46 [] perf(render): redraw an edited diagram on screen before the offscreen ones
+L68 CR=['666'] PR=[783] | - fix: long runs of spaces, digits, brackets or unclosed tags, and toctree glob patterns with many wildcards, 
+      ae0f09d9e [] fix(render): keep the preview fast on long runs and unclosed tags
+L69 CR=['665'] PR=[782] | - fix: a document with a crafted comment thread or SVG style no longer freezes the Studio or runs it out of me
+      2c71f88b9 [] fix: hostile comment threads and SVG styles no longer freeze Studio
+L70 CR=['656'] PR=[764] | - fix: the Strikethrough button on a word between two single tildes glued to the text, as in `5~10~20`, now st
+      c65c2bebd [] fix(editor): strike a word between glued single tildes
+L71 CR=['655'] PR=[770] | - fix: a Markdown comment line (`% text`) whose text held `-->` could end the comment early and let markup fro
+      4ef3610c0 [] fix(render): keep a MyST comment's text inside its comment
+L72 CR=['651'] PR=[760] | - fix: dragging the start or end grip of a comment on text now follows the pointer character by character, wit
+      e2099325d [760] fix(render): keep a comment's highlight smooth while dragging a grip
+L73 CR=['652'] PR=[761] | - fix: a new comment no longer breaks the comment thread written just before it: when the new passage opens th
+      572676284 [761] fix(editor): keep earlier comment threads valid after a new comment
+L74 CR=['653'] PR=[768] | - fix: a comment on the first word of a nested paragraph, list item, footnote, card or note, or on a word of a
+      5dc592915 [] fix(editor): start a first-word comment on the word the reader selected
+L75 CR=[] PR=[758] | - fix: marketplace installations of the Copilot plugin include the prebuilt Studio canvas; existing installati
+      45380b62a [758] fix: prepare and promote canvas builds in one release PR
+L76 CR=['663'] PR=[781] | - perf: on a large document, the comment box opens faster, and Save with many review threads is faster (2 MB: 
+      f2fe0bfdf [] perf: open the comment box and Save faster on large documents
+L77 CR=['667'] PR=[787] | - fix: the comment box now opens on a page that holds a `% comment` line, wherever the line is (the Comment bu
+      1a2297ed3 [787] fix: open the comment box on a page with a % comment line
+L78 CR=['675'] PR=[792] | - fix: searching the preview for text that is only in a folded section now scrolls to the match (the section u
+      03506bdaa [792] fix: keep the page on the match or block it was asked to show
+L79 CR=['689'] PR=[821] | - fix: the review skill and the Copilot canvas guide of the two skills now tell the agent that the content of 
+      bf85fcacd [821] fix: make the review skill ask before doing more than edit or reply
+L80 CR=['691'] PR=[826] | - fix: the Copilot canvas now tells Copilot, in the notification of a new comment and in the description of it
+      ab9bf227a [826] fix: tell Copilot what a canvas comment can ask it to do
+L81 CR=['713'] PR=[855] | - fix: in a Studio embedded in a web application, the undo, redo, select all and delete line keys now work in 
+      2bbbfd56d [855] fix(editor): apply the editing keys in an embedded Studio
+L82 CR=['708'] PR=[850] | - fix: following a link in the preview, or clicking one in edit mode, no longer scrolls the page to the top fi
+      4d89523e3 [] test: match two preview requirements to what the preview shows
+L83 CR=['708'] PR=[850] | - fix: closing the preview while the save dialog of **Export to HTML** is open no longer shows a false "Could 
+      780c0c279 [] test: walk every preview use case from start to end
+L84 CR=['712'] PR=[854] | - fix: after the properties table has been updated in place, as when you edit the frontmatter, the preview no 
+      b9c9ee7ce [] fix(render): keep the preview from reloading after a frontmatter edit
+L85 CR=['712'] PR=[854] | - fix: a frontmatter link that has the keyboard keeps it, with its tooltip, when the preview updates the prope
+      e349f3787 [] fix(render): keep a frontmatter link tooltip open across updates
+L86 CR=['709'] PR=[871] | - fix: in edit mode, Alt+ArrowUp or Alt+ArrowDown pressed in a table cell editor is no longer passed on to VS 
+      da0de58a7 [] docs: note the edit mode and copy fixes in the changelog
+L87 CR=['709'] PR=[871] | - fix: in edit mode, a block move that got no answer no longer leaves its insert bar marked as pending (commit
+      da0de58a7 [] docs: note the edit mode and copy fixes in the changelog
+L88 CR=['709'] PR=[871] | - fix: in edit mode, keyboard navigation no longer enters an included block held by an admonition or another c
+      da0de58a7 [] docs: note the edit mode and copy fixes in the changelog
+L89 CR=['709'] PR=[871] | - fix: a GitHub alert in a document with lone CR line endings is now rendered as an alert (commit da0de58a7, C
+      da0de58a7 [] docs: note the edit mode and copy fixes in the changelog
+L90 CR=['709'] PR=[871] | - fix: in edit mode, blank lines inside a code or math directive are no longer shown as blank-line blocks (com
+      da0de58a7 [] docs: note the edit mode and copy fixes in the changelog
+L91 CR=['709'] PR=[871] | - fix: rich text pasted as Markdown keeps the blank lines inside its code blocks (commit da0de58a7, CR-709 str
+      da0de58a7 [] docs: note the edit mode and copy fixes in the changelog
+L92 CR=['709'] PR=[871] | - fix: Inline code beside a lone backtick no longer writes a broken run of backticks; it now makes no edit (co
+      da0de58a7 [] docs: note the edit mode and copy fixes in the changelog
+L93 CR=['709'] PR=[871] | - fix: a copy of a selection inside, from or to the current side of a side-by-side card now puts its Markdown 
+      da0de58a7 [] docs: note the edit mode and copy fixes in the changelog
+L94 CR=['742'] PR=[898] | - perf: the first preview of a window opens with less waiting, mostly in a large workspace: the render thread 
+      20fbd9c68 [898] perf(vscode): show the first preview of a window sooner
+
+== PROBLEMS
+none
+
+== feat/fix/perf commits no line names (by sha)
+e6200bf9b [] PR-ON-NO-LINE fix(render): tighten the file-read check of PlantUML diagrams
+e9a756956 [] PR-ON-NO-LINE fix(render): draw a local copy of a PlantUML library again
+c506bd02a [] PR-ON-NO-LINE fix(render): harden the file-read check of PlantUML diagrams
+3212fe163 [914] PR-on-a-line fix(editor): keep a Mermaid label edit reliable right after a save
+dc84f3805 [906] PR-on-a-line fix(render): place a PlantUML box title where it is written
+c445f3d86 [912] PR-on-a-line fix(editor): keep a label line on the block that follows it
+704435746 [901] PR-on-a-line fix(editor): open the rule when a button symbol sits above it
+a703278e5 [876] PR-on-a-line fix: check more PlantUML forms that read a file, before the JAR starts
+32bf93d52 [] PR-ON-NO-LINE perf: reread less of a long document after each keystroke
+f097a0c83 [890] PR-on-a-line fix(render): keep the gap of an aligned figure in a right-to-left item
+f0f49a687 [] PR-ON-NO-LINE fix(render): copy the Markdown of the current side of a change card
+edbdfc1b0 [] PR-ON-NO-LINE fix(render): keep blank lines of code directives inside them
+c16ffb259 [] PR-ON-NO-LINE fix(render): render GitHub alerts with lone CR line endings
+f767f240b [] PR-ON-NO-LINE fix(editor): keep blank lines of code in pasted rich text
+dd829e932 [] PR-ON-NO-LINE fix(editor): do not break backticks with Inline code
+4d0ad5896 [] PR-ON-NO-LINE fix(editor): pass over included blocks inside containers
+4ec52414e [] PR-ON-NO-LINE fix(editor): clear the pending mark of a move that got no answer
+c04f63efd [] PR-ON-NO-LINE fix(editor): keep the move shortcut inside a table cell editor
+0a66ec228 [] PR-ON-NO-LINE perf: check wiki links without searching again at each return
+cc508ae46 [] PR-ON-NO-LINE fix(render): keep diagrams readable in forced colours
+3007a67e2 [] PR-ON-NO-LINE feat(render): draw diagrams with Mermaid 13
+dd52f50e5 [] PR-ON-NO-LINE fix(vscode): no false export error when the preview is closed early
+59d62919c [] PR-ON-NO-LINE fix(render): keep your place when following a link from the preview
+3706cc2c3 [] PR-ON-NO-LINE fix(editor): keep an autosave when the editor is hidden meanwhile
+84ede90e0 [] PR-ON-NO-LINE fix(render): keep diagrams in step when the theme is switched quickly
+d4c13296e [] PR-ON-NO-LINE fix: a hostile comment list no longer runs Studio out of memory
+bf60fc125 [] PR-ON-NO-LINE fix(editor): keep every space after a task box when a comment thread is deleted
+13af5f7c3 [758] PR-on-a-line fix: distribute the prebuilt Markdown Studio canvas
