@@ -1,0 +1,119 @@
+
+## 1 unevaluatedProperties, undeclared constructor
+  schema: "anyOf: [{properties: {type: {}, a: {}}}]\nunevaluatedProperties: false"  frontmatter: "constructor: 1"
+  base validator: valid=true
+  base preview  : schema=true errors=0 warnings=0 []
+  head validator: valid=false
+  head preview  : schema=true errors=1 warnings=0 ["doc: error must NOT have unevaluated properties"]
+
+## 1 control: undeclared field zzz
+  schema: "anyOf: [{properties: {type: {}, a: {}}}]\nunevaluatedProperties: false"  frontmatter: "zzz: 1"
+  base validator: valid=false
+  base preview  : schema=true errors=1 warnings=0 ["doc: error must NOT have unevaluated properties"]
+  head validator: valid=false
+  head preview  : schema=true errors=1 warnings=0 ["doc: error must NOT have unevaluated properties"]
+
+## 2 const, value with a field toString
+  schema: "properties: {v: {const: {a: 1}}}"  frontmatter: "v: {toString: 1}"
+  base validator: THROWS a.toString is not a function
+  base preview  : schema=true errors=1 warnings=0 ["doc: error Schema validation failed to run: a.toString is not a function"]
+  head validator: valid=false
+  head preview  : schema=true errors=1 warnings=0 ["v: error must be equal to constant"]
+
+## 2 enum, value with a field toString
+  schema: "properties: {v: {enum: [{a: 1}]}}"  frontmatter: "v: {toString: 1}"
+  base validator: THROWS a.toString is not a function
+  base preview  : schema=true errors=1 warnings=0 ["doc: error Schema validation failed to run: a.toString is not a function"]
+  head validator: valid=false
+  head preview  : schema=true errors=1 warnings=0 ["v: error must be equal to one of the allowed values"]
+
+## 3 uniqueItems, __proto__ twice
+  schema: "properties: {v: {type: array, items: {type: string}, uniqueItems: true}}"  frontmatter: "v: [__proto__, __proto__]"
+  base validator: valid=true
+  base preview  : schema=true errors=0 warnings=0 []
+  head validator: valid=false
+  head preview  : schema=true errors=1 warnings=0 ["v: error must NOT have duplicate items (items ## 1 and 0 are identical)"]
+
+## 4 not + $dynamicRef + const, value the const does not name
+  schema: "$id: http://example.test/dyn\nproperties:\n  a: {$dynamicAnchor: node, type: string}\n  b: {not: {$dynamicRef: '#node', const: refused}}"  frontmatter: "a: x\nb: allowed"
+  base validator: valid=false
+  base preview  : schema=true errors=1 warnings=0 ["b: error must NOT be valid"]
+  head validator: valid=true
+  head preview  : schema=true errors=0 warnings=0 []
+
+## 4 not + $dynamicRef + const, value the const names
+  schema: "$id: http://example.test/dyn\nproperties:\n  a: {$dynamicAnchor: node, type: string}\n  b: {not: {$dynamicRef: '#node', const: refused}}"  frontmatter: "a: x\nb: refused"
+  base validator: valid=false
+  base preview  : schema=true errors=1 warnings=0 ["b: error must NOT be valid"]
+  head validator: valid=false
+  head preview  : schema=true errors=1 warnings=0 ["b: error must NOT be valid"]
+
+## 5 required: [constructor], not written
+  schema: "required: [constructor]"  frontmatter: "a: 1"
+  base validator: valid=true
+  base preview  : schema=true errors=0 warnings=0 ["missing: constructor"]
+  head validator: valid=false
+  head preview  : schema=true errors=1 warnings=0 ["constructor: error Required field \"constructor\" is missing.","missing: constructor"]
+
+## 6 properties.constructor {type: string}, not written
+  schema: "properties: {constructor: {type: string}}"  frontmatter: "a: 1"
+  base validator: valid=false
+  base preview  : schema=true errors=1 warnings=0 ["constructor: error must be string"]
+  head validator: valid=true
+  head preview  : schema=true errors=0 warnings=0 []
+
+## 7 $ref to a missing definition constructor
+  schema: "$defs: {}\nproperties: {a: {$ref: '#/$defs/constructor'}}"  frontmatter: "a: 1"
+  base validator: valid=true
+  base preview  : schema=true errors=0 warnings=0 []
+  head validator: THROWS can't resolve reference #/$defs/constructor from id #
+  head preview  : schema=true errors=1 warnings=0 ["doc: error Schema validation failed to run: can't resolve reference #/$defs/constructor from id #"]
+
+## 7 control: $ref to a missing definition nothing
+  schema: "$defs: {}\nproperties: {a: {$ref: '#/$defs/nothing'}}"  frontmatter: "a: 1"
+  base validator: THROWS can't resolve reference #/$defs/nothing from id #
+  base preview  : schema=true errors=1 warnings=0 ["doc: error Schema validation failed to run: can't resolve reference #/$defs/nothing from id #"]
+  head validator: THROWS can't resolve reference #/$defs/nothing from id #
+  head preview  : schema=true errors=1 warnings=0 ["doc: error Schema validation failed to run: can't resolve reference #/$defs/nothing from id #"]
+
+## 8 written __proto__ named by properties
+  schema: "properties: {__proto__: {type: string}}"  frontmatter: "__proto__: 1"
+  base validator: THROWS schema is invalid: data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean
+  base preview  : schema=true errors=1 warnings=0 ["doc: error Schema validation failed to run: schema is invalid: data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean"]
+  head validator: valid=false
+  head preview  : schema=true errors=1 warnings=0 ["__proto__: error must be string"]
+
+## 8 written __proto__ named by dependentRequired
+  schema: "dependentRequired: {__proto__: [a]}"  frontmatter: "__proto__: 1"
+  base validator: THROWS schema is invalid: data/dependentRequired/0 must be array
+  base preview  : schema=true errors=1 warnings=0 ["doc: error Schema validation failed to run: schema is invalid: data/dependentRequired/0 must be array"]
+  head validator: valid=false
+  head preview  : schema=true errors=1 warnings=0 ["a: error must have property a when property __proto__ is present"]
+
+## 8 written __proto__ named by dependencies
+  schema: "dependencies: {__proto__: [a]}"  frontmatter: "__proto__: 1"
+  base validator: THROWS schema is invalid: data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be array, data/dependencies/0 must match a schema in anyOf
+  base preview  : schema=true errors=1 warnings=0 ["doc: error Schema validation failed to run: schema is invalid: data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be array, data/dependencies/0 must match a schema in anyOf"]
+  head validator: valid=false
+  head preview  : schema=true errors=1 warnings=0 ["a: error must have property a when property __proto__ is present"]
+
+## 9 schema key __proto__ under dependencies
+  schema: "dependencies: {__proto__: [a]}"  frontmatter: "a: 1"
+  base validator: THROWS schema is invalid: data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be array, data/dependencies/0 must match a schema in anyOf
+  base preview  : schema=true errors=1 warnings=0 ["doc: error Schema validation failed to run: schema is invalid: data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be object,boolean, data/dependencies/0 must be array, data/dependencies/0 must match a schema in anyOf"]
+  head validator: valid=true
+  head preview  : schema=true errors=0 warnings=0 []
+
+## 9 schema key __proto__ holding a schema, under properties
+  schema: "properties: {__proto__: {type: string}}"  frontmatter: "a: 1"
+  base validator: THROWS schema is invalid: data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean
+  base preview  : schema=true errors=1 warnings=0 ["doc: error Schema validation failed to run: schema is invalid: data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean, data/properties/type must be object,boolean"]
+  head validator: valid=true
+  head preview  : schema=true errors=0 warnings=0 []
+
+## regression: $ref into allOf/0 and a $defs name
+  schema: "$defs: {s: {type: string}}\nallOf: [{properties: {a: {$ref: '#/$defs/s'}}}]\nproperties: {b: {$ref: '#/allOf/0/properties/a'}}"  frontmatter: "a: 1\nb: 2"
+  base validator: valid=false
+  base preview  : schema=true errors=2 warnings=0 ["b: error must be string","a: error must be string"]
+  head validator: valid=false
+  head preview  : schema=true errors=2 warnings=0 ["b: error must be string","a: error must be string"]

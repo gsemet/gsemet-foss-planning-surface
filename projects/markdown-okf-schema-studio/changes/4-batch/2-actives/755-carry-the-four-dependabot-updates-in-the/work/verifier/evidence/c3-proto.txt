@@ -1,0 +1,6 @@
+base schema object handed to the validator, properties.__proto__ {type: string}: valid=true
+base schema file text through resolveSchemaRefs, {"properties":{"__proto__":false}}: valid=true
+base schema file text through resolveSchemaRefs, {"properties":{"__proto__":{"type":"string"}}}: THROWS schema is invalid: data/properties/type must be object,boolean, data/properties/type must 
+head schema object handed to the validator, properties.__proto__ {type: string}: valid=false
+head schema file text through resolveSchemaRefs, {"properties":{"__proto__":false}}: valid=false
+head schema file text through resolveSchemaRefs, {"properties":{"__proto__":{"type":"string"}}}: valid=false

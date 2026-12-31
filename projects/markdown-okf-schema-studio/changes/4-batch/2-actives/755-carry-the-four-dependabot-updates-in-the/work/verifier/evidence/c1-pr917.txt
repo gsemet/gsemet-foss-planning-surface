@@ -1,0 +1,18 @@
+== gh pr diff 917, package.json
+-    "katex": "^0.19.1",
++    "katex": "^0.19.4",
+-    "vega": "6.4.4",
+-    "vega-interpreter": "2.3.4",
++    "vega": "6.4.6",
++    "vega-interpreter": "2.3.6",
+-    "@stryker-mutator/core": "10.2.0",
++    "@stryker-mutator/core": "10.3.0",
+-    "ajv": "^8.20.0",
++    "ajv": "^8.21.0",
+== #917 head and events
+head 79c8a19352cd2ef80c6fde24cbb35b515d9402a8 state OPEN
+head_ref_force_pushed 2026-12-31T10:50:37Z
+PR 921 created 2026-12-31T11:02:54Z
+== PR head package.json and lock
+    "vega": "6.4.5",
+    "vega-interpreter": "2.3.5",

@@ -1,0 +1,25 @@
+== new test file bundled with origin/main sources
+✖ a field named like a built-in member of an object is judged like any other
+✖ a value holding toString or valueOf is compared with const and enum, and __proto__ can be a duplicate
+✖ a keyword beside a $dynamicRef that passes applies under not
+✖ required, properties and dependencies see only the fields the document holds
+✖ a field named constructor that holds an object is equal to the same value
+✖ a reference, an anchor or a format named like a built-in member is looked up like any other
+✖ a written __proto__ field is checked by the rules a schema declares for that name
+✖ a schema file keeps a key named __proto__ through the resolution of its references
+ℹ tests 8
+ℹ pass 0
+ℹ fail 8
+✖ failing tests:
+== same file compiled from the head (out/)
+✔ a field named like a built-in member of an object is judged like any other
+✔ a value holding toString or valueOf is compared with const and enum, and __proto__ can be a duplicate
+✔ a keyword beside a $dynamicRef that passes applies under not
+✔ required, properties and dependencies see only the fields the document holds
+✔ a field named constructor that holds an object is equal to the same value
+✔ a reference, an anchor or a format named like a built-in member is looked up like any other
+✔ a written __proto__ field is checked by the rules a schema declares for that name
+✔ a schema file keeps a key named __proto__ through the resolution of its references
+ℹ tests 8
+ℹ pass 8
+ℹ fail 0
