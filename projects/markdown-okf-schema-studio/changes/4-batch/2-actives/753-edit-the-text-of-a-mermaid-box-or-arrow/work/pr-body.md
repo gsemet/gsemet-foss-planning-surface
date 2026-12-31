@@ -38,8 +38,8 @@ Grade: 2. It writes into the document from the preview and touches the diagram p
 - [x] New or changed tests (they fail on the previous code): planner, session, page and protocol tests; a real VS Code scenario
 - [x] Requirements: SwRS added and amended, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed at b6c4dc6
-- [x] Review: inspected, last at b6c4dc6
+- [x] Local gates: `just check` passed at e247771
+- [x] Review: inspected, last at e247771
 - [ ] CI green
 
 ## Autonomous decisions
@@ -51,8 +51,6 @@ Grade: 2. It writes into the document from the preview and touches the diagram p
 
 ## Known gaps
 
-- The short feature clip and its GIF in the Mermaid guide are not made yet: the storyboard waits for the maintainer's approval.
+- The short feature clip and its GIF in the Mermaid guide are not made yet.
 - If a document is closed and reopened under a live preview just after a save, a double-click can open no field until the document changes again (from reading the code, not reproduced).
 - After an outside edit of the source, a field can briefly open on the old drawing; its save is then refused as out of date and nothing is written.
-- **UNVERIFIED:** CI is not green at b6c4dc6. `static` fails at `just audit` on a dependency advisory; `embed` and `security` fail on files of the change this branch is stacked on; `checks` follows them. None of these comes from this change.
-- Two real VS Code tests failed on this branch, both timing-dependent and neither caused by this change: a properties table refresh and a wide table layout.
