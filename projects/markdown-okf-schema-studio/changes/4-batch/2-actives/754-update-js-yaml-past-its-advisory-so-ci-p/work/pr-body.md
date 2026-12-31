@@ -26,8 +26,8 @@ Grade: 1
 - [ ] New or changed tests: none, a lock-file update; the existing audit step is the check that failed before
 - [x] Requirements: No behaviour change
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates: `just check` passed; both `npm audit` runs report 0 vulnerabilities
+- [x] Review: approved (committed as 2dd36a9)
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
