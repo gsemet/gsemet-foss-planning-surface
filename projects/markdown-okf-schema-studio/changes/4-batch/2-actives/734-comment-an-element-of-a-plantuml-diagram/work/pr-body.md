@@ -17,7 +17,8 @@ flowchart LR
 
 - In reading mode, a click on an element picks it. A click beside every element, or a Ctrl or Cmd click, opens the file.
 - Sequence, class, state, component, use case and deployment diagrams, in every form that shows a file.
-- What an included file or a macro brings is not pickable. An include is read next to the `.puml` file.
+- What an included file or a macro brings is not pickable with the built-in engine (with your own JAR, a box from an
+  included file may be, and the comment lands on the box of that name). An include is read next to the `.puml` file.
 - Proven with the built-in engine only. No real PlantUML JAR or `plantuml` command was run; with one, a click can land
   on a neighbouring element.
 
@@ -31,17 +32,20 @@ flowchart LR
 - Fixed: lines above `@startuml` were listed as elements although the engine draws none of them, also in a diagram
   written in the document.
 - Fixed: in the embeddable Studio, `refresh()` left a PlantUML drawing stale after a file it includes changed.
-- Changed assertions, each because a `.puml` file now offers elements: the two "offers nothing" lists of the PlantUML
-  pick and session tests, the "file of another kind" case of the Mermaid pick test (now a draw.io file), and one
+- Changed assertions, each because a `.puml` file now offers elements: the "offers nothing" list of the PlantUML pick
+  test, the stored-thread reading test of the core (a thread on a `.puml` file is now looked for in the render), the "file of another kind" case of the Mermaid pick test (now a draw.io file), and one
   marker check made to fit both forms.
+
+- The user pages for PlantUML and review comments, the CFM 0.2 draft, the two agent skills and the glossary describe
+  comments on the elements of a `.puml` diagram.
 
 ## Impacts
 
 The reviewer gets an outline and a **Comment** button on the elements of a `.puml` diagram. A plain click on an element
 no longer opens the file.
 
-The same diagram written in the document (top) and kept in a `.puml` file (bottom). The pictures were taken before the
-branch was rebased; they still show what this change does.
+The same diagram written in the document (top) and kept in a `.puml` file (bottom). Before is the base without this change, after is this
+change at 9f0ce51 (pictures carried from 23e14bb, before the branch was rebased).
 
 | | Before | After |
 | --- | --- | --- |
@@ -60,7 +64,7 @@ Grade: 2
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Changelog: two user-facing lines under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at 40d536d, before the last rebase.
 - [x] Review: approved at 9f0ce51.
 - [x] CI green: every pull request check passes at 9f0ce51.
@@ -77,7 +81,7 @@ Grade: 2
 ## Known gaps
 
 - No real PlantUML JAR or `plantuml` command was run. A test program stands in.
-- The real VS Code run at 9f0ce51 is not green. Only `acceptance (lifecycle-sync)` failed (run 52994796051), in a test
+- The real VS Code run at 9f0ce51 is not green. Only `acceptance (lifecycle-sync)` failed, and the `report` and `checks` jobs that follow it (run 52994796051), in a test
   this change does not touch; `main` has shown the same failure (run 52261775744). The `.puml` steps passed.
 - The first visual job has little time to spare. It took 11 minutes 24 seconds of its 12 at 9f0ce51.
 - `just check` was not run again after the last rebase. The pull request checks cover that head.
