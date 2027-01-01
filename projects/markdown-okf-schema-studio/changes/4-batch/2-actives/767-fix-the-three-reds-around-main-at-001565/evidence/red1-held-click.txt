@@ -1,0 +1,15 @@
+probes/held-click.js, walk harness on 001565767, Node 24.22.2, Chromium. "held" = ms between press and release.
+
+without the fix (STUDIO_FIX unset)
+typed=true  held=0   -> otter opened: true;  saved: true;  (new page)
+typed=true  held=20  -> otter opened: false; saved: true;  mousedown on A(otter), link top 340 | mouseup on P, link top 295 | click on MAIN
+typed=true  held=150 -> otter opened: false; saved: true;  (same three events)
+typed=false held=0   -> otter opened: false; saved: false; (same three events)
+typed=false held=20  -> otter opened: false; saved: false; (same three events)
+typed=false held=150 -> otter opened: false; saved: false; (same three events)
+
+with the fix injected in the page (STUDIO_FIX=1)
+typed=true and typed=false, held=0, 20, 150 -> otter opened: true, 6 of 6
+
+second mechanism, seen with a temporary log line in the compiled host (out/, removed), held 6, 8, 12 ms:
+DROPPED previewLink: message revision 1 request 1; stage revision 2 request 2

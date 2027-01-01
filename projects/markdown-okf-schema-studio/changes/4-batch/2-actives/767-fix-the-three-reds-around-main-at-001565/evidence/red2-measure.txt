@@ -1,0 +1,20 @@
+Tying "many pages", JAR, on 001565767, Node 24.22.2, Windows.
+
+idle (probes/growth.js JAR, 5 runs per size)
+size | min ms | min ns/unit | runs with a gc | gc ms per run (mean)
+2048 | 2.7 | 1300 | 5/5 | 0.4
+8192 | 9.7 | 1181 | 3/5 | 1.1
+16384 | 22.1 | 1346 | 4/5 | 2.9
+32768 | 48.8 | 1488 | 5/5 | 8.9
+65536 | 117.5 | 1793 | 5/5 | 24.3
+131072 | 279.5 | 2132 | 5/5 | 68.5
+
+one core shared with a busy loop (probes/helper.js real 10; "old" = helper at HEAD, "new" = proposed)
+JAR old: FAIL 443 ms at size 65536, 38 ms at a quarter of it
+JAR old: FAIL 182 ms at size 32768, 10 ms at a quarter of it   (and 187/10, 186/10)
+failed of 20: old 4, new 0     (an earlier run of the same command: old 14, new 0)
+the test file itself, same contention: "123 ms at size 32768, 7 ms at a quarter of it" (CI: 102 and 11)
+
+quadratic reading, new helper (helper.js square 3): 3 of 3 FAIL
+  184 ms at size 65536, 46 ms for four readings at a quarter of it
+simulated time-sliced core (helper.js fake): linear old FAIL, linear new pass, quadratic old FAIL, quadratic new FAIL

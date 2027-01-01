@@ -1,0 +1,9 @@
+CI run 53169563544, job 164648376450, frames of the last lookup (expected request 2):
+  index.html                                   no preview content
+  fake.html  root version 1, requestId 1       other request id   (visible: the id is read only after isVisible)
+  fake.html  root version 1, requestId 2       hidden
+
+probes/swap-race.js: the swap code of pre/index.html of VS Code 1.151.0, run unchanged in Chromium, three turns, same result each:
+race    : load of page 1 700 ms, of page 2 400 ms, page 2 assigned after 500 ms -> active-frame rid=1 visible | pending-frame rid=2 hidden
+control : load of page 1   0 ms, of page 2 400 ms, page 2 assigned after 500 ms -> active-frame rid=2 visible
+(the hidden pending frame is still there 3 s after the second assignment)
