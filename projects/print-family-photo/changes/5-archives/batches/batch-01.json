@@ -2,16 +2,252 @@
   "schema": 1,
   "batch": "batch-01",
   "number": 1,
-  "state": "running",
+  "state": "closed",
   "opened": "2026-12-19T17:05:27Z",
-  "closed": null,
+  "closed": "2027-01-01T22:49:21Z",
   "mode": "stack",
   "steering": "foreman",
   "host": "t3code",
   "budget_usd": null,
-  "cost_usd": null,
-  "cost_unpriced": {},
-  "crs": [],
-  "cost_receipt": null,
-  "report": null
+  "cost_usd": 16.6177,
+  "cost_unpriced": {
+    "unknown: a Driver's thread: not in T3 Code's store": 2,
+    "unknown: an agent's thread: not in T3 Code's store": 31
+  },
+  "crs": [
+    {
+      "cr": "CR-101",
+      "title": "iOS app: Photos-like grid, multi-select, dated print preview, AirPrint",
+      "result": "merged",
+      "archive": "5-archives/261220-1746-101-ios-app-browse-recent-photos-open-one-pr",
+      "pr": null,
+      "rounds": 7,
+      "cost_usd": null,
+      "cost_unpriced": {
+        "unknown: a Driver's thread: not in T3 Code's store": 2,
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-20T17:46:29Z",
+      "shipped": null,
+      "version": null,
+      "times": {
+        "segments": [
+          {
+            "state": "working",
+            "from": "2026-12-19T17:52:34Z",
+            "to": "2026-12-20T17:46:29Z"
+          }
+        ],
+        "rounds": [
+          {
+            "n": 1,
+            "coder_at": "2026-12-19T18:00:20Z",
+            "inspector_at": "2026-12-19T18:31:13Z"
+          },
+          {
+            "n": 2,
+            "coder_at": "2026-12-19T18:32:39Z",
+            "inspector_at": "2026-12-19T18:34:51Z"
+          },
+          {
+            "n": 3,
+            "coder_at": "2026-12-19T21:39:09Z",
+            "inspector_at": "2026-12-19T22:00:35Z"
+          },
+          {
+            "n": 4,
+            "coder_at": "2026-12-19T23:53:30Z",
+            "inspector_at": null
+          },
+          {
+            "n": 5,
+            "coder_at": "2026-12-20T00:17:11Z",
+            "inspector_at": "2026-12-20T00:55:26Z"
+          },
+          {
+            "n": 6,
+            "coder_at": "2026-12-20T08:47:29Z",
+            "inspector_at": "2026-12-20T10:16:17Z"
+          },
+          {
+            "n": 7,
+            "coder_at": "2026-12-20T14:04:04Z",
+            "inspector_at": null
+          }
+        ],
+        "verifier_at": null,
+        "verdict": null,
+        "verdict_at": null,
+        "runs": [
+          {
+            "start": "2026-12-19T17:52:34Z",
+            "end": "2026-12-20T17:46:29Z",
+            "result": null,
+            "steps": [
+              {
+                "kind": "investigator",
+                "round": null,
+                "start": "2026-12-19T17:59:00Z"
+              },
+              {
+                "kind": "coder",
+                "round": 1,
+                "start": "2026-12-19T18:00:20Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-19T18:31:13Z"
+              },
+              {
+                "kind": "coder",
+                "round": 2,
+                "start": "2026-12-19T18:32:39Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-19T18:34:51Z"
+              },
+              {
+                "kind": "rebase",
+                "round": null,
+                "start": "2026-12-19T18:36:08Z"
+              },
+              {
+                "kind": "coder",
+                "round": 3,
+                "start": "2026-12-19T21:39:09Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-19T22:00:35Z"
+              },
+              {
+                "kind": "coder",
+                "round": 4,
+                "start": "2026-12-19T23:53:30Z"
+              },
+              {
+                "kind": "coder",
+                "round": 5,
+                "start": "2026-12-20T00:17:11Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-20T00:55:26Z"
+              },
+              {
+                "kind": "coder",
+                "round": 6,
+                "start": "2026-12-20T08:47:29Z"
+              },
+              {
+                "kind": "inspector",
+                "round": null,
+                "start": "2026-12-20T10:16:17Z"
+              },
+              {
+                "kind": "coder",
+                "round": 7,
+                "start": "2026-12-20T14:04:04Z"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "cost_receipt": {
+    "steering": {
+      "label": "Foreman",
+      "usd": 16.62,
+      "calls": 483,
+      "unpriced": {},
+      "wakes": 174,
+      "context_avg": 178264
+    },
+    "drivers": [
+      {
+        "type": "T3 Code task",
+        "usd": 0.0,
+        "calls": 0,
+        "unpriced": {
+          "unknown: a Driver's thread: not in T3 Code's store": 2,
+          "unknown: an agent's thread: not in T3 Code's store": 31
+        }
+      }
+    ],
+    "split": [
+      {
+        "part": "steering",
+        "usd": 16.62,
+        "calls": 483,
+        "unpriced": {}
+      },
+      {
+        "part": "drivers",
+        "usd": 0.0,
+        "calls": 0,
+        "unpriced": {
+          "unknown: a Driver's thread: not in T3 Code's store": 2,
+          "unknown: an agent's thread: not in T3 Code's store": 31
+        }
+      },
+      {
+        "part": "workers",
+        "usd": 0.0,
+        "calls": 0,
+        "unpriced": {}
+      }
+    ],
+    "models": [
+      {
+        "model": "claude-sonnet-5-5",
+        "calls": 445,
+        "usd": 14.31,
+        "unpriced": 0
+      },
+      {
+        "model": "claude-opus-5-5",
+        "calls": 38,
+        "usd": 2.31,
+        "unpriced": 0
+      }
+    ],
+    "unknown": [
+      "a Driver's thread: not in T3 Code's store",
+      "an agent's thread: not in T3 Code's store"
+    ],
+    "outside": {
+      "grill": {
+        "usd": 1.2501,
+        "calls": 25,
+        "unpriced": {}
+      },
+      "steering": {
+        "usd": 64.1451,
+        "calls": 767,
+        "unpriced": {}
+      }
+    },
+    "shares": {
+      "orchestration": {
+        "pct": null,
+        "floor": false,
+        "cause": "calls not priced"
+      },
+      "chief": {
+        "pct": null,
+        "floor": false,
+        "cause": "calls not priced"
+      }
+    }
+  },
+  "report": "batch-01.md"
 }
