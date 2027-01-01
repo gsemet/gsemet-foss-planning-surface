@@ -80,7 +80,6 @@ The project already handles the other leftovers of `out/` this way (`out/reports
   (`just site`) writes the same folder, so the `.vscodeignore` line is needed either way.
 - The stages, order and cleaning of `just preflight`, `ci-static` and `ci-security`.
 - The release workflow and the CI jobs, which do not have the failure.
-- `out/requirements-chunks/` (question 1).
 
 ## Evidence
 
@@ -99,12 +98,11 @@ The project already handles the other leftovers of `out/` this way (`out/reports
 - **C5**: `just requirements-lint` passes with the updated `SwRS-MDOKFSTUDIO-DELIV-031`.
 - **C6**: the pull request CI is green at the final head.
 
-## Questions for the Site Manager
+## Added scope: `out/requirements-chunks/` (Site Manager, 2027-01-01)
 
-1. `out/requirements-chunks/` has the same gap: `.vscodeignore` has no line for it, and the packaging
-   tool lists its files (checked in a scratch folder with the current `.vscodeignore`). On Linux and
-   macOS, a full `just preflight` writes it in `ci-viewer-graph` before `ci-acceptance` packages the
-   VSIX, so from the code that run should fail the same check; this was not run. On Windows those
-   stages are skipped, so the request's "done when" does not need it. Should this change also add
-   `out/requirements-chunks/**`, with the same tests and requirement lines, or does it get its own
-   change request? As written, it is left out.
+The same gap exists for `out/requirements-chunks/`. Add `out/requirements-chunks/**` to
+`.vscodeignore`, with the same treatment everywhere this document does it for `out/site-cards/**`:
+`LEFTOVERS` in `builtPackage.test.ts`, the required patterns and the removed-line case of
+`package-contract.test.ts`, S3 and S4 of `SwRS-MDOKFSTUDIO-DELIV-031`, and C3.
+
+No open question.
