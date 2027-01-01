@@ -24,11 +24,22 @@ sequenceDiagram
 - The host finds the file from the document, reads it under the include rules and refuses a file with unsaved changes.
 - Only the label changes: line endings, byte order mark, frontmatter, directives and comments are kept.
 - Comment threads on the element are updated in the Markdown document, as a separate undo step of that document.
+- The user guide (`docs/user/mermaid.md`) describes the edit of a `.mmd` diagram.
 - Fix found on the way: a `.mmd` file starting with a byte order mark above a frontmatter gave no element, so it could not be commented either.
 
 ## Impacts
 
 VS Code only: the embedded web Studio and the Copilot canvas show no field. With comments hidden or turned off, a click opens the file as before.
+
+A double-click on the box "Collect" of a diagram kept in `flow.mmd`, before (e4756f3) and after (7129685):
+
+| Before: no field | After: the field |
+| --- | --- |
+| ![Before: the box is picked for a comment, no field opens](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/5729e0108b79d07abd5d284de3afdb6705151c3b/before-1-double-click.png) | ![After: a field over the box holds "Collect"](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/5729e0108b79d07abd5d284de3afdb6705151c3b/after-1-double-click.png) |
+
+After Enter, the file holds the new text and the diagram shows it (7129685):
+
+![The diagram redrawn with the box "Gather"](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/5729e0108b79d07abd5d284de3afdb6705151c3b/after-3-written.png)
 
 ## Blast radius
 
@@ -40,12 +51,12 @@ Grade: **2**. The edit writes a second file of the workspace, and the change tou
 
 ## Test plan
 
-- [x] New or changed tests (the tests of the new behaviour fail on the previous code where checked; the cases expecting no field would pass there by nature)
+- [x] New or changed tests (the tests of the new behaviour at 7129685 fail on e4756f3 where checked; the cases expecting no field would pass there by nature)
 - [x] Requirements: SwRS added and updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one `feat:` and one `fix:` line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` on the rebased head: every step passed but the release tests, where a pinned list of test files lacked the new one; fixed, and that test file rerun passes. The full `just check` was not run again
-- [x] Review
-- [ ] CI green
-- [ ] Real VS Code scenario (heavy CI jobs, not run locally)
+- [x] Local gates: `just check` on the rebased head: every step passed but the release tests, where a pinned list of test files lacked the new one; fixed, and that test file rerun passes. The full `just check` was not run again; the CI static, static-unit and security jobs pass at 7129685
+- [x] Review (approved, committed as 7129685)
+- [x] CI green: every check that ran on the pull request passes at 7129685
+- [x] Real VS Code scenario: passed in heavy CI run 53157265542 at 7129685
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
