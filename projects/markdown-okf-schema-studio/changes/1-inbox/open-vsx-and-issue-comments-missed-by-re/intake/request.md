@@ -1,0 +1,3 @@
+# Open VSX and issue comments missed by release 1.19.0
+
+Release 1.19.0 was published on the Marketplace and GitHub but not on Open VSX (Eclipse outage, run 53119946121, https://github.com/EclipseFdn/open-vsx.org/issues/18256). The owner: it goes with the next release. Check at the next release that Open VSX publishes; the 'Released in' comments of the issues 1.19.0 closes were never posted (job comment-issues skipped).
