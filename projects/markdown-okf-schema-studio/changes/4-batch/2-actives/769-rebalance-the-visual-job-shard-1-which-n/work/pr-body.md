@@ -6,12 +6,12 @@ The first visual test job ran close to its 12 minute limit and was sometimes can
 
 The page tests of three PlantUML features (element pick, ties, diagrams drawn by the host) move from the first visual job to the fourth, which had the most room.
 
-| Visual job | Before | After (estimate from earlier runs) |
-| --- | --- | --- |
-| 1 | 575 s to over 720 s | 463 to 561 s |
-| 2 | 558 to 591 s | unchanged |
-| 3 | 384 to 415 s | unchanged |
-| 4 | 385 to 412 s | 538 to 547 s |
+| Visual job (limit 720 s) | Before | After: pull request run | After: full run |
+| --- | --- | --- | --- |
+| 1 | 575 s to over 720 s | 471 s | 535 s |
+| 2 | 558 to 591 s | 568 s | 522 s |
+| 3 | 384 to 415 s | 388 s | 427 s |
+| 4 | 385 to 412 s | 561 s | 518 s |
 
 ## Changes
 
@@ -36,10 +36,10 @@ Grade: 1
 - [x] Changelog: no user-facing change
 - [x] Local gates: `just check` passed at b0dbc46
 - [x] Review: committed as b0dbc46
-- [ ] CI green
+- [x] CI green: the pull request run and a full run (real VS Code jobs included) passed at b0dbc46
 
 ## Known gaps
 
-The second visual job, unchanged here, is now the longest one (558 to 591 s against 720 s).
+The second visual job, unchanged here, and the fourth take up to 568 s and 561 s of the 720 s limit in the two runs at b0dbc46.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
