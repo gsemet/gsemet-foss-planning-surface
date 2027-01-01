@@ -1,0 +1,3 @@
+# Study: what chantier can learn from cookout
+
+Study of https://github.com/mattpocock/cookout (the user's words: "lance une session pour l'instant dédiée a l'etude de https://github.com/mattpocock/cookout"). Study only, for now: no change to chantier, no batch, no PR. Question proposed by the Chief of Staff, not yet confirmed by the user: what can chantier learn from or reuse of cookout, and would it do better than what chantier has for messages between sessions, questions that wait for the user, waking an idle session, and the Board?
