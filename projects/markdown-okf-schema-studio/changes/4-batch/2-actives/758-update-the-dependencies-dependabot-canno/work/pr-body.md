@@ -2,6 +2,8 @@
 
 Some dependencies are held at an old version by a package that depends on them, so Dependabot's own runs fail on them. This pull request moves them forward with overrides: KaTeX, lodash-es and minimatch in the npm locks, and docutils in the Python lock.
 
+This pull request sits on top of #929, which goes in first.
+
 ## Deliverables
 
 | Package | Where | Before | After | Held back by |
@@ -9,7 +11,7 @@ Some dependencies are held at an old version by a package that depends on them, 
 | `katex` (ships) | root, direct | 0.19.4 | 0.19.8 | nothing |
 | `katex` | root, under `@excalidraw/mermaid-to-excalidraw` | 0.16.47 | 0.19.8, one copy | `mermaid` 11.17.2 asks for `^0.16.47` |
 | `lodash-es` | root, under `langium` | 4.17.21 | 4.18.1, one copy | `chevrotain` 11.0.3 asks for 4.17.21 |
-| `minimatch` | root | 10.2.6 | 11.0.33 | `@stryker-mutator/core` and `@vscode/vsce` ask for the 10 line |
+| `minimatch` | root | 10.2.6 | 11.0.33 | `@stryker-mutator/core` and `@vscode/vsce` ask for `minimatch` 10 |
 | `minimatch` | `.github/release-tools` | 10.2.6 | 11.0.33 | `@vscode/vsce` |
 | `docutils` | `uv.lock`, group `docs` | 0.22.4 | 0.23.2 | `sphinx` 9.1.1 asks for `<0.23` |
 
@@ -44,8 +46,8 @@ Grade: 2
 - [x] New or changed tests: the release test of the publish tools' overrides includes `minimatch`
 - [x] Requirements: no behaviour change
 - [x] Changelog: one line under `## Unreleased`
-- [x] Local gates: `just check` passed at 2da4168; `just sphinx-check` (304 tests) and `just security-scan` passed on the same changes before the commit
-- [x] Review: passed on the changes committed as 2da4168
+- [x] Local gates: `just check`, `just sphinx-check` (304 tests) and `just security-scan` passed on these changes before the rebase onto the Vega and packaging updates; not run again since, the CI judges the head
+- [x] Review: passed at fa32268
 - [ ] CI green
 
 ## Autonomous decisions

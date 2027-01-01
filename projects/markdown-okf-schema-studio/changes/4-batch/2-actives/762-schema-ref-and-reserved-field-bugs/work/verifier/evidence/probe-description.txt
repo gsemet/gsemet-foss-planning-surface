@@ -1,0 +1,9 @@
+## self-main-has-x
+  base: extra[] red=Schema validation failed to run: schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean
+  head: extra[must be string] red=none
+## anchor-noslash-then-whole
+  base: a[] b[] red=Schema validation failed to run: can't resolve reference # from id #
+  head: a[] b[] red=Schema validation failed to run: reference "#nm" resolves to more than one schema
+## anchor-in-whole-file-main-has-x
+  base: a[] red=none
+  head: a[] red=Schema validation failed to run: reference "#nm" resolves to more than one schema
