@@ -1,0 +1,5 @@
+fix(editor): keep a directive open around an inserted code block
+
+Inserting a code block inside a directive no longer closes the directive.
+
+Assisted-by: Claude:Sonnet-5.6
