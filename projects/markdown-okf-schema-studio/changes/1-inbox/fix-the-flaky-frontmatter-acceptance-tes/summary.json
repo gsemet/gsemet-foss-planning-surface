@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Confirm the frontmatter acceptance test no longer races (fm-001-s2)",
+  "summary": "The timing race of fm-001-s2 is already fixed on main by CR-756 (PR 924, in 1.19.0), and its CI job is green since. No code change is left and no PR is opened. Open question: close this CR as a duplicate, or run the short check.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "331ec9d45b14e1fe51ef1a8af16b03446e21a1bb494010e31d55aff543f7bba2",
+    "02-answers.md": "af27d069d169f1b2965cc882552651f04e47765601d068e8511a4bb5508d4bf3",
+    "03-change-spec.md": "4ad1ed30ff67ce792b43a1daf2859bbc49a131eacc74a72f0c6720263bec1f26",
+    "intake/request.md": "af272a22644481bde6722b8937d1da91f5ea24dbedcdfc297e1be4c58fddac61"
+  },
+  "summarized": "2027-01-01T09:58:04Z"
+}
