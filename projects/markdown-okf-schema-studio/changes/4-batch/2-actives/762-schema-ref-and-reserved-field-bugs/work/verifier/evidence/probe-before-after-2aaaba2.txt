@@ -1,0 +1,144 @@
+## C1-bad
+  base: found=true extra<unknown>[] links= RED(1): schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, 
+  head: found=true extra<number "A count.">[E:must be integer] links=
+## C1-good
+  base: found=true extra<number>[] links= RED(1): schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, 
+  head: found=true extra<number "A count.">[] links=
+## C1-enum-link
+  base: found=true pick<unknown>[] links= go<unknown>[] links= RED(1): schema is invalid: data/properties/pick must be object,boolean, data/properties/pick must be object,boolean, data/properties/pick must be object,boolean, dat
+  head: found=true pick<enum enums=red,blue>[E:must be equal to one of the allowed values] links= go<text>[] links=valid
+## C2-whole-last
+  base: found=true a<unknown>[] links= b<unknown>[] links= c<unknown>[] links= w<unknown>[] links= RED(1): schema is invalid: data/properties/a must be object,boolean, data/properties/a must be object,boolean, data/properties/a must be object,boolean, data/propert
+  head: found=true a<number>[E:must be integer] links= b<checkbox>[E:must be boolean] links= c<number>[E:must be integer] links= w<unknown>[E:must be integer] links=
+## C2-whole-first
+  base: found=true w<unknown>[] links= a<unknown>[] links= b<unknown>[] links= c<unknown>[] links= RED(1): can't resolve reference #/$defs/x from id #
+  head: found=true w<unknown>[E:must be integer] links= a<number>[E:must be integer] links= b<checkbox>[E:must be boolean] links= c<number>[E:must be integer] links=
+## C3-escapes
+  base: found=true p<unknown>[] links= q<unknown>[] links= r<unknown>[] links= RED(1): schema is invalid: data/properties/p must be object,boolean, data/properties/p must be object,boolean, data/properties/p must be object,boolean, data/propert
+  head: found=true p<number>[E:must be integer] links= q<checkbox>[E:must be boolean] links= r<number>[E:must be number] links=
+## C4-missing
+  base: found=true extra<unknown>[] links= other<text>[] links= RED(1): schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, 
+  head: found=true extra<unknown>[] links= other<text>[] links= RED(1): can't resolve reference missing-definition:base.yaml#/$defs/nope from id #
+## C4-missing-main-has-same
+  base: found=true extra<unknown>[] links= RED(1): schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, 
+  head: found=true extra<unknown>[] links= RED(1): can't resolve reference missing-definition:base.yaml#/$defs/nope from id #
+## C4-constructor
+  base: found=true extra<unknown>[] links= other<text>[] links= RED(1): schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, 
+  head: found=true extra<unknown>[] links= other<text>[] links= RED(1): can't resolve reference missing-definition:base.yaml#/$defs/constructor from id #
+## C4-constructor-main-has-same
+  base: found=true extra<unknown>[] links= RED(1): schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, 
+  head: found=true extra<unknown>[] links= RED(1): can't resolve reference missing-definition:base.yaml#/$defs/constructor from id #
+## C4-percent
+  base: found=true extra<unknown>[] links= other<text>[] links= RED(1): schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, 
+  head: found=true extra<unknown>[] links= other<text>[] links= RED(1): can't resolve reference missing-definition:base.yaml#/$defs/%zz from id #
+## C4-percent-main-has-same
+  base: found=true extra<unknown>[] links= RED(1): schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, 
+  head: found=true extra<unknown>[] links= RED(1): can't resolve reference missing-definition:base.yaml#/$defs/%zz from id #
+## C4-self-by-file
+  base: found=true extra<unknown>[] links= RED(1): schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, 
+  head: found=true extra<unknown>[] links= RED(1): can't resolve reference #/$defs/x from id #
+## C4-self-by-pointer
+  base: found=true extra<unknown>[] links= RED(1): schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, 
+  head: found=true extra<unknown>[] links= RED(1): can't resolve reference #/$defs/x from id #
+## C4-self-direct
+  base: found=true extra<unknown>[] links= RED(1): schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, 
+  head: found=true extra<unknown>[] links= RED(1): can't resolve reference #/$defs/x from id #
+## C4-self-mutual
+  base: found=true extra<unknown>[] links= RED(1): schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, 
+  head: found=true extra<unknown>[] links= RED(1): can't resolve reference #/$defs/x from id #
+## C9-def-main-no-y
+  base: found=true extra<unknown>[] links= RED(1): schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, 
+  head: found=true extra<number>[E:must be integer] links=
+## C9-def-nested-main-no-y
+  base: found=true extra<unknown>[] links= RED(1): schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, 
+  head: found=true extra<unknown>[E:must be integer] links=
+## C9-whole-main-no-y
+  base: found=true extra<unknown>[] links= RED(1): can't resolve reference #/$defs/y from id #
+  head: found=true extra<unknown>[E:must be integer] links=
+## C9-third-def-main-no-y
+  base: found=true extra<unknown>[] links= RED(1): schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, 
+  head: found=true extra<number>[E:must be integer] links=
+## C9-third-whole-main-no-y
+  base: found=true extra<unknown>[] links= RED(1): can't resolve reference #/$defs/y from id #
+  head: found=true extra<unknown>[E:must be integer] links=
+## C9-whole-rootid-main-no-y
+  base: (same as head)
+  head: found=true extra<unknown>[E:must be integer] links=
+## C9-def-main-other-y
+  base: found=true extra<unknown>[] links= RED(1): schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, 
+  head: found=true extra<number>[E:must be integer] links=
+## C9-def-nested-main-other-y
+  base: found=true extra<unknown>[] links= RED(1): schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, 
+  head: found=true extra<unknown>[E:must be integer] links=
+## C9-whole-main-other-y
+  base: found=true extra<unknown>[E:must be boolean] links=
+  head: found=true extra<unknown>[E:must be integer] links=
+## C9-third-def-main-other-y
+  base: found=true extra<unknown>[] links= RED(1): schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, 
+  head: found=true extra<number>[E:must be integer] links=
+## C9-third-whole-main-other-y
+  base: found=true extra<unknown>[E:must be boolean] links=
+  head: found=true extra<unknown>[E:must be integer] links=
+## C9-whole-rootid-main-other-y
+  base: (same as head)
+  head: found=true extra<unknown>[E:must be integer] links=
+## C9-whole-is-schema
+  base: (same as head)
+  head: found=true v<unknown>[E:must be integer] links=
+## C9-missing-def-main-has-y
+  base: found=true extra<unknown>[] links= RED(1): schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, 
+  head: found=true extra<unknown>[] links= RED(1): can't resolve reference missing-definition:#/$defs/y from id #
+## C9-missing-whole-main-has-y
+  base: found=true extra<unknown>[E:must be boolean] links=
+  head: found=true extra<unknown>[] links= RED(1): can't resolve reference missing-definition:#/$defs/y from id #
+## C9-missing-rootid-main-has-y
+  base: (same as head)
+  head: found=true extra<unknown>[] links= RED(1): can't resolve reference #/$defs/y from id urn:probe:base
+## C10-main-pointer
+  base: found=true m<unknown>[] links= extra<unknown>[] links= n<checkbox>[] links= RED(1): schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, 
+  head: found=true m<unknown>[E:must be boolean] links= extra<number>[E:must be integer] links= n<checkbox>[] links=
+## C10-main-pointer-whole
+  base: found=true extra<unknown>[E:must be boolean] links= m<unknown>[E:must be boolean] links=
+  head: found=true extra<unknown>[E:must be integer] links= m<unknown>[E:must be boolean] links=
+## C5-noslash-one
+  base: (same as head)
+  head: found=true a<number>[E:must be number] links=
+## C5-noslash-many
+  base: found=true a<number>[] links= b<unknown>[] links= c<unknown>[] links= RED(1): can't resolve reference #$defs/y from id #
+  head: found=true a<number>[E:must be integer] links= b<checkbox>[E:must be boolean] links= c<number>[E:must be number] links=
+## C5-cycle
+  base: (same as head)
+  head: found=true a<unknown>[] links= RED(1): can't resolve reference # from id #
+## C5-whole-twice
+  base: (same as head)
+  head: found=true a<number>[] links= b<unknown>[] links= RED(1): can't resolve reference # from id #
+## C5-missing-file
+  base: (same as head)
+  head: found=true a<unknown>[] links= RED(1): can't resolve reference # from id #
+## C5-missing-file-fragment
+  base: (same as head)
+  head: found=true a<unknown>[] links= RED(1): can't resolve reference #/$defs/x from id #
+## C5-refused
+  base: (same as head)
+  head: found=true a<unknown>[] links= RED(1): can't resolve reference #/$defs/x from id # info=["warning: Schema reference \"../x.yaml#/$defs/x\" leaves the schema folder and was not read."]
+## C5-sibling-keyword
+  base: (same as head)
+  head: found=true a<unknown "d">[] links= RED(1): can't resolve reference base.yaml#/$defs/x from id #
+## C6-all
+  base: tooltip="findings/t.md\nname: nv\nconstructor: cv\ntoString: tv" excerpt="nv; cv; tv"
+  head: tooltip="findings/t.md\nname: nv\n__proto__: pv\nconstructor: cv\ntoString: tv" excerpt="nv; pv; cv; tv"
+## C6-absent
+  base: (same as head)
+  head: tooltip="findings/t.md\nname: nv\nconstructor: cv\ntoString: tv" excerpt="nv; cv; tv"
+## C6-mapping
+  base: (same as head)
+  head: tooltip="findings/t.md\nname: nv\nconstructor: cv\ntoString: tv" excerpt="nv; cv; tv"
+## C7-below-id
+  base: found=true extra<unknown>[] links= RED(1): schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, 
+  head: found=true extra<number>[E:must be integer] links=
+## C7-nested-id
+  base: (same as head)
+  head: found=true extra<unknown>[E:must be integer] links=
+## C7-hash-and-name
+  base: (same as head)
+  head: found=true extra<unknown>[] links= RED(1): can't resolve reference # from id #
