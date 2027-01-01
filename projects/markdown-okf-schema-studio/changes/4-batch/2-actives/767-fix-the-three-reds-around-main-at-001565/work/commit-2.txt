@@ -1,0 +1,6 @@
+test: keep the linear-time check steady on a busy machine
+
+A reading that grows linearly is no longer reported as superlinear because
+the machine running the tests is shared.
+
+Assisted-by: Claude:Sonnet-5.6

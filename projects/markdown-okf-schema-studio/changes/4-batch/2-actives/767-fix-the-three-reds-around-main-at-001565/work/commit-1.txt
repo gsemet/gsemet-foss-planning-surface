@@ -1,0 +1,6 @@
+fix(editor): follow a link pressed while a block editor is open
+
+Pressing a link in the preview with a block or table cell editor open now
+saves the edit and opens the link, instead of sometimes ignoring the click.
+
+Assisted-by: Claude:Sonnet-5.6
