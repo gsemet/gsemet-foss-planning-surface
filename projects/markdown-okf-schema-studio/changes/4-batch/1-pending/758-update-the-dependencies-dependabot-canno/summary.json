@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Update the dependencies Dependabot cannot update by itself",
+  "summary": "Specification written, no blocking question: katex 0.19.8, lodash-es 4.18.1, minimatch 11.0.33, docutils 0.23.2, wcmatch 13.0.2 and mcp 1.30.0 through overrides; pillow is already at its newest release. Merges only after the v1.19.0 release is done.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "af27d069d169f1b2965cc882552651f04e47765601d068e8511a4bb5508d4bf3",
+    "03-change-spec.md": "bd5b86810ced6d64d2b23621e1b31cee00369be6b2beafa86e9c85adab3a50a8",
+    "intake/request.md": "601a278e73d18f2b41c22de0705e557d9c28c31c7e728d2279e7f76e61abcb22"
+  },
+  "summarized": "2027-01-01T09:53:38Z"
+}
