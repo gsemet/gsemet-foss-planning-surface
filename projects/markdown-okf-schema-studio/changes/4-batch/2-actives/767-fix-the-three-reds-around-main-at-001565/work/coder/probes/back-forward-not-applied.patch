@@ -1,0 +1,87 @@
+diff --git a/src/page/modules/historyControls.ts b/src/page/modules/historyControls.ts
+index 048cf0a3e..0334aed66 100644
+--- a/src/page/modules/historyControls.ts
++++ b/src/page/modules/historyControls.ts
+@@ -1,3 +1,5 @@
++import { keepOpenEditorFocus } from "./linkNavigation";
++
+ export interface HistoryControlsContext {
+   documentId: string;
+   revision: number;
+@@ -36,6 +38,13 @@ export function installHistoryControls(
+   };
+   back?.addEventListener("click", () => go("back"));
+   next?.addEventListener("click", () => go("forward"));
++  // @implements_req SwRS-MDOKFSTUDIO-EDIT-033
++  // Only the left button clicks a button: its press keeps the focus of an open editor.
++  for (const button of [back, next]) {
++    button?.addEventListener("mousedown", (event) => {
++      if (event.button === 0) keepOpenEditorFocus(document, event);
++    });
++  }
+   return {
+     apply(state) {
+       if (back) back.disabled = state.canBack !== true;
+diff --git a/src/page/modules/linkNavigation.ts b/src/page/modules/linkNavigation.ts
+index 337e4b989..2529c9674 100644
+--- a/src/page/modules/linkNavigation.ts
++++ b/src/page/modules/linkNavigation.ts
+@@ -94,6 +94,17 @@ export function applyLinkHint(document: Document, link: Element, kind: string, t
+ /** The most targets whose hint the page remembers; the host answers one per target of a link in view. */
+ const MAX_KNOWN_HINTS = 2048;
+ 
++// @implements_req SwRS-MDOKFSTUDIO-EDIT-033
++/**
++ * Called on the press of a control that navigates. A press that takes the focus from an open editor
++ * makes it save before the click: the editor chrome leaves and the control can move from under the
++ * pointer, or the click posts an older render the host drops. The press keeps the focus instead; the
++ * click then saves, then navigates.
++ */
++export function keepOpenEditorFocus(document: Document, press: Event): void {
++  if (document.querySelector("[data-sphinx-preview-block-editor]")) press.preventDefault();
++}
++
+ export function installLinkNavigation(
+   document: Document,
+   window: Window & typeof globalThis,
+@@ -198,6 +209,13 @@ export function installLinkNavigation(
+     if (beforeNavigate && !request.startsWith("#")) beforeNavigate(navigate);
+     else navigate();
+   };
++  // @implements_req SwRS-MDOKFSTUDIO-EDIT-033
++  // A press on a link that navigates keeps the focus of an open editor; a press that edits does not.
++  document.addEventListener("mousedown", (event) => {
++    if (event.button > 1 || (event.button === 0 && editsInstead?.(event))) return;
++    const link = event.target instanceof Element ? event.target.closest(selector) : undefined;
++    if (link?.getAttribute("data-sphinx-preview-navigation")) keepOpenEditorFocus(document, event);
++  });
+   document.addEventListener("click", activate);
+   document.addEventListener("auxclick", activate);
+   document.addEventListener("keydown", (event) => {
+diff --git a/test/page/runtimeEditorFlush.test.ts b/test/page/runtimeEditorFlush.test.ts
+index 3d1f79694..4dd35ae48 100644
+--- a/test/page/runtimeEditorFlush.test.ts
++++ b/test/page/runtimeEditorFlush.test.ts
+@@ -278,6 +278,22 @@ test("CR 025: Back with an untouched editor open posts only the navigation", ()
+   assert.deepEqual(messageTypesSince(harness, before), ["previewHistoryGo"]);
+ });
+ 
++// @tests_req SwRS-MDOKFSTUDIO-EDIT-033#S5
++test("CR 767: with an editor open, the press on Back or Forward keeps the focus in the editor", () => {
++  const harness = createRuntimeHarness();
++  const pressKeepsFocus = (target: RuntimeElement, button = 0): boolean => {
++    let prevented = false;
++    target.dispatch("mousedown", { button, preventDefault: () => { prevented = true; } });
++    return prevented;
++  };
++  assert.equal(pressKeepsFocus(harness.backButton), false, "no editor is open: the press stays as it is");
++  openBlockEditorWithSource(harness);
++  for (const [name, target] of [["Back", harness.backButton], ["Forward", harness.nextButton]] as const) {
++    assert.equal(pressKeepsFocus(target), true, `the press on ${name} keeps the focus`);
++    assert.equal(pressKeepsFocus(target, 2), false, `a context menu press on ${name} is left alone`);
++  }
++});
++
+ // @tests_req SwRS-MDOKFSTUDIO-EDIT-033#S3
+ // @tests_req SwRS-MDOKFSTUDIO-EDIT-033#S4
+ test("CR 025: a host flush request saves the open editor first, then answers", () => {
