@@ -31,12 +31,12 @@ flowchart LR
 - A JAR or command diagram with an include that cannot be read (standard library, URL, missing file) offers no box and no group.
 - No new file is read and the file-read refusals do not change.
 
-A diagram of a dozen messages drawn after a class diagram, before (e4756f3) and after (95112cb):
+A diagram of a dozen messages drawn after a class diagram, before (e4756f3) and after at 6fa6bb7 (carried from 95112cb):
 
 ![Before: the sequence is drawn as class boxes](https://github.com/user-attachments/assets/8cc97092-c248-49cd-bfd6-862d8026c4c7)
 ![After: it is drawn as a sequence](https://github.com/user-attachments/assets/6f72ab10-b230-4ef9-8366-194788ffa078)
 
-A participant first written after `newpage`, before (e4756f3) and after (95112cb):
+A participant first written after `newpage`, before (e4756f3) and after at 6fa6bb7 (carried from 95112cb):
 
 ![Before: no pick outline on Depot](https://github.com/user-attachments/assets/649bf429-23e1-4860-bcfa-f252cef210db)
 ![After: Depot can be picked](https://github.com/user-attachments/assets/ff2afa7e-6910-4991-b18d-a5ad0bdbed32)
@@ -56,7 +56,7 @@ Grade: 2. The PlantUML renderer, its include reader and the page's element tying
 ## Known gaps
 
 - With the built-in engine, a link written in a branch is offered only when nothing else in the source can draw a link (no include, call, loop, association class, variable or defined name), even if the branch is true. The engine writes no line on a link, so nothing says which text drew it. Such a link was offered before.
-- The real-JAR walk case of the include rule is skipped in CI, whose JAR (PlantUML 1.2020.02) writes no element mark the page reads. It passed in one local run at 95112cb (before a clean rebase) with the unmodified PlantUML 1.2026.10 JAR (installed with scoop, removed afterwards).
+- The real-JAR walk case of the include rule is skipped in CI, whose JAR (PlantUML 1.2020.02) writes no element mark the page reads. It passed in one local run at 6fa6bb7 (carried from 95112cb) with the unmodified PlantUML 1.2026.10 JAR (installed with scoop, removed afterwards).
 - A JAR that counts lines in another way can still shift a click, as before.
 
 ## Test plan
