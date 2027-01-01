@@ -1,0 +1,8 @@
+bar exit 1 svg chars 0 graphics-symbol 0 Error: Invalid function parameter value: axisticks.scale
+groupedBar exit 1 svg chars 0 graphics-symbol 0 Error: Invalid function parameter value: axisticks.scale
+line exit 1 svg chars 0 graphics-symbol 0 Error: Invalid function parameter value: axisticks.scale
+area exit 1 svg chars 0 graphics-symbol 0 Error: Invalid function parameter value: axisticks.scale
+arc exit 0 svg chars 1940 graphics-symbol 3 Error: Invalid function parameter value: legendentries.scale
+facet exit 0 svg chars 3022 graphics-symbol 1 Error: Invalid function parameter value: axisticks.scale
+expr exit 1 svg chars 0 graphics-symbol 0 Error: Invalid function parameter value: axisticks.scale
+vegaRect exit 1 svg chars 0 graphics-symbol 0 Error: Invalid function parameter value: axisticks.scale
