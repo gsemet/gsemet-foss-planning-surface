@@ -478,16 +478,48 @@ async function types() {
   }
 }
 
+async function offered(t) {
+  const texts = new Set();
+  await hoverFind(t, 0, async () => {}, async (where) => {
+    await doubleClickAt(t, where);
+    if (await fields(t)) texts.add(await t.page.inputValue(INPUT));
+    return false;
+  });
+  return [...texts].sort();
+}
+
+async function parity() {
+  const charts = {
+    "sequence.mmd": "sequenceDiagram\n  participant A as Stored\n  participant B as Kept\n  A->>B: sends\n",
+    "class.mmd": "classDiagram\n  class A[\"Stored\"]\n  class B\n  A --> B : sends\n",
+    "state.mmd": "stateDiagram-v2\n  state \"Stored\" as A\n  A --> B : sends\n",
+    "er.mmd": "erDiagram\n  A[Stored] ||--o{ B : sends\n",
+  };
+  for (const [name, chart] of Object.entries(charts)) {
+    if (process.argv[5] && !process.argv[5].split(",").includes(name)) continue;
+    await check(`C1/C9 ${name}: the file offers the field texts the same diagram written in the document offers`, async () => {
+      const inline = await session(`\`\`\`{mermaid}\n${chart}\`\`\`\n`, {});
+      const written = await offered(inline);
+      await done(inline);
+      const file = await session(`![D](${name})\n`, { [name]: chart });
+      const kept = await offered(file);
+      await done(file);
+      assert.deepEqual(kept, written);
+      return `both: ${JSON.stringify(kept)}`;
+    });
+  }
+}
+
 async function hosts() {
   const documentText = "# T\n\n```{mermaid} flow.mmd\n```\n";
   const matrix = [
     ["VS Code, comments shown", {}, false, true],
     ["VS Code, comments hidden with the Comments button", {}, true, false],
     ["VS Code, preview.showComments off", { configuration: { showComments: false } }, false, false],
-    ["a host that saves no file (web Studio, Copilot canvas: capabilities.save false)", { save: false }, false, false],
+    ["a host that saves no file (web Studio, Copilot canvas: capabilities.save false)", { save: false }, false, false, "pick"],
   ];
-  for (const [name, options, hide, field] of matrix) {
-    await check(`C10 ${name}: ${field ? "field, file written" : "no field, click opens the file"}`, async () => {
+  for (const [name, options, hide, field, keeps] of matrix) {
+    await check(`C10 ${name}: ${field ? "field, file written" : keeps ? "no field, click picks the element as before" : "no field, click opens the file"}`, async () => {
       const t = await session(documentText, { "flow.mmd": CHART }, options);
       if (hide) {
         await t.page.dispatchEvent("[data-sphinx-preview-comments-toggle]", "click");
@@ -501,7 +533,8 @@ async function hosts() {
         assert.equal(result.answer.ok, true);
         assert.equal(t.read("flow.mmd").toString(), CHART.replace("A[Stored]", "A[Host]"));
       } else {
-        assert.ok((await links(t)) > before, "previewLink sent");
+        if (keeps) assert.equal(await t.page.locator("button[data-okf-comment-create=\"element\"]").count(), 1, "element picked");
+        else assert.ok((await links(t)) > before, "previewLink sent");
         assert.equal(t.read("flow.mmd").toString(), CHART);
       }
       const note = `diagramFileEdit=${t.context.diagramFileEdit} showComments=${t.context.showComments} previewLink=${await links(t)}`;
@@ -515,7 +548,7 @@ async function hosts() {
   fs.mkdirSync(flowRoot, { recursive: true });
   browser = await chromium.launch();
   try {
-    for (const group of [forms, bytesAndThreads, shownTwice, refusals, types, hosts]) {
+    for (const group of [forms, bytesAndThreads, shownTwice, refusals, types, parity, hosts]) {
       if (process.argv[4] && !process.argv[4].split(",").includes(group.name)) continue;
       log(`== ${group.name}`);
       await check(`${group.name} ran`, group);
