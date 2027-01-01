@@ -10,3 +10,5 @@ plain vega-util copies 29 versions 2.2.0 2.1.6 2.1.7
 plain vega-scale copies 9 versions 8.2.0 8.1.7
 plain vega-scenegraph copies 5 versions 5.4.0 5.3.5
 plain nested vega paths 40
+mixed install vega-util copies 23 versions 2.2.0 2.1.7
+vega 6.4.6 published 2026-12-28T09:05:15.588Z ; 6.5.0 published 2026-12-31T01:35:46.835Z
