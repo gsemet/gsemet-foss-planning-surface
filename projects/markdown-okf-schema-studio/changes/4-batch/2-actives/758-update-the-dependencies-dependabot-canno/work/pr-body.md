@@ -31,7 +31,7 @@ Not moved:
 
 Maths is now rendered with KaTeX 0.19.8. No other change of the shipped packages: of the packages the built extension carries, only KaTeX moved, and the VSIX holds the same file names as the one built from the base.
 
-**UNVERIFIED:** no visual change in formulas. The visual tests of the pull request CI judge it.
+No visual change: the visual tests, formulas included, pass at a7448c0 with the reference pictures unchanged.
 
 ## Blast radius
 
@@ -44,9 +44,9 @@ Grade: 2
 - [x] New or changed tests: the release test of the publish tools' overrides includes `minimatch`
 - [x] Requirements: no behaviour change
 - [x] Changelog: one line under `## Unreleased`
-- [x] Local gates: `just check`, `just sphinx-check` (304 tests) and `just security-scan` passed on these changes before the rebase onto the Vega and packaging updates; not run again since, the CI judges the head
+- [x] Local gates: `just sphinx-check` (304 tests), the release tests (18) and both `uv pip check` passed at a7448c0; the full `just check` ran before the branch was rebased, and the CI covers the head
 - [x] Review: passed at a7448c0 (carried from fa32268)
-- [ ] CI green
+- [x] CI green at a7448c0, heavy jobs included (one acceptance job passed on its second attempt)
 
 ## Autonomous decisions
 
@@ -55,6 +55,7 @@ Grade: 2
 ## Known gaps
 
 - `just mutation-core` does not run: its checker's self-test fails to load `typescript/unstable/sync` with the locked TypeScript 7.1.2, which this change does not move. So `minimatch` 11 in Stryker is not verified by a mutation score; a probe run without the checker selected the expected file, then stopped on a failing test of the initial run.
+- An acceptance test can time out waiting for the preview to render; it passed on a re-run.
 - The publication with the new `minimatch` is only proved by a real release.
 
 ## Internal references
