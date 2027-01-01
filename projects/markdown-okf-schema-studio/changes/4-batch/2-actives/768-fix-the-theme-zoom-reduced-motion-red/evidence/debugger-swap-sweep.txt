@@ -1,0 +1,9 @@
+# VS Code 1.151.1 pre/index.html, headless Chromium; columns: probe output
+case: load of page 1 700 ms, of page 2 400 ms, page 2 assigned after 500 ms -> active-frame rid=1 visible | pending-frame rid=2 hidden
+case: load of page 1 0 ms, of page 2 400 ms, page 2 assigned after 500 ms -> active-frame rid=2 visible
+case: load of page 1 150 ms, of page 2 400 ms, page 2 assigned after 100 ms -> active-frame rid=2 visible
+case: load of page 1 400 ms, of page 2 400 ms, page 2 assigned after 100 ms -> active-frame rid=2 visible
+case: load of page 1 700 ms, of page 2 0 ms, page 2 assigned after 500 ms -> active-frame rid=2 visible
+case: load of page 1 700 ms, of page 2 400 ms, page 2 assigned after 800 ms -> active-frame rid=2 visible
+case: load of page 1 700 ms, of page 2 400 ms, page 2 assigned after 300 ms -> active-frame rid=2 visible
+case: load of page 1 700 ms, of page 2 100 ms, page 2 assigned after 650 ms -> active-frame rid=1 visible | pending-frame rid=2 hidden

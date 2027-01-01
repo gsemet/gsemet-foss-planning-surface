@@ -1,0 +1,15 @@
+job-162600586658 day=2026-12-29 step=editing-011-s1-switch-the-palette-mode step_number_in_window=1 vscode=1.151.1 hidden_frame=True frames(version,requestId)=[]
+job-162681241767 day=2026-12-29 step=work-003-s1-typing step_number_in_window=3 vscode=1.151.1 hidden_frame=False
+job-163557707060 day=2026-12-31 step=table-005-s1-list-table-and-back step_number_in_window=1 vscode=1.151.1 hidden_frame=True frames(version,requestId)=[]
+job-163662915865 day=2026-12-31 step=fm-001-s2-changed-value step_number_in_window=2 vscode=1.151.1 hidden_frame=False
+job-163662915872 day=2026-12-31 step=work-002-s2-refresh step_number_in_window=2 vscode=1.151.1 hidden_frame=False
+job-163921670096 day=2026-12-31 step=fm-001-s2-changed-value step_number_in_window=2 vscode=1.151.1 hidden_frame=False
+job-163921670225 day=2026-12-31 step=preview-004-s1-wide-table step_number_in_window=1 vscode=1.151.1 hidden_frame=True frames(version,requestId)=[('1', '1'), ('1', '2')]
+job-164011788212 day=2026-12-31 step=diag-007-s3-diagram-click step_number_in_window=13 vscode=1.151.1 hidden_frame=False
+job-164098524592 day=2026-12-31 step=fm-001-s2-changed-value step_number_in_window=2 vscode=1.151.1 hidden_frame=False
+job-164136446097 day=2026-12-31 step=preview-003-s1-stale step_number_in_window=4 vscode=1.151.1 hidden_frame=False
+job-164540956923 day=2027-01-01 step=gfm-003-s1-link-and-table step_number_in_window=1 vscode=1.151.1 hidden_frame=True frames(version,requestId)=[('1', '1'), ('1', '2')]
+job-164555919186 day=2027-01-01 step=trust-004-s1-local-image step_number_in_window=1 vscode=1.151.1 hidden_frame=True frames(version,requestId)=[('1', '1'), ('1', '2')]
+job-164647697366 day=2027-01-01 step=preview-015-s1-link step_number_in_window=7 vscode=1.151.1 hidden_frame=False
+job-164648376450 day=2027-01-01 step=preview-007-s2-reduced-motion step_number_in_window=1 vscode=1.151.1 hidden_frame=True frames(version,requestId)=[('1', '1'), ('1', '2')]
+job-164747207276 day=2027-01-01 step=preview-007-s2-reduced-motion step_number_in_window=1 vscode=1.151.1 hidden_frame=True frames(version,requestId)=[('1', '1'), ('1', '2')]

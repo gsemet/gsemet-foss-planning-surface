@@ -1,0 +1,6 @@
+# Edit button in the diagram tooltip, natural in-place label editing
+
+On a Mermaid element that can be edited (box or arrow label, also in a .mmd file):
+1. The hover tooltip, which today only offers Comment, also has an Edit button, and a small hint line: Double-click to edit.
+2. The edit mode looks natural: today a bordered one-line field is laid over the shape, the old label stays visible behind it and the text is cut. The field should instead take the place of the label: old label hidden while editing, same font, size, colour and centred position, wrapping on several lines like the label and growing with the text, no heavy box (a discreet outline is enough), in light and dark themes. Saving and cancelling keys, and what is written to the source, do not change.
+Owner's words (2027-01-01): j aimerais que tu ajoutes dans le tooltips un bouton edit et un petit texte en bas pour dire double click to edit; en mode edition ce n est pas tres beau, tu pourrais faire en sorte que ca soit plus naturel. Asked to be done right away, in batch-16.

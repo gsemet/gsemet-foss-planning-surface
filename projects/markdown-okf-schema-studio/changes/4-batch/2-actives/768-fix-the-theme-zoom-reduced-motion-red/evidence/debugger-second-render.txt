@@ -1,0 +1,13 @@
+# second-render.js at 9f30781c8; fullPages = requestIds of the full page documents assigned
+guard off: {"event":"none","when":"first-build","fullPages":[1],"patches":0}
+guard off: {"event":"create","when":"first-build","pagesAssigned":0,"liveWatchers":["**/*.md","*"],"fullPages":[1,2],"patches":0}
+guard off: {"event":"change","when":"first-build","pagesAssigned":0,"liveWatchers":["**/*.md","*"],"fullPages":[1,2],"patches":0}
+guard off: {"event":"theme","when":"first-build","pagesAssigned":0,"liveWatchers":["**/*.md","*"],"fullPages":[1,2],"patches":0}
+guard off: {"event":"create","when":"after-first-page","pagesAssigned":1,"liveWatchers":["**/*.md","*"],"fullPages":[1],"patches":0}
+guard off: {"event":"theme","when":"after-first-page","pagesAssigned":1,"liveWatchers":["**/*.md","*"],"fullPages":[1,2],"patches":0}
+guard on: {"event":"none","when":"first-build","fullPages":[1],"patches":0}
+guard on: {"event":"create","when":"first-build","pagesAssigned":0,"liveWatchers":["**/*.md","*"],"fullPages":[1],"patches":0}
+guard on: {"event":"change","when":"first-build","pagesAssigned":0,"liveWatchers":["**/*.md","*"],"fullPages":[1],"patches":0}
+guard on: {"event":"theme","when":"first-build","pagesAssigned":0,"liveWatchers":["**/*.md","*"],"fullPages":[1],"patches":0}
+guard on: {"event":"create","when":"after-first-page","pagesAssigned":1,"liveWatchers":["**/*.md","*"],"fullPages":[1],"patches":0}
+guard on: {"event":"theme","when":"after-first-page","pagesAssigned":1,"liveWatchers":["**/*.md","*"],"fullPages":[1,2],"patches":0}

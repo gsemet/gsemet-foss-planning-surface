@@ -6,13 +6,14 @@ const out = path.join(process.cwd(), "out", "src", "session", "hostEvents.js");
 const { HostEvents } = require(out);
 const original = HostEvents.prototype.refreshReferencedPath;
 HostEvents.prototype.refreshReferencedPath = function (session, filePath, canonical) {
-  const state = session.queue.getState();
-  const queued = !session.stage
-    && (state.phase === "debouncing" || state.phase === "building")
-    && session.document
-    && state.request?.document.id === session.documentUri
-    && state.request.documentVersion === session.document.revision
+  // Only the active document's own file, and only before the first page (where the fix would sit).
+  const own = !session.stage && session.document
     && (canonical ?? this.manager.canonicalPath(filePath)) === this.canonicalActivePath(session);
+  const state = own ? session.queue.getState() : undefined;
+  const queued = state !== undefined
+    && (state.phase === "debouncing" || state.phase === "building")
+    && state.request?.document.id === session.documentUri
+    && state.request.documentVersion === session.document.revision;
   if (queued) {
     this.manager.sharedRenders.invalidate();
     session.probe.activePathChanges += 1;
