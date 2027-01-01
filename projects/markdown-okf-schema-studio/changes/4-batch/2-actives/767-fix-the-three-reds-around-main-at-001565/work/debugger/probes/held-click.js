@@ -62,7 +62,7 @@ async function run(t, { held, typed }) {
     if (Date.now() > end) { opened = false; break; }
     await page.waitForTimeout(100);
   }
-  const events = await page.evaluate(() => window.__events);
+  const events = await page.evaluate(() => window.__events || ["(new page)"]);
   console.log(`typed=${typed} held=${held === undefined ? "playwright click" : `${held} ms`} -> otter opened: ${opened}; `
     + `saved: ${window.textOf("navigation-trail.md").includes(" Seen.")}; ${events.join(" | ")}`);
 }
