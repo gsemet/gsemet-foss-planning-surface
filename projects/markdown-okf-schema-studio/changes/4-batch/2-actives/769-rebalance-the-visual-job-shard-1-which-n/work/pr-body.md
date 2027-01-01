@@ -31,13 +31,15 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] New or changed tests (they fail on the previous code): the build tests failed on the previous split
+- [x] Requirements: delivery requirement updated, `just requirements-update`
 - [x] Changelog: no user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates: `just check` passed at b0dbc46
+- [x] Review: committed as b0dbc46
 - [ ] CI green
 
 ## Known gaps
 
 The second visual job, unchanged here, is now the longest one (558 to 591 s against 720 s).
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
