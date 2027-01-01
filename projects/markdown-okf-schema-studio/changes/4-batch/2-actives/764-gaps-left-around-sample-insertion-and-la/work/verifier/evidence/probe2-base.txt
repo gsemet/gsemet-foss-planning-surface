@@ -1,0 +1,59 @@
+-- C7/C8: element holding the label id, before and after a mermaid insertion
+"(a)=\n[r]:\n  http://u\n  \"t\"\n# T"
+   before: <h1 id="a"> holds "T"
+   after:  <figure id="a" class="myst-diagram-figure myst-mermaid-figure"> holds "flowchart TD\n  A[Start] --> B[End]Diagra"
+"(a)=\n[r]: u\n  'tit'\n# T"
+   before: <h1 id="a"> holds "T"
+   after:  <figure id="a" class="myst-diagram-figure myst-mermaid-figure"> holds "flowchart TD\n  A[Start] --> B[End]Diagra"
+"(a)=\n[r]:\nhttp://u\n\npara"
+   before: <span class="okf-anchor" id="a" title="Anchor: a" role="img" aria-label="Anchor: a"> holds ""
+   after:  <figure id="a" class="myst-diagram-figure myst-mermaid-figure"> holds "flowchart TD\n  A[Start] --> B[End]Diagra"
+"- aa\n[^1]: n\n  (x)=\n\nZed."
+   before: <span class="okf-anchor" id="x" title="Anchor: x" role="img" aria-label="Anchor: x"> holds ""
+   after:  <figure id="x" class="myst-diagram-figure myst-mermaid-figure"> holds "flowchart TD\n  A[Start] --> B[End]Diagra"
+"- aa\n[^1]: n\n  (x)=\n\nZed.\n\nr[^1]"
+   before: <span class="okf-anchor" id="x" title="Anchor: x" role="img" aria-label="Anchor: x"> holds ""
+   after:  <figure id="x" class="myst-diagram-figure myst-mermaid-figure"> holds "flowchart TD\n  A[Start] --> B[End]Diagra"
+"- aa\n  [^1]: n\n  (x)=\n\nZed."
+   before: <span class="okf-anchor" id="x" title="Anchor: x" role="img" aria-label="Anchor: x"> holds ""
+   after:  <span class="okf-anchor" id="x" title="Anchor: x" role="img" aria-label="Anchor: x"> holds ""
+"- aa\n  [^1]: n\n  (x)=\n\nZed.\n\nr[^1]"
+   before: <span class="okf-anchor" id="x" title="Anchor: x" role="img" aria-label="Anchor: x"> holds ""
+   after:  <span class="okf-anchor" id="x" title="Anchor: x" role="img" aria-label="Anchor: x"> holds ""
+"- aa\n[^1]: n\n  (x)=\n- b\n\nZed."
+   before: <span class="okf-anchor" id="x" title="Anchor: x" role="img" aria-label="Anchor: x"> holds ""
+   after:  <span class="okf-anchor" id="x" title="Anchor: x" role="img" aria-label="Anchor: x"> holds ""
+"- aa\n[^1]: n\n  (x)=\n- b\n\nZed.\n\nr[^1]"
+   before: <span class="okf-anchor" id="x" title="Anchor: x" role="img" aria-label="Anchor: x"> holds ""
+   after:  <span class="okf-anchor" id="x" title="Anchor: x" role="img" aria-label="Anchor: x"> holds ""
+"- aa\n[^1]: n\n- b\n\n(x)=\n\nZed."
+   before: <span class="okf-anchor" id="x" title="Anchor: x" role="img" aria-label="Anchor: x"> holds ""
+   after:  <span class="okf-anchor" id="x" title="Anchor: x" role="img" aria-label="Anchor: x"> holds ""
+"- aa\n[^1]: n\n- b\n\n(x)=\n\nZed.\n\nr[^1]"
+   before: <span class="okf-anchor" id="x" title="Anchor: x" role="img" aria-label="Anchor: x"> holds ""
+   after:  <span class="okf-anchor" id="x" title="Anchor: x" role="img" aria-label="Anchor: x"> holds ""
+"- aa\n[^1]: n\n- b\n  (x)=\n\nZed."
+   before: <span class="okf-anchor" id="x" title="Anchor: x" role="img" aria-label="Anchor: x"> holds ""
+   after:  <span class="okf-anchor" id="x" title="Anchor: x" role="img" aria-label="Anchor: x"> holds ""
+"- aa\n[^1]: n\n- b\n  (x)=\n\nZed.\n\nr[^1]"
+   before: <span class="okf-anchor" id="x" title="Anchor: x" role="img" aria-label="Anchor: x"> holds ""
+   after:  <span class="okf-anchor" id="x" title="Anchor: x" role="img" aria-label="Anchor: x"> holds ""
+"- aa\n  (x)=\n    more\n[^1]: n\n\nZed."
+   before: <span class="okf-anchor" id="x" title="Anchor: x" role="img" aria-label="Anchor: x"> holds ""
+   after:  <span class="okf-anchor" id="x" title="Anchor: x" role="img" aria-label="Anchor: x"> holds ""
+"- aa\n  (x)=\n    more\n[^1]: n\n\nZed.\n\nr[^1]"
+   before: <span class="okf-anchor" id="x" title="Anchor: x" role="img" aria-label="Anchor: x"> holds ""
+   after:  <span class="okf-anchor" id="x" title="Anchor: x" role="img" aria-label="Anchor: x"> holds ""
+-- C1: table actions over a line that only looks like a label (caret in the table)
+| a | "(x y)=": preview rows 2, HTML table rows 3, ends before heading false, caption wraps line false
+| a | "(x, y)=": preview rows 2, HTML table rows 3, ends before heading false, caption wraps line false
+| a | "(été)=": preview rows 2, HTML table rows 3, ends before heading false, caption wraps line false
+| a | "()=": preview rows 2, HTML table rows 3, ends before heading false, caption wraps line false
+| a | "(aaaaaaaaaaaaaaaaaaa": preview rows 2, HTML table rows 3, ends before heading false, caption wraps line false
+| a | "(a)= text": preview rows 2, HTML table rows 3, ends before heading false, caption wraps line false
+| a | c | "(x y)=": preview rows 2, HTML table rows 1, ends before heading true, caption wraps line false
+| a | c | "(x, y)=": preview rows 2, HTML table rows 1, ends before heading true, caption wraps line false
+| a | c | "(été)=": preview rows 2, HTML table rows 1, ends before heading true, caption wraps line false
+| a | c | "()=": preview rows 2, HTML table rows 1, ends before heading true, caption wraps line false
+| a | c | "(aaaaaaaaaaaaaaaaaaa": preview rows 2, HTML table rows 1, ends before heading true, caption wraps line false
+| a | c | "(a)= text": preview rows 2, HTML table rows 1, ends before heading true, caption wraps line false

@@ -1,0 +1,97 @@
+C1	ok	place "- a|a\n(x y)=\nZed.§"	18 actions at offset 16
+C1	ok	place "Term\n: de|f\n(x y)=§\n# Head"	18 actions at offset 17
+C1	ok	place "(x |y)=§\n# Head"	18 actions at offset 6
+C1	ok	place "- one t|wo\n(x y)=§\n# Head"	18 actions at offset 16
+C1	ok	place "> one t|wo\n(x y)=§\n# Head"	18 actions at offset 16
+C1	FAIL	place "| a |\n| - |\n| b‸b |\n(x y)=§\n# Head"	2/18 wrong; first htmlTable: start 0 want 25 -> "<table>\n  <thead>\n    <tr>\n      <th>a</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>bb</td>\n    </tr>\n    <tr>"
+C1	ok	place "- one t|wo\n(x, y)=§\n# Head"	18 actions at offset 17
+C1	ok	place "> one t|wo\n(x, y)=§\n# Head"	18 actions at offset 17
+C1	FAIL	place "| a |\n| - |\n| b‸b |\n(x, y)=§\n# Head"	2/18 wrong; first htmlTable: start 0 want 26 -> "<table>\n  <thead>\n    <tr>\n      <th>a</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>bb</td>\n    </tr>\n    <tr>"
+C1	ok	place "- one t|wo\n(été)=§\n# Head"	18 actions at offset 16
+C1	ok	place "> one t|wo\n(été)=§\n# Head"	18 actions at offset 16
+C1	FAIL	place "| a |\n| - |\n| b‸b |\n(été)=§\n# Head"	2/18 wrong; first htmlTable: start 0 want 25 -> "<table>\n  <thead>\n    <tr>\n      <th>a</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>bb</td>\n    </tr>\n    <tr>"
+C1	ok	place "- one t|wo\n()=§\n# Head"	18 actions at offset 13
+C1	ok	place "> one t|wo\n()=§\n# Head"	18 actions at offset 13
+C1	FAIL	place "| a |\n| - |\n| b‸b |\n()=§\n# Head"	2/18 wrong; first htmlTable: start 0 want 22 -> "<table>\n  <thead>\n    <tr>\n      <th>a</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>bb</td>\n    </tr>\n    <tr>"
+C1	ok	place "- one t|wo\n(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)=§\n# Head"	18 actions at offset 114
+C1	ok	place "> one t|wo\n(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)=§\n# Head"	18 actions at offset 114
+C1	FAIL	place "| a |\n| - |\n| b‸b |\n(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)=§\n# Head"	2/18 wrong; first htmlTable: start 0 want 123 -> "<table>\n  <thead>\n    <tr>\n      <th>a</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>bb</td>\n    </tr>\n    <tr>"
+C1	ok	place "- one t|wo\n(a)= text§\n# Head"	18 actions at offset 19
+C1	ok	place "> one t|wo\n(a)= text§\n# Head"	18 actions at offset 19
+C1	FAIL	place "| a |\n| - |\n| b‸b |\n(a)= text§\n# Head"	2/18 wrong; first htmlTable: start 0 want 28 -> "<table>\n  <thead>\n    <tr>\n      <th>a</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>bb</td>\n    </tr>\n    <tr>"
+C1	ok	place "one t‸wo§\n(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)=\n# Head"	18 actions at offset 7
+C1	ok	place "one t‸wo§\n(a|b@c<d>*./_-+:9)=\n# Head"	18 actions at offset 7
+C1	ok	place "one t‸wo§\n   (x)=\n# Head"	18 actions at offset 7
+C2	ok	HTML table 1 col over "(x)=\n# Head\n"	"\n\n(x)=\n# Head\n"
+C2	ok	Caption 1 col over "(x)=\n# Head\n"	":::{table} Caption\n\n| a |\n| - |\n| b |\n:::\n(x)=\n# Head\n"
+C2	ok	preview: x names the heading after html 1 col	Head
+C2	ok	preview: x names the heading after caption 1 col	Head
+C3	ok	HTML table 1 col over "# Head\n"	"\n\n# Head\n"
+C3	ok	Caption 1 col over "# Head\n"	":::{table} Caption\n\n| a |\n| - |\n| b |\n:::\n# Head\n"
+C3	ok	HTML table 1 col over "> quote\n"	"\n\n> quote\n"
+C3	ok	Caption 1 col over "> quote\n"	":::{table} Caption\n\n| a |\n| - |\n| b |\n:::\n> quote\n"
+C3	ok	HTML table before closing ::: (1 col)	":::{note}\n<table>\n  <thead>\n  .../tr>\n  </tbody>\n</table>\n\n:::\n"
+C3	ok	Caption before closing ::: (1 col)	"::::{note}\n:::{table} Caption\n\n| a |\n| - |\n| b |\n:::\n::::\n"
+C3	ok	plain text under 1 col: preview rows 2; HTML table keeps it a row	"    <td>b</td>\n    </tr>\n    <tr>\n      <td>plain text</td>\n    </tr>\n  </tbody>\n</table>\n"
+C3	ok	plain text under 1 col: Caption wraps it	":::{table} Caption\n\n| a |\n| - |\n| b |\nplain text\n:::\n"
+C2	ok	HTML table 2 col over "(x)=\n# Head\n"	"\n\n(x)=\n# Head\n"
+C2	ok	Caption 2 col over "(x)=\n# Head\n"	":::{table} Caption\n\n| a | c |\n| - | - |\n| b | d |\n:::\n(x)=\n# Head\n"
+C2	ok	preview: x names the heading after html 2 col	Head
+C2	ok	preview: x names the heading after caption 2 col	Head
+C3	ok	HTML table 2 col over "# Head\n"	"\n\n# Head\n"
+C3	ok	Caption 2 col over "# Head\n"	":::{table} Caption\n\n| a | c |\n| - | - |\n| b | d |\n:::\n# Head\n"
+C3	ok	HTML table 2 col over "> quote\n"	"\n\n> quote\n"
+C3	ok	Caption 2 col over "> quote\n"	":::{table} Caption\n\n| a | c |\n| - | - |\n| b | d |\n:::\n> quote\n"
+C3	ok	HTML table before closing ::: (2 col)	":::{note}\n<table>\n  <thead>\n  .../tr>\n  </tbody>\n</table>\n\n:::\n"
+C3	ok	Caption before closing ::: (2 col)	"::::{note}\n:::{table} Caption\n\n| a | c |\n| - | - |\n| b | d |\n:::\n::::\n"
+C3	ok	plain text under 2 col: preview rows 2; HTML table keeps it a row	"   </tr>\n    <tr>\n      <td>plain text</td>\n      <td></td>\n    </tr>\n  </tbody>\n</table>\n"
+C3	ok	plain text under 2 col: Caption wraps it	":::{table} Caption\n\n| a | c |\n| - | - |\n| b | d |\nplain text\n:::\n"
+D3	ok	table end, 1 col: 73 lines (48 end it in the preview) x 4 actions	all agree with the preview
+D3	ok	table end, 2 col: 73 lines (48 end it in the preview) x 4 actions	all agree with the preview
+C4	ok	footnote section and text shown, "[^1]: a note\n    (x)=", 0..4 blocks after	shown for all 5
+C4	ok	footnote section and text shown, "[^1]: a note\n\n    (x)=", 0..4 blocks after	shown for all 5
+C5	ok	label in list item: id="x" once, inside it, 0..5 blocks after	all 6
+C5	ok	label in quote: id="x" once, inside it, 0..5 blocks after	all 6
+C5	ok	label in directive: id="x" once, inside it, 0..5 blocks after	all 6
+C5	ok	label in footnote: id="x" once, inside it, 0..5 blocks after	all 6
+C7	ok	place "(a|)=\n[r]:\n  http://u\n  \"t\"\n# T§"	18 actions at offset 30
+C7	ok	preview: a names "T" before and after, "(a|)=\n[r]:\n  http://u\n  \"t\"\n# T§"	18 actions
+C7	ok	place "(a)=\n[r]: u\n  'ti|t'\n# T§"	18 actions at offset 23
+C7	ok	preview: a names "T" before and after, "(a)=\n[r]: u\n  'ti|t'\n# T§"	18 actions
+C7	ok	place "(a)=\n[r]:\nhttp|://u\n\npara§"	18 actions at offset 24
+C7	ok	preview: a names "para" before and after, "(a)=\n[r]:\nhttp|://u\n\npara§"	18 actions
+C8	ok	place "- a|a\n[^1]: n§\n  (x)=\n\nZed.\n\nr[^1]"	18 actions at offset 12
+C8	ok	preview: x names "Zed." before and after, "- a|a\n[^1]: n§\n  (x)=\n\nZed.\n\nr[^1]"	18 actions
+C8	ok	place "- a|a\n  [^1]: n§\n  (x)=\n\nZed.\n\nr[^1]"	18 actions at offset 14
+C8	ok	row 2 (footnote indented by 2): x before / after (the EDIT-094 exception)	"Zed." -> "Zed."
+C8	ok	place "- a|a\n[^1]: n§\n  (x)=\n- b\n\nZed.\n\nr[^1]"	18 actions at offset 12
+C8	ok	preview: x names "b" before and after, "- a|a\n[^1]: n§\n  (x)=\n- b\n\nZed.\n\nr[^1]"	18 actions
+C8	ok	place "- a|a\n[^1]: n§\n- b\n\n(x)=\n\nZed.\n\nr[^1]"	18 actions at offset 12
+C8	ok	preview: x names "Zed." before and after, "- a|a\n[^1]: n§\n- b\n\n(x)=\n\nZed.\n\nr[^1]"	18 actions
+C8	ok	place "- a|a\n[^1]: n§\n- b\n  (x)=\n\nZed.\n\nr[^1]"	18 actions at offset 12
+C8	ok	preview: x names "Zed." before and after, "- a|a\n[^1]: n§\n- b\n  (x)=\n\nZed.\n\nr[^1]"	18 actions
+C8	ok	place "- a|a\n  (x)=\n    more\n[^1]: n§\n\nZed.\n\nr[^1]"	18 actions at offset 28
+C8	ok	preview: x names "more" before and after, "- a|a\n  (x)=\n    more\n[^1]: n§\n\nZed.\n\nr[^1]"	18 actions
+C9	ok	admonition in ":::{note}\nbody\n:::": exact text	"::::{note}\nbody\n\n:::{tip}\n\n:::\n\n::::\n\nAfter.\n"
+C9	ok	admonition in ":::{note}\nbody\n:::": preview	sample inside the directive, then <p>After.</p>
+C10	ok	admonition in ":::{note}\nbody\n:::": one edit, word selected	edit 0..15, selected "" (alone "")
+C9	ok	mermaid in "```{note}\nbody\n```": exact text	"````{note}\nbody\n\n```mermaid\nflowchart TD\n  A[Start] --> B[End]\n```\n\n````\n\nAfter.\n"
+C9	ok	mermaid in "```{note}\nbody\n```": preview	sample inside the directive, then <p>After.</p>
+C10	ok	mermaid in "```{note}\nbody\n```": one edit, word selected	edit 0..15, selected "Start" (alone "Start")
+C9	ok	admonition in "::::{note}\n:::{tip}\nbody\n:::\n::::": exact text	":::::{note}\n::::{tip}\nbody\n\n:::{tip}\n\n:::\n\n::::\n:::::\n\nAfter.\n"
+C9	ok	admonition in "::::{note}\n:::{tip}\nbody\n:::\n::::": preview	sample inside the directive, then <p>After.</p>
+C10	ok	admonition in "::::{note}\n:::{tip}\nbody\n:::\n::::": one edit, word selected	edit 0..29, selected "" (alone "")
+C9	ok	mermaid in ":::{note}\nbody\n:::": exact text	":::{note}\nbody\n\n```mermaid\nflowchart TD\n  A[Start] --> B[End]\n```\n\n:::\n\nAfter.\n"
+C9	ok	mermaid in ":::{note}\nbody\n:::": preview	sample inside the directive, then <p>After.</p>
+C10	ok	mermaid in ":::{note}\nbody\n:::": one edit, word selected	edit 14..14, selected "Start" (alone "Start")
+C9+	ok	22 actions with the caret in body of ":::{note}\nbody\n:::"	directive whole, After. a paragraph
+C9+	FAIL	22 actions with the caret in body of "```{note}\nbody\n```"	directive broken by: codeFence
+C9+	ok	22 actions with the caret in body of "~~~{note}\nbody\n~~~"	directive whole, After. a paragraph
+C9+	ok	22 actions with the caret in body of "::::{note}\n:::{tip}\nbody\n:::\n::::"	directive whole, After. a paragraph
+C10	ok	samples with the caret in or after body of "- item\n\n  :::{note}\n  body\n  :::\n\nAfter.\n"	one edit each, sample word selected, After. a paragraph; admonition gives "- item\n\n  :::{note}\n  body\n  :::\n\n:::{tip}\n\n:::\n\nAfter.\n"
+C10	ok	samples with the caret in or after body of "> :::{note}\n> body\n> :::\n\nAfter.\n"	one edit each, sample word selected, After. a paragraph; admonition gives "> :::{note}\n> body\n> :::\n\n:::{tip}\n\n:::\n\nAfter.\n"
+C10	ok	samples with the caret in or after body of "- item\n\n  :::{note}\n\n  body\n\n  :::\n\nAfter.\n"	one edit each, sample word selected, After. a paragraph; admonition gives "- item\n\n  :::{note}\n\n  body\n\n  :::\n\n:::{tip}\n\n:::\n\nAfter.\n"
+C10	ok	samples with the caret in or after body of "> :::{note}\n>\n> body\n>\n> :::\n\nAfter.\n"	one edit each, sample word selected, After. a paragraph; admonition gives "> :::{note}\n>\n> body\n>\n> :::\n\n:::{tip}\n\n:::\n\nAfter.\n"
+C10	ok	Table with caption in ":::{note}\n| a |\n| - |\n| b |\n:::\n\nAfter.\n"	"::::{note}\n:::{table} Caption\n\n| a |\n| - |\n| b |\n:::\n::::\n\nAfter.\n" selected "Caption"
+C10	ok	Table with caption in "- item\n\n  :::{note}\n\n  | a |\n  | - |\n  | b |\n  :::\n\nAfter.\n"	"- item\n\n  ::::{note}\n\n  :::{table} Caption\n\n  | a |\n  | - |\n  | b |\n  :::\n  ::::\n\nAfter.\n" selected "Caption"
+TOTAL 96 checks, 7 FAIL
