@@ -13,7 +13,8 @@ const evidence = path.join(__dirname, "evidence");
 const { inHost, hover } = require(path.join(root, "out/test/page/diagramPickPage.js"));
 const { drawn, head } = require(path.join(root, "out/test/page/plantUmlDrawnPage.js"));
 
-const t = { after: () => {}, skip: (why) => { throw new Error(why); } };
+const ends = [];
+const t = { after: (end) => ends.push(end), skip: (why) => { throw new Error(why); } };
 const uml = (...all) => ["@startuml", ...all, "@enduml"].join("\n");
 const fenced = (source) => "```plantuml\n" + source + "\n```";
 const documentOf = (...sources) => ["# Review", "", ...sources.flatMap((source) => [fenced(source), ""])].join("\n");
@@ -52,4 +53,6 @@ async function main() {
   });
 }
 
-main().catch((error) => { console.error(error.message); process.exitCode = 1; });
+main().catch((error) => { console.error(error.message); process.exitCode = 1; })
+  // The test server of the web host stops with its test file: here, with the script.
+  .finally(async () => { for (const end of ends) await end(); process.exit(); });
