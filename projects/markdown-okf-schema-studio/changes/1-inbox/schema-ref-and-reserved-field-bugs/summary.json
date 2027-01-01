@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Read a definition of another schema file; show a field named __proto__",
-  "summary": "Specified for batch-16, two questions open with defaults, neither blocking. A $ref such as base.yaml#/$defs/x gives the field its definition instead of stopping all schema checks, and a __proto__ field listed for a link's tooltip or excerpt is shown.",
+  "summary": "Specified for batch-16, no open question. A $ref such as base.yaml#/$defs/x gives the field its definition, and a #/$defs/y inside that file is read there, instead of stopping all schema checks. A __proto__ field listed for a link's tooltip or excerpt is shown.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "e02f78d95ff482f3a1b23e8273df04f72704a3d255b9faab5433a60c0a91b59e",
     "02-answers.md": "af27d069d169f1b2965cc882552651f04e47765601d068e8511a4bb5508d4bf3",
-    "03-change-spec.md": "cfb441b78702b9f76ccc07c0c16fc8d761ce32d0af42283f6f3feaf62be7dad6",
+    "03-change-spec.md": "4c588a1276e05a5ab9bce7412d18e58b5bf3789607917111895b6556141c0021",
     "intake/request.md": "3571dbce5f5889698b1fbfa047fe2294afe4f9f7f4020b14d3b0c9d408bbab0a"
   },
-  "summarized": "2027-01-01T09:50:05Z"
+  "summarized": "2027-01-01T09:55:19Z"
 }
