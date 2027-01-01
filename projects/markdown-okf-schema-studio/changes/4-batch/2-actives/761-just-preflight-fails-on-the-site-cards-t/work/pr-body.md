@@ -1,6 +1,6 @@
 ## Summary
 
-On Windows, `just preflight` always failed, even on a clean checkout. Its unit tests and site tooling leave files under `out/`, and the security scan that runs next packaged them into the VSIX, where the package content check refused them. The published extension was not affected.
+On Windows, `just preflight` always failed, even on a clean checkout. One of its unit tests leaves two card templates in `out/site-cards/`, and the security scan that runs next packaged them into the VSIX, where the package content check refused them. The published extension was not affected.
 
 ## Deliverables
 
