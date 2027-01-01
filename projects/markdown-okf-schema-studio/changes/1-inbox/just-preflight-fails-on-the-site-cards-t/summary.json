@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Keep out/site-cards out of the VSIX so just preflight passes",
+  "summary": "Specified for batch-16. On Windows, just preflight always fails: a unit test leaves out/site-cards and the VSIX then holds its 2 files. One .vscodeignore line, two tests and DELIV-031 fix it. One open question: the same gap for out/requirements-chunks.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "af27d069d169f1b2965cc882552651f04e47765601d068e8511a4bb5508d4bf3",
+    "03-change-spec.md": "2b51136c721b76c67bcbd3f51051c1d50ef714731b6b0259923c2814bcbb27b3",
+    "intake/request.md": "2b28e1ce6d3bc8559c640800eed61c60049b07cfb257e885f24d2bd7fcc75ca0"
+  },
+  "summarized": "2027-01-01T09:49:49Z"
+}
