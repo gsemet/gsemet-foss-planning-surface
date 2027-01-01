@@ -151,6 +151,12 @@ add("C6-all", linkSchema, "target: t.md\n", { "findings/t.md": "---\n__proto__: 
 add("C6-absent", linkSchema, "target: t.md\n", { "findings/t.md": "---\nconstructor: cv\ntoString: tv\nname: nv\n---\n" });
 add("C6-mapping", linkSchema, "target: t.md\n", { "findings/t.md": "---\n__proto__:\n  deep: 1\nconstructor: cv\ntoString: tv\nname: nv\n---\n" });
 
+// C7: rows of FM-007 not covered above
+const holder = yml({ $defs: { holder: { $id: "urn:probe:holder", $defs: { y: { type: "integer" } }, properties: { p: ref("#/$defs/y") } }, y: { type: "boolean" } } });
+add("C7-below-id", S({ extra: ref("base.yaml#/$defs/holder/properties/p") }, { "base.yaml": holder }), "extra: hello\n");
+add("C7-nested-id", S({ extra: ref("base.yaml") }, { "base.yaml": yml({ type: "object", properties: { h: { $id: "urn:probe:h", type: "object", $defs: { y: { type: "integer" } }, properties: { p: ref("#/$defs/y") } } } }) }), "extra:\n  h:\n    p: hello\n");
+add("C7-hash-and-name", S({ extra: ref("base.yaml") }, { "base.yaml": yml({ type: "object", properties: { self: ref("#"), named: ref("#nm") }, $defs: { n: { $anchor: "nm", type: "integer" } } }) }), "extra:\n  named: hello\n");
+
 (async () => {
   const out = {};
   for (const [name, c] of Object.entries(cases)) out[name] = await run(name, c.schemas, c.docFields, c.extraFiles);

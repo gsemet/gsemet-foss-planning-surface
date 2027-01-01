@@ -1,0 +1,16 @@
+Rendered properties table rows (text of the HTML), base e1b587186 vs head 4014151a4
+
+C1-bad base
+  type(enum) | finding | |
+  extra(unknown) | hello | |
+  ✖ Schema validation failed to run: schema is invalid: data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/properties/extra must be object,boolean, data/pro
+C1-bad head
+  type(enum) | finding | |
+  extra(number) | hello | A count. |
+
+C6-all base
+  type(enum) | finding | |
+  target(text) | t.mdnv; cv; tv | |
+C6-all head
+  type(enum) | finding | |
+  target(text) | t.mdnv; pv; cv; tv | |
