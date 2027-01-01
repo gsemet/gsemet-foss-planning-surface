@@ -1,0 +1,6 @@
+test: stop two preview integration steps from failing at random
+
+The main branch no longer turns red when a preview opens faster or swaps
+its frame later than the integration tests assumed.
+
+Assisted-by: Claude:Sonnet-5.6
