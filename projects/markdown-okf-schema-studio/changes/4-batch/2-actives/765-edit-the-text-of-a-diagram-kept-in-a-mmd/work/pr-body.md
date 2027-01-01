@@ -54,9 +54,9 @@ Grade: **2**. The edit writes a second file of the workspace, and the change tou
 - [x] New or changed tests (the tests of the new behaviour at 7129685 fail on e4756f3 where checked; the cases expecting no field would pass there by nature)
 - [x] Requirements: SwRS added and updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one `feat:` and one `fix:` line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` on the rebased head: every step passed but the release tests, where a pinned list of test files lacked the new one; fixed, and that test file rerun passes. The full `just check` was not run again; the CI static, static-unit and security jobs pass at 7129685
-- [x] Review (approved, committed as 7129685)
-- [x] CI green: every check that ran on the pull request passes at 7129685
-- [x] Real VS Code scenario: passed in heavy CI run 53157265542 at 7129685
+- [x] Local gates: `just check` before the last rebase: every step passed but the release tests, where a pinned list of test files lacked the new one; fixed, and that test file rerun passes. The rebase onto `main` was clean, and the full `just check` was not run again
+- [x] Review (approved before the clean rebase to 6cae128, same patch)
+- [ ] CI green at 6cae128: one timing test of the PlantUML element comments (`static-windows-unit`) failed in the pull request run and passed at the same commit in heavy run 53169563544
+- [ ] Real VS Code scenario at 6cae128: heavy run 53169563544 passed every job but `acceptance (theme-zoom)` (a preview wait timed out in the reduced-motion path); all jobs passed before the rebase, in run 53157265542
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
