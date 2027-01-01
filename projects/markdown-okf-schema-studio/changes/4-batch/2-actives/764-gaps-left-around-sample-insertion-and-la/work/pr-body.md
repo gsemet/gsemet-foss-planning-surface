@@ -48,6 +48,20 @@ No visual change in the extension's interface: the change is in the text that th
 
 In the footnote case above, the sample goes between the footnote and the label line, so the label reaches the paragraph it was written for.
 
+## Human decisions
+
+- A label that ends a list item, quote, directive or footnote names nothing outside it.
+- A sample that would close its directive lengthens the enclosing fence lines in the same edit.
+- The table ends at every line the preview ends it at, for HTML table, Table with caption, Column alignment and the table conversion.
+
+## Known gaps
+
+- HTML table and Table with caption do not convert a table written inside a quote: they add a new table after the quote, as before this change.
+- Column alignment and the table conversion still do not accept a plain text line under a table of two columns or more.
+- A `: text` line with no term above it is taken for a definition when finding where an indented table ends.
+- A click on a paragraph inside a directive opens that paragraph only, so its fences are not lengthened; a click on a list item or alert paragraph can still let a sample split the block; actions that wrap a selection inside a directive still close it.
+- The insertion and table actions were not tried in a real VS Code window.
+
 ## Blast radius
 
 Grade: 2
@@ -56,11 +70,11 @@ Several insert and table actions and the preview's rendering of nested labels ch
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: user-facing lines under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: user-facing lines under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` at 330db09; all steps passed, the security step after reinstalling the locked dependencies (225 pass)
+- [x] Review: approved at 7daea3a plus the uncommitted change, committed and rebased as 330db09
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
