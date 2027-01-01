@@ -2,8 +2,6 @@
 
 Some dependencies are held at an old version by a package that depends on them, so Dependabot's own runs fail on them. This pull request moves them forward with overrides: KaTeX, lodash-es and minimatch in the npm locks, and docutils in the Python lock.
 
-This pull request sits on top of #929, which goes in first.
-
 ## Deliverables
 
 | Package | Where | Before | After | Held back by |
@@ -47,7 +45,7 @@ Grade: 2
 - [x] Requirements: no behaviour change
 - [x] Changelog: one line under `## Unreleased`
 - [x] Local gates: `just check`, `just sphinx-check` (304 tests) and `just security-scan` passed on these changes before the rebase onto the Vega and packaging updates; not run again since, the CI judges the head
-- [x] Review: passed at fa32268
+- [x] Review: passed at a7448c0 (carried from fa32268)
 - [ ] CI green
 
 ## Autonomous decisions
