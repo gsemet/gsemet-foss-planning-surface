@@ -78,3 +78,14 @@ question: accept, for 1.19.0 only, the local preflight run stage by stage (the s
 publishes the version. The Site Manager read the message there. The Surface CoS merged #926 by rebase
 at head 89db563276be (main commit e1b587186). The waiver holds for this release only; the fix is filed
 in the inbox.
+
+## Autonomy to the end of batch-16 (the owner, 2027-01-01, about 10:30 local)
+
+Typed in the Surface CoS thread, verbatim: "Oui allez fait tout", answering a numbered list there,
+read by the Site Manager. For this project: fix any defect that blocks the release (three fixes at
+most); merge those fixes and any release PR once CI is green and the verification passed; publish
+1.19.0, and a corrective 1.19.1 if 1.19.0 ships with a serious defect; stop and restart watchers as
+needed; close batch-16 (archive, delete merged branches and worktrees). Still forbidden: publishing
+with a red check, skipping a mandatory check, posting announcements, starting 1.20.0. A merge that a
+chantier rule reserves to the owner's own words to the Site Manager is done by the Surface CoS, who
+heard them. No standing merge grant is recorded for the Site Manager.

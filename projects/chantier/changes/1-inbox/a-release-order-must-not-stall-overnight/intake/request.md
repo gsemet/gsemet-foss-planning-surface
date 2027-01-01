@@ -21,3 +21,13 @@ Order at 02:02: "Fusionne toi et fait les release tout seul". Chantier 0.21.0 wa
 Unchanged: no publication with a red check, no skipped mandatory check, no budget exceeded without the user's word.
 
 Related: `2-backlog/P2/autonomy-command`, `2-backlog/P3/night-watch-independent`, CR-707.
+
+## Added 2027-01-01, relayed by the surface Chief of Staff
+
+The user's words, about 10:30 local (typed in that session): "Quand je te donne l'autorisation d être autonome tu me liste les permisson que tu auras besoin et je te confirme tout ça et après tu vas au bout du bout".
+
+Requirement: when the user grants autonomy, the steering session first lists, in one message, every permission it may need to reach the end (merges, publication, fixes and their merge, budget ceiling, stopping its own Board or watcher, closing the batch), with what stays forbidden. One yes covers the list and is recorded (approvals, grant with fixes, budget); then it goes to the end and asks again only for something outside the list.
+
+To grill: whether a Chief of Staff may relay that yes for the merges and publications named in the list.
+
+Overlaps `2-backlog/P2/autonomy-command` ("it names what would block, then goes on alone"): link the two.
