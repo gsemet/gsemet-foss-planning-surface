@@ -16,6 +16,7 @@ Some dependencies are held at an old version by a package that depends on them, 
 Not moved:
 
 - `mcp` stays at 1.29.0 in the group `security` (1.30.0, on the same 1.x line, in `plugin-scanner`) and `wcmatch` at 8.5.2: `semgrep` 1.190.0 asks for those ranges, and `uv pip check` in the CI job `security` refuses others.
+- `mcp` stays on the 1.x line: `semgrep` imports `mcp.server.fastmcp`, which `mcp` 2.4.1 does not have, and `hol-guard` (behind `plugin-scanner`) asks for `mcp<2`.
 - `pillow` stays at 13.0.0, the newest release on PyPI.
 
 ## Changes
@@ -54,7 +55,6 @@ Grade: 2
 ## Known gaps
 
 - `just mutation-core` does not run: its checker's self-test fails to load `typescript/unstable/sync` with the locked TypeScript 7.1.2, which this change does not move. So `minimatch` 11 in Stryker is not verified by a mutation score; a probe run without the checker selected the expected file, then stopped on a failing test of the initial run.
-- `just audit` passes and prints records of `scripts/audit-exceptions.json` that no longer match; that file is left as it is.
 - The publication with the new `minimatch` is only proved by a real release.
 
 ## Internal references

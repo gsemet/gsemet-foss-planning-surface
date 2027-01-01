@@ -34,6 +34,6 @@ Grade: 2, every chart of the preview and of the HTML export is drawn by these pa
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` (1 of 1085 release tests failed on a Windows file-lock race unrelated to this change, all other steps passed), `just release-tests` re-run (1085 passed), `just audit`
 - [x] Review: approved, committed as 87f2d336f
-- [ ] CI green
+- [x] CI green: pull request checks, and the real VS Code window jobs (integration, acceptance, performance, stress) run on the branch
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
