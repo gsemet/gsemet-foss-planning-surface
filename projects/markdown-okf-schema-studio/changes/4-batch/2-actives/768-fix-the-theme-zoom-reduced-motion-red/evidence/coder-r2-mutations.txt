@@ -7,3 +7,5 @@
 ✖ a watcher event while the queue holds a render of another document still renders the shown one
 --- no render after a show without a page: 12 passing, 1 failing
 ✖ a first page that cannot be shown is rendered again for the events that came meanwhile
+--- no switch check after the show: 12 passing, 1 failing
+✖ a document switch before the first page leaves the new document shown
