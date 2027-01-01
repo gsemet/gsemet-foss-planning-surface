@@ -19,16 +19,6 @@ flowchart LR
 | Link in a false branch, also drawn by a macro or include | offered | not offered |
 | Participant first written on a later page | not pickable | pickable, its comment points at that line |
 
-A diagram of a dozen messages drawn after a class diagram, before (e4756f3) and after (95112cb):
-
-![Before: the sequence is drawn as class boxes](https://github.com/user-attachments/assets/8cc97092-c248-49cd-bfd6-862d8026c4c7)
-![After: it is drawn as a sequence](https://github.com/user-attachments/assets/6f72ab10-b230-4ef9-8366-194788ffa078)
-
-A participant first written after `newpage`, before (e4756f3) and after (95112cb):
-
-![Before: no pick outline on Depot](https://github.com/user-attachments/assets/649bf429-23e1-4860-bcfa-f252cef210db)
-![After: Depot can be picked](https://github.com/user-attachments/assets/ff2afa7e-6910-4991-b18d-a5ad0bdbed32)
-
 ## Changes
 
 - The include rule is one pure module used by the page (built-in engine) and the host (JAR, command). The host keeps the included texts it already reads for the time of the render and writes only line numbers in `data-plantuml-doubted-rows`, which is removed from exports.
@@ -41,6 +31,16 @@ A participant first written after `newpage`, before (e4756f3) and after (95112cb
 - A JAR or command diagram with an include that cannot be read (standard library, URL, missing file) offers no box and no group.
 - No new file is read and the file-read refusals do not change.
 
+A diagram of a dozen messages drawn after a class diagram, before (e4756f3) and after (95112cb):
+
+![Before: the sequence is drawn as class boxes](https://github.com/user-attachments/assets/8cc97092-c248-49cd-bfd6-862d8026c4c7)
+![After: it is drawn as a sequence](https://github.com/user-attachments/assets/6f72ab10-b230-4ef9-8366-194788ffa078)
+
+A participant first written after `newpage`, before (e4756f3) and after (95112cb):
+
+![Before: no pick outline on Depot](https://github.com/user-attachments/assets/649bf429-23e1-4860-bcfa-f252cef210db)
+![After: Depot can be picked](https://github.com/user-attachments/assets/ff2afa7e-6910-4991-b18d-a5ad0bdbed32)
+
 ## Blast radius
 
 - **1**: local and isolated; a plain `git revert` restores the previous behaviour.
@@ -48,6 +48,10 @@ A participant first written after `newpage`, before (e4756f3) and after (95112cb
 - **3**: wide impact (data, formats, CI, release, public API); rollback is complex or partial.
 
 Grade: 2. The PlantUML renderer, its include reader and the page's element tying are shared by preview, `.puml` files and export.
+
+## Autonomous decisions
+
+- With the built-in engine, a link written in a branch is not offered when something else in the source could draw it, rather than risk commenting the wrong line (see Known gaps).
 
 ## Known gaps
 
