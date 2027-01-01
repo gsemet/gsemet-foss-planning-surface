@@ -56,15 +56,15 @@ Grade: 2. The PlantUML renderer, its include reader and the page's element tying
 ## Known gaps
 
 - With the built-in engine, a link written in a branch is offered only when nothing else in the source can draw a link (no include, call, loop, association class, variable or defined name), even if the branch is true. The engine writes no line on a link, so nothing says which text drew it. Such a link was offered before.
-- The real-JAR walk case of the include rule is skipped in CI, whose JAR (PlantUML 1.2020.02) writes no element mark the page reads. It passed in one local run at 95112cb with the unmodified PlantUML 1.2026.10 JAR (installed with scoop, removed afterwards).
+- The real-JAR walk case of the include rule is skipped in CI, whose JAR (PlantUML 1.2020.02) writes no element mark the page reads. It passed in one local run at 95112cb (before a clean rebase) with the unmodified PlantUML 1.2026.10 JAR (installed with scoop, removed afterwards).
 - A JAR that counts lines in another way can still shift a click, as before.
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): verified at 95112cb
+- [x] New or changed tests (they fail on the previous code): at 6fa6bb7 (carried from 95112cb)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: user-facing lines under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed at 29e622b; the test-wait fix after it passed its test file
-- [x] Review: approved at 29e622b
-- [x] CI green at 95112cb (pull request checks)
+- [x] Local gates: `just check` passed at 6fa6bb7
+- [x] Review: approved at 6fa6bb7 (carried from 29e622b)
+- [ ] CI green
 
