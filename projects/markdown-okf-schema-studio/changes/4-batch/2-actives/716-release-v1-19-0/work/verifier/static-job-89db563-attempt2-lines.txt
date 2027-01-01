@@ -1,0 +1,16 @@
+static	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2027-01-01T01:24:14.7242483Z HEAD is now at 57274fe5 Merge 89db563276becc0bd3aa6603a9f1e4be43f070e8 into e5a8b1106238beda33164b51673f48d7c02c48f4
+static	Run just dev-ci	2027-01-01T01:24:31.2417704Z found 0 vulnerabilities
+static	Run just ci-static checks	2027-01-01T01:24:33.5905090Z check-no-merge-commits: passed (3 commits since origin/main, no merge commit)
+static	Run just ci-static checks	2027-01-01T01:24:36.3338129Z check-requirement-ids: passed (0 ids added, 24 refs compared)
+static	Run just ci-static checks	2027-01-01T01:24:42.8413425Z COPILOT_PLUGIN_AUDIT {"time":"2027-01-01T01:24:42.836Z","action":"verify","mode":"manual","consent":"not applicable","actor":"gsemet","trigger":"pull_request","run":"53046927966","sourceCandidate":"57274fe5d82d2e8d4baf36d610e68e4416525eb2","sourceWorktree":"clean","releaseBranch":"","tag":"copilot-plugin-v1.19.0","guards":[],"log":"/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/reports/copilot-plugin/audit.jsonl","recordedAt":"2027-01-01T01:24:42.839Z","status":"started"}
+static	Run just ci-static checks	2027-01-01T01:24:44.8509331Z COPILOT_PLUGIN_AUDIT {"time":"2027-01-01T01:24:42.836Z","action":"verify","mode":"manual","consent":"not applicable","actor":"gsemet","trigger":"pull_request","run":"53046927966","sourceCandidate":"57274fe5d82d2e8d4baf36d610e68e4416525eb2","sourceWorktree":"clean","releaseBranch":"","tag":"copilot-plugin-v1.19.0","guards":["package and plugin versions match tag","required build files and LFS checks passed","immutable tag matches rebuilt tree","release catalog references tag","acceptance matches current release PR head","tag already in publication branch"],"log":"/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/reports/copilot-plugin/audit.jsonl","tree":"d2b0b4c4ced2a57591dd6ca5701ed8da1bfc1dec","oldPublicationRef":"001893bbcc8109265dad3c509b5157542f196f37","newPublicationRef":"001893bbcc8109265dad3c509b5157542f196f37","buildSource":"e75de239631cf19d0320f5a6501841bdbf44e1a7","candidate":"001893bbcc8109265dad3c509b5157542f196f37","legacyPublication":false,"acceptanceRef":"refs/tags/copilot-plugin-v1.19.0-accepted-89db563276becc0bd3aa6603a9f1e4be43f070e8","recordedAt":"2027-01-01T01:24:44.850Z","status":"success"}
+static	Run just ci-static checks	2027-01-01T01:24:45.9061711Z check: release-notes-check passed (0.5 s)
+static	Run just ci-static checks	2027-01-01T01:26:52.1648996Z check: security passed (110.5 s)
+static	Run just ci-static checks	2027-01-01T01:27:12.5121587Z check: requirements-lint passed (147.4 s)
+static	Run just ci-static checks	2027-01-01T01:27:12.5257204Z check: passed
+static	Run just ci-static checks	2027-01-01T01:27:12.9575093Z found 0 vulnerabilities
+static	Run just ci-static checks	2027-01-01T01:27:13.2904257Z found 0 vulnerabilities
+static	Run just ci-static checks	2027-01-01T01:27:22.3368020Z audit of what ships: passed
+static	Run just ci-static checks	2027-01-01T01:27:29.1271187Z ============================= 304 passed in 6.62s ==============================
+static	Run just ci-static checks	2027-01-01T01:28:40.4806661Z   "errors": 0
+static	Run just ci-static checks	2027-01-01T01:28:40.5109049Z ci-static: passed
