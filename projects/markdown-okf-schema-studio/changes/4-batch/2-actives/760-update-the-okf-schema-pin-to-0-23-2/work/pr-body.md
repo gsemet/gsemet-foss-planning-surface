@@ -16,7 +16,7 @@ option or report format, so that the checks run on the current release.
 ## Changes
 
 - `pyproject.toml`: `okf-schema[diagrams]>=0.23.2`.
-- `uv.lock`: refreshed with `uv lock --upgrade-package okf-schema==0.23.2`; four lines change, no other package moves.
+- `uv.lock`: refreshed with `uv lock --upgrade-package okf-schema==0.23.2`; only okf-schema and the minimum asked for it change, no other package moves.
 
 ## Impacts
 
@@ -31,9 +31,11 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests: none, no behaviour of the extension changes
+- [x] New or changed tests: none needed, no behaviour of the extension changes
 - [x] Requirements: no behaviour change; `just requirements-lint` passes and `just requirements-update` changes no file
 - [x] Changelog: no user-facing change
-- [ ] Local gates: `uv lock --check` and `just requirements-lint` pass with 0.23.2
-- [ ] Review
+- [x] Local gates: `just check` passes (17 of 17 steps); `uv lock --check` passes
+- [x] Review: approved, committed as b66873f32
 - [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
