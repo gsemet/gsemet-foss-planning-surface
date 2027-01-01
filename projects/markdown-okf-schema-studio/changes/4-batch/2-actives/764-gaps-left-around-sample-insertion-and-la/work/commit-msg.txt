@@ -1,0 +1,8 @@
+fix(editor): keep labels, footnotes and fences intact on insertion
+
+Inserted samples no longer take a label from its block, split a footnote off
+or close the directive they are written in, and the table actions stop at the
+end of the table. A label inside a footnote, list or quote no longer hides the
+footnotes in the preview.
+
+Assisted-by: Claude:Sonnet-5.6

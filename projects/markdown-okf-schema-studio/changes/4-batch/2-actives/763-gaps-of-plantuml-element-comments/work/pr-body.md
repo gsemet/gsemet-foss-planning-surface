@@ -48,8 +48,8 @@ Grade: 2. The PlantUML renderer, its include reader and the page's element tying
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: user-facing lines under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: user-facing lines under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at aacc4ba, whose files are identical to be0129e
+- [x] Review: approved at be0129e
 - [ ] CI green
