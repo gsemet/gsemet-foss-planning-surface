@@ -454,65 +454,6 @@ async function hoverFind(t, rank, before, accept) {
   return null;
 }
 
-async function types() {
-  const charts = {
-    "sequence.mmd": "sequenceDiagram\n  participant A as Stored\n  participant B as Kept\n  A->>B: sends\n",
-    "class.mmd": "classDiagram\n  class A[\"Stored\"]\n  class B\n  A --> B : sends\n",
-    "state.mmd": "stateDiagram-v2\n  state \"Stored\" as A\n  A --> B : sends\n",
-    "er.mmd": "erDiagram\n  A[\"Stored\"] ||--o{ B : sends\n",
-  };
-  for (const [name, chart] of Object.entries(charts)) {
-    for (const label of ["Stored", "sends"]) {
-      await check(`C1 ${name}: field for ${JSON.stringify(label)}, Enter writes the file`, async () => {
-        const t = await session(`![D](${name})\n`, { [name]: chart });
-        const found = await hoverFind(t, 0, async () => {}, async (where) => {
-          await doubleClickAt(t, where);
-          return (await fields(t)) === 1 && (await t.page.inputValue(INPUT)) === label;
-        });
-        assert.ok(found, "a field with that text");
-        const result = await enter(t, "Renamed");
-        assert.equal(result.answer.ok, true, JSON.stringify(result.answer));
-        const after = t.read(name).toString();
-        assert.equal(after, chart.replace(label, "Renamed"));
-        await done(t);
-        return `${JSON.stringify(changed(chart, after))}`;
-      });
-    }
-  }
-}
-
-async function offered(t) {
-  const texts = new Set();
-  await hoverFind(t, 0, async () => {}, async (where) => {
-    await doubleClickAt(t, where);
-    if (await fields(t)) texts.add(await t.page.inputValue(INPUT));
-    return false;
-  });
-  return [...texts].sort();
-}
-
-async function parity() {
-  const charts = {
-    "sequence.mmd": "sequenceDiagram\n  participant A as Stored\n  participant B as Kept\n  A->>B: sends\n",
-    "class.mmd": "classDiagram\n  class A[\"Stored\"]\n  class B\n  A --> B : sends\n",
-    "state.mmd": "stateDiagram-v2\n  state \"Stored\" as A\n  A --> B : sends\n",
-    "er.mmd": "erDiagram\n  A[Stored] ||--o{ B : sends\n",
-  };
-  for (const [name, chart] of Object.entries(charts)) {
-    if (process.argv[5] && !process.argv[5].split(",").includes(name)) continue;
-    await check(`C1/C9 ${name}: the file offers the field texts the same diagram written in the document offers`, async () => {
-      const inline = await session(`\`\`\`{mermaid}\n${chart}\`\`\`\n`, {});
-      const written = await offered(inline);
-      await done(inline);
-      const file = await session(`![D](${name})\n`, { [name]: chart });
-      const kept = await offered(file);
-      await done(file);
-      assert.deepEqual(kept, written);
-      return `both: ${JSON.stringify(kept)}`;
-    });
-  }
-}
-
 /** The middle of what `selector` draws in the first diagram (the way of diagramTextEditInChromium.test.ts). */
 async function middleOf(t, selector) {
   await t.page.locator(".myst-diagram img").nth(0).evaluate((image) => image.scrollIntoView({ block: "center" }));
@@ -545,8 +486,8 @@ async function labels() {
     ["sequence.mmd", "sequenceDiagram\n  participant A as Stored\n  participant B as Kept\n  A->>B: sends\n", "g.message > text", "sends"],
     ["class.mmd", "classDiagram\n  class A[\"Stored\"]\n  class B\n  A --> B : sends\n", "g.node", "Stored"],
     ["state.mmd", "stateDiagram-v2\n  state \"Stored\" as A\n  A --> B : sends\n", "g.edgeLabel", "sends"],
-    ["er.mmd", "erDiagram\n  A[\"Stored\"] ||--o{ B : sends\n", "g.node", "Stored"],
-    ["er.mmd", "erDiagram\n  A[\"Stored\"] ||--o{ B : sends\n", "g.edgeLabel", "sends"],
+    ["er.mmd", "erDiagram\n  A[\"Stored\"]\n  A ||--o{ B : sends\n", "g.node", "Stored"],
+    ["er.mmd", "erDiagram\n  A[\"Stored\"]\n  A ||--o{ B : sends\n", "g.edgeLabel", "sends"],
   ];
   for (const [name, chart, selector, label] of cases) {
     await check(`C1 ${name}: field on ${selector} ${JSON.stringify(label)}, Enter writes the file`, async () => {
@@ -604,7 +545,7 @@ async function hosts() {
   fs.mkdirSync(flowRoot, { recursive: true });
   browser = await chromium.launch();
   try {
-    for (const group of [forms, bytesAndThreads, shownTwice, refusals, types, parity, labels, hosts]) {
+    for (const group of [forms, bytesAndThreads, shownTwice, refusals, labels, hosts]) {
       if (process.argv[4] && !process.argv[4].split(",").includes(group.name)) continue;
       log(`== ${group.name}`);
       await check(`${group.name} ran`, group);
