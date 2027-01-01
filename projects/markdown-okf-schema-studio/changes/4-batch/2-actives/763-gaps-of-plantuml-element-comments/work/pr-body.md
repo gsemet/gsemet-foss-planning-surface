@@ -66,5 +66,5 @@ Grade: 2. The PlantUML renderer, its include reader and the page's element tying
 - [x] Changelog: user-facing lines under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at 6fa6bb7
 - [x] Review: approved at 6fa6bb7 (carried from 29e622b)
-- [ ] CI green
+- [x] CI green at 6fa6bb7 (pull request checks)
 
