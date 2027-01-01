@@ -1,0 +1,23 @@
+markdown-okf-schema-studio@1.19.0 C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\758-update-the-dependencies-dependabot-canno\work\scratch\vb
++-- @excalidraw/excalidraw@0.18.1
+| `-- @excalidraw/mermaid-to-excalidraw@2.2.2
+|   +-- @mermaid-js/parser@0.6.3
+|   | `-- langium@3.3.1
+|   |   +-- chevrotain-allstar@0.3.1
+|   |   | `-- lodash-es@4.18.1 deduped
+|   |   `-- chevrotain@11.0.3
+|   |     +-- @chevrotain/cst-dts-gen@11.0.3
+|   |     | `-- lodash-es@4.18.1 deduped
+|   |     +-- @chevrotain/gast@11.0.3
+|   |     | `-- lodash-es@4.18.1 deduped
+|   |     `-- lodash-es@4.18.1 deduped
+|   `-- mermaid@11.17.2
+|     +-- dagre-d3-es@7.0.14
+|     | `-- lodash-es@4.18.1
+|     `-- katex@0.19.8 deduped
++-- @stryker-mutator/core@10.3.0
+| `-- minimatch@11.0.33
++-- @vscode/vsce@4.1.1
+| `-- minimatch@11.0.33 deduped
+`-- katex@0.19.8
+
