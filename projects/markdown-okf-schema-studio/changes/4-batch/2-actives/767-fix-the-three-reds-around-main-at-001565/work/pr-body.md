@@ -27,7 +27,7 @@ No screenshot: the change is about whether a click is delivered, not about what 
 
 ## Impacts
 
-Following a link right after editing now works at the first click. No visual change.
+Following a link right after editing now works at the first click. While an editor is open, a press on a link that navigates no longer starts a text selection or a link drag, and following an anchor of the same page leaves the editor open instead of saving it. No visual change.
 
 ## Blast radius
 
