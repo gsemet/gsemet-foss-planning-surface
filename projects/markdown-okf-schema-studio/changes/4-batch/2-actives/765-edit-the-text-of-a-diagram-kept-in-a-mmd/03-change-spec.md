@@ -168,28 +168,15 @@ behaviour fails on the code before the change.
 
 - **C11**: `just requirements-lint` passes with the new requirement, and `just check` passes on the rebased head.
 
-## Questions for the Site Manager
+## Decisions of the owner (2027-01-01)
 
-Each suggestion is the Spec-writer's view, not a decision.
+No open question.
 
-- **Q1. Is the `.mmd` file saved by the edit, or left unsaved?** The preview draws the file from the disk.
-  Left unsaved, as edits of the Markdown document are, the drawing would keep the old text until the reader
-  saves a file that may not even be open. Suggested: save it at once.
-- **Q2. What if the `.mmd` file already has unsaved changes in an editor?** The drawing does not show them, and
-  saving would also save work the reader has not finished. Suggested: refuse, with a message such as "Save or
-  revert the changes of flow.mmd before editing its text here."
-- **Q3. Are the threads on the element updated in the Markdown document?** In a fence, one undo takes back the
-  text and the threads together. Here they are in two files, so one undo cannot, and the second write can fail
-  after the first. Left alone, a thread is found again by the existing rules, but one on a relabelled arrow
-  among several between the same two ends can lose its place. Suggested: update them, as a separate undo step
-  in the document, which stays unsaved; if that second write fails, keep the text and say so.
-- **Q4. With comments hidden or off, what does a double-click do?** The first click opens the file today, before
-  the second one arrives. Either every single click on an element waits for a possible second one, or no field
-  opens there and the file opens as today. Suggested: no field in that case, so that a click stays immediate.
-- **Q5. Does the edit exist outside VS Code?** In the embedded web Studio, files other than the document are
-  read-only. The Copilot canvas saves only the selected document. Suggested: VS Code only, with no field on the
-  other two.
-- **Q6. Where does the reader undo the edit?** Undo from the Markdown document does not reach the `.mmd` file:
-  the reader opens that file and undoes there, then saves. Whether VS Code still offers that undo when the file
-  was not open at the time of the edit was not checked; C8 tests it. Suggested: accept this and say it in the
-  user guide.
+1. The `.mmd` file is saved at once by the edit.
+2. With unsaved changes in an editor, the edit is refused: "Save or revert the changes of <file> before
+   editing its text here."
+3. Comment threads on the element are updated in the Markdown document, as a separate undo step; if that
+   second write fails, the text is kept and a message says so.
+4. With comments hidden or off, no field opens on a double-click; the click opens the file as today.
+5. VS Code only: no field in the embedded web Studio or the Copilot canvas.
+6. The reader undoes the edit in the `.mmd` file; the user guide says so.

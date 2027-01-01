@@ -139,8 +139,19 @@ Each new test fails on `e1b587186` and passes at the head under test. The insert
 - **C12**: the raw copy tests pass unchanged.
 - **C13**: `just requirements-lint` and `just check` pass on the rebased head, and the pull request CI is green at the same commit.
 
-## Questions for the Site Manager
+## Decisions of the owner and the Site Manager (2027-01-01)
 
-- **Q1**: Does gap 4 stay in its own inbox item, `an-inserted-sample-goes-after-the-whole-`? This specification assumes yes: that item needs product decisions on saving the open edit, Undo and focus.
-- **Q2**: In gap 7, when the text box holds only a paragraph of the directive's body, the action cannot see the fences, and the saved sample still closes the directive. Should that case join the item of Q1, which also needs to write outside the text box? This specification assumes yes and leaves it unfixed.
-- **Q3**: Should the fence rule of gap 7 also cover actions that wrap selected text inside a directive? The defect is the same, but the request names samples only. This specification leaves them out.
+These override any other line of this document. No open question.
+
+1. A label that ends a list item, quote, directive or footnote names nothing outside its parent; its
+   anchor icon keeps the id. SwRS MYST-010 records this as a known difference from a Sphinx build.
+2. A sample whose fence would close the directive it is written in lengthens the enclosing fence lines in
+   the same edit.
+3. The table ends, for HTML table, Table with caption, Column alignment and Convert, at every line the
+   preview ends it at, `%` and `+++` included (this replaces the matching Out of scope line). The evidence
+   lists them and checks each against the rendered table. SwRS TABLE-016 and TABLE-022 are updated too,
+   with one criterion that Column alignment and Convert stop at the same line.
+4. The two existing rows of `sampleInsertion.test.ts` that place a sample in a backtick `{note}` change:
+   the place holds, the edit now also carries the longer fences; the pull request says why.
+5. One CR. Gap 4 stays in its own inbox item; the text-box-only paragraph case joins it; actions that
+   wrap a selection stay out of scope.

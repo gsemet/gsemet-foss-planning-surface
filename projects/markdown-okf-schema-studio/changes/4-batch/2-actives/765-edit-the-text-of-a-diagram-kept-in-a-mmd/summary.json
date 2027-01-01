@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Edit the text of a diagram kept in a .mmd file from the preview",
+  "summary": "A double-click on a box or labelled arrow of a .mmd diagram edits its text in the file, as on a diagram written in the document, in VS Code. The owner's decisions are recorded, no question open.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "b2c8e9079d36ff60f813df982900c88f5b0c8df3f3ba9660f6dda108a1dd9d2a",
+    "02-answers.md": "c400ff017cd0612030a980e879518b2a5ecf57c1032386673123bd7d75e320f4",
+    "03-change-spec.md": "14e53fd614d733398369dd4f7232a117a1ba18380747ec237408baec4b6cb488",
+    "intake/request.md": "d4465f22382a69bf6b18cdc775dec89ad6e5ef2afc2ea4ffc6bf0d9280522268"
+  },
+  "summarized": "2027-01-01T12:49:17Z"
+}
