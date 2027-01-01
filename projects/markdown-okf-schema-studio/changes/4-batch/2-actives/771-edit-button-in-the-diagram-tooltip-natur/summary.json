@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Edit button in the diagram tooltip, natural in-place label editing",
+  "summary": "Specification written for batch-16, no open question: the tooltip of a picked Mermaid box or labelled arrow also offers Edit, with the hint Double-click to edit, and the edit field takes the place and look of the label. What is written to the source does not change.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "c77b72c587a76cb0cefb04a70edad8419cabb7da8ebefa2315d092d8709f4425",
+    "03-change-spec.md": "fda5e3b020d09bde9d00a102ae5cc3f5ca00571ac52cc5852b5ba9633d3be9a1",
+    "intake/request.md": "1b3c173e0e0f98226856561f4cd3eb0cd88c29f5f879b9e20233ee7c288eb635"
+  },
+  "summarized": "2027-01-01T23:02:37Z"
+}
