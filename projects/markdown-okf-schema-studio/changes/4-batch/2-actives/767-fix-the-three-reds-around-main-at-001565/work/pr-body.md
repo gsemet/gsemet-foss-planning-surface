@@ -37,11 +37,11 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): unit and held-press walk tests for the link press; a simulated-clock test of the linear-time check
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check`
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code): unit and held-press walk tests for the link press; simulated shared-core tests of the linear-time check (at 2b53579)
+- [x] Requirements: SwRS-MDOKFSTUDIO-EDIT-033 updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at 2b53579
+- [x] Review: approved, then committed as 2b53579
 - [ ] CI green
 
 ## Known gaps
