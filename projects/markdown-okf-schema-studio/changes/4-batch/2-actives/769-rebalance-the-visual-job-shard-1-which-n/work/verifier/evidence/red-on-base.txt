@@ -1,0 +1,11 @@
+FFFFFFFF....                                                             [100%]
+=========================== short test summary info ===========================
+FAILED test/build/test_workflows.py::test_ci_visual_runs_the_table_breakout_width_tests_with_chromium_required[1-expected0]
+FAILED test/build/test_workflows.py::test_ci_visual_runs_the_table_breakout_width_tests_with_chromium_required[2-expected1]
+FAILED test/build/test_workflows.py::test_ci_visual_runs_the_table_breakout_width_tests_with_chromium_required[3-expected2]
+FAILED test/build/test_workflows.py::test_ci_visual_runs_the_table_breakout_width_tests_with_chromium_required[4-expected3]
+FAILED test/build/test_workflows.py::test_ci_visual_runs_the_table_breakout_width_tests_with_chromium_required[-expected4]
+FAILED test/build/test_workflows.py::test_ci_visual_runs_every_step_and_fails_when_one_is_red[--part 1]
+FAILED test/build/test_workflows.py::test_ci_visual_runs_every_step_and_fails_when_one_is_red[test:breakout-2]
+FAILED test/build/test_workflows.py::test_ci_visual_runs_every_step_and_fails_when_one_is_red[test:breakout-4]
+8 failed, 4 passed, 119 deselected in 11.46s
