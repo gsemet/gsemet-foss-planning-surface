@@ -42,7 +42,7 @@ Grade: 2. The PlantUML renderer, its include reader and the page's element tying
 ## Known gaps
 
 - With the built-in engine, a link written in a branch is offered only when nothing else in the source can draw a link (no include, call, loop, association class, variable or defined name), even if the branch is true. The engine writes no line on a link, so nothing says which text drew it. Such a link was offered before.
-- **UNVERIFIED:** no real PlantUML JAR has run the include case. It is proven on drawings of the built-in engine passed through the host's renderer. The walk case added for it skips without a JAR, and may skip on a JAR that marks no element.
+- **UNVERIFIED:** no real PlantUML JAR has proven the include case. It is proven on drawings of the built-in engine passed through the host's renderer. The walk case added for it skips in CI, whose JAR (PlantUML 1.2020.02) writes no element mark the page reads.
 - A JAR that counts lines in another way can still shift a click, as before.
 
 ## Test plan
