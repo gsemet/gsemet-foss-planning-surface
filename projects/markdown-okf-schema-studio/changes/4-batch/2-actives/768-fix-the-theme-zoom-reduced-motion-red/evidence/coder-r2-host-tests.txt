@@ -1,0 +1,21 @@
+✔ the first render starts without the typing delay; the render of a later edit keeps it (487.2798ms)
+✔ a first render that fails replaces the pending page with the error page (18.4913ms)
+✔ a source deleted during the first render replaces the pending page with the missing-source page (18.2535ms)
+✔ the first render does not wait for the group lock, and the group is locked when the command completes (29.6819ms)
+✔ a lock command that fails leaves the preview rendered (8.1722ms)
+✔ a group lock that fails before the render ends is reported by the command, never as unhandled (17.8217ms)
+✔ a watcher event of the shown file during the first render assigns one page (132.4011ms)
+✔ a color theme change during the first render assigns one page, in the new theme (136.4394ms)
+✔ events between the first render and its page assign one page (144.6166ms)
+✔ a first page that cannot be shown is rendered again for the events that came meanwhile (130.7202ms)
+✔ a document switch before the first page leaves the new document shown (276.4514ms)
+✔ a watcher event during the first render still renders a buffer that holds new text (125.6432ms)
+✔ a watcher event while the queue holds a render of another document still renders the shown one (134.2126ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2020.1078

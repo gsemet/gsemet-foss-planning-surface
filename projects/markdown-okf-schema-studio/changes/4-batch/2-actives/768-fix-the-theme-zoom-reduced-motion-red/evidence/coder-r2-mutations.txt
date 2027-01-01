@@ -1,0 +1,9 @@
+--- none: 13 passing, 0 failing
+--- no ready-phase coverage: 12 passing, 1 failing
+✖ events between the first render and its page assign one page
+--- no revision condition: 12 passing, 1 failing
+✖ a watcher event during the first render still renders a buffer that holds new text
+--- no document-id condition: 12 passing, 1 failing
+✖ a watcher event while the queue holds a render of another document still renders the shown one
+--- no render after a show without a page: 12 passing, 1 failing
+✖ a first page that cannot be shown is rendered again for the events that came meanwhile
