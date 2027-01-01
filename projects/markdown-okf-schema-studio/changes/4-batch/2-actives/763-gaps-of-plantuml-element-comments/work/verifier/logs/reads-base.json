@@ -1,66 +1,66 @@
 [
  {
   "name": "plain",
-  "reads": "rendered |  | runs=1 | stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe)"
+  "reads": "rendered |  | runs=1 | stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe)"
  },
  {
   "name": "one file",
-  "reads": "rendered |  | runs=1 | stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace) stat(<tmp>/workspace/inc.puml) realpath(<tmp>/workspace/inc.puml) stat(<tmp>/workspace/inc.puml) readFile(<tmp>/workspace/inc.puml) realpath(<tmp>/workspace)"
+  "reads": "rendered |  | runs=1 | stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace) stat(<tmp>/workspace/inc.puml) realpath(<tmp>/workspace/inc.puml) stat(<tmp>/workspace/inc.puml) readFile(<tmp>/workspace/inc.puml) realpath(<tmp>/workspace)"
  },
  {
   "name": "nested",
-  "reads": "rendered |  | runs=1 | stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace) stat(<tmp>/workspace/nested.puml) realpath(<tmp>/workspace/nested.puml) stat(<tmp>/workspace/nested.puml) readFile(<tmp>/workspace/nested.puml) stat(<tmp>/workspace/sub/leaf.puml) realpath(<tmp>/workspace/sub/leaf.puml) stat(<tmp>/workspace/sub/leaf.puml) readFile(<tmp>/workspace/sub/leaf.puml) realpath(<tmp>/workspace)"
+  "reads": "rendered |  | runs=1 | stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace) stat(<tmp>/workspace/nested.puml) realpath(<tmp>/workspace/nested.puml) stat(<tmp>/workspace/nested.puml) readFile(<tmp>/workspace/nested.puml) stat(<tmp>/workspace/sub/leaf.puml) realpath(<tmp>/workspace/sub/leaf.puml) stat(<tmp>/workspace/sub/leaf.puml) readFile(<tmp>/workspace/sub/leaf.puml) realpath(<tmp>/workspace)"
  },
  {
   "name": "nested missing",
-  "reads": "rendered |  | runs=1 | stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace) stat(<tmp>/workspace/broken.puml) realpath(<tmp>/workspace/broken.puml) stat(<tmp>/workspace/broken.puml) readFile(<tmp>/workspace/broken.puml) stat(<tmp>/workspace/gone.puml) realpath(<tmp>/workspace)"
+  "reads": "rendered |  | runs=1 | stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace) stat(<tmp>/workspace/broken.puml) realpath(<tmp>/workspace/broken.puml) stat(<tmp>/workspace/broken.puml) readFile(<tmp>/workspace/broken.puml) stat(<tmp>/workspace/gone.puml) realpath(<tmp>/workspace)"
  },
  {
   "name": "cycle",
-  "reads": "rendered |  | runs=1 | stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace) stat(<tmp>/workspace/cycle.puml) realpath(<tmp>/workspace/cycle.puml) stat(<tmp>/workspace/cycle.puml) readFile(<tmp>/workspace/cycle.puml) realpath(<tmp>/workspace)"
+  "reads": "rendered |  | runs=1 | stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace) stat(<tmp>/workspace/cycle.puml) realpath(<tmp>/workspace/cycle.puml) stat(<tmp>/workspace/cycle.puml) readFile(<tmp>/workspace/cycle.puml) realpath(<tmp>/workspace)"
  },
  {
   "name": "includesub",
-  "reads": "rendered |  | runs=1 | stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace) stat(<tmp>/workspace/parts.puml) realpath(<tmp>/workspace/parts.puml) stat(<tmp>/workspace/parts.puml) readFile(<tmp>/workspace/parts.puml) realpath(<tmp>/workspace)"
+  "reads": "rendered |  | runs=1 | stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace) stat(<tmp>/workspace/parts.puml) realpath(<tmp>/workspace/parts.puml) stat(<tmp>/workspace/parts.puml) readFile(<tmp>/workspace/parts.puml) realpath(<tmp>/workspace)"
  },
  {
   "name": "include once and many",
-  "reads": "rendered |  | runs=1 | stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace) stat(<tmp>/workspace/inc.puml) realpath(<tmp>/workspace/inc.puml) stat(<tmp>/workspace/inc.puml) readFile(<tmp>/workspace/inc.puml) realpath(<tmp>/workspace)"
+  "reads": "rendered |  | runs=1 | stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace) stat(<tmp>/workspace/inc.puml) realpath(<tmp>/workspace/inc.puml) stat(<tmp>/workspace/inc.puml) readFile(<tmp>/workspace/inc.puml) realpath(<tmp>/workspace)"
  },
  {
   "name": "definition then include",
-  "reads": "rendered |  | runs=1 | stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace) stat(<tmp>/workspace/sub/leaf.puml) realpath(<tmp>/workspace/sub/leaf.puml) stat(<tmp>/workspace/sub/leaf.puml) readFile(<tmp>/workspace/sub/leaf.puml) realpath(<tmp>/workspace)"
+  "reads": "rendered |  | runs=1 | stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace) stat(<tmp>/workspace/sub/leaf.puml) realpath(<tmp>/workspace/sub/leaf.puml) stat(<tmp>/workspace/sub/leaf.puml) readFile(<tmp>/workspace/sub/leaf.puml) realpath(<tmp>/workspace)"
  },
  {
   "name": "missing",
-  "reads": "rendered |  | runs=1 | stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace) stat(<tmp>/workspace/gone.puml) realpath(<tmp>/workspace)"
+  "reads": "rendered |  | runs=1 | stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace) stat(<tmp>/workspace/gone.puml) realpath(<tmp>/workspace)"
  },
  {
   "name": "standard library",
-  "reads": "rendered |  | runs=1 | stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe)"
+  "reads": "rendered |  | runs=1 | stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe)"
  },
  {
   "name": "url",
-  "reads": "rendered |  | runs=1 | stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe)"
+  "reads": "rendered |  | runs=1 | stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe)"
  },
  {
   "name": "outside",
-  "reads": "error | PlantUML include \"../secret.puml\" is outside the workspace folder and was not read. | runs=0 | stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace)"
+  "reads": "error | PlantUML include \"../secret.puml\" is outside the workspace folder and was not read. | runs=0 | stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace)"
  },
  {
   "name": "outside after inside",
-  "reads": "error | PlantUML include \"../secret.puml\" is outside the workspace folder and was not read. | runs=0 | stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace) stat(<tmp>/workspace/inc.puml) realpath(<tmp>/workspace/inc.puml) stat(<tmp>/workspace/inc.puml) readFile(<tmp>/workspace/inc.puml)"
+  "reads": "error | PlantUML include \"../secret.puml\" is outside the workspace folder and was not read. | runs=0 | stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace) stat(<tmp>/workspace/inc.puml) realpath(<tmp>/workspace/inc.puml) stat(<tmp>/workspace/inc.puml) readFile(<tmp>/workspace/inc.puml)"
  },
  {
   "name": "computed",
-  "reads": "error | PlantUML include \"%getenv(\"HOME\")/x.puml\" is computed and cannot be checked; write the path out so it can be confirmed to stay inside the workspace. | runs=0 | stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe)"
+  "reads": "error | PlantUML include \"%getenv(\"HOME\")/x.puml\" is computed and cannot be checked; write the path out so it can be confirmed to stay inside the workspace. | runs=0 | stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe)"
  },
  {
   "name": "in a false branch",
-  "reads": "rendered |  | runs=1 | stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace) stat(<tmp>/workspace/gone.puml) stat(<tmp>/workspace/inc.puml) realpath(<tmp>/workspace/inc.puml) stat(<tmp>/workspace/inc.puml) readFile(<tmp>/workspace/inc.puml) realpath(<tmp>/workspace)"
+  "reads": "rendered |  | runs=1 | stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace) stat(<tmp>/workspace/gone.puml) stat(<tmp>/workspace/inc.puml) realpath(<tmp>/workspace/inc.puml) stat(<tmp>/workspace/inc.puml) readFile(<tmp>/workspace/inc.puml) realpath(<tmp>/workspace)"
  },
  {
   "name": "after newpage",
-  "reads": "rendered |  | runs=1 | stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/gaeta/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace) stat(<tmp>/workspace/inc.puml) realpath(<tmp>/workspace/inc.puml) stat(<tmp>/workspace/inc.puml) readFile(<tmp>/workspace/inc.puml) realpath(<tmp>/workspace)"
+  "reads": "rendered |  | runs=1 | stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.com) stat(C:/Users/USER/AppData/Local/Temp/markdown-okf-fake-bin-JvyO6V/plantuml.exe) realpath(<tmp>/workspace) stat(<tmp>/workspace/inc.puml) realpath(<tmp>/workspace/inc.puml) stat(<tmp>/workspace/inc.puml) readFile(<tmp>/workspace/inc.puml) realpath(<tmp>/workspace)"
  }
 ]
