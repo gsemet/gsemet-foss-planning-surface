@@ -69,3 +69,12 @@ publication of 1.19.0: the owner is not asked again. No check is waived: the mer
 plugin promotion, a green CI, a passing `just preflight` and a VERIFIED verdict on the final head. A
 bypass, a waiver or a scope change stops the release and is told to the Surface CoS. This replaces the
 2026-12-31 rule that the Site Manager merges nothing on its own, for this release only.
+
+## Waiver of the single `just preflight`, and merge (the owner, 2027-01-01, 10:16 local)
+
+Typed in the Surface CoS thread, verbatim: "Oui à tout fini tout", answering item 1 of that thread's
+question: accept, for 1.19.0 only, the local preflight run stage by stage (the single
+`just preflight` fails on `out/site-cards`), after which the Surface CoS merges PR #926, which
+publishes the version. The Site Manager read the message there. The Surface CoS merged #926 by rebase
+at head 89db563276be (main commit e1b587186). The waiver holds for this release only; the fix is filed
+in the inbox.
