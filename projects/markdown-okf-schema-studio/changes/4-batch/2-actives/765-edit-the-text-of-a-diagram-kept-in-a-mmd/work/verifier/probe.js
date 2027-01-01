@@ -406,24 +406,30 @@ async function refusals() {
     await done(t);
     return JSON.stringify(result.reason);
   });
-  await check("C4 restricted reads: a diagram outside the folder is not drawn, and a forged request for it writes nothing", async () => {
-    const t = await session("```{mermaid} flow.mmd\n```\n", { "flow.mmd": CHART }, { restrictedReads: true });
-    const outside = path.join(flowRoot, "outside.mmd");
-    fs.writeFileSync(outside, CHART);
-    await doubleClick(t, 0, BOX_A);
-    const result = await enter(t, "New");
-    assert.equal(result.answer.ok, true, "inside the folder, restricted reads write");
-    await t.render(path.join(t.ws, "y.html"));
-    const forged = { ...result.request, revision: t.preview.stage.activeDocumentRevision, requestId: 1, text: "Forged",
-      target: { ...result.request.target, file: "../outside.mmd" } };
-    const from = t.toPage.length;
-    await t.manager.handlePageMessage(t.preview, forged);
-    await sleep(300);
-    const answers = t.toPage.slice(from).filter((m) => m.type === "previewDiagramTextEditResult");
-    assert.equal(fs.readFileSync(outside, "utf8"), CHART, "outside file untouched");
-    await done(t);
-    return `forged target file ../outside.mmd: answers ${JSON.stringify(answers.map((a) => a.reason || a.ok))}; request target keys ${Object.keys(result.request.target).join(",")}`;
-  });
+  for (const restrictedReads of [true, false]) {
+    await check(`C4 restricted reads ${restrictedReads ? "on" : "off"}: a file outside the folder, as the include rules take it`, async () => {
+      const inside = await session("```{mermaid} flow.mmd\n```\n", { "flow.mmd": CHART }, { restrictedReads });
+      await doubleClick(inside, 0, BOX_A);
+      const real = await enter(inside, "New");
+      assert.equal(real.answer.ok, true, "a file inside the folder is written");
+      await done(inside);
+      const outside = path.join(flowRoot, "outside.mmd");
+      fs.writeFileSync(outside, CHART);
+      const markdown = "```{mermaid} ../outside.mmd\n```\n\n```{mermaid} flow.mmd\n```\n";
+      const t = await session(markdown, { "flow.mmd": CHART }, { restrictedReads });
+      const drawnFiles = Object.keys(t.preview.stage.diagramFiles || {});
+      const from = t.toPage.length;
+      await t.manager.handlePageMessage(t.preview, { ...real.request, documentId: t.document.id,
+        revision: t.preview.stage.activeDocumentRevision, requestId: 1, text: "Forged" });
+      for (let i = 0; i < 100 && t.toPage.length === from; i += 1) await sleep(20);
+      const answers = t.toPage.slice(from).filter((m) => m.type === "previewDiagramTextEditResult");
+      const written = fs.readFileSync(outside, "utf8") !== CHART;
+      await done(t);
+      const drew = drawnFiles.includes("../outside.mmd");
+      assert.equal(written, drew, "written only when the render itself may read it");
+      return `drawn: ${JSON.stringify(drawnFiles)}; request on the ../outside.mmd block answers ${JSON.stringify(answers.map((x) => x.reason || x.ok))}; outside file ${written ? "written" : "untouched"}`;
+    });
+  }
 }
 
 /** Moves over a grid of the picture until the pick outline shows on an element `accept` takes. */
