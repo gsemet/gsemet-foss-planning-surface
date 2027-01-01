@@ -29,11 +29,11 @@ Grade: 2, every chart of the preview and of the HTML export is drawn by these pa
 
 ## Test plan
 
-- [ ] New or changed tests: none, the existing chart tests pass unchanged
-- [ ] Requirements: no behaviour change
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests: none, the existing chart tests pass unchanged (79 tests)
+- [x] Requirements: no behaviour change
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` (1 of 1085 release tests failed on a Windows file-lock race unrelated to this change, all other steps passed), `just release-tests` re-run (1085 passed), `just audit`
+- [x] Review: approved, committed as 87f2d336f
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
