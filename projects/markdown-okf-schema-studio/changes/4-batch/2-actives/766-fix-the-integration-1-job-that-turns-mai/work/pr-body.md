@@ -40,15 +40,18 @@ Grade: 1. Integration tests only; a plain `git revert` restores the previous beh
 - [ ] New or changed tests (the fixed steps need a real VS Code window: CI)
 - [x] Requirements: no behaviour change
 - [x] Changelog: no user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates: `just check` passed at 49dd731
+- [x] Review: approved, committed as 49dd731
 - [ ] CI green
 
 ## Known gaps
 
 - **UNVERIFIED:** neither race was reproduced; the cause comes from the failed job logs and the code.
 - **UNVERIFIED:** which webview frame was replaced in `tall-block-scroll`.
+- The later reads of `tall-block-scroll` still use the frame held after the preview opened; a replacement at that point would still fail the step.
 
 ## Internal references
 
-CR-766. Failed runs: 53152590336 (attempts 1 and 2, at e4756f3cd), 53135000943 (the same `stock-coexistence` message at 8ac1a7054, before #937). Green: 53146622444 (25884c7ae).
+CR-766. Failed runs: 53152590336 (attempts 1 and 2, at e4756f3cd), 53135000943 (the same `stock-coexistence` message at 8ac1a7054, before #937). Green: 53146622444 (25884c7ae), and a heavy run at e4756f3cd, 53155451137, all integration parts (the failures are intermittent).
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

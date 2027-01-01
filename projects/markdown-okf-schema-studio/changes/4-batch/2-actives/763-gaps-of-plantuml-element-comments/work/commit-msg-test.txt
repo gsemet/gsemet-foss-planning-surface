@@ -1,0 +1,6 @@
+test: wait for the toolbar hint before pointing at a diagram
+
+A diagram check no longer fails on a slow runner because the drawing moved
+under the pointer, so contributors can trust the full CI.
+
+Assisted-by: Claude:Sonnet-5.6
