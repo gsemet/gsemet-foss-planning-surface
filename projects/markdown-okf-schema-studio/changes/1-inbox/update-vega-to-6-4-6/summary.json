@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Update vega to 6.4.6 and vega-interpreter to 2.3.6",
+  "summary": "Specified for batch-16. Two version pins, the lock file and a changelog line. The lock command needs a date limit: without it, npm mixes in parts of Vega 6.5.0 and no chart is drawn. Two open questions, none blocking.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "a6fd3420281b03d3a38ef8e715e31fab48d3c8a2adc8f87d08a09f94324026d1",
+    "02-answers.md": "af27d069d169f1b2965cc882552651f04e47765601d068e8511a4bb5508d4bf3",
+    "03-change-spec.md": "233b1eb15f508610b11775bcee1cc96948963b019331195c474b2e467691c3b6",
+    "intake/request.md": "0f981db691166943c8df0bf2b13b3f1d156e63efc4612d340160ffb47a9c05e7"
+  },
+  "summarized": "2027-01-01T10:08:27Z"
+}
