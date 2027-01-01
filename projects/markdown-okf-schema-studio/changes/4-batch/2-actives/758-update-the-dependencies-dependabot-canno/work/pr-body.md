@@ -44,8 +44,8 @@ Grade: 2
 - [x] New or changed tests: the release test of the publish tools' overrides includes `minimatch`
 - [x] Requirements: no behaviour change
 - [x] Changelog: one line under `## Unreleased`
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates: `just check` passed at 2da4168; `just sphinx-check` (304 tests) and `just security-scan` passed on the same changes before the commit
+- [x] Review: passed on the changes committed as 2da4168
 - [ ] CI green
 
 ## Autonomous decisions
