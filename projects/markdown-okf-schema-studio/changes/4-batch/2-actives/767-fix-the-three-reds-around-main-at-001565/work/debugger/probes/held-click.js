@@ -44,6 +44,12 @@ async function run(t, { held, typed }) {
       }, true);
     }
   });
+  if (process.env.STUDIO_FIX) {
+    // The proposed fix, injected: a press on a link that navigates does not take the focus from the editor.
+    await page.evaluate(() => document.addEventListener("mousedown", (e) => {
+      if (e.button < 2 && e.target.closest?.("a[data-sphinx-preview-navigation]")) e.preventDefault();
+    }, true));
+  }
   const link = page.locator(`${CONTENT} a`, { hasText: "otter" });
   if (held === undefined) {
     await link.click({ modifiers: ["ControlOrMeta"] });
