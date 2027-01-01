@@ -1,0 +1,22 @@
+== run 53152590336/1 job 164595014114
+2027-01-01T14:42:38.5820469Z STEP start: stock-coexistence
+2027-01-01T14:42:41.6519794Z STEP done: stock-coexistence (3076 ms)
+2027-01-01T14:47:09.1245760Z STEP start: tall-block-scroll
+2027-01-01T14:47:09.7860195Z STEP failed: tall-block-scroll (693 ms): locator.getAttribute: Frame was detached
+2027-01-01T14:47:09.7869669Z     at /home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/integration/tallBlockScroll.test.js:180:71
+2027-01-01T14:47:09.7871229Z     at async waitFor (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/integration/tallBlockScroll.test.js:51:13)
+2027-01-01T14:47:09.7872549Z     at async openPreview (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/integration/tallBlockScroll.test.js:175:9)
+2027-01-01T14:47:09.7911242Z     at /home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/integration/tallBlockScroll.test.js:180:71
+2027-01-01T14:47:09.7912877Z     at async waitFor (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/integration/tallBlockScroll.test.js:51:13)
+2027-01-01T14:47:09.7914110Z     at async openPreview (/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/integration/tallBlockScroll.test.js:175:9)
+== run 53152590336/2 job 164600305910
+2027-01-01T14:50:45.1114371Z STEP start: stock-coexistence
+2027-01-01T14:50:46.7831742Z STEP failed: stock-coexistence (1692 ms): Open With of the delayed document left a ready preview active: {"documentUri":"file:///home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/test/integration/fixtures/preview-other.md","phase":"ready","status":"success","requestId":1,"customE
+== run 53135000943/1 job 164541388883
+2027-01-01T12:23:42.1131047Z STEP start: stock-coexistence
+2027-01-01T12:23:43.8211766Z STEP failed: stock-coexistence (1732 ms): Open With of the delayed document left a ready preview active: {"documentUri":"file:///home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/test/integration/fixtures/preview-other.md","phase":"ready","status":"pending","requestId":1,"customE
+== run 53158666546/1 job 164613983368
+2027-01-01T15:46:06.5967428Z STEP start: stock-coexistence
+2027-01-01T15:46:10.5603293Z STEP done: stock-coexistence (3946 ms)
+2027-01-01T15:50:43.4091367Z STEP start: tall-block-scroll
+2027-01-01T15:51:22.9809455Z STEP done: tall-block-scroll (39593 ms)
