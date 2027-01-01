@@ -1,0 +1,179 @@
+diff --git a/src/session/features/pageDocument.ts b/src/session/features/pageDocument.ts
+index c93f1ceec..12a50cef4 100644
+--- a/src/session/features/pageDocument.ts
++++ b/src/session/features/pageDocument.ts
+@@ -22,7 +22,12 @@ import { createNonce } from "../../core/security/csp";
+ import type { PreviewManager } from "../previewManager";
+ import type { PreviewSession } from "../previewSession";
+ import { revisionOfStage } from "../sessionDocuments";
+-import { CONTENT_PATCH_ACK_TIMEOUT_MS, CONTENT_PATCH_APPLY_TIMEOUT_MS, MAX_PATCH_TIMINGS } from "./pageLoadState";
++import {
++  CONTENT_PATCH_ACK_TIMEOUT_MS,
++  CONTENT_PATCH_APPLY_TIMEOUT_MS,
++  FIRST_REPORT_TIMEOUT_MS,
++  MAX_PATCH_TIMINGS,
++} from "./pageLoadState";
+ import { fireAndForget } from "../../host-api/logger";
+ 
+ /** The page document of a session and the host's record of it. */
+@@ -83,6 +88,9 @@ export class PageDocumentController {
+       target.page.patchedPropertiesTable = undefined;
+       // The replaced document takes its overlay with it; the new one is not pending until told so.
+       this.clearPendingOverlay(target);
++      this.endFirstReportWait(target);
++      // A status page that replaces everything has no stage and no runtime: nothing reports.
++      if (target.stage) this.expectFirstReport(target);
+     }
+     target.panel.html = html;
+     if (queuedAfterAssign && !target.disposed) {
+@@ -90,6 +98,37 @@ export class PageDocumentController {
+     }
+   }
+ 
++  // @implements_req SwRS-MDOKFSTUDIO-WORK-015
++  private expectFirstReport(preview: PreviewSession): void {
++    let end!: () => void;
++    const ended = new Promise<void>((resolve) => { end = resolve; });
++    preview.page.firstReport = { ended, end };
++  }
++
++  // @implements_req SwRS-MDOKFSTUDIO-WORK-015
++  /** The assigned page reported, was replaced or goes away: the waits on its first report end. */
++  public endFirstReportWait(preview: PreviewSession): void {
++    preview.page.firstReport?.end();
++    preview.page.firstReport = undefined;
++  }
++
++  // @implements_req SwRS-MDOKFSTUDIO-WORK-015
++  /**
++   * VS Code's webview keeps one load timer for its frames: a document assigned while the previous one
++   * still loads can stay hidden for good (reproduced with the webview file of VS Code 1.151.0). So a
++   * visible page that has not reported is waited for, then patched, or replaced after the bound.
++   * False when there was nothing to wait for.
++   */
++  protected async awaitFirstReport(preview: PreviewSession): Promise<boolean> {
++    const report = preview.page.firstReport;
++    if (!report || !preview.panel.visible) return false;
++    let timer: ReturnType<typeof setTimeout> | undefined;
++    const bound = new Promise<void>((resolve) => { timer = setTimeout(resolve, FIRST_REPORT_TIMEOUT_MS); });
++    await Promise.race([report.ended, bound]);
++    clearTimeout(timer);
++    return true;
++  }
++
+   // @implements_req SwRS-MDOKFSTUDIO-REVIEW-076
+   /**
+    * Renders the current text because the record of the page is outdated (see `PreviewWebviewResult`):
+@@ -120,6 +159,8 @@ export class PageDocumentController {
+     const stage = preview.stage;
+     if (!stage || report.documentId !== stage.activeDocumentIdentity
+       || report.requestId !== stage.requestId || report.revision === revisionOfStage(stage)) return false;
++    // This page did report: the render that follows replaces it without a wait.
++    this.endFirstReportWait(preview);
+     preview.page.readyRequestId = undefined;
+     preview.page.patchedRequestId = undefined;
+     if (preview.webview.outdated) {
+diff --git a/src/session/features/pageLoadState.ts b/src/session/features/pageLoadState.ts
+index 724616d8c..bb7f59ecb 100644
+--- a/src/session/features/pageLoadState.ts
++++ b/src/session/features/pageLoadState.ts
+@@ -21,6 +21,13 @@ export interface PageLoadState {
+    * the page acknowledged the previous one.
+    */
+   patchedRequestId?: number;
++  /**
++   * Set from the assignment of a runtime page until it reports ready, is replaced or goes with its
++   * session: `ended` settles then and `end` settles it.
++   */
++  firstReport?: { ended: Promise<void>; end: () => void };
++  /** Counts the outcomes that take the place of an older render: a failed render, a missing source. */
++  newerOutcomes?: number;
+   /**
+    * requestId of the newest content patch the page confirmed it received (`previewContentPatchReceived`)
+    * in the current webview document; cleared when a new document is assigned.
+@@ -107,6 +114,12 @@ export function createOverlayState(): OverlayState {
+ /** How long a render may stay pending over a rendered page before the overlay appears (D-22). */
+ export const PENDING_OVERLAY_DELAY_MS = 1_500;
+ 
++/**
++ * How long a render waits for the first report of the page assigned last before it assigns another
++ * document: a page whose script fails never reports.
++ */
++export const FIRST_REPORT_TIMEOUT_MS = 5_000;
++
+ /**
+  * How long the newest content patch has to reach the page (be acknowledged) before the full document
+  * is loaded instead. It never covers the page's work on a patch it acknowledged.
+diff --git a/src/session/features/rendering.ts b/src/session/features/rendering.ts
+index 31261de45..bdfb5e054 100644
+--- a/src/session/features/rendering.ts
++++ b/src/session/features/rendering.ts
+@@ -169,9 +169,10 @@ export class RenderingController extends PageDocumentController {
+     // The file lookups of the page are asynchronous: the shows of one session run one after the
+     // other, in the order they were asked, so a late one never overwrites a newer page.
+     this.pending.set(preview, (this.pending.get(preview) ?? 0) + 1);
++    const asked = preview.page.newerOutcomes;
+     const next = (this.updates.get(preview) ?? Promise.resolve()).then(async () => {
+       try {
+-        await this.showPreview(preview, result);
++        await this.showPreview(preview, result, asked);
+       } finally {
+         this.pending.set(preview, (this.pending.get(preview) ?? 1) - 1);
+       }
+@@ -203,7 +204,7 @@ export class RenderingController extends PageDocumentController {
+       && preview.documentUri === result.stage.activeDocumentIdentity;
+   }
+ 
+-  private async showPreview(preview: PreviewSession, result: RenderResult): Promise<void> {
++  private async showPreview(preview: PreviewSession, result: RenderResult, asked?: number): Promise<void> {
+     const { manager } = this;
+     // Deliberately renders results that the buffer has already moved past: a newer build is
+     // queued behind it, and dropping them here would freeze the preview while the user types.
+@@ -301,7 +302,10 @@ export class RenderingController extends PageDocumentController {
+         ? { chunks: result.htmlChunks, blankRunsHtml: result.blankRunsHtml ?? "" }
+         : undefined,
+     );
+-    if (!this.isShowable(preview, result)) {
++    // @implements_req SwRS-MDOKFSTUDIO-WORK-015
++    // A failure or a missing source that arrived during this wait stays on the page.
++    const waited = await this.awaitFirstReport(preview);
++    if (!this.isShowable(preview, result) || (waited && preview.page.newerOutcomes !== asked)) {
+       result.stage.dispose();
+       return;
+     }
+@@ -506,6 +510,7 @@ export class RenderingController extends PageDocumentController {
+       return;
+     }
+     const diagnostics = diagnosticDetails(error);
++    preview.page.newerOutcomes = (preview.page.newerOutcomes ?? 0) + 1;
+     preview.hadFailure = true;
+     if (preview.stage?.activeDocumentIdentity === preview.documentUri) {
+       this.setStatus(
+@@ -540,6 +545,7 @@ export class RenderingController extends PageDocumentController {
+     preview.queue.clearLastGood();
+     // A render that waited for an open editor must not bring the page back over this status.
+     preview.edits.lock.drop("render-result");
++    preview.page.newerOutcomes = (preview.page.newerOutcomes ?? 0) + 1;
+     preview.stage = undefined;
+     preview.state = undefined;
+     preview.status = "missing-source";
+@@ -613,6 +619,7 @@ export class RenderingController extends PageDocumentController {
+     const { manager } = this;
+     manager.view.recordPreviewState(preview, value);
+     preview.page.readyRequestId = value.requestId;
++    this.endFirstReportWait(preview);
+     // The newest stage is shown: the page is no longer inside a patch and no wait is left.
+     this.endContentPatchWaits(preview);
+     manager.frontmatter.repostPatchedTable(preview, value.requestId);
+diff --git a/src/session/previewManager.ts b/src/session/previewManager.ts
+index 252cadc13..cbd495a75 100644
+--- a/src/session/previewManager.ts
++++ b/src/session/previewManager.ts
+@@ -680,6 +680,7 @@ export class PreviewManager {
+     session.disposed = true;
+     this.rendering.clearPendingOverlay(session);
+     this.rendering.clearContentPatchTimer(session);
++    this.rendering.endFirstReportWait(session);
+     this.incoming.clear(session);
+     this.comments.clear(session);
+     this.threadChanges.clear(session);
