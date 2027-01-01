@@ -1,0 +1,6 @@
+# Fix the theme-zoom reduced-motion red
+
+Check: `acceptance (theme-zoom)`, step preview-007-s2-reduced-motion, "Timed out waiting for the rendered Studio webview" (heavy run 53169563544 of PR 938, job 164648376450). Intermittent: the same step and group passed in the heavy run 53165954233 on the same tree as main, and in 53187061928 at the head of CR-767.
+Cause (UNVERIFIED that CI took this path): CR-767's Driver found a mechanism in VS Code 1.151.0: when a second full page is assigned to the webview while the first is still loading, the second can stay hidden. A proposed fix is "wait before assigning a second full page" (patch kept untested in the CR-767 folder: work/coder/probes/red3-wait-not-applied.patch, notes work/coder/r1.md); applied as is it breaks 13 of 80 host tests as they are set up, so CR-767 did not ship it.
+Fix: establish whether CI takes that path (repeated heavy runs of the theme-zoom group on a branch, with a trace of page assignments), then the smallest change at the cause with the host tests adapted; no retry, no skip, no longer timeout as the fix.
+Proof: acceptance (theme-zoom) green over several heavy runs at the head, the 80 host tests green, and the diagnosis in the CR folder (names and run ids only). Owner rule "toujours corriger" applies if it is a product defect.
