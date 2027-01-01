@@ -25,6 +25,7 @@ body              body
 | A label nested in a list item, quote, directive or footnote | Its id landed on an unrelated block; a footnote could vanish | The label names the next block of its own parent |
 | A link definition on several lines under a label | The sample took the label | The sample goes after the definition |
 | A footnote written directly under a list | The sample could take the label | The sample goes after the footnote |
+| A plain text line under a table of two columns or more | HTML table and Table with caption added a second, empty table | The line is a row of the table, as in the preview |
 
 ## Changes
 
@@ -40,7 +41,12 @@ No visual change in the extension's interface: the change is in the text that th
 - A label that ends a list item, quote, directive or footnote names nothing outside it; its anchor icon keeps the id. This differs from a Sphinx build.
 - HTML table now leaves a blank line under the converted table when a line followed it directly.
 - Two existing tests that insert inside a backtick `{note}` directive changed: the sample goes to the same place, and the edit now also lengthens the directive's fence.
+- One case changes what a label names: with a footnote and `(x)=` both indented into a list item, `x` named nothing before the insertion and names the paragraph after the sample's place once the sample is inserted.
 - In an existing test, a label line under a two-column table used to expect a second, new table; the existing table is now converted or wrapped.
+
+## Autonomous decisions
+
+In the footnote case above, the sample goes between the footnote and the label line, so the label reaches the paragraph it was written for.
 
 ## Blast radius
 
