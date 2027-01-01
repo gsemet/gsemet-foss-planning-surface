@@ -1,6 +1,6 @@
 // In-memory trial of the proposed guard: wraps the compiled HostEvents, writes nothing.
-// Usage (cwd = worktree): node --require <this file> ... ; set GUARD_ROOT is not needed,
-// the module is resolved from process.cwd().
+// Usage (cwd = the worktree, after `npm run compile`): node --require <this file> ... ;
+// GUARD_THEME=1 adds the theme guard. Modules are resolved from process.cwd()/out.
 const path = require("node:path");
 const out = path.join(process.cwd(), "out", "src", "session", "hostEvents.js");
 const { HostEvents } = require(out);
