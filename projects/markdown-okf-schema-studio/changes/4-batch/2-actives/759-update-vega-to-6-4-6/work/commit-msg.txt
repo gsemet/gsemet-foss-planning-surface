@@ -1,0 +1,6 @@
+build: update Vega to 6.4.6 and vega-interpreter to 2.3.6
+
+Charts are drawn with the latest patch releases of Vega 6.4. They look the
+same as before.
+
+Assisted-by: Claude:Sonnet-5.6
