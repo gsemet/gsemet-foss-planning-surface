@@ -4,6 +4,8 @@ The `integration (1)` job failed on `main` twice in a row, on two different step
 
 ## Deliverables
 
+Before this change, the delayed preview in `stock-coexistence` could join the side preview's render:
+
 ```mermaid
 sequenceDiagram
     participant T as stock-coexistence step
@@ -29,7 +31,7 @@ In `tall-block-scroll`, the webview replaced a frame between finding it and read
 
 ## Impacts
 
-No user-facing change; tests only.
+No visual change: only tests and a test fixture change.
 
 ## Blast radius
 
@@ -37,7 +39,7 @@ Grade: 1. Integration tests only; a plain `git revert` restores the previous beh
 
 ## Test plan
 
-- [x] New or changed tests: unit tests of the helper pass; both fixed steps pass in all-integration-parts heavy CI at 49dd731
+- [x] New or changed tests: unit tests of the helper pass; both fixed steps pass in one run of the heavy CI (the manual run with real VS Code windows) at 49dd731, integration parts 1 to 3
 - [x] Requirements: no behaviour change
 - [x] Changelog: no user-facing change
 - [x] Local gates: `just check` passed at 49dd731
@@ -46,11 +48,11 @@ Grade: 1. Integration tests only; a plain `git revert` restores the previous beh
 
 ## Known gaps
 
-- **UNVERIFIED:** neither race was reproduced; the cause comes from the failed job logs and the code.
+- **UNVERIFIED:** neither race was reproduced; the cause comes from the failed job logs and the code, and one green run does not show that a race is gone.
 - **UNVERIFIED:** the `integration (1)` job on `main`'s push CI, which only exists after the merge.
-- One nested wait in `tall-block-scroll` can last about twice as long, only while frames keep being replaced.
+- The wait for the block editor to close in `tall-block-scroll` can last about twice its 15 s deadline, only while frames keep being replaced.
 - **UNVERIFIED:** which webview frame was replaced in `tall-block-scroll`.
-- The later reads of `tall-block-scroll` still use the frame held after the preview opened; a replacement at that point would still fail the step.
+- Some direct reads and actions on a frame in `tall-block-scroll` are still unguarded (opening the tall block's editor, the wheel scrolling, the pasted-text case); a frame replaced there would still fail the step.
 
 ## Internal references
 
