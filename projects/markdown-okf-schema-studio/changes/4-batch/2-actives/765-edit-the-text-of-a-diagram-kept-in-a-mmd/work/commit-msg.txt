@@ -1,0 +1,8 @@
+feat(vscode): edit the text of a .mmd diagram from the preview
+
+A double-click on a box or a labelled arrow of a Mermaid diagram kept in a
+.mmd file now edits its text: the file is written and saved, and the comment
+threads on the element follow. A .mmd file that starts with a byte order mark
+above a frontmatter can now be commented too.
+
+Assisted-by: Claude:Sonnet-5.6
