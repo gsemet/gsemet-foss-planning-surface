@@ -47,8 +47,8 @@ Grade: 2. It changes how schema references are resolved for every frontmatter sc
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line per fix under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed at 4014151, before the rebase onto the dependency updates; CI covers the rebased head
-- [x] Review: approved, committed as 4014151; the rebased head fe1e83b approved too
-- [ ] CI green
+- [x] Local gates: `just check` passed before the rebases onto the dependency updates; CI covers the rebased head
+- [x] Review: approved at fe1e83b
+- [x] CI green at fe1e83b
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
