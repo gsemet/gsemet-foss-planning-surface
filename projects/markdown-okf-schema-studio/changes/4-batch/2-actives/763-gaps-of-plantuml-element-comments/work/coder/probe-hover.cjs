@@ -24,6 +24,7 @@ const watch = () => {
       while (above) {
         const box = above.getBoundingClientRect();
         if (box.height > 0) chain.push(`${above.localName}.${String(above.className).slice(0, 40)}:${Math.round(box.height)}`);
+        if (above.localName === 'div' && box.height > 44 && !window.__tall) window.__tall = above.outerHTML.slice(0, 1500) + ' | parent ' + above.parentElement.localName + '#' + above.parentElement.id + ' | anim ' + JSON.stringify(above.getAnimations({ subtree: true }).map((a) => [a.transitionProperty ?? a.animationName, a.currentTime, a.effect.target.className]));
         above = above.previousElementSibling;
       }
     }
@@ -52,6 +53,7 @@ const watch = () => {
       if ((!hit && shownMiss++ < 2) || (hit && shownHit++ < 1)) {
         console.log(`run ${run} ${hit ? "hit" : "MISS"} middle ${JSON.stringify(part.middle)}`);
         for (const { at, now } of await shown.evaluate(() => window.__seen)) console.log(at, now);
+        console.log(await shown.evaluate(() => window.__tall));
       }
     });
   }

@@ -1,0 +1,9 @@
+# Integration (1) step lines, from the job logs in work/scratch (run id before each)
+run53135000943  2027-01-01T12:23:42.1131047Z STEP start: stock-coexistence
+run53135000943  2027-01-01T12:23:43.8211766Z STEP failed: stock-coexistence (1732 ms): Open With of the delayed document left a ready preview active: {"documentUri":"file:///home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/test/integration/fixtures/preview-other.md","phase":"ready","status":"pending","requestId":1,"customEditorTabs":[{"viewType":"vscode.markdown.preview.editor","uri":"file:///ho
+run53152590336-a1  2027-01-01T14:42:38.5820423Z STEP start: stock-coexistence
+run53152590336-a1  2027-01-01T14:42:41.6519734Z STEP done: stock-coexistence (3076 ms)
+run53152590336-a1  2027-01-01T14:47:09.1245734Z STEP start: tall-block-scroll
+run53152590336-a1  2027-01-01T14:47:09.7860104Z STEP failed: tall-block-scroll (693 ms): locator.getAttribute: Frame was detached
+run53152590336-a2  2027-01-01T14:50:45.1114367Z STEP start: stock-coexistence
+run53152590336-a2  2027-01-01T14:50:46.7831634Z STEP failed: stock-coexistence (1692 ms): Open With of the delayed document left a ready preview active: {"documentUri":"file:///home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/test/integration/fixtures/preview-other.md","phase":"ready","status":"success","requestId":1,"customEditorTabs":[{"viewType":"vscode.markdown.preview.editor","uri":"file://
