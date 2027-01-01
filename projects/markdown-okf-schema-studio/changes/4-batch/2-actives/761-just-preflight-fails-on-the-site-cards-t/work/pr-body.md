@@ -32,6 +32,6 @@ Grade: 1
 - [x] Changelog: No user-facing change
 - [x] Local gates on Windows (at ae64179): `just check` passes; one `just preflight` passes with no folder deleted by hand, its log reads `373 entries checked, all on the allowlist` while `out/site-cards/` holds its two files
 - [x] Review: no findings, committed as ae64179
-- [ ] CI green
+- [x] CI green (at ae64179)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
