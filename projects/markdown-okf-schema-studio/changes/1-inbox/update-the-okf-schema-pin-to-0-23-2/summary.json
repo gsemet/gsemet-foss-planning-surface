@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Update the okf-schema pin to 0.23.2",
+  "summary": "Specified, no open question. The requirement checks move from okf-schema 0.23.1 to 0.23.2, a bug-fix release: two files change, pyproject.toml and uv.lock. Both versions were tried on main and give the same checks, report and trace. No fixture to adapt. For batch-16.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "6d4428f2033e03c0b6bc22a83673e14e7015ed5e3cee06b6feff8e4b63a3adba",
+    "02-answers.md": "af27d069d169f1b2965cc882552651f04e47765601d068e8511a4bb5508d4bf3",
+    "03-change-spec.md": "539048bd05ad046aaa143fd1dc9bcef9904deaf5c1175399e3e881442aa1b1c8",
+    "intake/request.md": "3726454dae70ea9eb2662626338f42de1d3edd3d5b59959fd93aade510a4ea93"
+  },
+  "summarized": "2027-01-01T10:07:07Z"
+}
