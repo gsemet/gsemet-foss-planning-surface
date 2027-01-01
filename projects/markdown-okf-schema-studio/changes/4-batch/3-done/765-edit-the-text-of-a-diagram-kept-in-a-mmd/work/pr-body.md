@@ -57,6 +57,6 @@ Grade: **2**. The edit writes a second file of the workspace, and the change tou
 - [x] Local gates: `just check` before the last rebase: every step passed but the release tests, where a pinned list of test files lacked the new one; fixed, and that test file rerun passes. The rebase onto `main` was clean, and the full `just check` was not run again
 - [x] Review (approved before the clean rebase to 000d22e, same patch)
 - [x] CI green: every check that ran on the pull request passes at 000d22e
-- [x] Real VS Code scenario at 000d22e: every real-window job of heavy run 53193710000 passes. That run is not green overall: its `visual` job passed its tests but was cancelled at the 12 minute job limit (the same job passed in the pull request run)
+- [x] Real VS Code scenario at 000d22e: heavy run 53193710000 is green. Its `visual` job was first cancelled at the 12 minute job limit and passed on a re-run
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
