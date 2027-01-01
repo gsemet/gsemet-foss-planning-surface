@@ -44,9 +44,9 @@ Grade: 2
 - [x] New or changed tests: the release test of the publish tools' overrides includes `minimatch`
 - [x] Requirements: no behaviour change
 - [x] Changelog: one line under `## Unreleased`
-- [x] Local gates: `just sphinx-check` (304 tests), the release tests (18) and both `uv pip check` passed at a7448c0; the full `just check` ran before the branch was rebased, and the CI covers the head
-- [x] Review: passed at a7448c0 (carried from fa32268)
-- [x] CI green at a7448c0, heavy jobs included (one acceptance job passed on its second attempt)
+- [x] Local gates: `just sphinx-check` (304 tests), the release tests (18) and both `uv pip check` passed at a7448c0; the full `just check` passed before the branch was rebased, and the CI covers the head
+- [x] Review: passed at a7448c0 (carried from fa32268, whose files are identical)
+- [x] CI green at a7448c0, including the jobs that run in a real VS Code (one acceptance job passed on its second attempt)
 
 ## Autonomous decisions
 
@@ -55,7 +55,7 @@ Grade: 2
 ## Known gaps
 
 - `just mutation-core` does not run: its checker's self-test fails to load `typescript/unstable/sync` with the locked TypeScript 7.1.2, which this change does not move. So `minimatch` 11 in Stryker is not verified by a mutation score; a probe run without the checker selected the expected file, then stopped on a failing test of the initial run.
-- An acceptance test can time out waiting for the preview to render; it passed on a re-run.
+- One acceptance test timed out waiting for the preview to render, then passed on a re-run.
 - The publication with the new `minimatch` is only proved by a real release.
 
 ## Internal references
