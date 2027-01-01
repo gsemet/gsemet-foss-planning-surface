@@ -60,3 +60,12 @@ Fixed: a slowdown on long lines in the PlantUML file-read check.
 - Fixed: a comment on an element of a diagram that could not be drawn showed neither highlight nor badge.
 - Fixed: lines above `@startuml` were listed as elements although the engine draws none.
 - Fixed (embeddable Studio): `refresh()` left a PlantUML drawing stale after an included file changed.
+
+## Merge and publication of 1.19.0 (the owner, 2027-01-01, 02:02 local)
+
+Typed in the Surface CoS thread, verbatim: "Fusionne toi et fait les release tout seul". The Site
+Manager read the message there. For this project it is the owner's go for the merge of PR #926 and the
+publication of 1.19.0: the owner is not asked again. No check is waived: the merge waits for the
+plugin promotion, a green CI, a passing `just preflight` and a VERIFIED verdict on the final head. A
+bypass, a waiver or a scope change stops the release and is told to the Surface CoS. This replaces the
+2026-12-31 rule that the Site Manager merges nothing on its own, for this release only.
