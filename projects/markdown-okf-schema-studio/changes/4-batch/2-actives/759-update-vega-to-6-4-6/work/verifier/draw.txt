@@ -1,0 +1,34 @@
+base inputs: vega-canvas@2.0.1 vega-crossfilter@5.1.7 vega-dataflow@6.1.7 vega-encode@5.2.5 vega-event-selector@4.0.0 vega-expression@6.2.5 vega-force@5.1.6 vega-format@2.1.6 vega-functions@6.2.5 vega-geo@5.1.6 vega-hierarchy@5.1.6 vega-interpreter@2.3.5 vega-label@2.1.7 vega-lite@6.5.0 vega-loader@5.1.6 vega-parser@7.1.6 vega-projection@2.1.6 vega-regression@2.1.7 vega-runtime@7.1.6 vega-scale@8.1.6 vega-scenegraph@5.3.4 vega-selections@6.1.8 vega-statistics@2.0.2 vega-time@3.3.4 vega-transforms@5.2.6 vega-util@2.1.6 vega-view-transforms@5.2.5 vega-view@6.2.4 vega-voronoi@5.1.6 vega-wordcloud@5.1.6 vega@6.4.5
+head inputs: vega-canvas@2.0.2 vega-crossfilter@5.1.8 vega-dataflow@6.1.8 vega-encode@5.2.6 vega-event-selector@4.0.0 vega-expression@6.2.6 vega-force@5.1.7 vega-format@2.1.7 vega-functions@6.2.6 vega-geo@5.1.7 vega-hierarchy@5.1.7 vega-interpreter@2.3.6 vega-label@2.1.8 vega-lite@6.5.0 vega-loader@5.1.7 vega-parser@7.1.7 vega-projection@2.1.7 vega-regression@2.1.8 vega-runtime@7.1.7 vega-scale@8.1.7 vega-scenegraph@5.3.5 vega-selections@6.1.9 vega-statistics@2.0.2 vega-time@3.3.5 vega-transforms@5.2.7 vega-util@2.1.7 vega-view-transforms@5.2.6 vega-view@6.2.5 vega-voronoi@5.1.7 vega-wordcloud@5.1.7 vega@6.4.6
+
+== bar: 7963 -> 7975 chars; identical=false; identical once "graphics-object group" reads "graphics-object"=true; elements 81 -> 81
+  base roles {"graphics-object":2,"graphics-symbol":5}
+  head roles {"graphics-object group":2,"graphics-symbol":5}
+
+== groupedBar: 10265 -> 10283 chars; identical=false; identical once "graphics-object group" reads "graphics-object"=true; elements 110 -> 110
+  base roles {"graphics-object":3,"graphics-symbol":6}
+  head roles {"graphics-object group":3,"graphics-symbol":6}
+
+== line: 8530 -> 8548 chars; identical=false; identical once "graphics-object group" reads "graphics-object"=true; elements 83 -> 83
+  base roles {"graphics-object":3,"graphics-symbol":6}
+  head roles {"graphics-object group":3,"graphics-symbol":6}
+
+== area: 7734 -> 7746 chars; identical=false; identical once "graphics-object group" reads "graphics-object"=true; elements 82 -> 82
+  base roles {"graphics-object":2,"graphics-symbol":3}
+  head roles {"graphics-object group":2,"graphics-symbol":3}
+
+== arc: 4139 -> 4157 chars; identical=false; identical once "graphics-object group" reads "graphics-object"=true; elements 48 -> 48
+  base roles {"graphics-object":3,"graphics-symbol":4}
+  head roles {"graphics-object group":3,"graphics-symbol":4}
+
+== facet: 14735 -> 14783 chars; identical=false; identical once "graphics-object group" reads "graphics-object"=true; elements 175 -> 175
+  base roles {"graphics-object":8,"graphics-symbol":9}
+  head roles {"graphics-object group":8,"graphics-symbol":9}
+
+== expr: 7753 -> 7765 chars; identical=false; identical once "graphics-object group" reads "graphics-object"=true; elements 78 -> 78
+  base roles {"graphics-object":2,"graphics-symbol":4}
+  head roles {"graphics-object group":2,"graphics-symbol":4}
+
+== vegaRect: 6211 -> 6217 chars; identical=false; identical once "graphics-object group" reads "graphics-object"=true; elements 62 -> 62
+  base roles {"graphics-object":1,"graphics-symbol":3}
+  head roles {"graphics-object group":1,"graphics-symbol":3}
