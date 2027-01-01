@@ -136,6 +136,7 @@ async function session(markdown, files, options = {}) {
     }));
   });
   page.on("pageerror", (error) => log(`     PAGE ERROR ${error.message}`));
+  page.on("console", (message) => { if (message.type() === "error") log(`     CONSOLE ${message.text().slice(0, 300)}`); });
   const t = { ws, docPath, store, document, manager, preview, page, warnings, hooks, toPage, render,
     context: first.context, pagePath: first.pagePath,
     read: (name) => fs.readFileSync(path.join(ws, name)),
@@ -147,10 +148,12 @@ async function session(markdown, files, options = {}) {
 
 async function still(t) {
   const { page } = t;
+  const shot = path.join(t.ws, "not-drawn.png");
+  const guard = setTimeout(() => page.screenshot({ path: shot }).catch(() => {}), 20000);
   await page.waitForFunction(() => {
     const all = Array.from(document.querySelectorAll(".myst-diagram img"));
     return all.length > 0 && all.every((image) => image.complete && image.naturalWidth > 0);
-  }, undefined, { timeout: TIMEOUT_MS });
+  }, undefined, { timeout: TIMEOUT_MS }).finally(() => clearTimeout(guard));
   for (let step = 0, last = "", same = 0; step < 100 && same < 5; step += 1) {
     await page.waitForTimeout(100);
     const now = await page.evaluate(() => JSON.stringify(Array.from(document.querySelectorAll(".myst-diagram img"),
@@ -510,6 +513,59 @@ async function parity() {
   }
 }
 
+/** The middle of what `selector` draws in the first diagram (the way of diagramTextEditInChromium.test.ts). */
+async function middleOf(t, selector) {
+  await t.page.locator(".myst-diagram img").nth(0).evaluate((image) => image.scrollIntoView({ block: "center" }));
+  await settle(t.page);
+  return t.page.evaluate((wanted) => {
+    const image = document.querySelectorAll(".myst-diagram img")[0];
+    const source = decodeURIComponent(image.src.slice(image.src.indexOf(",") + 1));
+    const root = new DOMParser().parseFromString(source, "image/svg+xml").documentElement;
+    const svg = document.importNode(root, true);
+    for (const styled of Array.from(svg.querySelectorAll("style, script"))) styled.remove();
+    for (const styled of [svg, ...Array.from(svg.querySelectorAll("[style]"))]) styled.removeAttribute("style");
+    svg.style.cssText = root.getAttribute("style") || "";
+    const box = image.getBoundingClientRect();
+    const host = document.body.appendChild(document.createElement("div"));
+    host.style.setProperty("position", "fixed");
+    host.style.setProperty("left", `${box.left}px`);
+    host.style.setProperty("top", `${box.top}px`);
+    svg.setAttribute("width", String(box.width));
+    svg.setAttribute("height", String(box.height));
+    host.attachShadow({ mode: "open" }).appendChild(svg);
+    const node = svg.querySelector(wanted);
+    const rect = node && node.getBoundingClientRect();
+    host.remove();
+    return rect && { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  }, selector);
+}
+
+async function labels() {
+  const cases = [
+    ["sequence.mmd", "sequenceDiagram\n  participant A as Stored\n  participant B as Kept\n  A->>B: sends\n", "g.message > text", "sends"],
+    ["class.mmd", "classDiagram\n  class A[\"Stored\"]\n  class B\n  A --> B : sends\n", "g.node", "Stored"],
+    ["state.mmd", "stateDiagram-v2\n  state \"Stored\" as A\n  A --> B : sends\n", "g.edgeLabel", "sends"],
+    ["er.mmd", "erDiagram\n  A[\"Stored\"] ||--o{ B : sends\n", "g.node", "Stored"],
+    ["er.mmd", "erDiagram\n  A[\"Stored\"] ||--o{ B : sends\n", "g.edgeLabel", "sends"],
+  ];
+  for (const [name, chart, selector, label] of cases) {
+    await check(`C1 ${name}: field on ${selector} ${JSON.stringify(label)}, Enter writes the file`, async () => {
+      const t = await session(`![D](${name})\n`, { [name]: chart });
+      const where = await middleOf(t, selector);
+      assert.ok(where, `the drawing holds ${selector}`);
+      await doubleClickAt(t, where);
+      assert.equal(await fields(t), 1, "a field");
+      assert.equal(await t.page.inputValue(INPUT), label);
+      const result = await enter(t, "Renamed");
+      assert.equal(result.answer.ok, true, JSON.stringify(result.answer));
+      const after = t.read(name).toString();
+      assert.equal(after, chart.replace(label, "Renamed"));
+      await done(t);
+      return `${JSON.stringify(changed(chart, after))}`;
+    });
+  }
+}
+
 async function hosts() {
   const documentText = "# T\n\n```{mermaid} flow.mmd\n```\n";
   const matrix = [
@@ -548,7 +604,7 @@ async function hosts() {
   fs.mkdirSync(flowRoot, { recursive: true });
   browser = await chromium.launch();
   try {
-    for (const group of [forms, bytesAndThreads, shownTwice, refusals, types, parity, hosts]) {
+    for (const group of [forms, bytesAndThreads, shownTwice, refusals, types, parity, labels, hosts]) {
       if (process.argv[4] && !process.argv[4].split(",").includes(group.name)) continue;
       log(`== ${group.name}`);
       await check(`${group.name} ran`, group);
