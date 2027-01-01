@@ -1,0 +1,10 @@
+fix(frontmatter): read one definition of another schema file
+
+A field that refers to one definition of another schema file now gets its
+type, description and checks, and the schema validates. A reference written
+inside that file is read there.
+
+A linked file's field named __proto__ listed for the tooltip or the excerpt
+now shows like any other field.
+
+Assisted-by: Claude:Sonnet-5.6

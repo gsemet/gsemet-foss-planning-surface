@@ -29,8 +29,8 @@ No visual change in layout or style: fields that were empty now show their type,
 Known gaps:
 
 - No limit on definitions that multiply (`src/core/frontmatter/okfFrontmatter.ts`, `resolveSchemaRefs`).
-- In a schema that is only a `$ref` to another file, and in a file with its own `$id`, the `#/...` references of that file stay as written: values are checked, but the table does not show those definitions, as before.
-- A copied definition that holds an `$id` or an `$anchor` does not compile when that declares one identifier twice.
+- In a schema that is only a `$ref` to a whole file, and in a file with its own `$id` used whole, the `#/...` references of that file stay as written: values are checked, but the table does not show those definitions, as before.
+- A copied definition that holds an `$id` or an `$anchor` does not compile when that declares one identifier twice, including a form that compiled before.
 - A definition that refers to itself can still show the "failed to run" row.
 - A second use of a whole file, and a keyword beside a `$ref`, behave as before.
 
