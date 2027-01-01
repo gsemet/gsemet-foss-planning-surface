@@ -1,0 +1,8 @@
+fix(render): close four gaps of comments on PlantUML elements
+
+A click no longer comments a box an included file makes with your own JAR
+or plantuml command, nor a link written in a false branch. A long diagram
+is no longer drawn as the type of the one before it, and a participant
+first written after newpage can be picked.
+
+Assisted-by: Claude:Sonnet-5.6
