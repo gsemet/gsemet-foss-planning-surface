@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Gaps left around sample insertion and label lines",
+  "summary": "An inserted sample can take a label from its block or close the directive around it, and a label in a footnote can hide the footnote. The specification fixes six of the seven gaps left by CR-752; gap 4 stays in its own inbox item. Three questions are open.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "5ec3c529330a0810b29f961e89443cf44cabd0da4e2506b311fbb7d1a274faf2",
+    "02-answers.md": "af27d069d169f1b2965cc882552651f04e47765601d068e8511a4bb5508d4bf3",
+    "03-change-spec.md": "befc3c4f2f8ff429dabdfa388f256cdfa8c0ed99e2b20027d104bc82aa9e5a8a",
+    "intake/request.md": "7e7ae39314b175b073f47f17bdf90277c24223210013e63f1acc3953014201e2"
+  },
+  "summarized": "2027-01-01T09:51:11Z"
+}
