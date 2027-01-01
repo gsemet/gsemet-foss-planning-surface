@@ -1,0 +1,23 @@
+base tests-breakout: 275 cases, 48 files, outcomes {'pass': 275}, summed 882 s
+PR tests-breakout: 243 cases, 45 files, outcomes {'pass': 243}, summed 657 s
+PR tests-breakout-4: 32 cases, 3 files, outcomes {'pass': 32}, summed 235 s
+PR tests-breakout-2: 12 cases, 1 files, outcomes {'pass': 12}, summed 224 s
+PR tests-walks: 179 cases, 14 files, outcomes {'pass': 178, 'skipped': 1}, summed 249 s
+
+plantUmlDrawnByHostInChromium: base part1=7 PR part1=0 PR part4=7 PR part2=0 PR walks=0
+plantUmlPickInChromium: base part1=9 PR part1=0 PR part4=9 PR part2=0 PR walks=0
+plantUmlTiesInChromium: base part1=16 PR part1=0 PR part4=16 PR part2=0 PR walks=0
+
+PR part1 + part4 = 243 + 32 = 275; base = 275
+in base, missing from PR part1+part4: 0
+in PR part1+part4, not in base: 0
+cases in both PR part1 and part4: 0
+part4 files: ['plantUmlDrawnByHostInChromium', 'plantUmlPickInChromium', 'plantUmlTiesInChromium']
+part4 cases == base cases of the moved files: True
+part1 cases == base cases of the other files: True
+repeated keys in base: 0 | in PR part1+part4: 0
+
+node summary comments (tests/pass/fail/skipped) and testsuite elements (tests with subtests):
+artifacts-53200751152/visual/breakout/tests-breakout.xml: <!-- tests 278 --> <!-- pass 278 --> <!-- fail 0 --> <!-- skipped 0 -->  testsuites=3
+artifacts-53214396805/visual/breakout/tests-breakout.xml: <!-- tests 246 --> <!-- pass 246 --> <!-- fail 0 --> <!-- skipped 0 -->  testsuites=3
+artifacts-53214396805/visual-4/breakout-4/tests-breakout-4.xml: <!-- tests 32 --> <!-- pass 32 --> <!-- fail 0 --> <!-- skipped 0 -->  testsuites=0
