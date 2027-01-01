@@ -1,0 +1,12 @@
+dated paths whose version differs from the head lock: 0
+dated vega copies 1 versions 6.4.6
+dated vega-util copies 1 versions 2.1.7
+dated vega-scale copies 1 versions 8.1.7
+dated vega-scenegraph copies 1 versions 5.3.5
+dated nested vega paths 0
+plain paths whose version differs from the head lock: 64
+plain vega copies 1 versions 6.4.6
+plain vega-util copies 29 versions 2.2.0 2.1.6 2.1.7
+plain vega-scale copies 9 versions 8.2.0 8.1.7
+plain vega-scenegraph copies 5 versions 5.4.0 5.3.5
+plain nested vega paths 40

@@ -1,0 +1,7 @@
+build: update dependencies that a parent package held back
+
+Maths is now rendered with KaTeX 0.19.8. lodash-es 4.18.1 and minimatch
+11.0.33 are forced through overrides, and so is docutils 0.23.2 for the
+documentation tools, past the older versions their parents ask for.
+
+Assisted-by: Claude:Sonnet-5.6
