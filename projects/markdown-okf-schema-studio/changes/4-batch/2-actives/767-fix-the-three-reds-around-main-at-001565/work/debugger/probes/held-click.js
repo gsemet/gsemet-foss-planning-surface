@@ -68,7 +68,7 @@ async function run(t, { held, typed }) {
 }
 
 for (const typed of [true, false]) {
-  for (const held of [undefined, 0, 20, 60, 150, 600]) {
+  for (const held of (process.env.STUDIO_HELD ? process.env.STUDIO_HELD.split(",").map(Number) : [undefined, 0, 20, 60, 150, 600])) {
     test(`typed=${typed} held=${held}`, (t) => run(t, { held, typed }));
   }
 }
