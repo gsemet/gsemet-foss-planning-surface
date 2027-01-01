@@ -1,0 +1,1 @@
+{"verdict":"FIX-REQUIRED","head":"7daea3adec53d0b966f0532e31acbf6c26c2e102","blocking":["test/page/diagramFileTextEditInChromium.test.ts:254: showComments-off and reader-hid cells set the page attribute by hand"],"minor":["src/page/modules/diagramTextEdit.ts:149: identical-text .mmd file waits too, wider than EDIT-143 S7"],"confidence":0.65}

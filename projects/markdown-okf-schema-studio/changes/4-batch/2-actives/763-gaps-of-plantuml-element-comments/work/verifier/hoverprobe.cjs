@@ -36,8 +36,11 @@ const t = { after: (hook) => hooks.push(hook), skip: (why) => console.log("skip"
       }, part.middle);
       await hover(page, shown, { x: part.middle.x + 1, y: part.middle.y + 1 });
       const second = await shown.locator(HOVER).count();
+      // The place measured again: is the element offered where it now stands?
+      await hover(page, shown, after.middle);
+      const atNewPlace = await shown.locator(HOVER).count();
       console.log(JSON.stringify({
-        run, outlineAfterFirstMove: first, outlineAfterSecondMove: second,
+        run, outlineAfterFirstMove: first, outlineAfterSecondMove: second, outlineAtNewPlace: atNewPlace,
         movedBy: { x: Math.round(after.middle.x - part.middle.x), y: Math.round(after.middle.y - part.middle.y) }, ...under,
       }));
     });
