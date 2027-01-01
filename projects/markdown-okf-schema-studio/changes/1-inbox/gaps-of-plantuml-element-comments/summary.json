@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Close the four known gaps of comments on PlantUML elements",
+  "summary": "Specification written, two questions open. A JAR drawing no longer offers an included box, a diagram keeps its type whatever was drawn before it, a link in a false branch is not offered in place of a macro's, and participants of a later page can be picked.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "f7636704847cf7d1fcfadaa11f2d83f1ef5613c4c247c3cb4b39c75cf52f072e",
+    "02-answers.md": "af27d069d169f1b2965cc882552651f04e47765601d068e8511a4bb5508d4bf3",
+    "03-change-spec.md": "927405ab4d76bc2afc02b80b795301686d37a399af04fdea8dba9257218c3cb9",
+    "intake/request.md": "0bd31819a7ff0c2ddf413862c3360be55e7fb7c11a8606cc399bb94400b69fad"
+  },
+  "summarized": "2027-01-01T10:03:07Z"
+}
