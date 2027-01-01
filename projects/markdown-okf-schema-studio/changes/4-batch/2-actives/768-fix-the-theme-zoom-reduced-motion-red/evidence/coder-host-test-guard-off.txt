@@ -1,0 +1,52 @@
+✔ the first render starts without the typing delay; the render of a later edit keeps it (18629.2835ms)
+✔ a first render that fails replaces the pending page with the error page (119.2199ms)
+✔ a source deleted during the first render replaces the pending page with the missing-source page (221.0204ms)
+✔ the first render does not wait for the group lock, and the group is locked when the command completes (244.7098ms)
+✔ a lock command that fails leaves the preview rendered (46.8848ms)
+✔ a group lock that fails before the render ends is reported by the command, never as unhandled (144.4752ms)
+✖ a watcher event of the shown file during the first render assigns one page (2456.9806ms)
+✖ a color theme change during the first render assigns one page, in the new theme (2071.7589ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 6
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24885.4883
+
+✖ failing tests:
+
+test at out\test\host\firstRender.test.js:189:22
+✖ a watcher event of the shown file during the first render assigns one page (2456.9806ms)
+  AssertionError [ERR_ASSERTION]: one render
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (<worktree>\out\test\host\firstRender.test.js:196:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:200:22
+✖ a color theme change during the first render assigns one page, in the new theme (2071.7589ms)
+  AssertionError [ERR_ASSERTION]: one full page
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (<worktree>\out\test\host\firstRender.test.js:210:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
