@@ -34,17 +34,21 @@ Known gaps:
 - A definition that refers to itself can still show the "failed to run" row.
 - A second use of a whole file, and a keyword beside a `$ref`, behave as before.
 
+## Autonomous decisions
+
+- The `#/...` references of a whole file that is the whole schema, or that has its own `$id`, are left as written rather than replaced: replacing them broke schemas that compile today.
+
 ## Blast radius
 
 Grade: 2. It changes how schema references are resolved for every frontmatter schema that uses more than one file; a plain `git revert` restores the previous behaviour.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line per fix under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at 4014151
+- [x] Review: approved, committed as 4014151
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

@@ -17,7 +17,7 @@ On Windows, `just preflight` always failed, even on a clean checkout. Its unit t
 
 ## Impacts
 
-No visual change. Maintainers can run `just preflight` without deleting a folder between its stages; the package holds the same files as one built from a clean checkout.
+No visual change. Maintainers can run `just preflight` without deleting a folder between its stages; those leftovers no longer reach the package.
 
 ## Blast radius
 
@@ -27,9 +27,11 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] New or changed tests: the packaging tests fail without either ignore line and pass with both (at ae64179)
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`, `just requirements-lint` passes (at ae64179)
 - [x] Changelog: No user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates on Windows (at ae64179): `just check` passes; one `just preflight` passes with no folder deleted by hand, its log reads `373 entries checked, all on the allowlist` while `out/site-cards/` holds its two files
+- [x] Review: no findings, committed as ae64179
 - [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
