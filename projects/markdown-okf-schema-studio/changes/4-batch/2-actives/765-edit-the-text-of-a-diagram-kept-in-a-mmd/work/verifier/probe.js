@@ -547,11 +547,46 @@ async function hosts() {
   }
 }
 
+// `node probe.js <worktree> <folder> shots <evidence folder> before|after`: the pictures of before-after.md.
+async function shots() {
+  const [evidence, side] = [path.resolve(process.argv[5]), process.argv[6]];
+  const chart = "flowchart LR\n  A[Collect] -->|sends| B[Publish]\n";
+  const documentText = "# Pipeline\n\nThe diagram below is kept in `flow.mmd`.\n\n```{mermaid} flow.mmd\n```\n";
+  const t = await session(documentText, { "flow.mmd": chart });
+  const shot = async (name) => {
+    await t.page.mouse.move(799, 599);
+    await t.page.waitForTimeout(700);
+    await t.page.screenshot({ path: path.join(evidence, `${name}.png`), clip: { x: 0, y: 0, width: 800, height: 280 } });
+  };
+  await doubleClick(t, 0, BOX_A);
+  log(`     ${side}: fields=${await fields(t)} previewLink=${await links(t)}`);
+  await shot(`${side}-1-double-click`);
+  if (side === "after") {
+    await t.page.fill(INPUT, "Gather");
+    await shot("after-2-typed");
+    const result = await enter(t, "Gather");
+    assert.equal(result.answer.ok, true);
+    const { pagePath } = await t.render(path.join(t.ws, "y.html"));
+    await t.page.goto(pathToFileURL(pagePath).href);
+    await still(t);
+    await shot("after-3-written");
+    log(`     flow.mmd now: ${JSON.stringify(t.read("flow.mmd").toString())}`);
+    const file = await t.store.open(t.store.idOf(path.join(t.ws, "flow.mmd")));
+    await t.store.applyEdits(file, [{ start: file.getText().length, end: file.getText().length, text: "%% unsaved\n" }]);
+    await doubleClick(t, 0, BOX_A);
+    const refused = await enter(t, "Again");
+    log(`     refusal: ${refused.reason}`);
+    await shot("after-4-refused");
+  }
+  await done(t);
+}
+
 (async () => {
   fs.mkdirSync(flowRoot, { recursive: true });
   browser = await chromium.launch();
   try {
-    for (const group of [forms, bytesAndThreads, shownTwice, refusals, labels, hosts]) {
+    if (process.argv[4] === "shots") await check("shots ran", shots);
+    else for (const group of [forms, bytesAndThreads, shownTwice, refusals, labels, hosts]) {
       if (process.argv[4] && !process.argv[4].split(",").includes(group.name)) continue;
       log(`== ${group.name}`);
       await check(`${group.name} ran`, group);
