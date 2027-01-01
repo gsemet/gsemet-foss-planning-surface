@@ -74,7 +74,8 @@ Several insert and table actions and the preview's rendering of nested labels ch
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: user-facing lines under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` at 330db09; all steps passed, the security step after reinstalling the locked dependencies (225 pass)
-- [x] Review: approved at 7daea3a plus the uncommitted change, committed and rebased as 330db09
+- [x] Review: approved, and the rebased head approved again at 330db09
+- [x] Verified against the specification at 330db09
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
