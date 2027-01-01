@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Study: what chantier can learn from cookout",
+  "summary": "Study of mattpocock/cookout, read and not run. Conclusion: do not integrate it; borrow one idea, answering a waiting question from the Chantier Board so that the answer wakes the session that asked.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "e62f48e5bb8763e28a66545f53cde27092efb9449fe734b3f58399cf5675c7f0",
+    "02-answers.md": "173c4df8800b1df88db3ea289b7f29d0e2474eb70835ca033375ccabab7cde83",
+    "intake/request.md": "1899a3fa9307006f3eb97a181560e3d25be846ce828351a9c1a443c19191a07a"
+  },
+  "summarized": "2027-01-01T23:34:22Z"
+}
