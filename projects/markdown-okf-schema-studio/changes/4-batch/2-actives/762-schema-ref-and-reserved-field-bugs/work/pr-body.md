@@ -1,0 +1,49 @@
+## Summary
+
+A frontmatter schema can use one definition of another schema file with `$ref: base.yaml#/$defs/x`, but the field got nothing and the whole schema stopped validating. Separately, a linked file's field named `__proto__`, listed in `tooltip_shows_fields` or `preview_shows_fields`, was missing from the link's tooltip and excerpt. Both are fixed.
+
+## Deliverables
+
+For `extra: { $ref: "base.yaml#/$defs/x" }`, where `x` is an integer described "A count.", and the document value `hello`:
+
+| On `extra` | Before | After |
+| --- | --- | --- |
+| Type | unknown | number |
+| Description | none | A count. |
+| Issue | none | must be integer |
+| Red row | "Schema validation failed to run: schema is invalid: ..." | none |
+
+Several references to definitions of one file now work, beside a reference to the whole file too. A `#/...` reference written inside another file is read in that file.
+
+## Changes
+
+- `src/core/frontmatter/okfFrontmatter.ts` (`resolveSchemaRefs`, `lookupJsonPointer`): a `#/...` fragment is read as a JSON pointer, each file is read once and each definition is inlined at every use, and a missing definition gives the usual "failed to run" row.
+- `src/core/frontmatter/fileLinks.ts`: the listed fields are collected so that `__proto__` is an ordinary key.
+- Requirements `FM-007` and `FM-016` state the new behaviour.
+- One existing test asserted the first bug (a JSON pointer reference leaves the field without a schema); it now asserts the fixed result.
+
+## Impacts
+
+No visual change in layout or style: fields that were empty now show their type, description, checks and values. A schema that did not validate before can now report problems. A `#/...` reference written inside another file now reads that file, not the main schema.
+
+Known gaps:
+
+- No limit on definitions that multiply (`src/core/frontmatter/okfFrontmatter.ts`, `resolveSchemaRefs`).
+- A definition that refers to itself still shows the "failed to run" row.
+- A definition that declares an `$id` or an `$anchor` and is used at two places does not compile.
+- A second use of a whole file, and a keyword beside a `$ref`, behave as before.
+
+## Blast radius
+
+Grade: 2. It changes how schema references are resolved for every frontmatter schema that uses more than one file; a plain `git revert` restores the previous behaviour.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates:
+- [ ] Review
+- [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

@@ -1,0 +1,6 @@
+build: check requirements with okf-schema 0.23.2
+
+The requirement checks run on the current okf-schema release, a bug-fix
+release that gives the same results on this project's requirements.
+
+Assisted-by: Claude:Sonnet-5.6
