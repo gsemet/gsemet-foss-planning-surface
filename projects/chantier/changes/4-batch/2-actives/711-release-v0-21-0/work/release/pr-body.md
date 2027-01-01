@@ -7,7 +7,8 @@ Prepares chantier 0.21.0: the version bump, the release folder `docs/release-not
 - `just release minor` ran `just lint` and `just test`: 5623 passed, 39 skipped.
 - `just copilot-models` found no difference that touches an agent file's model, so its catalog change is not in this PR.
 - No claim is marked `exercised`: cost eval run 15 failed its audit and does not count.
-- At head 84d5459: the six CI checks pass (`gh pr checks 775`), and so does the Windows `scenario` gate on its second run. The first run failed 1 check of the `gates` unit (the order of waiting gates) on a heavily loaded machine.
+- At head 84d5459: the six CI checks pass (`gh pr checks 775`), the Windows `scenario` gate passes, and an independent check of the release against its specification answered `VERIFIED`.
+- The first Windows `scenario` run at this head failed 1 check of 179 in the `gates` unit (the next merge's gate should run before an earlier waiter). We judge it a flaky check: the same head passed on the second run and in CI, the release commit changes no behaviour, and that machine was heavily loaded (the unit took 928 s, budget 610 s). A likely cause, read from the code and not reproduced: the check reads the order of the recorded results, and `gate` records its result after releasing the lock, so a later gate can record first.
 
 ## Known gaps
 

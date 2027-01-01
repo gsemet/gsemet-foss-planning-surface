@@ -36,6 +36,6 @@ Grade: 1
 - [x] Changelog: no user-facing change
 - [x] Local gates: `just check` passes (17 of 17 steps); `uv lock --check` passes
 - [x] Review: approved, committed as b66873f32
-- [ ] CI green
+- [x] CI green at b66873f32, including the requirements site build and its Chromium tests
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
