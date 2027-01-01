@@ -49,6 +49,6 @@ Grade: 2. It changes how schema references are resolved for every frontmatter sc
 - [x] Changelog: one user-facing line per fix under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed at 4014151
 - [x] Review: approved, committed as 4014151
-- [ ] CI green
+- [x] CI green at 4014151
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
