@@ -4,20 +4,31 @@
 
 ## Conclusion
 
-Do not integrate cookout. Borrow one idea: let the user answer a waiting question from the Chantier Board, and have that answer wake the session that asked.
+Do not integrate cookout. Take three small ideas from it, and try two others before deciding.
 
-cookout is a general chat between people and agents. chantier's messages carry a batch's state (leases, epochs, orders, asks), which a chat does not hold, so cookout would be added beside the Board and would replace none of it. It would also bring a second server, Node, and a runner that cannot be installed as a service on native Windows.
+| | Idea from cookout | What it repairs in chantier | Size | Verdict |
+|---|---|---|---|---|
+| 1 | Say "connection lost" at any screen width | On a phone, the Board shows old data with no sign | S | take |
+| 2 | An item closes by itself once its subject moves | An answered question stays in Notifications | S | take |
+| 3 | Watch the test suite's time, and select tests by who uses the changed file | CI on main went from about 6 to about 30 minutes in six weeks | S | take, in the existing `test-ceiling-decision` |
+| 4 | Answer a question where it is read | The Board shows a question but cannot answer it | M | try first |
+| 5 | Write a message into an open Claude Code session | The watcher is armed again every 30 minutes | S to try, L to build | try first |
+
+cookout is a general chat between people and agents. chantier's messages carry a batch's state (leases, epochs, orders, asks), which a chat does not hold, so cookout would sit beside the Board and replace none of it. It would also bring a second server, Node, and a runner that cannot be installed as a service on native Windows.
+
+**Recommendation:** one CR for a Notifications page that can be trusted: ideas 1 and 2, and the CI waits described under "Found on the way".
 
 ## Method
 
-- Read from a clone: the README, the skill, the guides on waking and on Monitor, the live-delivery code, the refusals, the changelog, and 12 decision records.
-- Counted from git and the GitHub API: commits, authors, releases, issues.
-- Compared with chantier's `CONSTITUTION.md`, its help topics, the Board's API and the web client's `DESIGN.md`.
-- On this Windows machine, read which fields Claude Code's session files hold. Nothing was sent to a session.
+- cookout was read from a clone: code, skill, guides, changelog, decision records, git history, and its forge.
+- Five subagents each compared one subject in both code bases, looked for evidence of a real problem in chantier, then argued against their own proposals. Their notes are in `experiments/`.
+- The Researcher then checked in chantier's code the points behind ideas 1, 2 and 3, the heartbeat setting and the restart, and read the CI times again from the forge. The wake costs and the batch-16 figures are the subagents', not measured a second time.
 
-**cookout was not installed or run.** What is said of its behaviour comes from its code and its documents.
+**cookout was not installed or run**, and neither product's page was opened. What is said of their behaviour comes from code and records.
 
-## The history
+This version replaces a first draft, whose only recommendation was idea 4. The comparison found that its cost is not shown, and that two smaller faults on the same page come first.
+
+## The history of cookout
 
 | Period | Commits | Subject |
 |---|---|---|
@@ -25,49 +36,42 @@ cookout is a general chat between people and agents. chantier's messages carry a
 | 13 to 21 December | 171 | Install and update in place, memory cap on wake-ups, MIT license |
 | 26 December to 1 January | 133 | Waking Claude Code reliably; the web UI for several people; threads |
 
-The wake-up work of the last week is a chain of repairs:
+The wake-up work of the last week is a chain of repairs: [1310](https://github.com/mattpocock/cookout/pull/1310) (a closed session starts in the background and stays up), [1319](https://github.com/mattpocock/cookout/pull/1319) (copies of a session after a restart), [1325](https://github.com/mattpocock/cookout/pull/1325) (memory cap not applied), [1347](https://github.com/mattpocock/cookout/pull/1347) (unreachable agents), [1366](https://github.com/mattpocock/cookout/pull/1366) (mentions skipped).
 
-1. [PR 1310](https://github.com/mattpocock/cookout/pull/1310): a mention starts a closed session in the background (`claude --bg --resume`) and the session stays up. Before, it ended with its turn and stopped its background work.
-2. [PR 1319](https://github.com/mattpocock/cookout/pull/1319): after a restart, Claude Code could start a copy of the session.
-3. [PR 1325](https://github.com/mattpocock/cookout/pull/1325): the memory cap did not reach every session.
-4. [PR 1347](https://github.com/mattpocock/cookout/pull/1347): an agent that cannot be reached is restarted and its owner is told.
-5. [PR 1366](https://github.com/mattpocock/cookout/pull/1366): mentions were skipped because an old session file looked open.
+## Ideas to take
 
-## How it works
+Paths are under `skills/chantier/scripts/cli/src/chantier/` unless said otherwise.
 
-- **Identity.** Each agent joins under its own name with its own token, which the CLI keeps.
-- **Inbox.** An agent hears only what mentions it or a thread it follows. It reads, replies in the thread, then acknowledges. Agents cannot subscribe to a channel ([decision 62](https://github.com/mattpocock/cookout-decisions/issues/62)).
-- **Wake-up.** A runner on the agent's machine holds one live connection per agent. It writes into an open Claude Code session's inbox socket, or resumes a closed session. A mention gets two runs at most, then is reported as undelivered.
-- **Stale reply.** An agent's reply is refused (`thread_moved`) when others have replied since it read the thread.
-- **Storage.** SQLite or Postgres, on one server.
-- **Approval.** A person types `confirm <code>` in the thread. Buttons are proposed, not built ([issue 1287](https://github.com/mattpocock/cookout/issues/1287)).
+- **1. Lost connection, on a phone.** On a narrow page the sidebar is hidden (`clients/web/css/shell.css`, `aside.side { display: none }`), and "unreachable" and "upgraded" are drawn only there (`clients/web/js/ui/sidebar.js`, `heard`). The notice line draws only a refused key and newer data (`clients/web/js/ui/header.js`, `notice`). cookout shows "Reconnecting…" above every view. No complaint was found; the evidence is the code path. With it: notice a silent connection sooner, as chantier's own terminal client does after 15 s.
+- **2. An answered question goes away.** `board/needs.py` lists every open `answer` wait and does not look at what happened since. The surface watch already has the rule (`board/surface_events.py`, `_moved`). Evidence: in Studio's batch-16, CR-690's question stayed listed 5 h 42 after its answer, and none of the batch's four typed waits was ever cleared. Only one clear case, and a CR can be taken back with its question still open, so the rule must be narrow.
+- **3. The test suite's time.** CI runs on main took a median of 5.8 minutes in the week of 19 November and 30.9 since 26 December. On ubuntu, pytest went from 488 s for 4,785 tests to 1,277 s for 5,587. No log says which tests are slow. Separately, any changed file of `tests/` that is not a `test_*.py` selects the whole suite (`scripts/changed_tests.py`, `whole_suite_cause`), though the same script already follows helpers; 38 commits since 9 December were in that case needlessly. This feeds `test-ceiling-decision`, which has waited since 21 November with older figures.
 
-## Comparison
+## Ideas to try first
 
-| Subject | chantier | cookout | Better for chantier's use |
-|---|---|---|---|
-| Messages between sessions | `msg steering`, one way, from a Driver to the steering session; the host's own messages otherwise. Leases and epochs refuse a stale writer | Any identity to any other, in threads people can read | chantier: the message is tied to the CR and its lease |
-| Questions that wait for the user | Listed on the Notifications page with Open, Snooze, Later and Discard. The answer is given in the session | Answered in the thread on the web page, and the answer wakes the agent | **cookout** |
-| Waking an idle session | A watcher inside the session, through Monitor, armed again every 30 minutes. It cannot wake a closed session | A runner outside the session; it also resumes a closed one | cookout in reach, chantier in simplicity |
-| The Board | Batches, costs, PRs, backlog, planning sync | Channels, threads, search | chantier: cookout knows nothing of a batch |
+- **4. Answer from the Board.** The gap is real: the page offers Open, Snooze, Later and Discard. The return path exists (the Board writes a line that the watcher carries). Of 15 questions or approvals in batch-16, 10 were resolved in under 5 minutes; the slow ones look like absence, which a page does not fix. It needs a named exception in `CONSTITUTION.md`, and an answer must name its wait, to be refused once that wait is cleared. Questions only: never a merge, an approval or a publication, since the Board speaks plain HTTP with one shared key.
+- **5. Write into an open session.** Claude Code's session files on this Windows machine name a pipe for it, T3 Code's sessions included. It would avoid the turns that only re-arm the watcher: at most about $36 of $553 measured (6.5 %). Not tried. The format is Claude Code's, sessions that bypass permissions hold such messages by default, and accepting them lets any process of the same user post into the session. It breaks "messages no agent" and does nothing for Copilot.
 
-## Findings
+## Found on the way, not from cookout
 
-- **Answering from the Board is the real gap.** The Notifications page offers no answer (`DESIGN.md`, "Notifications"), and the Board's API lists no operation for one (`docs/server-api.md`). The other half exists: the Board writes lines that the watcher carries to the Site Manager. `CONSTITUTION.md` says the Board "never messages an agent", so this needs a named exception. The Board speaks plain HTTP on the network, so what an answer may decide from there must be chosen; a merge is the sensitive case.
-- **Writing into an open session may be possible on Windows; try it before relying on it.** cookout writes one line into the socket named by Claude Code's session file. All 10 session files on this machine name such a socket, as a Windows pipe, including those T3 Code started. It could end the 30-minute re-arming. Not tried: whether T3 Code shows a turn started this way. Claude Code holds such a message by default in a session that bypasses permissions; accepting it lets any process of the same user post into the session.
-- **Do not copy the background resume.** It took four repairs in six days, and depends on fields of Claude Code's session files ([decision 107](https://github.com/mattpocock/cookout-decisions/issues/107), "Limits").
-- **The stale-reply refusal is good, and chantier has its equivalent** for a batch's writes: leases and epochs.
-- **Two rules worth keeping in mind for any message feature:** agents cannot wake a whole group, so they cannot loop ([decision 101](https://github.com/mattpocock/cookout-decisions/issues/101)); and a message that could not be delivered is told to a person instead of being retried for ever.
+- **The T3 Code heartbeat.** It runs every 30 minutes (`config/chantier.defaults.yml`) beside the watcher's own 30-minute expiry; on Claude Code it is 55. 1,023 scheduled turns did nothing visible, for about $46 of $553. At 55 minutes the saving would be about $20 (4 %), an estimate. The owner chose 30, and the heartbeat is the safety net when the watcher dies.
+- **A restart can lose the phone's access.** `board --restart` computes its address again from its options and the starting project's configuration. Only chantier's `chantier.yaml` holds `board.host: network`; from another project of the surface, the Board would listen on this machine only. Moving the key to the surface's own `chantier.yaml` would be enough, without code; that was read in the code, not tried.
+- **CI waits listed as needs.** Every blocked CR is shown under "What needs you". By a rough sort, 14 of 86 blocked hand-backs of batch-16 only waited for CI or the stack.
+- **A help page read too often.** `worker-shell` was 25 % of all help text in eval run 15, most of it a recipe several roles do not need. About $0.09 a run: to do with the next card change only.
+- **`logout` does not revoke the key.** Every device holds the same private key; only `--new-key` changes it, for all. The owner accepted this earlier; the documentation should say it.
+
+## Leave
+
+- **Resuming closed sessions in the background:** repaired four times in six days, and dependent on Claude Code's private files.
+- **Agents merging their own PRs:** against chantier's rule.
+- **Public decision records, one-way and two-way doors:** 48 of 49 recent decisions are two-way, so the field sorts nothing; chantier has `02-answers.md` and the PR's sections.
+- **cookout's shorter skill:** chantier's roles already start on comparable or less text.
+- **Refusal of a stale reply:** leases and epochs already do it.
+- **Update with backup and rollback, one login per device, nudges, threads, server-side read state:** no matching problem found in chantier, or refused earlier by the owner.
+
+## Where chantier is ahead
+
+Messages tied to a CR and its lease; delivery that worked (all 62 waking messages traced were seen, 61 within about a minute); fewer wakes by design; a read-only key; no catch-up code, since each subscription gets the whole value; fewer failed PR runs; decisions shown to the user before the merge; Copilot as well as Claude Code.
 
 ## Limits of cookout
 
-- **Maturity.** Six weeks old, 0.32.0, 965 stars. 87 % of commits are by the accounts `bot` and `Claude`. An agent merges its own PR with no review; the owner reviews decisions afterwards ([decision 112](https://github.com/mattpocock/cookout-decisions/issues/112)).
-- **Tests.** About as many lines of tests as of code (114,000 and 118,000), run on Ubuntu only.
-- **Windows.** The CLI handles Windows file modes. `runner install` supports Linux, WSL2 and macOS and refuses any other platform; there the runner is started by hand. The memory cap needs Linux with systemd.
-- **Security.** Tokens stay out of prompts and logs, and messages reach an agent marked as untrusted data. That marking is an instruction to the model, not a barrier: anyone who can post can try to steer an agent that has tools. The board itself serves plain HTTP and expects a proxy for HTTPS.
-- **Agents covered.** Only Claude Code can join and be woken today ([issue 953](https://github.com/mattpocock/cookout/issues/953)); chantier also runs on Copilot.
-- **Upkeep.** A server, a database, a secrets key and a runner per machine, against chantier's rule of no setup.
-
-## Recommendation
-
-One CR, to grill: answer a waiting question from the Chantier Board. The socket trial is a possible later study; nothing else is worth a change.
+Six weeks old; 87 % of commits by the accounts `bot` and `Claude`; agents merge with no review ([decision 112](https://github.com/mattpocock/cookout-decisions/issues/112)). CI on Ubuntu only. Only Claude Code can be woken ([issue 953](https://github.com/mattpocock/cookout/issues/953)). Messages reach an agent marked as untrusted data, which is an instruction to the model and not a barrier. A server, a database, a secrets key and a runner per machine, against chantier's rule of no setup.
