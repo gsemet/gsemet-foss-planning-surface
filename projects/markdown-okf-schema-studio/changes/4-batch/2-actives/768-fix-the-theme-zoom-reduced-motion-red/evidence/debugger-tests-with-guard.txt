@@ -1,0 +1,6 @@
+# node --test of out/test/{host,session,host-memory,host-vscode} with guard.cjs injected (GUARD_THEME=1)
+ℹ tests 1339
+ℹ pass 1339
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
