@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="CR 734 C5: in a .puml file, a box, an arrow and a group of each type are outlined, commented and highlighted" time="28.992398" classname="test" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/plantUmlFileInChromium.test.js"/>
+	<testcase name="CR 734 C6: lines above @startuml, a byte order mark, CRLF, no @startuml and several blocks keep the places of the file" time="18.909801" classname="test" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/plantUmlFileInChromium.test.js"/>
+	<testcase name="CR 734 C7: the include next to the .puml file is read, and what it or a macro may have made is not picked" time="12.706843" classname="test" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/plantUmlFileInChromium.test.js"/>
+	<testcase name="CR 734 C8: two files of one text on one page each follow the include of their own folder" time="3.645181" classname="test" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/plantUmlFileInChromium.test.js"/>
+	<testcase name="CR 734 C9: an included file that changes takes the highlight of Foo away and gives it back, and nothing is written" time="2.571736" classname="test" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/plantUmlFileInChromium.test.js"/>
+	<testcase name="CR 734 C10: on a .puml file a click picks or opens a thread and keeps the file closed, Ctrl or Cmd click opens it" time="10.316882" classname="test" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/plantUmlFileInChromium.test.js"/>
+	<testcase name="CR 734 C10: where no comment is offered on a .puml file, a highlight opens its thread and the rest opens the file" time="8.401153" classname="test" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/plantUmlFileInChromium.test.js"/>
+	<testcase name="CR 734 C10: while a save is in flight a click on a .puml file opens the file, and a highlight its thread" time="4.514289" classname="test" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/plantUmlFileInChromium.test.js"/>
+	<testcase name="CR 734 C12: what of a .puml file or another file is not offered shows no outline and no button, 500 arrows offer" time="111.659185" classname="test" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/plantUmlFileInChromium.test.js"/>
+	<testcase name="CR 734 C12: no copy and no HTML export holds the outline of a pick or the highlight of a thread on a .puml file" time="2.733251" classname="test" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/plantUmlFileInChromium.test.js"/>
+	<testcase name="CR 734 C11: in Restricted Mode a .puml file of the folder offers its elements, one that includes a file outside none" time="8.338893" classname="test" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/plantUmlFileInChromium.test.js"/>
+	<testcase name="CR 734 C4: the page counts .puml and .mmd files and written diagrams in one rank, a refused and a repeated file included" time="10.165209" classname="test" file="/home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/page/plantUmlFileInChromium.test.js"/>
+	<!-- tests 12 -->
+	<!-- suites 0 -->
+	<!-- pass 12 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 223483.773198 -->
+</testsuites>
