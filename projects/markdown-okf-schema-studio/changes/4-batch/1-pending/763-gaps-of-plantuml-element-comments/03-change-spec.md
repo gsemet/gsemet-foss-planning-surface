@@ -241,11 +241,18 @@ Host and default matrix:
 | JAR or command, Restricted Mode | both | nothing is drawn or offered: existing test "CR 734 C11" | not concerned | not concerned | not concerned |
 | embedded Studio and web host | both | built-in only | the same page bundle: C6 | the same page bundle: C8 | the same page bundle: C12 |
 
-## Questions for the Site Manager
+## Site Manager decisions after the spec critic (2027-01-01)
 
-1. **The `box` frames of a later page.** The first page also draws the frames that a later page opens. The request
-   names the participants only. Should these frames be offered too? This specification leaves them not offered, as
-   today.
-2. **A JAR with a standard library or URL include.** The shipped rule, applied to a JAR, offers no box and no group of
-   such a diagram, because Studio cannot read those texts. In 1.19.0 its own boxes are offered, sometimes wrongly. Is
-   this loss accepted for, say, a C4 diagram? This specification follows the shipped rule.
+These override any other line of this document.
+
+1. Gap 1 is also proven with a real JAR: add a case to the existing real-JAR walk
+   (`test/walks/diagrams.test.ts`, no download, skipped where no JAR is installed) showing the box of
+   the included file is not offered and the document's own box is.
+2. A link or message written in a branch, with an include, is doubted as a box is today (the S6 rule:
+   the included line on that row names one of its ends, is computed or calls a macro), not on any
+   non-blank included line.
+3. CFM 0.2 is published (tag v1.19.0 holds it): the changed rule goes into a new version 0.3.
+4. DIAG-009 (the small drawing before each run) is updated; DIAG-016 and DIAG-048 are updated, or
+   checked as unchanged, for the texts kept for the render.
+5. One CR. Frames of a later page stay not offered; in doubt, not offered. No open question.
+
