@@ -1,0 +1,8 @@
+build: keep test leftovers of out/ out of the packaged extension
+
+Running the full local gate on Windows no longer fails at the security
+scan: the files that tests and site tooling leave under out/site-cards/
+and out/requirements-chunks/ stay out of the VSIX, with nothing to delete
+by hand.
+
+Assisted-by: Claude:Sonnet-5.6
