@@ -1,0 +1,3 @@
+# QA
+
+Follow-up of O-3: test only what its report lists as Not covered (changes/1-inbox/qa-270102-1037/04-result.md), as a user would, against the user docs and requirements; each line ends tested or with a stated reason why this machine cannot. Fix nothing, report findings. Save the user's clipboard before and restore it after. One QA pass at a time, none during the night mutation run. Area 1: editing input and history: image, URL, rich and spreadsheet paste, file drop, image picker, emoji and colour pickers, figure form, citations, find and replace (replacing), incoming-change bars, undo and redo.

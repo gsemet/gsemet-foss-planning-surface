@@ -1,0 +1,2 @@
+scandir: 110003 reader checks (110003 saw the entry), reader errors {}; 12697 writes, writer PermissionError {}
+exists/unlink: 296634 reader checks (40335 saw the entry), reader errors {}; 9675 writes, writer PermissionError {}

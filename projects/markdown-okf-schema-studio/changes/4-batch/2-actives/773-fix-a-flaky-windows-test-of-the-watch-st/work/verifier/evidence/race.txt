@@ -1,3 +1,5 @@
 # race: head 0711d6a9a3e1e2075748fc97c6f9031219d4b2f5, base 76eab682b
 continuous, base: helper ends {'deadline AssertionError': 1}; 15344 writes, writer PermissionError {'winerror 5': 3450}
 continuous, head: helper ends {'deadline AssertionError': 1}; 14275 writes, writer PermissionError {}
+rounds, base: 2329 rounds, helper {'returned': 2020, 'PermissionError': 309}, rounds with a refused replace {'winerror 5': 399}
+rounds, head: 4279 rounds, helper {'returned': 4279}, rounds with a refused replace {}

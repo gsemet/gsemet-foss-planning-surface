@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Cut a pull request's CI wait to 10 minutes or less",
-  "summary": "Specification written: tests, scenario and the Windows eval dry run go in shards on more machines, nothing dropped, with a guard against a lost shard. Today a PR waits 21 to 35 minutes. Three questions are open; the first, splitting two scenario units, needs the user's word.",
+  "summary": "A PR waits 21 to 35 minutes for CI. Tests, scenario and Windows eval dry run go in shards on more machines, nothing dropped; two long scenario units are split; a new push cancels the PR's older run. Specification complete, no open question.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "6376e430d57ee6f4768ee1bbf71cb0840a429b7f2464a18b8176a3c0a9fd9a90",
-    "02-answers.md": "34b276c658ef0039b9eb4bcbb09c971768e3138119670b17c785781c881adc69",
-    "03-change-spec.md": "9ec088f95a84a4b49afa77cd7cc33b8941159de6f5c2809e0e4c42816241806b",
+    "02-answers.md": "35c7eb64d6112677dfb92ceb5d7df9cc4176b10b86961052cd9a34e175fbc6cc",
+    "03-change-spec.md": "9d1df89632859f8594a570c2dbb36609e9a3ad1e4b19a7d13e4bc4ef701b6584",
     "intake/request.md": "457250d2040499f7806133f31149cea5a48bbc5a83a1191fe860236f5d8bb1cc"
   },
-  "summarized": "2027-01-02T10:40:18Z"
+  "summarized": "2027-01-02T11:37:37Z"
 }
