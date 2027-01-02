@@ -1,4 +1,3 @@
-<!-- title: build: make the mutation campaign on src/core run again -->
 ## Summary
 
 `just mutation-core`, the manual mutation campaign on `src/core`, no longer ran: the TypeScript upgrade removed the API its type checker loads, and three further problems stopped the run after that. It runs again, and `just check` now fails if a later TypeScript upgrade breaks the checker.
@@ -40,9 +39,11 @@ Grade: 1. Mutation tooling, one test helper whose behaviour is unchanged outside
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests: the checker self-test fails on the previous checker
 - [x] Requirements: no behaviour change
 - [x] Changelog: no user-facing change
-- [ ] Local gates
-- [ ] Review
+- [x] Local gates: `just check` passes at 18786ec91; `just mutation-core "src/core/find/**/*.ts"` exits 0 through both phases and the core dry run over all of `src/core` passes (both run before the rebase, on the same change)
+- [x] Review: approved at 18786ec (carried from 0f70a1b)
 - [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
