@@ -31,11 +31,11 @@ Grade: 1. The change stays in the preview page (no host, protocol or source-writ
 
 ## Test plan
 
-- [x] New or changed tests (Chromium page tests, visual scenarios, real VS Code input test), at 3d33fd5
+- [x] New or changed tests (Chromium page tests, visual scenarios, real VS Code input test), at 8954367
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed at 3d33fd5; targeted tests and the real VS Code input test for the toolbar fix at cf2dd54
-- [x] Review: approved, committed as cf2dd54
+- [x] Local gates: `just check` passed at 8954367
+- [x] Review: approved at 8954367
 - [ ] CI green
 
 ## Known gaps
