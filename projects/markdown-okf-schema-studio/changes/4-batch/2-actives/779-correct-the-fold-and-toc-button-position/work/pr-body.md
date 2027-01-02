@@ -29,8 +29,8 @@ Grade: 1
 - [x] New or changed tests: none, documentation only
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just check` passed at f5957b7 (carried from 85ad488)
-- [x] Review: approved at f5957b7 (carried from 85ad488)
+- [x] Local gates: `just check` passed at c511026 (carried from 85ad488)
+- [x] Review: approved at c511026 (carried from 85ad488)
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
