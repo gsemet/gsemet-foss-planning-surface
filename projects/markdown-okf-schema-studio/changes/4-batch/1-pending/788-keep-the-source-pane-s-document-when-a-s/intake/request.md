@@ -1,0 +1,3 @@
+# Keep the source pane's document when a Studio link opens with Anchor off
+
+QA pass 2, finding 3. Source and Studio split pair with Anchor off: a link clicked in Studio opens its target in the source pane. Expected (docs/user/open-studio.md): each pane keeps its own document. Found by the QA of batch-17 on main 76eab682b in real VS Code on Windows, mouse and navigation area (changes/1-inbox/qa-270102-1248/04-result.md, evidence/ beside it). Decided on 2027-01-02: fix the code in batch-17, after the night mutation run. Proof: a test that fails on the current code, and the SwRS updated.

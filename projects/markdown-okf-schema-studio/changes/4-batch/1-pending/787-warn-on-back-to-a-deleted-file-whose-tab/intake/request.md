@@ -1,0 +1,3 @@
+# Warn on Back to a deleted file whose tab is still open
+
+QA pass 2, finding 2. Back to a file deleted meanwhile, its tab still open: no 'could not go back' warning, the tab comes to the front with 'Preview source missing' and no toolbar. Expected: SwRS-MDOKFSTUDIO-PREVIEW-051 S6, the warning and the history unchanged. Found by the QA of batch-17 on main 76eab682b in real VS Code on Windows, mouse and navigation area (changes/1-inbox/qa-270102-1248/04-result.md, evidence/ beside it). Decided on 2027-01-02: fix the code in batch-17, after the night mutation run. Proof: a test that fails on the current code, and the SwRS updated.

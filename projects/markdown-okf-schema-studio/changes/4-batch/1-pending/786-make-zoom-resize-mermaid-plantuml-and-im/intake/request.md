@@ -1,0 +1,3 @@
+# Make zoom resize Mermaid, PlantUML and images too
+
+QA pass 2, finding 1. Zoom in and out resizes body text and charts but not Mermaid, PlantUML or images. Expected: diagrams and images follow the zoom like the text; add the requirement. Found by the QA of batch-17 on main 76eab682b in real VS Code on Windows, mouse and navigation area (changes/1-inbox/qa-270102-1248/04-result.md, evidence/ beside it). Decided on 2027-01-02: fix the code in batch-17, after the night mutation run. Proof: a test that fails on the current code, and the SwRS updated.
