@@ -19,7 +19,12 @@ export default async (c) => {
     if (data) {
       await s.send("Input.dispatchKeyEvent", { type: "keyDown", key: "Shift", code: "ShiftLeft", modifiers: 8, windowsVirtualKeyCode: 16 });
       const d = (type) => s.send("Input.dispatchDragEvent", { type, x: to[0], y: to[1], data, modifiers: 8 });
-      await d("dragEnter"); await sleep(300); await d("dragOver"); await sleep(600); await d("dragOver"); await sleep(600);
+      await d("dragEnter"); for (let i = 0; i < 4; i++) { await s.send("Input.dispatchDragEvent", { type: "dragOver", x: to[0] + i * 3, y: to[1], data, modifiers: 8 }); await sleep(300); }
+      say("  iframe pointer-events", await page.evaluate(() => [...document.querySelectorAll("iframe.webview")].map((e) => [getComputedStyle(e).pointerEvents, e.offsetParent !== null || e.getBoundingClientRect().height > 0])));
+      // the webview is its own target: give it the same drag at its own coordinates
+      const owner = f.parentFrame(); const o = await (await owner.frameElement()).boundingBox();
+      let w; try { w = await page.context().newCDPSession(owner); } catch (e) { say("  no own target", e.message.slice(0, 100)); }
+      if (w) { const dw = (type) => w.send("Input.dispatchDragEvent", { type, x: to[0] - o.x, y: to[1] - o.y, data, modifiers: 8 }); await dw("dragEnter"); await dw("dragOver"); await sleep(600); await dw("dragOver"); await page.screenshot({ path: ws + "/../full2.png" }); await dw("drop"); await sleep(500); }
       await page.screenshot({ path: ws + "/../full.png" });
       await d("drop"); await sleep(300);
       await s.send("Input.dispatchKeyEvent", { type: "keyUp", key: "Shift", code: "ShiftLeft", windowsVirtualKeyCode: 16 });
