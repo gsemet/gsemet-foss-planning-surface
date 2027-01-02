@@ -1,0 +1,288 @@
+✔ the first render starts without the typing delay; the render of a later edit keeps it (508.7154ms)
+✔ a first render that fails replaces the pending page with the error page (20.3875ms)
+✔ a source deleted during the first render replaces the pending page with the missing-source page (19.2471ms)
+✔ the first render does not wait for the group lock, and the group is locked when the command completes (33.8586ms)
+✔ a lock command that fails leaves the preview rendered (8.5491ms)
+✔ a group lock that fails before the render ends is reported by the command, never as unhandled (17.3615ms)
+✔ a watcher event of the shown file during the first render assigns one page (162.61ms)
+✔ a color theme change during the first render assigns one page, in the new theme (191.9787ms)
+✔ events between the first render and its page assign one page (169.1674ms)
+✔ a first page that cannot be shown is rendered again for the events that came meanwhile (165.4809ms)
+✔ a document switch before the first page leaves the new document shown (302.1734ms)
+✔ a watcher event during the first render still renders a buffer that holds new text (153.2391ms)
+✔ a watcher event while the queue holds a render of another document still renders the shown one (172.0099ms)
+✖ events while the first render is debouncing render again once when its build fails (677.2094ms)
+✖ events while the first render is debouncing render again once when its show fails (793.9437ms)
+✖ events while the first render is building render again once when its build fails (712.1772ms)
+✖ events while the first render is building render again once when its show fails (708.9809ms)
+✖ events held for a first render that a newer one supersedes render once more, not in a loop (881.0558ms)
+✔ events held for a document the preview left render nothing, even when the new one fails (1163.3752ms)
+✖ events held for a first show that fails after the source was deleted leave the deletion page (391.3371ms)
+✔ events held for a first show of a preview that was closed render nothing (551.9181ms)
+✖ events held for a first show that fails while a newer render waits to be shown leave it to that render (939.6387ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 15
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9166.5799
+
+✖ failing tests:
+
+test at out\test\host\firstRender.test.js:369:30
+✖ events while the first render is debouncing render again once when its build fails (677.2094ms)
+  AssertionError [ERR_ASSERTION]: one more render for the events
+  + actual - expected
+  
+    [
+  -   2,
+      1,
+  +   0
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:375:24)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, 0 ],
+    expected: [ 2, 1 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:369:30
+✖ events while the first render is debouncing render again once when its show fails (793.9437ms)
+  AssertionError [ERR_ASSERTION]: the events show the document again
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:377:24)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:369:30
+✖ events while the first render is building render again once when its build fails (712.1772ms)
+  AssertionError [ERR_ASSERTION]: one more render for the events
+  + actual - expected
+  
+    [
+  -   2,
+      1,
+  +   0
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:375:24)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, 0 ],
+    expected: [ 2, 1 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:369:30
+✖ events while the first render is building render again once when its show fails (708.9809ms)
+  AssertionError [ERR_ASSERTION]: the events show the document again
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:377:24)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:383:22
+✖ events held for a first render that a newer one supersedes render once more, not in a loop (881.0558ms)
+  AssertionError [ERR_ASSERTION]: the newer render, then the events', which fails too
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:392:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:426:22
+✖ events held for a first show that fails after the source was deleted leave the deletion page (391.3371ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /source was deleted/u. Input:
+  
+  `<!doctype html><html><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src vscode-webview://fake-csp data:; style-src vscode-webview://fake-csp 'nonce-7Y6QTM7Q9TgjoOUbpvGwwSPa'; font-src vscode-webview://fake-csp; media-src vscode-webview://fake-csp; script-src 'nonce-7Y6QTM7Q9TgjoOUbpvGwwSPa'; connect-src 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'"><title>Markdown OKF-Schema Studio</title><style nonce="7Y6QTM7Q9TgjoOUbpvGwwSPa" data-sphinx-preview-accessibility>\n` +
+    ':root,\n' +
+    'body {\n' +
+    '  --studio-button-background: var(--vscode-button-background);\n' +
+    '  --studio-button-border: var(--vscode-button-border);\n' +
+    '  --studio-button-foreground: var(--vscode-button-foreground);\n' +
+    '  --studio-button-hoverBackground: var(--vscode-button-hoverBackground);\n' +
+    '  --studio-button-secondaryBackground: var(--vscode-button-secondaryBackground);\n' +
+    '  --studio-button-secondaryForeground: var(--vscode-button-secondaryForeground);\n' +
+    '  --studio-charts-blue: var(--vscode-charts-blue);\n' +
+    '  --studio-charts-green: var(--vscode-charts-green);\n' +
+    '  --studio-charts-orange: var(--vscode-charts-orange);\n' +
+    '  --studio-charts-purple: var(--vscode-charts-purple);\n' +
+    '  --studio-charts-red: var(--vscode-charts-red);\n' +
+    '  --studio-charts-yellow: var(--vscode-charts-yellow);\n' +
+    '  --studio-checkbox-background: var(--vscode-checkbox-background);\n' +
+    '  --studio-descriptionForeground: var(--vscode-descriptionForeground);\n' +
+    '  --studio-dropdown-background: var(--vscode-dropdown-background);\n' +
+    '  --studio-dropdown-border: var(--vscode-dropdown-border);\n' +
+    '  --studio-dropdown-foreground: var(--vscode-dropdown-foreground);\n' +
+    '  --studio-editor-background: var(--vscode-editor-background);\n' +
+    '  --studio-editor-findMatchHighlightBackground: var(--vscode-editor-findMatchHighlightBackground);\n' +
+    '  --studio-editor-font-family: var(--vscode-editor-font-family);\n' +
+    '  --studio-editor-font-size: var(--vscode-editor-font-size);\n' +
+    '  --studio-editor-foreground: var(--vscode-editor-foreground);\n' +
+    '  --studio-editorGutter-addedBackground: var(--vscode-editorGutter-addedBackground);\n' +
+    '  --studio-editorHoverWidget-background: var(--vscode-editorHoverWidget-background);\n' +
+    '  --studio-editorHoverWidget-border: var(--vscode-editorHoverWidget-border);\n' +
+    '  --studio-editorHoverWidget-foreground: var(--vscode-editorHoverWidget-foreground);\n' +
+    '  --studio-editorWarning-foreground: var(--vscode-editorWarning-foreground);\n' +
+    '  --studio-editorWidget-background: var(--vscode-editorWidget-background);\n' +
+    '  --studio-editorWidget-border: var(--vscode-editorWidget-border);\n' +
+    '  --studio-editorWidget-foreground: var(--vscode-editorWidget-foreground);\n' +
+    '  --studio-errorForeground: var(--vscode-errorForeground);\n' +
+    '  --studio-focusBorder: var(--vscode-focusBorder);\n' +
+    '  --studio-font-family: var(--vscode-font-family);\n' +
+    '  --studio-foreground: var(--vscode-foreground);\n' +
+    '  --studio-icon-foreground: var(--vscode-icon-foreground);\n' +
+    '  --studio-input-background: var(--vscode-input-background);\n' +
+    '  --studio-input-border: var(--vscode-input-border);\n' +
+    '  --studio-input-foreground: var(--vscode-input-foreground);\n' +
+    '  --studio-inputValidation-errorBackground: var(--vscode-inputValidation-errorBackground);\n' +
+    '  --studio-inputValidation-errorBorder: var(--vscode-inputValidation-errorBorder);\n' +
+    '  --studio-inputValidation-errorForeground: var(--vscode-inputValidation-errorForeground);\n' +
+    '  --studio-list-activeSelectionBackground: var(--vscode-list-activeSelectionBackground);\n' +
+    '  --studio-list-activeSelectionForeground: var(--vscode-list-activeSelectionForeground);\n' +
+    '  --studio-list-hoverBackground: var(--vscode-list-hoverBackground);\n' +
+    '  --studio-markdown-font-family: var(--vscode-markdown-font-family);\n' +
+    '  --studio-markdown-font-size: var(--vscode-markdown-font-size);\n' +
+    '  --studio-markdown-line-height: var(--vscode-markdown-line-height);\n' +
+    '  --studio-panel-border: var(--vscode-panel-border);\n' +
+    '  --studio-scrollbarSlider-background: var(--vscode-scrollbarSlider-background);\n' +
+    '  --studio-scrollbarSlider-hoverBackground: var(--vscode-scrollbarSlider-hoverBackground);\n' +
+    '  --studio-textBlockQuote-background: var(--vscode-textBlockQuote-background);\n' +
+    '  --studio-textCodeBlock-background: var(--vscode-textCodeBlock-background);\n' +
+    '  --studio-textLink-foreground: var(--vscode-textLink-foreground);\n' +
+    '  --studio-toolbar-activeBackground: var(--vscode-toolbar-activeBackground);\n' +
+    '  --studio-toolbar-hoverBackground: var(--vscode-toolbar-hoverBackground);\n' +
+    '  --studio-widget-border: var(--vscode-widget-border);\n' +
+    '  --studio-widget-shadow: var(--vscode-widget-shadow);\n' +
+    '}\n' +
+    '\n' +
+    ':root {\n' +
+    '  color-scheme: light dark;\n' +
+    '}\n' +
+    '\n' +
+    'body {\n' +
+    '  background: var(--studio-editor-background, Canvas);\n' +
+    '  color: var(--studio-editor-foreground, CanvasText);\n' +
+    '  margin: 0;\n' +
+    '}\n' +
+    '\n' +
+    'a {\n' +
+    '  color: var(--studio-textLink-foreground, LinkText);\n' +
+    '}\n' +
+    '\n' +
+    ':where(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {\n' +
+    '  outline: 2px solid var(--studio-focusBorder, Highlight);\n' +
+    '  outline-offset: 2px;\n' +
+    '}\n' +
+    '\n' +
+    '[data-sphinx-preview-status="success"] {\n' +
+    '  position: absolute;\n' +
+    '  width: 1px;\n' +
+    '  height: 1px;\n' +
+    '  margin: -1px;\n' +
+    '  padding: 0;\n' +
+    '  overflow: hidden;\n' +
+    '  clip-path: inset(50%);\n' +
+    '  white-space: nowrap;\n' +
+    '}\n' +
+    '\n' +
+    '/* Title and message on two lines on status pages and on every banner except the one-line pending one. */\n' +
+    '[data-sphinx-preview-status-page] [data-sphinx-preview-status] > strong,\n' +
+    '[data-sphinx-preview-status-page] [data-sphinx-preview-status-message],\n' +
+    '[data-sphinx-preview-status]:not([data-sphinx-preview-status="pending"]) > strong,\n' +
+    '[data-sphinx-preview-status]:not([data-sphinx-preview-status="pending"]) [data-sphinx-preview-status-message] {\n' +
+    '  display: block;\n' +
+    '}\n' +
+    '\n' +
+    '[data-sphinx-preview-status-page] [data-sphinx-preview-status-message],\n' +
+    '[data-sphinx-preview-status]:not([data-sphinx-preview-status="pending"]) [data-sphinx-preview-status-message] {\n' +
+    '  margin-block-start: 0.25em;\n' +
+    '}\n' +
+    '\n' +
+    '[data-sphinx-preview-current="true"] {\n' +
+    '  outline: 2px solid var(--studio-editor-findMatchHighlightBackground, Highlight);\n' +
+    '  outline-offset: 2px;\n' +
+    '}\n' +
+    '\n' +
+    '@media (forced-colors: active) {\n' +
+    '  :where(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible,\n' +
+    '  [data-sphinx-preview-current="true"] {\n' +
+    '    outline: 2px solid Highlight;\n' +
+    '  }\n' +
+    '}\n' +
+    '\n' +
+    '/* No transition at all (0s, not a tiny duration): with the default transition-property "all", a\n' +
+    '   tiny duration would still start a transition on every style change, a theme switch included. */\n' +
+    '@media (prefers-reduced-motion: reduce) {\n' +
+    '  *, *::before, *::after {\n' +
+    '    animation-duration: 0.01ms !important;\n' +
+    '    animation-iteration-count: 1 !important;\n' +
+    '    scroll-behavior: auto !important;\n' +
+    '    transition-duration: 0s !important;\n' +
+    '  }\n' +
+    '}\n' +
+    '</style></head><body data-sphinx-preview-status-page><aside data-sphinx-preview-status="missing-source" role="status" aria-live="polite"><strong>Preview source missing</strong><span data-sphinx-preview-status-message>The active Markdown source is unavailable.</span></aside></body></html>'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:433:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: `<!doctype html><html><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src vscode-webview://fake-csp data:; style-src vscode-webview://fake-csp 'nonce-7Y6QTM7Q9TgjoOUbpvGwwSPa'; font-src vscode-webview://fake-csp; media-src vscode-webview://fake-csp; script-src 'nonce-7Y6QTM7Q9TgjoOUbpvGwwSPa'; connect-src 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'"><title>Markdown OKF-Schema Studio</title><style nonce="7Y6QTM7Q9TgjoOUbpvGwwSPa" data-sphinx-preview-accessibility>\n:root,\nbody {\n  --studio-button-background: var(--vscode-button-background);\n  --studio-button-border: var(--vscode-button-border);\n  --studio-button-foreground: var(--vscode-button-foreground);\n  --studio-button-hoverBackground: var(--vscode-button-hoverBackground);\n  --studio-button-secondaryBackground: var(--vscode-button-secondaryBackground);\n  --studio-button-secondaryForeground: var(--vscode-button-secondaryForeground);\n  --studio-charts-blue: var(--vscode-charts-blue);\n  --studio-charts-green: var(--vscode-charts-green);\n  --studio-charts-orange: var(--vscode-charts-orange);\n  --studio-charts-purple: var(--vscode-charts-purple);\n  --studio-charts-red: var(--vscode-charts-red);\n  --studio-charts-yellow: var(--vscode-charts-yellow);\n  --studio-checkbox-background: var(--vscode-checkbox-background);\n  --studio-descriptionForeground: var(--vscode-descriptionForeground);\n  --studio-dropdown-background: var(--vscode-dropdown-background);\n  --studio-dropdown-border: var(--vscode-dropdown-border);\n  --studio-dropdown-foreground: var(--vscode-dropdown-foreground);\n  --studio-editor-background: var(--vscode-editor-background);\n  --studio-editor-findMatchHighlightBackground: var(--vscode-editor-findMatchHighlightBackground);\n  --studio-editor-font-family: var(--vscode-editor-font-family);\n  --studio-editor-font-size: var(--vscode-editor-font-size);\n  --studio-editor-foreground: var(--vscode-editor-foreground);\n  --studio-editorGutter-addedBackground: var(--vscode-editorGutter-addedBackground);\n  --studio-editorHoverWidget-background: var(--vscode-editorHoverWidget-background);\n  --studio-editorHoverWidget-border: var(--vscode-editorHoverWidget-border);\n  --studio-editorHoverWidget-foreground: var(--vscode-editorHoverWidget-foreground);\n  --studio-editorWarning-foreground: var(--vscode-editorWarning-foreground);\n  --studio-editorWidget-background: var(--vscode-editorWidget-background);\n  --studio-editorWidget-border: var(--vscode-editorWidget-border);\n  --studio-editorWidget-foreground: var(--vscode-editorWidget-foreground);\n  --studio-errorForeground: var(--vscode-errorForeground);\n  --studio-focusBorder: var(--vscode-focusBorder);\n  --studio-font-family: var(--vscode-font-family);\n  --studio-foreground: var(--vscode-foreground);\n  --studio-icon-foreground: var(--vscode-icon-foreground);\n  --studio-input-background: var(--vscode-input-background);\n  --studio-input-border: var(--vscode-input-border);\n  --studio-input-foreground: var(--vscode-input-foreground);\n  --studio-inputValidation-errorBackground: var(--vscode-inputValidation-errorBackground);\n  --studio-inputValidation-errorBorder: var(--vscode-inputValidation-errorBorder);\n  --studio-inputValidation-errorForeground: var(--vscode-inputValidation-errorForeground);\n  --studio-list-activeSelectionBackground: var(--vscode-list-activeSelectionBackground);\n  --studio-list-activeSelectionForeground: var(--vscode-list-activeSelectionForeground);\n  --studio-list-hoverBackground: var(--vscode-list-hoverBackground);\n  --studio-markdown-font-family: var(--vscode-markdown-font-family);\n  --studio-markdown-font-size: var(--vscode-markdown-font-size);\n  --studio-markdown-line-height: var(--vscode-markdown-line-height);\n  --studio-panel-border: var(--vscode-panel-border);\n  --studio-scrollbarSlider-background: var(--vscode-scrollbarSlider-background);\n  --studio-scrollbarSlider-hoverBackground: var(--vscode-scrollbarSlider-hoverBackground);\n  --studio-textBlockQuote-background: var(--vscode-textBlockQuote-background);\n  --studio-textCodeBlock-background: var(--vscode-textCodeBlock-background);\n  --studio-textLink-foreground: var(--vscode-textLink-foreground);\n  --studio-toolbar-activeBackground: var(--vscode-toolbar-activeBackground);\n  --studio-toolbar-hoverBackground: var(--vscode-toolbar-hoverBackground);\n  --studio-widget-border: var(--vscode-widget-border);\n  --studio-widget-shadow: var(--vscode-widget-shadow);\n}\n\n:root {\n  color-scheme: light dark;\n}\n\nbody {\n  background: var(--studio-editor-background, Canvas);\n  color: var(--studio-editor-foreground, CanvasText);\n  margin: 0;\n}\n\na {\n  color: var(--studio-textLink-foreground, LinkText);\n}\n\n:where(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {\n  outline: 2px solid var(--studio-focusBorder, Highlight);\n  outline-offset: 2px;\n}\n\n[data-sphinx-preview-status="success"] {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  padding: 0;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n/* Title and message on two lines on status pages and on every banner except the one-line pending one. */\n[data-sphinx-preview-status-page] [data-sphinx-preview-status] > strong,\n[data-sphinx-preview-status-page] [data-sphinx-preview-status-message],\n[data-sphinx-preview-status]:not([data-sphinx-preview-status="pending"]) > strong,\n[data-sphinx-preview-status]:not([data-sphinx-preview-status="pending"]) [data-sphinx-preview-status-message] {\n  display: block;\n}\n\n[data-sphinx-preview-status-page] [data-sphinx-preview-status-message],\n[data-sphinx-preview-status]:not([data-sphinx-preview-status="pending"]) [data-sphinx-preview-status-message] {\n  margin-block-start: 0.25em;\n}\n\n[data-sphinx-preview-current="true"] {\n  outline: 2px solid var(--studio-editor-findMatchHighlightBackground, Highlight);\n  outline-offset: 2px;\n}\n\n@media (forced-colors: active) {\n  :where(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible,\n  [data-sphinx-preview-current="true"] {\n    outline: 2px solid Highlight;\n  }\n}\n\n/* No transition at all (0s, not a tiny duration): with the default transition-property "all", a\n   tiny duration would still start a transition on every style change, a theme switch included. */\n@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after {\n    animation-duration: 0.01ms !important;\n    animation-iteration-count: 1 !important;\n    scroll-behavior: auto !important;\n    transition-duration: 0s !important;\n  }\n}\n</style></head><body data-sphinx-preview-status-page><aside data-sphinx-preview-status="missing-source" role="status" aria-live="polite"><strong>Preview source missing</strong><span data-sphinx-preview-status-message>The active Markdown source is unavailable.</span></aside></body></html>`,
+    expected: /source was deleted/u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:444:22
+✖ events held for a first show that fails while a newer render waits to be shown leave it to that render (939.6387ms)
+  AssertionError [ERR_ASSERTION]: the show of the first render, then of the newer one
+  
+  3 !== 2
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:451:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

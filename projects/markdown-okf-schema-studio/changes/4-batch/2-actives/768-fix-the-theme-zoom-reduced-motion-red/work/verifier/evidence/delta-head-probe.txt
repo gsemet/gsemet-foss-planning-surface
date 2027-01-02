@@ -1,0 +1,12 @@
+PROBE show-fails: renders=2 fullPages=1 pendingPage=false
+✔ PROBE event while building, then the show fails (2929.7779ms)
+PROBE build-fails: renders=2 lastIsError=false
+✔ PROBE event while building, then the build fails (749.044ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4169.489

@@ -1,0 +1,30 @@
+✔ the first render starts without the typing delay; the render of a later edit keeps it (1040.4884ms)
+✔ a first render that fails replaces the pending page with the error page (39.0189ms)
+✔ a source deleted during the first render replaces the pending page with the missing-source page (32.5207ms)
+✔ the first render does not wait for the group lock, and the group is locked when the command completes (78.7594ms)
+✔ a lock command that fails leaves the preview rendered (17.5126ms)
+✔ a group lock that fails before the render ends is reported by the command, never as unhandled (35.2821ms)
+✔ a watcher event of the shown file during the first render assigns one page (1031.7969ms)
+✔ a color theme change during the first render assigns one page, in the new theme (760.4315ms)
+✔ events between the first render and its page assign one page (762.3186ms)
+✔ a first page that cannot be shown is rendered again for the events that came meanwhile (181.4825ms)
+✔ a document switch before the first page leaves the new document shown (412.1042ms)
+✔ a watcher event during the first render still renders a buffer that holds new text (175.3751ms)
+✔ a watcher event while the queue holds a render of another document still renders the shown one (192.383ms)
+✔ events while the first render is debouncing render again once when its build fails (1294.6561ms)
+✔ events while the first render is debouncing render again once when its show fails (721.026ms)
+✔ events while the first render is building render again once when its build fails (699.4144ms)
+✔ events while the first render is building render again once when its show fails (714.9257ms)
+✔ events held for a first render that a newer one supersedes render once more, not in a loop (691.7751ms)
+✔ events held for a document the preview left render nothing, even when the new one fails (664.395ms)
+✔ events held for a first show that fails after the source was deleted leave the deletion page (152.5134ms)
+✔ events held for a first show of a preview that was closed render nothing (137.9782ms)
+✔ events held for a first show that fails while a newer render waits to be shown leave it to that render (303.5292ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10616.4292

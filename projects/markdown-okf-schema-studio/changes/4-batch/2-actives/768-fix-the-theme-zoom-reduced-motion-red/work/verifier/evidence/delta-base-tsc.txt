@@ -1,0 +1,3 @@
+test/host/firstRender.test.ts(189,59): error TS2339: Property 'themeChanges' does not exist on type 'SessionProbe'.
+test/host/firstRender.test.ts(229,52): error TS2339: Property 'themeChanges' does not exist on type 'SessionProbe'.
+test/host/firstRender.test.ts(362,68): error TS2339: Property 'themeChanges' does not exist on type 'SessionProbe'.
