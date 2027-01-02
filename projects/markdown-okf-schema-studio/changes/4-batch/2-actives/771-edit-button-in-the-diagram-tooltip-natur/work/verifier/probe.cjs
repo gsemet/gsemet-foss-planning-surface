@@ -99,11 +99,11 @@ async function shot(page, f, name) {
     const i = document.querySelector(".myst-diagram img").getBoundingClientRect();
     return { left: i.left, top: i.top, right: i.right, bottom: i.bottom, w: innerWidth, h: innerHeight };
   });
-  const x = Math.max(0, r.left - 20), y = Math.max(0, r.top - 45);
+  const x = Math.max(0, r.left - 20), y = Math.max(0, r.top - 60);
   const corner = await inPage(f, { x, y });
   await page.screenshot({
     path: path.join(out, name),
-    clip: { x: corner.x, y: corner.y, width: Math.min(r.w, r.right + 50) - x, height: Math.min(r.h, r.bottom + 30) - y },
+    clip: { x: corner.x, y: corner.y, width: Math.min(r.w, r.right + 160) - x, height: Math.min(r.h, r.bottom + 100) - y },
   });
 }
 
