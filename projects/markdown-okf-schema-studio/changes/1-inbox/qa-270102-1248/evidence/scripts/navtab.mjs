@@ -1,5 +1,5 @@
 export default async ({ page, studio, openText, closeAll, command, read, sleep, edit, ws }) => {
-  await closeAll(); await openText("nava.md"); await sleep(2500);
+  await closeAll(); await command("View: Close All Editors"); await command("View: Reopen Closed Editor"); await command("View: Close All Editors"); await openText("nava.md"); await sleep(2500); if ((await page.locator("iframe.webview:visible").count()) === 0) { await command("Markdown OKF-Schema Studio: Open in Studio at This Line"); await command("View: Close Other Editors in Group"); }
   let f;
   const st = async (label) => {
     await sleep(2500); f = await studio();
