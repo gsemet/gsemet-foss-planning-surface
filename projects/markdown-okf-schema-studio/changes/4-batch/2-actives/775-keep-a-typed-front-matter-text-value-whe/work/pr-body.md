@@ -4,7 +4,7 @@ In a document without a schema, editing a text property in the properties table 
 
 ## Deliverables
 
-Which box the table opens for a value that has no declared type (no schema, or a field the schema gives no single type):
+Which box the table opens for a value that has no declared type (no schema, a field the schema does not declare or gives no single type, or a string in a field typed `object`):
 
 | Current value | Before | After |
 | --- | --- | --- |
@@ -39,6 +39,7 @@ Grade: 1. One editor choice in the page; a plain `git revert` restores the previ
 ## Known gaps
 
 - An empty property (`title:`) still opens the YAML box, so `Step 1: install` typed there still becomes an object.
+- A field the schema types `object` that holds a string can no longer be repaired in the table: a typed mapping is saved as a string and refused with "must be object". Edit the source.
 
 ## Autonomous decisions
 
