@@ -24,7 +24,7 @@ The render runs only when the ready page has no editor open, no edit is still he
 ## Changes
 
 - `src/session/features/rendering.ts`: when a ready page is behind the document and no editor is open on it, render at once.
-- Requirement `SwRS-MDOKFSTUDIO-EDIT-031` gains a scenario for this case.
+- New requirement `SwRS-MDOKFSTUDIO-EDIT-144` states this behaviour.
 - Tests: unit tests for the ready-report paths and an end-to-end walk that leaves the tab and comes back.
 
 ## Impacts
