@@ -7,7 +7,7 @@ export default async ({ page, studio, openText, command, closeAll, read, sleep, 
   await edit(f); await f.evaluate(() => scrollTo(0, 0)); await sleep(600);
   await f.getByText("Props nav").first().click(); await sleep(1500);
   await page.keyboard.press("Control+a"); await page.keyboard.type("Typed in properties");
-  console.log("back enabled", await btn("Back").isEnabled());
+  if (!(await btn("Back").isVisible())) await f.getByRole("button", { name: "Show view controls" }).click(); console.log("back enabled", await btn("Back").isEnabled());
   await btn("Back").click(); await sleep(3000); f = await studio();
   console.log("title shown:", await f.evaluate(() => document.body.innerText.includes("Typed in properties")), "y", await f.evaluate(() => scrollY), "dirty", await page.locator(".tab.dirty").count());
   await page.keyboard.press("Control+s"); await sleep(1500); console.log(read("pnav.md").split("\n").slice(0, 3));
