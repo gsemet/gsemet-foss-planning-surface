@@ -26,7 +26,7 @@ If that first render fails, or its page cannot be shown, the event is kept and r
 
 ## Impacts
 
-No visual change.
+No visual change: pages render as before; only a second render before the first page is shown is skipped.
 
 ## Blast radius
 
