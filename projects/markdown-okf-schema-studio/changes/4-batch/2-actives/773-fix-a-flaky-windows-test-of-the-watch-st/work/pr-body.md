@@ -33,8 +33,8 @@ Grade: 1. One test helper; a plain `git revert` restores the previous behaviour.
 - [ ] New or changed tests: no new test; the changed helper was exercised by the existing watcher tests
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
-- [ ] Local gates
-- [ ] Review
+- [x] Local gates: `just check` passed at 0711d6a
+- [x] Review: approved, committed as 0711d6a
 - [ ] CI green
 
 ## Known gaps
