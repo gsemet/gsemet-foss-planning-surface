@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Parse roles.yaml once in the CLI",
+  "summary": "Specification complete, no open question: the CLI parses roles.yaml again only when the file changed, with the same behaviour and its own tests. A trial took the whole test suite from 596 s to 341 s on Windows. No time target fails the CR. Delivered before speed-up-slow-tests.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "dc4f7e14351da64834f8d0d7be29bd2364c5c4d7deefdbc790a2f4ae570632ea",
+    "02-answers.md": "40cc662e0da52b94e9eb70672fe9fc9c6f8f6c55a6d6343193d7a0fec9e1cd2a",
+    "03-change-spec.md": "84843b1696444018f3fdf756511218da5b8822f31d75e189f071d37acb67d66d",
+    "intake/request.md": "df292e5f034553465b49aa7e3ca717b43b5b62fb4c88512317ea356ea31d73e4"
+  },
+  "summarized": "2027-01-02T11:47:54Z"
+}

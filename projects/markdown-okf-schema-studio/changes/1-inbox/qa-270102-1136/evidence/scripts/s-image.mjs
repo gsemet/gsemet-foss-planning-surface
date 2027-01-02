@@ -2,7 +2,7 @@
 import { disk, state, say, edit } from "./h.mjs";
 export default async (c) => {
   const { page, sleep, ws, studio } = c; let f = await edit(c, "cite.md");
-  await f.getByText("Second claim.").first().click(); await sleep(900); await page.keyboard.press("End"); await page.keyboard.type(" ");
+  await f.getByText("Second claim.").first().click(); await sleep(900); await page.keyboard.press("End"); await page.keyboard.type(" "); await sleep(1500);
   const ta = async (l) => say(l, await state(f));
   const q = page.locator(".quick-input-widget");
   const pick = async (l, path_) => {
@@ -15,7 +15,7 @@ export default async (c) => {
   await pick("cancel", null);
   await pick("spaces", ws.replace(/\//g, "\\") + "\\assets\\my green.png");
   await pick("replace with caret in image", ws.replace(/\//g, "\\") + "\\assets\\blue.png");
-  await page.keyboard.press("End"); await page.keyboard.type(" ");
+  await page.keyboard.press("End"); await page.keyboard.type(" "); await sleep(1500);
   await pick("outside workspace", ws.replace(/\//g, "\\").replace(/ws$/, "outside\\out.png"));
   await page.screenshot({ path: ws + "/../full.png" });
 };

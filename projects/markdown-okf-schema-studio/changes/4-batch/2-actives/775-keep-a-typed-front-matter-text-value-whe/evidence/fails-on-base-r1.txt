@@ -1,0 +1,28 @@
+CR-775 round 1: the new tests run against the editor of origin/main (base), then with the fix.
+Command: node scripts/node-test.mjs page out/test/page/fmtableReqFrontmatter.requirements.test.js
+
+Base editor:
+ℹ tests 29
+ℹ pass 24
+ℹ fail 5
+✖ in a document without a schema, the text Fix for bug #12 typed over Release notes is saved as that text
+    actual: 'Fix for bug',
+    expected: 'Fix for bug #12',
+✖ in a document without a schema, the text Step 1: install typed over Short text is saved as that text
+    actual: { 'Step 1': 'install' },
+    expected: 'Step 1: install',
+✖ in a document without a schema, the text [draft] Ann typed over Bob is saved as that text
+  AssertionError [ERR_ASSERTION]: {"error":"Invalid YAML value: Unexpected scalar at node end at line 1, column 9:\n\n[draft] Ann\n        ^^^\n"}
+    actual: false,
+    expected: true,
+✖ in a document without a schema, the text 2.0 typed over "1.0" is saved as that text
+    actual: 2,
+    expected: '2.0',
+✖ in a field the schema does not declare, the text Fix for bug #12 typed over Release notes is saved as that text
+    actual: 'Fix for bug',
+    expected: 'Fix for bug #12',
+
+With the fix:
+ℹ tests 29
+ℹ pass 29
+ℹ fail 0

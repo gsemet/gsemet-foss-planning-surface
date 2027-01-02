@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Cut a pull request's CI wait to 10 minutes or less",
-  "summary": "A PR waits 21 to 35 minutes for CI. Tests, scenario and Windows eval dry run go in shards on more machines, nothing dropped; two long scenario units are split; a new push cancels the PR's older run. Specification complete, no open question.",
+  "summary": "A PR waits 21 to 35 minutes for CI. Tests, scenario and Windows eval dry run go in shards, 20 jobs at most, nothing dropped; two long scenario units are split; a new push cancels the PR's older run. The long gate becomes a group of jobs. Specification complete, critic's fixes in, no open question.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "6376e430d57ee6f4768ee1bbf71cb0840a429b7f2464a18b8176a3c0a9fd9a90",
-    "02-answers.md": "35c7eb64d6112677dfb92ceb5d7df9cc4176b10b86961052cd9a34e175fbc6cc",
-    "03-change-spec.md": "9d1df89632859f8594a570c2dbb36609e9a3ad1e4b19a7d13e4bc4ef701b6584",
+    "02-answers.md": "ffb5e1038cb0410f1c6aeaab4154647bf092304757e2aa986cb690ca120995d1",
+    "03-change-spec.md": "675bd9be08dfa9c041d5d1f50cc1e083c07d4e535c76641fd0d6ad44e03f3055",
     "intake/request.md": "457250d2040499f7806133f31149cea5a48bbc5a83a1191fe860236f5d8bb1cc"
   },
-  "summarized": "2027-01-02T11:37:37Z"
+  "summarized": "2027-01-02T11:48:54Z"
 }
