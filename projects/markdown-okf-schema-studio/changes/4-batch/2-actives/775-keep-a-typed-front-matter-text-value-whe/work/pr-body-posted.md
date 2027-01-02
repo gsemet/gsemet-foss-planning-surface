@@ -42,7 +42,7 @@ Grade: 1. One editor choice in the page; a plain `git revert` restores the previ
 - [x] New or changed tests (the five typed-text cases fail on the previous code, at 76eab68; the adjusted empty-box test and real-window scenario are not regression proofs)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed at 622a1ea, before the clean rebase onto #944 (now 07a9a35, same patch)
+- [x] Local gates: `just check` passed before the clean rebase onto #944 (now 07a9a35, same patch)
 - [x] Review: reviewed before the clean rebase, committed as 07a9a35
 - [x] CI green: at 07a9a35
 
