@@ -1,0 +1,39 @@
+--- fm.md as opened
+---
+title: Release notes
+summary: Short text
+owner: Bob
+version: "1.0"
+tags:
+  - alpha
+  - beta
+meta:
+  team: docs
+count: 3
+note:
+---
+
+# Demo
+
+Body.
+
+--- fm.md after the four edits
+---
+title: Fix for bug
+summary:
+  Step 1: install
+owner: |
+  [draft] Ann
+version: 2
+tags:
+  - alpha
+  - beta
+meta:
+  team: docs
+count: 3
+note:
+---
+
+# Demo
+
+Body.

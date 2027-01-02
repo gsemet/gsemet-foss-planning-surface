@@ -1,7 +1,2 @@
 title editor {"controls":2,"tag":"TEXTAREA","value":"Release notes\n","textValue":false,"title":"","label":"Frontmatter title"}
 title typed "Fix for bug #12" | editor still open after Enter: true
-title after Enter and Ctrl+S | file - ["title: Release notes"] + ["title: Fix for bug"]
-summary editor {"controls":2,"tag":"TEXTAREA","value":"Short text\n","textValue":false,"title":"","label":"Frontmatter summary"}
-summary typed "Step 1: install" | editor still open after Enter: true
-summary after Enter and Ctrl+S | file - ["summary: Short text"] + ["summary:","  Step 1: install"]
-owner editor {"controls":2,"tag":"TEXTAREA","value":"Bob\n","textValue":false,"title":"","label":"Frontmatter owner"}

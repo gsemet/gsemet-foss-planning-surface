@@ -86,6 +86,10 @@ await f.locator("h1").first().click().catch(() => {});
 await sleep(1500);
 await save();
 diff("after a click outside");
+await page.keyboard.press("Escape");
+await sleep(800);
+await page.mouse.move(5, 5);
+await sleep(1200);
 await shot("2-table-saved");
 fs.writeFileSync(`${out}/${label}-${tag}-file.diff.txt`,
   `--- fm.md as opened\n${original}\n--- fm.md after the four edits\n${read()}`);

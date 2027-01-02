@@ -40,7 +40,7 @@ async function closeAll() { await command("View: Revert and Close Editor"); awai
 const read = (n) => fs.readFileSync(path.join(ws, n), "utf8");
 const save = async () => { await sleep(800); await page.keyboard.press("Control+s"); await sleep(1500); };
 const shot = async (name, dir) => page.locator("iframe.webview:visible").last().screenshot({ path: path.join(dir, name) });
-const edit = async (f, on = true) => { const b = f.getByRole("button", { name: /^Edit/ }).first(); const p = await b.getAttribute("aria-pressed"); if ((p === "true") !== on) await b.click(); await sleep(1200); };
+const edit = async (f, on = true) => { const b = f.getByRole("button", { name: "Toggle edit mode" }).first(); const p = await b.getAttribute("aria-pressed"); if ((p === "true") !== on) await b.click(); await sleep(1200); };
 const m = await import(pathToFileURL(path.resolve(step)));
 try { await m.default({ page, frames, studio, command, openText, openStudio, closeAll, read, save, sleep, shot, edit, ws, args }); }
 catch (e) { console.log("STEP FAILED:", String(e.message).slice(0, 1500)); process.exitCode = 1; }

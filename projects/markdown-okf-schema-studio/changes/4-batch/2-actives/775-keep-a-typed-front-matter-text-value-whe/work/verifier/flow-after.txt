@@ -1,0 +1,28 @@
+title editor {"controls":2,"tag":"TEXTAREA","value":"Release notes","textValue":true,"title":"Enter saves · Shift+Enter adds a line","label":"Frontmatter title"}
+title typed "Fix for bug #12" | editor still open after Enter: false
+title after Enter and Ctrl+S | file - ["title: Release notes"] + ["title: \"Fix for bug #12\""]
+summary editor {"controls":2,"tag":"TEXTAREA","value":"Short text","textValue":true,"title":"Enter saves · Shift+Enter adds a line","label":"Frontmatter summary"}
+summary typed "Step 1: install" | editor still open after Enter: false
+summary after Enter and Ctrl+S | file - ["summary: Short text"] + ["summary: \"Step 1: install\""]
+owner editor {"controls":2,"tag":"TEXTAREA","value":"Bob","textValue":true,"title":"Enter saves · Shift+Enter adds a line","label":"Frontmatter owner"}
+owner typed "[draft] Ann" | editor still open after Enter: false
+owner after Enter and Ctrl+S | file - ["owner: Bob"] + ["owner: \"[draft] Ann\""]
+version editor {"controls":2,"tag":"TEXTAREA","value":"1.0","textValue":true,"title":"Enter saves · Shift+Enter adds a line","label":"Frontmatter version"}
+version typed "2.0" | editor still open after Enter: false
+version after Enter and Ctrl+S | file - ["version: \"1.0\""] + ["version: \"2.0\""]
+after a click outside | file - [] + []
+meta editor {"controls":2,"tag":"TEXTAREA","value":"team: docs\n","textValue":false,"title":"","label":"Frontmatter meta"}
+tags editor {"controls":3,"tag":"INPUT","value":"alpha","textValue":false,"title":"","label":"List item 1"}
+count editor {"controls":2,"tag":"TEXTAREA","value":"3\n","textValue":false,"title":"","label":"Frontmatter count"}
+note editor {"controls":2,"tag":"TEXTAREA","value":"null\n","textValue":false,"title":"","label":"Frontmatter note"}
+after opening and escaping meta, tags, count, note | file - [] + []
+version editor {"controls":2,"tag":"TEXTAREA","value":"2.0","textValue":true,"title":"Enter saves · Shift+Enter adds a line","label":"Frontmatter version"}
+version opened and Enter with no change | file - [] + []
+title editor {"controls":2,"tag":"TEXTAREA","value":"Fix for bug #12","textValue":true,"title":"Enter saves · Shift+Enter adds a line","label":"Frontmatter title"}
+title typed, Ctrl+S with no Enter | file - ["title: \"Fix for bug #12\""] + ["title: \"Ctrl S #1\""]
+summary editor {"controls":2,"tag":"TEXTAREA","value":"Step 1: install","textValue":true,"title":"Enter saves · Shift+Enter adds a line","label":"Frontmatter summary"}
+summary typed, then a click outside | file - ["summary: \"Step 1: install\""] + ["summary: \"blur: #2\""]
+owner editor {"controls":2,"tag":"TEXTAREA","value":"[draft] Ann","textValue":true,"title":"Enter saves · Shift+Enter adds a line","label":"Frontmatter owner"}
+owner two lines with Shift+Enter, Ctrl+Enter | file - ["owner: \"[draft] Ann\""] + ["owner: \"line one\\nline #two\""]
+note editor {"controls":2,"tag":"TEXTAREA","value":"null\n","textValue":false,"title":"","label":"Frontmatter note"}
+empty value note, known gap | file - [] + ["  Step 1: install"]

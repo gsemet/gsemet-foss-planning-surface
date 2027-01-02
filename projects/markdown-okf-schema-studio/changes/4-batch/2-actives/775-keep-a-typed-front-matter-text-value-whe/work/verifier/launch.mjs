@@ -19,6 +19,7 @@ fs.writeFileSync(`${run}/ud/User/settings.json`, JSON.stringify({
   "chat.disableAIFeatures": true,
   "files.autoSave": "off",
   "update.mode": "none",
+  "git.openRepositoryInParentFolders": "never",
   "telemetry.telemetryLevel": "off",
 }, null, 2));
 const doc = ["---", "title: Release notes", "summary: Short text", "owner: Bob", 'version: "1.0"', "tags:",
