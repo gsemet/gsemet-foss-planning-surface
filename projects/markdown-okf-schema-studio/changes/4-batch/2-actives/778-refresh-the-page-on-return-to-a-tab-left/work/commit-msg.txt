@@ -1,0 +1,7 @@
+fix(editor): show the typed text on return to a preview tab
+
+After turning to another editor tab with a block or table cell editor open,
+the preview showed the text from before the typing and called itself stale on
+a click. It now shows the typed text, and the block opens again.
+
+Assisted-by: Claude:Sonnet-5.6

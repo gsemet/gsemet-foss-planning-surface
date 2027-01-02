@@ -28,3 +28,20 @@ export async function point(f, page, i, label, nth = 0) {
   const r = await img.boundingBox();
   return { x: r.x + p.x * r.width, y: r.y + p.y * r.height };
 }
+// one line per PlantUML figure under its heading: state, drawn texts or message
+export async function plantuml(f, sleep) {
+  const h = await f.locator("#sphinx-myst-preview-content h2").count();
+  for (let i = 0; i < h; i++) { await f.locator("#sphinx-myst-preview-content h2").nth(i).evaluate((e) => e.scrollIntoView()); await sleep(900); }
+  await sleep(4000);
+  return f.evaluate(() => {
+    let head = ""; const out = [];
+    for (const e of document.querySelectorAll("#sphinx-myst-preview-content h2, #sphinx-myst-preview-content [data-diagram-kind]")) {
+      if (e.tagName === "H2") { head = e.textContent; continue; }
+      const img = e.querySelector("img.myst-plantuml-image");
+      let shown = e.innerText.replace(/\s+/g, " ").slice(0, 230);
+      if (img) { const d = new DOMParser().parseFromString(decodeURIComponent(img.src.slice(img.src.indexOf(",") + 1)), "image/svg+xml"); shown = [...d.querySelectorAll("text")].map((t) => t.textContent).join(",").slice(0, 230); }
+      out.push(`${head} [${e.getAttribute("data-render-state")} ${e.getAttribute("data-plantuml-engine")}] ${shown}`);
+    }
+    return out.join("\n");
+  });
+}
