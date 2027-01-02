@@ -1,0 +1,7 @@
+feat(editor): edit a diagram label in its place, with an Edit button
+
+The tooltip of a picked box or labelled arrow offers Edit and says that a
+double-click edits too. While typing, the text takes the font, colours and
+place of the label instead of a form field laid over the drawing.
+
+Assisted-by: Claude:Sonnet-5.6
