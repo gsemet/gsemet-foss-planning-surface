@@ -1,0 +1,3 @@
+# Edit PlantUML element labels from the preview
+
+Edit the text of a PlantUML element from the preview, as for Mermaid labels (CR-753, CR-765, CR-771): Edit button in the tooltip, double-click, in-place field. First lot proposed: box-and-arrow diagrams, in Markdown blocks and .puml files, both engines; offer Edit only when the source text of the element is found without doubt (aliases, multi-line texts, includes, macros). The user asked on 2027-01-02 whether PlantUML can do the same; where it goes (next batch proposed) was not answered.
