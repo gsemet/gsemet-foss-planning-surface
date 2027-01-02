@@ -1,0 +1,15 @@
+CR-776 page tests, test/page/runtimeSaveKey.test.ts (simulated page, not a real VS Code window).
+Base: 76eab682b.
+
+Without the change in src/ (new tests applied):
+  pass  CR 312: the save command writes the typed frontmatter value as a flush before the save request
+  FAIL  CR 776: a plain save refused while the save key waits is not written, the save request follows
+  FAIL  CR 776: the save key after a refused value posts only the save request and the field stays open
+  pass  CR 776: the save key writes a value changed after a refusal
+  FAIL  CR 776: the save key does not write a number refused by the page
+  pass  CR 312: a plain save with no result still gets its save request after the bounded wait
+  pass  CR 312: the save command posts the typed cell text as an autosave, then the save request, and keeps the cell editor open
+  pass 4, fail 3
+
+With the change:
+  pass 7, fail 0

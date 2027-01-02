@@ -31,6 +31,6 @@ Grade: 1
 - [x] Changelog: No user-facing change
 - [x] Local gates: `just check` passed at c511026 (carried from 85ad488)
 - [x] Review: approved at c511026 (carried from 85ad488)
-- [ ] CI green
+- [x] CI green at c511026
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
