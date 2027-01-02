@@ -1,0 +1,4 @@
+base f5957b74dec2b7e7bf10463ceb2073984fd0513a, checker file of the base, head's node_modules (package.json and lock unchanged by the CR)
+$ node out/verifier-base/ts7-checker.mjs --self-test
+self-test: FAILED: mdokf-ts7: typescript/unstable/sync does not load: Package subpath './unstable/sync' is not defined by "exports" in <worktree>\node_modules\typescript\package.json imported from <worktree>\out\verifier-base\ts7-checker.mjs
+exit=1
