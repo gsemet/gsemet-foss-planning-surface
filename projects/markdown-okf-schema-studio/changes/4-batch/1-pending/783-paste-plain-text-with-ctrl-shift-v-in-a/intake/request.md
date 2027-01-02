@@ -1,0 +1,3 @@
+# Paste plain text with Ctrl+Shift+V in a block editor
+
+QA finding 5. Ctrl+Shift+V does nothing in a block editor; the editing guide says it pastes plain text. Seen with automated keys: confirm it first. Found by the QA of batch-17 on main 76eab682b in real VS Code on Windows, editing area (changes/1-inbox/qa-270102-1136/04-result.md, evidence/ beside it). The owner decided on 2027-01-02 to fix it in batch-17, after the night mutation run. Proof: a test that fails on the current code, and the SwRS updated.

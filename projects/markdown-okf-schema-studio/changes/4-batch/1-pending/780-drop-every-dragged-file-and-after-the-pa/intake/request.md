@@ -1,0 +1,3 @@
+# Drop every dragged file, and after the paragraph on its lower half
+
+QA findings 1 and 2. Dragging several files with Shift onto the page writes only the first (expected: one link per file, SwRS-MDOKFSTUDIO-EDIT-075); a file dropped on the lower half of a one-line paragraph is written before it (expected: after). Found by the QA of batch-17 on main 76eab682b in real VS Code on Windows, editing area (changes/1-inbox/qa-270102-1136/04-result.md, evidence/ beside it). The owner decided on 2027-01-02 to fix it in batch-17, after the night mutation run. Proof: a test that fails on the current code, and the SwRS updated.

@@ -1,0 +1,3 @@
+# Start a new block when pasted rich text opens with a heading or list
+
+QA finding 6. Rich text holding a heading or a list, pasted at the end of a paragraph, is glued to it (Alpha paragraph.## Head). The owner's decision: insert a block break before the heading or list so it starts a new block, and complete SwRS-MDOKFSTUDIO-EDIT-112. Found by the QA of batch-17 on main 76eab682b in real VS Code on Windows, editing area (changes/1-inbox/qa-270102-1136/04-result.md, evidence/ beside it). The owner decided on 2027-01-02 to fix it in batch-17, after the night mutation run. Proof: a test that fails on the current code, and the SwRS updated.

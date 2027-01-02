@@ -1,0 +1,3 @@
+# Skip a match that cannot be replaced
+
+QA finding 3. Replace stays stuck on a match it cannot replace (a front matter title): it should skip to the next replaceable match, as the find guide says. Found by the QA of batch-17 on main 76eab682b in real VS Code on Windows, editing area (changes/1-inbox/qa-270102-1136/04-result.md, evidence/ beside it). The owner decided on 2027-01-02 to fix it in batch-17, after the night mutation run. Proof: a test that fails on the current code, and the SwRS updated.

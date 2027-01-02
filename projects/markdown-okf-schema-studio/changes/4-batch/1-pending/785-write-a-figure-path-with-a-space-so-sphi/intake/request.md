@@ -1,0 +1,3 @@
+# Write a figure path with a space so Sphinx reads it too
+
+QA finding 7. The Figure form writes a path with a space that Studio shows but Sphinx with MyST reads wrongly (image file not readable). Expected: a figure both show; update SwRS-MDOKFSTUDIO-EDIT-104 accordingly. Found by the QA of batch-17 on main 76eab682b in real VS Code on Windows, editing area (changes/1-inbox/qa-270102-1136/04-result.md, evidence/ beside it). The owner decided on 2027-01-02 to fix it in batch-17, after the night mutation run. Proof: a test that fails on the current code, and the SwRS updated.
