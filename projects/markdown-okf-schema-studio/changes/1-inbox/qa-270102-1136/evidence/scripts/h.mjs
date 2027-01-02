@@ -11,6 +11,7 @@ export function clip(ws, kind, content) {
 }
 export const disk = (ws, n) => fs.readFileSync(path.join(ws, n), "utf8");
 export async function edit(c, name) {
+  await c.command("File: Save All"); await c.command("View: Close All Editors");
   await c.open(name); const f = await c.studio(); const em = f.getByRole("button", { name: /edit mode/ }).first();
   if ((await em.getAttribute("aria-pressed")) !== "true") await em.click(); await c.sleep(700); return f;
 }
