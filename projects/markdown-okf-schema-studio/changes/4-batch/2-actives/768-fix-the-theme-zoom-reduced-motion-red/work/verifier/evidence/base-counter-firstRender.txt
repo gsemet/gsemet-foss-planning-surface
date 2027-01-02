@@ -1,0 +1,66 @@
+base 7f70039b0 src + themeChanges counter only, head test file
+✔ the first render starts without the typing delay; the render of a later edit keeps it (491.2296ms)
+✔ a first render that fails replaces the pending page with the error page (16.6758ms)
+✔ a source deleted during the first render replaces the pending page with the missing-source page (15.6761ms)
+✔ the first render does not wait for the group lock, and the group is locked when the command completes (26.9673ms)
+✔ a lock command that fails leaves the preview rendered (7.417ms)
+✔ a group lock that fails before the render ends is reported by the command, never as unhandled (16.2309ms)
+✖ a watcher event of the shown file during the first render assigns one page (132.531ms)
+✖ a color theme change during the first render assigns one page, in the new theme (133.7468ms)
+✖ events between the first render and its page assign one page (140.7826ms)
+✔ a first page that cannot be shown is rendered again for the events that came meanwhile (129.0388ms)
+✔ a document switch before the first page leaves the new document shown (240.489ms)
+✔ a watcher event during the first render still renders a buffer that holds new text (126.265ms)
+✔ a watcher event while the queue holds a render of another document still renders the shown one (134.1005ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 10
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1970.2517
+
+✖ failing tests:
+
+test at out\test\host\firstRender.test.js:189:22
+✖ a watcher event of the shown file during the first render assigns one page (132.531ms)
+  AssertionError [ERR_ASSERTION]: one render
+  
+  2 !== 1
+  
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:200:22
+✖ a color theme change during the first render assigns one page, in the new theme (133.7468ms)
+  AssertionError [ERR_ASSERTION]: one full page
+  
+  2 !== 1
+  
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:257:22
+✖ events between the first render and its page assign one page (140.7826ms)
+  AssertionError [ERR_ASSERTION]: one render
+  
+  2 !== 1
+  
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

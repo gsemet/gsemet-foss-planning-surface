@@ -1,0 +1,40 @@
+== job 164817536178 (run 53222882256, head 084ff2623)
+STEP start: preview-007-s2-reduced-motion
+SHOWN theme-page.md {"requestId":1,"htmlAssignments":2,"contentPatches":0,"activePathChanges":0,"themeChanges":0}
+STEP done: preview-007-s2-reduced-motion (5473 ms)
+STEP start: preview-008-s1-theme-kept
+SHOWN theme-page.md {"requestId":1,"htmlAssignments":2,"contentPatches":0,"activePathChanges":0,"themeChanges":0}
+SHOWN theme-other.md {"requestId":1,"htmlAssignments":2,"contentPatches":0,"activePathChanges":0,"themeChanges":0}
+STEP done: preview-008-s1-theme-kept (6419 ms)
+STEP start: preview-009-s1-zoom
+SHOWN zoom-page.md {"requestId":1,"htmlAssignments":2,"contentPatches":0,"activePathChanges":0,"themeChanges":0}
+SHOWN zoom-page.md {"requestId":1,"htmlAssignments":2,"contentPatches":0,"activePathChanges":0,"themeChanges":0}
+STEP done: preview-009-s1-zoom (4723 ms)
+ACCEPTANCE passed: theme-zoom.acceptance (trusted) in 26 s
+ci-acceptance: passed
+== job 164817536225 (run 53222882256, head 084ff2623)
+STEP start: preview-004-s1-wide-table
+SHOWN layout-wide-table.md {"requestId":1,"htmlAssignments":2,"contentPatches":0,"activePathChanges":0,"themeChanges":0}
+STEP done: preview-004-s1-wide-table (2639 ms)
+STEP start: preview-004-s2-long-words
+SHOWN layout-long-words.md {"requestId":1,"htmlAssignments":2,"contentPatches":0,"activePathChanges":0,"themeChanges":0}
+STEP done: preview-004-s2-long-words (9904 ms)
+STEP start: preview-005-s1-width-button
+SHOWN layout-reading.md {"requestId":1,"htmlAssignments":2,"contentPatches":0,"activePathChanges":0,"themeChanges":0}
+SHOWN layout-reading.md {"requestId":1,"htmlAssignments":2,"contentPatches":0,"activePathChanges":0,"themeChanges":0}
+STEP done: preview-005-s1-width-button (6730 ms)
+STEP start: preview-005-s2-setting
+SHOWN layout-reading.md {"requestId":1,"htmlAssignments":2,"contentPatches":0,"activePathChanges":1,"themeChanges":0}
+STEP done: preview-005-s2-setting (1830 ms)
+STEP start: preview-006-s1-top
+SHOWN layout-first.md {"requestId":1,"htmlAssignments":2,"contentPatches":0,"activePathChanges":1,"themeChanges":0}
+STEP done: preview-006-s1-top (3911 ms)
+STEP start: preview-006-s2-first-editor
+SHOWN layout-first.md {"requestId":1,"htmlAssignments":2,"contentPatches":0,"activePathChanges":0,"themeChanges":0}
+STEP done: preview-006-s2-first-editor (5385 ms)
+ACCEPTANCE passed: layout-width.acceptance (trusted) in 51 s
+ci-acceptance: passed
+== tally over the 15 completed acceptance job logs of run 53222882256
+    100 {"requestId":1,"htmlAssignments":2,"contentPatches":0,"activePathChanges":0,"themeChanges":0}
+     20 {"requestId":1,"htmlAssignments":2,"contentPatches":0,"activePathChanges":1,"themeChanges":0}
+      1 {"requestId":26,"htmlAssignments":2,"contentPatches":2,"activePathChanges":0,"themeChanges":0}

@@ -1,0 +1,112 @@
+base 7f70039b0 src unchanged, head test file
+✔ the first render starts without the typing delay; the render of a later edit keeps it (475.4897ms)
+✔ a first render that fails replaces the pending page with the error page (17.1888ms)
+✔ a source deleted during the first render replaces the pending page with the missing-source page (15.5178ms)
+✔ the first render does not wait for the group lock, and the group is locked when the command completes (26.2963ms)
+✔ a lock command that fails leaves the preview rendered (7.2561ms)
+✔ a group lock that fails before the render ends is reported by the command, never as unhandled (16.662ms)
+✖ a watcher event of the shown file during the first render assigns one page (127.4069ms)
+✖ a color theme change during the first render assigns one page, in the new theme (5.8741ms)
+✖ events between the first render and its page assign one page (6.8543ms)
+✖ a first page that cannot be shown is rendered again for the events that came meanwhile (6.7295ms)
+✖ a document switch before the first page leaves the new document shown (6.2156ms)
+✔ a watcher event during the first render still renders a buffer that holds new text (138.0586ms)
+✔ a watcher event while the queue holds a render of another document still renders the shown one (130.8971ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 8
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1346.4754
+
+✖ failing tests:
+
+test at out\test\host\firstRender.test.js:189:22
+✖ a watcher event of the shown file during the first render assigns one page (127.4069ms)
+  AssertionError [ERR_ASSERTION]: one render
+  
+  2 !== 1
+  
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:200:22
+✖ a color theme change during the first render assigns one page, in the new theme (5.8741ms)
+  AssertionError [ERR_ASSERTION]: the change reached the preview
+  
+  undefined !== 1
+  
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:257:22
+✖ events between the first render and its page assign one page (6.8543ms)
+  AssertionError [ERR_ASSERTION]: both events came before the first page
+  + actual - expected
+  
+    [
+      1,
+  +   undefined,
+      1,
+  -   1
+    ]
+  
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, undefined, 1 ],
+    expected: [ 1, 1, 1 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:263:22
+✖ a first page that cannot be shown is rendered again for the events that came meanwhile (6.7295ms)
+  AssertionError [ERR_ASSERTION]: both events came before the first page
+  + actual - expected
+  
+    [
+      1,
+  +   undefined,
+      1,
+  -   1
+    ]
+  
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, undefined, 1 ],
+    expected: [ 1, 1, 1 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:269:22
+✖ a document switch before the first page leaves the new document shown (6.2156ms)
+  AssertionError [ERR_ASSERTION]: both events came before the first page
+  + actual - expected
+  
+    [
+      1,
+  +   undefined,
+      1,
+  -   1
+    ]
+  
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, undefined, 1 ],
+    expected: [ 1, 1, 1 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

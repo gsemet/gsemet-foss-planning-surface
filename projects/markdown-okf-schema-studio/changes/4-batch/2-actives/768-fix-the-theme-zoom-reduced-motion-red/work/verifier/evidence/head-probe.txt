@@ -1,0 +1,13 @@
+head 084ff2623 + probe
+PROBE show-fails: renders=1 fullPages=0 pendingPage=true
+✔ PROBE event while building, then the show fails (1014.9456ms)
+PROBE build-fails: renders=1 lastIsError=true
+✔ PROBE event while building, then the build fails (570.8662ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1950.0817
