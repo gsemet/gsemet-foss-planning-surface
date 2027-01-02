@@ -1,0 +1,20 @@
+# CR-773 fix proof (Windows 11, Python 3.12, worktree on 76eab682b plus the uncommitted fix)
+
+## work/coder/proof_helper.py <worktree> 20   (HEAD helper against the fixed one)
+refused, HEAD: PermissionError: errno 13 (1 read refused)
+refused, fixed: returned (1 read refused)
+window, HEAD: PermissionError: errno 13 after 0.5 s (handle closed at 0.5 s)
+window, fixed: returned after 0.5 s (handle closed at 0.5 s)
+race, HEAD: 5452 rounds, errors out of the helper {'PermissionError': 277}, writer PermissionError {'winerror 5': 734}
+race, fixed: 4765 rounds, errors out of the helper {}, writer PermissionError {}
+
+## work/debugger/repro_window.py <worktree>, unchanged
+It keeps the rename handle open for the whole call, so the fixed helper can only reach its 20 s
+deadline: "AssertionError: the state entry does not hold ...", no PermissionError. Its last step
+(handle closed: returns) is not reached; the "window" lines above cover it.
+
+## pytest -n auto test/build/test_review_skill.py
+76 passed
+
+## pytest -n auto test/build/test_review_skill.py -k watch, 15 runs
+24 passed in each of the 15 runs (work/gates/watch-repeat-r1.txt)
