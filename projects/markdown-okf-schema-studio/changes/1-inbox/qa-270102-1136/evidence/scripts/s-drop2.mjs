@@ -8,7 +8,7 @@ export default async (c) => {
   const m = (type, x, y, extra = {}) => s.send("Input.dispatchMouseEvent", { type, x, y, button: "left", buttons: 1, ...extra });
   const drop = async (names, target, label, before) => {
     f = await studio(); const box = await f.getByText(target).first().boundingBox();
-    if (names.length > 1) { await row(names[0]).click(); for (const n of names.slice(1)) await row(n).click({ modifiers: ["Control"] }); await sleep(400); }
+    if (names.length > 1) { for (const n of names) await row(n).click({ modifiers: ["Control"] }); await row(name).click({ modifiers: ["Control"] }); await sleep(400); say("  selected", await page.locator(".explorer-folders-view .monaco-list-row.selected").allInnerTexts()); }
     await f.evaluate(() => { window.__d = window.__d || []; if (!window.__h) { window.__h = 1; for (const t of ["dragenter", "dragover", "drop"]) window.addEventListener(t, (e) => { if (t !== "dragover" || window.__d.at(-1)?.[0] !== "dragover") window.__d.push(t === "drop" ? [t, e.defaultPrevented, e.dataTransfer.getData("text/uri-list").replace(/^.*\/ws\//gm, "…/ws/"), document.querySelectorAll("[data-sphinx-insert-after-line]").length, e.clientY, document.querySelector("button[aria-label*='edit mode']")?.getAttribute("aria-pressed")] : [t]); }, false); } window.__d.length = 0; });
     if (before) await before();
     const r = await row(names[0]).boundingBox(), from = [r.x + 40, r.y + r.height / 2], to = [box.x + 60, box.y + box.height * 0.8];
