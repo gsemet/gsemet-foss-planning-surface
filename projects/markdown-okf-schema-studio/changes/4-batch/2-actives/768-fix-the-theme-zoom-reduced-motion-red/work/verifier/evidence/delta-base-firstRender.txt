@@ -12,3 +12,352 @@
 ✔ a watcher event during the first render still renders a buffer that holds new text (148.934ms)
 ✔ a watcher event while the queue holds a render of another document still renders the shown one (129.9505ms)
 ✖ events while the first render is debouncing render again once when its build fails (30008.7975ms)
+✖ events while the first render is debouncing render again once when its show fails (30011.8967ms)
+✖ events while the first render is building render again once when its build fails (12.1499ms)
+✖ events while the first render is building render again once when its show fails (6.5647ms)
+✖ events held for a first render that a newer one supersedes render once more, not in a loop (30013.0026ms)
+✖ events held for a document the preview left render nothing, even when the new one fails (12.5428ms)
+✖ events held for a first show that fails after the source was deleted leave the deletion page (15.9356ms)
+✖ events held for a first show of a preview that was closed render nothing (8.8073ms)
+✖ events held for a first show that fails while a newer render waits to be shown leave it to that render (8.1707ms)
+ℹ Error: A resource generated asynchronous activity after the test ended. This activity created the error "AssertionError [ERR_ASSERTION]: both events reached the preview
++ actual - expected
+
+  [
+    1,
++   undefined
+-   1
+  ]
+" which triggered an uncaughtException event, caught by the test runner.
+ℹ Error: A resource generated asynchronous activity after the test ended. This activity created the error "AssertionError [ERR_ASSERTION]: both events reached the preview
++ actual - expected
+
+  [
+    1,
++   undefined
+-   1
+  ]
+" which triggered an uncaughtException event, caught by the test runner.
+ℹ Error: A resource generated asynchronous activity after the test ended. This activity created the error "AssertionError [ERR_ASSERTION]: both events reached the preview
++ actual - expected
+
+  [
+    1,
++   undefined
+-   1
+  ]
+" which triggered an uncaughtException event, caught by the test runner.
+ℹ tests 22
+ℹ suites 0
+ℹ pass 8
+ℹ fail 14
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 91527.7785
+
+✖ failing tests:
+
+test at out\test\host\firstRender.test.js:189:22
+✖ a watcher event of the shown file during the first render assigns one page (184.7308ms)
+  AssertionError [ERR_ASSERTION]: one render
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:196:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:200:22
+✖ a color theme change during the first render assigns one page, in the new theme (7.7135ms)
+  AssertionError [ERR_ASSERTION]: the change reached the preview
+  
+  undefined !== 1
+  
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:207:16
+      at firstRenderWith (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:181:5)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:204:30)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:257:22
+✖ events between the first render and its page assign one page (10.2157ms)
+  AssertionError [ERR_ASSERTION]: both events came before the first page
+  + actual - expected
+  
+    [
+      1,
+  +   undefined,
+      1,
+  -   1
+    ]
+  
+      at firstShowWith (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:246:12)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:258:30)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, undefined, 1 ],
+    expected: [ 1, 1, 1 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:263:22
+✖ a first page that cannot be shown is rendered again for the events that came meanwhile (9.9545ms)
+  AssertionError [ERR_ASSERTION]: both events came before the first page
+  + actual - expected
+  
+    [
+      1,
+  +   undefined,
+      1,
+  -   1
+    ]
+  
+      at firstShowWith (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:246:12)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:264:30)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, undefined, 1 ],
+    expected: [ 1, 1, 1 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:269:22
+✖ a document switch before the first page leaves the new document shown (8.8586ms)
+  AssertionError [ERR_ASSERTION]: both events came before the first page
+  + actual - expected
+  
+    [
+      1,
+  +   undefined,
+      1,
+  -   1
+    ]
+  
+      at firstShowWith (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:246:12)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:273:30)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, undefined, 1 ],
+    expected: [ 1, 1, 1 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:369:30
+✖ events while the first render is debouncing render again once when its build fails (30008.7975ms)
+  AssertionError [ERR_ASSERTION]: timed out waiting for: the first render
+      at Object.until (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\lifeReqHarness.js:158:20)
+      at async firstPageLost (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:349:5)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:370:45)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:369:30
+✖ events while the first render is debouncing render again once when its show fails (30011.8967ms)
+  AssertionError [ERR_ASSERTION]: timed out waiting for: the first render
+      at Object.until (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\lifeReqHarness.js:158:20)
+      at async firstPageLost (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:349:5)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:370:45)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:369:30
+✖ events while the first render is building render again once when its build fails (12.1499ms)
+  AssertionError [ERR_ASSERTION]: both events reached the preview
+  + actual - expected
+  
+    [
+      1,
+  +   undefined
+  -   1
+    ]
+  
+      at Object.bothEvents [as during] (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:363:12)
+      at fire (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:334:24)
+      at firstPageLost (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:351:15)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:370:45)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, undefined ],
+    expected: [ 1, 1 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:369:30
+✖ events while the first render is building render again once when its show fails (6.5647ms)
+  AssertionError [ERR_ASSERTION]: both events reached the preview
+  + actual - expected
+  
+    [
+      1,
+  +   undefined
+  -   1
+    ]
+  
+      at Object.bothEvents [as during] (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:363:12)
+      at fire (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:334:24)
+      at firstPageLost (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:351:15)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:370:45)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, undefined ],
+    expected: [ 1, 1 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:383:22
+✖ events held for a first render that a newer one supersedes render once more, not in a loop (30013.0026ms)
+  AssertionError [ERR_ASSERTION]: timed out waiting for: the first render
+      at Object.until (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\lifeReqHarness.js:158:20)
+      at async firstPageLost (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:349:5)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:384:36)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:397:22
+✖ events held for a document the preview left render nothing, even when the new one fails (12.5428ms)
+  AssertionError [ERR_ASSERTION]: both events reached the preview
+  + actual - expected
+  
+    [
+      1,
+  +   undefined
+  -   1
+    ]
+  
+      at bothEvents (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:363:12)
+      at Object.during (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:403:13)
+      at fire (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:334:24)
+      at firstPageLost (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:351:15)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:399:23)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, undefined ],
+    expected: [ 1, 1 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:426:22
+✖ events held for a first show that fails after the source was deleted leave the deletion page (15.9356ms)
+  AssertionError [ERR_ASSERTION]: both events reached the preview
+  + actual - expected
+  
+    [
+      1,
+  +   undefined
+  -   1
+    ]
+  
+      at bothEvents (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:363:12)
+      at heldFirstShow (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:422:5)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:427:54)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, undefined ],
+    expected: [ 1, 1 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:436:22
+✖ events held for a first show of a preview that was closed render nothing (8.8073ms)
+  AssertionError [ERR_ASSERTION]: both events reached the preview
+  + actual - expected
+  
+    [
+      1,
+  +   undefined
+  -   1
+    ]
+  
+      at bothEvents (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:363:12)
+      at heldFirstShow (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:422:5)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:437:44)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, undefined ],
+    expected: [ 1, 1 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\host\firstRender.test.js:444:22
+✖ events held for a first show that fails while a newer render waits to be shown leave it to that render (8.1707ms)
+  AssertionError [ERR_ASSERTION]: both events reached the preview
+  + actual - expected
+  
+    [
+      1,
+  +   undefined
+  -   1
+    ]
+  
+      at bothEvents (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:363:12)
+      at heldFirstShow (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:422:5)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-16-CR-768\out\verifier-base\out\test\host\firstRender.test.js:445:54)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, undefined ],
+    expected: [ 1, 1 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
