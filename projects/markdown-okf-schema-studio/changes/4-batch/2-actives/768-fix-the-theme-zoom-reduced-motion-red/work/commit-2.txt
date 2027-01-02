@@ -1,0 +1,7 @@
+fix(vscode): keep a file event when a preview first draws and fails
+
+A file or theme event received while the first page was being prepared was
+dropped if that page then could not be built or shown, so the preview stayed
+on its loading or error page. The preview now draws again in that case.
+
+Assisted-by: Claude:Sonnet-5.6
