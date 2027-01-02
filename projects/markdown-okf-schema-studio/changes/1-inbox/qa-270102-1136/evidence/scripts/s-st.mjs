@@ -1,0 +1,1 @@
+export default async ({ page, studio, ws }) => { const f = await studio(); console.log(JSON.stringify(await f.evaluate(() => [...document.querySelectorAll("p")].map(p => p.innerText))), await page.locator(".tab.active").getAttribute("class").then(c => /dirty/.test(c))); await page.screenshot({ path: ws + "/../full.png" }); };

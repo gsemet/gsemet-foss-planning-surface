@@ -1,0 +1,7 @@
+// where the drop marker lands for pointer heights over each paragraph (synthetic dragover carrying a file address)
+import { disk, say, edit } from "./h.mjs";
+export default async (c) => {
+  const { studio } = c; await edit(c, process.env.F || "drop.md"); await c.sleep(800); const f = await studio();
+  say("rects", await f.evaluate(() => ({ p: [...document.querySelectorAll("#content p, main p, p")].map((p) => [p.innerText.slice(0, 14), Math.round(p.getBoundingClientRect().top), Math.round(p.getBoundingClientRect().bottom)]), bars: [...document.querySelectorAll("[data-sphinx-insert-after-line]")].map((b) => [b.getAttribute("data-sphinx-insert-after-line"), Math.round(b.getBoundingClientRect().top), Math.round(b.getBoundingClientRect().height)]) })));
+  say("marker after line, by pointer", await f.evaluate(() => { const out = []; for (const p of document.querySelectorAll("p")) { const r = p.getBoundingClientRect(); for (const k of [0.2, 0.6, 0.8, 0.95]) { const dt = new DataTransfer(); dt.setData("text/uri-list", "file:///x.md"); const y = r.top + r.height * k; p.dispatchEvent(new DragEvent("dragover", { bubbles: true, cancelable: true, clientY: y, dataTransfer: dt })); const m = [...document.querySelectorAll("[data-sphinx-insert-after-line]")].find((b) => /drop|marker/i.test(b.className)); out.push([p.innerText.slice(0, 6), k, Math.round(y), m?.getAttribute("data-sphinx-insert-after-line")]); } } document.dispatchEvent(new DragEvent("dragend", { bubbles: true })); return out; }));
+};
