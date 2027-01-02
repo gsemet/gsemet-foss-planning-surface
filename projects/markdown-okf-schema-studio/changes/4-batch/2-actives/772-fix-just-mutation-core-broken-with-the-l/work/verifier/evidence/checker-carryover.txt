@@ -1,0 +1,9 @@
+ok  a.ts broken: compile-error
+ok  b.ts valid, after a broken a.ts: passed
+ok  a.ts changes the export type (breaks b.ts): compile-error
+ok  b.ts original, after it: passed
+ok  b.ts broken: compile-error
+ok  a.ts valid, after a broken b.ts: passed
+ok  a.ts original text (no change): passed
+ok  a.ts broken again, after a no-change update: compile-error
+probe: passed
