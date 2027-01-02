@@ -23,23 +23,35 @@ Which box the table opens for a value that has no declared type (no schema, a fi
 - The box uses the preview font and shows the value without YAML quotes.
 - To turn a text value into a number, a list or an object, edit the source.
 
+Without a schema, on Windows with the light theme. `Fix for bug #12` typed in the title editor, before and after:
+
+![Before: YAML box](./verifier/evidence/before-light-1-title-editor.png)
+![After: text box](./verifier/evidence/after-light-1-title-editor.png)
+
+The table after editing four values, before (text lost or changed) and after (kept as typed):
+
+![Before: table after the four edits](./verifier/evidence/before-light-2-table-saved.png)
+![After: table after the four edits](./verifier/evidence/after-light-2-table-saved.png)
+
 ## Blast radius
 
 Grade: 1. One editor choice in the page; a plain `git revert` restores the previous behaviour.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at 622a1ea
+- [x] Review: committed as 622a1ea
 - [ ] CI green
 
 ## Known gaps
 
 - An empty property (`title:`) still opens the YAML box, so `Step 1: install` typed there still becomes an object.
 - A field the schema types `object` that holds a string can no longer be repaired in the table: a typed mapping is saved as a string and refused with "must be object". Edit the source.
+- Two lines typed over a quoted value are saved as a quoted value with `\n`, not as a YAML literal block; the text is kept.
+- The before and after captures were made on Windows only, in the light theme.
 
 ## Autonomous decisions
 
