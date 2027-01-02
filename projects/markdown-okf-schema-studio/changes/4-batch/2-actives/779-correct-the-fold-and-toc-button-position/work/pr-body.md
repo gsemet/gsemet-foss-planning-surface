@@ -26,9 +26,11 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests: none, documentation only
-- [ ] Requirements: No behaviour change
-- [ ] Changelog: No user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests: none, documentation only
+- [x] Requirements: No behaviour change
+- [x] Changelog: No user-facing change
+- [x] Local gates: `just check` passed at 85ad488
+- [x] Review: approved at 85ad488
 - [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

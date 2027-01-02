@@ -7,7 +7,7 @@ export default async ({ page, studio, openText, sleep, command, ws, args }) => {
     "notifications:", JSON.stringify(await page.locator(".notification-list-item-message").allInnerTexts())); };
   await openText("gone.md"); let f = await studio(); await where("open gone.md");
   await f.getByRole("link", { name: "return" }).click(); await sleep(3000); f = await studio(); await where("follow link to pnav");
-  if (args[0] === "close") { await page.locator(".tab", { hasText: "gone.md" }).click(); await sleep(1000); await command("View: Close Editor"); await sleep(1500); await where("gone.md tab closed"); }
+  if (args[0] === "close") { await page.locator(".tab", { hasText: "gone.md" }).click({ button: "middle" }); await sleep(1500); await where("gone.md tab closed"); }
   fs.rmSync(ws + "/gone.md"); await sleep(2000); await where("gone.md deleted");
   f = await studio();
   const back = f.getByRole("button", { name: "Back", exact: true });
