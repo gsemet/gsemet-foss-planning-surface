@@ -1,0 +1,2 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["type","title"],"additionalProperties":true,
+"properties":{"type":{"const":"note"},"title":{"type":"string","description":"The title"},"lifecycle":{"type":"string","enum":["draft","published"],"description":"State"},"count":{"type":"integer","minimum":0,"maximum":10},"when":{"type":"string","format":"date"},"flag":{"type":"boolean"},"related":{"type":"string","x-okf-link":{"resolution":"filename-stem","syntax":"plain","preview_shows_fields":["title"],"tooltip_shows_fields":["title"]}}}}
