@@ -11,7 +11,7 @@ export default async ({ page, studio, openText, command, sleep, ws, args }) => {
   const pv = () => f.evaluate(() => { const e = [...document.querySelectorAll("[data-line]")].find((x) => x.getBoundingClientRect().top >= 0 && x.getBoundingClientRect().height > 0); return Number(e.getAttribute("data-line")) + 1; });
   const state = async (label) => { await sleep(1500); console.log(label.padEnd(34), "editor line", await editorTop(), "| preview line", await pv(), "| anchor", await anchor().getAttribute("data-anchor-mode"), (await anchor().isDisabled()) ? "disabled" : "", "|", await anchor().getAttribute("title")); };
   const over = async (loc) => { const b = await loc.boundingBox(); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); };
-  const wheel = async (side, dy) => { await over(side === "editor" ? page.locator(".monaco-editor .view-lines").first() : page.locator("iframe.webview:visible").last()); for (let i = 0; i < 6; i++) { await page.mouse.wheel(0, dy / 6); await sleep(120); } };
+  const wheel = async (side, dy) => { await over(side === "editor" ? page.locator(".part.editor .monaco-editor .editor-scrollable").first() : page.locator("iframe.webview:visible").last()); for (let i = 0; i < 6; i++) { await page.mouse.wheel(0, dy / 6); await sleep(120); } };
   await state("start");
   await wheel("editor", 1500); await state("wheel editor down");
   await wheel("editor", 1000); await state("wheel editor down again");
@@ -32,6 +32,6 @@ export default async ({ page, studio, openText, command, sleep, ws, args }) => {
     await f.getByRole("button", { name: "Next", exact: true }).click(); await sleep(3000); f = await studio(); console.log("Next ->", await names());
     await f.getByRole("button", { name: "Back", exact: true }).click(); await sleep(3000); f = await studio();
     await anchor().click(); await sleep(800); await link(); console.log("link, anchor off ->", await names());
-    await anchor().click(); await sleep(3000); console.log("anchor on again ->", await names());
+    console.log("before relink:", await anchor().getAttribute("title")); await anchor().click(); await sleep(6000); f = await studio(); console.log("anchor on again ->", await names(), await anchor().getAttribute("title"), "disabled", await anchor().isDisabled()); await page.screenshot({ path: `${ws}/../relink.png` });
   }
 };
