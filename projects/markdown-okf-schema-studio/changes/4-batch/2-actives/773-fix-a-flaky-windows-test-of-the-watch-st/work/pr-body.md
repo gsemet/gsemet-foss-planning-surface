@@ -35,7 +35,7 @@ Grade: 1. One test helper; a plain `git revert` restores the previous behaviour.
 - [x] Changelog: No user-facing change
 - [x] Local gates: `just check` passed at 0711d6a
 - [x] Review: approved, committed as 0711d6a
-- [ ] CI green
+- [x] CI green at 0711d6a
 
 ## Known gaps
 
