@@ -1,0 +1,7 @@
+fix: keep the PlantUML file check as strict as before
+
+The check before your own PlantUML JAR or command refuses everything it
+already refused, and the requirement says which forms the JAR was seen to
+read.
+
+Assisted-by: Claude:Sonnet-5.6

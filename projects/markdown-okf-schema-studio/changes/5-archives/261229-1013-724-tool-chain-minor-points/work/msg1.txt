@@ -1,0 +1,7 @@
+fix: check more PlantUML forms that read a file, before the JAR starts
+
+With your own PlantUML JAR or command, a diagram can no longer read a file
+outside the workspace folder through the include, image and sprite forms
+that the check did not see.
+
+Assisted-by: Claude:Sonnet-5.6

@@ -1,0 +1,6 @@
+fix: serve the last release to Claude Code and Codex plugin installs
+
+A new install takes the skills of the release its version label names, not
+those of the latest commit of the repository.
+
+Assisted-by: Claude:Sonnet-5.6

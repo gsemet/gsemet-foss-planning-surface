@@ -1,0 +1,6 @@
+build: pin the dependency update tool with the lock file
+
+Upgrading dependencies now runs the version of the update tool that the
+lock file names, and downloads nothing when it is not installed.
+
+Assisted-by: Claude:Sonnet-5.6
