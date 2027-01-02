@@ -42,9 +42,9 @@ Grade: 1. One editor choice in the page; a plain `git revert` restores the previ
 - [x] New or changed tests (the five typed-text cases fail on the previous code, at 76eab68; the adjusted empty-box test and real-window scenario are not regression proofs)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed at 622a1ea
-- [x] Review: committed as 622a1ea
-- [x] CI green: at 622a1ea (`visual-3` passed on a re-run)
+- [x] Local gates: `just check` passed at 622a1ea, before the clean rebase onto #944 (now 07a9a35, same patch)
+- [x] Review: reviewed before the clean rebase, committed as 07a9a35
+- [x] CI green: at 07a9a35
 
 ## Known gaps
 
@@ -59,4 +59,5 @@ Grade: 1. One editor choice in the page; a plain `git revert` restores the previ
 - An empty value keeps the YAML box: it is how a list or a number is typed into an empty property.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
 

@@ -4,7 +4,7 @@ In a document without a schema, editing a text property in the properties table 
 
 ## Deliverables
 
-Which box the table opens for a value that has no declared type (no schema, a field the schema does not declare or gives no single type, or a string in a field typed `object`):
+Which box the table opens for a value that has no declared type (no schema, a field the schema does not declare, or types in a way the table has no control for (such as `oneOf`), or a string in a field typed `object`):
 
 | Current value | Before | After |
 | --- | --- | --- |
@@ -15,11 +15,11 @@ Which box the table opens for a value that has no declared type (no schema, a fi
 ## Changes
 
 - `src/page/features/frontmatterValueEditor.ts`: a string value with no declared type opens the one-line text box instead of the YAML box. The host and the save logic do not change.
-- Requirement `SwRS-MDOKFSTUDIO-FM-025` states the new behaviour, with a table-driven test of the cases above.
+- Requirement `SwRS-MDOKFSTUDIO-FM-025` states the new behaviour, with a table-driven test of the typed-text cases (with no schema, and for a field the schema does not declare).
 
 ## Impacts
 
-- Enter now saves such a value (it added a line before); Shift+Enter adds a line.
+- Enter now saves such a value when it is one line (it added a line before); Shift+Enter adds a line. In a multi-line value Enter still adds a line and Cmd or Ctrl+Enter saves.
 - The box uses the preview font and shows the value without YAML quotes.
 - To turn a text value into a number, a list or an object, edit the source.
 
@@ -39,12 +39,12 @@ Grade: 1. One editor choice in the page; a plain `git revert` restores the previ
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (the five typed-text cases fail on the previous code, at 76eab68; the adjusted empty-box test and real-window scenario are not regression proofs)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed at 622a1ea
-- [x] Review: committed as 622a1ea
-- [ ] CI green
+- [x] Local gates: `just check` passed at 622a1ea, before the clean rebase onto #944 (now 07a9a35, same patch)
+- [x] Review: reviewed before the clean rebase, committed as 07a9a35
+- [x] CI green: at 07a9a35
 
 ## Known gaps
 
@@ -59,4 +59,5 @@ Grade: 1. One editor choice in the page; a plain `git revert` restores the previ
 - An empty value keeps the YAML box: it is how a list or a number is typed into an empty property.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
 
