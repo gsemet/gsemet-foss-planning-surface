@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Make the slow tests fast, with the same checks",
+  "summary": "Specification complete, no open question: real waits removed from tests, prepared git states built once and copied. Tests only; no test or assertion removed, coverage compared. Comes after parse-roles-yaml-once. No time target fails the CR; a new just test ceiling is proposed from the times.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "be5c0de23e5e73714922e778c7be111ca291ffbddadc695882248b462e44b027",
+    "02-answers.md": "55f9188e3078363efbf7a265e793907224ef0ea0602c278e63e85922015f7c18",
+    "03-change-spec.md": "462ea4406676892c982b6facc1b3158190b5a1c3d8a6c401e151b7e6935c4436",
+    "intake/request.md": "d269c57fae828207003b8c25bed9033635337e981573c7dba2b95ce2f50519b6"
+  },
+  "summarized": "2027-01-02T11:52:55Z"
+}

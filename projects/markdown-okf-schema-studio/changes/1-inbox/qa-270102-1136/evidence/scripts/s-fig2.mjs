@@ -7,7 +7,8 @@ export default async (c) => {
   const lab = (n) => f.getByLabel(n, { exact: true });
   const errs = () => f.evaluate(() => [...document.querySelectorAll("[aria-invalid=true]")].map(e => e.value).concat([...document.querySelectorAll("[role=alert],[role=status]")].map(e => e.innerText).filter(Boolean)));
   await lab("Width").fill("abc"); await f.getByRole("button", { name: "Apply" }).click(); await sleep(700); say("width abc", await errs());
-  await lab("Width").fill("40%"); await lab("Align").selectOption("right"); await lab("Name").fill("fig new"); await f.getByRole("button", { name: "Apply" }).click(); await sleep(700); say("name with space", await errs()); say("form open", await lab("Width").count());
+  await lab("Width").fill("40%"); await lab("Align").selectOption("right"); await lab("Name").fill("fig new"); await f.getByRole("button", { name: "Apply" }).click(); await sleep(700); say("name with space", await errs()); say("form open", await lab("Width").count()); await page.keyboard.press("Control+Enter"); await sleep(1500); await page.keyboard.press("Control+s"); await sleep(1500); say("disk after first apply", disk(ws, "fig.md"));
+  await f.locator("figure").first().hover(); await sleep(800); await f.getByRole("button", { name: /Edit figure/ }).click(); await sleep(1500);
   await lab("Name").fill("fig-new");
   await f.getByRole("button", { name: /Browse/ }).click(); await sleep(1500); const i = q.locator("input"); await i.fill(ws.replace(/\//g, "\\") + "\\assets\\my green.png"); await sleep(900); await i.press("Enter"); await sleep(1500); say("source after Browse", await lab("Source").inputValue());
   await lab("Caption").fill("New caption with *stars*\nsecond line"); await lab("Alt text").fill("Green: square"); await lab("Legend").fill("New legend.\n\n:::\nfence inside");
