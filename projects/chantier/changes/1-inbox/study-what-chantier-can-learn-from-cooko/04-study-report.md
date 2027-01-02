@@ -24,7 +24,9 @@ cookout is a general chat between people and agents. chantier's messages carry a
 - Five subagents each compared one subject in both code bases, looked for evidence of a real problem in chantier, then argued against their own proposals. Their notes are in `experiments/`.
 - The Researcher then checked in chantier's code the points behind ideas 1, 2 and 3, the heartbeat setting and the restart, and read the CI times again from the forge. The wake costs and the batch-16 figures are the subagents', not measured a second time.
 
-**cookout was not installed or run**, and neither product's page was opened. What is said of their behaviour comes from code and records.
+The comparison was made **without running cookout**: what it says of both products' behaviour comes from code and records.
+
+Afterwards, on the user's request for a demo, cookout 0.32.0 was run on this Windows machine only (loopback address, throwaway database, scripted agents, no real agent connected). Seen there: a question is answered beside the inbox list, on a wide and on a phone-sized page; a reply from an agent that had not read the thread's newer replies is refused (`thread_moved`). Also seen: opening a conversation for about 2 seconds marks it read, so **an unanswered question leaves "For you" as soon as it is read**. chantier must not copy that part: idea 2 closes a question on its answer, never on its reading.
 
 This version replaces a first draft, whose only recommendation was idea 4. The comparison found that its cost is not shown, and that two smaller faults on the same page come first.
 
