@@ -15,7 +15,7 @@ export default async (c) => {
     let data; s.once("Input.dragIntercepted", (e) => { data = e.data; });
     await s.send("Input.setInterceptDrags", { enabled: true });
     await m("mousePressed", ...from, { clickCount: 1 }); await m("mouseMoved", from[0] + 40, from[1]); await m("mouseMoved", from[0] + 80, from[1]); await sleep(800);
-    say("  drag data", data?.items.map((i) => i.mimeType));
+    say("  drag data", data?.items.filter((i) => /uri|resourceurls/.test(i.mimeType)).map((i) => [i.mimeType, i.data.replace(/file:[^",\r\n]*\/ws\//g, "…/ws/")]));
     if (data) {
       await s.send("Input.dispatchKeyEvent", { type: "keyDown", key: "Shift", code: "ShiftLeft", modifiers: 8, windowsVirtualKeyCode: 16 });
       const d = (type) => s.send("Input.dispatchDragEvent", { type, x: to[0], y: to[1], data, modifiers: 8 });
