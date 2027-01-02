@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "document": "legacy.md",
+  "threads": [
+    {
+      "id": "t_aaaa0001",
+      "anchor": {
+        "line": 3,
+        "endLine": 3,
+        "quote": "brown fox",
+        "prefix": "",
+        "suffix": ""
+      },
+      "resolved": false,
+      "createdAt": "2026-10-01T10:00:00.000Z",
+      "comments": [
+        {
+          "id": "t_aaaa0001c",
+          "author": "Ada",
+          "createdAt": "2026-10-01T10:00:00.000Z",
+          "body": "Which fox?"
+        }
+      ]
+    },
+    {
+      "id": "t_aaaa0002",
+      "anchor": {
+        "line": 5,
+        "endLine": 5,
+        "quote": "resolved remark",
+        "prefix": "",
+        "suffix": ""
+      },
+      "resolved": true,
+      "createdAt": "2026-10-01T10:00:00.000Z",
+      "comments": [
+        {
+          "id": "t_aaaa0002c",
+          "author": "Ada",
+          "createdAt": "2026-10-01T10:00:00.000Z",
+          "body": "Closed one"
+        }
+      ]
+    },
+    {
+      "id": "t_aaaa0003",
+      "anchor": {
+        "line": 7,
+        "endLine": 7,
+        "quote": "to be deleted",
+        "prefix": "",
+        "suffix": ""
+      },
+      "resolved": false,
+      "createdAt": "2026-10-01T10:00:00.000Z",
+      "comments": [
+        {
+          "id": "t_aaaa0003c",
+          "author": "Ada",
+          "createdAt": "2026-10-01T10:00:00.000Z",
+          "body": "Delete me"
+        }
+      ]
+    },
+    {
+      "id": "t_aaaa0004",
+      "anchor": {
+        "line": 3,
+        "endLine": 3,
+        "quote": "purple elephant",
+        "prefix": "",
+        "suffix": ""
+      },
+      "resolved": false,
+      "createdAt": "2026-10-01T10:00:00.000Z",
+      "comments": [
+        {
+          "id": "t_aaaa0004c",
+          "author": "Ada",
+          "createdAt": "2026-10-01T10:00:00.000Z",
+          "body": "Quote not there <!-- --> end"
+        }
+      ]
+    }
+  ]
+}

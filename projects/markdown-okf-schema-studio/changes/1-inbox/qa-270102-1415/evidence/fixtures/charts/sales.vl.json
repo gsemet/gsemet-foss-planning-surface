@@ -1,0 +1,1 @@
+{"data":{"url":"../data/sales.csv"},"mark":"bar","encoding":{"x":{"field":"region","type":"nominal"},"y":{"field":"revenue","type":"quantitative"}}}

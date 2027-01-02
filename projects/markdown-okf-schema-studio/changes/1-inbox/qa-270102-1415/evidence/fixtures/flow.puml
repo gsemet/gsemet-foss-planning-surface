@@ -1,0 +1,7 @@
+@startuml
+node Server {
+  component Api
+}
+actor User
+User --> Api : calls
+@enduml

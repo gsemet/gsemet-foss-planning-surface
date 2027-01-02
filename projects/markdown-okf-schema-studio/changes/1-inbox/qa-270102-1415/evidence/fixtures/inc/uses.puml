@@ -1,0 +1,4 @@
+@startuml
+!include common.puml
+FromInclude -> Nested: from file
+@enduml

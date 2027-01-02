@@ -1,0 +1,5 @@
+{"width":300,"height":160,"padding":5,
+"data":[{"name":"table","url":"../data/sales.csv","format":{"type":"csv","parse":{"revenue":"number"}}}],
+"scales":[{"name":"x","type":"band","domain":{"data":"table","field":"region"},"range":"width","padding":0.1},{"name":"y","domain":{"data":"table","field":"revenue"},"nice":true,"range":"height"}],
+"axes":[{"orient":"bottom","scale":"x"},{"orient":"left","scale":"y"}],
+"marks":[{"type":"rect","from":{"data":"table"},"encode":{"enter":{"x":{"scale":"x","field":"region"},"width":{"scale":"x","band":1},"y":{"scale":"y","field":"revenue"},"y2":{"scale":"y","value":0}},"update":{"tooltip":{"signal":"datum"}}}}]}
