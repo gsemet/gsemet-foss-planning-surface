@@ -11,3 +11,20 @@ export function differ(fs, file) {
     return out;
   };
 }
+// PlantUML is drawn as <img> with an SVG data URL: find the page point of a text of the drawing.
+export async function point(f, page, i, label, nth = 0) {
+  const img = f.locator("#sphinx-myst-preview-content img.myst-plantuml-image").nth(i);
+  await img.scrollIntoViewIfNeeded();
+  const p = await img.evaluate((el, [label, nth]) => {
+    const host = document.createElement("div"); host.style.cssText = "position:absolute;visibility:hidden";
+    const doc = new DOMParser().parseFromString(decodeURIComponent(el.src.slice(el.src.indexOf(",") + 1)), "image/svg+xml");
+    host.appendChild(document.importNode(doc.documentElement, true)); document.body.appendChild(host);
+    const svg = host.firstChild, t = [...svg.querySelectorAll("text")].filter((x) => x.textContent === label)[nth];
+    const vb = svg.viewBox.baseVal, b = t && t.getBBox();
+    host.remove();
+    return b ? { x: (b.x + b.width / 2) / vb.width, y: (b.y + b.height / 2) / vb.height } : null;
+  }, [label, nth]);
+  if (!p) throw new Error("no text " + label);
+  const r = await img.boundingBox();
+  return { x: r.x + p.x * r.width, y: r.y + p.y * r.height };
+}
