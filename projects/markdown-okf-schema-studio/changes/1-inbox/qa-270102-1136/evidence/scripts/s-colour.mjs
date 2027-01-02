@@ -11,7 +11,7 @@ export default async (c) => {
   await dlg.locator(".sphinx-preview-edit-color-grid button").nth(0).click(); await sleep(600); await ta("first swatch");
   await colour(); await hex().fill("#abc"); await hex().press("Enter"); await sleep(600); await ta("hex #abc on the selection");
   await colour(); await hex().fill("red;x"); await hex().press("Enter"); await sleep(600); await ta("bad hex"); say("popover open", await dlg.count()); await page.keyboard.press("Escape"); await sleep(400);
-  await colour(); await dlg.getByRole("button", { name: "Background" }).click(); await hex().fill("#00ff00"); await hex().press("Enter"); await sleep(600); await ta("background hex");
+  await colour(); await dlg.getByRole("tab", { name: "Background" }).click(); await hex().fill("#00ff00"); await hex().press("Enter"); await sleep(600); await ta("background hex");
   await colour(); await dlg.getByRole("button", { name: "Remove" }).click(); await sleep(600); await ta("remove");
   await page.keyboard.press("Control+Enter"); await sleep(1500); await page.keyboard.press("Control+s"); await sleep(1200); say("disk", disk(ws, "cite.md"));
 };
