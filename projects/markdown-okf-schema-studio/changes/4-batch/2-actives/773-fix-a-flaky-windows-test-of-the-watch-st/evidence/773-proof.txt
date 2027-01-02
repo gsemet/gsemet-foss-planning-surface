@@ -1,0 +1,28 @@
+# CR-773 proof (Windows 11, Python 3.12, tree 76eab682b)
+
+## Original failure (CR-759 work/just-check.log, paths trimmed)
+test\build\test_review_skill.py:595:  wait_for_state(state, doc)
+test\build\test_review_skill.py:529: in wait_for_state
+    if entry.stat().st_size == len(expected) and entry.read_bytes() == expected:
+E   PermissionError: [Errno 13] Permission denied: '<tmp>/test_watch_stream_killed_after0/state/<hash>'
+
+## repro_window.py
+the writer renamed over the entry and has not closed its handle yet
+entry.stat().st_size = 17 (expected 17 )
+open for read, as Python shares it: winerror 32
+wait_for_state: PermissionError errno 13 at test_review_skill.py:529: if entry.stat().st_size == len(expected) and entry.read_bytes() == expected:
+handle closed: wait_for_state returns
+
+## hammer.py 15 s per mode
+none : 0 reader checks, reader errors {}; 19014 writes, writer PermissionError {}
+test : 197108 reader checks, reader errors {'PermissionError at read_bytes': 2648}; 17560 writes, writer PermissionError {'winerror 5': 5815}
+stat : 456605 reader checks, reader errors {'FileNotFoundError at stat': 591}; 16960 writes, writer PermissionError {'winerror 5': 1944}
+retry: 203078 reader checks, reader errors {'retried PermissionError at read_bytes': 2662}; 17732 writes, writer PermissionError {'winerror 5': 5899}
+
+## hammer_others.py 15 s per mode
+scandir: 190986 reader checks (190986 saw the entry), reader errors {}; 16113 writes, writer PermissionError {}
+exists/unlink: 398148 reader checks (39023 saw the entry), reader errors {}; 10607 writes, writer PermissionError {}
+
+## script_weaknesses.py
+1. write_atomic with the entry open by a reader: PermissionError winerror 5
+2. one busy read of the entry at start: exit 3, stdout 'no change in 0.5 s', entry now b'Saved between two waits.\n'
