@@ -31,7 +31,10 @@ export default async (c) => {
     }
     await m("mouseReleased", ...to, { buttons: 0 }); await s.send("Input.setInterceptDrags", { enabled: false });
     await sleep(2500); f = await studio(); say("  page events", await f.evaluate(() => window.__d)); say("  status", await f.evaluate(() => [...document.querySelectorAll("[role=status]")].map((e) => e.innerText)));
-    await page.keyboard.press("Control+s"); await sleep(1200); say(label, disk(ws, name));
+    const dirty = () => page.locator(".tab.active").getAttribute("class").then((c) => /dirty/.test(c));
+    await page.keyboard.press("Control+s"); await sleep(1500); say("  dirty after Ctrl+S (no click)", await dirty());
+    await page.mouse.click(420, 600); await sleep(500); await page.keyboard.press("Control+s"); await sleep(1500); say("  dirty after click + Ctrl+S", await dirty()); say(label, disk(ws, name));
+    if (process.env.UNDO) { await page.keyboard.press("Control+z"); await sleep(2000); await page.keyboard.press("Control+s"); await sleep(1500); say("  after one Ctrl+Z", disk(ws, name)); }
   };
   const steps = JSON.parse(process.env.STEPS);
   for (const [names, target, label] of steps) await drop(names, target, label);
