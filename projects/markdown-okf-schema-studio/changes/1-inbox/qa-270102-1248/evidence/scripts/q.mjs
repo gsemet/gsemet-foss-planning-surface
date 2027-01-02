@@ -32,6 +32,7 @@ async function command(title) {
   await page.keyboard.type(title); await sleep(700); await page.keyboard.press("Enter"); await sleep(1500);
 }
 async function openText(name) {
+  const row = page.locator(".explorer-folders-view .monaco-list-row", { hasText: name }); if (await row.count()) { await row.first().dblclick(); await sleep(2000); return; }
   await page.keyboard.press("Control+p"); await page.waitForSelector(".quick-input-widget input", { state: "visible" });
   await page.keyboard.type(name); await sleep(800); await page.keyboard.press("Enter"); await sleep(1500);
 }

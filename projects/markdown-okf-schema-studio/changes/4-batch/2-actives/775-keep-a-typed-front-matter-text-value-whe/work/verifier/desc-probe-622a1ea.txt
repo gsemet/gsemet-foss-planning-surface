@@ -1,0 +1,4 @@
+schema    schemaFound true type=enum/string meta=unknown/string mix=unknown/string pair=text/string other=unknown/string
+meta 'a: 1' -> "---\ntype: note\nmeta: \"a: 1\"\nmix: x\npair: y\nother: z\n---\nBody\n"
+needsSchemaCheck true check: {"error":"Schema validation failed: must be object"}
+no schema schemaFound false title=unknown/string flag=checkbox/boolean count=number/number day=unknown/string
