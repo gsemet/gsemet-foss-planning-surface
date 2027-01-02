@@ -1,0 +1,7 @@
+fix(vscode): keep a preview from staying blank while it first opens
+
+A file or theme event arriving while a preview opened for the first time
+could load a second page over the first one, and VS Code could then keep the
+new page hidden. The preview now waits for the first page instead.
+
+Assisted-by: Claude:Sonnet-5.6
