@@ -1,0 +1,31 @@
+== A: plain node --test, as test:unit runs (no preload, STUDIO_NT_OUT unset: [unset])
+  AssertionError [ERR_ASSERTION]: probe took 62 ms of processor time (69 ms elapsed), the limit is 5 ms of processor time
+PROBE: the todo body ran
+ℹ fail 1
+ℹ pass 0
+ℹ skipped 0
+ℹ tests 2
+ℹ todo 1
+✖ 60 ms of processor time under a 5 ms limit (70.6658ms)
+✖ failing tests:
+
+== B: STUDIO_NT_OUT set, no preload
+PROBE: the todo body ran
+ℹ fail 0
+ℹ pass 1
+ℹ skipped 0
+ℹ tests 2
+ℹ todo 1
+✔ 60 ms of processor time under a 5 ms limit (48.1588ms)
+✖ failing tests:
+
+== C: as the mutation adapter runs (preload, STUDIO_NT_OUT, STUDIO_NT_ROOT)
+ℹ fail 0
+ℹ pass 1
+ℹ skipped 1
+ℹ tests 2
+ℹ todo 0
+✔ 60 ms of processor time under a 5 ms limit (59.9236ms)
+﹣ a todo test that fails (0.1347ms) # probe
+preload result file(s):
+{"file":"skips.probe.test.cjs","registered":["skips.probe.test.cjs::60 ms of processor time under a 5 ms limit"],"tests":[{"id":"skips.probe.test.cjs::60 ms of processor time under a 5 ms limit","name":"60 ms of processor time under a 5 ms limit","status":"success","timeSpentMs":58.359}],"staticCoverage":{},"perTest":{}}

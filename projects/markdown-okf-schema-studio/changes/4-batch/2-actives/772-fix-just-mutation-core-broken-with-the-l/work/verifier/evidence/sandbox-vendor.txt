@@ -1,0 +1,3 @@
+sandbox of the run at the head: vendored files against the worktree
+b17e28a0ba1c598698123eadd2cfeecfd961c1f2678a6ade6f5ddff5f055d5f9 *vendor/drawio/viewer-static.min.js
+ts-nocheck header in sandbox src: 

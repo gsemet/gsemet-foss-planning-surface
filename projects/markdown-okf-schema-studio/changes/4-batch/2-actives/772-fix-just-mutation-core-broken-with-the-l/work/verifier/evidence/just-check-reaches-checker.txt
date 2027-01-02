@@ -1,0 +1,53 @@
+just check chain (justfile, package.json):
+199:check-types:
+202:# Run unit tests. A web host already built (out/embed/host/) is rebuilt from the sources first, page bundle included; without one, its tests are skipped and left to CI.
+203:unit:
+205:    {{ npm }} run test:unit
+208:check-min-vscode:
+212:check-browser:
+216:check-boundaries:
+220:check-limits:
+224:check-markers:
+228:check-exports:
+232:check-settings:
+243:# Format the justfile, then run its independent steps at the same time (scripts/run-steps.sh): TypeScript, minimum-VS-Code type, browser build, boundary, size, unused-export, marker companion, settings schema, embed API snapshot, clip kit storyboard, release tests, release notes, detect-secrets (`check-secrets`) and requirements checks, and, as soon as `compile` passes, the unit and security tests. One line per finished step, the whole log of a failed step, a summary and the total time; each step's log is out/reports/check/<step>.log. Every step is also a target of its own.
+244:check:
+248:    # others read, so it runs alone first; `unit` and `security` run the files that
+249:    # `compile` writes to out/; `unit` also rebuilds a web host already built, so it never tests a
+252:    bash scripts/run-steps.sh --label check --log-dir out/reports/check \
+268:        unit:compile \
+331:check-secrets:
+479:    uv run --no-sync --group docs pytest sphinx/tests/test_sphinx_preview_mapping.py sphinx/tests/test_comment_placement_matrix.py --junitxml=out/reports/contract/tests-sphinx.xml
+550:check-no-merge-commits BASE="origin/main":
+466:    "compile": "tsc -p .",
+483:    "test:unit": "node scripts/node-test.mjs unit \"out/test/{build,core,host,host-memory,host-vscode,host-web,node-services,page,session,site}/**/*.test.js\"",
+
+== compiled head test 'the checker loads the locked TypeScript' against the checker of f5957b74d
+✖ the checker loads the locked TypeScript and tells a type-breaking mutant from a valid one (40.0791ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 386.772
+
+✖ failing tests:
+
+test at out\verifier-neg\out\test\build\mutationTools.test.js:78:25
+✖ the checker loads the locked TypeScript and tells a type-breaking mutant from a valid one (40.0791ms)
+  Error: mdokf-ts7: typescript/unstable/sync does not load: Package subpath './unstable/sync' is not defined by "exports" in <worktree>\node_modules\typescript\package.json imported from <worktree>\out\verifier-neg\scripts\mutation\ts7-checker.mjs
+exit=1
+
+== compiled head test 'the checker loads the locked TypeScript' against the checker of HEAD
+✔ the checker loads the locked TypeScript and tells a type-breaking mutant from a valid one (4034.5003ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4299.5479
+exit=0
