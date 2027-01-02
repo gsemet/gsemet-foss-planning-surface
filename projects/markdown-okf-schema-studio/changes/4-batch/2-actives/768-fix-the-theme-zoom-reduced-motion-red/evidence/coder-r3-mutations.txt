@@ -1,0 +1,14 @@
+CR-768 round 3: each part of the held render removed from the compiled rendering.js in turn,
+then test/host/firstRender.test.ts run (21 tests at that time, all passing unmutated; the
+closed-preview test came after). The compiled file was restored.
+
+no run after a failed build      3 fail
+no run after a show              3 fail
+no drop on a missing source      1 fail
+no document check                1 fail
+no wait for a newer render       1 fail
+held render not removed          1 fail
+no hold (render at once)         6 fail
+
+With rendering.ts of head 084ff26 and the round 3 tests of that moment (20): 5 fail
+(queued/building x build/show fails, and the superseded one).

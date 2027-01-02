@@ -1,0 +1,4 @@
+PROBE show-fails: renders=2 fullPages=1 pendingPage=false
+PROBE build-fails: renders=2 lastIsError=false
+ℹ pass 2
+ℹ fail 0
