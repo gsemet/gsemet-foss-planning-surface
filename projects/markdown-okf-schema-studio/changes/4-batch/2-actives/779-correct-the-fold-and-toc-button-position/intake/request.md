@@ -1,0 +1,3 @@
+# Correct the Fold and TOC button positions in the user guide
+
+Findings 5 and 6 of the QA, documentation only. docs/user/folding.md places the Fold button in the fifth toolbar row; the toolbar has four rows and Fold is in the third. docs/user/settings.md places the TOC button next to the Width button; TOC is on the fourth row, Width on the third. Check both against the running toolbar and correct the user guide. Found by the QA of batch-17; the owner decided on 2027-01-02 to fix it now. No test or SwRS needed.

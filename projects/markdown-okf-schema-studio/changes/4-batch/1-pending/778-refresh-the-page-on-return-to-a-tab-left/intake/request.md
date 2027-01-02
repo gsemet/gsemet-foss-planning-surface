@@ -1,0 +1,3 @@
+# Refresh the page on return to a tab left with a block editor open
+
+Finding 2 of the QA. With a block editor open, type, switch to another editor tab, come back: the page still shows the old text, the tab is unsaved and a click on the block says the preview is stale. Expected: the page shows the new text on return. Evidence: evidence/39-stale-tab.png and scripts/repro-stale-tab.mjs. Found by the QA of batch-17 on main 76eab682b in real VS Code on Windows (changes/1-inbox/qa-270102-1037/04-result.md). The owner decided on 2027-01-02 to fix the code in batch-17. Proof: a test that fails on the current code, and the SwRS updated.

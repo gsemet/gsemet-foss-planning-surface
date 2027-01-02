@@ -1,0 +1,3 @@
+# Do not write a refused property value on Ctrl+S
+
+Finding 3 of the QA. A property with maximum 10: open it, type 99, press Enter (refused by schema validation), press Ctrl+S: count: 99 is written. Expected: nothing written, as after Enter (SwRS-MDOKFSTUDIO-FM-027). Evidence: evidence/31-maximum.png and scripts/repro-maximum.mjs. Found by the QA of batch-17 on main 76eab682b in real VS Code on Windows (changes/1-inbox/qa-270102-1037/04-result.md). The owner decided on 2027-01-02 to fix the code in batch-17. Proof: a test that fails on the current code, and the SwRS updated.
