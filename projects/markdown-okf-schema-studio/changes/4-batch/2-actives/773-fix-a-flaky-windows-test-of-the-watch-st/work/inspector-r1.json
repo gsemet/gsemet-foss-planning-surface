@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "76eab682b24606a7fd77b247fef72fecc8a866c2", "blocking": [], "minor": ["test/build/test_review_skill.py:536: no test in the suite guards the new retry on a refused read; one that makes a single `Path.read_bytes` of the entry raise `PermissionError` would fail on HEAD and pass now."], "confidence": 0.9}

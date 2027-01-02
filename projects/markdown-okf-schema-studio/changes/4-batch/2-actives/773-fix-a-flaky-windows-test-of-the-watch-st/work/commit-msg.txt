@@ -1,0 +1,6 @@
+test: stop the watcher state wait failing on Windows
+
+A local check no longer fails at random on Windows when a test of the review
+watcher looks at its saved state while the watcher still holds it.
+
+Assisted-by: Claude:Sonnet-5.6

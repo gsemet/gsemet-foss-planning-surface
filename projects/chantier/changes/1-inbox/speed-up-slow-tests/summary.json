@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Make the slow tests fast, with the same checks",
+  "summary": "Specification written: roles.yaml parsed once, no real waits, prepared states shared; no test or assertion removed. A trial of the first part took just test from 596 s to 341 s. Three questions are open; the first, a small change to the CLI's own code, decides most of the gain.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "be5c0de23e5e73714922e778c7be111ca291ffbddadc695882248b462e44b027",
+    "02-answers.md": "34b276c658ef0039b9eb4bcbb09c971768e3138119670b17c785781c881adc69",
+    "03-change-spec.md": "0844d9dbd02fb274b637a858db817fb6234da6a60dfdd2507163ec9a35962e89",
+    "intake/request.md": "d269c57fae828207003b8c25bed9033635337e981573c7dba2b95ce2f50519b6"
+  },
+  "summarized": "2027-01-02T11:04:09Z"
+}
