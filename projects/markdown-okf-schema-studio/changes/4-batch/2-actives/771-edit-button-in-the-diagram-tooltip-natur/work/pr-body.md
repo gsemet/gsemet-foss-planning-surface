@@ -23,7 +23,7 @@ The field takes the label's font, colours, place and background, is centred on i
 
 The same diamond, before and after, clicked (tooltip) and double-clicked (edit mode), light and dark:
 
-| | Before (09acf15) | After (8954367) |
+| | Before (7f70039, same page and style code as 09acf15) | After (8954367) |
 | --- | --- | --- |
 | tooltip, light | ![before tooltip light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/af95f545f0064a463a3c3c52196b50081b92a7bd/before-tooltip-light.png) | ![after tooltip light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/af95f545f0064a463a3c3c52196b50081b92a7bd/after-tooltip-light.png) |
 | tooltip, dark | ![before tooltip dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/af95f545f0064a463a3c3c52196b50081b92a7bd/before-tooltip-dark.png) | ![after tooltip dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/af95f545f0064a463a3c3c52196b50081b92a7bd/after-tooltip-dark.png) |
@@ -37,8 +37,8 @@ Grade: 1. The change stays in the preview page (no host, protocol or source-writ
 ## Test plan
 
 - [x] New or changed tests (Chromium page tests, visual scenarios, real VS Code input test), at 8954367
-- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`, at 8954367
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`, at 8954367
 - [x] Local gates: `just check` passed at 8954367
 - [x] Review: approved at 8954367
 - [x] CI green at 8954367, including the heavy run with real VS Code
