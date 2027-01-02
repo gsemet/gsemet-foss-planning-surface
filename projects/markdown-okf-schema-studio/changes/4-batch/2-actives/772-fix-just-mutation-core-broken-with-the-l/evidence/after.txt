@@ -1,0 +1,80 @@
+After (worktree of CR-772 on origin/main 76eab682b, Windows, 2 January 2027).
+
+== just mutation-core "src/core/find/**/*.ts" (exit 0)
+self-test: typescript 7.1.2 loaded, tsgo spawned, project opened (875 ms), 0 baseline error(s)
+self-test: type-breaking replacement -> CompileError: TS2322 Type 'string' is not assignable to type 'number'. (<temp>/mdokf-ts7-selftest-BmlM9l/double.ts:2:3)
+self-test: return type change -> CompileError: TS2322 Type 'number' is not assignable to type 'string'. (<temp>/mdokf-ts7-selftest-BmlM9l/double.ts:2:3)
+self-test: type-valid replacement -> Passed
+self-test: passed
+12:54:34 (35748) INFO Instrumenter Instrumented 1 source file(s) with 97 mutant(s)
+13:03:54 (35748) INFO DryRunExecutor Initial test run succeeded. Ran 3841 tests in 8 minutes and 52 seconds (net 434661.5179999995 ms, overhead 97943.48200000048 ms).
+13:05:23 (35748) INFO MutationTestExecutor Done in 10 minutes and 49 seconds.
+mutation-report: 13 hole range(s) for the others phase
+13:05:44 (36416) INFO Instrumenter Instrumented 1 source file(s) with 23 mutant(s)
+13:17:01 (36416) INFO DryRunExecutor Initial test run succeeded. Ran 5791 tests in 9 minutes and 29 seconds (net 2911659.032000005 ms, overhead 0 ms).
+13:17:21 (36416) INFO MutationTestExecutor Done in 11 minutes and 38 seconds.
+mutation-report: out\reports\mutation\summary.md and summary.json written (97 mutants, 3841 tests)
+
+== head of out/reports/mutation/summary.md
+# Mutation summary
+
+Generated 2027-01-02T12:17:27.049Z. Phases: core, others.
+
+Mutants: 27 CompileError, 50 Killed, 4 NoCoverage, 11 Survived, 5 Timeout. Tests that ran: 3841.
+
+## Sample
+
+This is a sample: 1 of 335 files of src/core were mutated, so every reading below is "on the sample". Tests that only load sampled modules are not judged: a test is listed as zero-kill or redundant only when its test fil
+
+| sampled file | mutants |
+| --- | --- |
+| src/core/find/findMatches.ts | 97 |
+
+## Score per sub-folder of src/core
+
+| folder | score | killed | survived | no coverage | timeout | compile error | ignored | holes only another layer kills | score with other layers |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| find | 78.6% | 50 | 11 | 4 | 5 | 27 | 0 | 0 | 78.6% |
+
+== stryker run scripts/stryker.config.mjs --dryRunOnly, all of src/core (exit 0)
+12:44:27 (41036) INFO Instrumenter Instrumented 335 source file(s) with 71112 mutant(s)
+12:54:00 (41036) INFO DryRunExecutor Initial test run succeeded. Ran 2838 tests in 9 minutes and 10 seconds (net 484505.2799999998 ms, overhead 65554.7200000002 ms).
+12:54:06 (41036) INFO MutationTestExecutor The dry-run has been completed successfully. No mutations have been executed.
+
+== just check (exit 0)
+check: format passed (0.4 s)
+check: release-notes-check passed (3.6 s)
+check: check-min-vscode passed (5.3 s)
+check: check-settings passed (5.0 s)
+check: clip-kit-test passed (9.5 s)
+check: embed-api-check passed (12.5 s)
+check: check-limits passed (14.8 s)
+check: check-browser passed (16.1 s)
+check: check-markers passed (16.4 s)
+check: compile passed (17.6 s)
+check: check-exports passed (19.3 s)
+check: check-boundaries passed (23.9 s)
+check: check-secrets passed (157.1 s)
+check: release-tests passed (278.5 s)
+check: requirements-lint passed (474.0 s)
+check: security passed (522.6 s)
+check: unit passed (908.9 s)
+check:   format                 passed   0.4 s
+check:   release-tests          passed   278.5 s
+check:   compile                passed   17.6 s
+check:   requirements-lint      passed   474.0 s
+check:   check-min-vscode       passed   5.3 s
+check:   check-browser          passed   16.1 s
+check:   check-boundaries       passed   23.9 s
+check:   check-limits           passed   14.8 s
+check:   check-exports          passed   19.3 s
+check:   check-markers          passed   16.4 s
+check:   check-settings         passed   5.0 s
+check:   clip-kit-test          passed   9.5 s
+check:   release-notes-check    passed   3.6 s
+check:   embed-api-check        passed   12.5 s
+check:   check-secrets          passed   157.1 s
+check:   unit                   passed   908.9 s
+check:   security               passed   522.6 s
+check: total wall time 928.1 s
+check: passed

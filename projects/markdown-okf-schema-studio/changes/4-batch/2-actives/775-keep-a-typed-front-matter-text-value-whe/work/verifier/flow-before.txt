@@ -1,2 +1,18 @@
 title editor {"controls":2,"tag":"TEXTAREA","value":"Release notes\n","textValue":false,"title":"","label":"Frontmatter title"}
 title typed "Fix for bug #12" | editor still open after Enter: true
+title after Enter and Ctrl+S | file - ["title: Release notes"] + ["title: Fix for bug"]
+summary editor {"controls":2,"tag":"TEXTAREA","value":"Short text\n","textValue":false,"title":"","label":"Frontmatter summary"}
+summary typed "Step 1: install" | editor still open after Enter: true
+summary after Enter and Ctrl+S | file - ["summary: Short text"] + ["summary:","  Step 1: install"]
+owner editor {"controls":2,"tag":"TEXTAREA","value":"Bob\n","textValue":false,"title":"","label":"Frontmatter owner"}
+owner typed "[draft] Ann" | editor still open after Enter: true
+owner after Enter and Ctrl+S | file - ["owner: Bob"] + ["owner: |","  [draft] Ann"]
+version editor {"controls":2,"tag":"TEXTAREA","value":"\"1.0\"\n","textValue":false,"title":"","label":"Frontmatter version"}
+version typed "2.0" | editor still open after Enter: true
+version after Enter and Ctrl+S | file - ["version: \"1.0\""] + ["version: 2"]
+after a click outside | file - [] + []
+meta editor {"controls":2,"tag":"TEXTAREA","value":"team: docs\n","textValue":false,"title":"","label":"Frontmatter meta"}
+tags editor {"controls":3,"tag":"INPUT","value":"alpha","textValue":false,"title":"","label":"List item 1"}
+count editor {"controls":2,"tag":"TEXTAREA","value":"3\n","textValue":false,"title":"","label":"Frontmatter count"}
+note editor {"controls":2,"tag":"TEXTAREA","value":"null\n","textValue":false,"title":"","label":"Frontmatter note"}
+after opening and escaping meta, tags, count, note | file - [] + []
