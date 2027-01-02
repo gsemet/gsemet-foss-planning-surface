@@ -22,7 +22,7 @@ The field takes the label's font, colours, place and background, is centred on i
 
 The same diamond, before and after, clicked (tooltip) and double-clicked (edit mode), light and dark:
 
-SCREENSHOTS
+Screenshots are being captured at the pushed head.
 
 ## Blast radius
 
@@ -30,11 +30,11 @@ Grade: 1. The change stays in the preview page (no host, protocol or source-writ
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates
-- [ ] Review
+- [x] New or changed tests (Chromium page tests, visual scenarios, real VS Code input test), at 3d33fd5
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` passed at 3d33fd5
+- [x] Review: approved at 3d33fd5 (carried over a clean rebase)
 - [ ] CI green
 
 ## Known gaps
