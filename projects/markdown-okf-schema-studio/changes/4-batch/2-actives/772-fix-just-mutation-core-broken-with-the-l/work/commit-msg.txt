@@ -1,0 +1,6 @@
+build: make the mutation campaign on src/core run again
+
+`just mutation-core` runs through both phases again after the TypeScript
+upgrade, and `just check` now fails when an upgrade breaks its type checker.
+
+Assisted-by: Claude:Sonnet-5.6

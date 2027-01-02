@@ -21,6 +21,11 @@ The campaign's steps, with what blocked each one:
 - The core dry-run limit goes from 15 to 30 minutes.
 - A unit test runs the checker self-test.
 
+## Known gaps
+
+- Under the mutation runner, only a test declared with the `todo` option is left unrun, and no unit test covers that skip. The tests have no `test.todo()` or `todo` suite today; one that failed would stop the dry run again.
+- The others phase does not run the `host-web` tests, as before this change.
+
 ## Impacts
 
 No visual change: developer tooling only.

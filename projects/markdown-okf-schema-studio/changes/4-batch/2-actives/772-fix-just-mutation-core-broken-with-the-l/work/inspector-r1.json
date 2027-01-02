@@ -1,0 +1,1 @@
+{"verdict": "APPROVE", "head": "76eab682b24606a7fd77b247fef72fecc8a866c2", "blocking": [], "minor": ["node-test-preload.mjs:113: test.todo()/it.todo()/todo suites still run", "node-test-preload.mjs:113: no test covers the todo skip", "ts7-checker.mjs:112: a broken mutant outside the tsconfig program is Passed; unreachable with the src/core glob"], "confidence": 0.87}
