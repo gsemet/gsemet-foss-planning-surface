@@ -1,0 +1,7 @@
+# retry: head 0711d6a9a3e1e2075748fc97c6f9031219d4b2f5, base 76eab682b
+base, first 1 read(s) refused, entry new: PermissionError errno 13 after 0.0 s (entry reads tried 1, refused 1)
+base, first 5 read(s) refused, entry new: PermissionError errno 13 after 0.0 s (entry reads tried 1, refused 1)
+head, first 1 read(s) refused, entry new: returned after 0.1 s (entry reads tried 2, refused 1)
+head, first 5 read(s) refused, entry new: returned after 0.2 s (entry reads tried 6, refused 5)
+base, rename handle held, closed at 0.5 s: PermissionError errno 13 after 0.0 s
+head, rename handle held, closed at 0.5 s: returned after 0.6 s

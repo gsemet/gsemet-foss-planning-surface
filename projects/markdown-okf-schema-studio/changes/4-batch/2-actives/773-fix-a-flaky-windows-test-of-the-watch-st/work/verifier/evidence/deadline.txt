@@ -1,0 +1,5 @@
+# deadline: head 0711d6a9a3e1e2075748fc97c6f9031219d4b2f5, base 76eab682b
+head, every read refused: AssertionError: the state entry does not hold b'# Title\n\nSecond.\n' after 20.0 s (entry reads tried 397, refused 397)
+head, same size, other content: AssertionError: the state entry does not hold b'# Title\n\nSecond.\n' after 20.1 s (entry reads tried 391, refused 0)
+head, other size: AssertionError: the state entry does not hold b'# Title\n\nSecond.\n' after 20.0 s (entry reads tried 0, refused 0)
+head, no entry: AssertionError: the state entry does not hold b'# Title\n\nSecond.\n' after 20.0 s (entry reads tried 0, refused 0)

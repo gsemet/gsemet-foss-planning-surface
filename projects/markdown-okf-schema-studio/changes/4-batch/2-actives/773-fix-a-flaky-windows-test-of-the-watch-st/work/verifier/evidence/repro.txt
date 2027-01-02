@@ -1,0 +1,13 @@
+# repro: head 0711d6a9a3e1e2075748fc97c6f9031219d4b2f5, base 76eab682b
+== repro_window.py on base: exit 0, 0.3 s
+the writer renamed over the entry and has not closed its handle yet
+entry.stat().st_size = 17 (expected 17 )
+open for read, as Python shares it: winerror 32
+wait_for_state: PermissionError errno 13 at test_review_skill.py:529: if entry.stat().st_size == len(expected) and entry.read_bytes() == expected:
+handle closed: wait_for_state returns
+
+== repro_window.py on head: exit 1, 20.3 s
+the writer renamed over the entry and has not closed its handle yet
+entry.stat().st_size = 17 (expected 17 )
+open for read, as Python shares it: winerror 32
+AssertionError: the state entry does not hold b'# Title\n\nSecond.\n'
