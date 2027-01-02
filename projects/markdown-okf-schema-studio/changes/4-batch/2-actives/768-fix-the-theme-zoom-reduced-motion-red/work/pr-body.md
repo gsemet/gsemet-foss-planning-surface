@@ -40,12 +40,12 @@ Grade: 2. Shared preview rendering code, limited to the time before the first pa
 
 ## Test plan
 
-- [x] New or changed tests (the cases for the fix fail on the previous code; those that bound the guard pass on it)
+- [x] New or changed tests (the cases for the fix fail on the previous code; most of those that bound the guard pass on it; the queued-render cases do not)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` pass (10144 unit tests, 0 failed)
+- [x] Local gates: `just check` pass (10144 unit tests, 0 failed), before the commit 0533429f4
 - [x] Review (committed as 0533429f4)
-- [ ] CI green
+- [x] CI green (pull request run 53229005539 and three runs with the real-window jobs, 53229054880, 53230078961, 53230081693, at 0533429f4)
 
 ## Internal references
 
