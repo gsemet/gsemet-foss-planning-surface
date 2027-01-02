@@ -4,7 +4,7 @@ Head `76eab682b` of `main`, real VS Code 1.151.0 on Windows 11, isolated profile
 from a detached worktree. Command output: [evidence/output.md](evidence/output.md); inputs:
 `evidence/fixtures/`; scripts: `evidence/scripts/` (`launch.mjs`, then `q.mjs <worktree> <step>`).
 
-Findings 1 is the one serious defect (data loss). Findings 2 to 7 are for the owner: fix the code
+Finding 1 is the one serious defect (data loss). Findings 2 to 6 are for the owner: fix the code
 or the doc, now or as a CR.
 
 ## Findings
@@ -41,45 +41,54 @@ or the doc, now or as a CR.
 - **Doc: table of contents button.** [settings.md](https://github.com/gsemet/markdown-okf-schema-studio/blob/main/docs/user/settings.md)
   says the "TOC button next to" the Width button. Actual: it is on the fourth row, Width on the
   third.
-- **A missing `{include}` is not named as missing.** Steps: a document with
-  ```` ```{include} missing.md ````. Expected: a message that the file is not found. Actual: the
-  page shows the directive text, and the status region reads "The staged resource does not exist or
-  is not a regular file." (with the host document's path) and "Directive {include} is not available
-  outside a full build." Read from the status region, not checked on screen.
-
 ## Covered, no defect seen
 
-- **Rendering:** CommonMark and GFM, task lists, radio choices, tables, footnotes, math, MyST
-  admonitions, version notes, tab sets, grid cards, list-table, dropdown, definition list,
-  code-block options, figure, references, include, toctree, `[TOC]`, HTML comments and `<details>`.
-- **Diagrams:** Mermaid, PlantUML and Vega-Lite fences; Mermaid and PlantUML files; Excalidraw and
-  draw.io files; a broken Mermaid source; editing a Mermaid label in the drawing.
-- **Toolbar and reading:** the four themes, three widths, table of contents, fold all and one
-  section (button, command, Ctrl+Alt+[), find and replace all, Back/Next buttons' disabled state,
-  incoming-change bars and side-by-side, Export to HTML (rendered the file: no script, no remote
-  reference, no comment).
-- **Editing:** paragraph, cell, list item, admonition body; Ctrl+B/I/E, link panel; slash menu
-  (`/note`, `/chart`); undo, redo, Escape; Ctrl+S with an editor open; block cut and paste; rows and
-  columns added and a column moved; list item moved by its handle; keyboard block navigation.
-- **Properties:** add and remove a field; schema table, enum, descriptions, diagnostics, linked-file
-  preview; Sphinx `conf.py` warnings.
-- **Review:** comment on a paragraph, list item, table cell, code, alert and diagram box; reply,
-  resolve, delete; Ctrl+Alt+M.
-- **VS Code:** Open With association, source and Studio split pair, Open Preview to Side with live
-  update, Open as Text, Open in Studio at This Line, a link to another document; settings
-  `hiddenComments` and `propertiesTable`.
+**Rendering:** CommonMark and GFM, task lists, radio choices, tables, footnotes, math, MyST
+admonitions, version notes, tab sets, grid cards, list-table, dropdown, definition list,
+code-block options, figure, references, include, toctree, `[TOC]`, HTML comments and `<details>`.
+
+**Diagrams:** Mermaid, PlantUML and Vega-Lite fences; Mermaid and PlantUML files; Excalidraw and
+draw.io files; a broken Mermaid source; editing a Mermaid label in the drawing.
+
+**Toolbar and reading:** the four themes, three widths, table of contents, fold all and one
+section (button, command, Ctrl+Alt+[), find unfolding a folded section, sticky headings, side-by-side
+diff, Export to HTML (rendered the file: no script, no remote
+reference, no comment).
+
+**Editing:** paragraph, cell, list item, admonition body; Ctrl+B/I/E, link panel; slash menu
+(`/note`, `/chart`); Escape; Ctrl+S with an editor open; block cut and paste; rows and
+columns added and a column moved; list item moved by its handle; keyboard block navigation.
+
+**Properties:** add and remove a field; schema table, enum, descriptions, diagnostics, linked-file
+preview; Sphinx `conf.py` warnings.
+
+**Review:** comment on a paragraph, list item, table cell, code, alert and diagram box; reply,
+resolve, delete; Ctrl+Alt+M.
+
+**VS Code:** Open With association, source and Studio split pair, Open Preview to Side with live
+update, Open as Text, Open in Studio at This Line, a link to another document; settings
+`hiddenComments` and `propertiesTable`.
 
 ## Not covered
 
-- Restricted Mode and files outside the workspace, the Agents window, reload of the window.
-- Image paste and URL paste, rich paste, spreadsheet cells, file drop, the image picker, emoji and
-  colour pickers, figure form, citations.
-- Drag by mouse (rows, columns, items, properties), table row move.
-- Comments on an image frame or a PlantUML element, orphaned comments, the old `.comments.json`.
-- Scroll synchronisation, Anchor, Back/Next after following links, zoom effect, sticky headings.
-- Charts from data files, Vega (non Lite), PlantUML Java engine and includes.
-- Most settings, large documents and performance, high contrast, screen reader, macOS and Linux.
-- The embed package, the Copilot canvas, the two agent skills.
+Restricted Mode and files outside the workspace, the Agents window, reload of the window.
+
+Find and replace (replacing was not verified), incoming-change bars, undo and redo.
+
+Image paste and URL paste, rich paste, spreadsheet cells, file drop, the image picker, emoji and
+colour pickers, figure form, citations.
+
+Drag by mouse (rows, columns, items, properties), table row move.
+
+Comments on an image frame or a PlantUML element, orphaned comments, the old `.comments.json`.
+
+Scroll synchronisation, Anchor, Back/Next after following links, zoom effect.
+
+Charts from data files, Vega (non Lite), PlantUML Java engine and includes.
+
+Most settings, large documents and performance, high contrast, screen reader, macOS and Linux.
+
+The embed package, the Copilot canvas, the two agent skills.
 
 ## Note
 
