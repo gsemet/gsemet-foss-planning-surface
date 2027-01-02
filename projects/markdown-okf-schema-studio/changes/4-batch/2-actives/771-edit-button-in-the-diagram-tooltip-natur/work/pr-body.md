@@ -16,6 +16,7 @@ The field takes the label's font, colours, place and background, is centred on i
 - One function decides whether an element can be edited, for both the double-click and the **Edit** button.
 - The field is a `<textarea>` that behaves as the one-line input did: no line break can be typed.
 - New page modules for the tooltip, the field and the look of the drawn label.
+- The tooltip keeps clear of the floating preview toolbar, and the open field is painted over it.
 - Requirements, user guide and changelog updated.
 
 ## Impacts
@@ -33,14 +34,15 @@ Grade: 1. The change stays in the preview page (no host, protocol or source-writ
 - [x] New or changed tests (Chromium page tests, visual scenarios, real VS Code input test), at 3d33fd5
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed at 3d33fd5
-- [x] Review: approved at 3d33fd5 (carried over a clean rebase)
+- [x] Local gates: `just check` passed at 3d33fd5; targeted tests and the real VS Code input test for the toolbar fix at cf2dd54
+- [x] Review: approved, committed as cf2dd54
 - [ ] CI green
 
 ## Known gaps
 
 - The wrapping width follows Mermaid's default, not an author's own `wrappingWidth`.
 - The animated clip in the user guide still shows the old field.
+- In a window too small for any clear spot, the tooltip stays under the floating toolbar.
 
 ## Autonomous decisions
 

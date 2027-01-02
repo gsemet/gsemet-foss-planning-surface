@@ -1,0 +1,6 @@
+fix(editor): keep the diagram tooltip clear of the preview toolbar
+
+The floating toolbar no longer covers Comment or Edit on a diagram element
+near the top of the window, so a click reaches the button that was aimed at.
+
+Assisted-by: Claude:Sonnet-5.6
