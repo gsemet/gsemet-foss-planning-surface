@@ -25,9 +25,9 @@ async function studio(timeout = 20000) {
   while (Date.now() < end) {
     for (const f of page.frames()) {
       try {
-        if (f.name() !== "active-frame") continue;
+        if (f.isDetached() || !f.parentFrame()) continue;
         const outer = await f.parentFrame()?.frameElement();
-        if (outer && (await outer.isVisible()) && (await f.$("[data-line], .myst-toolbar, #toolbar, main, article"))) return f;
+        if (outer && (await outer.isVisible()) && (await f.$("#sphinx-myst-preview-content"))) return f;
       } catch {}
     }
     await sleep(300);
