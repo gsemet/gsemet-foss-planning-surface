@@ -1,0 +1,7 @@
+fix(editor): save a front matter text value as typed
+
+In the properties table, a text value with no declared type is now edited as
+text. Typing a "#", a colon or a number no longer cuts the value or turns it
+into a number or a nested object.
+
+Assisted-by: Claude:Sonnet-5.6
