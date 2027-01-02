@@ -27,7 +27,7 @@ async function studio(timeout = 20000) {
       try {
         if (f.name() !== "active-frame") continue;
         const outer = await f.parentFrame()?.frameElement();
-        if (outer && (await outer.isVisible()) && (await f.$("[data-line], .myst-toolbar, #toolbar"))) return f;
+        if (outer && (await outer.isVisible()) && (await f.$("[data-line], .myst-toolbar, #toolbar, main, article"))) return f;
       } catch {}
     }
     await sleep(300);
@@ -44,11 +44,7 @@ async function command(title) {
 }
 async function open(name, wait = 3500) {
   await command("View: Close All Editors");
-  await page.keyboard.press("Control+p");
-  await page.waitForSelector(".quick-input-widget input", { state: "visible" });
-  await page.keyboard.type(name);
-  await sleep(900);
-  await page.keyboard.press("Enter");
+  await page.locator(".explorer-folders-view .monaco-list-row", { hasText: name }).first().dblclick();
   await sleep(wait);
   return studio();
 }
