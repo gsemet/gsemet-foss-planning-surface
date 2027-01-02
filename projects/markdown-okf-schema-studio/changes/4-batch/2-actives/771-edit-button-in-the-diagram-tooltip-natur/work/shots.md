@@ -1,0 +1,6 @@
+| | Before (09acf15) | After (8954367) |
+| --- | --- | --- |
+| tooltip, light | ![before tooltip light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/af95f545f0064a463a3c3c52196b50081b92a7bd/before-tooltip-light.png) | ![after tooltip light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/af95f545f0064a463a3c3c52196b50081b92a7bd/after-tooltip-light.png) |
+| tooltip, dark | ![before tooltip dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/af95f545f0064a463a3c3c52196b50081b92a7bd/before-tooltip-dark.png) | ![after tooltip dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/af95f545f0064a463a3c3c52196b50081b92a7bd/after-tooltip-dark.png) |
+| edit, light | ![before edit light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/af95f545f0064a463a3c3c52196b50081b92a7bd/before-edit-light.png) | ![after edit light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/af95f545f0064a463a3c3c52196b50081b92a7bd/after-edit-light.png) |
+| edit, dark | ![before edit dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/af95f545f0064a463a3c3c52196b50081b92a7bd/before-edit-dark.png) | ![after edit dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/af95f545f0064a463a3c3c52196b50081b92a7bd/after-edit-dark.png) |

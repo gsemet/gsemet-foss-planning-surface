@@ -1,36 +1,41 @@
-# CR-771 verification: NOT VERIFIED
+# CR-771 verification, pass 2: VERIFIED
 
-Head: 3d33fd58ed8d09c4c8bb050cd6e6d245924d4138
+Head: 89543675f95741aad63e1da1fb3511e0d07f4ff5
 
-- Failed: C7 (see "C7"): the real VS Code scenario fails at its new Edit step, heavy run 53228863378, job `integration (2)`.
-- UNVERIFIED: none. Not judged in a full pass: the PR description part of C8.
+- open: none (C7, the pass 1 failure, is proved). Not judged in a full pass: the PR description part of C8.
 
 ## Method
 
-- Judged SHA of every claim: 3d33fd58ed8d09c4c8bb050cd6e6d245924d4138 (worktree clean); "before" is base 7f70039b0.
-- PR run 53228864702 (headSha 3d33fd5, conclusion success): page tests (job `visual`) 253 tests, 253 pass, 0 fail, 0 skipped; `embed` 34 tests, 33 pass, 1 skipped (webkit); `visual-2` 12/12, `visual-3` 178 pass 1 skipped, `visual-4` 32/32. Read with `gh api .../actions/jobs/<id>/logs`.
-- Own probe `work/verifier/probe.cjs`: real web-host page in Chromium, `node probe.cjs <root> <before|after> work/verifier/evidence`, on the head and on a detached base worktree (since removed).
+- Judged head 89543675f (worktree clean, equal to PR 943 `headRefOid`), base 09acf15cf. Pass 1 (`verifier/verify-pass1.md`) judged 3d33fd5.
+- Delta: `git range-diff`: commit 1 differs only by CHANGELOG and log context from the CR-768 rebase; commit 2 (89543675f) is the toolbar fix (`diagramTooltip.ts`, `diagramSetTarget.ts` exports one constant, `diagramStyles.ts` z-index 1050 to 1101, EDIT-142 S10/S11, one page test).
+- `git diff 7f70039b0 09acf15cf -- src` touches only `src/host-vscode/testHooks.ts` and `src/session/`: no page or style code.
+- Own runs at this head after `npm run compile && npm run bundle`: `node verifier/probe.cjs <worktree> after scratch/p2/evidence` and `node verifier/toolbar.cjs <worktree>`. No detached worktree made in this pass.
+- CI: heavy run 53237920329 (head_sha 89543675f) completed, success, no job failed; PR run 53237882220 (same SHA) success.
 
 ## Claims
 
-C1 PROVED. PR run, `CR 771 C1 C2 C3: the tooltip offers Edit ...` passes: a box and a labelled arrow show Edit (label "Edit the text of this element") and the hint; Edit gives value, focus and full selection as the field. `CR 765 C1 C7` (.mmd) passes: Edit opens the field on "Kept", `previewLink` sent 0 times. Probe: click gives `comment 1 edit 1 "Comment\nEdit\nDouble-click to edit"` (light, dark); base gives `edit 0`.
+C1 PROVED at 89543675f. PR run job `visual` 164866110830: 254 tests, 254 pass, 0 skipped, `CR 771 C1 C2 C3` passes. Probe, light and dark: `click: comment 1 edit 1 "Comment\nEdit\nDouble-click to edit"`. The `.mmd` part: carried from 3d33fd5: code unchanged, same tests in that run.
 
-C2 PROVED. Same CR 771 test: group, unlabelled arrow, .mmd box the host cannot save, class member row show Comment alone. `test/embed/copilotCanvas.test.ts` (embed job, pass): no Edit button in the canvas. Visual scenarios (PlantUML) pass with an Edit count of 0. Probe, comments hidden: `tooltip 0 edit 0`, `double-click field 1`. Element with a thread: `test/page/diagramTextEditInChromium.test.ts` passes in the same run.
+C2 PROVED at 89543675f. Same `CR 771 C1 C2 C3` and `CR 765 C10` pass; job `embed` 164866049802: 34 tests, 33 pass, 1 skipped, 0 fail. Probe: `comments hidden: tooltip 0 edit 0`, `double-click field 1`.
 
-C3 PROVED. `CR 771 C1 C2 C3` (apart, in window, element not covered) and `CR 771 C3: the tooltip and Set target stay apart and inside the window at each of its edges` pass. Pictures after-tooltip-*: no overlap.
+C3 PROVED at 89543675f. Job 164866110830: `CR 771 C3: ... at each of its edges` and `CR 771 C3: the floating toolbar covers no button of the tooltip, and the field stands over it` pass (the second with Set target too).
+Toolbar, EDIT-142 S10 and S11, own probe (`toolbar.cjs`): toolbar x 812-946, y 12-146; a box at (831,176) under it; Comment (832-906, y 196-221) and Edit (910-952) are placed below the box, each hit by `elementFromPoint`. Field scrolled into the toolbar's rows (y 117-136, toolbar bottom 146): still hit, so it is over the toolbar.
+Limit stated in S10: in a window with no clear place, the tooltip stays under the toolbar (not probed).
 
-C4 PROVED. `CR 771 C4: the field takes the place, the font and the colour of the label ...` (box, diamond, class name, participant, arrow label; centre within 3 px; fill; no stray pixel; light, dark, classDef) and `CR 771 C4: ... 11 CSS pixels` pass. Pictures after-edit-*: old label replaced, shape visible.
+C4 PROVED at 89543675f. `CR 771 C4: the field takes the place, the font and the colour ...` and `... 11 CSS pixels` pass in job 164866110830.
 
-C5 PROVED. `CR 771 C5 C6: a long text wraps and grows ...`, `C5: where Mermaid does not wrap ...`, `C5: the open field stays on its label through a zoom ...` pass; visual scenarios v83/v84 (long text, light and dark) pass.
+C5 PROVED at 89543675f. `CR 771 C5 C6`, `C5: where Mermaid does not wrap`, `C5: the open field stays on its label through a zoom` pass in job 164866110830.
 
-C6 PROVED. Probe differential, `cmp outcomes-before.json outcomes-after.json`: identical (Escape, press outside, empty+Enter, Enter in composition, maxlength 2000, paste, `<br/>` shown/saved/reopened, Shift+Enter, Enter; same written source). Paste on the head: `CR 771 C5 C6` passes (`"one\r\ntwo\nthree\n"` gives "one two three"); the probe's base paste value is weak evidence (probe inserted it). Test diff: selector `input` to `textarea`, the "no Edit text button" check removed, Edit assertions added. Note: an inner pasted line break becomes a space (EDIT-142 S11 says so; the spec says "dropped").
+C6 PROVED at 89543675f. Probe outcomes at this head are identical (`cmp`) to the outcomes of the base before the CR (`verifier/outcomes-before.json`, base 7f70039, same page code as 09acf15cf). Paste and composition cases as in pass 1. Job 164866110830: 0 fail.
 
-C7 FAILED. Heavy run 53228863378 (head 3d33fd5), job `integration (2)` (164836889322): `failed: real-input/diagram-text-edit: Timed out waiting for the field with the focus.`, `STEP failed: real-input`. Stack: `diagramTextEdit.js:90:13` from line 111, that is `assert.equal(await open(BOX_B, "edit"), "Review")`: the Edit step this CR adds. The two earlier double-click edits passed and the Edit button appeared. Focus: webview iframe. Attempt 1, no picture of the step, cause not established. Probe replica of the same steps in Chromium passes (`field 1 focused true`), so it is seen in VS Code only. Base main heavy run 53217917418 passed (scenario without the Edit step). `integration (1)`, `integration (3)`, both `stress` and all acceptance jobs passed; visual and equality jobs of that run were still running.
+C7 PROVED at 89543675f. Heavy run 53237920329, job `integration (2)` 164866181034: `passed: real-input/diagram-text-edit (8960 ms)`, the scenario that failed at its Edit step in pass 1. `integration (1)`, `integration (3)`, both `stress`, `perf` and every acceptance job: success. Probe replica of the steps: `field 1 focused true`.
 
-C8 PROVED for the scenarios: `test/visual/diagramPickScenarios.ts` (tooltip; open field with long text, light and dark; v83/v84) passes in the PR run. PR description pictures: not judged in a full pass.
+C8 PROVED for the scenarios at 89543675f: visual jobs pass in the PR run (`visual-2` 12/12, `visual-3` 178 pass 1 skipped, `visual-4` 32/32) and in the heavy run; `test/visual/diagramPickScenarios.ts` is unchanged by commit 2. PR description pictures: not judged in a full pass.
 
-C9 PROVED by note and CI: Driver note "before first push at 3d33fd5: just check: pass"; PR run `static`, `static-unit`, `static-windows`, `static-windows-unit` pass (`just requirements-lint` is part of `ci-static`). Not re-run here (card).
+C9 PROVED at 89543675f. `gates/resolver-check-89543675f.txt`: `check: passed` (unit, security, check-secrets among the steps); CI `static`, `static-unit`, `static-windows`, `static-windows-unit` success (requirements lint is in `ci-static`). Not re-run here (card).
 
-## Pictures (`work/verifier/evidence/`, same flowchart, device scale 2)
+## Pictures for the owner (`verifier/evidence/`)
 
-before/after x tooltip/edit x light/dark, 8 files, each opened: cropped to the diagram area, no username or path. Before: Comment alone above the diamond; a boxed input far wider than the label. After: Comment, Edit and hint below the diamond, not covering it; the field is a thin outline around "Approved?" inside the diamond. Light and dark are each in their theme.
+- before-tooltip-light.png, before-tooltip-dark.png, before-edit-light.png, before-edit-dark.png: carried from 3d33fd5: base 7f70039, equivalent to 09acf15cf for page and style code (see Method).
+- after-tooltip-light.png, after-tooltip-dark.png, after-edit-light.png, after-edit-dark.png: retaken at 89543675f, all four byte-identical (`cmp`) to those of pass 1.
+- Look: carried from 3d33fd5 (unchanged files): each was opened, cropped to the diagram, neutral sample text, no username or home path.
