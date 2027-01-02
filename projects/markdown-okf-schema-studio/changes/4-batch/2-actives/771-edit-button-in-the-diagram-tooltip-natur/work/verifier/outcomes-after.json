@@ -1,0 +1,46 @@
+{
+ "escape": {
+  "field": 0,
+  "writes": 0,
+  "last": null
+ },
+ "press outside": {
+  "field": 0,
+  "writes": 0,
+  "last": null
+ },
+ "empty + Enter": {
+  "field": 1,
+  "writes": 0,
+  "last": null
+ },
+ "Enter in composition": {
+  "field": 1,
+  "writes": 0,
+  "last": null
+ },
+ "maxlength": "2000",
+ "pasted": "one two",
+ "brShown": "With<br/>break",
+ "br + Enter": {
+  "field": 0,
+  "writes": 1,
+  "last": "```mermaid\nflowchart LR\n  A[Request] --> B{With<br/>break}\n```\n"
+ },
+ "brReopened": "With<br/>break",
+ "br reopened, Enter unchanged": {
+  "field": 0,
+  "writes": 1,
+  "last": "```mermaid\nflowchart LR\n  A[Request] --> B{With<br/>break}\n```\n"
+ },
+ "Shift+Enter": {
+  "field": 0,
+  "writes": 2,
+  "last": "```mermaid\nflowchart LR\n  A[Request] --> B{Shifted}\n```\n"
+ },
+ "Enter": {
+  "field": 0,
+  "writes": 3,
+  "last": "```mermaid\nflowchart LR\n  A[Request] --> B{Saved}\n```\n"
+ }
+}
