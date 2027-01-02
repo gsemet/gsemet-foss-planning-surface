@@ -1,0 +1,169 @@
+✔ an open field editor blocks the key editor and a second value editor; a block editor blocks the field editor (1570.2135ms)
+✔ number, date and time fields get native inputs; a date-time field stays a text input (41.1074ms)
+✔ turning edit mode off closes a field editor without a save but saves a changed block editor (11.6425ms)
+✔ the number input carries no schema limits and a value out of range is refused at save time (132.8814ms)
+✔ undo and redo keys in a field editor stop at the control, in the value and the key editor (11.3809ms)
+✔ Ctrl+Z in the raw YAML box is cancelled, stopped, and applied as one native undo (4.5706ms)
+✔ redo keys, Cmd+Y on macOS and an IME composition in the raw YAML box (12.9016ms)
+✔ with nothing to undo the key changes nothing and still stays in the field (9.7588ms)
+✔ undo applies in the text, number and date inputs of a value, and a select only stops the key (20.4402ms)
+✔ undo applies in the key editor input, a list item input and both add-field inputs (34.7288ms)
+✔ a field save carries the source line and viewport top of the properties section (8.0038ms)
+✔ Refresh is refused with a message while a field editor is open and works once it is closed (3.891ms)
+✔ a task-list checkbox click is refused with a message while a field editor is open (8.5829ms)
+✔ a content patch closes an open field editor without a save and drops the waiting properties update (9.9748ms)
+✔ ArrowUp at the start of the first body block does not step onto the properties table (10.1662ms)
+✔ typing in a field or key editor opens neither the slash menu nor the edition palette (13.3099ms)
+✔ the Edit figure button and the Start writing Enter shortcut ignore input while a field editor is open (20.6867ms)
+✔ a refused field value is cancelled and the clicked block opens its editor (5.3757ms)
+✔ a refused field value is cancelled and a plus insert point opens its editor (4.9874ms)
+✔ a valid field value is saved and the clicked block opens its editor (6.5031ms)
+✔ a valid field value is saved and a plus insert point opens its editor (23.2318ms)
+✔ a click, Enter or Space on a text value cell opens an editor labelled after the field, inside the cell (14.9877ms)
+✔ an enum value outside the schema starts on the disabled placeholder, and a pick saves only on Enter or blur (15.6166ms)
+✔ the box of a field just added starts empty, not with the two quote characters (9.4441ms)
+✖ in a document without a schema, the text Fix for bug #12 typed over Release notes is saved as that text (99.0263ms)
+✖ in a document without a schema, the text Step 1: install typed over Short text is saved as that text (9.0657ms)
+✖ in a document without a schema, the text [draft] Ann typed over Bob is saved as that text (15.8482ms)
+✖ in a document without a schema, the text 2.0 typed over "1.0" is saved as that text (7.1089ms)
+✖ in a field the schema does not declare, the text Fix for bug #12 typed over Release notes is saved as that text (146.6093ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 24
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7137.4481
+
+✖ failing tests:
+
+test at out\test\page\fmtableReqFrontmatter.requirements.test.js:689:26
+✖ in a document without a schema, the text Fix for bug #12 typed over Release notes is saved as that text (99.0263ms)
+  AssertionError [ERR_ASSERTION]: ---
+  title: Fix for bug
+  ---
+  Body
+  
+  + actual - expected
+  
+  + 'Fix for bug'
+  - 'Fix for bug #12'
+                ^
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-17-CR-775-vbase\out\test\page\fmtableReqFrontmatter.requirements.test.js:724:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Fix for bug',
+    expected: 'Fix for bug #12',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\page\fmtableReqFrontmatter.requirements.test.js:689:26
+✖ in a document without a schema, the text Step 1: install typed over Short text is saved as that text (9.0657ms)
+  AssertionError [ERR_ASSERTION]: ---
+  title:
+    Step 1: install
+  ---
+  Body
+  
+  + actual - expected
+  
+  + {
+  +   'Step 1': 'install'
+  + }
+  - 'Step 1: install'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-17-CR-775-vbase\out\test\page\fmtableReqFrontmatter.requirements.test.js:724:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { 'Step 1': 'install' },
+    expected: 'Step 1: install',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\page\fmtableReqFrontmatter.requirements.test.js:689:26
+✖ in a document without a schema, the text [draft] Ann typed over Bob is saved as that text (15.8482ms)
+  AssertionError [ERR_ASSERTION]: {"error":"Invalid YAML value: Unexpected scalar at node end at line 1, column 9:\n\n[draft] Ann\n        ^^^\n"}
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-17-CR-775-vbase\out\test\page\fmtableReqFrontmatter.requirements.test.js:722:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\page\fmtableReqFrontmatter.requirements.test.js:689:26
+✖ in a document without a schema, the text 2.0 typed over "1.0" is saved as that text (7.1089ms)
+  AssertionError [ERR_ASSERTION]: ---
+  title: 2
+  ---
+  Body
+  
+  
+  2 !== '2.0'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-17-CR-775-vbase\out\test\page\fmtableReqFrontmatter.requirements.test.js:724:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: '2.0',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\page\fmtableReqFrontmatter.requirements.test.js:689:26
+✖ in a field the schema does not declare, the text Fix for bug #12 typed over Release notes is saved as that text (146.6093ms)
+  AssertionError [ERR_ASSERTION]: ---
+  type: note
+  title: Fix for bug
+  ---
+  Body
+  
+  + actual - expected
+  
+  + 'Fix for bug'
+  - 'Fix for bug #12'
+                ^
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-17-CR-775-vbase\out\test\page\fmtableReqFrontmatter.requirements.test.js:724:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Fix for bug',
+    expected: 'Fix for bug #12',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,37 @@
+✔ an open field editor blocks the key editor and a second value editor; a block editor blocks the field editor (1397.947ms)
+✔ number, date and time fields get native inputs; a date-time field stays a text input (21.7219ms)
+✔ turning edit mode off closes a field editor without a save but saves a changed block editor (15.9305ms)
+✔ the number input carries no schema limits and a value out of range is refused at save time (47.8165ms)
+✔ undo and redo keys in a field editor stop at the control, in the value and the key editor (11.3195ms)
+✔ Ctrl+Z in the raw YAML box is cancelled, stopped, and applied as one native undo (4.6746ms)
+✔ redo keys, Cmd+Y on macOS and an IME composition in the raw YAML box (9.9653ms)
+✔ with nothing to undo the key changes nothing and still stays in the field (5.6099ms)
+✔ undo applies in the text, number and date inputs of a value, and a select only stops the key (18.3482ms)
+✔ undo applies in the key editor input, a list item input and both add-field inputs (19.1453ms)
+✔ a field save carries the source line and viewport top of the properties section (18.0872ms)
+✔ Refresh is refused with a message while a field editor is open and works once it is closed (6.8885ms)
+✔ a task-list checkbox click is refused with a message while a field editor is open (12.5915ms)
+✔ a content patch closes an open field editor without a save and drops the waiting properties update (11.9821ms)
+✔ ArrowUp at the start of the first body block does not step onto the properties table (15.7787ms)
+✔ typing in a field or key editor opens neither the slash menu nor the edition palette (16.8576ms)
+✔ the Edit figure button and the Start writing Enter shortcut ignore input while a field editor is open (29.0556ms)
+✔ a refused field value is cancelled and the clicked block opens its editor (4.5872ms)
+✔ a refused field value is cancelled and a plus insert point opens its editor (4.2527ms)
+✔ a valid field value is saved and the clicked block opens its editor (4.6748ms)
+✔ a valid field value is saved and a plus insert point opens its editor (5.0633ms)
+✔ a click, Enter or Space on a text value cell opens an editor labelled after the field, inside the cell (14.979ms)
+✔ an enum value outside the schema starts on the disabled placeholder, and a pick saves only on Enter or blur (13.0382ms)
+✔ the box of a field just added starts empty, not with the two quote characters (9.0641ms)
+✔ in a document without a schema, the text Fix for bug #12 typed over Release notes is saved as that text (9.2579ms)
+✔ in a document without a schema, the text Step 1: install typed over Short text is saved as that text (7.6378ms)
+✔ in a document without a schema, the text [draft] Ann typed over Bob is saved as that text (8.015ms)
+✔ in a document without a schema, the text 2.0 typed over "1.0" is saved as that text (19.7898ms)
+✔ in a field the schema does not declare, the text Fix for bug #12 typed over Release notes is saved as that text (15.0673ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7602.411
