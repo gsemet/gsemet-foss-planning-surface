@@ -1,3 +1,7 @@
-sandbox of the run at the head: vendored files against the worktree
+sandbox of the run at 18786ec (during its core dry run): vendored files against the worktree
 b17e28a0ba1c598698123eadd2cfeecfd961c1f2678a6ade6f5ddff5f055d5f9 *vendor/drawio/viewer-static.min.js
-ts-nocheck header in sandbox src: 
+b17e28a0ba1c598698123eadd2cfeecfd961c1f2678a6ade6f5ddff5f055d5f9 *.stryker-tmp/sandbox-XduzBC/vendor/drawio/viewer-static.min.js
+vendor/: identical
+first line of sandbox src/core/find/findMatches.ts: /**
+first line of sandbox esbuild.mjs: import { build } from "esbuild";
+first line of sandbox scripts/node-test.mjs: // Runs a Node test suite: `node scripts/node-test.mjs <suite> <pattern>...`. The spec report goes to
