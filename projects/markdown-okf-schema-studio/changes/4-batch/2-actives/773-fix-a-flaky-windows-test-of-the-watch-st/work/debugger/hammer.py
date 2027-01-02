@@ -3,7 +3,7 @@
 python hammer.py <worktree> [seconds per mode]
 
 Modes: `test` is the check of `wait_for_state` (stat, then read when the size matches), `stat` only
-stats, `retry` is `test` with PermissionError retried.
+stats, `none` reads nothing (control), `retry` is `test` with PermissionError retried.
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ def writer(watch: str, entry: str, stop, result) -> None:
 def main() -> None:
     watch = str(Path(sys.argv[1]) / "skills" / "review" / "scripts" / "watch.py")
     seconds = float(sys.argv[2]) if len(sys.argv) > 2 else 10
-    for mode in ("test", "stat", "retry"):
+    for mode in ("none", "test", "stat", "retry"):
         with tempfile.TemporaryDirectory() as folder:
             entry = Path(folder) / "entry"
             entry.write_bytes(NEW.encode())
@@ -47,6 +47,9 @@ def main() -> None:
             checks = 0
             end = time.monotonic() + seconds
             while time.monotonic() < end:
+                if mode == "none":
+                    time.sleep(0.1)
+                    continue
                 step = "stat"
                 try:
                     size = entry.stat().st_size

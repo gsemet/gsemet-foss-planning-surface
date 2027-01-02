@@ -10,6 +10,7 @@ const ws = w + "/out/qa/ws";
 const sleep = (ms) => page.waitForTimeout(ms);
 // the visible Studio frame
 async function studio(timeout = 20000) {
+  await sleep(300);
   const end = Date.now() + timeout;
   while (Date.now() < end) {
     for (const f of page.frames()) {
@@ -26,10 +27,8 @@ async function studio(timeout = 20000) {
   throw new Error("no studio frame");
 }
 async function open(name) {
-  await page.keyboard.press("Escape");
-  await page.keyboard.press("Control+p");
-  await page.waitForSelector(".quick-input-widget input", { state: "visible" });
-  await page.keyboard.type(name); await sleep(700); await page.keyboard.press("Enter"); await sleep(2500);
+  await page.locator(".explorer-folders-view .monaco-list-row", { hasText: name }).first().dblclick(); await sleep(3000);
+  const tab = await page.locator(".tab.active").innerText(); if (!tab.includes(name)) throw new Error("open failed, active tab " + tab);
 }
 async function command(title) {
   await page.keyboard.press("F1");
