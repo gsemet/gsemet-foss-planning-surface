@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Cut a pull request's CI wait to 10 minutes or less",
+  "summary": "Specification written: tests, scenario and the Windows eval dry run go in shards on more machines, nothing dropped, with a guard against a lost shard. Today a PR waits 21 to 35 minutes. Three questions are open; the first, splitting two scenario units, needs the user's word.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "6376e430d57ee6f4768ee1bbf71cb0840a429b7f2464a18b8176a3c0a9fd9a90",
+    "02-answers.md": "34b276c658ef0039b9eb4bcbb09c971768e3138119670b17c785781c881adc69",
+    "03-change-spec.md": "9ec088f95a84a4b49afa77cd7cc33b8941159de6f5c2809e0e4c42816241806b",
+    "intake/request.md": "457250d2040499f7806133f31149cea5a48bbc5a83a1191fe860236f5d8bb1cc"
+  },
+  "summarized": "2027-01-02T10:40:18Z"
+}
